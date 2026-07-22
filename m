@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/67] layan-gtk-theme: remove
-Date: Wed, 22 Jul 2026 15:57:24 +0000
-Message-ID: <544598.patch.ec165b31ec60@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/67] lounge-gtk-theme: remove
+Date: Wed, 22 Jul 2026 15:57:25 +0000
+Message-ID: <544598.patch.e14abc58066b@nixpkgs.nixlore.dev>
 In-Reply-To: <544598@nixpkgs.nixlore.dev>
 References: <544598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/ec165b31ec600a05f5d2fc869a5b87773af9650e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/e14abc58066b2f3de678aabc2cb36a67c2cfe0ad
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,65 +14,81 @@ Content-Transfer-Encoding: 8bit
 
 Depends on gtk-engine-murrine, which is being removed from nixpkgs.
 ---
- pkgs/by-name/la/layan-gtk-theme/package.nix | 39 ---------------------
- pkgs/top-level/aliases.nix                  |  1 +
- 2 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/by-name/la/layan-gtk-theme/package.nix
+ pkgs/by-name/lo/lounge-gtk-theme/package.nix | 55 --------------------
+ pkgs/top-level/aliases.nix                   |  1 +
+ 2 files changed, 1 insertion(+), 55 deletions(-)
+ delete mode 100644 pkgs/by-name/lo/lounge-gtk-theme/package.nix
 
-diff --git a/pkgs/by-name/la/layan-gtk-theme/package.nix b/pkgs/by-name/la/layan-gtk-theme/package.nix
+diff --git a/pkgs/by-name/lo/lounge-gtk-theme/package.nix b/pkgs/by-name/lo/lounge-gtk-theme/package.nix
 deleted file mode 100644
-index 4fd104475f92..000000000000
---- a/pkgs/by-name/la/layan-gtk-theme/package.nix
+index 852eeb7c2d76..000000000000
+--- a/pkgs/by-name/lo/lounge-gtk-theme/package.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,55 +0,0 @@
 -{
+-  lib,
 -  stdenv,
 -  fetchFromGitHub,
--  lib,
+-  meson,
+-  ninja,
+-  sassc,
+-  gtk3,
+-  gnome-shell,
+-  gdk-pixbuf,
+-  librsvg,
 -  gtk-engine-murrine,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "layan-gtk-theme";
--  version = "2023-05-23";
+-stdenv.mkDerivation rec {
+-  pname = "lounge-gtk-theme";
+-  version = "1.24";
 -
 -  src = fetchFromGitHub {
--    owner = "vinceliuice";
--    repo = "layan-gtk-theme";
--    rev = finalAttrs.version;
--    sha256 = "sha256-R8QxDMOXzDIfioAvvescLAu6NjJQ9zhf/niQTXZr+yA=";
+-    owner = "monday15";
+-    repo = "lounge-gtk-theme";
+-    rev = version;
+-    sha256 = "0ima0aa5j296xn4y0d1zj6vcdrdpnihqdidj7bncxzgbnli1vazs";
 -  };
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    sassc
+-    gtk3
+-  ];
+-
+-  buildInputs = [
+-    gdk-pixbuf
+-    librsvg
+-  ];
 -
 -  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
 -
--  postPatch = ''
--    patchShebangs install.sh
--  '';
+-  mesonFlags = [
+-    "-D gnome_version=${lib.versions.majorMinor gnome-shell.version}"
+-  ];
 -
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/share/themes
--    unset name && ./install.sh -d $out/share/themes
--    runHook postInstall
+-  postFixup = ''
+-    gtk-update-icon-cache "$out"/share/icons/Lounge-aux;
 -  '';
 -
 -  meta = {
--    description = "Flat Material Design theme for GTK 3, GTK 2 and Gnome-Shell";
--    homepage = "https://github.com/vinceliuice/Layan-gtk-theme";
--    license = lib.licenses.gpl3Only;
--    platforms = lib.platforms.linux;
--    maintainers = [ lib.maintainers.vanilla ];
+-    description = "Simple and clean GTK theme with vintage scrollbars, inspired by Absolute, based on Adwaita";
+-    homepage = "https://github.com/monday15/lounge-gtk-theme";
+-    license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.unix;
+-    maintainers = [ lib.maintainers.romildo ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e64b9e80b792..536edea86b4e 100644
+index 536edea86b4e..6666034af7dc 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1223,6 +1223,7 @@ mapAliases {
-   latinmodern-math = throw "'latinmodern-math' has been renamed to/replaced by 'lmmath'"; # Converted to throw 2025-10-27
-   latte-dock = throw "'latte-dock' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
-   lavanda-gtk-theme = throw "'lavanda-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-+  layan-gtk-theme = throw "'layan-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-   layan-kde = throw "'layan-kde' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
-   lazarus-qt = throw "'lazarus-qt' has been renamed to/replaced by 'lazarus-qt5'"; # Converted to throw 2025-10-27
-   leaf = throw "'leaf' has been removed as it is unmaintained. Consider using 'fastfetch' instead"; # Added 2026-04-24
+@@ -1484,6 +1484,7 @@ mapAliases {
+   log4j-vuln-scanner = throw "'log4j-vuln-scanner' has been removed, as it was unmaintained upstream and no longer relevant given that the Log4Shell vulnerability has been fixed."; # Added 2025-11-15
+   log4jcheck = throw "'log4jcheck' has been removed, as it was unmaintained upstream and no longer relevant given that the Log4Shell vulnerability has been fixed."; # Added 2025-11-15
+   log4shell-detector = throw "'log4shell-detector' has been removed, as it was unmaintained upstream and no longer relevant given that the Log4Shell vulnerability has been fixed."; # Added 2025-11-15
++  lounge-gtk-theme = throw "'lounge-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   lowPrio = warnAlias "'lowPrio' has been removed from pkgs, use `lib.lowPrio` instead" lib.lowPrio; # Added 2025-10-30
+   LPCNet = throw "'LPCNet' has been renamed to/replaced by 'lpcnet'"; # Converted to throw 2025-10-27
+   lttv = throw "'lttv' has been removed, as it is broken and unmaintained. Upstream suggests using 'tracecompass' or 'babeltrace2' instead"; # Added 2026-05-04
