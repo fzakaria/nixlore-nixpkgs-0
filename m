@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/67] omni-gtk-theme: remove
-Date: Wed, 22 Jul 2026 15:57:45 +0000
-Message-ID: <544598.patch.74213d21a8d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/67] orchis-theme: remove
+Date: Wed, 22 Jul 2026 15:57:46 +0000
+Message-ID: <544598.patch.376d9eec93f8@nixpkgs.nixlore.dev>
 In-Reply-To: <544598@nixpkgs.nixlore.dev>
 References: <544598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/74213d21a8d8af39272743556394810b6d7aec05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/376d9eec93f8c48ec85c18ab083c7436a644ee14
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,65 +14,108 @@ Content-Transfer-Encoding: 8bit
 
 Depends on gtk-engine-murrine, which is being removed from nixpkgs.
 ---
- pkgs/by-name/om/omni-gtk-theme/package.nix | 39 ----------------------
- pkgs/top-level/aliases.nix                 |  1 +
- 2 files changed, 1 insertion(+), 39 deletions(-)
- delete mode 100644 pkgs/by-name/om/omni-gtk-theme/package.nix
+ pkgs/by-name/or/orchis-theme/package.nix | 82 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ 2 files changed, 1 insertion(+), 82 deletions(-)
+ delete mode 100644 pkgs/by-name/or/orchis-theme/package.nix
 
-diff --git a/pkgs/by-name/om/omni-gtk-theme/package.nix b/pkgs/by-name/om/omni-gtk-theme/package.nix
+diff --git a/pkgs/by-name/or/orchis-theme/package.nix b/pkgs/by-name/or/orchis-theme/package.nix
 deleted file mode 100644
-index c0bf9a2da1b9..000000000000
---- a/pkgs/by-name/om/omni-gtk-theme/package.nix
+index 9b60565a2cbd..000000000000
+--- a/pkgs/by-name/or/orchis-theme/package.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,82 +0,0 @@
 -{
 -  lib,
--  stdenv,
+-  stdenvNoCC,
 -  fetchFromGitHub,
+-  gtk3,
+-  gnome-themes-extra,
 -  gtk-engine-murrine,
+-  sassc,
+-  border-radius ? null, # Suggested: 2 < value < 16
+-  tweaks ? [ ], # can be "solid" "compact" "black" "primary" "macos" "submenu" "nord|dracula"
+-  withWallpapers ? false,
 -}:
 -
--stdenv.mkDerivation {
--  pname = "omni-gtk-theme";
--  version = "0-unstable-2021-03-30";
+-let
+-  pname = "orchis-theme";
 -
--  src = fetchFromGitHub {
--    owner = "getomni";
--    repo = "gtk";
--    rev = "e81b3fbebebf53369cffe1fb662abc400edb04f7";
--    sha256 = "sha256-NSZjkG+rY6h8d7FYq5kipPAjMDAgyaYAgOOOJlfqBCI=";
--  };
--
--  propagatedUserEnvPkgs = [
--    gtk-engine-murrine
+-  validTweaks = [
+-    "solid"
+-    "compact"
+-    "black"
+-    "primary"
+-    "macos"
+-    "submenu"
+-    "nord"
+-    "dracula"
 -  ];
 -
--  installPhase = ''
--    runHook preInstall
+-  nordXorDracula =
+-    with builtins;
+-    lib.assertMsg (!(elem "nord" tweaks) || !(elem "dracula" tweaks)) ''
+-      ${pname}: dracula and nord cannot be mixed. Tweaks ${toString tweaks}
+-    '';
+-in
 -
--    mkdir -p $out/share/themes/Omni
--    cp -a {assets,gnome-shell,gtk-2.0,gtk-3.0,gtk-3.20,index.theme,metacity-1,unity,xfwm4} $out/share/themes/Omni
+-assert nordXorDracula;
+-lib.checkListOfEnum "${pname}: theme tweaks" validTweaks tweaks
 -
--    runHook postInstall
--  '';
+-  stdenvNoCC.mkDerivation
+-  rec {
+-    inherit pname;
+-    version = "2025-04-25";
 -
--  meta = {
--    description = "Dark theme created by Rocketseat";
--    homepage = "https://github.com/getomni/gtk";
--    license = lib.licenses.gpl3;
--    platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ zoedsoupe ];
--  };
--}
+-    src = fetchFromGitHub {
+-      repo = "Orchis-theme";
+-      owner = "vinceliuice";
+-      rev = version;
+-      hash = "sha256-+2/CsgJ+rdDpCp+r5B/zys3PtFgtnu+ohTEUOtJNd1Y=";
+-    };
+-
+-    nativeBuildInputs = [
+-      gtk3
+-      sassc
+-    ];
+-
+-    buildInputs = [ gnome-themes-extra ];
+-
+-    propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+-
+-    preInstall = ''
+-      mkdir -p $out/share/themes
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-      bash install.sh -d $out/share/themes -t all \
+-        ${lib.optionalString (tweaks != [ ]) "--tweaks " + toString tweaks} \
+-        ${lib.optionalString (border-radius != null) ("--round " + toString border-radius + "px")}
+-      ${lib.optionalString withWallpapers ''
+-        mkdir -p $out/share/backgrounds
+-        cp src/wallpaper/{1080p,2k,4k}.jpg $out/share/backgrounds
+-      ''}
+-      runHook postInstall
+-    '';
+-
+-    meta = {
+-      description = "Material Design theme for GNOME/GTK based desktop environments";
+-      homepage = "https://github.com/vinceliuice/Orchis-theme";
+-      license = lib.licenses.gpl3Plus;
+-      platforms = lib.platforms.linux;
+-      maintainers = [ lib.maintainers.fufexan ];
+-    };
+-  }
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c82878f17d24..0a05e62cc611 100644
+index 0a05e62cc611..4dd8ec1fccc5 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1784,6 +1784,7 @@ mapAliases {
-   oil = throw "'oil' has been renamed to/replaced by 'oils-for-unix'"; # Converted to throw 2025-10-27
-   olaris-server = throw "'olaris-server' has been removed as it failed to build since 2024"; # Added 2026-01-15
-   olive-editor = throw "'olive-editor' has been removed as it is unmaintained upstream and broken"; # Added 2026-05-22
-+  omni-gtk-theme = throw "'omni-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-   omxplayer = throw "'omxplayer' has been removed because it depends on a severely outdated upstream, a severely outdated FFmpeg, and the new upstream was deprecated since 2020. Please use 'vlc' instead."; # Added 2026-07-24
-   oneDNN = onednn; # Added 2026-02-08
-   oneDNN_2 = onednn_2; # Added 2026-02-08
+@@ -1831,6 +1831,7 @@ mapAliases {
+   openzwave = throw "openzwave was removed because upstream is no longer maintained. Consider using zwave-js-server"; # Added 2026-05-14
+   opera = throw "'opera' has been removed due to lack of maintenance in nixpkgs"; # Added 2025-05-19
+   opusTools = warnAlias "'opusTools' has been renamed to 'opus-tools'" opus-tools; # Added 2026-02-12
++  orchis-theme = throw "'orchis-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   orion = throw "'orion' was removed because it depended on the deprecated GTK2 engine."; # Added 2026-07-22
+   orogene = throw "'orogene' uses a wasm-specific fork of async-tar that is vulnerable to CVE-2025-62518, which is not supported by its upstream"; # Added 2025-10-24
+   ortp = throw "'ortp' has been moved to 'linphonePackages.ortp'"; # Added 2025-09-20
