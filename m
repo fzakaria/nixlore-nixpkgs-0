@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swig: fix cross-compilation
-Date: Wed, 22 Jul 2026 00:58:44 +0000
-Message-ID: <544392.closed.1784681924@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 00:58:45 +0000
+Message-ID: <544392.reopened.1784681925@nixpkgs.nixlore.dev>
 In-Reply-To: <544392@nixpkgs.nixlore.dev>
 References: <544392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
