@@ -1,15 +1,17 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig-mo: 6.26.0-mo3 -> 6.26.0-mo4
-Date: Wed, 22 Jul 2026 22:42:31 +0000
-Message-ID: <544315.c5052358797@nixpkgs.nixlore.dev>
-In-Reply-To: <544315@nixpkgs.nixlore.dev>
-References: <544315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/headscale: align settings with upstream config schema
+Date: Wed, 22 Jul 2026 23:12:52 +0000
+Message-ID: <544239.r4759554334@nixpkgs.nixlore.dev>
+In-Reply-To: <544239@nixpkgs.nixlore.dev>
+References: <544239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544315#issuecomment-5052358797
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544239#pullrequestreview-4759554334
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey a new maintainer, welcome.
+Approved.
+
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
