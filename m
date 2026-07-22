@@ -1,19 +1,18 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zellijPlugins.cb: init at 0.2.0
-Date: Wed, 22 Jul 2026 10:38:07 +0000
-Message-ID: <544485.r4753503086@nixpkgs.nixlore.dev>
-In-Reply-To: <544485@nixpkgs.nixlore.dev>
-References: <544485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtier-benchmark: 2.4.4 -> 2.5.1
+Date: Wed, 22 Jul 2026 10:40:33 +0000
+Message-ID: <544430.c5044822483@nixpkgs.nixlore.dev>
+In-Reply-To: <544430@nixpkgs.nixlore.dev>
+References: <544430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544485#pullrequestreview-4753503086
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544430#issuecomment-5044822483
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+changelog: https://github.com/redis/memtier_benchmark/releases/tag/2.5.1
+diff: https://github.com/redis/memtier_benchmark/compare/2.4.4...2.5.1
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Changes LGTM.
