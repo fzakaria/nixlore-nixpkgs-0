@@ -1,13 +1,13 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sideband: 1.9.7 -> 2.0.0
-Date: Wed, 22 Jul 2026 19:35:45 +0000
-Message-ID: <541195.rc3633242572@nixpkgs.nixlore.dev>
-In-Reply-To: <541195.patch.5910e1cf0efa@nixpkgs.nixlore.dev>
-References: <541195@nixpkgs.nixlore.dev> <541195.patch.5910e1cf0efa@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 19:36:17 +0000
+Message-ID: <541195.rc3633246457@nixpkgs.nixlore.dev>
+In-Reply-To: <541195.rc3633242572@nixpkgs.nixlore.dev>
+References: <541195@nixpkgs.nixlore.dev> <541195.rc3633242572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541195#discussion_r3633242572
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541195#discussion_r3633246457
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 > -  python3Packages,
 > +  python313Packages,
 
-can we add a comment here why python313Packages and not python3Packages?
-
-(I removed this PR from the merge queue, but as soon as the comment is added, @drupol can put it back, thanks)
+Doing it now, no problem for removing it, it's good to have feedback :)
