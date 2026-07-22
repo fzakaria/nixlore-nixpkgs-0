@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ruffsl" <ruffsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eww: 0.6.0-unstable-2026-07-05 -> 0.6.0-unstable-2026-07-17
-Date: Wed, 22 Jul 2026 05:01:46 +0000
-Message-ID: <544439.patch.827617315808@nixpkgs.nixlore.dev>
-In-Reply-To: <544439@nixpkgs.nixlore.dev>
-References: <544439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/moonshine: init
+Date: Wed, 22 Jul 2026 05:02:07 +0000
+Message-ID: <544393.rc3627588979@nixpkgs.nixlore.dev>
+In-Reply-To: <544393.patch.26523b4c828f@nixpkgs.nixlore.dev>
+References: <544393@nixpkgs.nixlore.dev> <544393.patch.26523b4c828f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544439/commits/82761731580898f26524e5fdc2dbfeec7c1077b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544393#discussion_r3627588979
+X-GitHub-Login: ruffsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ew/eww/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/moonshine.nix b/nixos/modules/services/networking/moonshine.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +    networking.firewall.interfaces = lib.genAttrs cfg.firewallInterfaces (_: {
+> +      allowedTCPPorts = [
+> +        47984
+> +        47989
+> +        48010
+> +      ];
+> +      allowedUDPPorts = [
+> +        47998
 
-diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
-index 3b60609fb638..6c618177c6f3 100644
---- a/pkgs/by-name/ew/eww/package.nix
-+++ b/pkgs/by-name/ew/eww/package.nix
-@@ -15,13 +15,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "eww";
--  version = "0.6.0-unstable-2026-07-05";
-+  version = "0.6.0-unstable-2026-07-17";
- 
-   src = fetchFromGitHub {
-     owner = "elkowar";
-     repo = "eww";
--    rev = "4ded06345553e4c2bcf8179fc7438e53c5e54d89";
--    hash = "sha256-fnI8XgBowMxs/j9FGf+pQI2U8YjN8pTRqkVmFm8PBHE=";
-+    rev = "48f5aa8b379adf29da0b0bb9ca04164f65d8bdaa";
-+    hash = "sha256-qctOkZtSvJPx3Gv/BaZE6oZ6qSl7/VGWuUkIVfp3IOw=";
-   };
- 
-   cargoHash = "sha256-Kf99eojqXvdbZ3eRS8GBgyLYNpZKJGIJtsOsvhhSVDk=";
+```suggestion
+        5353
+        47998
+```
