@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha: 2.2.10 -> 2.3.0
-Date: Wed, 22 Jul 2026 14:25:38 +0000
-Message-ID: <544420.c5047402163@nixpkgs.nixlore.dev>
-In-Reply-To: <544420@nixpkgs.nixlore.dev>
-References: <544420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.ctranslate2: explicitly set library_dirs through build system env
+Date: Wed, 22 Jul 2026 14:26:23 +0000
+Message-ID: <544277.c5047410692@nixpkgs.nixlore.dev>
+In-Reply-To: <544277@nixpkgs.nixlore.dev>
+References: <544277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544420#issuecomment-5047402163
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544277#issuecomment-5047410692
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544578
+done
