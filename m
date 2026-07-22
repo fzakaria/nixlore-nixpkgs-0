@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.daikin_onecta: 4.6.12 -> 4.6.13
-Date: Wed, 22 Jul 2026 09:06:13 +0000
-Message-ID: <544483.patch.9c3548224e11@nixpkgs.nixlore.dev>
-In-Reply-To: <544483@nixpkgs.nixlore.dev>
-References: <544483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] aonsoku: 0.14.0 -> 0.15.0
+Date: Wed, 22 Jul 2026 09:07:14 +0000
+Message-ID: <544484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544483/commits/9c3548224e1119bd4e49f27aec54dd318c4fa5c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544484
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/daikin_onecta/package.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #543259.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-index a443bc552a0b..563e201fbcad 100644
---- a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "jwillemsen";
-   domain = "daikin_onecta";
--  version = "4.6.12";
-+  version = "4.6.13";
- 
-   src = fetchFromGitHub {
-     owner = "jwillemsen";
-     repo = "daikin_onecta";
-     tag = "v${version}";
--    hash = "sha256-IMYrgSB4Fyc+BEhY4+FGE9Dca7llAQgvkAiOssut04c=";
-+    hash = "sha256-8fQ3BevlZUlfMHhf9leZtIwCMegBbe4GeZEWfdsUQOo=";
-   };
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544484
+base-commit: 3eb03ec6666d3073463b70f803cf95de4723dcec
