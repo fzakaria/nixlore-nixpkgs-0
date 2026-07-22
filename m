@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pydantic-{ai,graph}: 2.13.0 -> 2.14.1
-Date: Wed, 22 Jul 2026 00:26:51 +0000
-Message-ID: <544382.merged.1784680011@nixpkgs.nixlore.dev>
-In-Reply-To: <544382@nixpkgs.nixlore.dev>
-References: <544382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 150.0.7871.128 -> 150.0.7871.181
+Date: Wed, 22 Jul 2026 00:28:22 +0000
+Message-ID: <544381.merged.1784680102@nixpkgs.nixlore.dev>
+In-Reply-To: <544381@nixpkgs.nixlore.dev>
+References: <544381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544382
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544381
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b741adfcfdcd9425fc526eaf47584243c9fe65ec.
+Merged into master as dde6423243992ca156b620d15acb709a0c18eb14.
