@@ -1,19 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pyca: run tests, minor fixups
-Date: Wed, 22 Jul 2026 16:53:46 +0000
-Message-ID: <543086.c5048994373@nixpkgs.nixlore.dev>
-In-Reply-To: <543086@nixpkgs.nixlore.dev>
-References: <543086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] nixos/tests: implement X11 for nspawn; nixos/tests/firefox*: migrate to nspawn
+Date: Wed, 22 Jul 2026 19:50:26 +0000
+Message-ID: <543078.c5050751045@nixpkgs.nixlore.dev>
+In-Reply-To: <543078@nixpkgs.nixlore.dev>
+References: <543078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543086#issuecomment-5048994373
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#issuecomment-5050751045
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see any available update nor unmerged PR that fixes the sqlalchemy issue at https://github.com/opencast/pyCA. 
-
-A  brief `rg '\bpyca\b'` in nixpkgs reveals no dependants, and a [github search](https://github.com/search?type=code&q=-repo%253Anixos%252Fnixpkgs+lang%253Anix+-is%253Afork+%252F%5Cbpyca%5Cb%252F) reveals no downstream users of pkgs.pyca.
-
-Dropping a package typically involves removing the package from nixpkgs and adding a `throw` entry in `pkgs/top-level/aliases.nix` in its place. Should we go ahead and drop this? If yes, do you want the honors or should I?
+Thanks for the ping, @booxter. Unfortunately, I'm really swamped this week, will try to get to it, but wouldn't be surprised if it slips to next week.
