@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handy: 0.9.0 -> 0.9.1
-Date: Wed, 22 Jul 2026 14:26:47 +0000
-Message-ID: <540425.merged.1784730407@nixpkgs.nixlore.dev>
-In-Reply-To: <540425@nixpkgs.nixlore.dev>
-References: <540425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 4.3.4 -> 4.4.2
+Date: Wed, 22 Jul 2026 14:37:59 +0000
+Message-ID: <540343.c5047541349@nixpkgs.nixlore.dev>
+In-Reply-To: <540343@nixpkgs.nixlore.dev>
+References: <540343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540425
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540343#issuecomment-5047541349
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca3c8614322bbc110888065b1fd4f4515ae42418.
+I didn't fully check the whole upstream diff yet. Other than that it should be good. The package itself (and dependencies) seem to work just fine. Going to reopen to try to fix the failing CI.
