@@ -1,13 +1,13 @@
-From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nimble: 0.20.1 -> 0.24.1
-Date: Wed, 22 Jul 2026 19:10:08 +0000
-Message-ID: <542689.rc3633077430@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 19:43:01 +0000
+Message-ID: <542689.rc3633293366@nixpkgs.nixlore.dev>
 In-Reply-To: <542689.rc3632207924@nixpkgs.nixlore.dev>
 References: <542689@nixpkgs.nixlore.dev> <542689.rc3632207924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542689#discussion_r3633077430
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542689#discussion_r3633293366
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        [ "--suffix PATH : ${lib.makeBinPath [ nim ]}" ]
 > +        ++ lib.optionals useSystemNim [
 
-Just to make sure we are on the same page by "breaking change" I didn't mean `useSystemNim` -> `useBundledNim`, I was saying if we don't **enable it by default** (meaning attach at a `--useSystemNim` with `makeWrapper`) it will be in a sense a breaking change from 0.20.0. Since version 0.24.1 is way more aggressive at attempting to use it's own managed nim binaries and I just don't think that is the common or expected behavior when someone is installing `nimble` via `nixpkgs`.
-
-And on top of that it will produce binaries that don't run. Thus why I initially implemented it as an opt-out rather than opt-in.
-
-I also don't want to bother upstream `nim`/`nimble` when suddenly `nimble build` produces a non-working binary because a `nixos` user didn't include `--useSystemNim`.
+You misunderstood my comment but I'll write it out.
