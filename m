@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20260715 -> 1.0.2.20260722
-Date: Wed, 22 Jul 2026 20:42:39 +0000
-Message-ID: <544454.merged.1784752959@nixpkgs.nixlore.dev>
-In-Reply-To: <544454@nixpkgs.nixlore.dev>
-References: <544454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: 0.31.1 -> 0.31.2
+Date: Wed, 22 Jul 2026 20:43:48 +0000
+Message-ID: <544490.r4758605008@nixpkgs.nixlore.dev>
+In-Reply-To: <544490@nixpkgs.nixlore.dev>
+References: <544490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544490#pullrequestreview-4758605008
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed8b5cb5efabedcc72194e28e2cf8982703b151c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
