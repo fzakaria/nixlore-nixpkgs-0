@@ -1,45 +1,33 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: espanso: re-sign with stable identifier so macOS Accessibility persists across rebuilds
-Date: Tue, 21 Jul 2026 01:12:02 +0000
-Message-ID: <517790.c5029065896@nixpkgs.nixlore.dev>
-In-Reply-To: <517790@nixpkgs.nixlore.dev>
-References: <517790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.starsessions: 2.2.1 -> .2.2.0
+Date: Wed, 22 Jul 2026 23:52:43 +0000
+Message-ID: <517582.c5052803067@nixpkgs.nixlore.dev>
+In-Reply-To: <517582@nixpkgs.nixlore.dev>
+References: <517582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517790#issuecomment-5029065896
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517582#issuecomment-5052803067
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing with the below, only the `/usr/bin/codesign` (with sandbox disabled) gives me sealed resources.
-
-For example with this:
-
-```nix
-  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    # /usr/bin/codesign -f -s - -i com.federicoterzi.espanso \
-    #   "$out/Applications/Espanso.app/Contents/MacOS/espanso"
-    # ${lib.getExe' darwin.sigtool "codesign"} \
-    #   -f -s - -i com.federicoterzi.espanso \
-    #   "$out/bin/espanso"
-    ${lib.getExe rcodesign} sign \
-      --binary-identifier com.federicoterzi.espanso \
-      "$out/bin/espanso"
-  '';
+@drupol This broke the package
 ```
-
-I get:
+Running phase: pythonMetadataCheckPhase
+@nix {"action":"setPhase","phase":"pythonMetadataCheckPhase"}
+Executing pythonMetadataCheckPhase
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from packaging.version import Version; from sys import argv; Version(argv[1]); Ve
+rsion(argv[2])
+                                                                 ~~~~~~~^^^^^^^^^
+  File "/nix/store/a2bmmy01vwimbqva77bvhvi4b94d66sz-python3.14-packaging-26.2/lib/pyt
+hon3.14/site-packages/packaging/version.py", line 422, in __init__
+    raise InvalidVersion(f"Invalid version: {version!r}") from None
+packaging.version.InvalidVersion: Invalid version: '.2.2.0'
 
 ```
-$ codesign -dvv ./result/bin/espanso
-Executable=/nix/store/3v8f0fakf0zzi2abv6m5dbvzahc91hmv-espanso-2.3.0/Applications/Espanso.app/Contents/MacOS/espanso
-Identifier=com.federicoterzi.espanso
-Format=app bundle with Mach-O thin (arm64)
-CodeDirectory v=20400 size=137010 flags=0x2(adhoc) hashes=4276+2 location=embedded
-Signature=adhoc
-Info.plist=not bound
-TeamIdentifier=not set
-Sealed Resources=none
-Internal requirements count=0 size=12
-```
+Regardless, it also downgraded the version for no reason.
+
+Revert here: https://github.com/NixOS/nixpkgs/pull/544718
