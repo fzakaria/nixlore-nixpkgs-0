@@ -1,49 +1,45 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab-container-registry: 4.39.0 -> 4.40.2
-Date: Wed, 22 Jul 2026 11:37:15 +0000
-Message-ID: <544520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-container-registry: 4.39.0 -> 4.40.2
+Date: Wed, 22 Jul 2026 11:37:16 +0000
+Message-ID: <544520.patch.ff522d9c86d9@nixpkgs.nixlore.dev>
+In-Reply-To: <544520@nixpkgs.nixlore.dev>
+References: <544520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544520/commits/ff522d9c86d951ce3a60802ef936cdd5fb7799d8
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.com/gitlab-org/container-registry/-/blob/v4.40.2-gitlab/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544520
-base-commit: 29ace22f1c33b1e63209205bd17f9c3600b47d21
+ pkgs/by-name/gi/gitlab-container-registry/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+index 6f7021ae3974..01f8f222233e 100644
+--- a/pkgs/by-name/gi/gitlab-container-registry/package.nix
++++ b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+@@ -6,7 +6,7 @@
+ 
+ buildGo125Module rec {
+   pname = "gitlab-container-registry";
+-  version = "4.39.0";
++  version = "4.40.2";
+   rev = "v${version}-gitlab";
+ 
+   # nixpkgs-update: no auto update
+@@ -14,10 +14,10 @@ buildGo125Module rec {
+     owner = "gitlab-org";
+     repo = "container-registry";
+     inherit rev;
+-    hash = "sha256-7dGKV2Pc3OPdM4OZqYjp3B9/s6DHtPvrqcWnWb3wHYw=";
++    hash = "sha256-k94uEM2VoOtdFRXWm6CDmeRt8LMXSNegRGes3ZKPg0I=";
+   };
+ 
+-  vendorHash = "sha256-s08LsgYZTRJm0sWkbEUsmTYGkfb/5PJl9o9ozY1KOms=";
++  vendorHash = "sha256-MD98JYwTo/t5/E7clIlUfjmv8t7nDPpVElbuYDRjMMc=";
+ 
+   excludedPackages = [
+     "devvm/*"
