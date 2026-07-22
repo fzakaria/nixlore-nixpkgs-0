@@ -1,13 +1,13 @@
-From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diesel-guard: init at 0.12.0
-Date: Wed, 22 Jul 2026 05:08:05 +0000
-Message-ID: <544428.c5042075179@nixpkgs.nixlore.dev>
-In-Reply-To: <544428@nixpkgs.nixlore.dev>
-References: <544428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.interegular: migrate to pyproject
+Date: Wed, 22 Jul 2026 05:10:47 +0000
+Message-ID: <544365.c5042091143@nixpkgs.nixlore.dev>
+In-Reply-To: <544365@nixpkgs.nixlore.dev>
+References: <544365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544428#issuecomment-5042075179
-X-GitHub-Login: Dietr1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544365#issuecomment-5042091143
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 544428`
-Commit: `e7cf83b4818882573f21b4d5714de6db3267a8ce`
+Command: `nixpkgs-review pr 544365`
+Commit: `f9f053f9468efced73d3eb8cf41cb7a75f014c27`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- diesel-guard
+- python313Packages.outlines
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.interegular
+- python313Packages.lm-format-enforcer
+- python313Packages.outlines-core
+- python314Packages.interegular
+- python314Packages.lm-format-enforcer
+- python314Packages.outlines-core
