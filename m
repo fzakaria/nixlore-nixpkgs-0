@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: 1.25.1 -> 1.25.2
-Date: Wed, 22 Jul 2026 13:08:17 +0000
-Message-ID: <544542.reopened.1784725697@nixpkgs.nixlore.dev>
-In-Reply-To: <544542@nixpkgs.nixlore.dev>
-References: <544542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust_1_97: build against LLVM 22
+Date: Wed, 22 Jul 2026 13:09:08 +0000
+Message-ID: <544495.rc3630454158@nixpkgs.nixlore.dev>
+In-Reply-To: <544495.patch.051c479d9ace@nixpkgs.nixlore.dev>
+References: <544495@nixpkgs.nixlore.dev> <544495.patch.051c479d9ace@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544542
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544495#discussion_r3630454158
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/development/compilers/rust/1_97.nix b/pkgs/development/compilers/rust/1_97.nix
+> @@ -25,25 +25,34 @@
+> [...]
+> +  # src/llvm-project submodule pins the rustc/22.1 branch; see the policy
+> +  # note at the top of this file about matching upstream's LLVM). The
+> +  # default llvmPackages (21) is too old: rustc codegen since 1.96 emits
+> +  # llvm.experimental.vector.partial.reduce.add, which the X86 backend
+> +  # lowers to AVX512-VNNI intrinsics (e.g. llvm.x86.avx512.vpdpwssd.512)
+> +  # that LLVM 21 fails to instruction-select on baseline x86-64
+> +  # ("Cannot select"); LLVM 22 lowers them correctly.
+> +  # Drop this pin once the default llvmPackages reaches 22.
+
+Should we make `llvmPackages22` the default instead? I feel it is less work for everybody, we just have to plan it correctly
