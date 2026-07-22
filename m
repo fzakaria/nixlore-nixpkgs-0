@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pvetui: 1.4.2 -> 1.4.3
-Date: Wed, 22 Jul 2026 12:58:44 +0000
-Message-ID: <544546.patch.a90eb28543d3@nixpkgs.nixlore.dev>
-In-Reply-To: <544546@nixpkgs.nixlore.dev>
-References: <544546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] valkey: 9.1.0 -> 9.1.1
+Date: Wed, 22 Jul 2026 12:58:51 +0000
+Message-ID: <544547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544546/commits/a90eb28543d35394a5fbca0fed700dbfd8b85a58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544547
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pv/pvetui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #544489.
 
-diff --git a/pkgs/by-name/pv/pvetui/package.nix b/pkgs/by-name/pv/pvetui/package.nix
-index a2c37fd5ef31..382ac333e214 100644
---- a/pkgs/by-name/pv/pvetui/package.nix
-+++ b/pkgs/by-name/pv/pvetui/package.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pvetui";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ buildGoModule (finalAttrs: {
-     owner = "devnullvoid";
-     repo = "pvetui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yYYGXb+CriDRZcV8e/7MN4Pq8GKP35JdMrcxozWVBpE=";
-+    hash = "sha256-8mfp5bfROqT6DcxByaHZRTkDHJpfclCpeaJaINLKmlk=";
-   };
- 
--  vendorHash = "sha256-JOo/7/3J9LqefIYuRl9efSlSfzLvQ/B8Jpy2e5cdEio=";
-+  vendorHash = "sha256-7Tuh9T3uTlNxdSlSL7gQIYXpfpNbCkQrRWj/FoU8fbU=";
- 
-   subPackages = [ "cmd/pvetui" ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544547
+base-commit: 7d5b3fba1dad7db5628ab40777786dfdc59972c1
