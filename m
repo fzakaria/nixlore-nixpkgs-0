@@ -1,35 +1,47 @@
-From: "Coca162" <Coca162@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: rename derivation; remove rec; add version; reorganize
-Date: Wed, 22 Jul 2026 22:26:59 +0000
-Message-ID: <544574.rc3634236203@nixpkgs.nixlore.dev>
-In-Reply-To: <544574.rc3631081292@nixpkgs.nixlore.dev>
-References: <544574@nixpkgs.nixlore.dev> <544574.rc3631081292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coder: fix eval on unsupported systems
+Date: Wed, 22 Jul 2026 22:28:03 +0000
+Message-ID: <544707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544574#discussion_r3634236203
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544707
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-station-14-launcher/package.nix b/pkgs/by-name/sp/space-station-14-launcher/package.nix
-> @@ -57,33 +55,32 @@ buildDotnetModule rec {
-> [...]
-> -  ];
-> +  # Workaround to prevent buildDotnetModule from overriding assembly versions.
-> +  # If this is not done it will break Robust.LoaderApi when connecting to a server!
-> +  # I do not believe there is any way in nix (apart from overrideAttrs) to do this
-> +  preBuild = ''
-> +    export version=""
-> +    export versionForDotnet=""
-> +  '';
+## Things done
 
-> Do both `InformationalVersion` and `Version` cause a problem if set individually?
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Yes, both are seemingly needed to be set for it to not fail to load the `Robust.LoaderApi` assembly.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
->  Would setting them a second time to an empty string solve the problem?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-It would fix `Version`, but there would need to be a attribute you could set for `InformationalVersion` as well since its dependent on `version`.
-
-Also the issue only occurs if these flags are set when building `SS14.Loader`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544707
+base-commit: 1506daf43d8bf53be178c0ebde9957ca1e82beb1
