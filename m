@@ -1,29 +1,18 @@
-From: "Gabgobie" <Gabgobie@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `proton-pass-cli`: Update license
-Date: Wed, 22 Jul 2026 19:26:32 +0000
-Message-ID: <544324.rc3633185247@nixpkgs.nixlore.dev>
-In-Reply-To: <544324.rc3626676241@nixpkgs.nixlore.dev>
-References: <544324@nixpkgs.nixlore.dev> <544324.rc3626676241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust_1_97: build against LLVM 22
+Date: Wed, 22 Jul 2026 19:29:06 +0000
+Message-ID: <544495.c5050542424@nixpkgs.nixlore.dev>
+In-Reply-To: <544495@nixpkgs.nixlore.dev>
+References: <544495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544324#discussion_r3633185247
-X-GitHub-Login: Gabgobie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544495#issuecomment-5050542424
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-pass-cli/package.nix b/pkgs/by-name/pr/proton-pass-cli/package.nix
-> @@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
->    meta = {
->      description = "Command-line interface for managing your Proton Pass vaults, items, and secrets";
->      homepage = "https://github.com/protonpass/pass-cli";
-> -    license = lib.licenses.unfree;
-> +    license = lib.licenses.gpl3Only;
+1. CONTRIBUTING.md would be a good read.
+2. IMO, #524570 is the right answer here, given we want to ship it soon.
 
-Good catch. I took a quick look around and this also concerns the [`proton-vpn`](https://search.nixos.org/packages?channel=26.05&query=proton#show=proton-vpn) package.
-
-https://github.com/ProtonVPN/proton-vpn-gtk-app/blob/stable/COPYING.md
-
-https://github.com/NixOS/nixpkgs/blob/fd1462031fdee08f65fd0b4c6b64e22239a77870/pkgs/by-name/pr/proton-vpn/package.nix#L10
-
-The other Proton packages seemed to be correct but I didn't spend too much time checking.
+Why in the world your agent requested so many reviewers, I don’t know. *sigh*
