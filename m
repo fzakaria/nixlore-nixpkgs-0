@@ -1,49 +1,57 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.yoto_ha: drop
-Date: Wed, 22 Jul 2026 00:25:27 +0000
-Message-ID: <544388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.yoto_ha: drop
+Date: Wed, 22 Jul 2026 00:25:28 +0000
+Message-ID: <544388.patch.e720b740f4b1@nixpkgs.nixlore.dev>
+In-Reply-To: <544388@nixpkgs.nixlore.dev>
+References: <544388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544388/commits/e720b740f4b1cd1d96e64070c81ac8c9f78e8d18
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Home Assistant added a yoto integration in 2026.6.0.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544388
-base-commit: 8bdb6952d28162efd7b4d8a672af73d08c56429b
+ .../custom-components/yoto_ha/package.nix     | 31 -------------------
+ 1 file changed, 31 deletions(-)
+ delete mode 100644 pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
+
+diff --git a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
+deleted file mode 100644
+index 9aa56af0c638..000000000000
+--- a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  buildHomeAssistantComponent,
+-  yoto-api,
+-}:
+-
+-buildHomeAssistantComponent rec {
+-  owner = "cdnninja";
+-  domain = "yoto";
+-  version = "3.2.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "cdnninja";
+-    repo = "yoto_ha";
+-    tag = "v${version}";
+-    hash = "sha256-LaDjT28m5JHIDRcIx9bVy2PNlbEbDANGgdw8fnh+BRU=";
+-  };
+-
+-  dependencies = [
+-    yoto-api
+-  ];
+-
+-  meta = {
+-    changelog = "https://github.com/cdnninja/yoto_ha/releases/tag/${src.tag}";
+-    description = "Home Assistant Integration for Yoto";
+-    homepage = "https://github.com/cdnninja/yoto_ha";
+-    maintainers = with lib.maintainers; [ seberm ];
+-    license = lib.licenses.mit;
+-  };
+-}
