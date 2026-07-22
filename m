@@ -1,24 +1,69 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/i18n/input-method: disallow gtk{2,3}.dev in closure
-Date: Wed, 22 Jul 2026 21:17:21 +0000
-Message-ID: <544689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/i18n/input-method: disallow gtk{2,3}.dev in closure
+Date: Wed, 22 Jul 2026 21:17:22 +0000
+Message-ID: <544689.patch.9aaa2caa858d@nixpkgs.nixlore.dev>
+In-Reply-To: <544689@nixpkgs.nixlore.dev>
+References: <544689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544689/commits/9aaa2caa858d27a3087c99efd1672107e3ceb463
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #509330.
+The gtk-query-immodules-{2,3}.0 util writes argv[0] to its stdout
+in a comment (i.e., "# Created by ..."). This results in a reference to
+pkgs.gtk{2,3}.dev being present in the closure.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+This commit avoids this issue by adding the pkgs.gtk{2,3}.dev to path
+and calling gtk-query-immodules-{2,3}.0 without its full path.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Furthermore, pkgs.gtk{2,3}.dev is added to disallowedReferences to avoid
+future regressions.
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 778f1c65751d8f3d7a80100403cfbc33662d780e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544689
-base-commit: 04c83a648c9a5dfa2840375c13815655b5393480
+ nixos/modules/i18n/input-method/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/i18n/input-method/default.nix b/nixos/modules/i18n/input-method/default.nix
+index 4bbc5f59b0bb..42d974b23d95 100644
+--- a/nixos/modules/i18n/input-method/default.nix
++++ b/nixos/modules/i18n/input-method/default.nix
+@@ -23,11 +23,16 @@ let
+         allowSubstitutes = false;
+         buildInputs = [
+           cfg.package
++          pkgs.gtk2
++        ];
++
++        disallowedReferences = [
++          (lib.getDev pkgs.gtk2)
+         ];
+       }
+       ''
+         mkdir -p $out/etc/gtk-2.0/
+-        GTK_PATH=${cfg.package}/lib/gtk-2.0/ ${pkgs.stdenv.hostPlatform.emulator pkgs.buildPackages} ${lib.getExe' pkgs.gtk2.dev "gtk-query-immodules-2.0"} > $out/etc/gtk-2.0/immodules.cache
++        GTK_PATH=${cfg.package}/lib/gtk-2.0/ ${pkgs.stdenv.hostPlatform.emulator pkgs.buildPackages} gtk-query-immodules-2.0 > $out/etc/gtk-2.0/immodules.cache
+       '';
+ 
+   gtk3_cache =
+@@ -37,11 +42,16 @@ let
+         allowSubstitutes = false;
+         buildInputs = [
+           cfg.package
++          pkgs.gtk3
++        ];
++
++        disallowedReferences = [
++          (lib.getDev pkgs.gtk3)
+         ];
+       }
+       ''
+         mkdir -p $out/etc/gtk-3.0/
+-        GTK_PATH=${cfg.package}/lib/gtk-3.0/ ${pkgs.stdenv.hostPlatform.emulator pkgs.buildPackages} ${lib.getExe' pkgs.gtk3.dev "gtk-query-immodules-3.0"} > $out/etc/gtk-3.0/immodules.cache
++        GTK_PATH=${cfg.package}/lib/gtk-3.0/ ${pkgs.stdenv.hostPlatform.emulator pkgs.buildPackages} gtk-query-immodules-3.0 > $out/etc/gtk-3.0/immodules.cache
+       '';
+ 
+ in
