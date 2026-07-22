@@ -1,56 +1,80 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cider: drop
-Date: Wed, 22 Jul 2026 05:49:44 +0000
-Message-ID: <544443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cider: drop
+Date: Wed, 22 Jul 2026 05:49:45 +0000
+Message-ID: <544443.patch.88ebd9f5ec4b@nixpkgs.nixlore.dev>
+In-Reply-To: <544443@nixpkgs.nixlore.dev>
+References: <544443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544443/commits/88ebd9f5ec4bddf28180c2a5441d25ec95cfeba1
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #472759
-
-Part of #471645 (dropping this package from being tracked)
-
-* `src` lead to 404 due to the project throwing away prebuilt binaries:
-  > **Note:** While distributions may still be available through various third-party sources, first-party builds are no longer provided due to the high volume of support requests for v1. You can compile it following the [insructions outlined in our legacy documentation](https://cider.sh/docs) from our website. Support will not be provided for compiling.
-* Not practical to build from source due to being [based on EOL Electron build](https://github.com/ciderapp/Cider/blob/953bb5a9e26080bba2bb20438f0ddf38b0a8b260/package.json#L83) (Electron 32 went EOL in 2024-08-20)
-* Broken: #509300
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544443
-base-commit: 48199e04590301db3a47603919037df65c828797
+ pkgs/by-name/ci/cider/package.nix | 42 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ 2 files changed, 1 insertion(+), 42 deletions(-)
+ delete mode 100644 pkgs/by-name/ci/cider/package.nix
+
+diff --git a/pkgs/by-name/ci/cider/package.nix b/pkgs/by-name/ci/cider/package.nix
+deleted file mode 100644
+index 227c507862e8..000000000000
+--- a/pkgs/by-name/ci/cider/package.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{
+-  appimageTools,
+-  lib,
+-  fetchurl,
+-  makeWrapper,
+-}:
+-
+-appimageTools.wrapType2 rec {
+-  pname = "cider";
+-  version = "1.6.3";
+-
+-  src = fetchurl {
+-    url = "https://github.com/ciderapp/Cider/releases/download/v${version}/Cider-${version}.AppImage";
+-    sha256 = "sha256-NwoV1eeAN0u9VXWpu5mANXhmgqe8u3h7BlsREP1f/pI=";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  extraInstallCommands =
+-    let
+-      contents = appimageTools.extract { inherit pname version src; };
+-    in
+-    ''
+-      wrapProgram $out/bin/${pname} \
+-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+-
+-      install -m 444 -D ${contents}/${pname}.desktop -t $out/share/applications
+-      substituteInPlace $out/share/applications/${pname}.desktop \
+-        --replace-warn 'Exec=AppRun' 'Exec=${pname}'
+-      cp -r ${contents}/usr/share/icons $out/share
+-    '';
+-
+-  meta = {
+-    description = "New look into listening and enjoying Apple Music in style and performance";
+-    homepage = "https://github.com/ciderapp/Cider";
+-    license = lib.licenses.agpl3Only;
+-    mainProgram = "cider";
+-    maintainers = [ lib.maintainers.cigrainger ];
+-    platforms = [ "x86_64-linux" ];
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 422eb0b0b3ec..9b0fa0511870 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -498,6 +498,7 @@ mapAliases {
+   chrome-gnome-shell = throw "'chrome-gnome-shell' has been renamed to/replaced by 'gnome-browser-connector'"; # Converted to throw 2025-10-27
+   chromium-xorg-conf = throw "'chromium-xorg-conf' has been removed as it was only used by the 'cmt' NixOS module, which was removed"; # Added 2026-05-25
+   ci-edit = throw "'ci-edit' has been removed due to lack of maintenance upstream"; # Added 2025-08-26
++  cider = throw "'cider' has been removed as it is unmaintained and archived upstream."; # Added 2026-07-22
+   cinnamon-common = cinnamon; # Added 2025-08-06
+   ciopfs = throw "'ciopfs' has been removed due to lack of fuse 3 support."; # Added 2026-06-05
+   cisco-packet-tracer_8 = throw "'cisco-packet-tracer_8' has been removed as it vendored qt5 webengine. Consider updating to 'cisco-packet-tracer_9' instead."; # Added 2026-04-26
