@@ -1,15 +1,15 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "different-name" <different-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] anytype: fix build that may not be deterministic
-Date: Wed, 22 Jul 2026 07:50:47 +0000
-Message-ID: <544461.c5043284824@nixpkgs.nixlore.dev>
-In-Reply-To: <544461@nixpkgs.nixlore.dev>
-References: <544461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spinshare: init at 3.32.1
+Date: Wed, 22 Jul 2026 07:51:34 +0000
+Message-ID: <544462.closed.1784706694@nixpkgs.nixlore.dev>
+In-Reply-To: <544462@nixpkgs.nixlore.dev>
+References: <544462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544461#issuecomment-5043284824
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544462
+X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
