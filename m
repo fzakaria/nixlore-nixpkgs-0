@@ -1,10 +1,12 @@
-From: "tdback" <tdback@users.noreply.github.com>
+From: "tdback" <tyler@tdback.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inferno: 0.12.6 -> 0.12.8
-Date: Wed, 22 Jul 2026 00:36:37 +0000
-Message-ID: <544390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inferno: 0.12.6 -> 0.12.8
+Date: Wed, 22 Jul 2026 00:36:38 +0000
+Message-ID: <544390.patch.64f84aeb9740@nixpkgs.nixlore.dev>
+In-Reply-To: <544390@nixpkgs.nixlore.dev>
+References: <544390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544390/commits/64f84aeb974079e9a0f96f86185317d203069707
 X-GitHub-Login: tdback
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/jonhoo/inferno/blob/v0.12.8/CHANGELOG.md
 Diff: https://github.com/jonhoo/inferno/compare/v0.12.6...v0.12.8
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544390
-base-commit: c95677212e3c0ff8371dc175bd45aabb7cf49da2
+ pkgs/by-name/in/inferno/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/in/inferno/package.nix b/pkgs/by-name/in/inferno/package.nix
+index cd6f3f87fb76..049873d980c6 100644
+--- a/pkgs/by-name/in/inferno/package.nix
++++ b/pkgs/by-name/in/inferno/package.nix
+@@ -6,17 +6,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "inferno";
+-  version = "0.12.6";
++  version = "0.12.8";
+ 
+   src = fetchFromGitHub {
+     owner = "jonhoo";
+     repo = "inferno";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-maqyxntCm8F8B14+26+ASJNl7JL3Pk+xzwgA2f8r4zc=";
++    hash = "sha256-IRL7hHXZlJiYw4dea0gjxVTgpSwxeAZBCCqkMMkukRo=";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-0Zn3KS8Qo39yR+WUxj68eYt9jnDwpf4QUBGBqZPqFIU=";
++  cargoHash = "sha256-RB9XUURf+Eb2c3JcmqCmmM776FuNenn6Mj2zjo1X/Tw=";
+ 
+   # skip flaky tests
+   checkFlags = [
