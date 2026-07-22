@@ -1,15 +1,30 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] rustfs: init at 1.0.0-beta.9
-Date: Wed, 22 Jul 2026 14:46:34 +0000
-Message-ID: <544449.closed.1784731594@nixpkgs.nixlore.dev>
-In-Reply-To: <544449@nixpkgs.nixlore.dev>
-References: <544449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spinshare: init at 3.32.1
+Date: Wed, 22 Jul 2026 14:47:35 +0000
+Message-ID: <544470.rc3631227887@nixpkgs.nixlore.dev>
+In-Reply-To: <544470.patch.2979dcc74d2c@nixpkgs.nixlore.dev>
+References: <544470@nixpkgs.nixlore.dev> <544470.patch.2979dcc74d2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544449
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544470#discussion_r3631227887
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/sp/spinshare/package.nix b/pkgs/by-name/sp/spinshare/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    maintainers = with lib.maintainers; [ different-name ];
+> +    platforms = [ "x86_64-linux" ];
+> +    mainProgram = "spinshare";
+> +  };
+> +}).overrideAttrs
+> +  {
+> +    strictDeps = true;
+> +  }
+
+not really a good idea to add overrideAttrs into nixpkgs
+```suggestion
+})
+```
