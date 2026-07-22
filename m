@@ -1,32 +1,15 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sideband: remove obsolete `replace-fail`
-Date: Wed, 22 Jul 2026 19:57:02 +0000
-Message-ID: <544667.patch.48e9eca41f31@nixpkgs.nixlore.dev>
-In-Reply-To: <544667@nixpkgs.nixlore.dev>
-References: <544667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: skip key loading for canmount=off/noauto datasets
+Date: Wed, 22 Jul 2026 20:03:36 +0000
+Message-ID: <544658.c5050881717@nixpkgs.nixlore.dev>
+In-Reply-To: <544658@nixpkgs.nixlore.dev>
+References: <544658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544667/commits/48e9eca41f314eba0d496662f5f3a71073ad9ba0
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544658#issuecomment-5050881717
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sideband/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
-
-diff --git a/pkgs/by-name/si/sideband/package.nix b/pkgs/by-name/si/sideband/package.nix
-index 9cc4115a78f8..1019a28613a2 100644
---- a/pkgs/by-name/si/sideband/package.nix
-+++ b/pkgs/by-name/si/sideband/package.nix
-@@ -22,9 +22,6 @@ python313Packages.buildPythonApplication (finalAttrs: {
-   # Reason: An owner of this repository has disabled the ability to open pull requests.
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace-fail \
--        "lxst>=0.4.6" \
--        "lxst" \
-       --replace-fail \
-         '"kivymd")' \
-         '"sbapp/kivymd")'
+Contributing rules for LLM assistance dictate that there should be a trailer in the commit message as well.
