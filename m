@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snx-rs: 6.2.0 -> 6.2.1
-Date: Wed, 22 Jul 2026 06:09:33 +0000
-Message-ID: <544417.merged.1784700573@nixpkgs.nixlore.dev>
-In-Reply-To: <544417@nixpkgs.nixlore.dev>
-References: <544417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunk: 0.17.0 -> 0.17.3
+Date: Wed, 22 Jul 2026 06:14:36 +0000
+Message-ID: <544425.c5042531777@nixpkgs.nixlore.dev>
+In-Reply-To: <544425@nixpkgs.nixlore.dev>
+References: <544425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544417
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544425#issuecomment-5042531777
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 192dbe091806af2340a8940caf6a66edc04a497e.
+@NixOS/nixpkgs-merge-bot merge
