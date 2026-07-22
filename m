@@ -1,17 +1,15 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: run Fish profile integration only in login shells
-Date: Wed, 22 Jul 2026 06:58:48 +0000
-Message-ID: <543129.c5042864128@nixpkgs.nixlore.dev>
-In-Reply-To: <543129@nixpkgs.nixlore.dev>
-References: <543129@nixpkgs.nixlore.dev>
+Subject: Re: nixos/immich: nvidia gpu not working
+Date: Wed, 22 Jul 2026 10:15:50 +0000
+Message-ID: <543096.c5044612996@nixpkgs.nixlore.dev>
+In-Reply-To: <543096@nixpkgs.nixlore.dev>
+References: <543096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543129#issuecomment-5042864128
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543096#issuecomment-5044612996
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I had clanker used to debug this and write a patch
-
-Please see the last checkbox.
+@Svenum did you get it working?
