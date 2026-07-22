@@ -1,27 +1,37 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etc-overlay: implement the (re)mount logic in rust in nixos-init and improve mutable state behaviour
-Date: Tue, 21 Jul 2026 21:34:52 +0000
-Message-ID: <533343.rc3625860687@nixpkgs.nixlore.dev>
-In-Reply-To: <533343.rc3605681250@nixpkgs.nixlore.dev>
-References: <533343@nixpkgs.nixlore.dev> <533343.rc3605681250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.20.11 -> 4.21.0
+Date: Wed, 22 Jul 2026 15:45:32 +0000
+Message-ID: <533424.c5048287526@nixpkgs.nixlore.dev>
+In-Reply-To: <533424@nixpkgs.nixlore.dev>
+References: <533424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533343#discussion_r3625860687
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533424#issuecomment-5048287526
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-init/src/etc_overlay.rs b/pkgs/by-name/ni/nixos-init/src/etc_overlay.rs
-> @@ -1,126 +1,620 @@
-> [...]
-> +
-> +    let ovl = build_overlay(meta.as_fd(), layout, mount_rw.as_ref())?;
-> +    drop(meta);
-> +
-> +    if live {
-> +        transfer_submounts(&mounts, &layout.etc, ovl.as_fd(), layout.rw.is_some())?;
-> +
-> +        let etc_fd = open_tree(CWD, layout.etc.as_str(), OpenTreeFlags::empty())
+## :white_check_mark: `nixpkgs-review` result
 
-Done, thanks!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 533424`
+Commit: [`388592c282c5747c1b736974a046bcea6ad4ab26`](https://github.com/NixOS/nixpkgs/commit/388592c282c5747c1b736974a046bcea6ad4ab26) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/388592c282c5747c1b736974a046bcea6ad4ab26..pull/533424/head))
+Merge: [`4d57556336372f6afe12adf13ba43612d478d4ae`](https://github.com/NixOS/nixpkgs/commit/4d57556336372f6afe12adf13ba43612d478d4ae)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/29934694244/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unciv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unciv
