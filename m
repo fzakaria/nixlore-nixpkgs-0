@@ -1,17 +1,15 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-nspawn: Refactor options and output
-Date: Tue, 21 Jul 2026 19:18:35 +0000
-Message-ID: <512577.c5038109464@nixpkgs.nixlore.dev>
-In-Reply-To: <512577@nixpkgs.nixlore.dev>
-References: <512577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crystal_1_20: init at 1.20.3
+Date: Wed, 22 Jul 2026 06:54:21 +0000
+Message-ID: <512881.c5042831421@nixpkgs.nixlore.dev>
+In-Reply-To: <512881@nixpkgs.nixlore.dev>
+References: <512881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512577#issuecomment-5038109464
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512881#issuecomment-5042831421
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't see it explicitly being mentioned
-
-I have now added it to the release notes :) Thanks for spotting this.
+crystalline was just bumped, but the `ahk_x11` failure needs adressing.
