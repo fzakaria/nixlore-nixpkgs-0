@@ -1,49 +1,39 @@
-From: "zernix2077" <zernix2077@users.noreply.github.com>
+From: "Zernix2077" <110056737+zernix2077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bat: fix escaping of shell settings values
-Date: Wed, 22 Jul 2026 16:41:28 +0000
-Message-ID: <544606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bat: fix escaping of shell settings values
+Date: Wed, 22 Jul 2026 16:41:29 +0000
+Message-ID: <544606.patch.adc88786a167@nixpkgs.nixlore.dev>
+In-Reply-To: <544606@nixpkgs.nixlore.dev>
+References: <544606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544606/commits/adc88786a16772b7a36e1c057222eee8b1845cee
 X-GitHub-Login: zernix2077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`programs.bat.settings` values are converted with `toString` when generating the config, and the result is later parsed by the shell. This breaks whenever a value contains spaces, such as theme names.
-
-For example, setting:
-```nix
-programs.bat.settings.theme = "Catppuccin Frappe";
-```
-produces the config line `--theme=Catppuccin Frappe`, which the shell then splits into two separate arguments. This causes `bat` to fail with:
-```
-[bat error]: 'Frappe': No such file or directory (os error 2)
-[bat warning]: Unknown theme 'Catppuccin', using default.
-```
-
-As a workaround, users can wrap the value in extra quotes (e.g. `"'Catppuccin Frappe'"`), but the proper fix is to escape these values correctly for the shell.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544606
-base-commit: 8779735d475ed6c4342d6521466c895826bf1849
+ nixos/modules/programs/bat.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/bat.nix b/nixos/modules/programs/bat.nix
+index cbe6ac48e909..3ebc0424a3fd 100644
+--- a/nixos/modules/programs/bat.nix
++++ b/nixos/modules/programs/bat.nix
+@@ -8,6 +8,7 @@ let
+   inherit (builtins) isList;
+   inherit (lib)
+     concatMapStrings
++    escapeShellArg
+     literalExpression
+     maintainers
+     mapAttrs'
+@@ -34,7 +35,7 @@ let
+     else if isBool value then
+       boolToString value
+     else
+-      toString value;
++      escapeShellArg (toString value);
+ in
+ {
+   options.programs.bat = {
