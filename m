@@ -1,32 +1,48 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsPackages.evil-ghostel: goes out of sync with ghostel
-Date: Wed, 22 Jul 2026 23:45:12 +0000
-Message-ID: <544713.c5052763121@nixpkgs.nixlore.dev>
-In-Reply-To: <544713@nixpkgs.nixlore.dev>
-References: <544713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dlinfo: unbreak darwin
+Date: Wed, 22 Jul 2026 23:46:56 +0000
+Message-ID: <544717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544713#issuecomment-5052763121
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544717
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since nixpkgs provides a version of ghostel different than what's on MELPA, it needs to manually keep evil-ghostel in sync as well, or evil-ghostel will randomly break as ghostel updates (or vice versa)
 
-Yes, a mismatch between dependencies is normal in nixpkgs' emacsPackages 
-like tdlib and telega and elpa outdated version and url.
-There is no good method to keep sync unless making evil-ghostel as a
-manual package as well. However, manual packaging ghostel is for its zig
-module building, but no such needs on evil-ghostel. I don't want to
-increase the complexity on packaging.
+## Things done
 
-In recent PR, we have changed the ghostel from
-unstable to stable version in manual packages. You can use
-emacsPacakges.melpaStablePackages.evil-ghostel to match them.
-However, the nixpkgs emacs packages aren't synced as frequently as
-r-rynantm. I suggest to use emacs-overlay instead.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-If it is really matter for you, you can replace emacsPackages.ghostel with
-emacsPackages.melpaStablePackages.ghostel (or emacsPacakges.melpaPackages.ghostel)
-and download/compile zig module by yourself to avoid the mismatch.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544717
+base-commit: 2526016ba5d102028225a372d676f639e22ae5d1
