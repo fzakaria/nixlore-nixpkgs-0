@@ -1,15 +1,27 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diesel-guard: init at 0.12.0
-Date: Wed, 22 Jul 2026 00:29:14 +0000
-Message-ID: <544376.c5040469613@nixpkgs.nixlore.dev>
-In-Reply-To: <544376@nixpkgs.nixlore.dev>
-References: <544376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/flarum: add `initialAdminPasswordFile` and `databasePasswordFile` options
+Date: Wed, 22 Jul 2026 00:32:43 +0000
+Message-ID: <544362.c5040489431@nixpkgs.nixlore.dev>
+In-Reply-To: <544362@nixpkgs.nixlore.dev>
+References: <544362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544376#issuecomment-5040469613
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544362#issuecomment-5040489431
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I just use `--force`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544362 --package nixosTests.flarum`
+Commit: `33cb0933be0caab124686af631f8526455342e9d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.flarum
