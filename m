@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/67] ubuntu-themes: remove
-Date: Wed, 22 Jul 2026 15:58:02 +0000
-Message-ID: <544598.patch.b0855da503f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/67] venta: remove
+Date: Wed, 22 Jul 2026 15:58:03 +0000
+Message-ID: <544598.patch.f54c31afa308@nixpkgs.nixlore.dev>
 In-Reply-To: <544598@nixpkgs.nixlore.dev>
 References: <544598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/b0855da503f162443bc4627fd109dc60fc6df076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/f54c31afa30862d16fca75ff718108fe4c001553
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,104 +14,76 @@ Content-Transfer-Encoding: 8bit
 
 Depends on gtk-engine-murrine, which is being removed from nixpkgs.
 ---
- pkgs/by-name/ub/ubuntu-themes/package.nix | 78 -----------------------
- pkgs/top-level/aliases.nix                |  1 +
- 2 files changed, 1 insertion(+), 78 deletions(-)
- delete mode 100644 pkgs/by-name/ub/ubuntu-themes/package.nix
+ pkgs/by-name/ve/venta/package.nix | 50 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ 2 files changed, 1 insertion(+), 50 deletions(-)
+ delete mode 100644 pkgs/by-name/ve/venta/package.nix
 
-diff --git a/pkgs/by-name/ub/ubuntu-themes/package.nix b/pkgs/by-name/ub/ubuntu-themes/package.nix
+diff --git a/pkgs/by-name/ve/venta/package.nix b/pkgs/by-name/ve/venta/package.nix
 deleted file mode 100644
-index 0ef6f404c263..000000000000
---- a/pkgs/by-name/ub/ubuntu-themes/package.nix
+index ff09cc878998..000000000000
+--- a/pkgs/by-name/ve/venta/package.nix
 +++ /dev/null
-@@ -1,78 +0,0 @@
+@@ -1,50 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchurl,
--  adwaita-icon-theme,
+-  fetchFromGitHub,
+-  gdk-pixbuf,
 -  gtk-engine-murrine,
--  gtk3,
--  hicolor-icon-theme,
--  humanity-icon-theme,
--  python3Packages,
+-  gtk_engines,
+-  librsvg,
+-  marwaita,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "ubuntu-themes";
--  version = "24.04";
+-  pname = "venta";
+-  version = "0.7.1";
 -
--  src = fetchurl {
--    url = "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/ubuntu-themes/${finalAttrs.version}-0ubuntu1/ubuntu-themes_${finalAttrs.version}.orig.tar.gz";
--    hash = "sha256-/SMwwDaSUe86SXNe7U9Sh7SzzlC4yOXVA+urAIxeDxk=";
+-  src = fetchFromGitHub {
+-    owner = "darkomarko42";
+-    repo = "venta";
+-    rev = finalAttrs.version;
+-    sha256 = "14ckkvyarq1xmf48fh47by5h3jnkmksj2n4y6zvx3aw7pfg2jc51";
 -  };
 -
--  nativeBuildInputs = [
--    gtk3
--    python3Packages.python
--  ];
--
--  propagatedBuildInputs = [
--    adwaita-icon-theme
--    humanity-icon-theme
--    hicolor-icon-theme
+-  buildInputs = [
+-    gdk-pixbuf
+-    gtk_engines
+-    librsvg
 -  ];
 -
 -  propagatedUserEnvPkgs = [
 -    gtk-engine-murrine
 -  ];
 -
--  dontDropIconThemeCache = true;
--
--  postPatch = ''
--    patchShebangs .
--  '';
+-  dontBuild = true;
 -
 -  installPhase = ''
 -    runHook preInstall
--
 -    mkdir -p $out/share/themes
--    cp -a Ambiance $out/share/themes
--    cp -a Radiance $out/share/themes
--
--    mkdir -p $out/share/icons
--    cp -a LoginIcons        $out/share/icons
--    cp -a ubuntu-mobile     $out/share/icons
--    cp -a ubuntu-mono-dark  $out/share/icons
--    cp -a ubuntu-mono-light $out/share/icons
--
--    for theme in $out/share/icons/*; do
--      gtk-update-icon-cache $theme
--    done
--
--    mkdir -p $out/share/icons/hicolor/48x48/apps
--    cp -a distributor-logo.png $out/share/icons/hicolor/48x48/apps
--
+-    cp -a Venta* $out/share/themes
+-    ln -sfT ${marwaita}/share/themes/Marwaita/plank $out/share/themes/Venta/plank/plank
 -    runHook postInstall
 -  '';
 -
--  dontCheckForBrokenSymlinks = true;
--
 -  meta = {
--    description = "Ubuntu monochrome and Suru icon themes, Ambiance and Radiance themes, and Ubuntu artwork";
--    homepage = "https://launchpad.net/ubuntu-themes";
--    license = with lib.licenses; [
--      cc-by-sa-40
--      gpl3
--    ];
--    platforms = lib.platforms.linux;
+-    description = "Gtk theme based on windows 10 style";
+-    homepage = "https://www.pling.com/p/1386774/";
+-    license = lib.licenses.gpl3Only;
+-    platforms = lib.platforms.unix;
 -    maintainers = [ lib.maintainers.romildo ];
 -  };
 -})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index cbc4bbd16170..bfe7d44f7b5e 100644
+index bfe7d44f7b5e..5c9bfc813f74 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2409,6 +2409,7 @@ mapAliases {
-   typstfmt = throw "'typstfmt' has been removed due to lack of upstream maintenance, consider using 'typstyle' instead"; # Added 2025-10-26
-   uade123 = throw "'uade123' has been renamed to/replaced by 'uade'"; # Converted to throw 2025-10-27
-   uae = throw "'uae' has been removed due to lack of upstream maintenance. Consider using 'fsuae' instead."; # Added 2025-06-11
-+  ubuntu-themes = throw "'ubuntu-themes' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-   ubuntu_font_family = throw "'ubuntu_font_family' has been renamed to/replaced by 'ubuntu-classic'"; # Converted to throw 2025-10-27
-   udisks2 = udisks; # Added 2025-10-30
-   ue4demos = throw "'ue4demos' has been removed because it is unmaintained"; # Added 2026-02-07
+@@ -2445,6 +2445,7 @@ mapAliases {
+   vcstool = throw "'vcstool' has been removed, as it has been unmaintained upstream since January 2022. Please switch to 'vcs2l'"; # Added 2026-03-13
+   vdhcoapp = throw "VDH >= 10 doesn't require a companion app and the repo has been archived."; # Added 2026-01-26
+   vdirsyncerStable = throw "'vdirsyncerStable' has been renamed to/replaced by 'vdirsyncer'"; # Converted to throw 2025-10-27
++  venta = throw "'venta' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   ventoy-bin = throw "'ventoy-bin' has been renamed to/replaced by 'ventoy'"; # Converted to throw 2025-10-27
+   ventoy-bin-full = throw "'ventoy-bin-full' has been renamed to/replaced by 'ventoy-full'"; # Converted to throw 2025-10-27
+   verco = throw "'verco' has been removed, as it has been unmaintained upstream since November 2023"; # Added 2026-01-01
