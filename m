@@ -1,15 +1,17 @@
-From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima-full: 2.1.4 -> 2.2.0
-Date: Wed, 22 Jul 2026 04:18:53 +0000
-Message-ID: <544265.c5041810093@nixpkgs.nixlore.dev>
-In-Reply-To: <544265@nixpkgs.nixlore.dev>
-References: <544265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] nextcloudPackages: add Diagramming app and update apps
+Date: Wed, 22 Jul 2026 04:19:05 +0000
+Message-ID: <544349.r4750978197@nixpkgs.nixlore.dev>
+In-Reply-To: <544349@nixpkgs.nixlore.dev>
+References: <544349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544265#issuecomment-5041810093
-X-GitHub-Login: voanhduy1512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544349#pullrequestreview-4750978197
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: staticdev <staticdev@users.noreply.github.com>
