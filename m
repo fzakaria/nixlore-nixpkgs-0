@@ -1,15 +1,36 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlite-utils: 3.39 -> 4.0
-Date: Tue, 21 Jul 2026 23:28:10 +0000
-Message-ID: <540546.closed.1784676490@nixpkgs.nixlore.dev>
-In-Reply-To: <540546@nixpkgs.nixlore.dev>
-References: <540546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] waytator: init at 1.2.4
+Date: Wed, 22 Jul 2026 01:19:28 +0000
+Message-ID: <540465.c5040759547@nixpkgs.nixlore.dev>
+In-Reply-To: <540465@nixpkgs.nixlore.dev>
+References: <540465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540546
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540465#issuecomment-5040759547
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 540465`
+Commit: [`358494621fc331cc6dd67956d6a7f65ccd8154dd`](https://github.com/NixOS/nixpkgs/commit/358494621fc331cc6dd67956d6a7f65ccd8154dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/358494621fc331cc6dd67956d6a7f65ccd8154dd..pull/540465/head))
+Merge: [`9126571ce93a85297d5756db79b80667b1a96a00`](https://github.com/NixOS/nixpkgs/commit/9126571ce93a85297d5756db79b80667b1a96a00)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/29882668119/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- waytator
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- waytator
