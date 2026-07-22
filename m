@@ -1,104 +1,106 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/67] gtk-engine-murrine: drop with all themes
-Date: Wed, 22 Jul 2026 15:57:00 +0000
-Message-ID: <544598@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/67] adapta-gtk-theme: remove
+Date: Wed, 22 Jul 2026 15:57:01 +0000
+Message-ID: <544598.patch.f291f0ec1fc1@nixpkgs.nixlore.dev>
+In-Reply-To: <544598@nixpkgs.nixlore.dev>
+References: <544598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/f291f0ec1fc1e6d990637500654dc57e58a49735
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This engine is unmaintained upstream for over a decade. It also depends on GTK2 which is going away.
-
-https://gitlab.gnome.org/Archive/murrine
-
-This also removes all reverse dependencies, which are all themes.
-
-cc @amadaluzia  @alexarice @corbinwunderlich @fpletz @fufexan @gvolpe @mkg20001 @romildo @sauyon @VergeDX @dretyuiop @Icy-Thought @iynaix @lovesegfault @luftmensch-luftmensch  @moni-dz @simonvandel  @tadfisher @zoedsoupe @jakedevs
-
-Part of https://github.com/NixOS/nixpkgs/issues/410814
-```sh
-#!/usr/bin/env bash
-set -euo pipefail
-
-rg -l 'gtk-engine-murrine' pkgs/by-name | sort | while read -r package; do
-    dir=$(dirname "$package")
-    attr=$(basename "$dir")
-
-    [[ "$attr" == "gtk-engine-murrine" ]] && continue
-
-    git rm -r "$dir"
-    ./add-throw.py "$attr"
-
-    git add pkgs/top-level/aliases.nix
-
-    git commit \
-      -m "$attr: remove" \
-      -m "Depends on gtk-engine-murrine, which is being removed from nixpkgs."
-done
-```
-```python
-#!/usr/bin/env nix-shell
-#!nix-shell -i python3 -p keep-sorted
-
-from pathlib import Path
-from subprocess import run
-import sys
-
-attr = sys.argv[1]
-
-aliases = Path("pkgs/top-level/aliases.nix")
-lines = aliases.read_text().splitlines()
-
-marker = "# keep-sorted start case=no numeric=yes block=yes"
-
-insert_after = next(i for i, line in enumerate(lines) if marker in line)
-
-entry = f'  {attr} = throw "{attr} has been removed because it depended on gtk-engine-murrine."; # Added 2026-07-22'
-
-lines.insert(insert_after + 2, entry)
-
-aliases.write_text("\n".join(lines) + "\n")
-
-run(
-    ["keep-sorted", str(aliases)],
-    check=True,
-)
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Depends on gtk-engine-murrine, which is being removed from nixpkgs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544598
-base-commit: 3b1e34cd67960fadb0c56b992d30c62b4ec7b8ca
+ pkgs/by-name/ad/adapta-gtk-theme/package.nix | 67 --------------------
+ pkgs/top-level/aliases.nix                   |  1 +
+ 2 files changed, 1 insertion(+), 67 deletions(-)
+ delete mode 100644 pkgs/by-name/ad/adapta-gtk-theme/package.nix
+
+diff --git a/pkgs/by-name/ad/adapta-gtk-theme/package.nix b/pkgs/by-name/ad/adapta-gtk-theme/package.nix
+deleted file mode 100644
+index 670cff3ad815..000000000000
+--- a/pkgs/by-name/ad/adapta-gtk-theme/package.nix
++++ /dev/null
+@@ -1,67 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoreconfHook,
+-  pkg-config,
+-  parallel,
+-  sassc,
+-  inkscape,
+-  libxml2,
+-  glib,
+-  gdk-pixbuf,
+-  librsvg,
+-  gtk-engine-murrine,
+-  gnome-shell,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "adapta-gtk-theme";
+-  version = "3.95.0.11";
+-
+-  src = fetchFromGitHub {
+-    owner = "adapta-project";
+-    repo = "adapta-gtk-theme";
+-    tag = finalAttrs.version;
+-    sha256 = "19skrhp10xx07hbd0lr3d619vj2im35d8p9rmb4v4zacci804q04";
+-  };
+-
+-  preferLocalBuild = true;
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    parallel
+-    sassc
+-    inkscape
+-    libxml2
+-    glib.dev
+-    gnome-shell
+-  ];
+-
+-  buildInputs = [
+-    gdk-pixbuf
+-    librsvg
+-  ];
+-
+-  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+-
+-  postPatch = "patchShebangs .";
+-
+-  configureFlags = [
+-    "--disable-gtk_legacy"
+-    "--disable-gtk_next"
+-    "--disable-unity"
+-  ];
+-
+-  meta = {
+-    description = "Adaptive GTK theme based on Material Design Guidelines";
+-    homepage = "https://github.com/adapta-project/adapta-gtk-theme";
+-    license = with lib.licenses; [
+-      gpl2
+-      cc-by-sa-30
+-    ];
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ romildo ];
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index cc35c07390ed..c8167d675c2a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -272,6 +272,7 @@ mapAliases {
+   abseil-cpp_202301 = throw "abseil-cpp_202301 has been removed as it was unused in tree"; # Added 2025-08-09
+   abseil-cpp_202501 = throw "abseil-cpp_202501 has been removed as it was unused in tree"; # Added 2025-09-15
+   acd-cli = throw "adc-cli has been removed as it was unmaintained"; # Added 2026-05-02
++  adapta-gtk-theme = throw "'adapta-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   adjustor = throw "adjustor has been removed as it part of the 'handheld-daemon' package"; # Added 2025-11-16
+   adminer-pematon = throw "'adminer-pematon' has been renamed to/replaced by 'adminneo'"; # Converted to throw 2025-10-27
+   adminerneo = throw "'adminerneo' has been renamed to/replaced by 'adminneo'"; # Converted to throw 2025-10-27
