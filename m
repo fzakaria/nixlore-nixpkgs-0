@@ -1,37 +1,15 @@
-From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] timelimit: adopt
-Date: Wed, 22 Jul 2026 18:47:54 +0000
-Message-ID: <544639.patch.4d590af40e5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] [Backport release-26.05] unimap: adopt (#543597)
+Date: Wed, 22 Jul 2026 18:47:55 +0000
+Message-ID: <544639.patch.8e63ffd15bd4@nixpkgs.nixlore.dev>
 In-Reply-To: <544639@nixpkgs.nixlore.dev>
 References: <544639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544639/commits/4d590af40e5c8c114df13231801d25852ba5b215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544639/commits/8e63ffd15bd473134ac7f1603c8c6a7792dde145
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/458096.
-
-Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
-(cherry picked from commit 3435825c66ec487a9a2f727dce41627766dea07a)
----
- pkgs/by-name/ti/timelimit/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ti/timelimit/package.nix b/pkgs/by-name/ti/timelimit/package.nix
-index b80ff791acc0..f68acb32c985 100644
---- a/pkgs/by-name/ti/timelimit/package.nix
-+++ b/pkgs/by-name/ti/timelimit/package.nix
-@@ -31,7 +31,9 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://devel.ringlet.net/sysutils/timelimit/";
-     license = lib.licenses.bsd2;
-     platforms = lib.platforms.all;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      sheeeng
-+    ];
-     mainProgram = "timelimit";
-   };
- })
+[nixlore: commit 8e63ffd15bd473134ac7f1603c8c6a7792dde145 is a merge and has no patch of its own.]
