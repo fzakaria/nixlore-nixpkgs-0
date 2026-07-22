@@ -1,31 +1,24 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrapLuaHook: move makeWrapper to propagatedNativeBuildInputs
-Date: Wed, 22 Jul 2026 04:02:13 +0000
-Message-ID: <544426.patch.d4fe9e1abde4@nixpkgs.nixlore.dev>
-In-Reply-To: <544426@nixpkgs.nixlore.dev>
-References: <544426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zoom-us: 7.0.0.1666 -> 7.0.5.3034
+Date: Wed, 22 Jul 2026 04:06:46 +0000
+Message-ID: <544427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544426/commits/d4fe9e1abde42482fbbb26102d5595e2b981e93f
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544427
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/lua-5/wrap-lua.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #522989.
 
-diff --git a/pkgs/development/interpreters/lua-5/wrap-lua.nix b/pkgs/development/interpreters/lua-5/wrap-lua.nix
-index 373cf3444526..f057a2321d07 100644
---- a/pkgs/development/interpreters/lua-5/wrap-lua.nix
-+++ b/pkgs/development/interpreters/lua-5/wrap-lua.nix
-@@ -9,7 +9,7 @@
- # imported as wrapLua in lua-packages.nix and passed to build-lua-derivation to be used as buildInput
- makeSetupHook {
-   name = "wrap-lua-hook";
--  propagatedBuildInputs = [ makeWrapper ];
-+  propagatedNativeBuildInputs = [ makeWrapper ];
-   substitutions.luaBuild = lua.luaOnBuildForHost;
-   substitutions.luaHost = lua.luaOnHostForHost;
-   substitutions.luarocksBuild = lua.luaOnBuildForHost.pkgs.luarocks_bootstrap;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544427
+base-commit: f0bfed75e8a8a3ba6cc980c970856886846aeb83
