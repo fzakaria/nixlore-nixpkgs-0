@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.05] libffiReal: 3.7.0 -> 3.7.1
-Date: Wed, 22 Jul 2026 21:43:06 +0000
-Message-ID: <544699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libffiReal: 3.7.0 -> 3.7.1
+Date: Wed, 22 Jul 2026 21:43:07 +0000
+Message-ID: <544699.patch.2ddcc20bd057@nixpkgs.nixlore.dev>
+In-Reply-To: <544699@nixpkgs.nixlore.dev>
+References: <544699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544699/commits/2ddcc20bd057729cf028446b0a76d2412b8a62f0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #540997.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cbd66b68e2eeebccd29d17927e5e3e51397e7cf7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544699
-base-commit: 47ced826cfee6c566fa1f522991a3a5ca9d3b2a0
+ pkgs/by-name/li/libffiReal/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/li/libffiReal/package.nix b/pkgs/by-name/li/libffiReal/package.nix
+index 3ccee9419fc5..be10e7392350 100644
+--- a/pkgs/by-name/li/libffiReal/package.nix
++++ b/pkgs/by-name/li/libffiReal/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libffi";
+-  version = "3.7.0";
++  version = "3.7.1";
+ 
+   src = fetchurl {
+     url =
+       with finalAttrs;
+       "https://github.com/libffi/libffi/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    hash = "sha256-IlXFpjjftRv2fCChKnu3DRf+senqurrAX1VzFG9YZDY=";
++    hash = "sha256-1emmY43b0lE921RRjrZ+S75vpwe8wBwQ9iEvCgiNgZ0=";
+   };
+ 
+   # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -32,9 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ./freebsd-tsan-pthread.patch
+   ];
+ 
+-  # To workaround https://github.com/libffi/libffi/issues/993, we empty the test file:
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin "echo 'int main (void) { return 0; }' > testsuite/libffi.call/i128-1.c";
+-
+   strictDeps = true;
+   outputs = [
+     "out"
