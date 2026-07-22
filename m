@@ -1,19 +1,29 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "ruffsl" <ruffsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.glytools: migrate to pyproject
-Date: Wed, 22 Jul 2026 04:58:49 +0000
-Message-ID: <544353.r4751135540@nixpkgs.nixlore.dev>
-In-Reply-To: <544353@nixpkgs.nixlore.dev>
-References: <544353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/moonshine: init
+Date: Wed, 22 Jul 2026 04:59:23 +0000
+Message-ID: <544393.rc3627580068@nixpkgs.nixlore.dev>
+In-Reply-To: <544393.r4751137967@nixpkgs.nixlore.dev>
+References: <544393@nixpkgs.nixlore.dev> <544393.r4751137967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544353#pullrequestreview-4751135540
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544393#discussion_r3627580068
+X-GitHub-Login: ruffsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mo/moonshine/package.nix b/pkgs/by-name/mo/moonshine/package.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +    patchelf --set-rpath "${lib.makeLibraryPath [ wayland ]}" \
+> +      "$out/lib/moonshine/vulkan-layers/libmoonshine_wsi.so"
+> +  '';
+> +
+> +  meta = {
+> +    description = "Headless game streaming server for Moonlight clients";
+> +    homepage = "https://github.com/hgaiser/moonshine";
+> +    license = lib.licenses.gpl3Only;
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+```suggestion
+    license = lib.licenses.bsd2;
+```
