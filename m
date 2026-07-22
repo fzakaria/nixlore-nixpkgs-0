@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202607211 -> 0.1.202607221
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20260715 -> 1.0.2.20260722
 Date: Wed, 22 Jul 2026 20:42:39 +0000
-Message-ID: <544453.merged.1784752959@nixpkgs.nixlore.dev>
-In-Reply-To: <544453@nixpkgs.nixlore.dev>
-References: <544453@nixpkgs.nixlore.dev>
+Message-ID: <544454.merged.1784752959@nixpkgs.nixlore.dev>
+In-Reply-To: <544454@nixpkgs.nixlore.dev>
+References: <544454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544454
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 561305933d928c63b40228f5b10fe62febcdb79c.
+Merged into master as ed8b5cb5efabedcc72194e28e2cf8982703b151c.
