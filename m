@@ -1,51 +1,89 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages.cudnn-frontend: build fails
-Date: Wed, 22 Jul 2026 22:01:06 +0000
-Message-ID: <544701.c5052071275@nixpkgs.nixlore.dev>
-In-Reply-To: <544701@nixpkgs.nixlore.dev>
-References: <544701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jadx: 1.5.5 -> 1.5.6
+Date: Wed, 22 Jul 2026 22:01:13 +0000
+Message-ID: <544672.c5052072163@nixpkgs.nixlore.dev>
+In-Reply-To: <544672@nixpkgs.nixlore.dev>
+References: <544672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544701#issuecomment-5052071275
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544672#issuecomment-5052072163
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently bisecting with:
+## :white_check_mark: `nixpkgs-review` result
 
-```console
-[connorbaker@nixos-desktop:~/nixpkgs]$ git bisect start 
-status: waiting for both good and bad commits
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-[connorbaker@nixos-desktop:~/nixpkgs]$ git bisect bad HEAD
-status: waiting for good commit(s), bad commit known
+Command: `nixpkgs-review pr 544672`
+Commit: [`4a11796a0b0f545c56f0dcfe59788ed1ed8bc93d`](https://github.com/NixOS/nixpkgs/commit/4a11796a0b0f545c56f0dcfe59788ed1ed8bc93d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a11796a0b0f545c56f0dcfe59788ed1ed8bc93d..pull/544672/head))
+Merge: [`e0baedfd83bbb534199bf1dfc10ee58b0a0c7279`](https://github.com/NixOS/nixpkgs/commit/e0baedfd83bbb534199bf1dfc10ee58b0a0c7279)
 
-[connorbaker@nixos-desktop:~/nixpkgs]$ git bisect good b26384ff1fcdb7d795266d2434c9aa7c16c5a8ab
-Bisecting: 11084 revisions left to test after this (roughly 14 steps)
-[b9229a23da06120484f891d0720ba4aa88332353] aliyun-cli: 3.4.2 -> 3.4.5 (#539327)
+Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/29960787453/attempts/1
 
-[connorbaker@nixos-desktop:~/nixpkgs]$ git bisect run nix build -f . --argstr system x86_64-linux --arg config '{ allowUnfree = true; cudaSupport = true; cudaCapabilities = [ "8.9" ]; }' cudaPackages.cudnn-frontend --no-link --builders ''
-running 'nix' 'build' '-f' '.' '--argstr' 'system' 'x86_64-linux' '--arg' 'config' '{ allowUnfree = true; cudaSupport = true; cudaCapabilities = [ "8.9" ]; }' 'cudaPackages.cudnn-frontend' '--no-link' '--builders' ''
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/2qxpy7jkf5i1p80wzji25l1fd43rx8i4-apkleaks-2.6.3 \
+  /nix/store/anrg31ybcccsshqnw583k6x53li3ylci-apkleaks-2.6.3-dist \
+  /nix/store/fpl84vabar1g73wvcw46g3gbm77gp96s-jadx-1.5.6
 ```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/gizm76zww7f4prk6m02faxp606fyxj0k-apkleaks-2.6.3-dist \
+  /nix/store/ksy4gi959jrr4amixgrnzwnlrx5ms6p1-apkleaks-2.6.3 \
+  /nix/store/qmb9yz0siag3s4y121ysfaqaq670fzlv-jadx-1.5.6
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/008y6mvj659wh6ilmq4kmv8x051pal94-jadx-1.5.6 \
+  /nix/store/fbbcdg616hv7wix2wfh8xn8r9w1c2p8f-apkleaks-2.6.3-dist \
+  /nix/store/436ivxvzzjqjswj36f9l148pflyxl81n-apkleaks-2.6.3
+```
+---
+### `x86_64-linux`
 
-Anyone have any recommendations for how to parallelize git bisect in the context of Nix builds?
+  :white_check_mark: 2 packages built:
+
+- apkleaks
+- jadx
 
 ---
+### `aarch64-linux`
 
-EDIT: Bisection says the first bad commit is https://github.com/NixOS/nixpkgs/commit/09614c7c7db1f2fc7ce9c6f7b2a067160e43bd7f (#529977).
+  :white_check_mark: 2 packages built:
 
----
-
-EDIT2: Tested various versions of CMake, build works up through v4.1.6 and fails with v4.2.0. Assuming the failure is CUDA-specific, diffing these two should show the cause of the breakage:
-
-- https://github.com/Kitware/CMake/commits/v4.1.6/Modules/FindCUDAToolkit.cmake
-- https://github.com/Kitware/CMake/commits/v4.2.0/Modules/FindCUDAToolkit.cmake
+- apkleaks
+- jadx
 
 ---
-
-EDIT3: Started working up through commits affecting FindCUDAToolkit.cmake, it breaks at https://github.com/Kitware/CMake/commit/a345c0e193dc97e526b7877e0fde542b415805a5. Still trying to figure out why.
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
+### `aarch64-darwin` (sandbox = false)
 
-EDIT4: Working on a PR to clean up the setup hooks and resolve this.
+  :white_check_mark: 2 packages built:
+
+- apkleaks
+- jadx
