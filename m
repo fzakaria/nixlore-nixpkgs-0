@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gdal: fix cross-compilation
-Date: Wed, 22 Jul 2026 08:52:32 +0000
-Message-ID: <544482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdal: fix cross-compilation
+Date: Wed, 22 Jul 2026 08:52:33 +0000
+Message-ID: <544482.patch.3573bc1ef25a@nixpkgs.nixlore.dev>
+In-Reply-To: <544482@nixpkgs.nixlore.dev>
+References: <544482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544482/commits/3573bc1ef25a8b0fa6625e11e05a9cb0e5d0bad6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539834.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 65d6f843221f0ac827d5244ef2a6033a2c8f818f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544482
-base-commit: 1044fe58086dc34ffca35017f6951e854b7b8767
+ pkgs/by-name/gd/gdal/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
+index 0c686129dc89..208ad867955f 100644
+--- a/pkgs/by-name/gd/gdal/package.nix
++++ b/pkgs/by-name/gd/gdal/package.nix
+@@ -80,8 +80,8 @@
+   xz,
+   zlib,
+   zstd,
++  buildPackages,
+ }:
+-
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gdal" + lib.optionalString useMinimalFeatures "-minimal";
+   version = "3.12.4";
+@@ -158,6 +158,9 @@ stdenv.mkDerivation (finalAttrs: {
+     # This is not strictly needed as the Java bindings wouldn't build anyway if
+     # ant/jdk were not available.
+     "-DBUILD_JAVA_BINDINGS=OFF"
++  ]
++  ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    "-DCMAKE_CROSSCOMPILING_EMULATOR=${stdenv.hostPlatform.emulator buildPackages}"
+   ];
+ 
+   buildInputs =
