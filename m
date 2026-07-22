@@ -1,41 +1,24 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] forgejo-runner: 12.13.0 -> 12.13.1
+Subject: Re: [PATCH 000/100] Dcmtk CVE 2026 5663 release 26.05
 Date: Wed, 22 Jul 2026 18:47:27 +0000
-Message-ID: <544639.patch.40139b73b931@nixpkgs.nixlore.dev>
+Message-ID: <544639.r4757675390@nixpkgs.nixlore.dev>
 In-Reply-To: <544639@nixpkgs.nixlore.dev>
 References: <544639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544639/commits/40139b73b9316456340cc1e04c939920f508e3b0
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544639#pullrequestreview-4757675390
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://code.forgejo.org/forgejo/runner/releases/tag/v12.13.1
-(cherry picked from commit 3ea33d855253089dc58e26880d7db45da37dde22)
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index ccd14b90f46f..dbe9e1dad928 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -55,14 +55,14 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "forgejo-runner";
--  version = "12.13.0";
-+  version = "12.13.1";
- 
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-wrHZ4vgWNw0tbcNpZesU5SoV2gqle1MJcPjj6lNMwOw=";
-+    hash = "sha256-f2YVcb2bq1//A0SX1bfLLkGfp04REHgzg8o3dsN1Kh0=";
-   };
- 
-   vendorHash = "sha256-du7fXehcxZ70Lsr5VCkz646G0Us/XwM4Sl98HXimoao=";
+The PR's base branch is set to `master`, but 5878 commits from the `release-26.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-26.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-26.05 HEAD)
+  git rebase --onto e6d53f7285670deed92664195e695e9a1f212331 bb30ab97bc21b8fdcc6390984ff0620974efa3df
+  git push --force-with-lease
+  ```
