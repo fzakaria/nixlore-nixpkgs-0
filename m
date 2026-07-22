@@ -1,51 +1,36 @@
-From: "Nuno David" <ndavidq0@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zellijPlugins.cb: init at 0.2.0
-Date: Wed, 22 Jul 2026 09:21:39 +0000
-Message-ID: <544485.patch.3a03d1b84cf6@nixpkgs.nixlore.dev>
-In-Reply-To: <544485@nixpkgs.nixlore.dev>
-References: <544485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-linux-shell: 1.1.2 -> 1.1.3
+Date: Wed, 22 Jul 2026 09:29:15 +0000
+Message-ID: <544386.c5044175182@nixpkgs.nixlore.dev>
+In-Reply-To: <544386@nixpkgs.nixlore.dev>
+References: <544386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544485/commits/3a03d1b84cf6affdb53e4aafa6fdfc1c55faa110
-X-GitHub-Login: ndavd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544386#issuecomment-5044175182
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zellij/plugins/rust/cb.nix | 26 ++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/ze/zellij/plugins/rust/cb.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ze/zellij/plugins/rust/cb.nix b/pkgs/by-name/ze/zellij/plugins/rust/cb.nix
-new file mode 100644
-index 000000000000..b0a05441d3f4
---- /dev/null
-+++ b/pkgs/by-name/ze/zellij/plugins/rust/cb.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "zellij-cb";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ndavd";
-+    repo = "zellij-cb";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-wXUwtjMsSbReU6YFZkk3CUYKetvicEQChBOa8cDBzN4=";
-+  };
-+
-+  cargoHash = "sha256-IUYl5lclnlfO9ftFF0KDqAle9afHzhBcl6GWOIUHRWA=";
-+
-+  meta = {
-+    description = "Customizable compact bar plugin for Zellij";
-+    homepage = "https://github.com/ndavd/zellij-cb";
-+    changelog = "https://github.com/ndavd/zellij-cb/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.ndavd ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 544386`
+Commit: [`1682138b38c8107f778bc64601224f0cab0d7d49`](https://github.com/NixOS/nixpkgs/commit/1682138b38c8107f778bc64601224f0cab0d7d49) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1682138b38c8107f778bc64601224f0cab0d7d49..pull/544386/head))
+Merge: [`f241dd848e38bffba6daa3f5158fbda3702438ad`](https://github.com/NixOS/nixpkgs/commit/f241dd848e38bffba6daa3f5158fbda3702438ad)
+
+Triggered by @thunze (22795263)
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/29907531470/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- stremio-linux-shell
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- stremio-linux-shell
