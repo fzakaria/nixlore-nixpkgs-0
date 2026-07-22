@@ -1,30 +1,15 @@
-From: "ruffsl" <ruffsl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/moonshine: init
-Date: Wed, 22 Jul 2026 05:02:07 +0000
-Message-ID: <544393.rc3627588979@nixpkgs.nixlore.dev>
-In-Reply-To: <544393.patch.26523b4c828f@nixpkgs.nixlore.dev>
-References: <544393@nixpkgs.nixlore.dev> <544393.patch.26523b4c828f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima-full: 2.1.4 -> 2.2.0
+Date: Wed, 22 Jul 2026 05:04:21 +0000
+Message-ID: <544265.merged.1784696661@nixpkgs.nixlore.dev>
+In-Reply-To: <544265@nixpkgs.nixlore.dev>
+References: <544265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544393#discussion_r3627588979
-X-GitHub-Login: ruffsl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544265
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/moonshine.nix b/nixos/modules/services/networking/moonshine.nix
-> @@ -0,0 +1,161 @@
-> [...]
-> +    networking.firewall.interfaces = lib.genAttrs cfg.firewallInterfaces (_: {
-> +      allowedTCPPorts = [
-> +        47984
-> +        47989
-> +        48010
-> +      ];
-> +      allowedUDPPorts = [
-> +        47998
-
-```suggestion
-        5353
-        47998
-```
+Merged into master as 48199e04590301db3a47603919037df65c828797.
