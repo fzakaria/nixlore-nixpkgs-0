@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.pcsx2: 0-unstable-2026-06-29 -> 0-unstable-2026-07-20
-Date: Wed, 22 Jul 2026 20:16:40 +0000
-Message-ID: <544666.r4758401354@nixpkgs.nixlore.dev>
-In-Reply-To: <544666@nixpkgs.nixlore.dev>
-References: <544666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/67] gtk-engine-murrine: drop with all themes
+Date: Wed, 22 Jul 2026 20:17:39 +0000
+Message-ID: <544598.c5051024579@nixpkgs.nixlore.dev>
+In-Reply-To: <544598@nixpkgs.nixlore.dev>
+References: <544598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544666#pullrequestreview-4758401354
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598#issuecomment-5051024579
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+`juno-theme` can probably be removed from this PR (https://github.com/NixOS/nixpkgs/pull/544668), thanks for the ping :)
