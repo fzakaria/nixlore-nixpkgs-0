@@ -1,19 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trurl: fix tests with curl 8.21.0
-Date: Wed, 22 Jul 2026 09:52:42 +0000
-Message-ID: <543973.r4753150562@nixpkgs.nixlore.dev>
-In-Reply-To: <543973@nixpkgs.nixlore.dev>
-References: <543973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brotab: fix by using Python 3.13
+Date: Wed, 22 Jul 2026 12:06:59 +0000
+Message-ID: <543816.merged.1784722019@nixpkgs.nixlore.dev>
+In-Reply-To: <543816@nixpkgs.nixlore.dev>
+References: <543816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543973#pullrequestreview-4753150562
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543816
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for the work, looks fine and trurl compiles fine again.
-
-Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
+Merged into master as 5e992c12040a62f7dc68613c2fd705dbc5426318.
