@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/67] arc-theme: remove
-Date: Wed, 22 Jul 2026 15:57:07 +0000
-Message-ID: <544598.patch.3d175adfa0ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/67] ayu-theme-gtk: remove
+Date: Wed, 22 Jul 2026 15:57:08 +0000
+Message-ID: <544598.patch.7a3aa95b7bcf@nixpkgs.nixlore.dev>
 In-Reply-To: <544598@nixpkgs.nixlore.dev>
 References: <544598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/3d175adfa0acf07bfdaf343c57077d586f69a319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/7a3aa95b7bcf2958c05b51329d5daafd6d7e6547
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,52 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 Depends on gtk-engine-murrine, which is being removed from nixpkgs.
 ---
- pkgs/by-name/ar/arc-theme/package.nix | 74 ---------------------------
- pkgs/top-level/aliases.nix            |  1 +
- 2 files changed, 1 insertion(+), 74 deletions(-)
- delete mode 100644 pkgs/by-name/ar/arc-theme/package.nix
+ pkgs/by-name/ay/ayu-theme-gtk/package.nix | 69 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ 2 files changed, 1 insertion(+), 69 deletions(-)
+ delete mode 100644 pkgs/by-name/ay/ayu-theme-gtk/package.nix
 
-diff --git a/pkgs/by-name/ar/arc-theme/package.nix b/pkgs/by-name/ar/arc-theme/package.nix
+diff --git a/pkgs/by-name/ay/ayu-theme-gtk/package.nix b/pkgs/by-name/ay/ayu-theme-gtk/package.nix
 deleted file mode 100644
-index 7fa0cea66af9..000000000000
---- a/pkgs/by-name/ar/arc-theme/package.nix
+index 1c940f891706..000000000000
+--- a/pkgs/by-name/ay/ayu-theme-gtk/package.nix
 +++ /dev/null
-@@ -1,74 +0,0 @@
+@@ -1,69 +0,0 @@
 -{
--  lib,
 -  stdenv,
+-  autoreconfHook,
 -  fetchFromGitHub,
--  sassc,
--  meson,
--  ninja,
--  glib,
 -  gnome-shell,
 -  gnome-themes-extra,
 -  gtk-engine-murrine,
+-  gtk3,
 -  inkscape,
--  cinnamon,
--  makeFontsConf,
--  python3,
+-  lib,
+-  optipng,
+-  pkg-config,
+-  sassc,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "arc-theme";
--  version = "20221218";
+-stdenv.mkDerivation rec {
+-  pname = "ayu-theme-gtk";
+-  version = "unstable-2017-05-12";
 -
 -  src = fetchFromGitHub {
--    owner = "jnsh";
--    repo = "arc-theme";
--    tag = finalAttrs.version;
--    hash = "sha256-7VmqsUCeG5GwmrVdt9BJj0eZ/1v+no/05KwGFb7E9ns=";
+-    owner = "dnordstrom";
+-    repo = "ayu-theme";
+-    rev = "cc6f3d3b72897c304e2f00afcaf51df863155e35";
+-    sha256 = "sha256-1EhTfPhYl+4IootTCCE04y6V7nW1/eWdHarfF7/j1U0=";
 -  };
 -
+-  postPatch = ''
+-    ln -sn 3.20 common/gtk-3.0/3.24
+-    ln -sn 3.18 common/gnome-shell/3.24
+-  '';
+-
 -  nativeBuildInputs = [
--    meson
--    ninja
--    sassc
+-    autoreconfHook
+-    gtk3
 -    inkscape
--    glib # for glib-compile-resources
--    python3
+-    optipng
+-    pkg-config
+-    sassc
 -  ];
 -
 -  propagatedUserEnvPkgs = [
@@ -67,47 +70,39 @@ index 7fa0cea66af9..000000000000
 -    gtk-engine-murrine
 -  ];
 -
--  postPatch = ''
--    patchShebangs meson/install-file.py
--  '';
+-  enableParallelBuilding = true;
 -
 -  preBuild = ''
 -    # Shut up inkscape's warnings about creating profile directory
--    export HOME="$TMPDIR"
+-    export HOME="$NIX_BUILD_ROOT"
 -  '';
 -
--  # Fontconfig error: Cannot load default config file: No such file: (null)
--  env.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
--
--  mesonFlags = [
--    # "-Dthemes=cinnamon,gnome-shell,gtk2,gtk3,plank,xfwm,metacity"
--    # "-Dvariants=light,darker,dark,lighter"
--    "-Dcinnamon_version=${cinnamon.version}"
--    "-Dgnome_shell_version=${gnome-shell.version}"
--    # You will need to patch gdm to make use of this.
--    "-Dgnome_shell_gresource=true"
+-  configureFlags = [
+-    "--with-gnome-shell=${gnome-shell.version}"
+-    "--disable-unity"
 -  ];
 -
+-  postInstall = ''
+-    install -Dm644 -t $out/share/doc/${pname} AUTHORS *.md
+-  '';
+-
 -  meta = {
--    description = "Flat theme with transparent elements for GTK 3, GTK 2 and Gnome Shell";
--    homepage = "https://github.com/jnsh/arc-theme";
--    license = lib.licenses.gpl3Only;
+-    description = "Ayu colored GTK and Kvantum themes based on Arc";
+-    homepage = "https://github.com/dnordstrom/ayu-theme/";
+-    license = lib.licenses.gpl3;
 -    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [
--      simonvandel
--      romildo
--    ];
+-    maintainers = with lib.maintainers; [ lovesegfault ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6ea9f1e9ed27..032fa63bd5b3 100644
+index 032fa63bd5b3..0505f7df3e68 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -331,6 +331,7 @@ mapAliases {
-   appthreat-depscan = throw "'appthreat-depscan' has been renamed to/replaced by 'dep-scan'"; # Converted to throw 2025-10-27
-   arangodb = throw "arangodb has been removed, as it was unmaintained and the packaged version does not build with supported GCC versions"; # Added 2025-08-12
-   arc-browser = throw "arc-browser was removed due to being unmaintained"; # Added 2025-09-03
-+  arc-theme = throw "'arc-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-   archi = throw "'archi' has been removed, since its upstream maintainers do not want it packaged"; # Added 2025-11-18
-   archipelago-minecraft = throw "archipelago-minecraft has been removed, as upstream no longer ships minecraft as a default APWorld."; # Added 2025-07-15
-   ArchiSteamFarm = warnAlias "ArchiSteamFarm has been renamed to/replaced by 'archisteamfarm'" archisteamfarm; # Added 2026-01-31
+@@ -374,6 +374,7 @@ mapAliases {
+   aws-shell = throw "'aws-shell' has been removed because it is unmaintained upstream"; # Added 2026-01-18
+   aws_mturk_clt = throw "'aws_mturk_clt' has been removed due to being unmaintained upstream. Use 'awscli' with 'mturk' subcommands instead."; # Added 2026-01-19
+   axmldec = throw "'axmldec' has been removed as it was broken and unmaintained for 8 years"; # Added 2025-05-17
++  ayu-theme-gtk = throw "'ayu-theme-gtk' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   b43FirmwareCutter = warnAlias "'b43FirmwareCutter' has been renamed to 'b43-fwcutter'" b43-fwcutter; # Added 2026-02-08
+   backlight-auto = throw "'backlight-auto' has been removed as it relies on Zig 0.12 which has been dropped."; # Added 2025-08-22
+   badtouch = throw "'badtouch' has been renamed to/replaced by 'authoscope'"; # Converted to throw 2025-10-27
