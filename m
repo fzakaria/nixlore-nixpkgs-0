@@ -1,38 +1,40 @@
-From: "Arthur-Ficial" <Arthur-Ficial@users.noreply.github.com>
+From: "Arthur Ficial" <arti.ficial@fullstackoptimization.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apfel-llm: 1.8.3 -> 1.8.4
-Date: Wed, 22 Jul 2026 08:19:35 +0000
-Message-ID: <544475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apfel-llm: 1.8.3 -> 1.8.4
+Date: Wed, 22 Jul 2026 08:19:36 +0000
+Message-ID: <544475.patch.5ae84aa2073a@nixpkgs.nixlore.dev>
+In-Reply-To: <544475@nixpkgs.nixlore.dev>
+References: <544475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544475/commits/5ae84aa2073ac8007d062b9130ad82c79336e075
 X-GitHub-Login: Arthur-Ficial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps apfel-llm `1.8.3` -> `1.8.4`.
-
-Release notes: https://github.com/Arthur-Ficial/apfel/releases/tag/v1.8.4
-
-Opened by the package maintainer (I maintain apfel-llm). r-ryantm cannot auto-update this package: it is `meta.platforms = [ "aarch64-darwin" ]` only, so the bot's x86_64-linux worker refuses to evaluate it and never opens a PR (its log: https://nixpkgs-update-logs.nix-community.org/apfel-llm/ - "Refusing to evaluate ... hostPlatform.system = x86_64-linux"). The merge bot's "opened by r-ryantm or a committer" precondition is therefore unsatisfiable here, so a committer merge is appreciated whenever one has a moment. Only `pkgs/by-name` is touched.
-
-## Things done
-
-- Built on platform:
-  - [x] aarch64-darwin
-- [x] Tested basic functionality of all binary files (`./result/bin/apfel --version` -> `apfel v1.8.4`, via `versionCheckHook`)
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy] (disclosure below).
-
-## Automation/AI disclosure
-
-The version + SRI-hash bump is produced by a deterministic update script equivalent to this package's `passthru.updateScript` (`nix-update-script`) and yields the identical diff - exempt as standard update-script automation. It was build-verified on aarch64-darwin before opening (`nix-build -A apfel-llm`). This PR was opened by the apfel project's release automation and the PR summary was assisted by an AI agent (Claude Code, Claude Opus 4.8); the package maintainer is the responsible person in the loop and is accountable for this change.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544475
-base-commit: 53706ae820c39e267b6182a694f838491c80005b
+ pkgs/by-name/ap/apfel-llm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apfel-llm/package.nix b/pkgs/by-name/ap/apfel-llm/package.nix
+index 2f8c4f6cd107..16c1143b869f 100644
+--- a/pkgs/by-name/ap/apfel-llm/package.nix
++++ b/pkgs/by-name/ap/apfel-llm/package.nix
+@@ -8,7 +8,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "apfel-llm";
+-  version = "1.8.3";
++  version = "1.8.4";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Building from source requires swift 6.3.0 while nixpkgs only has 5.10.1
+   src = fetchurl {
+     url = "https://github.com/Arthur-Ficial/apfel/releases/download/v${finalAttrs.version}/apfel-${finalAttrs.version}-arm64-macos.tar.gz";
+-    hash = "sha256-1AA86f5+Poo5YCrtxT1rAPGBctQbNa5hdAZmI008/yU=";
++    hash = "sha256-farvPPo3VU2qUat+72qaiMpcd9LwFO7kqzGGKKtPwGE=";
+   };
+ 
+   sourceRoot = ".";
