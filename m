@@ -1,43 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-tar: 0-unstable-2026-07-09 -> 0-unstable-2026-07-22
-Date: Wed, 22 Jul 2026 21:43:53 +0000
-Message-ID: <544700.patch.49a5d41b9609@nixpkgs.nixlore.dev>
-In-Reply-To: <544700@nixpkgs.nixlore.dev>
-References: <544700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] libsolv: 0.7.37 -> 0.7.39
+Date: Wed, 22 Jul 2026 21:52:31 +0000
+Message-ID: <544685.r4759080345@nixpkgs.nixlore.dev>
+In-Reply-To: <544685@nixpkgs.nixlore.dev>
+References: <544685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544700/commits/49a5d41b9609716781db9953d3a91256f4782ee9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544685#pullrequestreview-4759080345
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-tar/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/uu/uutils-tar/package.nix b/pkgs/by-name/uu/uutils-tar/package.nix
-index cf88b0dca259..a1140bd2b63b 100644
---- a/pkgs/by-name/uu/uutils-tar/package.nix
-+++ b/pkgs/by-name/uu/uutils-tar/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-tar";
--  version = "0-unstable-2026-07-09";
-+  version = "0-unstable-2026-07-22";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "tar";
--    rev = "d1e56e3cf1f450e5add1b24785dd654e4b745b18";
--    hash = "sha256-LnDTnzAxRNrDmf/vns6xqPEEYC5PrlT4dC8nfSPU2Kc=";
-+    rev = "982bff5adb70954d24d0c2ce5909de655da83c72";
-+    hash = "sha256-WLxM9syVdwtejGnu0b7uQKewch2E+utBtHKqveZXvLw=";
-   };
- 
--  cargoHash = "sha256-FobHV37gdez4GQf6MToYfd4cJufroygP+ge37eFtsmc=";
-+  cargoHash = "sha256-wDBY2yWgQpH4Ps8h3fTQawYVvVx4d8dMSAVj0WSgbzg=";
- 
-   cargoBuildFlags = [ "--workspace" ];
- 
+Looks good, the build failure is unrelated.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544685`
+Commit: `5bf2c70fc72bf8c30d4a87b9ac7233ce76969846`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.conda
+- python314Packages.conda
+
+  :white_check_mark: 19 packages built:
+
+- dnf-plugins-core (python313Packages.dnf-plugins-core)
+- dnf4
+- dnf5
+- libdnf (python313Packages.libdnf)
+- libmamba
+- libsolv
+- mamba-cpp
+- microdnf
+- micromamba
+- python313Packages.conda-libmamba-solver
+- python313Packages.dnf4
+- python313Packages.libmambapy
+- python314Packages.conda-libmamba-solver
+- python314Packages.dnf-plugins-core
+- python314Packages.dnf4
+- python314Packages.libdnf
+- python314Packages.libmambapy
+- rpm-ostree
+- tdnf
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
