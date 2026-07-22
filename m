@@ -1,95 +1,43 @@
 From: "Gautier DI FOLCO" <foss@difolco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.hindsight-api-slim: init at 0.8.4
-Date: Wed, 22 Jul 2026 16:34:28 +0000
-Message-ID: <544604.patch.f2fb02908233@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.hindsight-api: init at 0.8.4
+Date: Wed, 22 Jul 2026 16:34:29 +0000
+Message-ID: <544604.patch.5b5da0808462@nixpkgs.nixlore.dev>
 In-Reply-To: <544604@nixpkgs.nixlore.dev>
 References: <544604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544604/commits/f2fb02908233601df4be5c973e894132043527b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544604/commits/5b5da08084624c5edc46c6335f5ce674033d996a
 X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hindsight is a semantic agent-memory server exposing retain/recall/reflect operations over a PostgreSQL-backed store. This adds the slim core distribution (the hindsight_api module plus the hindsight-api/hindsight-worker/hindsight-local-mcp/hindsight-admin entry points) without the local-ML, local-LLM, ONNX, Oracle or embedded-DB extras, whose dependencies are not yet in nixpkgs. Homepage: https://github.com/vectorize-io/hindsight
+Adds the hindsight-api meta-distribution, which propagates hindsight-api-slim (core) and exposes the hindsight-api server command. The upstream [all] extra pin is relaxed since the local-ML/embedded-DB extras are not packaged.
 
 Assisted-by: Z.Ai/GLM
 ---
- .../hindsight-api-slim/default.nix            | 221 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 223 insertions(+)
- create mode 100644 pkgs/development/python-modules/hindsight-api-slim/default.nix
+ .../python-modules/hindsight-api/default.nix  | 60 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hindsight-api/default.nix
 
-diff --git a/pkgs/development/python-modules/hindsight-api-slim/default.nix b/pkgs/development/python-modules/hindsight-api-slim/default.nix
+diff --git a/pkgs/development/python-modules/hindsight-api/default.nix b/pkgs/development/python-modules/hindsight-api/default.nix
 new file mode 100644
-index 000000000000..3b7d0ef14468
+index 000000000000..a849e84d1f68
 --- /dev/null
-+++ b/pkgs/development/python-modules/hindsight-api-slim/default.nix
-@@ -0,0 +1,221 @@
++++ b/pkgs/development/python-modules/hindsight-api/default.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  hatchling,
 +  runCommand,
-+  # Core runtime dependencies (propagated); floors relaxed via pythonRelaxDeps.
-+  aiohttp,
-+  alembic,
-+  anthropic,
-+  asyncpg,
-+  authlib,
-+  boto3,
-+  claude-agent-sdk,
-+  cohere,
-+  croniter,
-+  cryptography,
-+  dateparser,
-+  fastapi,
-+  fastmcp,
-+  filelock,
-+  google-auth,
-+  google-genai,
-+  greenlet,
-+  httpx,
-+  langchain-core,
-+  langchain-text-splitters,
-+  langsmith,
-+  litellm,
-+  markitdown,
-+  obstore,
-+  openai,
-+  opentelemetry-api,
-+  opentelemetry-exporter-otlp-proto-http,
-+  opentelemetry-exporter-prometheus,
-+  opentelemetry-instrumentation-fastapi,
-+  opentelemetry-sdk,
-+  opentelemetry-semantic-conventions,
-+  orjson,
-+  pgvector,
-+  pillow,
-+  protobuf,
-+  psycopg2-binary,
-+  pyasn1,
-+  pydantic,
-+  pygments,
-+  pyjwt,
-+  python-dateutil,
-+  python-dotenv,
-+  python-multipart,
-+  rich,
-+  sqlalchemy,
-+  tiktoken,
-+  tornado,
-+  typer,
-+  urllib3,
-+  uvicorn,
-+  uvloop,
-+  wsproto,
++  setuptools,
++  hindsight-api-slim,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "hindsight-api-slim";
++  pname = "hindsight-api";
 +  version = "0.8.4";
 +  pyproject = true;
 +
@@ -97,131 +45,22 @@ index 000000000000..3b7d0ef14468
 +    owner = "vectorize-io";
 +    repo = "hindsight";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-w6diZVKzRaRxrr0G3EOqA2nAl4r5VkQfepUZz8b7YJ8=";
++    hash = "sha256-w6diZVKzRaRxrr0G3EOqA2nAl4r5VkQfepUZz8b7YJ8="; # same tag as slim
 +  };
-+  sourceRoot = "${finalAttrs.src.name}/hindsight-api-slim";
++  sourceRoot = "${finalAttrs.src.name}/hindsight-api";
 +
-+  build-system = [ hatchling ];
++  build-system = [ setuptools ];
 +
-+  # Floors relaxed to whatever nixpkgs ships; nixpkgs is at or above every
-+  # CVE-fixing floor upstream pins (e.g. cryptography>=48.0.1 for
-+  # GHSA-537c-gmf6-5ccf). Re-evaluate on revbump.
-+  pythonRelaxDeps = [
-+    "aiohttp"
-+    "alembic"
-+    "anthropic"
-+    "asyncpg"
-+    "authlib"
-+    "boto3"
-+    "claude-agent-sdk"
-+    "cohere"
-+    "croniter"
-+    "cryptography"
-+    "dateparser"
-+    "fastapi"
-+    "fastmcp"
-+    "filelock"
-+    "google-auth"
-+    "google-genai"
-+    "greenlet"
-+    "httpx"
-+    "langchain-core"
-+    "langchain-text-splitters"
-+    "langsmith"
-+    "litellm"
-+    "markitdown"
-+    "obstore"
-+    "openai"
-+    "opentelemetry-api"
-+    "opentelemetry-exporter-otlp-proto-http"
-+    "opentelemetry-exporter-prometheus"
-+    "opentelemetry-instrumentation-fastapi"
-+    "opentelemetry-sdk"
-+    "opentelemetry-semantic-conventions"
-+    "orjson"
-+    "pgvector"
-+    "pillow"
-+    "protobuf"
-+    "psycopg2-binary"
-+    "pyasn1"
-+    "pydantic"
-+    "pygments"
-+    "pyjwt"
-+    "python-dateutil"
-+    "python-dotenv"
-+    "python-multipart"
-+    "rich"
-+    "sqlalchemy"
-+    "tiktoken"
-+    "tornado"
-+    "typer"
-+    "urllib3"
-+    "uvicorn"
-+    "uvloop"
-+    "wsproto"
-+  ];
++  # Slim is wired in without the [all] extras (not packaged); rewrite the
++  # requirement to drop the extras marker and the ==0.8.4 pin
++  # (pythonRelaxDeps can't strip [all], hence substituteInPlace).
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'hindsight-api-slim[all]==0.8.4' 'hindsight-api-slim'
++  '';
 +
-+  dependencies = [
-+    aiohttp
-+    alembic
-+    anthropic
-+    asyncpg
-+    authlib
-+    boto3
-+    claude-agent-sdk
-+    cohere
-+    croniter
-+    cryptography
-+    dateparser
-+    fastapi
-+    fastmcp
-+    filelock
-+    google-auth
-+    google-genai
-+    greenlet
-+    httpx
-+    langchain-core
-+    langchain-text-splitters
-+    langsmith
-+    litellm
-+    markitdown
-+    obstore
-+    openai
-+    opentelemetry-api
-+    opentelemetry-exporter-otlp-proto-http
-+    opentelemetry-exporter-prometheus
-+    opentelemetry-instrumentation-fastapi
-+    opentelemetry-sdk
-+    opentelemetry-semantic-conventions
-+    orjson
-+    pgvector
-+    pillow
-+    protobuf
-+    psycopg2-binary
-+    pyasn1
-+    pydantic
-+    pygments
-+    pyjwt
-+    python-dateutil
-+    python-dotenv
-+    python-multipart
-+    rich
-+    sqlalchemy
-+    tiktoken
-+    tornado
-+    typer
-+    urllib3
-+    uvicorn
-+    uvloop
-+    wsproto
-+  ];
++  dependencies = [ hindsight-api-slim ];
 +
-+  # Upstream [all] extras omitted: local-ml/local-onnx need transformers>=5.5
-+  # (unsatisfiable in nixpkgs), local-llm needs llama-cpp-python, embedded-db
-+  # needs pg0-embedded — none packaged. Add to optional-dependencies once deps resolve.
-+
-+  # Upstream tests need a live PostgreSQL + LLM credentials; closure is
-+  # covered by passthru.tests.
 +  doCheck = false;
 +
 +  passthru.tests = {
@@ -241,23 +80,23 @@ index 000000000000..3b7d0ef14468
 +  };
 +
 +  meta = {
-+    description = "Semantic agent memory API server with retain, recall and reflect operations";
++    description = "Semantic agent memory API server";
 +    homepage = "https://github.com/vectorize-io/hindsight";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.gdifolco ];
-+    # mainProgram omitted: slim ships four console scripts
++    mainProgram = "hindsight-api";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1422960c85c9..bef1eb2b6ca3 100644
+index bef1eb2b6ca3..5fa68ec3b2eb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -7681,6 +7681,8 @@ self: super: with self; {
  
    hikvision = callPackage ../development/python-modules/hikvision { };
  
-+  hindsight-api-slim = callPackage ../development/python-modules/hindsight-api-slim { };
++  hindsight-api = callPackage ../development/python-modules/hindsight-api { };
 +
-   hiredis = callPackage ../development/python-modules/hiredis { };
+   hindsight-api-slim = callPackage ../development/python-modules/hindsight-api-slim { };
  
-   hiro = callPackage ../development/python-modules/hiro { };
+   hiredis = callPackage ../development/python-modules/hiredis { };
