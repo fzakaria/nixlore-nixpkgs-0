@@ -1,19 +1,19 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 18.11.6 -> 18.11.7
-Date: Wed, 22 Jul 2026 12:46:35 +0000
-Message-ID: <544519.r4754425795@nixpkgs.nixlore.dev>
-In-Reply-To: <544519@nixpkgs.nixlore.dev>
-References: <544519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.setFunctionArgs: preserve existing callable set attributes
+Date: Wed, 22 Jul 2026 12:47:23 +0000
+Message-ID: <544370.rc3630298586@nixpkgs.nixlore.dev>
+In-Reply-To: <544370.rc3629989202@nixpkgs.nixlore.dev>
+References: <544370@nixpkgs.nixlore.dev> <544370.rc3629989202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544519#pullrequestreview-4754425795
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544370#discussion_r3630298586
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/q b/q
 
-LGTM
+Wat!?
 
-Reviewed-by: osnyx <osnyx@users.noreply.github.com>
+I guess it's probably some profile file (for benchmarking). I'll delete it.
