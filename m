@@ -1,36 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] waytator: init at 1.2.4
-Date: Wed, 22 Jul 2026 01:19:28 +0000
-Message-ID: <540465.c5040759547@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 01:21:48 +0000
+Message-ID: <540465.r4750204387@nixpkgs.nixlore.dev>
 In-Reply-To: <540465@nixpkgs.nixlore.dev>
 References: <540465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540465#issuecomment-5040759547
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540465#pullrequestreview-4750204387
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+There's not a good way to add functionality to test if the resulting executable works during the build, but the code used to generate it looks fine.  I don't have a Wayland WM, but I'll take your word for it that it works.
 
-Command: `nixpkgs-review pr 540465`
-Commit: [`358494621fc331cc6dd67956d6a7f65ccd8154dd`](https://github.com/NixOS/nixpkgs/commit/358494621fc331cc6dd67956d6a7f65ccd8154dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/358494621fc331cc6dd67956d6a7f65ccd8154dd..pull/540465/head))
-Merge: [`9126571ce93a85297d5756db79b80667b1a96a00`](https://github.com/NixOS/nixpkgs/commit/9126571ce93a85297d5756db79b80667b1a96a00)
-
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/29882668119/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- waytator
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- waytator
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
