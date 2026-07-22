@@ -1,27 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] euro-office-documentserver: init at 9.3.7-1
-Date: Wed, 22 Jul 2026 15:04:46 +0000
-Message-ID: <504934.rc3631366888@nixpkgs.nixlore.dev>
-In-Reply-To: <504934.rc3031464568@nixpkgs.nixlore.dev>
-References: <504934@nixpkgs.nixlore.dev> <504934.rc3031464568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kasane: init at 0.6.0
+Date: Wed, 22 Jul 2026 21:11:19 +0000
+Message-ID: <504588.rc3633833335@nixpkgs.nixlore.dev>
+In-Reply-To: <504588.patch.c929ad77b83c@nixpkgs.nixlore.dev>
+References: <504588@nixpkgs.nixlore.dev> <504588.patch.c929ad77b83c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504934#discussion_r3631366888
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504588#discussion_r3633833335
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/eu/euro-office-documentserver/package.nix b/pkgs/by-name/eu/euro-office-documentserver/package.nix
-> @@ -0,0 +1,237 @@
+> diff --git a/pkgs/by-name/ka/kasane/package.nix b/pkgs/by-name/ka/kasane/package.nix
+> @@ -0,0 +1,105 @@
 > [...]
-> +      hash = "sha256-zbvAfaEzFf1f6WrKdeYeBZND4KEHdvsgX4OKlQ+49vQ=";
-> +    };
+> +  freetype,
+> +}:
 > +
-> +    buildPhase = ''
-> +      runHook preBuild
-> +      # nothing for now
-> +      runHook postBuild
-> +    '';
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  __structuredAttrs = true;
+> +
+> +  pname = "kasane";
+> +  version = "0.6.0";
 
-(there is a Makefile, but it's calling various FHS-centric tools, so we don't use it)
+The latest version is 0.7. LGTM otherwise
