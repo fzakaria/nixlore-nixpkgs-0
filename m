@@ -1,51 +1,30 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 0.0.61 -> 0.0.63
-Date: Wed, 22 Jul 2026 07:56:00 +0000
-Message-ID: <544469.patch.9fcb0693b8a6@nixpkgs.nixlore.dev>
-In-Reply-To: <544469@nixpkgs.nixlore.dev>
-References: <544469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha: 2.2.10 -> 2.3.0
+Date: Wed, 22 Jul 2026 07:58:14 +0000
+Message-ID: <544420.c5043348473@nixpkgs.nixlore.dev>
+In-Reply-To: <544420@nixpkgs.nixlore.dev>
+References: <544420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544469/commits/9fcb0693b8a6069464cf0bf91b508cd70be6645e
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544420#issuecomment-5043348473
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.63
-Diff: https://github.com/astral-sh/ty/compare/0.0.61...0.0.63
----
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 8e76a8c23f7b..b5081a0bf240 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -17,7 +17,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.61";
-+  version = "0.0.63";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-wmNYWfIdgNErP8rw7J43IsEyCg8YuQiaPHd34yzH92M=";
-+    hash = "sha256-Y4wTDSLjzjxgYCwrHwnf/2hDfwamgialmWre6ql6jI8=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-9hF5JxwCaARBwKaaNhfOzVL2CAp8EOrJ8nPIFLlkN9g=";
-+  cargoHash = "sha256-dW6GPbGoQ9Roo0GJA6zmFTZG+Fv36o7dKC5mvqaCJsc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = [ rust-jemalloc-sys ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
