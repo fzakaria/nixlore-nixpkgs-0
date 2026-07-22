@@ -1,38 +1,31 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] lib.makeScopeWithSplicing': make otherSplices optional
-Date: Wed, 22 Jul 2026 12:27:06 +0000
-Message-ID: <544532.patch.5eb60d94f053@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] lib.makeScopeWithSplicing': splice output upon spliced newScope
+Date: Wed, 22 Jul 2026 12:27:07 +0000
+Message-ID: <544532.patch.847558f690a5@nixpkgs.nixlore.dev>
 In-Reply-To: <544532@nixpkgs.nixlore.dev>
 References: <544532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544532/commits/5eb60d94f053e91fcda1a38ca8c2c3be3dd61f24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544532/commits/847558f690a5ad925c4cbdb588eb238f83967b1d
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/customisation.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ lib/customisation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 5fa7a0a863ac..3f9f94776263 100644
+index 3f9f94776263..c68691cbd299 100644
 --- a/lib/customisation.nix
 +++ b/lib/customisation.nix
-@@ -717,7 +717,14 @@ rec {
-       isNewScopeSpliced = removeAttrs (newScope.__spliced or { }) [ "hostTarget" ] != { };
-     in
-     {
--      otherSplices,
-+      otherSplices ? {
-+        selfBuildBuild = { };
-+        selfBuildHost = { };
-+        selfBuildTarget = { };
-+        selfHostHost = { };
-+        selfHostTarget = { };
-+        selfTargetTarget = { };
-+      },
-       # Attrs from `self` which won't be spliced.
-       # Avoid using keep, it's only used for a python hook workaround, added in PR #104201.
-       # ex: `keep = (self: { inherit (self) aAttr; })`
+@@ -755,7 +755,7 @@ rec {
+           selfTargetTarget,
+         }:
+         { },
+-      spliceOutput ? false,
++      spliceOutput ? isNewScopeSpliced,
+       splicedPackagesAttrName ? null,
+     }:
+     let
