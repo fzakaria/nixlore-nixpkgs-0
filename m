@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: rename derivation; remove rec; add version; reorganize
-Date: Wed, 22 Jul 2026 19:03:32 +0000
-Message-ID: <544574.c5050278142@nixpkgs.nixlore.dev>
-In-Reply-To: <544574@nixpkgs.nixlore.dev>
-References: <544574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hacompanion: 1.0.30 -> 1.1.0
+Date: Wed, 22 Jul 2026 19:05:24 +0000
+Message-ID: <544644.c5050298967@nixpkgs.nixlore.dev>
+In-Reply-To: <544644@nixpkgs.nixlore.dev>
+References: <544644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544574#issuecomment-5050278142
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544644#issuecomment-5050298967
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we're doing cleanup, we should consider doing `__structuredAttrs = true` and `strictDeps = true`.  I believe both are required for new packages nowadays?
+@nixOS/nixpkgs-merge-bot merge
