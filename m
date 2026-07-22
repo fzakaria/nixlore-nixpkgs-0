@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] home-assistant: 2026.7.2 -> 2026.7.3
-Date: Wed, 22 Jul 2026 12:46:11 +0000
-Message-ID: <544312.merged.1784724371@nixpkgs.nixlore.dev>
-In-Reply-To: <544312@nixpkgs.nixlore.dev>
-References: <544312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 18.11.6 -> 18.11.7
+Date: Wed, 22 Jul 2026 12:46:35 +0000
+Message-ID: <544519.r4754425795@nixpkgs.nixlore.dev>
+In-Reply-To: <544519@nixpkgs.nixlore.dev>
+References: <544519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544312
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544519#pullrequestreview-4754425795
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e24d087749400fac743ca1739cda45cf65677bf.
+Approved.
+
+LGTM
+
+Reviewed-by: osnyx <osnyx@users.noreply.github.com>
