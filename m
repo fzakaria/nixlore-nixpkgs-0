@@ -1,69 +1,80 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Pavlov: init at 0.2.0
-Date: Wed, 22 Jul 2026 12:55:43 +0000
-Message-ID: <544544.patch.8c7d6800455a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] AxeSMTP: init at 1.7.1
+Date: Wed, 22 Jul 2026 12:55:44 +0000
+Message-ID: <544544.patch.f9fdaeb2a346@nixpkgs.nixlore.dev>
 In-Reply-To: <544544@nixpkgs.nixlore.dev>
 References: <544544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544544/commits/8c7d6800455a67ea143ff2b9de5f7ceaf8231238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544544/commits/f9fdaeb2a3466a86f496b8664ab3d6bb43790d99
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/Pavlov/package.nix | 55 ++++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/pa/Pavlov/package.nix
+ pkgs/by-name/ax/AxeSMTP/package.nix | 66 +++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/ax/AxeSMTP/package.nix
 
-diff --git a/pkgs/by-name/pa/Pavlov/package.nix b/pkgs/by-name/pa/Pavlov/package.nix
+diff --git a/pkgs/by-name/ax/AxeSMTP/package.nix b/pkgs/by-name/ax/AxeSMTP/package.nix
 new file mode 100644
-index 000000000000..79348a915465
+index 000000000000..962df0e1051a
 --- /dev/null
-+++ b/pkgs/by-name/pa/Pavlov/package.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/by-name/ax/AxeSMTP/package.nix
+@@ -0,0 +1,66 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitLab,
++  Pavlov,
 +  arpa2cm,
 +  arpa2common,
 +  cmake,
-+  libkrb5,
-+  pkg-config,
++  doxygen,
++  graphviz,
++  libev,
++  openssl,
 +  python3,
++  quickmem,
++  ragel,
 +  nix-update-script,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "Pavlov";
-+  version = "0.2.0";
++  pname = "AxeSMTP";
++  version = "1.7.1";
 +
 +  src = fetchFromGitLab {
 +    owner = "arpa2";
-+    repo = "Pavlov";
++    repo = "AxeSMTP";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xBvQCusKzl1+SsRO/L6l/x5jZYhcjjSkW3a/4B+ZVMY=";
++    hash = "sha256-rdICjs9bJPyYhgifq055h0vbp4wD1GFRwZRkhiANT+o=";
 +  };
++
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [
++    Pavlov
 +    arpa2common
 +    cmake
-+    libkrb5
-+    pkg-config
++    doxygen
++    graphviz
 +    python3
++    ragel
 +  ];
 +
 +  buildInputs = [
 +    arpa2cm
 +    arpa2common
-+    libkrb5
++    libev
++    openssl
++    quickmem
 +  ];
 +
 +  prePatch = ''
++    sed -i -e 's/#include <stdbool.h>/#include <stdbool.h>\n#include <stdio.h>/' src/command.rl
 +    patchShebangs test
 +  '';
 +
@@ -72,8 +83,8 @@ index 000000000000..79348a915465
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Stimulus-response library and test program, based on a simple regular expression language";
-+    homepage = "https://gitlab.com/arpa2/Pavlov";
++    description = "Toolkit, including applications, for modifying SMTP traffic while passing through";
++    homepage = "https://gitlab.com/arpa2/AxeSMTP";
 +    # NO license yet? license = lib.licenses.bsd2;
 +    teams = with lib.teams; [ ngi ];
 +  };
