@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: avoid crashing when fds are closed during switch by using `systemd-run --wait --verbose` instead of `systemd-run --pipe`
-Date: Sat, 18 Jul 2026 23:37:22 +0000
-Message-ID: <506897.c5013365052@nixpkgs.nixlore.dev>
-In-Reply-To: <506897@nixpkgs.nixlore.dev>
-References: <506897@nixpkgs.nixlore.dev>
+Subject: Re: Consider replacing ofborg with builds in GitHub Actions?
+Date: Wed, 22 Jul 2026 10:20:50 +0000
+Message-ID: <506749.c5044656015@nixpkgs.nixlore.dev>
+In-Reply-To: <506749@nixpkgs.nixlore.dev>
+References: <506749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506897#issuecomment-5013365052
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506749#issuecomment-5044656015
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nixos-rebuild-target-host-interrupted
+It looks like ofborg is not working at the moment (at least, I'm no longer able to summon it in https://github.com/NixOS/nixpkgs/pull/540997) and I'm already missing it because for PRs targeting `staging`, nixpkgs-review is not really practical. I can see that mass-rebuild PRs have been discussed in this thread already, so I guess I'm just ranting, I just wanted to point out that a world without ofborg will take a bit of taking used to.
