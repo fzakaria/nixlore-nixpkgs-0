@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gnomeExtensions: bump 2026-07-19
+Subject: Re: [PATCH 0/1] microsoft-edge: 150.0.4078.65 -> 150.0.4078.83
 Date: Wed, 22 Jul 2026 17:20:00 +0000
-Message-ID: <543561.merged.1784740800@nixpkgs.nixlore.dev>
-In-Reply-To: <543561@nixpkgs.nixlore.dev>
-References: <543561@nixpkgs.nixlore.dev>
+Message-ID: <543583.c5049249935@nixpkgs.nixlore.dev>
+In-Reply-To: <543583@nixpkgs.nixlore.dev>
+References: <543583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543561
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543583#issuecomment-5049249935
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4334910758429a4752d1bf638835a207844ed7e.
+@NixOS/nixpkgs-merge-bot merge
