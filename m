@@ -1,50 +1,53 @@
-From: "KangaZero" <samuelyongw@gmail.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csvtk: 0.33.0 -> 0.37.0
-Date: Wed, 22 Jul 2026 02:28:44 +0000
-Message-ID: <544410.patch.03cc222adec0@nixpkgs.nixlore.dev>
-In-Reply-To: <544410@nixpkgs.nixlore.dev>
-References: <544410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rounded-mgenplus: use mirror URL, modernize, add shadowrz to maintainers
+Date: Wed, 22 Jul 2026 02:29:03 +0000
+Message-ID: <544411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544410/commits/03cc222adec0847edac182176d0d380ab67d7bfc
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544411
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skip TestMutate3: v0.37.0's mutate3 expression engine (expr-lang 1.17.7)
-makes len() count runes instead of bytes, but the upstream test still
-asserts the old byte-length value and there is no CI to catch it.
----
- pkgs/by-name/cs/csvtk/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Closes #473116
 
-diff --git a/pkgs/by-name/cs/csvtk/package.nix b/pkgs/by-name/cs/csvtk/package.nix
-index 8798fb96b7de..dc7e47931040 100644
---- a/pkgs/by-name/cs/csvtk/package.nix
-+++ b/pkgs/by-name/cs/csvtk/package.nix
-@@ -7,7 +7,7 @@
-   buildPackages,
- }:
- let
--  version = "0.33.0";
-+  version = "0.37.0";
- in
- buildGoModule {
-   pname = "csvtk";
-@@ -17,10 +17,13 @@ buildGoModule {
-     owner = "shenwei356";
-     repo = "csvtk";
-     tag = "v${version}";
--    hash = "sha256-Zacs1hw4pryVNxnrkLIoBNWo0jcKjtYdx6kW2LTFEIs=";
-+    hash = "sha256-dpWxLOckdA0tNhSM8wGqBag/cXmMFhonybN+W1+KBXA=";
-   };
- 
--  vendorHash = "sha256-T9flXxly3i8SKQlhp4AF2FNCqgcnGAHxv5b7nqzM3DI=";
-+  vendorHash = "sha256-wi7WPwCg0MoNxgCLZO1UxG4M0g/Vo/GCiCGu8c5avyU=";
-+
-+  # stale upstream test: asserts byte length, but expr-lang now returns rune count
-+  checkFlags = [ "-skip=TestMutate3" ];
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Part of #471645 + #495640
+
+Since the original maintainer https://github.com/mnacamura have no activities in 2025 and 2026, I decided to maintain it.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544411
+base-commit: 50d42ac22d5a766d5f725bc01d72af5ef78231aa
