@@ -1,23 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: allow long-running backups
-Date: Wed, 22 Jul 2026 05:15:17 +0000
-Message-ID: <544398.rc3627638624@nixpkgs.nixlore.dev>
-In-Reply-To: <544398.rc3626857203@nixpkgs.nixlore.dev>
-References: <544398@nixpkgs.nixlore.dev> <544398.rc3626857203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-explorer: 0-unstable-2026-07-16 -> 0-unstable-2026-07-21
+Date: Wed, 22 Jul 2026 05:16:41 +0000
+Message-ID: <544396.r4751216171@nixpkgs.nixlore.dev>
+In-Reply-To: <544396@nixpkgs.nixlore.dev>
+References: <544396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544398#discussion_r3627638624
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544396#pullrequestreview-4751216171
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-> @@ -166,6 +166,8 @@ let
->        serviceConfig = {
->          User = cfg.user;
->          Group = cfg.group;
-> +        # Allow the job to run as long as it needs to.
-> +        Type = "oneshot";
+Approved.
 
-But the service doesn't specify a timeout, does it?
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
