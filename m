@@ -1,15 +1,17 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nu-lint: 1.2.1 -> 1.3.0
-Date: Wed, 22 Jul 2026 11:56:34 +0000
-Message-ID: <544071.c5045476621@nixpkgs.nixlore.dev>
-In-Reply-To: <544071@nixpkgs.nixlore.dev>
-References: <544071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.setFunctionArgs: preserve existing callable set attributes
+Date: Wed, 22 Jul 2026 11:57:22 +0000
+Message-ID: <544370.rc3629989202@nixpkgs.nixlore.dev>
+In-Reply-To: <544370.r4754054485@nixpkgs.nixlore.dev>
+References: <544370@nixpkgs.nixlore.dev> <544370.r4754054485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544071#issuecomment-5045476621
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544370#discussion_r3629989202
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Iirc the fetcher downloads the source code tarball from the tag, not from the release so it builds just fine.
+> diff --git a/q b/q
+
+issue: accidentally committed file?
