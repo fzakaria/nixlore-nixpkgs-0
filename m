@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/67] fluent-gtk-theme: remove
-Date: Wed, 22 Jul 2026 15:57:16 +0000
-Message-ID: <544598.patch.1f5996fd4022@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/67] graphite-gtk-theme: remove
+Date: Wed, 22 Jul 2026 15:57:17 +0000
+Message-ID: <544598.patch.2604a1bbe590@nixpkgs.nixlore.dev>
 In-Reply-To: <544598@nixpkgs.nixlore.dev>
 References: <544598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/1f5996fd40228f5958b40022af6dcc60a568ddd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/2604a1bbe590a584dab9f6f48fa24448810cfc80
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Depends on gtk-engine-murrine, which is being removed from nixpkgs.
 ---
- pkgs/by-name/fl/fluent-gtk-theme/package.nix | 111 -------------------
- pkgs/top-level/aliases.nix                   |   1 +
- 2 files changed, 1 insertion(+), 111 deletions(-)
- delete mode 100644 pkgs/by-name/fl/fluent-gtk-theme/package.nix
+ .../by-name/gr/graphite-gtk-theme/package.nix | 128 ------------------
+ pkgs/top-level/aliases.nix                    |   1 +
+ 2 files changed, 1 insertion(+), 128 deletions(-)
+ delete mode 100644 pkgs/by-name/gr/graphite-gtk-theme/package.nix
 
-diff --git a/pkgs/by-name/fl/fluent-gtk-theme/package.nix b/pkgs/by-name/fl/fluent-gtk-theme/package.nix
+diff --git a/pkgs/by-name/gr/graphite-gtk-theme/package.nix b/pkgs/by-name/gr/graphite-gtk-theme/package.nix
 deleted file mode 100644
-index 5bbc44052e29..000000000000
---- a/pkgs/by-name/fl/fluent-gtk-theme/package.nix
+index a8fa671fa15f..000000000000
+--- a/pkgs/by-name/gr/graphite-gtk-theme/package.nix
 +++ /dev/null
-@@ -1,111 +0,0 @@
+@@ -1,128 +0,0 @@
 -{
 -  lib,
 -  stdenvNoCC,
@@ -37,10 +37,14 @@ index 5bbc44052e29..000000000000
 -  colorVariants ? [ ], # default: all
 -  sizeVariants ? [ ], # default: standard
 -  tweaks ? [ ],
+-  wallpapers ? false,
+-  withGrub ? false,
+-  grubScreens ? [ ], # default: 1080p
 -}:
 -
 -let
--  pname = "fluent-gtk-theme";
+-  pname = "graphite-gtk-theme";
+-
 -in
 -lib.checkListOfEnum "${pname}: theme variants"
 -  [
@@ -52,47 +56,45 @@ index 5bbc44052e29..000000000000
 -    "yellow"
 -    "green"
 -    "teal"
--    "grey"
+-    "blue"
 -    "all"
 -  ]
 -  themeVariants
 -  lib.checkListOfEnum
 -  "${pname}: color variants"
--  [
--    "standard"
--    "light"
--    "dark"
--  ]
+-  [ "standard" "light" "dark" ]
 -  colorVariants
 -  lib.checkListOfEnum
 -  "${pname}: size variants"
--  [
--    "standard"
--    "compact"
--  ]
+-  [ "standard" "compact" ]
 -  sizeVariants
 -  lib.checkListOfEnum
 -  "${pname}: tweaks"
 -  [
--    "solid"
+-    "nord"
+-    "black"
+-    "darker"
+-    "rimless"
+-    "normal"
 -    "float"
--    "round"
--    "blur"
--    "noborder"
--    "square"
+-    "colorful"
 -  ]
 -  tweaks
+-  lib.checkListOfEnum
+-  "${pname}: grub screens"
+-  [ "1080p" "2k" "4k" ]
+-  grubScreens
 -
 -  stdenvNoCC.mkDerivation
--  (finalAttrs: {
+-  rec {
 -    inherit pname;
--    version = "2025-04-17";
+-    version = "2025-07-06";
 -
 -    src = fetchFromGitHub {
 -      owner = "vinceliuice";
--      repo = "fluent-gtk-theme";
--      rev = finalAttrs.version;
--      hash = "sha256-AaFj9lG9lWg0a0ksJ0ufoUpsunR3uDhcdb7oSrvAmPI=";
+-      repo = "graphite-gtk-theme";
+-      rev = version;
+-      hash = "sha256-TOIpQTYg+1DX/Tq5BMygxbUC0NpzPWBGDtOnnT55c1w=";
 -    };
 -
 -    nativeBuildInputs = [
@@ -100,22 +102,41 @@ index 5bbc44052e29..000000000000
 -      sassc
 -    ];
 -
--    propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+-    propagatedUserEnvPkgs = [
+-      gtk-engine-murrine
+-    ];
 -
 -    postPatch = ''
--      patchShebangs install.sh
+-      patchShebangs install.sh wallpaper/install-wallpapers.sh
+-
+-      substituteInPlace wallpaper/install-wallpapers.sh \
+-       --replace-fail /usr/share $out/share \
+-       --replace-fail '[[ "$UID" -eq "$ROOT_UID" ]]' true
 -    '';
 -
 -    installPhase = ''
 -      runHook preInstall
 -
--      name= HOME="$TMPDIR" ./install.sh \
+-      name= ./install.sh \
 -        ${lib.optionalString (themeVariants != [ ]) "--theme " + toString themeVariants} \
 -        ${lib.optionalString (colorVariants != [ ]) "--color " + toString colorVariants} \
 -        ${lib.optionalString (sizeVariants != [ ]) "--size " + toString sizeVariants} \
 -        ${lib.optionalString (tweaks != [ ]) "--tweaks " + toString tweaks} \
--        --icon nixos \
 -        --dest $out/share/themes
+-
+-      ${lib.optionalString wallpapers "sh -x wallpaper/install-wallpapers.sh"}
+-
+-      ${lib.optionalString withGrub ''
+-        (
+-        cd other/grub2
+-
+-        patchShebangs install.sh
+-
+-        ./install.sh --justcopy --dest $out/share/grub/themes \
+-          ${lib.optionalString (builtins.elem "nord" tweaks) "--theme nord"} \
+-          ${lib.optionalString (grubScreens != [ ]) "--screen " + toString grubScreens}
+-        )
+-      ''}
 -
 -      jdupes --quiet --link-soft --recurse $out/share
 -
@@ -125,26 +146,22 @@ index 5bbc44052e29..000000000000
 -    passthru.updateScript = gitUpdater { };
 -
 -    meta = {
--      description = "Fluent design gtk theme";
--      changelog = "https://github.com/vinceliuice/Fluent-gtk-theme/releases/tag/${finalAttrs.version}";
--      homepage = "https://github.com/vinceliuice/Fluent-gtk-theme";
+-      description = "Flat Gtk+ theme based on Elegant Design";
+-      homepage = "https://github.com/vinceliuice/Graphite-gtk-theme";
 -      license = lib.licenses.gpl3Only;
 -      platforms = lib.platforms.unix;
--      maintainers = with lib.maintainers; [
--        luftmensch-luftmensch
--        romildo
--      ];
+-      maintainers = [ lib.maintainers.romildo ];
 -    };
--  })
+-  }
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ce1939454086..0d2d6f5a4bf3 100644
+index 0d2d6f5a4bf3..1689374129f2 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -834,6 +834,7 @@ mapAliases {
-   fltk13-minimal = warnAlias "'fltk13-minimal' has been renamed to 'fltk_1_3-minimal'" fltk_1_3-minimal; # Added 2026-01-14
-   fltk14 = warnAlias "'fltk14' has been renamed to 'fltk_1_4'" fltk_1_4; # Added 2026-01-14
-   fltk14-minimal = warnAlias "'fltk14-minimal' has been renamed to 'fltk_1_4-minimal'" fltk_1_4-minimal; # Added 2026-01-14
-+  fluent-gtk-theme = throw "'fluent-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-   flut-renamer = throw "flut-renamer is unmaintained and has been removed"; # Added 2025-08-26
-   flutter324 = throw "flutter324 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2025-10-28
-   flutter326 = throw "flutter326 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2025-06-08
+@@ -1031,6 +1031,7 @@ mapAliases {
+   gradleGen = throw "'gradleGen' has been moved to `gradle-packages.mkGradle`."; # Added 2025-11-02
+   grafana_reporter = throw "'grafana_reporter' has been renamed to/replaced by 'grafana-reporter'"; # Converted to throw 2025-10-27
+   graphia = throw "'graphia' has been removed due to being unmaintained and broken"; # Added 2026-05-05
++  graphite-gtk-theme = throw "'graphite-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   graphite-kde-theme = throw "'graphite-kde-theme' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+   gringo = throw "'gringo' has been renamed to/replaced by 'clingo'"; # Converted to throw 2025-10-27
+   grub2_full = throw "'grub2_full' has been renamed to/replaced by 'grub2'"; # Converted to throw 2025-10-27
