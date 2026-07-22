@@ -1,15 +1,19 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotlsaflare: 2.8.3 -> 2.8.4
-Date: Wed, 22 Jul 2026 16:47:09 +0000
-Message-ID: <544586.c5048931864@nixpkgs.nixlore.dev>
-In-Reply-To: <544586@nixpkgs.nixlore.dev>
-References: <544586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd-boot: use correct flag for EFI variables
+Date: Wed, 22 Jul 2026 16:51:42 +0000
+Message-ID: <544611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544586#issuecomment-5048931864
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544611
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+systemd 258 changed this flag to a form that takes a boolean. This can be used to force EFI variable enrollment inside chroot and container environments.
+
+https://github.com/systemd/systemd/commit/bbeeea43625d22d2ab92b26ed93378acbad8ca66
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544611
+base-commit: a99ebbea5c500657b2b86db273c0a8e7b3f69b8f
