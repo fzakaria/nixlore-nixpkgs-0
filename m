@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/67] solarc-gtk-theme: remove
-Date: Wed, 22 Jul 2026 15:57:54 +0000
-Message-ID: <544598.patch.dab587959756@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/67] stilo-themes: remove
+Date: Wed, 22 Jul 2026 15:57:55 +0000
+Message-ID: <544598.patch.201021167b16@nixpkgs.nixlore.dev>
 In-Reply-To: <544598@nixpkgs.nixlore.dev>
 References: <544598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/dab5879597564d357b72bd149f15276a53b6044b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598/commits/201021167b1625e7d183934721a72378253d9ed6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,72 +14,72 @@ Content-Transfer-Encoding: 8bit
 
 Depends on gtk-engine-murrine, which is being removed from nixpkgs.
 ---
- pkgs/by-name/so/solarc-gtk-theme/package.nix | 46 --------------------
- pkgs/top-level/aliases.nix                   |  1 +
+ pkgs/by-name/st/stilo-themes/package.nix | 46 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
  2 files changed, 1 insertion(+), 46 deletions(-)
- delete mode 100644 pkgs/by-name/so/solarc-gtk-theme/package.nix
+ delete mode 100644 pkgs/by-name/st/stilo-themes/package.nix
 
-diff --git a/pkgs/by-name/so/solarc-gtk-theme/package.nix b/pkgs/by-name/so/solarc-gtk-theme/package.nix
+diff --git a/pkgs/by-name/st/stilo-themes/package.nix b/pkgs/by-name/st/stilo-themes/package.nix
 deleted file mode 100644
-index 3062aedc3d0e..000000000000
---- a/pkgs/by-name/so/solarc-gtk-theme/package.nix
+index 71cabb5c2cd5..000000000000
+--- a/pkgs/by-name/st/stilo-themes/package.nix
 +++ /dev/null
 @@ -1,46 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
--  autoconf,
--  automake,
--  pkg-config,
+-  meson,
+-  ninja,
+-  sassc,
+-  gdk-pixbuf,
+-  librsvg,
+-  gtk_engines,
 -  gtk-engine-murrine,
--  gtk3,
 -}:
 -
--stdenv.mkDerivation {
--  pname = "solarc-gtk-theme";
--  version = "1.0.2";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "stilo-themes";
+-  version = "4.0";
 -
 -  src = fetchFromGitHub {
--    owner = "schemar";
--    repo = "solarc-theme";
--    rev = "d1eb117325b8e5085ecaf78df2eb2413423fc643";
--    sha256 = "005b66whyxba3403yzykpnlkz0q4m154pxpb4jzcny3fggy9r70s";
+-    owner = "lassekongo83";
+-    repo = "stilo-themes";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-YKEDXrOAn7pGWb0VcOx7cKHnuX120yPzqtUVnzyLrDQ=";
 -  };
 -
 -  nativeBuildInputs = [
--    autoconf
--    automake
--    pkg-config
--    gtk3
+-    meson
+-    ninja
+-    sassc
 -  ];
 -
--  propagatedUserEnvPkgs = [
--    gtk-engine-murrine
--    gtk3
+-  buildInputs = [
+-    gdk-pixbuf
+-    librsvg
+-    gtk_engines
 -  ];
 -
--  buildPhase = ''
--    ./autogen.sh --prefix=$out
--  '';
+-  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
 -
 -  meta = {
--    description = "Solarized version of the Arc theme";
--    homepage = "https://github.com/schemar/solarc-theme";
--    license = lib.licenses.gpl3;
--    maintainers = [ ];
+-    description = "Minimalistic GTK, gnome shell and Xfce themes";
+-    homepage = "https://github.com/lassekongo83/stilo-themes";
+-    license = lib.licenses.gpl3Only;
 -    platforms = lib.platforms.linux;
+-    maintainers = [ lib.maintainers.romildo ];
 -  };
--}
+-})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 2627a555bfa1..ed44f917722a 100644
+index ed44f917722a..1a3eef8c573b 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2185,6 +2185,7 @@ mapAliases {
-   snort2 = throw "snort2 has been removed as it is deprecated and unmaintained by upstream. Consider using snort (snort3) package instead."; # 2025-05-21
-   snowblind = throw "'snowblind' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-   snowman = throw "snowman has been removed as it is unmaintained by upstream"; # 2025-10-12
-+  solarc-gtk-theme = throw "'solarc-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-   soldat-unstable = throw "'soldat-unstable' has been renamed to/replaced by 'opensoldat'"; # Converted to throw 2025-10-27
-   somatic-sniper = throw "somatic-sniper has been removed as it was archived in 2020 and fails to build."; # Added 2025-10-14
-   sonusmix = throw "'sonusmix' has been removed due to lack of maintenance"; # Added 2025-08-27
+@@ -2254,6 +2254,7 @@ mapAliases {
+   steamPackages.steam-fhsenv = throw "'steamPackages.steam-fhsenv' has been renamed to/replaced by 'steam'"; # Converted to throw 2025-10-27
+   steamPackages.steam-fhsenv-small = throw "'steamPackages.steam-fhsenv-small' has been renamed to/replaced by 'steam'"; # Converted to throw 2025-10-27
+   steamPackages.steamcmd = throw "'steamPackages.steamcmd' has been renamed to/replaced by 'steamcmd'"; # Converted to throw 2025-10-27
++  stilo-themes = throw "'stilo-themes' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   storeBackup = storebackup; # Added 2026-07-05
+   StormLib = throw "'StormLib' has been renamed to/replaced by 'stormlib'"; # Converted to throw 2025-10-27
+   stract = throw "'stract' has been removed because the upstream project was archived on 2026-04-02"; # Added 2026-07-28
