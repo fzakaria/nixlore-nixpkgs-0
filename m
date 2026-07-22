@@ -1,13 +1,13 @@
-From: "salva09" <salva09@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/oo7: module improvements
-Date: Wed, 22 Jul 2026 02:07:13 +0000
-Message-ID: <544377.rc3626911467@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 02:12:10 +0000
+Message-ID: <544377.rc3626927270@nixpkgs.nixlore.dev>
 In-Reply-To: <544377.rc3626725513@nixpkgs.nixlore.dev>
 References: <544377@nixpkgs.nixlore.dev> <544377.rc3626725513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544377#discussion_r3626911467
-X-GitHub-Login: salva09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544377#discussion_r3626927270
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        capabilities = "cap_ipc_lock=ep";
 > +        capabilities = "cap_ipc_lock=+ep";
 
-Yes, I'm using this pr as the flake input, which should have a fairly recent snapshot of master from today
+can you share the contents of this service?
