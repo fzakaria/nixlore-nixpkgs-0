@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] monero-cli: 0.18.5.0 -> 0.18.5.1; monero-gui: 0.18.5.0 -> 0.18.5.1
-Date: Wed, 22 Jul 2026 12:07:47 +0000
-Message-ID: <544464.merged.1784722067@nixpkgs.nixlore.dev>
-In-Reply-To: <544464@nixpkgs.nixlore.dev>
-References: <544464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wowup-cf: 2.22.0 -> 2.23.0
+Date: Wed, 22 Jul 2026 12:08:25 +0000
+Message-ID: <544492.r4754131229@nixpkgs.nixlore.dev>
+In-Reply-To: <544492@nixpkgs.nixlore.dev>
+References: <544492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544464
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544492#pullrequestreview-4754131229
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a38224dc3838f74aface31cfe32e6e8866975007.
+Approved.
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>
