@@ -1,65 +1,57 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mcron: 1.2.1 -> 1.2.3
-Date: Wed, 22 Jul 2026 22:56:52 +0000
-Message-ID: <543593.c5052455342@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 22:59:19 +0000
+Message-ID: <543593.c5052471108@nixpkgs.nixlore.dev>
 In-Reply-To: <543593@nixpkgs.nixlore.dev>
 References: <543593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543593#issuecomment-5052455342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543593#issuecomment-5052471108
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+On darwin:
+```
+% cat /nix/var/nix/builds/nix-3201-1528908084/mcron-1.2.3/tests/vixie-specification.log
+test-name: #f
+location: ./tests/vixie-specification.scm:70
+source:
++ (test-assert
++  "User schedule has exactly 2 matching jobs"
++  (lset= string=?
++         '("cd / && run baz" "foo -x /tmp/example || bar")
++         (map job:displayable (schedule-user schedule))))
+actual-value: #t
+result: PASS
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+test-name: #f
+location: ./tests/vixie-specification.scm:76
+source:
++ (test-assert
++  "Job environment matches configuration"
++  (every (lambda (j)
++           (lset= equal? '(("FOO" . "x") ("BAR" . "y")) (job:environment j)))
++         (schedule-user schedule)))
+actual-value: #t
+result: PASS
 
-Command: `nixpkgs-review pr 543593`
-Commit: `433f89b70828da5c4a12f9fd5873510ca0d14b8e`
+Backtrace:
+           7 (primitive-load "/nix/var/nix/builds/nix-3201-1528908084/mcron-1.2.3/./build-aux/test-driver.scm")
+In ice-9/eval.scm:
+    619:8  6 (_ #(#(#<directory (guile-user) 10537bc80> ((() "./tests/vixie-specification.scm") (expect-failure . "no") (enable-hard-errors . "yes") (color-tests . "yes") (trs-file . "tests/vixie-specification.trs") (log-file . "tests/vixie-specification.log") (test-name . "tests/vixie-specification.scm"))) #<procedure option (a b)>))
+    619:8  5 (_ #(#(#(#(#(#(#(#(#<directory (guile-user) 10537bc80> ("./tests/vixie-specification.scm") #<procedure option (a b)> ((() "./tests/vixie-specification.scm") (expect-failure . "no") (enable-hard-errors . "yes") (color-tests . "yes") (trs-file . "tests/vixie-specification.trs") (log-file . "tests/vixie-specification.log") (test-name . "tests/vixie-specification.scm")))) #<procedure failure ()>) "./tests/vixie-specification.scm" ()) "./tests/vixie-specification.scm") ()) #<ou?> ?) ?))
+In ice-9/boot-9.scm:
+    161:2  4 (with-fluid* _ _ _)
+In unknown file:
+           3 (primitive-load "./tests/vixie-specification.scm")
+In ice-9/boot-9.scm:
+    151:2  2 (dynamic-wind #<procedure 106032d40 at ice-9/boot-9.scm:818:2 _> #<procedure 106032d20 at ice-9/eval.scm:330:13 ()> #<procedure 106032d00 at ice-9/eval.scm:330:13 ()>)
+In ice-9/eval.scm:
+    619:8  1 (_ #(#(#<directory (guile-user) 10537bc80>)))
+In mcron/vixie-specification.scm:
+   188:17  0 (_ _ 11 . _)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mcron
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mcron
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- mcron
-
----
-
-mcron
-<pre>PASS: tests/job-specifier.scm - job: string action
-PASS: tests/job-specifier.scm - job: user name
-PASS: tests/utils.scm - mcron-error: exit code
-PASS: tests/utils.scm - mcron-error: output
-PASS: tests/utils.scm - mcron-error: output no-exit
-PASS: tests/utils.scm - mcron-error: only stderr
-PASS: tests/utils.scm - show-version
-PASS: tests/utils.scm - show-package-information
-PASS: tests/utils.scm - get-user: uid
-PASS: tests/utils.scm - get-user: name
-PASS: tests/utils.scm - get-user: passwd entry
-PASS: tests/utils.scm - get-user: invalid uid
-PASS: tests/utils.scm - get-user: invalid spec
-PASS: tests/vixie-specification.scm - User schedule has exactly 2 matching jobs
-PASS: tests/vixie-specification.scm - Job environment matches configuration
-make[2]: *** [Makefile:1574: tests/vixie-specification.log] Error 1
-make[2]: Leaving directory &#x27;/nix/var/nix/builds/nix-97507-3372936101/mcron-1.2.3&#x27;
-make[1]: *** [Makefile:1556: check-TESTS] Error 2
-make[1]: Leaving directory &#x27;/nix/var/nix/builds/nix-97507-3372936101/mcron-1.2.3&#x27;
-make: *** [Makefile:1777: check-am] Error 2</pre>
+mcron/vixie-specification.scm:188:17: Throw to key `mcron-error' with args `(11 "file-TUcnPo:4: Bad job line in /etc/crontab.")'.
+```
