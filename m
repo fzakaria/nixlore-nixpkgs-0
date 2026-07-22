@@ -1,16 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: added a method to exclude packages from TeX Live collections
-Date: Mon, 20 Jul 2026 19:42:54 +0000
-Message-ID: <523729.c5026457187@nixpkgs.nixlore.dev>
-In-Reply-To: <523729@nixpkgs.nixlore.dev>
-References: <523729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smithy-language-server: init at 0.9.0
+Date: Wed, 22 Jul 2026 12:32:56 +0000
+Message-ID: <523679.c5045805614@nixpkgs.nixlore.dev>
+In-Reply-To: <523679@nixpkgs.nixlore.dev>
+References: <523679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523729#issuecomment-5026457187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523679#issuecomment-5045805614
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Successfully created backport PR for `release-26.05`:
-- #543957
+- #544533
