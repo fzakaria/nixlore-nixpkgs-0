@@ -1,15 +1,16 @@
-From: "ayushthoren" <ayushthoren@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: fix libxkbcommon runtime lookup
-Date: Wed, 22 Jul 2026 06:40:35 +0000
-Message-ID: <543444.c5042729499@nixpkgs.nixlore.dev>
-In-Reply-To: <543444@nixpkgs.nixlore.dev>
-References: <543444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nocturne: 1.3.2 -> 1.4.2
+Date: Wed, 22 Jul 2026 07:13:37 +0000
+Message-ID: <543535.c5042982993@nixpkgs.nixlore.dev>
+In-Reply-To: <543535@nixpkgs.nixlore.dev>
+References: <543535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543444#issuecomment-5042729499
-X-GitHub-Login: ayushthoren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543535#issuecomment-5042982993
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified that the patch still applies cleanly for kitty version `0.48.0`.
+https://github.com/Jeffser/Nocturne/releases/tag/1.4.1
+https://github.com/Jeffser/Nocturne/releases/tag/1.4.2
