@@ -1,17 +1,22 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-fish: unstable-2022-03-27 -> 8
-Date: Wed, 22 Jul 2026 07:22:10 +0000
-Message-ID: <543815.c5043049907@nixpkgs.nixlore.dev>
-In-Reply-To: <543815@nixpkgs.nixlore.dev>
-References: <543815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgrade Nginx upstream recommend settings to use HTTP/2
+Date: Wed, 22 Jul 2026 07:40:40 +0000
+Message-ID: <543721.c5043200157@nixpkgs.nixlore.dev>
+In-Reply-To: <543721@nixpkgs.nixlore.dev>
+References: <543721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543815#issuecomment-5043049907
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543721#issuecomment-5043200157
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks!
+Hi,
 
-You're welcome :)
+For help you release note is here :
+
+- https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2605.section.md (26.05 if you want to backport)
+- https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2611.section.md (26.11 Master)
+
+Best Regards
