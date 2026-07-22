@@ -1,42 +1,48 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] logo-ls-modernized: init at 1.3.7
-Date: Wed, 22 Jul 2026 21:06:08 +0000
-Message-ID: <544141.c5051556203@nixpkgs.nixlore.dev>
-In-Reply-To: <544141@nixpkgs.nixlore.dev>
-References: <544141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] geoserver: 2.28.4 -> 3.0.0
+Date: Wed, 22 Jul 2026 21:08:32 +0000
+Message-ID: <544111.c5051580932@nixpkgs.nixlore.dev>
+In-Reply-To: <544111@nixpkgs.nixlore.dev>
+References: <544111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544141#issuecomment-5051556203
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544111#issuecomment-5051580932
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/0c061997628dbece90e5d49173c96287b2d532ce) · 88cc2017b8412e0b62c0f2d04ae91a5d7e611984 → 0406fa92943d51f965064e92e163cb41fceaad2a
+## :white_check_mark: `nixpkgs-review` result
 
-Expand this for a reproducible command.
-```sh
-npb --base 88cc2017b8412e0b62c0f2d04ae91a5d7e611984 --head 8ad888d31280416debea7b336f33cea4c101c118 --patch 8ad888d31280416debea7b336f33cea4c101c118...0406fa92943d51f965064e92e163cb41fceaad2a -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ⏩ = didn't try to build
-- ❔ = couldn't try to build
-- ➖ = doesn't exist
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
+Command: `nixpkgs-review pr 544111`
+Commit: [`431a390b3748f3bce744d76f32262c5549621d9e`](https://github.com/NixOS/nixpkgs/commit/431a390b3748f3bce744d76f32262c5549621d9e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/431a390b3748f3bce744d76f32262c5549621d9e..pull/544111/head))
+Merge: [`7c563ab81ef6b91f8e1b5a79155ba9921255c723`](https://github.com/NixOS/nixpkgs/commit/7c563ab81ef6b91f8e1b5a79155ba9921255c723)
+
+Logs: https://github.com/autra/nixpkgs-review-gha/actions/runs/29957694179/attempts/1
+
+---
 ### `x86_64-linux`
 
-➖ → ✅ · 1 package
-- `logo-ls-modernized`
+  :white_check_mark: 1 package built:
 
+- geoserver
+
+---
 ### `aarch64-linux`
 
-➖ → ✅ · 1 package
-- `logo-ls-modernized`
+  :white_check_mark: 1 package built:
 
-### `aarch64-darwin`
+- geoserver
 
-➖ → ✅ · 1 package
-- `logo-ls-modernized`
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- geoserver
