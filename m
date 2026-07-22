@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aonsoku: 0.14.0 -> 0.15.0
-Date: Wed, 22 Jul 2026 09:07:16 +0000
-Message-ID: <543259.c5043975377@nixpkgs.nixlore.dev>
-In-Reply-To: <543259@nixpkgs.nixlore.dev>
-References: <543259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellModules.darcs: drop unused fgl
+Date: Wed, 22 Jul 2026 09:49:36 +0000
+Message-ID: <543351.c5044362796@nixpkgs.nixlore.dev>
+In-Reply-To: <543351@nixpkgs.nixlore.dev>
+References: <543351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543259#issuecomment-5043975377
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543351#issuecomment-5044362796
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544484
+I believe you will struggle to measure a performance difference beyond the margin of error & it is more consistent with the rest of the code style & more maintainable.
