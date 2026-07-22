@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcanist: restore, on new upstream, in by-name form
-Date: Wed, 22 Jul 2026 23:39:33 +0000
-Message-ID: <544681.merged.1784763573@nixpkgs.nixlore.dev>
-In-Reply-To: <544681@nixpkgs.nixlore.dev>
-References: <544681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvfs: init at 0.1.0
+Date: Wed, 22 Jul 2026 23:40:38 +0000
+Message-ID: <544691.c5052738450@nixpkgs.nixlore.dev>
+In-Reply-To: <544691@nixpkgs.nixlore.dev>
+References: <544691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544681
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544691#issuecomment-5052738450
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2526016ba5d102028225a372d676f639e22ae5d1.
+Hi Guibi1, are you also volunteering to maintain this package?  We've got a lot of packages and too many of them already don't have maintainers.  If you want to add yourself as a maintainer, see [`maintainers/README.md`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer).
