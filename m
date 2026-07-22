@@ -1,22 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi-ffmpeg-codecs: use stdenvNoCC and fix path for aarch64
-Date: Wed, 22 Jul 2026 13:39:09 +0000
-Message-ID: <544196.rc3630680900@nixpkgs.nixlore.dev>
-In-Reply-To: <544196.rc3624126201@nixpkgs.nixlore.dev>
-References: <544196@nixpkgs.nixlore.dev> <544196.rc3624126201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] context7-mcp: 3.2.3 -> 3.2.4
+Date: Wed, 22 Jul 2026 13:39:58 +0000
+Message-ID: <544529.c5046610375@nixpkgs.nixlore.dev>
+In-Reply-To: <544529@nixpkgs.nixlore.dev>
+References: <544529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544196#discussion_r3630680900
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544529#issuecomment-5046610375
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vivaldi-ffmpeg-codecs/package.nix b/pkgs/by-name/vi/vivaldi-ffmpeg-codecs/package.nix
-> @@ -2,7 +2,7 @@
->    fetchurl,
->    lib,
->    squashfsTools,
-> -  stdenv,
-
-Oh! Thank you.
+@NixOS/nixpkgs-merge-bot merge
