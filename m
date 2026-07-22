@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openiscsi: 2.1.11 -> 2.1.12
-Date: Wed, 22 Jul 2026 15:58:52 +0000
-Message-ID: <542354.merged.1784735932@nixpkgs.nixlore.dev>
-In-Reply-To: <542354@nixpkgs.nixlore.dev>
-References: <542354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Cosmic stable 1.3.0
+Date: Wed, 22 Jul 2026 16:11:34 +0000
+Message-ID: <542063.c5048564008@nixpkgs.nixlore.dev>
+In-Reply-To: <542063@nixpkgs.nixlore.dev>
+References: <542063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542354
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542063#issuecomment-5048564008
+X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f9a49b49c23221a9d802878db02b2b51cc6ea1f.
+The wallpaper issue seems to be the same as https://github.com/NixOS/nixpkgs/issues/508831 (tl;dr: I wouldn't worry about it for this version update)
