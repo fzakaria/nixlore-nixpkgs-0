@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylink-square: 2.0.0 -> 2.0.1
-Date: Sun, 05 Jul 2026 17:32:24 +0000
-Message-ID: <440700.closed.1783272744@nixpkgs.nixlore.dev>
-In-Reply-To: <440700@nixpkgs.nixlore.dev>
-References: <440700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.colorize-pinyin: init at 2.1.1
+Date: Wed, 22 Jul 2026 10:05:51 +0000
+Message-ID: <440688.rc3629334904@nixpkgs.nixlore.dev>
+In-Reply-To: <440688.patch.df39ffcf5ca3@nixpkgs.nixlore.dev>
+References: <440688@nixpkgs.nixlore.dev> <440688.patch.df39ffcf5ca3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440700
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440688#discussion_r3629334904
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/colorize-pinyin/default.nix b/pkgs/development/python-modules/colorize-pinyin/default.nix
+
+```suggestion
+
+  nativeCheckInputs = [
+    unittestCheckHook
+  ];
+
+```
+The package has tests we should run
