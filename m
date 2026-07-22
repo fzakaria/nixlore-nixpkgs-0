@@ -1,15 +1,16 @@
-From: "caverav" <caverav@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/check-meta: route warnings through handleEvalIssue
-Date: Tue, 21 Jul 2026 15:16:55 +0000
-Message-ID: <523892.closed.1784647015@nixpkgs.nixlore.dev>
-In-Reply-To: <523892@nixpkgs.nixlore.dev>
-References: <523892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustfs: init at 1.0.0-beta.9
+Date: Wed, 22 Jul 2026 06:29:28 +0000
+Message-ID: <523840.c5042643471@nixpkgs.nixlore.dev>
+In-Reply-To: <523840@nixpkgs.nixlore.dev>
+References: <523840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523892
-X-GitHub-Login: caverav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523840#issuecomment-5042643471
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #544449
