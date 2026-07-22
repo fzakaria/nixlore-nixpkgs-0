@@ -1,49 +1,39 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "Gabriel Volpe" <volpegabriel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] juno-theme: drop gtk-engine-murrine
-Date: Wed, 22 Jul 2026 20:06:27 +0000
-Message-ID: <544668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] juno-theme: drop gtk-engine-murrine
+Date: Wed, 22 Jul 2026 20:06:28 +0000
+Message-ID: <544668.patch.10d5cd9553f6@nixpkgs.nixlore.dev>
+In-Reply-To: <544668@nixpkgs.nixlore.dev>
+References: <544668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544668/commits/10d5cd9553f644e5d08ac3681601ae4a42663003
 X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/410814
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544668
-base-commit: 62052f0bb68c4f1f3e53aee97601e705b2295fe5
+ pkgs/by-name/ju/juno-theme/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/by-name/ju/juno-theme/package.nix b/pkgs/by-name/ju/juno-theme/package.nix
+index b78d310c72b0..026ca9816fc3 100644
+--- a/pkgs/by-name/ju/juno-theme/package.nix
++++ b/pkgs/by-name/ju/juno-theme/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  gtk-engine-murrine,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -30,8 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   sourceRoot = ".";
+ 
+-  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+-
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/share/themes
