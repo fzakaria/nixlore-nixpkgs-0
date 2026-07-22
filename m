@@ -1,21 +1,24 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.setFunctionArgs: preserve existing callable set attributes
-Date: Wed, 22 Jul 2026 12:51:46 +0000
-Message-ID: <544370.rc3630328208@nixpkgs.nixlore.dev>
-In-Reply-To: <544370.rc3629989202@nixpkgs.nixlore.dev>
-References: <544370@nixpkgs.nixlore.dev> <544370.rc3629989202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] olivetin-3k: 3000.17.0 -> 3000.17.3
+Date: Wed, 22 Jul 2026 12:52:32 +0000
+Message-ID: <544541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544370#discussion_r3630328208
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544541
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/q b/q
+Bot-based backport to `release-26.05`, triggered by a label in #544524.
 
-~I checked locally and found nothing.~
-~This file doesn't appear locally (both in-tree and out-of-tree), and my local Git repository tells me that the local feature branch is in sync with that in my fork (in this PR).~
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Update:
-Nevermind, I checked out the wrong branch.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544541
+base-commit: 73d0a9b49d14962bd0e40e99caeee84ea2164399
