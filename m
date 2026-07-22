@@ -1,31 +1,31 @@
-From: "hnefatl" <hnefatl@users.noreply.github.com>
+From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: orca-slicer: crashes on startup
-Date: Wed, 22 Jul 2026 18:52:26 +0000
-Message-ID: <543013.c5050166591@nixpkgs.nixlore.dev>
-In-Reply-To: <543013@nixpkgs.nixlore.dev>
-References: <543013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimble: 0.20.1 -> 0.24.1
+Date: Wed, 22 Jul 2026 19:10:08 +0000
+Message-ID: <542689.rc3633077430@nixpkgs.nixlore.dev>
+In-Reply-To: <542689.rc3632207924@nixpkgs.nixlore.dev>
+References: <542689@nixpkgs.nixlore.dev> <542689.rc3632207924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543013#issuecomment-5050166591
-X-GitHub-Login: hnefatl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542689#discussion_r3633077430
+X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-edit: nvm, it crashes on the next start. Deleting the plugins has a similar effect, it seems like the network plugin is incompatible with the current version or something?
+> diff --git a/pkgs/by-name/ni/nimble/package.nix b/pkgs/by-name/ni/nimble/package.nix
+> @@ -1,48 +1,54 @@
+> [...]
+> +
+> +  doCheck = false; # it works on their machine
+> +
+> +  postInstall =
+> +    let
+> +      wrapperFlags = lib.concatStringsSep " " (
+> +        [ "--suffix PATH : ${lib.makeBinPath [ nim ]}" ]
+> +        ++ lib.optionals useSystemNim [
 
-After a recent update, I also got
-```sh
-> orca-slicer
-free(): invalid size
-zsh: abort (core dumped)  orca-slicer
-```
+Just to make sure we are on the same page by "breaking change" I didn't mean `useSystemNim` -> `useBundledNim`, I was saying if we don't **enable it by default** (meaning attach at a `--useSystemNim` with `makeWrapper`) it will be in a sense a breaking change from 0.20.0. Since version 0.24.1 is way more aggressive at attempting to use it's own managed nim binaries and I just don't think that is the common or expected behavior when someone is installing `nimble` via `nixpkgs`.
 
-Deleting `~/.config/OrcaSlicer/OrcaSlicer.conf` allowed the program to start but wiped most of my settings. When started, it created a new `OrcaSlicer.conf` file (which it was able to start with), so the `free` appears to happen as a result of a setting in that file.
+And on top of that it will produce binaries that don't run. Thus why I initially implemented it as an opt-out rather than opt-in.
 
-> [!CAUTION]
-> Take a backup before modifying files.
-
-I diffed the "new-working" vs "old-broken" file and changed individual settings until it started fine.
-
-In my case, **changing `"installed_networking": true` to `"installed_networking": false` allowed my install to start and retained settings**. I then just needed to reinstall the networking plugin when prompted (after opening the "device" page with a networked printer selected). So looks like a migration issue related to the networking plugin.
+I also don't want to bother upstream `nim`/`nimble` when suddenly `nimble build` produces a non-working binary because a `nixos` user didn't include `--useSystemNim`.
