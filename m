@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.glytools: migrate to pyproject
-Date: Wed, 22 Jul 2026 20:11:15 +0000
-Message-ID: <544353.merged.1784751075@nixpkgs.nixlore.dev>
-In-Reply-To: <544353@nixpkgs.nixlore.dev>
-References: <544353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `proton-pass-cli`: Update license
+Date: Wed, 22 Jul 2026 20:11:22 +0000
+Message-ID: <544324.r4758360947@nixpkgs.nixlore.dev>
+In-Reply-To: <544324@nixpkgs.nixlore.dev>
+References: <544324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544353
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544324#pullrequestreview-4758360947
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 140555144a89a81f8e61443fcba5a0d968bf61b7.
+Approved.
+
+Reviewed-by: delafthi <delafthi@users.noreply.github.com>
