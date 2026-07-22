@@ -1,53 +1,24 @@
-From: "Willy" <jemand771@gmx.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.protobuf4: fix for setuptools >= 81
-Date: Wed, 22 Jul 2026 21:41:58 +0000
-Message-ID: <544698.patch.b2e5b6048877@nixpkgs.nixlore.dev>
-In-Reply-To: <544698@nixpkgs.nixlore.dev>
-References: <544698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] libffiReal: 3.7.0 -> 3.7.1
+Date: Wed, 22 Jul 2026 21:43:06 +0000
+Message-ID: <544699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544698/commits/b2e5b6048877b2cd4f809ccb17b8aa2a30d51e92
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544699
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkg_resources` was finally removed, use `packaging` for parsing version strings instead
+Bot-based backport to `staging-26.05`, triggered by a label in #540997.
 
-this is the recommended approach from setuptools' docs: https://setuptools.pypa.io/en/latest/deprecated/pkg_resources.html
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/protobuf/4.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/protobuf/4.nix b/pkgs/development/python-modules/protobuf/4.nix
-index 9e88591bb108..4ba55804e1db 100644
---- a/pkgs/development/python-modules/protobuf/4.nix
-+++ b/pkgs/development/python-modules/protobuf/4.nix
-@@ -6,6 +6,7 @@
-   lib,
-   stdenv,
-   numpy,
-+  packaging,
-   protobuf,
-   pytestCheckHook,
-   pythonAtLeast,
-@@ -68,9 +69,18 @@ buildPythonPackage {
-     + ''
-       substituteInPlace google/protobuf/internal/json_format_test.py \
-         --replace-warn assertRaisesRegexp assertRaisesRegex
-+    ''
-+    # setuptools 81 dropped pkg_resources, parse versions via packaging module
-+    + ''
-+      substituteInPlace setup.py \
-+        --replace-fail "import pkg_resources" "import packaging.version" \
-+        --replace-fail "pkg_resources.parse_version" "packaging.version.parse"
-     '';
- 
--  nativeBuildInputs = lib.optional isPyPy tzdata;
-+  nativeBuildInputs = [
-+    packaging
-+  ]
-+  ++ lib.optional isPyPy tzdata;
- 
-   buildInputs = [ protobuf ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/544699
+base-commit: 47ced826cfee6c566fa1f522991a3a5ca9d3b2a0
