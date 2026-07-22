@@ -1,26 +1,19 @@
-From: "julian1" <julian1@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freecad: 1.1 fix sheetmetal workbench addon
-Date: Wed, 22 Jul 2026 03:50:50 +0000
-Message-ID: <508506.c5041650742@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 07:47:55 +0000
+Message-ID: <508506.r4752168395@nixpkgs.nixlore.dev>
 In-Reply-To: <508506@nixpkgs.nixlore.dev>
 References: <508506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508506#issuecomment-5041650742
-X-GitHub-Login: julian1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508506#pullrequestreview-4752168395
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit fixes a Nixos package regression for Freecad.
-The regression on Nixos' side occured when the package was refactored/rewritten - to support the first major release of Freecad (v1.1 and perhaps 1.0, I dont remember now).
-The code merely reinstates a one line python library dependency (for pythonx) that was removed.
+Approved.
 
-It is speculated that the code was removed accidentally at the time of the refactor/update.
-This is because the broken functionality is not triggered - and not noticeable - unless/except if the user/tester specifically attempts to install or use the plugin.
+Fair enough. The commit message is still kind of non-standard (referring to the regression in the title outside reverts is exceedingly rare), but i don't see an explicit issue here anymore so i'll merge. Thank you for explaining.
 
-Freecad developers expect users to use the provided Freecad GUI plugin manager to add dependencies like this.
-But this approach does not work in Nixos due to familiar python dependency and path issues.
-These remarks restate and cover old and well-trodden ground.
-
-The commit message references the Freecad version (v1.1) because that is when the Nixos code regression took place with previous versions.
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
