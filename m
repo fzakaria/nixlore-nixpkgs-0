@@ -1,15 +1,15 @@
-From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diesel-guard: init at 0.12.0
-Date: Tue, 21 Jul 2026 23:58:12 +0000
-Message-ID: <542319.c5040284607@nixpkgs.nixlore.dev>
-In-Reply-To: <542319@nixpkgs.nixlore.dev>
-References: <542319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioquake3: 0-unstable-2025-05-15 -> 0-unstable-2026-07-19
+Date: Wed, 22 Jul 2026 06:28:26 +0000
+Message-ID: <542537.c5042635301@nixpkgs.nixlore.dev>
+In-Reply-To: <542537@nixpkgs.nixlore.dev>
+References: <542537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542319#issuecomment-5040284607
-X-GitHub-Login: Dietr1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542537#issuecomment-5042635301
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I'm not able to re-open the PR. Not sure where I messed-up. I'll open a new one and reference this one as the rebase also messed up with nixpkgs-review :/
+You can remove the mumble dependency for testing purpose, its optional
