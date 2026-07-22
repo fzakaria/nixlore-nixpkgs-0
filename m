@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotlsaflare: 2.8.3 -> 2.8.4
-Date: Wed, 22 Jul 2026 17:08:22 +0000
-Message-ID: <544586.merged.1784740102@nixpkgs.nixlore.dev>
-In-Reply-To: <544586@nixpkgs.nixlore.dev>
-References: <544586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-cli: 3000.1.27 -> 3000.2.17
+Date: Wed, 22 Jul 2026 17:11:02 +0000
+Message-ID: <544602.merged.1784740262@nixpkgs.nixlore.dev>
+In-Reply-To: <544602@nixpkgs.nixlore.dev>
+References: <544602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544602
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a1e75f683614d66662ca01f321a777edea49493.
+Merged into master as 3a3ba3c18bbb8b589315e2791d5629307b119aab.
