@@ -1,49 +1,39 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "Robert Sliwinski" <r@sliwi.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scap-security-guide: 0.1.79 -> 0.1.81
-Date: Wed, 22 Jul 2026 20:14:57 +0000
-Message-ID: <544670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scap-security-guide: 0.1.79 -> 0.1.81
+Date: Wed, 22 Jul 2026 20:14:58 +0000
+Message-ID: <544670.patch.9d8df69daf48@nixpkgs.nixlore.dev>
+In-Reply-To: <544670@nixpkgs.nixlore.dev>
+References: <544670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544670/commits/9d8df69daf48e85db35f15a7f4a1d6c1868728c0
 X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/ComplianceAsCode/content/releases/tag/v0.1.81
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544670
-base-commit: d47348e680e9f346e72be17bf30694be1408f3c7
+ pkgs/by-name/sc/scap-security-guide/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sc/scap-security-guide/package.nix b/pkgs/by-name/sc/scap-security-guide/package.nix
+index 08b925509a62..c188221bc16e 100644
+--- a/pkgs/by-name/sc/scap-security-guide/package.nix
++++ b/pkgs/by-name/sc/scap-security-guide/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "scap-security-guide";
+-  version = "0.1.79";
++  version = "0.1.81";
+ 
+   src = fetchFromGitHub {
+     owner = "ComplianceAsCode";
+     repo = "content";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GRjolHyNmgzv5ZBMaVG1mzIX9VsSXzWrgeJxegepjxc=";
++    hash = "sha256-7avUwROLJeuS2FY3WIbtYL2tyh4DRMVwL7XL4D1gJGo=";
+   };
+ 
+   postPatch = ''
