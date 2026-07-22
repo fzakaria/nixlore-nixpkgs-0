@@ -1,61 +1,50 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] knot-resolver_5: 5.7.6 -> 5.7.7 (security!)
-Date: Wed, 22 Jul 2026 10:06:16 +0000
-Message-ID: <544498.patch.0c2857e469ea@nixpkgs.nixlore.dev>
-In-Reply-To: <544498@nixpkgs.nixlore.dev>
-References: <544498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kicad{,-small,-unstable,-unstable-small}: 10.0.4 -> 10.0.5
+Date: Wed, 22 Jul 2026 10:09:09 +0000
+Message-ID: <544499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544498/commits/0c2857e469eadde05ad0c009cd89614b19cf6e2d
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544499
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-resolver/-/releases/v5.7.7
----
- pkgs/by-name/kn/knot-resolver_5/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+https://www.kicad.org/blog/2026/07/KiCad-10.0.5-Release/
+Diff: https://gitlab.com/kicad/code/kicad/-/compare/10.0.4...10.0.5
 
-diff --git a/pkgs/by-name/kn/knot-resolver_5/package.nix b/pkgs/by-name/kn/knot-resolver_5/package.nix
-index 26dbd427f5a4..7ff771ff9653 100644
---- a/pkgs/by-name/kn/knot-resolver_5/package.nix
-+++ b/pkgs/by-name/kn/knot-resolver_5/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchurl,
--  fetchpatch,
-   # native deps.
-   runCommand,
-   pkg-config,
-@@ -36,11 +35,11 @@ let
- 
-   unwrapped = stdenv.mkDerivation (finalAttrs: {
-     pname = "knot-resolver_5";
--    version = "5.7.6";
-+    version = "5.7.7";
- 
-     src = fetchurl {
-       url = "https://secure.nic.cz/files/knot-resolver/knot-resolver-${finalAttrs.version}.tar.xz";
--      sha256 = "500ccd3a560300e547b8dc5aaff322f7c8e2e7d6f0d7ef5f36e59cb60504d674";
-+      sha256 = "481d2a6eb8690023895d389601e56fffbaeba3cc18cc1de5a5f177df9d0f9530";
-     };
- 
-     outputs = [
-@@ -48,15 +47,6 @@ let
-       "dev"
-     ];
- 
--    patches = [
--      (fetchpatch {
--        # https://gitlab.nic.cz/knot/knot-resolver/-/merge_requests/1772
--        url = "https://gitlab.nic.cz/knot/knot-resolver/-/commit/f4eaf8e69cc9839f68b613d0be10103e05c57fe9.patch";
--        hash = "sha256-u/YQ85Jb5OxV8G3HeVPQUw0cmA+TLIDPze9mreqJGL4=";
--        excludes = [ "daemon/ratelimiting.test/tests.inc.c" ];
--      })
--    ];
--
-     # Path fixups for the NixOS service.
-     postPatch = ''
-       patch meson.build <<EOF
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544499
+base-commit: b72815fcc03fce62c16a614d4c5755286ae77db9
