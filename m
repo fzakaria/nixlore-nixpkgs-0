@@ -1,47 +1,50 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xwayland-satellite: 0.8.1 -> 0.8.2
-Date: Wed, 22 Jul 2026 07:03:58 +0000
-Message-ID: <544455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xwayland-satellite: 0.8.1 -> 0.8.2
+Date: Wed, 22 Jul 2026 07:03:59 +0000
+Message-ID: <544455.patch.80abbdebacc1@nixpkgs.nixlore.dev>
+In-Reply-To: <544455@nixpkgs.nixlore.dev>
+References: <544455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544455/commits/80abbdebacc10da544ccf60b1ab22ef3fe7b84aa
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544455
-base-commit: a4c8b18708c10bcc6c41a2a6d282948a00051edf
+ pkgs/by-name/xw/xwayland-satellite/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/xw/xwayland-satellite/package.nix b/pkgs/by-name/xw/xwayland-satellite/package.nix
+index 9c8ea3f12b3f..55440713e509 100644
+--- a/pkgs/by-name/xw/xwayland-satellite/package.nix
++++ b/pkgs/by-name/xw/xwayland-satellite/package.nix
+@@ -11,16 +11,15 @@
+   xwayland,
+   withSystemd ? true,
+ }:
+-
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "xwayland-satellite";
+-  version = "0.8.1";
++  version = "0.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Supreeeme";
+     repo = "xwayland-satellite";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BUE41HjLIGPjq3U8VXPjf8asH8GaMI7FYdgrIHKFMXA=";
++    hash = "sha256-Mb7jpqnrcYCfNSItIkkHpuR3YxWFxPuIBfcwNKlRBkk=";
+   };
+ 
+   postPatch = ''
+@@ -28,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '/usr/local/bin' "$out/bin"
+   '';
+ 
+-  cargoHash = "sha256-16L6gsvze+m7XCJlOA1lsPNELE3D364ef2FTdkh0rVY=";
++  cargoHash = "sha256-Saa3SRsQuY6u6pfBGezaEExOt/ReblnrG7pAXjA6Dk8=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
