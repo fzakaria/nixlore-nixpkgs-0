@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jayadeep-km-sonarsource" <jayadeep-km-sonarsource@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sonarqube-cli: 1.2.0.3278 -> 1.3.0.3493
-Date: Wed, 22 Jul 2026 14:21:15 +0000
-Message-ID: <543836.c5047334918@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 14:29:01 +0000
+Message-ID: <543836.c5047439762@nixpkgs.nixlore.dev>
 In-Reply-To: <543836@nixpkgs.nixlore.dev>
 References: <543836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543836#issuecomment-5047334918
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543836#issuecomment-5047439762
+X-GitHub-Login: jayadeep-km-sonarsource
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jayadeep-km-sonarsource wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: jayadeep-km-sonarsource is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jayadeep-km-sonarsource is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+@NixOS/nixpkgs-merge-bot merge
