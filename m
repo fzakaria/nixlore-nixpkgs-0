@@ -1,40 +1,42 @@
-From: "Tony Wasserka" <neobrain@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flashinfer: add missing `requests` dependency
-Date: Wed, 22 Jul 2026 21:26:11 +0000
-Message-ID: <544692.patch.227c3aace04d@nixpkgs.nixlore.dev>
-In-Reply-To: <544692@nixpkgs.nixlore.dev>
-References: <544692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] framework-tool-tui: 0.8.3 -> 0.8.4
+Date: Wed, 22 Jul 2026 21:26:21 +0000
+Message-ID: <544683.c5051751755@nixpkgs.nixlore.dev>
+In-Reply-To: <544683@nixpkgs.nixlore.dev>
+References: <544683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544692/commits/227c3aace04dccff42f0d6a2217e508e006bd254
-X-GitHub-Login: neobrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544683#issuecomment-5051751755
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was always missing but had previously been masked by torch covering the
-library.
----
- pkgs/development/python-modules/flashinfer/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/flashinfer/default.nix b/pkgs/development/python-modules/flashinfer/default.nix
-index c5a98af591e3..795db6d46c0b 100644
---- a/pkgs/development/python-modules/flashinfer/default.nix
-+++ b/pkgs/development/python-modules/flashinfer/default.nix
-@@ -24,6 +24,7 @@
-   einops,
-   numpy,
-   nvidia-ml-py,
-+  requests,
-   tabulate,
-   torch,
-   tqdm,
-@@ -92,6 +93,7 @@ buildPythonPackage (finalAttrs: {
-     einops
-     numpy
-     nvidia-ml-py
-+    requests
-     tabulate
-     torch
-     tqdm
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 544683`
+Commit: [`69dacb3c98ce84499c4ccea05164a3b66049ef16`](https://github.com/NixOS/nixpkgs/commit/69dacb3c98ce84499c4ccea05164a3b66049ef16) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69dacb3c98ce84499c4ccea05164a3b66049ef16..pull/544683/head))
+Merge: [`ce98250b492ccffff20a2414437423fc4f0fb43b`](https://github.com/NixOS/nixpkgs/commit/ce98250b492ccffff20a2414437423fc4f0fb43b)
+
+Logs: https://github.com/autra/nixpkgs-review-gha/actions/runs/29958241516/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- framework-tool-tui
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
