@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/README: explain more accurately passthru.updateScript & r-ryantm
-Date: Wed, 22 Jul 2026 12:11:46 +0000
-Message-ID: <502056.rc3630073774@nixpkgs.nixlore.dev>
-In-Reply-To: <502056.rc3625388589@nixpkgs.nixlore.dev>
-References: <502056@nixpkgs.nixlore.dev> <502056.rc3625388589@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 12:12:15 +0000
+Message-ID: <502056.rc3630076595@nixpkgs.nixlore.dev>
+In-Reply-To: <502056.rc3625394739@nixpkgs.nixlore.dev>
+References: <502056@nixpkgs.nixlore.dev> <502056.rc3625394739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502056#discussion_r3630073774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502056#discussion_r3630076595
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +>
 > +>  - A `nix-update` CLI flag like `--version branch` or `--version-regex` are needed to make the update work.
 
-> I guess we should explicitly mention one common case here: unstable versions.
+> Also worth mentioning packages with vendored hash like `zigDeps`, `pnpmDeps` and more.
 
-Indeed we could have stated in that line that these flags are needed for unstable versions.
+Again, if you find evidence that nixpkgs-update doesn't support these, that'd be a valid argument.
