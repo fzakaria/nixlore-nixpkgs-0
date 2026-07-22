@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inferno: 0.12.6 -> 0.12.8
-Date: Wed, 22 Jul 2026 06:04:52 +0000
-Message-ID: <544390.c5042453697@nixpkgs.nixlore.dev>
-In-Reply-To: <544390@nixpkgs.nixlore.dev>
-References: <544390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-explorer: 0-unstable-2026-07-16 -> 0-unstable-2026-07-21
+Date: Wed, 22 Jul 2026 06:04:53 +0000
+Message-ID: <544396.c5042453817@nixpkgs.nixlore.dev>
+In-Reply-To: <544396@nixpkgs.nixlore.dev>
+References: <544396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544390#issuecomment-5042453697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544396#issuecomment-5042453817
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
