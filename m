@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] protozero: 1.8.1 -> 1.8.2
-Date: Wed, 22 Jul 2026 21:14:04 +0000
-Message-ID: <537161.c5051636070@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 22:04:06 +0000
+Message-ID: <537161.c5052093891@nixpkgs.nixlore.dev>
 In-Reply-To: <537161@nixpkgs.nixlore.dev>
 References: <537161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537161#issuecomment-5051636070
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537161#issuecomment-5052093891
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544688
+Why do we need this version backported to stable, @autra?
