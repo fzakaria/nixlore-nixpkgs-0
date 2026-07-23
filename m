@@ -1,15 +1,17 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 26.6.1.1193-stable -> 26.7.1.1315-stable
-Date: Thu, 23 Jul 2026 19:54:46 +0000
-Message-ID: <544956.c5062727779@nixpkgs.nixlore.dev>
-In-Reply-To: <544956@nixpkgs.nixlore.dev>
-References: <544956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.{qscintilla,pyqt6-qscintilla}: update attribute name and pname to match python metadata
+Date: Thu, 23 Jul 2026 19:57:34 +0000
+Message-ID: <544955.r4767684935@nixpkgs.nixlore.dev>
+In-Reply-To: <544955@nixpkgs.nixlore.dev>
+References: <544955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544956#issuecomment-5062727779
-X-GitHub-Login: thevar1able
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544955#pullrequestreview-4767684935
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
