@@ -1,24 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Merge coq-modules and rocq-modules derivations
-Date: Thu, 23 Jul 2026 14:20:39 +0000
-Message-ID: <541797.c5059528457@nixpkgs.nixlore.dev>
-In-Reply-To: <541797@nixpkgs.nixlore.dev>
-References: <541797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] javaPackages.compiler.openjdk8: 8u502-b01 -> 8u502-b07
+Date: Thu, 23 Jul 2026 14:20:53 +0000
+Message-ID: <541729.merged.1784816453@nixpkgs.nixlore.dev>
+In-Reply-To: <541729@nixpkgs.nixlore.dev>
+References: <541729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541797#issuecomment-5059528457
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541729
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, this is still broken:
-
-```
-% nix-build -A coqPackages_8_20.mathcomp-boot
-[...]
-COQC eqtype.v
-File "./eqtype.v", line 3, characters 0-34:
-Error:
-Compiled library HB.structures (in file /nix/store/0wqkgb1684y0i0bh477yvmnqyqqlla0f-coq8.20-hierarchy-builder-1.9.1/lib/coq/8.20/user-contrib/HB/structures.vo) makes inconsistent assumptions over library Coq.Init.Prelude
-```
+Merged into master as 537ef4ae65adb1e9199f85479550022d1c312026.
