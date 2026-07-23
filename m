@@ -1,22 +1,54 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Migrate from fuse (2.x) to fuse3 (3.x)
-Date: Tue, 21 Jul 2026 00:47:33 +0000
-Message-ID: <526161.c5028917374@nixpkgs.nixlore.dev>
-In-Reply-To: <526161@nixpkgs.nixlore.dev>
-References: <526161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libr3: migrate to pcre2 and modernize
+Date: Thu, 23 Jul 2026 12:41:02 +0000
+Message-ID: <526145.rc3638137176@nixpkgs.nixlore.dev>
+In-Reply-To: <526145.patch.390fa4c07b19@nixpkgs.nixlore.dev>
+References: <526145@nixpkgs.nixlore.dev> <526145.patch.390fa4c07b19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526161#issuecomment-5028917374
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526145#discussion_r3638137176
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* `ext4fuse`: https://github.com/gerard/ext4fuse/issues/86 👀
-* `fuse-ext2`: No tracking issue, while there is https://github.com/alperakcan/fuse-ext2/pull/90 it suffered from the issue where force-pushing somehow made that PR closed. repo owner seems to active on GitHub
-* `glusterfs`: https://github.com/gluster/glusterfs/issues/1985 No response at all ?? 😒
-* `gphoto2fs`: https://github.com/NixOS/nixpkgs/pull/544229
-* `libbde`: https://github.com/NixOS/nixpkgs/pull/544222
-* `libguestfs`: https://github.com/libguestfs/libguestfs/issues/227
-* `ocamlfuse`: no known Nixpkgs users, Since https://github.com/astrada/ocamlfuse/releases/tag/v3.10.0 renamed to the now current `ocamlPackages.fuse3` which binds to FUSE3. https://github.com/NixOS/nixpkgs/pull/544403
-* `sbcl-cl-fuse`: no known Nixpkgs users, little is known about how to contact with the author
+> diff --git a/pkgs/by-name/li/libr3/package.nix b/pkgs/by-name/li/libr3/package.nix
+> @@ -2,37 +2,45 @@
+> [...]
+>      pkg-config
+>    ];
+>  
+> -  buildInputs = [ check ];
+> -  propagatedBuildInputs = [ pcre ];
+> +  buildInputs = [
+> +    check
+> +    pcre2
+
+This actually needs to be propagated. Reason being their header:
+
+`cat ${libr3}/include/r3/r3.h`
+```c
+/*
+ * r3.h
+ * Copyright (C) 2014 c9s <yoanlin93@gmail.com>
+ *
+ * Distributed under terms of the MIT license.
+ */
+#ifndef R3_NODE_H
+#define R3_NODE_H
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define PCRE2_CODE_UNIT_WIDTH 8
+#include <pcre2.h>
+
+...
+```
+No downstream package can use that header without also having `pcre2` available. This is what `propagatedBuildInputs` is for.
+```suggestion
+  ];
+
+  propagatedBuildInputs = [
+    pcre2
+```
