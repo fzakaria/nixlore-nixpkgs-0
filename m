@@ -1,57 +1,49 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openctm: remove the gtk2 viewer on linux
-Date: Thu, 23 Jul 2026 17:33:03 +0000
-Message-ID: <544938.patch.78f5700a554a@nixpkgs.nixlore.dev>
-In-Reply-To: <544938@nixpkgs.nixlore.dev>
-References: <544938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shelfmark: 1.3.3 -> 1.3.4
+Date: Thu, 23 Jul 2026 17:34:52 +0000
+Message-ID: <544939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544938/commits/78f5700a554abe89fee5760911ee199c31fdf19d
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544939
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref. #410814
+Changelog: https://github.com/calibrain/shelfmark/releases/tag/v1.3.4
 
-That viewer was not available on macos and this package and meshcat are
-fine there without it anyways
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/op/openctm/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/op/openctm/package.nix b/pkgs/by-name/op/openctm/package.nix
-index 1e76f30df494..b53e23ef1c53 100644
---- a/pkgs/by-name/op/openctm/package.nix
-+++ b/pkgs/by-name/op/openctm/package.nix
-@@ -4,8 +4,8 @@
-   fetchurl,
-   pkg-config,
-   libglut,
--  gtk2,
-   libGLU,
-+  libx11,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -30,14 +30,18 @@ stdenv.mkDerivation (finalAttrs: {
-     libglut
-     libGLU
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [ gtk2 ];
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
- 
-   postPatch =
-     lib.optionalString stdenv.hostPlatform.isLinux ''
-       substituteInPlace "tools/tinyxml/Makefile.linux" \
-         --replace-warn "-Wno-format" "-Wno-format -Wno-format-security"
-       substituteInPlace "tools/Makefile.linux" \
--        --replace-warn "-lglut" "-lglut -lGL -lGLU"
-+        --replace-warn "-lglut" "-lglut -lGL -lGLU" \
-+        --replace-fail "all: ctmconv ctmviewer ctmbench" "all: ctmconv ctmbench"
-+      substituteInPlace "Makefile.linux" \
-+        --replace-fail "$""(CP) tools/ctmviewer $""(BINDIR)" "" \
-+        --replace-fail "$""(CP) doc/ctmviewer.1 $""(MAN1DIR)" ""
-     ''
-     + lib.optionalString stdenv.hostPlatform.isDarwin ''
-       substituteInPlace "lib/Makefile.macosx" \
+GitHub: https://github.com/NixOS/nixpkgs/pull/544939
+base-commit: 7828bcabbb70303fda1067e6c3b362532302b75f
