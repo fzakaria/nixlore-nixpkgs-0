@@ -1,68 +1,57 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: trinodb trino OAuth2/OIDC ExternalUriInfo.java redirect
-Date: Thu, 23 Jul 2026 19:13:41 +0000
-Message-ID: <544980@nixpkgs.nixlore.dev>
+Subject: Capstone has a NULL Pointer Dereference with 3DNow! opcodes
+Date: Thu, 23 Jul 2026 19:13:48 +0000
+Message-ID: <544981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544981
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2250)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2251)
 
-## [CVE-2026-16336](https://nvd.nist.gov/vuln/detail/CVE-2026-16336)
+## [CVE-2026-47143](https://nvd.nist.gov/vuln/detail/CVE-2026-47143)
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
+**5.1 MEDIUM** | CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): Not Defined (X)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): High (H)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
-**trinodb trino OAuth2/OIDC ExternalUriInfo.java redirect**
-A vulnerability was found in trinodb trino 481. Affected is an unknown function of the file core/trino-main/src/main/java/io/trino/server/ExternalUriInfo.java of the component OAuth2/OIDC. Performing a manipulation of the argument redirect_uri results in open redirect. It is possible to initiate the attack remotely. The project was informed of the problem early through an issue report but has not responded yet.
+**Capstone has a NULL Pointer Dereference with 3DNow! opcodes**
+Capstone is a disassembly framework. Versions prior to 6.0.0-Alpha8 and 5.0.8 have a NULL pointer dereference in `modRMRequired()` and `decode()` when disassembling 3DNow! opcodes (`0F 0F`) in builds compiled with `-DCAPSTONE_X86_REDUCE`, allowing a remote attacker to crash any application using the reduced X86 Capstone library by supplying a crafted input containing the 4-byte sequence `0F 0F <modrm> <imm8>`. Versions 6.0.0-Alpha8 and 5.0.8 patch the issue.
 
 ### References
 
-- [VDB-380710 | trinodb trino OAuth2/OIDC ExternalUriInfo.java redirect](https://vuldb.com/vuln/380710) (`technical-description`, `vdb-entry`)
-- https://github.com/trinodb/trino/issues/29754 (`issue-tracking`)
+- [https://github.com/capstone-engine/capstone/security/advisories/GHSA-289w-cm54-fgrm](https://github.com/capstone-engine/capstone/security/advisories/GHSA-289w-cm54-fgrm) (`x_refsource_CONFIRM`)
+- [https://github.com/capstone-engine/capstone/pull/2924](https://github.com/capstone-engine/capstone/pull/2924) (`x_refsource_MISC`)
+- [https://github.com/capstone-engine/capstone/commit/a0201371719b5aaa91d318ab2898843718f92d1f](https://github.com/capstone-engine/capstone/commit/a0201371719b5aaa91d318ab2898843718f92d1f) (`x_refsource_MISC`)
+- [https://github.com/capstone-engine/capstone/commit/fab595205fee206f5c21be6ed8ad2eaf9225f1c7](https://github.com/capstone-engine/capstone/commit/fab595205fee206f5c21be6ed8ad2eaf9225f1c7) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `trino-cli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+trino-cli+in%3Atitle+-%3E+in%3Atitle))
-  - 476@nixos-26.05
-  - 476@nixos-unstable
-Affected package maintainers: cc @regadas, @cpcloud
+- `capstone` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+capstone+in%3Atitle+-%3E+in%3Atitle))
+  - 5.0.7@nixos-26.05
+  - 5.0.9@nixos-unstable
+- `capstone_4` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+capstone_4+in%3Atitle+-%3E+in%3Atitle))
+  - 4.0.2@nixos-26.05
+  - 4.0.2@nixos-unstable
+Affected package maintainers: cc @thoughtpolice, @risicle
 
 # Next steps
 
@@ -70,4 +59,4 @@ Affected package maintainers: cc @regadas, @cpcloud
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544980
+GitHub: https://github.com/NixOS/nixpkgs/issues/544981
