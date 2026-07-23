@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stats: application is damaged and can't be opened
-Date: Thu, 23 Jul 2026 09:35:19 +0000
-Message-ID: <544743.c5056841545@nixpkgs.nixlore.dev>
-In-Reply-To: <544743@nixpkgs.nixlore.dev>
-References: <544743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pinecone-client: fix build; rename into pinecone
+Date: Thu, 23 Jul 2026 09:36:54 +0000
+Message-ID: <544752.merged.1784799414@nixpkgs.nixlore.dev>
+In-Reply-To: <544752@nixpkgs.nixlore.dev>
+References: <544752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544743#issuecomment-5056841545
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544752
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try updating to 84ddfbdb9c10697129a187e35b9cea68782a0c0d it's fixed, didn't look into how it was fixed
+Merged into master as f65f369396d221f07e24656b183a7128b8761f32.
