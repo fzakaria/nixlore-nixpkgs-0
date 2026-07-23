@@ -1,27 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia: init at 5.0.0-beta.4
-Date: Thu, 23 Jul 2026 17:28:01 +0000
-Message-ID: <544908.c5061401098@nixpkgs.nixlore.dev>
-In-Reply-To: <544908@nixpkgs.nixlore.dev>
-References: <544908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvfs: init at 0.1.0
+Date: Thu, 23 Jul 2026 17:28:18 +0000
+Message-ID: <544691.c5061403659@nixpkgs.nixlore.dev>
+In-Reply-To: <544691@nixpkgs.nixlore.dev>
+References: <544691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544908#issuecomment-5061401098
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544691#issuecomment-5061403659
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 544908`
-Commit: `65ce8d17570ab807714396ef7b8eaf8d504e0ed4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- noctalia
+No, we should not be shipping unstable packages unless there's a very strong reason to do so.
