@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.discid: 1.4.0 -> 1.4.2
-Date: Wed, 22 Jul 2026 18:50:28 +0000
-Message-ID: <537018.merged.1784746228@nixpkgs.nixlore.dev>
-In-Reply-To: <537018@nixpkgs.nixlore.dev>
-References: <537018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitops: init at 1.15.0
+Date: Thu, 23 Jul 2026 06:02:37 +0000
+Message-ID: <536838.c5055013761@nixpkgs.nixlore.dev>
+In-Reply-To: <536838@nixpkgs.nixlore.dev>
+References: <536838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537018
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536838#issuecomment-5055013761
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 771992ab8f71bc3d0e14fb8642d1f4d62d1c2065.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7288
