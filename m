@@ -1,29 +1,29 @@
 From: "ryan" <ryanmoodie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.represent: init at 2.1
-Date: Thu, 23 Jul 2026 21:02:37 +0000
-Message-ID: <545028.patch.325fd9f7d5b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.rush: init at 2021.4.0
+Date: Thu, 23 Jul 2026 21:02:38 +0000
+Message-ID: <545028.patch.b289f9764f7a@nixpkgs.nixlore.dev>
 In-Reply-To: <545028@nixpkgs.nixlore.dev>
 References: <545028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545028/commits/325fd9f7d5b25d3acfefd5d51cd6d8fd37a98209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545028/commits/b289f9764f7a5d35808f462e14e02d353f0fcec2
 X-GitHub-Login: eidoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/represent/default.nix      | 37 +++++++++++++++++++
+ .../python-modules/rush/default.nix           | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/represent/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rush/default.nix
 
-diff --git a/pkgs/development/python-modules/represent/default.nix b/pkgs/development/python-modules/represent/default.nix
+diff --git a/pkgs/development/python-modules/rush/default.nix b/pkgs/development/python-modules/rush/default.nix
 new file mode 100644
-index 000000000000..42b954e4fd37
+index 000000000000..20ce4df0b25d
 --- /dev/null
-+++ b/pkgs/development/python-modules/represent/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/rush/default.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -32,19 +32,22 @@ index 000000000000..42b954e4fd37
 +  # build-system
 +  setuptools,
 +  wheel,
++
++  # dependencies
++  attrs,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
 +
-+  pname = "Represent";
++  pname = "rush";
 +
-+  version = "2.1";
++  version = "2021.4.0";
 +
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit (finalAttrs) pname version;
-+    hash = "sha256-Cy0BXBTnums7Xmp7oTGpUgE/6UQzmsU4dkznKKddvKw=";
++    hash = "sha256-gYYkB18DE/ZKTDi6YrxKZSbuMbRjmQyK6/A6mPWq8mQ=";
 +  };
 +
 +  build-system = [
@@ -52,25 +55,29 @@ index 000000000000..42b954e4fd37
 +    wheel
 +  ];
 +
++  dependencies = [
++    attrs
++  ];
++
 +  meta = {
-+    changelog = "https://github.com/RazerM/represent/blob/master/CHANGELOG.md";
-+    description = "Python libary to generate __repr__";
-+    homepage = "https://represent.readthedocs.io/";
++    changelog = "https://rush.readthedocs.io/en/latest/releases/${finalAttrs.version}.html";
++    description = "Python libary for rate limiting";
++    homepage = "https://rush.readthedocs.io/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ eidoom ];
 +  };
 +
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 29077fb900ff..5fdd14f77a1b 100644
+index 5fdd14f77a1b..f22f483105c6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17597,6 +17597,8 @@ self: super: with self; {
+@@ -18030,6 +18030,8 @@ self: super: with self; {
  
-   repoze-who = callPackage ../development/python-modules/repoze-who { };
+   runtype = callPackage ../development/python-modules/runtype { };
  
-+  represent = callPackage ../development/python-modules/represent { };
++  rush = callPackage ../development/python-modules/rush { };
 +
-   reprint = callPackage ../development/python-modules/reprint { };
+   russound = callPackage ../development/python-modules/russound { };
  
-   reproject = callPackage ../development/python-modules/reproject { };
+   rustworkx = callPackage ../development/python-modules/rustworkx { };
