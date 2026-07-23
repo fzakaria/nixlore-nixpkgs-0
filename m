@@ -1,58 +1,155 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intune-portal: install shared assets, add libfido2, and make update script distro-aware
-Date: Thu, 23 Jul 2026 04:16:38 +0000
-Message-ID: <544763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intune-portal: install shared assets, add libfido2, and make update script distro-aware
+Date: Thu, 23 Jul 2026 04:16:39 +0000
+Message-ID: <544763.patch.793f83a5bcda@nixpkgs.nixlore.dev>
+In-Reply-To: <544763@nixpkgs.nixlore.dev>
+References: <544763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544763/commits/793f83a5bcda032c041c649b5953877a229d3ff9
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260723041638.UE5IG3yNKhrhgsHnxo4cytfFyEklESKFHoey72trS-4@z>
-
-Rebased onto `master` (which already bumped the version to `1.2610.8-resolute`). Keeps the remaining packaging and update-script improvements:
-
-- Installs shared application assets from `opt/microsoft/intune/share/*` into `$out/share/`.
-- Adds `libfido2` to `libPath.intune` and sets `meta.mainProgram = "intune-portal"`.
-- Makes `update.sh` Ubuntu-distribution-aware: scans published Ubuntu repositories (handling `./` relative hrefs) and updates `ubuntuVersion`, `version`, and the source hash together.
-
-Package source: https://packages.microsoft.com/ubuntu/26.04/prod/pool/main/i/intune-portal/
-
-Related PR: #544767
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544763
-base-commit: acd34017fc625ec1f09091cd56beff67e8b0d9d7
+ pkgs/by-name/in/intune-portal/package.nix |  7 +-
+ pkgs/by-name/in/intune-portal/update.sh   | 78 +++++++++++++++++------
+ 2 files changed, 65 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/by-name/in/intune-portal/package.nix b/pkgs/by-name/in/intune-portal/package.nix
+index 92e9c8f10af0..2945901d74db 100644
+--- a/pkgs/by-name/in/intune-portal/package.nix
++++ b/pkgs/by-name/in/intune-portal/package.nix
+@@ -20,14 +20,16 @@
+   pam,
+   p11-kit,
+   dbus,
++  libfido2,
+   nixosTests,
+ }:
+ stdenv.mkDerivation rec {
+   pname = "intune-portal";
+   version = "1.2610.8-resolute";
++  ubuntuVersion = "26.04";
+ 
+   src = fetchurl {
+-    url = "https://packages.microsoft.com/ubuntu/26.04/prod/pool/main/i/intune-portal/intune-portal_${version}_amd64.deb";
++    url = "https://packages.microsoft.com/ubuntu/${ubuntuVersion}/prod/pool/main/i/intune-portal/intune-portal_${version}_amd64.deb";
+     hash = "sha256-CHTZXZsyrhDM5MzeNr9R3GjvRJ/t+hBDEdhoeiksM7Y=";
+   };
+ 
+@@ -54,6 +56,7 @@ stdenv.mkDerivation rec {
+           zlib
+           systemd
+           dbus
++          libfido2
+         ];
+         pam = lib.makeLibraryPath [ pam ];
+       };
+@@ -75,6 +78,7 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/bin
+     cp -a opt/microsoft/intune/bin/* $out/bin/
+     cp -a usr/share $out
++    cp -a opt/microsoft/intune/share/* $out/share/
+     cp -a lib $out
+     mkdir -p $out/lib/security
+     cp -a ./usr/lib/x86_64-linux-gnu/security/pam_intune.so $out/lib/security/
+@@ -110,6 +114,7 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.unfree;
+     platforms = [ "x86_64-linux" ];
+     maintainers = with lib.maintainers; [ rhysmdnz ];
++    mainProgram = "intune-portal";
+     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+   };
+ }
+diff --git a/pkgs/by-name/in/intune-portal/update.sh b/pkgs/by-name/in/intune-portal/update.sh
+index 664974708870..be2b334d53e3 100755
+--- a/pkgs/by-name/in/intune-portal/update.sh
++++ b/pkgs/by-name/in/intune-portal/update.sh
+@@ -1,26 +1,66 @@
+-#! /usr/bin/env nix-shell
+-#! nix-shell -i bash -p curl gzip dpkg common-updater-scripts
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl dpkg gnugrep gnused coreutils jq nix
++# shellcheck shell=bash
+ 
+-index_file=$(curl -sL https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/main/binary-amd64/Packages.gz | gzip -dc)
++set -euo pipefail
+ 
+-latest_version="0"
++nixpkgs="$(git rev-parse --show-toplevel)"
++path="$nixpkgs/pkgs/by-name/in/intune-portal/package.nix"
++repository_root="https://packages.microsoft.com/ubuntu"
++package_path="prod/pool/main/i/intune-portal"
+ 
+-echo "$index_file" | while read -r line; do
+-    if [[ "$line" =~ ^Package:[[:space:]]*(.*) ]]; then
+-        Package="${BASH_REMATCH[1]}"
+-    fi
+-    if [[ "$line" =~ ^Version:[[:space:]]*(.*) ]]; then
+-        Version="${BASH_REMATCH[1]}"
+-    fi
++old_ubuntu_version=$(sed -nE 's/^[[:space:]]*ubuntuVersion = "([^"]+)";.*/\1/p' "$path")
++old_version=$(sed -nE 's/^[[:space:]]*version = "([^"]+)";.*/\1/p' "$path")
+ 
+-    if ! [[ "$line" ]] && [[ "${Package}" == "intune-portal" ]]; then
+-        if ( dpkg --compare-versions ${Version} gt ${latest_version} ); then
+-            latest_version="${Version}"
++# update-source-version cannot discover or update the Ubuntu repository version,
++# so inspect every published Ubuntu repository and update both fields together.
++mapfile -t ubuntu_versions < <(
++    curl -fsSL "$repository_root/" \
++        | sed -nE 's@.*href="\./?([0-9]+\.[0-9]+)/".*@\1@p' \
++        | sort -Vr
++)
+ 
+-            echo $latest_version
+-        fi
++new_ubuntu_version=""
++new_version=""
++new_upstream_version=""
+ 
+-        Package=""
+-        Version=""
++for ubuntu_version in "${ubuntu_versions[@]}"; do
++    if ! package_index=$(curl -fsSL "$repository_root/$ubuntu_version/$package_path/" 2>/dev/null); then
++        continue
+     fi
+-done | tail -n 1 | (read version; update-source-version intune-portal $version)
++
++    while IFS= read -r candidate; do
++        candidate_upstream_version="${candidate%%-*}"
++        if [[ -z "$new_version" ]] || dpkg --compare-versions "$candidate_upstream_version" gt "$new_upstream_version"; then
++            new_ubuntu_version="$ubuntu_version"
++            new_version="$candidate"
++            new_upstream_version="$candidate_upstream_version"
++        fi
++    done < <(
++        printf '%s\n' "$package_index" \
++            | sed -nE 's@.*href="\./?intune-portal_([^"]+)_amd64\.deb".*@\1@p'
++    )
++done
++
++if [[ -z "$new_ubuntu_version" || -z "$new_version" ]]; then
++    echo "Error: Could not resolve an Intune Portal release" >&2
++    exit 1
++fi
++
++if [[ "$old_ubuntu_version" == "$new_ubuntu_version" && "$old_version" == "$new_version" ]]; then
++    echo "Current Ubuntu $old_ubuntu_version package $old_version is up-to-date"
++    exit 0
++fi
++
++url="$repository_root/$new_ubuntu_version/$package_path/intune-portal_${new_version}_amd64.deb"
++new_hash=$(nix store prefetch-file --json "$url" | jq -er .hash)
++
++echo "Updating intune-portal: Ubuntu $old_ubuntu_version/$old_version -> Ubuntu $new_ubuntu_version/$new_version"
++
++sed -i \
++    -e "s|ubuntuVersion = \"$old_ubuntu_version\";|ubuntuVersion = \"$new_ubuntu_version\";|" \
++    -e "s|version = \"$old_version\";|version = \"$new_version\";|" \
++    -e "s|hash = \"sha256-[^\"]*\";|hash = \"$new_hash\";|" \
++    "$path"
++
++echo "Updated intune-portal to Ubuntu $new_ubuntu_version package $new_version"
