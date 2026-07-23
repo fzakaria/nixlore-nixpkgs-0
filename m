@@ -1,15 +1,20 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sdl3: fix testprocess async exec failure on aarch64
-Date: Wed, 22 Jul 2026 17:07:36 +0000
-Message-ID: <538641.c5049135115@nixpkgs.nixlore.dev>
-In-Reply-To: <538641@nixpkgs.nixlore.dev>
-References: <538641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/make-disk-image: disable auto-optimise-store
+Date: Thu, 23 Jul 2026 03:03:55 +0000
+Message-ID: <539048.r4760431575@nixpkgs.nixlore.dev>
+In-Reply-To: <539048@nixpkgs.nixlore.dev>
+References: <539048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538641#issuecomment-5049135115
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539048#pullrequestreview-4760431575
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt fixed. 🤦🏻‍♂️
+Approved.
+
+LGTM.
+@K900 can you have a look too pls?
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
