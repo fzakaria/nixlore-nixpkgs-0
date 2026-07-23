@@ -1,15 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdk-aac-encoder: 1.0.7 -> 1.0.8
-Date: Wed, 22 Jul 2026 22:51:01 +0000
-Message-ID: <543375.merged.1784760661@nixpkgs.nixlore.dev>
-In-Reply-To: <543375@nixpkgs.nixlore.dev>
-References: <543375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] b4: expose misc/ source tree via passthru.src-misc & emacs & vim plugin
+Date: Thu, 23 Jul 2026 00:24:43 +0000
+Message-ID: <543347.rc3634796195@nixpkgs.nixlore.dev>
+In-Reply-To: <543347.rc3610176554@nixpkgs.nixlore.dev>
+References: <543347@nixpkgs.nixlore.dev> <543347.rc3610176554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543375
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543347#discussion_r3634796195
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da6ddce0c19ed8ca6e09a7da575ceccccf25f409.
+> diff --git a/pkgs/by-name/b4/b4/package.nix b/pkgs/by-name/b4/b4/package.nix
+> @@ -31,6 +32,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>      textual
+>    ];
+>  
+> +  passthru = {
+> +    src-misc = fetchgit {
+> +      url = "https://git.kernel.org/pub/scm/utils/b4/b4.git";
+> +      rev = "v${finalAttrs.version}";
+> +      hash = "sha256-NjYL3RKQpjDkU98qbXyl/cvLTJYVAfIowm8E2Rg8AgI=";
+
+Done
