@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_cutter_2.4.1_=E2=86=92_2.5.0?=
-Date: Thu, 23 Jul 2026 12:46:49 +0000
-Message-ID: <542574.closed.1784810809@nixpkgs.nixlore.dev>
-In-Reply-To: <542574@nixpkgs.nixlore.dev>
-References: <542574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimble: 0.20.1 -> 0.24.1
+Date: Thu, 23 Jul 2026 12:47:54 +0000
+Message-ID: <542689.rc3638178094@nixpkgs.nixlore.dev>
+In-Reply-To: <542689.rc3598532738@nixpkgs.nixlore.dev>
+References: <542689@nixpkgs.nixlore.dev> <542689.rc3598532738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542574
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542689#discussion_r3638178094
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ni/nimble/package.nix b/pkgs/by-name/ni/nimble/package.nix
+> @@ -1,48 +1,54 @@
+> [...]
+> +  nim,
+> +  useSystemNim ? true,
+> +}:
+> +buildNimPackage (finalAttrs: {
+> +
+> +  pname = "nimble";
+> +  version = "0.24.1";
+> +
+
+I was just asking I have never seen anyone do this, but this is not a blocking change and you can feel free to resolve this.
