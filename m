@@ -1,27 +1,24 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moonshine: init at 0.13.5
-Date: Thu, 23 Jul 2026 13:57:56 +0000
-Message-ID: <544596.rc3638675369@nixpkgs.nixlore.dev>
-In-Reply-To: <544596.patch.f7497ede29bc@nixpkgs.nixlore.dev>
-References: <544596@nixpkgs.nixlore.dev> <544596.patch.f7497ede29bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] trurl: fix tests with curl 8.21.0
+Date: Thu, 23 Jul 2026 13:58:31 +0000
+Message-ID: <544865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544596#discussion_r3638675369
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544865
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/moonshine/package.nix b/pkgs/by-name/mo/moonshine/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +  versionCheckHook,
-> +  vulkan-loader,
-> +  wayland,
-> +}:
-> +
-> +let
-> +  # Fetch the C++ sources of inputtino explicitly since the inputtino-sys crate requires them to be present.
-> +  # Revision matches Cargo.lock
+Bot-based backport to `release-26.05`, triggered by a label in #543973.
 
-Is this going to get bumped every time there's a new version of moonshine? If so, we might want to create a custom `update.sh` and use `passthru.updateScript = ./update.sh` so the bot can do all the work without manual intervention by maintainers.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544865
+base-commit: 6b7bbd1c2a0e8da35ba8b5d22d7f757bcd88c407
