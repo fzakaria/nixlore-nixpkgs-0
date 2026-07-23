@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cotp: 1.9.10 -> 1.10.0
-Date: Thu, 23 Jul 2026 19:32:35 +0000
-Message-ID: <544744.r4767506026@nixpkgs.nixlore.dev>
-In-Reply-To: <544744@nixpkgs.nixlore.dev>
-References: <544744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
+Date: Thu, 23 Jul 2026 19:32:48 +0000
+Message-ID: <544859.c5062532177@nixpkgs.nixlore.dev>
+In-Reply-To: <544859@nixpkgs.nixlore.dev>
+References: <544859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544744#pullrequestreview-4767506026
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#issuecomment-5062532177
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+I am soon done with the 4 dependencies I promised. It would make it a bit easier to test this, if the history would already be a bit cleaner. As you probably already know we force push and squash a lot in NixOS. :)
