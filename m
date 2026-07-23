@@ -1,27 +1,27 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
-Date: Thu, 23 Jul 2026 16:52:36 +0000
-Message-ID: <544859.rc3639885540@nixpkgs.nixlore.dev>
-In-Reply-To: <544859.rc3639820770@nixpkgs.nixlore.dev>
-References: <544859@nixpkgs.nixlore.dev> <544859.rc3639820770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia: init at 5.0.0-beta.4
+Date: Thu, 23 Jul 2026 16:52:40 +0000
+Message-ID: <544908.rc3639885875@nixpkgs.nixlore.dev>
+In-Reply-To: <544908.rc3639831226@nixpkgs.nixlore.dev>
+References: <544908@nixpkgs.nixlore.dev> <544908.rc3639831226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3639885540
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544908#discussion_r3639885875
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-> @@ -68,29 +56,32 @@ let
+> diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
+> @@ -0,0 +1,154 @@
 > [...]
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-Czh4Knel0IIHsTc3kEnp1153Kv+3721GRCbTYTkeCDg=";
-> +    hash = "sha256-dsDzWFioK1Ttv6D66xf8yU9C56vf8HmC8PqOt2fu9TQ=";
->    };
->  
-> -  patches = [
-> -    # fix tests with latest filelock
-> -    (fetchpatch {
+> +
+> +  # runtime
+> +  git,
+> +}:
+> +
+> +let
+> +  # nixpkgs stb doesn't have stb_image_resize2.h which noctalia needs
+> +  stb' = stb.overrideAttrs {
 
-Should already be the case
+Yeah there's an existing PR but it seems to be stuck in merge conflict hell :despair:
