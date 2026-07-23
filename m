@@ -1,15 +1,15 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/routinator: After/Want network-online.target
-Date: Thu, 23 Jul 2026 09:15:48 +0000
-Message-ID: <544745.closed.1784798148@nixpkgs.nixlore.dev>
-In-Reply-To: <544745@nixpkgs.nixlore.dev>
-References: <544745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] framework-tool-tui: 0.8.3 -> 0.8.4
+Date: Thu, 23 Jul 2026 09:17:31 +0000
+Message-ID: <544683.merged.1784798251@nixpkgs.nixlore.dev>
+In-Reply-To: <544683@nixpkgs.nixlore.dev>
+References: <544683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544745
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-26.05 as 0aa47872920ab9998bf4478fb1516647066025be.
