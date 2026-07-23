@@ -1,19 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.61 -> 1.0.73
-Date: Wed, 22 Jul 2026 17:34:12 +0000
-Message-ID: <534884.r4757032854@nixpkgs.nixlore.dev>
-In-Reply-To: <534884@nixpkgs.nixlore.dev>
-References: <534884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: 1.18.2 -> 1.19.1
+Date: Thu, 23 Jul 2026 15:00:16 +0000
+Message-ID: <534577.c5059966353@nixpkgs.nixlore.dev>
+In-Reply-To: <534577@nixpkgs.nixlore.dev>
+References: <534577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534884#pullrequestreview-4757032854
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534577#issuecomment-5059966353
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you, and sorry for taking so many rounds!
-
-Reviewed-by: me-and <me-and@users.noreply.github.com>
+@zeusec already commented on it, but mentioning the dlopen related upstream issue: https://github.com/NVIDIA/nvidia-container-toolkit/issues/1677
