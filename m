@@ -1,45 +1,18 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "python3Packages.starsessions: 2.2.1 -> .2.2.0"
-Date: Wed, 22 Jul 2026 23:58:22 +0000
-Message-ID: <544718.patch.00d4b4e573d5@nixpkgs.nixlore.dev>
-In-Reply-To: <544718@nixpkgs.nixlore.dev>
-References: <544718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.pycapnp: 2.2.2 -> 2.2.3
+Date: Thu, 23 Jul 2026 00:01:11 +0000
+Message-ID: <544716.c5052852432@nixpkgs.nixlore.dev>
+In-Reply-To: <544716@nixpkgs.nixlore.dev>
+References: <544716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544718/commits/00d4b4e573d53c2b57afeba67fa21ab70d2d5ee7
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544716#issuecomment-5052852432
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 9ff5dc67fa0d641351a9f44cb9d8671f5d59781f.
+pycapnp is broken in 26.05 on macOS (see https://hydra.nixos.org/build/338950813/nixlog/2), the 2.2.2 -> 2.2.3 release do not contain any breaking changes according to [capnproto/pycapnp@master/CHANGELOG.md#v223-2026-05-30](https://github.com/capnproto/pycapnp/blob/master/CHANGELOG.md?rgh-link-date=2026-07-22T23%3A42%3A17Z#v223-2026-05-30) and therefore is eligible for the backport policy.
 
-Since recently, additional python metadata validation was enabled,
-exposing this mistake as:
-
-packaging.version.InvalidVersion: Invalid version: '.2.2.0'
----
- pkgs/development/python-modules/starsessions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/starsessions/default.nix b/pkgs/development/python-modules/starsessions/default.nix
-index b18044fd19d2..9fbd1de35674 100644
---- a/pkgs/development/python-modules/starsessions/default.nix
-+++ b/pkgs/development/python-modules/starsessions/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "starsessions";
--  version = ".2.2.0";
-+  version = "2.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "alex-oleshkevich";
-     repo = "starsessions";
-     tag = "v${version}";
--    hash = "sha256-CR8eMyYyr+iFf2l1QE0N762LdkxemOayn/s++mBZRqA=";
-+    hash = "sha256-JI044sn6LQI37PvSLdz2dooa3v5qdHmp6DZD0p7VzJU=";
-   };
- 
-   build-system = [ poetry-core ];
+- pycapnp now builds on macOS.
+- Lix now builds (and *checks* and *install checks*) on macOS.
