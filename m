@@ -1,13 +1,13 @@
-From: "iniw" <iniw@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] lib.meta.getDarwinApp{,'}: init
-Date: Thu, 23 Jul 2026 20:26:06 +0000
-Message-ID: <539500.rc3641163360@nixpkgs.nixlore.dev>
-In-Reply-To: <539500.patch.eb400286d808@nixpkgs.nixlore.dev>
-References: <539500@nixpkgs.nixlore.dev> <539500.patch.eb400286d808@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 20:31:13 +0000
+Message-ID: <539500.rc3641191029@nixpkgs.nixlore.dev>
+In-Reply-To: <539500.rc3641163360@nixpkgs.nixlore.dev>
+References: <539500@nixpkgs.nixlore.dev> <539500.rc3641163360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539500#discussion_r3641163360
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539500#discussion_r3641191029
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,7 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      homepage = "https://linear.app/";
 > +    mainDarwinApp = "Linear.app";
 
-The `.app` extension seems mandatory, could `getDarwinApp` add it automatically? These would then become:
-```suggestion
-    mainDarwinApp = "Linear";
-```
+I think it's better to be fully explicit and make it very obvious to users what we're actually setting.
