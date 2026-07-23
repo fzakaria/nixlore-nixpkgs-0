@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thrix" <thrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers: separate `writeNu`'s shebang from script contents
-Date: Thu, 23 Jul 2026 16:08:09 +0000
-Message-ID: <542991.c5060668899@nixpkgs.nixlore.dev>
-In-Reply-To: <542991@nixpkgs.nixlore.dev>
-References: <542991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ccusage: 20.0.6 -> 20.0.17
+Date: Thu, 23 Jul 2026 16:30:30 +0000
+Message-ID: <542709.c5060879616@nixpkgs.nixlore.dev>
+In-Reply-To: <542709@nixpkgs.nixlore.dev>
+References: <542709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542991#issuecomment-5060668899
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542709#issuecomment-5060879616
+X-GitHub-Login: thrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7290
+howdy @Br1ght0ne, would you have time to look at this one? it should make the updating of the pricing less manual work for me.
