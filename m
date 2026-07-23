@@ -1,66 +1,49 @@
-From: "Honbra" <me@honbra.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_invidious:_2.20260626.0_=E2=86=92_2.20260723.0_Fixe?= =?utf-8?q?s_#544966_Removes_patch_for_CVE-2026-58447_(included_in_release?= =?utf-8?q?)?=
-Date: Thu, 23 Jul 2026 21:44:49 +0000
-Message-ID: <545041.patch.388b7a4dd8b3@nixpkgs.nixlore.dev>
-In-Reply-To: <545041@nixpkgs.nixlore.dev>
-References: <545041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-chrome: 150.0.7871.181 -> 150.0.7871.186
+Date: Thu, 23 Jul 2026 21:45:10 +0000
+Message-ID: <545042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545041/commits/388b7a4dd8b39e67d75d85ca1524d98b5c8ae5dc
-X-GitHub-Login: HonbraDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545042
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/iv-org/invidious/releases/tag/v2.20260723.0
----
- pkgs/by-name/in/invidious/package.nix   | 10 ----------
- pkgs/by-name/in/invidious/versions.json |  8 ++++----
- 2 files changed, 4 insertions(+), 14 deletions(-)
+Announcement: https://chromereleases.googleblog.com/2026/07/stable-channel-update-for-desktop_01320465736.html
 
-diff --git a/pkgs/by-name/in/invidious/package.nix b/pkgs/by-name/in/invidious/package.nix
-index 57d6250fee35..589f0e55d209 100644
---- a/pkgs/by-name/in/invidious/package.nix
-+++ b/pkgs/by-name/in/invidious/package.nix
-@@ -3,7 +3,6 @@
-   callPackage,
-   crystal,
-   fetchFromGitHub,
--  fetchpatch2,
-   librsvg,
-   pkg-config,
-   libxml2,
-@@ -42,15 +41,6 @@ crystal.buildCrystalPackage rec {
-     inherit (versions.invidious) hash;
-   };
- 
--  patches = [
--    # Remove with the first release containing this commit.
--    (fetchpatch2 {
--      name = "CVE-2026-58447.patch";
--      url = "https://github.com/iv-org/invidious/commit/77ad41678b45c4f6815940123f1796fc51259f45.patch?full_index=1";
--      hash = "sha256-0pf6eu0ckQ2gYHLr2tEDy+1dvAhVjepG26kuxuHbZl8=";
--    })
--  ];
--
-   postPatch =
-     let
-       # Replacing by the value (templates) of the variables ensures that building
-diff --git a/pkgs/by-name/in/invidious/versions.json b/pkgs/by-name/in/invidious/versions.json
-index 74b6e3663d93..bb9e89200c4c 100644
---- a/pkgs/by-name/in/invidious/versions.json
-+++ b/pkgs/by-name/in/invidious/versions.json
-@@ -1,9 +1,9 @@
- {
-   "invidious": {
--    "hash": "sha256-xJZjEnSeMnDo37ohtSAI2ucaPPv+nBYdrslHUCL/Pd8=",
--    "version": "2.20260626.0",
--    "date": "2026.06.27",
--    "commit": "ad0bd928"
-+    "hash": "sha256-QV3fN0wwbtds5hoQfPu56rlULe2/xu0Kw9wAS9fszKQ=",
-+    "version": "2.20260723.0",
-+    "date": "2026.07.23",
-+    "commit": "5953859e"
-   },
-   "videojs": {
-     "hash": "sha256-jED3zsDkPN8i6GhBBJwnsHujbuwlHdsVpVqa1/pzSH4="
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545042
+base-commit: 91cc1fdf6831e29b6c98768e721a72241f3d0797
