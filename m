@@ -1,15 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustfs: 1.0.0-beta.9 -> 1.0.0-beta.10
-Date: Thu, 23 Jul 2026 11:06:14 +0000
-Message-ID: <543195.merged.1784804774@nixpkgs.nixlore.dev>
-In-Reply-To: <543195@nixpkgs.nixlore.dev>
-References: <543195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalafmt: 3.11.1 -> 3.11.4
+Date: Thu, 23 Jul 2026 13:55:40 +0000
+Message-ID: <543192.c5059253837@nixpkgs.nixlore.dev>
+In-Reply-To: <543192@nixpkgs.nixlore.dev>
+References: <543192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543195
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543192#issuecomment-5059253837
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b29c79713e2ba20c6ffa4c1a82239b74f0d205e6.
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 543192`
+Commit: [`2513bc2b66052548c305d08bc82b30350eeff831`](https://github.com/NixOS/nixpkgs/commit/2513bc2b66052548c305d08bc82b30350eeff831) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2513bc2b66052548c305d08bc82b30350eeff831..pull/543192/head))
+Merge: [`b83939a4b961fb0e46b256d136569596a2615959`](https://github.com/NixOS/nixpkgs/commit/b83939a4b961fb0e46b256d136569596a2615959)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/30013099109/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- scalafmt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scalafmt
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- scalafmt
