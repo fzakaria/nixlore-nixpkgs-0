@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-authentication-service: 1.20.0 -> 1.21.0
-Date: Thu, 23 Jul 2026 12:23:14 +0000
-Message-ID: <544479.c5058330466@nixpkgs.nixlore.dev>
-In-Reply-To: <544479@nixpkgs.nixlore.dev>
-References: <544479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocamlfuse: drop
+Date: Thu, 23 Jul 2026 12:24:30 +0000
+Message-ID: <544403.merged.1784809470@nixpkgs.nixlore.dev>
+In-Reply-To: <544403@nixpkgs.nixlore.dev>
+References: <544403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544479#issuecomment-5058330466
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544403
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544844
+Merged into master as f63f67e72dc374fc72465b148c44de2ef2ebb7ea.
