@@ -1,17 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib/services: add some generalization options (#535695)"
-Date: Thu, 23 Jul 2026 11:37:04 +0000
-Message-ID: <544695.r4763655961@nixpkgs.nixlore.dev>
-In-Reply-To: <544695@nixpkgs.nixlore.dev>
-References: <544695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: remove gtk2 support where it is off by default
+Date: Thu, 23 Jul 2026 11:37:23 +0000
+Message-ID: <544746.rc3637773989@nixpkgs.nixlore.dev>
+In-Reply-To: <544746.patch.42a7ebd15f19@nixpkgs.nixlore.dev>
+References: <544746@nixpkgs.nixlore.dev> <544746.patch.42a7ebd15f19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544695#pullrequestreview-4763655961
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544746#discussion_r3637773989
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pk/pktgen/package.nix b/pkgs/by-name/pk/pktgen/package.nix
 
-Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
+lgtm, thanks!
