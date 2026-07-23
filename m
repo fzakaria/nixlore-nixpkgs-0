@@ -1,52 +1,40 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.datadiff: enable tests
-Date: Thu, 23 Jul 2026 18:10:15 +0000
-Message-ID: <544946.patch.237806f88edf@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.deep-chainmap: enable tests
+Date: Thu, 23 Jul 2026 18:10:16 +0000
+Message-ID: <544946.patch.4c4597a57908@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/237806f88edff742dd4eec5130fa1490f335f245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/4c4597a5790864506b2e9a56f6a657b1480f0966
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/datadiff/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/deep-chainmap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datadiff/default.nix b/pkgs/development/python-modules/datadiff/default.nix
-index e9f552b738ed..5440f6ee8e34 100644
---- a/pkgs/development/python-modules/datadiff/default.nix
-+++ b/pkgs/development/python-modules/datadiff/default.nix
-@@ -3,6 +3,8 @@
+diff --git a/pkgs/development/python-modules/deep-chainmap/default.nix b/pkgs/development/python-modules/deep-chainmap/default.nix
+index be67bf1198f1..f022e781c8fd 100644
+--- a/pkgs/development/python-modules/deep-chainmap/default.nix
++++ b/pkgs/development/python-modules/deep-chainmap/default.nix
+@@ -3,6 +3,7 @@
    buildPythonPackage,
    fetchPypi,
-   setuptools,
+   flit-core,
 +  pytestCheckHook,
-+  six,
  }:
  
- buildPythonPackage (finalAttrs: {
-@@ -17,11 +19,18 @@ buildPythonPackage (finalAttrs: {
+ buildPythonPackage rec {
+@@ -18,8 +19,7 @@ buildPythonPackage rec {
  
-   build-system = [ setuptools ];
+   build-system = [ flit-core ];
  
--  # Tests are not part of the PyPI releases
+-  # Tests are not published to pypi
 -  doCheck = false;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    six
-+  ];
++  nativeCheckInputs = [ pytestCheckHook ];
  
-   pythonImportsCheck = [ "datadiff" ];
+   pythonImportsCheck = [ "deep_chainmap" ];
  
-+  disabledTests = [
-+    # slice is an hashable type in recent python versions
-+    "test_unhashable_type"
-+  ];
-+
-   meta = {
-     description = "Library to provide human-readable diffs of Python data structures";
-     homepage = "https://sourceforge.net/projects/datadiff/";
