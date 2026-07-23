@@ -1,15 +1,24 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia: init at 5.0.0-beta.4
-Date: Thu, 23 Jul 2026 18:17:08 +0000
-Message-ID: <544908.c5061844642@nixpkgs.nixlore.dev>
-In-Reply-To: <544908@nixpkgs.nixlore.dev>
-References: <544908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mdfried: 0.15.0 -> 0.22.0
+Date: Thu, 23 Jul 2026 18:17:39 +0000
+Message-ID: <544948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544908#issuecomment-5061844642
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~treefmt is failing to build in the lint check~~ fixed 👍
+Bot-based backport to `release-26.05`, triggered by a label in #527560.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544948
+base-commit: b6ad4550391dca061b3485437284d8b3a4ae6a25
