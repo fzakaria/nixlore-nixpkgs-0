@@ -1,26 +1,30 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
-Date: Thu, 23 Jul 2026 17:26:01 +0000
-Message-ID: <544859.rc3640085284@nixpkgs.nixlore.dev>
-In-Reply-To: <544859.rc3639824176@nixpkgs.nixlore.dev>
-References: <544859@nixpkgs.nixlore.dev> <544859.rc3639824176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.18.3 -> 1.18.4
+Date: Thu, 23 Jul 2026 17:26:48 +0000
+Message-ID: <544911.c5061390050@nixpkgs.nixlore.dev>
+In-Reply-To: <544911@nixpkgs.nixlore.dev>
+References: <544911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3640085284
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544911#issuecomment-5061390050
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-> @@ -109,18 +100,13 @@ pythonPackages.buildPythonApplication (finalAttrs: {
->    ];
->  
->    pythonRelaxDeps = [
-> -    "bleach"
-> -    "celery"
-> +    # nixpkgs ships newer versions than upstream's compatible-release pins allow
+@delafthi wants to merge this PR.
 
-Actually, I'm blind, several of these are behind xD
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: delafthi is a maintainer of all touched packages on the master branch.
 
-~~`django-guardian`~~, `drf-spectacular-sidecar`, and `nltk` are minor versions behind, `zxing-cpp` is a major behind (though afaict paperless doesn't touch any breaking changes)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
