@@ -1,40 +1,45 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] prowler: 5.33.1 -> 5.35.0
-Date: Thu, 23 Jul 2026 18:10:39 +0000
-Message-ID: <544946.patch.9a72515f488c@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.typst: 0.15.0 -> 0.15.1
+Date: Thu, 23 Jul 2026 18:10:40 +0000
+Message-ID: <544946.patch.b21ebe721688@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/9a72515f488c2b3a69ec0875a2594b588d61399e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/b21ebe721688abda051bf9799647082558264746
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prowler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/typst/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
-index 241e71a5a40f..c3568cf13827 100644
---- a/pkgs/by-name/pr/prowler/package.nix
-+++ b/pkgs/by-name/pr/prowler/package.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/typst/default.nix b/pkgs/development/python-modules/typst/default.nix
+index 47a48e690ed5..aacd47c0b3cc 100644
+--- a/pkgs/development/python-modules/typst/default.nix
++++ b/pkgs/development/python-modules/typst/default.nix
+@@ -12,19 +12,19 @@
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "prowler";
--  version = "5.33.1";
-+  version = "5.35.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "typst";
+-  version = "0.15.0";
++  version = "0.15.1";
    pyproject = true;
  
-   __structuredAttrs = true;
-@@ -16,7 +16,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "prowler-cloud";
-     repo = "prowler";
-     tag = finalAttrs.version;
--    hash = "sha256-uecwowuP/h+o739EV7REIGLoiejJ9Jcu6bk08DMWno0=";
-+    hash = "sha256-8H9XRf78gQt0ZDDJPGLe6PWUAqWrq0GFOFTBG9d7dNk=";
+   src = fetchFromGitHub {
+     owner = "messense";
+     repo = "typst-py";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9wHUikOf/WULPaGkCOXa0aXcSme+xbweC6IDwaJnwRk=";
++    hash = "sha256-WAuYQWaxqLIjqsQgb6G1FWRqoyjFcINLHqIyIwxBWts=";
    };
  
-   pythonRelaxDeps = true;
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-TyLKnJUVbodCHQXhpjIr1numNDmeUkvpsKH1o5tWFCM=";
++    hash = "sha256-PGEM7Rn5Ss0dZr91UlvfXuTxVCCdGkvxgy0F9ak1pcE=";
+   };
+ 
+   build-system = [
