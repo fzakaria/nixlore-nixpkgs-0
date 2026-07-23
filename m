@@ -1,27 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: init
-Date: Thu, 23 Jul 2026 20:15:35 +0000
-Message-ID: <540530.rc3641101730@nixpkgs.nixlore.dev>
-In-Reply-To: <540530@nixpkgs.nixlore.dev>
-References: <540530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ical: 13.3.0 -> 14.0.1, python3Packages.gcal-sync: 9.0.0 -> 9.1.0
+Date: Thu, 23 Jul 2026 22:46:00 +0000
+Message-ID: <540153.c5064270455@nixpkgs.nixlore.dev>
+In-Reply-To: <540153@nixpkgs.nixlore.dev>
+References: <540153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540530#discussion_r3641101730
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540153#issuecomment-5064270455
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/noctalia-greeter.nix b/nixos/modules/programs/noctalia-greeter.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +          inherit user group;
-> +          mode = "0644";
-> +        };
-> +      };
-> +
-> +      services.greetd = {
-> +        enable = mkDefault true;
-> +        settings.default_session.command = mkDefault "${getExe' cfg.package "noctalia-greeter-session"} -- ${cfg.greeter-args}";
-
-Add an initial session as well.
+depends on https://github.com/home-assistant/core/pull/176840
