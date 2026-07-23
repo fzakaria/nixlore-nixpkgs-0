@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Diax170" <Diax170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] javaPackages.compiler.openjdk25: 25.0.4+1 -> 25.0.4+7
-Date: Thu, 23 Jul 2026 08:46:07 +0000
-Message-ID: <544790.merged.1784796367@nixpkgs.nixlore.dev>
-In-Reply-To: <544790@nixpkgs.nixlore.dev>
-References: <544790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scroll: init at 1.12.21
+Date: Thu, 23 Jul 2026 08:46:29 +0000
+Message-ID: <544657.c5056288248@nixpkgs.nixlore.dev>
+In-Reply-To: <544657@nixpkgs.nixlore.dev>
+References: <544657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544790
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#issuecomment-5056288248
+X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a060ed943de9820583aad9ad26fc4516d7cf3c46.
+I've commited the test to my fork, why doesn't it show up here??
