@@ -1,53 +1,70 @@
 From: "Caspersonn" <lucakasper8@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.textual-image: 0.12.0 -> 0.13.2
-Date: Thu, 23 Jul 2026 13:17:18 +0000
-Message-ID: <544855.patch.dbd036099f6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] jiratui: 1.3.0 -> 1.10.1
+Date: Thu, 23 Jul 2026 13:17:19 +0000
+Message-ID: <544855.patch.2e63139ba4bd@nixpkgs.nixlore.dev>
 In-Reply-To: <544855@nixpkgs.nixlore.dev>
 References: <544855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544855/commits/dbd036099f6f6305d74bde83d95b9fb52d817801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544855/commits/2e63139ba4bd95d942ea56ce188050579152f441
 X-GitHub-Login: Caspersonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/textual-image/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ji/jiratui/package.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/textual-image/default.nix b/pkgs/development/python-modules/textual-image/default.nix
-index a4f3bb38a68d..18ebf2edf298 100644
---- a/pkgs/development/python-modules/textual-image/default.nix
-+++ b/pkgs/development/python-modules/textual-image/default.nix
-@@ -5,7 +5,7 @@
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/ji/jiratui/package.nix b/pkgs/by-name/ji/jiratui/package.nix
+index a9652114ab64..407fb5c1bafa 100644
+--- a/pkgs/by-name/ji/jiratui/package.nix
++++ b/pkgs/by-name/ji/jiratui/package.nix
+@@ -7,14 +7,14 @@
  
-   # build-system
--  setuptools,
-+  hatchling,
- 
-   # dependencies
-   rich,
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "textual-image";
--  version = "0.12.0";
-+  version = "0.13.2";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "jiratui";
+-  version = "1.3.0";
++  version = "1.10.1";
    pyproject = true;
-   __structuredAttrs = true;
  
-@@ -26,10 +26,10 @@ buildPythonPackage (finalAttrs: {
-     owner = "lnqs";
-     repo = "textual-image";
+   src = fetchFromGitHub {
+     owner = "whyisdifficult";
+     repo = "jiratui";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-W0f9ZnSZ58XqiPnr9SZEv22EE4yCsvXcgNA8eJebJQo=";
-+    hash = "sha256-7TPng2rBYVY1r7Y1pkSZYo4r+MdyD8HzqJAMpzyNqZE=";
+-    hash = "sha256-b5bSMPnqHqpeFDl501gSun7G38OlhV/IMNMYXQT+j/4=";
++    hash = "sha256-yXVc3evYK3lbiLwn09M++lZfbb5F9bXSR5ge6Pfgs6w=";
    };
  
--  build-system = [ setuptools ];
-+  build-system = [ hatchling ];
+   postPatch = ''
+@@ -32,19 +32,28 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       click
+       gitpython
+       httpx
+-      pyaml
++      marklas
++      puremagic
+       pydantic-settings
+       python-dateutil
+       python-json-logger
+-      python-magic
++      pyyaml
+       textual
++      textual-autocomplete
+       textual-image
++      urllib3
+       xdg-base-dirs
+     ]
+     ++ textual.optional-dependencies.syntax;
  
-   dependencies = [
-     pillow
+   pythonRelaxDeps = [
+     "click"
++    "marklas"
++    # upstream wants puremagic >= 2.2.0 but only uses puremagic.magic_string,
++    # which is compatible with 1.x; drop once puremagic >= 2.2.0 lands
++    "puremagic"
++    "pydantic-settings"
++    "python-json-logger"
+   ];
+ 
+   pythonImportsCheck = [
