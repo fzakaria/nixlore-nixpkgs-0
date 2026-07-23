@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gabgobie" <105999094+Gabgobie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] `proton-pass-cli`: Update license
-Date: Thu, 23 Jul 2026 14:17:49 +0000
-Message-ID: <544873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proton-pass-cli: Update license
+Date: Thu, 23 Jul 2026 14:17:50 +0000
+Message-ID: <544873.patch.36ad1e809a9f@nixpkgs.nixlore.dev>
+In-Reply-To: <544873@nixpkgs.nixlore.dev>
+References: <544873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544873/commits/36ad1e809a9f52f17eca573ff5a1a97d5c6aae92
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #544324.
+- closes #544297
+- pulls license change from #529921
+- <https://github.com/protonpass/pass-cli/tree/554fa9217c9451c3accaa52ad39d9141a9089911?tab=License-1-ov-file>
+- Applies suggestion from @GraysonTinker <https://github.com/NixOS/nixpkgs/pull/544324#discussion_r3626676241>
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2d74a92b3a7e4407f96f9e52b2a5096e8d221fbe)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544873
-base-commit: 0cf8c171f82a593e8d77457d406061b995742936
+ pkgs/by-name/pr/proton-pass-cli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pr/proton-pass-cli/package.nix b/pkgs/by-name/pr/proton-pass-cli/package.nix
+index 425cc765bae0..8fbca80713de 100644
+--- a/pkgs/by-name/pr/proton-pass-cli/package.nix
++++ b/pkgs/by-name/pr/proton-pass-cli/package.nix
+@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Command-line interface for managing your Proton Pass vaults, items, and secrets";
+     homepage = "https://github.com/protonpass/pass-cli";
+-    license = lib.licenses.unfree;
++    license = lib.licenses.gpl3Plus;
+     mainProgram = "pass-cli";
+     maintainers = with lib.maintainers; [ delafthi ];
+     platforms = lib.attrNames finalAttrs.passthru.sources;
