@@ -1,58 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-secret-manager: 2.29.0 -> 2.30.0
-Date: Thu, 23 Jul 2026 20:53:08 +0000
-Message-ID: <545025.patch.a9ccaf6a84f8@nixpkgs.nixlore.dev>
-In-Reply-To: <545025@nixpkgs.nixlore.dev>
-References: <545025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossover: init at 26.3.0
+Date: Thu, 23 Jul 2026 20:53:25 +0000
+Message-ID: <545022.c5063325537@nixpkgs.nixlore.dev>
+In-Reply-To: <545022@nixpkgs.nixlore.dev>
+References: <545022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545025/commits/a9ccaf6a84f835b89e7623d203aa3861055eed08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545022#issuecomment-5063325537
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-secret-manager/default.nix               | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-index 0d5ab5be94f9..8a70def7de10 100644
---- a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
-@@ -3,7 +3,9 @@
-   buildPythonPackage,
-   fetchPypi,
-   google-api-core,
-+  google-auth,
-   grpc-google-iam-v1,
-+  grpcio,
-   proto-plus,
-   protobuf,
-   pytest-asyncio,
-@@ -13,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-secret-manager";
--  version = "2.29.0";
-+  version = "2.30.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_secret_manager";
-     inherit version;
--    hash = "sha256-7mQTOvj9s3gK/7ZexszxCrFaARPY7eujiGZfS+h84b4=";
-+    hash = "sha256-JuyHc3cxtIP3+VwmqMereeIstmMXyVAG5/aYXbxDyKI=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -30,7 +32,9 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     google-api-core
-+    google-auth
-     grpc-google-iam-v1
-+    grpcio
-     proto-plus
-     protobuf
-   ]
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 545022`
+Commit: [`ec281f58d758d74a9ed63e3efb49e96b5cb6642f`](https://github.com/NixOS/nixpkgs/commit/ec281f58d758d74a9ed63e3efb49e96b5cb6642f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec281f58d758d74a9ed63e3efb49e96b5cb6642f..pull/545022/head))
+Merge: [`aa0cecb99cff1b0c28dcfad92c56c4a09ad6c293`](https://github.com/NixOS/nixpkgs/commit/aa0cecb99cff1b0c28dcfad92c56c4a09ad6c293)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/30043583506/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- crossover
