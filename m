@@ -1,134 +1,284 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] gnome2.gtksourceview: drop
-Date: Thu, 23 Jul 2026 14:52:50 +0000
-Message-ID: <544888.patch.df73e630de28@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] gtkglext: move to by-name
+Date: Thu, 23 Jul 2026 14:52:51 +0000
+Message-ID: <544888.patch.7796168a3c61@nixpkgs.nixlore.dev>
 In-Reply-To: <544888@nixpkgs.nixlore.dev>
 References: <544888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544888/commits/df73e630de285dbc50a755134c5528d5eda5e89a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544888/commits/7796168a3c61f43efc5238446f31022a2a271490
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gtksourceview is maintained upstream, but the gtk2-based branch is
-long-deprecated. the gtk2 engine is also being removed from Nixpkgs.
+This was part of the gnome2 package set, which is being removed. This is
+likely to be removed soon as well for depending on GTK2, but for now we
+can move it to by-name at the top level.
 ---
- pkgs/desktops/gnome-2/default.nix             |  5 +-
- .../gnome-2/desktop/gtksourceview/default.nix | 83 -------------------
- 2 files changed, 1 insertion(+), 87 deletions(-)
- delete mode 100644 pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
+ pkgs/by-name/gt/gtkglext/package.nix          | 75 +++++++++++++++++++
+ pkgs/by-name/gw/gwyddion/package.nix          |  4 +-
+ pkgs/by-name/in/industrializer/package.nix    |  2 -
+ pkgs/desktops/gnome-2/default.nix             |  6 +-
+ .../gnome-2/platform/gtkglext/default.nix     | 72 ------------------
+ .../compilers/factor-lang/wrapper.nix         |  4 +-
+ 6 files changed, 80 insertions(+), 83 deletions(-)
+ create mode 100644 pkgs/by-name/gt/gtkglext/package.nix
+ delete mode 100644 pkgs/desktops/gnome-2/platform/gtkglext/default.nix
 
+diff --git a/pkgs/by-name/gt/gtkglext/package.nix b/pkgs/by-name/gt/gtkglext/package.nix
+new file mode 100644
+index 000000000000..ef8f849efd77
+--- /dev/null
++++ b/pkgs/by-name/gt/gtkglext/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  pkg-config,
++  gtk-doc,
++  autoconf,
++  automake,
++  which,
++  libtool,
++  gobject-introspection,
++  glib,
++  gtk2,
++  libGLU,
++  libGL,
++  pango,
++  libxmu,
++  libx11,
++}:
++
++stdenv.mkDerivation {
++  pname = "gtkglext";
++  version = "unstable-2019-12-19";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "Archive";
++    repo = "gtkglext";
++    # build fixes
++    # https://gitlab.gnome.org/Archive/gtkglext/merge_requests/1
++    rev = "ad95fbab68398f81d7a5c895276903b0695887e2";
++    sha256 = "1d1bp4635nla7d07ci40c7w4drkagdqk8wg93hywvdipmjfb4yqb";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    gtk-doc
++    autoconf
++    automake
++    which
++    libtool
++    gobject-introspection
++  ];
++
++  buildInputs = [
++    glib
++    gtk2
++    libGLU
++    libGL
++    pango
++    libx11
++    libxmu
++  ];
++
++  preConfigure = ''
++    NOCONFIGURE=1 ./autogen.sh
++  '';
++
++  meta = {
++    homepage = "https://projects.gnome.org/gtkglext/";
++    description = "GtkGLExt, an OpenGL extension to GTK";
++    longDescription = ''
++      GtkGLExt is an OpenGL extension to GTK. It provides additional GDK
++      objects which support OpenGL rendering in GTK and GtkWidget API
++      add-ons to make GTK widgets OpenGL-capable.  In contrast to Janne
++      Löf's GtkGLArea, GtkGLExt provides a GtkWidget API that enables
++      OpenGL drawing for standard and custom GTK widgets.
++    '';
++    license = lib.licenses.lgpl2Plus;
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/by-name/gw/gwyddion/package.nix b/pkgs/by-name/gw/gwyddion/package.nix
+index 367303383de2..429a93c0ce87 100644
+--- a/pkgs/by-name/gw/gwyddion/package.nix
++++ b/pkgs/by-name/gw/gwyddion/package.nix
+@@ -6,7 +6,6 @@
+   pkg-config,
+   fftw,
+   file,
+-  gnome2,
+   openexrSupport ? true,
+   openexr,
+   libzipSupport ? true,
+@@ -29,6 +28,7 @@
+   libpngSupport ? true,
+   libpng,
+   openglSupport ? !stdenv.hostPlatform.isDarwin,
++  gtkglext,
+   libGL,
+ }:
+ 
+@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     fftw
+   ]
+   ++ lib.optionals openglSupport [
+-    gnome2.gtkglext
++    gtkglext
+     libGL
+   ]
+   ++ lib.optional openexrSupport openexr
+diff --git a/pkgs/by-name/in/industrializer/package.nix b/pkgs/by-name/in/industrializer/package.nix
+index 0d6b8916697c..6a6644e27331 100644
+--- a/pkgs/by-name/in/industrializer/package.nix
++++ b/pkgs/by-name/in/industrializer/package.nix
+@@ -8,7 +8,6 @@
+   automake,
+   autoreconfHook,
+   gettext,
+-  gnome2,
+   gtk2,
+   libGL,
+   libjack2,
+@@ -41,7 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     alsa-lib
+     audiofile
+-    gnome2.gtkglext
+     gtk2
+     libGL
+     libjack2
 diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
-index 7f16c1bf4baa..194a860fff97 100644
+index 194a860fff97..ade9e733c938 100644
 --- a/pkgs/desktops/gnome-2/default.nix
 +++ b/pkgs/desktops/gnome-2/default.nix
-@@ -12,10 +12,6 @@ lib.makeScope pkgs.newScope (
+@@ -7,11 +7,6 @@
  
-     gtkglext = callPackage ./platform/gtkglext { };
- 
--    #### DESKTOP
+ lib.makeScope pkgs.newScope (
+   self: with self; {
 -
--    gtksourceview = callPackage ./desktop/gtksourceview { };
+-    #### PLATFORM
+-
+-    gtkglext = callPackage ./platform/gtkglext { };
 -
    }
  )
  // lib.optionalAttrs config.allowAliases {
-@@ -66,6 +62,7 @@ lib.makeScope pkgs.newScope (
-   libgnome = throw "gnome2.libgnome has been removed"; # 2024-06-27
-   libgnomeui = throw "gnome2.libgnomeui has been removed"; # 2024-06-27
-   libgtkhtml = throw "gnome2.libgtkhtml has been removed"; # 2023-01-15
-+  libgtksourceview = throw "gnome2.libgtksourceview has been removed as it was unmaintained upstream and depended on the deprecated GTK2 engine. Consider using gtksourceview3, gtksourceview4, or gtksourceview5 instead."; # 2026-07-23
-   libIDL = throw "gnome2.libIDL has been removed as it has been archived upstream since July 2014"; # 2026-07-23
-   ORBit2 = throw "gnome2.ORBit2 has been removed as it has been archived upstream since July 2016"; # 2026-07-23
-   python_rsvg = throw "gnome2.python_rsvg has been removed"; # 2023-01-14
-diff --git a/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix b/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
+@@ -33,6 +28,7 @@ lib.makeScope pkgs.newScope (
+   gtk = throw "gnome2.gtk has been removed, please use top-level gtk2";
+   gtkmm = throw "gnome2.gtkmm has been removed, please use top-level gtkmm2";
+   gtkdoc = throw "gnome2.gtkdoc has been removed, please use top-level gtk-doc";
++  gtkglext = throw "gnome2.gtkglext has been removed, please use top-level gtkglext";
+   startup_notification = throw "gnome2.startup_notification has been removed, please use top-level libstartup_notification";
+   startupnotification = throw "gnome2.startupnotification has been removed, please use top-level libstartup_notification";
+   gnomedocutils = throw "gnome2.gnomedocutils has been removed, please use top-level gnome-doc-utils";
+diff --git a/pkgs/desktops/gnome-2/platform/gtkglext/default.nix b/pkgs/desktops/gnome-2/platform/gtkglext/default.nix
 deleted file mode 100644
-index f7035701133f..000000000000
---- a/pkgs/desktops/gnome-2/desktop/gtksourceview/default.nix
+index e37414a46b9a..000000000000
+--- a/pkgs/desktops/gnome-2/platform/gtkglext/default.nix
 +++ /dev/null
-@@ -1,83 +0,0 @@
+@@ -1,72 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchpatch,
--  fetchurl,
--  autoreconfHook,
--  gtk-doc,
+-  fetchFromGitLab,
 -  pkg-config,
--  atk,
--  cairo,
+-  gtk-doc,
+-  autoconf,
+-  automake,
+-  which,
+-  libtool,
+-  gobject-introspection,
 -  glib,
--  gnome-common,
 -  gtk2,
+-  libGLU,
+-  libGL,
 -  pango,
--  libxml2Python,
--  perl,
--  intltool,
--  gettext,
--  gtk-mac-integration-gtk2,
--  testers,
+-  libxmu,
+-  libx11,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "gtksourceview";
--  version = "2.10.5";
+-stdenv.mkDerivation {
+-  pname = "gtkglext";
+-  version = "unstable-2019-12-19";
 -
--  src =
--    let
--      inherit (finalAttrs) pname version;
--    in
--    fetchurl {
--      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--      sha256 = "c585773743b1df8a04b1be7f7d90eecdf22681490d6810be54c81a7ae152191e";
--    };
--
--  patches = lib.optionals stdenv.hostPlatform.isDarwin [
--    (fetchpatch {
--      name = "change-igemacintegration-to-gtkosxapplication.patch";
--      url = "https://gitlab.gnome.org/GNOME/gtksourceview/commit/e88357c5f210a8796104505c090fb6a04c213902.patch";
--      sha256 = "0h5q79q9dqbg46zcyay71xn1pm4aji925gjd5j93v4wqn41wj5m7";
--    })
--    (fetchpatch {
--      name = "update-to-gtk-mac-integration-2.0-api.patch";
--      url = "https://gitlab.gnome.org/GNOME/gtksourceview/commit/ab46e552e1d0dae73f72adac8d578e40bdadaf95.patch";
--      sha256 = "0qzrbv4hpa0v8qbmpi2vp575n13lkrvp3cgllwrd2pslw1v9q3aj";
--    })
--  ];
--
--  # Fix build with gcc 14
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "Archive";
+-    repo = "gtkglext";
+-    # build fixes
+-    # https://gitlab.gnome.org/Archive/gtkglext/merge_requests/1
+-    rev = "ad95fbab68398f81d7a5c895276903b0695887e2";
+-    sha256 = "1d1bp4635nla7d07ci40c7w4drkagdqk8wg93hywvdipmjfb4yqb";
+-  };
 -
 -  nativeBuildInputs = [
 -    pkg-config
--    intltool
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    autoreconfHook
 -    gtk-doc
+-    autoconf
+-    automake
+-    which
+-    libtool
+-    gobject-introspection
 -  ];
 -
 -  buildInputs = [
--    atk
--    cairo
 -    glib
 -    gtk2
+-    libGLU
+-    libGL
 -    pango
--    libxml2Python
--    perl
--    gettext
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    gnome-common
--    gtk-mac-integration-gtk2
+-    libx11
+-    libxmu
 -  ];
 -
--  doCheck = false; # requires X11 daemon
--
--  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-  preConfigure = ''
+-    NOCONFIGURE=1 ./autogen.sh
+-  '';
 -
 -  meta = {
--    pkgConfigModules = [ "gtksourceview-2.0" ];
+-    homepage = "https://projects.gnome.org/gtkglext/";
+-    description = "GtkGLExt, an OpenGL extension to GTK";
+-    longDescription = ''
+-      GtkGLExt is an OpenGL extension to GTK. It provides additional GDK
+-      objects which support OpenGL rendering in GTK and GtkWidget API
+-      add-ons to make GTK widgets OpenGL-capable.  In contrast to Janne
+-      Löf's GtkGLArea, GtkGLExt provides a GtkWidget API that enables
+-      OpenGL drawing for standard and custom GTK widgets.
+-    '';
+-    license = lib.licenses.lgpl2Plus;
+-    platforms = lib.platforms.linux;
 -  };
--})
+-}
+diff --git a/pkgs/development/compilers/factor-lang/wrapper.nix b/pkgs/development/compilers/factor-lang/wrapper.nix
+index 80d3def2df04..65cdf4ce50b0 100644
+--- a/pkgs/development/compilers/factor-lang/wrapper.nix
++++ b/pkgs/development/compilers/factor-lang/wrapper.nix
+@@ -13,8 +13,8 @@
+   freealut,
+   gdk-pixbuf,
+   glib,
+-  gnome2,
+   gtk2-x11,
++  gtkglext,
+   libGL,
+   libGLU,
+   librsvg,
+@@ -70,8 +70,8 @@ let
+       freealut
+       gdk-pixbuf
+       glib
+-      gnome2.gtkglext
+       gtk2-x11
++      gtkglext
+       libGL
+       libGLU
+       pango
