@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] javaPackages.compiler.openjdk8: 8u502-b01 -> 8u502-b07
-Date: Thu, 23 Jul 2026 14:21:48 +0000
-Message-ID: <544877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] javaPackages.compiler.openjdk8: 8u502-b01 -> 8u502-b07
+Date: Thu, 23 Jul 2026 14:21:49 +0000
+Message-ID: <544877.patch.bff0a8a5f112@nixpkgs.nixlore.dev>
+In-Reply-To: <544877@nixpkgs.nixlore.dev>
+References: <544877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544877/commits/bff0a8a5f1122ef88c113eed52777d0735ad293a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #541729.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4b73eda73cfea2e27cd19060a8b2de96abfa9847)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544877
-base-commit: 0cf8c171f82a593e8d77457d406061b995742936
+ pkgs/development/compilers/openjdk/8/source.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/8/source.json b/pkgs/development/compilers/openjdk/8/source.json
+index fc8351b58c97..894732a60e1f 100644
+--- a/pkgs/development/compilers/openjdk/8/source.json
++++ b/pkgs/development/compilers/openjdk/8/source.json
+@@ -1,6 +1,6 @@
+ {
+-  "hash": "sha256-c86eD79qxAHswjSi+GTPPkyRAz8PRA2w+eBLRMazUik=",
++  "hash": "sha256-7sbEwNSd0SNdsfWREU6EIk+/9UMlZfWYEv+UQ6iJ3VI=",
+   "owner": "openjdk",
+   "repo": "jdk8u",
+-  "rev": "refs/tags/jdk8u502-b01"
++  "rev": "refs/tags/jdk8u502-b07"
+ }
