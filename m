@@ -1,24 +1,17 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
-Date: Thu, 23 Jul 2026 22:08:30 +0000
-Message-ID: <544859.rc3641687782@nixpkgs.nixlore.dev>
-In-Reply-To: <544859.rc3639824176@nixpkgs.nixlore.dev>
-References: <544859@nixpkgs.nixlore.dev> <544859.rc3639824176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad-bin: init at 10.0.6
+Date: Thu, 23 Jul 2026 22:10:09 +0000
+Message-ID: <545027.c5064033497@nixpkgs.nixlore.dev>
+In-Reply-To: <545027@nixpkgs.nixlore.dev>
+References: <545027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3641687782
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545027#issuecomment-5064033497
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-> @@ -109,18 +100,13 @@ pythonPackages.buildPythonApplication (finalAttrs: {
->    ];
->  
->    pythonRelaxDeps = [
-> -    "bleach"
-> -    "celery"
-> +    # nixpkgs ships newer versions than upstream's compatible-release pins allow
+Hi Thierry, was this PR LLM-assisted?
 
-Nice! All seems to work with the updates cherry-picked (except zxing-cpp, that one only builds on staging and I didn't want to build paperless on staging)
+Edit: Bad question due to my misreading of the code.
