@@ -1,15 +1,24 @@
-From: "Guibi-dev" <Guibi-dev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvfs: init at 0.1.0
-Date: Thu, 23 Jul 2026 04:12:31 +0000
-Message-ID: <544691.c5054250318@nixpkgs.nixlore.dev>
-In-Reply-To: <544691@nixpkgs.nixlore.dev>
-References: <544691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] ziglint: init at 0.5.3
+Date: Thu, 23 Jul 2026 04:14:38 +0000
+Message-ID: <544762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544691#issuecomment-5054250318
-X-GitHub-Login: Guibi-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544762
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't mind, but I have however no relation to the OpenCloud team.
+Bot-based backport to `release-26.05`, triggered by a label in #544238.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544762
+base-commit: 2e0592b407e0031602cb558c760e85b58dc5e558
