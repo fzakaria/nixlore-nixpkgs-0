@@ -1,53 +1,27 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ollama: 0.32.1 -> 0.32.3
-Date: Thu, 23 Jul 2026 16:41:56 +0000
-Message-ID: <544928.patch.ffc8c1c9eb5b@nixpkgs.nixlore.dev>
-In-Reply-To: <544928@nixpkgs.nixlore.dev>
-References: <544928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
+Date: Thu, 23 Jul 2026 16:41:58 +0000
+Message-ID: <544859.rc3639821881@nixpkgs.nixlore.dev>
+In-Reply-To: <544859.patch.f696eba92a91@nixpkgs.nixlore.dev>
+References: <544859@nixpkgs.nixlore.dev> <544859.patch.f696eba92a91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544928/commits/ffc8c1c9eb5b8fa3cac1e7d5c23505a244ad8971
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3639821881
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+> @@ -68,29 +56,32 @@ let
+> [...]
+> -      url = "https://github.com/paperless-ngx/paperless-ngx/commit/5e1202a4168fbc8e36f816f36eb16dd7636e9d9c.diff";
+> -      includes = [ "src/*" ];
+> -      hash = "sha256-ZDC+T4DyOBBV8SCw8xyeYGua1XOhiP7eoZthnSE/Fkk=";
+> -    })
+> -  ];
+> -
+>    postPatch = ''
+>      # pytest-xdist with to many threads makes the tests flaky
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 6be27301b5b9..decc00c0fd41 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -111,12 +111,12 @@ let
-   # vendored in-tree. Pre-stage the pin (tracks upstream's
-   # `LLAMA_CPP_VERSION` file) so the FetchContent step uses our copy
-   # instead of trying to clone over the network in the sandbox.
--  llamaCppVersion = "b9888";
-+  llamaCppVersion = "b10091";
-   llamaCppSrc = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = llamaCppVersion;
--    hash = "sha256-9G7PqT1lQ414Ecg5Fp4qrShJOfMH9iYXZgY40EyAwEw=";
-+    hash = "sha256-ZHQ9hBnE9GayZRt0jgO4svzaAUfhRUg6cFu5dSe8J1w=";
-   };
- 
-   wrapperOptions = [
-@@ -152,13 +152,13 @@ let
- in
- goBuild (finalAttrs: {
-   pname = "ollama";
--  version = "0.32.1";
-+  version = "0.32.3";
- 
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/bxQrycsBP0iqsvaghQYkGzIEds5jcF8wSoJbkEtO6U=";
-+    hash = "sha256-TGbNdLYRzty6IQJptatQqAUAAp6cfh+OFbO6BdxC6H0=";
-   };
- 
-   vendorHash = "sha256-HMwoaFBMbpoy8f0I+O+i7kIa9BslLu3FcVWeaIOkpvs=";
+I assume this did not change
