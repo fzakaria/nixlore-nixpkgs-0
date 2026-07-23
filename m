@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.helpdev: migrate to pyproject
-Date: Thu, 23 Jul 2026 15:12:25 +0000
-Message-ID: <544361.merged.1784819545@nixpkgs.nixlore.dev>
-In-Reply-To: <544361@nixpkgs.nixlore.dev>
-References: <544361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailspring: 1.22.0 -> 1.23.0
+Date: Thu, 23 Jul 2026 15:14:27 +0000
+Message-ID: <544517.c5060114818@nixpkgs.nixlore.dev>
+In-Reply-To: <544517@nixpkgs.nixlore.dev>
+References: <544517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544361
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544517#issuecomment-5060114818
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0f7f5759c3c0ef348c999a0b96eb03071a53f48.
+@NixOS/nixpkgs-merge-bot merge
