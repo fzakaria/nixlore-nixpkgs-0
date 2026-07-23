@@ -1,39 +1,37 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beamPackages.expert: 0.1.6 -> 0.1.7
-Date: Thu, 23 Jul 2026 17:01:02 +0000
-Message-ID: <544930.patch.275b664be69c@nixpkgs.nixlore.dev>
-In-Reply-To: <544930@nixpkgs.nixlore.dev>
-References: <544930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 150.0.7871.128-1 -> 150.0.7871.181-1
+Date: Thu, 23 Jul 2026 17:02:11 +0000
+Message-ID: <544894.r4766395388@nixpkgs.nixlore.dev>
+In-Reply-To: <544894@nixpkgs.nixlore.dev>
+References: <544894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544930/commits/275b664be69c3ce6c7e2a3a52cd05436309d5972
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544894#pullrequestreview-4766395388
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/expert-lsp/expert/blob/v0.1.1/CHANGELOG.md
----
- pkgs/development/beam-modules/expert/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/beam-modules/expert/default.nix b/pkgs/development/beam-modules/expert/default.nix
-index db073a6f7caa..fbedbc825e0a 100644
---- a/pkgs/development/beam-modules/expert/default.nix
-+++ b/pkgs/development/beam-modules/expert/default.nix
-@@ -11,13 +11,13 @@
-   writeShellApplication,
- }:
- let
--  version = "0.1.6";
-+  version = "0.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "expert-lsp";
-     repo = "expert";
-     tag = "v${version}";
--    hash = "sha256-25ADJtvwZ5hkS9+x9BYsPDnvXIXU+UV+3CoIpFJkziA=";
-+    hash = "sha256-f7ygwpc3S/n+1LvqNO4D6z5Wl4VaoS/IAldeHUndK/4=";
-   };
- 
-   engineDeps = fetchMixDeps {
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/46abrhvgyj9rys9d24n2j5x06ql0lp68-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544894`
+Commit: `6cb1bced1257dd18e4e7a23b40225ef55a10c3db`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ungoogled-chromium
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
