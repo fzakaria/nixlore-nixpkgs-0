@@ -1,17 +1,15 @@
-From: "linusammon" <linusammon@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia: init at 5.0.0-beta.4
-Date: Thu, 23 Jul 2026 18:32:11 +0000
-Message-ID: <544908.r4767045888@nixpkgs.nixlore.dev>
-In-Reply-To: <544908@nixpkgs.nixlore.dev>
-References: <544908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bellepoule: gtk2 -> gtk3
+Date: Thu, 23 Jul 2026 18:32:56 +0000
+Message-ID: <544916.merged.1784831576@nixpkgs.nixlore.dev>
+In-Reply-To: <544916@nixpkgs.nixlore.dev>
+References: <544916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544908#pullrequestreview-4767045888
-X-GitHub-Login: linusammon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544916
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: linusammon <linusammon@users.noreply.github.com>
+Merged into master as 345baa42e63114f794e5e086e4088b1d416a378e.
