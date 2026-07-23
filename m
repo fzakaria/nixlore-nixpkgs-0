@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] level-zero: 1.31.0 -> 1.32.0
-Date: Thu, 23 Jul 2026 14:19:27 +0000
-Message-ID: <544876.patch.2bb98e5d8d72@nixpkgs.nixlore.dev>
-In-Reply-To: <544876@nixpkgs.nixlore.dev>
-References: <544876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocq-core_9_3: init at 9.3+rc1
+Date: Thu, 23 Jul 2026 14:21:25 +0000
+Message-ID: <544800.merged.1784816485@nixpkgs.nixlore.dev>
+In-Reply-To: <544800@nixpkgs.nixlore.dev>
+References: <544800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544876/commits/2bb98e5d8d72da87b3dd3e937622281d634afaf3
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544800
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/level-zero/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/le/level-zero/package.nix b/pkgs/by-name/le/level-zero/package.nix
-index 6eca9754361b..271e1b962766 100644
---- a/pkgs/by-name/le/level-zero/package.nix
-+++ b/pkgs/by-name/le/level-zero/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "level-zero";
--  version = "1.31.0";
-+  version = "1.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "oneapi-src";
-     repo = "level-zero";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/3HVvivHKSwvrrFEU7LHP2H/6bHDBDyI1SVr/3A6Ie0=";
-+    hash = "sha256-u8q8VOuJKUCFNJ8aLR/BrVx9lU5vD+hwkHRmy77vFe8=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 82c76eb37c92ae6a4bb45e6cca5ee3aac4737ad5.
