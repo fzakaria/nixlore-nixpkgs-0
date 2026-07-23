@@ -1,15 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk2: mark as being removed in 26.11
-Date: Thu, 23 Jul 2026 22:29:08 +0000
-Message-ID: <545055.c5064162633@nixpkgs.nixlore.dev>
-In-Reply-To: <545055@nixpkgs.nixlore.dev>
-References: <545055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] youtrack: 2026.2.17012 -> 2026.2.17765
+Date: Thu, 23 Jul 2026 22:30:10 +0000
+Message-ID: <545008.r4768700735@nixpkgs.nixlore.dev>
+In-Reply-To: <545008@nixpkgs.nixlore.dev>
+References: <545008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545055#issuecomment-5064162633
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545008#pullrequestreview-4768700735
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil @piegamesde @AkechiShiro Of what use are `meta.problems` if I [can't use them within Nixpkgs](https://github.com/NixOS/nixpkgs/pull/533376)?
+Approved.
+
+Seems fine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545008`
+Commit: `7938951b0d655d36988434aed4e2b7326ed5f651`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- youtrack
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
