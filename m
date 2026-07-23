@@ -1,92 +1,89 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] gnome2.libIDL: drop
-Date: Thu, 23 Jul 2026 14:52:46 +0000
-Message-ID: <544888.patch.ece1292c952e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] gnome2.libgnomecanvas: drop
+Date: Thu, 23 Jul 2026 14:52:47 +0000
+Message-ID: <544888.patch.0ac490ec71ce@nixpkgs.nixlore.dev>
 In-Reply-To: <544888@nixpkgs.nixlore.dev>
 References: <544888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544888/commits/ece1292c952e33bae726963037b6c49cc21a64fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544888/commits/0ac490ec71cea78f77f76d8b9d84c67e57c34455
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libIDL is part of the deprecated GNOME 2 desktop, which is being removed
-from Nixpkgs. It was archived upstream after having been last touched
-July 2014.
+libgnomecanvas has been archived upstram as it was last touched in April
+2012. It also depends on the deprecated GTK2 engine, which is being
+removed from Nixpkgs.
 ---
- pkgs/desktops/gnome-2/default.nix             |  5 +--
- .../gnome-2/platform/libIDL/default.nix       | 40 -------------------
- 2 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/desktops/gnome-2/platform/libIDL/default.nix
+ pkgs/desktops/gnome-2/default.nix             |  3 +-
+ .../platform/libgnomecanvas/default.nix       | 39 -------------------
+ 2 files changed, 1 insertion(+), 41 deletions(-)
+ delete mode 100644 pkgs/desktops/gnome-2/platform/libgnomecanvas/default.nix
 
 diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
-index 70abd89a459c..65f55f4e77e3 100644
+index 65f55f4e77e3..39bed35583e0 100644
 --- a/pkgs/desktops/gnome-2/default.nix
 +++ b/pkgs/desktops/gnome-2/default.nix
-@@ -10,10 +10,6 @@ lib.makeScope pkgs.newScope (
- 
-     #### PLATFORM
- 
--    libIDL = callPackage ./platform/libIDL {
--      gettext = if stdenv.hostPlatform.isDarwin then pkgs.gettext else null;
--    };
--
-     libart_lgpl = callPackage ./platform/libart_lgpl { };
+@@ -14,8 +14,6 @@ lib.makeScope pkgs.newScope (
  
      libglade = callPackage ./platform/libglade { };
-@@ -73,6 +69,7 @@ lib.makeScope pkgs.newScope (
-   libgnome = throw "gnome2.libgnome has been removed"; # 2024-06-27
-   libgnomeui = throw "gnome2.libgnomeui has been removed"; # 2024-06-27
-   libgtkhtml = throw "gnome2.libgtkhtml has been removed"; # 2023-01-15
-+  libIDL = throw "gnome2.libIDL has been removed as it has been archived upstream since July 2014"; # 2026-07-23
-   ORBit2 = throw "gnome2.ORBit2 has been removed as it has been archived upstream since July 2016"; # 2026-07-23
-   python_rsvg = throw "gnome2.python_rsvg has been removed"; # 2023-01-14
- }
-diff --git a/pkgs/desktops/gnome-2/platform/libIDL/default.nix b/pkgs/desktops/gnome-2/platform/libIDL/default.nix
+ 
+-    libgnomecanvas = callPackage ./platform/libgnomecanvas { };
+-
+     gtkglext = callPackage ./platform/gtkglext { };
+ 
+     #### DESKTOP
+@@ -62,6 +60,7 @@ lib.makeScope pkgs.newScope (
+   libbonobo = throw "gnome2.libbonobo has been removed"; # 2024-06-27
+   libbonoboui = throw "gnome2.libbonoboui has been removed"; # 2024-06-27
+   libglademm = throw "gnome2.libglademm has been removed"; # 2022-01-15
++  libgnomecanvas = throw "gnome2.libgnomecanvas has been removed as it has been archived upstream since April 2012"; # 2026-07-23
+   libgnomecanvasmm = throw "gnome2.libgnomecanvasmm has been removed"; # 2022-01-15
+   libgnomecups = throw "gnome2.libgnomecups has been removed"; # 2023-01-15
+   libgnomeprint = throw "gnome2.libgnomeprint has been removed"; # 2023-01-15
+diff --git a/pkgs/desktops/gnome-2/platform/libgnomecanvas/default.nix b/pkgs/desktops/gnome-2/platform/libgnomecanvas/default.nix
 deleted file mode 100644
-index 620dae7ce464..000000000000
---- a/pkgs/desktops/gnome-2/platform/libIDL/default.nix
+index 2c6b6e2a546f..000000000000
+--- a/pkgs/desktops/gnome-2/platform/libgnomecanvas/default.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
+@@ -1,39 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
--  flex,
--  bison,
 -  pkg-config,
+-  gtk2,
+-  intltool,
+-  libart_lgpl,
+-  libglade,
 -  glib,
--  gettext,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "libIDL";
--  version = "0.8.14";
+-  pname = "libgnomecanvas";
+-  version = "2.30.3";
 -
 -  src = fetchurl {
--    url = "mirror://gnome/sources/libIDL/${lib.versions.majorMinor version}/libIDL-${version}.tar.bz2";
--    sha256 = "08129my8s9fbrk0vqvnmx6ph4nid744g5vbwphzkaik51664vln5";
+-    url = "mirror://gnome/sources/libgnomecanvas/${lib.versions.majorMinor version}/libgnomecanvas-${version}.tar.bz2";
+-    sha256 = "0h6xvswbqspdifnyh5pm2pqq55yp3kn6yrswq7ay9z49hkh7i6w5";
 -  };
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
 -
 -  strictDeps = true;
 -
--  buildInputs = [
--    glib
--    gettext
--  ];
--
+-  buildInputs = [ libglade ];
 -  nativeBuildInputs = [
--    flex
--    bison
 -    pkg-config
+-    intltool
+-    glib
 -  ];
--
--  configureFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
--    # before openembedded removed libIDL
--    # the result was always ll https://lists.openembedded.org/g/openembedded-core/topic/85775262?p=%2C%2C%2C20%2C0%2C0%2C0%3A%3A%2C%2C%2C0%2C0%2C0%2C85775262
--    "libIDL_cv_long_long_format=ll"
+-  propagatedBuildInputs = [
+-    libart_lgpl
+-    gtk2
 -  ];
--  meta.mainProgram = "libIDL-config-2";
 -}
