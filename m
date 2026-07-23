@@ -1,35 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sublime4-dev: 4205 -> 4206
-Date: Thu, 23 Jul 2026 20:15:49 +0000
-Message-ID: <545007.patch.77106cf50e71@nixpkgs.nixlore.dev>
-In-Reply-To: <545007@nixpkgs.nixlore.dev>
-References: <545007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsign: 1.0.8 -> 1.1.1
+Date: Thu, 23 Jul 2026 20:15:53 +0000
+Message-ID: <545004.c5062947502@nixpkgs.nixlore.dev>
+In-Reply-To: <545004@nixpkgs.nixlore.dev>
+References: <545004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545007/commits/77106cf50e71cbacc3c0f198e634f46c73f95be3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545004#issuecomment-5062947502
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/sublime/4/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/sublime/4/packages.nix b/pkgs/applications/editors/sublime/4/packages.nix
-index 2b734a8f0c44..331ac8c65542 100644
---- a/pkgs/applications/editors/sublime/4/packages.nix
-+++ b/pkgs/applications/editors/sublime/4/packages.nix
-@@ -11,9 +11,9 @@ in
-   } { };
- 
-   sublime4-dev = common {
--    buildVersion = "4205";
-+    buildVersion = "4206";
-     dev = true;
--    x64sha256 = "1Tg8m4FNrVOeHK6VSmlua30pW4Bu7Gz+sT0t/w01UyM=";
--    aarch64sha256 = "K94UipUVZRh8xJKYW35be0u9L/VHpZ+FYhC26v41b3U=";
-+    x64sha256 = "WZ+MfKnOYTTfVbyW2QRstkAOhAxEv4nXsxsQnnAeA6I=";
-+    aarch64sha256 = "opMVWTGsPQSb/SpN4Cz9CC8jL42BaqO/da6uC++6t3o=";
-   } { };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 545004`
+Commit: [`c446f1dbc4f0d0f38dcc9c2e6bd19abe27ea09c2`](https://github.com/NixOS/nixpkgs/commit/c446f1dbc4f0d0f38dcc9c2e6bd19abe27ea09c2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c446f1dbc4f0d0f38dcc9c2e6bd19abe27ea09c2..pull/545004/head))
+Merge: [`aa95b054d48f44cfb324635cb1779202de17aa5e`](https://github.com/NixOS/nixpkgs/commit/aa95b054d48f44cfb324635cb1779202de17aa5e)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/30041074758/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- zsign
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- zsign
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- zsign
