@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xqtc" <tila@heroin.trade>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] ziglint: init at 0.5.3
-Date: Thu, 23 Jul 2026 04:14:38 +0000
-Message-ID: <544762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add xqtc161
+Date: Thu, 23 Jul 2026 04:14:39 +0000
+Message-ID: <544762.patch.6d66618a0379@nixpkgs.nixlore.dev>
+In-Reply-To: <544762@nixpkgs.nixlore.dev>
+References: <544762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544762/commits/6d66618a0379516120c2dcfad49bd8f3efa00b17
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #544238.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 042f5c0583a87d89462e651b19028c2a652b2d2d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544762
-base-commit: 2e0592b407e0031602cb558c760e85b58dc5e558
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 555483af5c28..d204996c8027 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -30181,6 +30181,11 @@
+     githubId = 106241330;
+     name = "Success Kingsley";
+   };
++  xqtc161 = {
++    github = "xqtc161";
++    githubId = 65857432;
++    name = "tila";
++  };
+   xrelkd = {
+     github = "xrelkd";
+     githubId = 46590321;
