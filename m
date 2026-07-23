@@ -1,27 +1,27 @@
 From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microsoft-identity-broker: 3.0.2 -> 3.0.4-resolute
-Date: Thu, 23 Jul 2026 04:44:52 +0000
-Message-ID: <544767.c5054493254@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 06:50:43 +0000
+Message-ID: <544767.c5055351906@nixpkgs.nixlore.dev>
 In-Reply-To: <544767@nixpkgs.nixlore.dev>
 References: <544767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544767#issuecomment-5054493254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544767#issuecomment-5055351906
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260723044452.eDaWxueMey9_S9dfCMcjmhZvE3yuEw_-CHBITeljxfo@z>
+Message-ID: <20260723065043.TLCVnHN-o26-IjPLVQd1Y1TI43fxGYBG_see2VV9mc4@z>
 
 ## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
 Command: `nixpkgs-review pr 544767`
-Commit: [`195eccec0891f4b99b33027c1e8977d7e30b4b07`](https://github.com/NixOS/nixpkgs/commit/195eccec0891f4b99b33027c1e8977d7e30b4b07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/195eccec0891f4b99b33027c1e8977d7e30b4b07..pull/544767/head))
-Merge: [`94ec1a2ffc14fa989ea73a2e5cae25e10f7dc139`](https://github.com/NixOS/nixpkgs/commit/94ec1a2ffc14fa989ea73a2e5cae25e10f7dc139)
+Commit: [`dda3f048c59b79ed70e6aa98db7673ebc7897844`](https://github.com/NixOS/nixpkgs/commit/dda3f048c59b79ed70e6aa98db7673ebc7897844) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dda3f048c59b79ed70e6aa98db7673ebc7897844..pull/544767/head))
+Merge: [`8a38c169c998fdd472915ccaf789e85f3d02f0ac`](https://github.com/NixOS/nixpkgs/commit/8a38c169c998fdd472915ccaf789e85f3d02f0ac)
 
-Logs: https://github.com/codgician/nixpkgs-review-gha/actions/runs/29980173191/attempts/1
+Logs: https://github.com/codgician/nixpkgs-review-gha/actions/runs/29986064851/attempts/1
 
 ---
 ### `x86_64-linux`
