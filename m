@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] emacs: 30.0.90 -> 30.0.91
-Date: Thu, 23 Jul 2026 19:02:27 +0000
-Message-ID: <544946.closed.1784833347@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 19:02:29 +0000
+Message-ID: <544946.reopened.1784833349@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
