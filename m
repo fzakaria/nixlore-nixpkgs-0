@@ -1,44 +1,44 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "leander-hass" <leander-hass@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trurl: fix tests with curl 8.21.0
-Date: Thu, 23 Jul 2026 13:39:21 +0000
-Message-ID: <543973.c5059079799@nixpkgs.nixlore.dev>
-In-Reply-To: <543973@nixpkgs.nixlore.dev>
-References: <543973@nixpkgs.nixlore.dev>
+Subject: Re: vscode: 1.129.1 fails to build on aarch64-darwin (ripgrep path moved to node_modules.asar.unpacked)
+Date: Thu, 23 Jul 2026 13:40:02 +0000
+Message-ID: <543690.c5059086591@nixpkgs.nixlore.dev>
+In-Reply-To: <543690@nixpkgs.nixlore.dev>
+References: <543690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543973#issuecomment-5059079799
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543690#issuecomment-5059086591
+X-GitHub-Login: leander-hass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
-
-Command: `nixpkgs-review pr 543973`
-Commit: [`574ed27d4bb2e00012f656faf0386ebcf753e2e7`](https://github.com/NixOS/nixpkgs/commit/574ed27d4bb2e00012f656faf0386ebcf753e2e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/574ed27d4bb2e00012f656faf0386ebcf753e2e7..pull/543973/head))
-Merge: [`f78f6f7ad556d4fb27cedc42c6b6705d0705bb1c`](https://github.com/NixOS/nixpkgs/commit/f78f6f7ad556d4fb27cedc42c6b6705d0705bb1c)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30011851588/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- trurl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- trurl
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- trurl
+I still get the error, it seems as if now it is a permissions problem, as it correctly picks up the ripgrep darwin path:
+```txt
+error: Cannot build '/nix/store/xc1kqy1i6ms2ik7j3zq72rc0mf492vyw-vscode-1.129.1.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/nii3kahq74f146gjnjsq6d2h1ygwqky4-vscode-1.129.1
+       Last 7 log lines:
+       > structuredAttrs is enabled
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/nbn645v7637vz14s4z6vvm8vbz9r4qny-VSCode_1.129.1_darwin-arm64.zip
+       > source root is Visual Studio Code.app
+       > setting SOURCE_DATE_EPOCH to timestamp 1784305517 of file "Visual
+       > Running phase: patchPhase
+       > chmod: cannot access 'Contents/Resources/app/node_modules/@vscode/ripgrep-universal/bin/darwin-arm64/rg': No such file or directory
+       For full logs, run:
+         nix log /nix/store/xc1kqy1i6ms2ik7j3zq72rc0mf492vyw-vscode-1.129.1.drv
+```
+Full log:
+```txt
+structuredAttrs is enabled
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/nbn645v7637vz14s4z6vvm8vbz9r4qny-VSCode_1.129.1_darwin-arm64.zip
+source root is Visual Studio Code.app
+setting SOURCE_DATE_EPOCH to timestamp 1784305517 of file "Visual
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+chmod: cannot access 'Contents/Resources/app/node_modules/@vscode/ripgrep-universal/bin/darwin-arm64/rg': No such file or directory
+```
+Should I open in a new issue?
