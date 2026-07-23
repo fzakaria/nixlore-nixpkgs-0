@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] audible-cli: 0.3.3 -> 0.4.0
-Date: Thu, 23 Jul 2026 12:13:37 +0000
-Message-ID: <544826.r4763897722@nixpkgs.nixlore.dev>
-In-Reply-To: <544826@nixpkgs.nixlore.dev>
-References: <544826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvfs: init at 0.1.0
+Date: Thu, 23 Jul 2026 12:15:22 +0000
+Message-ID: <544691.c5058260905@nixpkgs.nixlore.dev>
+In-Reply-To: <544691@nixpkgs.nixlore.dev>
+References: <544691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544826#pullrequestreview-4763897722
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544691#issuecomment-5058260905
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I don't think that's too much of a problem.
 
-Why do we need to bump rsa here? Can't we just relax the dep?
+CC: @K900 @christoph-heiss
