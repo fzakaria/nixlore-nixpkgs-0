@@ -1,8 +1,8 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] various: remove gtk2 support where it is off by default
-Date: Thu, 23 Jul 2026 04:19:32 +0000
-Message-ID: <544746.closed.1784780372@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 04:19:35 +0000
+Message-ID: <544746.reopened.1784780375@nixpkgs.nixlore.dev>
 In-Reply-To: <544746@nixpkgs.nixlore.dev>
 References: <544746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
