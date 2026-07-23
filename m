@@ -1,12 +1,12 @@
 From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stone: 3.5.2 -> 3.5.3
-Date: Thu, 23 Jul 2026 18:29:07 +0000
-Message-ID: <543791.c5061965046@nixpkgs.nixlore.dev>
-In-Reply-To: <543791@nixpkgs.nixlore.dev>
-References: <543791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cyclopts: 4.21.0 -> 4.22.0
+Date: Thu, 23 Jul 2026 18:30:01 +0000
+Message-ID: <543732.c5061973065@nixpkgs.nixlore.dev>
+In-Reply-To: <543732@nixpkgs.nixlore.dev>
+References: <543732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543791#issuecomment-5061965046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543732#issuecomment-5061973065
 X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,176 +16,129 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-Command: `nixpkgs-review pr 543791`
-Commit: [`d398c58ef9f1f46c9ac59101dc8cfe5eea3d56ea`](https://github.com/NixOS/nixpkgs/commit/d398c58ef9f1f46c9ac59101dc8cfe5eea3d56ea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d398c58ef9f1f46c9ac59101dc8cfe5eea3d56ea..pull/543791/head))
-Merge: [`db26fdf69cf3d0f5cbf493209641ff94b6e19509`](https://github.com/NixOS/nixpkgs/commit/db26fdf69cf3d0f5cbf493209641ff94b6e19509)
+Command: `nixpkgs-review pr 543732`
+Commit: [`6db7bf1d6e10126b85dd941b9f8a3700d82eede9`](https://github.com/NixOS/nixpkgs/commit/6db7bf1d6e10126b85dd941b9f8a3700d82eede9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6db7bf1d6e10126b85dd941b9f8a3700d82eede9..pull/543732/head))
+Merge: [`f5ae2d2d0b437d6ffb2933a815e478893cef86c2`](https://github.com/NixOS/nixpkgs/commit/f5ae2d2d0b437d6ffb2933a815e478893cef86c2)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30008537868/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30024849646/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :x: 5 packages failed to build:
 
-- netbox_4_4
+- mcp-nixos
+- music-assistant
+- python313Packages.emmiai-noether
+- python313Packages.prefect
+- python314Packages.emmiai-noether
 
-  :x: 4 packages failed to build:
+  :white_check_mark: 27 packages built:
 
-- authentik
-- glitchtip
-- lasuite-docs
-- netboxPlugins.netbox-custom-objects
-
-  :white_check_mark: 45 packages built:
-
-- froide
-- froide-govplan
-- git-annex-remote-dbx
-- inventree
-- lasuite-drive
-- lasuite-meet
-- maestral
-- maestral-gui
-- netbox (netbox_4_5)
-- netboxPlugins.netbox-attachments (python314Packages.netbox-attachments)
-- netboxPlugins.netbox-bgp (python314Packages.netbox-bgp)
-- netboxPlugins.netbox-config-backup
-- netboxPlugins.netbox-contract (python314Packages.netbox-contract)
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-documents (python314Packages.netbox-documents)
-- netboxPlugins.netbox-floorplan-plugin (python314Packages.netbox-floorplan-plugin)
-- netboxPlugins.netbox-interface-synchronization (python314Packages.netbox-interface-synchronization)
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-napalm-plugin (python314Packages.netbox-napalm-plugin)
-- netboxPlugins.netbox-plugin-prometheus-sd (python314Packages.netbox-plugin-prometheus-sd)
-- netboxPlugins.netbox-qrcode (python314Packages.netbox-qrcode)
-- netboxPlugins.netbox-reorder-rack (python314Packages.netbox-reorder-rack)
-- netboxPlugins.netbox-routing (python314Packages.netbox-routing)
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- netboxPlugins.netbox-topology-views (python314Packages.netbox-topology-views)
-- python313Packages.django-storages
-- python313Packages.dropbox
-- python313Packages.maestral
-- python313Packages.netbox-bgp
-- python313Packages.netbox-documents
-- python313Packages.netbox-interface-synchronization
-- python313Packages.netbox-plugin-prometheus-sd
-- python313Packages.netbox-qrcode
-- python313Packages.netbox-reorder-rack
-- python313Packages.netbox-routing
-- python313Packages.stone
-- python314Packages.django-storages
-- python314Packages.dropbox
-- python314Packages.maestral
-- python314Packages.stone
-- tandoor-recipes
-- umap
+- ark-pixel-font
+- bambuddy
+- connect-box
+- ghcherry
+- ha-mcp
+- oterm
+- past-time
+- pdf-mcp
+- prefect
+- python313Packages.connect-box3
+- python313Packages.cyclopts
+- python313Packages.fast-simplification
+- python313Packages.fastmcp
+- python313Packages.gstools
+- python313Packages.pykrige
+- python313Packages.pylitterbot
+- python313Packages.pyvista
+- python314Packages.connect-box3
+- python314Packages.cyclopts
+- python314Packages.fast-simplification
+- python314Packages.fastmcp
+- python314Packages.gstools
+- python314Packages.prefect
+- python314Packages.pykrige
+- python314Packages.pylitterbot
+- python314Packages.pyvista
+- tests.home-assistant-components.litterrobot
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :x: 14 packages failed to build:
 
-- netbox_4_4
+- bambuddy
+- ha-mcp
+- mcp-nixos
+- music-assistant
+- oterm
+- pdf-mcp
+- prefect
+- python313Packages.emmiai-noether
+- python313Packages.prefect
+- python314Packages.emmiai-noether
+- python314Packages.fastmcp
+- python314Packages.prefect
+- python314Packages.pylitterbot
+- tests.home-assistant-components.litterrobot
 
-  :x: 4 packages failed to build:
+  :white_check_mark: 18 packages built:
 
-- authentik
-- glitchtip
-- lasuite-docs
-- netboxPlugins.netbox-custom-objects
-
-  :white_check_mark: 45 packages built:
-
-- froide
-- froide-govplan
-- git-annex-remote-dbx
-- inventree
-- lasuite-drive
-- lasuite-meet
-- maestral
-- maestral-gui
-- netbox (netbox_4_5)
-- netboxPlugins.netbox-attachments (python314Packages.netbox-attachments)
-- netboxPlugins.netbox-bgp (python314Packages.netbox-bgp)
-- netboxPlugins.netbox-config-backup
-- netboxPlugins.netbox-contract (python314Packages.netbox-contract)
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-documents (python314Packages.netbox-documents)
-- netboxPlugins.netbox-floorplan-plugin (python314Packages.netbox-floorplan-plugin)
-- netboxPlugins.netbox-interface-synchronization (python314Packages.netbox-interface-synchronization)
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-napalm-plugin (python314Packages.netbox-napalm-plugin)
-- netboxPlugins.netbox-plugin-prometheus-sd (python314Packages.netbox-plugin-prometheus-sd)
-- netboxPlugins.netbox-qrcode (python314Packages.netbox-qrcode)
-- netboxPlugins.netbox-reorder-rack (python314Packages.netbox-reorder-rack)
-- netboxPlugins.netbox-routing (python314Packages.netbox-routing)
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- netboxPlugins.netbox-topology-views (python314Packages.netbox-topology-views)
-- python313Packages.django-storages
-- python313Packages.dropbox
-- python313Packages.maestral
-- python313Packages.netbox-bgp
-- python313Packages.netbox-documents
-- python313Packages.netbox-interface-synchronization
-- python313Packages.netbox-plugin-prometheus-sd
-- python313Packages.netbox-qrcode
-- python313Packages.netbox-reorder-rack
-- python313Packages.netbox-routing
-- python313Packages.stone
-- python314Packages.django-storages
-- python314Packages.dropbox
-- python314Packages.maestral
-- python314Packages.stone
-- tandoor-recipes
-- umap
+- ark-pixel-font
+- connect-box
+- ghcherry
+- past-time
+- python313Packages.connect-box3
+- python313Packages.cyclopts
+- python313Packages.fast-simplification
+- python313Packages.fastmcp
+- python313Packages.gstools
+- python313Packages.pykrige
+- python313Packages.pylitterbot
+- python313Packages.pyvista
+- python314Packages.connect-box3
+- python314Packages.cyclopts
+- python314Packages.fast-simplification
+- python314Packages.gstools
+- python314Packages.pykrige
+- python314Packages.pyvista
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :x: 10 packages failed to build:
 
-- netbox_4_4
+- ha-mcp
+- mcp-nixos
+- oterm
+- pdf-mcp
+- python313Packages.emmiai-noether
+- python313Packages.fastmcp
+- python313Packages.pylitterbot
+- python314Packages.emmiai-noether
+- python314Packages.fastmcp
+- python314Packages.pylitterbot
 
-  :x: 1 package failed to build:
+  :white_check_mark: 20 packages built:
 
-- netboxPlugins.netbox-custom-objects
-
-  :white_check_mark: 30 packages built:
-
-- froide-govplan
-- git-annex-remote-dbx
-- maestral
-- netbox (netbox_4_5)
-- netboxPlugins.netbox-bgp (python314Packages.netbox-bgp)
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-documents (python314Packages.netbox-documents)
-- netboxPlugins.netbox-floorplan-plugin (python314Packages.netbox-floorplan-plugin)
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-plugin-prometheus-sd (python314Packages.netbox-plugin-prometheus-sd)
-- netboxPlugins.netbox-reorder-rack (python314Packages.netbox-reorder-rack)
-- netboxPlugins.netbox-routing (python314Packages.netbox-routing)
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- python313Packages.django-storages
-- python313Packages.dropbox
-- python313Packages.maestral
-- python313Packages.netbox-bgp
-- python313Packages.netbox-documents
-- python313Packages.netbox-plugin-prometheus-sd
-- python313Packages.netbox-reorder-rack
-- python313Packages.netbox-routing
-- python313Packages.stone
-- python314Packages.django-storages
-- python314Packages.dropbox
-- python314Packages.maestral
-- python314Packages.stone
-- tandoor-recipes
+- ark-pixel-font
+- bambuddy
+- connect-box
+- ghcherry
+- past-time
+- prefect
+- python313Packages.connect-box3
+- python313Packages.cyclopts
+- python313Packages.fast-simplification
+- python313Packages.gstools
+- python313Packages.prefect
+- python313Packages.pykrige
+- python313Packages.pyvista
+- python314Packages.connect-box3
+- python314Packages.cyclopts
+- python314Packages.fast-simplification
+- python314Packages.gstools
+- python314Packages.prefect
+- python314Packages.pykrige
+- python314Packages.pyvista
