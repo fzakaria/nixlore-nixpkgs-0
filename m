@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome-device-builder: init at 1.6.1
-Date: Wed, 22 Jul 2026 13:28:08 +0000
-Message-ID: <535285.c5046421560@nixpkgs.nixlore.dev>
-In-Reply-To: <535285@nixpkgs.nixlore.dev>
-References: <535285@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_caesura_0.27.2_=E2=86=92_0.30.0?=
+Date: Thu, 23 Jul 2026 07:36:25 +0000
+Message-ID: <535337.closed.1784792185@nixpkgs.nixlore.dev>
+In-Reply-To: <535337@nixpkgs.nixlore.dev>
+References: <535337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535285#issuecomment-5046421560
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535337
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Frankly, I hoped for the other esphome maintainers to pick this up.
+Closed.
