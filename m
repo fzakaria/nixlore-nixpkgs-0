@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kitops: init at 1.15.0
-Date: Thu, 23 Jul 2026 06:02:37 +0000
-Message-ID: <536838.c5055013761@nixpkgs.nixlore.dev>
-In-Reply-To: <536838@nixpkgs.nixlore.dev>
-References: <536838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pulumi: 3.192.0 -> 3.253.0
+Date: Thu, 23 Jul 2026 14:30:56 +0000
+Message-ID: <536699.c5059640347@nixpkgs.nixlore.dev>
+In-Reply-To: <536699@nixpkgs.nixlore.dev>
+References: <536699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536838#issuecomment-5055013761
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536699#issuecomment-5059640347
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7288
+I was confused last week why `nix-build -A python313Packages.pulumi` did not reproduce the failure, but apparently the failure is only exposed once merged with newer versions of `master`.  Fix incoming
