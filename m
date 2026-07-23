@@ -1,41 +1,36 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_052/100]_coqPackages.coq-hammer:_1.3.2_=E2=86=92_1.3.3?=
-Date: Thu, 23 Jul 2026 18:10:26 +0000
-Message-ID: <544946.patch.d814517c8641@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_053/100]_jasmin-compiler:_2026.03.1_=E2=86=92_2026.03.2?=
+Date: Thu, 23 Jul 2026 18:10:27 +0000
+Message-ID: <544946.patch.1cc6a03e7d93@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/d814517c8641153a4b5a1bd2df5d9e3c30f3da65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/1cc6a03e7d93a1832af90642966a8899dbe783cc
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/coq-hammer/tactics.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ja/jasmin-compiler/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/coq-hammer/tactics.nix b/pkgs/development/coq-modules/coq-hammer/tactics.nix
-index f1ee78d7adbf..75f46f548fa6 100644
---- a/pkgs/development/coq-modules/coq-hammer/tactics.nix
-+++ b/pkgs/development/coq-modules/coq-hammer/tactics.nix
-@@ -13,7 +13,8 @@ let
-   defaultVersion =
+diff --git a/pkgs/by-name/ja/jasmin-compiler/package.nix b/pkgs/by-name/ja/jasmin-compiler/package.nix
+index acf734393ace..cbf548afa515 100644
+--- a/pkgs/by-name/ja/jasmin-compiler/package.nix
++++ b/pkgs/by-name/ja/jasmin-compiler/package.nix
+@@ -10,11 +10,11 @@
  
-     lib.switch coq.coq-version [
--      (case "9.1" "1.3.2+9.1")
-+      (case "9.2" "1.3.3+9.2")
-+      (case "9.1" "1.3.3+9.1")
-       (case "9.0" "1.3.2+9.0")
-       (case "8.20" "1.3.2+8.20")
-       (case "8.19" "1.3.2+8.19")
-@@ -23,6 +24,8 @@ let
-     ] null;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jasmin-compiler";
+-  version = "2026.03.1";
++  version = "2026.03.2";
  
-   release = {
-+    "1.3.3+9.2".hash = "sha256-2KE0mXpGTvoJXLoWsDTHKGrXKF0y8XEUSCXUQ4q+0YA=";
-+    "1.3.3+9.1".hash = "sha256-iDOZii/JMXqtVGvuh3I1R4YxjqWKcAwCLWTPYca2Dik=";
-     "1.3.2+9.1".hash = "sha256-tf+Hrfv/ZrLXryTjJchvLfydxzjkXB2hbL7P280Clzw=";
-     "1.3.2+9.0".hash = "sha256-/UHtK9fjpHTbra4/Cnsjt8fg1fvxx7U6kGjQPm15NwM=";
-     "1.3.2+8.20".hash = "sha256-RuX2aInSjwebs/aEOoisNxqcIPqDA2kWehN9tFYqOx4=";
+   src = fetchurl {
+     url = "https://github.com/jasmin-lang/jasmin/releases/download/v${finalAttrs.version}/jasmin-compiler-v${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-eOn5KWNAPx7Z+VMm8mclUyxDlW8Q/MR9EayUxmojb1I=";
++    hash = "sha256-vGUy7SefQaq2xzxlyNfoay54gBqIDbQRp+vSN1V0Lc4=";
+   };
+ 
+   nativeBuildInputs = with ocamlPackages; [
