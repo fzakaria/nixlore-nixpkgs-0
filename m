@@ -1,15 +1,24 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conduktor: drop
-Date: Thu, 23 Jul 2026 14:05:02 +0000
-Message-ID: <544863.merged.1784815502@nixpkgs.nixlore.dev>
-In-Reply-To: <544863@nixpkgs.nixlore.dev>
-References: <544863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nextcloud-talk-desktop: 2.1.1 -> 2.2.1
+Date: Thu, 23 Jul 2026 14:05:54 +0000
+Message-ID: <544869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544863
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544869
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5624e01a894f8a01f9cb90c8d2ac636207e7cd93.
+Bot-based backport to `release-26.05`, triggered by a label in #544509.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544869
+base-commit: 6b7bbd1c2a0e8da35ba8b5d22d7f757bcd88c407
