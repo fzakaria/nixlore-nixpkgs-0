@@ -1,47 +1,40 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] yaziPlugins: update on 2026-07-23
-Date: Thu, 23 Jul 2026 20:02:06 +0000
-Message-ID: <544999@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_yaziPlugins.diff:_0-unstable-2026-07-01_=E2=86=92_0?= =?utf-8?q?-unstable-2026-07-22?=
+Date: Thu, 23 Jul 2026 20:02:07 +0000
+Message-ID: <544999.patch.07b25d7bdaa3@nixpkgs.nixlore.dev>
+In-Reply-To: <544999@nixpkgs.nixlore.dev>
+References: <544999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544999/commits/07b25d7bdaa301b3e9dbe4c14c0b4798ea488ede
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Compare: https://github.com/yazi-rs/plugins/compare/65559fd3edc33cb0fd24ec92874c763fa5f68e3e...bbac5e75b22a2893ef7cdd2bd6814b15f2abb91e
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544999
-base-commit: bdff973a1bfdda97ee1db15a0ef95b6c45b21b9f
+ pkgs/by-name/ya/yazi/plugins/diff/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ya/yazi/plugins/diff/default.nix b/pkgs/by-name/ya/yazi/plugins/diff/default.nix
+index db59aea9290a..a843db3f498b 100644
+--- a/pkgs/by-name/ya/yazi/plugins/diff/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/diff/default.nix
+@@ -5,13 +5,13 @@
+ }:
+ mkYaziPlugin {
+   pname = "diff.yazi";
+-  version = "0-unstable-2026-07-01";
++  version = "0-unstable-2026-07-22";
+ 
+   src = fetchFromGitHub {
+     owner = "yazi-rs";
+     repo = "plugins";
+-    rev = "65559fd3edc33cb0fd24ec92874c763fa5f68e3e";
+-    hash = "sha256-SLfwFGOcmlZIUqlSSMk7dEEUZQbKqPMidknS3vtFzPo=";
++    rev = "bbac5e75b22a2893ef7cdd2bd6814b15f2abb91e";
++    hash = "sha256-lio4pvrqK575q7M+GtRr/5EdA4h2J/7gIvXK8c5rq1U=";
+   };
+ 
+   meta = {
