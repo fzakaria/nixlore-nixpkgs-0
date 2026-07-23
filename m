@@ -1,17 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/atuin: source bash-preexec for bash integration
-Date: Thu, 23 Jul 2026 13:00:22 +0000
-Message-ID: <544253.c5058670656@nixpkgs.nixlore.dev>
-In-Reply-To: <544253@nixpkgs.nixlore.dev>
-References: <544253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] h2o: backport 2.3.0-rolling-2026-06-26 fixing CVE 2026-44452
+Date: Thu, 23 Jul 2026 13:00:50 +0000
+Message-ID: <544241.r4764255111@nixpkgs.nixlore.dev>
+In-Reply-To: <544241@nixpkgs.nixlore.dev>
+References: <544241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544253#issuecomment-5058670656
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544241#pullrequestreview-4764255111
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-atuin is broken out of the box.
+~The commit count in this PR is a bit ridiculous. Please squash the version updates that are mostly done on the same day into one commit.~
 
-Why don't we fix it and once atuin fixes it upstream let's remove it?
+Actually this is a backport PR. All commits must be picked with -x and have their attribution and must reflect what is there in master.
