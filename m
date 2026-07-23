@@ -1,30 +1,32 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.ufo2ft: adopt
-Date: Thu, 23 Jul 2026 09:49:08 +0000
-Message-ID: <544824.patch.6063376f785b@nixpkgs.nixlore.dev>
-In-Reply-To: <544824@nixpkgs.nixlore.dev>
-References: <544824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastmail-desktop: 1.4.0 -> 1.7.0 (linux), 1.7.1 (darwin)
+Date: Thu, 23 Jul 2026 09:57:12 +0000
+Message-ID: <544808.c5057051529@nixpkgs.nixlore.dev>
+In-Reply-To: <544808@nixpkgs.nixlore.dev>
+References: <544808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544824/commits/6063376f785b8f62f6b8538b8de63b002cb0c81a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544808#issuecomment-5057051529
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ufo2ft/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I think I found the issue, libvips got bumped to a version that's no longer being patchelf'ed:
+```console
+> lddtree ./result/opt/fastmail/app.asar.unpacked/node_modules/@img/sharp-linux-x64/lib/sharp-linux-x64-0.35.3.node
+./result/opt/fastmail/app.asar.unpacked/node_modules/@img/sharp-linux-x64/lib/sharp-linux-x64-0.35.3.node (interpreter => None)
+    libvips-cpp.so.8.18.3 => /nix/store/qkpqwzg25nxi314vzbml1aq2vsam1laa-fastmail-desktop-1.5.1/opt/fastmail/app.asar.unpacked/node_modules/@img/sharp-libvips-linux-x64/lib/libvips-cpp.so.8.18.3
+        libresolv.so.2 => None
+        libdl.so.2 => None
+    libstdc++.so.6 => /nix/store/0iv8glcslgfcgn371lbjr5jjw5a6cqir-gcc-15.3.0-lib/lib/libstdc++.so.6
+    libm.so.6 => /nix/store/l8si8gnvvq93yzms1jsgh5aixyf9rl5x-glibc-2.42-67/lib/libm.so.6
+    libgcc_s.so.1 => /nix/store/0iv8glcslgfcgn371lbjr5jjw5a6cqir-gcc-15.3.0-lib/lib/libgcc_s.so.1
+    libpthread.so.0 => None
+    libc.so.6 => None
+    ld-linux-x86-64.so.2 => None
+```
 
-diff --git a/pkgs/development/python-modules/ufo2ft/default.nix b/pkgs/development/python-modules/ufo2ft/default.nix
-index 60257c6a2ba5..e5b92753c52c 100644
---- a/pkgs/development/python-modules/ufo2ft/default.nix
-+++ b/pkgs/development/python-modules/ufo2ft/default.nix
-@@ -71,6 +71,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/googlefonts/ufo2ft";
-     changelog = "https://github.com/googlefonts/ufo2ft/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ jopejoe1 ];
-   };
- }
+`LD_DEBUG=all ./result/bin/fastmail` also freezes once libvips tries to get loaded.
+
+`nix-locate libvips-cpp.so.8.18.3` shows that `zipline` somehow has that .so file via building it from source (https://github.com/NixOS/nixpkgs/pull/495774)
