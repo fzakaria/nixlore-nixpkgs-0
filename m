@@ -1,15 +1,15 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 1.22.8 -> 2.0.6
-Date: Thu, 23 Jul 2026 17:00:21 +0000
-Message-ID: <543611.c5061149934@nixpkgs.nixlore.dev>
-In-Reply-To: <543611@nixpkgs.nixlore.dev>
-References: <543611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio-bionic: init at 1.1.1-5
+Date: Thu, 23 Jul 2026 17:15:54 +0000
+Message-ID: <543744.c5061289636@nixpkgs.nixlore.dev>
+In-Reply-To: <543744@nixpkgs.nixlore.dev>
+References: <543744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543611#issuecomment-5061149934
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543744#issuecomment-5061289636
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found that there's a `LD_PRELOAD` workaround for the gamemode issue. Played around with the wrapper too, used `--set` to find some missing runtime dependencies as well. Took a cue from https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ga/gamemode/preload-nix-workaround.patch
+Added them back and myself as a maintainer, updater bombs out when it gets to them as there's no linux builds available yet...  Also fixed the `exit 0` bug which would skip if there weren't new versions for all variants.
