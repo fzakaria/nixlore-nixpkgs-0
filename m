@@ -1,51 +1,38 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] vigra: fix hdf5 discovery
-Date: Thu, 23 Jul 2026 18:10:06 +0000
-Message-ID: <544946.patch.1ab28c9c7859@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.types-regex: 2026.6.28.20260630 -> 2026.7.10.20260711
+Date: Thu, 23 Jul 2026 18:10:07 +0000
+Message-ID: <544946.patch.a9ca0fbf7c36@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/1ab28c9c7859fdc65d73ab3241fdfce8f4ea9a74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/a9ca0fbf7c368a76f6cf2b73e729bc59171776c9
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The vigra package currently claims hdf5 not foun
-due to szip supporch check HDF5_SZLIB_OK not passing.
-
-Szip support has been added to the hdf5 package
-with commit 96e0d84b53f9 ("hdf5: enable szip with libaec"),
-and vigra's FindHDF5.cmake is aware of that by testing with H5pubconf.h.
-What fails the HDF5_SZLIB_OK check happens to be szip not presented,
-which is not quite sensible as vigra itself doesn't use szip.
-
-Before fixing from the upstream, let's present szip and please the check
-Here, libaec is a FOSS implementation of the unfree szip.
 ---
- pkgs/by-name/vi/vigra/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/types-regex/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vi/vigra/package.nix b/pkgs/by-name/vi/vigra/package.nix
-index c095fbf53c01..23d0a049a14e 100644
---- a/pkgs/by-name/vi/vigra/package.nix
-+++ b/pkgs/by-name/vi/vigra/package.nix
-@@ -7,6 +7,7 @@
-   fftw,
-   fftwSinglePrec,
-   hdf5,
-+  libaec,
-   libjpeg,
-   libpng,
-   libtiff,
-@@ -43,6 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (hdf5.override {
-       apiVersion = "v110";
-     })
-+    # Satisfy the HDF5_SZLIB_OK check in the source's config/FindHDF5.cmake
-+    # libaec is a drop-in replacement of szip.
-+    libaec
-     libjpeg
-     libpng
-     libtiff
+diff --git a/pkgs/development/python-modules/types-regex/default.nix b/pkgs/development/python-modules/types-regex/default.nix
+index ad45d1c7dd57..a10e18231182 100644
+--- a/pkgs/development/python-modules/types-regex/default.nix
++++ b/pkgs/development/python-modules/types-regex/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "types-regex";
+-  version = "2026.6.28.20260630";
++  version = "2026.7.10.20260711";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "types_regex";
+     inherit (finalAttrs) version;
+-    hash = "sha256-X6/kNLV409d2QKq5SKPr/J7+pyNBK/rlVRs/VQhqtqc=";
++    hash = "sha256-mqGxQgYK3V1KT0IUbry3DgHnsniefORzJVMj88Xu3e0=";
+   };
+ 
+   build-system = [ setuptools ];
