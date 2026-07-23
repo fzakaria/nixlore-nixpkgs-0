@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wit-bindgen: 0.59.0 -> 0.60.0
-Date: Thu, 23 Jul 2026 00:16:56 +0000
-Message-ID: <544721.patch.476ea6933bc3@nixpkgs.nixlore.dev>
-In-Reply-To: <544721@nixpkgs.nixlore.dev>
-References: <544721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] terragrunt: 1.0.4 -> 1.1.2
+Date: Thu, 23 Jul 2026 00:19:00 +0000
+Message-ID: <544720.c5052954689@nixpkgs.nixlore.dev>
+In-Reply-To: <544720@nixpkgs.nixlore.dev>
+References: <544720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544721/commits/476ea6933bc3f208a46690c6b01a98f34f76608f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544720#issuecomment-5052954689
+X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wit-bindgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wi/wit-bindgen/package.nix b/pkgs/by-name/wi/wit-bindgen/package.nix
-index eb6850ff14d8..433faf3e8b6e 100644
---- a/pkgs/by-name/wi/wit-bindgen/package.nix
-+++ b/pkgs/by-name/wi/wit-bindgen/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wit-bindgen";
--  version = "0.59.0";
-+  version = "0.60.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wit-bindgen";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-m5P8OmaB2vPkZPU8IhIFSHmyjIhdTGb23xwoU/d7j38=";
-+    hash = "sha256-/48oa9Jby6Bp7aVHgU1DLSXeH52RG0wB7nvqbMf7uOg=";
-   };
- 
--  cargoHash = "sha256-nIgOnM+Z+KaL9TpjhxvNKZjfzQ+12tWzAynaig24Vzg=";
-+  cargoHash = "sha256-Cp8tNqk7sc3dqcAmaF3byCCzZc1i4Qk8d7eJ8v2SbIY=";
- 
-   # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
-   # However, GitHub Actions ensures a proper build.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544720`
+Commit: `291ef7953a449bc6ea1c235b3496583a67ae9ebb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terragrunt
