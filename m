@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numkong: 7.7.0 -> 7.8.0
-Date: Thu, 23 Jul 2026 14:52:48 +0000
-Message-ID: <544367.c5059887832@nixpkgs.nixlore.dev>
-In-Reply-To: <544367@nixpkgs.nixlore.dev>
-References: <544367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] plakar-plugin-gcs: init at 1.1.0
+Date: Thu, 23 Jul 2026 14:54:29 +0000
+Message-ID: <544227.c5059906237@nixpkgs.nixlore.dev>
+In-Reply-To: <544227@nixpkgs.nixlore.dev>
+References: <544227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544367#issuecomment-5059887832
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544227#issuecomment-5059906237
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-breaks music-assistant
+Hi,
+
+Plugins have been validated now you can install plugin directly with module.
+
+Best Regards
