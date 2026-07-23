@@ -1,32 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] javaPackages.compiler.openjdk8: 8u502-b01 -> 8u502-b07
-Date: Thu, 23 Jul 2026 14:21:49 +0000
-Message-ID: <544877.patch.bff0a8a5f112@nixpkgs.nixlore.dev>
-In-Reply-To: <544877@nixpkgs.nixlore.dev>
-References: <544877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opencc: 1.2.0 -> 1.4.1
+Date: Thu, 23 Jul 2026 14:21:56 +0000
+Message-ID: <544648.rc3638852330@nixpkgs.nixlore.dev>
+In-Reply-To: <544648.patch.61ff3c44f132@nixpkgs.nixlore.dev>
+References: <544648@nixpkgs.nixlore.dev> <544648.patch.61ff3c44f132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544877/commits/bff0a8a5f1122ef88c113eed52777d0735ad293a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544648#discussion_r3638852330
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4b73eda73cfea2e27cd19060a8b2de96abfa9847)
----
- pkgs/development/compilers/openjdk/8/source.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/opencc/default.nix b/pkgs/development/python-modules/opencc/default.nix
+> @@ -9,13 +9,13 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "opencc";
+> -  version = "1.2.0";
+> +  version = "1.4.1";
+>    format = "setuptools";
 
-diff --git a/pkgs/development/compilers/openjdk/8/source.json b/pkgs/development/compilers/openjdk/8/source.json
-index fc8351b58c97..894732a60e1f 100644
---- a/pkgs/development/compilers/openjdk/8/source.json
-+++ b/pkgs/development/compilers/openjdk/8/source.json
-@@ -1,6 +1,6 @@
- {
--  "hash": "sha256-c86eD79qxAHswjSi+GTPPkyRAz8PRA2w+eBLRMazUik=",
-+  "hash": "sha256-7sbEwNSd0SNdsfWREU6EIk+/9UMlZfWYEv+UQ6iJ3VI=",
-   "owner": "openjdk",
-   "repo": "jdk8u",
--  "rev": "refs/tags/jdk8u502-b01"
-+  "rev": "refs/tags/jdk8u502-b07"
- }
+Can you also update to pyproject = true?
