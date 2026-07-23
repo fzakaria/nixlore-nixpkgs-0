@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgcf: 2.2.31 -> 2.2.32
-Date: Thu, 23 Jul 2026 20:06:57 +0000
-Message-ID: <544961.merged.1784837217@nixpkgs.nixlore.dev>
-In-Reply-To: <544961@nixpkgs.nixlore.dev>
-References: <544961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: remove gtk2 support where it is off by default
+Date: Thu, 23 Jul 2026 20:07:52 +0000
+Message-ID: <544746.rc3641051356@nixpkgs.nixlore.dev>
+In-Reply-To: <544746.rc3638443784@nixpkgs.nixlore.dev>
+References: <544746@nixpkgs.nixlore.dev> <544746.rc3638443784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544961
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544746#discussion_r3641051356
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7cc283d1eefa0e70571d081a7acb155cdbf224b.
+> diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
+
+I'm not sure if its worth adding a deprecation assertion as well, but I'm not going to block on that.
