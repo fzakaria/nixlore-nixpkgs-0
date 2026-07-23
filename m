@@ -1,27 +1,17 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nimble: 0.20.1 -> 0.24.1
-Date: Thu, 23 Jul 2026 14:15:34 +0000
-Message-ID: <542689.rc3638806779@nixpkgs.nixlore.dev>
-In-Reply-To: <542689.rc3632207924@nixpkgs.nixlore.dev>
-References: <542689@nixpkgs.nixlore.dev> <542689.rc3632207924@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 14:15:54 +0000
+Message-ID: <542689.r4764969992@nixpkgs.nixlore.dev>
+In-Reply-To: <542689@nixpkgs.nixlore.dev>
+References: <542689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542689#discussion_r3638806779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542689#pullrequestreview-4764969992
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nimble/package.nix b/pkgs/by-name/ni/nimble/package.nix
-> @@ -1,48 +1,54 @@
-> [...]
-> +
-> +  doCheck = false; # it works on their machine
-> +
-> +  postInstall =
-> +    let
-> +      wrapperFlags = lib.concatStringsSep " " (
-> +        [ "--suffix PATH : ${lib.makeBinPath [ nim ]}" ]
-> +        ++ lib.optionals useSystemNim [
+Approved.
 
-Again I found it confusing, not a nit. Feel free to ignore it if you don't agree.
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
