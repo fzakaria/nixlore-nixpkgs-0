@@ -1,17 +1,61 @@
-From: "kevinpita" <kevinpita@users.noreply.github.com>
+From: "eaves-dropper" <eaves-dropper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] herdr: 0.7.4 -> 0.7.5; add faukah to maintainers
-Date: Thu, 23 Jul 2026 12:43:31 +0000
-Message-ID: <544842.r4764126312@nixpkgs.nixlore.dev>
-In-Reply-To: <544842@nixpkgs.nixlore.dev>
-References: <544842@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_rustnet_1.3.0_=E2=86=92_1.5.0?=
+Date: Thu, 23 Jul 2026 12:47:14 +0000
+Message-ID: <544848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544842#pullrequestreview-4764126312
-X-GitHub-Login: kevinpita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544848
+X-GitHub-Login: eaves-dropper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Reviewed-by: kevinpita <kevinpita@users.noreply.github.com>
+- Unstable (26.11)
+
+### Package name
+
+rustnet
+
+### Upstream version
+
+1.5.0
+
+### Nixpkgs version
+
+1.3.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/544848
