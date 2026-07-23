@@ -1,44 +1,43 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] electron-chromedriver_42: 42.5.1 -> 42.7.0
-Date: Thu, 23 Jul 2026 12:50:54 +0000
-Message-ID: <544849.patch.4398dd27900f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] electron_43-bin: 43.1.0 -> 43.1.1
+Date: Thu, 23 Jul 2026 12:50:55 +0000
+Message-ID: <544849.patch.fa7a5e6cc04f@nixpkgs.nixlore.dev>
 In-Reply-To: <544849@nixpkgs.nixlore.dev>
 References: <544849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544849/commits/4398dd27900f2ab0edbff6c21fd46ad08c9650b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544849/commits/fa7a5e6cc04f5a4640e1e5817cb46676f7fc9190
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v42.7.0
-- Diff: https://github.com/electron/electron/compare/refs/tags/v42.5.1...v42.7.0
+- Changelog: https://github.com/electron/electron/releases/tag/v43.1.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v43.1.0...v43.1.1
 ---
- .../tools/electron/chromedriver/info.json            | 12 ++++++------
+ pkgs/development/tools/electron/binary/info.json | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 91d6c9af58f7..d2483cdf45b5 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -31,13 +31,13 @@
-     },
-     "42": {
-         "hashes": {
--            "aarch64-darwin": "6bc1ce38660096ac4e669e0acf79abd9de22d180fd9f018babaa5da76668a80f",
--            "aarch64-linux": "859700b9cb1e98f70208baa92e431eb1d102bd27621a5a695aa7a75327e072e6",
--            "armv7l-linux": "308bd2664d9797512e93f9b2ed17bf62fae9e12cd12ff6812b4493d388cd0904",
--            "headers": "1ibm3ds3k2ih6bpmynics2dzhi437l73l8b3bmhx7gh4ghflaln0",
--            "x86_64-linux": "e0db56b8781035a48aae7fefdac311abb8993a7f6e72009e7adfb70926565bf0"
-+            "aarch64-darwin": "132a4b6b33cfa5c9dfaaca8405c15f6d68b7c0b32de7df290be13ea774b65635",
-+            "aarch64-linux": "60d1feb1bb9cb678d125e98eebf548dc8c7c4bd34f8d63dc910264601d647cb4",
-+            "armv7l-linux": "76371d4a8a35552c68a46030540fe7eac712a5699b02591bb2cd9088ac41bf66",
-+            "headers": "05ay892md7p872aii3kykl97nl082wmnnlb3hm2mwxpwwi0amzf1",
-+            "x86_64-linux": "956dcc0304b21530167cc52bc8fafddcc9671fc832b5c7be29f8f2b5d1c434a9"
-         },
--        "version": "42.5.1"
-+        "version": "42.7.0"
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index 76d896eb03e6..6dad941d89f5 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -41,12 +41,12 @@
      },
      "43": {
          "hashes": {
+-            "aarch64-darwin": "2ee24f768c41bc2ed9bd580d7797b185dffb550dafca59c2cd08b51965bcda3a",
+-            "aarch64-linux": "78799ae4fdc7969acb152aa0f33f39bd5eaca2de3eafe817a13487b872abe43c",
+-            "armv7l-linux": "1f32ac165dd1d01f1dcb8bfb881503369c7b739dd292034ef61e2ea75b852a2c",
+-            "headers": "1xqgvsj7pq2j5yvg0yxa4l5l276dmj9zlpxmvy2g993bdypxj8zi",
+-            "x86_64-linux": "be56b5b8451bda585b56e6a6a67757da2cb7ead59f036b6000431a51c0e0c79b"
++            "aarch64-darwin": "d6d0598d042ef4d146278d08d84deac9dde145eae31eb4f32ef46206d6bd6169",
++            "aarch64-linux": "30ed0b3672dd71672f6496fa0ba0c770ac7f8c6d9b38f01f615a6923b1541311",
++            "armv7l-linux": "8b8c211e334830b293f6039f91f2e68551715b6a862db28ae5efad5b318e1751",
++            "headers": "0qn8a49gydz2j8r665n9w8csa572z95mg05y342rwj13wkx9s26z",
++            "x86_64-linux": "c1f479c52747caf1510e17500e1c8a556d0e40802837bd48c5647a84688a3880"
+         },
+-        "version": "43.1.0"
++        "version": "43.1.1"
+     }
+ }
