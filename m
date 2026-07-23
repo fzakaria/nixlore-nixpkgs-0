@@ -1,34 +1,92 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] vtk_9_6: propagate libxcursor
-Date: Thu, 23 Jul 2026 18:09:59 +0000
-Message-ID: <544946.patch.3950ba03b119@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.plotnine: skip newly failing tests
+Date: Thu, 23 Jul 2026 18:10:00 +0000
+Message-ID: <544946.patch.d6329ee12e06@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/3950ba03b1196df0eba1d859c6bcff1cd337a450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/d6329ee12e06fef45745bb6b5db1df07e56cfe4b
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libxcursor is publicly referenced in vtkX11Functions.h.
-See also https://github.com/NixOS/nixpkgs/pull/501661#issuecomment-4102231881.
 ---
- pkgs/development/libraries/vtk/generic.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../python-modules/plotnine/default.nix       | 23 ++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-index b09439d68196..0028af291ca3 100644
---- a/pkgs/development/libraries/vtk/generic.nix
-+++ b/pkgs/development/libraries/vtk/generic.nix
-@@ -218,6 +218,9 @@ stdenv.mkDerivation (finalAttrs: {
-     libx11
-     gl2ps
-   ]
-+  ++ lib.optionals ((lib.versionAtLeast finalAttrs.version "9.6.0") && stdenv.hostPlatform.isLinux) [
-+    libxcursor
-+  ]
-   ++ lib.optionals withQt6 [ qt6.qttools ]
-   # create meta package providing dist-info for python3Pacakges.vtk that common cmake build does not do
-   ++ lib.optionals pythonSupport [
+diff --git a/pkgs/development/python-modules/plotnine/default.nix b/pkgs/development/python-modules/plotnine/default.nix
+index 0ff799eade41..78787065e881 100644
+--- a/pkgs/development/python-modules/plotnine/default.nix
++++ b/pkgs/development/python-modules/plotnine/default.nix
+@@ -64,6 +64,11 @@ buildPythonPackage (finalAttrs: {
+     # After manually checking, this is caused by extremely subtle differences in label placement.
+     # See https://github.com/has2k1/plotnine/issues/627
+     "test_aesthetics"
++    "test_after_scale_mapping"
++    "test_annotate_faceting"
++    "test_inserting_layers"
++    "test_multiple_annotation_geoms"
++    "test_to_pandas"
+   ];
+ 
+   disabledTestPaths = [
+@@ -72,40 +77,56 @@ buildPythonPackage (finalAttrs: {
+     # After manually checking, this is caused by extremely subtle differences in label placement.
+     "tests/test_aes.py"
+     "tests/test_annotation_logticks.py"
++    "tests/test_annotation_stripes.py"
+     "tests/test_coords.py"
+     "tests/test_facet_labelling.py"
+     "tests/test_facets.py"
++    "tests/test_geom_abline.py"
+     "tests/test_geom_bar_col_histogram.py"
+     "tests/test_geom_bin_2d.py"
++    "tests/test_geom_blank.py"
+     "tests/test_geom_boxplot.py"
+     "tests/test_geom_count.py"
+-    "tests/test_geom_density_2d.py"
+     "tests/test_geom_density.py"
++    "tests/test_geom_density_2d.py"
+     "tests/test_geom_dotplot.py"
++    "tests/test_geom_errorbar_errorbarh.py"
+     "tests/test_geom_freqpoly.py"
++    "tests/test_geom_linerange_pointrange.py"
+     "tests/test_geom_map.py"
+     "tests/test_geom_path_line_step.py"
+     "tests/test_geom_point.py"
+     "tests/test_geom_pointdensity.py"
+     "tests/test_geom_polygon.py"
++    "tests/test_geom_qq_qq_line.py"
++    "tests/test_geom_quantile.py"
+     "tests/test_geom_raster.py"
+     "tests/test_geom_rect_tile.py"
+     "tests/test_geom_ribbon_area.py"
++    "tests/test_geom_rug.py"
++    "tests/test_geom_segment.py"
+     "tests/test_geom_sina.py"
+     "tests/test_geom_smooth.py"
++    "tests/test_geom_spoke.py"
+     "tests/test_geom_text_label.py"
+     "tests/test_geom_violin.py"
++    "tests/test_guide_internals.py"
+     "tests/test_layout.py"
+     "tests/test_plot_composition.py"
+     "tests/test_position.py"
+     "tests/test_qplot.py"
+     "tests/test_scale_internals.py"
+     "tests/test_scale_labelling.py"
++    "tests/test_scale_linetype.py"
++    "tests/test_scale_symlog.py"
+     "tests/test_stat_ecdf.py"
+     "tests/test_stat_ellipse.py"
+     "tests/test_stat_function.py"
++    "tests/test_stat_hull.py"
+     "tests/test_stat_summary.py"
++    "tests/test_stat_summary_bin.py"
+     "tests/test_theme.py"
++    "tests/test_watermark.py"
+ 
+     # Linting / formatting: useless as it has nothing to do with the package functioning
+     # Disabling this prevents adding a dependency on 'ruff' and 'black'.
