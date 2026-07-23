@@ -1,15 +1,19 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rocq-core_9_3: init at 9.3+rc1
-Date: Thu, 23 Jul 2026 13:24:38 +0000
-Message-ID: <544800.c5058926990@nixpkgs.nixlore.dev>
-In-Reply-To: <544800@nixpkgs.nixlore.dev>
-References: <544800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: remove gtk2 support where it is off by default
+Date: Thu, 23 Jul 2026 13:25:59 +0000
+Message-ID: <544746.rc3638443784@nixpkgs.nixlore.dev>
+In-Reply-To: <544746.patch.930f6c53398b@nixpkgs.nixlore.dev>
+References: <544746@nixpkgs.nixlore.dev> <544746.patch.930f6c53398b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544800#issuecomment-5058926990
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544746#discussion_r3638443784
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test on the good commit indeed remains green: https://github.com/rocq-community/coq-nix-toolbox/pull/490
+> diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
+
+I'm happy with this for Davmail.
+
+I wonder if we could please add a deprecation notice in the release notes, though, given this is a breaking change... or could be, for some Davmail users.
