@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sophiebsw" <sophiebsw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-mqtt-datasource: 1.3.3 -> 1.3.5
-Date: Thu, 23 Jul 2026 10:33:14 +0000
-Message-ID: <544830.patch.90d5812cb9f5@nixpkgs.nixlore.dev>
-In-Reply-To: <544830@nixpkgs.nixlore.dev>
-References: <544830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: use buildFHSEnv to fix krisp
+Date: Thu, 23 Jul 2026 10:35:16 +0000
+Message-ID: <544831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544830/commits/90d5812cb9f5e3512117635df284e797f97ab659
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544831
+X-GitHub-Login: sophiebsw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/grafana-mqtt-datasource/default.nix   | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+this PR modifies the discord package to use buildFHSEnv (and sets dontPatchELF and dontStrip = true) as a fix to #195512
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-mqtt-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-mqtt-datasource/default.nix
-index 7752eb8e3bb2..be93629f7bf2 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-mqtt-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-mqtt-datasource/default.nix
-@@ -2,11 +2,11 @@
- 
- grafanaPlugin {
-   pname = "grafana-mqtt-datasource";
--  version = "1.3.3";
-+  version = "1.3.5";
-   zipHash = {
--    x86_64-linux = "sha256-uJbG8C8ggvlZIRC++KVL/psU/a0s8PMsgTph2F7a+XE=";
--    aarch64-linux = "sha256-UndB+T++ega5Gg4hIMXPP0zQyWed4s5DY8nu4J8QuUw=";
--    aarch64-darwin = "sha256-qoc2DK7/7WhX0tJ0K/BLojZxbMm1A/1Ibv7EfrRB50Y=";
-+    x86_64-linux = "sha256-gYDE8TP6KNB0QKiSmTz7DUKfFcA/PUWLD3O83mh5sYA=";
-+    aarch64-linux = "sha256-TjpsTOX01vLMO7BAVDis4MD0uTFT2ntSC6YiMNGpe2w=";
-+    aarch64-darwin = "sha256-9a0R7roTgylxLJZAlNV4BNQTf81/Tk5L5dL4zEvG3s0=";
-   };
-   meta = {
-     description = "Visualize streaming MQTT data from within Grafana";
+i am new to contributing, please be nice
+
+fixes https://github.com/NixOS/nixpkgs/issues/195512
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544831
+base-commit: 82bfdfee3d0777e766306058e0459b9e907019b5
