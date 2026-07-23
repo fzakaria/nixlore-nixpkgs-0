@@ -1,39 +1,58 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] esphome: 2026.6.2 -> 2026.6.5
-Date: Thu, 23 Jul 2026 11:20:43 +0000
-Message-ID: <544837.patch.0dffc884876e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] esphome: use addBinToPathHook
+Date: Thu, 23 Jul 2026 11:20:44 +0000
+Message-ID: <544837.patch.7151bf112711@nixpkgs.nixlore.dev>
 In-Reply-To: <544837@nixpkgs.nixlore.dev>
 References: <544837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544837/commits/0dffc884876e5478b7e7cdd819be6adce3bdcb8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544837/commits/7151bf112711a340ad303b2557b7d31b1df4d023
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/es/esphome/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/es/esphome/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index 7311e4034bdb..e153ac83c9b6 100644
+index e153ac83c9b6..69f1b4480ae4 100644
 --- a/pkgs/by-name/es/esphome/package.nix
 +++ b/pkgs/by-name/es/esphome/package.nix
-@@ -24,14 +24,14 @@ let
- in
- python.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "esphome";
--  version = "2026.6.2";
-+  version = "2026.6.5";
-   pyproject = true;
+@@ -9,6 +9,7 @@
+   esptool,
+   git,
+   versionCheckHook,
++  addBinToPathHook,
+   nixosTests,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "esphome";
-     tag = finalAttrs.version;
--    hash = "sha256-h7aMPSXmIUutCGMoZlE3Z1wX2xNxdmZsHfBllcFHBHc=";
-+    hash = "sha256-4sbc/X86OWN/Bx2sPk3H2lgzGxdQNS6bIspNLAVqHz8=";
-   };
+@@ -137,6 +138,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+     ++ [
+       git
+       versionCheckHook
++      addBinToPathHook
+     ];
  
-   patches = [
+   disabledTestPaths = [
+@@ -148,10 +150,6 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+     "tests/unit_tests/test_espidf_component.py"
+   ];
+ 
+-  preCheck = ''
+-    export PATH=$PATH:$out/bin
+-  '';
+-
+   postInstall =
+     let
+       argcomplete = lib.getExe' python.pkgs.argcomplete "register-python-argcomplete";
+@@ -163,8 +161,6 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+         --fish <(${argcomplete} --shell fish esphome)
+     '';
+ 
+-  doInstallCheck = true;
+-
+   disabledTests = [
+     # tries to import platformio, which is wrapped in an fhsenv
+     "test_clean_build"
