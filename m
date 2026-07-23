@@ -1,23 +1,16 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Immich module improvements
-Date: Thu, 23 Jul 2026 22:32:04 +0000
-Message-ID: <545003.rc3641801384@nixpkgs.nixlore.dev>
-In-Reply-To: <545003.patch.a2030ec731ab@nixpkgs.nixlore.dev>
-References: <545003@nixpkgs.nixlore.dev> <545003.patch.a2030ec731ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_testing: 7.2-rc3 -> 7.2-rc4
+Date: Thu, 23 Jul 2026 22:32:48 +0000
+Message-ID: <544822.c5064185283@nixpkgs.nixlore.dev>
+In-Reply-To: <544822@nixpkgs.nixlore.dev>
+References: <544822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545003#discussion_r3641801384
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544822#issuecomment-5064185283
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -42,8 +42,9 @@ let
->      RestrictNamespaces = true;
->      RestrictRealtime = true;
->      RestrictSUIDSGID = true;
-> -    UMask = "0077";
-> +    UMask = "0027"; # Relaxed slightly from 0077 to allow group read access
-
-you don't need to include historical context in comments, they should describe what the reader is looking at in the present
+Successfully created backport PR for `release-26.05`:
+- #545061
