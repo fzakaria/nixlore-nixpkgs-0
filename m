@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moonshine: init at 0.13.5
-Date: Thu, 23 Jul 2026 22:19:37 +0000
-Message-ID: <544596.r4768635813@nixpkgs.nixlore.dev>
-In-Reply-To: <544596@nixpkgs.nixlore.dev>
-References: <544596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 150.0.7871.181 -> 150.0.7871.186
+Date: Thu, 23 Jul 2026 22:23:04 +0000
+Message-ID: <545046.merged.1784845384@nixpkgs.nixlore.dev>
+In-Reply-To: <545046@nixpkgs.nixlore.dev>
+References: <545046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544596#pullrequestreview-4768635813
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545046
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into release-26.05 as 4de031a1e8c75248dcc6f18046d740dfd02b64ad.
