@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "HonbraDev" <HonbraDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] czkawka: fix nix-darwin build
-Date: Thu, 23 Jul 2026 21:35:32 +0000
-Message-ID: <544782.merged.1784842532@nixpkgs.nixlore.dev>
-In-Reply-To: <544782@nixpkgs.nixlore.dev>
-References: <544782@nixpkgs.nixlore.dev>
+Subject: Re: invidious: all Innertube requests fail with status code 400
+Date: Thu, 23 Jul 2026 21:35:58 +0000
+Message-ID: <544966.c5063774377@nixpkgs.nixlore.dev>
+In-Reply-To: <544966@nixpkgs.nixlore.dev>
+References: <544966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544782
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544966#issuecomment-5063774377
+X-GitHub-Login: HonbraDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91cc1fdf6831e29b6c98768e721a72241f3d0797.
+A hotfix containing two upstream commits is available in <https://github.com/NixOS/nixpkgs/pull/545029>. Upstream got [a new release](https://github.com/iv-org/invidious/releases/tag/v2.20260723.0) during the creation of that PR, so I'll try to package that instead.
