@@ -1,15 +1,23 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd: systemd-tmpfiles symlink-redirected arbitrary file overwrite via a chase_safe root-to-unprivileged ownership transition bypass
-Date: Thu, 23 Jul 2026 20:38:35 +0000
-Message-ID: <544974.c5063185224@nixpkgs.nixlore.dev>
-In-Reply-To: <544974@nixpkgs.nixlore.dev>
-References: <544974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] proftpd: 1.3.9a -> 1.3.9c
+Date: Thu, 23 Jul 2026 20:38:47 +0000
+Message-ID: <545015.r4768008285@nixpkgs.nixlore.dev>
+In-Reply-To: <545015@nixpkgs.nixlore.dev>
+References: <545015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544974#issuecomment-5063185224
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545015#pullrequestreview-4768008285
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disagree. systemd-tmpfiles putting something in a user directory doesn't seem outlandish to me. This is how we set up required files for a bunch of services. This is a relatively trivial system-wide DOS from a single compromised service, if i understand correctly.
+Approved.
+
+The backport matches #544960 and applies cleanly to the current `release-26.05`.
+
+Verified on x86_64-linux with `nixpkgs-review`; `proftpd` builds and reports version 1.3.9c.
+
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+
+Reviewed-by: geri1701 <geri1701@users.noreply.github.com>
