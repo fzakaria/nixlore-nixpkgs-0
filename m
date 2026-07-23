@@ -1,27 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] krr: 1.7.1 -> 1.28.0
-Date: Thu, 23 Jul 2026 03:27:25 +0000
-Message-ID: <502031.rc3635363018@nixpkgs.nixlore.dev>
-In-Reply-To: <502031.rc3557962496@nixpkgs.nixlore.dev>
-References: <502031@nixpkgs.nixlore.dev> <502031.rc3557962496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/firefox-syncserver: add PostgreSQL backend support
+Date: Thu, 23 Jul 2026 06:48:11 +0000
+Message-ID: <501943.rc3636097129@nixpkgs.nixlore.dev>
+In-Reply-To: <501943.patch.c2c2e67f864d@nixpkgs.nixlore.dev>
+References: <501943@nixpkgs.nixlore.dev> <501943.patch.c2c2e67f864d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502031#discussion_r3635363018
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501943#discussion_r3636097129
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prometrix/default.nix b/pkgs/development/python-modules/prometrix/default.nix
-> @@ -3,44 +3,46 @@
+> diff --git a/pkgs/by-name/sy/syncstorage-rs/package.nix b/pkgs/by-name/sy/syncstorage-rs/package.nix
+> @@ -39,30 +51,54 @@ rustPlatform.buildRustPackage (finalAttrs: {
 > [...]
-> +
->    src = fetchFromGitHub {
->      owner = "robusta-dev";
->      repo = "prometrix";
-> -    # https://github.com/robusta-dev/prometrix/issues/19
-> -    rev = "35128847d46016b88455e0a98f0eeec08d042107";
-> -    hash = "sha256-g8ZqgL9ETVwpKLMQS7s7A4GpSGfaFEDLOr8JBvFl2C4=";
-> +    rev = "e84d6639226aea5f9ef1ea565d1932bf29807344";
+> -    libmysqlclient
+> -  ];
+> +  buildInputs =
+> +    lib.optional (dbBackend == "mysql") libmysqlclient
+> +    ++ lib.optionals (dbBackend == "postgresql") [
+> +      libpq
+> +      openssl
+> +    ];
 
-Done
+I don't know if this was discussed already (there are a lot of comments on the PR), but is it not possible to just build the package with both backends enabled? If that is possible, that would be a lot easier to use.
