@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.msgraph-sdk: 1.59.0 -> 1.59.2
-Date: Thu, 23 Jul 2026 18:10:38 +0000
-Message-ID: <544946.patch.5aa90835ba12@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] prowler: 5.33.1 -> 5.35.0
+Date: Thu, 23 Jul 2026 18:10:39 +0000
+Message-ID: <544946.patch.9a72515f488c@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/5aa90835ba127c64620f0911e0c55a5b56581e68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/9a72515f488c2b3a69ec0875a2594b588d61399e
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/msgraph-sdk/default.nix | 4 ++--
+ pkgs/by-name/pr/prowler/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
-index 291d0e33636f..7b9a6aa99900 100644
---- a/pkgs/development/python-modules/msgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
+index 241e71a5a40f..c3568cf13827 100644
+--- a/pkgs/by-name/pr/prowler/package.nix
++++ b/pkgs/by-name/pr/prowler/package.nix
+@@ -7,7 +7,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "msgraph-sdk";
--  version = "1.59.0";
-+  version = "1.59.2";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "prowler";
+-  version = "5.33.1";
++  version = "5.35.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "microsoftgraph";
-     repo = "msgraph-sdk-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nZp1oMmJS7Cm3WQcZIcl5QSa1NzpdXcEsI6RxQC1jTU=";
-+    hash = "sha256-WBUU/rSuHq8boIVbKubrySeFmryxMH1doeg07n6PBnc=";
+   __structuredAttrs = true;
+@@ -16,7 +16,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "prowler-cloud";
+     repo = "prowler";
+     tag = finalAttrs.version;
+-    hash = "sha256-uecwowuP/h+o739EV7REIGLoiejJ9Jcu6bk08DMWno0=";
++    hash = "sha256-8H9XRf78gQt0ZDDJPGLe6PWUAqWrq0GFOFTBG9d7dNk=";
    };
  
-   build-system = [ flit-core ];
+   pythonRelaxDeps = true;
