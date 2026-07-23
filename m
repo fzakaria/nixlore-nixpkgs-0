@@ -1,34 +1,17 @@
-From: "James Brink" <brink.james@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nxv: add jamesbrink as maintainer
-Date: Thu, 23 Jul 2026 15:04:49 +0000
-Message-ID: <544893.patch.e4046f4b02ff@nixpkgs.nixlore.dev>
-In-Reply-To: <544893@nixpkgs.nixlore.dev>
-References: <544893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.click: 8.3.3 -> 8.4.2
+Date: Thu, 23 Jul 2026 15:05:33 +0000
+Message-ID: <544890.r4765426592@nixpkgs.nixlore.dev>
+In-Reply-To: <544890@nixpkgs.nixlore.dev>
+References: <544890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544893/commits/e4046f4b02ff40d059d0d26b1856d9ba67c9d6ec
-X-GitHub-Login: jamesbrink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544890#pullrequestreview-4765426592
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nx/nxv/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/nx/nxv/package.nix b/pkgs/by-name/nx/nxv/package.nix
-index e4c03e90106f..af4ed4d0ad6e 100644
---- a/pkgs/by-name/nx/nxv/package.nix
-+++ b/pkgs/by-name/nx/nxv/package.nix
-@@ -38,7 +38,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://nxv.urandom.io";
-     changelog = "https://github.com/utensils/nxv/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ yiyu ];
-+    maintainers = with lib.maintainers; [
-+      yiyu
-+      jamesbrink
-+    ];
-     mainProgram = "nxv";
-   };
- })
+The PR's base branch is set to `master`, but this PR causes 25963 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
