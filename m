@@ -1,33 +1,24 @@
-From: "0x-xnum" <0x-xnum@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.langfuse: fix build by relaxing wrapt dependency
-Date: Thu, 23 Jul 2026 18:17:59 +0000
-Message-ID: <544949.patch.45368b0f72b0@nixpkgs.nixlore.dev>
-In-Reply-To: <544949@nixpkgs.nixlore.dev>
-References: <544949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opencc: 1.2.0 -> 1.4.1
+Date: Thu, 23 Jul 2026 18:18:01 +0000
+Message-ID: <544648.rc3640387638@nixpkgs.nixlore.dev>
+In-Reply-To: <544648.rc3638852330@nixpkgs.nixlore.dev>
+References: <544648@nixpkgs.nixlore.dev> <544648.rc3638852330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544949/commits/45368b0f72b0e0bb461176035eae0c34ece86325
-X-GitHub-Login: 0x-xnum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544648#discussion_r3640387638
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langfuse/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/development/python-modules/opencc/default.nix b/pkgs/development/python-modules/opencc/default.nix
+> @@ -9,13 +9,13 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "opencc";
+> -  version = "1.2.0";
+> +  version = "1.4.1";
+>    format = "setuptools";
 
-diff --git a/pkgs/development/python-modules/langfuse/default.nix b/pkgs/development/python-modules/langfuse/default.nix
-index 4a431ccbfcdb..fe7828b2a256 100644
---- a/pkgs/development/python-modules/langfuse/default.nix
-+++ b/pkgs/development/python-modules/langfuse/default.nix
-@@ -27,6 +27,10 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [ poetry-core ];
- 
-+  pythonRelaxDeps = [
-+    "wrapt"
-+  ];
-+
-   dependencies = [
-     backoff
-     httpx
+Done
