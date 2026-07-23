@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Diax170" <Diax170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkdocs-awesome-nav: fix build
-Date: Thu, 23 Jul 2026 08:47:37 +0000
-Message-ID: <544759.merged.1784796457@nixpkgs.nixlore.dev>
-In-Reply-To: <544759@nixpkgs.nixlore.dev>
-References: <544759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scroll: init at 1.12.21
+Date: Thu, 23 Jul 2026 08:48:29 +0000
+Message-ID: <544657.c5056307783@nixpkgs.nixlore.dev>
+In-Reply-To: <544657@nixpkgs.nixlore.dev>
+References: <544657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544759
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#issuecomment-5056307783
+X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21c6f956d42c08ad768dd40ab5bd5a9370e37fc9.
+okay I think it fixed itself
