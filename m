@@ -1,31 +1,15 @@
-From: "Deizuu" <120480615+Deizuu@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] neural-amp-modeler-lv2: wrote meta.homepage as a literal string
-Date: Thu, 23 Jul 2026 22:34:03 +0000
-Message-ID: <545062.patch.d84a0aa79d8e@nixpkgs.nixlore.dev>
-In-Reply-To: <545062@nixpkgs.nixlore.dev>
-References: <545062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] linux_testing: 7.2-rc3 -> 7.2-rc4
+Date: Thu, 23 Jul 2026 22:42:32 +0000
+Message-ID: <545061.merged.1784846552@nixpkgs.nixlore.dev>
+In-Reply-To: <545061@nixpkgs.nixlore.dev>
+References: <545061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545062/commits/d84a0aa79d8ed5a585dff2934bff3240b4710f7c
-X-GitHub-Login: Deizuu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545061
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neural-amp-modeler-lv2/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ne/neural-amp-modeler-lv2/package.nix b/pkgs/by-name/ne/neural-amp-modeler-lv2/package.nix
-index 5f40313d07da..2a88102154a7 100644
---- a/pkgs/by-name/ne/neural-amp-modeler-lv2/package.nix
-+++ b/pkgs/by-name/ne/neural-amp-modeler-lv2/package.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-       lib.maintainers.Deizuu
-     ];
-     description = "Neural Amp Modeler LV2 plugin implementation";
--    homepage = finalAttrs.src.meta.homepage;
-+    homepage = "https://github.com/mikeoliphant/neural-amp-modeler-lv2";
-     license = lib.licenses.gpl3Only;
-   };
- })
+Merged into release-26.05 as 35638806390aa8cafb9a3f799499658f60ed4832.
