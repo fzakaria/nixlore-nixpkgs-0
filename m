@@ -1,15 +1,16 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ly: add support for oo7 as secret provider
-Date: Wed, 22 Jul 2026 23:19:07 +0000
-Message-ID: <541245.closed.1784762347@nixpkgs.nixlore.dev>
-In-Reply-To: <541245@nixpkgs.nixlore.dev>
-References: <541245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] javaPackages.compiler.openjdk25: 25.0.4+1 -> 25.0.4+7
+Date: Thu, 23 Jul 2026 06:31:44 +0000
+Message-ID: <541210.c5055212863@nixpkgs.nixlore.dev>
+In-Reply-To: <541210@nixpkgs.nixlore.dev>
+References: <541210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541245
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541210#issuecomment-5055212863
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #544790
