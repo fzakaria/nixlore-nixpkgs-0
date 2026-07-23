@@ -1,52 +1,46 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Bump xontribs
-Date: Thu, 23 Jul 2026 19:15:00 +0000
-Message-ID: <544985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] xonsh.xontribs.xontrib-abbrevs: 0.1.0 -> 0.1.1
+Date: Thu, 23 Jul 2026 19:15:01 +0000
+Message-ID: <544985.patch.121e45c2ea2d@nixpkgs.nixlore.dev>
+In-Reply-To: <544985@nixpkgs.nixlore.dev>
+References: <544985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544985/commits/121e45c2ea2da3afaa28615dae2dcd3f5dd64513
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Several of the Xontribs in nixpkgs have been updated for recent Xonsh versions. This bumps the ones with updates.
-
-Also removed unnecessary and out-of-date replacements.
-All of these build with the proper version of Xonsh, so removing the dependency in the pyproject.toml isn't needed anymore.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544985
-base-commit: 61f9f1ed85ea3df797e3f3f434c6100f76000b59
+ .../xo/xonsh/xontribs/xontrib-abbrevs/default.nix        | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/xo/xonsh/xontribs/xontrib-abbrevs/default.nix b/pkgs/by-name/xo/xonsh/xontribs/xontrib-abbrevs/default.nix
+index d276a84fbf9c..a0e652c68400 100644
+--- a/pkgs/by-name/xo/xonsh/xontribs/xontrib-abbrevs/default.nix
++++ b/pkgs/by-name/xo/xonsh/xontribs/xontrib-abbrevs/default.nix
+@@ -15,21 +15,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "xontrib-abbrevs";
+-  version = "0.1.0";
++  version = "0.1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "xonsh";
+     repo = "xontrib-abbrevs";
+     tag = "v${version}";
+-    hash = "sha256-JxH5b2ey99tvHXSUreU5r6fS8nko4RrS/1c8psNbJNc=";
++    hash = "sha256-xJUSbYo/+RFFCHenDEybVNxpOrEqSkU3eAaI+TNTmQI=";
+   };
+ 
+-  prePatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail '"xonsh>=0.17", ' ""
+-  '';
+-
+   build-system = [
+     setuptools
+     setuptools-scm
