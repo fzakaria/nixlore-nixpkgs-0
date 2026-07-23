@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
-Date: Thu, 23 Jul 2026 20:49:35 +0000
-Message-ID: <544859.rc3641302992@nixpkgs.nixlore.dev>
-In-Reply-To: <544859.rc3639824176@nixpkgs.nixlore.dev>
-References: <544859@nixpkgs.nixlore.dev> <544859.rc3639824176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig.fetchDeps: fix zig 0.16.0 builds
+Date: Thu, 23 Jul 2026 20:49:52 +0000
+Message-ID: <544920.rc3641304586@nixpkgs.nixlore.dev>
+In-Reply-To: <544920.rc3640560770@nixpkgs.nixlore.dev>
+References: <544920@nixpkgs.nixlore.dev> <544920.rc3640560770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3641302992
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544920#discussion_r3641304586
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-> @@ -109,18 +100,13 @@ pythonPackages.buildPythonApplication (finalAttrs: {
->    ];
+> diff --git a/pkgs/development/compilers/zig/fetcher.nix b/pkgs/development/compilers/zig/fetcher.nix
+> @@ -24,6 +24,13 @@ runCommand "${name}-zig-deps"
+> [...]
+>      export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
 >  
->    pythonRelaxDeps = [
-> -    "bleach"
-> -    "celery"
-> +    # nixpkgs ships newer versions than upstream's compatible-release pins allow
+> +    # create some dir in the zig cache
+> +    # to work around: https://codeberg.org/ziglang/zig/issues/31964 and https://codeberg.org/ziglang/zig/issues/35264
+> +    # affecting zig 0.16.0
+> +    ${lib.optionalString (
+> +      lib.versions.majorMinor zig.version == "0.16"
+> +    ) "mkdir -p $ZIG_GLOBAL_CACHE_DIR/tmp"}
 
-nltk bump https://github.com/NixOS/nixpkgs/pull/545023
+It should only be after that's the problem.
