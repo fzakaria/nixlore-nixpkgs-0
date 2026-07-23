@@ -1,15 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faas-cli: 0.18.10 -> 0.18.11
-Date: Thu, 23 Jul 2026 13:44:36 +0000
-Message-ID: <544728.c5059134125@nixpkgs.nixlore.dev>
-In-Reply-To: <544728@nixpkgs.nixlore.dev>
-References: <544728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.10.0 -> 0.10.1
+Date: Thu, 23 Jul 2026 13:44:55 +0000
+Message-ID: <544788.r4764682631@nixpkgs.nixlore.dev>
+In-Reply-To: <544788@nixpkgs.nixlore.dev>
+References: <544788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544728#issuecomment-5059134125
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544788#pullrequestreview-4764682631
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
