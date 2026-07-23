@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "joachimschmidt557" <joachimschmidt557@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nimmm: 0.4.0 -> 0.5.0
-Date: Thu, 23 Jul 2026 17:54:31 +0000
-Message-ID: <526015.rc3640249308@nixpkgs.nixlore.dev>
-In-Reply-To: <526015.patch.c274bda53f16@nixpkgs.nixlore.dev>
-References: <526015@nixpkgs.nixlore.dev> <526015.patch.c274bda53f16@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 18:07:08 +0000
+Message-ID: <526015.rc3640320465@nixpkgs.nixlore.dev>
+In-Reply-To: <526015.rc3640249308@nixpkgs.nixlore.dev>
+References: <526015@nixpkgs.nixlore.dev> <526015.rc3640249308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526015#discussion_r3640249308
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526015#discussion_r3640320465
+X-GitHub-Login: joachimschmidt557
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      termbox
 > -    pcre
 
-the top-level argument should also have been removed
+argh, my bad. I'll open a PR to fix this right away
