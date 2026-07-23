@@ -1,42 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] llmfit: 1.1.2 -> 1.1.3
-Date: Thu, 23 Jul 2026 18:10:33 +0000
-Message-ID: <544946.patch.6a3801b2ac74@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] shopware-cli: 0.15.12 -> 0.16.8
+Date: Thu, 23 Jul 2026 18:10:34 +0000
+Message-ID: <544946.patch.adc1cc8bbefe@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/6a3801b2ac746bce5c9c93acebe50f3b981b071a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/adc1cc8bbefe5a65aba27e620ae2cdfe0417b34c
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ll/llmfit/package.nix | 6 +++---
+ pkgs/by-name/sh/shopware-cli/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ll/llmfit/package.nix b/pkgs/by-name/ll/llmfit/package.nix
-index c328d95b7d7d..8834c1cf457b 100644
---- a/pkgs/by-name/ll/llmfit/package.nix
-+++ b/pkgs/by-name/ll/llmfit/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/sh/shopware-cli/package.nix b/pkgs/by-name/sh/shopware-cli/package.nix
+index 8d4f42e265cc..d9bb0f22b468 100644
+--- a/pkgs/by-name/sh/shopware-cli/package.nix
++++ b/pkgs/by-name/sh/shopware-cli/package.nix
+@@ -11,12 +11,12 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "llmfit";
--  version = "1.1.2";
-+  version = "1.1.3";
- 
+ buildGoModule (finalAttrs: {
+   pname = "shopware-cli";
+-  version = "0.15.12";
++  version = "0.16.8";
    src = fetchFromGitHub {
-     owner = "AlexsJones";
-     repo = "llmfit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-c5q5ok/81JVGUB02oj3fQuHIiQv2aNeXb3L5VprskCs=";
-+    hash = "sha256-y+1BhtxClXAUkPXsLZ0uHHk230Lcn2UdO4DVm/JWpFA=";
+     repo = "shopware-cli";
+     owner = "shopware";
+     tag = finalAttrs.version;
+-    hash = "sha256-9T04G88OPjdgHKWpuRAma5HGudVfep0cN5tR+MHL28Q=";
++    hash = "sha256-PSgtcPEe14+fIJZIDAxbUsuezizQwi2pbBg8dDXNhAQ=";
    };
  
--  cargoHash = "sha256-GoMA0G3YXIkHeeIbW4/bOKSeAf2cQk5Tb1e4Rivwx/U=";
-+  cargoHash = "sha256-9HorFfdvPgUAkorDvZmZAsLSgejQEuGTFZu0A/ueoZE=";
+   nativeBuildInputs = [
+@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
+     dart-sass
+   ];
  
-   passthru.updateScript = nix-update-script { };
+-  vendorHash = "sha256-VdFA3Ax3aBsJN/MmJq7YYlP+4NVcDhXegVTCKA6MIQ0=";
++  vendorHash = "sha256-e4VDsjRtgL0wca/gZfmAwMW53FKrAXHfnu2zUTgnpc4=";
  
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd shopware-cli \
