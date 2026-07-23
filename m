@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qdl: 2.7 -> 2.7.1
-Date: Thu, 23 Jul 2026 21:57:08 +0000
-Message-ID: <545045.patch.0c4174ba30e5@nixpkgs.nixlore.dev>
-In-Reply-To: <545045@nixpkgs.nixlore.dev>
-References: <545045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 150.0.7871.181 -> 150.0.7871.186
+Date: Thu, 23 Jul 2026 21:58:27 +0000
+Message-ID: <545042.merged.1784843907@nixpkgs.nixlore.dev>
+In-Reply-To: <545042@nixpkgs.nixlore.dev>
+References: <545042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545045/commits/0c4174ba30e5eef7e8960c2bf527e6e26db141bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545042
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qd/qdl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/qd/qdl/package.nix b/pkgs/by-name/qd/qdl/package.nix
-index bde84a5f85f2..bea86693c187 100644
---- a/pkgs/by-name/qd/qdl/package.nix
-+++ b/pkgs/by-name/qd/qdl/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qdl";
--  version = "2.7";
-+  version = "2.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "linux-msm";
-     repo = "qdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oZ/1Pe81VOAmZiywSC2jC1OcDtaH84GAuo8AqiE77d4=";
-+    hash = "sha256-r7DVfuTjuhkhLCXJdgzLuh34nIsoEroGzIaFQJ3oHAA=";
-   };
- 
-   patches = [
+Merged into master as 444d7450c72b3c764a03c4a72028a39474b9d633.
