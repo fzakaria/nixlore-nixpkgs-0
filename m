@@ -1,17 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calf: don't build gtk2 gui
-Date: Thu, 23 Jul 2026 14:35:57 +0000
-Message-ID: <544722.c5059694397@nixpkgs.nixlore.dev>
-In-Reply-To: <544722@nixpkgs.nixlore.dev>
-References: <544722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upsun: 5.10.7 -> 5.10.8
+Date: Thu, 23 Jul 2026 14:37:08 +0000
+Message-ID: <544654.c5059707919@nixpkgs.nixlore.dev>
+In-Reply-To: <544654@nixpkgs.nixlore.dev>
+References: <544654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544722#issuecomment-5059694397
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544654#issuecomment-5059707919
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the main in-tree dependent is `easyeffects`, which still builds. from what we gather, easyeffects shouldn't be affected by removing the gui at all, but would appreciate if the maintainers could confirm that this is unlikely to cause problems: @getchoo @Aleksanaa @Gliczy
+@spk wants to merge this PR.
 
-I've been using easyeffects for a long time without gtk2, in my experience it works perfectly without it.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: spk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: spk is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
