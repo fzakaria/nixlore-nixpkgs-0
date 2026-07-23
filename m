@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia: init at 5.0.0-beta.4
-Date: Thu, 23 Jul 2026 19:46:09 +0000
-Message-ID: <544908.merged.1784835969@nixpkgs.nixlore.dev>
-In-Reply-To: <544908@nixpkgs.nixlore.dev>
-References: <544908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ovh_ovh: 2.16.1 -> 2.17.0
+Date: Thu, 23 Jul 2026 19:46:26 +0000
+Message-ID: <544896.r4767600069@nixpkgs.nixlore.dev>
+In-Reply-To: <544896@nixpkgs.nixlore.dev>
+References: <544896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544908
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544896#pullrequestreview-4767600069
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0ea36eb319f848a0abdc84da698238812011d6a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
