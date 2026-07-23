@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycapnp: 2.2.2 -> 2.2.3
-Date: Wed, 22 Jul 2026 23:42:23 +0000
-Message-ID: <527345.c5052747773@nixpkgs.nixlore.dev>
-In-Reply-To: <527345@nixpkgs.nixlore.dev>
-References: <527345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper-engine: init at 3.0.0
+Date: Thu, 23 Jul 2026 17:53:24 +0000
+Message-ID: <527401.c5061629879@nixpkgs.nixlore.dev>
+In-Reply-To: <527401@nixpkgs.nixlore.dev>
+References: <527401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527345#issuecomment-5052747773
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527401#issuecomment-5061629879
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544716
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3176
