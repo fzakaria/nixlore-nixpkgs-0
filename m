@@ -1,33 +1,30 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.swh-export: enable `__darwinAllowLocalNetworking`
-Date: Thu, 23 Jul 2026 21:20:34 +0000
-Message-ID: <545038.patch.0496e7614483@nixpkgs.nixlore.dev>
-In-Reply-To: <545038@nixpkgs.nixlore.dev>
-References: <545038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: 2.4.1 -> 2.4.5
+Date: Thu, 23 Jul 2026 21:20:36 +0000
+Message-ID: <544991.c5063576252@nixpkgs.nixlore.dev>
+In-Reply-To: <544991@nixpkgs.nixlore.dev>
+References: <544991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545038/commits/0496e7614483276efa53e1791c94fbeca4e6b2b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544991#issuecomment-5063576252
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Moraxyc <i@qaq.li>
----
- pkgs/development/python-modules/swh-export/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@Simon-Weij wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/swh-export/default.nix b/pkgs/development/python-modules/swh-export/default.nix
-index 0190098afa1c..a9f1dadd28b3 100644
---- a/pkgs/development/python-modules/swh-export/default.nix
-+++ b/pkgs/development/python-modules/swh-export/default.nix
-@@ -71,6 +71,9 @@ buildPythonPackage (finalAttrs: {
-     pkgs.pv
-   ];
- 
-+  # Kafka tests use librdkafka's mock broker bound to the loopback interface.
-+  __darwinAllowLocalNetworking = true;
-+
-   disabledTests = [
-     # I don't know how to fix the following error
-     # E       fixture 'kafka_server' not found
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Simon-Weij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Simon-Weij is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
