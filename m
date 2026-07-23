@@ -1,69 +1,52 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] perlPackages.NetDNS: 1.48 -> 1.56
-Date: Thu, 23 Jul 2026 19:14:47 +0000
-Message-ID: <544862.r4767377241@nixpkgs.nixlore.dev>
-In-Reply-To: <544862@nixpkgs.nixlore.dev>
-References: <544862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Bump xontribs
+Date: Thu, 23 Jul 2026 19:15:00 +0000
+Message-ID: <544985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544862#pullrequestreview-4767377241
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544985
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Several of the Xontribs in nixpkgs have been updated for recent Xonsh versions. This bumps the ones with updates.
 
-Looks good.
+Also removed unnecessary and out-of-date replacements.
+All of these build with the proper version of Xonsh, so removing the dependency in the pyproject.toml isn't needed anymore.
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 544862`
-Commit: `20c259d10d07268e1815231be36c4bd1e4e19788`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 37 packages built:
-
-- almanah
-- clatd
-- dkimproxy
-- dnsenum
-- evolution
-- evolution-ews
-- evolutionWithPlugins
-- ikiwiki
-- ikiwiki-full
-- imapsync
-- perlPackages.CatalystControllerHTMLFormFu (perl5Packages.CatalystControllerHTMLFormFu)
-- perlPackages.CatalystPluginFormValidator (perl5Packages.CatalystPluginFormValidator)
-- perlPackages.CatalystPluginFormValidatorSimple (perl5Packages.CatalystPluginFormValidatorSimple)
-- perlPackages.DBIxClassHTMLWidget (perl5Packages.DBIxClassHTMLWidget)
-- perlPackages.DataFormValidator (perl5Packages.DataFormValidator)
-- perlPackages.EmailValid (perl5Packages.EmailValid)
-- perlPackages.EmailValidLoose (perl5Packages.EmailValidLoose)
-- perlPackages.FormValidatorSimple (perl5Packages.FormValidatorSimple)
-- perlPackages.HTMLFormFu (perl5Packages.HTMLFormFu)
-- perlPackages.HTMLFormFuMultiForm (perl5Packages.HTMLFormFuMultiForm)
-- perlPackages.HTMLFormHandler (perl5Packages.HTMLFormHandler)
-- perlPackages.HTMLWidget (perl5Packages.HTMLWidget)
-- perlPackages.LWPxParanoidAgent (perl5Packages.LWPxParanoidAgent)
-- perlPackages.MailDKIM (perl5Packages.MailDKIM)
-- perlPackages.MailDMARC (perl5Packages.MailDMARC)
-- perlPackages.MailSPF (perl5Packages.MailSPF)
-- perlPackages.NetDNS (perl5Packages.NetDNS)
-- perlPackages.NetDNSResolverMock (perl5Packages.NetDNSResolverMock)
-- perlPackages.NetDNSResolverProgrammable (perl5Packages.NetDNSResolverProgrammable)
-- perlPackages.TaskCatalystTutorial (perl5Packages.TaskCatalystTutorial)
-- zonemaster-cli (perlPackages.ZonemasterCLI)
-- perlPackages.ZonemasterEngine (perl5Packages.ZonemasterEngine)
-- sieve-connect
-- smokeping
-- spamassassin
-- swaks
-- sympa
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/544985
+base-commit: 61f9f1ed85ea3df797e3f3f434c6100f76000b59
