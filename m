@@ -1,40 +1,30 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.deep-chainmap: enable tests
-Date: Thu, 23 Jul 2026 18:10:16 +0000
-Message-ID: <544946.patch.4c4597a57908@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] vscodium: fix loongarch64-linux build
+Date: Thu, 23 Jul 2026 18:10:17 +0000
+Message-ID: <544946.patch.323e0687a785@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/4c4597a5790864506b2e9a56f6a657b1480f0966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/323e0687a7852a1499585882648a19c3b535a67b
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/deep-chainmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vscode/generic.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/deep-chainmap/default.nix b/pkgs/development/python-modules/deep-chainmap/default.nix
-index be67bf1198f1..f022e781c8fd 100644
---- a/pkgs/development/python-modules/deep-chainmap/default.nix
-+++ b/pkgs/development/python-modules/deep-chainmap/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchPypi,
-   flit-core,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -18,8 +19,7 @@ buildPythonPackage rec {
- 
-   build-system = [ flit-core ];
- 
--  # Tests are not published to pypi
--  doCheck = false;
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "deep_chainmap" ];
- 
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 4bfc6969b048..8414a86a0c25 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -433,6 +433,7 @@ stdenv.mkDerivation (
+               armv7l-linux = "linux-arm";
+               aarch64-linux = "linux-arm64";
+               i686-linux = "linux-ia32";
++              loongarch64-linux = "linux-loong64";
+               powerpc64-linux = "linux-ppc64";
+               riscv64-linux = "linux-riscv64";
+               s390x-linux = "linux-s390x";
