@@ -1,53 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] overlayed: migrate to pnpm_10 and fetcher version 4
-Date: Thu, 23 Jul 2026 14:22:59 +0000
-Message-ID: <544878.patch.a13777afd1d1@nixpkgs.nixlore.dev>
-In-Reply-To: <544878@nixpkgs.nixlore.dev>
-References: <544878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak-builder-tools: init at 0-unstable-2026-06-09
+Date: Thu, 23 Jul 2026 14:23:45 +0000
+Message-ID: <544735.c5059561933@nixpkgs.nixlore.dev>
+In-Reply-To: <544735@nixpkgs.nixlore.dev>
+References: <544735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544878/commits/a13777afd1d18e0c0ed0ab8e69afdebdc0b0584c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544735#issuecomment-5059561933
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ov/overlayed/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/3c9d37de0eed98ece06a0c6fa03ac852a38d1b13) · 933ecf20da26aec4283802da535e01fa447279a8 → 092467c6f0ce15534070f3fcfc58fbaa72700e3c
 
-diff --git a/pkgs/by-name/ov/overlayed/package.nix b/pkgs/by-name/ov/overlayed/package.nix
-index b37d21e98c6a..4a9092189fac 100644
---- a/pkgs/by-name/ov/overlayed/package.nix
-+++ b/pkgs/by-name/ov/overlayed/package.nix
-@@ -8,7 +8,7 @@
-   moreutils,
-   nodejs,
-   pkg-config,
--  pnpm_9,
-+  pnpm_10,
-   fetchPnpmDeps,
-   pnpmConfigHook,
- 
-@@ -35,9 +35,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
--    pnpm = pnpm_9;
--    fetcherVersion = 3;
--    hash = "sha256-KJZuucXB7BEMnqPmgytveG/IBEzq4mgMo9ZJHPe/gVs=";
-+    pnpm = pnpm_10;
-+    fetcherVersion = 4;
-+    hash = "sha256-DkVV5Dz5UV/xMuteSXWgSko3e8t8u1Saq1X1UxaaZFA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     nodejs
-     pkg-config
-     pnpmConfigHook
--    pnpm_9
-+    pnpm_10
-   ];
- 
-   buildInputs = [
+Expand this for a reproducible command.
+```sh
+npb --base 933ecf20da26aec4283802da535e01fa447279a8 --head 03efb9e8535b0651207e18a140e2b2a58d191763 --patch 03efb9e8535b0651207e18a140e2b2a58d191763...092467c6f0ce15534070f3fcfc58fbaa72700e3c -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+➖ → ✅ · 1 package
+- `flatpak-builder-tools`
+
+### `aarch64-linux`
+
+➖ → ✅ · 1 package
+- `flatpak-builder-tools`
+
+### `aarch64-darwin`
+
+➖ → ✅ · 1 package
+- `flatpak-builder-tools`
