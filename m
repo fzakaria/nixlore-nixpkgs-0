@@ -1,42 +1,29 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synergy: remove unused pcre dependency
-Date: Thu, 23 Jul 2026 17:11:29 +0000
-Message-ID: <544932.patch.5418f0c83cc0@nixpkgs.nixlore.dev>
-In-Reply-To: <544932@nixpkgs.nixlore.dev>
-References: <544932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
+Date: Thu, 23 Jul 2026 17:11:40 +0000
+Message-ID: <544859.rc3640000580@nixpkgs.nixlore.dev>
+In-Reply-To: <544859.patch.f696eba92a91@nixpkgs.nixlore.dev>
+References: <544859@nixpkgs.nixlore.dev> <544859.patch.f696eba92a91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544932/commits/5418f0c83cc06cca992bd616afcd5e210521e923
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3640000580
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-part of #356387
-closes #532627
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -498,23 +551,13 @@ in
+> [...]
+> -                fi
+> -
+> -              echo ${cfg.package.version} > "$versionFile"
+> -            fi
+> +              # mirror upstream's init-search-index service
+> +              # `--if-needed` makes this a fast no-op if the index is up-to-date,
+> +              # and automatically migrates when needed (e.g. with v2 -> v3 swapping from Whoosh to Tantivy)
+> +              ${cfg.package}/bin/paperless-ngx document_index reindex --if-needed --no-progress-bar
 
-Validated using diffoscope, package output is identical with and without pcre other than store path.
----
- pkgs/by-name/sy/synergy/package.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/by-name/sy/synergy/package.nix b/pkgs/by-name/sy/synergy/package.nix
-index 4d7917d4f9f3..326543d4872d 100644
---- a/pkgs/by-name/sy/synergy/package.nix
-+++ b/pkgs/by-name/sy/synergy/package.nix
-@@ -6,7 +6,6 @@
- 
-   cmake,
-   openssl,
--  pcre,
-   util-linux,
-   libselinux,
-   libsepol,
-@@ -69,7 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     libsForQt5.qttools # Used for translations even when not building the GUI
-     openssl
--    pcre
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     util-linux
+```suggestion
+              ${lib.getExe cfg.package} document_index reindex --if-needed --no-progress-bar
+```
