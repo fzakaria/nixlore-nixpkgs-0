@@ -1,27 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moonshine: init at 0.13.5
-Date: Thu, 23 Jul 2026 21:04:51 +0000
-Message-ID: <544596.rc3641382919@nixpkgs.nixlore.dev>
-In-Reply-To: <544596.rc3638599566@nixpkgs.nixlore.dev>
-References: <544596@nixpkgs.nixlore.dev> <544596.rc3638599566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig.fetchDeps: fix zig 0.16.0 builds
+Date: Thu, 23 Jul 2026 21:05:43 +0000
+Message-ID: <544920.rc3641387275@nixpkgs.nixlore.dev>
+In-Reply-To: <544920.rc3640560770@nixpkgs.nixlore.dev>
+References: <544920@nixpkgs.nixlore.dev> <544920.rc3640560770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544596#discussion_r3641382919
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544920#discussion_r3641387275
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/moonshine/package.nix b/pkgs/by-name/mo/moonshine/package.nix
-> @@ -0,0 +1,121 @@
+> diff --git a/pkgs/development/compilers/zig/fetcher.nix b/pkgs/development/compilers/zig/fetcher.nix
+> @@ -24,6 +24,13 @@ runCommand "${name}-zig-deps"
 > [...]
-> +    install -d "$out/share/vulkan/implicit_layer.d"
-> +    substitute dist/VkLayer_moonshine_wsi.json \
-> +      "$out/share/vulkan/implicit_layer.d/VkLayer_moonshine_wsi.json" \
-> +      --replace-fail /usr/lib/moonshine/vulkan-layers/libmoonshine_wsi.so \
-> +        "$out/lib/libmoonshine_wsi.so"
-> +
-> +    # udev rules for input
-> +    install -Dm644 dist/60-moonshine.rules "$out/lib/udev/rules.d/60-moonshine.rules"
+>      export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
+>  
+> +    # create some dir in the zig cache
+> +    # to work around: https://codeberg.org/ziglang/zig/issues/31964 and https://codeberg.org/ziglang/zig/issues/35264
+> +    # affecting zig 0.16.0
+> +    ${lib.optionalString (
+> +      lib.versions.majorMinor zig.version == "0.16"
+> +    ) "mkdir -p $ZIG_GLOBAL_CACHE_DIR/tmp"}
 
-Gotcha, I read it wrong. You can ignore this.
+I see, my bad. Thank you for bearing with me!
