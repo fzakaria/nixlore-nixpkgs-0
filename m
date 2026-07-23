@@ -1,47 +1,30 @@
-From: "Quinn Edenfield" <quinn@qeden.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libkrun-efi: 1.19.3 -> 1.19.4
-Date: Thu, 23 Jul 2026 00:08:19 +0000
-Message-ID: <544719.patch.78825550c92d@nixpkgs.nixlore.dev>
-In-Reply-To: <544719@nixpkgs.nixlore.dev>
-References: <544719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jadx: 1.5.5 -> 1.5.6
+Date: Thu, 23 Jul 2026 00:09:48 +0000
+Message-ID: <544672.c5052901894@nixpkgs.nixlore.dev>
+In-Reply-To: <544672@nixpkgs.nixlore.dev>
+References: <544672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544719/commits/78825550c92d40a7c2210d2cbeedd9febb967f89
-X-GitHub-Login: quinneden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544672#issuecomment-5052901894
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libkrun-efi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Misaka13514 wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libkrun-efi/package.nix b/pkgs/by-name/li/libkrun-efi/package.nix
-index 7f601db24457..0e5a71d35063 100644
---- a/pkgs/by-name/li/libkrun-efi/package.nix
-+++ b/pkgs/by-name/li/libkrun-efi/package.nix
-@@ -20,13 +20,13 @@
-   withGpu ? true,
- }:
- let
--  version = "1.19.3";
-+  version = "1.19.4";
- 
-   src = fetchFromGitHub {
-     owner = "libkrun";
-     repo = "libkrun";
-     tag = "v${version}";
--    hash = "sha256-mDko5fRcjnb3BI6cINr4gm6DiCghUlkIn1ZiQeHxyaE=";
-+    hash = "sha256-X/VGKOfbLN/3rj1Af7HEprfJB99Mh3UwfikXtS1dkXI=";
-   };
- 
-   virglrenderer = stdenv.mkDerivation (finalAttrs: {
-@@ -100,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
--    hash = "sha256-PE8xO8T5TFuGnL+95Y1BAz9EdJVUrxgVtVssAgStW+8=";
-+    hash = "sha256-ZNSpsxCzCUKkjsDt7Sd5HcfqiQ13kaZSo7w/Vy6HXtY=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Misaka13514 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Misaka13514 is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
