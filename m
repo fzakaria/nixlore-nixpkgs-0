@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] containerd: 2.3.0 -> 2.3.1
-Date: Thu, 23 Jul 2026 21:53:59 +0000
-Message-ID: <545044.patch.9f9a32e5eb57@nixpkgs.nixlore.dev>
-In-Reply-To: <545044@nixpkgs.nixlore.dev>
-References: <545044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gnome2: drop package set
+Date: Thu, 23 Jul 2026 21:54:43 +0000
+Message-ID: <544888.c5063917207@nixpkgs.nixlore.dev>
+In-Reply-To: <544888@nixpkgs.nixlore.dev>
+References: <544888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545044/commits/9f9a32e5eb57d2a602c813eb7b0083940c06f960
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544888#issuecomment-5063917207
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit be9fbb9db55b77104db726398857f82411a18324)
----
- pkgs/by-name/co/containerd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/containerd/package.nix b/pkgs/by-name/co/containerd/package.nix
-index 183cab9a8c44..d77c19eefd1c 100644
---- a/pkgs/by-name/co/containerd/package.nix
-+++ b/pkgs/by-name/co/containerd/package.nix
-@@ -16,7 +16,7 @@
- 
- buildGoModule rec {
-   pname = "containerd";
--  version = "2.3.0";
-+  version = "2.3.1";
- 
-   outputs = [
-     "out"
-@@ -28,7 +28,7 @@ buildGoModule rec {
-     owner = "containerd";
-     repo = "containerd";
-     tag = "v${version}";
--    hash = "sha256-qdwzcXrMWZ/r0tsNw5OpJC3X2Kw3Yn92wRxNCjZhMw0=";
-+    hash = "sha256-BpKBrMluU5MmojJp/9Og5UrkUBLHav5qx6Re1SFhlhY=";
-   };
- 
-   postPatch = ''
+* `jwm-settings-manager`: Safe to drop `gnome2.GConf`, in source code `src/common.cpp` it was used for managing GTK2 settings. In `data/jwm-placesmenu` it was used to get GTK icon config. They have GTK3 codepaths involving `gsettings`.
