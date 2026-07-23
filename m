@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brave: 1.92.141 -> 1.92.143
-Date: Thu, 23 Jul 2026 14:45:36 +0000
-Message-ID: <544706.closed.1784817936@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 14:45:39 +0000
+Message-ID: <544706.reopened.1784817939@nixpkgs.nixlore.dev>
 In-Reply-To: <544706@nixpkgs.nixlore.dev>
 References: <544706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
