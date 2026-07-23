@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lookyloo-models: 0.2.9 -> 0.3.0
-Date: Thu, 23 Jul 2026 16:33:12 +0000
-Message-ID: <544924.patch.8754b8a0a591@nixpkgs.nixlore.dev>
-In-Reply-To: <544924@nixpkgs.nixlore.dev>
-References: <544924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.18.3 -> 1.18.4
+Date: Thu, 23 Jul 2026 16:34:10 +0000
+Message-ID: <544911.c5060913740@nixpkgs.nixlore.dev>
+In-Reply-To: <544911@nixpkgs.nixlore.dev>
+References: <544911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544924/commits/8754b8a0a591e189aa65b050ea0dac5d0c825c9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544911#issuecomment-5060913740
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lookyloo-models/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/lookyloo-models/default.nix b/pkgs/development/python-modules/lookyloo-models/default.nix
-index 3feca2a3dfd4..165b044b8d9d 100644
---- a/pkgs/development/python-modules/lookyloo-models/default.nix
-+++ b/pkgs/development/python-modules/lookyloo-models/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lookyloo-models";
--  version = "0.2.9";
-+  version = "0.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Lookyloo";
-     repo = "lookyloo-models";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jqbG8wYUePYnQqqJEek9zFnuuGLarJvwzri19lvRUbY=";
-+    hash = "sha256-SoP6eRCoPFSNUHQI31JRteZ8tKHluX58rlPcmyOTTpc=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 544911`
+Commit: [`ac9228755f4083a224b1294da1d255d6ab05a5bd`](https://github.com/NixOS/nixpkgs/commit/ac9228755f4083a224b1294da1d255d6ab05a5bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac9228755f4083a224b1294da1d255d6ab05a5bd..pull/544911/head))
+Merge: [`8e9bf1a20d5023d922ae9b4f67a82db3e2ac449a`](https://github.com/NixOS/nixpkgs/commit/8e9bf1a20d5023d922ae9b4f67a82db3e2ac449a)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/30024708577/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- opencode-desktop
+:white_check_mark: 1 package built:
+
+- opencode
