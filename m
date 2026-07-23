@@ -1,58 +1,34 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] thunderbird-153: init at 153.0.1esr
-Date: Thu, 23 Jul 2026 23:04:32 +0000
-Message-ID: <545064.patch.6f487b104537@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] thunderbird-latest: 152.0.1 -> 153.0
+Date: Thu, 23 Jul 2026 23:04:33 +0000
+Message-ID: <545064.patch.92d262e38fbc@nixpkgs.nixlore.dev>
 In-Reply-To: <545064@nixpkgs.nixlore.dev>
 References: <545064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545064/commits/6f487b1045372ce73feecb1090bac19fe1855134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545064/commits/92d262e38fbc5f7a6426588e59e4d310b38e9452
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.thunderbird.net/en-US/thunderbird/153.0esr/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/153.0/releasenotes/
 ---
- .../networking/mailreaders/thunderbird/packages.nix | 13 +++++++++++++
- pkgs/top-level/all-packages.nix                     |  3 +++
- 2 files changed, 16 insertions(+)
+ .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index c505fc632dfc..e7dafcc144ca 100644
+index e7dafcc144ca..f14a3e2d1d18 100644
 --- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
 +++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -89,6 +89,19 @@ rec {
-   # Eventually, switch to an updateScript without versionPrefix hardcoded...
-   thunderbird-esr = thunderbird-140;
+@@ -78,8 +78,8 @@ rec {
+   thunderbird = thunderbird-latest;
  
-+  thunderbird-153 = common {
-+    applicationName = "Thunderbird ESR";
-+
-+    version = "153.0.1esr";
-+    sha512 = "3773b49b69341aea108a627faa0dd5b7cfb52cdb4c37e625fbb8cbaef7f9166f925ecbc199173302d5bef7994e6bff3b56cd56a3a4c38a9d702cc3e5aeafcf7c";
-+
-+    updateScript = callPackage ./update.nix {
-+      attrPath = "thunderbirdPackages.thunderbird-153";
-+      versionPrefix = "153";
-+      versionSuffix = "esr";
-+    };
-+  };
-+
-   thunderbird-140 = common {
-     applicationName = "Thunderbird ESR";
+   thunderbird-latest = common {
+-    version = "152.0.1";
+-    sha512 = "f66c87de4dd73c3c45e420a55d76c3cb6ac091a61794ccf58ba59d1a40cf8001dee19a6a7f4c6bef7d36ea94ed4e4f677449d3006b2004abbd3fab42ad1c9228";
++    version = "153.0";
++    sha512 = "f77bde3dd0933dd35870a889386c41d55ff0cbe276ec3373b27e9885f7db7e35529e7ecc2fc149ae4f8c5ae53eddb3ad444e7499a850a59a82b8940c7a4c7747";
  
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c33b87cd6b67..99b22fed773f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9433,6 +9433,9 @@ with pkgs;
-   thunderbird-esr-unwrapped = thunderbirdPackages.thunderbird-esr;
-   thunderbird-esr = wrapThunderbird thunderbird-esr-unwrapped { };
- 
-+  thunderbird-153-unwrapped = thunderbirdPackages.thunderbird-153;
-+  thunderbird-153 = wrapThunderbird thunderbirdPackages.thunderbird-153 { };
-+
-   thunderbird-140-unwrapped = thunderbirdPackages.thunderbird-140;
-   thunderbird-140 = wrapThunderbird thunderbirdPackages.thunderbird-140 { };
- 
+     updateScript = callPackage ./update.nix {
+       attrPath = "thunderbirdPackages.thunderbird-latest";
