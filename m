@@ -1,27 +1,17 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SML/NJ 2026.1
-Date: Sun, 19 Jul 2026 19:10:56 +0000
-Message-ID: <514732.rc3611185772@nixpkgs.nixlore.dev>
-In-Reply-To: <514732.rc3611176663@nixpkgs.nixlore.dev>
-References: <514732@nixpkgs.nixlore.dev> <514732.rc3611176663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: fix missing sidebar icons on macOS
+Date: Thu, 23 Jul 2026 22:00:57 +0000
+Message-ID: <514651.r4768532224@nixpkgs.nixlore.dev>
+In-Reply-To: <514651@nixpkgs.nixlore.dev>
+References: <514651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514732#discussion_r3611185772
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514651#pullrequestreview-4768532224
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/smlnj/default.nix b/pkgs/development/compilers/smlnj/default.nix
-> @@ -1,99 +1,85 @@
-> [...]
->      mkdir -pv $out
-> -    cp -rv bin lib $out
-> -
-> -    cd $out/bin
-> -    for i in *; do
-> -      sed -i "2iSMLNJ_HOME=$out/" $i
-> -    done
-> +    ./build.sh
-
-The parallelizable part of `./build.sh` are the calls to `make` -- does `stdenv.mkDerivation` set `MAKEFLAGS=-j$NIX_BUILD_CORES` for us or does that need to be done manually?
+The PR's base branch is set to `master`, but this PR causes 1018 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
