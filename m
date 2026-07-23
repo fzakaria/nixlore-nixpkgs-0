@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gphoto2fs: 0.5.0 -> 1.0; modernize
-Date: Thu, 23 Jul 2026 03:56:12 +0000
-Message-ID: <544229.merged.1784778972@nixpkgs.nixlore.dev>
-In-Reply-To: <544229@nixpkgs.nixlore.dev>
-References: <544229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ziglint: init at 0.5.3
+Date: Thu, 23 Jul 2026 04:07:06 +0000
+Message-ID: <544238.c5054221496@nixpkgs.nixlore.dev>
+In-Reply-To: <544238@nixpkgs.nixlore.dev>
+References: <544238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544229
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544238#issuecomment-5054221496
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbda18332d9b574935afbe29a3682195d45f95ac.
+Looks like @booxter fixed the [issue](https://github.com/NixOS/nixpkgs/actions/runs/29975976796/job/89107720006#step:5:401) in https://github.com/drupol/markdown-code-runner/pull/20!
