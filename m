@@ -1,26 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-container: set pname and version
-Date: Thu, 23 Jul 2026 14:05:59 +0000
-Message-ID: <541953.rc3638733920@nixpkgs.nixlore.dev>
-In-Reply-To: <541953.patch.15f04744d9d1@nixpkgs.nixlore.dev>
-References: <541953@nixpkgs.nixlore.dev> <541953.patch.15f04744d9d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: set pname and version
+Date: Thu, 23 Jul 2026 14:06:50 +0000
+Message-ID: <541933.rc3638740178@nixpkgs.nixlore.dev>
+In-Reply-To: <541933.patch.1c34bdfe4cc2@nixpkgs.nixlore.dev>
+References: <541933@nixpkgs.nixlore.dev> <541933.patch.1c34bdfe4cc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541953#discussion_r3638733920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541933#discussion_r3638740178
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-container/package.nix b/pkgs/by-name/ni/nixos-container/package.nix
-> @@ -8,9 +8,11 @@
->    stateDirectory ? "/var/lib/nixos-containers",
+> diff --git a/pkgs/by-name/ni/nixos-install/package.nix b/pkgs/by-name/ni/nixos-install/package.nix
+> @@ -9,7 +9,9 @@
 >    nixosTests,
->    path,
-> +  lib,
 >  }:
 >  replaceVarsWith {
-> -  name = "nixos-container";
-> +  pname = "nixos-container";
+> -  name = "nixos-install";
+> +  pname = "nixos-install";
 
-Withouy name this breaks the derivation name and it falls back to src
+see https://github.com/NixOS/nixpkgs/pull/541953/files#r3638733920
