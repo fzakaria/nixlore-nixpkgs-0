@@ -1,50 +1,52 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hyperscan: mark static build broken, replace pcre with pcre2; rspamd: pcre -> pcre2; 4.1.0 -> 4.1.2
-Date: Thu, 23 Jul 2026 19:10:44 +0000
-Message-ID: <544972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hyperscan: mark static build broken, replace pcre with pcre2
+Date: Thu, 23 Jul 2026 19:10:45 +0000
+Message-ID: <544972.patch.5992b69d1fff@nixpkgs.nixlore.dev>
+In-Reply-To: <544972@nixpkgs.nixlore.dev>
+References: <544972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544972/commits/5992b69d1fff686dd7165ba45d8c42af39191125
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of: #356387
-Closes: #533396
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+> CMake Error at cmake/arch.cmake:108 (message):
+>   A minimum of SSSE3 compiler support is required
+> Call Stack (most recent call first):
+>   CMakeLists.txt:340 (include)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544972
-base-commit: 80579cca7195822499de12741792abe78e00a70d
+ pkgs/by-name/hy/hyperscan/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/hy/hyperscan/package.nix b/pkgs/by-name/hy/hyperscan/package.nix
+index d32212804412..0a9312c052e9 100644
+--- a/pkgs/by-name/hy/hyperscan/package.nix
++++ b/pkgs/by-name/hy/hyperscan/package.nix
+@@ -8,7 +8,7 @@
+   util-linux,
+   pkg-config,
+   boost,
+-  pcre,
++  pcre2,
+   withStatic ? false, # build only shared libs by default, build static+shared if true
+ }:
+ 
+@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+   preConfigure = lib.optionalString withStatic (
+     ''
+       mkdir -p pcre
+-      tar xvf ${pcre.src} --strip-components 1 -C pcre
++      tar xvf ${pcre2.src} --strip-components 1 -C pcre
+     ''
+     # - CMake 4 dropped support of versions lower than 3.5, versions lower than 3.10 are deprecated.
+     #   https://github.com/NixOS/nixpkgs/issues/445447
+@@ -111,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   meta = {
++    broken = stdenv.hostPlatform.isStatic; # A minimum of SSSE3 compiler support is required
+     description = "High-performance multiple regex matching library";
+     longDescription = ''
+       Hyperscan is a high-performance multiple regex matching library.
