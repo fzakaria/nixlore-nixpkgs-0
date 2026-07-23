@@ -1,17 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ziglint: init at 0.5.3
-Date: Thu, 23 Jul 2026 03:37:18 +0000
-Message-ID: <544238.c5054025829@nixpkgs.nixlore.dev>
-In-Reply-To: <544238@nixpkgs.nixlore.dev>
-References: <544238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliamp: 1.57.1 -> 1.61.0
+Date: Thu, 23 Jul 2026 03:49:13 +0000
+Message-ID: <544414.r4760618897@nixpkgs.nixlore.dev>
+In-Reply-To: <544414@nixpkgs.nixlore.dev>
+References: <544414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544238#issuecomment-5054025829
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544414#pullrequestreview-4760618897
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Grats on your first contribution @xqtc161!
+Approved.
 
-I'm investigating why CI is broken at the moment. Seems like `treefmt` is failing.
+Reviewed-by: supermarin <supermarin@users.noreply.github.com>
