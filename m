@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heimdall-proxy: 0.17.17 -> 0.17.18
+Subject: Re: [PATCH 0/1] python3Packages.reorder-python-imports: 3.16.0 -> 3.17.0
 Date: Thu, 23 Jul 2026 20:07:59 +0000
-Message-ID: <544965.merged.1784837279@nixpkgs.nixlore.dev>
-In-Reply-To: <544965@nixpkgs.nixlore.dev>
-References: <544965@nixpkgs.nixlore.dev>
+Message-ID: <544969.merged.1784837279@nixpkgs.nixlore.dev>
+In-Reply-To: <544969@nixpkgs.nixlore.dev>
+References: <544969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544969
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1ec195cb830545dd4e02e0445f16ab3d22e76b4.
+Merged into master as 7810430c83d0108914042597c1c154260b90dde7.
