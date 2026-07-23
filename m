@@ -1,49 +1,53 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk-gnutella: disable gui to avoid gtk2
-Date: Thu, 23 Jul 2026 15:30:10 +0000
-Message-ID: <544900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk-gnutella: disable gui to avoid gtk2
+Date: Thu, 23 Jul 2026 15:30:11 +0000
+Message-ID: <544900.patch.724df36dbeb4@nixpkgs.nixlore.dev>
+In-Reply-To: <544900@nixpkgs.nixlore.dev>
+References: <544900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544900/commits/724df36dbeb465000a24ea6ffa223dcdde45daa7
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/410814
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/NixOS/nixpkgs/issues/410814
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544900
-base-commit: 38943a2f83cd832d56db5b5e51fc4b13a3e3766c
+ pkgs/by-name/gt/gtk-gnutella/package.nix | 7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/pkgs/by-name/gt/gtk-gnutella/package.nix b/pkgs/by-name/gt/gtk-gnutella/package.nix
+index c067a96fcbc1..47a64efc280d 100644
+--- a/pkgs/by-name/gt/gtk-gnutella/package.nix
++++ b/pkgs/by-name/gt/gtk-gnutella/package.nix
+@@ -7,12 +7,10 @@
+   gettext,
+   pkg-config,
+   glib,
+-  gtk2,
+   libxml2,
+   libbfd,
+   zlib,
+   gnutls,
+-  enableGui ? true,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -40,16 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
+     libbfd
+     libxml2
+     zlib
+-  ]
+-  ++ lib.optionals enableGui [
+-    gtk2
+   ];
+ 
+   configureScript = "./build.sh";
+   configureFlags = [
+     "--configure-only"
+-  ]
+-  ++ lib.optionals (!enableGui) [
+     "--topless"
+   ];
+ 
