@@ -1,19 +1,27 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: remove gtk2 support where it is off by default
-Date: Thu, 23 Jul 2026 20:47:47 +0000
-Message-ID: <544746.rc3641293028@nixpkgs.nixlore.dev>
-In-Reply-To: <544746.rc3638443784@nixpkgs.nixlore.dev>
-References: <544746@nixpkgs.nixlore.dev> <544746.rc3638443784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig.fetchDeps: fix zig 0.16.0 builds
+Date: Thu, 23 Jul 2026 20:48:00 +0000
+Message-ID: <544920.rc3641294192@nixpkgs.nixlore.dev>
+In-Reply-To: <544920.rc3640560770@nixpkgs.nixlore.dev>
+References: <544920@nixpkgs.nixlore.dev> <544920.rc3640560770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544746#discussion_r3641293028
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544920#discussion_r3641294192
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
+> diff --git a/pkgs/development/compilers/zig/fetcher.nix b/pkgs/development/compilers/zig/fetcher.nix
+> @@ -24,6 +24,13 @@ runCommand "${name}-zig-deps"
+> [...]
+>      export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
+>  
+> +    # create some dir in the zig cache
+> +    # to work around: https://codeberg.org/ziglang/zig/issues/31964 and https://codeberg.org/ziglang/zig/issues/35264
+> +    # affecting zig 0.16.0
+> +    ${lib.optionalString (
+> +      lib.versions.majorMinor zig.version == "0.16"
+> +    ) "mkdir -p $ZIG_GLOBAL_CACHE_DIR/tmp"}
 
-Yeah, that's fair enough. I figured it wouldn't be particularly useful, but its good to discuss these things.
-
-I'm happy with the changes you've made.
+The problem was not adding `\n`
