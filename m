@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mark: 16.5.1 -> 16.6.0
-Date: Thu, 23 Jul 2026 19:20:24 +0000
-Message-ID: <544963.merged.1784834424@nixpkgs.nixlore.dev>
-In-Reply-To: <544963@nixpkgs.nixlore.dev>
-References: <544963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyflipper: 0.21 -> 0.22
+Date: Thu, 23 Jul 2026 19:20:29 +0000
+Message-ID: <544652.r4767418151@nixpkgs.nixlore.dev>
+In-Reply-To: <544652@nixpkgs.nixlore.dev>
+References: <544652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544963
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544652#pullrequestreview-4767418151
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b56f28d10375769e78c4a08ea88ef98677be85fc.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
