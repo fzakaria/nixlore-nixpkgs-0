@@ -1,36 +1,27 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] protozero: 1.8.1 -> 1.8.2
-Date: Thu, 23 Jul 2026 11:10:03 +0000
-Message-ID: <544688.c5057707829@nixpkgs.nixlore.dev>
-In-Reply-To: <544688@nixpkgs.nixlore.dev>
-References: <544688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ni: 30.2.0 -> 30.3.0
+Date: Thu, 23 Jul 2026 11:11:14 +0000
+Message-ID: <544835.c5057717835@nixpkgs.nixlore.dev>
+In-Reply-To: <544835@nixpkgs.nixlore.dev>
+References: <544835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544688#issuecomment-5057707829
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544835#issuecomment-5057717835
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### `x86_64-linux`
-> ❌ 1 package failed to build:
->
->     * apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
+## `nixpkgs-review` result
 
-I can't reproduce that build failure locally.
-```bash
-git fetch origin 87c311cb01b884140289f7fd562646697b6dec26
-git checkout FETCH_HEAD
-nix build --no-link .#apacheHttpdPackages.mod_tile
-```
-succeeds for me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-output of `nix run nixpkgs#nix-info -- -m`
-- system: `"x86_64-linux"`
- - host os: `Linux 6.1.177, NixOS, 26.11 (Zokor), 26.11.20260719.241313f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - channels(das-g): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/1xpkbpbyyx54zb0m66dc9721p51fyhji-source`
+Command: `nixpkgs-review pr 544835`
+Commit: `72ff99424c0d1b6bddd55a0cceba44f287be39c6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ni
