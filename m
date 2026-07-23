@@ -1,17 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pianoteq: migrate to by-name, add missing hashes to stage variants, add pianoteq9 standard
-Date: Thu, 23 Jul 2026 22:28:40 +0000
-Message-ID: <545036.r4768692422@nixpkgs.nixlore.dev>
-In-Reply-To: <545036@nixpkgs.nixlore.dev>
-References: <545036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 29.34.0 -> 29.35.2
+Date: Thu, 23 Jul 2026 22:29:04 +0000
+Message-ID: <545051.r4768694413@nixpkgs.nixlore.dev>
+In-Reply-To: <545051@nixpkgs.nixlore.dev>
+References: <545051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545036#pullrequestreview-4768692422
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545051#pullrequestreview-4768694413
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
