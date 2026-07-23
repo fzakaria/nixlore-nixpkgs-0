@@ -1,53 +1,43 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] markdown-code-runner: 0.5.1 -> 0.5.2
-Date: Thu, 23 Jul 2026 05:58:29 +0000
-Message-ID: <544780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] markdown-code-runner: 0.5.1 -> 0.5.2
+Date: Thu, 23 Jul 2026 05:58:30 +0000
+Message-ID: <544780.patch.701366037497@nixpkgs.nixlore.dev>
+In-Reply-To: <544780@nixpkgs.nixlore.dev>
+References: <544780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544780/commits/70136603749761f5ed9ad652202bd35ab0ecb74d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/drupol/markdown-code-runner/compare/0.5.1...0.5.2
-
-Links related:
- - https://github.com/NixOS/nixpkgs/actions/runs/29976143242/job/89108239643?pr=544752
- - https://github.com/NixOS/nixpkgs/pull/544238
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544780
-base-commit: 15831b3a51be57d728fd45faa20f3c00cf28b9af
+ pkgs/by-name/ma/markdown-code-runner/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/markdown-code-runner/package.nix b/pkgs/by-name/ma/markdown-code-runner/package.nix
+index ea602fd676af..d734dcb5a4f7 100644
+--- a/pkgs/by-name/ma/markdown-code-runner/package.nix
++++ b/pkgs/by-name/ma/markdown-code-runner/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "markdown-code-runner";
+-  version = "0.5.1";
++  version = "0.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "drupol";
+     repo = "markdown-code-runner";
+     tag = finalAttrs.version;
+-    hash = "sha256-GcPMkwXwLyHoVljOpfnhmysDYIFXSyvNL5P3f6q/KJw=";
++    hash = "sha256-xToBnuWjjh1Zle6lcWdYWO9iDhSJh1cbOOEr9p0n1vU=";
+   };
+ 
+-  cargoHash = "sha256-ul5cl6FDYkW02HGtQmLHkOsSaTIn2lCaTpKjCUzdcjM=";
++  cargoHash = "sha256-tGEXJMlrxIBCzWVgOfcDNHq2Zli0mJVaOMdmwP9GhCk=";
+ 
+   dontUseCargoParallelTests = true;
+ 
