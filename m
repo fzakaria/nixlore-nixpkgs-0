@@ -1,33 +1,23 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] flameshot: toctou symlink attack fix (CVE-2026-62294)
-Date: Thu, 23 Jul 2026 19:35:19 +0000
-Message-ID: <544600.r4767525356@nixpkgs.nixlore.dev>
-In-Reply-To: <544600@nixpkgs.nixlore.dev>
-References: <544600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
+Date: Thu, 23 Jul 2026 19:35:26 +0000
+Message-ID: <544859.rc3640864467@nixpkgs.nixlore.dev>
+In-Reply-To: <544859.rc3639786338@nixpkgs.nixlore.dev>
+References: <544859@nixpkgs.nixlore.dev> <544859.rc3639786338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544600#pullrequestreview-4767525356
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3640864467
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -51,6 +55,9 @@ let
+>      set -o allexport # Export the following env vars
+>      ${lib.toShellVars env}
+>      ${lib.optionalString (cfg.environmentFile != null) "source ${cfg.environmentFile}"}
+> +    if [[ -z "''${PAPERLESS_SECRET_KEY:-}" && -f '${secretKeyFile}' ]]; then
 
-Looks good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 544600`
-Commit: `eca4de2ddc3a6c8f64280f15970d38a884ff43d8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- flameshot
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Oh, I thought I already swapped that over ^^'
+Uses `-e` now
