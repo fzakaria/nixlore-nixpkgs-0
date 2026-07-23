@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] esphome: 2026.6.2 -> 2026.6.5
-Date: Thu, 23 Jul 2026 11:54:20 +0000
-Message-ID: <544837.merged.1784807660@nixpkgs.nixlore.dev>
-In-Reply-To: <544837@nixpkgs.nixlore.dev>
-References: <544837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] audible-cli: 0.3.3 -> 0.4.0
+Date: Thu, 23 Jul 2026 11:57:46 +0000
+Message-ID: <544826.c5058106827@nixpkgs.nixlore.dev>
+In-Reply-To: <544826@nixpkgs.nixlore.dev>
+References: <544826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544837
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544826#issuecomment-5058106827
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4221a4c160430e953f1104acee3cf803715a67e.
+ok, a rebase on the newest staging fixed it
