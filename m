@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyflipper: 0.21 -> 0.22
-Date: Thu, 23 Jul 2026 19:20:29 +0000
-Message-ID: <544652.r4767418151@nixpkgs.nixlore.dev>
-In-Reply-To: <544652@nixpkgs.nixlore.dev>
-References: <544652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
+Date: Thu, 23 Jul 2026 19:20:30 +0000
+Message-ID: <544859.rc3640778869@nixpkgs.nixlore.dev>
+In-Reply-To: <544859.rc3639795063@nixpkgs.nixlore.dev>
+References: <544859@nixpkgs.nixlore.dev> <544859.rc3639795063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544652#pullrequestreview-4767418151
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3640778869
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -463,10 +473,53 @@ in
+> [...]
+> +            RemainAfterExit = true;
+> +            User = cfg.user;
+> +            Group = config.users.users.${cfg.user}.group;
+> +            UMask = "0077";
+> +            Slice = "system-paperless.slice";
+> +          };
+> +          script = ''
+> +            if [[ ! -e '${secretKeyFile}' ]]; then
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Then we don't need the condition at all, right?
