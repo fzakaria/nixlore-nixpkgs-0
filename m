@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.1.19 -> 2.1.20
-Date: Thu, 23 Jul 2026 00:57:51 +0000
-Message-ID: <544734.patch.a7feaef329ad@nixpkgs.nixlore.dev>
-In-Reply-To: <544734@nixpkgs.nixlore.dev>
-References: <544734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egctl: 1.8.2 -> 1.8.3
+Date: Thu, 23 Jul 2026 01:01:10 +0000
+Message-ID: <544731.c5053187749@nixpkgs.nixlore.dev>
+In-Reply-To: <544731@nixpkgs.nixlore.dev>
+References: <544731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544734/commits/a7feaef329adccfc3396fc2b5b5af969ec8a05f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544731#issuecomment-5053187749
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../material-you-utilities/package.nix                      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-index 605580201fd5..195ae2d85635 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "material-you-utilities";
--  version = "2.1.19";
-+  version = "2.1.20";
- 
-   src = fetchFromGitHub {
-     owner = "Nerwyn";
-     repo = "material-you-utilities";
-     tag = version;
--    hash = "sha256-9eOn5E4lYzhfZSl7dmb3UNEkgU+hv7UFfmh6r6IX13M=";
-+    hash = "sha256-viSavtA0eTiPdCgt00whBLvIL5RZSsC1zpJ0tQmGBRg=";
-   };
- 
--  npmDepsHash = "sha256-6WGpuiMDzlx0Pm6C9mPtCVXHDDp4JWk3jMu6XNetiYE=";
-+  npmDepsHash = "sha256-c/ZM2sMG3M4/cTdClu6I3Pnx2GJ/1jFgJVmCKrbiIsI=";
- 
-   installPhase = ''
-     runHook preInstall
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 544731`
+Commit: [`142d03479737853868e82aed215bd0b4e273b552`](https://github.com/NixOS/nixpkgs/commit/142d03479737853868e82aed215bd0b4e273b552) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/142d03479737853868e82aed215bd0b4e273b552..pull/544731/head))
+Merge: [`25e3998298997793814524cacead3cc377e36d59`](https://github.com/NixOS/nixpkgs/commit/25e3998298997793814524cacead3cc377e36d59)
+
+Triggered by @maxbrunet (32458727)
+Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/29970282427/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- egctl
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- egctl
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- egctl
