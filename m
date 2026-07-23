@@ -1,66 +1,43 @@
 From: "Salva HG" <salva.hg@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/28] cosmic-bg: 1.2.0 -> 1.4.0
-Date: Thu, 23 Jul 2026 02:47:34 +0000
-Message-ID: <544750.patch.1fa4dc0333ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/28] cosmic-term: 1.2.0 -> 1.4.0
+Date: Thu, 23 Jul 2026 02:47:35 +0000
+Message-ID: <544750.patch.c27342919909@nixpkgs.nixlore.dev>
 In-Reply-To: <544750@nixpkgs.nixlore.dev>
 References: <544750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544750/commits/1fa4dc0333ed6f6e093c820f5661f7889ddcff43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544750/commits/c273429199091ccc206b27b8624cb977d9b7740b
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-bg/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-term/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
-index 3ed2a20f6e01..d67bc492513a 100644
---- a/pkgs/by-name/co/cosmic-bg/package.nix
-+++ b/pkgs/by-name/co/cosmic-bg/package.nix
-@@ -7,20 +7,21 @@
-   libcosmicAppHook,
-   just,
-   nasm,
-+  dav1d,
-   nix-update-script,
-   nixosTests,
- }:
+diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
+index 9de1e442d300..997f6fa31392 100644
+--- a/pkgs/by-name/co/cosmic-term/package.nix
++++ b/pkgs/by-name/co/cosmic-term/package.nix
+@@ -15,17 +15,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-bg";
+   pname = "cosmic-term";
 -  version = "1.2.0";
 +  version = "1.4.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-bg";
+     repo = "cosmic-term";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-r/7eyaUwxXNbfzO+7TCa25JaOefGF/hY+PBHFJtpoiw=";
-+    hash = "sha256-yPUbkcQmJGOcKkpi3pfHHW8ggw7juTW3GHD8l+kDI9w=";
+-    hash = "sha256-0LGbe9oOwkNKU3XboEeZfi3isRbX95rIu+/VWWf6N68=";
++    hash = "sha256-CRBNxsKmSstm/rbn3SQgYlGfNYQCMSuz7kW+X+F3CsA=";
    };
  
-   postPatch = ''
-@@ -29,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       "${cosmic-wallpapers}/share/backgrounds/cosmic/orion_nebula_nasa_heic0601a.jpg"
-   '';
- 
--  cargoHash = "sha256-jU6KesqaHnfVZfCtDKrG/pVaJzh3Q5Q6UDMlOoFiLeY=";
-+  cargoHash = "sha256-wU9McdejpTFNJd2VTrMREzdW4WIw0p5GTuhynt/vVro=";
+-  cargoHash = "sha256-JJQ+CLSaqdqTWcbb/Oj6a1vjIHXIYQsmMn+PtmHt0Gc=";
++  cargoHash = "sha256-6a/9SwNJpGtTp0ofRmrxe0fCs6eNRLdxcKw44Qo7/cM=";
  
    separateDebugInfo = true;
    __structuredAttrs = true;
-@@ -40,6 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     nasm
-   ];
- 
-+  buildInputs = [
-+    dav1d
-+  ];
-+
-   dontUseJustBuild = true;
-   dontUseJustCheck = true;
- 
