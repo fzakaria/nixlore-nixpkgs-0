@@ -1,13 +1,13 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-bin: init at 10.0.6
-Date: Thu, 23 Jul 2026 21:22:27 +0000
-Message-ID: <545027.c5063601585@nixpkgs.nixlore.dev>
-In-Reply-To: <545027@nixpkgs.nixlore.dev>
-References: <545027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pianoteq: migrate to by-name, add missing hashes to stage variants, add pianoteq9 standard
+Date: Thu, 23 Jul 2026 21:22:50 +0000
+Message-ID: <545036.c5063607535@nixpkgs.nixlore.dev>
+In-Reply-To: <545036@nixpkgs.nixlore.dev>
+References: <545036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545027#issuecomment-5063601585
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545036#issuecomment-5063607535
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-Command: `nixpkgs-review pr 545027`
-Commit: [`4a9a64e1216595bb336f71a0ac5ec618e058caac`](https://github.com/NixOS/nixpkgs/commit/4a9a64e1216595bb336f71a0ac5ec618e058caac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a9a64e1216595bb336f71a0ac5ec618e058caac..pull/545027/head))
-Merge: [`05128767421c0d19152f6a9637a2a540ab5c206a`](https://github.com/NixOS/nixpkgs/commit/05128767421c0d19152f6a9637a2a540ab5c206a)
+Command: `nixpkgs-review pr 545036`
+Commit: [`ff263b5bd207cf67f9b3da43a6ba26bf1136f802`](https://github.com/NixOS/nixpkgs/commit/ff263b5bd207cf67f9b3da43a6ba26bf1136f802) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ff263b5bd207cf67f9b3da43a6ba26bf1136f802..pull/545036/head))
+Merge: [`71a99f7a0ac5137fa0912234c210e6f87384616b`](https://github.com/NixOS/nixpkgs/commit/71a99f7a0ac5137fa0912234c210e6f87384616b)
 
-Triggered by @delafthi (50531499)
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/30045405586/attempts/1
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/30045600050/attempts/1
+
 
 ---
 ### `x86_64-linux`
@@ -32,11 +32,5 @@ Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/30045405586/at
 :white_check_mark: *No rebuilds*
 
 ---
-### `x86_64-darwin`
+### `aarch64-darwin`
 :white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- kicad-bin
