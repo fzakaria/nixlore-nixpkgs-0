@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdk8s-cli: 2.207.40 -> 2.207.41
-Date: Thu, 23 Jul 2026 19:15:10 +0000
-Message-ID: <544559.merged.1784834110@nixpkgs.nixlore.dev>
-In-Reply-To: <544559@nixpkgs.nixlore.dev>
-References: <544559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apko: 1.2.25 -> 1.2.27
+Date: Thu, 23 Jul 2026 19:16:26 +0000
+Message-ID: <544622.r4767387629@nixpkgs.nixlore.dev>
+In-Reply-To: <544622@nixpkgs.nixlore.dev>
+References: <544622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544622#pullrequestreview-4767387629
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d999dc5d3f909c5f550d5a1428faee59908355a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
