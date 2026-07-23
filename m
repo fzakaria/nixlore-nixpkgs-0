@@ -1,12 +1,12 @@
 From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tqdm: 4.68.4 -> 4.69.0
-Date: Thu, 23 Jul 2026 15:09:37 +0000
-Message-ID: <544892.r4765461644@nixpkgs.nixlore.dev>
-In-Reply-To: <544892@nixpkgs.nixlore.dev>
-References: <544892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.click: 8.3.3 -> 8.4.2
+Date: Thu, 23 Jul 2026 15:09:44 +0000
+Message-ID: <544890.r4765462775@nixpkgs.nixlore.dev>
+In-Reply-To: <544890@nixpkgs.nixlore.dev>
+References: <544890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544892#pullrequestreview-4765461644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544890#pullrequestreview-4765462775
 X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
