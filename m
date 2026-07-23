@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nakama: 3.39.0 -> 3.40.0
-Date: Thu, 23 Jul 2026 06:16:06 +0000
-Message-ID: <544786.patch.099daec8ba68@nixpkgs.nixlore.dev>
-In-Reply-To: <544786@nixpkgs.nixlore.dev>
-References: <544786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.tmux-sm: 0-unstable-2026-06-06 -> 1.2.2
+Date: Thu, 23 Jul 2026 06:16:15 +0000
+Message-ID: <544765.c5055103022@nixpkgs.nixlore.dev>
+In-Reply-To: <544765@nixpkgs.nixlore.dev>
+References: <544765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544786/commits/099daec8ba687189f6fef6fadba8d55e94081336
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544765#issuecomment-5055103022
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nakama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@vimlinuz wants to merge this PR.
 
-diff --git a/pkgs/by-name/na/nakama/package.nix b/pkgs/by-name/na/nakama/package.nix
-index e382cee9fa4f..e40d4f3e597a 100644
---- a/pkgs/by-name/na/nakama/package.nix
-+++ b/pkgs/by-name/na/nakama/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nakama";
--  version = "3.39.0";
-+  version = "3.40.0";
- 
-   src = fetchFromGitHub {
-     owner = "heroiclabs";
-     repo = "nakama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+yHQ2KxH/Kzv8s3hPsOh3IQZvSPeAwWHYHHHh3NR8VA=";
-+    hash = "sha256-oQX3xxBNO+lluaq2PZnOCovM8O8bFpXEoi5e2H70wwM=";
-   };
- 
-   vendorHash = null;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: vimlinuz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
