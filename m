@@ -1,66 +1,24 @@
-From: "Sam Estep" <sam@samestep.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.quickjs: fix build/test for quickjs 2026-06-04
-Date: Thu, 23 Jul 2026 22:28:12 +0000
-Message-ID: <545059.patch.13bee6d6ed6c@nixpkgs.nixlore.dev>
-In-Reply-To: <545059@nixpkgs.nixlore.dev>
-References: <545059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] openobserve: 0.50.3 -> 0.91.1
+Date: Thu, 23 Jul 2026 22:31:25 +0000
+Message-ID: <545060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545059/commits/13bee6d6ed6cfe666b4aabecddf551f6205a2883
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545060
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From https://github.com/NixOS/nixpkgs/pull/545059#pullrequestreview-4773650921
+Bot-based backport to `release-26.05`, triggered by a label in #538095.
 
-Assisted-by: Claude
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- ...pdate-for-QuickJS-2026-06-04-release.patch | 20 +++++++++++++++++++
- .../python-modules/quickjs/default.nix        |  6 +++++-
- 2 files changed, 25 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/quickjs/0002-Update-for-QuickJS-2026-06-04-release.patch
-
-diff --git a/pkgs/development/python-modules/quickjs/0002-Update-for-QuickJS-2026-06-04-release.patch b/pkgs/development/python-modules/quickjs/0002-Update-for-QuickJS-2026-06-04-release.patch
-new file mode 100644
-index 000000000000..fde39064e8c2
---- /dev/null
-+++ b/pkgs/development/python-modules/quickjs/0002-Update-for-QuickJS-2026-06-04-release.patch
-@@ -0,0 +1,20 @@
-+--- a/test_quickjs.py
-++++ b/test_quickjs.py
-+@@ -119,7 +119,7 @@
-+         """
-+         self.context.eval(code)
-+         self.context.set_memory_limit(1000)
-+-        with self.assertRaisesRegex(quickjs.JSException, "null"):
-++        with self.assertRaisesRegex(quickjs.JSException, "out of memory"):
-+             self.context.eval(code)
-+         self.context.set_memory_limit(1000000)
-+         self.context.eval(code)
-+@@ -508,7 +508,7 @@
-+         """)
-+
-+         self.assertEqual(f(100), 100)
-+-        limit = 1500
-++        limit = 3000
-+         with self.assertRaises(quickjs.StackOverflow):
-+             f(limit)
-+         f.set_max_stack_size(2000 * limit)
-diff --git a/pkgs/development/python-modules/quickjs/default.nix b/pkgs/development/python-modules/quickjs/default.nix
-index 1d5726bee259..3be0bd06a147 100644
---- a/pkgs/development/python-modules/quickjs/default.nix
-+++ b/pkgs/development/python-modules/quickjs/default.nix
-@@ -24,7 +24,11 @@ buildPythonPackage rec {
-     hash = "sha256-nLloXJWOuaK/enZfwXJI94IcsAMYrkBtG4i3gmxuhfw=";
-   };
- 
--  patches = [ ./0001-Update-for-QuickJS-2025-04-26-release.patch ];
-+  patches = [
-+    ./0001-Update-for-QuickJS-2025-04-26-release.patch
-+    # Refreshes two stale resource-limit test expectations for the newer quickjs nixpkgs de-vendors
-+    ./0002-Update-for-QuickJS-2026-06-04-release.patch
-+  ];
- 
-   # Upstream uses Git submodules; let's de-vendor and use Nix, so that we gain security fixes like
-   # https://github.com/NixOS/nixpkgs/pull/407469
+GitHub: https://github.com/NixOS/nixpkgs/pull/545060
+base-commit: 4de031a1e8c75248dcc6f18046d740dfd02b64ad
