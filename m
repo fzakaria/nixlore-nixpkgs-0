@@ -1,15 +1,15 @@
-From: "pascalj" <pascalj@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsign: 1.0.8 -> 1.1.1
-Date: Thu, 23 Jul 2026 20:05:59 +0000
-Message-ID: <544451.closed.1784837159@nixpkgs.nixlore.dev>
-In-Reply-To: <544451@nixpkgs.nixlore.dev>
-References: <544451@nixpkgs.nixlore.dev>
+Subject: Re: listmonk: SQL Injection in `/api/subscribers/export` bypasses table access control, leaking admin password hashes and SMTP credentials
+Date: Thu, 23 Jul 2026 20:26:51 +0000
+Message-ID: <544171.closed.1784838411@nixpkgs.nixlore.dev>
+In-Reply-To: <544171@nixpkgs.nixlore.dev>
+References: <544171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544451
-X-GitHub-Login: pascalj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544171
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
