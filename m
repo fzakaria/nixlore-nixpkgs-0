@@ -1,48 +1,58 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] thunderbird-153: init at 153.0.1esr; thunderbird-latest: 152.0.1 -> 153.0
-Date: Thu, 23 Jul 2026 23:04:31 +0000
-Message-ID: <545064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] thunderbird-153: init at 153.0.1esr
+Date: Thu, 23 Jul 2026 23:04:32 +0000
+Message-ID: <545064.patch.6f487b104537@nixpkgs.nixlore.dev>
+In-Reply-To: <545064@nixpkgs.nixlore.dev>
+References: <545064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545064/commits/6f487b1045372ce73feecb1090bac19fe1855134
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://www.thunderbird.net/en-US/thunderbird/153.0esr/releasenotes/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545064
-base-commit: 95bde44920681c8854c2327e6cd2972d53382ff3
+ .../networking/mailreaders/thunderbird/packages.nix | 13 +++++++++++++
+ pkgs/top-level/all-packages.nix                     |  3 +++
+ 2 files changed, 16 insertions(+)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index c505fc632dfc..e7dafcc144ca 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -89,6 +89,19 @@ rec {
+   # Eventually, switch to an updateScript without versionPrefix hardcoded...
+   thunderbird-esr = thunderbird-140;
+ 
++  thunderbird-153 = common {
++    applicationName = "Thunderbird ESR";
++
++    version = "153.0.1esr";
++    sha512 = "3773b49b69341aea108a627faa0dd5b7cfb52cdb4c37e625fbb8cbaef7f9166f925ecbc199173302d5bef7994e6bff3b56cd56a3a4c38a9d702cc3e5aeafcf7c";
++
++    updateScript = callPackage ./update.nix {
++      attrPath = "thunderbirdPackages.thunderbird-153";
++      versionPrefix = "153";
++      versionSuffix = "esr";
++    };
++  };
++
+   thunderbird-140 = common {
+     applicationName = "Thunderbird ESR";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c33b87cd6b67..99b22fed773f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9433,6 +9433,9 @@ with pkgs;
+   thunderbird-esr-unwrapped = thunderbirdPackages.thunderbird-esr;
+   thunderbird-esr = wrapThunderbird thunderbird-esr-unwrapped { };
+ 
++  thunderbird-153-unwrapped = thunderbirdPackages.thunderbird-153;
++  thunderbird-153 = wrapThunderbird thunderbirdPackages.thunderbird-153 { };
++
+   thunderbird-140-unwrapped = thunderbirdPackages.thunderbird-140;
+   thunderbird-140 = wrapThunderbird thunderbirdPackages.thunderbird-140 { };
+ 
