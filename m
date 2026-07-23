@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-dt: 0.8.0 -> 0.9.0
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-securitycenter: 1.45.0 -> 1.46.0
 Date: Thu, 23 Jul 2026 19:12:18 +0000
-Message-ID: <544579.merged.1784833938@nixpkgs.nixlore.dev>
-In-Reply-To: <544579@nixpkgs.nixlore.dev>
-References: <544579@nixpkgs.nixlore.dev>
+Message-ID: <544580.merged.1784833938@nixpkgs.nixlore.dev>
+In-Reply-To: <544580@nixpkgs.nixlore.dev>
+References: <544580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544580
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 372ad13bb713b2346d65e8b960041fa47baef01e.
+Merged into master as 6fec5c114c3b15b48f11ee68eded2579d379b58c.
