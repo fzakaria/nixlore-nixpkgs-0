@@ -1,37 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blazesym-c: 0.1.8 -> 0.1.9
-Date: Thu, 23 Jul 2026 12:49:12 +0000
-Message-ID: <543737.c5058567611@nixpkgs.nixlore.dev>
-In-Reply-To: <543737@nixpkgs.nixlore.dev>
-References: <543737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: 2.6.0 -> 2.8.0
+Date: Thu, 23 Jul 2026 12:49:53 +0000
+Message-ID: <543772.rc3638190378@nixpkgs.nixlore.dev>
+In-Reply-To: <543772.rc3613327488@nixpkgs.nixlore.dev>
+References: <543772@nixpkgs.nixlore.dev> <543772.rc3613327488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543737#issuecomment-5058567611
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543772#discussion_r3638190378
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
+> @@ -121,24 +127,11 @@ flutter341.buildFlutterApplication (
+> [...]
+>      };
+>  
+> -    # Temporary fix for json deprecation error
+> -    # https://github.com/juliansteenbakker/flutter_secure_storage/issues/965
+> -    postPatch = ''
+> -      substituteInPlace linux/CMakeLists.txt \
+> -        --replace-fail \
+> -        "PRIVATE -Wall -Werror" \
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
-
-Command: `nixpkgs-review pr 543737`
-Commit: [`bec66d632ff999c821d1ffd22c035ed4eaf6966d`](https://github.com/NixOS/nixpkgs/commit/bec66d632ff999c821d1ffd22c035ed4eaf6966d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bec66d632ff999c821d1ffd22c035ed4eaf6966d..pull/543737/head))
-Merge: [`991a75bf2fb5c26fe7b58f7f187078caeaa30c9c`](https://github.com/NixOS/nixpkgs/commit/991a75bf2fb5c26fe7b58f7f187078caeaa30c9c)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30008043235/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- blazesym-c
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- blazesym-c
+Yeah, we do not want to use upstreams Wall and Werror. That will likely break with the next compiler update. Those are developer options and create lots of churn on our end as we most of the time only skip the new warning anyhow.
