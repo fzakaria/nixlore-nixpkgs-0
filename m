@@ -1,43 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rura: 1.9.0 -> 1.10.0
-Date: Thu, 23 Jul 2026 16:36:31 +0000
-Message-ID: <544926.patch.951ecec04245@nixpkgs.nixlore.dev>
-In-Reply-To: <544926@nixpkgs.nixlore.dev>
-References: <544926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
+Date: Thu, 23 Jul 2026 16:36:37 +0000
+Message-ID: <544859.rc3639790034@nixpkgs.nixlore.dev>
+In-Reply-To: <544859.rc3639786338@nixpkgs.nixlore.dev>
+References: <544859@nixpkgs.nixlore.dev> <544859.rc3639786338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544926/commits/951ecec0424533530b31dbc4140f14e00946eff0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3639790034
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rura/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -51,6 +55,9 @@ let
+>      set -o allexport # Export the following env vars
+>      ${lib.toShellVars env}
+>      ${lib.optionalString (cfg.environmentFile != null) "source ${cfg.environmentFile}"}
+> +    if [[ -z "''${PAPERLESS_SECRET_KEY:-}" && -f '${secretKeyFile}' ]]; then
 
-diff --git a/pkgs/by-name/ru/rura/package.nix b/pkgs/by-name/ru/rura/package.nix
-index 9cbf3d462f21..2d8d2de57579 100644
---- a/pkgs/by-name/ru/rura/package.nix
-+++ b/pkgs/by-name/ru/rura/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rura";
--  version = "1.9.0";
-+  version = "1.10.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "tlipinski";
-     repo = "rura";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+XfJc9FH9El36AL7s7wMy9TNILKvtYflRDZjeW9J3fg=";
-+    hash = "sha256-yxYTBXGFX2PdtzgYexnXyjNMcDTnfwsy2s8S0y4hp+M=";
-   };
- 
--  cargoHash = "sha256-HBcKuQjRqVBItgIVUyNQiqfZxNVtyQgwr+5mTrlV3eM=";
-+  cargoHash = "sha256-FnLeyUUwQFWLNLLQX538LHIlzwNRg+JfAW9r3IiBnWg=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+Also I think we should rather check if secretKeyFile is set as due to boot up race conditions it could be missing and we do not want to roll a new key if the user has other plans.
