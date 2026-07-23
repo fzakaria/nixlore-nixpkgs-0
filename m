@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] home-assistant-custom-components.blueprints-updater: 2.9.2 -> 2.10.1
-Date: Thu, 23 Jul 2026 18:10:09 +0000
-Message-ID: <544946.patch.593ab2e660c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] patch2pr: 0.45.1 -> 0.46.0
+Date: Thu, 23 Jul 2026 18:10:10 +0000
+Message-ID: <544946.patch.9a832631ed6d@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/593ab2e660c954e80ed0e2c2ccd206ecc3f47368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/9a832631ed6dc9aec58759a8ecc107153eb6e783
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../custom-components/blueprints-updater/package.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pa/patch2pr/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/blueprints-updater/package.nix b/pkgs/servers/home-assistant/custom-components/blueprints-updater/package.nix
-index 088de13e9478..cd42836c704f 100644
---- a/pkgs/servers/home-assistant/custom-components/blueprints-updater/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/blueprints-updater/package.nix
-@@ -13,13 +13,13 @@
- buildHomeAssistantComponent rec {
-   owner = "luuquangvu";
-   domain = "blueprints_updater";
--  version = "2.9.2";
-+  version = "2.10.1";
+diff --git a/pkgs/by-name/pa/patch2pr/package.nix b/pkgs/by-name/pa/patch2pr/package.nix
+index 233ece9a84ef..68d2434ae518 100644
+--- a/pkgs/by-name/pa/patch2pr/package.nix
++++ b/pkgs/by-name/pa/patch2pr/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "patch2pr";
+-  version = "0.45.1";
++  version = "0.46.0";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "blueprints-updater";
-     tag = version;
--    hash = "sha256-b6DBrG1c7reIomg9/ZrQgDig976PAbCKIl9AfA/RtmY=";
-+    hash = "sha256-MhhdWvSV+oyDxYGGj0IcqP5bymCjNCVTNIzvHdRKesU=";
+     owner = "bluekeyes";
+     repo = "patch2pr";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-qzS2HslIAPY5cOoa2xc+uLzaSd9rcaBU7zAN4oFxh1A=";
++    hash = "sha256-SMMqLW9Gvrc+lt/AhGD+RRE+dC/6CxSKmUtJJ3SXtLo=";
    };
  
-   patches = [
+-  vendorHash = "sha256-zziijcAoS5juDFAFM1p+B2N22YWt7dkjNktt5S6cj6k=";
++  vendorHash = "sha256-XVEqnYzlm9l2e/grLwopEZlPSTY64po7veL8JqL9S7Y=";
+ 
+   ldflags = [
+     "-X main.version=${finalAttrs.version}"
