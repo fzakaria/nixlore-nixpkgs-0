@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headlamp-server: 0.42.0 -> 0.43.0
-Date: Thu, 23 Jul 2026 12:58:23 +0000
-Message-ID: <532519.closed.1784811503@nixpkgs.nixlore.dev>
-In-Reply-To: <532519@nixpkgs.nixlore.dev>
-References: <532519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsasl: 2.2.3 -> 2.2.4
+Date: Thu, 23 Jul 2026 20:16:52 +0000
+Message-ID: <532323.c5062958237@nixpkgs.nixlore.dev>
+In-Reply-To: <532323@nixpkgs.nixlore.dev>
+References: <532323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532519
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532323#issuecomment-5062958237
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This PR handles the following security issues:
+
+ - CVE-2026-56968
+
+(And AFAICT the automated backport should apply just fine.)
