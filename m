@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] terraform-providers.kislerdm_neon: 0.13.0 -> 0.14.0
-Date: Thu, 23 Jul 2026 18:10:12 +0000
-Message-ID: <544946.patch.12777e9ac35d@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.datadiff: migrate to pyproject
+Date: Thu, 23 Jul 2026 18:10:13 +0000
+Message-ID: <544946.patch.095e6926dd7e@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/12777e9ac35d30e263f111bc5916f45801946404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/095e6926dd7e9b038bc8e2cf5680f4f2f02fafba
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/datadiff/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3717352cd6d2..cd18f6d835a2 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -824,11 +824,11 @@
-     "vendorHash": "sha256-JTcIyUKoeCRxAzUWJy9FkMCYy3+D70uyzuiSTW3nHlA="
-   },
-   "kislerdm_neon": {
--    "hash": "sha256-1o5EnAI9X8Q+dXxh1/jZwimy1MmPDF3X2aRc+HO7HpQ=",
-+    "hash": "sha256-NvAQY8uoTtBoyx6XF8rruaRXVRARAr1yFKFkBes6Css=",
-     "homepage": "https://registry.terraform.io/providers/kislerdm/neon",
-     "owner": "kislerdm",
-     "repo": "terraform-provider-neon",
--    "rev": "v0.13.0",
-+    "rev": "v0.14.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-7mJ+BX7laBKsr4DX1keMXnGi79CZp8M1jD0COQ1lcmU="
-   },
+diff --git a/pkgs/development/python-modules/datadiff/default.nix b/pkgs/development/python-modules/datadiff/default.nix
+index 9fe82d8d38ad..9204d31b8cce 100644
+--- a/pkgs/development/python-modules/datadiff/default.nix
++++ b/pkgs/development/python-modules/datadiff/default.nix
+@@ -2,18 +2,21 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "datadiff";
+   version = "2.2.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-fOcN/uqMM/HYjbRrDv/ukFzDa023Ofa7BwqC3omB0ws=";
+   };
+ 
++  build-system = [ setuptools ];
++
+   # Tests are not part of the PyPI releases
+   doCheck = false;
+ 
