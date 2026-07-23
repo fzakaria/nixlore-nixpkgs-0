@@ -1,25 +1,27 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
-Date: Thu, 23 Jul 2026 17:15:06 +0000
-Message-ID: <544859.rc3640021290@nixpkgs.nixlore.dev>
-In-Reply-To: <544859.rc3639802229@nixpkgs.nixlore.dev>
-References: <544859@nixpkgs.nixlore.dev> <544859.rc3639802229@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 17:18:23 +0000
+Message-ID: <544859.rc3640040035@nixpkgs.nixlore.dev>
+In-Reply-To: <544859.rc3640000580@nixpkgs.nixlore.dev>
+References: <544859@nixpkgs.nixlore.dev> <544859.rc3640000580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3640021290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3640040035
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperless-ngx/frontend.nix b/pkgs/by-name/pa/paperless-ngx/frontend.nix
-> @@ -56,10 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
->    buildPhase = ''
->      runHook preBuild
->  
-> -    pushd node_modules/canvas
-> -    node-gyp rebuild
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -498,23 +551,13 @@ in
+> [...]
+> -                fi
+> -
+> -              echo ${cfg.package.version} > "$versionFile"
+> -            fi
+> +              # mirror upstream's init-search-index service
+> +              # `--if-needed` makes this a fast no-op if the index is up-to-date,
+> +              # and automatically migrates when needed (e.g. with v2 -> v3 swapping from Whoosh to Tantivy)
+> +              ${cfg.package}/bin/paperless-ngx document_index reindex --if-needed --no-progress-bar
 
-Oh right, that's what was pulling python in
-
-Builds without issue with no python, dropped it
+Same thing showed up in a few other spots, replaced all of them
