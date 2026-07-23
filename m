@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.streamlit: 1.58.0 -> 1.60.0
-Date: Tue, 14 Jul 2026 20:19:13 +0000
-Message-ID: <506038.c4973605804@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 22:24:13 +0000
+Message-ID: <506038.c5064130571@nixpkgs.nixlore.dev>
 In-Reply-To: <506038@nixpkgs.nixlore.dev>
 References: <506038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506038#issuecomment-4973605804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506038#issuecomment-5064130571
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python3Packages.streamlit is: Fastest way to build custom M
 
 meta.homepage for python3Packages.streamlit is: https://streamlit.io/
 
-meta.changelog for python3Packages.streamlit is: https://github.com/streamlit/streamlit/releases/tag/1.59.2
+meta.changelog for python3Packages.streamlit is: https://github.com/streamlit/streamlit/releases/tag/1.60.0
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for python3Packages.streamlit is: https://github.com/streamlit/st
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.59.2 with grep in /nix/store/x84b6q86cq12zr601dgvma1vpckczvgh-python3.14-streamlit-1.59.2
-- found 1.59.2 in filename of file in /nix/store/x84b6q86cq12zr601dgvma1vpckczvgh-python3.14-streamlit-1.59.2
+- found 1.60.0 with grep in /nix/store/vwcmrrm9bn5jndh3k583d56jgivkbqjk-python3.14-streamlit-1.60.0
+- found 1.60.0 in filename of file in /nix/store/vwcmrrm9bn5jndh3k583d56jgivkbqjk-python3.14-streamlit-1.60.0
 
 ---
 
@@ -97,7 +97,7 @@ streamlit
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/x84b6q86cq12zr601dgvma1vpckczvgh-python3.14-streamlit-1.59.2 \
+nix-store -r /nix/store/vwcmrrm9bn5jndh3k583d56jgivkbqjk-python3.14-streamlit-1.60.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -109,16 +109,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.streamlit https://github.com/r-ryantm/nixpkgs/archive/52677ad31522fbe9ab4542ec5c95e7b68f50f855.tar.gz
+nix-build -A python3Packages.streamlit https://github.com/r-ryantm/nixpkgs/archive/02c577944b59369c4c8a6e668bdf4da654350fbe.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/52677ad31522fbe9ab4542ec5c95e7b68f50f855#python3Packages.streamlit
+nix build github:r-ryantm/nixpkgs/02c577944b59369c4c8a6e668bdf4da654350fbe#python3Packages.streamlit
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/x84b6q86cq12zr601dgvma1vpckczvgh-python3.14-streamlit-1.59.2
-ls -la /nix/store/x84b6q86cq12zr601dgvma1vpckczvgh-python3.14-streamlit-1.59.2/bin
+ls -la /nix/store/vwcmrrm9bn5jndh3k583d56jgivkbqjk-python3.14-streamlit-1.60.0
+ls -la /nix/store/vwcmrrm9bn5jndh3k583d56jgivkbqjk-python3.14-streamlit-1.60.0/bin
 ```
 ---
 
@@ -136,34 +136,33 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `52677ad31522fbe9ab4542ec5c95e7b68f50f855`
+Commit: `02c577944b59369c4c8a6e668bdf4da654350fbe`
 
 ---
 ### `x86_64-linux`
 
-  :x: 14 packages failed to build:
+  :x: 12 packages failed to build:
 
 - mlflow-server
 - python313Packages.mlflow
 - python313Packages.mmcv
-- python313Packages.mmengine
-- python313Packages.sagemaker-mlflow
-- python313Packages.skops
 - python313Packages.optuna-dashboard
-- python314Packages.mlflow
+- python313Packages.sagemaker-mlflow
 - python313Packages.txtai
+- python314Packages.mlflow
+- python313Packages.mmengine
 - python314Packages.mmcv
 - python314Packages.sagemaker-mlflow
-- python314Packages.skops
 - python314Packages.mmengine
 - python314Packages.txtai
 
-  :white_check_mark: 22 packages built:
+  :white_check_mark: 25 packages built:
 
 - aider-chat-with-browser
-- aider-chat-full
 - python313Packages.cometx
 - python313Packages.extra-streamlit-components
+- aider-chat-full
+- python313Packages.skops
 - python313Packages.st-pages
 - python313Packages.streamlit
 - python313Packages.streamlit-avatar
@@ -174,14 +173,16 @@ Commit: `52677ad31522fbe9ab4542ec5c95e7b68f50f855`
 - python313Packages.streamlit-notify
 - python314Packages.cometx
 - python314Packages.extra-streamlit-components
+- python314Packages.skops
 - python314Packages.st-pages
-- streamlit (python314Packages.streamlit)
+- python314Packages.streamlit
 - python314Packages.streamlit-avatar
 - python314Packages.streamlit-card
 - python314Packages.streamlit-echarts
 - python314Packages.streamlit-kpi-card
 - python314Packages.streamlit-notify
 - python314Packages.streamlit-folium
+- streamlit
 
 ---
 
