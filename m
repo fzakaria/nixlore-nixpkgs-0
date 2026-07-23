@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python314Packages.python-lsp-black
-Date: Thu, 23 Jul 2026 12:38:25 +0000
-Message-ID: <543713.rc3638121591@nixpkgs.nixlore.dev>
-In-Reply-To: <543713.rc3613343030@nixpkgs.nixlore.dev>
-References: <543713@nixpkgs.nixlore.dev> <543713.rc3613343030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: update nodeModulesPath condition for Darwin platform
+Date: Thu, 23 Jul 2026 12:43:29 +0000
+Message-ID: <543825.c5058514838@nixpkgs.nixlore.dev>
+In-Reply-To: <543825@nixpkgs.nixlore.dev>
+References: <543825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543713#discussion_r3638121591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543825#issuecomment-5058514838
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-lsp-black/default.nix b/pkgs/development/python-modules/python-lsp-black/default.nix
-> @@ -41,6 +42,11 @@ buildPythonPackage rec {
->      ++ lib.optional (lib.versionAtLeast black.version "24.3.0") (fetchpatch {
->        url = "https://github.com/python-lsp/python-lsp-black/commit/9298585a9d14d25920c33b188d79e820dc98d4a9.patch";
->        hash = "sha256-4u0VIS7eidVEiKRW2wc8lJVkJwhzJD/M+uuqmTtiZ7E=";
-> +    })
-> +    # https://github.com/python-lsp/python-lsp-black/pull/65 (black >= 26.5)
-> +    ++ lib.optional (lib.versionAtLeast black.version "26.5.0") (fetchpatch {
-
-We do not have such strong maintainership in nixpkgs. I just pushed it onto the PR.
+fixed in https://github.com/NixOS/nixpkgs/pull/543899
