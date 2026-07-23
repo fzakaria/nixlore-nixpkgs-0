@@ -1,27 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] far2l: update dependencies
-Date: Thu, 23 Jul 2026 12:13:58 +0000
-Message-ID: <543477.rc3637978660@nixpkgs.nixlore.dev>
-In-Reply-To: <543477.patch.7d349cf5dbd8@nixpkgs.nixlore.dev>
-References: <543477@nixpkgs.nixlore.dev> <543477.patch.7d349cf5dbd8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cutter: 2.4.1 -> 2.5.0
+Date: Thu, 23 Jul 2026 12:46:47 +0000
+Message-ID: <543269.merged.1784810807@nixpkgs.nixlore.dev>
+In-Reply-To: <543269@nixpkgs.nixlore.dev>
+References: <543269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543477#discussion_r3637978660
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543269
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/far2l/package.nix b/pkgs/by-name/fa/far2l/package.nix
-> @@ -16,94 +15,201 @@
-> [...]
-> -  # Plugins
-> +  # Plugins (all are enabled by default)
->    withColorer ? true,
->    spdlog,
->    libxml2,
->    withMultiArc ? true,
->    libarchive,
-> -  pcre,
-
-i wonder whether it makes sense to split the pcre removal here into its own PR. The plugin thing looks quite complicated and probably needs more review than just a simple removal of an unused pcre dependency.
+Merged into master as fc48ee6d341c48e799da226c699b4d0e90bf2925.
