@@ -1,49 +1,57 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.django-guardian: 3.2.0 -> 3.3.3
-Date: Thu, 23 Jul 2026 18:43:49 +0000
-Message-ID: <544959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.django-guardian: 3.2.0 -> 3.3.3
+Date: Thu, 23 Jul 2026 18:43:50 +0000
+Message-ID: <544959.patch.58ff65aac9b7@nixpkgs.nixlore.dev>
+In-Reply-To: <544959@nixpkgs.nixlore.dev>
+References: <544959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544959/commits/58ff65aac9b77a087f72abadfe0bbb37e42cfaa4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/django-guardian/django-guardian/releases/tag/3.3.3
 Diff: https://github.com/django-guardian/django-guardian/compare/3.2.0...3.3.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544959
-base-commit: 5a397eb646b6653beb59d949f7941bb39e8880db
+ .../python-modules/django-guardian/default.nix        | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-guardian/default.nix b/pkgs/development/python-modules/django-guardian/default.nix
+index 0778bc601dee..3103f6f116a1 100644
+--- a/pkgs/development/python-modules/django-guardian/default.nix
++++ b/pkgs/development/python-modules/django-guardian/default.nix
+@@ -10,16 +10,16 @@
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "django-guardian";
+-  version = "3.2.0";
++  version = "3.3.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "django-guardian";
+     repo = "django-guardian";
+-    tag = version;
+-    hash = "sha256-imisHa5DOIQrQCEPWC/0EqPjDq12tR3xr0Dl1VifJoI=";
++    tag = finalAttrs.version;
++    hash = "sha256-0zUdcDeJ40AuYSzhjy3/htU43cy6T54rZOj2zFo6J+8=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -36,9 +36,10 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "guardian" ];
+ 
+   meta = {
++    changelog = "https://github.com/django-guardian/django-guardian/releases/tag/${finalAttrs.src.tag}";
+     description = "Per object permissions for Django";
+     homepage = "https://github.com/django-guardian/django-guardian";
+     license = lib.licenses.bsd2;
+     maintainers = [ ];
+   };
+-}
++})
