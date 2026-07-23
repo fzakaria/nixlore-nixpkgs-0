@@ -1,67 +1,76 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.sentence-transformers: 5.4.1 -> 5.6.1
-Date: Thu, 23 Jul 2026 17:36:19 +0000
-Message-ID: <544940.patch.0bab11e5982f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.alphashape: cleanup
+Date: Thu, 23 Jul 2026 17:36:20 +0000
+Message-ID: <544940.patch.9bee9265dea6@nixpkgs.nixlore.dev>
 In-Reply-To: <544940@nixpkgs.nixlore.dev>
 References: <544940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544940/commits/0bab11e5982fc2d79e0464198c7af87342bb5006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544940/commits/9bee9265dea67c6b6f762183044b1b70b5ab191a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/sentence-transformers/compare/v5.4.1...v5.6.1
-
-Changelog: https://github.com/huggingface/sentence-transformers/releases/tag/v5.6.1
 ---
- .../python-modules/sentence-transformers/default.nix  | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../python-modules/alphashape/default.nix     | 27 +++++++++++--------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sentence-transformers/default.nix b/pkgs/development/python-modules/sentence-transformers/default.nix
-index e9e46a0ca2d2..65dd8eeca4d9 100644
---- a/pkgs/development/python-modules/sentence-transformers/default.nix
-+++ b/pkgs/development/python-modules/sentence-transformers/default.nix
-@@ -20,7 +20,6 @@
- 
-   # optional-dependencies
-   # image
--  pillow,
-   # train
-   accelerate,
-   datasets,
-@@ -34,14 +33,15 @@
+diff --git a/pkgs/development/python-modules/alphashape/default.nix b/pkgs/development/python-modules/alphashape/default.nix
+index cd0c7843f15f..06c793bb64cb 100644
+--- a/pkgs/development/python-modules/alphashape/default.nix
++++ b/pkgs/development/python-modules/alphashape/default.nix
+@@ -1,25 +1,30 @@
+ {
+   lib,
+   buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   click,
+   click-log,
+-  fetchFromGitHub,
+-  geopandas,
+-  networkx,
++  shapely,
+   numpy,
+-  pytestCheckHook,
++  trimesh,
++  networkx,
+   rtree,
+   scipy,
+-  setuptools,
+-  shapely,
+-  trimesh,
++
++  # tests
++  geopandas,
++  pytestCheckHook,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "sentence-transformers";
--  version = "5.4.1";
-+  version = "5.6.1";
+   pname = "alphashape";
+   version = "1.3.1";
    pyproject = true;
-+  __structuredAttrs = true;
+-
+   __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "sentence-transformers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VZu50DVuU0P7o3+iKVWougui7nWSrnP/eza0Rqtt7ZU=";
-+    hash = "sha256-nV378rNxaIdPjshxkgqCpQuUQmh7/Z7xhhD5u9KT81A=";
-   };
+@@ -55,11 +60,11 @@ buildPythonPackage (finalAttrs: {
  
-   build-system = [ setuptools ];
-@@ -159,10 +159,15 @@ buildPythonPackage (finalAttrs: {
-     "tests/base/modules/"
-     "tests/base/test_model.py"
-     "tests/base/test_model_card.py"
-+    "tests/base/test_model_type_subclass.py"
-     "tests/cross_encoder/evaluation/test_reranking.py"
-+    "tests/cross_encoder/losses/test_rerank_losses_dtype.py"
-     "tests/cross_encoder/test_model.py"
-     "tests/cross_encoder/test_model_card.py"
-     "tests/cross_encoder/test_train_stsb.py"
-+    "tests/sentence_transformer/losses/test_adaptive_layer.py"
-+    "tests/sentence_transformer/losses/test_denoising_auto_encoder.py"
-+    "tests/sentence_transformer/losses/test_embed_distill.py"
-     "tests/sentence_transformer/test_compute_embeddings.py"
-     "tests/sentence_transformer/test_model.py"
-     "tests/sentence_transformer/test_model_card.py"
+   pythonImportsCheck = [ "alphashape" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Toolbox for generating n-dimensional alpha shapes";
+     homepage = "https://github.com/bellockk/alphashape";
+     changelog = "https://github.com/bellockk/alphashape/releases/tag/${finalAttrs.src.tag}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
+   };
+ })
