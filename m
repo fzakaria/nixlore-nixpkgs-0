@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "kevinpita" <kevinpita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rocq-core_9_3: init at 9.3+rc1
-Date: Thu, 23 Jul 2026 12:42:29 +0000
-Message-ID: <544800.c5058505811@nixpkgs.nixlore.dev>
-In-Reply-To: <544800@nixpkgs.nixlore.dev>
-References: <544800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] herdr: 0.7.4 -> 0.7.5; add faukah to maintainers
+Date: Thu, 23 Jul 2026 12:43:31 +0000
+Message-ID: <544842.r4764126312@nixpkgs.nixlore.dev>
+In-Reply-To: <544842@nixpkgs.nixlore.dev>
+References: <544842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544800#issuecomment-5058505811
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544842#pullrequestreview-4764126312
+X-GitHub-Login: kevinpita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tested commit does not match the HEAD of this PR.
+Approved.
 
-Why is unicoq removed for Rocq 9.2?
+Reviewed-by: kevinpita <kevinpita@users.noreply.github.com>
