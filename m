@@ -1,42 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python313Packages.iamdata: 0.1.202607191 -> 0.1.202607201
-Date: Thu, 23 Jul 2026 18:11:08 +0000
-Message-ID: <544946.patch.f6e45a5b99ba@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_095/100]_nixtamal:_1.9.0_=E2=86=92_1.9.1?=
+Date: Thu, 23 Jul 2026 18:11:09 +0000
+Message-ID: <544946.patch.9afda032b04e@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/f6e45a5b99bae0d0096dba6032243b58a0800fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/9afda032b04e9316e9089d53d8cee9dad4d62daa
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202607191...v0.1.202607201
-
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202607201
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ pkgs/by-name/ni/nixtamal/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 8b42cc4dd7fb..51c7458bcc92 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
+index 4e3a206bcb08..057f38aeb3b2 100644
+--- a/pkgs/by-name/ni/nixtamal/package.nix
++++ b/pkgs/by-name/ni/nixtamal/package.nix
+@@ -21,7 +21,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202607191";
-+  version = "0.1.202607201";
-   pyproject = true;
+ ocamlPackages.buildDunePackage (finalAttrs: {
+   pname = "nixtamal";
+-  version = "1.9.0";
++  version = "1.9.1";
+   release_year = 2026;
  
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+IL1XRL+CnJw9dZVlQnC96JRDdPtxzXFdAr8WRPTPCw=";
-+    hash = "sha256-YmWkOspunMtdWMl5MvESUpWE1yRVl+eKpiTwC9LvBZ0=";
+   minimalOCamlVersion = "5.3";
+@@ -30,7 +30,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
+     url = "https://darcs.toastal.in.th/nixtamal/stable/";
+     mirrors = [ "https://smeder.ee/~toastal/nixtamal.darcs" ];
+     rev = finalAttrs.version;
+-    hash = "sha256-Uybm9zTxIMFq82A4eCayeFCia/uW7HjhIquvO9LTfjE=";
++    hash = "sha256-Fadyi8BbGnQe/r84ZHXtuOEs+aZVwuQ/eTVlqLVN/KE=";
    };
  
-   __darwinAllowLocalNetworking = true;
+   nativeBuildInputs = [
