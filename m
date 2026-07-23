@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.stackit-iaas: 1.4.0 -> 1.5.0
-Date: Thu, 23 Jul 2026 18:13:00 +0000
-Message-ID: <544947.patch.e8a58c358032@nixpkgs.nixlore.dev>
-In-Reply-To: <544947@nixpkgs.nixlore.dev>
-References: <544947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
+Date: Thu, 23 Jul 2026 18:14:22 +0000
+Message-ID: <544859.rc3640367672@nixpkgs.nixlore.dev>
+In-Reply-To: <544859.rc3639821881@nixpkgs.nixlore.dev>
+References: <544859@nixpkgs.nixlore.dev> <544859.rc3639821881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544947/commits/e8a58c358032163b6edf135dafc21b3517958a10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3640367672
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stackit-iaas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+> @@ -68,29 +56,32 @@ let
+> [...]
+> -      url = "https://github.com/paperless-ngx/paperless-ngx/commit/5e1202a4168fbc8e36f816f36eb16dd7636e9d9c.diff";
+> -      includes = [ "src/*" ];
+> -      hash = "sha256-ZDC+T4DyOBBV8SCw8xyeYGua1XOhiP7eoZthnSE/Fkk=";
+> -    })
+> -  ];
+> -
+>    postPatch = ''
+>      # pytest-xdist with to many threads makes the tests flaky
 
-diff --git a/pkgs/development/python-modules/stackit-iaas/default.nix b/pkgs/development/python-modules/stackit-iaas/default.nix
-index 580cf78b99de..19276fc23c73 100644
---- a/pkgs/development/python-modules/stackit-iaas/default.nix
-+++ b/pkgs/development/python-modules/stackit-iaas/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "stackit-iaas";
--  version = "1.4.0";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "stackit_iaas";
-     inherit (finalAttrs) version;
--    hash = "sha256-k1I7I0QjUMfr79kSlIXEwqU59pSpw2oPjt+rqYYgV+o=";
-+    hash = "sha256-ImLGPbL7C9cHI3ia9vM+u/1nGhRmKGujSeLn7979byI=";
-   };
- 
-   build-system = [ hatchling ];
+It's a flakiness issue so hard to know for sure, but I think it should be fine without now? Brief glance over their testing stuff, they have some mitigation for flakiness in place for a while now (sometime during v2 I think: `--dist=loadscope` & using `pytest-rerunfailures`)
+
+With a sample count of 2 (massive I know), both pass without the 3 worker downgrade, dropped it
