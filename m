@@ -1,49 +1,52 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cinnamon: 6.6.8 -> 6.6.9
-Date: Thu, 23 Jul 2026 00:40:44 +0000
-Message-ID: <544726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinnamon: 6.6.8 -> 6.6.9
+Date: Thu, 23 Jul 2026 00:40:45 +0000
+Message-ID: <544726.patch.3720822ed99c@nixpkgs.nixlore.dev>
+In-Reply-To: <544726@nixpkgs.nixlore.dev>
+References: <544726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544726/commits/3720822ed99cd041dea4441735fd6ee8bc28ead8
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/linuxmint/cinnamon/compare/6.6.8...6.6.9
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544726
-base-commit: 6e369fe949505e1dc883cfb94007db49540c4eb2
+ pkgs/by-name/ci/cinnamon/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cinnamon/package.nix b/pkgs/by-name/ci/cinnamon/package.nix
+index b8dbff2dacee..9f239adca1c7 100644
+--- a/pkgs/by-name/ci/cinnamon/package.nix
++++ b/pkgs/by-name/ci/cinnamon/package.nix
+@@ -75,13 +75,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cinnamon";
+-  version = "6.6.8";
++  version = "6.6.9";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "cinnamon";
+     tag = finalAttrs.version;
+-    hash = "sha256-ByPn2VV40y+3/FW/KPIsLt43FhVxQAQldCK26KNKdjw=";
++    hash = "sha256-RQsgfPvdt1xe7HhZamynAvATVlBeLLElatjpN1Tgt2M=";
+   };
+ 
+   patches = [
+@@ -93,12 +93,6 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/linuxmint/cinnamon/commit/3a2d558aa575f0ea364c5b4e30d2eb3ee604ee58.patch";
+       hash = "sha256-+uAGuQJ0VsIvMvPFafyoXmU4MiHfbbRXLzeW/n62ucw=";
+     })
+-
+-    # cinnamon-calendar-server.py: Allow ICal 4.0
+-    (fetchpatch {
+-      url = "https://github.com/linuxmint/cinnamon/commit/dcf2d986c1ec167b0a8005ef2ca427317438c8d7.patch";
+-      hash = "sha256-4sCZShUOXPaJoumiuEG558e0l8CIehH0P+C9OouG3vI=";
+-    })
+   ];
+ 
+   buildInputs = [
