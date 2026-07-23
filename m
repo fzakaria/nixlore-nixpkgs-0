@@ -1,42 +1,15 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak-builder-tools: init at 0-unstable-2026-06-09
-Date: Thu, 23 Jul 2026 14:23:45 +0000
-Message-ID: <544735.c5059561933@nixpkgs.nixlore.dev>
-In-Reply-To: <544735@nixpkgs.nixlore.dev>
-References: <544735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.osmnx: 2.1.0 -> 2.1.1
+Date: Thu, 23 Jul 2026 14:24:44 +0000
+Message-ID: <544814.merged.1784816684@nixpkgs.nixlore.dev>
+In-Reply-To: <544814@nixpkgs.nixlore.dev>
+References: <544814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544735#issuecomment-5059561933
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544814
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/3c9d37de0eed98ece06a0c6fa03ac852a38d1b13) · 933ecf20da26aec4283802da535e01fa447279a8 → 092467c6f0ce15534070f3fcfc58fbaa72700e3c
-
-Expand this for a reproducible command.
-```sh
-npb --base 933ecf20da26aec4283802da535e01fa447279a8 --head 03efb9e8535b0651207e18a140e2b2a58d191763 --patch 03efb9e8535b0651207e18a140e2b2a58d191763...092467c6f0ce15534070f3fcfc58fbaa72700e3c -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
-### `x86_64-linux`
-
-➖ → ✅ · 1 package
-- `flatpak-builder-tools`
-
-### `aarch64-linux`
-
-➖ → ✅ · 1 package
-- `flatpak-builder-tools`
-
-### `aarch64-darwin`
-
-➖ → ✅ · 1 package
-- `flatpak-builder-tools`
+Merged into release-26.05 as 5b1c121f1f064f5b1c26ac00574d9a87df8f45c8.
