@@ -1,42 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] patch2pr: 0.45.1 -> 0.46.0
-Date: Thu, 23 Jul 2026 18:10:10 +0000
-Message-ID: <544946.patch.9a832631ed6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] drupal: 11.4.2 -> 11.4.4
+Date: Thu, 23 Jul 2026 18:10:11 +0000
+Message-ID: <544946.patch.ca3326d3ce6c@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/9a832631ed6dc9aec58759a8ecc107153eb6e783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/ca3326d3ce6cedf5c5f4947edb1efba643164ee5
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/patch2pr/package.nix | 6 +++---
+ pkgs/by-name/dr/drupal/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pa/patch2pr/package.nix b/pkgs/by-name/pa/patch2pr/package.nix
-index 233ece9a84ef..68d2434ae518 100644
---- a/pkgs/by-name/pa/patch2pr/package.nix
-+++ b/pkgs/by-name/pa/patch2pr/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/dr/drupal/package.nix b/pkgs/by-name/dr/drupal/package.nix
+index 2d59412d0662..b9969e825517 100644
+--- a/pkgs/by-name/dr/drupal/package.nix
++++ b/pkgs/by-name/dr/drupal/package.nix
+@@ -8,18 +8,18 @@
  
- buildGoModule (finalAttrs: {
-   pname = "patch2pr";
--  version = "0.45.1";
-+  version = "0.46.0";
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "drupal";
+-  version = "11.4.2";
++  version = "11.4.4";
  
-   src = fetchFromGitHub {
-     owner = "bluekeyes";
-     repo = "patch2pr";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-qzS2HslIAPY5cOoa2xc+uLzaSd9rcaBU7zAN4oFxh1A=";
-+    hash = "sha256-SMMqLW9Gvrc+lt/AhGD+RRE+dC/6CxSKmUtJJ3SXtLo=";
+   src = fetchFromGitLab {
+     domain = "git.drupalcode.org";
+     owner = "project";
+     repo = "drupal";
+     tag = finalAttrs.version;
+-    hash = "sha256-GHhavn9H1x7xo72r9KSOSkrOzW4jEBAe033m2ATeh2E=";
++    hash = "sha256-lwD4k4orQQD9gl60/Er9s1JTClN2i7b7JxBFuz5h+4s=";
    };
  
--  vendorHash = "sha256-zziijcAoS5juDFAFM1p+B2N22YWt7dkjNktt5S6cj6k=";
-+  vendorHash = "sha256-XVEqnYzlm9l2e/grLwopEZlPSTY64po7veL8JqL9S7Y=";
+   composerNoPlugins = false;
+-  vendorHash = "sha256-1Qns0npuzdVONtkDk3tXlGib9VCnbM6zVOVIsMRfZks=";
++  vendorHash = "sha256-mJwOXz+nn1N7kFKofkuqBcbXJGwJDcgRrhKAhhwydik=";
  
-   ldflags = [
-     "-X main.version=${finalAttrs.version}"
+   passthru = {
+     tests = {
