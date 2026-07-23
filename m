@@ -1,27 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig.fetchDeps: fix zig 0.16.0 builds
-Date: Thu, 23 Jul 2026 21:05:43 +0000
-Message-ID: <544920.rc3641387275@nixpkgs.nixlore.dev>
-In-Reply-To: <544920.rc3640560770@nixpkgs.nixlore.dev>
-References: <544920@nixpkgs.nixlore.dev> <544920.rc3640560770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] dokuwiki: 2025-05-14b -> 2026-07-14a
+Date: Thu, 23 Jul 2026 21:09:27 +0000
+Message-ID: <545010.merged.1784840967@nixpkgs.nixlore.dev>
+In-Reply-To: <545010@nixpkgs.nixlore.dev>
+References: <545010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544920#discussion_r3641387275
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545010
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/fetcher.nix b/pkgs/development/compilers/zig/fetcher.nix
-> @@ -24,6 +24,13 @@ runCommand "${name}-zig-deps"
-> [...]
->      export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
->  
-> +    # create some dir in the zig cache
-> +    # to work around: https://codeberg.org/ziglang/zig/issues/31964 and https://codeberg.org/ziglang/zig/issues/35264
-> +    # affecting zig 0.16.0
-> +    ${lib.optionalString (
-> +      lib.versions.majorMinor zig.version == "0.16"
-> +    ) "mkdir -p $ZIG_GLOBAL_CACHE_DIR/tmp"}
-
-I see, my bad. Thank you for bearing with me!
+Merged into release-26.05 as 3bcc9f46cd335476941643d1e02887aebbeef72c.
