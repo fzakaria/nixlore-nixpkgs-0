@@ -1,15 +1,32 @@
-From: "srd424" <srd424@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vivaldi: 26.05 8.1.4087.48 undefined symbol: av_dynamic_hdr_smpte2094_app5_to_t35
-Date: Thu, 23 Jul 2026 20:31:03 +0000
-Message-ID: <542284.closed.1784838663@nixpkgs.nixlore.dev>
-In-Reply-To: <542284@nixpkgs.nixlore.dev>
-References: <542284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: remove fuse
+Date: Thu, 23 Jul 2026 21:41:43 +0000
+Message-ID: <542244.rc3641564989@nixpkgs.nixlore.dev>
+In-Reply-To: <542244.rc3639555365@nixpkgs.nixlore.dev>
+References: <542244@nixpkgs.nixlore.dev> <542244.rc3639555365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542284
-X-GitHub-Login: srd424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542244#discussion_r3641564989
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/pl/plakar/package.nix b/pkgs/by-name/pl/plakar/package.nix
+> @@ -3,29 +3,49 @@
+> [...]
+>      tag = "v${finalAttrs.version}";
+>      hash = "sha256-Urj1BG3XGhSroaa9pl9NGiKj38J1P+H9sA7noGwIhdc=";
+>    };
+>  
+> -  vendorHash = "sha256-aqHjSTVVxBbaHAZZNQaFbftN0Hbl/+7wgk5uFM664po=";
+> +  vendorHash = "sha256-6Y9wzK0NMG/iJMR0eQFu20x4hKidJjwFv3Yx+BVNMTg=";
+>  
+> -  buildInputs = [
+
+Hi,
+
+Yes fuse is enable by default on 26.05 but is disable by default in 26.11.
+And plakar don't need fuse for build.
+
+Best Regards
