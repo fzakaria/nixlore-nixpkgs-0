@@ -1,51 +1,58 @@
-From: "acaloiaro" <acaloiaro@users.noreply.github.com>
+From: "Adriano Caloiaro" <code@adriano.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] di-tui: 1.14.0 -> 1.15.0
-Date: Thu, 23 Jul 2026 03:10:13 +0000
-Message-ID: <544753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] di-tui: 1.14.0 -> 1.15.0
+Date: Thu, 23 Jul 2026 03:10:14 +0000
+Message-ID: <544753.patch.fcd6f23c29fa@nixpkgs.nixlore.dev>
+In-Reply-To: <544753@nixpkgs.nixlore.dev>
+References: <544753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544753/commits/fcd6f23c29fa2f5f3cce58508c2fe59621c59eb3
 X-GitHub-Login: acaloiaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moves source from GitHub to self-hosted Gitea instance at code.adriano.fyi.
+Moves source from GitHub to self-hosted Gitea instance.
 
-Release notes: https://code.adriano.fyi/me/di-tui/releases/tag/v1.15.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://code.adriano.fyi/me/di-tui/releases/tag/v1.15.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544753
-base-commit: 708ff47f5d6531bdb4fcd651d7783e1c82adc553
+ pkgs/by-name/di/di-tui/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/di/di-tui/package.nix b/pkgs/by-name/di/di-tui/package.nix
+index 52fb0c2c5c73..bb535015ed2b 100644
+--- a/pkgs/by-name/di/di-tui/package.nix
++++ b/pkgs/by-name/di/di-tui/package.nix
+@@ -2,17 +2,18 @@
+   lib,
+   nix-update-script,
+   buildGoModule,
+-  fetchFromGitHub,
++  fetchFromGitea,
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "di-tui";
+-  version = "1.14.0";
++  version = "1.15.0";
+ 
+-  src = fetchFromGitHub {
+-    owner = "acaloiaro";
++  src = fetchFromGitea {
++    domain = "code.adriano.fyi";
++    owner = "me";
+     repo = "di-tui";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-P784Tf3XA/28PgKTr89yizKAX1MhAb4877gV7vVHBYE=";
++    hash = "sha256-3dYcecrDSfd5sP5PjkagbFt2RmhaQSVw6kMt9J7wyeM=";
+   };
+ 
+   vendorHash = "sha256-b7dG0nSjPQpjWUbOlIxWudPZWKqtq96sQaJxKvsQT9I=";
+@@ -21,7 +22,7 @@ buildGoModule (finalAttrs: {
+ 
+   meta = {
+     description = "Simple terminal UI player for di.fm";
+-    homepage = "https://github.com/acaloiaro/di-tui";
++    homepage = "https://code.adriano.fyi/me/di-tui";
+     license = lib.licenses.bsd2;
+     maintainers = [ lib.maintainers.acaloiaro ];
+     mainProgram = "di-tui";
