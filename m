@@ -1,50 +1,41 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x11spice: switch to gtk3
-Date: Thu, 23 Jul 2026 14:12:04 +0000
-Message-ID: <544870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x11spice: switch to gtk3
+Date: Thu, 23 Jul 2026 14:12:05 +0000
+Message-ID: <544870.patch.a7eb5637613c@nixpkgs.nixlore.dev>
+In-Reply-To: <544870@nixpkgs.nixlore.dev>
+References: <544870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544870/commits/a7eb5637613ccb90915dcc8878463674a5d5b2f5
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 gtk2 is being removed, issue #410814
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Tested running the server and connecting with `spicy`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544870
-base-commit: b0a880a00d99bd9e6560d4de43d836f908532ba0
+ pkgs/by-name/x1/x11spice/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/x1/x11spice/package.nix b/pkgs/by-name/x1/x11spice/package.nix
+index df02a65b80a7..dcc34f162c23 100644
+--- a/pkgs/by-name/x1/x11spice/package.nix
++++ b/pkgs/by-name/x1/x11spice/package.nix
+@@ -7,7 +7,7 @@
+   libxcb-util,
+   util-macros,
+   libxcb,
+-  gtk2,
++  gtk3,
+   spice,
+   spice-protocol,
+ }:
+@@ -33,7 +33,7 @@ stdenv.mkDerivation {
+     libxcb
+     libxcb-util
+     util-macros
+-    gtk2
++    gtk3
+     spice
+     spice-protocol
+   ];
