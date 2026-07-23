@@ -1,49 +1,67 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] audible-cli: 0.3.3 -> 0.4.0
-Date: Thu, 23 Jul 2026 09:58:55 +0000
-Message-ID: <544826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.rsa: 4.9 -> 4.9.1
+Date: Thu, 23 Jul 2026 09:58:56 +0000
+Message-ID: <544826.patch.d2d52ab864d7@nixpkgs.nixlore.dev>
+In-Reply-To: <544826@nixpkgs.nixlore.dev>
+References: <544826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544826/commits/d2d52ab864d7bc1d51a490d1ae273dd54eeb1e1e
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mkb79/audible-cli/releases/tag/v0.4.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544826
-base-commit: 4335931ec3d43ed79e2f7a73734d28fabebf1d74
+ .../python-modules/rsa/default.nix            | 26 +++++++------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rsa/default.nix b/pkgs/development/python-modules/rsa/default.nix
+index a8392a452856..bfd7154cedcb 100644
+--- a/pkgs/development/python-modules/rsa/default.nix
++++ b/pkgs/development/python-modules/rsa/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  fetchPypi,
+   poetry-core,
+   pyasn1,
+   pytestCheckHook,
+@@ -9,27 +9,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "rsa";
+-  version = "4.9";
++  version = "4.9.1";
+   pyproject = true;
+ 
+-  src = fetchFromGitHub {
+-    owner = "sybrenstuvel";
+-    repo = "python-rsa";
+-    rev = "version-${version}";
+-    hash = "sha256-PwaRe+ICy0UoguXSMSh3PFl5R+YAhJwNdNN9isadlJY=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-572/21SX2kwH39NVMOGpAmWdtv8kHjnZlTytBuvQrnU=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
++  dependencies = [ pyasn1 ];
+ 
+-  propagatedBuildInputs = [ pyasn1 ];
+-
+-  preCheck = ''
+-    sed -i '/addopts/d' tox.ini
+-  '';
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  disabledTestPaths = [ "tests/test_mypy.py" ];
++  # PyPi package does not include tests.
++  doCheck = false;
+ 
+   meta = {
+     homepage = "https://stuvel.eu/rsa";
