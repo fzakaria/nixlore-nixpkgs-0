@@ -1,57 +1,124 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microsoft-identity-broker: 3.0.2 -> 3.0.2-resolute
-Date: Thu, 23 Jul 2026 04:38:01 +0000
-Message-ID: <544767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microsoft-identity-broker: 3.0.2 -> 3.0.2-resolute
+Date: Thu, 23 Jul 2026 04:38:02 +0000
+Message-ID: <544767.patch.dda3f048c59b@nixpkgs.nixlore.dev>
+In-Reply-To: <544767@nixpkgs.nixlore.dev>
+References: <544767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544767/commits/dda3f048c59b79ed70e6aa98db7673ebc7897844
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Microsoft Identity Broker to the Ubuntu 26.04 (Resolute) build.
-
-The update script is now Ubuntu-distribution-aware: it scans the published Ubuntu repositories and updates `ubuntuVersion`, `version`, and the source hash together.
-
-Upstream does not publish a separate changelog for this distribution rebuild. Package source: https://packages.microsoft.com/ubuntu/26.04/prod/pool/main/m/microsoft-identity-broker/
-
-Automation disclosure: This PR was prepared with Oh My Pi using `gpt-5.6-sol`. Verification used `nix-build`, the package update script, `nixfmt`, and ShellCheck.
-
-Related PR: #544763 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Oh My Pi (gpt-5.6-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544767
-base-commit: 635f4704a8763b9e5bf86989e400c19951f4d922
+ .../mi/microsoft-identity-broker/package.nix  |  7 +-
+ .../mi/microsoft-identity-broker/update.sh    | 71 +++++++++++++++----
+ 2 files changed, 62 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/mi/microsoft-identity-broker/package.nix b/pkgs/by-name/mi/microsoft-identity-broker/package.nix
+index 34b9e6a8e76a..92ecd182bf40 100644
+--- a/pkgs/by-name/mi/microsoft-identity-broker/package.nix
++++ b/pkgs/by-name/mi/microsoft-identity-broker/package.nix
+@@ -25,11 +25,12 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "microsoft-identity-broker";
+-  version = "3.0.2";
++  version = "3.0.2-resolute";
++  ubuntuVersion = "26.04";
+ 
+   src = fetchurl {
+-    url = "https://packages.microsoft.com/ubuntu/24.04/prod/pool/main/m/microsoft-identity-broker/microsoft-identity-broker_${version}-noble_amd64.deb";
+-    hash = "sha256-A+YNfbcZflkDllxd97YBrhvbcvzphsz7zb7y/abyx/k=";
++    url = "https://packages.microsoft.com/ubuntu/${ubuntuVersion}/prod/pool/main/m/microsoft-identity-broker/microsoft-identity-broker_${version}_amd64.deb";
++    hash = "sha256-HyturWVNdGxuVlJn2JYq/TVVnF+6ZmBvOHnlK1XQb6c=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/mi/microsoft-identity-broker/update.sh b/pkgs/by-name/mi/microsoft-identity-broker/update.sh
+index 56685910aa71..99fe53cb21a4 100755
+--- a/pkgs/by-name/mi/microsoft-identity-broker/update.sh
++++ b/pkgs/by-name/mi/microsoft-identity-broker/update.sh
+@@ -1,21 +1,66 @@
+-#! /usr/bin/env nix-shell
+-#! nix-shell -i bash -p curl common-updater-scripts
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl dpkg gnugrep gnused coreutils jq nix
++# shellcheck shell=bash
+ 
+ set -euo pipefail
+ 
+-# Scrape the pool directory since Microsoft doesn't keep Packages.gz up to date
+-pool_url="https://packages.microsoft.com/ubuntu/24.04/prod/pool/main/m/microsoft-identity-broker/"
+-pool_listing=$(curl -sL "$pool_url")
++nixpkgs="$(git rev-parse --show-toplevel)"
++path="$nixpkgs/pkgs/by-name/mi/microsoft-identity-broker/package.nix"
++repository_root="https://packages.microsoft.com/ubuntu"
++package_path="prod/pool/main/m/microsoft-identity-broker"
+ 
+-# Extract version from filenames like: microsoft-identity-broker_2.5.0-noble_amd64.deb
+-latest_version=$(echo "$pool_listing" \
+-    | grep -oP 'microsoft-identity-broker_\K[0-9]+\.[0-9]+\.[0-9]+' \
+-    | sort -V \
+-    | tail -n1)
++old_ubuntu_version=$(sed -nE 's/^[[:space:]]*ubuntuVersion = "([^"]+)";.*/\1/p' "$path")
++old_version=$(sed -nE 's/^[[:space:]]*version = "([^"]+)";.*/\1/p' "$path")
+ 
+-if [[ -z "$latest_version" ]]; then
+-    echo "Failed to find any versions" >&2
++# update-source-version cannot discover or update the Ubuntu repository version,
++# so inspect every published Ubuntu repository and update both fields together.
++mapfile -t ubuntu_versions < <(
++    curl -fsSL "$repository_root/" \
++        | sed -nE 's@.*href="([0-9]+\.[0-9]+)/".*@\1@p' \
++        | sort -Vr
++)
++
++new_ubuntu_version=""
++new_version=""
++new_upstream_version=""
++
++for ubuntu_version in "${ubuntu_versions[@]}"; do
++    if ! package_index=$(curl -fsSL "$repository_root/$ubuntu_version/$package_path/" 2>/dev/null); then
++        continue
++    fi
++
++    while IFS= read -r candidate; do
++        candidate_upstream_version="${candidate%%-*}"
++        if [[ -z "$new_version" ]] || dpkg --compare-versions "$candidate_upstream_version" gt "$new_upstream_version"; then
++            new_ubuntu_version="$ubuntu_version"
++            new_version="$candidate"
++            new_upstream_version="$candidate_upstream_version"
++        fi
++    done < <(
++        printf '%s\n' "$package_index" \
++            | sed -nE 's@.*href="microsoft-identity-broker_([^"]+)_amd64\.deb".*@\1@p'
++    )
++done
++
++if [[ -z "$new_ubuntu_version" || -z "$new_version" ]]; then
++    echo "Error: Could not resolve a Microsoft Identity Broker release" >&2
+     exit 1
+ fi
+ 
+-update-source-version microsoft-identity-broker "$latest_version" --file="$(dirname "$0")/package.nix"
++if [[ "$old_ubuntu_version" == "$new_ubuntu_version" && "$old_version" == "$new_version" ]]; then
++    echo "Current Ubuntu $old_ubuntu_version package $old_version is up-to-date"
++    exit 0
++fi
++
++url="$repository_root/$new_ubuntu_version/$package_path/microsoft-identity-broker_${new_version}_amd64.deb"
++new_hash=$(nix store prefetch-file --json "$url" | jq -er .hash)
++
++echo "Updating microsoft-identity-broker: Ubuntu $old_ubuntu_version/$old_version -> Ubuntu $new_ubuntu_version/$new_version"
++
++sed -i \
++    -e "s|ubuntuVersion = \"$old_ubuntu_version\";|ubuntuVersion = \"$new_ubuntu_version\";|" \
++    -e "s|version = \"$old_version\";|version = \"$new_version\";|" \
++    -e "s|hash = \"sha256-[^\"]*\";|hash = \"$new_hash\";|" \
++    "$path"
++
++echo "Updated microsoft-identity-broker to Ubuntu $new_ubuntu_version package $new_version"
