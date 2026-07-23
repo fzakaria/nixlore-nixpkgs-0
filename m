@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] freeswitch: 1.10.12 -> 1.11.1
-Date: Thu, 23 Jul 2026 22:02:02 +0000
-Message-ID: <545048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeswitch: 1.10.12 -> 1.11.1
+Date: Thu, 23 Jul 2026 22:02:03 +0000
+Message-ID: <545048.patch.104ddd0803f6@nixpkgs.nixlore.dev>
+In-Reply-To: <545048@nixpkgs.nixlore.dev>
+References: <545048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545048/commits/104ddd0803f67c0a20bd41dabb7c54f51e9092a3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #533889.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 34bf0414d5fc6ea5e158dcda3fffbe71f9b07197)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545048
-base-commit: 022829cdc4e4a81353dfc05126ff2c981cfe682e
+ pkgs/by-name/fr/freeswitch/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freeswitch/package.nix b/pkgs/by-name/fr/freeswitch/package.nix
+index c80de735f401..f8a2d2e02dc9 100644
+--- a/pkgs/by-name/fr/freeswitch/package.nix
++++ b/pkgs/by-name/fr/freeswitch/package.nix
+@@ -12,7 +12,7 @@
+   sqlite,
+   libjpeg,
+   speex,
+-  pcre,
++  pcre2,
+   libuuid,
+   ldns,
+   libedit,
+@@ -109,12 +109,12 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "freeswitch";
+-  version = "1.10.12";
++  version = "1.11.1";
+   src = fetchFromGitHub {
+     owner = "signalwire";
+     repo = "freeswitch";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-uOO+TpKjJkdjEp4nHzxcHtZOXqXzpkIF3dno1AX17d8=";
++    hash = "sha256-uXn5MLEsGPfRzTQJ/v3Tq1yXVIWZQwNQIyvZulMxSqU=";
+   };
+ 
+   postPatch = ''
+@@ -146,7 +146,7 @@ stdenv.mkDerivation (finalAttrs: {
+     readline
+     libjpeg
+     sqlite
+-    pcre
++    pcre2
+     speex
+     ldns
+     libedit
