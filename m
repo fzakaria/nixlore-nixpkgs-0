@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.NetDNS: 1.48 -> 1.56
-Date: Thu, 23 Jul 2026 13:44:08 +0000
-Message-ID: <544801.c5059129423@nixpkgs.nixlore.dev>
-In-Reply-To: <544801@nixpkgs.nixlore.dev>
-References: <544801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faas-cli: 0.18.10 -> 0.18.11
+Date: Thu, 23 Jul 2026 13:44:36 +0000
+Message-ID: <544728.c5059134125@nixpkgs.nixlore.dev>
+In-Reply-To: <544728@nixpkgs.nixlore.dev>
+References: <544728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544801#issuecomment-5059129423
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544728#issuecomment-5059134125
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544862
+@NixOS/nixpkgs-merge-bot merge
