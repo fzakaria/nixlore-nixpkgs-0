@@ -1,30 +1,63 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moonshine: init at 0.13.5
-Date: Thu, 23 Jul 2026 13:47:24 +0000
-Message-ID: <544596.rc3638599566@nixpkgs.nixlore.dev>
-In-Reply-To: <544596.patch.f7497ede29bc@nixpkgs.nixlore.dev>
-References: <544596@nixpkgs.nixlore.dev> <544596.patch.f7497ede29bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jiratui: 1.3.0 -> 1.10.1
+Date: Thu, 23 Jul 2026 13:47:26 +0000
+Message-ID: <544855.c5059163274@nixpkgs.nixlore.dev>
+In-Reply-To: <544855@nixpkgs.nixlore.dev>
+References: <544855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544596#discussion_r3638599566
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544855#issuecomment-5059163274
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/moonshine/package.nix b/pkgs/by-name/mo/moonshine/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +    install -d "$out/share/vulkan/implicit_layer.d"
-> +    substitute dist/VkLayer_moonshine_wsi.json \
-> +      "$out/share/vulkan/implicit_layer.d/VkLayer_moonshine_wsi.json" \
-> +      --replace-fail /usr/lib/moonshine/vulkan-layers/libmoonshine_wsi.so \
-> +        "$out/lib/libmoonshine_wsi.so"
-> +
-> +    # udev rules for input
-> +    install -Dm644 dist/60-moonshine.rules "$out/lib/udev/rules.d/60-moonshine.rules"
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
-    install -Dm444 dist/60-moonshine.rules "$out/lib/udev/rules.d/60-moonshine.rules"
-```
-Shouldn't be necessary to have the executable bit.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 544855`
+Commit: [`2e63139ba4bd95d942ea56ce188050579152f441`](https://github.com/NixOS/nixpkgs/commit/2e63139ba4bd95d942ea56ce188050579152f441) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e63139ba4bd95d942ea56ce188050579152f441..pull/544855/head))
+Merge: [`d11d14c3b5c624e291f4356c2e3ea79dddda5e67`](https://github.com/NixOS/nixpkgs/commit/d11d14c3b5c624e291f4356c2e3ea79dddda5e67)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/30012391123/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- jiratui
+- oterm
+- python313Packages.marklas
+- python313Packages.textual-image
+- python314Packages.marklas
+- python314Packages.textual-image
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- jiratui
+- oterm
+- python313Packages.marklas
+- python313Packages.textual-image
+- python314Packages.marklas
+- python314Packages.textual-image
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- jiratui
+- oterm
+- python313Packages.marklas
+- python313Packages.textual-image
+- python314Packages.marklas
+- python314Packages.textual-image
