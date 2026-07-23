@@ -1,17 +1,27 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: 1.25.0 -> 1.26.0
-Date: Thu, 23 Jul 2026 23:34:07 +0000
-Message-ID: <544987.r4768974761@nixpkgs.nixlore.dev>
-In-Reply-To: <544987@nixpkgs.nixlore.dev>
-References: <544987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
+Date: Thu, 23 Jul 2026 23:43:43 +0000
+Message-ID: <544859.rc3642054215@nixpkgs.nixlore.dev>
+In-Reply-To: <544859.patch.f696eba92a91@nixpkgs.nixlore.dev>
+References: <544859@nixpkgs.nixlore.dev> <544859.patch.f696eba92a91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544987#pullrequestreview-4768974761
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3642054215
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+> @@ -160,13 +140,20 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+> [...]
+>        httpx-oauth
+> +      ijson
+>        imap-tools
+> -      inotifyrecursive
+>        jinja2
+>        langdetect
+> +      llama-index-core
+> +      llama-index-embeddings-huggingface
 
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
+llama-index-embeddings-huggingface does not build for me
