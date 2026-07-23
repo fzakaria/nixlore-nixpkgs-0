@@ -1,15 +1,26 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zig.fetchDeps: fix zig 0.16.0 builds
-Date: Thu, 23 Jul 2026 16:36:00 +0000
-Message-ID: <544920.c5060932476@nixpkgs.nixlore.dev>
-In-Reply-To: <544920@nixpkgs.nixlore.dev>
-References: <544920@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 16:36:10 +0000
+Message-ID: <544920.rc3639787306@nixpkgs.nixlore.dev>
+In-Reply-To: <544920.patch.6635d957dc1a@nixpkgs.nixlore.dev>
+References: <544920@nixpkgs.nixlore.dev> <544920.patch.6635d957dc1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544920#issuecomment-5060932476
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544920#discussion_r3639787306
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or do you think, we should work around this on a package level as it only affects packages that use `zig.fetchDeps` and `zig_0_16` as to not bloat up the fetcher code?
+> diff --git a/pkgs/development/compilers/zig/fetcher.nix b/pkgs/development/compilers/zig/fetcher.nix
+> @@ -24,6 +24,11 @@ runCommand "${name}-zig-deps"
+>    ''
+>      export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
+>  
+> +    # create some dir in the zig cache
+> +    # to work around: https://codeberg.org/ziglang/zig/issues/31964 and https://codeberg.org/ziglang/zig/issues/35264
+> +    # affecting zig 0.16.0
+> +    mkdir -p $ZIG_GLOBAL_CACHE_DIR/tmp
+> +
+
+Should use `lib.optionalString (lib.versions.majorMinor version == "0.16")` since it seems to only be a problem on 0.16 and 0.17 will have the fix. If older versions are affected, we can use `lib.versionOlder`.
