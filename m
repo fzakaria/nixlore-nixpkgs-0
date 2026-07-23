@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylitterbot: 2025.6.1 -> 2025.6.2
-Date: Thu, 23 Jul 2026 19:19:39 +0000
-Message-ID: <544789.r4767411375@nixpkgs.nixlore.dev>
-In-Reply-To: <544789@nixpkgs.nixlore.dev>
-References: <544789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] perlPackages.NetDNS: 1.48 -> 1.56
+Date: Thu, 23 Jul 2026 19:19:51 +0000
+Message-ID: <544862.merged.1784834391@nixpkgs.nixlore.dev>
+In-Reply-To: <544862@nixpkgs.nixlore.dev>
+References: <544862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544789#pullrequestreview-4767411375
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544862
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into release-26.05 as da7b44af43c121764437b14b961795b93e8eeea7.
