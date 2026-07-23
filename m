@@ -1,36 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FlyingStitchman" <FlyingStitchman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunar-client: 3.7.11 -> 3.7.12
-Date: Thu, 23 Jul 2026 01:14:31 +0000
-Message-ID: <544738.patch.a82bdac5ff4a@nixpkgs.nixlore.dev>
-In-Reply-To: <544738@nixpkgs.nixlore.dev>
-References: <544738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beeref: fix build
+Date: Thu, 23 Jul 2026 01:16:11 +0000
+Message-ID: <544739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544738/commits/a82bdac5ff4a0680355e83933705f1b5a98df6f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544739
+X-GitHub-Login: FlyingStitchman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lunar-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+beeref fails to build on python 3.14 due to plump-py as a dependency which fails tests on python3.14
 
-diff --git a/pkgs/by-name/lu/lunar-client/package.nix b/pkgs/by-name/lu/lunar-client/package.nix
-index 461083089ac5..aab7d67af573 100644
---- a/pkgs/by-name/lu/lunar-client/package.nix
-+++ b/pkgs/by-name/lu/lunar-client/package.nix
-@@ -7,11 +7,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "lunarclient";
--  version = "3.7.11";
-+  version = "3.7.12";
- 
-   src = fetchurl {
-     url = "https://launcherupdates.lunarclientcdn.com/Lunar%20Client-${version}-ow.AppImage";
--    hash = "sha512-mKs/ZfTW+QrHQF86W7nutiGhVu/M5orbXyjPjlAjQDwusJ01A7eZzbXG9Le31QLqu4eX0mLl/SrzByYHiipYEQ==";
-+    hash = "sha512-QJwDgqOXhAGAB3qBFDsN1sG78oeDB6de5mwMFuVPsdU054CeMlVqBUXuBesvBrA3be+bE/FRutpIxM+zCCyUVg==";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544739
+base-commit: 9351f979e0fd411a11035b8866b4ad744866d2a6
