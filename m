@@ -1,28 +1,30 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.18.3 -> 1.18.4
-Date: Thu, 23 Jul 2026 16:41:18 +0000
-Message-ID: <544911.c5060980262@nixpkgs.nixlore.dev>
-In-Reply-To: <544911@nixpkgs.nixlore.dev>
-References: <544911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
+Date: Thu, 23 Jul 2026 16:41:37 +0000
+Message-ID: <544859.rc3639819872@nixpkgs.nixlore.dev>
+In-Reply-To: <544859.patch.f696eba92a91@nixpkgs.nixlore.dev>
+References: <544859@nixpkgs.nixlore.dev> <544859.patch.f696eba92a91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544911#issuecomment-5060980262
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3639819872
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+> @@ -68,29 +56,32 @@ let
+> [...]
+> +  ];
+>  in
+>  pythonPackages.buildPythonApplication (finalAttrs: {
+>    pname = "paperless-ngx";
+>    pyproject = true;
+>  
+> -  version = "2.20.15";
+> +  version = "3.0.0";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 544911`
-Commit: `ac9228755f4083a224b1294da1d255d6ab05a5bd`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- opencode
-- opencode-desktop
+```suggestion
+  version = "3.0.0";
+  pyproject = true;
+```
