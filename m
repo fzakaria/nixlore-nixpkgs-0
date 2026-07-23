@@ -1,15 +1,17 @@
-From: "vherrmann" <vherrmann@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyzhuyin: init at 0.0.3
-Date: Thu, 23 Jul 2026 17:21:03 +0000
-Message-ID: <520203.c5061335374@nixpkgs.nixlore.dev>
-In-Reply-To: <520203@nixpkgs.nixlore.dev>
-References: <520203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modular-services: document VM test best practices
+Date: Thu, 23 Jul 2026 22:07:47 +0000
+Message-ID: <520118.r4768571172@nixpkgs.nixlore.dev>
+In-Reply-To: <520118@nixpkgs.nixlore.dev>
+References: <520118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520203#issuecomment-5061335374
-X-GitHub-Login: vherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520118#pullrequestreview-4768571172
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New PR at #544934
+Approved.
+
+Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
