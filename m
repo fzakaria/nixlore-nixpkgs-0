@@ -1,26 +1,51 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] emacs: refactor withPackages test and add more tests
-Date: Thu, 23 Jul 2026 02:29:12 +0000
-Message-ID: <544747.rc3635169209@nixpkgs.nixlore.dev>
-In-Reply-To: <544747.patch.a1f4109bfc9d@nixpkgs.nixlore.dev>
-References: <544747@nixpkgs.nixlore.dev> <544747.patch.a1f4109bfc9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.frictionless: switch to pytest 9.0
+Date: Thu, 23 Jul 2026 02:35:51 +0000
+Message-ID: <544748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544747#discussion_r3635169209
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544748
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/wrapper-test.nix b/pkgs/applications/editors/emacs/build-support/wrapper-test.nix
-> @@ -31,5 +87,27 @@ runCommand "test-emacs-withPackages-wrapper"
->      # test that https://debbugs.gnu.org/cgi/bugreport.cgi?bug=81105 is fixed or worked around
->      emacs --batch --eval='(progn (package-activate-all) (info "(magit)Top"))'
->  
-> +    # launch a non-batch Emacs
-> +    dtach -n ./non-batch-emacs emacs --no-window-system
+Without it, tests fail in setup phase when configuring fixtures.
+Probably some incompatibility issue with pytest + pytest-lazy-fixtures
+combination.
 
-This is inspired by `nix-doom-emacs-unstraightened`'s [test][1].  Thanks @marienz!
+## Things done
 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-[1]: https://github.com/marienz/nix-doom-emacs-unstraightened/blob/1243945a16257b7237cf53528a6db7bfe6cd7049/checks.nix#L73-L79
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544748
+base-commit: 017b3bcdcee8ee14213d30ba09801918836cbfb8
