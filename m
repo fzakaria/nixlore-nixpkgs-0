@@ -1,15 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] frankenphp: 1.12.4 -> 1.12.5
-Date: Thu, 23 Jul 2026 19:24:42 +0000
-Message-ID: <544915.c5062461613@nixpkgs.nixlore.dev>
-In-Reply-To: <544915@nixpkgs.nixlore.dev>
-References: <544915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stackit-objectstorage: 1.4.0 -> 1.5.0
+Date: Thu, 23 Jul 2026 19:25:07 +0000
+Message-ID: <544945.merged.1784834707@nixpkgs.nixlore.dev>
+In-Reply-To: <544945@nixpkgs.nixlore.dev>
+References: <544945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544915#issuecomment-5062461613
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544945
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as e26f37cbe20b1f1c0566c3d7eec651c78114be43.
