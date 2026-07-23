@@ -1,15 +1,27 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyzhuyin: init at 0.0.3
-Date: Thu, 23 Jul 2026 22:19:27 +0000
-Message-ID: <544934.c5064099246@nixpkgs.nixlore.dev>
-In-Reply-To: <544934@nixpkgs.nixlore.dev>
-References: <544934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moonshine: init at 0.13.5
+Date: Thu, 23 Jul 2026 22:19:33 +0000
+Message-ID: <544596.rc3641736879@nixpkgs.nixlore.dev>
+In-Reply-To: <544596.rc3638675369@nixpkgs.nixlore.dev>
+References: <544596@nixpkgs.nixlore.dev> <544596.rc3638675369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544934#issuecomment-5064099246
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544596#discussion_r3641736879
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should have two commits- one establishing yourself as a maintainer (following [`maintainers/README.md`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer)), followed by one establishing the package.
+> diff --git a/pkgs/by-name/mo/moonshine/package.nix b/pkgs/by-name/mo/moonshine/package.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +  versionCheckHook,
+> +  vulkan-loader,
+> +  wayland,
+> +}:
+> +
+> +let
+> +  # Fetch the C++ sources of inputtino explicitly since the inputtino-sys crate requires them to be present.
+> +  # Revision matches Cargo.lock
+
+fine for me for the moment :)
