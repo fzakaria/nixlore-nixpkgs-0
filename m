@@ -1,12 +1,12 @@
 From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.stone: 3.5.2 -> 3.5.3
-Date: Thu, 23 Jul 2026 18:02:48 +0000
-Message-ID: <543791.c5061712930@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 18:29:07 +0000
+Message-ID: <543791.c5061965046@nixpkgs.nixlore.dev>
 In-Reply-To: <543791@nixpkgs.nixlore.dev>
 References: <543791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543791#issuecomment-5061712930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543791#issuecomment-5061965046
 X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 543791`
 Commit: [`d398c58ef9f1f46c9ac59101dc8cfe5eea3d56ea`](https://github.com/NixOS/nixpkgs/commit/d398c58ef9f1f46c9ac59101dc8cfe5eea3d56ea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d398c58ef9f1f46c9ac59101dc8cfe5eea3d56ea..pull/543791/head))
 Merge: [`db26fdf69cf3d0f5cbf493209641ff94b6e19509`](https://github.com/NixOS/nixpkgs/commit/db26fdf69cf3d0f5cbf493209641ff94b6e19509)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30022181954/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30008537868/attempts/1
 
 ---
 ### `x86_64-linux`
