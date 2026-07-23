@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smithy-language-server: init at 0.9.0
-Date: Wed, 22 Jul 2026 12:32:56 +0000
-Message-ID: <523679.c5045805614@nixpkgs.nixlore.dev>
-In-Reply-To: <523679@nixpkgs.nixlore.dev>
-References: <523679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk2: set meta.problems
+Date: Thu, 23 Jul 2026 23:25:50 +0000
+Message-ID: <523738.c5064513000@nixpkgs.nixlore.dev>
+In-Reply-To: <523738@nixpkgs.nixlore.dev>
+References: <523738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523679#issuecomment-5045805614
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523738#issuecomment-5064513000
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544533
+Since it doesn't look like this approach will work, I suggest we go ahead and implement my proposal to turn gtk2 into an empty shell: https://github.com/NixOS/nixpkgs/pull/545066
