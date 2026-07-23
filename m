@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] h2o: backport 2.3.0-rolling-2026-06-26 fixing CVE 2026-44452
-Date: Thu, 23 Jul 2026 13:00:03 +0000
-Message-ID: <544241.rc3638254279@nixpkgs.nixlore.dev>
-In-Reply-To: <544241.patch.f01dd81226bc@nixpkgs.nixlore.dev>
-References: <544241@nixpkgs.nixlore.dev> <544241.patch.f01dd81226bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atuin: source bash-preexec for bash integration
+Date: Thu, 23 Jul 2026 13:00:22 +0000
+Message-ID: <544253.c5058670656@nixpkgs.nixlore.dev>
+In-Reply-To: <544253@nixpkgs.nixlore.dev>
+References: <544253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544241#discussion_r3638254279
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544253#issuecomment-5058670656
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
-> @@ -61,9 +63,11 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      zlib
->      wslay
-> -  ];
-> +  ]
-> +  ++ lib.optional withBrotli brotli;
->  
->    cmakeFlags = [
-> +    "-DWITH_BROTLI=${if withBrotli then "ON" else "OFF"}"
+atuin is broken out of the box.
 
-Please use the lib cmake helpers.
+Why don't we fix it and once atuin fixes it upstream let's remove it?
