@@ -1,38 +1,63 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "jjramsey" <jjramsey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] electron-source: fix build with node_openssl_path
-Date: Thu, 23 Jul 2026 12:51:06 +0000
-Message-ID: <544849.patch.b48b3d94a9c4@nixpkgs.nixlore.dev>
-In-Reply-To: <544849@nixpkgs.nixlore.dev>
-References: <544849@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_Workrave_1.10.54_=E2=86=92_1.11.0?=
+Date: Thu, 23 Jul 2026 12:53:48 +0000
+Message-ID: <544850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544849/commits/b48b3d94a9c430895ee2eaf4e3016c5c39b35dab
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544850
+X-GitHub-Login: jjramsey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-using boringssl. It has been backported to version 41 and 42.
----
- pkgs/development/tools/electron/common.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
-index 33d0ef16b06a..15b6c1d67e6f 100644
---- a/pkgs/development/tools/electron/common.nix
-+++ b/pkgs/development/tools/electron/common.nix
-@@ -231,13 +231,11 @@ in
-     v8_expose_public_symbols = true;
-     enable_linux_installer = false;
-     enable_pdf_save_to_drive = false;
-+    node_openssl_path = "//third_party/boringssl";
-   }
-   // lib.optionalAttrs (lib.versionOlder info.version "43") {
-     enterprise_cloud_content_analysis = false;
-   }
--  // lib.optionalAttrs (lib.versionAtLeast info.version "43") {
--    node_openssl_path = "//third_party/boringssl";
--  }
-   // {
- 
-     # other
+- Unstable (26.11)
+
+### Package name
+
+Workrave 
+
+### Upstream version
+
+1.11.0
+
+### Nixpkgs version
+
+1.10.54
+
+### Changelog
+
+https://github.com/rcaelers/workrave/blob/main/NEWS
+
+### Additional context
+
+I would highly recommend using this as a starting point for any Workrave upgrade: https://github.com/jjramsey/workrave-prerelease-nix-flake
+
+Indeed, I would prefer it, because that way, my flake would become obsolete, and I could leave maintenance of the Workrave package to its actual maintainers. It would also finally fix issue https://github.com/NixOS/nixpkgs/issues/420671.
+
+### Notify maintainers
+
+@prikhi
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/544850
