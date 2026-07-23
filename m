@@ -1,51 +1,62 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] suil: remove gtk 2 support
-Date: Thu, 23 Jul 2026 02:12:57 +0000
-Message-ID: <544746.patch.a8ec42c929cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pcmanfm: remove gtk 2 support
+Date: Thu, 23 Jul 2026 02:12:58 +0000
+Message-ID: <544746.patch.a2ba8dd70df0@nixpkgs.nixlore.dev>
 In-Reply-To: <544746@nixpkgs.nixlore.dev>
 References: <544746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544746/commits/a8ec42c929cc891dce027aec06c41e79a596c99a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544746/commits/a2ba8dd70df0f7b9405f91011bc7fa08f98ab7d0
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 gtk 2 is unmaintained upstream and is being removed from Nixpkgs where
-possible. gtk 2 being disabled is already the default, so there's little
-reason to keep the support around.
+possible. gtk 3 is already the default, so there's little reason to keep
+the support around.
 ---
- pkgs/by-name/su/suil/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/by-name/pc/pcmanfm/package.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/su/suil/package.nix b/pkgs/by-name/su/suil/package.nix
-index 9a234b973c1b..e884f08fd9cb 100644
---- a/pkgs/by-name/su/suil/package.nix
-+++ b/pkgs/by-name/su/suil/package.nix
-@@ -16,8 +16,6 @@
-   lv2,
- 
-   # options
--  withGtk2 ? false,
+diff --git a/pkgs/by-name/pc/pcmanfm/package.nix b/pkgs/by-name/pc/pcmanfm/package.nix
+index ed916d3ffb9b..6eaa493ed6ba 100644
+--- a/pkgs/by-name/pc/pcmanfm/package.nix
++++ b/pkgs/by-name/pc/pcmanfm/package.nix
+@@ -11,17 +11,13 @@
+   pkg-config,
+   wrapGAppsHook3,
+   adwaita-icon-theme,
+-  withGtk3 ? true,
 -  gtk2,
-   withGtk3 ? true,
    gtk3,
-   withQt5 ? true,
-@@ -51,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+   gettext,
+   nix-update-script,
+ }:
  
-   mesonFlags = [
--    (mesonEnable "gtk2" withGtk2)
-+    (mesonEnable "gtk2" false)
-     (mesonEnable "gtk3" withGtk3)
-     (mesonEnable "qt5" withQt5)
-     (mesonEnable "x11" withX11)
-@@ -60,7 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+ let
+-  libfm' = libfm.override { inherit withGtk3; };
+-  gtk = if withGtk3 then gtk3 else gtk2;
+-  inherit (lib) optional;
++  libfm' = libfm.override { withGtk3 = true; };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pcmanfm";
+@@ -43,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    buildInputs = [
-     lv2
-   ]
--  ++ lib.optionals withGtk2 [ gtk2 ]
-   ++ lib.optionals withGtk3 [ gtk3 ]
-   ++ lib.optionals withQt5 (
-     with qt5;
+     glib
+-    gtk
++    gtk3
+     libfm'
+     libx11
+     pango
+@@ -52,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   env.ACLOCAL = "aclocal -I ${gettext}/share/gettext/m4";
+ 
+-  configureFlags = optional withGtk3 "--with-gtk=3";
++  configureFlags = [ "--with-gtk=3" ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
