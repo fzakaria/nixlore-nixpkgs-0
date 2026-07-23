@@ -1,51 +1,51 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] various: remove gtk2 support where it is off by default
-Date: Thu, 23 Jul 2026 02:12:56 +0000
-Message-ID: <544746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] suil: remove gtk 2 support
+Date: Thu, 23 Jul 2026 02:12:57 +0000
+Message-ID: <544746.patch.a8ec42c929cc@nixpkgs.nixlore.dev>
+In-Reply-To: <544746@nixpkgs.nixlore.dev>
+References: <544746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544746/commits/a8ec42c929cc891dce027aec06c41e79a596c99a
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gtk 2 has been end of life upstream for a long time, and is in the slow process of being removed from Nixpkgs (#410814). these packages already do not default to gtk 2, so this changes ≈nothing and just drops support for gtk 2 where it's not needed.
-
-if one of the users thinks its really worth keeping around for a while, we can drop any of these commits. there just doesn't seem to be obvious utility to do so since it was already disabled by default.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+gtk 2 is unmaintained upstream and is being removed from Nixpkgs where
+possible. gtk 2 being disabled is already the default, so there's little
+reason to keep the support around.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544746
-base-commit: d0f7f5759c3c0ef348c999a0b96eb03071a53f48
+ pkgs/by-name/su/suil/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/su/suil/package.nix b/pkgs/by-name/su/suil/package.nix
+index 9a234b973c1b..e884f08fd9cb 100644
+--- a/pkgs/by-name/su/suil/package.nix
++++ b/pkgs/by-name/su/suil/package.nix
+@@ -16,8 +16,6 @@
+   lv2,
+ 
+   # options
+-  withGtk2 ? false,
+-  gtk2,
+   withGtk3 ? true,
+   gtk3,
+   withQt5 ? true,
+@@ -51,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   mesonFlags = [
+-    (mesonEnable "gtk2" withGtk2)
++    (mesonEnable "gtk2" false)
+     (mesonEnable "gtk3" withGtk3)
+     (mesonEnable "qt5" withQt5)
+     (mesonEnable "x11" withX11)
+@@ -60,7 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     lv2
+   ]
+-  ++ lib.optionals withGtk2 [ gtk2 ]
+   ++ lib.optionals withGtk3 [ gtk3 ]
+   ++ lib.optionals withQt5 (
+     with qt5;
