@@ -1,54 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.darabonba-core: 1.0.7 -> 1.0.8
-Date: Thu, 23 Jul 2026 18:11:02 +0000
-Message-ID: <544946.patch.6e9013050406@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.alibabacloud-tea-openapi: 0.4.4 -> 0.4.5
+Date: Thu, 23 Jul 2026 18:11:03 +0000
+Message-ID: <544946.patch.eab3f7a43e54@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/6e9013050406cb5753e03d156bcde0adc09603fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/eab3f7a43e54bd3072685cacd4529757b147a9be
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aliyun/tea-python/blob/master/ChangeLog.md
 ---
- pkgs/development/python-modules/darabonba-core/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/alibabacloud-tea-openapi/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/darabonba-core/default.nix b/pkgs/development/python-modules/darabonba-core/default.nix
-index 00b697641aca..418aa9f4360f 100644
---- a/pkgs/development/python-modules/darabonba-core/default.nix
-+++ b/pkgs/development/python-modules/darabonba-core/default.nix
-@@ -6,11 +6,12 @@
-   fetchPypi,
-   requests,
-   setuptools,
-+  websocket-client,
- }:
+diff --git a/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix b/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
+index 2c59b457f730..d4000e6099d1 100644
+--- a/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
++++ b/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
+@@ -12,13 +12,13 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "darabonba-core";
--  version = "1.0.7";
-+  version = "1.0.8";
+   pname = "alibabacloud-tea-openapi";
+-  version = "0.4.4";
++  version = "0.4.5";
    pyproject = true;
  
-   __structuredAttrs = true;
-@@ -18,7 +19,7 @@ buildPythonPackage (finalAttrs: {
    src = fetchPypi {
-     pname = "darabonba_core";
+     pname = "alibabacloud_tea_openapi";
      inherit (finalAttrs) version;
--    hash = "sha256-wt4u4mBoK0wIyexneT3maivfMWNjuRZfFSuayqFrTcM=";
-+    hash = "sha256-8WYZYLNo40LT02Q0voLSZLcKAcSehDkh2KTazSFzdq4=";
+-    hash = "sha256-GwkXvAPNSUF9pklF6ScxcW1T4uuHB7I19U5Ft0cyIc4=";
++    hash = "sha256-dfofQ2CkbkH1v1+NSRflLvtvZIhYObwTKMNVkGcMl7k=";
    };
  
-   build-system = [ setuptools ];
-@@ -27,6 +28,7 @@ buildPythonPackage (finalAttrs: {
-     aiohttp
-     alibabacloud-tea
-     requests
-+    websocket-client
-   ];
- 
-   pythonImportsCheck = [ "Tea" ];
+   pythonRelaxDeps = [ "cryptography" ];
