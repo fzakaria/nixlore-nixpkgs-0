@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] di-tui: 1.14.0 -> 1.15.0
-Date: Thu, 23 Jul 2026 19:33:21 +0000
-Message-ID: <544753.r4767510863@nixpkgs.nixlore.dev>
-In-Reply-To: <544753@nixpkgs.nixlore.dev>
-References: <544753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmux: 0.8.0 -> 0.9.0
+Date: Thu, 23 Jul 2026 19:33:39 +0000
+Message-ID: <544787.r4767513365@nixpkgs.nixlore.dev>
+In-Reply-To: <544787@nixpkgs.nixlore.dev>
+References: <544787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544753#pullrequestreview-4767510863
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544787#pullrequestreview-4767513365
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
