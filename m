@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trurl: fix tests with curl 8.21.0
-Date: Thu, 23 Jul 2026 13:58:33 +0000
-Message-ID: <543973.c5059284207@nixpkgs.nixlore.dev>
-In-Reply-To: <543973@nixpkgs.nixlore.dev>
-References: <543973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] listmonk: fix hash after upstream tag was moved
+Date: Thu, 23 Jul 2026 14:01:20 +0000
+Message-ID: <543891.merged.1784815280@nixpkgs.nixlore.dev>
+In-Reply-To: <543891@nixpkgs.nixlore.dev>
+References: <543891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543973#issuecomment-5059284207
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543891
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #544865
+Merged into master as 0989e8e0d2b7d6bbe3900ff042d04fe6e2380688.
