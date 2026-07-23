@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig.fetchDeps: fix zig 0.16.0 builds
-Date: Thu, 23 Jul 2026 20:17:17 +0000
-Message-ID: <544920.rc3641111979@nixpkgs.nixlore.dev>
-In-Reply-To: <544920.rc3640560770@nixpkgs.nixlore.dev>
-References: <544920@nixpkgs.nixlore.dev> <544920.rc3640560770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterjs-server: 1.2.5 -> 1.3.1
+Date: Thu, 23 Jul 2026 20:17:34 +0000
+Message-ID: <544923.merged.1784837854@nixpkgs.nixlore.dev>
+In-Reply-To: <544923@nixpkgs.nixlore.dev>
+References: <544923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544920#discussion_r3641111979
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544923
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/fetcher.nix b/pkgs/development/compilers/zig/fetcher.nix
-> @@ -24,6 +24,13 @@ runCommand "${name}-zig-deps"
-> [...]
->      export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
->  
-> +    # create some dir in the zig cache
-> +    # to work around: https://codeberg.org/ziglang/zig/issues/31964 and https://codeberg.org/ziglang/zig/issues/35264
-> +    # affecting zig 0.16.0
-> +    ${lib.optionalString (
-> +      lib.versions.majorMinor zig.version == "0.16"
-> +    ) "mkdir -p $ZIG_GLOBAL_CACHE_DIR/tmp"}
-
-Yes, that should work. Though you might have to wrap `lib.optionalString (...) ""` with parentheses.
+Merged into master as b5406758e60d44a6b12ea09ae112f8b1f550ce9e.
