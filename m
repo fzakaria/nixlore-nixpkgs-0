@@ -1,24 +1,67 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tyce Herrman" <Tyce.Herrman@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] commitizen: 4.13.9 -> 4.16.4
-Date: Thu, 23 Jul 2026 10:27:57 +0000
-Message-ID: <544829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] commitizen: 4.13.9 -> 4.16.4
+Date: Thu, 23 Jul 2026 10:27:58 +0000
+Message-ID: <544829.patch.3a4d5daa0c8c@nixpkgs.nixlore.dev>
+In-Reply-To: <544829@nixpkgs.nixlore.dev>
+References: <544829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544829/commits/3a4d5daa0c8ce7058fa2c9bac7f22e0019f8d15f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539725.
+Release: https://github.com/commitizen-tools/commitizen/releases/tag/v4.16.4
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Refresh the uv_build postPatch match for upstream pyproject.toml.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Add git to the wrapped runtime PATH because commitizen 4.16.4 now invokes git directly during config discovery, which is reached by cz version.
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: OpenAI Codex (GPT-5)
+(cherry picked from commit 7c284298731bffda8df711307f17218e0d5ee105)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544829
-base-commit: 31dce4f408795aad7ca386b46adbd8897c5ef622
+ pkgs/by-name/co/commitizen/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/commitizen/package.nix b/pkgs/by-name/co/commitizen/package.nix
+index 9bbdda3ad1bd..8eb4bf5fb525 100644
+--- a/pkgs/by-name/co/commitizen/package.nix
++++ b/pkgs/by-name/co/commitizen/package.nix
+@@ -12,19 +12,19 @@
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "commitizen";
+-  version = "4.13.9";
++  version = "4.16.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "commitizen-tools";
+     repo = "commitizen";
+     tag = "v${version}";
+-    hash = "sha256-bT154qRnZCf3StYs+acv4Be/SUCA5ovGjY/j2EDmUEc=";
++    hash = "sha256-lVc1Kdy/IWRa8uoPZfOSSa379bDDknE3dpm0U7DVv0s=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "uv_build >= 0.9.17, <0.10.0" "uv-build"
++      --replace-fail "uv_build >= 0.9.17, <0.12" "uv-build"
+   '';
+ 
+   pythonRelaxDeps = [
+@@ -54,6 +54,13 @@ python3Packages.buildPythonPackage rec {
+     tomlkit
+   ];
+ 
++  makeWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [ gitMinimal ])
++  ];
++
+   nativeCheckInputs = [
+     gitMinimal
+     versionCheckHook
