@@ -1,38 +1,61 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] ffmpeg-normalize: use pythonRelaxDeps
-Date: Thu, 23 Jul 2026 18:10:45 +0000
-Message-ID: <544946.patch.8468a2cc6310@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] dnsx: 1.2.3 -> 1.3.0
+Date: Thu, 23 Jul 2026 18:10:46 +0000
+Message-ID: <544946.patch.8802b409b1c8@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/8468a2cc63106c90f96c0d23981f4fde24680664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/8802b409b1c83bfe17707579b66abf61c5f01026
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/projectdiscovery/dnsx/releases/tag/v1.3.0
 ---
- pkgs/by-name/ff/ffmpeg-normalize/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/dn/dnsx/package.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/ff/ffmpeg-normalize/package.nix b/pkgs/by-name/ff/ffmpeg-normalize/package.nix
-index 8944f7bda4c9..6cc041bf6f3b 100644
---- a/pkgs/by-name/ff/ffmpeg-normalize/package.nix
-+++ b/pkgs/by-name/ff/ffmpeg-normalize/package.nix
-@@ -27,12 +27,9 @@ python3Packages.buildPythonApplication rec {
-     ]
-     ++ [ ffmpeg ];
+diff --git a/pkgs/by-name/dn/dnsx/package.nix b/pkgs/by-name/dn/dnsx/package.nix
+index cd8d26cb4454..c26ba739c201 100644
+--- a/pkgs/by-name/dn/dnsx/package.nix
++++ b/pkgs/by-name/dn/dnsx/package.nix
+@@ -7,33 +7,24 @@
  
--  postPatch = with python3Packages; ''
--    substituteInPlace pyproject.toml \
--      --replace-fail \
--      'colorlog==6.7.0' \
--      'colorlog==${colorlog.version}'
--  '';
-+  pythonRelaxDeps = [
-+    "colorlog"
-+  ];
+ buildGoModule (finalAttrs: {
+   pname = "dnsx";
+-  version = "1.2.3";
++  version = "1.3.0";
  
-   checkPhase = ''
-     runHook preCheck
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
+     repo = "dnsx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XtjNdqUS1l6Ct5s+OXmmwvpuckKTaHD2S4tn39Tvf1Y=";
++    hash = "sha256-325pwIcI8YjHA1K+gF3NA1LCP9dyZRJW4eKxm2AQyB8=";
+   };
+ 
+-  vendorHash = "sha256-ng0S/oFnrSlJ6a2UIZ3IrZx0Tb8Mru9BOuHBqH/1ctU=";
++  vendorHash = "sha256-ep9IN/aPWy4N5HADh4U5T6XeBnm0YB5Tv8yeaqBxZi0=";
+ 
+   subPackages = [ "cmd/dnsx" ];
+ 
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-  ];
++  ldflags = [ "-s" ];
+ 
+   # Tests require network access
+   doCheck = false;
+ 
+-  doInstallCheck = true;
+-
+-  versionCheckProgramArg = "-version";
+-
+   meta = {
+     description = "Fast and multi-purpose DNS toolkit";
+     longDescription = ''
