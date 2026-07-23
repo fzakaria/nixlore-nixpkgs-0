@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ZenIsBestWolf" <ZenIsBestWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bees: add missing verbosity level 8
-Date: Wed, 22 Jul 2026 11:06:39 +0000
-Message-ID: <459862.merged.1784718399@nixpkgs.nixlore.dev>
-In-Reply-To: <459862@nixpkgs.nixlore.dev>
-References: <459862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] baballonia: init at 1.1.0.8
+Date: Thu, 23 Jul 2026 21:51:32 +0000
+Message-ID: <459868.closed.1784843492@nixpkgs.nixlore.dev>
+In-Reply-To: <459868@nixpkgs.nixlore.dev>
+References: <459868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459862
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459868
+X-GitHub-Login: ZenIsBestWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe84a7873522be130aa115bdc24b0bce4bd3373e.
+Closed without merging.
