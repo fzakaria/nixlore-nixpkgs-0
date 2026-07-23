@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godotpcktool: 2.2 -> 2.3
-Date: Thu, 23 Jul 2026 18:19:58 +0000
-Message-ID: <544197.merged.1784830798@nixpkgs.nixlore.dev>
-In-Reply-To: <544197@nixpkgs.nixlore.dev>
-References: <544197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earlybird: 4.6.0 -> 4.6.1
+Date: Thu, 23 Jul 2026 18:20:04 +0000
+Message-ID: <544356.r4766958880@nixpkgs.nixlore.dev>
+In-Reply-To: <544356@nixpkgs.nixlore.dev>
+References: <544356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544356#pullrequestreview-4766958880
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 508e2d0c3765d8c743d2eabdefbd4d5de2d803df.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
