@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] rbspy: 0.49.0 -> 0.50.0
-Date: Thu, 23 Jul 2026 18:10:05 +0000
-Message-ID: <544946.patch.508ffed548c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] vigra: fix hdf5 discovery
+Date: Thu, 23 Jul 2026 18:10:06 +0000
+Message-ID: <544946.patch.1ab28c9c7859@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/508ffed548c9131cbd302fea13682035005ef74e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/1ab28c9c7859fdc65d73ab3241fdfce8f4ea9a74
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rb/rbspy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The vigra package currently claims hdf5 not foun
+due to szip supporch check HDF5_SZLIB_OK not passing.
 
-diff --git a/pkgs/by-name/rb/rbspy/package.nix b/pkgs/by-name/rb/rbspy/package.nix
-index dbdbea6f7eda..267420b6c609 100644
---- a/pkgs/by-name/rb/rbspy/package.nix
-+++ b/pkgs/by-name/rb/rbspy/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rbspy";
--  version = "0.49.0";
-+  version = "0.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "rbspy";
-     repo = "rbspy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-H4SFivaMmRvAhJy5n/QZ1dHFRfYywrpABMl1A9waYzo=";
-+    hash = "sha256-rDPaG6cT+1IJ8Q0iYU3e+XPBr9gufQyOb682LJguhDs=";
-   };
- 
--  cargoHash = "sha256-NtUJxQTRmXsI76DjJ43UfBf9FskFk/gehw5STcuQEuQ=";
-+  cargoHash = "sha256-YiPfjLVYfn38t9wfhWiagUQvWZuOjRdxm7RzG5S9IeU=";
- 
-   doCheck = true;
- 
+Szip support has been added to the hdf5 package
+with commit 96e0d84b53f9 ("hdf5: enable szip with libaec"),
+and vigra's FindHDF5.cmake is aware of that by testing with H5pubconf.h.
+What fails the HDF5_SZLIB_OK check happens to be szip not presented,
+which is not quite sensible as vigra itself doesn't use szip.
+
+Before fixing from the upstream, let's present szip and please the check
+Here, libaec is a FOSS implementation of the unfree szip.
+---
+ pkgs/by-name/vi/vigra/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/vi/vigra/package.nix b/pkgs/by-name/vi/vigra/package.nix
+index c095fbf53c01..23d0a049a14e 100644
+--- a/pkgs/by-name/vi/vigra/package.nix
++++ b/pkgs/by-name/vi/vigra/package.nix
+@@ -7,6 +7,7 @@
+   fftw,
+   fftwSinglePrec,
+   hdf5,
++  libaec,
+   libjpeg,
+   libpng,
+   libtiff,
+@@ -43,6 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
+     (hdf5.override {
+       apiVersion = "v110";
+     })
++    # Satisfy the HDF5_SZLIB_OK check in the source's config/FindHDF5.cmake
++    # libaec is a drop-in replacement of szip.
++    libaec
+     libjpeg
+     libpng
+     libtiff
