@@ -1,12 +1,12 @@
 From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.cyclopts: 4.21.0 -> 4.22.0
-Date: Thu, 23 Jul 2026 18:30:01 +0000
-Message-ID: <543732.c5061973065@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 18:30:19 +0000
+Message-ID: <543732.c5061975678@nixpkgs.nixlore.dev>
 In-Reply-To: <543732@nixpkgs.nixlore.dev>
 References: <543732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543732#issuecomment-5061973065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543732#issuecomment-5061975678
 X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,29 +20,32 @@ Command: `nixpkgs-review pr 543732`
 Commit: [`6db7bf1d6e10126b85dd941b9f8a3700d82eede9`](https://github.com/NixOS/nixpkgs/commit/6db7bf1d6e10126b85dd941b9f8a3700d82eede9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6db7bf1d6e10126b85dd941b9f8a3700d82eede9..pull/543732/head))
 Merge: [`f5ae2d2d0b437d6ffb2933a815e478893cef86c2`](https://github.com/NixOS/nixpkgs/commit/f5ae2d2d0b437d6ffb2933a815e478893cef86c2)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30024849646/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30007476788/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :x: 5 packages failed to build:
+  :x: 11 packages failed to build:
 
+- ha-mcp
 - mcp-nixos
 - music-assistant
+- oterm
+- pdf-mcp
 - python313Packages.emmiai-noether
 - python313Packages.prefect
 - python314Packages.emmiai-noether
+- python314Packages.fastmcp
+- python314Packages.pylitterbot
+- tests.home-assistant-components.litterrobot
 
-  :white_check_mark: 27 packages built:
+  :white_check_mark: 21 packages built:
 
 - ark-pixel-font
 - bambuddy
 - connect-box
 - ghcherry
-- ha-mcp
-- oterm
 - past-time
-- pdf-mcp
 - prefect
 - python313Packages.connect-box3
 - python313Packages.cyclopts
@@ -55,13 +58,10 @@ Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/3002484
 - python314Packages.connect-box3
 - python314Packages.cyclopts
 - python314Packages.fast-simplification
-- python314Packages.fastmcp
 - python314Packages.gstools
 - python314Packages.prefect
 - python314Packages.pykrige
-- python314Packages.pylitterbot
 - python314Packages.pyvista
-- tests.home-assistant-components.litterrobot
 
 ---
 ### `aarch64-linux`
@@ -107,20 +107,19 @@ Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/3002484
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 10 packages failed to build:
+  :x: 9 packages failed to build:
 
 - ha-mcp
 - mcp-nixos
 - oterm
 - pdf-mcp
 - python313Packages.emmiai-noether
-- python313Packages.fastmcp
 - python313Packages.pylitterbot
 - python314Packages.emmiai-noether
 - python314Packages.fastmcp
 - python314Packages.pylitterbot
 
-  :white_check_mark: 20 packages built:
+  :white_check_mark: 21 packages built:
 
 - ark-pixel-font
 - bambuddy
@@ -131,6 +130,7 @@ Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/3002484
 - python313Packages.connect-box3
 - python313Packages.cyclopts
 - python313Packages.fast-simplification
+- python313Packages.fastmcp
 - python313Packages.gstools
 - python313Packages.prefect
 - python313Packages.pykrige
