@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] audible-cli: 0.3.3 -> 0.4.0
-Date: Thu, 23 Jul 2026 10:04:32 +0000
-Message-ID: <544826.closed.1784801072@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 10:04:34 +0000
+Message-ID: <544826.reopened.1784801074@nixpkgs.nixlore.dev>
 In-Reply-To: <544826@nixpkgs.nixlore.dev>
 References: <544826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
