@@ -1,34 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli-extensions.vm-repair: 2.2.0 -> 2.2.1
-Date: Thu, 23 Jul 2026 09:22:57 +0000
-Message-ID: <544820.patch.9fe606207490@nixpkgs.nixlore.dev>
-In-Reply-To: <544820@nixpkgs.nixlore.dev>
-References: <544820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] docker: 29.6.1 -> 29.6.2
+Date: Thu, 23 Jul 2026 09:29:22 +0000
+Message-ID: <544821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544820/commits/9fe6062074901e4ad951d44e74a13d0caa1e7995
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544821
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #544061.
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index b19475fac5dd..92d95ced7137 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -345,9 +345,9 @@
- 
-   vm-repair = mkAzExtension rec {
-     pname = "vm-repair";
--    version = "2.2.0";
-+    version = "2.2.1";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/vm_repair-${version}-py2.py3-none-any.whl";
--    hash = "sha256-ppsK4rJa/nFFkO2XJvjnK0PIRp9/haVwWfqfF7oN5WQ=";
-+    hash = "sha256-k/6ATtYT2YXaHm5nbb0Tf7xE98Oz9svRlbjodCOOuo8=";
-     description = "Support for repairing Azure Virtual Machines";
-     propagatedBuildInputs = with python3Packages; [ opencensus ];
-     meta.maintainers = [ ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544821
+base-commit: 0aa47872920ab9998bf4478fb1516647066025be
