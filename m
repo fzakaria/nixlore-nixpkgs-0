@@ -1,28 +1,15 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 1.48.0 -> 1.49.0
-Date: Thu, 23 Jul 2026 11:03:37 +0000
-Message-ID: <544834.c5057653666@nixpkgs.nixlore.dev>
-In-Reply-To: <544834@nixpkgs.nixlore.dev>
-References: <544834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-edit: 0.13.11 -> 0.13.13
+Date: Thu, 23 Jul 2026 11:04:21 +0000
+Message-ID: <544702.merged.1784804661@nixpkgs.nixlore.dev>
+In-Reply-To: <544702@nixpkgs.nixlore.dev>
+References: <544702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544834#issuecomment-5057653666
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544702
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 544834`
-Commit: `aef95f8fc0df41603dc7208a2975f9a1a3675004`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- bomly
-- syft
+Merged into master as 67296d631eee469546623c021f8f6844811c150a.
