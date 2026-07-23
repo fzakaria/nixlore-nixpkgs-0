@@ -1,87 +1,53 @@
 From: "Caspersonn" <lucakasper8@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.marklas: init at 0.8.6
-Date: Thu, 23 Jul 2026 13:17:17 +0000
-Message-ID: <544855.patch.af0e77dbc756@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.textual-image: 0.12.0 -> 0.13.2
+Date: Thu, 23 Jul 2026 13:17:18 +0000
+Message-ID: <544855.patch.dbd036099f6f@nixpkgs.nixlore.dev>
 In-Reply-To: <544855@nixpkgs.nixlore.dev>
 References: <544855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544855/commits/af0e77dbc756f2495c1cfe8a72e087c347cb9858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544855/commits/dbd036099f6f6305d74bde83d95b9fb52d817801
 X-GitHub-Login: Caspersonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/marklas/default.nix        | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/marklas/default.nix
+ pkgs/development/python-modules/textual-image/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marklas/default.nix b/pkgs/development/python-modules/marklas/default.nix
-new file mode 100644
-index 000000000000..95722dc6a613
---- /dev/null
-+++ b/pkgs/development/python-modules/marklas/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  uv-build,
-+
-+  # dependencies
-+  mistune,
-+
-+  # tests
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "marklas";
-+  version = "0.8.6";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "byExist";
-+    repo = "marklas";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-vzjU1a/uWho9SpPO7RC3fgs3iXnh8BD3uCLTnZge2Po=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.9.21,<0.10.0" "uv_build>=0.9.21"
-+  '';
-+
-+  build-system = [ uv-build ];
-+
-+  dependencies = [ mistune ];
-+
-+  pythonImportsCheck = [ "marklas" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  meta = {
-+    description = "Bidirectional converter between GitHub Flavored Markdown and Atlassian Document Format";
-+    homepage = "https://github.com/byExist/marklas";
-+    changelog = "https://github.com/byExist/marklas/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ caspersonn ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 78a390a9fdd2..e93b5e3dae74 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10119,6 +10119,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/textual-image/default.nix b/pkgs/development/python-modules/textual-image/default.nix
+index a4f3bb38a68d..18ebf2edf298 100644
+--- a/pkgs/development/python-modules/textual-image/default.nix
++++ b/pkgs/development/python-modules/textual-image/default.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
  
-   markitdown = callPackage ../development/python-modules/markitdown { };
+   # build-system
+-  setuptools,
++  hatchling,
  
-+  marklas = callPackage ../development/python-modules/marklas { };
-+
-   marko = callPackage ../development/python-modules/marko { };
+   # dependencies
+   rich,
+@@ -18,7 +18,7 @@
  
-   markuppy = callPackage ../development/python-modules/markuppy { };
+ buildPythonPackage (finalAttrs: {
+   pname = "textual-image";
+-  version = "0.12.0";
++  version = "0.13.2";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -26,10 +26,10 @@ buildPythonPackage (finalAttrs: {
+     owner = "lnqs";
+     repo = "textual-image";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-W0f9ZnSZ58XqiPnr9SZEv22EE4yCsvXcgNA8eJebJQo=";
++    hash = "sha256-7TPng2rBYVY1r7Y1pkSZYo4r+MdyD8HzqJAMpzyNqZE=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     pillow
