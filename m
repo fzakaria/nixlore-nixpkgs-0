@@ -1,49 +1,126 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "0xda157" <da157@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makeAutostartItem: use extendMkDerivation
-Date: Thu, 23 Jul 2026 18:19:52 +0000
-Message-ID: <544951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeAutostartItem: use extendMkDerivation
+Date: Thu, 23 Jul 2026 18:19:53 +0000
+Message-ID: <544951.patch.1c9298e4d9f8@nixpkgs.nixlore.dev>
+In-Reply-To: <544951@nixpkgs.nixlore.dev>
+References: <544951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544951/commits/1c9298e4d9f8a1ee3c7b1ffc1e208d392a9c8833
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/489490
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] (0 rebuilds) aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] (n/a) Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544951
-base-commit: 345baa42e63114f794e5e086e4088b1d416a378e
+ .../make-startupitem/default.nix              | 94 +++++++++++--------
+ 1 file changed, 56 insertions(+), 38 deletions(-)
+
+diff --git a/pkgs/build-support/make-startupitem/default.nix b/pkgs/build-support/make-startupitem/default.nix
+index b1294a43a0f8..a1595b83c559 100644
+--- a/pkgs/build-support/make-startupitem/default.nix
++++ b/pkgs/build-support/make-startupitem/default.nix
+@@ -1,47 +1,65 @@
+-# given a package with a $name.desktop file, makes a copy
+-# as autostart item.
+-
+ { stdenv, lib }:
+-{
+-  name, # name of the desktop file (without .desktop)
+-  package, # package where the desktop file resides in
+-  srcPrefix ? "", # additional prefix that the desktop file may have in the 'package'
+-  after ? null,
+-  condition ? null,
+-  phase ? "2",
+-  prependExtraArgs ? [ ],
+-  appendExtraArgs ? [ ],
+-}:
+ 
++# given a package with a $name.desktop file, makes a copy
++# as autostart item.
++#
+ # the builder requires that
+ #   $package/share/applications/$name.desktop
+ # exists as file.
++lib.extendMkDerivation {
++  constructDrv = stdenv.mkDerivation;
++
++  excludeDrvArgNames = [
++    "package"
++    "srcPrefix"
++    "after"
++    "condition"
++    "phase"
++    "prependExtraArgs"
++    "appendExtraArgs"
++  ];
++
++  inheritFunctionArgs = false;
+ 
+-stdenv.mkDerivation {
+-  name = "autostart-${name}";
+-  priority = 5;
++  extendDrvArgs =
++    finalAttrs:
++    {
++      name, # name of the desktop file (without .desktop)
++      package, # package where the desktop file resides in
++      srcPrefix ? "", # additional prefix that the desktop file may have in the 'package'
++      after ? null,
++      condition ? null,
++      phase ? "2",
++      prependExtraArgs ? [ ],
++      appendExtraArgs ? [ ],
++      propagatedBuildInputs ? [ ],
++    }:
++    {
++      name = "autostart-${name}";
++      priority = 5;
+ 
+-  buildCommand =
+-    let
+-      escapeArgs = args: lib.escapeRegex (lib.escapeShellArgs args);
+-      prependArgs = lib.optionalString (prependExtraArgs != [ ]) "${escapeArgs prependExtraArgs} ";
+-      appendArgs = lib.optionalString (appendExtraArgs != [ ]) " ${escapeArgs appendExtraArgs}";
+-    in
+-    ''
+-      mkdir -p $out/etc/xdg/autostart
+-      target=${name}.desktop
+-      cp ${package}/share/applications/${srcPrefix}${name}.desktop $target
+-      ${lib.optionalString (prependExtraArgs != [ ] || appendExtraArgs != [ ]) ''
+-        sed -i -r "s/^(Exec=)([^ \n]*) *(.*)/\1\2 ${prependArgs}\3${appendArgs}/" $target
+-      ''}
+-      chmod +rw $target
+-      echo "X-KDE-autostart-phase=${phase}" >> $target
+-      ${lib.optionalString (after != null) ''echo "${after}" >> $target''}
+-      ${lib.optionalString (condition != null) ''echo "${condition}" >> $target''}
+-      cp $target $out/etc/xdg/autostart
+-    '';
++      buildCommand =
++        let
++          escapeArgs = args: lib.escapeRegex (lib.escapeShellArgs args);
++          prependArgs = lib.optionalString (prependExtraArgs != [ ]) "${escapeArgs prependExtraArgs} ";
++          appendArgs = lib.optionalString (appendExtraArgs != [ ]) " ${escapeArgs appendExtraArgs}";
++        in
++        ''
++          mkdir -p $out/etc/xdg/autostart
++          target=${name}.desktop
++          cp ${package}/share/applications/${srcPrefix}${name}.desktop $target
++          ${lib.optionalString (prependExtraArgs != [ ] || appendExtraArgs != [ ]) ''
++            sed -i -r "s/^(Exec=)([^ \n]*) *(.*)/\1\2 ${prependArgs}\3${appendArgs}/" $target
++          ''}
++          chmod +rw $target
++          echo "X-KDE-autostart-phase=${phase}" >> $target
++          ${lib.optionalString (after != null) ''echo "${after}" >> $target''}
++          ${lib.optionalString (condition != null) ''echo "${condition}" >> $target''}
++          cp $target $out/etc/xdg/autostart
++        '';
+ 
+-  # this will automatically put 'package' in the environment when you
+-  # put its startup item in there.
+-  propagatedBuildInputs = [ package ];
++      # this will automatically put 'package' in the environment when you
++      # put its startup item in there.
++      propagatedBuildInputs = [ package ] ++ propagatedBuildInputs;
++    };
+ }
