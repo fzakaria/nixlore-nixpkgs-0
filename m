@@ -1,88 +1,49 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ddccontrol: 1.0.3 -> 3.2.0
-Date: Thu, 23 Jul 2026 15:01:55 +0000
-Message-ID: <544891.patch.d8b0e9e4fe9b@nixpkgs.nixlore.dev>
-In-Reply-To: <544891@nixpkgs.nixlore.dev>
-References: <544891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tqdm: 4.68.4 -> 4.69.0
+Date: Thu, 23 Jul 2026 15:02:13 +0000
+Message-ID: <544892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544891/commits/d8b0e9e4fe9b2773a957565d8a96e4562b13ee8b
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544892
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ddccontrol/ddccontrol/compare/1.0.3...3.2.0
----
- pkgs/by-name/dd/ddccontrol/package.nix | 26 +++++++++++++++++++-------
- 1 file changed, 19 insertions(+), 7 deletions(-)
+https://github.com/tqdm/tqdm/releases/tag/v4.69.0
 
-diff --git a/pkgs/by-name/dd/ddccontrol/package.nix b/pkgs/by-name/dd/ddccontrol/package.nix
-index 8cc71aa06291..d5d162eb21b7 100644
---- a/pkgs/by-name/dd/ddccontrol/package.nix
-+++ b/pkgs/by-name/dd/ddccontrol/package.nix
-@@ -7,35 +7,46 @@
-   autoreconfHook,
-   intltool,
-   pkg-config,
-+  rustPlatform,
-+  cargo,
-+  rustc,
- 
-   # buildInputs
-   libxml2,
-   pciutils,
--  gtk2,
-+  gtk3,
-   ddccontrol-db,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ddccontrol";
--  version = "1.0.3";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "ddccontrol";
-     repo = "ddccontrol";
-     tag = finalAttrs.version;
--    sha256 = "sha256-qyD6i44yH3EufIW+LA/LBMW20Tejb49zvsDfv6YFD6c=";
-+    sha256 = "sha256-8VqnmWLXt6rXapAqvzvtDQ9XjQ7H6s7pLqPhQ6Zflc4=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-UN308Tt9LCRLBSswem06UupjdIFntt6SqpTxteY5O78=";
-   };
- 
-   nativeBuildInputs = [
-     autoreconfHook
-     intltool
-     pkg-config
-+    rustPlatform.cargoSetupHook
-+    cargo
-+    rustc
-   ];
- 
-   buildInputs = [
-     libxml2
-     pciutils
--    gtk2
-+    gtk3
-     ddccontrol-db
-   ];
- 
-@@ -48,9 +59,10 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail \
-       "\$""{datadir}/ddccontrol-db" \
-       "${ddccontrol-db}/share/ddccontrol-db"
--
--    substituteInPlace src/ddcpci/Makefile.am    \
--       --replace "chmod 4711" "chmod 0711"
-+    substituteInPlace src/lib/Makefile.am \
-+      --replace-fail \
-+      'DDCONTROL_DATADIR="$(datadir)/ddccontrol-db"' \
-+      'DDCONTROL_DATADIR="${ddccontrol-db}/share/ddccontrol-db"'
-   '';
- 
-   preConfigure = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544892
+base-commit: 90f0ae699f188f468335d681670e3685d8463658
