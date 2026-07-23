@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.volvooncall: drop
-Date: Thu, 23 Jul 2026 21:57:05 +0000
-Message-ID: <544014.merged.1784843825@nixpkgs.nixlore.dev>
-In-Reply-To: <544014@nixpkgs.nixlore.dev>
-References: <544014@nixpkgs.nixlore.dev>
+Subject: Re: vscode: 1.129.1 fails to build on aarch64-darwin (ripgrep path moved to node_modules.asar.unpacked)
+Date: Thu, 23 Jul 2026 22:06:54 +0000
+Message-ID: <543690.c5064009944@nixpkgs.nixlore.dev>
+In-Reply-To: <543690@nixpkgs.nixlore.dev>
+References: <543690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544014
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543690#issuecomment-5064009944
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23ba2205c8062665063b4caf7a2ebc5953307445.
+Yeah that shows that you're on nix-darwin/nix-darwin@d5bd9cd77aea4c0a8f49e7fd85545671a208ed15 but doesn't say which Nixpkgs commit you're on. To see that, you can run this command:
+
+```sh
+darwin-version --nixpkgs-revision
+```
+
+But if you're tracking `nixpkgs-unstable` as you say, then you don't have fix yet. Again see the tracker I linked earlier: https://nixpk.gs/pr-tracker.html?pr=543899
+
+Figuring out which Nixpkgs commit you're on is a bit off-topic for this thread though, so if you have any more followup questions, feel free to DM me on Discord.
