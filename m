@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
-Date: Thu, 23 Jul 2026 16:39:17 +0000
-Message-ID: <544859.rc3639806143@nixpkgs.nixlore.dev>
-In-Reply-To: <544859.patch.f696eba92a91@nixpkgs.nixlore.dev>
-References: <544859@nixpkgs.nixlore.dev> <544859.patch.f696eba92a91@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/paperless: Use security.pki.caBundle to automatically accept self-signed certificates
+Date: Thu, 23 Jul 2026 16:39:24 +0000
+Message-ID: <544927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3639806143
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544927
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-> @@ -28,20 +28,8 @@ let
-> [...]
-> -        hash = "sha256-45+VkgEi1kKD/aXlWB2VogbnBPpChGv6RmL4aqDTMzs=";
-> -      };
-> -
-> -      pytestFlags = [ ];
-> -    };
-> -
->      # tesseract5 may be overwritten in the paperless module and we need to propagate that to make the closure reduction effective
-> -    ocrmypdf = prev.ocrmypdf_16.override { tesseract = tesseract5; };
+Bot-based backport to `release-26.05`, triggered by a label in #541608.
 
-I think we are the only users of ocrmypdf_16. Lets drop it, too and leave a cleaner repo behind.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544927
+base-commit: fb5c6d69667a9c477d886e338c9c502accd2a3d2
