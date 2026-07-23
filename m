@@ -1,17 +1,19 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sextractor: init at unstable-2026-03-11
-Date: Tue, 21 Jul 2026 20:42:07 +0000
-Message-ID: <498950.r4748873335@nixpkgs.nixlore.dev>
-In-Reply-To: <498950@nixpkgs.nixlore.dev>
-References: <498950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildFHSEnv, appimageTools: support finalAttrs
+Date: Thu, 23 Jul 2026 22:10:14 +0000
+Message-ID: <498806.r4768584459@nixpkgs.nixlore.dev>
+In-Reply-To: <498806@nixpkgs.nixlore.dev>
+References: <498806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498950#pullrequestreview-4748873335
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806#pullrequestreview-4768584459
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: notklea <notklea@users.noreply.github.com>
+Only looked at `pkgs/build-support/appimage/default.nix` and doc changes, but those seem ready.
+
+Reviewed-by: melvyn2 <melvyn2@users.noreply.github.com>
