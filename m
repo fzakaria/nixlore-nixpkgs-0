@@ -1,39 +1,47 @@
-From: "7c6f434c" <7c6f434c@mail.ru>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openscad-unstable: 2021.01-unstable-2026-02-25 -> 2021.01-unstable-2026-07-20
-Date: Thu, 23 Jul 2026 20:46:11 +0000
-Message-ID: <545021.patch.d3b43efb1a58@nixpkgs.nixlore.dev>
-In-Reply-To: <545021@nixpkgs.nixlore.dev>
-References: <545021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crossover: init at 26.3.0
+Date: Thu, 23 Jul 2026 20:47:27 +0000
+Message-ID: <545022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545021/commits/d3b43efb1a586db38873d625fb8dbe46b02674b2
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545022
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openscad-unstable/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
-index 5b05cff2b36c..80d23aee17d7 100644
---- a/pkgs/by-name/op/openscad-unstable/package.nix
-+++ b/pkgs/by-name/op/openscad-unstable/package.nix
-@@ -57,13 +57,13 @@ let
- in
- clangStdenv.mkDerivation rec {
-   pname = "openscad-unstable";
--  unstable_date = "2026-02-25";
-+  unstable_date = "2026-07-20";
-   version = "2021.01-unstable-${unstable_date}";
-   src = fetchFromGitHub {
-     owner = "openscad";
-     repo = "openscad";
--    rev = "ae3a780de777bcb96d41631818551650bc79650d";
--    hash = "sha256-jCiCB3tbM0dyIC2gvQarzwjfYI9mnREkMI+0R3EaGPM=";
-+    rev = "e4fdec49730103274a4e21c2390b9a12882f01aa";
-+    hash = "sha256-9bPz6iVbUHeFp2uQiVVFYze24IN4skesP45TBBbr8Vk=";
-     fetchSubmodules = true; # Only really need sanitizers-cmake and MCAD and manifold
-   };
- 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545022
+base-commit: 8caebd32d7fc6165b4459e79e9560d84c7f2b98a
