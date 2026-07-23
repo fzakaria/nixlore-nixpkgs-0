@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] foxglove-studio: 2.49.0 -> 2.56.0
-Date: Thu, 23 Jul 2026 07:20:05 +0000
-Message-ID: <511107.c5055577672@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 07:20:08 +0000
+Message-ID: <511107.c5055578000@nixpkgs.nixlore.dev>
 In-Reply-To: <511107@nixpkgs.nixlore.dev>
 References: <511107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511107#issuecomment-5055577672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511107#issuecomment-5055578000
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
