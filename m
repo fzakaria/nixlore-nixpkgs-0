@@ -1,49 +1,109 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: align colbert-ai datasets dependency
-Date: Thu, 23 Jul 2026 02:43:13 +0000
-Message-ID: <544749.patch.77cedd026d25@nixpkgs.nixlore.dev>
-In-Reply-To: <544749@nixpkgs.nixlore.dev>
-References: <544749@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/28] Cosmic stable 1.4.0
+Date: Thu, 23 Jul 2026 02:47:22 +0000
+Message-ID: <544750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544749/commits/77cedd026d254d57fdfe11c8e9b25aaafd2407a4
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544750
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-colbert-ai depends on datasets (4.x) but we explicitly depend on
-datasets_3, which makes it impossible to install open-webui with
-optional-dependencies.all (which is a requirement for its nixos test).
+For those who want to try early
+Here's a nix overlay that can be used to have the latest packages from this pr in your own system, letting you experience the latest packages.
 
-Pin colbert-ai to datasets_3 too.
+Please read carefully the following warnings before applying the overlay in your own system
+
+- While upstream changes are tested by System76, with this overlay you are using untested packages, which could be missing a few changes we need to do on our side to fix
+- If there's an update to this pr, be sure to update the `rev` and `hash` values inside `fetchFromGitHub`.
+
+Now here's the overlay, have fun compiling those packages!
+```nix
+nixpkgs.overlays = [
+	(
+	  final: prev:
+	  let
+		src = prev.fetchFromGitHub {
+		  owner = "salva09";
+		  repo = "nixpkgs";
+		  rev = "2a80dca18295869d5f9517587f916769e2d0d4f4";
+		  hash = "sha256-d/xa78MMTBAWJ64bpl8/2JtVGtIL56J+KoWP4fqlin0=";
+		};
+
+		byName = name: "${src}/pkgs/by-name/${builtins.substring 0 2 name}/${name}/package.nix";
+
+		pkgNames = [
+		  "cosmic-applets"
+		  "cosmic-app-library"
+		  "cosmic-bg"
+		  "cosmic-comp"
+		  "cosmic-edit"
+		  "cosmic-files"
+		  "cosmic-greeter"
+		  "cosmic-icons"
+		  "cosmic-idle"
+		  "cosmic-initial-setup"
+		  "cosmic-launcher"
+		  "cosmic-notifications"
+		  "cosmic-osd"
+		  "cosmic-panel"
+		  "cosmic-player"
+		  "cosmic-randr"
+		  "cosmic-screenshot"
+		  "cosmic-session"
+		  "cosmic-settings"
+		  "cosmic-settings-daemon"
+		  "cosmic-store"
+		  "cosmic-term"
+		  "cosmic-wallpapers"
+		  "cosmic-workspaces-epoch"
+		  "xdg-desktop-portal-cosmic"
+		  "cosmic-protocols"
+		  "cosmic-monitor"
+		];
+	  in
+	  prev.lib.genAttrs pkgNames (
+		name:
+		(final.callPackage (byName name) { }).overrideAttrs (_: {
+		  doCheck = false;
+		})
+	  )
+	)
+  ];
+```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/op/open-webui/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index 68fee5e38585..23a0814031da 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -17,6 +17,12 @@ let
-     hash = "sha256-SP5Huefj35PHvVzqS8R/DGSBci/hCHoueEb5RupGVqY=";
-   };
- 
-+  # we need datasets_3 for SpeechT5 embeddings
-+  datasets = python3Packages.datasets_3;
-+  colbert-ai = python3Packages.colbert-ai.override {
-+    inherit datasets;
-+  };
-+
-   frontend = buildNpmPackage rec {
-     pname = "open-webui-frontend";
-     inherit version src;
-@@ -102,7 +108,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       chardet
-       chromadb
-       cryptography
--      datasets_3
-+      datasets
-       ddgs
-       docx2txt
-       einops
+GitHub: https://github.com/NixOS/nixpkgs/pull/544750
+base-commit: 708ff47f5d6531bdb4fcd651d7783e1c82adc553
