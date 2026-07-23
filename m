@@ -1,69 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] pyspread: cleanup, fix
-Date: Thu, 23 Jul 2026 18:10:01 +0000
-Message-ID: <544946.patch.34a4bc314f55@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] gdb-dashboard: 0.17.4 -> 0.17.5
+Date: Thu, 23 Jul 2026 18:10:02 +0000
+Message-ID: <544946.patch.4aece68a519b@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/34a4bc314f553a9281ca8df5114f844066b556d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/4aece68a519ba04ec8817c25c5de14273c6c0847
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pyspread/package.nix | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+ pkgs/by-name/gd/gdb-dashboard/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/py/pyspread/package.nix b/pkgs/by-name/py/pyspread/package.nix
-index 6bb3b984431e..ea2b080a080b 100644
---- a/pkgs/by-name/py/pyspread/package.nix
-+++ b/pkgs/by-name/py/pyspread/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   python3Packages,
--  fetchPypi,
-+  fetchFromGitLab,
-   qt6,
-   R,
-   copyDesktopItems,
-@@ -10,14 +10,19 @@
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "pyspread";
-   version = "2.4.5";
-+  pyproject = true;
-+  __structuredAttrs = true;
+diff --git a/pkgs/by-name/gd/gdb-dashboard/package.nix b/pkgs/by-name/gd/gdb-dashboard/package.nix
+index badac418d66a..84a3b8f2b467 100644
+--- a/pkgs/by-name/gd/gdb-dashboard/package.nix
++++ b/pkgs/by-name/gd/gdb-dashboard/package.nix
+@@ -9,13 +9,13 @@
  
--  src = fetchPypi {
--    pname = "pyspread";
--    inherit (finalAttrs) version;
--    hash = "sha256-7Nurn9OmK6LEz5TT543JUYKc/LjpkwfN/7r0ebS1PfY=";
-+  src = fetchFromGitLab {
-+    owner = "pyspread";
-+    repo = "pyspread";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3DAoRIzwFxOEIXSCO+MyCAZ92Y57AD9Z9oq6ps1Ck0k=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gdb-dashboard";
+-  version = "0.17.4";
++  version = "0.17.5";
+ 
+   src = fetchFromGitHub {
+     owner = "cyrus-and";
+     repo = "gdb-dashboard";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xoBkAFwkbaAsvgPwGwe1JxE1C8gPR6GP1iXeNKK5Z70=";
++    hash = "sha256-q1oh/i7BWhycTK+2dZDDOTGHzMZuBKb9qrawmuyW2CU=";
    };
  
--  pyproject = true;
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
- 
-   nativeBuildInputs = [
-     R
-@@ -67,7 +72,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     })
-   ];
- 
--  makeWrapperArgs = [ "--set R_HOME ${lib.getLib R}/lib/R" ];
-+  makeWrapperArgs = [
-+    "--set"
-+    "R_HOME"
-+    "${lib.getLib R}/lib/R"
-+  ];
- 
-   preFixup = ''
-     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+   nativeBuildInputs = [ makeWrapper ];
