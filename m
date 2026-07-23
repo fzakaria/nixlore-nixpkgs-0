@@ -1,17 +1,15 @@
-From: "skiinganchor" <skiinganchor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slskd: 0.24.5 -> 0.26.0
-Date: Thu, 23 Jul 2026 14:32:57 +0000
-Message-ID: <544340.r4765129051@nixpkgs.nixlore.dev>
-In-Reply-To: <544340@nixpkgs.nixlore.dev>
-References: <544340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.yoto_ha: drop
+Date: Thu, 23 Jul 2026 14:36:14 +0000
+Message-ID: <544388.merged.1784817374@nixpkgs.nixlore.dev>
+In-Reply-To: <544388@nixpkgs.nixlore.dev>
+References: <544388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544340#pullrequestreview-4765129051
-X-GitHub-Login: skiinganchor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544388
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: skiinganchor <skiinganchor@users.noreply.github.com>
+Merged into master as 101fbc2b1ed0a0dffe40c9c4d3f925fe486ad8f6.
