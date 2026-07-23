@@ -1,17 +1,15 @@
-From: "M0NsTeRRR" <M0NsTeRRR@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: 1.1.7 -> 1.2.4
-Date: Thu, 23 Jul 2026 13:08:35 +0000
-Message-ID: <544815.r4764327895@nixpkgs.nixlore.dev>
-In-Reply-To: <544815@nixpkgs.nixlore.dev>
-References: <544815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-unit: 2.35.0 -> 2.35.1
+Date: Thu, 23 Jul 2026 13:10:28 +0000
+Message-ID: <544852.merged.1784812228@nixpkgs.nixlore.dev>
+In-Reply-To: <544852@nixpkgs.nixlore.dev>
+References: <544852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544815#pullrequestreview-4764327895
-X-GitHub-Login: M0NsTeRRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544852
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: M0NsTeRRR <M0NsTeRRR@users.noreply.github.com>
+Merged into master as 074a9b39208a914194c7ce8acee14ffc596fa5cf.
