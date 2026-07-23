@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.detect-secrets: disable tests for optional dependencies
-Date: Thu, 23 Jul 2026 13:12:26 +0000
-Message-ID: <544215.r4764360634@nixpkgs.nixlore.dev>
-In-Reply-To: <544215@nixpkgs.nixlore.dev>
-References: <544215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] spidermonkey_140: 140.9.0 -> 140.11.0
+Date: Thu, 23 Jul 2026 13:12:41 +0000
+Message-ID: <544210.r4764363171@nixpkgs.nixlore.dev>
+In-Reply-To: <544210@nixpkgs.nixlore.dev>
+References: <544210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544215#pullrequestreview-4764360634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544210#pullrequestreview-4764363171
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
