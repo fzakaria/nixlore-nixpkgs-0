@@ -1,48 +1,44 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-talk-desktop: 2.1.1 -> 2.2.1
-Date: Thu, 23 Jul 2026 14:05:55 +0000
-Message-ID: <544869.patch.e3bc7d8f5877@nixpkgs.nixlore.dev>
-In-Reply-To: <544869@nixpkgs.nixlore.dev>
-References: <544869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.guile: fix build
+Date: Thu, 23 Jul 2026 14:09:19 +0000
+Message-ID: <544832.c5059400348@nixpkgs.nixlore.dev>
+In-Reply-To: <544832@nixpkgs.nixlore.dev>
+References: <544832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544869/commits/e3bc7d8f5877da51d7c8e8cd67b8e8efe108eb7b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544832#issuecomment-5059400348
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Oh My Pi (dendro/gpt-5.6-sol)
-(cherry picked from commit cd061221d73220c4d93ef1b9524fe7ce03e618b3)
----
- pkgs/by-name/ne/nextcloud-talk-desktop/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-index a22fa73bc2dc..26e3f21880b0 100644
---- a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-+++ b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-@@ -32,11 +32,11 @@
- }:
- let
-   pname = "nextcloud-talk-desktop";
--  version = "2.1.1"; # Ensure both hashes (Linux and Darwin) are updated!
-+  version = "2.2.1"; # Ensure both hashes (Linux and Darwin) are updated!
- 
-   hashes = {
--    linux = "sha256-s6+p21KLoDvcQz0EgV7WYIwYc9JolZpqkxZ8iIol8Yg=";
--    darwin = "sha256-rp6+bYb3Y8yEXYUY+cuDo7Lw6cq/EUnPjLIqscKeULc=";
-+    linux = "sha256-AhNHPejdnGmL55/mHGKkDaGWl2fm7uufX4JaB5VSBos=";
-+    darwin = "sha256-TkLAydkedLbi6vqd3kvQNkVnXGSHfF6xTBF3PCOgJ6I=";
-   };
- 
-   # Only x86_64-linux is supported with Darwin support being universal
-@@ -62,7 +62,7 @@ let
-   meta = {
-     description = "Nextcloud Talk Desktop Client";
-     homepage = "https://github.com/nextcloud/talk-desktop";
--    changelog = "https://github.com/nextcloud/talk-desktop/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/nextcloud/talk-desktop/blob/v${version}/CHANGELOG.md";
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [ kashw2 ];
-     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 544832 -p pkgsStatic.guile`
+Commit: [`070d5b6ad721783beab9c0d5be9f8f5a24f58879`](https://github.com/NixOS/nixpkgs/commit/070d5b6ad721783beab9c0d5be9f8f5a24f58879) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/070d5b6ad721783beab9c0d5be9f8f5a24f58879..pull/544832/head))
+Merge: [`42c62b7087955b19e03d50ba495f502604c13705`](https://github.com/NixOS/nixpkgs/commit/42c62b7087955b19e03d50ba495f502604c13705)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30013062851/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsStatic.guile
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsStatic.guile
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- pkgsStatic.guile
