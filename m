@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.25.0 -> 0.25.1
-Date: Thu, 23 Jul 2026 15:30:44 +0000
-Message-ID: <544080.c5060285292@nixpkgs.nixlore.dev>
-In-Reply-To: <544080@nixpkgs.nixlore.dev>
-References: <544080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] clickhouse: preserve VERSION_REVISION from the source tree
+Date: Thu, 23 Jul 2026 15:32:23 +0000
+Message-ID: <544450.r4765671914@nixpkgs.nixlore.dev>
+In-Reply-To: <544450@nixpkgs.nixlore.dev>
+References: <544450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544080#issuecomment-5060285292
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544450#pullrequestreview-4765671914
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have no way to say that Update is not relevant. The bot will pick it up eventually
+Approved.
+
+Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>
