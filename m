@@ -1,30 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] jadx: 1.5.5 -> 1.5.6
-Date: Thu, 23 Jul 2026 00:09:48 +0000
-Message-ID: <544672.c5052901894@nixpkgs.nixlore.dev>
-In-Reply-To: <544672@nixpkgs.nixlore.dev>
-References: <544672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] terragrunt: 1.0.4 -> 1.1.2
+Date: Thu, 23 Jul 2026 00:14:17 +0000
+Message-ID: <544720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544672#issuecomment-5052901894
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544720
+X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Misaka13514 wants to merge this PR.
+**Diff:** https://github.com/gruntwork-io/terragrunt/compare/v1.0.4...v1.1.2
+**Changelog:**
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Misaka13514 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Misaka13514 is a maintainer of all touched packages on the release-26.05 branch.
+- https://github.com/gruntwork-io/terragrunt/releases/tag/v1.0.5
+- https://github.com/gruntwork-io/terragrunt/releases/tag/v1.0.6
+- https://github.com/gruntwork-io/terragrunt/releases/tag/v1.0.7
+- https://github.com/gruntwork-io/terragrunt/releases/tag/v1.0.8
+- https://github.com/gruntwork-io/terragrunt/releases/tag/v1.1.0
+- https://github.com/gruntwork-io/terragrunt/releases/tag/v1.1.1
+- https://github.com/gruntwork-io/terragrunt/releases/tag/v1.1.2
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+**Maintainers:** @06kellyjac @qjoly @kashw2
+
+Chose to bump one version per commit (given how specific version pins are often required for infrastructure-related tools), to allow pinning per nixpkgs SHA (instead of `overrides`).
+(As far as I know, these intermediate package versions won't be built/cached; they merely serve as "a convenience".)
+
+All commits are normal `version` + `hash` updates with the exception of `1.0.5 -> 1.0.6`, which fixes the `ldflags` `-X` path: gruntwork-io/terragrunt#6180 moved the version variable to `internal/version`, so `terragrunt --version` would report `latest` (and `versionCheckHook` would fail the check).
+
+Closes #521683 by @r-ryantm - which I guess got "stuck" in `1.0.4 -> 1.0.5` due to `versionCheckHook` in subsequent version bumps.
+
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544720
+base-commit: 6e369fe949505e1dc883cfb94007db49540c4eb2
