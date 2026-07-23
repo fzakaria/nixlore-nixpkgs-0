@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/moonshine: init
-Date: Thu, 23 Jul 2026 15:06:18 +0000
-Message-ID: <544393.c5060029423@nixpkgs.nixlore.dev>
-In-Reply-To: <544393@nixpkgs.nixlore.dev>
-References: <544393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprmag: init at 2.2.0; hyprmagnifier: remove
+Date: Thu, 23 Jul 2026 15:07:24 +0000
+Message-ID: <544497.merged.1784819244@nixpkgs.nixlore.dev>
+In-Reply-To: <544497@nixpkgs.nixlore.dev>
+References: <544497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544393#issuecomment-5060029423
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544497
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please undraft when we have the package and we can continue here.
+Merged into master as 838a81f0a3238c0f4abe269ccb8f740ccb90c4a4.
