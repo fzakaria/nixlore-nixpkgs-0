@@ -1,42 +1,43 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] sayonara: remove unused pcre dependency
-Date: Thu, 23 Jul 2026 15:44:33 +0000
-Message-ID: <544903.patch.fcaafec568c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] rcon: remove unused pcre dependency
+Date: Thu, 23 Jul 2026 15:44:34 +0000
+Message-ID: <544903.patch.8e056efb6a0e@nixpkgs.nixlore.dev>
 In-Reply-To: <544903@nixpkgs.nixlore.dev>
 References: <544903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544903/commits/fcaafec568c269f7cf9596fec306482b1eb9e591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544903/commits/8e056efb6a0e685711a22ded7a75668da8219f31
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 part of #356387
-closes #532653
+closes #533273
 
-Validated using diffoscope, package output is identical with and without pcre apart from nix store path.
+Validated using diffoscope, package output is identical with and without pcre.
+No mention of pcre in upstream sources.
 ---
- pkgs/by-name/sa/sayonara/package.nix | 2 --
+ pkgs/by-name/rc/rcon/package.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/sa/sayonara/package.nix b/pkgs/by-name/sa/sayonara/package.nix
-index 4a34c298a366..9fbc38ebfab4 100644
---- a/pkgs/by-name/sa/sayonara/package.nix
-+++ b/pkgs/by-name/sa/sayonara/package.nix
+diff --git a/pkgs/by-name/rc/rcon/package.nix b/pkgs/by-name/rc/rcon/package.nix
+index c19772fe4d8c..02f8e1764841 100644
+--- a/pkgs/by-name/rc/rcon/package.nix
++++ b/pkgs/by-name/rc/rcon/package.nix
 @@ -7,7 +7,6 @@
-   lib,
-   libpulseaudio,
-   ninja,
+   glib,
+   libbsd,
+   check,
 -  pcre,
-   pkg-config,
-   taglib,
-   zlib,
-@@ -43,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
+ }:
  
-   buildInputs = [
-     libpulseaudio
+ stdenv.mkDerivation (finalAttrs: {
+@@ -30,7 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     libbsd
+     check
 -    pcre
-     libsForQt5.qtbase
-     taglib
-     zlib
+   ];
+ 
+   postPatch = ''
