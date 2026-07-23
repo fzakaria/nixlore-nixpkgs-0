@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.osmnx: 2.1.0 -> 2.1.1
-Date: Thu, 23 Jul 2026 07:42:35 +0000
-Message-ID: <544799.patch.47b388f4d31b@nixpkgs.nixlore.dev>
-In-Reply-To: <544799@nixpkgs.nixlore.dev>
-References: <544799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocq-core_9_3: init at 9.3+rc1
+Date: Thu, 23 Jul 2026 07:46:17 +0000
+Message-ID: <544798.closed.1784792777@nixpkgs.nixlore.dev>
+In-Reply-To: <544798@nixpkgs.nixlore.dev>
+References: <544798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544799/commits/47b388f4d31b0e068ebbcd2c829472cb47228cbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544798
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/osmnx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/osmnx/default.nix b/pkgs/development/python-modules/osmnx/default.nix
-index b5660833f762..3c172224d708 100644
---- a/pkgs/development/python-modules/osmnx/default.nix
-+++ b/pkgs/development/python-modules/osmnx/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "osmnx";
--  version = "2.1.0";
-+  version = "2.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gboeing";
-     repo = "osmnx";
-     tag = "v${version}";
--    hash = "sha256-3uLgc6zptmXlPg93qtsWbqNxXiBD/SEnXBL/IM/1m2c=";
-+    hash = "sha256-PX4Vhf3R9UGKMYp636+tJ5NV/oURd3Zzxfvj7LLCaPM=";
-   };
- 
-   build-system = [ uv-build ];
+Closed without merging.
