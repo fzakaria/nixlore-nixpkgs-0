@@ -1,63 +1,27 @@
-From: "jjramsey" <jjramsey@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_Workrave_1.10.54_=E2=86=92_1.11.0?=
-Date: Thu, 23 Jul 2026 12:53:48 +0000
-Message-ID: <544850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-authentication-service: 1.20.0 -> 1.21.0
+Date: Thu, 23 Jul 2026 12:54:11 +0000
+Message-ID: <544844.c5058612955@nixpkgs.nixlore.dev>
+In-Reply-To: <544844@nixpkgs.nixlore.dev>
+References: <544844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544850
-X-GitHub-Login: jjramsey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544844#issuecomment-5058612955
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-Workrave 
-
-### Upstream version
-
-1.11.0
-
-### Nixpkgs version
-
-1.10.54
-
-### Changelog
-
-https://github.com/rcaelers/workrave/blob/main/NEWS
-
-### Additional context
-
-I would highly recommend using this as a starting point for any Workrave upgrade: https://github.com/jjramsey/workrave-prerelease-nix-flake
-
-Indeed, I would prefer it, because that way, my flake would become obsolete, and I could leave maintenance of the Workrave package to its actual maintainers. It would also finally fix issue https://github.com/NixOS/nixpkgs/issues/420671.
-
-### Notify maintainers
-
-@prikhi
+Command: `nixpkgs-review pr 544844`
+Commit: `76f172ecbadb1baee0c88321c4f692becb221cbc`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/544850
+- matrix-authentication-service
