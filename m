@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
-Date: Thu, 23 Jul 2026 19:20:30 +0000
-Message-ID: <544859.rc3640778869@nixpkgs.nixlore.dev>
-In-Reply-To: <544859.rc3639795063@nixpkgs.nixlore.dev>
-References: <544859@nixpkgs.nixlore.dev> <544859.rc3639795063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubescape: 4.0.10 -> 4.0.11
+Date: Thu, 23 Jul 2026 19:20:54 +0000
+Message-ID: <544673.r4767421095@nixpkgs.nixlore.dev>
+In-Reply-To: <544673@nixpkgs.nixlore.dev>
+References: <544673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3640778869
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544673#pullrequestreview-4767421095
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -463,10 +473,53 @@ in
-> [...]
-> +            RemainAfterExit = true;
-> +            User = cfg.user;
-> +            Group = config.users.users.${cfg.user}.group;
-> +            UMask = "0077";
-> +            Slice = "system-paperless.slice";
-> +          };
-> +          script = ''
-> +            if [[ ! -e '${secretKeyFile}' ]]; then
+Approved.
 
-Then we don't need the condition at all, right?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
