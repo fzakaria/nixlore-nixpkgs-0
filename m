@@ -1,17 +1,15 @@
 From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] frankenphp: 1.12.4 -> 1.12.5
-Date: Thu, 23 Jul 2026 16:00:46 +0000
-Message-ID: <543873.r4765920490@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 16:01:17 +0000
+Message-ID: <543873.c5060599216@nixpkgs.nixlore.dev>
 In-Reply-To: <543873@nixpkgs.nixlore.dev>
 References: <543873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543873#pullrequestreview-4765920490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543873#issuecomment-5060599216
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
