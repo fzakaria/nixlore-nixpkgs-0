@@ -1,45 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.typst: 0.15.0 -> 0.15.1
-Date: Thu, 23 Jul 2026 18:10:40 +0000
-Message-ID: <544946.patch.b21ebe721688@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.idapro: 0.0.9 -> 0.0.10
+Date: Thu, 23 Jul 2026 18:10:41 +0000
+Message-ID: <544946.patch.b99f355eb391@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/b21ebe721688abda051bf9799647082558264746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/b99f355eb391e239c6ca17f0d73c6d8c29652d84
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/typst/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/idapro/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typst/default.nix b/pkgs/development/python-modules/typst/default.nix
-index 47a48e690ed5..aacd47c0b3cc 100644
---- a/pkgs/development/python-modules/typst/default.nix
-+++ b/pkgs/development/python-modules/typst/default.nix
-@@ -12,19 +12,19 @@
+diff --git a/pkgs/development/python-modules/idapro/default.nix b/pkgs/development/python-modules/idapro/default.nix
+index 76f5c11b1004..59d59eee0d47 100644
+--- a/pkgs/development/python-modules/idapro/default.nix
++++ b/pkgs/development/python-modules/idapro/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "typst";
--  version = "0.15.0";
-+  version = "0.15.1";
+   pname = "idapro";
+-  version = "0.0.9";
++  version = "0.0.10";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "messense";
-     repo = "typst-py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9wHUikOf/WULPaGkCOXa0aXcSme+xbweC6IDwaJnwRk=";
-+    hash = "sha256-WAuYQWaxqLIjqsQgb6G1FWRqoyjFcINLHqIyIwxBWts=";
+   __structuredAttrs = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-igQ6ic5QdTPlAuj2WBpPtYut4l6PpgSVRbeexjZ5LjU=";
++    hash = "sha256-QXwDxGBdGEF+Rw9qdI45eznW1YKevTu97dkv9bkJLRE=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-TyLKnJUVbodCHQXhpjIr1numNDmeUkvpsKH1o5tWFCM=";
-+    hash = "sha256-PGEM7Rn5Ss0dZr91UlvfXuTxVCCdGkvxgy0F9ak1pcE=";
-   };
- 
-   build-system = [
+   build-system = [ setuptools ];
