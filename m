@@ -1,17 +1,15 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 29.34.0 -> 29.35.2
-Date: Thu, 23 Jul 2026 22:29:04 +0000
-Message-ID: <545051.r4768694413@nixpkgs.nixlore.dev>
-In-Reply-To: <545051@nixpkgs.nixlore.dev>
-References: <545051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk2: mark as being removed in 26.11
+Date: Thu, 23 Jul 2026 22:29:08 +0000
+Message-ID: <545055.c5064162633@nixpkgs.nixlore.dev>
+In-Reply-To: <545055@nixpkgs.nixlore.dev>
+References: <545055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545051#pullrequestreview-4768694413
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545055#issuecomment-5064162633
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
+@infinisil @piegamesde @AkechiShiro Of what use are `meta.problems` if I [can't use them within Nixpkgs](https://github.com/NixOS/nixpkgs/pull/533376)?
