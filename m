@@ -1,27 +1,27 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave, brave-origin: extract shared builder, init at 1.92.144
-Date: Thu, 23 Jul 2026 16:48:30 +0000
-Message-ID: <540488.rc3639861387@nixpkgs.nixlore.dev>
-In-Reply-To: <540488.rc3639146747@nixpkgs.nixlore.dev>
-References: <540488@nixpkgs.nixlore.dev> <540488.rc3639146747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: init
+Date: Thu, 23 Jul 2026 20:09:50 +0000
+Message-ID: <540530.rc3641064920@nixpkgs.nixlore.dev>
+In-Reply-To: <540530@nixpkgs.nixlore.dev>
+References: <540530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540488#discussion_r3639861387
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540530#discussion_r3641064920
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/brave/make-brave.nix b/pkgs/applications/networking/browsers/brave/make-brave.nix
-> @@ -279,35 +327,43 @@ stdenv.mkDerivation {
+> diff --git a/nixos/modules/programs/noctalia-greeter.nix b/nixos/modules/programs/noctalia-greeter.nix
+> @@ -0,0 +1,94 @@
 > [...]
-> -    platforms = [
-> -      "aarch64-linux"
-> -      "x86_64-linux"
-> -      "aarch64-darwin"
-> -    ];
-> -    mainProgram = "brave";
-> +    platforms = builtins.attrNames archives;
-> +    mainProgram = pname;
+> +    ;
+> +
+> +  inherit (lib.types)
+> +    str
+> +    ;
+> +in
+> +{
+> +  options.programs.noctalia-greeter = {
 
-`mainProgram` now uses `flavor` directly.
+`services.displayManager.noctalia-greeter` is more in line with our other display manager modules.
