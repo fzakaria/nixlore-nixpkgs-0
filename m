@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proftpd: 1.3.9a -> 1.3.9c
-Date: Thu, 23 Jul 2026 20:31:12 +0000
-Message-ID: <544960.merged.1784838672@nixpkgs.nixlore.dev>
-In-Reply-To: <544960@nixpkgs.nixlore.dev>
-References: <544960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] proftpd: 1.3.9a -> 1.3.9c
+Date: Thu, 23 Jul 2026 20:31:55 +0000
+Message-ID: <545015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544960
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545015
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8eaa0c543692843562c05b3c5c0317b74718918c.
+Bot-based backport to `release-26.05`, triggered by a label in #544960.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545015
+base-commit: 598a23f05f3c176edc79ca22e719dd49f59b5d4f
