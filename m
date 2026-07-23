@@ -1,60 +1,50 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Migrate various things off pnpm_9 (artalk, etherpad-lite, firezone-server, n8n-nodes-evaluation-api, parca, overlayed)
-Date: Thu, 23 Jul 2026 14:22:53 +0000
-Message-ID: <544878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] artalk: migrate to pnpm_10 and fetcher version 4
+Date: Thu, 23 Jul 2026 14:22:54 +0000
+Message-ID: <544878.patch.a55ed1c6b437@nixpkgs.nixlore.dev>
+In-Reply-To: <544878@nixpkgs.nixlore.dev>
+References: <544878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544878/commits/a55ed1c6b4372511d98a2c0669832a5cbb85c384
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sprinting https://github.com/NixOS/nixpkgs/issues/529285
-
-That was supposed to be your job!
-- @Moraxyc
-- @erdnaxe
-- @f2k1de
-- @oddlama
-- @PatrickDaG
-- @vitorpavani
-- @Bot-wxt1221
-- @brancz
-- @metalmatze
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544878
-base-commit: ae4bb9c19c74cd34a9223432454c818262c26b72
+ pkgs/by-name/ar/artalk/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ar/artalk/package.nix b/pkgs/by-name/ar/artalk/package.nix
+index dae963ad3d85..335492c06806 100644
+--- a/pkgs/by-name/ar/artalk/package.nix
++++ b/pkgs/by-name/ar/artalk/package.nix
+@@ -3,7 +3,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   nodejs,
+-  pnpm_9,
++  pnpm_10,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   installShellFiles,
+@@ -31,14 +31,14 @@ let
+     nativeBuildInputs = [
+       nodejs
+       pnpmConfigHook
+-      pnpm_9
++      pnpm_10
+     ];
+ 
+     pnpmDeps = fetchPnpmDeps {
+       inherit (finalAttrs) pname version src;
+-      pnpm = pnpm_9;
+-      fetcherVersion = 3;
+-      hash = "sha256-HypDGYb0MRCIDBHY8pVgwFoZQWC8us44cunORZRk3RM=";
++      pnpm = pnpm_10;
++      fetcherVersion = 4;
++      hash = "sha256-RSz/bx8/BAqLZH3/yQ6/H/nnwGvcCg8EzIEJ4/xkQgQ=";
+     };
+ 
+     buildPhase = ''
