@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] lint-staged: 17.0.8 -> 17.1.0
-Date: Thu, 23 Jul 2026 18:10:51 +0000
-Message-ID: <544946.patch.a07f8f220186@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] osqp-eigen: 0.11.0 -> 0.11.1
+Date: Thu, 23 Jul 2026 18:10:52 +0000
+Message-ID: <544946.patch.461e85e5b8b5@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/a07f8f220186e319a222adb61f2afbefdef24a22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/461e85e5b8b5900b53fb3d0405356ba76b662878
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/lint-staged/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/os/osqp-eigen/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/lint-staged/package.nix b/pkgs/by-name/li/lint-staged/package.nix
-index 7413f841241d..ac777cac76af 100644
---- a/pkgs/by-name/li/lint-staged/package.nix
-+++ b/pkgs/by-name/li/lint-staged/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/os/osqp-eigen/package.nix b/pkgs/by-name/os/osqp-eigen/package.nix
+index d7b4e313b56f..cd0f8714d548 100644
+--- a/pkgs/by-name/os/osqp-eigen/package.nix
++++ b/pkgs/by-name/os/osqp-eigen/package.nix
+@@ -11,13 +11,13 @@
  
- buildNpmPackage rec {
-   pname = "lint-staged";
--  version = "17.0.8";
-+  version = "17.1.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "osqp-eigen";
+-  version = "0.11.0";
++  version = "0.11.1";
  
    src = fetchFromGitHub {
-     owner = "lint-staged";
-     repo = "lint-staged";
-     rev = "v${version}";
--    hash = "sha256-xjbEVAZhcMns5daTE68PCX2mib0Lz4HZKwxR1a8/ucU=";
-+    hash = "sha256-Gfrkqrm0CajvZllYMGxDEOCzXZijb3hMTovlvEJuepw=";
+     owner = "robotology";
+     repo = "osqp-eigen";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-SrQxRyzbheotCTSF7eBFr6nxJxWdze1hFhP/F06cb7g=";
++    hash = "sha256-dZL7c4tFjuEiB9AmZXWKGbZc9fNo9f07SpOrue53+yc=";
    };
  
--  npmDepsHash = "sha256-y9wEbsPNYAzmvXlaOe7H7E/dRBCbnLhxUtUd+oP9iiQ=";
-+  npmDepsHash = "sha256-615sJZU5ZXfern6CJtG8ILtaldF+A9jirJuFlm9X8wM=";
- 
-   dontNpmBuild = true;
- 
+   cmakeFlags = [
