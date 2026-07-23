@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/paperless: Use security.pki.caBundle to automatically accept self-signed certificates
-Date: Thu, 23 Jul 2026 16:39:24 +0000
-Message-ID: <544927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/paperless: Use security.pki.caBundle to automatically accept self-signed certificates
+Date: Thu, 23 Jul 2026 16:39:25 +0000
+Message-ID: <544927.patch.919c375bb035@nixpkgs.nixlore.dev>
+In-Reply-To: <544927@nixpkgs.nixlore.dev>
+References: <544927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544927/commits/919c375bb035f06c85febf92550cef73e5c79e6f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #541608.
+Without this self-signed certificates used by authentication providers will not work.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6833a678b90969b8ddd06490ca0a15d9781417be)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544927
-base-commit: fb5c6d69667a9c477d886e338c9c502accd2a3d2
+ nixos/modules/services/misc/paperless.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index 9df4e99ff9a5..6ee88af27488 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -24,6 +24,8 @@ let
+     GRANIAN_HOST = cfg.address;
+     GRANIAN_PORT = toString cfg.port;
+     GRANIAN_WORKERS_KILL_TIMEOUT = "60";
++    # django-allauth uses python requests, which doesn't use the systems CA bundle by default: https://requests.readthedocs.io/en/latest/user/advanced/#ca-certificates
++    REQUESTS_CA_BUNDLE = config.security.pki.caBundle;
+   }
+   // lib.optionalAttrs (config.time.timeZone != null) {
+     PAPERLESS_TIME_ZONE = config.time.timeZone;
