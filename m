@@ -1,42 +1,16 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "leander-hass" <leander-hass@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pymol: fix AttributeError in `set` command
-Date: Thu, 23 Jul 2026 21:07:08 +0000
-Message-ID: <543802.c5063438533@nixpkgs.nixlore.dev>
-In-Reply-To: <543802@nixpkgs.nixlore.dev>
-References: <543802@nixpkgs.nixlore.dev>
+Subject: Re: vscode: 1.129.1 fails to build on aarch64-darwin (ripgrep path moved to node_modules.asar.unpacked)
+Date: Thu, 23 Jul 2026 21:49:16 +0000
+Message-ID: <543690.c5063878794@nixpkgs.nixlore.dev>
+In-Reply-To: <543690@nixpkgs.nixlore.dev>
+References: <543690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543802#issuecomment-5063438533
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543690#issuecomment-5063878794
+X-GitHub-Login: leander-hass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/3c9d37de0eed98ece06a0c6fa03ac852a38d1b13) · bdff973a1bfdda97ee1db15a0ef95b6c45b21b9f → 38e360011adcc362c4489da5dbc2dc8b25184762
-
-Expand this for a reproducible command.
-```sh
-npb --base bdff973a1bfdda97ee1db15a0ef95b6c45b21b9f --head d8dfc93f03a01e29fae2275bf949406cce1f2d5f --patch d8dfc93f03a01e29fae2275bf949406cce1f2d5f...38e360011adcc362c4489da5dbc2dc8b25184762 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
-### `x86_64-linux`
-
-✅ → ✅ · 1 package
-- `pymol`
-
-### `aarch64-linux`
-
-✅ → ✅ · 1 package
-- `pymol`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 1 package
-- `pymol`
+Im not sure, `darwin-version` gives me `26.11.d5bd9cd`. (I could not find the corresponsing commit on github using the short hash)
+I am just running `nix flake update --flake ~/Config/nix` and `darwin-rebuild switch --flake ~/Config/nix#main` all the time, so I expect to get the latest verion (I am on nixpkgs unstable). Is there something I am missing? Thank you so much!
