@@ -1,58 +1,52 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ansible-core: argument injection in ansible-galaxy collection install via git clone (incomplete fix for cve-2026-11332)
-Date: Thu, 23 Jul 2026 19:13:37 +0000
-Message-ID: <544978@nixpkgs.nixlore.dev>
+Subject: CImg Library: Uncontrolled Memory Allocation and Memory Leak in `_load_analyze()` via Crafted NIfTI/Analyze Header
+Date: Thu, 23 Jul 2026 19:13:38 +0000
+Message-ID: <544979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544979
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2248)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2249)
 
-## [CVE-2026-16493](https://nvd.nist.gov/vuln/detail/CVE-2026-16493)
+## [CVE-2026-47667](https://nvd.nist.gov/vuln/detail/CVE-2026-47667)
 
-**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
+- User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
 - Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
+- Modified Integrity (MI): None (N)
 - Modified Availability (MA): High (H)
 
-**Ansible-core: argument injection in ansible-galaxy collection install via git clone (incomplete fix for cve-2026-11332)**
-A flaw was found in ansible-core. The _extract_collection_from_git() function in ansible-core's concrete_artifact_manager.py constructs git clone commands without a '--' (end-of-options) separator before user-supplied URLs when installing collections from git sources. An attacker who provides a crafted collection source URI containing git argument injection payloads can achieve arbitrary command execution when a user runs 'ansible-galaxy collection install' with the malicious source. This is an incomplete fix for CVE-2026-11332, which hardened the role install path but missed the equivalent collection install code path.
+**CImg Library: Uncontrolled Memory Allocation and Memory Leak in `_load_analyze()` via Crafted NIfTI/Analyze Header**
+CImg Library is a C++ library for image processing. Prior to version 4.0.0 in `_load_analyze()`, the header_size field is read as an `unsigned int` from the first 4 bytes of an Analyze/NIfTI file and passed directly to `new unsigned char[header_size]` without being bounded against the actual file size. A value up to ~4 GB is accepted. If the subsequent `fread` returns `short`  as it will for any malformed file), the function throws a `CImgIOException` and the allocated buffer is never freed. A 6-byte crafted file is sufficient to trigger an allocation of ~1.3 GB per call, with the full allocation leaked on every error path. The issue is reachable via `load_analyze()` and the generic `load()` when the file extension is .hdr, .img, or .nii. Version 4.0.0 fixes the issue.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-16493 (`x_refsource_REDHAT`, `vdb-entry`)
-- [RHBZ#2503724](https://bugzilla.redhat.com/show_bug.cgi?id=2503724) (`issue-tracking`, `x_refsource_REDHAT`)
+- [https://github.com/GreycLab/CImg/security/advisories/GHSA-rmfc-grgj-qwhv](https://github.com/GreycLab/CImg/security/advisories/GHSA-rmfc-grgj-qwhv) (`x_refsource_CONFIRM`)
+- [https://github.com/GreycLab/CImg/issues/480](https://github.com/GreycLab/CImg/issues/480) (`x_refsource_MISC`)
+- [https://github.com/GreycLab/CImg/commit/6a69bf725ffd111a4c7dc61cc15e3661abd158ee](https://github.com/GreycLab/CImg/commit/6a69bf725ffd111a4c7dc61cc15e3661abd158ee) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `ansible` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ansible+in%3Atitle+-%3E+in%3Atitle))
-  - 2.21.0@nixos-26.05
-  - 2.21.1@nixos-unstable
-- `python313Packages.ansible-core` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.ansible-core+in%3Atitle+-%3E+in%3Atitle))
-  - 2.21.0@nixos-26.05
-  - 2.21.1@nixos-unstable
-- `python314Packages.ansible-core` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.ansible-core+in%3Atitle+-%3E+in%3Atitle))
-  - 2.21.0@nixos-26.05
-  - 2.21.1@nixos-unstable
-Affected package maintainers: cc @robsliwi, @HarisDotParis
+- `cimg` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+cimg+in%3Atitle+-%3E+in%3Atitle))
+  - 3.7.6@nixos-26.05
+  - 3.7.6@nixos-unstable
 
 # Next steps
 
@@ -60,4 +54,4 @@ Affected package maintainers: cc @robsliwi, @HarisDotParis
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/544978
+GitHub: https://github.com/NixOS/nixpkgs/issues/544979
