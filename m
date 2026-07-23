@@ -1,27 +1,19 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig.fetchDeps: fix zig 0.16.0 builds
-Date: Thu, 23 Jul 2026 20:48:00 +0000
-Message-ID: <544920.rc3641294192@nixpkgs.nixlore.dev>
-In-Reply-To: <544920.rc3640560770@nixpkgs.nixlore.dev>
-References: <544920@nixpkgs.nixlore.dev> <544920.rc3640560770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: remove gtk2 support where it is off by default
+Date: Thu, 23 Jul 2026 20:48:15 +0000
+Message-ID: <544746.r4768086460@nixpkgs.nixlore.dev>
+In-Reply-To: <544746@nixpkgs.nixlore.dev>
+References: <544746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544920#discussion_r3641294192
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544746#pullrequestreview-4768086460
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/fetcher.nix b/pkgs/development/compilers/zig/fetcher.nix
-> @@ -24,6 +24,13 @@ runCommand "${name}-zig-deps"
-> [...]
->      export ZIG_GLOBAL_CACHE_DIR=$(mktemp -d)
->  
-> +    # create some dir in the zig cache
-> +    # to work around: https://codeberg.org/ziglang/zig/issues/31964 and https://codeberg.org/ziglang/zig/issues/35264
-> +    # affecting zig 0.16.0
-> +    ${lib.optionalString (
-> +      lib.versions.majorMinor zig.version == "0.16"
-> +    ) "mkdir -p $ZIG_GLOBAL_CACHE_DIR/tmp"}
+Approved.
 
-The problem was not adding `\n`
+LGTM - particularly `davmail`.
+
+Reviewed-by: shymega <shymega@users.noreply.github.com>
