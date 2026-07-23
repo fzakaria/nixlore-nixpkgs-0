@@ -1,33 +1,32 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] vtk_9_6: 9.6.0 -> 9.6.2
-Date: Thu, 23 Jul 2026 18:09:56 +0000
-Message-ID: <544946.patch.fb07e9234940@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.vtk: drop wslink dependency
+Date: Thu, 23 Jul 2026 18:09:57 +0000
+Message-ID: <544946.patch.f0986b52824b@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/fb07e923494025f63855c6afd8b07361abcf2347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/f0986b52824b368ff308db1dda8e234fc3a753f1
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+wslink is an optional dependency of vtk.
+See also https://github.com/Kitware/wslink/pull/165#issuecomment-3769609059.
 ---
- pkgs/development/libraries/vtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/vtk/generic.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/vtk/default.nix b/pkgs/development/libraries/vtk/default.nix
-index 90f65eb6b358..6f846c8eedca 100644
---- a/pkgs/development/libraries/vtk/default.nix
-+++ b/pkgs/development/libraries/vtk/default.nix
-@@ -19,8 +19,8 @@ in
-   };
- 
-   vtk_9_6 = mkVtk {
--    version = "9.6.0";
--    sourceSha256 = "sha256-130YBpT6r9yBZXi5pTZR9nkOeZYVgRv7uRAYZho7uPI=";
-+    version = "9.6.2";
-+    sourceSha256 = "sha256-rtEs7BKpYJF5v2YykHAmZifKZCRKEIVqRSsqF/+wSh0=";
-     patches = [
-       (fetchpatch {
-         name = "fix-gdal-3.13-const-conversion.patch";
+diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+index 2c55cb56a380..536499f718aa 100644
+--- a/pkgs/development/libraries/vtk/generic.nix
++++ b/pkgs/development/libraries/vtk/generic.nix
+@@ -227,7 +227,6 @@ stdenv.mkDerivation (finalAttrs: {
+         with python3Packages;
+         [
+           numpy
+-          wslink
+           matplotlib
+         ]
+         ++ lib.optional mpiSupport (mpi4py.override { inherit mpi; });
