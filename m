@@ -1,30 +1,58 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: aggregateModules fails when external kernel modules lack .ko.cer files
-Date: Fri, 11 Dec 2026 06:40:24 +0000
-Message-ID: <575192.c7612400386@nixpkgs.nixlore.dev>
-In-Reply-To: <575192@nixpkgs.nixlore.dev>
-References: <575192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intune-portal: install shared assets, add libfido2, and make update script distro-aware
+Date: Thu, 23 Jul 2026 04:16:38 +0000
+Message-ID: <544763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575192#issuecomment-7612400386
-X-GitHub-Login: amalgame21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544763
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260723041638.UE5IG3yNKhrhgsHnxo4cytfFyEklESKFHoey72trS-4@z>
 
-`linuxPackages.tbs` kernel module also affected on NixOS 26.11.
+Rebased onto `master` (which already bumped the version to `1.2610.8-resolute`). Keeps the remaining packaging and update-script improvements:
 
-```
-created 16 symlinks in user environment
-kernel version is 6.12.120
-cat: updates/extra/media/tuners/qm1d1b0004.ko.cer: No such file or directory
-cat: updates/extra/media/usb/em28xx/em28xx-alsa.ko.cer: No such file or directory
-cat: updates/extra/media/i2c/mt9v011.ko.cer: No such file or directory
-cat: updates/extra/media/v4l2-core/v4l2-h264.ko.cer: No such file or directory
-cat: updates/extra/media/usb/gspca/gspca_sq930x.ko.cer: No such file or directory
-cat: updates/extra/media/usb/gspca/gspca_cpia1.ko.cer: No such file or directory
-.....
-.....
-```
+- Installs shared application assets from `opt/microsoft/intune/share/*` into `$out/share/`.
+- Adds `libfido2` to `libPath.intune` and sets `meta.mainProgram = "intune-portal"`.
+- Makes `update.sh` Ubuntu-distribution-aware: scans published Ubuntu repositories (handling `./` relative hrefs) and updates `ubuntuVersion`, `version`, and the source hash together.
 
-I tried looked into the kernel module but its packaging is quite different from other module. I have no idea how to make it install through `modules_install` so I have opened an issue here: https://github.com/NixOS/nixpkgs/issues/600381
+Package source: https://packages.microsoft.com/ubuntu/26.04/prod/pool/main/i/intune-portal/
+
+Related PR: #544767
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/544763
+base-commit: acd34017fc625ec1f09091cd56beff67e8b0d9d7
