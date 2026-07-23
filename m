@@ -1,27 +1,26 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calf: don't build gtk2 gui
-Date: Thu, 23 Jul 2026 14:55:04 +0000
-Message-ID: <544722.rc3639097708@nixpkgs.nixlore.dev>
-In-Reply-To: <544722.rc3639045654@nixpkgs.nixlore.dev>
-References: <544722@nixpkgs.nixlore.dev> <544722.rc3639045654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: fix eval on unsupported systems
+Date: Thu, 23 Jul 2026 14:55:43 +0000
+Message-ID: <544707.rc3639102661@nixpkgs.nixlore.dev>
+In-Reply-To: <544707.rc3639033624@nixpkgs.nixlore.dev>
+References: <544707@nixpkgs.nixlore.dev> <544707.rc3639033624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544722#discussion_r3639097708
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544707#discussion_r3639102661
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/calf/package.nix b/pkgs/by-name/ca/calf/package.nix
-> @@ -33,21 +28,18 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    buildInputs = [
-> -    cairo
->      expat
->      fftwSinglePrec
->      fluidsynth
-> -    glib
-> -    gtk2
-> -    libjack2
+> diff --git a/pkgs/by-name/co/coder/package.nix b/pkgs/by-name/co/coder/package.nix
+> @@ -96,6 +96,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      description = "Provision remote development environments via Terraform";
+>      homepage = "https://coder.com";
+>      license = lib.licenses.agpl3Only;
+> +    platforms = [
 
-looking at it closely, i don't see a reference in the source but it does seem like cmake is using it, so let's keep it. readded.
+Hi,
+
+Im go try that, im just finish work on other PR.
+
+Best Regards
