@@ -1,27 +1,15 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
-Date: Thu, 23 Jul 2026 16:53:49 +0000
-Message-ID: <544859.rc3639892843@nixpkgs.nixlore.dev>
-In-Reply-To: <544859.rc3639806143@nixpkgs.nixlore.dev>
-References: <544859@nixpkgs.nixlore.dev> <544859.rc3639806143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] `proton-pass-cli`: Update license
+Date: Thu, 23 Jul 2026 16:54:13 +0000
+Message-ID: <544873.merged.1784825653@nixpkgs.nixlore.dev>
+In-Reply-To: <544873@nixpkgs.nixlore.dev>
+References: <544873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3639892843
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544873
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-> @@ -28,20 +28,8 @@ let
-> [...]
-> -        hash = "sha256-45+VkgEi1kKD/aXlWB2VogbnBPpChGv6RmL4aqDTMzs=";
-> -      };
-> -
-> -      pytestFlags = [ ];
-> -    };
-> -
->      # tesseract5 may be overwritten in the paperless module and we need to propagate that to make the closure reduction effective
-> -    ocrmypdf = prev.ocrmypdf_16.override { tesseract = tesseract5; };
-
-We in fact were! Dropped it entirely
+Merged into release-26.05 as 3fc2f87f167cdcdb633507ca885ed36055a5a906.
