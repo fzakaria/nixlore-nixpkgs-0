@@ -1,15 +1,27 @@
-From: "stusmall" <stusmall@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: burpsuite: refuses to evaluate on aarch64-darwin
-Date: Thu, 23 Jul 2026 18:41:31 +0000
-Message-ID: <544950.c5062075696@nixpkgs.nixlore.dev>
-In-Reply-To: <544950@nixpkgs.nixlore.dev>
-References: <544950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
+Date: Thu, 23 Jul 2026 18:43:30 +0000
+Message-ID: <544859.rc3640543274@nixpkgs.nixlore.dev>
+In-Reply-To: <544859.rc3640304520@nixpkgs.nixlore.dev>
+References: <544859@nixpkgs.nixlore.dev> <544859.rc3640304520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544950#issuecomment-5062075696
-X-GitHub-Login: stusmall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#discussion_r3640543274
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested back to 1f5aa7a0f1fc2678eb24c526b64eb311ec805724 and saw this issue.
+> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+> @@ -109,29 +99,22 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+> [...]
+> -    "scikit-learn"
+> -    "tika-client"
+> -    "tqdm"
+> +    "zxing-cpp"
+>      # requested by maintainer
+> -    "imap-tools"
+>      "ocrmypdf"
+> -    "filelock"
+
+Oh right right, that makes sense, got a bit tunnel-visioned there ^^', readded those two
