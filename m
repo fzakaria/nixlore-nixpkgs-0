@@ -1,29 +1,29 @@
 From: "ryan" <ryanmoodie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.rush: init at 2021.4.0
-Date: Thu, 23 Jul 2026 21:02:38 +0000
-Message-ID: <545028.patch.b289f9764f7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.spacetrack: init at 1.4.0
+Date: Thu, 23 Jul 2026 21:02:39 +0000
+Message-ID: <545028.patch.fde747b5a459@nixpkgs.nixlore.dev>
 In-Reply-To: <545028@nixpkgs.nixlore.dev>
 References: <545028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545028/commits/b289f9764f7a5d35808f462e14e02d353f0fcec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545028/commits/fde747b5a459974347d4da8408abe8baecc21c94
 X-GitHub-Login: eidoom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rush/default.nix           | 44 +++++++++++++++++++
+ .../python-modules/spacetrack/default.nix     | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/rush/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spacetrack/default.nix
 
-diff --git a/pkgs/development/python-modules/rush/default.nix b/pkgs/development/python-modules/rush/default.nix
+diff --git a/pkgs/development/python-modules/spacetrack/default.nix b/pkgs/development/python-modules/spacetrack/default.nix
 new file mode 100644
-index 000000000000..20ce4df0b25d
+index 000000000000..af36de1a0f7a
 --- /dev/null
-+++ b/pkgs/development/python-modules/rush/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/spacetrack/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,20 +34,27 @@ index 000000000000..20ce4df0b25d
 +  wheel,
 +
 +  # dependencies
-+  attrs,
++  filelock,
++  httpx,
++  logbook,
++  outcome,
++  platformdirs,
++  represent,
++  rush,
++  sniffio,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
 +
-+  pname = "rush";
++  pname = "spacetrack";
 +
-+  version = "2021.4.0";
++  version = "1.4.0";
 +
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit (finalAttrs) pname version;
-+    hash = "sha256-gYYkB18DE/ZKTDi6YrxKZSbuMbRjmQyK6/A6mPWq8mQ=";
++    hash = "sha256-/ktUw97eBJag7MQDkhFIGiWuT70O/15UGQRB8NRDTHQ=";
 +  };
 +
 +  build-system = [
@@ -56,28 +63,35 @@ index 000000000000..20ce4df0b25d
 +  ];
 +
 +  dependencies = [
-+    attrs
++    filelock
++    httpx
++    logbook
++    outcome
++    platformdirs
++    represent
++    rush
++    sniffio
 +  ];
 +
 +  meta = {
-+    changelog = "https://rush.readthedocs.io/en/latest/releases/${finalAttrs.version}.html";
-+    description = "Python libary for rate limiting";
-+    homepage = "https://rush.readthedocs.io/";
++    changelog = "https://spacetrack.readthedocs.io/en/stable/changelog.html";
++    description = "Python libary for querying the space-track.org API";
++    homepage = "https://spacetrack.readthedocs.io/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ eidoom ];
 +  };
 +
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5fdd14f77a1b..f22f483105c6 100644
+index f22f483105c6..15d557eab075 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18030,6 +18030,8 @@ self: super: with self; {
+@@ -19011,6 +19011,8 @@ self: super: with self; {
  
-   runtype = callPackage ../development/python-modules/runtype { };
+   soxr = callPackage ../development/python-modules/soxr { libsoxr = pkgs.soxr; };
  
-+  rush = callPackage ../development/python-modules/rush { };
++  spacetrack = callPackage ../development/python-modules/spacetrack { };
 +
-   russound = callPackage ../development/python-modules/russound { };
+   spacy = callPackage ../development/python-modules/spacy { };
  
-   rustworkx = callPackage ../development/python-modules/rustworkx { };
+   spacy-alignments = callPackage ../development/python-modules/spacy-alignments { };
