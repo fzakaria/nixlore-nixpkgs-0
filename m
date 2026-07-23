@@ -1,47 +1,38 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode: expose `theme.json` over `passthru.jsonschema`
-Date: Thu, 23 Jul 2026 16:30:40 +0000
-Message-ID: <544922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode: expose `theme.json` over `passthru.jsonschema`
+Date: Thu, 23 Jul 2026 16:30:41 +0000
+Message-ID: <544922.patch.52c32542f0a0@nixpkgs.nixlore.dev>
+In-Reply-To: <544922@nixpkgs.nixlore.dev>
+References: <544922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544922/commits/52c32542f0a023806ca5c1d3dcc482925bb2dd79
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/544922
-base-commit: eb1e54bea78e7537f0f12b649afc3d395a48c6f5
+ pkgs/by-name/op/opencode/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 7191e168b064..115f0c2f798c 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -142,6 +142,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     install -Dm644 config.json $out/share/opencode/config.json
+     install -Dm644 tui.json $out/share/opencode/tui.json
++    install -Dm644 ../web/public/theme.json $out/share/opencode/theme.json
+ 
+     runHook postInstall
+   '';
+@@ -166,6 +167,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   passthru = {
+     jsonschema = {
+       config = "${finalAttrs.finalPackage}/share/opencode/config.json";
++      theme = "${finalAttrs.finalPackage}/share/opencode/theme.json";
+       tui = "${finalAttrs.finalPackage}/share/opencode/tui.json";
+     };
+     updateScript = nix-update-script {
