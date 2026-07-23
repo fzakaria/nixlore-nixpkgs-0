@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildFHSEnv: enable strictDeps
-Date: Thu, 23 Jul 2026 20:42:07 +0000
-Message-ID: <544967.c5063221629@nixpkgs.nixlore.dev>
-In-Reply-To: <544967@nixpkgs.nixlore.dev>
-References: <544967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: remove gtk2 support where it is off by default
+Date: Thu, 23 Jul 2026 20:43:08 +0000
+Message-ID: <544746.rc3641264351@nixpkgs.nixlore.dev>
+In-Reply-To: <544746.rc3638443784@nixpkgs.nixlore.dev>
+References: <544746@nixpkgs.nixlore.dev> <544746.rc3638443784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544967#issuecomment-5063221629
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544746#discussion_r3641264351
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the one package rebuild is from a package that set strictDeps = true in appimageTools.wrapType2 (this did nothing before this PR)
+> diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
 
-That line should be removed after enabling it by default.
+personally i don't think it's super valuable, so i'd rather not. ime these types of things just tend to sit around forever without automation to get rid of them (which we do have for e.g. `aliases.nix`, but not for these override flags), and i strongly doubt this flag is in any sort of widespread use anyway.
