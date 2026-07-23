@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python3Packages.aioshelly: 13.26.2 -> 13.27.0
-Date: Thu, 23 Jul 2026 18:11:06 +0000
-Message-ID: <544946.patch.3476537aff43@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.tencentcloud-sdk-python: 3.1.135 -> 3.1.136
+Date: Thu, 23 Jul 2026 18:11:07 +0000
+Message-ID: <544946.patch.001b7855dd83@nixpkgs.nixlore.dev>
 In-Reply-To: <544946@nixpkgs.nixlore.dev>
 References: <544946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/3476537aff43994da6fe44db57fddbc27c73ca6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544946/commits/001b7855dd832f74ff992a434044caadd3fa2ba2
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/aioshelly/compare/13.26.2...13.27.0
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.135...3.1.136
 
-Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/13.27.0
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.136/CHANGELOG.md
 ---
- pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
+ .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
-index d911ebfa39e0..fb4f155688d5 100644
---- a/pkgs/development/python-modules/aioshelly/default.nix
-+++ b/pkgs/development/python-modules/aioshelly/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
+index c5453bc03a22..47e552a0f890 100644
+--- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
++++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "aioshelly";
--  version = "13.26.2";
-+  version = "13.27.0";
+   pname = "tencentcloud-sdk-python";
+-  version = "3.1.135";
++  version = "3.1.136";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "aioshelly";
+     owner = "TencentCloud";
+     repo = "tencentcloud-sdk-python";
      tag = finalAttrs.version;
--    hash = "sha256-LNMFFi3afbDFezr32zr85lNX1TIdo8BF04yDfc2AIA0=";
-+    hash = "sha256-x+S9OLSCDjEyfSnuonas/onjdvEOqMbu+u4VPaH0jbA=";
+-    hash = "sha256-UErVS8+/IUNjePhBcvpJE4hNxec3pU19eZBbwD+jDcA=";
++    hash = "sha256-KU4nA3SpcCN1PmrYJ2Yy/3ECXcy+P5nnuETd0NT5EE0=";
    };
  
    build-system = [ setuptools ];
