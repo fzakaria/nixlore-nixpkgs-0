@@ -1,15 +1,30 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assimp: never treat warnings as fatal
-Date: Fri, 24 Jul 2026 16:58:34 +0000
-Message-ID: <538300.c5072339957@nixpkgs.nixlore.dev>
-In-Reply-To: <538300@nixpkgs.nixlore.dev>
-References: <538300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taws: init at 1.2.1
+Date: Fri, 24 Jul 2026 19:49:09 +0000
+Message-ID: <538434.rc3647759501@nixpkgs.nixlore.dev>
+In-Reply-To: <538434.patch.94143794fa17@nixpkgs.nixlore.dev>
+References: <538434@nixpkgs.nixlore.dev> <538434.patch.94143794fa17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538300#issuecomment-5072339957
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538434#discussion_r3647759501
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as per https://github.com/NixOS/nixpkgs/pull/545260#discussion_r3646741144 (which we agree with), we've switched from patching to just disabling -Werror instead. there's just not a ton of utility to having it yell at us with compiler and library upgrades, and we might as well avoid dealing with this now and forever in the future. (we should still probably do the devendoring in #538296, but it's no longer important since the vendored code was also failing due to -Werror).
+> diff --git a/pkgs/by-name/ta/taws/package.nix b/pkgs/by-name/ta/taws/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-76dC5ZLhQkItqGdWkq+U8mzimjDAAkzzpopx8ZPHCx4=";
+> +  };
+> +
+> +  cargoHash = "sha256-62Pk1RRx0eErGWNCYEyw0jFoNp97a+1kn5brgd81P5k=";
+> +
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+
+Nitpick:
+```suggestion
+```
+This is the default set by `rustPlatform.buildRustPackage`.
