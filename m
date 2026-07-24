@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.15.22 -> 0.16.0
-Date: Fri, 24 Jul 2026 22:24:54 +0000
-Message-ID: <545026.r4777213480@nixpkgs.nixlore.dev>
-In-Reply-To: <545026@nixpkgs.nixlore.dev>
-References: <545026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] unbound: 1.25.1 -> 1.25.2
+Date: Fri, 24 Jul 2026 22:29:17 +0000
+Message-ID: <544610.merged.1784932157@nixpkgs.nixlore.dev>
+In-Reply-To: <544610@nixpkgs.nixlore.dev>
+References: <544610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545026#pullrequestreview-4777213480
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544610
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into staging-26.05 as 6adb4107d901bc4e75e7e4659d2eccdaebe38c21.
