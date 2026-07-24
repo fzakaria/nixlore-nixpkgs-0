@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clj-kondo: 2026.05.25 -> 2026.07.24
-Date: Fri, 24 Jul 2026 12:48:07 +0000
-Message-ID: <545230.patch.05c36f66d6c1@nixpkgs.nixlore.dev>
-In-Reply-To: <545230@nixpkgs.nixlore.dev>
-References: <545230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffnav: 0.11.0 -> 0.12.0
+Date: Fri, 24 Jul 2026 12:48:25 +0000
+Message-ID: <545217.c5070007962@nixpkgs.nixlore.dev>
+In-Reply-To: <545217@nixpkgs.nixlore.dev>
+References: <545217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545230/commits/05c36f66d6c1abc43fe925fb40b439dde6425f29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545217#issuecomment-5070007962
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clj-kondo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/cl/clj-kondo/package.nix b/pkgs/by-name/cl/clj-kondo/package.nix
-index 36c66478b6f8..756f50175c15 100644
---- a/pkgs/by-name/cl/clj-kondo/package.nix
-+++ b/pkgs/by-name/cl/clj-kondo/package.nix
-@@ -6,11 +6,11 @@
- 
- buildGraalvmNativeImage (finalAttrs: {
-   pname = "clj-kondo";
--  version = "2026.05.25";
-+  version = "2026.07.24";
- 
-   src = fetchurl {
-     url = "https://github.com/clj-kondo/clj-kondo/releases/download/v${finalAttrs.version}/clj-kondo-${finalAttrs.version}-standalone.jar";
--    sha256 = "sha256-SzrfsIHUW+KzZITesZ9aS00Gx7S4hekLsXXdjQJJxLM=";
-+    sha256 = "sha256-QUZkiURBeuv0qxELNRhFw8MudP0m026IpZ8axG922Qg=";
-   };
- 
-   extraNativeImageBuildArgs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
