@@ -1,15 +1,20 @@
-From: "ooonea" <ooonea@users.noreply.github.com>
+From: "Hasnep" <Hasnep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
-Date: Thu, 23 Jul 2026 20:06:14 +0000
-Message-ID: <537215.c5062846252@nixpkgs.nixlore.dev>
-In-Reply-To: <537215@nixpkgs.nixlore.dev>
-References: <537215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.98.5 -> 1.98.8
+Date: Fri, 24 Jul 2026 02:48:08 +0000
+Message-ID: <537129.c5065652721@nixpkgs.nixlore.dev>
+In-Reply-To: <537129@nixpkgs.nixlore.dev>
+References: <537129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-5062846252
-X-GitHub-Login: ooonea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537129#issuecomment-5065652721
+X-GitHub-Login: Hasnep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for adding me! Heads-up: `meta.maintainers` now references `ooonea`, which isn't in `maintainer-list.nix` yet — eval will fail on this PR until that entry lands. Self-add is up (per convention, authored by the maintainer being added): #545005. Once it merges, a rebase here makes eval green again.
+@heysupratim
+> I can see from your commit that it requires an update of a SHA value. Where do you typically get that from?
+
+[Here's the relevant section](https://nixos.org/manual/nixpkgs/unstable/#sec-pkgs-fetchers-updating-source-hashes) of the Nixpkgs documentation. You can read example 306 on that page to help understand it. Essentially you set the hash to an empty string, try to build the derivation and then when you get an error message, copy the expected hash from the error.
+
+Let me know if you need any more help :)
