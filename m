@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] python3: 3.13 -> 3.14
-Date: Fri, 24 Jul 2026 13:11:08 +0000
-Message-ID: <521373.c5070205158@nixpkgs.nixlore.dev>
-In-Reply-To: <521373@nixpkgs.nixlore.dev>
-References: <521373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markitdown: add top-level alias
+Date: Fri, 24 Jul 2026 18:39:56 +0000
+Message-ID: <521382.merged.1784918396@nixpkgs.nixlore.dev>
+In-Reply-To: <521382@nixpkgs.nixlore.dev>
+References: <521382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521373#issuecomment-5070205158
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521382
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the hint.
+Merged into master as 309ab303689ea68e7f02c769e8a1f46bde71c2cc.
