@@ -1,48 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradioPackages.osmosdr: use lib.cmakeBool for PYTHON flag
-Date: Fri, 24 Jul 2026 12:30:49 +0000
-Message-ID: <545212.c5069863911@nixpkgs.nixlore.dev>
-In-Reply-To: <545212@nixpkgs.nixlore.dev>
-References: <545212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textwrap3: drop
+Date: Fri, 24 Jul 2026 12:31:26 +0000
+Message-ID: <545170.r4773160606@nixpkgs.nixlore.dev>
+In-Reply-To: <545170@nixpkgs.nixlore.dev>
+References: <545170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545212#issuecomment-5069863911
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545170#pullrequestreview-4773160606
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+*Python 3 textwrap backport for 2.6 forward*
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 545212`
-Commit: `4a407333f095ce4b524cc42fba173449d6d9b8d7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- gnss-sdr
-- gnuradioPackages.bladeRF
-- gnuradioPackages.osmosdr
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- qradiolink
-- trunk-recorder
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- gnss-sdr
-- gnuradioPackages.bladeRF
-- gnuradioPackages.osmosdr
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- qradiolink
-- trunk-recorder
+Is this package really useful? It has no consumer in nixpkgs! (it's mentionned in `solc`, as a comment)
