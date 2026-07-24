@@ -1,33 +1,22 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] linux_5_10: 5.10.260 -> 5.10.261
-Date: Fri, 24 Jul 2026 15:55:17 +0000
-Message-ID: <545277.patch.cdf7d7fb7fb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Kernel updates for 2026-07-24
+Date: Fri, 24 Jul 2026 15:55:33 +0000
+Message-ID: <545277.r4774772634@nixpkgs.nixlore.dev>
 In-Reply-To: <545277@nixpkgs.nixlore.dev>
 References: <545277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545277/commits/cdf7d7fb7fb2b079433f9a53fef1e79730a436a8
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545277#pullrequestreview-4774772634
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 669fc387d985..df3b586a2b0f 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.260",
--        "hash": "sha256:113bka32apz5pfqjfnv97k9hf9arkn5asfcd6cw7snsh65qjka27",
-+        "version": "5.10.261",
-+        "hash": "sha256:1i6pzaib30r1nmyxsrhqmfsdxy1jvvlmzc9f8lxzv9a00q8a3751",
-         "lts": true
-     },
-     "6.6": {
+The PR's base branch is set to `master`, but 33 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto acb4abd4e7510c2708f4731147066d8b90b4b5a2 ad932d1fd30887748f0add9aa7f016e08632fa06
+  git push --force-with-lease
+  ```
