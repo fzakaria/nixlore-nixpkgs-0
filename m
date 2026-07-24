@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: 11.7.6 -> 11.7.7
-Date: Fri, 24 Jul 2026 09:32:55 +0000
-Message-ID: <544725.c5068338803@nixpkgs.nixlore.dev>
-In-Reply-To: <544725@nixpkgs.nixlore.dev>
-References: <544725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.15.22 -> 0.16.0
+Date: Fri, 24 Jul 2026 09:33:01 +0000
+Message-ID: <545026.c5068339507@nixpkgs.nixlore.dev>
+In-Reply-To: <545026@nixpkgs.nixlore.dev>
+References: <545026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544725#issuecomment-5068338803
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545026#issuecomment-5068339507
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #545178
+> I think you should be targeting the master branch for updates like this. It looks like your previous PR (#542643) went to `staging-nixos` as well, but [CONTRIBUTING.md suggests `master`](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions). I'm saying this (not because I know for sure), because it could be related to the treefmt issue you're seeing here
+
+I think it should target staging because of the many rebuilds caused by this change.
