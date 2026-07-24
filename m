@@ -1,31 +1,17 @@
-From: "Defelo" <mail@defelo.de>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anubis: fix build on darwin with sandbox enabled
-Date: Fri, 24 Jul 2026 16:07:03 +0000
-Message-ID: <545280.patch.2d3b04cda6da@nixpkgs.nixlore.dev>
-In-Reply-To: <545280@nixpkgs.nixlore.dev>
-References: <545280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2503 -> 2.0.2511
+Date: Fri, 24 Jul 2026 16:10:52 +0000
+Message-ID: <545215.r4774863542@nixpkgs.nixlore.dev>
+In-Reply-To: <545215@nixpkgs.nixlore.dev>
+References: <545215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545280/commits/2d3b04cda6dad13303e372a17480917842074933
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545215#pullrequestreview-4774863542
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anubis/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
-index f0866ba3ec28..903051ed27bb 100644
---- a/pkgs/by-name/an/anubis/package.nix
-+++ b/pkgs/by-name/an/anubis/package.nix
-@@ -75,6 +75,8 @@ buildGoModule (finalAttrs: {
-     export DONT_USE_NETWORK=1
-   '';
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   passthru = {
-     tests = { inherit (nixosTests) anubis; };
-     updateScript = nix-update-script { extraArgs = [ "--version-regex=^v(\\d+\\.\\d+\\.\\d+)$" ]; };
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
