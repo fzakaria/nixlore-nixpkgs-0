@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{httpcore2,httpx2}: 2.5.0 -> 2.9.1
-Date: Fri, 24 Jul 2026 14:11:37 +0000
-Message-ID: <545246.reopened.1784902297@nixpkgs.nixlore.dev>
-In-Reply-To: <545246@nixpkgs.nixlore.dev>
-References: <545246@nixpkgs.nixlore.dev>
+Subject: Re: bolt-launcher: Unable to find `libgdk-x11-2.0.so.0` followed by `stack smashing detected` when launching RS3
+Date: Fri, 24 Jul 2026 14:12:49 +0000
+Message-ID: <545199.c5070792600@nixpkgs.nixlore.dev>
+In-Reply-To: <545199@nixpkgs.nixlore.dev>
+References: <545199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545246
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545199#issuecomment-5070792600
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Please note that using bolt-launcher with RS3 will also require pinning the nixpkgs version soon. There’s an example in the wiki you can follow:
+https://wiki.nixos.org/wiki/Bolt-launcher
