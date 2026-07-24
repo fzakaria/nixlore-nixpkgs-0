@@ -1,22 +1,22 @@
 From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bankjaneo-caprine: init at 2.61.24
-Date: Fri, 24 Jul 2026 02:36:50 +0000
-Message-ID: <542320.c5065597618@nixpkgs.nixlore.dev>
-In-Reply-To: <542320@nixpkgs.nixlore.dev>
-References: <542320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add yesser-todo-cli and yesser-todo-server
+Date: Fri, 24 Jul 2026 02:37:15 +0000
+Message-ID: <542174.c5065599729@nixpkgs.nixlore.dev>
+In-Reply-To: <542174@nixpkgs.nixlore.dev>
+References: <542174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542320#issuecomment-5065597618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542174#issuecomment-5065599729
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/3c9d37de0eed98ece06a0c6fa03ac852a38d1b13) · e220185ff6e66544862579018f33012372bb708f → cf74fd4dbec70a53af7077047bea7a0dee8c9dcf
+## [`npb`](https://github.com/samestep/npb/tree/3c9d37de0eed98ece06a0c6fa03ac852a38d1b13) · 243ca823c93931093cc327219010ce100d8aa4d7 → 2efb9eb46bb7eab38d739f2d8f30b24603d6bdda
 
 Expand this for a reproducible command.
 ```sh
-npb --base e220185ff6e66544862579018f33012372bb708f --head 57892f7ba8148db63c3bb445ee3faf3a35ddab79 --patch 57892f7ba8148db63c3bb445ee3faf3a35ddab79...cf74fd4dbec70a53af7077047bea7a0dee8c9dcf -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+npb --base 243ca823c93931093cc327219010ce100d8aa4d7 --head e73645d71b1459fda164f8f6bc926aaa15dba254 --patch e73645d71b1459fda164f8f6bc926aaa15dba254...2efb9eb46bb7eab38d739f2d8f30b24603d6bdda -s x86_64-linux -s aarch64-linux -s aarch64-darwin
 ```
 Expand this for a legend of all symbols below.
 - ✅ = successfully built
@@ -28,15 +28,18 @@ Expand this for a legend of all symbols below.
 
 ### `x86_64-linux`
 
-➖ → ✅ · 1 package
-- `bankjaneo-caprine`
+➖ → ✅ · 2 packages
+- `yesser-todo-cli`
+- `yesser-todo-server`
 
 ### `aarch64-linux`
 
-➖ → ✅ · 1 package
-- `bankjaneo-caprine`
+➖ → ✅ · 2 packages
+- `yesser-todo-cli`
+- `yesser-todo-server`
 
 ### `aarch64-darwin`
 
-➖ → ✅ · 1 package
-- `bankjaneo-caprine`
+➖ → ✅ · 2 packages
+- `yesser-todo-cli`
+- `yesser-todo-server`
