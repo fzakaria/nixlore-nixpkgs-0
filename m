@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos/resolved:_dnsDelegates_fails_with_=E2=80=9Cattribute_?= =?utf-8?q?'Resolve'_missing=E2=80=9D?=
-Date: Fri, 24 Jul 2026 21:32:55 +0000
-Message-ID: <545142.closed.1784928775@nixpkgs.nixlore.dev>
-In-Reply-To: <545142@nixpkgs.nixlore.dev>
-References: <545142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] nixos/systemd-resolved: fix resolve section transformation
+Date: Fri, 24 Jul 2026 21:33:40 +0000
+Message-ID: <545403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545142
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545403
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-26.05`, triggered by a label in #545392.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545403
+base-commit: 3b0783d65529d07c60ef6b51a91eee3e6ee806c7
