@@ -1,29 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curd: init at 2.0.2
-Date: Fri, 24 Jul 2026 17:26:22 +0000
-Message-ID: <545259.rc3647054422@nixpkgs.nixlore.dev>
-In-Reply-To: <545259.patch.5c4c77e5d8fe@nixpkgs.nixlore.dev>
-References: <545259@nixpkgs.nixlore.dev> <545259.patch.5c4c77e5d8fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mitsubishi-comfort: 0.4.0 -> 0.5.1
+Date: Fri, 24 Jul 2026 17:26:24 +0000
+Message-ID: <545305.r4775347686@nixpkgs.nixlore.dev>
+In-Reply-To: <545305@nixpkgs.nixlore.dev>
+References: <545305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545259#discussion_r3647054422
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545305#pullrequestreview-4775347686
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/curd/package.nix b/pkgs/by-name/cu/curd/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +  pname = "curd";
-> +  version = "2.0.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Wraient";
-> +    repo = "curd";
-> +    rev = "v${version}";
+Approved.
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
