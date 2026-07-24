@@ -1,10 +1,12 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tests.problems: only match on the error message
-Date: Fri, 24 Jul 2026 09:48:55 +0000
-Message-ID: <545182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tests.problems: only match on the error message
+Date: Fri, 24 Jul 2026 09:48:56 +0000
+Message-ID: <545182.patch.717e330f8efd@nixpkgs.nixlore.dev>
+In-Reply-To: <545182@nixpkgs.nixlore.dev>
+References: <545182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545182/commits/717e330f8efda3c9227c39818a58e3ffeb1b0263
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,33 +17,33 @@ appears if the stack trace is actually long enough. In some cases the
 stack trace is simply too short so Nix prints it out entirely. Then
 the tests fail and I'm unhappy.
 
-This was caused by a90d993 which to the best of my understanding
+This was caused by a90d993610ce which to the best of my understanding
 forces the error message very early in the eval and thus doesn't have
 a very long stack trace.
-
-Unfortunately we do have to touch each of the expected output files but given that this should be more stable seems sensible.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] `tests.problems`
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545182
-base-commit: da6063cbe1aa8295b53fc420ee22d47a695a184c
+ pkgs/test/problems/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/test/problems/default.nix b/pkgs/test/problems/default.nix
+index e65606362376..66fa3312c32e 100644
+--- a/pkgs/test/problems/default.nix
++++ b/pkgs/test/problems/default.nix
+@@ -50,10 +50,15 @@ lib.mapAttrs (
+       echo "$?" > $out/code
+       echo "Command exited with code $(<$out/code)"
+       remove-references-to -t ${nixFile} $out/stderr
+-      if grep '(stack trace truncated.*)' $out/stderr; then
+-        sed -i -n '/(stack trace truncated.*)/,$ p' $out/stderr
+-      fi
++
+       sed -i 's/^       //' $out/stderr
++
++      # extract only from the error message to the end, sometimes the stack
++      # traces are too short for nix to truncate them and then we've false
++      # negative CI results due to unrelated changes in nixpkgs.
++      if grep -q '^error: .' $out/stderr; then
++        sed -i -n '/^error: ./,$ p' $out/stderr
++      fi
+     '';
+     checker = runCommand "test-problems-check-${name}" { } ''
+       if ! PAGER=cat ${lib.getExe gitMinimal} diff --no-index ${
