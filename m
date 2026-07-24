@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openscad-unstable: 2021.01-unstable-2026-02-25 -> 2021.01-unstable-2026-07-20
-Date: Fri, 24 Jul 2026 20:29:09 +0000
-Message-ID: <545021.merged.1784924949@nixpkgs.nixlore.dev>
-In-Reply-To: <545021@nixpkgs.nixlore.dev>
-References: <545021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.langfuse: fix build
+Date: Fri, 24 Jul 2026 20:31:24 +0000
+Message-ID: <544949.merged.1784925084@nixpkgs.nixlore.dev>
+In-Reply-To: <544949@nixpkgs.nixlore.dev>
+References: <544949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545021
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544949
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdde951191557f3a8213e6524cb7fa171574fb0e.
+Merged into master as 0d7bf2685cc69bcb51430bbc0493e221f9c21c2d.
