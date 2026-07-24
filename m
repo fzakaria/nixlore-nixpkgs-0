@@ -1,17 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curd: init at 2.0.2
-Date: Fri, 24 Jul 2026 18:00:51 +0000
-Message-ID: <545259.r4775337733@nixpkgs.nixlore.dev>
-In-Reply-To: <545259@nixpkgs.nixlore.dev>
-References: <545259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-go: 1.8.11 -> 1.8.12
+Date: Fri, 24 Jul 2026 18:00:58 +0000
+Message-ID: <545262.r4775579959@nixpkgs.nixlore.dev>
+In-Reply-To: <545262@nixpkgs.nixlore.dev>
+References: <545262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545259#pullrequestreview-4775337733
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545262#pullrequestreview-4775579959
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Thanks for making your first contribution to Nixpkgs!  Overall, this package looks good, but it needs a few adjustments.
+Reviewed-by: paepckehh <paepckehh@users.noreply.github.com>
