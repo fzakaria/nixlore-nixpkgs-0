@@ -1,43 +1,83 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/28] git: account for Unicode-normalizing ZFS check trees
-Date: Fri, 24 Jul 2026 02:02:42 +0000
-Message-ID: <545092.patch.150b1447a1af@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/28] nodejs_24: preserve filename assertions on UTF-8-only filesystems
+Date: Fri, 24 Jul 2026 02:02:43 +0000
+Message-ID: <545092.patch.fc3a8aa3134d@nixpkgs.nixlore.dev>
 In-Reply-To: <545092@nixpkgs.nixlore.dev>
 References: <545092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545092/commits/150b1447a1afd147670560f56655057f78b5491b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545092/commits/fc3a8aa3134dcaf37034c81cc94282e0bf5fb9f9
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gate normalization-sensitive cases on observed Unicode filename behavior while retaining other ZFS coverage.
+Retain the pure URL assertions and skip the filesystem portion when creating the non-UTF-8 filename fails with EILSEQ.
 
 Assisted-by: Codex
-Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/gi/git/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../web/nodejs/non-utf8-filenames.patch       | 41 +++++++++++++++++++
+ pkgs/development/web/nodejs/v24.nix           |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/web/nodejs/non-utf8-filenames.patch
 
-diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-index 3b1d0f57ad8e..b562adb1d1d9 100644
---- a/pkgs/by-name/gi/git/package.nix
-+++ b/pkgs/by-name/gi/git/package.nix
-@@ -586,6 +586,16 @@ stdenv.mkDerivation (finalAttrs: {
-     # Fails reproducibly on ZFS on Linux with formD normalization
-     disable_test t0021-conversion
-     disable_test t3910-mac-os-precompose
-+    if [[ $(stat -f -c %T .) == zfs ]]; then
-+      # ZFS normalization can make expected failures pass. Gate the affected
-+      # cases on observed normalization, retaining other ZFS coverage.
-+      substituteInPlace t/t0050-filesystem.sh \
-+        --replace-fail 'test_unicode=test_expect_failure' \
-+          'test_unicode="test_expect_success !UTF8_NFD_TO_NFC"'
-+      substituteInPlace t/t7527-builtin-fsmonitor.sh \
-+        --replace-fail "test_expect_success !UNICODE_COMPOSITION_SENSITIVE 'Unicode nfc/nfd'" \
-+          "test_expect_success !UNICODE_COMPOSITION_SENSITIVE,!UTF8_NFD_TO_NFC 'Unicode nfc/nfd'"
-+    fi
-   ''
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     # XXX: Some tests added in 2.24.0 fail.
+diff --git a/pkgs/development/web/nodejs/non-utf8-filenames.patch b/pkgs/development/web/nodejs/non-utf8-filenames.patch
+new file mode 100644
+index 000000000000..8dd589bcc2e2
+--- /dev/null
++++ b/pkgs/development/web/nodejs/non-utf8-filenames.patch
+@@ -0,0 +1,41 @@
++--- a/test/parallel/test-fileurltopathbuffer.js
+++++ b/test/parallel/test-fileurltopathbuffer.js
++@@ -55,15 +55,24 @@
++   name: 'URIError',
++ });
++ 
++-writeFileSync(testPathBuffer, 'test');
++-assert.ok(existsSync(testPathBuffer));
++-
++ // Using fileURLToPath fails because the URL contains non-Unicode
++ // percent-encoded characters.
++ assert.throws(() => existsSync(fileURLToPath(testPath)), {
++   name: 'URIError',
++ });
++ 
+++assert.deepStrictEqual(fileURLToPathBuffer(testPath), testPathBuffer);
+++
+++try {
+++  writeFileSync(testPathBuffer, 'test');
+++} catch (e) {
+++  if (e.code === 'EILSEQ') {
+++    common.skip('Filesystem does not support non-UTF8 filenames');
+++  }
+++  throw e;
+++}
+++assert.ok(existsSync(testPathBuffer));
+++
++ // This variation succeeds because the URL is converted to a buffer
++ // without trying to interpret the percent-encoded characters.
++ assert.ok(existsSync(fileURLToPathBuffer(testPath)));
++--- a/test/parallel/test-fs-readdir-ucs2.js
+++++ b/test/parallel/test-fs-readdir-ucs2.js
++@@ -18,7 +18,7 @@
++ try {
++   fs.closeSync(fs.openSync(fullpath, 'w+'));
++ } catch (e) {
++-  if (e.code === 'EINVAL')
+++  if (e.code === 'EINVAL' || e.code === 'EILSEQ')
++     common.skip('test requires filesystem that supports UCS2');
++   throw e;
++ }
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index 5bacd4f2428f..759628b81ba2 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -49,6 +49,8 @@ buildNodejs {
+       ./use-correct-env-in-tests.patch
+       ./bin-sh-node-run-v22.patch
+       ./use-nix-codesign.patch
++      # Preserve URL conversion checks on filesystems that reject non-UTF8 names.
++      ./non-utf8-filenames.patch
+     ]
+     ++ gypPatches
+     ++ lib.optionals (!stdenv.buildPlatform.isDarwin) [
