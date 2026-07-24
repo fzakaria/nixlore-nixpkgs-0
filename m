@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sublime4: plugin_host-3.8 crash
-Date: Thu, 23 Jul 2026 20:54:36 +0000
-Message-ID: <541440.closed.1784840076@nixpkgs.nixlore.dev>
-In-Reply-To: <541440@nixpkgs.nixlore.dev>
-References: <541440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-codegen: init at 1.0
+Date: Fri, 24 Jul 2026 00:00:53 +0000
+Message-ID: <541373.c5064717553@nixpkgs.nixlore.dev>
+In-Reply-To: <541373@nixpkgs.nixlore.dev>
+References: <541373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541440
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541373#issuecomment-5064717553
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+What version of Python are you building this with?  When I try to build `python3Packages.python-codegen`, I get:
+```
+importlib.metadata.PackageNotFoundError: No package metadata was found for python-codegen
+```
+I suspect this is because the code in question is exceedingly (over a decade) old.
