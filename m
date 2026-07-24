@@ -1,17 +1,15 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "vherrmann" <vherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 29.34.0 -> 29.35.2
-Date: Fri, 24 Jul 2026 08:25:06 +0000
-Message-ID: <545051.r4771514147@nixpkgs.nixlore.dev>
-In-Reply-To: <545051@nixpkgs.nixlore.dev>
-References: <545051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyzhuyin: init at 0.0.3
+Date: Fri, 24 Jul 2026 08:30:52 +0000
+Message-ID: <544934.c5067809154@nixpkgs.nixlore.dev>
+In-Reply-To: <544934@nixpkgs.nixlore.dev>
+References: <544934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545051#pullrequestreview-4771514147
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544934#issuecomment-5067809154
+X-GitHub-Login: vherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Holiu618 <Holiu618@users.noreply.github.com>
+Thank you.
