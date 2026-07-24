@@ -1,19 +1,18 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsasl: 2.2.3 -> 2.2.4
-Date: Thu, 23 Jul 2026 20:16:52 +0000
-Message-ID: <532323.c5062958237@nixpkgs.nixlore.dev>
-In-Reply-To: <532323@nixpkgs.nixlore.dev>
-References: <532323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homebox: 0.25.0 -> 0.26.2
+Date: Fri, 24 Jul 2026 19:34:46 +0000
+Message-ID: <532071.c5073675604@nixpkgs.nixlore.dev>
+In-Reply-To: <532071@nixpkgs.nixlore.dev>
+References: <532071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532323#issuecomment-5062958237
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532071#issuecomment-5073675604
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR handles the following security issues:
+Hi! as far as i understood this solution should work with every env variable, right? Correct me if I'm wrong.
+I need this to work because of OIDC env variables.
 
- - CVE-2026-56968
-
-(And AFAICT the automated backport should apply just fine.)
+https://homebox.software/en/quick-start/configure/oidc/
