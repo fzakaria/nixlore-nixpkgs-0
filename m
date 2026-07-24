@@ -1,15 +1,17 @@
 From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtkwave: strcpy bounds checking failure
-Date: Fri, 24 Jul 2026 00:38:27 +0000
-Message-ID: <544994.c5064929477@nixpkgs.nixlore.dev>
-In-Reply-To: <544994@nixpkgs.nixlore.dev>
-References: <544994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkwave: 3.3.127 -> 3.3.128
+Date: Fri, 24 Jul 2026 00:40:53 +0000
+Message-ID: <544756.r4769229650@nixpkgs.nixlore.dev>
+In-Reply-To: <544756@nixpkgs.nixlore.dev>
+References: <544756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544994#issuecomment-5064929477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544756#pullrequestreview-4769229650
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it should be reported to gtkwave upstream.
+Approved.
+
+Reviewed-by: jiegec <jiegec@users.noreply.github.com>
