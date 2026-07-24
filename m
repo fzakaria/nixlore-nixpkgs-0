@@ -1,15 +1,15 @@
-From: "deadbaed" <deadbaed@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mactrix: init at 0.3.0
-Date: Fri, 24 Jul 2026 13:42:58 +0000
-Message-ID: <504268.c5070514690@nixpkgs.nixlore.dev>
-In-Reply-To: <504268@nixpkgs.nixlore.dev>
-References: <504268@nixpkgs.nixlore.dev>
+Subject: Re: Ory Keto has a SQL injection via forged pagination tokens
+Date: Fri, 24 Jul 2026 21:21:18 +0000
+Message-ID: <504064.closed.1784928078@nixpkgs.nixlore.dev>
+In-Reply-To: <504064@nixpkgs.nixlore.dev>
+References: <504064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504268#issuecomment-5070514690
-X-GitHub-Login: deadbaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504064
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback @samiser!
+Closed.
