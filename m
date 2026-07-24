@@ -1,17 +1,19 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rusk: init at 0.7.3
-Date: Wed, 22 Jul 2026 00:28:24 +0000
-Message-ID: <434586.r4750009034@nixpkgs.nixlore.dev>
-In-Reply-To: <434586@nixpkgs.nixlore.dev>
-References: <434586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zig_0_12: drop
+Date: Fri, 24 Jul 2026 09:39:31 +0000
+Message-ID: <434644.c5068389710@nixpkgs.nixlore.dev>
+In-Reply-To: <434644@nixpkgs.nixlore.dev>
+References: <434644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434586#pullrequestreview-4750009034
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434644#issuecomment-5068389710
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@emilazy, are there plans to drop Zig 0.13 in a similar fashion?
 
-I know this was submitted almost a year ago, but I've left some feedback.
+I’m concerned about the future of [waypromp](https://git.sr.ht/~leon_plickat/wayprompt), which hasn’t received updates in close to two years now, and depends on Zig 0.13.
+
+Thank you.
