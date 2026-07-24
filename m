@@ -1,15 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ketesa: 1.3.0 -> 1.4.0
-Date: Fri, 24 Jul 2026 16:22:08 +0000
-Message-ID: <545278.merged.1784910128@nixpkgs.nixlore.dev>
-In-Reply-To: <545278@nixpkgs.nixlore.dev>
-References: <545278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ketesa: 1.3.0 -> 1.4.0
+Date: Fri, 24 Jul 2026 16:23:27 +0000
+Message-ID: <545283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545278
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545283
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1d8cecb1026c8f49f8b8b924c9ac4f155277be5.
+Bot-based backport to `release-26.05`, triggered by a label in #545278.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545283
+base-commit: 4f22beb4fe6644f4bfac6a750a67c8fa90abbbd5
