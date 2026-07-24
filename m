@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Datasets Symlink-following Arbitrary File Write via Extractor.extract()
-Date: Fri, 24 Jul 2026 18:07:09 +0000
-Message-ID: <545325@nixpkgs.nixlore.dev>
+Subject: Diffusers Path Traversal via weight_map Arbitrary File Read
+Date: Fri, 24 Jul 2026 18:07:19 +0000
+Message-ID: <545326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545326
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2262)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2263)
 
-## [CVE-2026-65010](https://nvd.nist.gov/vuln/detail/CVE-2026-65010)
+## [CVE-2026-65920](https://nvd.nist.gov/vuln/detail/CVE-2026-65920)
 
-**4.4 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,31 +49,28 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Datasets Symlink-following Arbitrary File Write via Extractor.extract()**
-Datasets through 5.00, fixed in commit ad2d853, contains a symlink-following vulnerability in Extractor.extract() that allows local attackers to write arbitrary files by pre-planting symlinks at predictable output paths. Attackers can redirect archive extraction to arbitrary filesystem locations in shared-cache environments, enabling overwrite of sensitive files and potential privilege escalation or code execution.
+**Diffusers Path Traversal via weight_map Arbitrary File Read**
+Diffusers through 0.39.0, fixed in commit cee298c, contains a path traversal vulnerability in the _get_checkpoint_shard_files function that allows attackers to read arbitrary files by supplying malicious weight_map values in model index JSON. Attackers can use ../ sequences or absolute paths in weight_map entries to escape the model directory and read safetensors files outside the intended location during model loading.
 
 ### References
 
-- [Researcher Disclosure](https://github.com/huggingface/datasets/issues/8296) (`technical-description`, `exploit`)
-- [Pull Request](https://github.com/huggingface/datasets/pull/8303) (`issue-tracking`)
-- [Patch Commit](https://github.com/huggingface/datasets/commit/ad2d853ae2ce41d8068c23b44c2e29004312ccee) (`patch`)
-- https://www.vulncheck.com/advisories/datasets-symlink-following-arbitrary-file-write-via-extractor-extract (`third-party-advisory`)
+- [Researcher Disclosure](https://github.com/huggingface/diffusers/issues/14175) (`technical-description`, `exploit`)
+- [Pull Request](https://github.com/huggingface/diffusers/pull/14182) (`issue-tracking`)
+- [Patch Commit](https://github.com/huggingface/diffusers/commit/cee298c1f37c439a9a408396b8283a921238a1c6) (`patch`)
+- https://www.vulncheck.com/advisories/diffusers-path-traversal-via-weight-map-arbitrary-file-read (`third-party-advisory`)
 
 ### Affected packages
 
-- `python313Packages.datasets` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.datasets+in%3Atitle+-%3E+in%3Atitle))
-  - 4.5.0@nixos-26.05
-  - 4.5.0@nixos-unstable
-- `python314Packages.datasets` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.datasets+in%3Atitle+-%3E+in%3Atitle))
-  - 4.5.0@nixos-26.05
-  - 4.5.0@nixos-unstable
-- `python313Packages.datasets_3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.datasets_3+in%3Atitle+-%3E+in%3Atitle))
-  - 3.6.0@nixos-26.05
-  - 3.6.0@nixos-unstable
-- `python314Packages.datasets_3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.datasets_3+in%3Atitle+-%3E+in%3Atitle))
-  - 3.6.0@nixos-26.05
-  - 3.6.0@nixos-unstable
-Affected package maintainers: cc @osbm, @malteneuss
+- `python313Packages.diffusers` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.diffusers+in%3Atitle+-%3E+in%3Atitle))
+  - 0.38.0@nixos-26.05
+  - 0.38.0@nixos-unstable
+- `python314Packages.diffusers` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.diffusers+in%3Atitle+-%3E+in%3Atitle))
+  - 0.38.0@nixos-26.05
+  - 0.38.0@nixos-unstable
+- `pkgsRocm.python3Packages.diffusers` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.python3Packages.diffusers+in%3Atitle+-%3E+in%3Atitle))
+  - 0.38.0@nixos-26.05
+  - 0.38.0@nixos-unstable
+Affected package maintainers: cc @natsukium
 
 # Next steps
 
@@ -81,4 +78,4 @@ Affected package maintainers: cc @osbm, @malteneuss
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/545325
+GitHub: https://github.com/NixOS/nixpkgs/issues/545326
