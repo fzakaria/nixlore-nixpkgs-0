@@ -1,22 +1,22 @@
 From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openshell: 0.0.36 -> 0.0.80
-Date: Fri, 24 Jul 2026 02:39:56 +0000
-Message-ID: <541288.c5065612780@nixpkgs.nixlore.dev>
-In-Reply-To: <541288@nixpkgs.nixlore.dev>
-References: <541288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddhx: 0.10.0 -> 0.11.0
+Date: Fri, 24 Jul 2026 02:40:31 +0000
+Message-ID: <541240.c5065615859@nixpkgs.nixlore.dev>
+In-Reply-To: <541240@nixpkgs.nixlore.dev>
+References: <541240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541288#issuecomment-5065612780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541240#issuecomment-5065615859
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/3c9d37de0eed98ece06a0c6fa03ac852a38d1b13) · 7fd258ae49e76c07e003b7484cf7fd02c4e6f429 → d7c15fad772cba0fe0230b5cc137f8109dc8f168
+## [`npb`](https://github.com/samestep/npb/tree/3c9d37de0eed98ece06a0c6fa03ac852a38d1b13) · ed6f12c6db8257d9c0f3dfe1e39afdd2ca9f1c1a → eb062080d04766dd3e2cf5dbb418018b9b47a7c4
 
 Expand this for a reproducible command.
 ```sh
-npb --base 7fd258ae49e76c07e003b7484cf7fd02c4e6f429 --head 28b25e906cb5fdb9909ef54b08f07f2281d4e44f --patch 28b25e906cb5fdb9909ef54b08f07f2281d4e44f...d7c15fad772cba0fe0230b5cc137f8109dc8f168 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+npb --base ed6f12c6db8257d9c0f3dfe1e39afdd2ca9f1c1a --head 2656a1496714a8607bce0e77713a9d144f02e838 --patch 2656a1496714a8607bce0e77713a9d144f02e838...eb062080d04766dd3e2cf5dbb418018b9b47a7c4 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
 ```
 Expand this for a legend of all symbols below.
 - ✅ = successfully built
@@ -28,15 +28,15 @@ Expand this for a legend of all symbols below.
 
 ### `x86_64-linux`
 
-✅ → ❌ · 1 package
-- `openshell`
+✅ → ✅ · 1 package
+- `ddhx`
 
 ### `aarch64-linux`
 
-✅ → ❌ · 1 package
-- `openshell`
+✅ → ✅ · 1 package
+- `ddhx`
 
 ### `aarch64-darwin`
 
 ✅ → ✅ · 1 package
-- `openshell`
+- `ddhx`
