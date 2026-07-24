@@ -1,27 +1,17 @@
-From: "JeppeToftlund" <JeppeToftlund@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gameconf: init at version 1.0.0
-Date: Fri, 24 Jul 2026 11:43:52 +0000
-Message-ID: <545202.c5069473222@nixpkgs.nixlore.dev>
-In-Reply-To: <545202@nixpkgs.nixlore.dev>
-References: <545202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hmcl: 3.15.3 -> 3.16.2
+Date: Fri, 24 Jul 2026 11:44:11 +0000
+Message-ID: <545186.r4772871085@nixpkgs.nixlore.dev>
+In-Reply-To: <545186@nixpkgs.nixlore.dev>
+References: <545186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545202#issuecomment-5069473222
-X-GitHub-Login: JeppeToftlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545186#pullrequestreview-4772871085
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 545202`
-Commit: `ceac12dba1ebb92bdfdbb8906f21468eac216bd4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gameconf
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
