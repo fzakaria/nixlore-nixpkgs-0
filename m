@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.drf-spectacular-sidecar: 2026.1.1 -> 2026.7.1
-Date: Thu, 23 Jul 2026 20:36:47 +0000
-Message-ID: <442304.merged.1784839007@nixpkgs.nixlore.dev>
-In-Reply-To: <442304@nixpkgs.nixlore.dev>
-References: <442304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ezdxf: 1.4.3 -> 1.4.4
+Date: Fri, 24 Jul 2026 05:49:38 +0000
+Message-ID: <442194.c5066583856@nixpkgs.nixlore.dev>
+In-Reply-To: <442194@nixpkgs.nixlore.dev>
+References: <442194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442304
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442194#issuecomment-5066583856
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 423e430953792f3ce5928c3138510c0d747382e6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3180
