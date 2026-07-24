@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cwtch: 0.2.1 -> 1-hybrid
-Date: Fri, 24 Jul 2026 05:53:03 +0000
-Message-ID: <545136.patch.8e3ae3535e9e@nixpkgs.nixlore.dev>
-In-Reply-To: <545136@nixpkgs.nixlore.dev>
-References: <545136@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_coqPackages.mathcomp-word:?= =?utf-8?q?_3.4_=E2=86=92_3.5?=
+Date: Fri, 24 Jul 2026 05:54:25 +0000
+Message-ID: <545137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545136/commits/8e3ae3535e9e72d93f503efa522ff1470e8b8800
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545137
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cw/cwtch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #544910.
 
-diff --git a/pkgs/by-name/cw/cwtch/package.nix b/pkgs/by-name/cw/cwtch/package.nix
-index 1f01e78e0999..7e2c830249cf 100644
---- a/pkgs/by-name/cw/cwtch/package.nix
-+++ b/pkgs/by-name/cw/cwtch/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "libcwtch";
--  version = "0.2.1";
-+  version = "1-hybrid";
-   # This Gitea instance has archive downloads disabled, so: fetchgit
-   src = fetchgit {
-     url = "https://git.openprivacy.ca/cwtch.im/autobindings.git";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Il4jADldw/tnRRiecCUrddKEvJ8WHvyT4s4zxSXqrnM=";
-+    hash = "sha256-TNl2QMiLVulhdU3U9P6+RD9UMQXmJxSbv1KELZOWkaQ=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-2Bs4cBQ+z5fqEvQ3xu31EngzdUZzZIl0sFsSjD60n2A=";
-+  vendorHash = "sha256-O0KiZW5b1nMKqi5cCO/0N94/OYjSZH8+pZW1BPh7BRc=";
- 
-   postPatch = ''
-     substituteInPlace Makefile \
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545137
+base-commit: 4e852cd28e1cd3b7e697d4ca9fa269d165fb82d9
