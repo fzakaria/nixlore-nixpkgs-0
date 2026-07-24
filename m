@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: 0.91.1 -> 0.91.3
-Date: Fri, 24 Jul 2026 18:46:28 +0000
-Message-ID: <545088.merged.1784918788@nixpkgs.nixlore.dev>
-In-Reply-To: <545088@nixpkgs.nixlore.dev>
-References: <545088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-procps: 0.0.1-unstable-2026-07-10 -> 0.0.1-unstable-2026-07-22
+Date: Fri, 24 Jul 2026 18:47:32 +0000
+Message-ID: <545091.merged.1784918852@nixpkgs.nixlore.dev>
+In-Reply-To: <545091@nixpkgs.nixlore.dev>
+References: <545091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545091
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e50b2321503f0a77556a218097a42b3fb275a46e.
+Merged into master as 7ac4dabe31ce2af91301ef1a0492922b1c2a9130.
