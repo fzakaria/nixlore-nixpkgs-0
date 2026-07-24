@@ -1,58 +1,24 @@
-From: "networkException" <git@nwex.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 150.0.7871.181-1 -> 150.0.7871.186-1
+Subject: [PATCH 0/1] [Backport release-26.05] anubis: fix build on darwin with sandbox enabled
 Date: Fri, 24 Jul 2026 20:08:03 +0000
-Message-ID: <545366.patch.ca3cf20814eb@nixpkgs.nixlore.dev>
-In-Reply-To: <545366@nixpkgs.nixlore.dev>
-References: <545366@nixpkgs.nixlore.dev>
+Message-ID: <545367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545366/commits/ca3cf20814eb2bf206f4e163e63ec4cacca8062b
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545367
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2026/07/stable-channel-update-for-desktop_01320465736.html
+Bot-based backport to `release-26.05`, triggered by a label in #545280.
 
-This update includes 4 security fixes.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-CVEs:
-CVE-2026-16807 CVE-2026-16806 CVE-2026-16805 CVE-2026-16804
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../networking/browsers/chromium/info.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 8953f8ecea4b..8acde91d96de 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -837,7 +837,7 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "150.0.7871.181",
-+    "version": "150.0.7871.186",
-     "deps": {
-       "depot_tools": {
-         "rev": "f4fadaf6a5ba1bced9d3d9021060667b563bf583",
-@@ -849,16 +849,16 @@
-         "hash": "sha256-/1A+DkzAQj2zGPe/A/G0Z3VrYJXUxq4Hd/+d/o5p3G8="
-       },
-       "ungoogled-patches": {
--        "rev": "150.0.7871.181-1",
--        "hash": "sha256-ifqEnOcvi49cFOYan8ShiwteXYnFrLPclrIBZiE1rGY="
-+        "rev": "150.0.7871.186-1",
-+        "hash": "sha256-kL9xE/w0W4Wf+z9qX5EFLGMYWQ3Hvyzhy7PtF59a/Sk="
-       },
-       "npmHash": "sha256-pF0JtwFpPC4/fodbhSJnQKkczA9WlDg4VqEAy9aDVLg="
-     },
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "24b04c927b23c39cf9c5227cc8dc6f64a744c8e9",
--        "hash": "sha256-F52wmxyNPEV26v8YgAz+MRhyEGyV7YUX+/wj95H4Lf0=",
-+        "rev": "0fcdce5f4fdec8d442d7df760cb541f1ca6e446d",
-+        "hash": "sha256-6coAYewN8RC5kx0PmmiV6mXQhLqWF3BZP320PmOcPvw=",
-         "recompress": true
-       },
-       "src/third_party/clang-format/script": {
+GitHub: https://github.com/NixOS/nixpkgs/pull/545367
+base-commit: d2f1d98be0573ebf42b96630bc8d7001ff62af43
