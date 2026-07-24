@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrok: 2.0.1 -> 2.0.4
-Date: Tue, 21 Jul 2026 15:19:16 +0000
-Message-ID: <479197.c5035816101@nixpkgs.nixlore.dev>
-In-Reply-To: <479197@nixpkgs.nixlore.dev>
-References: <479197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] auto-claude: init at 2.7.2
+Date: Fri, 24 Jul 2026 22:30:25 +0000
+Message-ID: <479428.r4777239686@nixpkgs.nixlore.dev>
+In-Reply-To: <479428@nixpkgs.nixlore.dev>
+References: <479428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479197#issuecomment-5035816101
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479428#pullrequestreview-4777239686
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bennyandresen wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :x: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: bennyandresen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: bennyandresen is a maintainer of all touched packages on the master branch.
+I suppose this PR was AI-assisted? If so, it needs to conform to the automation/ai policy that has been added since this PR was initially opened.
 
-:x: Pull Request could not be merged (#305350)
+It would also be helpful to the reviewers if the automatically provided template for the PR was used.
