@@ -1,19 +1,19 @@
-From: "sophiebsw" <sophiebsw@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildFHSEnv: enable strictDeps
-Date: Fri, 24 Jul 2026 08:08:02 +0000
-Message-ID: <544967.c5067607187@nixpkgs.nixlore.dev>
-In-Reply-To: <544967@nixpkgs.nixlore.dev>
-References: <544967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flightgear: remove unused pcre dependency
+Date: Fri, 24 Jul 2026 08:15:20 +0000
+Message-ID: <545043.r4771447730@nixpkgs.nixlore.dev>
+In-Reply-To: <545043@nixpkgs.nixlore.dev>
+References: <545043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544967#issuecomment-5067607187
-X-GitHub-Login: sophiebsw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545043#pullrequestreview-4771447730
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [#535295 (comment)](https://github.com/NixOS/nixpkgs/pull/535295#issuecomment-4806098850)
-> 
-> likely responsible for most of the failures
+Approved.
 
-checked the packages manually, all the failures seem unrelated to this pr
+i checked mainline openscenegraph with diffoscope just now, that one indeed doesn't need pcre. Makes sense this one doesn't need it either.
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
