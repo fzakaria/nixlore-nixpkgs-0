@@ -1,17 +1,21 @@
 From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsuae: switch dependency from gtk2 to gtk3
-Date: Fri, 24 Jul 2026 09:08:45 +0000
-Message-ID: <545070.r4771838497@nixpkgs.nixlore.dev>
-In-Reply-To: <545070@nixpkgs.nixlore.dev>
-References: <545070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omxplayer: drop
+Date: Fri, 24 Jul 2026 09:09:18 +0000
+Message-ID: <545162.r4771841971@nixpkgs.nixlore.dev>
+In-Reply-To: <545162@nixpkgs.nixlore.dev>
+References: <545162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545070#pullrequestreview-4771838497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545162#pullrequestreview-4771841971
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Just checked, this code does even not depend on any version of GTK, so we can cleanup gtk
+https://github.com/popcornmix/omxplayer#deprecation-warning
+
+> Please try using vlc. If there are features of omxplayer that vlc does not handle then try reporting [here](https://github.com/RPi-Distro/vlc/issues).
+
+Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>
