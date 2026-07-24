@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.95.9 -> 3.96.0
-Date: Fri, 24 Jul 2026 20:30:18 +0000
-Message-ID: <545345.r4776497723@nixpkgs.nixlore.dev>
-In-Reply-To: <545345@nixpkgs.nixlore.dev>
-References: <545345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dump1090-fa: 10.2 -> 11.1
+Date: Fri, 24 Jul 2026 20:30:41 +0000
+Message-ID: <545152.r4776500751@nixpkgs.nixlore.dev>
+In-Reply-To: <545152@nixpkgs.nixlore.dev>
+References: <545152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545345#pullrequestreview-4776497723
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545152#pullrequestreview-4776500751
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: aciceri <aciceri@users.noreply.github.com>
