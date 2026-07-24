@@ -1,15 +1,17 @@
-From: "Gemefoll" <Gemefoll@users.noreply.github.com>
+From: "sophiebsw" <sophiebsw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: maptool: white screen when opened
-Date: Fri, 24 Jul 2026 04:50:33 +0000
-Message-ID: <544857.c5066261274@nixpkgs.nixlore.dev>
-In-Reply-To: <544857@nixpkgs.nixlore.dev>
-References: <544857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildFHSEnv: enable strictDeps
+Date: Fri, 24 Jul 2026 05:03:53 +0000
+Message-ID: <544967.c5066333349@nixpkgs.nixlore.dev>
+In-Reply-To: <544967@nixpkgs.nixlore.dev>
+References: <544967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544857#issuecomment-5066261274
-X-GitHub-Login: Gemefoll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544967#issuecomment-5066333349
+X-GitHub-Login: sophiebsw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am using the same version of maptool. Maybe, it is desktop compositor issue. I am using niri from nixpkgs.
+https://github.com/NixOS/nixpkgs/pull/535295#issuecomment-4806098850
+
+likely responsible for most of the failures
