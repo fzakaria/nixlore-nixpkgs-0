@@ -1,47 +1,63 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "a-kenji" <aks.kenji@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/41] staging-nixos merge for 2026-07-24
-Date: Fri, 24 Jul 2026 16:37:32 +0000
-Message-ID: <545290@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/41] nixos-test-driver: reintroduce `--test-script` flag
+Date: Fri, 24 Jul 2026 16:37:33 +0000
+Message-ID: <545290.patch.aaba92e0cc6e@nixpkgs.nixlore.dev>
+In-Reply-To: <545290@nixpkgs.nixlore.dev>
+References: <545290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545290/commits/aaba92e0cc6e37c4ef9eb951ac9b94bae9034ecf
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Restore the ability to pass a test script on the command line through:
+```
+--test-script [PATH]
+```
+which was possible prior to its removal in: f1bcb61731224bd8440510fc620d3c51f3e51c85
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+I have found the flag to be quite practical for NixOS test iteration and propose
+hereby to reintroduce it again.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+While it is still possible without this flag to pass an external test
+script, it now needs to be done through the indirection of a `--config`
+configuration file - which now has to have configuration which points towards
+the test script, which adds enough friction as to not make it ergonomic anymore.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The `--test-script` flag overwrites the configuration from the test config.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545290
-base-commit: b807ad63266d39d45a4a3c13cbdbc3f48a716723
+ nixos/lib/test-driver/src/test_driver/__init__.py | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
+index 62c2a6073e6c..3e0588bf7bce 100644
+--- a/nixos/lib/test-driver/src/test_driver/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/__init__.py
+@@ -88,6 +88,11 @@ def main() -> None:
+         type=Path,
+         required=True,
+     )
++    arg_parser.add_argument(
++        "--test-script",
++        help="path to a test script to run, taking precedence over the one defined in the config file",
++        type=Path,
++    )
+     arg_parser.add_argument(
+         "--keep-vm-state",
+         help=argparse.SUPPRESS,
+@@ -162,8 +167,12 @@ def main() -> None:
+     if args.debug_hook_attach is not None:
+         debugger = Debug(logger, args.debug_hook_attach)
+ 
++    config = load_driver_configuration(args.config)
++    if args.test_script is not None:
++        config.test_script = args.test_script
++
+     with Driver(
+-        config=load_driver_configuration(args.config),
++        config=config,
+         out_dir=output_directory,
+         logger=logger,
+         keep_machine_state=args.keep_machine_state,
