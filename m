@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.mathcomp-word:_3.4_=E2=86=92_3.5?=
-Date: Fri, 24 Jul 2026 05:54:27 +0000
-Message-ID: <544910.c5066610383@nixpkgs.nixlore.dev>
-In-Reply-To: <544910@nixpkgs.nixlore.dev>
-References: <544910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 1.6.7 -> 1.6.8
+Date: Fri, 24 Jul 2026 06:01:08 +0000
+Message-ID: <545024.r4770530525@nixpkgs.nixlore.dev>
+In-Reply-To: <545024@nixpkgs.nixlore.dev>
+References: <545024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544910#issuecomment-5066610383
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545024#pullrequestreview-4770530525
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #545137
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
