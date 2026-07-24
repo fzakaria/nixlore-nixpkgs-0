@@ -1,120 +1,69 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] grayjay: split off grayjay-frontend; grayjay-frontend: init
-Date: Fri, 24 Jul 2026 22:53:36 +0000
-Message-ID: <545422.patch.ec52d7dfe7b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] curl-impersonate: add c-ares support
+Date: Fri, 24 Jul 2026 22:53:37 +0000
+Message-ID: <545422.patch.64101129c982@nixpkgs.nixlore.dev>
 In-Reply-To: <545422@nixpkgs.nixlore.dev>
 References: <545422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545422/commits/ec52d7dfe7b0200a31d8b797f0a91b3f614c24a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545422/commits/64101129c982dc3391dd9690b651c4f59d85e1bb
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/grayjay-frontend/package.nix | 35 ++++++++++++++++++++
- pkgs/by-name/gr/grayjay/package.nix          | 23 +++----------
- 2 files changed, 40 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/by-name/gr/grayjay-frontend/package.nix
+ pkgs/by-name/cu/curl-impersonate/package.nix     | 9 +++++++++
+ pkgs/by-name/cu/curl-impersonateFull/package.nix | 9 +++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/by-name/cu/curl-impersonateFull/package.nix
 
-diff --git a/pkgs/by-name/gr/grayjay-frontend/package.nix b/pkgs/by-name/gr/grayjay-frontend/package.nix
-new file mode 100644
-index 000000000000..c04dc044b631
---- /dev/null
-+++ b/pkgs/by-name/gr/grayjay-frontend/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  grayjay,
-+}:
-+
-+buildNpmPackage {
-+  pname = "${grayjay.pname}-frontend";
-+
-+  # nixpkgs-update: no auto update
-+  inherit (grayjay) version src;
-+
-+  sourceRoot = "source/Grayjay.Desktop.Web";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+  npmBuildScript = "build";
-+  npmDepsHash = "sha256-3yJIPkuEvkFL9Wb4y/r0yEULQbXx/wHqicFBLzOPj68=";
-+
-+  installPhase = ''
-+    runHook preInstall
-+    cp -r dist/ $out
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Grayjay frontend subpackage";
-+    inherit (grayjay.meta)
-+      homepage
-+      license
-+      maintainers
-+      platforms
-+      ;
-+  };
-+}
-diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
-index 9b740152f732..6b97f23b7735 100644
---- a/pkgs/by-name/gr/grayjay/package.nix
-+++ b/pkgs/by-name/gr/grayjay/package.nix
-@@ -2,7 +2,6 @@
-   buildDotnetModule,
-   fetchFromGitLab,
-   dotnetCorePackages,
--  buildNpmPackage,
-   lib,
-   libz,
-   icu,
-@@ -39,6 +38,7 @@
-   krb5,
-   wrapGAppsHook3,
-   _experimental-update-script-combinators,
-+  grayjay-frontend,
+diff --git a/pkgs/by-name/cu/curl-impersonate/package.nix b/pkgs/by-name/cu/curl-impersonate/package.nix
+index fc69e9222bd6..bc97666dd282 100644
+--- a/pkgs/by-name/cu/curl-impersonate/package.nix
++++ b/pkgs/by-name/cu/curl-impersonate/package.nix
+@@ -7,6 +7,7 @@
+   buildGoModule,
+   installShellFiles,
+   buildPackages,
++  c-ares,
+   zlib,
+   zstd,
+   sqlite,
+@@ -24,6 +25,7 @@
+   go,
+   p11-kit,
+   nixosTests,
++  c-aresSupport ? false,
  }:
- let
-   version = "17";
-@@ -51,26 +51,13 @@ let
-     fetchSubmodules = true;
-     fetchLFS = true;
-   };
--  frontend = buildNpmPackage {
--    pname = "grayjay-frontend";
--    inherit version src;
--
--    sourceRoot = "source/Grayjay.Desktop.Web";
--
--    npmBuildScript = "build";
--    npmDepsHash = "sha256-3yJIPkuEvkFL9Wb4y/r0yEULQbXx/wHqicFBLzOPj68=";
--
--    installPhase = ''
--      runHook preInstall
--      cp -r dist/ $out
--      runHook postInstall
--    '';
--  };
- in
- buildDotnetModule (finalAttrs: {
-   pname = "grayjay";
- 
--  inherit version src frontend;
-+  inherit version src;
+ stdenv.mkDerivation rec {
+   pname = "curl-impersonate";
+@@ -127,6 +129,13 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     substituteInPlace Makefile.in \
+       --replace-fail "-lc++" "-lstdc++"
 +
-+  frontend = grayjay-frontend;
- 
-   buildInputs = [
-     openssl
-@@ -135,7 +122,7 @@ buildDotnetModule (finalAttrs: {
- 
-   preBuild = ''
-     rm -r Grayjay.ClientServer/wwwroot/web
--    cp -r ${frontend} Grayjay.ClientServer/wwwroot/web
-+    cp -r ${grayjay-frontend} Grayjay.ClientServer/wwwroot/web
++    ${lib.optionalString c-aresSupport ''
++      substituteInPlace Makefile.in \
++        --replace-fail \
++          'config_flags="$$config_flags --enable-ipv6";' \
++          'config_flags="$$config_flags --enable-ipv6"; config_flags="$$config_flags --enable-ares=${lib.getDev c-ares}";'
++    ''}
    '';
  
-   postInstall = ''
+   preConfigure = ''
+diff --git a/pkgs/by-name/cu/curl-impersonateFull/package.nix b/pkgs/by-name/cu/curl-impersonateFull/package.nix
+new file mode 100644
+index 000000000000..57c943a5635d
+--- /dev/null
++++ b/pkgs/by-name/cu/curl-impersonateFull/package.nix
+@@ -0,0 +1,9 @@
++{ lib, curl-impersonate }:
++
++# nixpkgs-update: no auto update
++curl-impersonate.override {
++  c-aresSupport = true;
++}
++// {
++  meta = lib.removeAttrs (curl-impersonate.meta or { }) [ "position" ];
++}
