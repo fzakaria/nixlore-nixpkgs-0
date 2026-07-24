@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.swh-export: 1.11.7 -> 1.11.8
-Date: Fri, 24 Jul 2026 15:40:26 +0000
-Message-ID: <545038.c5071644925@nixpkgs.nixlore.dev>
-In-Reply-To: <545038@nixpkgs.nixlore.dev>
-References: <545038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ani-cli: 4.14 -> 4.15
+Date: Fri, 24 Jul 2026 15:46:31 +0000
+Message-ID: <544937.closed.1784907991@nixpkgs.nixlore.dev>
+In-Reply-To: <544937@nixpkgs.nixlore.dev>
+References: <544937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545038#issuecomment-5071644925
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544937
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you ! Just added it and triggered a new review.
+Closed without merging.
