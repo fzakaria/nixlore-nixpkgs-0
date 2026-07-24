@@ -1,40 +1,60 @@
 From: "Frozen Moon" <120668955+FrozenOverTheMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] Update package.nix Fixed case sensitivity with libx11
-Date: Fri, 24 Jul 2026 21:07:59 +0000
-Message-ID: <545388.patch.f029c16039b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] Update package.nix Renamed all libX inputs/args to libx
+Date: Fri, 24 Jul 2026 21:08:00 +0000
+Message-ID: <545388.patch.1f96697d0040@nixpkgs.nixlore.dev>
 In-Reply-To: <545388@nixpkgs.nixlore.dev>
 References: <545388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545388/commits/f029c16039b6a698f0891880ae562dcda7afe099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545388/commits/1f96697d0040caa5e08e8119fef23f58f7df3e5c
 X-GitHub-Login: FrozenOverTheMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chronicler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ch/chronicler/package.nix | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/by-name/ch/chronicler/package.nix b/pkgs/by-name/ch/chronicler/package.nix
-index 4af93a77e012..614f8148f61b 100644
+index 614f8148f61b..958bc7ef9f57 100644
 --- a/pkgs/by-name/ch/chronicler/package.nix
 +++ b/pkgs/by-name/ch/chronicler/package.nix
-@@ -16,7 +16,7 @@
- , gdk-pixbuf
+@@ -17,12 +17,12 @@
  , atk
  , libappindicator-gtk3
--, libX11
-+, libx11
- , libXcomposite
- , libXdamage
- , libXext
-@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
-     atk
+ , libx11
+-, libXcomposite
+-, libXdamage
+-, libXext
+-, libXfixes
+-, libXrender
+-, libXrandr
++, libxcomposite
++, libxdamage
++, libxext
++, libxfixes
++, libxrender
++, libxrandr
+ , libxcb
+ , libxkbcommon
+ , libdrm
+@@ -62,12 +62,12 @@ stdenv.mkDerivation (finalAttrs: {
      at-spi2-atk
      libappindicator-gtk3
--    libX11
-+    libx11
-     libXcomposite
-     libXdamage
-     libXext
+     libx11
+-    libXcomposite
+-    libXdamage
+-    libXext
+-    libXfixes
+-    libXrender
+-    libXrandr
++    libxcomposite
++    libxdamage
++    libxext
++    libxfixes
++    libxrender
++    libxrandr
+     libxcb
+     libxkbcommon
+     libdrm
