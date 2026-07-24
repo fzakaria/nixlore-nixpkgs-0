@@ -1,15 +1,15 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ansible-core: argument injection in ansible-galaxy collection install via git clone (incomplete fix for cve-2026-11332)
-Date: Fri, 24 Jul 2026 17:48:40 +0000
-Message-ID: <544978.c5072822600@nixpkgs.nixlore.dev>
-In-Reply-To: <544978@nixpkgs.nixlore.dev>
-References: <544978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/routinator: After/Want network-online.target
+Date: Fri, 24 Jul 2026 17:52:20 +0000
+Message-ID: <544745.c5072852655@nixpkgs.nixlore.dev>
+In-Reply-To: <544745@nixpkgs.nixlore.dev>
+References: <544745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544978#issuecomment-5072822600
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544745#issuecomment-5072852655
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somebody wants to chime in? Not allowed to merge https://github.com/NixOS/nixpkgs/pull/545298#issuecomment-5072765398
+Sweet, let's pursue this further then :)
