@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inko: 0.20.0 -> 0.21.1
-Date: Fri, 24 Jul 2026 20:11:24 +0000
-Message-ID: <545369.patch.85c5d0e6652c@nixpkgs.nixlore.dev>
-In-Reply-To: <545369@nixpkgs.nixlore.dev>
-References: <545369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ngff-zarr: 0.37.1 -> 0.39.0
+Date: Fri, 24 Jul 2026 20:11:54 +0000
+Message-ID: <545067.r4776356621@nixpkgs.nixlore.dev>
+In-Reply-To: <545067@nixpkgs.nixlore.dev>
+References: <545067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545369/commits/85c5d0e6652c6e08c21d5c1d399d4cf76be83f7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545067#pullrequestreview-4776356621
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inko/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/in/inko/package.nix b/pkgs/by-name/in/inko/package.nix
-index 4eec30faba04..0926cf00221d 100644
---- a/pkgs/by-name/in/inko/package.nix
-+++ b/pkgs/by-name/in/inko/package.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "inko";
--  version = "0.20.0";
-+  version = "0.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "inko-lang";
-     repo = "inko";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Bisw84MwdLb2pgzwQ5zpZiyNHSWtdJ2QpaFn40x+SdI=";
-+    hash = "sha256-UbIBifuAMSeTwUYaD8l/kN1jd9nIQLp1Z7gf7/92G4o=";
-   };
- 
--  cargoHash = "sha256-+3U3rMVF3qwyTIGOb/6NIxSBdiLuf/uY/VL3tYHte+c=";
-+  cargoHash = "sha256-5mtmwr3Cfn/nOpZyEfwONkcxBqMArQT23AhS04iS6LA=";
- 
-   buildInputs = [
-     libffi
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
