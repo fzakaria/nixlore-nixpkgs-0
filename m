@@ -1,61 +1,15 @@
-From: "jf-uu" <jf-uu@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_vaultwarden_1.36.0_=E2=86=92_1.37.0?=
-Date: Fri, 24 Jul 2026 17:09:04 +0000
-Message-ID: <545303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] staging-nixos-26.05 merge for 2026-07-24
+Date: Fri, 24 Jul 2026 17:09:08 +0000
+Message-ID: <545299.merged.1784912948@nixpkgs.nixlore.dev>
+In-Reply-To: <545299@nixpkgs.nixlore.dev>
+References: <545299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545303
-X-GitHub-Login: jf-uu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545299
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.11)
-
-### Package name
-
-vaultwarden
-
-### Upstream version
-
-1.37.0
-
-### Nixpkgs version
-
-1.36.0
-
-### Changelog
-
-https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.0
-
-### Additional context
-
-This fixes using Bitwarden clients version 2026.7.0+
-
-### Notify maintainers
-
-@dotlambda @SuperSandro2000
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/545303
+Merged into release-26.05 as 7a4bcd924f42bfde0264bc029b8e8377901a342b.
