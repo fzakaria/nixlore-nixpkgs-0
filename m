@@ -1,65 +1,30 @@
-From: "immanuwell" <pchpr.00@list.ru>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] droast: init at 1.8.0
-Date: Fri, 24 Jul 2026 18:50:56 +0000
-Message-ID: <545343.patch.c412d4c4a674@nixpkgs.nixlore.dev>
-In-Reply-To: <545343@nixpkgs.nixlore.dev>
-References: <545343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bumpp: 11.1.0 -> 12.0.0
+Date: Fri, 24 Jul 2026 18:50:57 +0000
+Message-ID: <545124.c5073392963@nixpkgs.nixlore.dev>
+In-Reply-To: <545124@nixpkgs.nixlore.dev>
+References: <545124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545343/commits/c412d4c4a674b7e1f65aea75a6e7328d1d4a3ace
-X-GitHub-Login: immanuwell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545124#issuecomment-5073392963
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/droast/package.nix | 40 ++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/dr/droast/package.nix
+@xiaoxiangmoe wants to merge this PR.
 
-diff --git a/pkgs/by-name/dr/droast/package.nix b/pkgs/by-name/dr/droast/package.nix
-new file mode 100644
-index 000000000000..fc0803c215df
---- /dev/null
-+++ b/pkgs/by-name/dr/droast/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "droast";
-+  version = "1.8.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "immanuwell";
-+    repo = "dockerfile-roast";
-+    tag = finalAttrs.version;
-+    hash = "sha256-9vk3GM/mPt79+gytKIZczQC6LqhDYWwSAIHBGIrBv3g=";
-+  };
-+
-+  cargoHash = "sha256-tPLeZwban3tCw8XeBItpWjoavTA4vprY9vnaDjG25VA=";
-+
-+  # Some CLI tests require the source tree to be a Git checkout, which is not
-+  # available from the release archive used by fetchFromGitHub.
-+  doCheck = false;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Opinionated Dockerfile linter";
-+    homepage = "https://github.com/immanuwell/dockerfile-roast";
-+    changelog = "https://github.com/immanuwell/dockerfile-roast/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.immanuwell ];
-+    mainProgram = "droast";
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
