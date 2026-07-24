@@ -1,1720 +1,551 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/28] openmpi: preserve compiler roles and runtime interfaces
-Date: Fri, 24 Jul 2026 02:02:49 +0000
-Message-ID: <545092.patch.7088eeaa3be7@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/28] cudaPackages.libnvshmem: preserve cross tools and public interfaces
+Date: Fri, 24 Jul 2026 02:02:50 +0000
+Message-ID: <545092.patch.3a842fc6d904@nixpkgs.nixlore.dev>
 In-Reply-To: <545092@nixpkgs.nixlore.dev>
 References: <545092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545092/commits/7088eeaa3be78f529186090b81271a5ce5ae758f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545092/commits/3a842fc6d904ebc2b6a92849ee5a61c98eaabc69
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Select HOST compilers for installed wrappers and retain cross Fortran ABI handling. Preserve datatype representations, complete UCX fences through their asynchronous callbacks, and match CUDA diagnostic argument types.
+Use the BUILD NVCC consistently, exclude that compiler from installed requisites, and publish the dependencies required by installed consumers.
 
 Assisted-by: Codex
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../op/openmpi/cuda-diagnostic-formats.patch  |  72 +++++++
- .../float128-complex-and-external32.patch     |  87 ++++++++
- .../op/openmpi/fortran-cross-probes.patch     | 145 +++++++++++++
- .../op/openmpi/oshmem-language-metadata.patch | 116 ++++++++++
- pkgs/by-name/op/openmpi/package.nix           | 170 ++++++++++++---
- pkgs/by-name/op/openmpi/tests/README.md       |  38 ++++
- .../openmpi/tests/cuda-diagnostic-formats.py  |  57 +++++
- pkgs/by-name/op/openmpi/tests/floating-c.c    | 118 +++++++++++
- .../op/openmpi/tests/floating-fortran.f90     | 148 +++++++++++++
- pkgs/by-name/op/openmpi/tests/pkg-config.nix  |  57 +++++
- .../op/openmpi/tests/quad-configure.sh        |  58 +++++
- pkgs/by-name/op/openmpi/tests/run-floating.sh |  24 +++
- .../op/openmpi/tests/ucx-fence-control.py     | 117 ++++++++++
- pkgs/by-name/op/openmpi/tests/ucx-fence.nix   |  29 +++
- .../op/openmpi/ucx-fence-completion.patch     | 199 ++++++++++++++++++
- pkgs/by-name/pr/prrte/package.nix             |   7 +-
- 16 files changed, 1406 insertions(+), 36 deletions(-)
- create mode 100644 pkgs/by-name/op/openmpi/cuda-diagnostic-formats.patch
- create mode 100644 pkgs/by-name/op/openmpi/float128-complex-and-external32.patch
- create mode 100644 pkgs/by-name/op/openmpi/fortran-cross-probes.patch
- create mode 100644 pkgs/by-name/op/openmpi/oshmem-language-metadata.patch
- create mode 100644 pkgs/by-name/op/openmpi/tests/README.md
- create mode 100644 pkgs/by-name/op/openmpi/tests/cuda-diagnostic-formats.py
- create mode 100644 pkgs/by-name/op/openmpi/tests/floating-c.c
- create mode 100644 pkgs/by-name/op/openmpi/tests/floating-fortran.f90
- create mode 100644 pkgs/by-name/op/openmpi/tests/pkg-config.nix
- create mode 100644 pkgs/by-name/op/openmpi/tests/quad-configure.sh
- create mode 100644 pkgs/by-name/op/openmpi/tests/run-floating.sh
- create mode 100644 pkgs/by-name/op/openmpi/tests/ucx-fence-control.py
- create mode 100644 pkgs/by-name/op/openmpi/tests/ucx-fence.nix
- create mode 100644 pkgs/by-name/op/openmpi/ucx-fence-completion.patch
+ .../cuda-modules/packages/libnvshmem.nix      |  77 ++++++++++---
+ .../packages/libnvshmem/cmake-interface.patch |  67 +++++++++++
+ .../libnvshmem/cxxfilt-toolchain-prefix.patch |  42 +++++++
+ .../packages/tests/nvshmem-cmake.nix          | 103 +++++++++++++++++
+ .../packages/tests/nvshmem-device.cu          | 106 ++++++++++++++++++
+ 5 files changed, 382 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/development/cuda-modules/packages/libnvshmem/cmake-interface.patch
+ create mode 100644 pkgs/development/cuda-modules/packages/libnvshmem/cxxfilt-toolchain-prefix.patch
+ create mode 100644 pkgs/development/cuda-modules/packages/tests/nvshmem-cmake.nix
+ create mode 100644 pkgs/development/cuda-modules/packages/tests/nvshmem-device.cu
 
-diff --git a/pkgs/by-name/op/openmpi/cuda-diagnostic-formats.patch b/pkgs/by-name/op/openmpi/cuda-diagnostic-formats.patch
+diff --git a/pkgs/development/cuda-modules/packages/libnvshmem.nix b/pkgs/development/cuda-modules/packages/libnvshmem.nix
+index 0673666fbe1e..7dfa1f3c003d 100644
+--- a/pkgs/development/cuda-modules/packages/libnvshmem.nix
++++ b/pkgs/development/cuda-modules/packages/libnvshmem.nix
+@@ -2,7 +2,7 @@
+   _cuda,
+   autoAddDriverRunpath,
+   backendStdenv,
+-  buildPackages,
++  callPackage,
+   cmake,
+   cccl,
+   cuda_cudart,
+@@ -40,6 +40,9 @@
+   withUcx ? true,
+ }:
+ let
++  # Compiler paths embedded in strings bypass nativeBuildInputs splicing.
++  buildNvcc = cuda_nvcc.__spliced.buildHost or cuda_nvcc;
++  isCross = !(lib.systems.equals backendStdenv.buildPlatform backendStdenv.hostPlatform);
+   inherit (lib)
+     cmakeBool
+     cmakeFeature
+@@ -47,6 +50,7 @@ let
+     getBin
+     getDev
+     getExe
++    getInclude
+     getLib
+     licenses
+     maintainers
+@@ -81,6 +85,13 @@ backendStdenv.mkDerivation (finalAttrs: {
+     "test"
+   ];
+ 
++  patches = [
++    ./libnvshmem/cmake-interface.patch
++    # The host ABI test finds c++filt without the target prefix CMake uses for nm,
++    # so cross configuration fails. https://github.com/NVIDIA/nvshmem/pull/130
++    ./libnvshmem/cxxfilt-toolchain-prefix.patch
++  ];
++
+   nativeBuildInputs = [
+     # libnvshmem_host dlopens libcuda.so.1 and libnvidia-ml.so.1 by bare soname
+     # (src/host/init/{cudawrap,nvmlwrap}.cpp).
+@@ -95,9 +106,9 @@ backendStdenv.mkDerivation (finalAttrs: {
+     python3Packages.python
+     removeReferencesTo
+   ]
+-  ++ optionals withMpi [
+-    # NOTE: mpi is in nativeBuildInputs because it contains compilers and is only discoverable by CMake
+-    # when a nativeBuildInput.
++  ++ optionals (withMpi && !isCross) [
++    # Native FindMPI discovery interrogates the compiler wrappers. Cross builds
++    # instead provide the HOST library and headers without executing its tools.
+     mpi
+   ];
+ 
+@@ -116,13 +127,28 @@ backendStdenv.mkDerivation (finalAttrs: {
+     done
+     unset -v cmakeFileToPatch
+     unset -v standardName
++
++    # These select CPU definitions and flags for the produced libraries, including
++    # the installed transport template, rather than the machine running CMake.
++    substituteInPlace src/CMakeLists.txt src/device/CMakeLists.txt src/modules/transport/CMakeLists.txt.in \
++      --replace-fail CMAKE_HOST_SYSTEM_PROCESSOR CMAKE_SYSTEM_PROCESSOR
++
++    # ExternalProject does not inherit the parent's cross-compilation settings.
++    # Leave native configuration alone: setting CMAKE_SYSTEM_NAME would make
++    # even a native child project consider itself cross-compiled.
++    substituteInPlace src/CMakeLists.txt \
++      --replace-fail 'ExternalProject_Add(nvshmem_device_project' \
++        'if(CMAKE_CROSSCOMPILING)
++          list(APPEND my_cmake_cache_args
++            -DCMAKE_SYSTEM_NAME:STRING=''${CMAKE_SYSTEM_NAME}
++            -DCMAKE_SYSTEM_PROCESSOR:STRING=''${CMAKE_SYSTEM_PROCESSOR})
++        endif()
++        ExternalProject_Add(nvshmem_device_project'
+   '';
+ 
+   enableParallelBuilding = true;
+ 
+   buildInputs = [
+-    cccl
+-    cuda_cudart
+     cuda_nvml_dev
+     cuda_nvrtc
+     nvtx
+@@ -138,6 +164,9 @@ backendStdenv.mkDerivation (finalAttrs: {
+   ++ optionals withNccl [
+     nccl
+   ]
++  ++ optionals withMpi [
++    mpi
++  ]
+   ++ optionals withPmix [
+     pmix
+   ]
+@@ -145,20 +174,28 @@ backendStdenv.mkDerivation (finalAttrs: {
+     ucx
+   ];
+ 
++  # Public headers use CUDA types and the exported targets depend on CCCL.
++  propagatedBuildInputs = [
++    cccl
++    cuda_cudart
++  ];
++
+   # NOTE: This *must* be an environment variable NVIDIA saw fit to *configure and build CMake projects* while *inside*
+   # a CMake build and didn't correctly thread arguments through, so the environment is the only way to get
+   # configurations to the nested build.
+-  env.CUDA_HOME = (getBin cuda_nvcc).outPath;
++  env.CUDA_HOME = (getBin buildNvcc).outPath;
+ 
+   # https://docs.nvidia.com/nvshmem/release-notes-install-guide/install-guide/nvshmem-install-proc.html#other-distributions
+   cmakeFlags = lib.concatLists [
+     [
+       (cmakeFeature "NVSHMEM_PREFIX" (placeholder "out"))
+ 
+-      (cmakeFeature "CUDA_HOME" (getBin cuda_nvcc).outPath)
+-      (cmakeFeature "CMAKE_CUDA_COMPILER" (getExe cuda_nvcc))
++      (cmakeFeature "CUDA_HOME" (getBin buildNvcc).outPath)
++      (cmakeFeature "CMAKE_CUDA_COMPILER" (getExe buildNvcc))
+ 
+       (cmakeFeature "CMAKE_CUDA_ARCHITECTURES" flags.cmakeCudaArchitecturesString)
++      # The device ExternalProject otherwise selects its own toolkit-wide list.
++      (cmakeFeature "NVSHMEM_DEVICELIB_CUDA_ARCHITECTURES" "INHERIT")
+ 
+       (cmakeBool "NVSHMEM_BUILD_TESTS" true)
+       (cmakeBool "NVSHMEM_BUILD_EXAMPLES" true)
+@@ -180,9 +217,19 @@ backendStdenv.mkDerivation (finalAttrs: {
+     [ (cmakeBool "NVSHMEM_USE_GDRCOPY" withGdrcopy) ]
+     (optional withGdrcopy (cmakeFeature "GDRCOPY_HOME" (getDev gdrcopy).outPath))
+ 
+-    # NOTE: Make sure to use mpi from buildPackages to match the spliced version created through nativeBuildInputs.
+     [ (cmakeBool "NVSHMEM_MPI_SUPPORT" withMpi) ]
+-    (optional withMpi (cmakeFeature "MPI_HOME" (getLib buildPackages.mpi).outPath))
++    (optional withMpi (cmakeFeature "MPI_HOME" (getLib mpi).outPath))
++    # Cross discovery must not require executing HOST compiler wrappers. FindMPI's
++    # explicit metadata path still validates MPI by compiling and linking tests.
++    # NVSHMEM uses the C MPI API from both C and C++, not the old MPI-2 C++ API.
++    (optionals (withMpi && isCross) [
++      (cmakeBool "MPI_CXX_SKIP_MPICXX" true)
++      (cmakeFeature "MPI_C_LIB_NAMES" "mpi")
++      (cmakeFeature "MPI_CXX_LIB_NAMES" "mpi")
++      (cmakeFeature "MPI_mpi_LIBRARY" "${getLib mpi}/lib/libmpi${backendStdenv.hostPlatform.extensions.sharedLibrary}")
++      (cmakeFeature "MPI_C_COMPILER_INCLUDE_DIRS" "${getInclude mpi}/include")
++      (cmakeFeature "MPI_CXX_COMPILER_INCLUDE_DIRS" "${getInclude mpi}/include")
++    ])
+ 
+     # TODO: Doesn't UCX need to be built with some argument when we want to use it with libnvshmem?
+     [ (cmakeBool "NVSHMEM_UCX_SUPPORT" withUcx) ]
+@@ -240,7 +287,7 @@ backendStdenv.mkDerivation (finalAttrs: {
+       nixLog "removing build-time references baked into NVSHMEM_BUILD_VARS"
+       remove-references-to ${
+         concatMapStringsSep " " (p: ''-t "${p}"'') (
+-          [ (getBin cuda_nvcc) ]
++          [ (getBin buildNvcc) ]
+           ++ optional withNccl (getDev nccl)
+           ++ optional withUcx (getDev ucx)
+           ++ optional withLibfabric (getDev libfabric)
+@@ -254,11 +301,15 @@ backendStdenv.mkDerivation (finalAttrs: {
+     '';
+ 
+   # C.f. remove-references-to above, and cuda_nvcc's nvlink wrapper for the device code.
+-  disallowedRequisites = [ (getBin cuda_nvcc) ];
++  disallowedRequisites = [ (getBin buildNvcc) ];
+ 
+   doCheck = false;
+ 
+   passthru = {
++    tests.cmake = callPackage ./tests/nvshmem-cmake.nix {
++      libnvshmem = finalAttrs.finalPackage;
++    };
++
+     updateScript = gitUpdater {
+       inherit (finalAttrs) pname version;
+       rev-prefix = "v";
+diff --git a/pkgs/development/cuda-modules/packages/libnvshmem/cmake-interface.patch b/pkgs/development/cuda-modules/packages/libnvshmem/cmake-interface.patch
 new file mode 100644
-index 000000000000..5a505603f229
+index 000000000000..6799aeba30d0
 --- /dev/null
-+++ b/pkgs/by-name/op/openmpi/cuda-diagnostic-formats.patch
-@@ -0,0 +1,72 @@
-+From be0c3c79457d064753661779ace34f2fc3c81832 Mon Sep 17 00:00:00 2001
++++ b/pkgs/development/cuda-modules/packages/libnvshmem/cmake-interface.patch
+@@ -0,0 +1,67 @@
++From 6b1e5bfbdb3915c8cf2314c80d4d0233ea9f7c83 Mon Sep 17 00:00:00 2001
 +From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Sat, 26 Sep 2026 14:28:46 -0700
-+Subject: [PATCH] Match CUDA registration diagnostics to their arguments
++Date: Sat, 26 Sep 2026 14:28:41 -0700
++Subject: [PATCH] cmake: export toolkit headers and install a discoverable
++ package version
 +
-+Match byte-count and allocation field formats to the callers and retain the
-+registration-cache argument only at the call that supplies it. The focused
-+format control compiles extracted calls with strict format diagnostics and
-+runs them under ASan/UBSan.
-+
-+Upstream-Status: Pending
-+---
-+ opal/mca/accelerator/cuda/accelerator_cuda.c        | 4 ++--
-+ opal/mca/accelerator/cuda/help-accelerator-cuda.txt | 9 ++++-----
-+ 2 files changed, 6 insertions(+), 7 deletions(-)
-+
-+diff --git a/opal/mca/accelerator/cuda/accelerator_cuda.c b/opal/mca/accelerator/cuda/accelerator_cuda.c
-+index 89056e0..cf3a53c 100644
-+--- a/opal/mca/accelerator/cuda/accelerator_cuda.c
-++++ b/opal/mca/accelerator/cuda/accelerator_cuda.c
-+@@ -662,13 +662,13 @@ static int accelerator_cuda_memmove(int dest_dev_id, int src_dev_id, void *dest,
-+     }
-+     result = cuMemcpyAsync(tmp, (CUdeviceptr) src, size, opal_accelerator_cuda_memcpy_stream);
-+     if (OPAL_UNLIKELY(CUDA_SUCCESS != result)) {
-+-        opal_show_help("help-accelerator-cuda.txt", "cuMemcpyAsync failed", true, tmp, src, size,
-++        opal_show_help("help-accelerator-cuda.txt", "cuMemcpyAsync failed", true, (void *) (uintptr_t) tmp, src, size,
-+                        result);
-+         return OPAL_ERROR;
-+     }
-+     result = cuMemcpyAsync((CUdeviceptr) dest, tmp, size, opal_accelerator_cuda_memcpy_stream);
-+     if (OPAL_UNLIKELY(CUDA_SUCCESS != result)) {
-+-        opal_show_help("help-accelerator-cuda.txt", "cuMemcpyAsync failed", true, dest, tmp,
-++        opal_show_help("help-accelerator-cuda.txt", "cuMemcpyAsync failed", true, dest, (void *) (uintptr_t) tmp,
-+                        size, result);
-+         return OPAL_ERROR;
-+     }
-+diff --git a/opal/mca/accelerator/cuda/help-accelerator-cuda.txt b/opal/mca/accelerator/cuda/help-accelerator-cuda.txt
-+index 5637d5e..edbb98e 100644
-+--- a/opal/mca/accelerator/cuda/help-accelerator-cuda.txt
-++++ b/opal/mca/accelerator/cuda/help-accelerator-cuda.txt
-+@@ -47,19 +47,18 @@ NOTE: You can turn off this warning by setting the MCA parameter
-+       mpi_common_cuda_warning to 0.
-+ #
-+ [cuMemHostRegister during init failed]
-+-The call to cuMemHostRegister(%p, %d, 0) failed.
-++The call to cuMemHostRegister(%p, %zu, 0) failed.
-+   Host:  %s
-+   cuMemHostRegister return value:  %d
-+   Registration cache:  %s
-+ #
-+ [cuMemHostRegister failed]
-+-The call to cuMemHostRegister(%p, %d, 0) failed.
-++The call to cuMemHostRegister(%p, %zu, 0) failed.
-+   Host:  %s
-+   cuMemHostRegister return value:  %d
-+-  Registration cache:  %s
-+ #
-+ [cuMemHostUnregister failed]
-+-The call to cuMemHostRegister(%p) failed.
-++The call to cuMemHostUnregister(%p) failed.
-+   Host:  %s
-+   cuMemHostUnregister return value:  %d
-+ #
-+@@ -115,7 +114,7 @@ of the node will clear the problem.
-+ [cuMemcpyAsync failed]
-+ The call to cuMemcpyAsync failed. This is a unrecoverable error and will
-+ cause the program to abort.
-+-  cuMemcpyAsync(%p, %p, %d) returned value %d
-++  cuMemcpyAsync(%p, %p, %zu) returned value %d
-+ Check the cuda.h file for what the return value means.
-+ #
-+ [cuEventCreate failed]
-diff --git a/pkgs/by-name/op/openmpi/float128-complex-and-external32.patch b/pkgs/by-name/op/openmpi/float128-complex-and-external32.patch
-new file mode 100644
-index 000000000000..7897dd476db5
---- /dev/null
-+++ b/pkgs/by-name/op/openmpi/float128-complex-and-external32.patch
-@@ -0,0 +1,87 @@
-+From 6eab3613ace5d063ef5c0b7ba03fc475bb53c8ee Mon Sep 17 00:00:00 2001
-+From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Sat, 26 Sep 2026 14:28:46 -0700
-+Subject: [PATCH] Preserve stable datatype slots and external32 precision
-+
-+Apply after the datatype fixes merged in upstream PRs 13714 and 14478.
-+The 5.0.x COMPLEX*32 candidate list still misspells __float128. Keep
-+existing operation indices unchanged by appending the new complex slot.
-+
-+FLOAT12 denotes x87 precision even when long double occupies 16 bytes;
-+retain its external32 representation conversion. IEEE binary128 complex
-+needs only byte-order conversion, not the x87 conversion.
-+
-+The installed floating regression checks real and complex reductions and
-+independently specified external32 bytes for both Fortran quad types and
-+C long-double types.
-+
-+Upstream: https://github.com/open-mpi/ompi/pull/14478
-+Upstream-Status: Pending (stable-branch residual and external32 fixes)
-+---
-+ config/ompi_setup_mpi_fortran.m4                  | 2 +-
-+ ompi/mca/op/op.h                                  | 5 +++--
-+ opal/datatype/opal_copy_functions_heterogeneous.c | 7 ++++---
-+ 3 files changed, 8 insertions(+), 6 deletions(-)
-+
-+diff --git a/config/ompi_setup_mpi_fortran.m4 b/config/ompi_setup_mpi_fortran.m4
-+index e868b5f..ca81f5f 100644
-+--- a/config/ompi_setup_mpi_fortran.m4
-++++ b/config/ompi_setup_mpi_fortran.m4
-+@@ -227,7 +227,7 @@ AC_DEFUN([OMPI_SETUP_MPI_FORTRAN],[
-+                    [long double _Complex, double _Complex, float _Complex, short float _Complex, opal_short_float_complex_t],
-+                    [16], [no])
-+     OMPI_FORTRAN_CHECK([COMPLEX*32], [no],
-+-                   [_Float128 _Complex, __float _Complex, long double _Complex, double _Complex, float _Complex, short float _Complex, opal_short_float_complex_t],
-++                   [_Float128 _Complex, __float128 _Complex, long double _Complex, double _Complex, float _Complex, short float _Complex, opal_short_float_complex_t],
-+                    [32], [no])
-+     # Double precision complex types are not standard, but many
-+     # compilers support it.  Code should be wrapped with #ifdef
-+diff --git a/ompi/mca/op/op.h b/ompi/mca/op/op.h
-+index 8157c6b..674d288 100644
-+--- a/ompi/mca/op/op.h
-++++ b/ompi/mca/op/op.h
-+@@ -168,8 +168,6 @@ enum {
-+     OMPI_OP_BASE_TYPE_C_DOUBLE_COMPLEX,
-+     /* long double complex */
-+     OMPI_OP_BASE_TYPE_C_LONG_DOUBLE_COMPLEX,
-+-    /* quad precision complex (the C type behind Fortran COMPLEX*32) */
-+-    OMPI_OP_BASE_TYPE_C_FLOAT128_COMPLEX,
-+ 
-+     /** Byte */
-+     OMPI_OP_BASE_TYPE_BYTE,
-+@@ -202,6 +200,9 @@ enum {
-+     /** 2 location C: wchar_t */
-+     OMPI_OP_BASE_TYPE_WCHAR,
-+ 
-++    /* quad precision complex (the C type behind Fortran COMPLEX*32) */
-++    OMPI_OP_BASE_TYPE_C_FLOAT128_COMPLEX,
-++
-+     /** Maximum type */
-+     OMPI_OP_BASE_TYPE_MAX
-+ };
-+diff --git a/opal/datatype/opal_copy_functions_heterogeneous.c b/opal/datatype/opal_copy_functions_heterogeneous.c
-+index c62d33b..544198b 100644
-+--- a/opal/datatype/opal_copy_functions_heterogeneous.c
-++++ b/opal/datatype/opal_copy_functions_heterogeneous.c
-+@@ -1020,7 +1020,8 @@ COPY_TYPE_HETEROGENEOUS(float8, opal_short_float_t)
-+ #endif
-+ 
-+ #if SIZEOF_LONG_DOUBLE == OPAL_SIZEOF_FLOAT12
-+-COPY_TYPE_HETEROGENEOUS(float12, long double)
-++/* FLOAT12 denotes x87 precision even when its storage occupies 16 bytes. */
-++COPY_TYPE_HETEROGENEOUS_INTERNAL(float12, long double, 1)
-+ #elif SIZEOF_DOUBLE == OPAL_SIZEOF_FLOAT12
-+ COPY_TYPE_HETEROGENEOUS(float12, double)
-+ #elif SIZEOF_FLOAT == OPAL_SIZEOF_FLOAT12
-+@@ -1069,9 +1070,9 @@ COPY_2SAMETYPE_HETEROGENEOUS(double_complex, double)
-+ COPY_2SAMETYPE_HETEROGENEOUS_INTERNAL(long_double_complex, long double, 1)
-+ 
-+ #if defined(HAVE__FLOAT128) && defined(HAVE__FLOAT128__COMPLEX)
-+-COPY_2SAMETYPE_HETEROGENEOUS_INTERNAL(float128_complex, _Float128, 1)
-++COPY_2SAMETYPE_HETEROGENEOUS(float128_complex, _Float128)
-+ #elif defined(HAVE___FLOAT128) && defined(HAVE___FLOAT128__COMPLEX)
-+-COPY_2SAMETYPE_HETEROGENEOUS_INTERNAL(float128_complex, __float128, 1)
-++COPY_2SAMETYPE_HETEROGENEOUS(float128_complex, __float128)
-+ #else
-+ /* #error No _Float128 _Complex support available */
-+ #    define copy_float128_complex_heterogeneous NULL
-diff --git a/pkgs/by-name/op/openmpi/fortran-cross-probes.patch b/pkgs/by-name/op/openmpi/fortran-cross-probes.patch
-new file mode 100644
-index 000000000000..cb9d0a4b5ec0
---- /dev/null
-+++ b/pkgs/by-name/op/openmpi/fortran-cross-probes.patch
-@@ -0,0 +1,145 @@
-+From ab4c20bf5d7480f969c7b96debc6f31b9b325440 Mon Sep 17 00:00:00 2001
-+From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Sat, 26 Sep 2026 14:28:46 -0700
-+Subject: [PATCH] Allow a runner for Fortran ABI configure probes
-+
-+Use OMPI_FORTRAN_RUNNER only for the Fortran ABI probes that must execute
-+HOST binaries. Keep configure in cross-compiling mode for every other
-+probe. With no runner, preserve the original cross-compilation rejection;
-+with an empty native runner, execute each probe directly as before.
-+
-+Upstream-Status: Pending (cross execution integration)
-+---
-+ config/ompi_fortran_check_real16_c_equiv.m4 |  4 ++--
-+ config/ompi_fortran_get_alignment.m4        | 12 ++++++------
-+ config/ompi_fortran_get_kind_value.m4       | 10 ++++++----
-+ config/ompi_fortran_get_sizeof.m4           |  4 ++--
-+ config/ompi_fortran_get_value_true.m4       |  4 ++--
-+ 5 files changed, 18 insertions(+), 16 deletions(-)
-+
-+diff --git a/config/ompi_fortran_check_real16_c_equiv.m4 b/config/ompi_fortran_check_real16_c_equiv.m4
-+index 129b30f..1b1c725 100644
-+--- a/config/ompi_fortran_check_real16_c_equiv.m4
-++++ b/config/ompi_fortran_check_real16_c_equiv.m4
-+@@ -157,10 +157,10 @@ EOF
-+     AS_IF([test "$fortran_real16_happy" = "no"],
-+         [AC_MSG_RESULT([Could not determine if REAL*16 bit-matches C type])],
-+         # If it worked so far, try running to see what we get
-+-        [AS_IF([test "$fortran_real16_happy" = "yes" && test "$cross_compiling" = "yes"],
-++        [AS_IF([test "$fortran_real16_happy" = "yes" && test "$cross_compiling" = "yes" && test -z "$OMPI_FORTRAN_RUNNER"],
-+              [AC_MSG_RESULT([Error!])
-+               AC_MSG_ERROR([Can not determine if REAL*16 bit-matches C if cross compiling])],
-+-             [OPAL_LOG_COMMAND([./conftest],
-++             [OPAL_LOG_COMMAND([$OMPI_FORTRAN_RUNNER ./conftest],
-+                  [fortran_real16_happy=`cat conftestval | xargs`],
-+                  [AC_MSG_RESULT([Error!])
-+                   AC_MSG_ERROR([Could not determine if REAL*16 bit-matches C type])
-+diff --git a/config/ompi_fortran_get_alignment.m4 b/config/ompi_fortran_get_alignment.m4
-+index fef5058..45dfe5e 100644
-+--- a/config/ompi_fortran_get_alignment.m4
-++++ b/config/ompi_fortran_get_alignment.m4
-+@@ -122,10 +122,10 @@ EOF
-+             AC_MSG_ERROR([Could not determine alignment of $1])
-+         fi
-+ 
-+-        AS_IF([test "$cross_compiling" = "yes"],
-++        AS_IF([test "$cross_compiling" = "yes" && test -z "$OMPI_FORTRAN_RUNNER"],
-+             [AC_MSG_RESULT([Error!])
-+              AC_MSG_ERROR([Can not determine alignment of $1 when cross-compiling])],
-+-            [OPAL_LOG_COMMAND([./conftest],
-++            [OPAL_LOG_COMMAND([$OMPI_FORTRAN_RUNNER ./conftest],
-+                 [AS_VAR_SET(type_var, [`cat conftestval`])],
-+                 [AC_MSG_RESULT([Error!])
-+                  AC_MSG_ERROR([Could not determine alignment of $1])])])
-+@@ -165,9 +165,9 @@ program falignment
-+    CLOSE(10)
-+ 
-+ end program]])],
-+-                          [AS_IF([test "$cross_compiling" = "yes"],
-++                          [AS_IF([test "$cross_compiling" = "yes" && test -z "$OMPI_FORTRAN_RUNNER"],
-+                                  [AC_MSG_ERROR([Can not determine alignment of $1 when cross-compiling])],
-+-                                 [OPAL_LOG_COMMAND([./conftest],
-++                                 [OPAL_LOG_COMMAND([$OMPI_FORTRAN_RUNNER ./conftest],
-+                                                    [AS_VAR_SET(type_var, [`cat conftestval`])],
-+                                                    [AC_MSG_ERROR([Could not determine alignment of $1])])])],
-+ 
-+@@ -200,9 +200,9 @@ AC_DEFUN([OMPI_FORTRAN_GET_COMMON_ALIGNMENT],[
-+    CLOSE(10)
-+ 
-+ end program]])],
-+-                          [AS_IF([test "$cross_compiling" = "yes"],
-++                          [AS_IF([test "$cross_compiling" = "yes" && test -z "$OMPI_FORTRAN_RUNNER"],
-+                                  [AC_MSG_ERROR([Can not determine common alignment when cross-compiling])],
-+-                                 [OPAL_LOG_COMMAND([./conftest],
-++                                 [OPAL_LOG_COMMAND([$OMPI_FORTRAN_RUNNER ./conftest],
-+                                                    [AS_VAR_SET(ompi_cv_fortran_common_alignment, [`cat conftestval | xargs`])],
-+                                                    [AC_MSG_ERROR([Could not determine common alignment])])])],
-+ 
-+diff --git a/config/ompi_fortran_get_kind_value.m4 b/config/ompi_fortran_get_kind_value.m4
-+index ef25d7e..ed55a98 100644
-+--- a/config/ompi_fortran_get_kind_value.m4
-++++ b/config/ompi_fortran_get_kind_value.m4
-+@@ -37,13 +37,14 @@ AC_DEFUN([OMPI_FORTRAN_GET_KIND_VALUE],[
-+          else
-+              AC_LANG_PUSH([Fortran])
-+              value=
-+-             AC_RUN_IFELSE(AC_LANG_PROGRAM(, [[
-++             AC_LINK_IFELSE(AC_LANG_PROGRAM(, [[
-+         use, intrinsic :: ISO_C_BINDING
-+         implicit none
-+         open(unit = 7, file = "conftest.out")
-+         write(7, *) $1
-+         close(7)
-+-]]), [value=`cat conftest.out | awk '{print [$]1}'`], [value=no], [value=cross])
-++]]), [OPAL_LOG_COMMAND([$OMPI_FORTRAN_RUNNER ./conftest$ac_exeext],
-++                       [value=`cat conftest.out | awk '{print [$]1}'`], [value=no])], [value=no])
-+              rm -f conftest.out
-+          fi
-+ 
-+@@ -82,11 +83,12 @@ AC_DEFUN([_OMPI_FORTRAN_SELECTED_INT_KIND],[
-+                 test $ompi_fortran_happy -eq 1],
-+                [rm -f conftest.out
-+                 AC_LANG_PUSH([Fortran])
-+-                AC_RUN_IFELSE(AC_LANG_PROGRAM(, [[
-++                AC_LINK_IFELSE(AC_LANG_PROGRAM(, [[
-+         open(8, file="conftest.out")
-+         write(8, fmt="(I5)") selected_int_kind($1)
-+         close(8)
-+-]]), [outval=`cat conftest.out | awk '{print [$]1}'`], [outval=no], [outval=cross])
-++]]), [OPAL_LOG_COMMAND([$OMPI_FORTRAN_RUNNER ./conftest$ac_exeext],
-++                       [outval=`cat conftest.out | awk '{print [$]1}'`], [outval=no])], [outval=no])
-+                 rm -f conftest.out
-+                 AC_LANG_POP([Fortran])
-+                ])
-+diff --git a/config/ompi_fortran_get_sizeof.m4 b/config/ompi_fortran_get_sizeof.m4
-+index da597c9..82dd2a2 100644
-+--- a/config/ompi_fortran_get_sizeof.m4
-++++ b/config/ompi_fortran_get_sizeof.m4
-+@@ -76,9 +76,9 @@ EOF
-+              AC_MSG_ERROR([Cannot continue])
-+          fi
-+ 
-+-         AS_IF([test "$cross_compiling" = "yes"],
-++         AS_IF([test "$cross_compiling" = "yes" && test -z "$OMPI_FORTRAN_RUNNER"],
-+              [AC_MSG_ERROR([Can not determine size of $2 when cross-compiling])],
-+-             [OPAL_LOG_COMMAND([./conftest],
-++             [OPAL_LOG_COMMAND([$OMPI_FORTRAN_RUNNER ./conftest],
-+                  [AS_VAR_SET(type_var, [`cat conftestval | xargs`])],
-+                  [AC_MSG_ERROR([Could not determine size of $2])])])
-+ 
-+diff --git a/config/ompi_fortran_get_value_true.m4 b/config/ompi_fortran_get_value_true.m4
-+index 8e68a86..5042332 100644
-+--- a/config/ompi_fortran_get_value_true.m4
-++++ b/config/ompi_fortran_get_value_true.m4
-+@@ -111,9 +111,9 @@ EOF
-+                           [AC_MSG_ERROR([Could not compile Fortran .TRUE. test.  Aborting.])
-+                           ])
-+ 
-+-             AS_IF([test "$cross_compiling" = "yes"],
-++             AS_IF([test "$cross_compiling" = "yes" && test -z "$OMPI_FORTRAN_RUNNER"],
-+                  [AC_MSG_ERROR([Can not determine value of .TRUE. when cross-compiling])],
-+-                 [OPAL_LOG_COMMAND([./conftest],
-++                 [OPAL_LOG_COMMAND([$OMPI_FORTRAN_RUNNER ./conftest],
-+                      [value=`sed 's/  *//' conftestval`],
-+                      [AC_MSG_ERROR([Could not determine value of Fotran .TRUE..  Aborting.])])])
-+          fi
-diff --git a/pkgs/by-name/op/openmpi/oshmem-language-metadata.patch b/pkgs/by-name/op/openmpi/oshmem-language-metadata.patch
-new file mode 100644
-index 000000000000..6b843805b1a6
---- /dev/null
-+++ b/pkgs/by-name/op/openmpi/oshmem-language-metadata.patch
-@@ -0,0 +1,116 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Wed, 7 Oct 2026 17:27:50 -0700
-+Subject: [PATCH] wrappers: match language metadata to enabled bindings
-+
-+Use OpenSHMEM dependencies for its C++ pkg-config module and keep Fortran include flags separate from C flags. Select OpenSHMEM Fortran bindings from the interpreted project decision, which includes the Linux default.
-+
-+Publish MPI and OpenSHMEM Fortran modules only when their bindings are built. Preserve installed wrappers and use the existing OpenSHMEM unsupported-language diagnostic for disabled bindings.
++Public NVSHMEM headers require CUDA headers. Publish CUDA::toolkit on both
++installed targets and use the ConfigVersion filename expected by find_package.
 +
 +Assisted-by: Codex (gpt-6-astra)
 +---
-+ config/opal_setup_wrappers.m4                       | 12 +++++-------
-+ configure.ac                                        |  2 +-
-+ ompi/tools/wrappers/Makefile.am                     |  4 +++-
-+ oshmem/tools/wrappers/Makefile.am                   |  5 ++++-
-+ oshmem/tools/wrappers/oshmem-cxx.pc.in              | 10 +++++-----
-+ oshmem/tools/wrappers/shmemfort-wrapper-data.txt.in |  2 +-
-+ 6 files changed, 19 insertions(+), 16 deletions(-)
++ CMakeLists.txt            | 2 +-
++ src/CMakeLists.txt        | 4 ++--
++ src/device/CMakeLists.txt | 2 +-
++ 3 files changed, 4 insertions(+), 4 deletions(-)
 +
-+diff --git a/config/opal_setup_wrappers.m4 b/config/opal_setup_wrappers.m4
-+index 697f465..08f8f39 100644
-+--- a/config/opal_setup_wrappers.m4
-++++ b/config/opal_setup_wrappers.m4
-+@@ -891,9 +891,7 @@ AC_DEFUN([OPAL_SETUP_WRAPPER_FINAL],[
-+        AC_SUBST([OSHMEM_WRAPPER_CXX_REQUIRED_FILE])
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 0c66e33..6f1717c 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -170,7 +170,7 @@ configure_package_config_file(
++   PATH_VARS INCLUDE_INSTALL_DIR LIB_INSTALL_DIR BIN_INSTALL_DIR)
 + 
-+-       if test "$OMPI_TRY_FORTRAN_BINDINGS" -gt "$OMPI_FORTRAN_NO_BINDINGS" ; then
-+-          OSHMEM_WRAPPER_FORTRAN_REQUIRED_FILE=""
-+-       else
-+-          OSHMEM_WRAPPER_FORTRAN_REQUIRED_FILE="not supported"
-+-       fi
-++       AM_COND_IF([OSHMEM_BUILD_FORTRAN_BINDINGS],
-++                  [OSHMEM_WRAPPER_FORTRAN_REQUIRED_FILE=""],
-++                  [OSHMEM_WRAPPER_FORTRAN_REQUIRED_FILE="not supported"])
-+        AC_SUBST([OSHMEM_WRAPPER_FORTRAN_REQUIRED_FILE])
++ write_basic_package_version_file(
++-  NVSHMEMVersion.cmake
+++  NVSHMEMConfigVersion.cmake
++   VERSION ${NVSHMEM_BASE_VERSION}
++   COMPATIBILITY AnyNewerVersion)
 + 
-+@@ -936,6 +934,6 @@ AC_DEFUN([OPAL_SETUP_WRAPPER_FINAL],[
++diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
++index 85a6da7..30bdd71 100644
++--- a/src/CMakeLists.txt
+++++ b/src/CMakeLists.txt
++@@ -682,7 +682,7 @@ if (NVSHMEM_BUILD_WITH_CUTLASS)
 + 
-+        AC_MSG_CHECKING([for OSHMEM pkg-config Fortran Cflags])
-+-       OSHMEM_PC_CFLAGS="${OSHMEM_WRAPPER_FCFLAGS} ${OSHMEM_WRAPPER_FCFLAGS_PREFIX}"
-+-       OSHMEM_PC_CFLAGS=`echo ${OSHMEM_PC_CFLAGS} | sed -e 's/@{/\${/g'`
-++       OSHMEM_PC_FC_CFLAGS="${OSHMEM_WRAPPER_FCFLAGS} ${OSHMEM_WRAPPER_FCFLAGS_PREFIX}"
-++       OSHMEM_PC_FC_CFLAGS=`echo ${OSHMEM_PC_FC_CFLAGS} | sed -e 's/@{/\${/g'`
-+        AC_SUBST([OSHMEM_PC_FC_CFLAGS])
-+        AC_MSG_RESULT([${OSHMEM_PC_FC_CFLAGS}])
-+diff --git a/configure.ac b/configure.ac
-+index a96ba48..89a4864 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -673,5 +673,5 @@ AM_CONDITIONAL(MAN_PAGE_BUILD_USEMPIF08_BINDINGS,
++ endif()
 + 
-+ AM_CONDITIONAL(OSHMEM_BUILD_FORTRAN_BINDINGS,
-+-    [test "$enable_oshmem" = "yes" && \
-++    [test "$project_oshmem_amc" = "true" && \
-+      test "$ompi_fortran_happy" = "1" && \
-+      test "$OMPI_TRY_FORTRAN_BINDINGS" -gt "$OMPI_FORTRAN_NO_BINDINGS" && \
-+diff --git a/ompi/tools/wrappers/Makefile.am b/ompi/tools/wrappers/Makefile.am
-+index 1d5b24a..7f44abc 100644
-+--- a/ompi/tools/wrappers/Makefile.am
-++++ b/ompi/tools/wrappers/Makefile.am
-+@@ -31,5 +31,5 @@ pkgconfig_DATA += ompi-cxx.pc
-+ endif
++-target_link_libraries(nvshmem_host PRIVATE CUDA::cudart_static)
+++target_link_libraries(nvshmem_host PRIVATE CUDA::cudart_static PUBLIC CUDA::toolkit)
++ if (CCCL_FOUND AND CUDAToolkit_VERSION_MAJOR GREATER 12)
++   target_link_libraries(nvshmem_host PUBLIC CCCL::CCCL)
++ endif()
++@@ -1256,7 +1256,7 @@ install(
++ )
 + 
-+-if OMPI_HAVE_FORTRAN_COMPILER
-++if OMPI_BUILD_ANY_FORTRAN_BINDINGS
-+ pkgconfig_DATA += ompi-fort.pc
-+ endif
-+@@ -124,4 +124,6 @@ if OMPI_HAVE_FORTRAN_COMPILER
-+ 	(cd $(DESTDIR)$(pkgdatadir); rm -f mpif77-wrapper-data.txt; $(LN_S) mpifort-wrapper-data.txt mpif77-wrapper-data.txt)
-+ 	(cd $(DESTDIR)$(pkgdatadir); rm -f mpif90-wrapper-data.txt; $(LN_S) mpifort-wrapper-data.txt mpif90-wrapper-data.txt)
-++endif
-++if OMPI_BUILD_ANY_FORTRAN_BINDINGS
-+ 	(cd $(DESTDIR)$(pkgconfigdir); rm -f ompi-f77.pc; $(LN_S) ompi-fort.pc ompi-f77.pc)
-+ 	(cd $(DESTDIR)$(pkgconfigdir); rm -f ompi-f90.pc; $(LN_S) ompi-fort.pc ompi-f90.pc)
-+diff --git a/oshmem/tools/wrappers/Makefile.am b/oshmem/tools/wrappers/Makefile.am
-+index f026266..8f1755b 100644
-+--- a/oshmem/tools/wrappers/Makefile.am
-++++ b/oshmem/tools/wrappers/Makefile.am
-+@@ -16,5 +16,8 @@ if PROJECT_OSHMEM
++ # ${CMAKE_CURRENT_BINARY_DIR}/NVSHMEMConfig.cmake
++-install(FILES ${CMAKE_BINARY_DIR}/NVSHMEMVersion.cmake
+++install(FILES ${CMAKE_BINARY_DIR}/NVSHMEMConfigVersion.cmake
++         DESTINATION lib/cmake/nvshmem
++ )
 + 
-+ pkgconfigdir = $(libdir)/pkgconfig
-+-pkgconfig_DATA = oshmem.pc oshmem-c.pc oshmem-cxx.pc oshmem-fort.pc
-++pkgconfig_DATA = oshmem.pc oshmem-c.pc oshmem-cxx.pc
-++if OSHMEM_BUILD_FORTRAN_BINDINGS
-++pkgconfig_DATA += oshmem-fort.pc
-++endif
++diff --git a/src/device/CMakeLists.txt b/src/device/CMakeLists.txt
++index 7b6f7c4..e6084db 100644
++--- a/src/device/CMakeLists.txt
+++++ b/src/device/CMakeLists.txt
++@@ -186,7 +186,7 @@ else()
++   configure_file(../include/non_abi/device/pt-to-pt/transfer_device.cuh.in ${CMAKE_CURRENT_SOURCE_DIR}/comm/transfer_device.cu COPYONLY)
++ endif()
 + 
-+ nodist_oshmemdata_DATA =  \
-+diff --git a/oshmem/tools/wrappers/oshmem-cxx.pc.in b/oshmem/tools/wrappers/oshmem-cxx.pc.in
-+index 8c2ff28..a600e3f 100644
-+--- a/oshmem/tools/wrappers/oshmem-cxx.pc.in
-++++ b/oshmem/tools/wrappers/oshmem-cxx.pc.in
-+@@ -15,7 +15,7 @@ libdir=@libdir@
-+ pkgincludedir=@opalincludedir@
-+ 
-+-Libs: @OMPI_PC_LIBS@
-+-Libs.private: @OMPI_PC_LIBS_PRIVATE@
-+-Cflags: @OMPI_PC_CFLAGS@
-+-Requires: @OMPI_PC_MODULES@
-+-Requires.private: @OMPI_PC_MODULES_PRIVATE@
-++Libs: @OSHMEM_PC_LIBS@
-++Libs.private: @OSHMEM_PC_LIBS_PRIVATE@
-++Cflags: @OSHMEM_PC_CFLAGS@
-++Requires: @OSHMEM_PC_MODULES@
-++Requires.private: @OSHMEM_PC_MODULES_PRIVATE@
-+diff --git a/oshmem/tools/wrappers/shmemfort-wrapper-data.txt.in b/oshmem/tools/wrappers/shmemfort-wrapper-data.txt.in
-+index 009cce3..8247ab4 100644
-+--- a/oshmem/tools/wrappers/shmemfort-wrapper-data.txt.in
-++++ b/oshmem/tools/wrappers/shmemfort-wrapper-data.txt.in
-+@@ -32,5 +32,5 @@ libs_static=@OSHMEM_WRAPPER_LIBS_STATIC@
-+ dyn_lib_file=liboshmem.@OPAL_DYN_LIB_SUFFIX@
-+ static_lib_file=liboshmem.a
-+-required_file=@OMPI_WRAPPER_FORTRAN_REQUIRED_FILE@
-++required_file=@OSHMEM_WRAPPER_FORTRAN_REQUIRED_FILE@
-+ includedir=${includedir}
-+ libdir=${libdir}
-diff --git a/pkgs/by-name/op/openmpi/package.nix b/pkgs/by-name/op/openmpi/package.nix
-index b99dd9da3008..230ea12f91a3 100644
---- a/pkgs/by-name/op/openmpi/package.nix
-+++ b/pkgs/by-name/op/openmpi/package.nix
-@@ -1,6 +1,10 @@
- {
-   lib,
-   stdenv,
-+  buildPackages,
-+  callPackage,
-+  autoreconfHook,
-+  fetchpatch,
-   fetchurl,
-   removeReferencesTo,
-   gfortran,
-@@ -11,7 +15,7 @@
-   numactl,
-   libevent,
-   hwloc,
--  targetPackages,
-+  pkgsHostHost,
-   libpsm2,
-   libfabric,
-   pmix,
-@@ -20,6 +24,7 @@
-   prrte,
-   makeWrapper,
-   python3,
-+  pkg-config,
-   config,
-   # Enable CUDA support
-   cudaSupport ? config.cudaSupport,
-@@ -43,6 +48,21 @@
- 
- assert cudaSupport -> !rocmSupport;
- 
-+let
-+  crossFortranSupported = stdenv.hostPlatform.emulatorAvailable buildPackages;
-+  crossFortran =
-+    fortranSupport
-+    && !(lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform)
-+    && crossFortranSupported;
++-target_link_libraries(nvshmem_device PRIVATE CUDA::cudart_static)
+++target_link_libraries(nvshmem_device PRIVATE CUDA::cudart_static PUBLIC CUDA::toolkit)
++ if (CCCL_FOUND AND CUDAToolkit_VERSION_MAJOR GREATER 12)
++   target_link_libraries(nvshmem_device PUBLIC CCCL::CCCL)
++ endif()
++-- 
++2.43.0
 +
-+  # Installed MPI wrappers compile and link against HOST's MPI libraries.
-+  runtimeCC =
-+    if lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform then
-+      stdenv.cc
-+    else
-+      pkgsHostHost.targetPackages.stdenv.cc;
-+  runtimeFC = gfortran.__spliced.hostHost or gfortran;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openmpi";
-   version = "5.0.11";
-@@ -52,29 +72,93 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-5mijxKzVDEHcIEyKbdmKYR4PJq+Jz2d1d/qb6KJpgAM=";
-   };
- 
-+  patches = [
-+    # OpenMPI 5.0.11 already includes the REAL16 datatype fixes from PR 13714.
-+    # PR 14478 supplies the remaining _Quad guard, COMPLEX*32 kind, and quad-complex
-+    # reductions. Only stable-branch and external32 repairs remain local.
-+    (fetchpatch {
-+      url = "https://github.com/open-mpi/ompi/commit/33a56031b0ea8e04c159bd2cb740e34373811efe.patch";
-+      hash = "sha256-DkEGm2jyfsw7xXbAwD0v6i2/NN27iR+4MMScfv/wUdc=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/open-mpi/ompi/commit/a6df34efc3f9fcb623aa8972c155fe081e97854a.patch";
-+      hash = "sha256-owwNqhJTuFRFiFd30ZZaLpzV/QXnTqse9KdWD1FLVFY=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/open-mpi/ompi/commit/9817e9d3195451544caa1f6c8f9564e61fd0e39b.patch";
-+      hash = "sha256-7p+17Ua1J38CRs2hwfgvDBuzgiFEFJfCvsesn9GjBCw=";
-+      # The same commit adds independent AVX/SVE complex-sum optimizations
-+      # for upstream main; backport only the missing base quad operations.
-+      excludes = [
-+        "ompi/mca/op/aarch64/op_aarch64_functions.c"
-+        "ompi/mca/op/avx/op_avx_functions.c"
-+      ];
-+    })
-+    ./float128-complex-and-external32.patch
-+    ./cuda-diagnostic-formats.patch
-+    ./ucx-fence-completion.patch
-+    ./oshmem-language-metadata.patch
-+  ]
-+  ++ lib.optionals crossFortran [ ./fortran-cross-probes.patch ];
-+
-   postPatch = ''
-     patchShebangs ./
-+  '';
- 
--    # This is dynamically detected. Configure does not provide fine grained options
--    # We just disable the check in the configure script for now
--    ${lib.pipe (finalAttrs.passthru.defaultAvxOptions // avxOptions) [
--      (lib.mapAttrsToList (
--        option: val: ''
--          substituteInPlace configure \
--            --replace-fail \
--              ompi_cv_op_avx_check_${option}=yes \
--              ompi_cv_op_avx_check_${option}=${lib.boolToYesNo val}
--        ''
--      ))
--      (lib.concatStringsSep "\n")
--    ]}
-+  # Retain the bundled dependency configure scripts and generated component
-+  # lists while regenerating the top-level datatype checks and headers.
-+  autoreconfFlags = [
-+    "--install"
-+    "--force"
-+    "--verbose"
-+    "--no-recursive"
-+    "-I"
-+    "config"
-+    "-I"
-+    "config/oac"
-+  ];
-+  preAutoreconf = ''
-+    autom4te --language=m4sh -I config config/opal_get_version.m4sh > config/opal_get_version.sh
-+    chmod +x config/opal_get_version.sh
-+    patchShebangs config/opal_get_version.sh
-   '';
- 
-+  postAutoreconf =
-+    lib.optionalString
-+      (!stdenv.buildPlatform.canExecute stdenv.hostPlatform && stdenv.hostPlatform.isLinux)
-+      ''
-+        # The libnl ABI-conflict check needs transitive ELF dependencies. ldd would
-+        # execute HOST's loader; lddtree reads the same dependency graph on BUILD.
-+        substituteInPlace configure \
-+          --replace-fail 'ldd conftest' '${lib.getExe' buildPackages.pax-utils "lddtree"} conftest'
-+      ''
-+    + ''
-+
-+      # This is dynamically detected. Configure does not provide fine grained options
-+      # We just disable the check in the configure script for now
-+      ${lib.pipe (finalAttrs.passthru.defaultAvxOptions // avxOptions) [
-+        (lib.mapAttrsToList (
-+          option: val: ''
-+            substituteInPlace configure \
-+              --replace-fail \
-+                ompi_cv_op_avx_check_${option}=yes \
-+                ompi_cv_op_avx_check_${option}=${lib.boolToYesNo val}
-+          ''
-+        ))
-+        (lib.concatStringsSep "\n")
-+      ]}
-+    '';
-+
-   # Ensure build is reproducible according to manual
-   # https://docs.open-mpi.org/en/v5.0.x/release-notes/general.html#general-notes
-   env = {
-     USER = "nixbld";
-     HOSTNAME = "localhost";
-+  }
-+  // lib.optionalAttrs crossFortran {
-+    # Execute only the original Fortran ABI probes, keeping all other
-+    # configure logic in cross-compilation mode.
-+    OMPI_FORTRAN_RUNNER = stdenv.hostPlatform.emulator buildPackages;
-   };
- 
-   outputs = [
-@@ -120,6 +204,8 @@ stdenv.mkDerivation (finalAttrs: {
-     perl
-     removeReferencesTo
-     makeWrapper
-+    pkg-config
-+    autoreconfHook
-   ]
-   ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ]
-   ++ lib.optionals fortranSupport [ gfortran ];
-@@ -131,17 +217,18 @@ stdenv.mkDerivation (finalAttrs: {
-     # From some reason, without this the darwin build fails with cyclic
-     # references between $dev and $out
-     "--with-pmix=${lib.getDev pmix}"
--    "--with-pmix-libdir=${lib.getLib pmix}/lib"
-     # Puts a "default OMPI_PRTERUN" value to mpirun / mpiexec executables
-     (lib.withFeatureAs true "prrte" (lib.getBin prrte))
-     (lib.withFeature enableSGE "sge")
-     (lib.enableFeature enablePrefix "mpirun-prefix-by-default")
--    # TODO: add UCX support, which is recommended to use with cuda for the most robust OpenMPI build
--    # https://github.com/openucx/ucx
--    # https://www.open-mpi.org/faq/?category=buildcuda
--    # NOTE: Open MPI requires the header files specifically, which are in the `include` output.
--    (lib.withFeatureAs cudaSupport "cuda" (lib.getOutput "include" cudaPackages.cuda_cudart))
--    (lib.withFeatureAs cudaSupport "cuda-libdir" "${lib.getLib cudaPackages.cuda_cudart}/lib")
-+    # Open MPI probes the CUDA driver API, whose link-time stub is separate
-+    # from libcudart. The existing CUDA hook removes stub runtime search paths.
-+    (lib.withFeatureAs cudaSupport "cuda" (
-+      lib.getOutput cudaPackages.cuda_cudart.outputInclude cudaPackages.cuda_cudart
-+    ))
-+    (lib.withFeatureAs cudaSupport "cuda-libdir"
-+      "${lib.getOutput cudaPackages.cuda_cudart.outputStubs cudaPackages.cuda_cudart}/lib/stubs"
-+    )
-     (lib.enableFeature cudaSupport "dlopen")
-     (lib.withFeatureAs rocmSupport "rocm" rocmPackages.clr)
-     (lib.withFeatureAs fabricSupport "psm2" (lib.getDev libpsm2))
-@@ -152,6 +239,14 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals rocmSupport [ "--with-rocm-libdir=${lib.getLib rocmPackages.clr}/lib" ]
-   ++ lib.optionals fabricSupport [ "--with-ofi-libdir=${lib.getLib libfabric}/lib" ];
- 
-+  postConfigure = lib.optionalString cudaSupport ''
-+    # Upstream can silently disable CUDA even with --with-cuda requested.
-+    grep -q '^#define OPAL_CUDA_SUPPORT 1$' opal/include/opal_config.h || {
-+      echo "Open MPI did not enable the requested CUDA support" >&2
-+      exit 1
-+    }
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   postInstall =
-@@ -170,8 +265,7 @@ stdenv.mkDerivation (finalAttrs: {
-           "c++"
-           "cxx"
-           "cc"
--        ]
--        ++ lib.optionals fortranSupport [
-+          # OpenSHMEM installs unsupported-language wrappers even without Fortran.
-           "f77"
-           "f90"
-           "fort"
-@@ -187,20 +281,18 @@ stdenv.mkDerivation (finalAttrs: {
-           # commands to the name of the compiler ("clang" for Darwin and
-           # "gcc" for Linux)
-           "$CC"
--          "${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}$CC"
-+          (lib.getExe' runtimeCC "${runtimeCC.targetPrefix}cc")
-         ];
-         "c++" = [
-           # Same as with $CC
-           "$CXX"
--          "${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}$CXX"
-+          (lib.getExe' runtimeCC "${runtimeCC.targetPrefix}c++")
-         ];
-       }
-       // lib.optionalAttrs fortranSupport {
-         "fort" = [
--          "gfortran"
--          "${targetPackages.gfortran or gfortran}/bin/${
--            targetPackages.gfortran.targetPrefix or gfortran.targetPrefix
--          }gfortran"
-+          "$FC"
-+          (lib.getExe' runtimeFC "${runtimeFC.targetPrefix}gfortran")
-         ];
-       };
-       # The -wrapper-data.txt files that are not symlinks, need to be iterated as
-@@ -224,6 +316,7 @@ stdenv.mkDerivation (finalAttrs: {
-       # The main wrapper that all the rest of the commonly used binaries are
-       # symlinked to
-       moveToOutput "bin/opal_wrapper" "''${!outputDev}"
-+      moveToOutput "share/openmpi/help-opal-wrapper.txt" "''${!outputDev}"
-       # All of the following files are symlinks to opal_wrapper
-       ${lib.pipe fileNamesToIterate [
-         (lib.mapCartesianProduct (
-@@ -236,8 +329,7 @@ stdenv.mkDerivation (finalAttrs: {
-         ))
-         (lib.concatStringsSep "\n")
-       ]}
--      # default compilers should be indentical to the
--      # compilers at build time
-+      # These wrappers run on HOST and compile against HOST's MPI libraries.
-       ${lib.pipe wrapperDataFileNames [
-         (lib.mapCartesianProduct (
-           { part1, part2 }:
-@@ -274,6 +366,17 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = true;
- 
-   passthru = {
-+    tests = {
-+      ucxFence = buildPackages.callPackage ./tests/ucx-fence.nix {
-+        inherit (finalAttrs) src patches;
-+      };
-+    }
-+    // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+      pkgConfig = callPackage ./tests/pkg-config.nix {
-+        openmpi = finalAttrs.finalPackage;
-+        inherit fortranSupport;
-+      };
-+    };
-     defaultAvxOptions = {
-       sse3 = true;
-       sse41 = true;
-@@ -295,7 +398,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.unix;
--    # checking size of Fortran CHARACTER... configure: error: Can not determine size of CHARACTER when cross-compiling
--    broken = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+    # Cross Fortran ABI probes need an emulator for the selected HOST platform.
-+    broken =
-+      fortranSupport && !stdenv.buildPlatform.canExecute stdenv.hostPlatform && !crossFortranSupported;
-   };
- })
-diff --git a/pkgs/by-name/op/openmpi/tests/README.md b/pkgs/by-name/op/openmpi/tests/README.md
+diff --git a/pkgs/development/cuda-modules/packages/libnvshmem/cxxfilt-toolchain-prefix.patch b/pkgs/development/cuda-modules/packages/libnvshmem/cxxfilt-toolchain-prefix.patch
 new file mode 100644
-index 000000000000..e5724a35e44d
+index 000000000000..e3520a7eb31c
 --- /dev/null
-+++ b/pkgs/by-name/op/openmpi/tests/README.md
-@@ -0,0 +1,38 @@
-+Run the floating-point regression on the installed package's HOST:
++++ b/pkgs/development/cuda-modules/packages/libnvshmem/cxxfilt-toolchain-prefix.patch
+@@ -0,0 +1,42 @@
++From e142dc8267569d3eac29490540c8a084699d0f2b Mon Sep 17 00:00:00 2001
++From: Connor Baker <connorb@nvidia.com>
++Date: Fri, 23 Oct 2026 09:44:30 -0700
++Subject: [PATCH] test: find c++filt with CMAKE_NM's target prefix
 +
-+```sh
-+bash run-floating.sh /nix/store/...-openmpi-dev /nix/store/...-openmpi
-+```
++The host ABI test pairs CMAKE_NM with c++filt, but finds c++filt by its
++unprefixed name. CMake finds nm with the compiler's target prefix, and
++cross toolchains may install only prefixed tools (for example
++aarch64-linux-gnu-c++filt), so configuration fails when cross-compiling.
 +
-+Additional arguments are passed to `mpiexec`. `MPI_TEST_RANKS` defaults to two;
-+one rank still checks local reductions, packing and communication with itself.
-+For a cross-built package, copy its outputs and compiler closure to HOST first.
-+The harness uses the installed `mpicc` and `mpifort`, so it also checks their
-+runtime compiler selection. It creates and removes only its temporary binaries.
++Look for the c++filt that shares CMAKE_NM's prefix and directory first,
++then fall back to the previous names.
 +
-+The C control preserves `MPI_LONG_DOUBLE` and `MPI_C_LONG_DOUBLE_COMPLEX`.
-+The Fortran test uses `mpi_f08`, `MPI_REAL16` and `MPI_COMPLEX32`, with values
-+requiring more than x87's 64 significant bits. Both cover local and collective
-+SUM/PROD, real MIN/MAX, send/receive, native pack/unpack and external32.
-+External32 checks canonical IEEE binary128 bytes and separately unpacks those
-+bytes: a broken pack/unpack pair cannot pass merely by undoing its own mistake.
-+
-+The Fortran test requires a compiler supporting IEEE binary128; compilation
-+failure is not treated as a successful test. These programs cover local CPU
-+datatypes, not CUDA buffers, RDMA, inter-node transport or mixed-version ranks.
-+
-+`bash quad-configure.sh APPLIED_SOURCE/config/ompi_fortran_check_real16_c_equiv.m4`
-+checks the actual Autoconf macro's `_Quad` fallback using controlled availability
-+and representation answers. It needs Autoconf and a working C compiler. The
-+upstream inverted availability guard fails this test; the corrected guard enters
-+the probe and preserves both its matching and nonmatching outcomes; unavailable
-+types never reach that probe. This is a
-+configure branch control, not a build or ABI validation with an Intel compiler.
-+
-+`python3 cuda-diagnostic-formats.py APPLIED_SOURCE` compiles the CUDA help
-+messages with the argument types used by their callers, strict printf-format
-+checking and AddressSanitizer/UndefinedBehaviorSanitizer. It checks a byte count
-+larger than 32 bits and the registration-cache field supplied only during init.
-+Use `--expect-invalid` against the unpatched source for the negative control;
-+use `--cc` to select a compiler supporting those sanitizers. This tests diagnostic
-+formatting, not CUDA transfers or the reason a driver registration failed.
-diff --git a/pkgs/by-name/op/openmpi/tests/cuda-diagnostic-formats.py b/pkgs/by-name/op/openmpi/tests/cuda-diagnostic-formats.py
-new file mode 100644
-index 000000000000..e4c6a30113ef
---- /dev/null
-+++ b/pkgs/by-name/op/openmpi/tests/cuda-diagnostic-formats.py
-@@ -0,0 +1,57 @@
-+#!/usr/bin/env python3
-+"""Compile and execute exact CUDA help formats with their callers' argument types."""
-+import argparse
-+import json
-+from pathlib import Path
-+import re
-+import shlex
-+import subprocess
-+import tempfile
-+
-+parser = argparse.ArgumentParser(description=__doc__)
-+parser.add_argument("source", type=Path, help="Open MPI source after applying patches")
-+parser.add_argument("--cc", default="cc")
-+parser.add_argument("--expect-invalid", action="store_true")
-+args = parser.parse_args()
-+help_file = args.source / "opal/mca/accelerator/cuda/help-accelerator-cuda.txt"
-+sections = dict(re.findall(r"^\[([^\]]+)\]\n(.*?)(?=^\[|\Z)", help_file.read_text(), re.M | re.S))
-+# Mirror the actual call-site types, including a count exceeding 32 bits.
-+cases = {
-+    "cuMemHostRegister failed": "pointer, count, host, status",
-+    "cuMemHostRegister during init failed": 'pointer, count, host, status, "checkmem"',
-+    "cuMemHostUnregister failed": "pointer, host, status",
-+    "cuMemcpyAsync failed": "pointer, pointer, count, status",
-+}
-+formats = {name: "\n".join(line for line in sections[name].splitlines() if not line.startswith("#")) + "\n" for name in cases}
-+body = "\n".join(f"  printf({json.dumps(formats[name])}, {arguments});" for name, arguments in cases.items())
-+program = """#include <stdio.h>
-+#include <stdint.h>
-+int main(void) {
-+  int object;
-+  void *pointer = &object;
-+  size_t count = ((size_t) 1 << 33) + 17;
-+  const char *host = "format-control-host";
-+  int status = 1;
-+""" + body + "\n  return 0;\n}\n"
-+with tempfile.TemporaryDirectory(prefix="mpi-cuda-formats-") as work:
-+    source = Path(work) / "formats.c"
-+    binary = Path(work) / "formats"
-+    source.write_text(program)
-+    command = shlex.split(args.cc) + ["-Wall", "-Wextra", "-Wformat=2", "-Werror=format", "-fsanitize=address,undefined", "-g", str(source), "-o", str(binary)]
-+    compiled = subprocess.run(command, text=True, capture_output=True)
-+    print(compiled.stderr, end="")
-+    if args.expect_invalid:
-+        assert compiled.returncode != 0, "Original malformed formats unexpectedly compiled"
-+        assert "format" in compiled.stderr, "Compilation did not fail with a format diagnostic"
-+        print("PASS: original help formats rejected by compiler")
-+    else:
-+        compiled.check_returncode()
-+        executed = subprocess.run([str(binary)], text=True, capture_output=True)
-+        print(executed.stdout, end="")
-+        print(executed.stderr, end="")
-+        executed.check_returncode()
-+        assert executed.stdout.count("8589934609") == 3, "Byte count was truncated"
-+        assert executed.stdout.count("Registration cache:") == 1, "Unexpected registration-cache field"
-+        assert "Registration cache:  checkmem" in executed.stdout
-+        assert not executed.stderr, "Sanitizer emitted diagnostics"
-+        print("PASS: corrected help formats preserve size_t and caller arguments under ASan/UBSan")
-diff --git a/pkgs/by-name/op/openmpi/tests/floating-c.c b/pkgs/by-name/op/openmpi/tests/floating-c.c
-new file mode 100644
-index 000000000000..3f7f43f4be97
---- /dev/null
-+++ b/pkgs/by-name/op/openmpi/tests/floating-c.c
-@@ -0,0 +1,118 @@
-+#include <complex.h>
-+#include <float.h>
-+#include <mpi.h>
-+#include <stdio.h>
-+#include <string.h>
-+
-+static int failures, rank, ranks;
-+
-+static void check(int condition, const char *name)
-+{
-+    if (!condition) {
-+        fprintf(stderr, "rank %d: FAIL %s\n", rank, name);
-+        ++failures;
-+    }
-+}
-+
-+static void external(const void *input, void *output, MPI_Datatype type, int complex_value)
-+{
-+    /* external32 is IEEE binary128, including when local long double is x87. */
-+    unsigned char expected[32] = {0x3f, 0xff, 0x80}; /* 1.5 */
-+    unsigned char bytes[128] = {0};
-+    MPI_Aint position = 0, size = 0;
-+    if (complex_value) { /* imaginary part -2.25 */
-+        expected[16] = 0xc0;
-+        expected[17] = 0x00;
-+        expected[18] = 0x20;
-+    }
-+    check(MPI_Pack_external_size("external32", 1, type, &size) == MPI_SUCCESS,
-+          "C external32 size call");
-+    check(size == (complex_value ? 32 : 16), "C external32 size");
-+    if (size != (complex_value ? 32 : 16)) return;
-+    check(MPI_Pack_external("external32", input, 1, type, bytes, sizeof bytes,
-+                            &position) == MPI_SUCCESS, "C external32 pack");
-+    check(position == size, "C external32 packed position");
-+    check(memcmp(bytes, expected, (size_t)size) == 0, "C external32 canonical bytes");
-+    /* Unpack canonical bytes independently; a broken round trip can cancel. */
-+    position = 0;
-+    check(MPI_Unpack_external("external32", expected, size, &position, output, 1,
-+                              type) == MPI_SUCCESS, "C external32 unpack canonical bytes");
-+    check(position == size, "C external32 unpacked position");
-+}
-+
-+#define TRANSPORT(TYPE, MPI_TYPE, VALUES, LABEL) do { \
-+    const TYPE *input = VALUES; TYPE output[3] = {0}; \
-+    unsigned char packed[256] = {0}; \
-+    int position = 0, packed_size; \
-+    check(MPI_Sendrecv(input, 3, MPI_TYPE, (rank + 1) % ranks, 7, output, 3, MPI_TYPE, \
-+                      (rank + ranks - 1) % ranks, 7, MPI_COMM_WORLD, MPI_STATUS_IGNORE) \
-+          == MPI_SUCCESS, LABEL " sendrecv"); \
-+    for (int i = 0; i < 3; ++i) check(output[i] == input[i], LABEL " sendrecv values"); \
-+    check(MPI_Pack(input, 3, MPI_TYPE, packed, sizeof packed, &position, MPI_COMM_WORLD) \
-+          == MPI_SUCCESS, LABEL " pack"); \
-+    packed_size = position; position = 0; memset(output, 0, sizeof output); \
-+    check(MPI_Unpack(packed, packed_size, &position, output, 3, MPI_TYPE, MPI_COMM_WORLD) \
-+          == MPI_SUCCESS, LABEL " unpack"); \
-+    for (int i = 0; i < 3; ++i) check(output[i] == input[i], LABEL " unpack values"); \
-+} while (0)
-+
-+int main(int argc, char **argv)
-+{
-+    MPI_Init(&argc, &argv);
-+    MPI_Comm_rank(MPI_COMM_WORLD, &rank);
-+    MPI_Comm_size(MPI_COMM_WORLD, &ranks);
-+    MPI_Comm_set_errhandler(MPI_COMM_WORLD, MPI_ERRORS_RETURN);
-+    MPI_Comm_set_errhandler(MPI_COMM_SELF, MPI_ERRORS_RETURN);
-+
-+    MPI_Op operations[] = {MPI_SUM, MPI_PROD, MPI_MIN, MPI_MAX};
-+    const long double local_expected[] = {3.75L, 3.375L, 1.5L, 2.25L};
-+    for (int op = 0; op < 4; ++op) {
-+        long double input = 1.5L, output = 2.25L, expected = op == 1 ? 1 : 0;
-+        check(MPI_Reduce_local(&input, &output, 1, MPI_LONG_DOUBLE, operations[op])
-+              == MPI_SUCCESS, "C long double reduce_local");
-+        check(output == local_expected[op], "C long double reduce_local value");
-+        input += rank;
-+        for (int r = 0; r < ranks; ++r) {
-+            if (op == 0) expected += 1.5L + r;
-+            if (op == 1) expected *= 1.5L + r;
-+        }
-+        if (op == 2) expected = 1.5L;
-+        if (op == 3) expected = 0.5L + ranks;
-+        check(MPI_Allreduce(&input, &output, 1, MPI_LONG_DOUBLE, operations[op],
-+                             MPI_COMM_WORLD) == MPI_SUCCESS, "C long double allreduce");
-+        check(output == expected, "C long double allreduce value");
-+    }
-+    for (int op = 0; op < 2; ++op) {
-+        long double complex input = 1.5L + 2.0Li, output = 2.25L - 0.5Li;
-+        long double complex expected = op ? input * output : input + output;
-+        check(MPI_Reduce_local(&input, &output, 1, MPI_C_LONG_DOUBLE_COMPLEX,
-+                               operations[op]) == MPI_SUCCESS, "C complex reduce_local");
-+        check(output == expected, "C complex reduce_local value");
-+        input += rank;
-+        expected = op ? 1 : 0;
-+        for (int r = 0; r < ranks; ++r) {
-+            if (op) expected *= 1.5L + r + 2.0Li;
-+            else expected += 1.5L + r + 2.0Li;
-+        }
-+        check(MPI_Allreduce(&input, &output, 1, MPI_C_LONG_DOUBLE_COMPLEX,
-+                             operations[op], MPI_COMM_WORLD) == MPI_SUCCESS,
-+              "C complex allreduce");
-+        check(output == expected, "C complex allreduce value");
-+    }
-+    /* Parenthesized compound literals keep the array commas inside macro args. */
-+    TRANSPORT(long double, MPI_LONG_DOUBLE, ((long double[3]){1.5L, -2.25L, 0}), "C real");
-+    TRANSPORT(long double complex, MPI_C_LONG_DOUBLE_COMPLEX,
-+              ((long double complex[3]){1.5L - 2.25Li, 3.0L + 4.0Li, 0}), "C complex");
-+    long double real_in = 1.5L, real_out = 0;
-+    long double complex complex_in = 1.5L - 2.25Li, complex_out = 0;
-+    external(&real_in, &real_out, MPI_LONG_DOUBLE, 0);
-+    check(real_out == real_in, "C real external32 canonical value");
-+    external(&complex_in, &complex_out, MPI_C_LONG_DOUBLE_COMPLEX, 1);
-+    check(complex_out == complex_in, "C complex external32 canonical value");
-+    int total = 0;
-+    MPI_Allreduce(&failures, &total, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
-+    if (rank == 0) printf("%s C floating ABI: long double storage=%zu mantissa=%d ranks=%d failures=%d\n",
-+                          total ? "FAIL" : "PASS", sizeof(long double), LDBL_MANT_DIG, ranks, total);
-+    MPI_Finalize();
-+    return total != 0;
-+}
-diff --git a/pkgs/by-name/op/openmpi/tests/floating-fortran.f90 b/pkgs/by-name/op/openmpi/tests/floating-fortran.f90
-new file mode 100644
-index 000000000000..cac62234539c
---- /dev/null
-+++ b/pkgs/by-name/op/openmpi/tests/floating-fortran.f90
-@@ -0,0 +1,148 @@
-+program floating_fortran
-+  use mpi_f08
-+  use iso_c_binding, only: c_int8_t
-+  implicit none
-+  integer, parameter :: q = selected_real_kind(33, 4931)
-+  integer :: rank, ranks, ierr, failures = 0, total, op, r, position, packed_size
-+  integer(kind=MPI_ADDRESS_KIND) :: external_size, external_position
-+  type(MPI_Op) :: operations(4)
-+  real(q) :: epsilon, a, b, expected, real_input(3), real_output(3)
-+  complex(q) :: ca, cb, complex_expected, complex_input(3), complex_output(3)
-+  integer(c_int8_t) :: packed(256), canonical(32)
-+
-+  call MPI_Init(ierr)
-+  call MPI_Comm_rank(MPI_COMM_WORLD, rank, ierr)
-+  call MPI_Comm_size(MPI_COMM_WORLD, ranks, ierr)
-+  call MPI_Comm_set_errhandler(MPI_COMM_WORLD, MPI_ERRORS_RETURN, ierr)
-+  call MPI_Comm_set_errhandler(MPI_COMM_SELF, MPI_ERRORS_RETURN, ierr)
-+  operations = [MPI_SUM, MPI_PROD, MPI_MIN, MPI_MAX]
-+  ! This term survives binary128 but not x87 long double or binary64.
-+  epsilon = 2.0_q**(-100)
-+  do op = 1, 4
-+    a = 1.0_q + epsilon
-+    b = 1.0_q + 2.0_q * epsilon
-+    select case (op)
-+    case (1)
-+      expected = a + b
-+    case (2)
-+      expected = a * b
-+    case (3)
-+      expected = min(a, b)
-+    case (4)
-+      expected = max(a, b)
-+    end select
-+    call MPI_Reduce_local(a, b, 1, MPI_REAL16, operations(op), ierr)
-+    call check(ierr == MPI_SUCCESS, 'REAL16 reduce_local')
-+    call check(b == expected, 'REAL16 reduce_local value')
-+    a = real(rank + 1, q) + epsilon
-+    expected = 0
-+    if (op == 2) expected = 1
-+    do r = 0, ranks - 1
-+      if (op == 1) expected = expected + real(r + 1, q) + epsilon
-+      if (op == 2) expected = expected * (real(r + 1, q) + epsilon)
-+    end do
-+    if (op == 3) expected = 1.0_q + epsilon
-+    if (op == 4) expected = real(ranks, q) + epsilon
-+    call MPI_Allreduce(a, b, 1, MPI_REAL16, operations(op), MPI_COMM_WORLD, ierr)
-+    call check(ierr == MPI_SUCCESS, 'REAL16 allreduce')
-+    call check(b == expected, 'REAL16 allreduce value')
-+  end do
-+  do op = 1, 2
-+    ca = cmplx(1.0_q + epsilon, 2.0_q, q)
-+    cb = cmplx(3.0_q + epsilon, -4.0_q, q)
-+    if (op == 1) complex_expected = ca + cb
-+    if (op == 2) complex_expected = ca * cb
-+    call MPI_Reduce_local(ca, cb, 1, MPI_COMPLEX32, operations(op), ierr)
-+    call check(ierr == MPI_SUCCESS, 'COMPLEX32 reduce_local')
-+    call check(cb == complex_expected, 'COMPLEX32 reduce_local value')
-+    ca = cmplx(real(rank + 1, q) + epsilon, 2.0_q, q)
-+    complex_expected = 0
-+    if (op == 2) complex_expected = 1
-+    do r = 0, ranks - 1
-+      if (op == 1) complex_expected = complex_expected + cmplx(real(r + 1, q) + epsilon, 2.0_q, q)
-+      if (op == 2) complex_expected = complex_expected * cmplx(real(r + 1, q) + epsilon, 2.0_q, q)
-+    end do
-+    call MPI_Allreduce(ca, cb, 1, MPI_COMPLEX32, operations(op), MPI_COMM_WORLD, ierr)
-+    call check(ierr == MPI_SUCCESS, 'COMPLEX32 allreduce')
-+    call check(cb == complex_expected, 'COMPLEX32 allreduce value')
-+  end do
-+
-+  real_input = [1.0_q + epsilon, -2.25_q, 0.0_q]
-+  real_output = 0
-+  call MPI_Sendrecv(real_input, 3, MPI_REAL16, modulo(rank + 1, ranks), 8, &
-+                    real_output, 3, MPI_REAL16, modulo(rank - 1, ranks), 8, &
-+                    MPI_COMM_WORLD, MPI_STATUS_IGNORE, ierr)
-+  call check(ierr == MPI_SUCCESS, 'REAL16 sendrecv')
-+  call check(all(real_output == real_input), 'REAL16 sendrecv values')
-+  position = 0
-+  call MPI_Pack(real_input, 3, MPI_REAL16, packed, size(packed), position, MPI_COMM_WORLD, ierr)
-+  call check(ierr == MPI_SUCCESS, 'REAL16 pack')
-+  packed_size = position
-+  position = 0
-+  real_output = 0
-+  call MPI_Unpack(packed, packed_size, position, real_output, 3, MPI_REAL16, MPI_COMM_WORLD, ierr)
-+  call check(ierr == MPI_SUCCESS, 'REAL16 unpack')
-+  call check(all(real_output == real_input), 'REAL16 unpack values')
-+
-+  complex_input = [cmplx(1.0_q + epsilon, -2.25_q, q), cmplx(3.0_q, 4.0_q, q), cmplx(0.0_q, 0.0_q, q)]
-+  complex_output = 0
-+  call MPI_Sendrecv(complex_input, 3, MPI_COMPLEX32, modulo(rank + 1, ranks), 9, &
-+                    complex_output, 3, MPI_COMPLEX32, modulo(rank - 1, ranks), 9, &
-+                    MPI_COMM_WORLD, MPI_STATUS_IGNORE, ierr)
-+  call check(ierr == MPI_SUCCESS, 'COMPLEX32 sendrecv')
-+  call check(all(complex_output == complex_input), 'COMPLEX32 sendrecv values')
-+  position = 0
-+  call MPI_Pack(complex_input, 3, MPI_COMPLEX32, packed, size(packed), position, MPI_COMM_WORLD, ierr)
-+  call check(ierr == MPI_SUCCESS, 'COMPLEX32 pack')
-+  packed_size = position
-+  position = 0
-+  complex_output = 0
-+  call MPI_Unpack(packed, packed_size, position, complex_output, 3, MPI_COMPLEX32, MPI_COMM_WORLD, ierr)
-+  call check(ierr == MPI_SUCCESS, 'COMPLEX32 unpack')
-+  call check(all(complex_output == complex_input), 'COMPLEX32 unpack values')
-+
-+  ! Independent canonical IEEE binary128 values: 1.5 and -2.25.
-+  canonical = 0
-+  canonical(1:3) = [63_c_int8_t, -1_c_int8_t, int(z'80', c_int8_t)]
-+  canonical(17:19) = [-64_c_int8_t, 0_c_int8_t, 32_c_int8_t]
-+  a = 1.5_q
-+  b = 0
-+  packed = 0
-+  external_position = 0
-+  call MPI_Pack_external_size('external32', 1, MPI_REAL16, external_size, ierr)
-+  call check(ierr == MPI_SUCCESS .and. external_size == 16, 'REAL16 external32 size')
-+  call MPI_Pack_external('external32', a, 1, MPI_REAL16, packed, &
-+                         int(size(packed), MPI_ADDRESS_KIND), external_position, ierr)
-+  call check(ierr == MPI_SUCCESS .and. external_position == 16, 'REAL16 external32 pack')
-+  call check(all(packed(1:16) == canonical(1:16)), 'REAL16 external32 canonical bytes')
-+  external_position = 0
-+  call MPI_Unpack_external('external32', canonical, 16_MPI_ADDRESS_KIND, external_position, b, 1, MPI_REAL16, ierr)
-+  call check(ierr == MPI_SUCCESS .and. b == a, 'REAL16 external32 canonical value')
-+  ca = cmplx(1.5_q, -2.25_q, q)
-+  cb = 0
-+  packed = 0
-+  external_position = 0
-+  call MPI_Pack_external_size('external32', 1, MPI_COMPLEX32, external_size, ierr)
-+  call check(ierr == MPI_SUCCESS .and. external_size == 32, 'COMPLEX32 external32 size')
-+  call MPI_Pack_external('external32', ca, 1, MPI_COMPLEX32, packed, &
-+                         int(size(packed), MPI_ADDRESS_KIND), external_position, ierr)
-+  call check(ierr == MPI_SUCCESS .and. external_position == 32, 'COMPLEX32 external32 pack')
-+  call check(all(packed(1:32) == canonical), 'COMPLEX32 external32 canonical bytes')
-+  external_position = 0
-+  call MPI_Unpack_external('external32', canonical, 32_MPI_ADDRESS_KIND, external_position, cb, 1, MPI_COMPLEX32, ierr)
-+  call check(ierr == MPI_SUCCESS .and. cb == ca, 'COMPLEX32 external32 canonical value')
-+
-+  call MPI_Allreduce(failures, total, 1, MPI_INTEGER, MPI_SUM, MPI_COMM_WORLD, ierr)
-+  if (rank == 0) print *, 'Fortran floating ABI: kind=', q, ' digits=', digits(a), ' ranks=', ranks, ' failures=', total
-+  call MPI_Finalize(ierr)
-+  if (total /= 0) stop 1
-+contains
-+  subroutine check(condition, name)
-+    logical, intent(in) :: condition
-+    character(*), intent(in) :: name
-+    if (.not. condition) then
-+      print *, 'rank', rank, ': FAIL ', name
-+      failures = failures + 1
-+    end if
-+  end subroutine
-+end program
-diff --git a/pkgs/by-name/op/openmpi/tests/pkg-config.nix b/pkgs/by-name/op/openmpi/tests/pkg-config.nix
-new file mode 100644
-index 000000000000..cc42932ce4ca
---- /dev/null
-+++ b/pkgs/by-name/op/openmpi/tests/pkg-config.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  stdenv,
-+  pkg-config,
-+  gfortran,
-+  openmpi,
-+  fortranSupport,
-+}:
-+
-+stdenv.mkDerivation {
-+  name = "openmpi-oshmem-pkg-config";
-+  dontUnpack = true;
-+  strictDeps = true;
-+  nativeBuildInputs = [ pkg-config ] ++ lib.optional fortranSupport gfortran;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    # Do not add OpenMPI to buildInputs: its setup flags would mask incomplete .pc files.
-+    test -f ${lib.getDev openmpi}/share/openmpi/help-opal-wrapper.txt
-+    export PKG_CONFIG_LIBDIR=${lib.getDev openmpi}/lib/pkgconfig
-+    unset PKG_CONFIG_PATH
-+    cat > consumer.c <<'EOF'
-+    #include <shmem.h>
-+    int main(void) { shmem_init(); shmem_finalize(); return 0; }
-+    EOF
-+    $CC consumer.c $("$PKG_CONFIG" --cflags --libs oshmem-c) -o consumer-c
-+    $CXX -x c++ consumer.c $("$PKG_CONFIG" --cflags --libs oshmem-cxx) -o consumer-cxx
-+  ''
-+  + lib.optionalString fortranSupport ''
-+    "$PKG_CONFIG" --exists ompi-fort ompi-f77 ompi-f90
-+    cat > consumer.f90 <<'EOF'
-+    program consumer
-+      include 'shmem.fh'
-+      call start_pes(0)
-+      call shmem_barrier_all()
-+      call shmem_finalize()
-+    end program
-+    EOF
-+    $FC consumer.f90 $("$PKG_CONFIG" --cflags --libs oshmem-fort) -o consumer-fortran
-+  ''
-+  + lib.optionalString (!fortranSupport) ''
-+    for module in oshmem-fort ompi-fort ompi-f77 ompi-f90; do
-+      ! "$PKG_CONFIG" --exists "$module"
-+    done
-+  ''
-+  + ''
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp consumer-c consumer-cxx ${lib.optionalString fortranSupport "consumer-fortran"} $out/bin/
-+  '';
-+
-+  # Compile and link HOST binaries; executing them requires an MPI runtime.
-+  meta.platforms = lib.platforms.linux;
-+}
-diff --git a/pkgs/by-name/op/openmpi/tests/quad-configure.sh b/pkgs/by-name/op/openmpi/tests/quad-configure.sh
-new file mode 100644
-index 000000000000..8b361cdd37c4
---- /dev/null
-+++ b/pkgs/by-name/op/openmpi/tests/quad-configure.sh
-@@ -0,0 +1,58 @@
-+#!/usr/bin/env bash
-+set -euo pipefail
-+if (( $# != 1 )); then
-+    echo "usage: $0 APPLIED_SOURCE/config/ompi_fortran_check_real16_c_equiv.m4" >&2
-+    exit 2
-+fi
-+testDir=$(mktemp -d)
-+trap 'rm -rf "$testDir"' EXIT
-+cp "$1" "$testDir/real16.m4"
-+cd "$testDir"
-+cat > configure.ac <<'M4'
-+AC_INIT([openmpi-quad-branch-control], [1])
-+AC_PROG_CC
-+AC_DEFUN([OPAL_VAR_SCOPE_PUSH], [])
-+AC_DEFUN([OPAL_VAR_SCOPE_POP], [])
-+AC_DEFUN([OPAL_FLAGS_APPEND_UNIQ], [])
-+m4_include([real16.m4])
-+AC_DEFUN([AC_CHECK_TYPES], [ac_cv_type__Quad=$quad_available])
-+dnl Exercise the real outer macro with controlled type/representation answers.
-+dnl No claim is made that BUILD's compiler implements Intel's _Quad type.
-+AC_DEFUN([OMPI_FORTRAN_CHECK_REAL16_EQUIV_TYPE], [
-+    echo "$1" >> probes
-+    case "$1" in
-+      _Quad) fortran_real16_happy=$quad_matches ;;
-+      *) fortran_real16_happy=no ;;
-+    esac
-+])
-+OMPI_TRY_FORTRAN_BINDINGS=1
-+OMPI_FORTRAN_NO_BINDINGS=0
-+OMPI_HAVE_FORTRAN_REAL16=1
-+OMPI_FORTRAN_REAL16_C_TYPE="long double"
-+ac_cv_type__Float128=no
-+ac_cv_type___float128=no
-+ac_cv_type__Quad=$quad_available
-+OMPI_FORTRAN_CHECK_REAL16_C_EQUIV
-+AS_ECHO(["$ompi_real16_matches_c:$OMPI_FORTRAN_REAL16_C_TYPE"]) > result
-+AC_OUTPUT
-+M4
-+autoconf
-+for match in yes no; do
-+    rm -f probes
-+    quad_available=yes quad_matches=$match ./configure > "configure-$match.log" 2>&1
-+    grep -qx '_Quad' probes
-+    if [[ $match == yes ]]; then
-+        grep -qx 'yes:_Quad' result
-+    else
-+        grep -qx 'no:long double' result
-+    fi
-+    echo "PASS available _Quad representation=$match"
-+done
-+rm -f probes
-+quad_available=no quad_matches=yes ./configure > configure-unavailable.log 2>&1
-+if grep -qx '_Quad' probes; then
-+    echo "unavailable _Quad unexpectedly reached representation probe" >&2
-+    exit 1
-+fi
-+grep -qx 'no:long double' result
-+echo "PASS unavailable _Quad is not probed"
-diff --git a/pkgs/by-name/op/openmpi/tests/run-floating.sh b/pkgs/by-name/op/openmpi/tests/run-floating.sh
-new file mode 100644
-index 000000000000..6132a321c517
---- /dev/null
-+++ b/pkgs/by-name/op/openmpi/tests/run-floating.sh
-@@ -0,0 +1,24 @@
-+#!/usr/bin/env bash
-+set -euo pipefail
-+
-+if (( $# < 2 )); then
-+    echo "usage: $0 MPI_DEV MPI_OUT [mpiexec options...]" >&2
-+    exit 2
-+fi
-+mpiDev=$1
-+mpiOut=$2
-+shift 2
-+sourceDir=$(cd "$(dirname "$0")" && pwd)
-+testDir=$(mktemp -d)
-+trap 'rm -rf "$testDir"' EXIT
-+
-+"$mpiDev/bin/mpicc" -std=gnu11 -O2 "$sourceDir/floating-c.c" -o "$testDir/floating-c"
-+"$mpiDev/bin/mpifort" -O2 "$sourceDir/floating-fortran.f90" -o "$testDir/floating-fortran"
-+
-+# Continue after either failure so the C controls and Fortran regression both
-+# produce evidence. Two ranks exercise communication and collective reductions.
-+status=0
-+for executable in floating-c floating-fortran; do
-+    "$mpiOut/bin/mpiexec" "$@" -n "${MPI_TEST_RANKS:-2}" "$testDir/$executable" || status=1
-+done
-+exit "$status"
-diff --git a/pkgs/by-name/op/openmpi/tests/ucx-fence-control.py b/pkgs/by-name/op/openmpi/tests/ucx-fence-control.py
-new file mode 100644
-index 000000000000..6d279f253aa6
---- /dev/null
-+++ b/pkgs/by-name/op/openmpi/tests/ucx-fence-control.py
-@@ -0,0 +1,117 @@
-+"""Generate a lifecycle fixture from the patched OpenMPI source in cwd.
-+
-+This is a source-level lifecycle regression, not an MPI/UCX transport test.
-+"""
-+from pathlib import Path
-+source = Path.cwd()
-+c = (source / "opal/mca/common/ucx/common_ucx.c").read_text()
-+h = (source / "opal/mca/common/ucx/common_ucx.h").read_text()
-+internal = (source / "opal/mca/pmix/pmix-internal.h").read_text()
-+def function(text,name):
-+ start=text.rfind('\n',0,text.index(name))+1
-+ brace=text.index('{',text.index(name));depth=1;i=brace+1
-+ while depth:
-+  depth += (text[i]=='{')-(text[i]=='}');i+=1
-+ return text[start:i]+'\n'
-+def macro(name):
-+ lines=internal.splitlines();i=next(i for i,x in enumerate(lines) if x.startswith('#define '+name));out=[]
-+ while True:
-+  out.append(lines[i]);i+=1
-+  if not out[-1].endswith('\\'):break
-+ return '\n'.join(out)+'\n'
-+start=internal.index('typedef struct {',internal.index('typedef opal_cond_t'));end=internal.index('} opal_pmix_lock_t;',start)+len('} opal_pmix_lock_t;')
-+parts=[internal[start:end],macro('OPAL_PMIX_CONSTRUCT_LOCK'),macro('OPAL_PMIX_DESTRUCT_LOCK'),macro('OPAL_PMIX_WAKEUP_THREAD'),function(h,'opal_common_ucx_mca_pmix_fence_completed('),function(c,'opal_common_ucx_mca_fence_complete_cb('),function(c,'opal_common_ucx_mca_fence_lock_complete_cb('),function(c,'opal_common_ucx_mca_pmix_fence_start('),function(c,'opal_common_ucx_mca_pmix_fence_nb('),function(c,'opal_common_ucx_mca_pmix_fence_nb_lock('),function(c,'opal_common_ucx_mca_pmix_fence(ucp_worker_h')]
-+spml=(source/'oshmem/mca/spml/ucx/spml_ucx_component.c').read_text()
-+start=spml.index('    OPAL_PMIX_CONSTRUCT_LOCK(&fenced);');end=spml.index('    OPAL_PMIX_DESTRUCT_LOCK(&fenced);',start)+len('    OPAL_PMIX_DESTRUCT_LOCK(&fenced);');spml_wait=spml[start:end]
-+prefix=r'''#include <assert.h>
-+#include <stdbool.h>
-+#include <stdlib.h>
-+#include <pthread.h>
-+#include <stdatomic.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <time.h>
-+#include <unistd.h>
-+#define OPAL_DECLSPEC
-+#define OPAL_SUCCESS 0
-+#define PMIX_SUCCESS 0
-+#define PMIX_OPERATION_SUCCEEDED 1
-+typedef void *ucp_worker_h;
-+typedef void (*pmix_op_cbfunc_t)(int,void *);
-+typedef pthread_mutex_t opal_mutex_t;
-+typedef pthread_cond_t opal_pmix_condition_t;
-+static int constructed,destructed;
-+#define OBJ_CONSTRUCT(p,t) do { assert(0==pthread_mutex_init(p,NULL));constructed++; } while(0)
-+#define OBJ_DESTRUCT(p) do { assert(0==pthread_mutex_destroy(p));destructed++; } while(0)
-+#define opal_cond_init(p) assert(0==pthread_cond_init(p,NULL))
-+#define opal_cond_destroy(p) assert(0==pthread_cond_destroy(p))
-+#define opal_mutex_lock(p) assert(0==pthread_mutex_lock(p))
-+#define opal_mutex_unlock(p) assert(0==pthread_mutex_unlock(p))
-+#define opal_pmix_condition_broadcast(p) assert(0==pthread_cond_broadcast(p))
-+#define OPAL_POST_OBJECT(p) atomic_thread_fence(memory_order_release)
-+#define OPAL_ACQUIRE_OBJECT(p) atomic_thread_fence(memory_order_acquire)
-+static struct { bool is_singleton; } opal_process_info;
-+static atomic_int progress_calls;
-+static int mode,submissions,callbacks;
-+static pthread_t thread;
-+static bool threaded;
-+static void (*scheduled)(int,void*);
-+static void *scheduled_data;
-+static void *complete_async(void *unused) {
-+ (void)unused;
-+ while(atomic_load_explicit(&progress_calls,memory_order_relaxed)<3) sched_yield();
-+ scheduled(mode==4?-77:0,scheduled_data); callbacks++;
-+ return NULL;
-+}
-+static int PMIx_Fence_nb(void *procs,size_t np,void *info,size_t ni,void (*cb)(int,void*),void *data) {
-+ (void)procs;(void)np;(void)info;(void)ni;submissions++;
-+ if(mode==1)return PMIX_OPERATION_SUCCEEDED;
-+ if(mode==2)return -9;
-+ if(mode==0||mode==5) {cb(mode==5?-77:0,data);callbacks++;return PMIX_SUCCESS;}
-+ scheduled=cb;scheduled_data=data;threaded=true;assert(0==pthread_create(&thread,NULL,complete_async,NULL));return PMIX_SUCCESS;
-+}
-+static int warnings;
-+#define SPML_UCX_WARN(...) do { warnings++; } while(0)
-+#define PMIx_Error_string(rc) "mock error"
-+static void progress(ucp_worker_h worker){(void)worker;atomic_fetch_add_explicit(&progress_calls,1,memory_order_relaxed);}
-+static void ucp_worker_progress(ucp_worker_h worker){progress(worker);}
-+struct mock_ctx { ucp_worker_h ucp_worker[1]; };
-+static struct mock_ctx ctx;
-+static struct mock_ctx *contexts[]={&ctx};
-+static struct { struct { int ctxs_count; struct mock_ctx **ctxs; } active_array,idle_array; unsigned ucp_workers;struct mock_ctx *aux_ctx;} mca_spml_ucx={{1,contexts},{1,contexts},1,&ctx};
-+static struct mock_ctx mca_spml_ucx_ctx_default;
-+#define MCA_COMMON_UCX_PROGRESS_LOOP(worker) for(;;progress(worker))
-+'''
-+suffix=r'''
-+static void run_nonblocking(void) {
-+ opal_pmix_lock_t fenced; int ret,i;
-+ EXACT_SPML_WAIT
-+}
-+static void run_legacy(void) {
-+ int flag=0;
-+ int ret=opal_common_ucx_mca_pmix_fence_nb(&flag);
-+ if(threaded) {atomic_store(&progress_calls,3);assert(0==pthread_join(thread,NULL));threaded=false;}
-+ assert(ret==(mode==2?-9:0));assert(flag==(mode==2?0:1));
-+}
-+int main(void) {
-+ alarm(20);
-+ int cases=0;
-+ for(int repetition=0;repetition<200;repetition++)for(int nonblocking=0;nonblocking<3;nonblocking++)for(mode=0;mode<7;mode++) {
-+  opal_process_info.is_singleton=mode==6;threaded=false;atomic_store(&progress_calls,0);submissions=callbacks=0;int before=constructed,after=destructed;
-+  if(nonblocking==2)run_legacy();
-+  else if(nonblocking)run_nonblocking();
-+  else {int ret=opal_common_ucx_mca_pmix_fence(NULL);assert(ret==(mode==2?-9:0));}
-+  if(threaded)assert(0==pthread_join(thread,NULL));
-+  assert(constructed-before==destructed-after);
-+  assert(submissions==(mode==6?0:1));
-+  assert(callbacks==((mode==0||mode==3||mode==4||mode==5)?1:0));
-+  if(mode==3||mode==4)assert(atomic_load(&progress_calls)>=3);
-+  cases++;
-+ }
-+ if(cases!=4200 || constructed!=2600 || destructed!=2600)return 1;
-+ printf("{\"passed\":true,\"cases\":%d,\"modes\":[\"callback-before-return\",\"immediate-success\",\"submission-error\",\"asynchronous-success\",\"asynchronous-error-preserved\",\"inline-error-preserved\",\"singleton\"],\"constructed\":%d,\"destructed\":%d}\n",cases,constructed,destructed);
-+}
-+'''
-+suffix=suffix.replace(' EXACT_SPML_WAIT',spml_wait)
-+parts.append('/* Exact OpenSHMEM wait fragment retained in test function. */')
-+print(prefix+'\n'.join(parts)+suffix)
-diff --git a/pkgs/by-name/op/openmpi/tests/ucx-fence.nix b/pkgs/by-name/op/openmpi/tests/ucx-fence.nix
-new file mode 100644
-index 000000000000..d2d922f3945e
---- /dev/null
-+++ b/pkgs/by-name/op/openmpi/tests/ucx-fence.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  stdenv,
-+  python3,
-+  src,
-+  patches,
-+  threadSanitizer ? false,
-+}:
-+stdenv.mkDerivation {
-+  pname = "openmpi-ucx-fence-control";
-+  version = "1";
-+  inherit src patches;
-+  nativeBuildInputs = [ python3 ];
-+  dontConfigure = true;
-+  buildPhase = ''
-+    runHook preBuild
-+    python3 ${./ucx-fence-control.py} > ucx-fence-control.c
-+    timeout 120 $CC -std=c11 -O2 -Wall -pthread \
-+      ${lib.optionalString threadSanitizer "-g -fsanitize=thread -no-pie"} \
-+      ucx-fence-control.c -o ucx-fence-control
-+    ${lib.optionalString threadSanitizer "export TSAN_OPTIONS=halt_on_error=1"}
-+    timeout 30 ./ucx-fence-control > results.json
-+    runHook postBuild
-+  '';
-+  installPhase = ''
-+    mkdir -p "$out"
-+    cp results.json "$out/"
-+  '';
-+}
-diff --git a/pkgs/by-name/op/openmpi/ucx-fence-completion.patch b/pkgs/by-name/op/openmpi/ucx-fence-completion.patch
-new file mode 100644
-index 000000000000..26ef37c3ef93
---- /dev/null
-+++ b/pkgs/by-name/op/openmpi/ucx-fence-completion.patch
-@@ -0,0 +1,199 @@
-+From ed3f2fd2ec19c0515044bd91195d905de4e42496 Mon Sep 17 00:00:00 2001
-+From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Sat, 26 Sep 2026 14:28:46 -0700
-+Subject: [PATCH] Synchronize UCX fence completion through PMIx locks
-+
-+Use the existing PMIx lock and wakeup primitives instead of unsynchronized
-+volatile polling. Share submission handling between the legacy callback
-+and lock-based callers, retaining singleton, immediate-completion, and
-+submission-error behavior. Destroy locks after all completion paths.
-+
-+The source-derived lifecycle fixture exercises inline and asynchronous
-+callbacks, immediate completion, errors, and singleton operation.
-+
-+Upstream-Status: Pending
++Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
++Signed-off-by: Connor Baker <connorb@nvidia.com>
 +---
-+ opal/mca/common/ucx/common_ucx.c         | 66 ++++++++++++------------
-+ opal/mca/common/ucx/common_ucx.h         | 13 +++++
-+ oshmem/mca/spml/ucx/spml_ucx_component.c | 11 ++--
-+ 3 files changed, 54 insertions(+), 36 deletions(-)
++ test/host/abi/CMakeLists.txt | 11 ++++++++++-
++ 1 file changed, 10 insertions(+), 1 deletion(-)
 +
-+diff --git a/opal/mca/common/ucx/common_ucx.c b/opal/mca/common/ucx/common_ucx.c
-+index b88e24f..9115f68 100644
-+--- a/opal/mca/common/ucx/common_ucx.c
-++++ b/opal/mca/common/ucx/common_ucx.c
-+@@ -369,6 +369,12 @@ static void opal_common_ucx_mca_fence_complete_cb(int status, void *fenced)
-+     *(int *) fenced = 1;
-+ }
++diff --git a/test/host/abi/CMakeLists.txt b/test/host/abi/CMakeLists.txt
++index a2bcd1d..bdcde28 100644
++--- a/test/host/abi/CMakeLists.txt
+++++ b/test/host/abi/CMakeLists.txt
++@@ -1,5 +1,14 @@
++ find_package(Python3 REQUIRED COMPONENTS Interpreter)
++-find_program(NVSHMEM_CXXFILT NAMES c++filt llvm-cxxfilt REQUIRED)
+++# Demangle with the binutils that provide CMAKE_NM. CMake finds nm with the
+++# compiler's target prefix, and cross toolchains may install only prefixed
+++# tools (for example aarch64-linux-gnu-c++filt).
+++get_filename_component(NVSHMEM_NM_DIR "${CMAKE_NM}" DIRECTORY)
+++get_filename_component(NVSHMEM_NM_NAME "${CMAKE_NM}" NAME)
+++set(NVSHMEM_CXXFILT_NAMES c++filt llvm-cxxfilt)
+++if(NVSHMEM_NM_NAME MATCHES "^(.+-)nm$")
+++  list(PREPEND NVSHMEM_CXXFILT_NAMES "${CMAKE_MATCH_1}c++filt")
+++endif()
+++find_program(NVSHMEM_CXXFILT NAMES ${NVSHMEM_CXXFILT_NAMES} HINTS "${NVSHMEM_NM_DIR}" REQUIRED)
 + 
-++static void opal_common_ucx_mca_fence_lock_complete_cb(int status, void *fenced)
-++{
-++    opal_pmix_lock_t *lock = (opal_pmix_lock_t *) fenced;
-++    OPAL_PMIX_WAKEUP_THREAD(lock);
-++}
-++
-+ #if HAVE_DECL_UCM_TEST_EVENTS
-+ static ucs_status_t opal_common_ucx_mca_test_external_events(int events)
-+ {
-+@@ -413,31 +419,38 @@ void opal_common_ucx_mca_proc_added(void)
-+ #endif
-+ }
-+ 
-+-OPAL_DECLSPEC int opal_common_ucx_mca_pmix_fence_nb(int *fenced)
-++static int opal_common_ucx_mca_pmix_fence_start(pmix_op_cbfunc_t callback, void *fenced)
-+ {
-+     int ret;
-+-    
-+-    /* Singleton processes don't need PMIx fence */
-++
-++    /* Singleton processes don't need PMIx fence. */
-+     if (opal_process_info.is_singleton) {
-+-        *fenced = 1;
-++        callback(PMIX_SUCCESS, fenced);
-+         return OPAL_SUCCESS;
-+     }
-+-    
-+-    ret = PMIx_Fence_nb(NULL, 0, NULL, 0, opal_common_ucx_mca_fence_complete_cb, (void *) fenced);
-+-    
-++
-++    ret = PMIx_Fence_nb(NULL, 0, NULL, 0, callback, fenced);
-+     if (PMIX_OPERATION_SUCCEEDED == ret) {
-+-        /* Fence completed immediately, callback will not be invoked by PMIx.
-+-         * We need to call it explicitly */
-+-        opal_common_ucx_mca_fence_complete_cb(PMIX_SUCCESS, (void *) fenced);
-++        /* PMIx will not invoke the callback for an immediately completed fence. */
-++        callback(PMIX_SUCCESS, fenced);
-+         return OPAL_SUCCESS;
-+     }
-+-    
-+     return ret;
-+ }
-+ 
-++OPAL_DECLSPEC int opal_common_ucx_mca_pmix_fence_nb(int *fenced)
-++{
-++    return opal_common_ucx_mca_pmix_fence_start(opal_common_ucx_mca_fence_complete_cb, fenced);
-++}
-++
-++OPAL_DECLSPEC int opal_common_ucx_mca_pmix_fence_nb_lock(opal_pmix_lock_t *fenced)
-++{
-++    return opal_common_ucx_mca_pmix_fence_start(opal_common_ucx_mca_fence_lock_complete_cb, fenced);
-++}
-++
-+ OPAL_DECLSPEC int opal_common_ucx_mca_pmix_fence(ucp_worker_h worker)
-+ {
-+-    volatile int fenced = 0;
-++    opal_pmix_lock_t fenced;
-+     int ret;
-+ 
-+     /* Singleton processes don't need PMIx fence */
-+@@ -445,28 +458,17 @@ OPAL_DECLSPEC int opal_common_ucx_mca_pmix_fence(ucp_worker_h worker)
-+         return OPAL_SUCCESS;
-+     }
-+ 
-+-    ret = PMIx_Fence_nb(NULL, 0, NULL, 0, opal_common_ucx_mca_fence_complete_cb,
-+-                        (void *) &fenced);
-+-    
-+-    if (PMIX_OPERATION_SUCCEEDED == ret) {
-+-        /* Fence completed immediately, callback will not be invoked by PMIx.
-+-         * We need to call it explicitly to maintain the contract. */
-+-        opal_common_ucx_mca_fence_complete_cb(PMIX_SUCCESS, (void *) &fenced);
-+-        return OPAL_SUCCESS;
-+-    }
-+-    
-+-    if (PMIX_SUCCESS != ret) {
-+-        return ret;
-+-    }
-+-
-+-    /* PMIX_SUCCESS means operation is in progress, callback will be invoked */
-+-    MCA_COMMON_UCX_PROGRESS_LOOP(worker) {
-+-        if(fenced) {
-+-            break;
-++    OPAL_PMIX_CONSTRUCT_LOCK(&fenced);
-++    ret = opal_common_ucx_mca_pmix_fence_nb_lock(&fenced);
-++    if (PMIX_SUCCESS == ret) {
-++        MCA_COMMON_UCX_PROGRESS_LOOP(worker) {
-++            if (opal_common_ucx_mca_pmix_fence_completed(&fenced)) {
-++                break;
-++            }
-+         }
-+     }
-+-
-+-    return OPAL_SUCCESS;
-++    OPAL_PMIX_DESTRUCT_LOCK(&fenced);
-++    return ret;
-+ }
-+ 
-+ static void opal_common_ucx_wait_all_requests(void **reqs, int count, ucp_worker_h worker)
-+diff --git a/opal/mca/common/ucx/common_ucx.h b/opal/mca/common/ucx/common_ucx.h
-+index 13e6989..a24d329 100644
-+--- a/opal/mca/common/ucx/common_ucx.h
-++++ b/opal/mca/common/ucx/common_ucx.h
-+@@ -26,6 +26,7 @@
-+ #include "opal/include/opal/constants.h"
-+ #include "opal/mca/mca.h"
-+ #include "opal/runtime/opal_progress.h"
-++#include "opal/mca/pmix/pmix-internal.h"
-+ #include "opal/util/output.h"
-+ 
-+ BEGIN_C_DECLS
-+@@ -120,7 +121,19 @@ OPAL_DECLSPEC opal_common_ucx_support_level_t opal_common_ucx_support_level(ucp_
-+ OPAL_DECLSPEC void opal_common_ucx_mca_proc_added(void);
-+ OPAL_DECLSPEC void opal_common_ucx_empty_complete_cb(void *request, ucs_status_t status);
-+ OPAL_DECLSPEC int opal_common_ucx_mca_pmix_fence(ucp_worker_h worker);
-++/* Legacy flag API: synchronization is the caller's responsibility. */
-+ OPAL_DECLSPEC int opal_common_ucx_mca_pmix_fence_nb(int *fenced);
-++OPAL_DECLSPEC int opal_common_ucx_mca_pmix_fence_nb_lock(opal_pmix_lock_t *fenced);
-++
-++/* Keep progressing UCX while the PMIx progress thread completes the fence. */
-++static inline bool opal_common_ucx_mca_pmix_fence_completed(opal_pmix_lock_t *fenced)
-++{
-++    bool completed;
-++    opal_mutex_lock(&fenced->mutex);
-++    completed = !fenced->active;
-++    opal_mutex_unlock(&fenced->mutex);
-++    return completed;
-++}
-+ OPAL_DECLSPEC int opal_common_ucx_del_procs(opal_common_ucx_del_proc_t *procs, size_t count,
-+                                             size_t my_rank, size_t max_disconnect,
-+                                             ucp_worker_h worker);
-+diff --git a/oshmem/mca/spml/ucx/spml_ucx_component.c b/oshmem/mca/spml/ucx/spml_ucx_component.c
-+index a57c987..ea53ca3 100644
-+--- a/oshmem/mca/spml/ucx/spml_ucx_component.c
-++++ b/oshmem/mca/spml/ucx/spml_ucx_component.c
-+@@ -465,7 +465,7 @@ static void mca_spml_ucx_ctx_fini(mca_spml_ucx_ctx_t *ctx)
-+ 
-+ static int mca_spml_ucx_component_fini(void)
-+ {
-+-    volatile int fenced = 0;
-++    opal_pmix_lock_t fenced;
-+     int i;
-+     int ret = OSHMEM_SUCCESS;
-+ 
-+@@ -497,14 +497,15 @@ static int mca_spml_ucx_component_fini(void)
-+     }
-+ 
-+ 
-+-    ret = opal_common_ucx_mca_pmix_fence_nb(&fenced);
-++    OPAL_PMIX_CONSTRUCT_LOCK(&fenced);
-++    ret = opal_common_ucx_mca_pmix_fence_nb_lock(&fenced);
-+     if (ret != PMIX_SUCCESS) {
-+         SPML_UCX_WARN("pmix fence failed: %s", PMIx_Error_string(ret));
-+         /* In case of pmix fence failure just continue cleanup */
-+-        fenced = 1;
-++        OPAL_PMIX_WAKEUP_THREAD(&fenced);
-+     }
-+ 
-+-    while (!fenced) {
-++    while (!opal_common_ucx_mca_pmix_fence_completed(&fenced)) {
-+         for (i = 0; i < mca_spml_ucx.active_array.ctxs_count; i++) {
-+             ucp_worker_progress(mca_spml_ucx.active_array.ctxs[i]->ucp_worker[0]);
-+         }
-+@@ -522,6 +523,8 @@ static int mca_spml_ucx_component_fini(void)
-+         }
-+     }
-+ 
-++    OPAL_PMIX_DESTRUCT_LOCK(&fenced);
-++
-+     for (i = 0; i < mca_spml_ucx.active_array.ctxs_count; i++) {
-+         mca_spml_ucx_ctx_fini(mca_spml_ucx.active_array.ctxs[i]);
-+     }
-diff --git a/pkgs/by-name/pr/prrte/package.nix b/pkgs/by-name/pr/prrte/package.nix
-index 48e132e0f8dd..352d49ee4490 100644
---- a/pkgs/by-name/pr/prrte/package.nix
-+++ b/pkgs/by-name/pr/prrte/package.nix
-@@ -54,7 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
-     moveToOutput "bin/prte_info" "''${!outputDev}"
-     moveToOutput "bin/prte-info" "''${!outputDev}"
-     # Fix a broken symlink, created due to FHS assumptions
--    rm "$out/bin/pcc"
-+    # The upstream configure probe cannot run HOST pmixcc when cross-compiling,
-+    # so it may omit this optional symlink.
-+    rm -f "$out/bin/pcc"
-     ln -s ${lib.getDev pmix}/bin/pmixcc "''${!outputDev}"/bin/pcc
- 
-     remove-references-to -t "''${!outputDev}" $(readlink -f $out/lib/libprrte${stdenv.hostPlatform.extensions.library})
-@@ -79,10 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
-     pmix
-   ];
- 
--  # Setting this manually, required for RiscV cross-compile
-+  # PMIx's pkg-config file is in dev; it supplies the separate library output.
-   configureFlags = [
-     "--with-pmix=${lib.getDev pmix}"
--    "--with-pmix-libdir=${lib.getLib pmix}/lib"
-   ];
- 
-   enableParallelBuilding = true;
++ if(SubBuild)
++   # Use the configured headers that the test target itself consumes. In
++-- 
++2.43.0
++
+diff --git a/pkgs/development/cuda-modules/packages/tests/nvshmem-cmake.nix b/pkgs/development/cuda-modules/packages/tests/nvshmem-cmake.nix
+new file mode 100644
+index 000000000000..b76e3a10d5cf
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/tests/nvshmem-cmake.nix
+@@ -0,0 +1,103 @@
++{
++  addDriverRunpath,
++  backendCC,
++  backendStdenv,
++  cmake,
++  cuda_nvcc,
++  cudaNamePrefix,
++  flags,
++  lib,
++  libnvshmem,
++  ninja,
++}:
++let
++  cc = backendCC.__spliced.buildHost or backendCC;
++  expectedVersion = lib.replaceStrings [ "-" ] [ "." ] libnvshmem.version;
++in
++backendStdenv.mkDerivation {
++  name = "${cudaNamePrefix}-tests-nvshmem-cmake";
++  strictDeps = true;
++  nativeBuildInputs = [
++    addDriverRunpath
++    cmake
++    cuda_nvcc
++    ninja
++  ];
++  # CCCL and CUDA development metadata must arrive through NVSHMEM's interface.
++  buildInputs = [ libnvshmem ];
++  buildCommand = ''
++    cat > CMakeLists.txt <<'CMAKE'
++    cmake_minimum_required(VERSION 3.25)
++    project(nvshmem_consumer LANGUAGES CXX)
++    if(REJECT_VERSION)
++      find_package(NVSHMEM 999 CONFIG QUIET)
++      if(NVSHMEM_FOUND)
++        message(FATAL_ERROR "NVSHMEM accepted an unsatisfiable version")
++      endif()
++      return()
++    endif()
++    # Discover the dependency before enabling CUDA: a host API consumer need
++    # not compile a CUDA translation unit to obtain the toolkit interface.
++    find_package(NVSHMEM ${lib.versions.majorMinor libnvshmem.version} CONFIG REQUIRED)
++    if(NOT NVSHMEM_VERSION VERSION_EQUAL "${expectedVersion}")
++      message(FATAL_ERROR "Incorrect NVSHMEM_VERSION: ''${NVSHMEM_VERSION}")
++    endif()
++    foreach(target IN ITEMS nvshmem_host nvshmem_device)
++      get_target_property(dependencies nvshmem::''${target} INTERFACE_LINK_LIBRARIES)
++      if(NOT "CUDA::toolkit" IN_LIST dependencies)
++        message(FATAL_ERROR "''${target} omits its public CUDA header interface")
++      endif()
++    endforeach()
++    add_executable(host host.cpp)
++    target_link_libraries(host PRIVATE nvshmem::nvshmem_host)
++    enable_language(CUDA)
++    add_executable(device device.cu)
++    set_target_properties(device PROPERTIES CUDA_SEPARABLE_COMPILATION ON)
++    target_link_libraries(device PRIVATE nvshmem::nvshmem_device nvshmem::nvshmem_host)
++    CMAKE
++    cat > host.cpp <<'CPP'
++    #include <nvshmem_host.h>
++    int main() {
++      char name[256]{};
++      nvshmem_info_get_name(name);
++      return name[0] == '\0';
++    }
++    CPP
++    # Execute this GPU regression outside the sandbox on the HOST machine.
++    cp ${./nvshmem-device.cu} device.cu
++
++    # Keep role-aware CMake discovery, but do not let compiler input flags
++    # conceal missing include or library properties on imported targets.
++    for role in "" _FOR_BUILD _FOR_HOST _FOR_TARGET; do
++      unset "NIX_CFLAGS_COMPILE$role" "NIX_LDFLAGS$role"
++    done
++    unset CPATH C_INCLUDE_PATH CPLUS_INCLUDE_PATH LIBRARY_PATH
++    args=(
++      -S . -G Ninja
++      -DCMAKE_CXX_COMPILER="$CXX"
++      -DCMAKE_CUDA_COMPILER="$CUDACXX"
++      -DCMAKE_CUDA_ARCHITECTURES=${lib.escapeShellArg flags.cmakeCudaArchitecturesString}
++      -DCMAKE_LIBRARY_PATH=${lib.getLib cc.libc}/lib
++      -DNVSHMEM_DIR=${libnvshmem}/lib/cmake/nvshmem
++      ${lib.optionalString
++        (!(lib.systems.equals backendStdenv.buildPlatform backendStdenv.hostPlatform))
++        ''
++          -DCMAKE_SYSTEM_NAME=Linux
++          -DCMAKE_SYSTEM_PROCESSOR=${backendStdenv.hostPlatform.parsed.cpu.name}
++        ''
++      }
++    )
++    cmake "''${args[@]}" -B build
++    cmake --build build --verbose
++    cmake "''${args[@]}" -B reject -DREJECT_VERSION=ON
++    mkdir -p "$out/bin" "$out/share"
++    cp build/{host,device} "$out/bin/"
++    # buildCommand does not run fixupPhase. The executable's static CUDA
++    # runtime dlopens the machine's driver, as in other CUDA sample programs.
++    addDriverRunpath "$out/bin/device"
++    cp build/CMakeCache.txt "$out/share/"
++    ${lib.optionalString (backendStdenv.buildPlatform.canExecute backendStdenv.hostPlatform) ''
++      "$out/bin/host"
++    ''}
++  '';
++}
+diff --git a/pkgs/development/cuda-modules/packages/tests/nvshmem-device.cu b/pkgs/development/cuda-modules/packages/tests/nvshmem-device.cu
+new file mode 100644
+index 000000000000..6f2e77c30230
+--- /dev/null
++++ b/pkgs/development/cuda-modules/packages/tests/nvshmem-device.cu
+@@ -0,0 +1,106 @@
++#include <cuda_runtime.h>
++#include <nvshmem.h>
++#include <nvshmemx.h>
++
++#include <array>
++#include <cstdio>
++#include <cstdlib>
++
++constexpr int elements = 257;
++constexpr int threads = 128;
++constexpr int words = 2 * elements + threads + 3;
++
++static void cuda_check(cudaError_t status, const char *operation) {
++    if (status != cudaSuccess) {
++        std::fprintf(stderr, "%s: %s\n", operation, cudaGetErrorString(status));
++        std::exit(1);
++    }
++}
++
++static void shmem_check(int status, const char *operation) {
++    if (status != 0) {
++        std::fprintf(stderr, "%s: NVSHMEM status %d\n", operation, status);
++        std::exit(1);
++    }
++}
++
++// One collective block is sufficient for this single-PE test. The barriers
++// deliberately execute on one thread, after every issuing thread has quieted.
++__global__ void exercise(int *storage) {
++    int *payload = storage;
++    int *observed = payload + elements;
++    int *tickets = observed + elements;
++    int *counter = tickets + threads;
++    const int pe = nvshmem_my_pe();
++    for (int i = threadIdx.x; i < elements; i += blockDim.x)
++        nvshmem_int_p(payload + i, 7 * i - 19, pe);
++    nvshmem_quiet();
++    __syncthreads();
++    if (threadIdx.x == 0) nvshmem_barrier_all();
++    __syncthreads();
++
++    for (int i = threadIdx.x; i < elements; i += blockDim.x)
++        observed[i] = nvshmem_int_g(payload + i, pe);
++    tickets[threadIdx.x] = nvshmem_int_atomic_fetch_add(counter, 1, pe);
++    nvshmem_quiet();
++    __syncthreads();
++    if (threadIdx.x == 0) {
++        nvshmem_barrier_all();
++        counter[1] = pe;
++        counter[2] = nvshmem_n_pes();
++    }
++}
++
++int main() {
++    cuda_check(cudaSetDevice(0), "cudaSetDevice");
++    cudaDeviceProp device{};
++    cuda_check(cudaGetDeviceProperties(&device, 0), "cudaGetDeviceProperties");
++    nvshmemx_uniqueid_t id = NVSHMEMX_UNIQUEID_INITIALIZER;
++    nvshmemx_init_attr_t attributes = NVSHMEMX_INIT_ATTR_INITIALIZER;
++    shmem_check(nvshmemx_get_uniqueid(&id), "nvshmemx_get_uniqueid");
++    shmem_check(nvshmemx_set_attr_uniqueid_args(0, 1, &id, &attributes),
++                "nvshmemx_set_attr_uniqueid_args");
++    shmem_check(nvshmemx_init_attr(NVSHMEMX_INIT_WITH_UNIQUEID, &attributes),
++                "nvshmemx_init_attr");
++    if (nvshmem_my_pe() != 0 || nvshmem_n_pes() != 1) return 2;
++
++    int *storage = static_cast<int *>(nvshmem_malloc(words * sizeof(int)));
++    if (storage == nullptr) return 3;
++    cuda_check(cudaMemset(storage, 0xff, words * sizeof(int)), "initialize sentinels");
++    cuda_check(cudaMemset(storage + 2 * elements + threads, 0, sizeof(int)),
++               "initialize atomic counter");
++    void *arguments[] = {&storage};
++    shmem_check(nvshmemx_collective_launch(reinterpret_cast<const void *>(exercise),
++                                          dim3(1), dim3(threads), arguments, 0, nullptr),
++                "nvshmemx_collective_launch");
++    cuda_check(cudaGetLastError(), "kernel launch");
++    cuda_check(cudaDeviceSynchronize(), "kernel execution");
++    std::array<int, words> result{};
++    cuda_check(cudaMemcpy(result.data(), storage, sizeof(result), cudaMemcpyDeviceToHost),
++               "read device results");
++    nvshmem_free(storage);
++    nvshmem_finalize();
++
++    for (int i = 0; i < elements; ++i) {
++        if (result[i] != 7 * i - 19 || result[elements + i] != 7 * i - 19) {
++            std::fprintf(stderr, "put/get mismatch at %d: %d, %d\n", i,
++                         result[i], result[elements + i]);
++            return 4;
++        }
++    }
++    std::array<bool, threads> seen{};
++    for (int i = 0; i < threads; ++i) {
++        const int ticket = result[2 * elements + i];
++        if (ticket < 0 || ticket >= threads || seen[ticket]) {
++            std::fprintf(stderr, "invalid atomic ticket at %d: %d\n", i, ticket);
++            return 5;
++        }
++        seen[ticket] = true;
++    }
++    if (result[words - 3] != threads || result[words - 2] != 0 || result[words - 1] != 1)
++        return 6;
++    std::printf("{\"passed\":true,\"gpu\":\"%s\",\"compute\":\"%d.%d\","
++                "\"pes\":1,\"put_get_values\":%d,\"atomic_tickets\":%d}\n",
++                device.name, device.major, device.minor, elements, threads);
++    return 0;
++}
