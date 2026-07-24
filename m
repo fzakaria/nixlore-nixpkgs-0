@@ -1,49 +1,48 @@
-From: "WiredMic" <WiredMic@users.noreply.github.com>
+From: "Rasmus Enevoldsen" <rasmus@enev.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pandas-stubs: pin pytest to 9.0
-Date: Fri, 24 Jul 2026 15:21:35 +0000
-Message-ID: <545267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pandas-stubs: pin pytest to 9.0
+Date: Fri, 24 Jul 2026 15:21:36 +0000
+Message-ID: <545267.patch.0f00451ae070@nixpkgs.nixlore.dev>
+In-Reply-To: <545267@nixpkgs.nixlore.dev>
+References: <545267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545267/commits/0f00451ae0701aa51d0a9e3c013e11ab3a09b0cb
 X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I have pinned the pytest to 9.0.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545267
-base-commit: 7973d8b26b5c5ce346a80dbc7f4a07071aca9503
+ .../python-modules/pandas-stubs/default.nix          | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pandas-stubs/default.nix b/pkgs/development/python-modules/pandas-stubs/default.nix
+index e77851a61808..afc1fcb17466 100644
+--- a/pkgs/development/python-modules/pandas-stubs/default.nix
++++ b/pkgs/development/python-modules/pandas-stubs/default.nix
+@@ -12,7 +12,8 @@
+   types-pytz,
+ 
+   # tests
+-  pytestCheckHook,
++  # pytestCheckHook,
++  pytest9_0CheckHook,
+   beautifulsoup4,
+   html5lib,
+   jinja2,
+@@ -32,7 +33,14 @@
+   xarray,
+   xlsxwriter,
+ }:
+-
++let
++  # pytest 9.1 turns non-list/tuple argvalues in @parametrize into
++  # PytestRemovedIn10Warning, which pandas-stubs' warning filter treats
++  # as a fatal error during test collection.
++  # Pin to 9.0 until upstream converts the affected
++  # generators to lists/tuples
++  pytestCheckHook = pytest9_0CheckHook;
++in
+ buildPythonPackage rec {
+   pname = "pandas-stubs";
+   version = "3.0.3.260530";
