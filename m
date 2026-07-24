@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wildmidi: 0.4.6 -> 0.5.0
-Date: Fri, 24 Jul 2026 13:43:49 +0000
-Message-ID: <545239.patch.ab3a09c3d5c2@nixpkgs.nixlore.dev>
-In-Reply-To: <545239@nixpkgs.nixlore.dev>
-References: <545239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 3.5.2 -> 4.0.0
+Date: Fri, 24 Jul 2026 13:46:36 +0000
+Message-ID: <545164.r4773737827@nixpkgs.nixlore.dev>
+In-Reply-To: <545164@nixpkgs.nixlore.dev>
+References: <545164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545239/commits/ab3a09c3d5c20398ecd9a928cd0ee21cf0ae8489
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545164#pullrequestreview-4773737827
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wildmidi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wi/wildmidi/package.nix b/pkgs/by-name/wi/wildmidi/package.nix
-index 59d1aeaaaa64..ce30cdbb8dfa 100644
---- a/pkgs/by-name/wi/wildmidi/package.nix
-+++ b/pkgs/by-name/wi/wildmidi/package.nix
-@@ -13,13 +13,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "wildmidi";
--  version = "0.4.6";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "Mindwerks";
-     repo = "wildmidi";
-     rev = "${pname}-${version}";
--    sha256 = "sha256-syjs8y75M2ul7whiZxnWMSskRJd0ixFqnep7qsTbiDE=";
-+    sha256 = "sha256-KFJW2m7TJ0RExK/C0XHyOefKGFLUszl7Jh6l10NjeHM=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This is working for me. I see the disabled image fetching during building only results in remote image fetches at runtime so there should be no broken functionality. I wish image fetching during a build could be disabled more robustly but when I briefly toyed with setting the `BRUNO_REMOTE_IMAGE_DOMAINS` (that may not be the exact name, I'm writing this from memory now) it did not stop the build from failing to fetch so what you've got here is better in that it actually works.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
