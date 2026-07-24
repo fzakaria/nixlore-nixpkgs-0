@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-eventhub: 5.15.0 -> 5.15.1
-Date: Fri, 24 Jul 2026 18:41:44 +0000
-Message-ID: <545069.merged.1784918504@nixpkgs.nixlore.dev>
-In-Reply-To: <545069@nixpkgs.nixlore.dev>
-References: <545069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-procps: 0.0.1-unstable-2026-07-10 -> 0.0.1-unstable-2026-07-22
+Date: Fri, 24 Jul 2026 18:42:12 +0000
+Message-ID: <545091.r4775867126@nixpkgs.nixlore.dev>
+In-Reply-To: <545091@nixpkgs.nixlore.dev>
+References: <545091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545069
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545091#pullrequestreview-4775867126
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 899cb4f33f399201dfc1419589d41037629e83d4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
