@@ -1,27 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] krr: 1.7.1 -> 1.28.0
-Date: Fri, 24 Jul 2026 06:21:22 +0000
-Message-ID: <502031.rc3643339964@nixpkgs.nixlore.dev>
-In-Reply-To: <502031.rc3643298261@nixpkgs.nixlore.dev>
-References: <502031@nixpkgs.nixlore.dev> <502031.rc3643298261@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jul 2026 06:24:08 +0000
+Message-ID: <502031.rc3643351173@nixpkgs.nixlore.dev>
+In-Reply-To: <502031.patch.59337f5954a1@nixpkgs.nixlore.dev>
+References: <502031@nixpkgs.nixlore.dev> <502031.patch.59337f5954a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502031#discussion_r3643339964
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502031#discussion_r3643351173
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/krr/package.nix b/pkgs/by-name/kr/krr/package.nix
-> @@ -1,52 +1,86 @@
+> diff --git a/pkgs/development/python-modules/prometrix/default.nix b/pkgs/development/python-modules/prometrix/default.nix
+> @@ -16,31 +12,34 @@
 > [...]
-> -  nativeCheckInputs = with python3.pkgs; [
-> +  nativeCheckInputs = with python313Packages; [
-> +    pytest-asyncio
->      pytestCheckHook
->    ];
+> +    rev = "e84d6639226aea5f9ef1ea565d1932bf29807344";
+> +    hash = "sha256-V4lG47vn+nXa1H8Tp/RsZ2KUk7HhojrzNZQBlnWL1eE=";
+>    };
 >  
-> +  disabledTestPaths = [
-> +    # Click no longer accepts CliRunner(mix_stderr = false).
+>    pythonRelaxDeps = [
+> -    "pydantic"
+> -    "urllib3"
+> +    # The upstream 0.5.x upper bound excludes the compatible nixpkgs version.
 
-Created https://github.com/robusta-dev/krr/issues/544
+That's a dummy and useless comment basically. Would be nice if you had told upstream about this.
