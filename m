@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libiec61850: 1.6.1 -> 1.6.2
-Date: Fri, 24 Jul 2026 20:23:42 +0000
-Message-ID: <545377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libiec61850: 1.6.1 -> 1.6.2
+Date: Fri, 24 Jul 2026 20:23:43 +0000
+Message-ID: <545377.patch.71987224cc46@nixpkgs.nixlore.dev>
+In-Reply-To: <545377@nixpkgs.nixlore.dev>
+References: <545377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545377/commits/71987224cc4617eb60874afc6ac36aac9af2c3b5
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,54 +20,36 @@ Fixes CVE-2026-50032
 Fixes CVE-2026-50103
 
 https://github.com/mz-automation/libiec61850/releases/tag/v1.6.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 545377`
-Commit: `4d16122dfeb0a8428fc9e4a2206db84c7eca8a76`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/li/libiec61850/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 2 packages built:
-
-- glpi-agent
-- libiec61850
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/545377
-base-commit: 533a41113071f8376f7fd715e7f3f508d86477cb
+diff --git a/pkgs/by-name/li/libiec61850/package.nix b/pkgs/by-name/li/libiec61850/package.nix
+index 246f04845a23..b36482aa91de 100644
+--- a/pkgs/by-name/li/libiec61850/package.nix
++++ b/pkgs/by-name/li/libiec61850/package.nix
+@@ -10,17 +10,22 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libiec61850";
+-  version = "1.6.1";
++  version = "1.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mz-automation";
+     repo = "libiec61850";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-9UPXuZkAxr3SSjPN3VZRr6Hsz0GyDVJLUZEM+zZruik=";
++    hash = "sha256-KqgQxy/4vwFDkr9tVCVWDmbNuGivN6knf7rNHS+DTxc=";
+   };
+ 
+   separateDebugInfo = true;
+ 
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace src/CMakeLists.txt --replace-fail "-lrt" ""
++    substituteInPlace hal/CMakeLists.txt --replace-fail "-lrt" ""
++  '';
++
+   cmakeFlags = lib.optionals withTls [
+     "-DCONFIG_USE_EXTERNAL_MBEDTLS_DYNLIB=ON"
+     "-DCONFIG_EXTERNAL_MBEDTLS_DYNLIB_PATH=${mbedtls}/lib"
