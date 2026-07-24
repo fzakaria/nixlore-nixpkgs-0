@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] matomo: 5.10.0 -> 5.12.0
-Date: Fri, 24 Jul 2026 10:02:26 +0000
-Message-ID: <545184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matomo: 5.10.0 -> 5.12.0
+Date: Fri, 24 Jul 2026 10:02:27 +0000
+Message-ID: <545184.patch.37d6a04f0ebc@nixpkgs.nixlore.dev>
+In-Reply-To: <545184@nixpkgs.nixlore.dev>
+References: <545184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545184/commits/37d6a04f0ebcce7559baedc5bf77c19393a43ff5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532827.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 93c5137c1cff0645d70a11ebdf9ad5fa53fff58a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545184
-base-commit: aaf0139014b70dbd350af3578498ec788035c8ca
+ pkgs/by-name/ma/matomo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matomo/package.nix b/pkgs/by-name/ma/matomo/package.nix
+index 50b6fea94708..6315cfc0bd2e 100644
+--- a/pkgs/by-name/ma/matomo/package.nix
++++ b/pkgs/by-name/ma/matomo/package.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "matomo";
+-  version = "5.10.0";
++  version = "5.12.0";
+ 
+   src = fetchurl {
+     url = "https://builds.matomo.org/matomo-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-i7nRQRY2gAzMQmRNGaksq4B516MsQuXQZbzlEUWEsQw=";
++    hash = "sha256-yiQUXb9yGgJ8PFOL1tyXtXEmgCviaqCtN0DwxKcGZV0=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
