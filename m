@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: 2026.6.1 -> 2026.7.0
-Date: Fri, 24 Jul 2026 19:44:34 +0000
-Message-ID: <545058.merged.1784922274@nixpkgs.nixlore.dev>
-In-Reply-To: <545058@nixpkgs.nixlore.dev>
-References: <545058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assh: 2.17.2 -> 2.17.3
+Date: Fri, 24 Jul 2026 19:44:43 +0000
+Message-ID: <545300.r4776209834@nixpkgs.nixlore.dev>
+In-Reply-To: <545300@nixpkgs.nixlore.dev>
+References: <545300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545058
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545300#pullrequestreview-4776209834
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 365ae9df8285464c0a4c55814bfd524683a0bb08.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
