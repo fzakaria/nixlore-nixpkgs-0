@@ -1,26 +1,15 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-build-vms: set pname and version
-Date: Fri, 24 Jul 2026 16:02:18 +0000
-Message-ID: <541955.rc3646632765@nixpkgs.nixlore.dev>
-In-Reply-To: <541955.rc3638743388@nixpkgs.nixlore.dev>
-References: <541955@nixpkgs.nixlore.dev> <541955.rc3638743388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.21.1 -> 2.21.2
+Date: Fri, 24 Jul 2026 16:51:52 +0000
+Message-ID: <541789.c5072269230@nixpkgs.nixlore.dev>
+In-Reply-To: <541789@nixpkgs.nixlore.dev>
+References: <541789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541955#discussion_r3646632765
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541789#issuecomment-5072269230
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-build-vms/package.nix b/pkgs/by-name/ni/nixos-build-vms/package.nix
-> @@ -2,9 +2,11 @@
->    replaceVarsWith,
->    runtimeShell,
->    installShellFiles,
-> +  lib,
->  }:
->  replaceVarsWith {
-> -  name = "nixos-build-vms";
-> +  pname = "nixos-build-vms";
-
-Should be fixed now that #545009 was merged.
+Build failure of `scap-security-guide` fixed with https://github.com/NixOS/nixpkgs/pull/544670, all others are fixed on `master` as well.
