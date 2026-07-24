@@ -1,19 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] soundsource: 6.0.2 -> 6.1.0
-Date: Fri, 24 Jul 2026 20:53:30 +0000
-Message-ID: <545291.r4776653311@nixpkgs.nixlore.dev>
-In-Reply-To: <545291@nixpkgs.nixlore.dev>
-References: <545291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woxi: init at 0.2.0
+Date: Fri, 24 Jul 2026 20:57:27 +0000
+Message-ID: <545375.c5074339566@nixpkgs.nixlore.dev>
+In-Reply-To: <545375@nixpkgs.nixlore.dev>
+References: <545375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545291#pullrequestreview-4776653311
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545375#issuecomment-5074339566
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+This was originally proposed as https://github.com/NixOS/nixpkgs/pull/540375, but corruption on my GitHub fork led me to nuke the repo and all my nixpkgs PRs got closed with it :/
