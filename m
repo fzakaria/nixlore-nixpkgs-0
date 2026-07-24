@@ -1,27 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] schedctl: init at 1.2.1
-Date: Wed, 22 Jul 2026 20:55:45 +0000
-Message-ID: <518782.rc3633741873@nixpkgs.nixlore.dev>
-In-Reply-To: <518782.patch.a63be6657fc2@nixpkgs.nixlore.dev>
-References: <518782@nixpkgs.nixlore.dev> <518782.patch.a63be6657fc2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modular-services: reload/restart on `configData` change
+Date: Fri, 24 Jul 2026 17:15:55 +0000
+Message-ID: <518717.rc3646999648@nixpkgs.nixlore.dev>
+In-Reply-To: <518717.patch.f0d89fefb628@nixpkgs.nixlore.dev>
+References: <518717@nixpkgs.nixlore.dev> <518717.patch.f0d89fefb628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518782#discussion_r3633741873
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518717#discussion_r3646999648
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/schedctl/package.nix b/pkgs/by-name/sc/schedctl/package.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/nixos/modules/system/service/systemd/system.nix b/nixos/modules/system/service/systemd/system.nix
+> @@ -47,15 +47,37 @@ let
 > [...]
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-> +    btrfs-progs
-> +    gpgme
+> -          imports = [ unitModule ];
+> -        };
+> -    }) service.systemd.${unitType}
+> +    concatMapAttrs (
+> +      unitName: unitModule:
+> +      let
+> +        sources = configDataSources service;
+> +        extra = lib.optional (unitType == "services" && unitName == "" && sources != [ ]) (
 
-It seems this is required for Darwin, too. (Looking at the last nixpkgs-review)
+An ability to opt out of this behavior on a per service basis would be good, as an escape hatch
