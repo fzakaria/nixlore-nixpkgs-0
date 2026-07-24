@@ -1,53 +1,51 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.mathcomp-word:_3.4_=E2=86=92_3.5?=
-Date: Fri, 24 Jul 2026 05:54:26 +0000
-Message-ID: <545137.patch.19dbe076266d@nixpkgs.nixlore.dev>
-In-Reply-To: <545137@nixpkgs.nixlore.dev>
-References: <545137@nixpkgs.nixlore.dev>
+Subject: nixos/systemd-boot: specialisation entries sort non-deterministically under their parent generation
+Date: Fri, 24 Jul 2026 05:55:42 +0000
+Message-ID: <545138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545137/commits/19dbe076266de26baf63f8f6a97750d648170d71
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545138
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c5a79bf94de1677b6b4946731d34166a898ed3d1)
----
- pkgs/development/coq-modules/mathcomp-word/default.nix | 3 ++-
- pkgs/development/coq-modules/ssprove/default.nix       | 1 -
- 2 files changed, 2 insertions(+), 2 deletions(-)
+## Bug
 
-diff --git a/pkgs/development/coq-modules/mathcomp-word/default.nix b/pkgs/development/coq-modules/mathcomp-word/default.nix
-index 236960194607..c2cbb55ed7ee 100644
---- a/pkgs/development/coq-modules/mathcomp-word/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp-word/default.nix
-@@ -46,6 +46,7 @@ mkCoqDerivation {
- 
-   releaseRev = v: "v${v}";
- 
-+  release."3.5".hash = "sha256-ur6XGhTUQ1XdcyC6RERYaTwyzL58mWwdihY/yemjfQg=";
-   release."3.4".hash = "sha256-AnyiM5B7JJZI5LR0vSi6baVIx9SibYRiho7UBg1uV5w=";
-   release."3.3".hash = "sha256-Zn9245fr0OhgaXjWlIO1QwSxrQYetj7qPHwZAXTdqNc=";
-   release."3.2".sha256 = "sha256-4HOFFQzKbHIq+ktjJaS5b2Qr8WL1eQ26YxF4vt1FdWM=";
-@@ -72,7 +73,7 @@ mkCoqDerivation {
-     lib.switch
-       [ coq.coq-version mathcomp.version ]
-       [
--        (case (range "8.16" "9.1") (isGe "2.0") "3.4")
-+        (case (range "8.16" "9.1") (isGe "2.0") "3.5")
-         (case (range "8.12" "8.20") (range "1.12" "1.19") "2.4")
-       ]
-       null;
-diff --git a/pkgs/development/coq-modules/ssprove/default.nix b/pkgs/development/coq-modules/ssprove/default.nix
-index 2849d9ad5e5f..acadf0c4288f 100644
---- a/pkgs/development/coq-modules/ssprove/default.nix
-+++ b/pkgs/development/coq-modules/ssprove/default.nix
-@@ -32,7 +32,6 @@
-       [ coq.coq-version mathcomp-boot.version ]
-       [
-         (case (range "8.20" "9.1") (range "2.3.0" "2.5.0") "0.3.1")
--        (case (range "8.18" "9.1") (range "2.3.0" "2.4.0") "0.2.4")
-         (case (range "8.18" "8.20") (range "2.3.0" "2.3.0") "0.2.3")
-         (case (range "8.18" "8.20") (range "2.1.0" "2.2.0") "0.2.2")
-         # This is the original dependency:
+With `boot.loader.systemd-boot`, the menu order of a generation and its specialisation re-rolls on every rebuild: the specialisation appears sometimes above, sometimes below its base entry, with no stable rule.
+
+This contradicts the documented `boot.loader.systemd-boot.sortKey` behaviour:
+
+> By default, specialisations inherit the sort key of their parent generation and will have the same value for both the sort-key and the version [...], systemd-boot will therefore sort them based on their file name, meaning that in your boot menu you will have each main generation directly followed by its specialisations sorted alphabetically by their names.
+
+The premise (identical sort-key and version) is correct, but the conclusion no longer follows: the filenames it relies on contain no name to sort by.
+
+## Cause
+
+`systemd-boot-builder.py` writes base and specialisation entries with an **identical `sort-key` and `version`** (the specialisation name is only in the `title`). systemd-boot's tiebreak is then the filename — but filenames are now content hashes (`nixos-<sha256>.conf`) containing neither the generation number nor the specialisation name, so the pair's order is effectively random. The old `nixos-generation-<N>[-specialisation-<name>].conf` naming made this deterministic; content-addressed filenames removed the only field the docs rely on.
+
+## Reproduce
+
+1. A `boot.loader.systemd-boot` config with a `specialisation`.
+2. `nixos-rebuild boot` a few times.
+3. `bootctl list` — the base/specialisation order flips arbitrarily between generations (all pairs share `sort-key: nixos` and an identical `version`).
+
+## Possible fixes
+
+- Give specialisation entries a stable, name-derived suffix in `version` (or `sort-key`) so the tiebreak resolves before the hashed filename, keeping pairs grouped and newest-first.
+- Or, at minimum, fix the `sortKey` docs to stop promising name-based ordering that content-hash filenames cannot deliver.
+
+A distinct per-specialisation `sortKey` only makes order deterministic by *decoupling* the specialisation from its generation, so it is not a substitute for the documented default.
+
+## Related
+
+- NixOS/nixpkgs#337089 — metadata encoded in filenames / new `/boot` format
+- systemd/systemd#24807 — boot-menu version ordering / sort-key discussion
+
+## Metadata
+
+- `nixos-version`: 26.11.20260723.e2587ca (Zokor)
+- systemd-boot: systemd 261, stock `boot.loader.systemd-boot`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/545138
