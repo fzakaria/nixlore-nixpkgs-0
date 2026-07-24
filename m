@@ -1,34 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsender: 1.6.2 -> 1.6.3
-Date: Fri, 24 Jul 2026 17:00:20 +0000
-Message-ID: <544913.c5072360838@nixpkgs.nixlore.dev>
-In-Reply-To: <544913@nixpkgs.nixlore.dev>
-References: <544913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode: add aarch64-linux support
+Date: Fri, 24 Jul 2026 17:06:55 +0000
+Message-ID: <544880.rc3646954567@nixpkgs.nixlore.dev>
+In-Reply-To: <544880.patch.f0ab3b8f15dc@nixpkgs.nixlore.dev>
+References: <544880@nixpkgs.nixlore.dev> <544880.patch.f0ab3b8f15dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544913#issuecomment-5072360838
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544880#discussion_r3646954567
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fl-ris wants to merge this PR.
+> diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
+> @@ -10,10 +10,21 @@
+> [...]
+>  let
+> +  hostArch =
+> +    if stdenv.hostPlatform.isx86 then
+> +      "i386"
+> +    else if stdenv.hostPlatform.isAarch64 then
+> +      "aarch64"
+> +    else if stdenv.hostPlatform.isAarch32 then
+> +      "arm"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Fl-ris is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Fl-ris is a maintainer of all touched packages on the master branch.
+Do we need 32 bit?
 
-:x: Pull Request could not be merged: CI has failed (#305350).
 
-> [!TIP]
-> PRs cannot be merged while CI is failing.
-> Once CI is passing, comment `@NixOS/nixpkgs-merge-bot merge` again.
+```suggestion
+```
