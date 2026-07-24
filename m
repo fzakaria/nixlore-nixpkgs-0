@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coccoc-browser: init at 153.0.150
-Date: Fri, 24 Jul 2026 15:35:00 +0000
-Message-ID: <538464.c5071593475@nixpkgs.nixlore.dev>
-In-Reply-To: <538464@nixpkgs.nixlore.dev>
-References: <538464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assimp: never treat warnings as fatal
+Date: Fri, 24 Jul 2026 16:58:34 +0000
+Message-ID: <538300.c5072339957@nixpkgs.nixlore.dev>
+In-Reply-To: <538300@nixpkgs.nixlore.dev>
+References: <538300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538464#issuecomment-5071593475
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538300#issuecomment-5072339957
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package:
-
-> Any security-critical fast-moving package such as Chrome or Firefox (or their forks) must have at least one committer among the maintainers, who actively reviews, merges and backports updates. This ensures no critical fixes are delayed unnecessarily, endangering unsuspecting users.
+as per https://github.com/NixOS/nixpkgs/pull/545260#discussion_r3646741144 (which we agree with), we've switched from patching to just disabling -Werror instead. there's just not a ton of utility to having it yell at us with compiler and library upgrades, and we might as well avoid dealing with this now and forever in the future. (we should still probably do the devendoring in #538296, but it's no longer important since the vendored code was also failing due to -Werror).
