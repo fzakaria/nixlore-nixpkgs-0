@@ -1,21 +1,23 @@
-From: "ooonea" <ooonea@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] purefetch: init at 0.2.7
-Date: Fri, 24 Jul 2026 06:48:49 +0000
-Message-ID: <545037.c5066962884@nixpkgs.nixlore.dev>
-In-Reply-To: <545037@nixpkgs.nixlore.dev>
-References: <545037@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.mathcomp-word:_3.4_=E2=86=92_3.5?=
+Date: Fri, 24 Jul 2026 06:49:40 +0000
+Message-ID: <544910.rc3643468002@nixpkgs.nixlore.dev>
+In-Reply-To: <544910.rc3643319237@nixpkgs.nixlore.dev>
+References: <544910@nixpkgs.nixlore.dev> <544910.rc3643319237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545037#issuecomment-5066962884
-X-GitHub-Login: ooonea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544910#discussion_r3643468002
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@coolcuber Thanks for the review — fair questions, answering both.
+> diff --git a/pkgs/development/coq-modules/mathcomp-word/default.nix b/pkgs/development/coq-modules/mathcomp-word/default.nix
+> @@ -72,7 +73,7 @@ mkCoqDerivation {
+>      lib.switch
+>        [ coq.coq-version mathcomp.version ]
+>        [
+> -        (case (range "8.16" "9.1") (isGe "2.0") "3.4")
+> +        (case (range "8.16" "9.1") (isGe "2.0") "3.5")
 
-**Maintenance:** purefetch is the fetch tool I use daily on all of my own machines (NixOS on x86_64, plus an Apple Silicon Mac), so upstream maintenance is tied to my own daily use. The repo is young, but it already has two releases: 0.2.0 shipped a full macOS port this month (direct libSystem FFI, still zero crate dependencies), with CI asserting on real output on Linux and on arm64/Intel macOS runners, tagged releases and a changelog. I intend to keep maintaining it long-term, and on the nixpkgs side the package is wired for low-friction bumps (`nix-update-script` + `versionCheckHook`, myself as maintainer).
-
-**Adoption:** honestly stated, it's early — ~270 downloads on crates.io in its first three weeks and only a couple of GitHub stars. The audience it targets is the same broad one as fastfetch/pfetch-rs/macchina, with one specific angle: zero dependencies (no crates.io deps at all — raw syscalls on Linux, libSystem FFI on macOS) and a correspondingly small closure. I believe that niche is real, but if the consensus is that it should get more external traction first, I'm fine letting it bake upstream and coming back later.
-
-Also fixed the `nixpkgs-vet` failure in the latest push (`__structuredAttrs = true;`).
+Apparently word is importing `all_ssreflect` in `word.v` and `word_ssrZ.v`, those would have to be replaced by `all_boot` (and maybe `all_order`) and it will require MathComp >= 2.5 (hence Coq >= 8.20).
