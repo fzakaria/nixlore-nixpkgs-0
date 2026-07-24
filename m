@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] piknik: adopt
-Date: Fri, 24 Jul 2026 01:12:36 +0000
-Message-ID: <545085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] piknik: adopt
+Date: Fri, 24 Jul 2026 01:12:37 +0000
+Message-ID: <545085.patch.536eb89b10b5@nixpkgs.nixlore.dev>
+In-Reply-To: <545085@nixpkgs.nixlore.dev>
+References: <545085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545085/commits/536eb89b10b57c06a85630fb24ad02c58217fde8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #543919.
+This commit is part of https://github.com/NixOS/nixpkgs/issues/458096.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
+(cherry picked from commit 2f7a8a8ae401e09ed241928a76c297c274bbe2b1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545085
-base-commit: 35638806390aa8cafb9a3f799499658f60ed4832
+ pkgs/by-name/pi/piknik/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pi/piknik/package.nix b/pkgs/by-name/pi/piknik/package.nix
+index 59695a58a2c7..9dd829b47399 100644
+--- a/pkgs/by-name/pi/piknik/package.nix
++++ b/pkgs/by-name/pi/piknik/package.nix
+@@ -36,7 +36,9 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/jedisct1/piknik";
+     changelog = "https://github.com/jedisct1/piknik/blob/${finalAttrs.src.rev}/ChangeLog";
+     license = lib.licenses.bsd2;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [
++      sheeeng
++    ];
+     mainProgram = "piknik";
+   };
+ })
