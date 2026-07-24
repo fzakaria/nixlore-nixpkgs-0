@@ -1,21 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.23.1 -> 0.23.2
-Date: Fri, 24 Jul 2026 13:32:47 +0000
-Message-ID: <545190.r4773631556@nixpkgs.nixlore.dev>
-In-Reply-To: <545190@nixpkgs.nixlore.dev>
-References: <545190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-feature-combinations: 0.3.0 -> 0.4.1
+Date: Fri, 24 Jul 2026 13:33:30 +0000
+Message-ID: <545075.merged.1784900010@nixpkgs.nixlore.dev>
+In-Reply-To: <545075@nixpkgs.nixlore.dev>
+References: <545075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545190#pullrequestreview-4773631556
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545075
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-built and tested on x86_64-linux, everything looks fine.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Merged into master as 79f626e44d9f8b95de5ff572b1c3de943f8bdca7.
