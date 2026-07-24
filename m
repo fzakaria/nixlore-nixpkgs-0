@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ansible-core: 2.21.0 -> 2.21.1
-Date: Fri, 24 Jul 2026 16:58:02 +0000
-Message-ID: <545298.patch.9bf093c1b992@nixpkgs.nixlore.dev>
-In-Reply-To: <545298@nixpkgs.nixlore.dev>
-References: <545298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsuae: switch dependency from gtk2 to gtk3
+Date: Fri, 24 Jul 2026 16:59:08 +0000
+Message-ID: <545070.c5072346831@nixpkgs.nixlore.dev>
+In-Reply-To: <545070@nixpkgs.nixlore.dev>
+References: <545070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545298/commits/9bf093c1b99245fd3f845cc4b47a0590f652e878
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545070#issuecomment-5072346831
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 301783644aaf25909e871575a00a7ebdb2db1004)
----
- pkgs/development/python-modules/ansible/core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Just checked, this code does even not depend on any version of GTK, so we can cleanup gtk
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index c812c039ed9f..58fbeb9dd021 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -32,7 +32,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ansible-core";
--  version = "2.21.0";
-+  version = "2.21.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -41,7 +41,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "ansible";
-     repo = "ansible";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-I0XEEGyTMQMpGTApbzVzHRuRAALl+C28GfpW4CeeTIA=";
-+    hash = "sha256-VTU+jhD5W+07FIPVpovQoHjCb4vhLdPZNxCm/MVofV8=";
-   };
- 
-   postPatch = ''
+Ah, cleaned it up. I didn't actually check the source code for the repo, I just checked if it compiled and worked if I switched it to GTK3 :sweat_smile:
