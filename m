@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vicinae: 0.23.1 -> 0.23.2
-Date: Fri, 24 Jul 2026 15:10:45 +0000
-Message-ID: <545248.merged.1784905845@nixpkgs.nixlore.dev>
-In-Reply-To: <545248@nixpkgs.nixlore.dev>
-References: <545248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i2p: 2.12.0 -> 2.13.0
+Date: Fri, 24 Jul 2026 15:10:49 +0000
+Message-ID: <545232.merged.1784905849@nixpkgs.nixlore.dev>
+In-Reply-To: <545232@nixpkgs.nixlore.dev>
+References: <545232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545232
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 4f22beb4fe6644f4bfac6a750a67c8fa90abbbd5.
+Merged into master as 7973d8b26b5c5ce346a80dbc7f4a07071aca9503.
