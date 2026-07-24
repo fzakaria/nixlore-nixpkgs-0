@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterablehmann" <peterablehmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.uwsgi-chunked: fix version number
-Date: Fri, 24 Jul 2026 14:57:38 +0000
-Message-ID: <545034.merged.1784905058@nixpkgs.nixlore.dev>
-In-Reply-To: <545034@nixpkgs.nixlore.dev>
-References: <545034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/routinator: After/Want network-online.target
+Date: Fri, 24 Jul 2026 14:58:09 +0000
+Message-ID: <544745.c5071244927@nixpkgs.nixlore.dev>
+In-Reply-To: <544745@nixpkgs.nixlore.dev>
+References: <544745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545034
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544745#issuecomment-5071244927
+X-GitHub-Login: peterablehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88baa85a420255f5e4f71f12b8c6d3dd8b88f78c.
+Indeed someone might pursue this usecase. In that case Routinator would pull from its stored data. So this would only be an issue on first run.
+
+Also, a routing daemon should tolerate not finding it's rtr server for some time so this is a non issue. The operator must ensure that his router gets network connectivity before needing RPKI data else his router would never come online without giving it some kickstart data.
