@@ -1,24 +1,62 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MOIS3Y" <MOIS3Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talhelper: 3.1.13 -> 3.1.14
-Date: Fri, 24 Jul 2026 10:04:13 +0000
-Message-ID: <544537.c5068589883@nixpkgs.nixlore.dev>
-In-Reply-To: <544537@nixpkgs.nixlore.dev>
-References: <544537@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: poetry
+Date: Fri, 24 Jul 2026 10:19:27 +0000
+Message-ID: <544083.c5068715947@nixpkgs.nixlore.dev>
+In-Reply-To: <544083@nixpkgs.nixlore.dev>
+References: <544083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544537#issuecomment-5068589883
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544083#issuecomment-5068715947
+X-GitHub-Login: MOIS3Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+If anyone is blocked by this on `nixos-unstable`, you can use `overridePythonAttrs` in your configuration as a temporary workaround to bypass the test phase.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-544537-to-release-26.05 origin/release-26.05
-cd .worktree/backport-544537-to-release-26.05
-git switch --create backport-544537-to-release-26.05
-git cherry-pick -x b8cda9db08613d6f81d2ecb706c038a6bb88ad37
+**Option 1: Disable all tests for Poetry**
+```nix
+{ config, pkgs, ... }:
+
+{
+  environment.systemPackages = with pkgs; [
+    (poetry.overridePythonAttrs (old: {
+      doCheck = false;
+    }))
+  ];
+}
+
+```
+
+**Option 2: Disable only the specific failing tests**
+
+```nix
+{ config, pkgs, ... }:
+
+{
+  environment.systemPackages = with pkgs; [
+    (poetry.overridePythonAttrs (old: {
+      disabledTests = old.disabledTests or [] ++ [
+        "test_execute_executes_a_batch_of_operations"
+        "test_execute_prints_warning_for_yanked_package"
+      ];
+    }))
+  ];
+}
+
+```
+
+**P.S**
+For this issue temporary workaround
+```sh
+nix shell --impure --expr '
+  let
+    # Fetch the specific nixpkgs branch
+    pkgs = (builtins.getFlake "github:nixos/nixpkgs/nixos-unstable-small").legacyPackages.${builtins.currentSystem};
+  in
+  # Apply the override to disable tests
+  pkgs.poetry.overridePythonAttrs (old: {
+    doCheck = false;
+  })
+'
 ```
