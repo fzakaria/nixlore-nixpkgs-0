@@ -1,162 +1,123 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omxplayer: drop
+Subject: Build failure: wayprompt
 Date: Fri, 24 Jul 2026 09:25:50 +0000
-Message-ID: <545175.patch.35506e74a1e1@nixpkgs.nixlore.dev>
-In-Reply-To: <545175@nixpkgs.nixlore.dev>
-References: <545175@nixpkgs.nixlore.dev>
+Message-ID: <545176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545175/commits/35506e74a1e13eefeec21e80649e2ebb40e86194
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545176
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-part of #356387
+### Nixpkgs version
 
-Why would anyone use this?
-- Old rpi 1 stuff
-- Upstream is unmaintained since 2013
-- The more maintained fork is deprecated since 2020 [1]
-- uses pcre
-- uses FFmpeg 1.1.3 from 2013
-- only 2 non-treewide commits to the package since introduction, not a single update
+- Unstable (26.11)
 
-[1] https://github.com/popcornmix/omxplayer#deprecation-warning
+### Steps to reproduce
 
-(cherry picked from commit e4f1329edeab869fb5fbd39203a3daa663606eaa)
+```sh
+nix shell nixpkgs#wayprompt
+```
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/338842492
+
+### Relevant log output
+
+```console
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/q7qfi1xyaan8gkvzqjszzyw7fdhqddiv-source
+source root is source
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+zig build flags: -j16 --system /nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages -Dcpu=baseline --release=safe
+/nix/store/vx4d3ai927jq0bf7m7cwgsrzjbxzm9r1-zig-0.13.0/bin/zig build-exe -ODebug -Mroot=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/1220687c8c47a48ba285d26a05600f8700d37fc637e223ced3aa8324f3650bf52242/src/scanner.zig --cache-dir /build/source/.zig-cache --global-cache-dir /build/tmp.ajYuUjYP2b --name zig-wayland-scanner --listen=- 
+wayland-scanner private-code //nix/store/ibb371psgjd6bccrqvfrjv49bpvm6jdm-wayland-protocols-1.49/share/wayland-protocols/stable/xdg-shell/xdg-shell.xml /build/source/.zig-cache/o/83c753b3cb75a5606aaa2639407e371e/xdg-shell-protocol.c 
+wayland-scanner private-code protocol/wlr-layer-shell-unstable-v1.xml /build/source/.zig-cache/o/24d33c7d6ac29491f1cb9291e665ace1/wlr-layer-shell-unstable-v1-protocol.c 
+wayland-scanner private-code //nix/store/ibb371psgjd6bccrqvfrjv49bpvm6jdm-wayland-protocols-1.49/share/wayland-protocols/unstable/tablet/tablet-unstable-v2.xml /build/source/.zig-cache/o/08c6c609baa2581c7edfecda37008b9c/tablet-unstable-v2-protocol.c 
+wayland-scanner private-code //nix/store/ibb371psgjd6bccrqvfrjv49bpvm6jdm-wayland-protocols-1.49/share/wayland-protocols/staging/cursor-shape/cursor-shape-v1.xml /build/source/.zig-cache/o/56e568052be111699382ff41ae43c6d9/cursor-shape-v1-protocol.c 
+/build/source/.zig-cache/o/e2806ac68e07e532ed9a724a8e4441c8/zig-wayland-scanner -o /build/source/.zig-cache/o/e32624c9fbbd18be60efaeebb3243615/wayland.zig -i /nix/store/1gqf6ahx7qbzaparrkz0q6dzdfw7bkli-wayland-scanner-1.26.0/share/wayland/wayland.xml -i /build/source/protocol/wlr-layer-shell-unstable-v1.xml -i /nix/store/ibb371psgjd6bccrqvfrjv49bpvm6jdm-wayland-protocols-1.49/share/wayland-protocols/stable/xdg-shell/xdg-shell.xml -i /nix/store/ibb371psgjd6bccrqvfrjv49bpvm6jdm-wayland-protocols-1.49/share/wayland-protocols/staging/cursor-shape/cursor-shape-v1.xml -i /nix/store/ibb371psgjd6bccrqvfrjv49bpvm6jdm-wayland-protocols-1.49/share/wayland-protocols/unstable/tablet/tablet-unstable-v2.xml -g wp_cursor_shape_manager_v1 1 -g wl_compositor 5 -g wl_shm 1 -g zwlr_layer_shell_v1 3 -g wl_seat 8 -g wl_output 4 
+/nix/store/vx4d3ai927jq0bf7m7cwgsrzjbxzm9r1-zig-0.13.0/bin/zig build-exe -fllvm -flld -I/nix/store/0f7v73wfccb594s137p30fjj5gcpkwvx-wayland-1.26.0-dev/include -L/nix/store/msjil83s4z6f0h373c8q4fm7rkhjax46-wayland-1.26.0/lib -lwayland-client -lm -I/nix/store/0f7v73wfccb594s137p30fjj5gcpkwvx-wayland-1.26.0-dev/include -L/nix/store/msjil83s4z6f0h373c8q4fm7rkhjax46-wayland-1.26.0/lib -lwayland-cursor -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/24d33c7d6ac29491f1cb9291e665ace1/wlr-layer-shell-unstable-v1-protocol.c -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/83c753b3cb75a5606aaa2639407e371e/xdg-shell-protocol.c -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/56e568052be111699382ff41ae43c6d9/cursor-shape-v1-protocol.c -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/08c6c609baa2581c7edfecda37008b9c/tablet-unstable-v2-protocol.c -I/nix/store/pq9cqg1pbik2v38liybj2dias559m40z-fcft-3.3.3/include -L/nix/store/pq9cqg1pbik2v38liybj2dias559m40z-fcft-3.3.3/lib -lfcft -I/nix/store/gxwk0j6mpbm0xav65bhdi3adfy1n9pr9-libxkbcommon-1.13.2-dev/include -L/nix/store/bn21gzsggp8dvzfizi3nhhmz0s555ybq-libxkbcommon-1.13.2/lib -lxkbcommon -I/nix/store/456p4q4ka95c0i2i5hd5hfbinn1568s0-pixman-0.46.4/include/pixman-1 -L/nix/store/456p4q4ka95c0i2i5hd5hfbinn1568s0-pixman-0.46.4/lib -lpixman-1 -fno-strip -OReleaseSafe -target native-native -mcpu baseline --dep wayland --dep ini --dep fcft --dep xkbcommon --dep pixman --dep spoon --dep build_options -Mroot=/build/source/src/wayprompt-pinentry.zig -Mwayland=/build/source/.zig-cache/o/e32624c9fbbd18be60efaeebb3243615/wayland.zig -Mini=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/12201bbf05e1fb73323a9b13d2599dc4bf82851e6d328d7523a1af5b861a87edf286/ini.zig --dep pixman -Mfcft=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/1220a4029ee3ee70d3175c69878e2b70dccd000c4324bc74ba800d8a143b7250fb38/fcft.zig -Mxkbcommon=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/1220c90b2228d65fd8427a837d31b0add83e9fade1dcfa539bb56fd06f1f8461605f/src/xkbcommon.zig -Mpixman=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/12209db20ce873af176138b76632931def33a10539387cba745db72933c43d274d56/pixman.zig -OReleaseSafe -Mspoon=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/12202727aaaf0e742d4945be55af1ace8b25902095e0c1b0a24b70cc80a81b7ac518/import.zig -Mbuild_options=/build/source/.zig-cache/c/d0457e39eb9a470d1d309d13a1af4054/options.zig -lc --cache-dir /build/source/.zig-cache --global-cache-dir /build/tmp.ajYuUjYP2b --name pinentry-wayprompt -fno-PIE --listen=- 
+/nix/store/vx4d3ai927jq0bf7m7cwgsrzjbxzm9r1-zig-0.13.0/bin/zig build-exe -fllvm -flld -I/nix/store/0f7v73wfccb594s137p30fjj5gcpkwvx-wayland-1.26.0-dev/include -L/nix/store/msjil83s4z6f0h373c8q4fm7rkhjax46-wayland-1.26.0/lib -lwayland-client -lm -I/nix/store/0f7v73wfccb594s137p30fjj5gcpkwvx-wayland-1.26.0-dev/include -L/nix/store/msjil83s4z6f0h373c8q4fm7rkhjax46-wayland-1.26.0/lib -lwayland-cursor -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/24d33c7d6ac29491f1cb9291e665ace1/wlr-layer-shell-unstable-v1-protocol.c -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/83c753b3cb75a5606aaa2639407e371e/xdg-shell-protocol.c -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/56e568052be111699382ff41ae43c6d9/cursor-shape-v1-protocol.c -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/08c6c609baa2581c7edfecda37008b9c/tablet-unstable-v2-protocol.c -I/nix/store/pq9cqg1pbik2v38liybj2dias559m40z-fcft-3.3.3/include -L/nix/store/pq9cqg1pbik2v38liybj2dias559m40z-fcft-3.3.3/lib -lfcft -I/nix/store/gxwk0j6mpbm0xav65bhdi3adfy1n9pr9-libxkbcommon-1.13.2-dev/include -L/nix/store/bn21gzsggp8dvzfizi3nhhmz0s555ybq-libxkbcommon-1.13.2/lib -lxkbcommon -I/nix/store/456p4q4ka95c0i2i5hd5hfbinn1568s0-pixman-0.46.4/include/pixman-1 -L/nix/store/456p4q4ka95c0i2i5hd5hfbinn1568s0-pixman-0.46.4/lib -lpixman-1 -fno-strip -OReleaseSafe -target native-native -mcpu baseline --dep build_options --dep wayland --dep ini --dep fcft --dep xkbcommon --dep pixman --dep spoon -Mroot=/build/source/src/wayprompt-cli.zig -Mbuild_options=/build/source/.zig-cache/c/d0457e39eb9a470d1d309d13a1af4054/options.zig -Mwayland=/build/source/.zig-cache/o/e32624c9fbbd18be60efaeebb3243615/wayland.zig -Mini=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/12201bbf05e1fb73323a9b13d2599dc4bf82851e6d328d7523a1af5b861a87edf286/ini.zig --dep pixman -Mfcft=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/1220a4029ee3ee70d3175c69878e2b70dccd000c4324bc74ba800d8a143b7250fb38/fcft.zig -Mxkbcommon=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/1220c90b2228d65fd8427a837d31b0add83e9fade1dcfa539bb56fd06f1f8461605f/src/xkbcommon.zig -Mpixman=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/12209db20ce873af176138b76632931def33a10539387cba745db72933c43d274d56/pixman.zig -OReleaseSafe -Mspoon=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/12202727aaaf0e742d4945be55af1ace8b25902095e0c1b0a24b70cc80a81b7ac518/import.zig -lc --cache-dir /build/source/.zig-cache --global-cache-dir /build/tmp.ajYuUjYP2b --name wayprompt -fno-PIE --listen=- 
+install
++- install wayprompt
+   +- zig build-exe wayprompt ReleaseSafe native-native 2 errors
+.zig-cache/o/e32624c9fbbd18be60efaeebb3243615/wayland_server.zig:371:36: error: use of undeclared identifier 'Error'
+.zig-cache/o/e32624c9fbbd18be60efaeebb3243615/wayland_server.zig:421:45: error: use of undeclared identifier 'Error'
+error: the following command failed with 2 compilation errors:
+/nix/store/vx4d3ai927jq0bf7m7cwgsrzjbxzm9r1-zig-0.13.0/bin/zig build-exe -fllvm -flld -I/nix/store/0f7v73wfccb594s137p30fjj5gcpkwvx-wayland-1.26.0-dev/include -L/nix/store/msjil83s4z6f0h373c8q4fm7rkhjax46-wayland-1.26.0/lib -lwayland-client -lm -I/nix/store/0f7v73wfccb594s137p30fjj5gcpkwvx-wayland-1.26.0-dev/include -L/nix/store/msjil83s4z6f0h373c8q4fm7rkhjax46-wayland-1.26.0/lib -lwayland-cursor -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/24d33c7d6ac29491f1cb9291e665ace1/wlr-layer-shell-unstable-v1-protocol.c -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/83c753b3cb75a5606aaa2639407e371e/xdg-shell-protocol.c -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/56e568052be111699382ff41ae43c6d9/cursor-shape-v1-protocol.c -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/08c6c609baa2581c7edfecda37008b9c/tablet-unstable-v2-protocol.c -I/nix/store/pq9cqg1pbik2v38liybj2dias559m40z-fcft-3.3.3/include -L/nix/store/pq9cqg1pbik2v38liybj2dias559m40z-fcft-3.3.3/lib -lfcft -I/nix/store/gxwk0j6mpbm0xav65bhdi3adfy1n9pr9-libxkbcommon-1.13.2-dev/include -L/nix/store/bn21gzsggp8dvzfizi3nhhmz0s555ybq-libxkbcommon-1.13.2/lib -lxkbcommon -I/nix/store/456p4q4ka95c0i2i5hd5hfbinn1568s0-pixman-0.46.4/include/pixman-1 -L/nix/store/456p4q4ka95c0i2i5hd5hfbinn1568s0-pixman-0.46.4/lib -lpixman-1 -fno-strip -OReleaseSafe -target native-native -mcpu baseline --dep build_options --dep wayland --dep ini --dep fcft --dep xkbcommon --dep pixman --dep spoon -Mroot=/build/source/src/wayprompt-cli.zig -Mbuild_options=/build/source/.zig-cache/c/d0457e39eb9a470d1d309d13a1af4054/options.zig -Mwayland=/build/source/.zig-cache/o/e32624c9fbbd18be60efaeebb3243615/wayland.zig -Mini=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/12201bbf05e1fb73323a9b13d2599dc4bf82851e6d328d7523a1af5b861a87edf286/ini.zig --dep pixman -Mfcft=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/1220a4029ee3ee70d3175c69878e2b70dccd000c4324bc74ba800d8a143b7250fb38/fcft.zig -Mxkbcommon=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/1220c90b2228d65fd8427a837d31b0add83e9fade1dcfa539bb56fd06f1f8461605f/src/xkbcommon.zig -Mpixman=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/12209db20ce873af176138b76632931def33a10539387cba745db72933c43d274d56/pixman.zig -OReleaseSafe -Mspoon=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/12202727aaaf0e742d4945be55af1ace8b25902095e0c1b0a24b70cc80a81b7ac518/import.zig -lc --cache-dir /build/source/.zig-cache --global-cache-dir /build/tmp.ajYuUjYP2b --name wayprompt -fno-PIE --listen=- 
+install
++- install pinentry-wayprompt
+   +- zig build-exe pinentry-wayprompt ReleaseSafe native-native 2 errors
+.zig-cache/o/e32624c9fbbd18be60efaeebb3243615/wayland_server.zig:371:36: error: use of undeclared identifier 'Error'
+.zig-cache/o/e32624c9fbbd18be60efaeebb3243615/wayland_server.zig:421:45: error: use of undeclared identifier 'Error'
+error: the following command failed with 2 compilation errors:
+/nix/store/vx4d3ai927jq0bf7m7cwgsrzjbxzm9r1-zig-0.13.0/bin/zig build-exe -fllvm -flld -I/nix/store/0f7v73wfccb594s137p30fjj5gcpkwvx-wayland-1.26.0-dev/include -L/nix/store/msjil83s4z6f0h373c8q4fm7rkhjax46-wayland-1.26.0/lib -lwayland-client -lm -I/nix/store/0f7v73wfccb594s137p30fjj5gcpkwvx-wayland-1.26.0-dev/include -L/nix/store/msjil83s4z6f0h373c8q4fm7rkhjax46-wayland-1.26.0/lib -lwayland-cursor -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/24d33c7d6ac29491f1cb9291e665ace1/wlr-layer-shell-unstable-v1-protocol.c -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/83c753b3cb75a5606aaa2639407e371e/xdg-shell-protocol.c -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/56e568052be111699382ff41ae43c6d9/cursor-shape-v1-protocol.c -cflags -std=c99 -O2 -- /build/source/.zig-cache/o/08c6c609baa2581c7edfecda37008b9c/tablet-unstable-v2-protocol.c -I/nix/store/pq9cqg1pbik2v38liybj2dias559m40z-fcft-3.3.3/include -L/nix/store/pq9cqg1pbik2v38liybj2dias559m40z-fcft-3.3.3/lib -lfcft -I/nix/store/gxwk0j6mpbm0xav65bhdi3adfy1n9pr9-libxkbcommon-1.13.2-dev/include -L/nix/store/bn21gzsggp8dvzfizi3nhhmz0s555ybq-libxkbcommon-1.13.2/lib -lxkbcommon -I/nix/store/456p4q4ka95c0i2i5hd5hfbinn1568s0-pixman-0.46.4/include/pixman-1 -L/nix/store/456p4q4ka95c0i2i5hd5hfbinn1568s0-pixman-0.46.4/lib -lpixman-1 -fno-strip -OReleaseSafe -target native-native -mcpu baseline --dep wayland --dep ini --dep fcft --dep xkbcommon --dep pixman --dep spoon --dep build_options -Mroot=/build/source/src/wayprompt-pinentry.zig -Mwayland=/build/source/.zig-cache/o/e32624c9fbbd18be60efaeebb3243615/wayland.zig -Mini=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/12201bbf05e1fb73323a9b13d2599dc4bf82851e6d328d7523a1af5b861a87edf286/ini.zig --dep pixman -Mfcft=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/1220a4029ee3ee70d3175c69878e2b70dccd000c4324bc74ba800d8a143b7250fb38/fcft.zig -Mxkbcommon=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/1220c90b2228d65fd8427a837d31b0add83e9fade1dcfa539bb56fd06f1f8461605f/src/xkbcommon.zig -Mpixman=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/12209db20ce873af176138b76632931def33a10539387cba745db72933c43d274d56/pixman.zig -OReleaseSafe -Mspoon=/nix/store/9liv0sin1q7fm8jr9niic0hwapmnva3w-zig-packages/12202727aaaf0e742d4945be55af1ace8b25902095e0c1b0a24b70cc80a81b7ac518/import.zig -Mbuild_options=/build/source/.zig-cache/c/d0457e39eb9a470d1d309d13a1af4054/options.zig -lc --cache-dir /build/source/.zig-cache --global-cache-dir /build/tmp.ajYuUjYP2b --name pinentry-wayprompt -fno-PIE --listen=- 
+Build Summary: 12/17 steps succeeded; 2 failed (disable with --summary none)
+install transitive failure
++- install wayprompt transitive failure
+|  +- zig build-exe wayprompt ReleaseSafe native-native 2 errors
++- install pinentry-wayprompt transitive failure
+   +- zig build-exe pinentry-wayprompt ReleaseSafe native-native 2 errors
+error: the following build command failed with exit code 1:
+/build/source/.zig-cache/o/e80d17c21104f63fea1ac14f3f246b60/build /nix/store/vx4d3ai927jq0bf7m7cwgsrzjbxzm9r1-zig-0.13.0/bin/zig /build/source /build/source/.zig-cache /build/tmp.ajYuUjYP2b --seed 0x4854b263 -Z4cc3750e72bfcfc9 -j16 --system -Dcpu=baseline --release=safe --verbose
+```
+
+### Additional context
+
+https://git.sr.ht/~leon_plickat/wayprompt hasn’t received any updates in close to two years now.
+It depends on Zig 0.13 to build.
+
+Zig 0.12 was [dropped](https://github.com/NixOS/nixpkgs/pull/434644) from nixpkgs on 25.11.
+
+If Zig 0.13 is planned to be dropped on 26.11, I’d appreciate some comment about it; I’d like to approach the author to appraise them of the situation.
+
+Thanks a bunch!
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.1.4, NixOS, 26.11 (Zokor), 26.11.20260724.5f2940b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/r32n87ap8j6v0h98jvd9ifbaar8snvqf-source`
+
+### Notify maintainers
+
+
+
 ---
- pkgs/by-name/om/omxplayer/package.nix | 111 --------------------------
- pkgs/top-level/aliases.nix            |   1 +
- 2 files changed, 1 insertion(+), 111 deletions(-)
- delete mode 100644 pkgs/by-name/om/omxplayer/package.nix
 
-diff --git a/pkgs/by-name/om/omxplayer/package.nix b/pkgs/by-name/om/omxplayer/package.nix
-deleted file mode 100644
-index e7291f65f169..000000000000
---- a/pkgs/by-name/om/omxplayer/package.nix
-+++ /dev/null
-@@ -1,111 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fetchurl,
--  raspberrypifw,
--  pcre,
--  boost,
--  freetype,
--  zlib,
--}:
--
--let
--  ffmpeg = stdenv.mkDerivation rec {
--    pname = "ffmpeg";
--    version = "1.1.3";
--
--    src = fetchurl {
--      url = "http://www.ffmpeg.org/releases/ffmpeg-${version}.tar.bz2";
--      sha256 = "03s1zsprz5p6gjgwwqcf7b6cvzwwid6l8k7bamx9i0f1iwkgdm0j";
--    };
--
--    configurePlatforms = [ ];
--    configureFlags = [
--      "--arch=${stdenv.hostPlatform.parsed.cpu.name}"
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isAarch32 [
--      # TODO be better with condition
--      "--cpu=arm1176jzf-s"
--    ]
--    ++ [
--      "--disable-muxers"
--      "--enable-muxer=spdif"
--      "--enable-muxer=adts"
--      "--disable-encoders"
--      "--enable-encoder=ac3"
--      "--enable-encoder=aac"
--      "--disable-decoder=mpeg_xvmc"
--      "--disable-devices"
--      "--disable-ffprobe"
--      "--disable-ffplay"
--      "--disable-ffserver"
--      "--disable-ffmpeg"
--      "--enable-shared"
--      "--disable-doc"
--      "--enable-postproc"
--      "--enable-gpl"
--      "--enable-protocol=http"
--      "--enable-pthreads"
--      "--disable-runtime-cpudetect"
--      "--enable-pic"
--      "--disable-armv5te"
--      "--disable-neon"
--      "--enable-armv6t2"
--      "--enable-armv6"
--      "--enable-hardcoded-tables"
--      "--disable-runtime-cpudetect"
--      "--disable-debug"
--      "--arch=${stdenv.hostPlatform.parsed.cpu.name}"
--      "--target_os=${stdenv.hostPlatform.parsed.kernel.name}"
--    ]
--    ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--      "--cross-prefix=${stdenv.cc.targetPrefix}"
--      "--enable-cross-compile"
--    ];
--
--    enableParallelBuilding = true;
--
--    meta = {
--      homepage = "http://www.ffmpeg.org/";
--      description = "Complete, cross-platform solution to record, convert and stream audio and video";
--    };
--  };
--in
--stdenv.mkDerivation {
--  pname = "omxplayer";
--  version = "0-unstable-2013-03-28";
--
--  src = fetchFromGitHub {
--    owner = "huceke";
--    repo = "omxplayer";
--    rev = "fbee325dc20441138d04d8d2022ad85956302e97";
--    sha256 = "0fkvv8il7ffqxki2gp8cxa5shh6sz9jsy5vv3f4025g4gss6afkg";
--  };
--
--  postPatch = ''
--    sed -i 1d Makefile
--    export INCLUDES="-I${raspberrypifw}/include/interface/vcos/pthreads -I${raspberrypifw}/include/interface/vmcs_host/linux/"
--  '';
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp omxplayer.bin $out/bin
--  '';
--
--  buildInputs = [
--    raspberrypifw
--    ffmpeg
--    pcre
--    boost
--    freetype
--    zlib
--  ];
--
--  meta = {
--    homepage = "https://github.com/huceke/omxplayer";
--    description = "Commandline OMX player for the Raspberry Pi";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.arm;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f64f2c5e6001..863999d61013 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1596,6 +1596,7 @@ mapAliases {
-   oil = throw "'oil' has been renamed to/replaced by 'oils-for-unix'"; # Converted to throw 2025-10-27
-   olaris-server = throw "'olaris-server' has been removed as it failed to build since 2024"; # Added 2026-01-15
-   olive-editor = throw "'olive-editor' has been removed as it is unmaintained upstream and broken"; # Added 2026-05-22
-+  omxplayer = throw "'omxplayer' has been removed because it depends on a severely outdated upstream, a severely outdated FFmpeg, and the new upstream was deprecated since 2020. Please use 'vlc' instead."; # Added 2026-07-24
-   oneDNN = onednn; # Added 2026-02-08
-   oneDNN_2 = onednn_2; # Added 2026-02-08
-   onevpl-intel-gpu = throw "'onevpl-intel-gpu' has been renamed to/replaced by 'vpl-gpu-rt'"; # Converted to throw 2025-10-27
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/545176
