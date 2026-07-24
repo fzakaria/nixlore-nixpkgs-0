@@ -1,47 +1,49 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caribou: drop gtk2 module
-Date: Fri, 24 Jul 2026 15:31:58 +0000
-Message-ID: <545269.patch.0850c0b3ac4d@nixpkgs.nixlore.dev>
-In-Reply-To: <545269@nixpkgs.nixlore.dev>
-References: <545269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pkgsStatic.lua.pkgs.libluv: fix build
+Date: Fri, 24 Jul 2026 15:32:47 +0000
+Message-ID: <545270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545269/commits/0850c0b3ac4de98b2452b58100d21b36e88f993e
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545270
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/caribou/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Note that static build doesn't install `.pc` file because upstream's build system installs it only when building shared libraries is enabled. I plan to patch it if (when?) I'll actually need pkgconfig file for building things downstream.
 
-diff --git a/pkgs/by-name/ca/caribou/package.nix b/pkgs/by-name/ca/caribou/package.nix
-index 79e1f9fc785f..501a5389e2fd 100644
---- a/pkgs/by-name/ca/caribou/package.nix
-+++ b/pkgs/by-name/ca/caribou/package.nix
-@@ -13,7 +13,6 @@
-   libxml2,
-   libxklavier,
-   libxtst,
--  gtk2,
-   intltool,
-   libxslt,
-   at-spi2-core,
-@@ -82,7 +81,6 @@ stdenv.mkDerivation (finalAttrs: {
-     pythonEnv
-     python3.pkgs.pygobject3
-     libxtst
--    gtk2
-   ];
- 
-   propagatedBuildInputs = [
-@@ -90,6 +88,8 @@ stdenv.mkDerivation (finalAttrs: {
-     libxklavier
-   ];
- 
-+  configureFlags = [ "--enable-gtk2-module=no" ];
-+
-   postPatch = ''
-     patchShebangs .
-     substituteInPlace libcaribou/Makefile.am --replace "--shared-library=libcaribou.so.0" "--shared-library=$out/lib/libcaribou.so.0"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545270
+base-commit: 676185972be4fac38460bf02e07e3395102e89bd
