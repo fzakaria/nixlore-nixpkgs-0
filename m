@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.{qscintilla,pyqt6-qscintilla}: update attribute name and pname to match python metadata
-Date: Fri, 24 Jul 2026 10:13:45 +0000
-Message-ID: <544955.c5068666679@nixpkgs.nixlore.dev>
-In-Reply-To: <544955@nixpkgs.nixlore.dev>
-References: <544955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: 3.15.3 -> 3.16.2
+Date: Fri, 24 Jul 2026 10:15:18 +0000
+Message-ID: <544737.merged.1784888118@nixpkgs.nixlore.dev>
+In-Reply-To: <544737@nixpkgs.nixlore.dev>
+References: <544737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544955#issuecomment-5068666679
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544737
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`qgis` and `qgis-ltr` depending on python qscintilla qt5 and qt6 where tested locally. Running nixpkgs-review now ...
+Merged into master as 10061cf0f71d935e6b26195985cc9eeb04c68b63.
