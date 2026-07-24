@@ -1,35 +1,116 @@
 From: "Kylian Bardini" <kylianb1@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add kbrdn1
-Date: Fri, 24 Jul 2026 12:27:04 +0000
-Message-ID: <545222.patch.b1358d985b8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gwm: init at 1.3.0
+Date: Fri, 24 Jul 2026 12:27:05 +0000
+Message-ID: <545222.patch.be6918e50904@nixpkgs.nixlore.dev>
 In-Reply-To: <545222@nixpkgs.nixlore.dev>
 References: <545222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545222/commits/b1358d985b8df9034ea872bed23de198c7e01522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545222/commits/be6918e50904d8bf646f0edd6cd59f5d6bb0fd34
 X-GitHub-Login: kbrdn1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/gw/gwm/package.nix | 91 +++++++++++++++++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+ create mode 100644 pkgs/by-name/gw/gwm/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 142d6832fee2..6285256792d9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14354,6 +14354,12 @@
-     githubId = 26346867;
-     name = "K.B.Dharun Krishna";
-   };
-+  kbrdn1 = {
-+    email = "kylianb1@icloud.com";
-+    github = "kbrdn1";
-+    githubId = 94058709;
-+    name = "Kylian Bardini";
+diff --git a/pkgs/by-name/gw/gwm/package.nix b/pkgs/by-name/gw/gwm/package.nix
+new file mode 100644
+index 000000000000..920df0e797ed
+--- /dev/null
++++ b/pkgs/by-name/gw/gwm/package.nix
+@@ -0,0 +1,91 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  cmake,
++  perl,
++  installShellFiles,
++  makeWrapper,
++  gitMinimal,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "gwm";
++  version = "1.3.0";
++
++  src = fetchFromGitHub {
++    owner = "kbrdn1";
++    repo = "gwm-cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-QQebYXTMfPZ2jwyVGf6orvHKPNYkyEJA3fhHOI6Pu94=";
 +  };
-   kbudde = {
-     email = "kris@budd.ee";
-     github = "kbudde";
++
++  cargoHash = "sha256-qSdcLGUkyBqjbNs71fLe35wVJtU3amaorMCDGfe8Sbs=";
++
++  __structuredAttrs = true;
++
++  # `git2` is built with the `vendored-libgit2` feature and `libz-sys` with
++  # `static`, so libgit2 and zlib are compiled from source: cmake and perl are
++  # all the C side needs, and there is no system libgit2/openssl to plumb.
++  nativeBuildInputs = [
++    cmake
++    perl
++    installShellFiles
++    makeWrapper
++  ];
++
++  # The CLI suite drives the real binary against real repos: it needs `git` on
++  # PATH (`gwm clean` gates on `git check-ignore`, and a missing git fails
++  # safe, silently skipping the reclaim the test asserts), and a writable HOME
++  # (the default `worktree.base` is `{home}/cc-worktree/{repo}`, which lands on
++  # the read-only /homeless-shelter without the hook).
++  nativeCheckInputs = [
++    gitMinimal
++    writableTmpDirAsHomeHook
++  ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  # gwm drives libgit2 for worktree operations but still shells out to `git`
++  # for sync, rename, clean and the TUI previews, so it is a runtime dep that
++  # no library-level dependency scan can infer.
++  postInstall = ''
++    wrapProgram $out/bin/gwm \
++      --prefix PATH : ${lib.makeBinPath [ gitMinimal ]}
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd gwm \
++      --bash <($out/bin/gwm completions bash) \
++      --fish <($out/bin/gwm completions fish) \
++      --zsh <($out/bin/gwm completions zsh)
++  '';
++
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Git worktree manager with a TUI and per-repo bootstrap";
++    longDescription = ''
++      gwm creates, lists and removes git worktrees from a per-repo `.gwm.toml`
++      manifest, bootstrapping each new worktree by copying untracked files
++      (such as `.env`), refusing to inherit dependency symlinks, and running
++      post-create hooks. It ships both a CLI and a ratatui-based TUI.
++    '';
++    homepage = "https://github.com/kbrdn1/gwm-cli";
++    # Per-version file, not the root CHANGELOG.md: upstream moves the entries
++    # into `changelogs/<version>.md` when cutting the release, leaving the root
++    # index empty at the tag.
++    changelog = "https://github.com/kbrdn1/gwm-cli/blob/v${finalAttrs.version}/changelogs/${finalAttrs.version}.md";
++    license = lib.licenses.mit;
++    mainProgram = "gwm";
++    maintainers = with lib.maintainers; [ kbrdn1 ];
++    platforms = lib.platforms.unix;
++  };
++})
