@@ -1,24 +1,82 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replaceVarsWith: Allow using pname + version
-Date: Fri, 24 Jul 2026 03:54:03 +0000
-Message-ID: <545009.rc3642808921@nixpkgs.nixlore.dev>
-In-Reply-To: <545009.patch.ea676ee75644@nixpkgs.nixlore.dev>
-References: <545009@nixpkgs.nixlore.dev> <545009.patch.ea676ee75644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] Cosmic stable 1.4.0
+Date: Fri, 24 Jul 2026 03:54:58 +0000
+Message-ID: <544750.c5065975613@nixpkgs.nixlore.dev>
+In-Reply-To: <544750@nixpkgs.nixlore.dev>
+References: <544750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545009#discussion_r3642808921
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544750#issuecomment-5065975613
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/replace-vars/replace-vars-with.nix b/pkgs/build-support/replace-vars/replace-vars-with.nix
-> @@ -122,7 +122,11 @@ in
->  
->  stdenvNoCC.mkDerivation (
->    {
-> -    name = baseNameOf src;
-> +    name =
-> +      if (builtins.hasAttr "pname" attrs && builtins.hasAttr "version" attrs) then
+## `nixpkgs-review` result
 
-Nit - can we use `attrs ? pname && attrs ? version` instead? hasAttr is a just a worse version of the operator.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544750 --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-autologin-noxwayland`
+Commit: `cd8b0289be628b1f6330f7dcca7355866a27d78e`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 4 tests built:
+
+- nixosTests.cosmic
+- nixosTests.cosmic-autologin
+- nixosTests.cosmic-autologin-noxwayland
+- nixosTests.cosmic-noxwayland
+
+  :white_check_mark: 44 packages built:
+
+- cosmic-app-library
+- cosmic-applets
+- cosmic-bg
+- cosmic-comp
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-applet-sysinfo
+- cosmic-ext-applet-weather
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-monitor
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-sound-theme
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- examine
+- forecast
+- libcosmicAppHook
+- miro
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
