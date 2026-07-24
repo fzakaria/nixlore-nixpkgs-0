@@ -1,143 +1,86 @@
 From: "dfjay" <mail@dfjay.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tutanota-desktop: add darwin support
-Date: Fri, 24 Jul 2026 19:58:02 +0000
-Message-ID: <545357.patch.72b22f4cef60@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tutanota-desktop: add update script
+Date: Fri, 24 Jul 2026 19:58:03 +0000
+Message-ID: <545357.patch.e2f817fd2154@nixpkgs.nixlore.dev>
 In-Reply-To: <545357@nixpkgs.nixlore.dev>
 References: <545357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545357/commits/72b22f4cef60d251a22001b712d9122de46935c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545357/commits/e2f817fd21542a5a081cd73f0cf5c075dce1cb48
 X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package the upstream macOS .dmg (a universal x86_64 + arm64 build) alongside
-the existing Linux AppImage by splitting into a per-platform derivation. The
-bundle is copied verbatim to keep its Developer ID signature intact.
+Replace gitUpdater with a custom script that bumps the version and both the
+Linux and macOS source hashes via update-source-version --system.
 
 Assisted-by: Claude Code (Claude Opus 4.8)
 ---
- pkgs/by-name/tu/tutanota-desktop/package.nix | 92 +++++++++++++++-----
- 1 file changed, 70 insertions(+), 22 deletions(-)
+ pkgs/by-name/tu/tutanota-desktop/package.nix |  7 +----
+ pkgs/by-name/tu/tutanota-desktop/update.sh   | 31 ++++++++++++++++++++
+ 2 files changed, 32 insertions(+), 6 deletions(-)
+ create mode 100755 pkgs/by-name/tu/tutanota-desktop/update.sh
 
 diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index e3266e3d1778..9f35047ad53c 100644
+index 9f35047ad53c..3a3f9ba13e8d 100644
 --- a/pkgs/by-name/tu/tutanota-desktop/package.nix
 +++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -1,38 +1,26 @@
- {
-   lib,
-+  stdenvNoCC,
-   appimageTools,
+@@ -5,7 +5,6 @@
    fetchurl,
    makeWrapper,
-+  undmg,
-   gitUpdater,
+   undmg,
+-  gitUpdater,
  }:
  
--appimageTools.wrapType2 rec {
-+let
-   pname = "tutanota-desktop";
-   version = "355.260720.0";
- 
--  src = fetchurl {
-+  linuxSrc = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
-     hash = "sha256-sdKth9sy5yQ9cs4xQg4/zsgdvitxByKl8NCJgo3lL4o=";
+ let
+@@ -22,11 +21,7 @@ let
+     hash = "sha256-oVipeWX6kuy0JqlB92hjcVl3Szwve7Lz5gd/mC7ieVg=";
    };
  
--  extraPkgs = pkgs: [ pkgs.libsecret ];
--
--  nativeBuildInputs = [ makeWrapper ];
--
--  extraInstallCommands =
--    let
--      appimageContents = appimageTools.extract { inherit pname version src; };
--    in
--    ''
--      install -Dm 444 ${appimageContents}/tutanota-desktop.desktop -t $out/share/applications
--      cp -r ${appimageContents}/usr/share/icons/. $out/share/icons
--
--      substituteInPlace $out/share/applications/tutanota-desktop.desktop \
--        --replace 'Exec=AppRun' 'Exec=${pname}'
--
--      wrapProgram $out/bin/tutanota-desktop \
--        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
--    '';
-+  darwinSrc = fetchurl {
-+    url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-mac.dmg";
-+    hash = "sha256-oVipeWX6kuy0JqlB92hjcVl3Szwve7Lz5gd/mC7ieVg=";
-+  };
+-  passthru.updateScript = gitUpdater {
+-    url = "https://github.com/tutao/tutanota";
+-    rev-prefix = "tutanota-desktop-release-";
+-    allowedVersions = ".+\\.[0-9]{6}\\..+";
+-  };
++  passthru.updateScript = ./update.sh;
  
-   passthru.updateScript = gitUpdater {
-     url = "https://github.com/tutao/tutanota";
-@@ -48,6 +36,66 @@ appimageTools.wrapType2 rec {
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     maintainers = with lib.maintainers; [ s0ssh ];
-     mainProgram = "tutanota-desktop";
--    platforms = [ "x86_64-linux" ];
-+    platforms = lib.platforms.darwin ++ [ "x86_64-linux" ];
-+  };
+   meta = {
+     description = "Tuta official desktop client";
+diff --git a/pkgs/by-name/tu/tutanota-desktop/update.sh b/pkgs/by-name/tu/tutanota-desktop/update.sh
+new file mode 100755
+index 000000000000..b7ddd8c932e2
+--- /dev/null
++++ b/pkgs/by-name/tu/tutanota-desktop/update.sh
+@@ -0,0 +1,31 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p bash curl jq common-updater-scripts nixVersions.latest
 +
-+  linux = appimageTools.wrapType2 {
-+    inherit
-+      pname
-+      version
-+      passthru
-+      meta
-+      ;
-+    src = linuxSrc;
++set -euo pipefail
 +
-+    extraPkgs = pkgs: [ pkgs.libsecret ];
++repo="tutao/tutanota"
++tagPrefix="tutanota-desktop-release-"
 +
-+    nativeBuildInputs = [ makeWrapper ];
++latestTag=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sSf \
++  "https://api.github.com/repos/$repo/releases?per_page=100" \
++  | jq -r --arg p "$tagPrefix" \
++    '[.[] | select(.prerelease == false) | select(.tag_name | startswith($p))] | .[0].tag_name')
++version="${latestTag#"$tagPrefix"}"
 +
-+    extraInstallCommands =
-+      let
-+        appimageContents = appimageTools.extract {
-+          inherit pname version;
-+          src = linuxSrc;
-+        };
-+      in
-+      ''
-+        install -Dm 444 ${appimageContents}/tutanota-desktop.desktop -t $out/share/applications
-+        cp -r ${appimageContents}/usr/share/icons/. $out/share/icons
++currentVersion=$(nix-instantiate --eval -E "with import ./. { }; tutanota-desktop.version" | tr -d '"')
 +
-+        substituteInPlace $out/share/applications/tutanota-desktop.desktop \
-+          --replace 'Exec=AppRun' 'Exec=${pname}'
++echo "tutanota-desktop: current=$currentVersion latest=$version"
++if [[ "$version" == "$currentVersion" ]]; then
++  echo "tutanota-desktop: already up to date"
++  exit 0
++fi
 +
-+        wrapProgram $out/bin/tutanota-desktop \
-+          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
-+      '';
-+  };
++base="https://github.com/$repo/releases/download/$tagPrefix$version"
 +
-+  darwin = stdenvNoCC.mkDerivation {
-+    inherit
-+      pname
-+      version
-+      passthru
-+      meta
-+      ;
-+    src = darwinSrc;
++linuxHash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri \
++  "$(nix-prefetch-url "$base/tutanota-desktop-linux.AppImage")")
++update-source-version tutanota-desktop "$version" "$linuxHash" --system=x86_64-linux --ignore-same-version
 +
-+    sourceRoot = ".";
-+
-+    nativeBuildInputs = [
-+      undmg
-+      makeWrapper
-+    ];
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p "$out/Applications"
-+      cp -R "Tuta Mail.app" "$out/Applications/"
-+      makeWrapper "$out/Applications/Tuta Mail.app/Contents/MacOS/Tuta Mail" "$out/bin/tutanota-desktop"
-+
-+      runHook postInstall
-+    '';
-   };
--}
-+in
-+if stdenvNoCC.hostPlatform.isDarwin then darwin else linux
++darwinHash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri \
++  "$(nix-prefetch-url "$base/tutanota-desktop-mac.dmg")")
++update-source-version tutanota-desktop "$version" "$darwinHash" --system=aarch64-darwin --ignore-same-version
