@@ -1,34 +1,24 @@
-From: "Dmitry Bogatov" <kaction.cc@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lua.pkgs.libluv: reformat with "nixfmt -s"
-Date: Fri, 24 Jul 2026 15:32:49 +0000
-Message-ID: <545270.patch.4c82c0d5e05e@nixpkgs.nixlore.dev>
-In-Reply-To: <545270@nixpkgs.nixlore.dev>
-References: <545270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] anubis: 1.25.0 -> 1.26.0
+Date: Fri, 24 Jul 2026 15:34:29 +0000
+Message-ID: <545271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545270/commits/4c82c0d5e05ecf877deb5fb097ec6b4f3810731c
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545271
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/luv/lib.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #544987.
 
-diff --git a/pkgs/development/lua-modules/luv/lib.nix b/pkgs/development/lua-modules/luv/lib.nix
-index 7ff3f705ec70..d6e6933d4817 100644
---- a/pkgs/development/lua-modules/luv/lib.nix
-+++ b/pkgs/development/lua-modules/luv/lib.nix
-@@ -31,10 +31,7 @@ stdenv.mkDerivation {
-     lua
-   ];
- 
--  nativeBuildInputs = [
--    cmake
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
-+  nativeBuildInputs = [ cmake ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
- 
-   passthru.tests = {
-     # Test luv too
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545271
+base-commit: 4f22beb4fe6644f4bfac6a750a67c8fa90abbbd5
