@@ -1,15 +1,21 @@
-From: "hdgarrood" <hdgarrood@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wezterm: may not send notifications on macos due to being unsigned
-Date: Fri, 24 Jul 2026 13:31:50 +0000
-Message-ID: <545211.c5070413268@nixpkgs.nixlore.dev>
-In-Reply-To: <545211@nixpkgs.nixlore.dev>
-References: <545211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.23.1 -> 0.23.2
+Date: Fri, 24 Jul 2026 13:32:47 +0000
+Message-ID: <545190.r4773631556@nixpkgs.nixlore.dev>
+In-Reply-To: <545190@nixpkgs.nixlore.dev>
+References: <545190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545211#issuecomment-5070413268
-X-GitHub-Login: hdgarrood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545190#pullrequestreview-4773631556
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand wanting to keep nixpkgs as a source build which is unsigned, but in that case is there any way of warning about this in nixpkgs? This was kind of awkward for me to track down and I think it would be nice to warn others if we can.
+Approved.
+
+built and tested on x86_64-linux, everything looks fine.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
