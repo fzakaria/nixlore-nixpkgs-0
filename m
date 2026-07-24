@@ -1,36 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/systemd-resolved: apply transformation to resolve section
-Date: Fri, 24 Jul 2026 21:33:42 +0000
-Message-ID: <545403.patch.297c33e8b904@nixpkgs.nixlore.dev>
-In-Reply-To: <545403@nixpkgs.nixlore.dev>
-References: <545403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shell: pin a Nixpkgs that supports x86_64-darwin
+Date: Fri, 24 Jul 2026 21:36:11 +0000
+Message-ID: <545390.c5074650530@nixpkgs.nixlore.dev>
+In-Reply-To: <545390@nixpkgs.nixlore.dev>
+References: <545390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545403/commits/297c33e8b9049eeaff7ee368b087fe2f1c55ca21
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545390#issuecomment-5074650530
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a previous change the transformSettings function was modified to look
-at the Resolve section, but since it got a second consumer in the mean
-time this regressed. We now target the resolved.conf explicitly instead.
+Tested against 26.05, together with the recent `ci/pinned` bumps from master: https://github.com/NixOS/nixpkgs/actions/runs/30127775588/job/89595329084?pr=545390#step:5:70
 
-(cherry picked from commit 4e2415b3c27f305c0b809e8a25f65b2e76d46067)
----
- nixos/modules/system/boot/resolved.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+([treefmt failure](https://github.com/NixOS/nixpkgs/actions/runs/30127775588/job/89595329029?pr=545390) is expected, because I didn't cherry-pick the relevant zizmore fixes)
 
-diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-index da2b57285a76..f28e8ac87a1d 100644
---- a/nixos/modules/system/boot/resolved.nix
-+++ b/nixos/modules/system/boot/resolved.nix
-@@ -48,7 +48,7 @@ let
-         value
-     ) settings;
- 
--  resolvedConf = settingsToSections (transformSettings cfg.settings);
-+  resolvedConf = settingsToSections { Resolve = transformSettings cfg.settings.Resolve; };
- in
- {
-   imports = [
+I'll rebase on master now:
