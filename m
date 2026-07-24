@@ -1,44 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.quixote: migrate to finalAttrs
-Date: Fri, 24 Jul 2026 11:21:19 +0000
-Message-ID: <545203.patch.b0dfdb3b75ba@nixpkgs.nixlore.dev>
-In-Reply-To: <545203@nixpkgs.nixlore.dev>
-References: <545203@nixpkgs.nixlore.dev>
+Subject: discoverability on which modular services are supported where
+Date: Fri, 24 Jul 2026 11:21:28 +0000
+Message-ID: <545204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545203/commits/b0dfdb3b75bacd3e2bcb89ee9470ab777cf34fe9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545204
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/quixote/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+modular services (#428084) expose info that facilitates running on (so far) e.g. Home Manager, finix, nimi, and NixOS - in the future potentially also including user services, see #524517.
 
-diff --git a/pkgs/development/python-modules/quixote/default.nix b/pkgs/development/python-modules/quixote/default.nix
-index 02dce66b4444..92d6746cabb5 100644
---- a/pkgs/development/python-modules/quixote/default.nix
-+++ b/pkgs/development/python-modules/quixote/default.nix
-@@ -6,13 +6,13 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "quixote";
-   version = "3.8";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-+7RMcIG4J8CwyqY37BCaQNJlXgHTAYCda64IAMEdRjQ=";
-   };
- 
-@@ -33,4 +33,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+a nix user looking to use given software on the platform of their choosing might thus wonder:
+
+> is this service supported in the way I wanted to consume it?
+
+answers could include:
+
+- yes
+- no (+ reason? which could maybe be inferred from our info on the service + consuming platform)
+- untested
+
+such a user might want to be able to find the answer to their question online.
+right now, that would involve browsing source code, but given structured data, it should get easier to answer this, so that the answers could also be published thru say <https://search.nixos.org/>.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/545204
