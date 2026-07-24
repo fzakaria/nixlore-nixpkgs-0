@@ -1,42 +1,41 @@
 From: "fleaz" <mail@felixbreidenstein.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus-storagebox-exporter: 1.0.0 -> 1.1.0
-Date: Fri, 24 Jul 2026 23:08:01 +0000
-Message-ID: <545427.patch.abd02dedcd89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/prometheus-exporters: Remove workaround for storagox exporter
+Date: Fri, 24 Jul 2026 23:08:02 +0000
+Message-ID: <545427.patch.4c9fbba869f8@nixpkgs.nixlore.dev>
 In-Reply-To: <545427@nixpkgs.nixlore.dev>
 References: <545427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545427/commits/abd02dedcd89e0aee44d033d665e48aa0eb5c74b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545427/commits/4c9fbba869f8bcbe7a66fae9e1d03ca82d2c0a22
 X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+New exporter version has better error handling and can handle being
+started without internet access.
 ---
- pkgs/by-name/pr/prometheus-storagebox-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/prometheus-exporters.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prometheus-storagebox-exporter/package.nix b/pkgs/by-name/pr/prometheus-storagebox-exporter/package.nix
-index df2725d3fe31..7df3d3546169 100644
---- a/pkgs/by-name/pr/prometheus-storagebox-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-storagebox-exporter/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "prometheus-storagebox-exporter";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "fleaz";
-     repo = "prometheus-storagebox-exporter";
--    hash = "sha256-sufxNnHAdOaYEzKj9vriDrJF6Tq4Eim3Z45FEuuG97Q=";
-+    hash = "sha256-eHS0/nrfl6pnB4GjbHAaQKUOHJYGy+a56N+/WNDht6Q=";
-     tag = "v${finalAttrs.version}";
-   };
- 
--  vendorHash = "sha256-hWM7JnL0x+vsUrQsJZGM3z2jB3F1wtjKWmX8j+WnjKY=";
-+  vendorHash = "sha256-NlTAmurQz7c+Gor0ExQoXUxAzcuCnk0ra3J4bojoFeU=";
- 
-   meta = {
-     description = "Prometheus exporter for Hetzner storage boxes";
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 990dc02a5ab8..3c1c5dc1d756 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -1757,16 +1757,6 @@ let
+           enable = true;
+           tokenFile = "/tmp/faketoken";
+         };
+-        metricProvider = {
+-          networking = {
+-            # The exporter tries to access Hetzner on startup and crashes.
+-            # Blocking this on the firewall level allows the exporter to start.
+-            extraHosts = "127.0.0.1 api.hetzner.com";
+-            firewall.extraCommands = ''
+-              iptables -A OUTPUT -p tcp --dport 443 -d 127.0.0.1 -j DROP
+-            '';
+-          };
+-        };
+         exporterTest = ''
+           succeed(
+             'echo faketoken > /tmp/faketoken'
