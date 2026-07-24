@@ -1,47 +1,58 @@
 From: "Konrad Malik" <konrad.malik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] litestream: 0.5.11 -> 0.5.15
-Date: Fri, 24 Jul 2026 12:29:15 +0000
-Message-ID: <545223.patch.17e108bcda72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] litestream: add konradmalik to maintainers
+Date: Fri, 24 Jul 2026 12:29:16 +0000
+Message-ID: <545223.patch.fe72f7a7a709@nixpkgs.nixlore.dev>
 In-Reply-To: <545223@nixpkgs.nixlore.dev>
 References: <545223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545223/commits/17e108bcda7271e5a77b5b2fc3981b3c61c9246c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545223/commits/fe72f7a7a7099175c20918de263bef2e0bd2c8b9
 X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/litestream/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/litestream/package.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/li/litestream/package.nix b/pkgs/by-name/li/litestream/package.nix
-index d8b6d13507d7..cbbb80ba2b00 100644
+index cbbb80ba2b00..f39669e02425 100644
 --- a/pkgs/by-name/li/litestream/package.nix
 +++ b/pkgs/by-name/li/litestream/package.nix
-@@ -6,13 +6,13 @@
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   lib,
+   nixosTests,
++  testers,
  }:
  buildGoModule (finalAttrs: {
    pname = "litestream";
--  version = "0.5.11";
-+  version = "0.5.15";
+@@ -23,13 +24,25 @@ buildGoModule (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "benbjohnson";
-     repo = "litestream";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LGlcc/FoBiZ7YiZUyqdYmAoV9BgUm4h2/n/KQ3NzFa4=";
-+    hash = "sha256-SsHyi7E/1dHEzFQgKr8eSi1fEf61iqTQ6Avr4c/h9j4=";
+   vendorHash = "sha256-Ms33rbFjsWzGbLy9v6kFGl6b62QQI4XAZ4wr73g5udw=";
+ 
+-  passthru.tests = { inherit (nixosTests) litestream; };
++  # httptest servers in tests
++  __darwinAllowLocalNetworking = true;
++
++  passthru.tests = {
++    inherit (nixosTests) litestream;
++    version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      command = "litestream version";
++    };
++  };
+ 
+   meta = {
+     description = "Streaming replication for SQLite";
+     mainProgram = "litestream";
+     license = lib.licenses.asl20;
+     homepage = "https://litestream.io/";
+-    maintainers = with lib.maintainers; [ fbrs ];
++    maintainers = with lib.maintainers; [
++      fbrs
++      konradmalik
++    ];
    };
- 
-   ldflags = [
-@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
-     "-X main.Version=${finalAttrs.version}"
-   ];
- 
--  vendorHash = "sha256-Zf7BdL0mljGFrRTx4JJxAUXUm6Uh/sVJP/zOJ4ef/CU=";
-+  vendorHash = "sha256-Ms33rbFjsWzGbLy9v6kFGl6b62QQI4XAZ4wr73g5udw=";
- 
-   passthru.tests = { inherit (nixosTests) litestream; };
- 
+ })
