@@ -1,151 +1,54 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/lidarr: harden
-Date: Fri, 24 Jul 2026 20:44:12 +0000
-Message-ID: <545384.patch.cf1bf2d731b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/release-notes: Add Lidarr breaking changes to notes
+Date: Fri, 24 Jul 2026 20:44:13 +0000
+Message-ID: <545384.patch.4bb5b93cba47@nixpkgs.nixlore.dev>
 In-Reply-To: <545384@nixpkgs.nixlore.dev>
 References: <545384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545384/commits/cf1bf2d731b913a2e6cad32707177658dfe1fd99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545384/commits/4bb5b93cba47a37db41a19cb08cea7fd362f8efc
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/misc/servarr/lidarr.nix  | 111 +++++++++++++++++-
- 1 file changed, 107 insertions(+), 4 deletions(-)
+ nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
+ nixos/modules/services/misc/servarr/lidarr.nix    | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 15365b49c57e..32e7a7db6a11 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -85,6 +85,8 @@
+ 
+ - When Avahi's mDNS resolver is enabled (`services.avahi.nssmdns4` or `services.avahi.nssmdns6`), only the minimal mDNS resolver is enabled by default to avoid adding a 5 second delay to every failed reverse hostname lookup (e.g., delaying ping by 5 seconds). The "full" mDNS resolver now remains disabled unless `services.avahi.nssmdnsFull` is also enabled. Users who have customized [`/etc/mdns.allow`](https://github.com/avahi/nss-mdns/tree/master#etcmdnsallow) to allow mDNS domains not ending `.local` must enable `services.avahi.nssmdnsFull` to continue to resolve such domains.
+ 
++- Lidarr's systemd unit hardening now requires that directories owned by Lidarr are passed to `services.lidarr.libraryPaths`, and directories not managed by Lidarr are passed to `systemd.services.lidarr.serviceConfig.BindReadOnlyPaths` or `systemd.services.lidarr.serviceConfig.BindPaths`.
++
+ - String values passed to `services.phpfpm.settings`, `services.phpfpm.pools.<name>.phpEnv`, and `services.phpfpm.pools.<name>.settings` are now properly quoted and escaped, except for the `${}` syntax that is left as-is. If you are manually escaping these values, please adjust accordingly.
+ 
+ - `systemd.user.extraConfig` has been removed in favor of the structured [](#opt-systemd.user.settings.Manager) option. Use `systemd.user.settings.Manager` to set any `systemd-user.conf(5)` option directly. For example, replace `systemd.user.extraConfig = "DefaultTimeoutStartSec=60";` with `systemd.user.settings.Manager.DefaultTimeoutStartSec = 60;`.
 diff --git a/nixos/modules/services/misc/servarr/lidarr.nix b/nixos/modules/services/misc/servarr/lidarr.nix
-index 09df550fb2cd..352845f725b5 100644
+index 352845f725b5..bb73d7f92c37 100644
 --- a/nixos/modules/services/misc/servarr/lidarr.nix
 +++ b/nixos/modules/services/misc/servarr/lidarr.nix
-@@ -48,14 +48,52 @@ in
-           Group under which Lidarr runs.
-         '';
+@@ -88,7 +88,7 @@ in
+         mode = "0700";
        };
-+
-+      libraryPaths = lib.mkOption {
-+        type = lib.types.listOf lib.types.path;
-+        default = [ ];
-+        example = [
-+          "/media/music"
-+          "/media/misc"
-+        ];
-+        description = ''
-+          Absolute paths to bind-mount as mutable to the service.
-+          These paths specified will be created and owned by the lidarr service {option}`user` and {option}`group`.
-+          These paths must still be selected manually at initial start-up for library usage.
-+
-+          If additional paths are required for the service that are not owned by the lidarr user,
-+          add them to {option}`config.systemd.services.lidarr.serviceConfig.BindReadOnlyPaths`
-+          or {option}`config.systemd.services.lidarr.serviceConfig.BindPaths`.
-+
-+          Lidarr is ran inside a {manpage}`pivot_root(2)`, so any paths not bind-mounted will not be visible
-+          to Lidarr.
-+        '';
-+      };
-+
-+      libraryPermissions = lib.mkOption {
-+        type = lib.types.str;
-+        default = "750";
-+        example = "2755";
-+        description = ''
-+          Permissions to create the {option}`libraryPaths` with in octal format.
-+        '';
-+      };
-     };
-   };
- 
-   config = lib.mkIf cfg.enable {
--    systemd.tmpfiles.settings."10-lidarr".${cfg.dataDir}.d = {
--      inherit (cfg) user group;
--      mode = "0700";
--    };
-+    systemd.tmpfiles.settings."10-lidarr" = {
-+      ${cfg.dataDir}.d = {
-+        inherit (cfg) user group;
-+        mode = "0700";
-+      };
-+    }
-+    // lib.genAttrs cfg.libraryPath (_: {
-+      d = {
-+        inherit (cfg) user group;
-+        mode = cfg.libraryPermissions;
-+      };
-+    });
- 
-     systemd.services.lidarr = {
-       description = "Lidarr";
-@@ -70,6 +108,71 @@ in
-         EnvironmentFile = cfg.environmentFiles;
-         ExecStart = "${cfg.package}/bin/Lidarr -nobrowser -data='${cfg.dataDir}'";
-         Restart = "on-failure";
-+
-+        # Hardening
-+        RuntimeDirectory = "lidarr";
-+        RootDirectory = "/run/lidarr"; # pivot_root to /run/lidarr
-+        StateDirectory = "lidarr";
-+        WorkingDirectory = cfg.dataDir;
-+        ReadWritePaths = "";
-+        BindPaths = [
-+          cfg.dataDir
-+        ]
-+        ++ cfg.libraryPaths;
-+
-+        # Paths for TLS and DNS
-+        BindReadOnlyPaths = [
-+          builtins.storeDir
-+          "/etc"
-+        ]
-+        ++ lib.optionals config.services.resolved.enable [
-+          "/run/systemd/resolve/stub-resolv.conf"
-+          "/run/systemd/resolve/resolv.conf"
-+        ];
-+
-+        CapabilityBoundingSet = "";
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+        ];
-+        SystemCallFilter = [
-+          "@system-service"
-+          "@chown"
-+          "chmod"
-+          "fchmod"
-+          "fchmodat"
-+          "fchmodat2"
-+          "~@privileged"
-+        ];
-+        UMask = "0007";
-+
-+        SystemCallArchitectures = "native";
-+        ProtectSystem = "strict"; # Mount all as r/o
-+        ProtectProc = "invisible";
-+
-+        LockPersonality = true;
-+        NoNewPrivileges = true;
-+        PrivateMounts = true;
-+        PrivateDevices = true;
-+        PrivateIPC = true;
-+        PrivatePIDs = true;
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProtectClock = true;
-+        ProtectHome = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectHostname = true;
-+        ProtectKernelTunables = true;
-+        ProtectControlGroup = true;
-+        RemoveIPC = true;
-+        RestrictRealtime = true;
-+        RestrictNamespaces = true;
-+
-+        # Networking
-+        SocketBindDeny = "any";
-+        SocketBindAllow = "tcp:${toString cfg.settings.server.port}"; # Only allow binding the specified port
-+        SystemCallErrorNumber = "EPERM";
-       };
-     };
- 
+     }
+-    // lib.genAttrs cfg.libraryPath (_: {
++    // lib.genAttrs cfg.libraryPaths (_: {
+       d = {
+         inherit (cfg) user group;
+         mode = cfg.libraryPermissions;
+@@ -164,7 +164,7 @@ in
+         ProtectKernelModules = true;
+         ProtectHostname = true;
+         ProtectKernelTunables = true;
+-        ProtectControlGroup = true;
++        ProtectControlGroups = true;
+         RemoveIPC = true;
+         RestrictRealtime = true;
+         RestrictNamespaces = true;
