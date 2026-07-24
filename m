@@ -1,38 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saunafs: 5.10.1 -> 5.11.0
-Date: Fri, 24 Jul 2026 14:50:30 +0000
-Message-ID: <545257.patch.3623c698ded7@nixpkgs.nixlore.dev>
-In-Reply-To: <545257@nixpkgs.nixlore.dev>
-References: <545257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: add fuse3
+Date: Fri, 24 Jul 2026 14:51:07 +0000
+Message-ID: <545238.c5071178419@nixpkgs.nixlore.dev>
+In-Reply-To: <545238@nixpkgs.nixlore.dev>
+References: <545238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545257/commits/3623c698ded771c964609aeedb943be7caf9bf76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545238#issuecomment-5071178419
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/saunafs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sa/saunafs/package.nix b/pkgs/by-name/sa/saunafs/package.nix
-index b9622e6ea0ca..fa46b8ef970f 100644
---- a/pkgs/by-name/sa/saunafs/package.nix
-+++ b/pkgs/by-name/sa/saunafs/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "saunafs";
--  version = "5.10.1";
-+  version = "5.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "leil-io";
-     repo = "saunafs";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-b7sf6dMstxEoI7n4nqw4AKEcFvAPX+nLOgXf5jQTmqE=";
-+    hash = "sha256-73d8FG/qOTF0nYKETFl0YTXkyd5NuTRh9pr9uNR3i9o=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545238 --additional-package nixosTests.restic`
+Commit: `b8629349eb39c597a8fbb9afe9b9b7d46934167e`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- resticprofile
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.restic
+
+  :white_check_mark: 7 packages built:
+
+- backrest
+- deja-dup
+- prometheus-restic-exporter
+- redu
+- restic
+- restic-browser
+- restique
+
+---
+
+resticprofile
+<pre>            Process Priority: 12, Group Priority: 12
+            IOPriority: class = 3, value = 0
+
+        prority_test.go:29:
+            	Error Trace:	/build/source/priority/prority_test.go:29
+            	Error:      	&quot;Process ID: 20070, Group ID: 1\nProcess Priority: 12, Group Priority: 12\nIOPriority: class = 3, value = 0\n&quot; does not contain &quot;Process Priority: 0&quot;
+            	Test:       	TestStartProcessWithPriority/WithNormalPriority
+    --- FAIL: TestStartProcessWithPriority/WithLowerPriority (0.02s)
+        prority_test.go:37: cannot set process group priority, restic will run with the default priority: permission denied
+        prority_test.go:44: Process ID: 20116, Group ID: 1
+            Process Priority: 12, Group Priority: 12
+            IOPriority: class = 3, value = 0
+
+        prority_test.go:48:
+            	Error Trace:	/build/source/priority/prority_test.go:48
+            	Error:      	&quot;Process ID: 20116, Group ID: 1\nProcess Priority: 12, Group Priority: 12\nIOPriority: class = 3, value = 0\n&quot; does not contain &quot;Process Priority: 10&quot;
+            	Test:       	TestStartProcessWithPriority/WithLowerPriority
+FAIL
+FAIL	github.com/creativeprojects/resticprofile/priority	0.207s
+FAIL</pre>
