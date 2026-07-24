@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: 3.7.11 -> 3.7.12
-Date: Fri, 24 Jul 2026 19:30:43 +0000
-Message-ID: <544738.c5073658999@nixpkgs.nixlore.dev>
-In-Reply-To: <544738@nixpkgs.nixlore.dev>
-References: <544738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode: add aarch64-linux support
+Date: Fri, 24 Jul 2026 19:32:25 +0000
+Message-ID: <544880.r4776166196@nixpkgs.nixlore.dev>
+In-Reply-To: <544880@nixpkgs.nixlore.dev>
+References: <544880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544738#issuecomment-5073658999
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544880#pullrequestreview-4776166196
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3183
+Reviewed-by: otavio <otavio@users.noreply.github.com>
