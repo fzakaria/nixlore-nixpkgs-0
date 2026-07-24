@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "paulvictor" <paulvictor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pesde: init at 0.7.3
-Date: Wed, 22 Jul 2026 07:21:01 +0000
-Message-ID: <512280.merged.1784704861@nixpkgs.nixlore.dev>
-In-Reply-To: <512280@nixpkgs.nixlore.dev>
-References: <512280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaeger: init at 2.17.0
+Date: Fri, 24 Jul 2026 06:14:34 +0000
+Message-ID: <512257.c5066737867@nixpkgs.nixlore.dev>
+In-Reply-To: <512257@nixpkgs.nixlore.dev>
+References: <512257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512280
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512257#issuecomment-5066737867
+X-GitHub-Login: paulvictor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf4e62b86d4efd75a75c5ecd76dbd7446d14611d.
+@jonhermansen I would be interested in this package being available in the nixpkgs ecosystem. Can you let me know if any help is needed, can spare time to fix it.
