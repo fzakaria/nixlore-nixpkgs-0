@@ -1,42 +1,23 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nxv: 0.1.4 -> 0.6.0
-Date: Fri, 24 Jul 2026 11:31:40 +0000
-Message-ID: <544893.c5069362085@nixpkgs.nixlore.dev>
-In-Reply-To: <544893@nixpkgs.nixlore.dev>
-References: <544893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] picard: bump python to 3.13, move update script comment to proper update script
+Date: Fri, 24 Jul 2026 11:34:05 +0000
+Message-ID: <544655.rc3645029470@nixpkgs.nixlore.dev>
+In-Reply-To: <544655.patch.0c9d1fd9ea7a@nixpkgs.nixlore.dev>
+References: <544655@nixpkgs.nixlore.dev> <544655.patch.0c9d1fd9ea7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544893#issuecomment-5069362085
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544655#discussion_r3645029470
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/3c9d37de0eed98ece06a0c6fa03ac852a38d1b13) · aa722f325520ce6ca05671cd5688b33516e132d1 → 10fb955312a0e3a4719a277691a934ec553d3b27
+> diff --git a/pkgs/by-name/pi/picard/package.nix b/pkgs/by-name/pi/picard/package.nix
+> @@ -16,7 +16,7 @@
+>  }:
+>  
+>  let
+> -  pythonPackages = python312Packages;
+> +  pythonPackages = python313Packages;
 
-Expand this for a reproducible command.
-```sh
-npb --base aa722f325520ce6ca05671cd5688b33516e132d1 --head 354812be295376fda5152c7312f2247c8a6ecb17 --patch 354812be295376fda5152c7312f2247c8a6ecb17...10fb955312a0e3a4719a277691a934ec553d3b27 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
-### `x86_64-linux`
-
-✅ → ✅ · 1 package
-- `nxv`
-
-### `aarch64-linux`
-
-✅ → ✅ · 1 package
-- `nxv`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 1 package
-- `nxv`
+Added a comment to explain this.
