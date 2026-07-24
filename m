@@ -1,48 +1,36 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] libsystemtap: 5.3 -> 5.5
-Date: Fri, 24 Jul 2026 15:00:05 +0000
-Message-ID: <545260.patch.80c9a1708edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] sbsigntool: make unused-but-set-variable non-fatal for gcc 16
+Date: Fri, 24 Jul 2026 15:00:06 +0000
+Message-ID: <545260.patch.fb7e01a3b646@nixpkgs.nixlore.dev>
 In-Reply-To: <545260@nixpkgs.nixlore.dev>
 References: <545260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545260/commits/80c9a1708edb7bb2c6f83df3b572f2ceeabce926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545260/commits/fb7e01a3b6468d5d472e4a43810640cf765f7c4f
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Log: https://sourceware.org/git/?p=systemtap.git;a=shortlog;h=refs/tags/release-5.5
+since sbsigntool builds with -Werror by default, and gcc 16's unused
+variable analysis is better than previous versions, this causes a build
+failure.
 ---
- pkgs/by-name/li/libsystemtap/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/sb/sbsigntool/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/li/libsystemtap/package.nix b/pkgs/by-name/li/libsystemtap/package.nix
-index 4fc1b26b34b0..21be558c3915 100644
---- a/pkgs/by-name/li/libsystemtap/package.nix
-+++ b/pkgs/by-name/li/libsystemtap/package.nix
-@@ -7,14 +7,14 @@
-   elfutils,
- }:
+diff --git a/pkgs/by-name/sb/sbsigntool/package.nix b/pkgs/by-name/sb/sbsigntool/package.nix
+index 4721ada70681..f0031367fea8 100644
+--- a/pkgs/by-name/sb/sbsigntool/package.nix
++++ b/pkgs/by-name/sb/sbsigntool/package.nix
+@@ -61,6 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
+     automake --add-missing -Wno-portability
+   '';
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libsystemtap";
--  version = "5.3";
-+  version = "5.5";
- 
-   src = fetchgit {
-     url = "git://sourceware.org/git/systemtap.git";
--    rev = "release-5.3";
--    hash = "sha256-W9iJ+hyowqgeq1hGcNQbvPfHpqY0Yt2W/Ng/4p6asxc=";
-+    rev = "release-${finalAttrs.version}";
-+    hash = "sha256-olN98hjIYZmQvI7Fn1v5ZwRl7yaCAPRGr2g33oMq7VQ=";
-   };
- 
-   dontBuild = true;
-@@ -43,4 +43,4 @@ stdenv.mkDerivation {
-     badPlatforms = elfutils.meta.badPlatforms or [ ];
-     maintainers = [ lib.maintainers.workflow ];
-   };
--}
-+})
++  # GCC 16's unused variable analysis is more advanced, leading to a build
++  # failure since sbsigntool builds with -Wno-error.
++  configureFlags = [ "CFLAGS=-Wno-error=unused-but-set-variable" ];
++
+   makeFlags = [
+     "AR=${stdenv.cc.targetPrefix}ar"
+   ];
