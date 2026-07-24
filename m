@@ -1,22 +1,22 @@
 From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccusage: 20.0.6 -> 20.0.17
-Date: Fri, 24 Jul 2026 02:34:30 +0000
-Message-ID: <542709.c5065586088@nixpkgs.nixlore.dev>
-In-Reply-To: <542709@nixpkgs.nixlore.dev>
-References: <542709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] web-researcher-mcp: init at 1.49.0
+Date: Fri, 24 Jul 2026 02:35:21 +0000
+Message-ID: <542615.c5065590445@nixpkgs.nixlore.dev>
+In-Reply-To: <542615@nixpkgs.nixlore.dev>
+References: <542615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542709#issuecomment-5065586088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542615#issuecomment-5065590445
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/3c9d37de0eed98ece06a0c6fa03ac852a38d1b13) · eb1e54bea78e7537f0f12b649afc3d395a48c6f5 → cb97856984a29b0727bb3f4dd9e168ed8b881831
+## [`npb`](https://github.com/samestep/npb/tree/3c9d37de0eed98ece06a0c6fa03ac852a38d1b13) · d0f7f5759c3c0ef348c999a0b96eb03071a53f48 → 19bae28cf61e1b0692d3ce945ba6043fa9425dbd
 
 Expand this for a reproducible command.
 ```sh
-npb --base eb1e54bea78e7537f0f12b649afc3d395a48c6f5 --head eba42c05144e3d5acd5e229c3dd9ffa76807633a --patch eba42c05144e3d5acd5e229c3dd9ffa76807633a...cb97856984a29b0727bb3f4dd9e168ed8b881831 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+npb --base d0f7f5759c3c0ef348c999a0b96eb03071a53f48 --head e55282381577d63a400d141d70b284b6dd3f61e7 --patch e55282381577d63a400d141d70b284b6dd3f61e7...19bae28cf61e1b0692d3ce945ba6043fa9425dbd -s x86_64-linux -s aarch64-linux -s aarch64-darwin
 ```
 Expand this for a legend of all symbols below.
 - ✅ = successfully built
@@ -28,18 +28,15 @@ Expand this for a legend of all symbols below.
 
 ### `x86_64-linux`
 
-✅ → ✅ · 2 packages
-- `ccusage.tests.smoke`
-- `ccusage`
+➖ → ✅ · 1 package
+- `web-researcher-mcp`
 
 ### `aarch64-linux`
 
-✅ → ✅ · 2 packages
-- `ccusage.tests.smoke`
-- `ccusage`
+➖ → ✅ · 1 package
+- `web-researcher-mcp`
 
 ### `aarch64-darwin`
 
-✅ → ✅ · 2 packages
-- `ccusage.tests.smoke`
-- `ccusage`
+➖ → ✅ · 1 package
+- `web-researcher-mcp`
