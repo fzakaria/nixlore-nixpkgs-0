@@ -1,47 +1,30 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-secret-manager: 2.29.0 -> 2.30.0
-Date: Fri, 24 Jul 2026 12:45:48 +0000
-Message-ID: <545025.c5069986857@nixpkgs.nixlore.dev>
-In-Reply-To: <545025@nixpkgs.nixlore.dev>
-References: <545025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jan: 0.8.3 -> 0.8.4
+Date: Fri, 24 Jul 2026 12:48:22 +0000
+Message-ID: <545039.c5070007562@nixpkgs.nixlore.dev>
+In-Reply-To: <545039@nixpkgs.nixlore.dev>
+References: <545039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545025#issuecomment-5069986857
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545039#issuecomment-5070007562
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@dfjay wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dfjay is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dfjay is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 545025`
-Commit: [`a9ccaf6a84f835b89e7623d203aa3861055eed08`](https://github.com/NixOS/nixpkgs/commit/a9ccaf6a84f835b89e7623d203aa3861055eed08) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9ccaf6a84f835b89e7623d203aa3861055eed08..pull/545025/head))
-Merge: [`d493460d187cdd3ac4c5c08ddc1154343beda12e`](https://github.com/NixOS/nixpkgs/commit/d493460d187cdd3ac4c5c08ddc1154343beda12e)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30094049256/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.google-cloud-secret-manager
-- python314Packages.google-cloud-secret-manager
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.google-cloud-secret-manager
-- python314Packages.google-cloud-secret-manager
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.google-cloud-secret-manager
-- python314Packages.google-cloud-secret-manager
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
