@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-mcp-server: 1.0.0 -> 1.1.0
-Date: Fri, 24 Jul 2026 00:32:28 +0000
-Message-ID: <545077.patch.7b8046769ac6@nixpkgs.nixlore.dev>
-In-Reply-To: <545077@nixpkgs.nixlore.dev>
-References: <545077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-140: 140.12.1esr -> 140.13.0esr
+Date: Fri, 24 Jul 2026 00:33:11 +0000
+Message-ID: <545065.c5064899363@nixpkgs.nixlore.dev>
+In-Reply-To: <545065@nixpkgs.nixlore.dev>
+References: <545065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545077/commits/7b8046769ac6f5f9c70c6b382d1f771826f1875c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545065#issuecomment-5064899363
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terraform-mcp-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/terraform-mcp-server/package.nix b/pkgs/by-name/te/terraform-mcp-server/package.nix
-index b4ce22f32362..d34147aac755 100644
---- a/pkgs/by-name/te/terraform-mcp-server/package.nix
-+++ b/pkgs/by-name/te/terraform-mcp-server/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "terraform-mcp-server";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "terraform-mcp-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0+TjwCDiuNAM6MkGTxw7cigwp1EaDmSFkyMYS+XwC1E=";
-+    hash = "sha256-SFCvVPohsFbodUbsjWhvmpp3DuzrR+f7M298QX4tOVc=";
-   };
- 
--  vendorHash = "sha256-6azUKwzkVg68SvuVlse5ljB2H49tRUWgDasLjEl8KKw=";
-+  vendorHash = "sha256-zHcu4zntwPDs+bBTFNZxCDwn/mfBgrACEsElTTGPssA=";
- 
-   ldflags = [
-     "-X main.version=${finalAttrs.version}"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545065`
+Commit: `98962629c3b90c2eac6157061eebc83e0550c376`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- thunderbird-140-unwrapped (thunderbird-esr-unwrapped, thunderbirdPackages.thunderbird-140, thunderbirdPackages.thunderbird-esr)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- thunderbird-140-unwrapped (thunderbird-esr-unwrapped, thunderbirdPackages.thunderbird-140, thunderbirdPackages.thunderbird-esr)
