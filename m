@@ -1,58 +1,15 @@
-From: "Holiu618" <165534185+Holiu618@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bruno: 3.5.2 -> 4.0.0
-Date: Fri, 24 Jul 2026 09:12:32 +0000
-Message-ID: <545164.patch.a25913208fd5@nixpkgs.nixlore.dev>
-In-Reply-To: <545164@nixpkgs.nixlore.dev>
-References: <545164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocqPackages.rocq-elpi: 3.4.0 -> 3.5.0
+Date: Fri, 24 Jul 2026 09:13:33 +0000
+Message-ID: <545143.c5068185810@nixpkgs.nixlore.dev>
+In-Reply-To: <545143@nixpkgs.nixlore.dev>
+References: <545143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545164/commits/a25913208fd53784dc04cf08ad7d58cac1e30f4d
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545143#issuecomment-5068185810
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/bruno/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-index 63153baf9f0f..c487d2c8a48b 100644
---- a/pkgs/by-name/br/bruno/package.nix
-+++ b/pkgs/by-name/br/bruno/package.nix
-@@ -21,13 +21,13 @@
- 
- buildNpmPackage rec {
-   pname = "bruno";
--  version = "3.5.2";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "usebruno";
-     repo = "bruno";
-     tag = "v${version}";
--    hash = "sha256-Lll/ywDkHv0xvLk8iiBEySek7A3dBmfO4V/q2xaNtBQ=";
-+    hash = "sha256-M4oNx3nSe8hSAtZMVyXIW0qQIQkaOeQgpPsfjmmJ30E=";
- 
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
-@@ -36,7 +36,7 @@ buildNpmPackage rec {
- 
-   nodejs = nodejs_22;
- 
--  npmDepsHash = "sha256-4VsSXiHj/INCu4ryZ+JxPbfDpsgIb5eYvOUYz+gbKEE=";
-+  npmDepsHash = "sha256-Jrlpztg1JxuPaLD4O9elOaU1eFH3dmr6oWwi4Ch9Zv8=";
-   npmFlags = [ "--legacy-peer-deps" ];
- 
-   nativeBuildInputs = [
-@@ -77,6 +77,10 @@ buildNpmPackage rec {
-     # fix version reported in sidebar and about page
-     ${jq}/bin/jq '.version |= "${version}"' packages/bruno-electron/package.json | ${moreutils}/bin/sponge packages/bruno-electron/package.json
-     ${jq}/bin/jq '.version |= "${version}"' packages/bruno-app/package.json | ${moreutils}/bin/sponge packages/bruno-app/package.json
-+
-+    # disable remote image download to prevent network calls to comply with build sandboxing
-+    substituteInPlace packages/bruno-app/plugins/remote-images/loader.cjs \
-+      --replace-fail 'const urls = findRemoteImageUrls(source, domains);' 'const urls = [];'
-   '';
- 
-   postConfigure = ''
+@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/493
