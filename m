@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "spotdemo4" <spotdemo4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cargo: native fish completion (CARGO_COMPLETE) breaks file path completion after '--'
-Date: Fri, 24 Jul 2026 17:10:29 +0000
-Message-ID: <545180.c5072466934@nixpkgs.nixlore.dev>
-In-Reply-To: <545180@nixpkgs.nixlore.dev>
-References: <545180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bobgen: 0.48.0 -> 0.49.0
+Date: Fri, 24 Jul 2026 17:11:04 +0000
+Message-ID: <545296.c5072476483@nixpkgs.nixlore.dev>
+In-Reply-To: <545296@nixpkgs.nixlore.dev>
+References: <545296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545180#issuecomment-5072466934
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545296#issuecomment-5072476483
+X-GitHub-Login: spotdemo4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gmarty i am okay dropping. Can you make a PR?
+@NixOS/nixpkgs-merge-bot merge
