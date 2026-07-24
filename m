@@ -1,17 +1,15 @@
-From: "sophiebsw" <sophiebsw@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildFHSEnv: enable strictDeps
-Date: Fri, 24 Jul 2026 05:03:53 +0000
-Message-ID: <544967.c5066333349@nixpkgs.nixlore.dev>
-In-Reply-To: <544967@nixpkgs.nixlore.dev>
-References: <544967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport 26.05] coqPackages.multinomials: 2.4.0 -> 2.5.0
+Date: Fri, 24 Jul 2026 05:27:48 +0000
+Message-ID: <544838.merged.1784870868@nixpkgs.nixlore.dev>
+In-Reply-To: <544838@nixpkgs.nixlore.dev>
+References: <544838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544967#issuecomment-5066333349
-X-GitHub-Login: sophiebsw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544838
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/535295#issuecomment-4806098850
-
-likely responsible for most of the failures
+Merged into release-26.05 as 4e852cd28e1cd3b7e697d4ca9fa269d165fb82d9.
