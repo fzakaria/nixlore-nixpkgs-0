@@ -1,93 +1,30 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quickjs: 2025-09-13-2 -> 2026-06-04, unmark as insecure
-Date: Fri, 24 Jul 2026 11:28:42 +0000
-Message-ID: <545059.c5069340822@nixpkgs.nixlore.dev>
-In-Reply-To: <545059@nixpkgs.nixlore.dev>
-References: <545059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcp: 0.25.5 -> 0.25.9
+Date: Fri, 24 Jul 2026 11:29:13 +0000
+Message-ID: <545095.c5069344537@nixpkgs.nixlore.dev>
+In-Reply-To: <545095@nixpkgs.nixlore.dev>
+References: <545095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545059#issuecomment-5069340822
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545095#issuecomment-5069344537
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/3c9d37de0eed98ece06a0c6fa03ac852a38d1b13) · ed4769576d659d5ea51f8ad75e3e9a458629c1c1 → eca990e6dc873f1ab7bcc982a1f03bb2e2f88f17
+@schonfinkel wants to merge this PR.
 
-Expand this for a reproducible command.
-```sh
-npb --base ed4769576d659d5ea51f8ad75e3e9a458629c1c1 --head feb59cef2b3421702f9972cf7ea4835a45ecef8b --patch feb59cef2b3421702f9972cf7ea4835a45ecef8b...eca990e6dc873f1ab7bcc982a1f03bb2e2f88f17 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: schonfinkel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: schonfinkel is a maintainer of all touched packages on the master branch.
 
-### `x86_64-linux`
-
-⏩ → ❌ · 2 packages
-- `python313Packages.quickjs`
-- `python314Packages.quickjs`
-
-➖ → 🚫 · 2 packages
-- `python313Packages.llm-tools-quickjs.tests.llm-tools-quickjs`
-- `python314Packages.llm-tools-quickjs.tests.llm-tools-quickjs`
-
-⏩ → 🚫 · 2 packages
-- `python313Packages.llm-tools-quickjs`
-- `python314Packages.llm-tools-quickjs`
-
-➖ → ✅ · 1 package
-- `quickjs.tests.version`
-
-⏩ → ✅ · 3 packages
-- `quickjs`
-- `tic-80`
-- `wallrizz`
-
-### `aarch64-linux`
-
-⏩ → ❌ · 2 packages
-- `python313Packages.quickjs`
-- `python314Packages.quickjs`
-
-➖ → 🚫 · 2 packages
-- `python313Packages.llm-tools-quickjs.tests.llm-tools-quickjs`
-- `python314Packages.llm-tools-quickjs.tests.llm-tools-quickjs`
-
-⏩ → 🚫 · 2 packages
-- `python313Packages.llm-tools-quickjs`
-- `python314Packages.llm-tools-quickjs`
-
-➖ → ✅ · 1 package
-- `quickjs.tests.version`
-
-⏩ → ✅ · 3 packages
-- `quickjs`
-- `tic-80`
-- `wallrizz`
-
-### `aarch64-darwin`
-
-⏩ → ❌ · 2 packages
-- `python313Packages.quickjs`
-- `python314Packages.quickjs`
-
-➖ → 🚫 · 2 packages
-- `python313Packages.llm-tools-quickjs.tests.llm-tools-quickjs`
-- `python314Packages.llm-tools-quickjs.tests.llm-tools-quickjs`
-
-⏩ → 🚫 · 2 packages
-- `python313Packages.llm-tools-quickjs`
-- `python314Packages.llm-tools-quickjs`
-
-➖ → ✅ · 1 package
-- `quickjs.tests.version`
-
-⏩ → ✅ · 3 packages
-- `quickjs`
-- `tic-80`
-- `wallrizz`
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
