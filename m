@@ -1,2382 +1,1259 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/28] python3Packages.torch: preserve numerical and runtime boundary contracts
-Date: Fri, 24 Jul 2026 02:02:57 +0000
-Message-ID: <545092.patch.336f9b4dbb90@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/28] cuda: document compiler roles and installed integration interfaces
+Date: Fri, 24 Jul 2026 02:02:58 +0000
+Message-ID: <545092.patch.e902dab146e7@nixpkgs.nixlore.dev>
 In-Reply-To: <545092@nixpkgs.nixlore.dev>
 References: <545092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545092/commits/336f9b4dbb90902604e40d989d60471102af9221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545092/commits/e902dab146e77632cd5cf450cb73de07d785511b
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct NNPACK array and alias handling, CSR reduction dtype and stride semantics, and symmetric-memory socket bounds. Respect CUDA launch limits and asynchronous matrix-multiplication eligibility, and decode cuDNN version components.
+Describe selection, delegation, native interpretation and their inference limits. Keep documented integration entry points aligned with installed consumer interfaces.
 
 Assisted-by: Codex
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../packages/writeGpuTestPython.nix           |   7 +-
- .../torch/source/async-mm-eligibility.patch   |  97 +++
- .../torch/source/cuda-launch-bounds.patch     | 129 +++
- .../torch/source/cudnn-version-display.patch  |  52 ++
- .../python-modules/torch/source/default.nix   |  50 +-
- .../source/nnpack-psimd-array-contracts.patch | 771 ++++++++++++++++++
- .../source/sparse-csr-empty-values.patch      |  83 ++
- .../source/sparse-csr-reduction-dtypes.patch  | 320 ++++++++
- .../source/symmetric-memory-socket-path.patch |  32 +
- .../torch/tests/csr-reductions.py             | 208 +++++
- .../torch/tests/nnpack-input-pointers.h       |  39 +
- .../python-modules/torch/tests/nnpack-psimd.c | 173 ++++
- .../torch/tests/nnpack-psimd.md               |  50 ++
- .../torch/tests/nnpack-psimd.nix              |  52 ++
- .../torch/tests/symm-mem-socket-name.nix      |  30 +
- .../torch/tests/symm-mem-socket-name.py       |  85 ++
- 16 files changed, 2173 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/python-modules/torch/source/async-mm-eligibility.patch
- create mode 100644 pkgs/development/python-modules/torch/source/cuda-launch-bounds.patch
- create mode 100644 pkgs/development/python-modules/torch/source/cudnn-version-display.patch
- create mode 100644 pkgs/development/python-modules/torch/source/nnpack-psimd-array-contracts.patch
- create mode 100644 pkgs/development/python-modules/torch/source/sparse-csr-empty-values.patch
- create mode 100644 pkgs/development/python-modules/torch/source/sparse-csr-reduction-dtypes.patch
- create mode 100644 pkgs/development/python-modules/torch/source/symmetric-memory-socket-path.patch
- create mode 100644 pkgs/development/python-modules/torch/tests/csr-reductions.py
- create mode 100644 pkgs/development/python-modules/torch/tests/nnpack-input-pointers.h
- create mode 100644 pkgs/development/python-modules/torch/tests/nnpack-psimd.c
- create mode 100644 pkgs/development/python-modules/torch/tests/nnpack-psimd.md
- create mode 100644 pkgs/development/python-modules/torch/tests/nnpack-psimd.nix
- create mode 100644 pkgs/development/python-modules/torch/tests/symm-mem-socket-name.nix
- create mode 100644 pkgs/development/python-modules/torch/tests/symm-mem-socket-name.py
+ doc/languages-frameworks/cuda.section.md      |  14 +-
+ doc/stdenv/stdenv.chapter.md                  |  47 +++
+ pkgs/build-support/wrapper-common/README.md   | 332 +++++++-----------
+ .../development/cuda-modules/review/README.md | 113 ++++++
+ .../review/fp8-rowwise-runtime.py             | 146 ++++++++
+ .../cuda-modules/review/mpi-runtime.py        | 182 ++++++++++
+ .../cuda-modules/review/rebuild.nix           | 197 +++++++++++
+ .../python-modules/pycuda/README.md           |  52 +++
+ 8 files changed, 877 insertions(+), 206 deletions(-)
+ create mode 100644 pkgs/development/cuda-modules/review/README.md
+ create mode 100644 pkgs/development/cuda-modules/review/fp8-rowwise-runtime.py
+ create mode 100644 pkgs/development/cuda-modules/review/mpi-runtime.py
+ create mode 100644 pkgs/development/cuda-modules/review/rebuild.nix
+ create mode 100644 pkgs/development/python-modules/pycuda/README.md
 
-diff --git a/pkgs/development/cuda-modules/packages/writeGpuTestPython.nix b/pkgs/development/cuda-modules/packages/writeGpuTestPython.nix
-index ea7a52e6fe2c..7b3f47cda3f3 100644
---- a/pkgs/development/cuda-modules/packages/writeGpuTestPython.nix
-+++ b/pkgs/development/cuda-modules/packages/writeGpuTestPython.nix
-@@ -35,9 +35,10 @@ let
-           "name"
-         ]
-         // {
-+          # Preserve argument boundaries in makeWrapperArgs.
-+          __structuredAttrs = true;
-           inherit content;
-           nativeBuildInputs = args.nativeBuildInputs or [ ] ++ [ makeWrapper ];
--          passAsFile = args.passAsFile or [ ] ++ [ "content" ];
-         }
-       )
-       ''
-@@ -45,11 +46,11 @@ let
-         cat << EOF >"$out/bin/$name"
-         #!${lib.getExe interpreter}
-         EOF
--        cat "$contentPath" >>"$out/bin/$name"
-+        printf '%s' "$content" >>"$out/bin/$name"
-         chmod +x "$out/bin/$name"
+diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
+index 5f6d81b6e146..5cb0e6dc51da 100644
+--- a/doc/languages-frameworks/cuda.section.md
++++ b/doc/languages-frameworks/cuda.section.md
+@@ -499,19 +499,27 @@ propagate the stub RUNPATH cleanup hook automatically. This covers collapsed
+ and renamed outputs without requiring a package-level switch.
  
-         if [[ -n "''${makeWrapperArgs+''${makeWrapperArgs[@]}}" ]] ; then
--          wrapProgram "$out/bin/$name" ''${makeWrapperArgs[@]}
-+          wrapProgram "$out/bin/$name" "''${makeWrapperArgs[@]}"
-         fi
-       '';
-   tester' = tester.overrideAttrs (oldAttrs: {
-diff --git a/pkgs/development/python-modules/torch/source/async-mm-eligibility.patch b/pkgs/development/python-modules/torch/source/async-mm-eligibility.patch
-new file mode 100644
-index 000000000000..46bae374f882
---- /dev/null
-+++ b/pkgs/development/python-modules/torch/source/async-mm-eligibility.patch
-@@ -0,0 +1,97 @@
-+From 2bde067ba4ca22951e9630d678de202a40734fec Mon Sep 17 00:00:00 2001
-+From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Sat, 26 Sep 2026 14:29:12 -0700
-+Subject: [PATCH] Restrict asynchronous matmul to its supported device and
-+ layouts
-+
-+Keep the Hopper AsyncMM specialization behind its actual eligibility requirements.
-+
-+Based on PyTorch v2.14.1.
-+---
-+ torch/csrc/distributed/c10d/cuda/AsyncMM.cu   |  4 ++
-+ .../distributed/_symmetric_memory/__init__.py | 44 ++++++++++++++-----
-+ 2 files changed, 37 insertions(+), 11 deletions(-)
-+
-+diff --git a/torch/csrc/distributed/c10d/cuda/AsyncMM.cu b/torch/csrc/distributed/c10d/cuda/AsyncMM.cu
-+index 2bec14b..4c65fb0 100644
-+--- a/torch/csrc/distributed/c10d/cuda/AsyncMM.cu
-++++ b/torch/csrc/distributed/c10d/cuda/AsyncMM.cu
-+@@ -241,6 +241,10 @@ at::Tensor async_input_mm_out(
-+   TORCH_CHECK_EQ(out.sizes()[1], N);
-+ 
-+ #if defined(BUILD_ASYNC_MM_KERNEL)
-++  const auto* props = at::cuda::getDeviceProperties(a.get_device());
-++  TORCH_CHECK(
-++      props->major == 9 && props->minor == 0,
-++      "async_input_mm requires a Hopper (sm_90a) GPU");
-+   const bool is_b_row_major = b.is_contiguous();
-+   DISPATCH_LAYOUT_B(is_b_row_major, [&]() {
-+     // TODO(yifu): tuning
-+diff --git a/torch/distributed/_symmetric_memory/__init__.py b/torch/distributed/_symmetric_memory/__init__.py
-+index 7edd0ef..db5edf5 100644
-+--- a/torch/distributed/_symmetric_memory/__init__.py
-++++ b/torch/distributed/_symmetric_memory/__init__.py
-+@@ -967,7 +967,10 @@ def _fused_all_gather_matmul(
-+         A, out = _fused_all_gather_matmul_native(
-+             A_shard.flatten(0, -2), Bs[0], group_name
-+         )
-+-        return A.view(*leading_dims, -1), [out.view(*leading_dims, -1)]
-++        return (
-++            A.view(*leading_dims, -1) if return_A else None,
-++            [out.view(*leading_dims, -1)],
-++        )
-+ 
-+     if _should_use_multimem_all_gather_matmul(
-+         A_shard, gather_dim, group_name, return_A
-+@@ -994,22 +997,41 @@ def _should_use_fused_all_gather_matmul_native(
-+     gather_dim: int,
-+     group_name: c10d.GroupName,
-+ ) -> bool:
-++    # This specialization uses Hopper-only WGMMA, not the portable MMA path.
-++    if (
-++        os.getenv("TORCH_SYMM_MEM_ENABLE_NATIVE_ASYNC_TP") != "1"
-++        or os.name == "nt"
-++        or torch.version.hip is not None
-++        or A_shard.device.type != "cuda"
-++        or torch.cuda.get_device_capability(A_shard.device) != (9, 0)
-++        or not {"sm_90a", "compute_90a"}.intersection(torch.cuda.get_arch_list())
-++        or A_shard.dtype != torch.bfloat16
-++        or len(Bs) != 1
-++    ):
-++        return False
-++
-++    B = Bs[0]
-+     group = c10d._resolve_process_group(group_name)
-+     local_M = math.prod(A_shard.shape[:-1])
-+ 
-+     return (
-+-        "TORCH_SYMM_MEM_ENABLE_NATIVE_ASYNC_TP" in os.environ
-+-        and torch.cuda.is_available()
-+-        and A_shard.device.type == "cuda"
-+-        and A_shard.is_contiguous()
-++        A_shard.is_contiguous()
-+         and gather_dim == 0
-+-        # _async_input_mm requires local_M to be divisible by world_size.
-+-        and local_M % group.size() == 0
-+-        # _async_input_mm outperforms the decomposition-based approach when the
-+-        # global M is small.
-++        # Each signalled chunk must consist of whole 128-row kernel tiles.
-++        and local_M % 128 == 0
-++        # The native kernel outperforms decomposition when the global M is small.
-+         and 2048 < local_M * group.size() <= 4096
-+-        # _async_input_mm only supports a single B.
-+-        and len(Bs) == 1
-++        and B.dim() == 2
-++        and B.device == A_shard.device
-++        and B.dtype == A_shard.dtype
-++        and B.shape[0] == A_shard.shape[-1]
-++        and (B.is_contiguous() or B.t().is_contiguous())
-++        # The BF16 TMA loads and output stores require 16-byte alignment.
-++        and B.shape[0] > 0
-++        and B.shape[0] % 8 == 0
-++        and B.shape[1] > 0
-++        and B.shape[1] % 8 == 0
-++        and B.data_ptr() % 16 == 0
-+     )
-+ 
-+ 
-diff --git a/pkgs/development/python-modules/torch/source/cuda-launch-bounds.patch b/pkgs/development/python-modules/torch/source/cuda-launch-bounds.patch
-new file mode 100644
-index 000000000000..1033a2bb521e
---- /dev/null
-+++ b/pkgs/development/python-modules/torch/source/cuda-launch-bounds.patch
-@@ -0,0 +1,129 @@
-+From 895f5e61ae3e8e422753117228b31f9d170f504f Mon Sep 17 00:00:00 2001
-+From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Sat, 26 Sep 2026 14:29:12 -0700
-+Subject: [PATCH] Respect CUDA resident-thread limits in launch bounds
-+
-+Respect resident-thread limits and retain valid launch bounds.
-+
-+Clamp AOT and JIT reduction hints to the available resident threads. For the
-+one-warp sparse kernels, keep their block-size contract without imposing an
-+unsupported minimum number of resident blocks. Throughput is not established
-+by these correctness and compiler-metadata controls.
-+
-+Originally developed against PyTorch v2.13.0; default.nix selects the package version.
-+---
-+ aten/src/ATen/native/cuda/jit_utils.cpp       |  5 +++++
-+ .../ATen/native/cuda/reduction_template.cuh   |  2 +-
-+ .../cuda/SparseSemiStructuredApplyDense.cu    |  3 ++-
-+ .../sparse/cuda/SparseSemiStructuredTile.cu   |  4 ++--
-+ torch/headeronly/macros/Macros.h              | 20 +++++++++++--------
-+ 5 files changed, 22 insertions(+), 12 deletions(-)
-+
-+diff --git a/aten/src/ATen/native/cuda/jit_utils.cpp b/aten/src/ATen/native/cuda/jit_utils.cpp
-+index bd256a5..cc299e9 100644
-+--- a/aten/src/ATen/native/cuda/jit_utils.cpp
-++++ b/aten/src/ATen/native/cuda/jit_utils.cpp
-+@@ -2,6 +2,7 @@
-+ #include <c10/core/ScalarType.h>
-+ #include <c10/util/irange.h>
-+ #include <c10/util/hash.h>
-++#include <algorithm>
-+ #include <optional>
-+ #include <ATen/jit_macros.h>
-+ #include <ATen/cuda/CUDAContext.h>
-+@@ -1408,6 +1409,10 @@ std::string generate_reduction_code(
-+       env.s("vt0", std::to_string(vt0));
-+       env.s("name", name);
-+       env.s("max_threads_lb", std::to_string(max_threads_codegen));
-++      // Match the AOT reduction bound using the device selected for this JIT.
-++      const auto* props = at::cuda::getCurrentDeviceProperties();
-++      env.s("min_blocks_lb", std::to_string(std::min(
-++          4, props->maxThreadsPerMultiProcessor / max_threads_codegen)));
-+       env.s("thread_work_size", std::to_string(thread_work_size));
-+       // reductions don't support dynamic casting, so the only way to get nonstandard types
-+       // is through input
-+diff --git a/aten/src/ATen/native/cuda/reduction_template.cuh b/aten/src/ATen/native/cuda/reduction_template.cuh
-+index 3be0cad..577a996 100644
-+--- a/aten/src/ATen/native/cuda/reduction_template.cuh
-++++ b/aten/src/ATen/native/cuda/reduction_template.cuh
-+@@ -722,7 +722,7 @@ struct ReduceJitOp {
-+ };
-+ 
-+ extern "C"
-+-__launch_bounds__(${max_threads_lb}, 4)
-++__launch_bounds__(${max_threads_lb}, ${min_blocks_lb})
-+ __global__ void reduction_${name}_kernel(ReduceJitOp r){
-+   r.run();
-+ }
-+diff --git a/aten/src/ATen/native/sparse/cuda/SparseSemiStructuredApplyDense.cu b/aten/src/ATen/native/sparse/cuda/SparseSemiStructuredApplyDense.cu
-+index 364f33c..f5db569 100644
-+--- a/aten/src/ATen/native/sparse/cuda/SparseSemiStructuredApplyDense.cu
-++++ b/aten/src/ATen/native/sparse/cuda/SparseSemiStructuredApplyDense.cu
-+@@ -47,7 +47,8 @@ struct Params {
-+ };
-+ 
-+ template <bool kInputRowMajor = true, bool kOutputRowMajor = true>
-+-__global__ void __launch_bounds__(32 /* num_threads */, 32) sparse_semi_structured_apply_dense_k(Params p) {
-++C10_LAUNCH_BOUNDS_1(32)
-++__global__ void sparse_semi_structured_apply_dense_k(Params p) {
-+   using Fragment = cutlass::Array<uint16_t, 8>;
-+ 
-+   // Top-left of the 8x8 tile we own
-+diff --git a/aten/src/ATen/native/sparse/cuda/SparseSemiStructuredTile.cu b/aten/src/ATen/native/sparse/cuda/SparseSemiStructuredTile.cu
-+index 725e7b0..10e4d19 100644
-+--- a/aten/src/ATen/native/sparse/cuda/SparseSemiStructuredTile.cu
-++++ b/aten/src/ATen/native/sparse/cuda/SparseSemiStructuredTile.cu
-+@@ -197,8 +197,8 @@ struct MetadataCutlass {
-+ };
-+ 
-+ template <typename KT, typename Metadata, typename Algorithm>
-+-__global__ void __launch_bounds__(32 /* num_threads */, 20)
-+-    sparse_semi_structured_tile_kernel(
-++C10_LAUNCH_BOUNDS_1(32)
-++__global__ void sparse_semi_structured_tile_kernel(
-+         typename KT::Params p,
-+         Metadata metadata,
-+         Algorithm algo) {
-+diff --git a/torch/headeronly/macros/Macros.h b/torch/headeronly/macros/Macros.h
-+index cef99df..722269f 100644
-+--- a/torch/headeronly/macros/Macros.h
-++++ b/torch/headeronly/macros/Macros.h
-+@@ -266,14 +266,16 @@ using namespace c10::xpu;
-+ // constants from
-+ // (https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#features-and-technical-specifications)
-+ // The maximum number of threads per multiprocessor is 1024 for Turing
-+-// architecture (7.5), 1536 for Geforce Ampere (8.6)/Jetson Orin (8.7), and
-+-// 2048 for all other architectures. You'll get warnings if you exceed these
-++// architecture (7.5), 1536 for Ampere (8.6/8.7), Ada (8.9), Thor
-++// (10.1 before CUDA 13, 11.0 thereafter) and Blackwell (12.0/12.1),
-++// and 2048 for the other supported architectures. You'll get warnings if you exceed these
-+ // constants. Hence, the following macros adjust the input values from the user
-+ // to resolve potential warnings.
-+ #if __CUDA_ARCH__ == 750
-+ constexpr uint32_t CUDA_MAX_THREADS_PER_SM = 1024;
-+ #elif __CUDA_ARCH__ == 860 || __CUDA_ARCH__ == 870 || __CUDA_ARCH__ == 890 || \
-+-    __CUDA_ARCH__ == 1200
-++    __CUDA_ARCH__ == 1010 || __CUDA_ARCH__ == 1100 || __CUDA_ARCH__ == 1200 || \
-++    __CUDA_ARCH__ == 1210
-+ constexpr uint32_t CUDA_MAX_THREADS_PER_SM = 1536;
-+ #else
-+ constexpr uint32_t CUDA_MAX_THREADS_PER_SM = 2048;
-+@@ -297,11 +299,13 @@ constexpr uint32_t CUDA_THREADS_PER_BLOCK_FALLBACK = 256;
-+ #define C10_MAX_THREADS_PER_BLOCK(val)           \
-+   (((val) <= CUDA_MAX_THREADS_PER_BLOCK) ? (val) \
-+                                          : CUDA_THREADS_PER_BLOCK_FALLBACK)
-+-#define C10_MIN_BLOCKS_PER_SM(threads_per_block, blocks_per_sm)        \
-+-  ((((threads_per_block) * (blocks_per_sm) <= CUDA_MAX_THREADS_PER_SM) \
-+-        ? (blocks_per_sm)                                              \
-+-        : ((CUDA_MAX_THREADS_PER_SM + (threads_per_block) - 1) /       \
-+-           (threads_per_block))))
-++// Clamp against whole resident blocks, using the same block-size fallback as
-++// C10_LAUNCH_BOUNDS_2. Rounding up can still request an impossible residency.
-++#define C10_MIN_BLOCKS_PER_SM(threads_per_block, blocks_per_sm)              \
-++  (((blocks_per_sm) <=                                                     \
-++    CUDA_MAX_THREADS_PER_SM / C10_MAX_THREADS_PER_BLOCK(threads_per_block)) \
-++       ? (blocks_per_sm)                                                  \
-++       : CUDA_MAX_THREADS_PER_SM / C10_MAX_THREADS_PER_BLOCK(threads_per_block))
-+ // C10_LAUNCH_BOUNDS is analogous to __launch_bounds__
-+ #define C10_LAUNCH_BOUNDS_0 \
-+   __launch_bounds__(        \
-diff --git a/pkgs/development/python-modules/torch/source/cudnn-version-display.patch b/pkgs/development/python-modules/torch/source/cudnn-version-display.patch
-new file mode 100644
-index 000000000000..27ab8a471b2c
---- /dev/null
-+++ b/pkgs/development/python-modules/torch/source/cudnn-version-display.patch
-@@ -0,0 +1,52 @@
-+From c6bcee2712da89de651aceba2ef70bb8572ac22b Mon Sep 17 00:00:00 2001
-+From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Sat, 26 Sep 2026 14:29:12 -0700
-+Subject: [PATCH] Decode current cuDNN versions in configuration diagnostics
-+
-+Display cuDNN version components instead of decoding its changing integer format.
-+
-+Originally developed against PyTorch v2.13.0; default.nix selects the package version.
-+---
-+ aten/src/ATen/cuda/detail/CUDAHooks.cpp | 17 +++++++++++------
-+ 1 file changed, 11 insertions(+), 6 deletions(-)
-+
-+diff --git a/aten/src/ATen/cuda/detail/CUDAHooks.cpp b/aten/src/ATen/cuda/detail/CUDAHooks.cpp
-+index 5f81407..6644502 100644
-+--- a/aten/src/ATen/cuda/detail/CUDAHooks.cpp
-++++ b/aten/src/ATen/cuda/detail/CUDAHooks.cpp
-+@@ -453,16 +453,21 @@ std::string CUDAHooks::showConfig() const {
-+ #if AT_CUDNN_ENABLED()
-+ 
-+ 
-+-  auto printCudnnStyleVersion = [&](size_t v) {
-+-    oss << (v / 1000) << '.' << (v / 100 % 10);
-+-    if (v % 100 != 0) {
-+-      oss << '.' << (v % 100);
-++  auto printCudnnStyleVersion = [&](int major, int minor, int patch) {
-++    oss << major << '.' << minor;
-++    if (patch != 0) {
-++      oss << '.' << patch;
-+     }
-+   };
-+ 
-+   size_t cudnnVersion = cudnnGetVersion();
-+   oss << "  - CuDNN ";
-+-  printCudnnStyleVersion(cudnnVersion);
-++  // Query components directly: cuDNN 9 changed the packed integer encoding.
-++  int major = 0, minor = 0, patch = 0;
-++  AT_CUDNN_CHECK(cudnnGetProperty(MAJOR_VERSION, &major));
-++  AT_CUDNN_CHECK(cudnnGetProperty(MINOR_VERSION, &minor));
-++  AT_CUDNN_CHECK(cudnnGetProperty(PATCH_LEVEL, &patch));
-++  printCudnnStyleVersion(major, minor, patch);
-+   size_t cudnnCudartVersion = cudnnGetCudartVersion();
-+   if (cudnnCudartVersion != CUDART_VERSION) {
-+     oss << "  (built against CUDA ";
-+@@ -472,7 +477,7 @@ std::string CUDAHooks::showConfig() const {
-+   oss << '\n';
-+   if (cudnnVersion != CUDNN_VERSION) {
-+     oss << "    - Built with CuDNN ";
-+-    printCudnnStyleVersion(CUDNN_VERSION);
-++    printCudnnStyleVersion(CUDNN_MAJOR, CUDNN_MINOR, CUDNN_PATCHLEVEL);
-+     oss << '\n';
-+   }
-+ #endif
-diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-index 866487e7e54d..284c0969bbf2 100644
---- a/pkgs/development/python-modules/torch/source/default.nix
-+++ b/pkgs/development/python-modules/torch/source/default.nix
-@@ -330,6 +330,13 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-   patches = [
-     ./clang19-template-warning.patch
-     ./cpp-extension-dependency-paths.patch
-+    ./nnpack-psimd-array-contracts.patch
-+    # Unmerged upstream fix, followed by the remaining reduction repairs below.
-+    # https://github.com/pytorch/pytorch/pull/196216
-+    ./sparse-csr-empty-values.patch
-+    # Resolve reduction dtype before dispatch and keep wider accumulators
-+    # separate from explicit result dtypes on both CPU and CUDA.
-+    ./sparse-csr-reduction-dtypes.patch
-   ]
-   ++ lib.optionals (!(lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform)) [
-     ./cross-blas-dot.patch
-@@ -338,9 +345,15 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-     # Link What You Use runs ldd on the linked HOST libraries.
-     ./disable-cross-lwyu.patch
-   ]
-+  ++ lib.optionals (cudaSupport || rocmSupport) [
-+    ./symmetric-memory-socket-path.patch
-+  ]
-   ++ lib.optionals cudaSupport [
-     ./fix-cmake-cuda-toolkit.patch
-     ./find-cuda-use-package-paths.patch
-+    ./cuda-launch-bounds.patch
-+    ./async-mm-eligibility.patch
-+    ./cudnn-version-display.patch
+ The deprecated aggregate `cudatoolkit` also follows HOST→TARGET roles, including
+-TARGET libraries in its compatibility `lib` output. Build-time compiler users
+-must select its BUILD→HOST splice, preferably using `cuda_nvcc` instead.
++TARGET libraries in its compatibility `lib` output using each component’s
++declared `outputLib` (or the conventional `lib` output). Build-time compiler
++users must select its BUILD→HOST splice, preferably using `cuda_nvcc` instead.
  
-     # Let CMake find CUPTI through the variables we export in `preConfigure`, so that the
-     # `CUDA::cupti` target kineto requires gets defined
-@@ -368,7 +381,10 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-     ./no-bundle-aotriton.patch
-   ];
+ #### Installed JIT compilers
  
--  postPatch =
-+  postPatch = ''
-+    cp ${../tests/csr-reductions.py} test/csr_reductions.py
-+  ''
-+  +
-     # Publish the same CUDA public interface to installed Python JIT consumers.
-     # pkg-config supplies cudart's transitive CRT/CCCL headers without copying
-     # stdenv propagation logic into the installed helper.
-@@ -863,9 +879,32 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-     # To help debug when a package is broken due to CUDA support
-     inherit brokenConditions;
-     tests =
-+      let
-+        csrTester =
-+          feature:
-+          (cudaPackages.writeGpuTestPython.override { python3Packages = python.pkgs; }) {
-+            name = "torch-csr-reductions" + lib.optionalString (feature == null) "-cpu";
-+            inherit feature;
-+            libraries = [ finalAttrs.finalPackage ];
-+            makeWrapperArgs = lib.optionals (feature == null) [
-+              "--add-flags"
-+              "--device cpu"
-+            ];
-+          } (builtins.readFile ../tests/csr-reductions.py);
-+      in
-       callPackage ../tests {
-         inherit rocmSupport cudaSupport;
-       }
-+      // {
-+        nnpackPSIMD = buildPackages.callPackage ../tests/nnpack-psimd.nix {
-+          inherit (finalAttrs) src;
-+          nnpackPatch = ./nnpack-psimd-array-contracts.patch;
-+        };
-+        tester-csrReductionsCpu = csrTester null;
-+      }
-+      // lib.optionalAttrs (stdenv.buildPlatform.canExecute stdenv.hostPlatform) {
-+        csrReductionsCpu = (csrTester null).gpuCheck;
-+      }
-       // lib.optionalAttrs (cudaSupport && cudaPackages.cudaAtLeast "12.9") {
-         cudaArchitectures = callPackage ../tests/cuda-architectures.nix {
-           inherit cudaPackages;
-@@ -877,8 +916,15 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-           inherit cudaPackages python;
-           torch = finalAttrs.finalPackage;
-         };
-+        tester-csrReductions = csrTester "cuda";
-       }
--      ;
-+      // lib.optionalAttrs (cudaSupport && stdenv.buildPlatform.canExecute stdenv.hostPlatform) {
-+        symmetricMemorySocketName = callPackage ../tests/symm-mem-socket-name.nix {
-+          inherit (finalAttrs) src;
-+          torch = finalAttrs.finalPackage;
-+          socketPatch = ./symmetric-memory-socket-path.patch;
-+        };
-+      };
-   };
+ An installed application does not activate setup hooks when invoking NVCC.
+ The executable wrapper supplies the backend, and its profile supplies TARGET
+ CUDART, CRT and CCCL paths on every invocation. Profile accumulators `INCLUDES`,
+-`SYSTEM_INCLUDES` and `LIBRARIES` are internal; add dependencies through `-I`,
++`SYSTEM_INCLUDES`, `LIBRARIES` and `NVLINK_FLAGS` are internal; add dependencies through `-I`,
+ `-L`, `NVCC_PREPEND_FLAGS` or `NVCC_APPEND_FLAGS`. The caller's PATH and loader
+ environment are retained. Propagated inputs do not reconstruct a runtime build
+ environment, so applications must provide their other dependencies explicitly.
  
-   meta = {
-diff --git a/pkgs/development/python-modules/torch/source/nnpack-psimd-array-contracts.patch b/pkgs/development/python-modules/torch/source/nnpack-psimd-array-contracts.patch
++With a Nix-wrapped backend, host links use that backend's linker policy and
++defaults. NVCC projects caller library search paths from the selected roles'
++`NIX_LDFLAGS_BEFORE`, `NIX_LDFLAGS` and `NIX_LDFLAGS_AFTER`, in that order,
++into its device-only `NVLINK_FLAGS` channel. Native NVCC places these extra paths
++after explicit NVCC paths and SDK defaults. To select an alternative SDK library,
++use an explicit NVCC `-L` option or override the corresponding packaged component.
++
+ CUDART's pkg-config metadata and NVCC share a default runtime driver search
+ path: the selected compatibility driver, when available, then the NixOS driver
+ directory. With a Nix-wrapped backend, NVCC passes this fallback after explicit
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 24ebe31d45f4..68cc4113623a 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -789,6 +789,9 @@ If this is undesirable, set this variable to true.  It is automatically set to t
+ 
+ By default, when cross compiling, the configure script has `--build=...` and `--host=...` passed. Packages can instead pass `[ "build" "host" "target" ]` or a subset to control exactly which platform flags are passed. Compilers and other tools can use this to also pass the target platform. [^footnote-stdenv-build-time-guessing-impurity]
+ 
++The Meson adapter also uses `"target"` to request distinct `target_machine` metadata.
++Otherwise Meson's target machine defaults to HOST; an ordinary BUILD tool does not enter cross mode merely because its enclosing stage has a different TARGET.
++
+ ##### `preConfigure` {#var-stdenv-preConfigure}
+ 
+ Hook executed at the start of the configure phase.
+@@ -1524,6 +1527,50 @@ The CC Wrapper wraps a C toolchain for a bunch of miscellaneous purposes. Specif
+ 
+ Dependency finding is undoubtedly the main task of the CC Wrapper. This works just like the Bintools Wrapper, except that any `include` subdirectory of any relevant dependency is added to `NIX_CFLAGS_COMPILE`. The setup hook itself contains elaborate comments describing the exact mechanism by which this is accomplished.
+ 
++Dependency roles describe uses, even when their platforms are equal. A wrapper activated for several roles combines their inputs in role-major order; invoking the same executable through `CC_FOR_BUILD` instead of `CC` does not select a different role.
++Build systems requiring separate environments must preserve those contexts explicitly. Without `strictDeps`, dependency collection crosses role boundaries for compatibility; later selection cannot undo that mixing.
++
++A public compiler wrapper starts a **fresh invocation**, selecting its own active role inputs and toolchain defaults. A **continuation** reuses an already selected policy and interprets the actual child operation without adding defaults again.
++Caller flag variables, including salted inputs, remain unchanged. Ordered inputs retain their order, boolean inputs combine by disjunction, and singular inputs must agree across active roles, distinguishing unset from explicitly empty values.
++The selected policy uses the private `wrapper_` namespace. Delegation exports it; receivers remove its export attributes before running hooks. A fresh invocation clears inherited policy before hooks run.
++
++Toolchain defaults travel with the executable in `nix-support`, so they also apply outside stdenv, including JIT compilation. Applications must supply their additional dependency paths themselves.
++Libc defaults and C++ header/runtime policy remain separate from explicit caller flags so each compiler job can apply its own suppression and language rules. GNAT compiler jobs deliberately select no C include defaults.
++Opaque `NIX_CXXSTDLIB_COMPILE` and `NIX_CXXSTDLIB_LINK` arguments apply to the C++ driver personality: `gcc -x c++` does not acquire them, while `g++ -x c` retains them.
++Caller flag channels apply to the whole invocation and must be valid for all its jobs; use separate invocations for incompatible per-language options.
++
++For raw executables advertising the native primary-argument interface, the compiler's parser interprets the request before conditional default/link flags and late hooks are inserted. These later additions do not recursively select another policy.
++Options and their operands must therefore be supplied together in a parseable primary request. An explicit caller frontend entry bypasses compiler/linker argument contributions while retaining the selected SDK environment; introducing frontend entry through policy is rejected.
++Native execution retains raw argument groups and native response-file grammar. Response files may be read again after hooks; their contents and unresolved `@file` tokens are not frozen by initial interpretation.
++Framed Clang requires regular response/configuration files; one-shot inputs such as FIFO responses and piped `@/dev/stdin` must first be written to a regular file. Ordinary source stdin and `@/dev/stdin` redirected from a regular file remain supported.
++Capability belongs to the exact raw executables declared by the constructor. External/bootstrap compilers and dynamic launchers such as ccache retain legacy interpretation, including earlier purity and no-native filtering.
++Native filtering operates on expanded caller arguments, including final hook changes. Clang also preserves caller ownership through supported scoped and frontend forwarding channels; arbitrary config/spec/plugin transformations do not acquire a general provenance guarantee. Native option grammar does not translate opaque GNU flag channels for CL, Flang or DXC; callers must supply policy compatible with the selected personality.
++
++Mutable support-file groups are opaque arguments: `-nostdinc` omits the libc group, `-nostdinc`/`-nostdinc++` omit the C++ compile group, and `-nostdlib` omits the C++ link group.
++Other suppression options retain these opaque additions while the native compiler applies its own rules to selected header/runtime providers. Options forwarded as operands do not suppress whole groups accidentally.
++On non-Android Linux, patched GCC 14+ and Clang 19–23 bind selected default-header providers while preserving native language selection, suppression, search ordering, system-header classification and `#include_next` behavior.
++These bindings use original provider paths rather than a synthetic header tree. Compiler-specific details, multilib bindings and the distinction between explicit paths and defaults are described in the [wrapper design](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/wrapper-common/README.md).
++
++Compiler and linker interfaces differ. The compiler delegates a **link continuation** carrying selected linker inputs and the mode for which it rendered main linker flags. The linker renders those inputs if the compiler did not, while applying remaining hardening, trailing flags, emulation, RPATH discovery and platform policy. Compiler-only conditional channels are not selected again.
++Custom launchers starting independent public linker invocations beneath that driver must unset `NIX_WRAPPER_OPERATION` for those invocations, preserving it for the driver's intended linker job. The environment record alone cannot distinguish these jobs.
++Native primary interpretation reports the parsed driver's `dynamic`, `static` or `static-pie` option policy, including ordinary caller response files. This metadata does not require observing lowered linker jobs and does not determine final ELF layout. Link-policy rendering retains the compatibility scan for literal `-static`/`-static-pie` tokens in its visible flag channels; legacy drivers use that scan for caller arguments too. A link continuation reuses the compiler's rendered mode rather than reclassifying lowered linker arguments or removing flags by value.
++Modes hidden in conditional compiler-policy responses/configurations, arbitrary link specs or late hooks can leave earlier loader/RPATH policy unchanged. Linker scripts, final emulation and tool built-in defaults can also produce incompatible runtime policy. These remaining limits are separate from role transport and header selection; response files are not rewritten. See the [wrapper design](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/wrapper-common/README.md#remaining-link-policy-limits) for details.
++
++Multi-job drivers delegate through prepared `nix-support/compiler` and `nix-support/linker` entries, supplying selected policy, a raw executable and its arguments. Available response-file helpers expand delegated arguments; bootstrap configurations may omit them.
++An executable path or `orig-cc` does not establish a prepared interface. Opaque executables receive materialized arguments/environment and may apply additional policy of their own.
++GNAT preserves each delegated program's operation. Swift-generated Clang driver jobs start fresh through the adjacent public wrapper; its Clang importer reads the adjacent compiler's provider configuration, while lowered cc1 jobs do not repeat driver interpretation.
++
++The `importerFlags` metadata names files relative to `nix-support`. Its `driver` configuration preserves native default-header suppression and standard-library choice only with matching patched Clang driver APIs; pass it through `--config` so explicit arguments take precedence.
++Its `libc` and `cxx` files expose explicit provider paths for path-based consumers such as `CPATH`; they do not acquire default suppression or switch with an independent `-stdlib` selection.
++These importer files remain customizable; `cc-cflags` is a separate consumer input. Arbitrary compiler-only additions to `libc-cflags` are not translated for other interpreters.
++
++Tools consuming environment variables directly receive effective values at execution, including `PKG_CONFIG_PATH` and the selected Darwin `SDKROOT`. Original caller values are retained separately so later fresh invocations can change roles while preserving intervening edits.
++An edited projected value becomes the next invocation's complete caller input; appending to it also retains any toolchain paths already in that value.
++Assigning the last projected value again is indistinguishable from leaving it unchanged; salted inputs provide an unambiguous override. `SDKROOT` is an output of SDK selection, not its input.
++The SDK environment is installed before hooks; later hook edits reach the tool and post-link hooks. The private prepared-state encoding does not reconstruct inputs from older exported `FLAGS_SET` caches.
++
++See the [compiler and linker wrapper design](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/wrapper-common/README.md) for native capability gates, argument interpretation, resource bindings, delegation details and remaining limits.
++
+ Similarly, the CC Wrapper follows the Bintools Wrapper in defining standard environment variables with the names of the tools it wraps, for the same reasons described above. Importantly, while it includes a `cc` symlink to the c compiler for portability, the `CC` will be defined using the compiler’s “real name” (i.e. `gcc` or `clang`). This helps lousy build systems that inspect on the name of the compiler rather than run it.
+ 
+ Here are some more packages that provide a setup hook. Since the list of hooks is extensible, this is not an exhaustive list. The mechanism is only to be used as a last resort, so it might cover most uses.
+diff --git a/pkgs/build-support/wrapper-common/README.md b/pkgs/build-support/wrapper-common/README.md
+index 55cc52aa6330..3ecc22025381 100644
+--- a/pkgs/build-support/wrapper-common/README.md
++++ b/pkgs/build-support/wrapper-common/README.md
+@@ -17,10 +17,10 @@ Implementation status:
+   [Native capability](#native-capability).
+ - A native linker prototype was reviewed and withdrawn; see
+   [Consequences for in-progress work](#consequences-for-in-progress-work).
+-- The [generic contract](#decision-generic-contract-native-refinement) is
+-  accepted. Link-mode refinement uses compiler job observation and final classification
+-  in the ld-wrapper. Language and header-suppression interpretation still differ
+-  between native-capable and legacy drivers.
++- Role selection and policy transport apply to native-capable and legacy drivers.
++  Native primary interpretation and default-header bindings refine that shared
++  mechanism. Link policy uses primary option metadata and the compatibility
++  scan described under [Link-mode policy](#link-mode-policy).
+ 
+ Implementation status is separate from producer acceptance; the linked CUDA
+ integration review records exact builds, bounded controls and pending checks.
+@@ -46,7 +46,7 @@ Part of the policy is conditional on the operation:
+ Applying that part correctly requires knowing what the invocation does, which is
+ defined by each driver's own argument grammar.
+ 
+-The previous design failed in three ways:
++The previous design had two problems addressed here:
+ 
+ 1. **It mutated caller inputs.** `add-flags.sh` prepended toolchain defaults to
+    the caller's variables and exported `NIX_CC_WRAPPER_FLAGS_SET_<salt>`. A
+@@ -55,9 +55,11 @@ The previous design failed in three ways:
+ 2. **It classified invocations approximately.** A shell `case` scan over the
+    arguments misreads option operands (`-o -c`), quoting inside response files,
+    forwarded options (`-Wp,-nostdinc`), and driver modes supplied through policy.
+-3. **It decided link-mode policy too early.** `-static-pie` inside a response
+-   file in `NIX_CFLAGS_LINK` still received a dynamic loader, producing an
+-   executable with `PT_INTERP` that crashes.
++
++Link-mode policy has a separate, inherited limit: modes hidden in conditional
++compiler-policy response files or introduced after policy selection can receive
++incompatible loader or RPATH flags. The primary interface does not determine
++final linker output, and this work does not repair that general problem.
+ 
+ ## Constraints
+ 
+@@ -76,7 +78,8 @@ Any design must satisfy all of these:
+ - **Valid invocations stay transparent.** Argument order, response-file grammar,
+   query output (`-print-*`, `-v`, `-dumpmachine`), exit status and the absence of
+   new diagnostics under `-Werror` must match the raw driver, apart from the
+-  intended policy.
++  intended policy. Native framing requires repeatable driver inputs as
++  described under [Primary interpretation and execution](#primary-interpretation-and-execution).
+ - **Roles are not visible in arguments.** One executable can serve BUILD and
+   HOST; invoking it through `CC_FOR_BUILD` does not identify a role.
+ - **Delegation must not lose or duplicate policy.** Multi-job drivers (NVCC,
+@@ -143,16 +146,19 @@ consumer passes them explicitly.
+ 
+ ### Native capability
+ 
+-A compiler package declares `nativePrimaryQuery = "fd-v3"` when its driver
+-implements the primary query. The cc-wrapper constructor then lists the exact
++A compiler package declares `nativePrimaryQuery = "fd-v3-link-policy"` when its driver
++implements the primary query including `link_policy`. The older `fd-v3`
++capability does not guarantee that field. The constructor enables the interface
++only for the exact capability above; other values select the legacy path.
++It lists the exact
+ raw executables it wraps in `nix-support/native-primary-programs`, one store
+ path per line. Capability is keyed by that path, so an override or launcher
+ does not inherit it.
+ 
+ | Compiler | Gate | Native interfaces |
+ | --- | --- | --- |
+-| GCC | ≥ 14, Unix host | primary query (`fd-v3`); `-fdefault-include-map` default-header binding |
+-| Clang | 19–23, Unix host | primary query (`fd-v3`); driver default-header table |
++| GCC | ≥ 14, Unix host | primary query; `-fdefault-include-map` default-header binding |
++| Clang | 19–23, Unix host | primary query; driver default-header table |
+ 
+ The default-header bindings apply on non-Android Linux only. The query uses
+ `nix-primary-v3` records over `NIX_CC_PRIMARY_ARGS_FD` and
+@@ -169,6 +175,15 @@ A conditional channel or a late hook can still change the final native invocatio
+ For example, a C invocation with `NIX_CFLAGS_LINK=--driver-mode=g++` and `NIX_CXXSTDLIB_COMPILE=-c` has no consistent recursive choice: selecting the link channel would select C++ compilation, which would remove the link channel.
+ The primary interpretation therefore excludes the conditional link channel.
+ This describes the requested host operation, not successful execution or every device-packaging job; an archive or CUDA fatbin is not a host image link.
++The query also reports `link_policy=dynamic|static|static-pie` from the primary
++parsed driver options, selecting `static-pie` when that option is present.
++This metadata preserves interpretation
++of ordinary caller response files without adding job construction or decoding
++job output. GCC's existing primary-operation query still walks driver specs
++with command execution suppressed. Specs that depend on files generated by
++those commands can therefore select a different plan during final execution.
++The metadata does not describe conditional
++link channels or final ELF layout.
+ 
+ The primary request must be parseable before conditional default/link fragments and the late hook are inserted.
+ An explicit caller frontend entry bypasses compiler/linker argument contributions (the selected SDK environment is retained); introducing a frontend entry through primary policy is rejected rather than discarding that policy.
+@@ -176,8 +191,13 @@ Consequently, supplying an option's missing operand only through such a fragment
+ The wrapper retains raw caller arguments through hooks and sends ordered argument groups to the native driver for both primary interpretation and final execution.
+ Clang first checks the caller's standalone native frontend entry, including caller response files, without reading policy response files or applying their quoting selectors.
+ For an ordinary driver entry it interprets the original groups using the combined native response-file grammar; selected C++ compile arguments participate in the subsequent primary interpretation.
++The native handler selects immediate actions for both queries and execution; queries skip the selected action's body.
+ Final execution reads the raw groups again, expands response files natively, and positions suffix arguments before a parser-recognized caller `--` boundary.
+ These are separate interpretation epochs, not a promise to read each response file once or freeze its contents across hooks.
++Native framing does not preserve the legacy wrapper's support for one-shot response streams such as FIFOs or piped `@/dev/stdin`; write these arguments to a regular response file first.
++Framed Clang requires repeatable regular response/configuration inputs; `@` response inputs also accept the empty null device and its aliases. This differs from raw Clang as well.
++Its guard covers driver preparation, including initial toolchain discovery; final actions and job construction use the ordinary filesystem. GCC retains its native libiberty response and specs readers; nonregular inputs can fail or block without Clang's explicit guard diagnostic.
++Ordinary source stdin is unaffected, as is `@/dev/stdin` redirected from a regular file.
+ Native unresolved `@file` fallback remains unchanged: the token can name a literal file or become a response file before final execution.
+ Resources needed to parse the primary request must be available then; later changes can change final native behavior but do not retroactively select wrapper policy.
+ Purity and no-native filtering operate at the native expanded-argument boundary, including final hook changes. Clang uses the selected mode's native option visibility, including CL, DXC and Flang, rather than rejecting those modes.
+@@ -260,37 +280,13 @@ expanded arguments.
+ 
+ ## Decision: generic contract, native refinement
+ 
+-Accepted direction (2026-10-13); the current legacy path above has not yet been replaced:
+-
+-1. **The contract is generic.** It is defined by mechanisms that every GCC- or
+-   Clang-family driver already provides, including vendor forks, prebuilt
+-   releases, older versions and the bootstrap compiler.
+-2. **Native capability is a refinement.** It may add exactness for the cases
+-   listed under [Limits](#limits-of-the-generic-tier), but ordinary invocations
+-   must produce the same result with or without it. A compiler override must not
+-   silently change wrapper semantics.
+-3. **The shell scan should be a last resort**, retained only for compilers that
+-   are neither GCC- nor Clang-like.
+-
+-Rationale:
+-
+-- The constraints above make patched compilers the exception rather than the
+-  rule.
+-- Today an override silently switches between two semantic regimes.
+-- The patches span GCC 14–16, Clang 19–23 and Swift's LLVM fork, so each
+-  release needs a rebase.
+-
+-### Generic mechanisms
+-
+-#### Driver observation
+-
+-The implemented generic refinement observes GCC/Clang link jobs before rendering
+-link-mode policy; it does not replace conditional channels with specs or config
+-files. Native queries suppress caller output effects, while legacy drivers use
+-a bounded `-###` dry run. This normally costs one additional driver execution
+-and parses informal job output; the mechanisms and limits are described below.
++Role selection, executable-carried defaults and fresh/prepared delegation share
++one policy transport. Native capability refines primary argument interpretation
++and default-header lookup for the declared executables; other compilers retain
++the legacy path. These paths still differ in argument grammar, purity filtering
++and header suppression. Generic transport does not establish their equivalence.
+ 
+-#### Link-mode policy at the linker
++### Link-mode policy
+ 
+ The compiler and linker have different argument interfaces.
+ The compiler renders main linker inputs for the primary operation and binds a
+@@ -298,163 +294,93 @@ The compiler renders main linker inputs for the primary operation and binds a
+ selected inputs from rendered arguments: if a linker job appears after primary
+ interpretation omitted rendering, the linker renders the selected inputs itself.
+ Compiler-only conditional channels remain governed by primary interpretation.
+-The linker wrapper retains that policy and performs the remaining work: capability-specific hardening, trailing flags, emulation, RPATH discovery, build IDs, and Darwin version handling.
+-For an ordinary link, moving already rendered main flags after compiler-generated arguments would change library resolution; skipping all linker processing would lose the remaining policy.
+-
+-By the time the linker runs, the driver has translated the link mode, whichever
+-channel supplied it.
+-
+-- For `-static-pie`, Clang passes `-static -pie --no-dynamic-linker -z text`.
+-- GCC 15.2's built-in spec passes `-Bstatic -pie --no-dynamic-linker -z text`.
+-- For `-static`, Clang passes `-static`, and GCC 15.3 and 16.2 for
+-  `aarch64-unknown-linux-gnu` pass `-Bstatic`.
+-
+-The common static-PIE signal is `-pie` together with `--no-dynamic-linker`.
+-`-Bstatic` is a per-library toggle, not a property of the entire output. The
+-classifier tracks its push/pop state and preceding potentially dynamic library
+-inputs; a final `-Bstatic` does not erase a DSO already selected earlier. It
+-uses an explicit linker option/operand table and retains the order of output-mode
+-and loader selections. The table distinguishes GNU and lld aliases; it does not
+-replace either linker's parser.
+-
+-Compiler observation and execution share raw linker-policy rendering. Genuine
+-`-L/…` options retain their compiler-visible search channel (including GCC specs
+-matching); other options' operands stay in the linker channel. Linker purity
+-filtering and NVCC's device-library projection also preserve these known operand
+-boundaries. The linker flavor comes from each wrapper's constructor, with
+-recognized executable overrides refined at invocation time.
+-Selector scans preserve known driver and linker operand boundaries: an output
+-filename such as `-fuse-ld=lld` does not select a different linker.
+-
+-**Accepted inference limit:** a dynamic-mode `-lfoo` followed by `-Bstatic` may
+-have selected a DSO, only an archive, or an unused as-needed library. Without
+-resolving linker searches/scripts or executing the linker, the wrapper retains
+-dynamic policy conservatively. GNU ld ignores a loader on an actual static
+-executable; lld can retain it in this ambiguous case. Explicit earlier DSOs keep
+-the loader, while explicit `.a` inputs and `-l:*.a` do not create this ambiguity.
+-
+-The linkers agree on precedence but not on static output:
+-
+-- In both lld (`getDynamicLinker`) and GNU ld (`parse_args` in `ld/lexsup.c`),
+-  the last of `-dynamic-linker` and `--no-dynamic-linker` wins.
+-- Given a loader, GNU ld omits it from a static executable, but lld records it,
+-  and the executable crashes.
+-- A glibc static PIE with any RPATH crashes at startup. In a static non-PIE
+-  executable an RPATH has no effect.
+-- Neither linker records a loader in a shared library.
+-
+-A loader the compiler wrapper passes through `-Wl` reaches the linker after the
+-driver's own `--no-dynamic-linker`, so it wins; that is the static-PIE defect.
+-The RPATH entries it renders from `NIX_LDFLAGS` have the same problem, and
+-stdenv's `setup.sh` adds `-rpath $out/lib` there in every build unless
+-`NIX_NO_SELF_RPATH` is set.
+-
+-**Implemented in the ld-wrapper.** The ld-wrapper classifies the output from
+-the ordered arguments it will pass, ignoring the loader the compiler wrapper
+-rendered when inferring the mode. This includes fresh BEFORE/MAIN policy and
+-trailing AFTER policy in their execution positions.
+-
+-- On a link continuation, it removes that loader from a static executable, and
+-  also the rendered BEFORE/MAIN policy RPATH entries from a static PIE. It
+-  matches BEFORE contributions from the front and MAIN contributions from the
+-  back, preserving the order of equal caller RPATHs. Alias interpretation
+-  follows the declared linker: GNU `-R`/`--just-symbols` denote runtime paths
+-  for directories or nonexistent paths, preserving existing symbol files; lld
+-  treats `-R` as RPATH even for existing files, and long `--just-symbols` as
+-  symbol-file input, retaining missing-file errors. Known `ld.lld`, `ld.bfd`
+-  and `ld.gold` overrides select their declared flavor. Unknown explicit linker
+-  interfaces skip ambiguous aliases while canonical `-rpath`/`--rpath` policy
+-  remains handled. Option-shaped operands remain operands.
+-- A fresh invocation, or a continuation without rendered main flags, renders its
+-  selected policy for the classified mode.
+-- The compiler wrapper's guess (`wrapper_NIX_LINK_TYPE`) now only records what
+-  the compiler wrapper rendered.
+-
+-**Compiler-side observation.** Before rendering the loader and RPATHs, the
+-wrapper obtains parsed GCC/Clang link jobs, including modes supplied through
+-specs, configurations and response files. This also covers an unwrapped linker.
+-Native-capable drivers use the FD-v3 query with private temporary outputs and
+-optional `NIX_CC_PRIMARY_SHOW_JOBS=1`; it suppresses caller output effects and
+-prints jobs when safe host-only observation is available. Clang declines job
+-construction for CUDA/HIP sources and offload, OpenMP or SYCL requests to avoid
+-discovery helpers, retaining primary metadata and the compatibility mode scan.
+-Older FD-v3 producers without job reporting also retain that scan.
+-
+-Legacy Clang uses `-###`, redirecting its compilation-database and serialized
+-diagnostic outputs into the private observation directory, including options
+-hidden in configurations; nonempty `CCC_OVERRIDE_OPTIONS` disables observation
+-because it can rewrite away `-###`. Legacy GNU skips observation for known immediate
+-logging/truncation effects and opaque response-file inputs. Custom specs can
+-have opaque effects which that legacy path cannot sandbox or guarantee equivalent.
+-
+-The observer decodes complete quoted records, including multiline GCC option
+-summaries, without evaluating shell text. For `collect2`, selector recognition
+-follows the reported GCC generation, assuming modern behavior if unrecognized,
+-while mode classification omits its consumed private
+-options; its operand boundaries differ from the final linker's.
+-It recognizes link jobs and applies `checkLinkerLinkType` to their lowered arguments. If native
+-linker discovery changes the MAIN policy's compiler/linker translation, it
+-observes that rendering once more and retains its translation choice for
+-execution. This is bounded refinement, not fixed-point iteration: specs can
+-make linker selection depend on compiler-visible search paths. For static
+-PIE, compiler policy filtering also removes visible forwarded RPATH options in
+-`-Wl` and `-Xlinker` forms while retaining unrelated operands and explicit caller arguments.
+-
+-**Limits.** Unknown drivers, opaque launchers, unsuccessful observations and
+-unrecognized job formats retain the compatibility mode scan. Late wrapper hooks
+-run after observation and can still change the mode. A wrapped linker sees the
+-resulting arguments; an unwrapped linker retains the previously rendered policy.
+-This correction does not restore contributions filtered before a hook: changing
+-static PIE into another mode requires the hook to supply any newly needed flags.
+-An RPATH hidden inside an opaque `NIX_CFLAGS_LINK` `@policy` response file can
+-survive even when observation identifies static PIE: the shell sanitizer cannot
+-rewrite the raw file using the native response grammar, and the receiving linker
+-tracks rendered `NIX_LDFLAGS` contributions rather than that compiler-channel
+-file. This limit applies with a wrapped linker too. Response files are not
+-rewritten, and explicit caller RPATHs remain the caller's responsibility.
+-Observation refines link mode only; it does not replace legacy
+-language/header-suppression parsing
+-or prove native/legacy equivalence.
+-
+-### Limits of the generic tier
+-
+-These still require native cooperation:
+-
+-- **Replacing the default header providers with native semantics.** This means
+-  keeping `-nostdinc` (including `-Wp,-nostdinc`), search-group order,
+-  system-header classification and `#include_next` behavior.
+-  - Clang has no runtime interface for this.
+-  - A GCC spec guarded by `nostdinc` misses `-Wp,-nostdinc`, because the
+-    frontend applies that option.
+-  - The requirement exists because Nixpkgs selects libc separately from the
+-    compiler. Self-contained vendor toolchains find their own headers.
+-- **Per-argument provenance through native response-file expansion.** Filtering
+-  expanded caller arguments needs native ownership information. Current RPATH
+-  cleanup instead matches known rendered policy contributions; it does not track
+-  arbitrary provenance through opaque response files or driver transformations.
+-
+-### Consequences for in-progress work
+-
+-- **The native linker prototype was withdrawn.** The
+-  [pre-rebase design](https://github.com/ConnorBaker/nixpkgs/blob/e58dcdca81f2830a83491cb3f1c9376924d07ddf/pkgs/build-support/wrapper-common/README.md)
+-  records its linker/version, multilib and delegation failures. Its all-job origin
+-  labels were withdrawn too; current filtering preserves ownership only in the
+-  native streams described above.
+-- **The legacy shell classification should be replaced** for GCC- and
+-  Clang-family drivers by driver-interpreted channels, with or without `-###`.
+-- **The native and generic paths must agree on ordinary inputs.** Known
+-  divergence: where purity and no-native filtering apply.
+-
+-### Open questions
+-
+-- Whether driver-interpreted channels can replace legacy `-###` observation.
+-  Nixpkgs' Clang has no driver-conditioned loader, and per-invocation RPATH
+-  entries do not fit a packaged specs file; the current implementation uses
+-  observation plus the wrapped-linker boundary.
+-- How a constructor identifies a GCC- or Clang-family driver. The existing
+-  `isGNU` and `isClang` metadata covers Nixpkgs-built compilers; vendor forks
+-  need an explicit declaration.
+-- Whether each role should get its own executable, so that `CC_FOR_BUILD`
+-  selects BUILD policy without relying on the environment.
+-- Darwin (ld64) and MinGW, where the native frames' POSIX descriptors are not
+-  available.
++The linker wrapper performs the remaining work: capability-specific hardening,
++trailing flags, emulation, RPATH discovery, build IDs and Darwin version handling.
++Moving already rendered main flags after compiler-generated arguments would
++change library resolution; skipping all linker processing would lose this work.
++
++The native query reports primary driver option policy using GCC's existing spec
++predicates after language and self-spec adjustment, or Clang's parsed argument
++list after configuration loading. Ordinary caller response files use the native
++grammar. This is a bounded part of primary interpretation: the query does not
++construct jobs to inspect lowered linker arguments.
++
++For link-policy rendering, the compiler scans BEFORE linker flags, the primary
++policy marker (or legacy caller arguments), conditional compiler link flags and
++main linker flags in that order. The compatibility scan recognizes literal
++`-static` and `-static-pie` tokens; the last recognized token wins. The legacy
++path uses its existing response-file expansion where available. This scan is
++not an option parser and can mistake an option's operand for a mode.
++A link continuation reuses the mode for which the compiler rendered its flags.
++A fresh linker or an unrendered continuation applies the same literal scan to
++its arguments. The linker does not reinterpret lowered `-Bstatic`/`-pie` modes
++or remove a previously rendered loader or RPATH by matching its value.
++
++Raw linker-policy rendering preserves known operand boundaries. Genuine
++`-L/…` options retain their compiler-visible search channel; another option's
++`-L/…` operand stays in the linker channel. Linker purity filtering and NVCC's
++device-library projection use the same bounded option/operand table.
++Compiler-visible `-L` paths precede the driver's built-in search paths;
++forwarding every path only to the linker would change library precedence.
++The table distinguishes declared BFD, gold and lld aliases; recognized raw
++linker overrides can
++select their flavor at the prepared linker boundary. It does not discover a
++different linker selected inside opaque compiler transformations.
++
++For a selected `static-pie` policy, raw policy RPATH filtering handles
++`-rpath`/`--rpath`, including their `=value` forms, without consuming another
++option's operand. Ambiguous `-R`/`--just-symbols` forms remain intact: BFD, gold
++and lld differ, and a compiler-selected linker can differ from the declared
++one before the raw linker boundary is reached. These flags retain the native
++linker's symbol-import or RPATH semantics, including errors and RPATHs that can
++make a glibc static PIE fail at startup. The wrapper does not inspect filesystem
++state to reinterpret them. Opaque compiler channels and response files are not
++translated into a complete linker argument stream.
++Compiler link groups retain the historical, narrower filter for a literal
++`-rpath` and its following token; they are not parsed as raw linker options.
++For example, a compiler's `-include -Rheader.h` remains intact. An operand
++spelled `-rpath` can still be consumed by the historical token filter.
++Forwarded or aliased RPATHs in those opaque compiler groups are outside it.
++
++#### Remaining link-policy limits
++
++These limits are not repaired by the role/header changes:
++
++- A mode introduced in a conditional `NIX_CFLAGS_LINK` response/configuration,
++  an arbitrary link spec or a late hook can leave earlier loader/RPATH policy
++  unchanged. Response files are not rewritten, and conditional channels do not
++  recursively select primary policy.
++- The scan does not determine final ELF program headers. Linker scripts and
++  final emulation can change output layout or ABI independently of the selected
++  wrapper. A script discarding `.interp` can leave RPATHs in a glibc static PIE,
++  causing startup failure. The wrapper's selected loader need not match a
++  different final emulation.
++- Linkers differ when given a loader for a static executable: GNU ld normally
++  omits it, while lld can retain it. A glibc static PIE with RPATHs can fail at
++  startup. Policy selection, including automatic RPATH discovery, does not
++  establish that every transformed link avoids these conditions.
++- Explicit caller RPATHs and compiler/linker built-in defaults retain their own
++  semantics. The wrapper does not trace their provenance or infer which equal
++  argument belongs to a caller, a driver or a policy producer.
++- Selecting a different or unwrapped linker does not supply its target ABI or
++  alias grammar to the compiler wrapper. Constructor metadata is not a promise
++  about arbitrary executable overrides.
++
++### Native cooperation and future changes
++
++Default-header replacement still requires native cooperation to retain frontend
++suppression, native search groups, system-header classification and
++`#include_next`. A GCC driver spec guarded by `nostdinc` misses forwarded
++`-Wp,-nostdinc`; Clang's driver and frontend apply suppression at different
++stages. Binding the original providers is separate from link-mode policy.
++Native caller ownership also supports filtering through response expansion and
++the supported forwarding streams; it does not establish general provenance
++through arbitrary configurations, specs or plugins.
++
++The [pre-rebase design](https://github.com/ConnorBaker/nixpkgs/blob/e58dcdca81f2830a83491cb3f1c9376924d07ddf/pkgs/build-support/wrapper-common/README.md)
++records the withdrawn native linker prototype and its linker/version, multilib
++and delegation failures. Compiler job observation and destructive final-link
++reclassification are also excluded from this implementation. A future change
++to linker defaults needs a separate producer/receiver contract that preserves
++contribution order, public overrides, selected libc and unknown-tool fallback;
++the present transport/header changes do not depend on that work.
+diff --git a/pkgs/development/cuda-modules/review/README.md b/pkgs/development/cuda-modules/review/README.md
 new file mode 100644
-index 000000000000..216470cbfc53
+index 000000000000..071530b185c4
 --- /dev/null
-+++ b/pkgs/development/python-modules/torch/source/nnpack-psimd-array-contracts.patch
-@@ -0,0 +1,771 @@
-+From 414a726354278ac2e01ceca7881fa05b1a41cd84 Mon Sep 17 00:00:00 2001
-+From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Thu, 8 Oct 2026 22:17:50 -0700
-+Subject: [PATCH] NNPACK: respect FFT array extents and derive guarded row
-+ addresses
++++ b/pkgs/development/cuda-modules/review/README.md
+@@ -0,0 +1,113 @@
++# CUDA integration validation
 +
-+Preserve flat tile construction, alias-safe real helpers, and deferred pointer formation. Derive each AoS load offset from the logical row and selected half base rather than maintaining mutable integer cursors. Arithmetic and public transform signatures remain unchanged. Based on NNPACK c07e3a0400713d546e0dea2d5466dd22ea389c73.
++Package-owned tests are the permanent regressions. `rebuild.nix` selects a CUDA
++release and platform pair for integration packages, public interfaces and
++compiler regressions. Defaults are CUDA 13.4, an x86-64 builder, an AArch64 HOST
++and SM 121a; `--arg cross false` selects native x86-64 and SM 89.
 +
-+Assisted-by: Codex (gpt-6-astra)
-+Assisted-by: Codex (gpt-6.1-sol)
-+---
-+ .../NNPACK/src/psimd/2d-fourier-16x16.c       | 73 ++++++++-------
-+ third_party/NNPACK/src/psimd/2d-fourier-8x8.c | 57 +++++++-----
-+ third_party/NNPACK/src/psimd/fft/aos.h        | 92 ++++++++-----------
-+ third_party/NNPACK/src/psimd/fft/real.h       | 26 ++++--
-+ 4 files changed, 126 insertions(+), 122 deletions(-)
++Use the existing Tribuchet hub's store so it schedules builds on its registered
++workers. These examples select bounded targets before the full integration:
 +
-+diff --git a/third_party/NNPACK/src/psimd/2d-fourier-16x16.c b/third_party/NNPACK/src/psimd/2d-fourier-16x16.c
-+index c165524..9e0af5d 100644
-+--- a/third_party/NNPACK/src/psimd/2d-fourier-16x16.c
-++++ b/third_party/NNPACK/src/psimd/2d-fourier-16x16.c
-+@@ -14,6 +14,7 @@
-+ 
-+ union NNP_SIMD_ALIGN block16x16 {
-+ 	float as_float[16][16];
-++	float as_float_flat[256];
-+ 	psimd_f32 as_psimd_f32[16][4];
-+ };
-+ 
-+@@ -28,6 +29,7 @@ void nnp_fft16x16_with_offset__psimd(
-+ 	const uint32_t simd_width = 4;
-+ 	const uint32_t block_size = 16;
-+ 	transform_stride /= sizeof(float);
-++	size_t transform_offset = 0;
-+ 
-+ 	union block16x16 block;
-+ 	if (column_count >= simd_width) {
-+@@ -35,7 +37,7 @@ void nnp_fft16x16_with_offset__psimd(
-+ 		const uint32_t column_end = column_offset + column_count;
-+ 		const uint32_t zero_column_start = column_end & (-simd_width);
-+ 		if (column_offset + simd_width >= zero_column_start) {
-+-			float *restrict block_data = &block.as_float[0][0];
-++			float *block_data = &block.as_float_flat[0];
-+ 			for (uint32_t i = 0; i < block_size * block_size / (2 * simd_width); i++) {
-+ 				psimd_store_f32(block_data,              zero);
-+ 				psimd_store_f32(block_data + simd_width, zero);
-+@@ -44,17 +46,21 @@ void nnp_fft16x16_with_offset__psimd(
-+ 		} else {
-+ 			for (uint32_t row = 0; row < block_size; row++) {
-+ 				for (uint32_t column = 0; column < column_end; column += simd_width) {
-+-					psimd_store_f32(&block.as_float[row][column], zero);
-++					psimd_store_f32(&block.as_float_flat[row * 16 + column], zero);
-+ 				}
-+ 				for (uint32_t column = zero_column_start; column < block_size; column += simd_width) {
-+-					psimd_store_f32(&block.as_float[row][column], zero);
-++					psimd_store_f32(&block.as_float_flat[row * 16 + column], zero);
-+ 				}
-+ 			}
-+ 		}
-+ 
-+ 		const float *restrict row0 = data;
-+-		const float *restrict row8 = data + doz(block_size / 2, row_offset) * data_stride;
-+-		float* restrict output = &block.as_float[0][column_offset];
-++		/* An absent high half must not form a pointer beyond the input. */
-++		const float *restrict row8 = data;
-++		if (row_offset + row_count > block_size / 2) {
-++			row8 += doz(block_size / 2, row_offset) * data_stride;
-++		}
-++		float* output = &block.as_float_flat[column_offset];
-+ 		do {
-+ 			const uint32_t column_block = min(column_count, simd_width);
-+ 			row0 += column_block;
-+@@ -69,7 +75,7 @@ void nnp_fft16x16_with_offset__psimd(
-+ 		} while (column_count != 0);
-+ 	} else {
-+ 		const psimd_f32 zero = psimd_zero_f32();
-+-		float *restrict block_data = &block.as_float[0][0];
-++		float *block_data = &block.as_float_flat[0];
-+ 		for (uint32_t i = 0; i < block_size * block_size / (2 * simd_width); i++) {
-+ 			psimd_store_f32(block_data,              zero);
-+ 			psimd_store_f32(block_data + simd_width, zero);
-+@@ -84,9 +90,9 @@ void nnp_fft16x16_with_offset__psimd(
-+ 
-+ 		const uint32_t column = min(column_offset, block_size - simd_width);
-+ 		psimd_fft16_real_f32(
-+-			&block.as_float[row_offset][column], &block.as_float[max(row_offset, block_size / 2)][column],
-++			&block.as_float_flat[row_offset * 16 + column], &block.as_float_flat[max(row_offset, block_size / 2) * 16 + column],
-+ 			block_size, row_offset, row_count,
-+-			&block.as_float[0][column], block_size);
-++			&block.as_float_flat[column], block_size);
-+ 	}
-+ 
-+ 	psimd_fft16_dualreal_f32(
-+@@ -101,9 +107,9 @@ void nnp_fft16x16_with_offset__psimd(
-+ 
-+ 	for (size_t row = 0; row < block_size; row += 2) {
-+ 		for (size_t column = 0; column < block_size / simd_width; column += 1) {
-+-			psimd_store_f32(transform ,             block.as_psimd_f32[row][column]);
-+-			psimd_store_f32(transform + simd_width, block.as_psimd_f32[row + 1][column]);
-+-			transform += transform_stride;
-++			psimd_store_f32(transform + transform_offset,             block.as_psimd_f32[row][column]);
-++			psimd_store_f32(transform + transform_offset + simd_width, block.as_psimd_f32[row + 1][column]);
-++			transform_offset += transform_stride;
-+ 		}
-+ 	}
-+ }
-+@@ -117,13 +123,14 @@ void nnp_ifft16x16_with_offset__psimd(
-+ 	uint32_t row_offset, uint32_t column_offset)
-+ {
-+ 	transform_stride /= sizeof(float);
-++	size_t transform_offset = 0;
-+ 
-+ 	union block16x16 block;
-+ 	for (size_t row = 0; row < 16; row += 2) {
-+ 		for (size_t column = 0; column < 4; column += 1) {
-+-			block.as_psimd_f32[row][column] = psimd_load_f32(transform + 0);
-+-			block.as_psimd_f32[row + 1][column] = psimd_load_f32(transform + 4);
-+-			transform += transform_stride;
-++			block.as_psimd_f32[row][column] = psimd_load_f32(transform + transform_offset + 0);
-++			block.as_psimd_f32[row + 1][column] = psimd_load_f32(transform + transform_offset + 4);
-++			transform_offset += transform_stride;
-+ 		}
-+ 	}
-+ 
-+@@ -141,7 +148,7 @@ void nnp_ifft16x16_with_offset__psimd(
-+ 		block.as_psimd_f32[ 4][0], block.as_psimd_f32[ 5][0], block.as_psimd_f32[ 6][0], block.as_psimd_f32[ 7][0],
-+ 		block.as_psimd_f32[ 8][0], block.as_psimd_f32[ 9][0], block.as_psimd_f32[10][0], block.as_psimd_f32[11][0],
-+ 		block.as_psimd_f32[12][0], block.as_psimd_f32[13][0], block.as_psimd_f32[14][0], block.as_psimd_f32[15][0],
-+-		&block.as_float[0][0], &block.as_float[8][0], 16);
-++		&block.as_float_flat[0], &block.as_float_flat[128], 16);
-+ 	const uint32_t column_end = column_offset + column_count;
-+ 	if (column_end > 4) {
-+ 		psimd_ifft16_real_f32(
-+@@ -149,21 +156,21 @@ void nnp_ifft16x16_with_offset__psimd(
-+ 			block.as_psimd_f32[ 4][1], block.as_psimd_f32[ 5][1], block.as_psimd_f32[ 6][1], block.as_psimd_f32[ 7][1],
-+ 			block.as_psimd_f32[ 8][1], block.as_psimd_f32[ 9][1], block.as_psimd_f32[10][1], block.as_psimd_f32[11][1],
-+ 			block.as_psimd_f32[12][1], block.as_psimd_f32[13][1], block.as_psimd_f32[14][1], block.as_psimd_f32[15][1],
-+-			&block.as_float[0][4], &block.as_float[8][4], 16);
-++			&block.as_float_flat[4], &block.as_float_flat[132], 16);
-+ 		if (column_end > 8) {
-+ 			psimd_ifft16_real_f32(
-+ 				block.as_psimd_f32[ 0][2], block.as_psimd_f32[ 1][2], block.as_psimd_f32[ 2][2], block.as_psimd_f32[ 3][2],
-+ 				block.as_psimd_f32[ 4][2], block.as_psimd_f32[ 5][2], block.as_psimd_f32[ 6][2], block.as_psimd_f32[ 7][2],
-+ 				block.as_psimd_f32[ 8][2], block.as_psimd_f32[ 9][2], block.as_psimd_f32[10][2], block.as_psimd_f32[11][2],
-+ 				block.as_psimd_f32[12][2], block.as_psimd_f32[13][2], block.as_psimd_f32[14][2], block.as_psimd_f32[15][2],
-+-				&block.as_float[0][8], &block.as_float[8][8], 16);
-++				&block.as_float_flat[8], &block.as_float_flat[136], 16);
-+ 			if (column_end > 12) {
-+ 				psimd_ifft16_real_f32(
-+ 					block.as_psimd_f32[ 0][3], block.as_psimd_f32[ 1][3], block.as_psimd_f32[ 2][3], block.as_psimd_f32[ 3][3],
-+ 					block.as_psimd_f32[ 4][3], block.as_psimd_f32[ 5][3], block.as_psimd_f32[ 6][3], block.as_psimd_f32[ 7][3],
-+ 					block.as_psimd_f32[ 8][3], block.as_psimd_f32[ 9][3], block.as_psimd_f32[10][3], block.as_psimd_f32[11][3],
-+ 					block.as_psimd_f32[12][3], block.as_psimd_f32[13][3], block.as_psimd_f32[14][3], block.as_psimd_f32[15][3],
-+-					&block.as_float[0][12], &block.as_float[8][12], 16);
-++					&block.as_float_flat[12], &block.as_float_flat[140], 16);
-+ 			}
-+ 		}
-+ 	}
-+@@ -184,13 +191,14 @@ void nnp_ifft16x16_with_bias__psimd(
-+ 	uint32_t row_count, uint32_t column_count)
-+ {
-+ 	transform_stride /= sizeof(float);
-++	size_t transform_offset = 0;
-+ 
-+ 	union block16x16 block;
-+ 	for (size_t row = 0; row < 16; row += 2) {
-+ 		for (size_t column = 0; column < 4; column += 1) {
-+-			block.as_psimd_f32[row][column] = psimd_load_f32(transform + 0);
-+-			block.as_psimd_f32[row + 1][column] = psimd_load_f32(transform + 4);
-+-			transform += transform_stride;
-++			block.as_psimd_f32[row][column] = psimd_load_f32(transform + transform_offset + 0);
-++			block.as_psimd_f32[row + 1][column] = psimd_load_f32(transform + transform_offset + 4);
-++			transform_offset += transform_stride;
-+ 		}
-+ 	}
-+ 
-+@@ -210,28 +218,28 @@ void nnp_ifft16x16_with_bias__psimd(
-+ 		block.as_psimd_f32[ 4][0], block.as_psimd_f32[ 5][0], block.as_psimd_f32[ 6][0], block.as_psimd_f32[ 7][0],
-+ 		block.as_psimd_f32[ 8][0], block.as_psimd_f32[ 9][0], block.as_psimd_f32[10][0], block.as_psimd_f32[11][0],
-+ 		block.as_psimd_f32[12][0], block.as_psimd_f32[13][0], block.as_psimd_f32[14][0], block.as_psimd_f32[15][0],
-+-		&block.as_float[0][0], &block.as_float[8][0], 16);
-++		&block.as_float_flat[0], &block.as_float_flat[128], 16);
-+ 	if (column_count > 4) {
-+ 		psimd_ifft16_real_f32(
-+ 			block.as_psimd_f32[ 0][1], block.as_psimd_f32[ 1][1], block.as_psimd_f32[ 2][1], block.as_psimd_f32[ 3][1],
-+ 			block.as_psimd_f32[ 4][1], block.as_psimd_f32[ 5][1], block.as_psimd_f32[ 6][1], block.as_psimd_f32[ 7][1],
-+ 			block.as_psimd_f32[ 8][1], block.as_psimd_f32[ 9][1], block.as_psimd_f32[10][1], block.as_psimd_f32[11][1],
-+ 			block.as_psimd_f32[12][1], block.as_psimd_f32[13][1], block.as_psimd_f32[14][1], block.as_psimd_f32[15][1],
-+-			&block.as_float[0][4], &block.as_float[8][4], 16);
-++			&block.as_float_flat[4], &block.as_float_flat[132], 16);
-+ 		if (column_count > 8) {
-+ 			psimd_ifft16_real_f32(
-+ 				block.as_psimd_f32[ 0][2], block.as_psimd_f32[ 1][2], block.as_psimd_f32[ 2][2], block.as_psimd_f32[ 3][2],
-+ 				block.as_psimd_f32[ 4][2], block.as_psimd_f32[ 5][2], block.as_psimd_f32[ 6][2], block.as_psimd_f32[ 7][2],
-+ 				block.as_psimd_f32[ 8][2], block.as_psimd_f32[ 9][2], block.as_psimd_f32[10][2], block.as_psimd_f32[11][2],
-+ 				block.as_psimd_f32[12][2], block.as_psimd_f32[13][2], block.as_psimd_f32[14][2], block.as_psimd_f32[15][2],
-+-				&block.as_float[0][8], &block.as_float[8][8], 16);
-++				&block.as_float_flat[8], &block.as_float_flat[136], 16);
-+ 			if (column_count > 12) {
-+ 				psimd_ifft16_real_f32(
-+ 					block.as_psimd_f32[ 0][3], block.as_psimd_f32[ 1][3], block.as_psimd_f32[ 2][3], block.as_psimd_f32[ 3][3],
-+ 					block.as_psimd_f32[ 4][3], block.as_psimd_f32[ 5][3], block.as_psimd_f32[ 6][3], block.as_psimd_f32[ 7][3],
-+ 					block.as_psimd_f32[ 8][3], block.as_psimd_f32[ 9][3], block.as_psimd_f32[10][3], block.as_psimd_f32[11][3],
-+ 					block.as_psimd_f32[12][3], block.as_psimd_f32[13][3], block.as_psimd_f32[14][3], block.as_psimd_f32[15][3],
-+-					&block.as_float[0][12], &block.as_float[8][12], 16);
-++					&block.as_float_flat[12], &block.as_float_flat[140], 16);
-+ 			}
-+ 		}
-+ 	}
-+@@ -251,13 +259,14 @@ void nnp_ifft16x16_with_bias_with_relu__psimd(
-+ 	uint32_t row_count, uint32_t column_count)
-+ {
-+ 	transform_stride /= sizeof(float);
-++	size_t transform_offset = 0;
-+ 
-+ 	union block16x16 block;
-+ 	for (size_t row = 0; row < 16; row += 2) {
-+ 		for (size_t column = 0; column < 4; column += 1) {
-+-			block.as_psimd_f32[row][column] = psimd_load_f32(transform + 0);
-+-			block.as_psimd_f32[row + 1][column] = psimd_load_f32(transform + 4);
-+-			transform += transform_stride;
-++			block.as_psimd_f32[row][column] = psimd_load_f32(transform + transform_offset + 0);
-++			block.as_psimd_f32[row + 1][column] = psimd_load_f32(transform + transform_offset + 4);
-++			transform_offset += transform_stride;
-+ 		}
-+ 	}
-+ 
-+@@ -277,28 +286,28 @@ void nnp_ifft16x16_with_bias_with_relu__psimd(
-+ 		block.as_psimd_f32[ 4][0], block.as_psimd_f32[ 5][0], block.as_psimd_f32[ 6][0], block.as_psimd_f32[ 7][0],
-+ 		block.as_psimd_f32[ 8][0], block.as_psimd_f32[ 9][0], block.as_psimd_f32[10][0], block.as_psimd_f32[11][0],
-+ 		block.as_psimd_f32[12][0], block.as_psimd_f32[13][0], block.as_psimd_f32[14][0], block.as_psimd_f32[15][0],
-+-		&block.as_float[0][0], &block.as_float[8][0], 16);
-++		&block.as_float_flat[0], &block.as_float_flat[128], 16);
-+ 	if (column_count > 4) {
-+ 		psimd_ifft16_real_f32(
-+ 			block.as_psimd_f32[ 0][1], block.as_psimd_f32[ 1][1], block.as_psimd_f32[ 2][1], block.as_psimd_f32[ 3][1],
-+ 			block.as_psimd_f32[ 4][1], block.as_psimd_f32[ 5][1], block.as_psimd_f32[ 6][1], block.as_psimd_f32[ 7][1],
-+ 			block.as_psimd_f32[ 8][1], block.as_psimd_f32[ 9][1], block.as_psimd_f32[10][1], block.as_psimd_f32[11][1],
-+ 			block.as_psimd_f32[12][1], block.as_psimd_f32[13][1], block.as_psimd_f32[14][1], block.as_psimd_f32[15][1],
-+-			&block.as_float[0][4], &block.as_float[8][4], 16);
-++			&block.as_float_flat[4], &block.as_float_flat[132], 16);
-+ 		if (column_count > 8) {
-+ 			psimd_ifft16_real_f32(
-+ 				block.as_psimd_f32[ 0][2], block.as_psimd_f32[ 1][2], block.as_psimd_f32[ 2][2], block.as_psimd_f32[ 3][2],
-+ 				block.as_psimd_f32[ 4][2], block.as_psimd_f32[ 5][2], block.as_psimd_f32[ 6][2], block.as_psimd_f32[ 7][2],
-+ 				block.as_psimd_f32[ 8][2], block.as_psimd_f32[ 9][2], block.as_psimd_f32[10][2], block.as_psimd_f32[11][2],
-+ 				block.as_psimd_f32[12][2], block.as_psimd_f32[13][2], block.as_psimd_f32[14][2], block.as_psimd_f32[15][2],
-+-				&block.as_float[0][8], &block.as_float[8][8], 16);
-++				&block.as_float_flat[8], &block.as_float_flat[136], 16);
-+ 			if (column_count > 12) {
-+ 				psimd_ifft16_real_f32(
-+ 					block.as_psimd_f32[ 0][3], block.as_psimd_f32[ 1][3], block.as_psimd_f32[ 2][3], block.as_psimd_f32[ 3][3],
-+ 					block.as_psimd_f32[ 4][3], block.as_psimd_f32[ 5][3], block.as_psimd_f32[ 6][3], block.as_psimd_f32[ 7][3],
-+ 					block.as_psimd_f32[ 8][3], block.as_psimd_f32[ 9][3], block.as_psimd_f32[10][3], block.as_psimd_f32[11][3],
-+ 					block.as_psimd_f32[12][3], block.as_psimd_f32[13][3], block.as_psimd_f32[14][3], block.as_psimd_f32[15][3],
-+-					&block.as_float[0][12], &block.as_float[8][12], 16);
-++					&block.as_float_flat[12], &block.as_float_flat[140], 16);
-+ 			}
-+ 		}
-+ 	}
-+diff --git a/third_party/NNPACK/src/psimd/2d-fourier-8x8.c b/third_party/NNPACK/src/psimd/2d-fourier-8x8.c
-+index dd8d65e..4f97362 100644
-+--- a/third_party/NNPACK/src/psimd/2d-fourier-8x8.c
-++++ b/third_party/NNPACK/src/psimd/2d-fourier-8x8.c
-+@@ -14,6 +14,7 @@
-+ 
-+ union NNP_SIMD_ALIGN block8x8 {
-+ 	float as_float[8][8];
-++	float as_float_flat[64];
-+ 	psimd_f32 as_psimd_f32[8][2];
-+ };
-+ 
-+@@ -28,11 +29,12 @@ void nnp_fft8x8_with_offset__psimd(
-+ 	const uint32_t simd_width = 4;
-+ 	const uint32_t block_size = 8;
-+ 	transform_stride /= sizeof(float);
-++	size_t transform_offset = 0;
-+ 
-+ 	union block8x8 block;
-+ 	if (column_count >= simd_width) {
-+ 		const psimd_f32 zero = psimd_zero_f32();
-+-		float *restrict block_data = &block.as_float[0][0];
-++		float *block_data = &block.as_float_flat[0];
-+ 		const uint32_t column_end = column_offset + column_count;
-+ 		if (column_offset != 0 && column_end != block_size) {
-+ 			for (uint32_t row = 0; row < block_size; row++) {
-+@@ -55,8 +57,12 @@ void nnp_fft8x8_with_offset__psimd(
-+ 		}
-+ 
-+ 		const float *restrict row0 = data;
-+-		const float *restrict row4 = data + doz(block_size / 2, row_offset) * data_stride;
-+-		float* restrict output = &block.as_float[0][column_offset];
-++		/* An absent high half must not form a pointer beyond the input. */
-++		const float *restrict row4 = data;
-++		if (row_offset + row_count > block_size / 2) {
-++			row4 += doz(block_size / 2, row_offset) * data_stride;
-++		}
-++		float* output = &block.as_float_flat[column_offset];
-+ 		do {
-+ 			const uint32_t column_block = min(column_count, simd_width);
-+ 			row0 += column_block;
-+@@ -71,7 +77,7 @@ void nnp_fft8x8_with_offset__psimd(
-+ 		} while (column_count != 0);
-+ 	} else {
-+ 		const psimd_f32 zero = psimd_zero_f32();
-+-		float *restrict block_data = &block.as_float[0][0];
-++		float *block_data = &block.as_float_flat[0];
-+ 		for (uint32_t row = 0; row < block_size; row++) {
-+ 			psimd_store_f32(block_data,              zero);
-+ 			psimd_store_f32(block_data + simd_width, zero);
-+@@ -86,9 +92,9 @@ void nnp_fft8x8_with_offset__psimd(
-+ 
-+ 		const uint32_t column = min(column_offset, block_size - simd_width);
-+ 		psimd_fft8_real_f32(
-+-			&block.as_float[row_offset][column], &block.as_float[max(row_offset, block_size / 2)][column],
-++			&block.as_float_flat[row_offset * 8 + column], &block.as_float_flat[max(row_offset, block_size / 2) * 8 + column],
-+ 			block_size, row_offset, row_count,
-+-			&block.as_float[0][column], block_size);
-++			&block.as_float_flat[column], block_size);
-+ 	}
-+ 
-+ 	psimd_fft8_dualreal_f32(
-+@@ -102,9 +108,9 @@ void nnp_fft8x8_with_offset__psimd(
-+ 
-+ 	for (size_t row = 0; row < block_size; row += 2) {
-+ 		for (size_t column = 0; column < 2; column += 1) {
-+-			psimd_store_f32(transform,              block.as_psimd_f32[row][column]);
-+-			psimd_store_f32(transform + simd_width, block.as_psimd_f32[row + 1][column]);
-+-			transform += transform_stride;
-++			psimd_store_f32(transform + transform_offset,              block.as_psimd_f32[row][column]);
-++			psimd_store_f32(transform + transform_offset + simd_width, block.as_psimd_f32[row + 1][column]);
-++			transform_offset += transform_stride;
-+ 		}
-+ 	}
-+ }
-+@@ -118,13 +124,14 @@ void nnp_ifft8x8_with_offset__psimd(
-+ 	uint32_t row_offset, uint32_t column_offset)
-+ {
-+ 	transform_stride /= sizeof(float);
-++	size_t transform_offset = 0;
-+ 
-+ 	union block8x8 block;
-+ 	for (size_t row = 0; row < 8; row += 2) {
-+ 		for (size_t column = 0; column < 2; column += 1) {
-+-			block.as_psimd_f32[row][column] = psimd_load_f32(transform + 0);
-+-			block.as_psimd_f32[row + 1][column] = psimd_load_f32(transform + 4);
-+-			transform += transform_stride;
-++			block.as_psimd_f32[row][column] = psimd_load_f32(transform + transform_offset + 0);
-++			block.as_psimd_f32[row + 1][column] = psimd_load_f32(transform + transform_offset + 4);
-++			transform_offset += transform_stride;
-+ 		}
-+ 	}
-+ 
-+@@ -140,13 +147,13 @@ void nnp_ifft8x8_with_offset__psimd(
-+ 	psimd_ifft8_real_f32(
-+ 		block.as_psimd_f32[0][0], block.as_psimd_f32[1][0], block.as_psimd_f32[2][0], block.as_psimd_f32[3][0],
-+ 		block.as_psimd_f32[4][0], block.as_psimd_f32[5][0], block.as_psimd_f32[6][0], block.as_psimd_f32[7][0],
-+-		&block.as_float[0][0], &block.as_float[4][0], 8);
-++		&block.as_float_flat[0], &block.as_float_flat[32], 8);
-+ 	const uint32_t column_end = column_offset + column_count;
-+ 	if (column_end > 4) {
-+ 		psimd_ifft8_real_f32(
-+ 			block.as_psimd_f32[0][1], block.as_psimd_f32[1][1], block.as_psimd_f32[2][1], block.as_psimd_f32[3][1],
-+ 			block.as_psimd_f32[4][1], block.as_psimd_f32[5][1], block.as_psimd_f32[6][1], block.as_psimd_f32[7][1],
-+-			&block.as_float[0][4], &block.as_float[4][4], 8);
-++			&block.as_float_flat[4], &block.as_float_flat[36], 8);
-+ 	}
-+ 
-+ 	for (size_t row = 0; row < row_count; row++) {
-+@@ -165,13 +172,14 @@ void nnp_ifft8x8_with_bias__psimd(
-+ 	uint32_t row_count, uint32_t column_count)
-+ {
-+ 	transform_stride /= sizeof(float);
-++	size_t transform_offset = 0;
-+ 
-+ 	union block8x8 block;
-+ 	for (size_t row = 0; row < 8; row += 2) {
-+ 		for (size_t column = 0; column < 2; column += 1) {
-+-			block.as_psimd_f32[row][column] = psimd_load_f32(transform + 0);
-+-			block.as_psimd_f32[row + 1][column] = psimd_load_f32(transform + 4);
-+-			transform += transform_stride;
-++			block.as_psimd_f32[row][column] = psimd_load_f32(transform + transform_offset + 0);
-++			block.as_psimd_f32[row + 1][column] = psimd_load_f32(transform + transform_offset + 4);
-++			transform_offset += transform_stride;
-+ 		}
-+ 	}
-+ 
-+@@ -189,12 +197,12 @@ void nnp_ifft8x8_with_bias__psimd(
-+ 	psimd_ifft8_real_f32(
-+ 		block.as_psimd_f32[0][0], block.as_psimd_f32[1][0], block.as_psimd_f32[2][0], block.as_psimd_f32[3][0],
-+ 		block.as_psimd_f32[4][0], block.as_psimd_f32[5][0], block.as_psimd_f32[6][0], block.as_psimd_f32[7][0],
-+-		&block.as_float[0][0], &block.as_float[4][0], 8);
-++		&block.as_float_flat[0], &block.as_float_flat[32], 8);
-+ 	if (column_count > 4) {
-+ 		psimd_ifft8_real_f32(
-+ 			block.as_psimd_f32[0][1], block.as_psimd_f32[1][1], block.as_psimd_f32[2][1], block.as_psimd_f32[3][1],
-+ 			block.as_psimd_f32[4][1], block.as_psimd_f32[5][1], block.as_psimd_f32[6][1], block.as_psimd_f32[7][1],
-+-			&block.as_float[0][4], &block.as_float[4][4], 8);
-++			&block.as_float_flat[4], &block.as_float_flat[36], 8);
-+ 	}
-+ 
-+ 	for (size_t row = 0; row < row_count; row++) {
-+@@ -212,13 +220,14 @@ void nnp_ifft8x8_with_bias_with_relu__psimd(
-+ 	uint32_t row_count, uint32_t column_count)
-+ {
-+ 	transform_stride /= sizeof(float);
-++	size_t transform_offset = 0;
-+ 
-+ 	union block8x8 block;
-+ 	for (size_t row = 0; row < 8; row += 2) {
-+ 		for (size_t column = 0; column < 2; column += 1) {
-+-			block.as_psimd_f32[row][column] = psimd_load_f32(transform + 0);
-+-			block.as_psimd_f32[row + 1][column] = psimd_load_f32(transform + 4);
-+-			transform += transform_stride;
-++			block.as_psimd_f32[row][column] = psimd_load_f32(transform + transform_offset + 0);
-++			block.as_psimd_f32[row + 1][column] = psimd_load_f32(transform + transform_offset + 4);
-++			transform_offset += transform_stride;
-+ 		}
-+ 	}
-+ 
-+@@ -236,12 +245,12 @@ void nnp_ifft8x8_with_bias_with_relu__psimd(
-+ 	psimd_ifft8_real_f32(
-+ 		block.as_psimd_f32[0][0], block.as_psimd_f32[1][0], block.as_psimd_f32[2][0], block.as_psimd_f32[3][0],
-+ 		block.as_psimd_f32[4][0], block.as_psimd_f32[5][0], block.as_psimd_f32[6][0], block.as_psimd_f32[7][0],
-+-		&block.as_float[0][0], &block.as_float[4][0], 8);
-++		&block.as_float_flat[0], &block.as_float_flat[32], 8);
-+ 	if (column_count > 4) {
-+ 		psimd_ifft8_real_f32(
-+ 			block.as_psimd_f32[0][1], block.as_psimd_f32[1][1], block.as_psimd_f32[2][1], block.as_psimd_f32[3][1],
-+ 			block.as_psimd_f32[4][1], block.as_psimd_f32[5][1], block.as_psimd_f32[6][1], block.as_psimd_f32[7][1],
-+-			&block.as_float[0][4], &block.as_float[4][4], 8);
-++			&block.as_float_flat[4], &block.as_float_flat[36], 8);
-+ 	}
-+ 
-+ 	for (size_t row = 0; row < row_count; row++) {
-+diff --git a/third_party/NNPACK/src/psimd/fft/aos.h b/third_party/NNPACK/src/psimd/fft/aos.h
-+index 6b8692e..111b5df 100644
-+--- a/third_party/NNPACK/src/psimd/fft/aos.h
-++++ b/third_party/NNPACK/src/psimd/fft/aos.h
-+@@ -9,9 +9,11 @@
-+ #include <psimd/butterfly.h>
-+ 
-+ 
-++/* Only present rows are loaded. Keep offsets as integers so that advancing
-++ * past the last present row does not form a pointer beyond the input. */
-+ static inline void psimd_fft4_aos_f32(
-+-	const float t_lo[restrict static 16],
-+-	const float t_hi[restrict static 16],
-++	const float *restrict t_lo,
-++	const float *restrict t_hi,
-+ 	size_t stride_t,
-+ 	uint32_t row_start, uint32_t row_count,
-+ 	psimd_f32 f0r[restrict static 1],
-+@@ -28,16 +30,15 @@ static inline void psimd_fft4_aos_f32(
-+ 	w0r = w0i = w1r = w1i = w2r = w2i = w3r = w3i = psimd_zero_f32();
-+ 
-+ 	const uint32_t row_end = row_start + row_count;
-++	const uint32_t hi_start = row_start < 4 ? 4 : row_start;
-+ 	if (row_start <= 0) {
-+-		w0r = w2r = psimd_load_f32(t_lo);
-+-		t_lo += stride_t;
-++		w0r = w2r = psimd_load_f32(t_lo + (0 - row_start) * stride_t);
-+ 		if (--row_count == 0) {
-+ 			goto fft4_twiddle;
-+ 		}
-+ 	}
-+ 	if (row_start <= 4 && row_end > 4) {
-+-		w2r = psimd_load_f32(t_hi);
-+-		t_hi += stride_t;
-++		w2r = psimd_load_f32(t_hi + (4 - hi_start) * stride_t);
-+ 		psimd_butterfly_f32(&w0r, &w2r);
-+ 		if (--row_count == 0) {
-+ 			goto fft4_twiddle;
-+@@ -45,15 +46,13 @@ static inline void psimd_fft4_aos_f32(
-+ 	}
-+ 
-+ 	if (row_start <= 1) {
-+-		w0i = w2i = psimd_load_f32(t_lo);
-+-		t_lo += stride_t;
-++		w0i = w2i = psimd_load_f32(t_lo + (1 - row_start) * stride_t);
-+ 		if (--row_count == 0) {
-+ 			goto fft4_twiddle;
-+ 		}
-+ 	}
-+ 	if (row_start <= 5 && row_end > 5) {
-+-		w2i = psimd_load_f32(t_hi);
-+-		t_hi += stride_t;
-++		w2i = psimd_load_f32(t_hi + (5 - hi_start) * stride_t);
-+ 		psimd_butterfly_f32(&w0i, &w2i);
-+ 		if (--row_count == 0) {
-+ 			goto fft4_twiddle;
-+@@ -61,15 +60,13 @@ static inline void psimd_fft4_aos_f32(
-+ 	}
-+ 
-+ 	if (row_start <= 2) {
-+-		w1r = w3r = psimd_load_f32(t_lo);
-+-		t_lo += stride_t;
-++		w1r = w3r = psimd_load_f32(t_lo + (2 - row_start) * stride_t);
-+ 		if (--row_count == 0) {
-+ 			goto fft4_twiddle;
-+ 		}
-+ 	}
-+ 	if (row_start <= 6 && row_end > 6) {
-+-		w3r = psimd_load_f32(t_hi);
-+-		t_hi += stride_t;
-++		w3r = psimd_load_f32(t_hi + (6 - hi_start) * stride_t);
-+ 		psimd_butterfly_f32(&w1r, &w3r);
-+ 		if (--row_count == 0) {
-+ 			goto fft4_twiddle;
-+@@ -77,15 +74,13 @@ static inline void psimd_fft4_aos_f32(
-+ 	}
-+ 
-+ 	if (row_start <= 3) {
-+-		w1i = w3i = psimd_load_f32(t_lo);
-+-		t_lo += stride_t;
-++		w1i = w3i = psimd_load_f32(t_lo + (3 - row_start) * stride_t);
-+ 		if (--row_count == 0) {
-+ 			goto fft4_twiddle;
-+ 		}
-+ 	}
-+ 	if (row_start <= 7 && row_end > 7) {
-+-		w3i = psimd_load_f32(t_hi);
-+-		t_hi += stride_t;
-++		w3i = psimd_load_f32(t_hi + (7 - hi_start) * stride_t);
-+ 		psimd_butterfly_f32(&w1i, &w3i);
-+ 		if (--row_count == 0) {
-+ 			goto fft4_twiddle;
-+@@ -124,8 +119,8 @@ fft4_twiddle:
-+ 
-+ static inline void psimd_ifft4_aos_f32(
-+ 	psimd_f32 w0r, psimd_f32 w0i, psimd_f32 w1r, psimd_f32 w1i, psimd_f32 w2r, psimd_f32 w2i, psimd_f32 w3r, psimd_f32 w3i,
-+-	float t0[restrict static 16],
-+-	float t2[restrict static 16],
-++	float *restrict t0,
-++	float *restrict t2,
-+ 	size_t stride_t)
-+ {
-+ 	/* Bit reversal */
-+@@ -183,8 +178,8 @@ static inline void psimd_ifft4_aos_f32(
-+ }
-+ 
-+ static inline void psimd_fft8_aos_f32(
-+-	const float t_lo[restrict static 32],
-+-	const float t_hi[restrict static 32],
-++	const float *restrict t_lo,
-++	const float *restrict t_hi,
-+ 	size_t stride_t,
-+ 	uint32_t row_start, uint32_t row_count,
-+ 	psimd_f32 f0r[restrict static 1],
-+@@ -209,16 +204,15 @@ static inline void psimd_fft8_aos_f32(
-+ 	w0r = w0i = w1r = w1i = w2r = w2i = w3r = w3i = w4r = w4i = w5r = w5i = w6r = w6i = w7r = w7i = psimd_zero_f32();
-+ 
-+ 	const uint32_t row_end = row_start + row_count;
-++	const uint32_t hi_start = row_start < 8 ? 8 : row_start;
-+ 	if (row_start <= 0) {
-+-		w0r = w4r = psimd_load_f32(t_lo);
-+-		t_lo += stride_t;
-++		w0r = w4r = psimd_load_f32(t_lo + (0 - row_start) * stride_t);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+ 		}
-+ 	}
-+ 	if (row_start <= 8 && row_end > 8) {
-+-		w4r = psimd_load_f32(t_hi);
-+-		t_hi += stride_t;
-++		w4r = psimd_load_f32(t_hi + (8 - hi_start) * stride_t);
-+ 		psimd_butterfly_f32(&w0r, &w4r);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+@@ -226,15 +220,13 @@ static inline void psimd_fft8_aos_f32(
-+ 	}
-+ 
-+ 	if (row_start <= 1) {
-+-		w0i = w4i = psimd_load_f32(t_lo);
-+-		t_lo += stride_t;
-++		w0i = w4i = psimd_load_f32(t_lo + (1 - row_start) * stride_t);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+ 		}
-+ 	}
-+ 	if (row_start <= 9 && row_end > 9) {
-+-		w4i = psimd_load_f32(t_hi);
-+-		t_hi += stride_t;
-++		w4i = psimd_load_f32(t_hi + (9 - hi_start) * stride_t);
-+ 		psimd_butterfly_f32(&w0i, &w4i);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+@@ -242,15 +234,13 @@ static inline void psimd_fft8_aos_f32(
-+ 	}
-+ 
-+ 	if (row_start <= 2) {
-+-		w1r = w5r = psimd_load_f32(t_lo);
-+-		t_lo += stride_t;
-++		w1r = w5r = psimd_load_f32(t_lo + (2 - row_start) * stride_t);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+ 		}
-+ 	}
-+ 	if (row_start <= 10 && row_end > 10) {
-+-		w5r = psimd_load_f32(t_hi);
-+-		t_hi += stride_t;
-++		w5r = psimd_load_f32(t_hi + (10 - hi_start) * stride_t);
-+ 		psimd_butterfly_f32(&w1r, &w5r);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+@@ -258,15 +248,13 @@ static inline void psimd_fft8_aos_f32(
-+ 	}
-+ 
-+ 	if (row_start <= 3) {
-+-		w1i = w5i = psimd_load_f32(t_lo);
-+-		t_lo += stride_t;
-++		w1i = w5i = psimd_load_f32(t_lo + (3 - row_start) * stride_t);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+ 		}
-+ 	}
-+ 	if (row_start <= 11 && row_end > 11) {
-+-		w5i = psimd_load_f32(t_hi);
-+-		t_hi += stride_t;
-++		w5i = psimd_load_f32(t_hi + (11 - hi_start) * stride_t);
-+ 		psimd_butterfly_f32(&w1i, &w5i);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+@@ -274,15 +262,13 @@ static inline void psimd_fft8_aos_f32(
-+ 	}
-+ 
-+ 	if (row_start <= 4) {
-+-		w2r = w6r = psimd_load_f32(t_lo);
-+-		t_lo += stride_t;
-++		w2r = w6r = psimd_load_f32(t_lo + (4 - row_start) * stride_t);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+ 		}
-+ 	}
-+ 	if (row_start <= 12 && row_end > 12) {
-+-		w6r = psimd_load_f32(t_hi);
-+-		t_hi += stride_t;
-++		w6r = psimd_load_f32(t_hi + (12 - hi_start) * stride_t);
-+ 		psimd_butterfly_f32(&w2r, &w6r);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+@@ -290,15 +276,13 @@ static inline void psimd_fft8_aos_f32(
-+ 	}
-+ 
-+ 	if (row_start <= 5) {
-+-		w2i = w6i = psimd_load_f32(t_lo);
-+-		t_lo += stride_t;
-++		w2i = w6i = psimd_load_f32(t_lo + (5 - row_start) * stride_t);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+ 		}
-+ 	}
-+ 	if (row_start <= 13 && row_end > 13) {
-+-		w6i = psimd_load_f32(t_hi);
-+-		t_hi += stride_t;
-++		w6i = psimd_load_f32(t_hi + (13 - hi_start) * stride_t);
-+ 		psimd_butterfly_f32(&w2i, &w6i);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+@@ -306,15 +290,13 @@ static inline void psimd_fft8_aos_f32(
-+ 	}
-+ 
-+ 	if (row_start <= 6) {
-+-		w3r = w7r = psimd_load_f32(t_lo);
-+-		t_lo += stride_t;
-++		w3r = w7r = psimd_load_f32(t_lo + (6 - row_start) * stride_t);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+ 		}
-+ 	}
-+ 	if (row_start <= 14 && row_end > 14) {
-+-		w7r = psimd_load_f32(t_hi);
-+-		t_hi += stride_t;
-++		w7r = psimd_load_f32(t_hi + (14 - hi_start) * stride_t);
-+ 		psimd_butterfly_f32(&w3r, &w7r);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+@@ -322,15 +304,13 @@ static inline void psimd_fft8_aos_f32(
-+ 	}
-+ 
-+ 	if (row_start <= 7) {
-+-		w3i = w7i = psimd_load_f32(t_lo);
-+-		t_lo += stride_t;
-++		w3i = w7i = psimd_load_f32(t_lo + (7 - row_start) * stride_t);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+ 		}
-+ 	}
-+ 	if (row_start <= 15 && row_end > 15) {
-+-		w7i = psimd_load_f32(t_hi);
-+-		t_hi += stride_t;
-++		w7i = psimd_load_f32(t_hi + (15 - hi_start) * stride_t);
-+ 		psimd_butterfly_f32(&w3i, &w7i);
-+ 		if (--row_count == 0) {
-+ 			goto fft8_twiddle;
-+@@ -420,8 +400,8 @@ fft8_twiddle:;
-+ static inline void psimd_ifft8_aos_f32(
-+ 	psimd_f32 w0r, psimd_f32 w0i, psimd_f32 w1r, psimd_f32 w1i, psimd_f32 w2r, psimd_f32 w2i, psimd_f32 w3r, psimd_f32 w3i,
-+ 	psimd_f32 w4r, psimd_f32 w4i, psimd_f32 w5r, psimd_f32 w5i, psimd_f32 w6r, psimd_f32 w6i, psimd_f32 w7r, psimd_f32 w7i,
-+-	float t_lo[restrict static 32],
-+-	float t_hi[restrict static 32],
-++	float *restrict t_lo,
-++	float *restrict t_hi,
-+ 	size_t stride_t)
-+ {
-+ 	/* Bit reversal */
-+diff --git a/third_party/NNPACK/src/psimd/fft/real.h b/third_party/NNPACK/src/psimd/fft/real.h
-+index d2d6cf9..1d6e600 100644
-+--- a/third_party/NNPACK/src/psimd/fft/real.h
-++++ b/third_party/NNPACK/src/psimd/fft/real.h
-+@@ -6,12 +6,16 @@
-+ #include <psimd/fft/aos.h>
-+ 
-+ 
-++/* The input consists of row_count nonempty SIMD4 rows at stride_t, starting at
-++ * row_offset. Either half may be absent; do not assume a fixed array extent.
-++ * Output rows contain four floats at stride_f and may overlap the input;
-++ * every input is loaded before any output is stored. */
-+ static inline void psimd_fft8_real_f32(
-+-	const float t0[restrict static 16],
-+-	const float t4[restrict static 16],
-++	const float *t0,
-++	const float *t4,
-+ 	size_t stride_t,
-+ 	uint32_t row_offset, uint32_t row_count,
-+-	float f[restrict static 1],
-++	float *f,
-+ 	size_t stride_f)
-+ {
-+ 	psimd_f32 w0r, w0i, w1r, w1i, w2r, w2i, w3r, w3i;
-+@@ -49,11 +53,11 @@ static inline void psimd_fft8_real_f32(
-+ }
-+ 
-+ static inline void psimd_fft16_real_f32(
-+-	const float t0[restrict static 32],
-+-	const float t8[restrict static 32],
-++	const float *t0,
-++	const float *t8,
-+ 	size_t stride_t,
-+ 	uint32_t row_offset, uint32_t row_count,
-+-	float f[restrict static 1],
-++	float *f,
-+ 	size_t stride_f)
-+ {
-+ 	psimd_f32 w0r, w0i, w1r, w1i, w2r, w2i, w3r, w3i, w4r, w4i, w5r, w5i, w6r, w6i, w7r, w7i;
-+@@ -118,10 +122,12 @@ static inline void psimd_fft16_real_f32(
-+ 	psimd_store_f32(f + 15 * stride_f, f7i);
-+ }
-+ 
-++/* Each output half has four SIMD4 rows at stride_t (eight for IFFT16).
-++ * The extent depends on the stride rather than a fixed 16/32-float minimum. */
-+ static inline void psimd_ifft8_real_f32(
-+ 	psimd_f32 f0r, psimd_f32 f4r, psimd_f32 f1r, psimd_f32 f1i, psimd_f32 f2r, psimd_f32 f2i, psimd_f32 f3r, psimd_f32 f3i,
-+-	float t0[restrict static 16],
-+-	float t4[restrict static 16],
-++	float *restrict t0,
-++	float *restrict t4,
-+ 	size_t stride_t)
-+ {
-+ 	/* Load inputs and scale */
-+@@ -161,8 +167,8 @@ static inline void psimd_ifft8_real_f32(
-+ static inline void psimd_ifft16_real_f32(
-+ 	psimd_f32 f0r, psimd_f32 f8r, psimd_f32 f1r, psimd_f32 f1i, psimd_f32 f2r, psimd_f32 f2i, psimd_f32 f3r, psimd_f32 f3i,
-+ 	psimd_f32 f4r, psimd_f32 f4i, psimd_f32 f5r, psimd_f32 f5i, psimd_f32 f6r, psimd_f32 f6i, psimd_f32 f7r, psimd_f32 f7i,
-+-	float t0[restrict static 16],
-+-	float t8[restrict static 16],
-++	float *restrict t0,
-++	float *restrict t8,
-+ 	size_t stride_t)
-+ {
-+ 	/* Load inputs and scale */
-diff --git a/pkgs/development/python-modules/torch/source/sparse-csr-empty-values.patch b/pkgs/development/python-modules/torch/source/sparse-csr-empty-values.patch
++```sh
++nix-build --store ssh-ng://nixos-ext \
++  pkgs/development/cuda-modules/review/rebuild.nix \
++  -A interfaces.cudnn-frontend
++nix-build --store ssh-ng://nixos-ext \
++  pkgs/development/cuda-modules/review/rebuild.nix \
++  -A regressions.nvcc-cmake --arg cudaCapabilities '[ "8.9" ]'
++nix-build --store ssh-ng://nixos-ext \
++  pkgs/development/cuda-modules/review/rebuild.nix -A torch
++```
++
++Run `-A matrix.regressions` for both `--arg cross true` and `--arg cross false`,
++with `--arg cudaCapabilities '[ "8.9" ]'` supported by both CUDA 12.9 and 13.4.
++The matrix shares one Nixpkgs import. Run `-A matrix.interfaces` for both platform
++pairs with their default capabilities; this includes NVPL CMake tests on
++supported hosts and renamed component outputs. `--argstr release 12_9` selects
++an individual release. Test groups retain named child tests.
++
++Compilation, linking and installed execution are separate acceptance stages.
++Cross-built programs must run on HOST; GPU tests require its real driver outside
++the build sandbox. The supported production matrix is Linux x86-64 native and
++x86-64→AArch64. Darwin, FreeBSD and MinGW evaluation or script controls do not
++establish compiler execution. Three distinct platforms are rejected; this is not
++Canadian-cross support.
++
++## Recorded integration acceptance
++
++The branch is based on upstream master `14ebaca18b41`, retaining upstream's
++nvlink wrapper and CUDA 13.5 updates. The default integration fixture is CUDA 13.4.
++
++Ordinary CUDA 13.4 production integration passed through Tribuchet on 2026-11-18:
++native x86-64 selected SM 89, and x86-64→AArch64 selected SM 121a. Both platform
++pairs passed the CUDA 12.9/13.4 regression matrices at SM 89 and public interface
++matrices at their default capabilities. GCC 14/16 and Clang 21 passed full native
++wrapper suites, including Clang with libstdc++ and libc++.
++
++Installed RTX 4090 and GB10 checks passed package identity, CPU dot/CSR,
++C++/CUDA extension JIT, GPU CSR and Triton AXPY; GB10 also passed FP8 rowwise
++numerical checks. Each host passed MAGMA dense (82 numerical rows) and sparse
++(260 API checks), MPI C/C++/Fortran and device-buffer checks, NVSHMEM put/get and
++atomics, and PyCUDA managed-memory and dynamic child-kernel checks. NVSHMEM used
++one PE; these checks do not establish multi-node, RDMA or CUDA IPC coverage.
++Native MPI returned correct buffer values with a host-registration warning.
++
++The [wrapper design](../../../build-support/wrapper-common/README.md) records
++mechanisms and limits; the [CC Wrapper contract](../../../../doc/stdenv/stdenv.chapter.md#cc-wrapper)
++and [CUDA manual](../../../../doc/languages-frameworks/cuda.section.md) describe
++selection and delegation. Native primary queries report parsed driver option
++policy; they do not observe linker jobs or determine final output layout.
++Conditional compiler-policy responses/configurations, arbitrary link specs,
++late hooks and linker transformations retain the limits described in the design.
++
++## nvlink notes and dependency roles
++
++The upstream [nvlink wrapper](../packages/cuda_nvcc/README.md) replaces store
++hashes in `.note.nv.tkinfo` after linking. It operates beside NVCC's backend/SDK
++wrapper; CUDA 12 retains the upstream `nvvm/lib64` alias needed for device LTO.
++
++`cudaPackages.tests.nvlink-notes` first checks BUILD NVCC's prefix is absent from
++target `-L` arguments in a dry run, then checks recorded notes are scrubbed.
++Sanitized notes alone cannot prove selection of the correct platform's resources.
++The upstream `cudaPackages.cuda_nvcc.tests` also covers note cleanup, options
++files, process behavior and direct nvlink use. Cross tests select BUILD's compiler
++before embedding executable paths; local HOST overrides do not alter that BUILD
++sibling. GPU execution is separate.
++
++## Prior evidence and its limits
++
++The [pre-rebase record at `e58dcdca81f2`](https://github.com/ConnorBaker/nixpkgs/blob/e58dcdca81f2830a83491cb3f1c9376924d07ddf/pkgs/development/cuda-modules/review/README.md)
++retains exact-source build, installed execution and profiling results, plus
++builder-specific skip rationale. Those artifacts preceded current compiler and
++dependency-graph changes; they establish neither current production acceptance
++nor current performance. Repeat matched profiling before making performance claims.
++
++The bounded GNU header/runtime controls explain the header policy: GNU 15
++headers with GNU 14's runtime failed localized C++20 chrono (`GLIBCXX_3.4.34`),
++while matching GNU 14 providers passed. CUDA 12.9 rejected GNU 16's
++`__builtin_ctzg`, while GNU 14 headers with GNU 16's runtime passed native/Spark
++CCCL and C++20 checks. Both frontend and runtime constraints matter; release
++ordering does not prove compatibility of arbitrary forks.
++
++## Installed tests
++
++`magma.tests.pkg-config-flags` checks public macro exports during configuration,
++including conditional definitions, without compiling MAGMA's implementation.
++
++Triton's `tests.runtime-compilers` compiles and loads C and C++ libraries with
++an empty `PATH`, without a GPU. It checks the installed compiler defaults;
++explicit `CC` and `CXX` still select caller compilers.
++
++Build `-A torch.tests.tester-cppExtension`, then run
++`bin/tester-torch-cpp-extension` on HOST outside stdenv.
++`TORCH_CUDA_ARCH_LIST=12.1a` selects Spark. Run Torch's
++[cpu-dot.py](../../python-modules/torch/tests/cpu-dot.py) and
++[csr-reductions.py](../../python-modules/torch/tests/csr-reductions.py) in the
++installed Python environment. See [MAGMA's instructions](../../../by-name/ma/magma/tests/README.md)
++for `runtime.py --suite dense|sparse` and [PyCUDA's instructions](../../python-modules/pycuda/README.md)
++for managed-memory GPU checks.
++
++External driver adapters should expose matching OS NVIDIA libraries, including
++NVML where required, rather than an entire foreign distribution's library
++directory. Use installed tools and a supported locale; numerical success does
++not prove driver registration or transport behavior.
+diff --git a/pkgs/development/cuda-modules/review/fp8-rowwise-runtime.py b/pkgs/development/cuda-modules/review/fp8-rowwise-runtime.py
 new file mode 100644
-index 000000000000..79425bfa4e0e
+index 000000000000..ffe4831aaf09
 --- /dev/null
-+++ b/pkgs/development/python-modules/torch/source/sparse-csr-empty-values.patch
-@@ -0,0 +1,83 @@
-+From 8c0646d47562b5558f2a3fe3270499b696c2f19c Mon Sep 17 00:00:00 2001
-+From: MaxXSoft <xingqizheng.xqz@alibaba-inc.com>
-+Date: Mon, 7 Sep 2026 19:28:58 +0800
-+Subject: [PATCH] Fix empty CSR full-reduction values shape on CPU and CUDA
-+
-+Fixes #196214
-+
-+`_sparse_csr_sum` and `_sparse_csr_prod` create an invalid CSR tensor when a 2-D empty/zero-nnz CSR is reduced over both sparse dimensions on CPU and CUDA. The result has `nnz == 0` and empty column indices, but its `values` is created with `at::empty({})`, which is a scalar containing one element rather than a 1-D empty tensor.
-+
-+This patch fixes these issues by using `at::empty({nnz})` to allocate a 1-D tensor with nnz elements, and add a test to cover this case.
-+---
-+ .../native/sparse/SparseCsrTensorMath.cpp     |  2 +-
-+ .../native/sparse/cuda/SparseCsrTensorMath.cu |  2 +-
-+ test/test_sparse_csr.py                       | 30 +++++++++++++++++++
-+ 3 files changed, 32 insertions(+), 2 deletions(-)
-+
-+diff --git a/aten/src/ATen/native/sparse/SparseCsrTensorMath.cpp b/aten/src/ATen/native/sparse/SparseCsrTensorMath.cpp
-+index 5ed0044..c766ab6 100644
-+--- a/aten/src/ATen/native/sparse/SparseCsrTensorMath.cpp
-++++ b/aten/src/ATen/native/sparse/SparseCsrTensorMath.cpp
-+@@ -1283,7 +1283,7 @@ In [4]: %timeit torch.sum(t.values())
-+     new_values = at::empty({1}, values.options().dtype(result_dtype));
-+     new_values.fill_(value);
-+   } else {
-+-    new_values = at::empty({}, values.options().dtype(result_dtype));
-++    new_values = at::empty({nnz}, values.options().dtype(result_dtype));
-+   }
-+   return at::native::_sparse_csr_tensor_unsafe(new_crow_indices, new_col_indices, new_values,
-+                                                {1, std::min<int64_t>(1, sparse.size(1))},
-+diff --git a/aten/src/ATen/native/sparse/cuda/SparseCsrTensorMath.cu b/aten/src/ATen/native/sparse/cuda/SparseCsrTensorMath.cu
-+index 5331db6..baa616b 100644
-+--- a/aten/src/ATen/native/sparse/cuda/SparseCsrTensorMath.cu
-++++ b/aten/src/ATen/native/sparse/cuda/SparseCsrTensorMath.cu
-+@@ -640,7 +640,7 @@ Tensor reduce_sparse_csr_dim01_cuda_template(const Tensor& sparse, ReductionOp r
-+     gpu_reduce_kernel<scalar_t, scalar_t>(iter, func_wrapper<scalar_t>(rop), rop.identity_cpu());
-+     new_values.copy_(new_values_acc);
-+   } else {
-+-    new_values = at::empty({}, values.options().dtype(result_dtype));
-++    new_values = at::empty({nnz}, values.options().dtype(result_dtype));
-+   }
-+   Tensor new_col_indices = at::zeros({nnz}, ioptions);
-+   Tensor new_crow_indices = at::tensor(ArrayRef<int64_t>{0, nnz}, ioptions);
-+diff --git a/test/test_sparse_csr.py b/test/test_sparse_csr.py
-+index b9bb6ba..94188f2 100644
-+--- a/test/test_sparse_csr.py
-++++ b/test/test_sparse_csr.py
-+@@ -2960,6 +2960,36 @@ class TestSparseCSR(TestCase):
-+             run_test(shape, max(shape), index_dtype)
-+             run_test(shape, shape[0] * shape[1], index_dtype)
-+ 
-++    @skipMeta
-++    @dtypes(torch.float32, torch.int32, torch.complex64)
-++    @parametrize("op", [subtest(torch.sum, name="sum"),
-++                        subtest(torch.ops.aten._sparse_csr_prod.dim_dtype, name="prod")])
-++    @parametrize("dim", [(0, 1), (1, 0), ()])
-++    @parametrize("index_dtype", [torch.int32, torch.int64])
-++    def test_empty_csr_full_reduction(self, device, dtype, op, dim, index_dtype):
-++        source = torch.sparse_csr_tensor(
-++            torch.zeros(4, dtype=index_dtype, device=device),
-++            torch.empty(0, dtype=index_dtype, device=device),
-++            torch.empty(0, dtype=dtype, device=device),
-++            size=(3, 4), check_invariants=True)
-++        result = op(source, dim=dim, keepdim=True)
-++
-++        self.assertEqual(result.layout, torch.sparse_csr)
-++        self.assertEqual(result.shape, (1, 1))
-++        self.assertEqual(result._nnz(), 0)
-++        self.assertEqual(result.values().shape, (0,))
-++        self.assertEqual(result.values().numel(), 0)
-++        self.assertEqual(result.dense_dim(), 0)
-++        self.assertEqual(result.crow_indices(), torch.zeros(2, dtype=index_dtype, device=device))
-++        self.assertEqual(result.col_indices(), source.col_indices())
-++        torch._validate_sparse_compressed_tensor_args(
-++            result.crow_indices(), result.col_indices(), result.values(), result.shape, result.layout)
-++
-++        result_dtype = torch.int64 if dtype == torch.int32 else dtype
-++        expected = torch.zeros((1, 1), dtype=result_dtype, device=device)
-++        self.assertEqual(result.to_dense(), expected)
-++        self.assertEqual(result.to_sparse_coo(), expected.to_sparse())
-++
-+     @skipIfTorchDynamo()
-+     @skipMeta
-+     @dtypes(*all_types_and_complex_and(torch.half, torch.bool, torch.bfloat16))
-diff --git a/pkgs/development/python-modules/torch/source/sparse-csr-reduction-dtypes.patch b/pkgs/development/python-modules/torch/source/sparse-csr-reduction-dtypes.patch
-new file mode 100644
-index 000000000000..e8e7662bad38
---- /dev/null
-+++ b/pkgs/development/python-modules/torch/source/sparse-csr-reduction-dtypes.patch
-@@ -0,0 +1,320 @@
-+From 20ab48e32d44e0d9d047322a5790ffe92459be39 Mon Sep 17 00:00:00 2001
-+From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Sat, 26 Sep 2026 14:29:12 -0700
-+Subject: [PATCH] Preserve CSR reduction dtypes, accumulators, strides and
-+ dimensions
-+
-+Resolve sum/product output dtype before dispatch, preserve explicit dtype in
-+accumulator allocation, and project the all-axis CUDA reduction into its
-+accumulator type. Products use the accumulator type on CPU and CUDA too.
-+Keep empty results structurally valid and retain both reduced dimensions.
-+Normalize values in pointer-based reducers: CSR values may be strided, unlike
-+its validated unit-stride index arrays. TensorIterator already handles strides.
-+
-+Based on PyTorch v2.14.1.
-+
-+Apply after the empty-values fix from https://github.com/pytorch/pytorch/pull/196216. Its shape fix and tests do not cover these promotion, explicit-dtype, accumulation, stride and reduced-dimension contracts.
-+---
-+ aten/src/ATen/SparseCsrTensorUtils.h          |  6 +--
-+ .../native/sparse/SparseCsrTensorMath.cpp     | 40 ++++++++---------
-+ .../native/sparse/cuda/SparseCsrTensorMath.cu | 43 ++++++++++---------
-+ test/test_sparse_csr.py                       | 12 ++++++
-+ .../_internal/opinfo/definitions/sparse.py    |  5 ---
-+ 5 files changed, 56 insertions(+), 50 deletions(-)
-+
-+diff --git a/aten/src/ATen/SparseCsrTensorUtils.h b/aten/src/ATen/SparseCsrTensorUtils.h
-+index 4a3d57c..8b516e1 100644
-+--- a/aten/src/ATen/SparseCsrTensorUtils.h
-++++ b/aten/src/ATen/SparseCsrTensorUtils.h
-+@@ -425,15 +425,15 @@ inline Tensor to_type(const Tensor& input, ScalarType dtype) {
-+ template <typename acc_t, typename scalar_t>
-+ inline std::tuple<Tensor, Tensor> create_acc_buffer(
-+     TensorOptions option,
-+-    ScalarType type,
-+     int64_t nnz = -1) {
-++  // The caller has already resolved promotion and any explicit output dtype.
-++  // A wider accumulator must not change the requested result dtype.
-+   Tensor new_values, new_values_acc;
-+   constexpr bool need_acc = !std::is_same_v<scalar_t, acc_t>;
-+-  bool is_integral = at::isIntegralType(type, /*includeBool=*/true);
-+   if constexpr (need_acc) {
-+     auto acc_dtype = CppTypeToScalarType<acc_t>::value;
-+     new_values_acc = at::empty({}, option.dtype(acc_dtype));
-+-    new_values = is_integral ? new_values_acc : at::empty({}, option);
-++    new_values = at::empty({}, option);
-+   } else {
-+     new_values = new_values_acc = at::empty({}, option);
-+   }
-+diff --git a/aten/src/ATen/native/sparse/SparseCsrTensorMath.cpp b/aten/src/ATen/native/sparse/SparseCsrTensorMath.cpp
-+index f5b5137..5b88950 100644
-+--- a/aten/src/ATen/native/sparse/SparseCsrTensorMath.cpp
-++++ b/aten/src/ATen/native/sparse/SparseCsrTensorMath.cpp
-+@@ -10,6 +10,7 @@
-+ #include <ATen/native/BinaryOps.h>
-+ #include <ATen/native/CPUBlas.h>
-+ #include <ATen/native/Resize.h>
-++#include <ATen/native/ReduceOpsUtils.h>
-+ #include <ATen/native/SparseTensorUtils.h>
-+ #include <ATen/native/TensorConversions.h>
-+ #include <ATen/native/mkl/SparseBlasImpl.h>
-+@@ -1073,7 +1074,7 @@ Tensor reduce_sparse_csr_dim0_cpu_template(const Tensor& sparse, ReductionOp rop
-+    */
-+ 
-+   Tensor col_indices = sparse.col_indices();
-+-  Tensor values = sparse.values();
-++  Tensor values = sparse.values().contiguous();
-+   auto numel = values.numel();
-+ 
-+   /*
-+@@ -1094,7 +1095,7 @@ Tensor reduce_sparse_csr_dim0_cpu_template(const Tensor& sparse, ReductionOp rop
-+   // of float, while in CPU, double is the accumulate type of float.
-+   using acc_t = at::acc_type<scalar_t, true>;
-+   auto acc_buffer = at::sparse_csr::create_acc_buffer<acc_t, scalar_t>(
-+-      values.options(), values.scalar_type(), nnz);
-++      values.options(), nnz);
-+   Tensor new_values = std::move(std::get<0>(acc_buffer));
-+   Tensor new_values_acc = std::move(std::get<1>(acc_buffer));
-+   new_values_acc.fill_(rop.identity());
-+@@ -1169,7 +1170,7 @@ Tensor reduce_sparse_csr_dim1_cpu_template(const Tensor& sparse, ReductionOp rop
-+ 
-+   Tensor crow_indices = sparse.crow_indices();
-+   auto ioptions = crow_indices.options();
-+-  Tensor values = sparse.values();
-++  Tensor values = sparse.values().contiguous();
-+   auto nrows = sparse.size(0);
-+ 
-+   Tensor new_crow_indices = at::empty({crow_indices.numel()}, ioptions);
-+@@ -1181,7 +1182,7 @@ Tensor reduce_sparse_csr_dim1_cpu_template(const Tensor& sparse, ReductionOp rop
-+   // of float, while in CPU, double is the accumulate type of float.
-+   using acc_t = at::acc_type<scalar_t, true>;
-+   auto acc_buffer = at::sparse_csr::create_acc_buffer<acc_t, scalar_t>(
-+-      values.options(), values.scalar_type());
-++      values.options());
-+   Tensor new_values = std::move(std::get<0>(acc_buffer));
-+   Tensor new_values_acc = std::move(std::get<1>(acc_buffer));
-+ 
-+@@ -1240,7 +1241,7 @@ template <typename scalar_t, typename ReductionOp>
-+ Tensor reduce_sparse_csr_dim01_cpu_template(const Tensor& sparse, ReductionOp rop) {
-+ 
-+   auto ioptions = sparse.col_indices().options();
-+-  Tensor values = sparse.values();
-++  Tensor values = sparse.values().contiguous();
-+   auto numel = values.numel();
-+   auto nnz = std::min<int64_t>(1, numel);
-+ 
-+@@ -1265,7 +1266,7 @@ In [4]: %timeit torch.sum(t.values())
-+                                        numel,
-+                                        internal::GRAIN_SIZE,
-+                                        rop.identity(),
-+-                                       [&](int64_t i_start, int64_t i_end, scalar_t identity) {
-++                                       [&](int64_t i_start, int64_t i_end, acc_t identity) {
-+                                          acc_t res = acc_t(identity);
-+                                          for (int64_t i=i_start; i<i_end; i++) {
-+                                            acc_t val = acc_t(values_ptr[i]);
-+@@ -1277,16 +1278,12 @@ In [4]: %timeit torch.sum(t.values())
-+ 
-+   Tensor new_col_indices = at::zeros({nnz}, ioptions);
-+   Tensor new_crow_indices = at::tensor(ArrayRef<int64_t>{0, nnz}, ioptions);
-+-  Tensor new_values;
-+-  auto result_dtype = at::isIntegralType(values.scalar_type(), /*includeBool=*/true) ? ScalarType::Long : values.scalar_type();
-++  Tensor new_values = at::empty({nnz}, values.options());
-+   if (numel > 0) {
-+-    new_values = at::empty({1}, values.options().dtype(result_dtype));
-+-    new_values.fill_(value);
-+-  } else {
-+-    new_values = at::empty({nnz}, values.options().dtype(result_dtype));
-++    new_values.fill_(scalar_t(value));
-+   }
-+   return at::native::_sparse_csr_tensor_unsafe(new_crow_indices, new_col_indices, new_values,
-+-                                               {1, std::min<int64_t>(1, sparse.size(1))},
-++                                               {1, 1},
-+                                                new_values.scalar_type(),
-+                                                sparse.layout(),
-+                                                new_values.device());
-+@@ -1347,11 +1344,11 @@ struct ReductionMulOp {
-+ }  // namespace
-+ 
-+ Tensor _sparse_csr_sum_cpu(const Tensor& input, IntArrayRef dims_to_sum, bool keepdim, std::optional<ScalarType> dtype) {
-+-  ScalarType dtype_ = dtype.value_or(input.scalar_type());
-++  ScalarType dtype_ = get_dtype_from_self(input, dtype, /*promote_integers=*/true);
-+   Tensor input_ = at::sparse_csr::to_type(input, dtype_);
-+   Tensor result;
-+-  AT_DISPATCH_ALL_TYPES_AND_COMPLEX_AND2(
-+-      kHalf, kBFloat16, input_.scalar_type(), "_sparse_csr_sum_cpu", [&] {
-++  AT_DISPATCH_ALL_TYPES_AND_COMPLEX_AND3(
-++      kHalf, kBFloat16, kBool, input_.scalar_type(), "_sparse_csr_sum_cpu", [&] {
-+         // Set `is_cuda` = `true` in acc_type in CPU backend. Because the accumulate type
-+         // of float should be float in current scenario. In CUDA, float is the accumulate type
-+         // of float, while in CPU, double is the accumulate type of float.
-+@@ -1363,13 +1360,14 @@ Tensor _sparse_csr_sum_cpu(const Tensor& input, IntArrayRef dims_to_sum, bool ke
-+ }
-+ 
-+ Tensor _sparse_csr_prod_cpu(const Tensor& input, IntArrayRef dims_to_reduce, bool keepdim, std::optional<ScalarType> dtype) {
-+-  ScalarType dtype_ = dtype.value_or(input.scalar_type());
-+-  Tensor input_ = input.to(dtype_);
-++  ScalarType dtype_ = get_dtype_from_self(input, dtype, /*promote_integers=*/true);
-++  Tensor input_ = at::sparse_csr::to_type(input, dtype_);
-+   Tensor result;
-+-  AT_DISPATCH_ALL_TYPES_AND_COMPLEX_AND2(
-+-    kHalf, kBFloat16, input_.scalar_type(), "_sparse_csr_prod_cpu",
-++  AT_DISPATCH_ALL_TYPES_AND_COMPLEX_AND3(
-++    kHalf, kBFloat16, kBool, input_.scalar_type(), "_sparse_csr_prod_cpu",
-+     [&] {
-+-      result = reduce_sparse_csr_cpu_template<scalar_t>(input_, dims_to_reduce, keepdim, ReductionMulOp<scalar_t>());
-++      using acc_t = at::acc_type<scalar_t, true>;
-++      result = reduce_sparse_csr_cpu_template<scalar_t>(input_, dims_to_reduce, keepdim, ReductionMulOp<acc_t>());
-+     });
-+   return result;
-+ }
-+diff --git a/aten/src/ATen/native/sparse/cuda/SparseCsrTensorMath.cu b/aten/src/ATen/native/sparse/cuda/SparseCsrTensorMath.cu
-+index 93abe06..9b2caa8 100644
-+--- a/aten/src/ATen/native/sparse/cuda/SparseCsrTensorMath.cu
-++++ b/aten/src/ATen/native/sparse/cuda/SparseCsrTensorMath.cu
-+@@ -8,6 +8,7 @@
-+ #include <ATen/WrapDimUtilsMulti.h>
-+ #include <ATen/native/BinaryOps.h>
-+ #include <ATen/native/Resize.h>
-++#include <ATen/native/ReduceOpsUtils.h>
-+ #include <ATen/native/SparseTensorUtils.h>
-+ #include <algorithm>
-+ #include <ATen/AccumulateType.h>
-+@@ -476,7 +477,7 @@ Tensor reduce_sparse_csr_dim0_cuda_template(const Tensor& sparse, ReductionOp ro
-+   */
-+ 
-+   Tensor col_indices = sparse.col_indices();
-+-  Tensor values = sparse.values();
-++  Tensor values = sparse.values().contiguous();
-+   auto ncols = sparse.size(1);
-+   auto nnz = col_indices.numel();
-+ 
-+@@ -490,7 +491,7 @@ Tensor reduce_sparse_csr_dim0_cuda_template(const Tensor& sparse, ReductionOp ro
-+   using acc_t = at::acc_type<scalar_t, true>;
-+   auto [new_values, new_values_acc] =
-+       at::sparse_csr::create_acc_buffer<acc_t, scalar_t>(
-+-          values.options(), values.scalar_type(), new_nnz);
-++          values.options(), new_nnz);
-+   scalar_t* values_ptr = values.data_ptr<scalar_t>();
-+   acc_t* new_values_acc_ptr = new_values_acc.template data_ptr<acc_t>();
-+   int64_t THREADS = at::cuda::getCurrentDeviceProperties()->maxThreadsPerBlock;
-+@@ -566,7 +567,7 @@ Tensor reduce_sparse_csr_dim1_cuda_template(const Tensor& sparse, ReductionOp ro
-+   */
-+   Tensor crow_indices = sparse.crow_indices();
-+   auto ioptions = crow_indices.options();
-+-  Tensor values = sparse.values();
-++  Tensor values = sparse.values().contiguous();
-+   auto nrows = sparse.size(0);
-+   auto numel = values.numel();
-+ 
-+@@ -580,7 +581,7 @@ Tensor reduce_sparse_csr_dim1_cuda_template(const Tensor& sparse, ReductionOp ro
-+   using acc_t = at::acc_type<scalar_t, true>;
-+   auto [new_values, new_values_acc] =
-+       at::sparse_csr::create_acc_buffer<acc_t, scalar_t>(
-+-          values.options(), values.scalar_type());
-++          values.options());
-+ 
-+   at::cuda::CUDAStream stream = at::cuda::getCurrentCUDAStream();
-+   int64_t THREADS = at::cuda::getCurrentDeviceProperties()->maxThreadsPerBlock;
-+@@ -630,21 +631,20 @@ Tensor reduce_sparse_csr_dim01_cuda_template(const Tensor& sparse, ReductionOp r
-+   auto numel = values.numel();
-+   auto nnz = std::min<int64_t>(1, numel);
-+ 
-+-  auto result_dtype = at::isIntegralType(values.scalar_type(), /*includeBool=*/true) ? ScalarType::Long : values.scalar_type();
-+-  Tensor new_values, new_values_acc;
-++  using acc_t = at::acc_type<scalar_t, true>;
-++  auto acc_buffer = at::sparse_csr::create_acc_buffer<acc_t, scalar_t>(
-++      values.options(), nnz);
-++  Tensor new_values = std::get<0>(acc_buffer);
-++  Tensor new_values_acc = std::get<1>(acc_buffer);
-+   if (numel > 0) {
-+-    new_values = at::empty({1}, values.options().dtype(result_dtype));
-+-    new_values_acc = at::empty({1}, values.options());
-+     auto iter = TensorIterator::reduce_op(new_values_acc, values);
-+-    gpu_reduce_kernel<scalar_t, scalar_t>(iter, func_wrapper<scalar_t>(rop), rop.identity_cpu());
-+-    new_values.copy_(new_values_acc);
-+-  } else {
-+-    new_values = at::empty({nnz}, values.options().dtype(result_dtype));
-++    gpu_reduce_kernel<scalar_t, acc_t>(iter, func_wrapper<acc_t>(rop), rop.identity_cpu());
-++    copy_from_acc_buffer(new_values, new_values_acc);
-+   }
-+   Tensor new_col_indices = at::zeros({nnz}, ioptions);
-+   Tensor new_crow_indices = at::tensor(ArrayRef<int64_t>{0, nnz}, ioptions);
-+   return at::native::_sparse_csr_tensor_unsafe(new_crow_indices, new_col_indices, new_values,
-+-                                               {1, std::min<int64_t>(1, sparse.size(1))},
-++                                               {1, 1},
-+                                                new_values.scalar_type(),
-+                                                sparse.layout(),
-+                                                new_values.device());
-+@@ -772,11 +772,11 @@ void _apply_sparse_csr_linear_solve(
-+ } // namespace
-+ 
-+ Tensor _sparse_csr_sum_cuda(const Tensor& input, IntArrayRef dims_to_sum, bool keepdim, std::optional<ScalarType> dtype) {
-+-  ScalarType dtype_ = dtype.value_or(input.scalar_type());
-++  ScalarType dtype_ = get_dtype_from_self(input, dtype, /*promote_integers=*/true);
-+   Tensor input_ = at::sparse_csr::to_type(input, dtype_);
-+   Tensor result;
-+-  AT_DISPATCH_ALL_TYPES_AND_COMPLEX_AND2(
-+-      kHalf, kBFloat16, input_.scalar_type(), "_sparse_csr_sum_cuda", [&] {
-++  AT_DISPATCH_ALL_TYPES_AND_COMPLEX_AND3(
-++      kHalf, kBFloat16, kBool, input_.scalar_type(), "_sparse_csr_sum_cuda", [&] {
-+       // Set `is_cuda` = `true` in acc_type in CPU backend. Because the accumulate type
-+       // of float should be float in current scenario. In CUDA, float is the accumulate type
-+       // of float, while in CPU, double is the accumulate type of float.
-+@@ -788,13 +788,14 @@ Tensor _sparse_csr_sum_cuda(const Tensor& input, IntArrayRef dims_to_sum, bool k
-+ }
-+ 
-+ Tensor _sparse_csr_prod_cuda(const Tensor& input, IntArrayRef dims_to_reduce, bool keepdim, std::optional<ScalarType> dtype) {
-+-  ScalarType dtype_ = dtype.value_or(input.scalar_type());
-+-  Tensor input_ = input.to(dtype_);
-++  ScalarType dtype_ = get_dtype_from_self(input, dtype, /*promote_integers=*/true);
-++  Tensor input_ = at::sparse_csr::to_type(input, dtype_);
-+   Tensor result;
-+-  AT_DISPATCH_ALL_TYPES_AND_COMPLEX_AND2(
-+-    kHalf, kBFloat16, input_.scalar_type(), "_sparse_csr_prod_cuda",
-++  AT_DISPATCH_ALL_TYPES_AND_COMPLEX_AND3(
-++    kHalf, kBFloat16, kBool, input_.scalar_type(), "_sparse_csr_prod_cuda",
-+     [&] {
-+-      result = reduce_sparse_csr_cuda_template<scalar_t>(input_, dims_to_reduce, keepdim, ReductionMulOp<scalar_t>());
-++      using acc_t = at::acc_type<scalar_t, true>;
-++      result = reduce_sparse_csr_cuda_template<scalar_t>(input_, dims_to_reduce, keepdim, ReductionMulOp<acc_t>());
-+     });
-+   return result;
-+ }
-+diff --git a/test/test_sparse_csr.py b/test/test_sparse_csr.py
-+index fc595f5..185adbb 100644
-+--- a/test/test_sparse_csr.py
-++++ b/test/test_sparse_csr.py
-+@@ -3023,6 +3023,18 @@ class TestSparseCSR(TestCase):
-+         self.assertEqual(result.to_dense(), expected)
-+         self.assertEqual(result.to_sparse_coo(), expected.to_sparse())
-+ 
-++    @skipMeta
-++    def test_reduction_corpus(self, device):
-++        from csr_reductions import csr_reductions
-++
-++        threads = torch.get_num_threads()
-++        try:
-++            result = csr_reductions({"sum": torch._sparse_csr_sum}, devices=(device,))
-++        finally:
-++            torch.set_num_threads(threads)
-++        self.assertTrue(result["passed"],
-++                        [case for case in result["cases"] if not case["passed"]])
-++
-+     @skipIfTorchDynamo()
-+     @skipMeta
-+     @dtypes(*all_types_and_complex_and(torch.half, torch.bool, torch.bfloat16))
-+diff --git a/torch/testing/_internal/opinfo/definitions/sparse.py b/torch/testing/_internal/opinfo/definitions/sparse.py
-+index b08954c..543c177 100644
-+--- a/torch/testing/_internal/opinfo/definitions/sparse.py
-++++ b/torch/testing/_internal/opinfo/definitions/sparse.py
-+@@ -353,11 +353,6 @@ def _validate_sample_input_sparse_reduction_sum(sample, check_validate=False):
-+                     error_regex=("input_dim == 2 INTERNAL ASSERT"),
-+                 )
-+             if layout == torch.sparse_csr:
-+-                if t_inp.dtype == torch.bool:
-+-                    return ErrorInput(
-+-                        sample,
-+-                        error_regex=("_sparse_csr_sum_cpu not implemented for 'Bool'"),
-+-                    )
-+                 if t_inp.dtype == torch.complex32:
-+                     return ErrorInput(
-+                         sample,
-diff --git a/pkgs/development/python-modules/torch/source/symmetric-memory-socket-path.patch b/pkgs/development/python-modules/torch/source/symmetric-memory-socket-path.patch
-new file mode 100644
-index 000000000000..7f75e6560407
---- /dev/null
-+++ b/pkgs/development/python-modules/torch/source/symmetric-memory-socket-path.patch
-@@ -0,0 +1,32 @@
-+From 21d731964dca1658b9e9a1cb1de2a854ccd60af6 Mon Sep 17 00:00:00 2001
-+From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Sat, 26 Sep 2026 14:29:12 -0700
-+Subject: [PATCH] Validate symmetric-memory Unix socket path capacity
-+
-+Avoid overflowing sockaddr_un when the temporary directory has a long name.
-+Validate the shared name before constructing the socket or copying its address.
-+
-+Based on PyTorch v2.14.1.
-+---
-+ .../c10d/symm_mem/CUDASymmetricMemoryUtils.cpp            | 8 +++++++-
-+ 1 file changed, 7 insertions(+), 1 deletion(-)
-+
-+diff --git a/torch/csrc/distributed/c10d/symm_mem/CUDASymmetricMemoryUtils.cpp b/torch/csrc/distributed/c10d/symm_mem/CUDASymmetricMemoryUtils.cpp
-+index 4de060d..bf247ba 100644
-+--- a/torch/csrc/distributed/c10d/symm_mem/CUDASymmetricMemoryUtils.cpp
-++++ b/torch/csrc/distributed/c10d/symm_mem/CUDASymmetricMemoryUtils.cpp
-+@@ -314,7 +314,13 @@ std::string IpcChannel::get_socket_name(int pid) {
-+   }
-+   std::ostringstream oss;
-+   oss << tmp_dir << "/symm_mem-" << pid;
-+-  return std::move(oss).str();
-++  auto socket_name = std::move(oss).str();
-++  TORCH_CHECK(
-++      socket_name.size() < sizeof(sockaddr_un::sun_path),
-++      "Symmetric memory socket path is too long (",
-++      socket_name.size(),
-++      " bytes). Set TMPDIR to a shorter directory.");
-++  return socket_name;
-+ }
-+ 
-+ void map_block(
-diff --git a/pkgs/development/python-modules/torch/tests/csr-reductions.py b/pkgs/development/python-modules/torch/tests/csr-reductions.py
-new file mode 100644
-index 000000000000..1680bafedf0d
---- /dev/null
-+++ b/pkgs/development/python-modules/torch/tests/csr-reductions.py
-@@ -0,0 +1,208 @@
-+"""Installed CPU/CUDA CSR reduction regressions; no compilation required."""
-+
-+import itertools
++++ b/pkgs/development/cuda-modules/review/fp8-rowwise-runtime.py
+@@ -0,0 +1,146 @@
++#!/usr/bin/env python3
++"""Separate supported-GB10 FP8 rowwise check; --profile observes dispatch separately."""
++import argparse
 +import json
++import os
++from pathlib import Path
++import time
 +
 +import torch
++from torch.nn.functional import ScalingType, scaled_mm
 +
 +
-+def csr_reductions(operators=None, devices=("cpu", "cuda")):
-+    devices = tuple(devices)
-+    assert devices, "at least one device is required"
-+    if any(str(device).startswith("cuda") for device in devices):
-+        assert torch.cuda.is_available()
-+    torch.set_num_threads(2)
-+    operators = {
-+        "sum": lambda x, dim, keepdim, dtype: x.sum(dim=dim, keepdim=keepdim, dtype=dtype),
-+        "private-sum": torch._sparse_csr_sum,
-+        "prod": torch._sparse_csr_prod,
-+        **(operators or {}),
++
++def prepare(shape, exact):
++    m, k, n = shape
++    generator = torch.Generator().manual_seed(545092 + m + k + n)
++    if exact:
++        a_cpu = torch.full((m, k), 0.5)
++        b_storage_cpu = torch.full((n, k), 0.5)
++        scale_a_cpu = (2.0 ** (torch.arange(m) % 3 - 1)).reshape(m, 1)
++        scale_b_cpu = (2.0 ** (torch.arange(n) % 3 - 1)).reshape(1, n)
++        bias_cpu = None
++    else:
++        # Bounded inputs avoid overflow/saturation, while quantization is real.
++        a_cpu = torch.rand((m, k), generator=generator) * 2 - 1
++        b_storage_cpu = torch.rand((n, k), generator=generator) * 2 - 1
++        scale_a_cpu = (0.5 + (torch.arange(m) % 8) / 16).reshape(m, 1)
++        scale_b_cpu = (0.5 + (torch.arange(n) % 8) / 16).reshape(1, n)
++        bias_cpu = torch.linspace(-0.25, 0.25, n).to(torch.bfloat16)
++    a_fp8_cpu = a_cpu.to(torch.float8_e4m3fn)
++    b_storage_fp8_cpu = b_storage_cpu.to(torch.float8_e4m3fn)
++    a_dequant = a_fp8_cpu.float().double() * scale_a_cpu.double()
++    b_dequant = b_storage_fp8_cpu.float().double().t() * scale_b_cpu.double()
++    reference = a_dequant @ b_dequant
++    if bias_cpu is not None:
++        reference += bias_cpu.double()
++    reference = reference.to(torch.bfloat16)
++    if exact:
++        analytic = (k * 0.25 * scale_a_cpu * scale_b_cpu).to(torch.bfloat16)
++        torch.testing.assert_close(reference, analytic, atol=0, rtol=0)
++    prepared = {
++        "a": a_fp8_cpu.cuda(),
++        # Form the transpose after upload so B is definitely column-major.
++        "b": b_storage_fp8_cpu.cuda().t(),
++        "scale_a": scale_a_cpu.cuda(),
++        "scale_b": scale_b_cpu.cuda(),
++        "bias": None if bias_cpu is None else bias_cpu.cuda(),
++        "reference": reference,
 +    }
-+    dimensions = ((0,), (1,), (0, 1), (1, 0), (-2,), (-1,), ())
-+    index_types = (torch.int32, torch.int64)
-+    profiles = (
-+        (torch.int8, [1] * 129, [8] * 3),
-+        (torch.uint8, [1] * 257, [8] * 3),
-+        (torch.int16, [2**14] * 3, [64] * 3),
-+        (torch.int32, [2**30] * 3, [1024] * 4),
-+        (torch.int64, [2, 3, 5], [2, 3, 5]),
-+        (torch.bool, [True] * 129, [True, False, True]),
-+        (torch.float16, [1024, 0.5, -1024], [256, 256, 1 / 256, 1 / 256]),
-+        (torch.bfloat16, [256, 1, -256], [1 + 1 / 128] * 128),
-+        (torch.float32, [1.5, -2, 3], [1.5, -2, 3]),
-+        (torch.float64, [1.5, -2, 3], [1.5, -2, 3]),
-+        (torch.complex64, [1 + 2j, -2 + 1j, 3 - 1j], [1 + 2j, -2 + 1j, 3 - 1j]),
-+        (torch.complex128, [1 + 2j, -2 + 1j, 3 - 1j], [1 + 2j, -2 + 1j, 3 - 1j]),
++    assert prepared["a"].stride() == (k, 1)
++    assert prepared["b"].stride() == (1, k)
++    assert prepared["scale_a"].shape == (m, 1)
++    assert prepared["scale_b"].shape == (1, n)
++    assert k % 16 == n % 16 == 0
++    return prepared
++
++
++def invoke(api, data):
++    if api == "legacy":
++        return torch._scaled_mm(
++            data["a"], data["b"], data["scale_a"], data["scale_b"],
++            bias=data["bias"], out_dtype=torch.bfloat16, use_fast_accum=False,
++        )
++    return scaled_mm(
++        data["a"], data["b"], data["scale_a"], ScalingType.RowWise,
++        data["scale_b"], ScalingType.RowWise,
++        bias=data["bias"], output_dtype=torch.bfloat16, use_fast_accum=False,
 +    )
-+    cases = []
 +
-+    def output_dtype(dtype, requested):
-+        return requested or (
-+            dtype if dtype.is_floating_point or dtype.is_complex else torch.int64
-+        )
 +
-+    def check(csr, operation, dim, requested, expected, kind, exact=False):
-+        case = {
-+            "kind": kind, "device": str(csr.device), "operation": operation,
-+            "dtype": str(csr.dtype), "index_dtype": str(csr.crow_indices().dtype),
-+            "dim": dim, "requested_dtype": str(requested), "shape": list(csr.shape),
-+            "values_stride": list(csr.values().stride()),
-+            "values_storage_offset": csr.values().storage_offset(),
-+        }
-+        try:
-+            result = operators[operation](csr, dim, True, dtype=requested)
-+            case["result_dtype"] = str(result.dtype)
-+            assert result.values().ndim == 1, tuple(result.values().shape)
-+            assert result.values().numel() == result.col_indices().numel()
-+            if kind == "empty":
-+                assert result.values().numel() == 0
-+            assert result.crow_indices().dtype == csr.crow_indices().dtype
-+            assert result.col_indices().dtype == csr.col_indices().dtype
-+            torch.sparse_csr_tensor(
-+                result.crow_indices(), result.col_indices(), result.values(),
-+                size=result.shape, check_invariants=True,
-+            )
-+            # Wide floating products can associate differently across CPU/GPU.
-+            # Preserve exact narrow-overflow, half-accumulation and stride checks.
-+            rtol = (8 * torch.finfo(expected.dtype).eps if not exact and expected.dtype in
-+                    (torch.float32, torch.float64, torch.complex64, torch.complex128)
-+                    else 0)
-+            torch.testing.assert_close(result.to_dense().cpu(), expected, rtol=rtol, atol=0)
-+            case["passed"] = True
-+        except Exception as error:
-+            case.update(passed=False, error=f"{type(error).__name__}: {error}")
-+        cases.append(case)
++def numerical(properties):
++    rows = []
++    # First two choose TileShape.M=64; the third chooses M=128 on 48-SM GB10.
++    cases = [((64, 128, 128), True), ((128, 512, 256), False), ((1024, 128, 512), False)]
++    observed_tiles = set()
++    for shape, exact in cases:
++        m, k, n = shape
++        tile_m = 64 if ((m + 63) // 64) * ((n + 127) // 128) <= properties.multi_processor_count else 128
++        observed_tiles.add(tile_m)
++        data = prepare(shape, exact)
++        for api in ("legacy", "functional_v2"):
++            start = time.monotonic()
++            actual = invoke(api, data)
++            torch.cuda.synchronize()
++            assert actual.dtype == torch.bfloat16 and actual.shape == (m, n)
++            actual_cpu = actual.cpu()
++            assert torch.isfinite(actual_cpu).all()
++            atol, rtol = (0.0, 0.0) if exact else (0.001, 0.01)
++            torch.testing.assert_close(actual_cpu, data["reference"], atol=atol, rtol=rtol)
++            error = (actual_cpu.float() - data["reference"].float()).abs()
++            rows.append({"api": api, "shape_mkn": shape, "tile_m_from_dispatch": tile_m,
++                         "exact_control": exact, "bias": data["bias"] is not None,
++                         "atol": atol, "rtol": rtol, "max_absolute_error": error.max().item(),
++                         "rms_error": error.square().mean().sqrt().item(),
++                         "seconds": time.monotonic() - start, "status": "passed"})
++    assert observed_tiles == {64, 128}, observed_tiles
++    return {"mode": "numerical", "cases": rows, "status": "passed"}
 +
-+    def check_line(values, operation, dim, index_dtype, requested, kind, exact=False):
-+        count, device = values.numel(), values.device
-+        column = (tuple(axis % 2 for axis in dim) or (0, 1)) == (0,)
-+        csr = torch.sparse_csr_tensor(
-+            torch.arange(count + 1, dtype=index_dtype, device=device) if column
-+            else torch.tensor([0, count], dtype=index_dtype, device=device),
-+            torch.zeros(count, dtype=index_dtype, device=device) if column
-+            else torch.arange(count, dtype=index_dtype, device=device),
-+            values, size=(count, 1) if column else (1, count), check_invariants=True,
-+        )
-+        assert csr.values().stride() == values.stride()
-+        dtype = output_dtype(values.dtype, requested)
-+        accumulator = torch.float32 if dtype in (torch.float16, torch.bfloat16) else dtype
-+        reference = values.cpu().to(dtype).to(accumulator)
-+        # Product reduces stored entries, as used by torch.masked.prod. A dense
-+        # product is a valid reference here because these lines have no holes.
-+        reduction = "prod" if operation == "prod" else "sum"
-+        expected = getattr(reference, reduction)().to(dtype).reshape(1, 1)
-+        check(csr, operation, dim, requested, expected, kind, exact)
 +
-+    for dtype, sum_values, prod_values in profiles:
-+        wide = (
-+            torch.complex128 if dtype == torch.complex64 else
-+            torch.complex64 if dtype == torch.complex128 else
-+            torch.float32 if dtype == torch.float64 else
-+            torch.float64 if dtype.is_floating_point else torch.int64
-+        )
-+        for operation, values in (("sum", sum_values), ("prod", prod_values)):
-+            for dim, requested, index_dtype, device in itertools.product(
-+                dimensions, dict.fromkeys((None, dtype, wide)), index_types, devices
-+            ):
-+                check_line(
-+                    torch.tensor(values, dtype=dtype, device=device), operation,
-+                    dim, index_dtype, requested, "promotion",
-+                    exact=dtype in (torch.int8, torch.int32, torch.bool, torch.float16),
-+                )
++def observe_dispatch():
++    data = prepare((128, 512, 256), exact=False)
++    invoke("functional_v2", data)
++    torch.cuda.synchronize()
++    with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,
++                                           torch.profiler.ProfilerActivity.CUDA]) as trace:
++        actual = invoke("functional_v2", data)
++        torch.cuda.synchronize()
++    torch.testing.assert_close(actual.cpu(), data["reference"], atol=0.001, rtol=0.01)
++    names = sorted({event.name for event in trace.events() if "CUDA" in str(event.device_type)})
++    selected = [name for name in names if "sm120" in name.lower()]
++    result = {"mode": "profile", "cuda_kernel_names": names, "sm120_kernel_names": selected,
++              "status": "passed" if selected else "sm120_path_not_observed"}
++    return result
 +
-+        # Retain the upstream dtype cases, including all-true boolean products,
-+        # complex-to-real outputs and both negative axes in one reduction.
-+        for operation in ("private-sum", "prod"):
-+            values = [1] * 257 if operation == "private-sum" else [8] * 3
-+            if dtype == torch.int32:
-+                values = [2**30] * 3 if operation == "private-sum" else [1024] * 4
-+            elif dtype == torch.float16 and operation == "prod":
-+                values = [256, 256, 1 / 256, 1 / 256]
-+            for dim, requested, index_dtype, device in itertools.product(
-+                ((0,), (1,), (0, 1), (1, 0), (-1, -2), ()),
-+                dict.fromkeys((None, dtype, torch.float64)), index_types, devices,
-+            ):
-+                check_line(torch.tensor(values, dtype=dtype, device=device), operation,
-+                           dim, index_dtype, requested, "promotion", exact=True)
 +
-+    # Private sum dispatch and explicit floating output of integer products.
-+    for dtype, values, operation in (
-+        (torch.int8, [64, 64, 1], "private-sum"),
-+        (torch.int32, [2**30] * 3, "private-sum"),
-+        (torch.bool, [True, False, True], "private-sum"),
-+        (torch.int8, [8] * 3, "prod"),
-+        (torch.int32, [1024] * 4, "prod"),
-+        (torch.bool, [True, False, True], "prod"),
-+    ):
-+        requests = (None, dtype, torch.float64) if operation == "private-sum" else (torch.float64,)
-+        for dim, requested, index_dtype, device in itertools.product(
-+            dimensions[:3], requests, index_types, devices
-+        ):
-+            check_line(torch.tensor(values, dtype=dtype, device=device), operation,
-+                       dim, index_dtype, requested, "promotion", exact=True)
-+
-+    # Empty stored groups remain absent, including zero-sized axes.
-+    for dtype in (torch.int8, torch.float32):
-+        for shape, dim, requested, index_dtype, device in itertools.product(
-+            ((0, 0), (0, 3), (3, 0), (3, 4)), dimensions[:3],
-+            (None, dtype), index_types, devices,
-+        ):
-+            csr = torch.sparse_csr_tensor(
-+                torch.zeros(shape[0] + 1, dtype=index_dtype, device=device),
-+                torch.empty(0, dtype=index_dtype, device=device),
-+                torch.empty(0, dtype=dtype, device=device), size=shape, check_invariants=True,
-+            )
-+            result_shape = tuple(1 if axis in dim else size for axis, size in enumerate(shape))
-+            expected = torch.zeros(result_shape, dtype=output_dtype(dtype, requested))
-+            selected = ("sum", "prod")
-+            if dtype == torch.int8 and shape != (0, 0):
-+                selected += ("private-sum",)
-+            for operation in selected:
-+                check(csr, operation, dim, requested, expected, "empty", exact=True)
-+
-+    # Poison skipped storage; cover both zero-stride offsets and non-unit stride.
-+    for dtype, _, _ in profiles:
-+        layouts = ((0, 0), (2, 1)) + (((0, 1),) if dtype in (torch.int8, torch.float32) else ())
-+        for (stride, offset), index_dtype, device in itertools.product(layouts, index_types, devices):
-+            data = ([False, True, True, True, True, False, False]
-+                    if dtype == torch.bool else [99, 2, 99, 3, 99, 5, 99])
-+            if offset == 0:
-+                data = [False, True, True] if dtype == torch.bool else [2, 99, 99]
-+            storage = torch.tensor(data, dtype=dtype, device=device)
-+            before = storage.clone()
-+            values = storage[offset::2] if stride == 2 else storage[offset:offset + 1].expand(3)
-+            selected = ("sum", "prod") if stride == 2 or offset == 0 else ("prod",)
-+            if dtype in (torch.int8, torch.float32) and offset == 1:
-+                selected += ("private-sum",)
-+            for operation, dim, requested in itertools.product(selected, dimensions[:3], (None, dtype)):
-+                check_line(values, operation, dim, index_dtype, requested, "strided-values", exact=True)
-+            torch.testing.assert_close(storage, before, rtol=0, atol=0)
-+
-+    # Holes and an empty row/column retain stored-entry product semantics.
-+    for index_dtype, device in itertools.product(index_types, devices):
-+        csr = torch.sparse_csr_tensor(
-+            torch.tensor([0, 2, 2, 3], dtype=index_dtype, device=device),
-+            torch.tensor([0, 2, 0], dtype=index_dtype, device=device),
-+            torch.tensor([2, 3, 5], dtype=torch.int8, device=device),
-+            size=(3, 4), check_invariants=True,
-+        )
-+        for operation in ("sum", "prod"):
-+            references = ([[10, 0, 3, 0]], [[6], [0], [5]], [[30]]) if operation == "prod" else (
-+                [[7, 0, 3, 0]], [[5], [0], [5]], [[10]]
-+            )
-+            for dim, expected in zip(dimensions[:3], references):
-+                check(csr, operation, dim, None, torch.tensor(expected), "masked-structure", exact=True)
-+    return {"passed": all(case["passed"] for case in cases), "count": len(cases),
-+            "failures": sum(not case["passed"] for case in cases), "cases": cases}
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--profile", action="store_true")
++    parser.add_argument("--metadata", type=Path, required=True)
++    args = parser.parse_args()
++    metadata = json.loads(args.metadata.read_text())
++    assert Path(torch.__file__).resolve().is_relative_to(metadata["torch"]["outputs"]["out"])
++    assert not any(key.startswith("NIX_") for key in os.environ)
++    assert "CC" not in os.environ and "CXX" not in os.environ
++    assert torch.cuda.is_available()
++    assert torch.version.cuda == metadata["cuda"]
++    assert torch.cuda.get_device_capability() == (12, 1)
++    assert "sm_121a" in torch.cuda.get_arch_list()
++    assert torch._C._get_sm_carveout_experimental() is None
++    torch.set_num_threads(2)
++    properties = torch.cuda.get_device_properties(0)
++    result = observe_dispatch() if args.profile else numerical(properties)
++    result.update({"torch": torch.__version__, "torch_file": str(Path(torch.__file__).resolve()),
++                   "torch_drv": metadata["torch"]["drv"], "cuda": torch.version.cuda,
++                   "device": properties.name, "capability": torch.cuda.get_device_capability(),
++                   "num_sms": properties.multi_processor_count,
++                   "input_dtype": "float8_e4m3fn", "output_dtype": "bfloat16",
++                   "scaling": "nonuniform FP32 [M,1] and [1,N] decoding scales",
++                   "reference": "CPU FP64 matmul after FP8 dequantization, then BF16 rounding",
++                   "use_fast_accum": False})
++    print(json.dumps(result, indent=2), flush=True)
++    return 0 if result["status"] == "passed" else 2
 +
 +
 +if __name__ == "__main__":
-+    import argparse
-+
-+    parser = argparse.ArgumentParser(description=__doc__)
-+    parser.add_argument("--device", action="append", choices=("cpu", "cuda"))
-+    args = parser.parse_args()
-+    result = csr_reductions(devices=args.device or ("cpu", "cuda"))
-+    print(json.dumps({"torch": torch.__version__, "torch_path": torch.__file__, **result,
-+                      "cases": [case for case in result["cases"] if not case["passed"]]}, indent=2))
-+    raise SystemExit(0 if result["passed"] else 1)
-diff --git a/pkgs/development/python-modules/torch/tests/nnpack-input-pointers.h b/pkgs/development/python-modules/torch/tests/nnpack-input-pointers.h
++    raise SystemExit(main())
+diff --git a/pkgs/development/cuda-modules/review/mpi-runtime.py b/pkgs/development/cuda-modules/review/mpi-runtime.py
 new file mode 100644
-index 000000000000..90d99b07e144
+index 000000000000..ba1f44f7f74e
 --- /dev/null
-+++ b/pkgs/development/python-modules/torch/tests/nnpack-input-pointers.h
-@@ -0,0 +1,39 @@
-+/* Interpose only the two forward helpers while compiling the real 2D sources.
-+ * Numerical tests cannot observe an invalid pointer that is never dereferenced.
-+ * Check the actual pointers passed for directly transformed partial inputs.
-+ */
-+#pragma once
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
++++ b/pkgs/development/cuda-modules/review/mpi-runtime.py
+@@ -0,0 +1,182 @@
++"""Check installed HOST MPI wrappers and local collectives without a setup hook.
 +
-+#define psimd_fft8_real_f32 nnpack_fft8_real_unchecked
-+#define psimd_fft16_real_f32 nnpack_fft16_real_unchecked
-+#include NNPACK_REAL_HEADER
-+#undef psimd_fft8_real_f32
-+#undef psimd_fft16_real_f32
-+
-+extern uintptr_t nnpack_input_begin, nnpack_input_end;
-+
-+static inline void nnpack_check_input_pointer(const float *p) {
-+  if (nnpack_input_end &&
-+      ((uintptr_t)p < nnpack_input_begin ||
-+       (uintptr_t)p > nnpack_input_end - 4 * sizeof(float))) {
-+    fprintf(stderr, "partial-input FFT helper received an out-of-range pointer\n");
-+    abort();
-+  }
-+}
-+
-+#define CHECKED_FFT(N)                                                     \
-+  static inline void psimd_fft##N##_real_f32(                             \
-+      const float *lo, const float *hi, size_t stride,                    \
-+      uint32_t offset, uint32_t count, float *output,                     \
-+      size_t output_stride) {                                            \
-+    nnpack_check_input_pointer(lo);                                      \
-+    nnpack_check_input_pointer(hi);                                      \
-+    nnpack_fft##N##_real_unchecked(lo, hi, stride, offset, count, output, \
-+                                  output_stride);                        \
-+  }
-+CHECKED_FFT(8)
-+CHECKED_FFT(16)
-+#undef CHECKED_FFT
-diff --git a/pkgs/development/python-modules/torch/tests/nnpack-psimd.c b/pkgs/development/python-modules/torch/tests/nnpack-psimd.c
-new file mode 100644
-index 000000000000..2a313a0778b8
---- /dev/null
-+++ b/pkgs/development/python-modules/torch/tests/nnpack-psimd.c
-@@ -0,0 +1,173 @@
-+/* Standalone control for the pinned NNPACK psimd 2D Fourier sources.
-+ * Link their 2d-fourier-{8x8,16x16}.c, NNP_INFERENCE_ONLY=0.
-+ * The oracle is a double-precision separable DFT, not the tested FFT.
-+ */
-+#include <complex.h>
-+#include <math.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+
-+typedef void transform_fn(const float *, float *, size_t, size_t,
-+                          uint32_t, uint32_t, uint32_t, uint32_t);
-+typedef void bias_fn(const float *, float *, const float *, size_t, size_t,
-+                     uint32_t, uint32_t);
-+#define DECLARE(N) \
-+  extern transform_fn nnp_fft##N##x##N##_with_offset__psimd; \
-+  extern transform_fn nnp_ifft##N##x##N##_with_offset__psimd; \
-+  extern bias_fn nnp_ifft##N##x##N##_with_bias__psimd; \
-+  extern bias_fn nnp_ifft##N##x##N##_with_bias_with_relu__psimd
-+DECLARE(8);
-+DECLARE(16);
-+
-+static double worst_forward, worst_inverse;
-+static unsigned long forward_cases, inverse_cases, bias_cases;
-+/* Used by the optional helper-argument checks in nnpack-input-pointers.h. */
-+uintptr_t nnpack_input_begin, nnpack_input_end;
-+static const float guard = 1234567.0f;
-+
-+static void check(float actual, double expected, double tolerance, double *worst) {
-+  double error = fabs(actual - expected);
-+  if (!isfinite(actual) || error > tolerance) {
-+    fprintf(stderr, "actual=%.9g expected=%.17g error=%.9g limit=%.9g\n",
-+            actual, expected, error, tolerance);
-+    exit(1);
-+  }
-+  if (error > *worst) *worst = error;
-+}
-+
-+/* NNPACK keeps the two real vertical DC/Nyquist rows in a dual-real
-+ * horizontal representation. Other vertical frequencies use real/imaginary
-+ * row pairs. Each pair is then stored as consecutive SIMD4 real/imag blocks.
-+ */
-+static void oracle(int n, const float *tile, float *packed, int ts) {
-+  double complex roots[16][16], vertical[16][16], spectrum[16][16];
-+  double rows[16][16] = {{0}};
-+  for (int k=0;k<n;k++) for (int x=0;x<n;x++) {
-+    double angle = -2.0 * acos(-1.0) * k * x / n;
-+    roots[k][x] = cos(angle) + I*sin(angle);
-+  }
-+  for (int k=0;k<n;k++) for (int x=0;x<n;x++) {
-+    vertical[k][x] = 0;
-+    for (int y=0;y<n;y++) vertical[k][x] += tile[y*n+x]*roots[k][y];
-+  }
-+  for (int k=0;k<n;k++) for (int l=0;l<n;l++) {
-+    spectrum[k][l] = 0;
-+    for (int x=0;x<n;x++) spectrum[k][l] += vertical[k][x]*roots[l][x];
-+  }
-+  for (int l=0;l<n/2;l++) for (int s=0;s<2;s++) {
-+    rows[0][2*l+s] = creal(spectrum[s*n/2][l]);
-+    rows[1][2*l+s] = l ? cimag(spectrum[s*n/2][l])
-+                                     : creal(spectrum[s*n/2][n/2]);
-+  }
-+  for (int k=1;k<n/2;k++) for (int l=0;l<n;l++) {
-+    rows[2*k][l] = creal(spectrum[k][l]);
-+    rows[2*k+1][l] = cimag(spectrum[k][l]);
-+  }
-+  for (int r=0;r<n;r+=2) for (int c=0;c<n;c+=4)
-+    for (int s=0;s<2;s++) for (int lane=0;lane<4;lane++)
-+      packed[(r/2*(n/4)+c/4)*ts+s*4+lane] = rows[r+s][c+lane];
-+}
-+
-+static void fill(float *p, size_t count) {
-+  for (size_t i=0;i<count;i++) p[i]=guard;
-+}
-+
-+static void check_output(int n, float *out, int ds, int nr, int nc,
-+                         int ro, int co, const float *tile, float bias, int relu) {
-+  for (int i=0;i<n*ds+32;i++) {
-+    int r=(i-16)/ds, c=(i-16)%ds;
-+    if (i>=16 && r<nr && c<nc) {
-+      double expected=tile[(r+ro)*n+c+co]+(double)bias;
-+      if (relu && expected<0) expected=0;
-+      check(out[i], expected, 3e-5, &worst_inverse);
-+    } else if (out[i]!=guard) {
-+      fprintf(stderr,"output guard changed at %d, tile %d\n",i,n);
-+      exit(2);
-+    }
-+  }
-+}
-+
-+static void run_size(int n, transform_fn *forward, transform_fn *inverse,
-+                     bias_fn *bias_inverse, bias_fn *relu_inverse) {
-+  float tile[256], packed[32*12+32], actual[32*12+32];
-+  float out[16*19+32];
-+  uint32_t rng=12345;
-+  for (int pattern=0;pattern<4;pattern++) {
-+    for (int i=0;i<n*n;i++) {
-+      rng=rng*1664525u+1013904223u;
-+      tile[i]=pattern==0 ? (i==n+2 ? 1.0f:0.0f) :
-+              pattern==1 ? (i%2 ? -1.0f:1.0f) :
-+              pattern==2 ? 0.0f : ((int)(rng>>16)-32768)/16384.0f;
-+    }
-+    for (int ts=8;ts<=12;ts+=4) {
-+      fill(packed,sizeof packed/sizeof *packed);
-+      oracle(n,tile,packed+16,ts);
-+      for (int ds=n;ds<=n+3;ds+=3) {
-+        for (int ro=0;ro<n;ro++) for (int co=0;co<n;co++)
-+          for (int nr=1;nr<=n-ro;nr++) for (int nc=1;nc<=n-co;nc++) {
-+            fill(out,sizeof out/sizeof *out);
-+            inverse(packed+16,out+16,ts*sizeof(float),ds,nr,nc,ro,co);
-+            check_output(n,out,ds,nr,nc,ro,co,tile,0,0);
-+            inverse_cases++;
-+          }
-+        for (int nr=1;nr<=n;nr++) for (int nc=1;nc<=n;nc++)
-+          for (int b=0;b<3;b++) for (int relu=0;relu<2;relu++) {
-+            float bias=(b-1)*0.75f;
-+            fill(out,sizeof out/sizeof *out);
-+            (relu ? relu_inverse:bias_inverse)(packed+16,out+16,&bias,
-+                                                ts*sizeof(float),ds,nr,nc);
-+            check_output(n,out,ds,nr,nc,0,0,tile,bias,relu);
-+            bias_cases++;
-+          }
-+      }
-+    }
-+  }
-+  /* Every shape at each of its four extreme offsets. Unlike round trips,
-+   * compare the forward transform directly to independent DFT coefficients.
-+   */
-+  for (int nr=1;nr<=n;nr++) for (int nc=1;nc<=n;nc++)
-+    for (int edge=0;edge<4;edge++) for (int ts=8;ts<=12;ts+=4)
-+    for (int wide=0;wide<(nr==1 ? 2:1);wide++) {
-+      int ro=(edge&1) ? n-nr:0, co=(edge&2) ? n-nc:0;
-+      /* A one-row input never uses its row stride. A large stride exposes
-+       * attempts to form an unused next-row or high-half pointer. */
-+      size_t ds=wide ? SIZE_MAX/sizeof(float):(size_t)nc+3;
-+      /* An exact input extent makes ASan catch a vector read past the final
-+       * partial row; a full-tile scratch input would conceal that error. */
-+      float *input=malloc(((nr-1)*ds+nc)*sizeof(float));
-+      if (!input) abort();
-+      memset(tile,0,sizeof tile);
-+      for (int r=0;r<nr;r++) for (int c=0;c<nc;c++) {
-+        rng=rng*1664525u+1013904223u;
-+        input[r*ds+c]=tile[(r+ro)*n+c+co]=((int)(rng>>16)-32768)/16384.0f;
-+      }
-+      fill(packed,sizeof packed/sizeof *packed);
-+      fill(actual,sizeof actual/sizeof *actual);
-+      oracle(n,tile,packed+16,ts);
-+      nnpack_input_begin=(uintptr_t)input;
-+      nnpack_input_end=nc>=4 ? (uintptr_t)(input+(nr-1)*ds+nc) : 0;
-+      forward(input,actual+16,ds,ts*sizeof(float),nr,nc,ro,co);
-+      nnpack_input_end=0;
-+      for (int i=0;i<(int)(sizeof packed/sizeof *packed);i++) {
-+        if (packed[i]==guard && actual[i]!=guard) {
-+          fprintf(stderr,"transform guard changed\n"); exit(3);
-+        }
-+        check(actual[i],packed[i],2e-4,&worst_forward);
-+      }
-+      forward_cases++;
-+      free(input);
-+    }
-+}
-+
-+int main(void) {
-+  run_size(8,nnp_fft8x8_with_offset__psimd,nnp_ifft8x8_with_offset__psimd,
-+             nnp_ifft8x8_with_bias__psimd,nnp_ifft8x8_with_bias_with_relu__psimd);
-+  run_size(16,nnp_fft16x16_with_offset__psimd,nnp_ifft16x16_with_offset__psimd,
-+              nnp_ifft16x16_with_bias__psimd,nnp_ifft16x16_with_bias_with_relu__psimd);
-+  printf("{\"forward_cases\":%lu,\"inverse_cases\":%lu,\"bias_relu_cases\":%lu,"
-+         "\"max_forward_absolute_error\":%.9g,\"max_inverse_absolute_error\":%.9g}\n",
-+         forward_cases,inverse_cases,bias_cases,worst_forward,worst_inverse);
-+  return 0;
-+}
-diff --git a/pkgs/development/python-modules/torch/tests/nnpack-psimd.md b/pkgs/development/python-modules/torch/tests/nnpack-psimd.md
-new file mode 100644
-index 000000000000..83b38c31c121
---- /dev/null
-+++ b/pkgs/development/python-modules/torch/tests/nnpack-psimd.md
-@@ -0,0 +1,50 @@
-+`torch.tests.nnpackPSIMD` compiles the actual vendored NNPACK/psimd source with
-+the package's array-contract patch. It does not build Torch. The test runs on
-+the build platform, including when selected through a cross Torch package.
-+
-+The independent double-precision DFT oracle checks 316,672 inverse cases,
-+30,720 bias/ReLU cases, and 2,752 forward cases for the 8x8 and 16x16 transforms.
-+Cases include every nonempty inverse rectangle/offset, tight/padded strides,
-+partial input allocations, in-place partial-column transforms, and one-row
-+inputs with a large unused stride. A helper interposer checks the
-+actual partial-input pointers, including pointers the helper never dereferences.
-+The original source fails this check even though its numerical controls pass.
-+
-+The passthru runs optimized and ASan/UBSan variants with the build compiler.
-+To use Clang, override the test's stdenv:
-+
-+```sh
-+nix-build -E 'let pkgs = import ./. {}; in
-+  pkgs.python3Packages.torch.tests.nnpackPSIMD.override { stdenv = pkgs.clangStdenv; }'
-+```
-+
-+The derivation records compiler commands and diagnostics in its build log and
-+installs the compiler version, compile logs and both numerical results. Its Nix
-+inputs bind the sources and patch. This tests the psimd FFT routines, not full
-+NNPACK convolution, other SIMD implementations, or exceptional floating-point
-+inputs. Sanitizers alone
-+do not prove C array provenance or detect every invalid `restrict` contract.
-+
-+The patch preserves the existing public 2D transform contract that source,
-+destination, and bias storage are disjoint. Its local read-only row aliases do
-+not modify input storage. Mutable tile aliases are unqualified because clearing,
-+copying, and transforming the tile access it through independent views.
-+The tile union keeps its matrix view for scalar indexing and a flat float view
-+for strided pointers, so those pointers stay within one array object.
-+
-+The forward real helpers read every input into separate local vectors through
-+the AoS helpers before writing the possibly overlapping output. Their pointers
-+therefore permit overlap; the AoS read-only inputs and distinct vector outputs
-+can retain their qualifiers. Inverse helpers take input vectors by value and
-+write disjoint low/high halves. Their largest tile indices are 63 and 255,
-+including the four SIMD lanes, and the nested output pointers remain based on
-+the corresponding parent half.
-+
-+For nonempty partial inputs, the high-half base is computed only when that half
-+contains a row. Otherwise it is a valid unused alias of the input base. AoS row addresses
-+are derived from the guarded logical row and half base; transform offsets
-+become pointers only at accesses, avoiding a final unused stride past the
-+allocation. Four-lane column groups always start between zero
-+and tile-width minus four, including the overlapping final partial group. This
-+review covers these four patched files and their direct real/AoS helper calls;
-+it does not establish alias correctness of every NNPACK backend.
-diff --git a/pkgs/development/python-modules/torch/tests/nnpack-psimd.nix b/pkgs/development/python-modules/torch/tests/nnpack-psimd.nix
-new file mode 100644
-index 000000000000..b453a34c96fc
---- /dev/null
-+++ b/pkgs/development/python-modules/torch/tests/nnpack-psimd.nix
-@@ -0,0 +1,52 @@
-+{
-+  stdenv,
-+  src,
-+  nnpackPatch,
-+}:
-+
-+stdenv.mkDerivation {
-+  name = "torch-nnpack-psimd-test";
-+  # Test the actual vendored sources without compiling or copying all of Torch.
-+  srcs = [
-+    "${src}/third_party/NNPACK"
-+    "${src}/third_party/psimd"
-+  ];
-+  sourceRoot = ".";
-+  patches = [ nnpackPatch ];
-+  patchFlags = [ "-p2" ];
-+
-+  dontConfigure = true;
-+  buildPhase = ''
-+    runHook preBuild
-+    mkdir -p results include/psimd/fft
-+    printf '#include "%s"\n' ${./nnpack-input-pointers.h} > include/psimd/fft/real.h
-+    commonFlags=(
-+      -std=c11 -Wall -Wextra -DNNP_INFERENCE_ONLY=0
-+      -Iinclude "-DNNPACK_REAL_HEADER=\"$PWD/NNPACK/src/psimd/fft/real.h\""
-+      -Ipsimd/include -INNPACK/include -INNPACK/src
-+    )
-+    export LC_ALL=C ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
-+    export UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
-+    "$CC" --version > results/compiler.txt
-+    set -o pipefail
-+    for variant in optimized sanitized; do
-+      flags=(-O3)
-+      if [[ $variant == sanitized ]]; then
-+        flags=(-O2 -fsanitize=address,undefined -fno-omit-frame-pointer)
-+      fi
-+      (
-+        set -x
-+        "$CC" "''${flags[@]}" "''${commonFlags[@]}" ${./nnpack-psimd.c} \
-+          NNPACK/src/psimd/2d-fourier-{8x8,16x16}.c -lm -o "$variant"
-+      ) 2>&1 | tee "results/$variant-compile.log"
-+      ./"$variant" | tee "results/$variant.json"
-+    done
-+    runHook postBuild
-+  '';
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p "$out"
-+    cp results/* "$out/"
-+    runHook postInstall
-+  '';
-+}
-diff --git a/pkgs/development/python-modules/torch/tests/symm-mem-socket-name.nix b/pkgs/development/python-modules/torch/tests/symm-mem-socket-name.nix
-new file mode 100644
-index 000000000000..f9684f6520d3
---- /dev/null
-+++ b/pkgs/development/python-modules/torch/tests/symm-mem-socket-name.nix
-@@ -0,0 +1,30 @@
-+{
-+  stdenv,
-+  python,
-+  src,
-+  socketPatch,
-+  torch,
-+}:
-+
-+stdenv.mkDerivation {
-+  name = "torch-symmetric-memory-socket-name-test";
-+  src = "${src}/torch/csrc/distributed/c10d/symm_mem";
-+  patches = [ socketPatch ];
-+  patchFlags = [ "-p6" ];
-+  nativeBuildInputs = [ python ];
-+  dontConfigure = true;
-+  buildPhase = ''
-+    runHook preBuild
-+    python ${./symm-mem-socket-name.py} \
-+      --source CUDASymmetricMemoryUtils.cpp --cxx "$CXX" \
-+      --include ${torch.dev}/include --lib ${torch.lib}/lib \
-+      --output "$TMPDIR/results"
-+    runHook postBuild
-+  '';
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p "$out"
-+    cp "$TMPDIR/results/results.json" "$out/"
-+    runHook postInstall
-+  '';
-+}
-diff --git a/pkgs/development/python-modules/torch/tests/symm-mem-socket-name.py b/pkgs/development/python-modules/torch/tests/symm-mem-socket-name.py
-new file mode 100644
-index 000000000000..8454666637c7
---- /dev/null
-+++ b/pkgs/development/python-modules/torch/tests/symm-mem-socket-name.py
-@@ -0,0 +1,85 @@
-+"""Compile the patched socket-name helper with real c10 error handling.
-+
-+No socket, GPU operation, or unchecked implementation is executed. The helper
-+is extracted verbatim; the guard is required before compiling the fixture.
++Run on the HOST with rebuild.nix's metadata JSON. Requires a GPU for the
++single-PE NVSHMEM example; this is not a multi-node or RDMA test.
 +"""
 +
 +import argparse
-+import hashlib
 +import json
++import os
 +from pathlib import Path
 +import shlex
 +import subprocess
++import tempfile
++
 +
 +parser = argparse.ArgumentParser(description=__doc__)
-+parser.add_argument("--source", type=Path, required=True)
-+parser.add_argument("--cxx", required=True)
-+parser.add_argument("--include", type=Path, required=True)
-+parser.add_argument("--lib", type=Path, required=True)
-+parser.add_argument("--output", type=Path, required=True)
++parser.add_argument("--metadata", type=Path, required=True)
++parser.add_argument("--driver-library-path", required=True)
++parser.add_argument("--cuda-include", type=Path, required=True)
++parser.add_argument("--skip-nvshmem", action="store_true")
 +args = parser.parse_args()
-+text = args.source.read_text()
-+start = text.index("std::string IpcChannel::get_socket_name(int pid) {")
-+end = text.index("\n}", start) + 2
-+helper = text[start:end]
-+assert "socket_name.size() < sizeof(sockaddr_un::sun_path)" in helper
-+assert helper.index("TORCH_CHECK(") < helper.index("return socket_name;")
-+args.output.mkdir(parents=True, exist_ok=True)
-+source = args.output / "socket-name.cpp"
-+source.write_text(
-+    """#include <c10/util/Exception.h>
-+#include <sys/un.h>
-+#include <cstdlib>
-+#include <sstream>
-+#include <stdexcept>
-+#include <string>
-+struct IpcChannel { static std::string get_socket_name(int); };
-+"""
-+    + helper
-+    + r"""
-+int main() {
-+  const char* variables[] = {"TMPDIR", "TMP", "TEMP", "TEMPDIR"};
-+  auto require = [](bool value) {
-+    if (!value) throw std::runtime_error("socket-name regression");
-+  };
-+  for (auto variable : variables) unsetenv(variable);
-+  require(IpcChannel::get_socket_name(123) == "/tmp/symm_mem-123");
-+  for (int i = 3; i >= 0; --i) {
-+    std::string directory = "/private-" + std::to_string(i);
-+    setenv(variables[i], directory.c_str(), 1);
-+    require(IpcChannel::get_socket_name(123) == directory + "/symm_mem-123");
-+  }
-+  const std::string suffix = "/symm_mem-123";
-+  std::string directory(sizeof(sockaddr_un::sun_path) - 1 - suffix.size(), 'x');
-+  setenv("TMPDIR", directory.c_str(), 1);
-+  require(IpcChannel::get_socket_name(123) == directory + suffix);
-+  directory += 'x';
-+  setenv("TMPDIR", directory.c_str(), 1);
-+  bool rejected = false;
-+  try {
-+    IpcChannel::get_socket_name(123);
-+  } catch (const c10::Error& error) {
-+    rejected = std::string(error.what()).find("Set TMPDIR to a shorter directory")
-+        != std::string::npos;
-+  }
-+  require(rejected);
++metadata = json.loads(args.metadata.read_text())
++
++
++def executable(package, name):
++    paths = [Path(output) / "bin" / name for output in metadata[package]["outputs"].values()]
++    return str(next(path for path in paths if path.is_file()))
++
++
++with tempfile.TemporaryDirectory(prefix="mpi-runtime-") as tmp:
++    directory = Path(tmp)
++    env = {
++        "HOME": tmp,
++        "TMPDIR": tmp,
++        "PATH": "/run/current-system/sw/bin",
++        "LC_ALL": "C",
++        "LD_LIBRARY_PATH": args.driver_library_path,
++        "OMP_NUM_THREADS": "2",
++        "OPENBLAS_NUM_THREADS": "2",
++    }
++    results = []
++
++    def run(command, **kwargs):
++        result = subprocess.run(
++            command, env=env, cwd=directory, text=True, encoding="utf-8",
++            errors="backslashreplace", capture_output=True, timeout=120, **kwargs
++        )
++        record = dict(command=command, exit=result.returncode, stdout=result.stdout, stderr=result.stderr)
++        results.append(record)
++        print(json.dumps(record), flush=True)
++        result.check_returncode()
++        return result.stdout
++
++    c_source = """#include <mpi.h>
++#include <stdio.h>
++int main(void) {
++    int major, minor;
++    if (MPI_Get_version(&major, &minor) != MPI_SUCCESS || major < 3) return 1;
++    printf("MPI %d.%d\\n", major, minor);
++    return 0;
 +}
 +"""
-+)
-+binary = args.output / "socket-name"
-+command = [
-+    *shlex.split(args.cxx), "-std=c++17", "-O2", str(source),
-+    "-I" + str(args.include), "-L" + str(args.lib),
-+    "-Wl,-rpath," + str(args.lib), "-lc10", "-o", str(binary),
-+]
-+subprocess.run(command, check=True)
-+subprocess.run([str(binary)], check=True)
-+(args.output / "results.json").write_text(json.dumps({
-+    "source": str(args.source),
-+    "sourceSHA256": hashlib.sha256(args.source.read_bytes()).hexdigest(),
-+    "helperSHA256": hashlib.sha256(helper.encode()).hexdigest(),
-+    "command": command,
-+    "checks": 7,
-+    "passed": True,
-+    "scope": "Patched name construction, environment precedence and length validation; no socket or GPU operations.",
-+}, indent=2) + "\n")
++    for wrapper, extension in (("mpicc", "c"), ("mpicxx", "cpp")):
++        compiler = shlex.split(run([executable("mpi", wrapper), "--showme:command"]))
++        assert compiler and os.path.isabs(compiler[0]), compiler
++        run([*compiler, "-dumpmachine"])
++        source = directory / ("version." + extension)
++        source.write_text(c_source)
++        output = directory / wrapper
++        run([executable("mpi", wrapper), str(source), "-o", str(output)])
++        run([str(output)])
++
++    compiler = shlex.split(run([executable("mpi", "mpifort"), "--showme:command"]))
++    assert compiler and os.path.isabs(compiler[0]), compiler
++    run([*compiler, "-dumpmachine"])
++    source = directory / "collective.f90"
++    source.write_text("""program collective
++  use mpi_f08
++  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
++  implicit none
++  integer :: ierr, rank, count, sent, received, bytes
++  logical :: logical_sent, logical_received
++  real(kind=16) :: real_sent, real_received, expected
++  call MPI_Init(ierr)
++  if (ierr /= MPI_SUCCESS) stop 1
++  call MPI_Comm_rank(MPI_COMM_WORLD, rank, ierr)
++  if (ierr /= MPI_SUCCESS) stop 2
++  call MPI_Comm_size(MPI_COMM_WORLD, count, ierr)
++  if (ierr /= MPI_SUCCESS) stop 3
++  sent = rank + 1
++  call MPI_Allreduce(sent, received, 1, MPI_INTEGER, MPI_SUM, MPI_COMM_WORLD, ierr)
++  if (ierr /= MPI_SUCCESS .or. received /= count * (count + 1) / 2) stop 4
++  call MPI_Type_size(MPI_LOGICAL, bytes, ierr)
++  if (ierr /= MPI_SUCCESS .or. bytes /= storage_size(logical_sent) / 8) stop 5
++  logical_sent = rank == 0
++  call MPI_Allreduce(logical_sent, logical_received, 1, MPI_LOGICAL, MPI_LOR, MPI_COMM_WORLD, ierr)
++  if (ierr /= MPI_SUCCESS .or. .not. logical_received) stop 6
++  call MPI_Type_size(MPI_REAL16, bytes, ierr)
++  if (ierr /= MPI_SUCCESS .or. bytes /= storage_size(real_sent) / 8) stop 7
++  real_sent = real(rank + 1, kind=16) / 11.0_16
++  call MPI_Allreduce(real_sent, real_received, 1, MPI_REAL16, MPI_SUM, MPI_COMM_WORLD, ierr)
++  expected = real(count * (count + 1) / 2, kind=16) / 11.0_16
++  if (ierr /= MPI_SUCCESS .or. .not. ieee_is_finite(real_received)) stop 8
++  if (abs(real_received - expected) > 1.0e-30_16) stop 8
++  call MPI_Finalize(ierr)
++  if (ierr /= MPI_SUCCESS) stop 9
++  print *, 'MPI_F08 integer/logical/REAL16 collectives passed', rank, count
++end program
++""")
++    output = directory / "collective"
++    run([executable("mpi", "mpifort"), str(source), "-o", str(output)])
++    run([str(output)])
++    run([executable("mpi", "mpirun"), "--oversubscribe", "-n", "2",
++         "--mca", "pml", "ob1", "--mca", "btl", "self,sm", str(output)])
++
++    # CUDA headers are needed only by this consumer; MPI's installed plugin
++    # must supply its own runtime link to the real driver, without stub RPATHs.
++    source = directory / "device-buffers.c"
++    source.write_text("""#include <mpi.h>
++#include <mpi-ext.h>
++#include <cuda.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#define CUDA(call) do { CUresult e = (call); if (e != CUDA_SUCCESS) { \
++    fprintf(stderr, "%s: CUDA error %d\\n", #call, (int)e); exit(2); } } while (0)
++#define MPI(call) do { if ((call) != MPI_SUCCESS) MPI_Abort(MPI_COMM_WORLD, 3); } while (0)
++int main(int argc, char **argv) {
++    CUDA(cuInit(0));
++    CUdevice device;
++    CUcontext context;
++    CUDA(cuDeviceGet(&device, 0));
++    CUDA(cuDevicePrimaryCtxRetain(&context, device));
++    CUDA(cuCtxSetCurrent(context));
++    MPI(MPI_Init(&argc, &argv));
++    if (!MPIX_Query_cuda_support()) MPI_Abort(MPI_COMM_WORLD, 4);
++    int rank, count;
++    MPI(MPI_Comm_rank(MPI_COMM_WORLD, &rank));
++    MPI(MPI_Comm_size(MPI_COMM_WORLD, &count));
++    CUdeviceptr sent, received;
++    int host_sent[32], host_received[32];
++    for (int i = 0; i < 32; ++i) host_sent[i] = rank * 100 + i;
++    CUDA(cuMemAlloc(&sent, sizeof(host_sent)));
++    CUDA(cuMemAlloc(&received, sizeof(host_received)));
++    CUDA(cuMemcpyHtoD(sent, host_sent, sizeof(host_sent)));
++    MPI(MPI_Sendrecv((void *)(uintptr_t)sent, 32, MPI_INT, (rank + 1) % count, 7,
++                    (void *)(uintptr_t)received, 32, MPI_INT, (rank + count - 1) % count, 7,
++                    MPI_COMM_WORLD, MPI_STATUS_IGNORE));
++    CUDA(cuMemcpyDtoH(host_received, received, sizeof(host_received)));
++    for (int i = 0; i < 32; ++i)
++        if (host_received[i] != ((rank + count - 1) % count) * 100 + i)
++            MPI_Abort(MPI_COMM_WORLD, 5);
++    CUDA(cuMemFree(sent));
++    CUDA(cuMemFree(received));
++    printf("CUDA-aware MPI device-buffer exchange passed: rank %d of %d\\n", rank, count);
++    MPI(MPI_Finalize());
++    CUDA(cuDevicePrimaryCtxRelease(device));
++    return 0;
++}
++""")
++    output = directory / "device-buffers"
++    run([executable("mpi", "mpicc"), str(source), "-I" + str(args.cuda_include),
++         str(Path(args.driver_library_path) / "libcuda.so.1"), "-o", str(output)])
++    env["OMPI_MCA_accelerator"] = "cuda"
++    run([str(output)])
++    run([executable("mpi", "mpirun"), "--oversubscribe", "-n", "2",
++         "--mca", "pml", "ob1", "--mca", "btl", "self,smcuda", str(output)])
++    # Exercise the existing tmpfs-backed mmap option too. CUDA host registration
++    # can reject file-backed mappings on filesystems such as ZFS. Neither run
++    # disables CUDA IPC; these 128-byte messages do not prove an IPC data path.
++    run([executable("mpi", "mpirun"), "--oversubscribe", "-n", "2",
++         "--mca", "pml", "ob1", "--mca", "btl", "self,smcuda",
++         "--mca", "shmem_mmap_relocate_backing_file", "1", str(output)])
++    if not args.skip_nvshmem:
++        env.update(NVSHMEM_REMOTE_TRANSPORT="none", NVSHMEM_BOOTSTRAP="MPI")
++        output = run([executable("nvshmem", "examples/dev-guide-ring-mpi")])
++        assert [line for line in output.splitlines() if "received message" in line] == [
++            "0: received message 0"
++        ], output
++    print(json.dumps(dict(passed=True, mpi=metadata["mpi"],
++                          nvshmem=None if args.skip_nvshmem else metadata["nvshmem"],
++                          checks=len(results))))
+diff --git a/pkgs/development/cuda-modules/review/rebuild.nix b/pkgs/development/cuda-modules/review/rebuild.nix
+new file mode 100644
+index 000000000000..fc93ac4252c7
+--- /dev/null
++++ b/pkgs/development/cuda-modules/review/rebuild.nix
+@@ -0,0 +1,197 @@
++# Full native/cross targets using ordinary production package selection.
++{
++  source ? ../../../..,
++  cross ? true,
++  release ? "13_4",
++  enableCudaDriverCompat ? false,
++  cudaCapabilities ? if cross then [ "12.1a" ] else [ "8.9" ],
++}:
++let
++  pkgs = import source {
++    localSystem = "x86_64-linux";
++    crossSystem = if cross then "aarch64-linux" else null;
++    config = {
++      allowUnfree = true;
++      cudaSupport = true;
++      inherit cudaCapabilities enableCudaDriverCompat;
++      cudaForwardCompat = false;
++    };
++  };
++  lib = import (source + /lib);
++  selectRelease =
++    release:
++    let
++      cuda = pkgs."cudaPackages_${release}";
++      inherit (cuda.pkgs) mpi;
++      nvshmem = cuda.libnvshmem;
++      torch = cuda.pkgs.python3Packages.torch;
++      magma = lib.findFirst (
++        input: lib.getName input == "magma"
++      ) (throw "Torch no longer exposes its MAGMA build input") torch.buildInputs;
++      runtime = torch.pythonModule.withPackages (ps: [
++        torch
++        ps.numpy
++      ]);
++      describe = package: {
++        drv = package.drvPath;
++        outputs = lib.genAttrs package.outputs (name: package.${name}.outPath);
++      };
++      runtimeCC = cuda.pkgs.pkgsHostHost.targetPackages.stdenv.cc;
++      runtimeTool = package: {
++        drv = package.drvPath;
++        out = (lib.getBin package).outPath;
++      };
++    in
++    {
++      inherit
++        torch
++        magma
++        runtime
++        cuda
++        mpi
++        nvshmem
++        ;
++      saxpy = cuda.saxpy;
++      # Torch's unpack and patch phases alone: every patch and postPatch must
++      # apply, without building Torch.
++      torchPatches = torch.overrideAttrs (old: {
++        pname = "${old.pname}-patches";
++        # postPatch reads only cuda_cudart's pkg-config file.
++        nativeBuildInputs = lib.filter (
++          input: lib.getName input == "pkg-config-wrapper"
++        ) old.nativeBuildInputs;
++        buildInputs = [ cuda.cuda_cudart ];
++        propagatedBuildInputs = [ ];
++        propagatedNativeBuildInputs = [ ];
++        phases = [
++          "unpackPhase"
++          "patchPhase"
++          "markPhase"
++        ];
++        markPhase = ''
++          for output in $(getAllOutputNames); do
++            mkdir -p "''${!output}"
++            echo "${old.pname} ${old.version} patched" > "''${!output}/patched"
++          done
++        '';
++      });
++      runtimeTools = {
++        torch = describe torch;
++        runtime = describe runtime;
++        cuda = cuda.cudaMajorMinorVersion;
++        capabilities = torch.cudaCapabilities;
++        cxx = lib.getExe' runtimeCC "${runtimeCC.targetPrefix}c++";
++        tools = lib.mapAttrs (_: runtimeTool) {
++          bash = cuda.pkgs.bash;
++          ninja = cuda.pkgs.ninja;
++          cc = runtimeCC;
++          nvcc = cuda.cuda_nvcc;
++          cccl = lib.getInclude cuda.cccl;
++          cudart = lib.getLib cuda.cuda_cudart;
++          cudartInclude = lib.getInclude cuda.cuda_cudart;
++        };
++      };
++      metadata = {
++        mpi = describe mpi;
++        nvshmem = describe nvshmem;
++        torch = describe torch;
++        magma = describe magma;
++        runtime = describe runtime;
++        saxpy = describe cuda.saxpy;
++        magmaPkgConfig = describe magma.tests.pkg-config;
++        magmaPkgConfigClang = describe magma.tests.pkg-config-clang;
++        cuda = torch.cudaPackages.cudaMajorMinorVersion;
++        capabilities = torch.cudaCapabilities;
++        torchCmakeFlags = torch.cmakeFlags;
++        magmaCmakeFlags = magma.cmakeFlags;
++        nativeTools = map (input: input.name or (toString input)) torch.nativeBuildInputs;
++      };
++      interfaces =
++        let
++          frontend =
++            withJson:
++            cuda.tests.cudnn-frontend.cmake.override {
++              cudnn-frontend = cuda.cudnn-frontend.override {
++                withSamples = false;
++                withTests = false;
++                inherit withJson;
++              };
++              inherit withJson;
++            };
++        in
++        lib.genAttrs [
++          "cuda_cupti"
++          "cudnn"
++          "libcublasmp"
++          "libcusolvermp"
++          "libcusparse_lt"
++          "libcutensor"
++          "cuquantum"
++        ] (name: cuda.${name}.tests.headers)
++        // {
++          cutlass = cuda.cutlass.tests.cmake;
++          cudnn-frontend = frontend true;
++          cudnn-frontend-without-json = frontend false;
++          nvshmem = cuda.libnvshmem.tests.cmake;
++        }
++        // lib.optionalAttrs (lib.meta.availableOn pkgs.stdenv.hostPlatform cuda.libcudss) {
++          cudss = cuda.libcudss.tests.cmake;
++        }
++        // lib.concatMapAttrs (
++          name: package:
++          lib.optionalAttrs (lib.meta.availableOn pkgs.stdenv.hostPlatform package) (
++            lib.mapAttrs' (test: value: lib.nameValuePair "${name}-${test}" value) package.tests
++          )
++        ) (lib.filterAttrs (name: _: lib.hasPrefix "nvpl_" name) cuda);
++      regressions =
++        lib.concatMapAttrs
++          (
++            name: test:
++            {
++              ${name} = test;
++            }
++            // lib.mapAttrs' (childName: child: lib.nameValuePair "${name}-${childName}" child) (
++              test.tests or { }
++            )
++          )
++          (
++            lib.genAttrs [
++              "nvcc-discovery"
++              "cudart-pkg-config"
++              "pkg-config"
++              "cudatoolkit"
++              "backend-headers"
++              "backend-stdenv"
++              "scope"
++              "nvcc-backend"
++              "nvcc-cmake"
++              "nvcc-data-outputs"
++              "nvcc-fortify"
++              "nvcc-hook"
++              "nvcc-outputs"
++              "nvcc-roles"
++              "nvcc-runtime"
++              "nvlink-notes"
++              "redist-outputs"
++              "redist-runtime"
++              "redist-variants"
++            ] (name: cuda.tests.${name})
++          )
++        // {
++          cudart-no-compiler = cuda.cuda_cudart.tests.no-compiler;
++        }
++        // lib.optionalAttrs (!cross && release == "12_9") {
++          scope-graphs = pkgs.tests.top-level.cudaPackageGraphs;
++        };
++    };
++  releases = lib.genAttrs [ "12_9" "13_4" ] selectRelease;
++in
++selectRelease release
++// {
++  matrix = lib.genAttrs [ "interfaces" "regressions" ] (
++    group:
++    lib.mapAttrs' (
++      release: value: lib.nameValuePair "cudaPackages_${release}" (lib.recurseIntoAttrs value.${group})
++    ) releases
++  );
++}
+diff --git a/pkgs/development/python-modules/pycuda/README.md b/pkgs/development/python-modules/pycuda/README.md
+new file mode 100644
+index 000000000000..aed231243ec4
+--- /dev/null
++++ b/pkgs/development/python-modules/pycuda/README.md
+@@ -0,0 +1,52 @@
++`managed-memory-test.py` requires a real NVIDIA GPU with managed-memory support
++and a working driver. It uses the installed PyCUDA extension and its packaged
++NVCC to compile and execute a small kernel. No stdenv setup hooks or compiler
++on `PATH` are needed. The separate `passthru.tests.jit` test only compiles code
++with a driver stub and does not exercise managed allocation or GPU execution.
++
++For example, from the repository root on an SM 8.9 GPU:
++
++```sh
++pycudaEnv=$(nix build --impure --no-link --print-out-paths --expr '
++  let
++    pkgs = import ./. {
++      config = {
++        allowUnfree = true;
++        cudaSupport = true;
++        cudaCapabilities = [ "8.9" ];
++      };
++    };
++  in pkgs.python3.withPackages (ps: [ ps.pycuda ])
++')
++env -i HOME="$HOME" TMPDIR="${TMPDIR:-/tmp}" PATH="$PATH" \
++  LD_LIBRARY_PATH=/run/opengl-driver/lib \
++  OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 \
++  "$pycudaEnv/bin/python" \
++  pkgs/development/python-modules/pycuda/managed-memory-test.py --arch sm_89
++```
++
++Choose one capability and matching `--arch` for the GPU being tested. The driver
++directory above is the NixOS location; on another system, use the directory
++containing the real driver libraries, never the CUDA SDK stubs. To select another
++release, replace `ps.pycuda` with, for example,
++`(ps.pycuda.override { cudaPackages = pkgs.cudaPackages_12_9; })`. Cross-built
++Python environments must be run on their HOST platform.
++
++Each run checks all four managed-array APIs in C and Fortran order: defaults
++and explicit `GLOBAL` allocations receive GPU updates, explicit `HOST`
++allocations are checked on the CPU, and explicit zero flags must still fail.
++GPU work is synchronized before inspecting or releasing its arrays. A successful
++run prints JSON containing 32 checks; a missing GPU or unsupported allocation
++fails instead of silently skipping.
++
++The [CUDA review and archived acceptance evidence](../../cuda-modules/review/README.md)
++covers CUDA 12.9 and 13.3, native x86_64 and cross-built AArch64 packages: 128
++checks, including 64 GPU updates. This is a focused default-argument regression,
++not exhaustive coverage of managed-memory migration or stream association.
++
++`passthru.tests.curandBuffers` runs `curand-buffer-test.py` with the SDK driver
++stub, without a GPU context. It checks the guarded direction-vector and scramble
++table bindings: valid counts (including repetition beyond 20,000 entries),
++rejected counts and buffer sizes, writable contiguous storage, untouched trailing
++capacity, and release of Python buffer exports. Run this regression only against
++the patched package; its rejected-input cases are not baseline reproductions.
