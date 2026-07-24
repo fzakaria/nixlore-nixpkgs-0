@@ -1,15 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/ghostunnel-modular: disable landlock in modular service test
-Date: Fri, 24 Jul 2026 18:01:52 +0000
-Message-ID: <545295.c5072937071@nixpkgs.nixlore.dev>
-In-Reply-To: <545295@nixpkgs.nixlore.dev>
-References: <545295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2026.6.1 -> 2026.7.0
+Date: Fri, 24 Jul 2026 18:05:12 +0000
+Message-ID: <545058.r4775615342@nixpkgs.nixlore.dev>
+In-Reply-To: <545058@nixpkgs.nixlore.dev>
+References: <545058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545295#issuecomment-5072937071
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545058#pullrequestreview-4775615342
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'm not sure the test actually ran in CI - how might we trigger that here, and should this commit message not already have done that?
+Approved.
+
+Reviewed-by: tree-sapii <tree-sapii@users.noreply.github.com>
