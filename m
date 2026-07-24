@@ -1,69 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.icalendar: 7.2.0 -> 7.2.2
-Date: Fri, 24 Jul 2026 04:51:35 +0000
-Message-ID: <545121.patch.d71711a1cb5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Revert "python3Packages.django-scheduler: 0.10.1 -> 1.0"
+Date: Fri, 24 Jul 2026 04:51:36 +0000
+Message-ID: <545121.patch.b37067cb6cd2@nixpkgs.nixlore.dev>
 In-Reply-To: <545121@nixpkgs.nixlore.dev>
 References: <545121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545121/commits/d71711a1cb5e26edb73a6979f21df837c6e08776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545121/commits/b37067cb6cd2b1e38e2d5d16ee10be6107245a35
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/collective/icalendar/blob/v7.2.2/CHANGES.rst
-https://github.com/collective/icalendar/security/advisories/GHSA-qjcq-q7h7-r74v
+This reverts commit e89a903bfe0bcc2e74092ee9a0c1704df96f83ad.
 
-Fixes: GHSA-qjcq-q7h7-r74v
+The 1.0 series is actually from 2009 and the 0.x series is much newer.
 ---
- .../python-modules/icalendar/default.nix            | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ .../python-modules/django-scheduler/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/icalendar/default.nix b/pkgs/development/python-modules/icalendar/default.nix
-index 09d7eedadbad..0b4b86cb32ba 100644
---- a/pkgs/development/python-modules/icalendar/default.nix
-+++ b/pkgs/development/python-modules/icalendar/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  replaceVars,
-   pythonOlder,
-   hatch-vcs,
-   hatchling,
-@@ -14,16 +13,16 @@
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/django-scheduler/default.nix b/pkgs/development/python-modules/django-scheduler/default.nix
+index e87268bdf2d7..b6808dfb43f8 100644
+--- a/pkgs/development/python-modules/django-scheduler/default.nix
++++ b/pkgs/development/python-modules/django-scheduler/default.nix
+@@ -13,14 +13,14 @@
  
--buildPythonPackage rec {
--  version = "7.2.0";
-+buildPythonPackage (finalAttrs: {
-+  version = "7.2.2";
-   pname = "icalendar";
+ buildPythonPackage rec {
+   pname = "django-scheduler";
+-  version = "1.0";
++  version = "0.10.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "collective";
-     repo = "icalendar";
+     owner = "llazzaro";
+     repo = "django-scheduler";
 -    tag = "v${version}";
--    hash = "sha256-0NKNbWigZ3BOfKBM8Q+XrOdoFBOF5Lu4XujJcYCMuMw=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-QDxyMotlG50khBP9luRwoXa9YyZ5qOA/vbdHMwFXv3g=";
+-    hash = "sha256-TgIp2oqju3O6zPp3WMEB9HeNgAJILNkWWfbDFmMQ3eA=";
++    tag = version;
++    hash = "sha256-dY2TPo15RRWrv7LheUNJSQl4d/HeptSMM/wQirRSI5w=";
    };
  
-   nativeBuildInputs = [
-@@ -58,11 +57,11 @@ buildPythonPackage rec {
-   enabledTestPaths = [ "src/icalendar" ];
- 
+   build-system = [ setuptools ];
+@@ -64,7 +64,7 @@ buildPythonPackage rec {
    meta = {
--    changelog = "https://github.com/collective/icalendar/blob/${src.tag}/CHANGES.rst";
-+    changelog = "https://github.com/collective/icalendar/blob/${finalAttrs.src.tag}/CHANGES.rst";
-     description = "Parser/generator of iCalendar files";
-     mainProgram = "icalendar";
-     homepage = "https://github.com/collective/icalendar";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ olcai ];
+     description = "Calendar app for Django";
+     homepage = "https://github.com/llazzaro/django-scheduler";
+-    changelog = "https://github.com/llazzaro/django-scheduler/releases/tag/${src.tag}";
++    changelog = "https://github.com/llazzaro/django-scheduler/releases/tag/${version}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ derdennisop ];
    };
--}
-+})
