@@ -1,44 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vicinae: 0.23.1 -> 0.23.2
-Date: Fri, 24 Jul 2026 10:22:16 +0000
-Message-ID: <545190.patch.c41521d750f9@nixpkgs.nixlore.dev>
-In-Reply-To: <545190@nixpkgs.nixlore.dev>
-References: <545190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/programs/ioquake3: init
+Date: Fri, 24 Jul 2026 10:24:16 +0000
+Message-ID: <545191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545190/commits/c41521d750f9e151aeadb91192af3ec135e646b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545191
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vicinae/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Configure the game [ioquake3](https://ioquake3.org/) or Quake3, example config:
 
-diff --git a/pkgs/by-name/vi/vicinae/package.nix b/pkgs/by-name/vi/vicinae/package.nix
-index c183555b6bff..90dcfe198c37 100644
---- a/pkgs/by-name/vi/vicinae/package.nix
-+++ b/pkgs/by-name/vi/vicinae/package.nix
-@@ -21,18 +21,18 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vicinae";
--  version = "0.23.1";
-+  version = "0.23.2";
- 
-   src = fetchFromGitHub {
-     owner = "vicinaehq";
-     repo = "vicinae";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qFDb6I9w9F/KfRVHmwezykv7y/Tb8BjJQD2v5AxlEfU=";
-+    hash = "sha256-/5fGvMWlLlyd5ibK7y1dqIK1MTpLABj3v1M0r/VArww=";
-   };
- 
-   apiDeps = fetchNpmDeps {
-     src = "${finalAttrs.src}/src/typescript/api";
--    hash = "sha256-Im8fSG9sbaSynrN5gLsWVaPgH5g4Zp+x+FUPIBXrKjg=";
-+    hash = "sha256-4FEaBDJK9abcgz+vptuL4wQ8zhp+wpLbbR4Y79BVhEg=";
-   };
- 
-   extensionManagerDeps = fetchNpmDeps {
+```
+programs.ioquake3 = {
+  enable = true;
+  settings = {
+    name = "onny";
+    com_maxfps = 125;
+    cg_frawFPS = true;
+    cg_fov = 115;
+    r_mode = "-1";
+    r_customheight = 1080;
+    r_customwidth = 1920;
+    model = "sarge/default";
+  };
+};
+```
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545191
+base-commit: 6c0e08564086030f9efd603c703e53c1e8758c57
