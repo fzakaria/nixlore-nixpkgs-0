@@ -1,49 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "nixos/resolved: apply transformations to keys within resolved section"
-Date: Fri, 24 Jul 2026 21:23:20 +0000
-Message-ID: <545392.patch.9f42db501a7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/systemd-resolved: apply transformation to resolve section
+Date: Fri, 24 Jul 2026 21:23:21 +0000
+Message-ID: <545392.patch.4e2415b3c27f@nixpkgs.nixlore.dev>
 In-Reply-To: <545392@nixpkgs.nixlore.dev>
 References: <545392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545392/commits/9f42db501a7ed2b7fb6094f335e5b56e9b30816b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545392/commits/4e2415b3c27f305c0b809e8a25f65b2e76d46067
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 66353ca989dd68b3070f8932c048860e8354bc01.
-
-In the meantime a new option was added that consumes the
-`transformSettings` function, which broke by looking at just at the
-Resolve section.
+In a previous change the transformSettings function was modified to look
+at the Resolve section, but since it got a second consumer in the mean
+time this regressed. We now target the resolved.conf explicitly instead.
 ---
- nixos/modules/system/boot/resolved.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/system/boot/resolved.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-index 5e4dbe7d97f1..6760dab044e9 100644
+index 6760dab044e9..966ddd396e11 100644
 --- a/nixos/modules/system/boot/resolved.nix
 +++ b/nixos/modules/system/boot/resolved.nix
-@@ -30,8 +30,9 @@ let
- 
-   dnsmasqResolve = config.services.dnsmasq.enable && config.services.dnsmasq.resolveLocalQueries;
- 
--  transformSettings = settings: {
--    Resolve = lib.mapAttrs (
-+  transformSettings =
-+    settings:
-+    lib.mapAttrs (
-       key: value:
-       # concat lists for options that should result in space-separated values
-       if
-@@ -45,8 +46,7 @@ let
-         concatStringsSep " " value
-       else
+@@ -48,7 +48,7 @@ let
          value
--    ) settings.Resolve;
--  };
-+    ) settings;
+     ) settings;
  
-   resolvedConf = settingsToSections (transformSettings cfg.settings);
+-  resolvedConf = settingsToSections (transformSettings cfg.settings);
++  resolvedConf = settingsToSections { Resolve = transformSettings cfg.settings.Resolve; };
  in
+ {
+   imports = [
