@@ -1,15 +1,15 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.30.0 -> 4.31.0
-Date: Fri, 24 Jul 2026 18:12:20 +0000
-Message-ID: <538035.closed.1784916740@nixpkgs.nixlore.dev>
-In-Reply-To: <538035@nixpkgs.nixlore.dev>
-References: <538035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nut: 2.8.4 -> 2.8.5
+Date: Fri, 24 Jul 2026 20:06:16 +0000
+Message-ID: <537685.c5073883746@nixpkgs.nixlore.dev>
+In-Reply-To: <537685@nixpkgs.nixlore.dev>
+References: <537685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538035
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537685#issuecomment-5073883746
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Update, the pr was merged however the patches don't apply, going to wait for the next release ( which is already overdue by a month ).
