@@ -1,50 +1,58 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.tern: migrate to pyproject
-Date: Fri, 24 Jul 2026 09:17:44 +0000
-Message-ID: <545168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tern: migrate to pyproject
+Date: Fri, 24 Jul 2026 09:17:45 +0000
+Message-ID: <545168.patch.18a7730f6dcf@nixpkgs.nixlore.dev>
+In-Reply-To: <545168@nixpkgs.nixlore.dev>
+References: <545168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545168/commits/18a7730f6dcf48c30561713a02b216dbda8dcf83
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #515974 (Part Of)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545168
-base-commit: da6063cbe1aa8295b53fc420ee22d47a695a184c
+ pkgs/development/python-modules/tern/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tern/default.nix b/pkgs/development/python-modules/tern/default.nix
+index 285d38f245a5..f5c4b38bd83a 100644
+--- a/pkgs/development/python-modules/tern/default.nix
++++ b/pkgs/development/python-modules/tern/default.nix
+@@ -5,6 +5,7 @@
+   docker,
+   dockerfile-parse,
+   fetchPypi,
++  setuptools,
+   gitpython,
+   idna,
+   license-expression,
+@@ -20,20 +21,23 @@
+ buildPythonPackage rec {
+   pname = "tern";
+   version = "2.12.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-yMIvFiliEHrbZMqvX3ZAROWcqii5VmB54QEYHGRJocA=";
+   };
+ 
++  build-system = [
++    setuptools
++    pbr
++  ];
++
+   preBuild = ''
+     cp requirements.{in,txt}
+   '';
+ 
+-  nativeBuildInputs = [ pbr ];
+-
+-  propagatedBuildInputs = [
++  dependencies = [
+     pyyaml
+     docker
+     dockerfile-parse
