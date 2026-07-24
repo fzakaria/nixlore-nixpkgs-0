@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ranger: 1.9.4-unstable-2026-04-26 -> 1.9.4-unstable-2026-07-12
-Date: Mon, 20 Jul 2026 18:29:22 +0000
-Message-ID: <518871.merged.1784572162@nixpkgs.nixlore.dev>
-In-Reply-To: <518871@nixpkgs.nixlore.dev>
-References: <518871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modular-services: add portable `process.environment`
+Date: Fri, 24 Jul 2026 17:40:03 +0000
+Message-ID: <518860.r4775438145@nixpkgs.nixlore.dev>
+In-Reply-To: <518860@nixpkgs.nixlore.dev>
+References: <518860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518871
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518860#pullrequestreview-4775438145
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b82f04f9c4943d326824398d00e80c7dcbebd9f4.
+Approved.
+
+LGTM!
+Tests pass after rebase ✔️
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
