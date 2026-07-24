@@ -1,49 +1,59 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gtkspell2: drop
-Date: Fri, 24 Jul 2026 02:07:04 +0000
-Message-ID: <545093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pidgin: disable gtkspell
+Date: Fri, 24 Jul 2026 02:07:05 +0000
+Message-ID: <545093.patch.f4828f51ce67@nixpkgs.nixlore.dev>
+In-Reply-To: <545093@nixpkgs.nixlore.dev>
+References: <545093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545093/commits/f4828f51ce67731a98ce30cab2773a9df20f4aa7
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gtkspell2` is the port of the GtkSpell program to GTK 2 (which is being removed, #410814), and is considered legacy by upstream. Most in-tree consumers have migrated to `gtkspell3`, so there's little reason to keep it around. The lone exception is `pidgin`, which had optional support and is also dependent on GTK 2, so we simply disable its gtkspell support. 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (`pidgin`)
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+gtkspell is optional, and is being removed from Nixpkgs due to its
+dependence on GTK 2.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545093
-base-commit: c6b4f51ed2fe246fe3ab1a6379027334145718f1
+ .../networking/instant-messengers/pidgin/default.nix      | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
+index b30c26877e9e..491df0426dc4 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
+@@ -13,7 +13,6 @@
+   gst_all_1,
+   gtk2,
+   gtk2-x11,
+-  gtkspell2,
+   intltool,
+   lib,
+   libice,
+@@ -94,7 +93,6 @@ let
+       ]
+       ++ lib.optionals stdenv.hostPlatform.isLinux [
+         gtk2
+-        gtkspell2
+         farstream
+       ]
+       ++ lib.optional stdenv.hostPlatform.isDarwin gtk2-x11;
+@@ -126,16 +124,14 @@ let
+       "--disable-nm"
+       "--disable-tcl"
+       "--disable-gevolution"
++      "--disable-gtkspell"
+     ]
+     ++ lib.optionals withCyrus_sasl [ "--enable-cyrus-sasl=yes" ]
+     ++ lib.optionals withGnutls [
+       "--enable-gnutls=yes"
+       "--enable-nss=no"
+     ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      "--disable-gtkspell"
+-      "--disable-vv"
+-    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ "--disable-vv" ]
+     ++ lib.optionals stdenv.cc.isClang [ "CFLAGS=-Wno-error=int-conversion" ];
+ 
+     enableParallelBuilding = true;
