@@ -1,27 +1,21 @@
-From: "joachimschmidt557" <joachimschmidt557@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimmm: 0.4.0 -> 0.5.0
-Date: Thu, 23 Jul 2026 18:07:08 +0000
-Message-ID: <526015.rc3640320465@nixpkgs.nixlore.dev>
-In-Reply-To: <526015.rc3640249308@nixpkgs.nixlore.dev>
-References: <526015@nixpkgs.nixlore.dev> <526015.rc3640249308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silo: init at 2026-06-18T00-00-00Z
+Date: Fri, 24 Jul 2026 08:46:57 +0000
+Message-ID: <525650.r4771677576@nixpkgs.nixlore.dev>
+In-Reply-To: <525650@nixpkgs.nixlore.dev>
+References: <525650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526015#discussion_r3640320465
-X-GitHub-Login: joachimschmidt557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525650#pullrequestreview-4771677576
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nimmm/package.nix b/pkgs/by-name/ni/nimmm/package.nix
-> @@ -8,20 +8,19 @@
-> [...]
-> +    hash = "sha256-NK2OH5eAlcityUdz9p95Y7iNOX39ed0Krdns1+2NKLU=";
->    };
->  
->    lockFile = ./lock.json;
->  
->    buildInputs = [
->      termbox
-> -    pcre
+Approved.
 
-argh, my bad. I'll open a PR to fix this right away
+>   - Wait for nixpkgs to bump go_1_26 past 1.26.4
+
+@randoneering ~can you target `staging` branch, you can remove this patch, what I can see there golang is >1.26.4~ rebase should be enough
+
+Reviewed-by: lblasc <lblasc@users.noreply.github.com>
