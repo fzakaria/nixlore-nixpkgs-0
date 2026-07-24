@@ -1,50 +1,80 @@
-From: "lavecat" <lavecat@users.noreply.github.com>
+From: "lavecat" <lirus12345.lave@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-desktop: 1.12.23 -> 1.12.24
-Date: Fri, 24 Jul 2026 10:18:54 +0000
-Message-ID: <545187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-{web,desktop}: 1.12.23 -> 1.12.24
+Date: Fri, 24 Jul 2026 10:18:55 +0000
+Message-ID: <545187.patch.a8d9220a6f68@nixpkgs.nixlore.dev>
+In-Reply-To: <545187@nixpkgs.nixlore.dev>
+References: <545187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545187/commits/a8d9220a6f68f5c0631419bc7b7b744f586f40e6
 X-GitHub-Login: lavecat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
 https://github.com/element-hq/element-web/releases/tag/v1.12.24
-## Things done
-- Update version ( 1.12.23 -> 1.12.24 ) and hash
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/element-hq/element-web/compare/v1.12.23...v1.12.24
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545187
-base-commit: bfc41e607881dfa30ddd78fc0861750773fc83e6
+ pkgs/by-name/el/element-desktop/package.nix       | 6 +++---
+ pkgs/by-name/el/element-web-unwrapped/package.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+index 344d7db401f6..b366fa8f131f 100644
+--- a/pkgs/by-name/el/element-desktop/package.nix
++++ b/pkgs/by-name/el/element-desktop/package.nix
+@@ -30,13 +30,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "element-desktop";
+-  version = "1.12.23";
++  version = "1.12.24";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "element-web";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IdQZqwGk05APb38hEoin74/5FeRgjCLrdli+R6iaoUA=";
++    hash = "sha256-VSnhOPjlMuQRy5RsLN5IdRVyjmghTuAoRSffOFL6fns=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-WVQaq7kqlEdKodOkErUCeYLh0xnH1NTHzgNyjn1+1y0=";
++    hash = "sha256-dicE2mDba0mgu3iTbevowW6fRhqMytBQacQa4aSP47M=";
+   };
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+diff --git a/pkgs/by-name/el/element-web-unwrapped/package.nix b/pkgs/by-name/el/element-web-unwrapped/package.nix
+index 45dd152435f0..8e01cf535582 100644
+--- a/pkgs/by-name/el/element-web-unwrapped/package.nix
++++ b/pkgs/by-name/el/element-web-unwrapped/package.nix
+@@ -25,13 +25,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "element-web";
+-  version = "1.12.23";
++  version = "1.12.24";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "element-web";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IdQZqwGk05APb38hEoin74/5FeRgjCLrdli+R6iaoUA=";
++    hash = "sha256-VSnhOPjlMuQRy5RsLN5IdRVyjmghTuAoRSffOFL6fns=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) version src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-WVQaq7kqlEdKodOkErUCeYLh0xnH1NTHzgNyjn1+1y0=";
++    hash = "sha256-dicE2mDba0mgu3iTbevowW6fRhqMytBQacQa4aSP47M=";
+   };
+ 
+   nativeBuildInputs = [
