@@ -1,19 +1,28 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.alibabacloud-credentials: 1.0.9 -> 1.0.10
-Date: Fri, 24 Jul 2026 20:33:37 +0000
-Message-ID: <545381.r4776527335@nixpkgs.nixlore.dev>
-In-Reply-To: <545381@nixpkgs.nixlore.dev>
-References: <545381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.139 -> 3.1.140
+Date: Fri, 24 Jul 2026 20:34:17 +0000
+Message-ID: <545376.c5074141839@nixpkgs.nixlore.dev>
+In-Reply-To: <545376@nixpkgs.nixlore.dev>
+References: <545376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545381#pullrequestreview-4776527335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545376#issuecomment-5074141839
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 545376`
+Commit: `7c932793bc7e8839ddddad07bc3be41949c8acd8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python
