@@ -1,15 +1,15 @@
 From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] replaceVarsWith: Allow using pname + version
-Date: Fri, 24 Jul 2026 14:30:02 +0000
-Message-ID: <545009.c5070967859@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jul 2026 14:30:29 +0000
+Message-ID: <545009.reopened.1784903429@nixpkgs.nixlore.dev>
 In-Reply-To: <545009@nixpkgs.nixlore.dev>
 References: <545009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545009#issuecomment-5070967859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545009
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aaaa
+Reopened.
