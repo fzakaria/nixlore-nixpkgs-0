@@ -1,538 +1,346 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/28] python3Packages.pycuda: preserve managed memory and buffer contracts
-Date: Fri, 24 Jul 2026 02:02:54 +0000
-Message-ID: <545092.patch.df544e0f53e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/28] python3Packages.triton: separate generators from installed JIT tools
+Date: Fri, 24 Jul 2026 02:02:55 +0000
+Message-ID: <545092.patch.a05f36bb9a7a@nixpkgs.nixlore.dev>
 In-Reply-To: <545092@nixpkgs.nixlore.dev>
 References: <545092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545092/commits/df544e0f53e621722471a4951d3a6cdbd144f104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545092/commits/a05f36bb9a7a9ec3af4973c036f9e238f4fe4038
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Default managed arrays consistently to global attachment and validate cuRAND destination capacities without overflow. Preserve buffer ownership across exceptional paths.
+Run generators on BUILD while retaining HOST LLVM libraries and installed JIT compilers. Pass CMake arguments through the native setup interface and retain explicit CUDA tool paths.
 
 Assisted-by: Codex
 ---
- .../pycuda/curand-buffer-test.nix             |  18 ++
- .../pycuda/curand-buffer-test.py              |  93 +++++++++++
- .../pycuda/curand-buffer-validation.patch     | 155 ++++++++++++++++++
- .../python-modules/pycuda/default.nix         |   6 +
- .../pycuda/managed-memory-defaults.patch      | 125 ++++++++++++++
- .../pycuda/managed-memory-test.py             |  62 +++++++
- 6 files changed, 459 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycuda/curand-buffer-test.nix
- create mode 100644 pkgs/development/python-modules/pycuda/curand-buffer-test.py
- create mode 100644 pkgs/development/python-modules/pycuda/curand-buffer-validation.patch
- create mode 100644 pkgs/development/python-modules/pycuda/managed-memory-defaults.patch
- create mode 100644 pkgs/development/python-modules/pycuda/managed-memory-test.py
+ pkgs/by-name/tr/triton-llvm/package.nix       |   5 +-
+ .../0004-nvidia-allow-static-ptxas-path.patch |  13 ---
+ .../python-modules/triton/default.nix         | 106 +++++++++++-------
+ .../triton/inject-nix-cmakeFlags.patch        |  16 ---
+ .../triton/runtime-compiler-test.nix          |  30 +++++
+ 5 files changed, 101 insertions(+), 69 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/triton/0004-nvidia-allow-static-ptxas-path.patch
+ delete mode 100644 pkgs/development/python-modules/triton/inject-nix-cmakeFlags.patch
+ create mode 100644 pkgs/development/python-modules/triton/runtime-compiler-test.nix
 
-diff --git a/pkgs/development/python-modules/pycuda/curand-buffer-test.nix b/pkgs/development/python-modules/pycuda/curand-buffer-test.nix
-new file mode 100644
-index 000000000000..f17f094e2bf6
---- /dev/null
-+++ b/pkgs/development/python-modules/pycuda/curand-buffer-test.nix
-@@ -0,0 +1,18 @@
-+{
-+  cudaPackages,
-+  lib,
-+  pycuda,
-+  python,
-+  runCommand,
-+}:
-+let
-+  pythonEnv = python.withPackages (_: [ pycuda ]);
-+in
-+runCommand "${pycuda.name}-curand-buffers" { } ''
-+  # cuRAND's host tables need no GPU context. The stub only satisfies the
-+  # installed PyCUDA extension's dependency on libcuda at import time.
-+  env -i HOME="$TMPDIR" \
-+    LD_LIBRARY_PATH=${lib.getOutput cudaPackages.cuda_cudart.outputStubs cudaPackages.cuda_cudart}/lib/stubs \
-+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
-+    ${pythonEnv.interpreter} ${./curand-buffer-test.py} > "$out"
-+''
-diff --git a/pkgs/development/python-modules/pycuda/curand-buffer-test.py b/pkgs/development/python-modules/pycuda/curand-buffer-test.py
-new file mode 100644
-index 000000000000..b5aeac3b7903
---- /dev/null
-+++ b/pkgs/development/python-modules/pycuda/curand-buffer-test.py
-@@ -0,0 +1,93 @@
-+"""Exercise the guarded cuRAND table bindings without a GPU context."""
-+
-+import argparse
-+import importlib
-+import json
-+
-+import numpy as np
-+
-+
-+def main():
-+    parser = argparse.ArgumentParser(description=__doc__)
-+    parser.add_argument("--module", default="pycuda._driver")
-+    args = parser.parse_args()
-+    driver = importlib.import_module(args.module)
-+    cases = []
-+    for bits in (32, 64):
-+        dtype = np.dtype(f"uint{bits}")
-+        cases.append(
-+            (f"scramble{bits}", getattr(driver, f"_get_scramble_constants{bits}"), dtype, 1)
-+        )
-+        for prefix in ("", "SCRAMBLED_"):
-+            name = f"{prefix}VECTOR_{bits}"
-+            direction = getattr(driver.direction_vector_set, name)
-+            cases.append(
-+                (
-+                    name,
-+                    lambda dst, count, direction=direction: driver._get_direction_vectors(
-+                        direction, dst, count
-+                    ),
-+                    dtype,
-+                    bits,
-+                )
-+            )
-+
-+    results = []
-+    for name, fill, dtype, width in cases:
-+        reference = np.empty((20000, width), dtype=dtype)
-+        fill(reference, 20000)
-+        for count in (0, 1, 17, 19999, 20000, 20001, 40003):
-+            result = np.empty((count, width), dtype=dtype)
-+            fill(result, count)
-+            np.testing.assert_array_equal(result, reference[np.arange(count) % 20000])
-+            results.append({"case": name, "count": count, "result": "table matches"})
-+
-+        oversized = np.full((3, width), 123, dtype=dtype)
-+        fill(oversized, 1)
-+        np.testing.assert_array_equal(oversized[:1], reference[:1])
-+        assert np.all(oversized[1:] == 123)
-+        results.append({"case": name, "result": "unused destination tail preserved"})
-+
-+        # These rejected-input controls must only run against the patched binding.
-+        for count, capacity in ((-1, 1), (1, 0), (2, 1), (2147483647, 1)):
-+            result = np.zeros((capacity, width), dtype=dtype)
-+            before = result.tobytes()
-+            try:
-+                fill(result, count)
-+            except ValueError as error:
-+                assert "count" in str(error) and "buffer" in str(error)
-+            else:
-+                raise AssertionError(f"{name} accepted invalid count/capacity")
-+            assert result.tobytes() == before
-+            results.append({"case": name, "count": count, "capacity": capacity, "result": "rejected"})
-+
-+        for count in (1, 2):
-+            raw = bytearray(width * dtype.itemsize)
-+            try:
-+                fill(raw, count)
-+            except ValueError:
-+                assert count == 2
-+            else:
-+                assert count == 1
-+            # Resizing fails if a Py_buffer export was retained after the call.
-+            raw.extend(b"x")
-+            results.append({"case": name, "count": count, "result": "buffer released"})
-+
-+        # The buffer protocol still enforces writable, contiguous storage.
-+        readonly = np.zeros((1, width), dtype=dtype)
-+        readonly.flags.writeable = False
-+        noncontiguous = np.zeros((4, width), dtype=dtype)[::2]
-+        for label, result in (("readonly", readonly), ("noncontiguous", noncontiguous)):
-+            try:
-+                fill(result, 1)
-+            except (ValueError, BufferError):
-+                pass
-+            else:
-+                raise AssertionError(f"{name} accepted {label} buffer")
-+            results.append({"case": name, "buffer": label, "result": "rejected"})
-+
-+    print(json.dumps({"curandVersion": list(driver.get_curand_version()), "checks": results}))
-+
-+
-+if __name__ == "__main__":
-+    main()
-diff --git a/pkgs/development/python-modules/pycuda/curand-buffer-validation.patch b/pkgs/development/python-modules/pycuda/curand-buffer-validation.patch
-new file mode 100644
-index 000000000000..01f940cc8cb7
---- /dev/null
-+++ b/pkgs/development/python-modules/pycuda/curand-buffer-validation.patch
-@@ -0,0 +1,155 @@
-+From 712b2baf67ed233a5aed2944f583259e6dd25b62 Mon Sep 17 00:00:00 2001
-+From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Sat, 26 Sep 2026 14:28:49 -0700
-+Subject: [PATCH] curand: validate table buffer capacities before copying
-+
-+Require writable contiguous buffers and bound the requested element
-+count by their byte capacity before copying. Divide by element size
-+to avoid multiplication overflow, and copy repeated 20000-entry tables
-+in bounded chunks while keeping the buffer export alive through RAII.
-+---
-+ src/cpp/curand.hpp | 98 ++++++++++++++++++++++------------------------
-+ 1 file changed, 46 insertions(+), 52 deletions(-)
-+
-+diff --git a/src/cpp/curand.hpp b/src/cpp/curand.hpp
-+index b798a5e..9a5e522 100644
-+--- a/src/cpp/curand.hpp
-++++ b/src/cpp/curand.hpp
-+@@ -43,41 +43,64 @@ namespace pycuda { namespace curandom {
-+   }
-+ 
-+ #if CUDAPP_CUDA_VERSION >= 3020
-+-  void py_curand_get_direction_vectors(
-+-      curandDirectionVectorSet_t set, py::object dst, int count)
-++  template <class T>
-++  class curand_table_buffer
-+   {
-+-    int n = 0;
-+-
-+-    py_buffer_wrapper buf_wrapper;
-+-    buf_wrapper.get(dst.ptr(), PyBUF_ANY_CONTIGUOUS | PyBUF_WRITABLE);
-++    py_buffer_wrapper m_buffer;
-++    int m_count;
-++
-++    public:
-++      curand_table_buffer(py::object dst, int count) : m_count(count)
-++      {
-++        m_buffer.get(dst.ptr(), PyBUF_ANY_CONTIGUOUS | PyBUF_WRITABLE);
-++        // Divide the byte capacity before comparing, avoiding count * sizeof(T)
-++        // overflow. Direction-vector elements are themselves arrays.
-++        if (count < 0 || count > m_buffer.m_buf.len
-++            / static_cast<PYCUDA_BUFFER_SIZE_T>(sizeof(T)))
-++        {
-++          PyErr_SetString(PyExc_ValueError,
-++              "count must be non-negative and fit in the destination buffer");
-++          throw py::error_already_set();
-++        }
-++      }
-+ 
-+-    void *buf = buf_wrapper.m_buf.buf;
-++      void copy(const T *table)
-++      {
-++        char *dst = static_cast<char *>(m_buffer.m_buf.buf);
-++        int remaining = m_count;
-++        // cuRAND supplies 20,000 dimensions. Preserve PyCUDA's existing
-++        // repetition of that table when more entries are requested.
-++        while (remaining > 0)
-++        {
-++          int entries = remaining > 20000 ? 20000 : remaining;
-++          size_t bytes = entries * sizeof(T);
-++          memcpy(dst, table, bytes);
-++          dst += bytes;
-++          remaining -= entries;
-++        }
-++      }
-++  };
-+ 
-++  void py_curand_get_direction_vectors(
-++      curandDirectionVectorSet_t set, py::object dst, int count)
-++  {
-+     if (CURAND_DIRECTION_VECTORS_32_JOEKUO6 == set
-+ #if CUDAPP_CUDA_VERSION >= 4000
-+       || CURAND_SCRAMBLED_DIRECTION_VECTORS_32_JOEKUO6 == set
-+ #endif
-+     ) {
-++      curand_table_buffer<curandDirectionVectors32_t> buffer(dst, count);
-+       curandDirectionVectors32_t *vectors;
-+       CURAND_CALL_GUARDED(curandGetDirectionVectors32, (&vectors, set));
-+-      while (count > 0) {
-+-        int size = ((count > 20000) ? 20000 : count)*sizeof(curandDirectionVectors32_t);
-+-        memcpy((unsigned int *)buf+n*20000*sizeof(curandDirectionVectors32_t)/sizeof(unsigned int), vectors, size);
-+-	count -= size/sizeof(curandDirectionVectors32_t);
-+-        n++;
-+-      }
-++      buffer.copy(vectors);
-+     }
-+ #if CUDAPP_CUDA_VERSION >= 4000
-+     if (CURAND_DIRECTION_VECTORS_64_JOEKUO6 == set
-+       || CURAND_SCRAMBLED_DIRECTION_VECTORS_64_JOEKUO6 == set) {
-++      curand_table_buffer<curandDirectionVectors64_t> buffer(dst, count);
-+       curandDirectionVectors64_t *vectors;
-+       CURAND_CALL_GUARDED(curandGetDirectionVectors64, (&vectors, set));
-+-      while (count > 0) {
-+-        int size = ((count > 20000) ? 20000 : count)*sizeof(curandDirectionVectors64_t);
-+-        memcpy((unsigned long long *)buf+n*20000*sizeof(curandDirectionVectors64_t)/sizeof(unsigned long long), vectors, size);
-+-	count -= size/sizeof(curandDirectionVectors64_t);
-+-        n++;
-+-      }
-++      buffer.copy(vectors);
-+     }
-+ #endif
-+   }
-+@@ -86,49 +109,20 @@ namespace pycuda { namespace curandom {
-+ #if CUDAPP_CUDA_VERSION >= 4000
-+   void py_curand_get_scramble_constants32(py::object dst, int count)
-+   {
-+-    int n = 0;
-+-
-+-    py_buffer_wrapper buf_wrapper;
-+-    buf_wrapper.get(dst.ptr(), PyBUF_ANY_CONTIGUOUS | PyBUF_WRITABLE);
-+-
-+-    void *buf = buf_wrapper.m_buf.buf;
-+-    PYCUDA_BUFFER_SIZE_T len = buf_wrapper.m_buf.len;
-+-
-++    curand_table_buffer<unsigned int> buffer(dst, count);
-+     unsigned int *vectors;
-+     CURAND_CALL_GUARDED(curandGetScrambleConstants32, (&vectors));
-+-// Documentation does not mention number of dimensions
-+-// Assuming the same as in getDirectionVectors*
-+-    while (count > 0) {
-+-      int size = ((count > 20000) ? 20000 : count)*sizeof(unsigned int);
-+-      memcpy((unsigned int *)buf+n*20000, vectors, size);
-+-      count -= size/sizeof(unsigned int);
-+-      n++;
-+-    }
-++    buffer.copy(vectors);
-+   }
-+ 
-+   void py_curand_get_scramble_constants64(py::object dst, int count)
-+   {
-+-    int n = 0;
-+-
-+-    py_buffer_wrapper buf_wrapper;
-+-    buf_wrapper.get(dst.ptr(), PyBUF_ANY_CONTIGUOUS | PyBUF_WRITABLE);
-+-
-+-    void *buf = buf_wrapper.m_buf.buf;
-+-    PYCUDA_BUFFER_SIZE_T len = buf_wrapper.m_buf.len;
-+-
-++    curand_table_buffer<unsigned long long> buffer(dst, count);
-+     unsigned long long *vectors;
-+     CURAND_CALL_GUARDED(curandGetScrambleConstants64, (&vectors));
-+-// Documentation does not mention number of dimensions
-+-// Assuming the same as in getDirectionVectors*
-+-    while (count > 0) {
-+-      int size = ((count > 20000) ? 20000 : count)*sizeof(unsigned long long);
-+-      memcpy((unsigned long long *)buf+n*20000, vectors, size);
-+-      count -= size/sizeof(unsigned long long);
-+-      n++;
-+-    }
-++    buffer.copy(vectors);
-+   }
-+ #endif
-+ } }
-+ 
-+ #endif
-+-
-diff --git a/pkgs/development/python-modules/pycuda/default.nix b/pkgs/development/python-modules/pycuda/default.nix
-index 877f5e398e3e..bb6780ed6f54 100644
---- a/pkgs/development/python-modules/pycuda/default.nix
-+++ b/pkgs/development/python-modules/pycuda/default.nix
-@@ -63,6 +63,8 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/by-name/tr/triton-llvm/package.nix b/pkgs/by-name/tr/triton-llvm/package.nix
+index 0a21d737a44a..652479018677 100644
+--- a/pkgs/by-name/tr/triton-llvm/package.nix
++++ b/pkgs/by-name/tr/triton-llvm/package.nix
+@@ -59,9 +59,10 @@ let
  
-   patches = [
-     ./runtime-compiler.patch
-+    ./managed-memory-defaults.patch
-+    ./curand-buffer-validation.patch
+   # This LLVM version can't seem to find pygments/pyyaml,
+   # but a later update will likely fix this (triton-2.1.0)
++  # Select the build interpreter before calling the unspliced environment constructor.
+   python =
+     if buildTests then
+-      python3Packages.python.withPackages (
++      python3Packages.python.pythonOnBuildForHost.withPackages (
+         p: with p; [
+           psutil
+           pygments
+@@ -99,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-1sWaezAmvrPbrYVh2CLgtPEjkDiZBQkNymp18Eosbd0=";
+   };
+ 
+-  patches = llvmPackages_23.llvm.initializationPatches;
++  patches = llvmPackages_23.llvm.initializationPatches ++ llvmPackages_23.llvm.exegesisProbePatches;
+ 
+   patchFlags = [
+     "-p1"
+diff --git a/pkgs/development/python-modules/triton/0004-nvidia-allow-static-ptxas-path.patch b/pkgs/development/python-modules/triton/0004-nvidia-allow-static-ptxas-path.patch
+deleted file mode 100644
+index 17f13dae2139..000000000000
+--- a/pkgs/development/python-modules/triton/0004-nvidia-allow-static-ptxas-path.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/python/triton/knobs.py b/python/triton/knobs.py
+-index 161f739bd..047b19d69 100644
+---- a/python/triton/knobs.py
+-+++ b/python/triton/knobs.py
+-@@ -208,6 +208,8 @@ class env_nvidia_tool(env_base[str, NvidiaTool]):
+-         else:
+-             paths = [self.default_path]
+- 
+-+        import shlex
+-+        paths.extend(shlex.split("@nixpkgsExtraBinaryPaths@"))
+-         for path in paths:
+-             if tool := NvidiaTool.from_path(path):
+-                 return tool
+diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+index e6491e36991f..9e9566c336ce 100644
+--- a/pkgs/development/python-modules/triton/default.nix
++++ b/pkgs/development/python-modules/triton/default.nix
+@@ -1,8 +1,10 @@
+ {
+   lib,
+   stdenv,
++  pkgsHostHost,
+   config,
+   buildPythonPackage,
++  callPackage,
+   fetchFromGitHub,
+   pythonAtLeast,
+ 
+@@ -44,9 +46,17 @@
+ }:
+ 
+ let
+-  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
++  # The build compiler runs on BUILD; the installed JIT compiles and loads C
++  # extensions on HOST. Select that compiler's HOST/HOST role explicitly.
++  runtimeCC =
++    if lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform then
++      stdenv.cc
++    else
++      pkgsHostHost.targetPackages.stdenv.cc;
++  runtimeCCExe = lib.getExe' runtimeCC "${runtimeCC.targetPrefix}cc";
++  runtimeCXXExe = lib.getExe' runtimeCC "${runtimeCC.targetPrefix}c++";
+ in
+-buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
++buildPythonPackage (finalAttrs: {
+   pname = "triton";
+   version = "3.8.0";
+   pyproject = true;
+@@ -65,18 +75,15 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+     })
+     (replaceVars ./0002-nvidia-driver-short-circuit-before-ldconfig.patch {
+       libcudaStubsDir =
+-        if cudaSupport then "${lib.getOutput "stubs" cudaPackages.cuda_cudart}/lib/stubs" else null;
++        if cudaSupport then
++          "${lib.getOutput cudaPackages.cuda_cudart.outputStubs cudaPackages.cuda_cudart}/lib/stubs"
++        else
++          null;
+     })
+-
+-    # Use our `cmakeFlags` instead and avoid downloading dependencies.
+-    ./inject-nix-cmakeFlags.patch
+   ]
+   ++ lib.optionals cudaSupport [
+     (replaceVars ./0003-nvidia-cudart-a-systempath.patch {
+-      cudaToolkitIncludeDirs = "${lib.getInclude cudaPackages.cuda_cudart}/include";
+-    })
+-    (replaceVars ./0004-nvidia-allow-static-ptxas-path.patch {
+-      nixpkgsExtraBinaryPaths = lib.escapeShellArgs [ (lib.getExe' cudaPackages.cuda_nvcc "ptxas") ];
++      cudaToolkitIncludeDirs = "${lib.getOutput cudaPackages.cuda_cudart.outputInclude cudaPackages.cuda_cudart}/include";
+     })
    ];
  
-   prePatch = ''
-@@ -200,6 +202,10 @@ buildPythonPackage (finalAttrs: {
-         ];
-       }
-       // lib.optionalAttrs (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) {
-+        curandBuffers = python.pkgs.callPackage ./curand-buffer-test.nix {
-+          pycuda = finalAttrs.finalPackage;
-+          inherit cudaPackages;
-+        };
-         jit = python.pkgs.callPackage ./jit-test.nix {
-           pycuda = finalAttrs.finalPackage;
-           inherit cudaPackages;
-diff --git a/pkgs/development/python-modules/pycuda/managed-memory-defaults.patch b/pkgs/development/python-modules/pycuda/managed-memory-defaults.patch
-new file mode 100644
-index 000000000000..e378561a175c
---- /dev/null
-+++ b/pkgs/development/python-modules/pycuda/managed-memory-defaults.patch
-@@ -0,0 +1,125 @@
-+From 0507b86ae5398e0f73143bc0c904ea3767dba9da Mon Sep 17 00:00:00 2001
-+From: Connor Baker <ConnorBaker01@gmail.com>
-+Date: Sat, 26 Sep 2026 14:28:49 -0700
-+Subject: [PATCH] driver: use a valid default for managed memory allocation
+@@ -116,7 +123,19 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+       substituteInPlace python/triton/runtime/build.py \
+         --replace-fail \
+           'cc = os.environ.get("CC")' \
+-          'cc = os.environ.get("CC", "${lib.getExe' effectiveStdenv.cc "cc"}")'
++          'cc = os.environ.get("CC", "${runtimeCCExe}")' \
++        --replace-fail \
++          'cxx = os.environ.get("CXX")' \
++          'cxx = os.environ.get("CXX", "${runtimeCXXExe}")'
++    ''
 +
-+cuMemAllocManaged requires an attachment flag; zero is not a valid
-+default. Use CU_MEM_ATTACH_GLOBAL across the allocation APIs while
-+preserving explicitly supplied flags and document that default.
-+
-+Related issue: https://github.com/inducer/pycuda/issues/222
-+---
-+ doc/driver.rst               | 11 ++++++-----
-+ pycuda/driver.py             |  6 +++---
-+ src/cpp/cuda.hpp             |  4 ++--
-+ src/wrapper/wrap_cudadrv.cpp |  2 +-
-+ 4 files changed, 12 insertions(+), 11 deletions(-)
-+
-+diff --git a/doc/driver.rst b/doc/driver.rst
-+index d1fb596..b0a210d 100644
-+--- a/doc/driver.rst
-++++ b/doc/driver.rst
-+@@ -1183,11 +1183,12 @@ to and from the device.
-+ Managed Memory Allocation
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~
-+ 
-+-.. function:: managed_empty(shape, dtype, order="C", mem_flags=0)
-++.. function:: managed_empty(shape, dtype, order="C", mem_flags=mem_attach_flags.GLOBAL)
-+ 
-+     Allocate a managed :class:`numpy.ndarray` of *shape*, *dtype* and *order*.
-+ 
-+-    *mem_flags* may be one of the values in :class:`mem_attach_flags`.
-++    *mem_flags* must be :attr:`mem_attach_flags.GLOBAL` (the default) or
-++    :attr:`mem_attach_flags.HOST`.
-+ 
-+     For the meaning of the other parameters, please refer to the :mod:`numpy`
-+     documentation.
-+@@ -1196,7 +1197,7 @@ Managed Memory Allocation
-+ 
-+     .. versionadded:: 2014.1
-+ 
-+-.. function:: managed_zeros(shape, dtype, order="C", mem_flags=0)
-++.. function:: managed_zeros(shape, dtype, order="C", mem_flags=mem_attach_flags.GLOBAL)
-+ 
-+     Like :func:`managed_empty`, but initialized to zero.
-+ 
-+@@ -1204,13 +1205,13 @@ Managed Memory Allocation
-+ 
-+     .. versionadded:: 2014.1
-+ 
-+-.. function:: managed_empty_like(array, mem_flags=0)
-++.. function:: managed_empty_like(array, mem_flags=mem_attach_flags.GLOBAL)
-+ 
-+     Only available on CUDA 6.0 and newer.
-+ 
-+     .. versionadded:: 2014.1
-+ 
-+-.. function:: managed_zeros_like(array, mem_flags=0)
-++.. function:: managed_zeros_like(array, mem_flags=mem_attach_flags.GLOBAL)
-+ 
-+     Only available on CUDA 6.0 and newer.
-+ 
-+diff --git a/pycuda/driver.py b/pycuda/driver.py
-+index 36a1c3f..1fcabf5 100644
-+--- a/pycuda/driver.py
-++++ b/pycuda/driver.py
-+@@ -778,13 +778,13 @@ def aligned_zeros_like(array, alignment=4096):
-+ # {{{ managed numpy arrays (CUDA Unified Memory)
-+ 
-+ 
-+-def managed_zeros(shape, dtype, order="C", mem_flags=0):
-++def managed_zeros(shape, dtype, order="C", mem_flags=mem_attach_flags.GLOBAL):
-+     result = managed_empty(shape, dtype, order, mem_flags)
-+     result.fill(0)
-+     return result
-+ 
-+ 
-+-def managed_empty_like(array, mem_flags=0):
-++def managed_empty_like(array, mem_flags=mem_attach_flags.GLOBAL):
-+     if array.flags.c_contiguous:
-+         order = "C"
-+     elif array.flags.f_contiguous:
-+@@ -795,7 +795,7 @@ def managed_empty_like(array, mem_flags=0):
-+     return managed_empty(array.shape, array.dtype, order, mem_flags)
-+ 
-+ 
-+-def managed_zeros_like(array, mem_flags=0):
-++def managed_zeros_like(array, mem_flags=mem_attach_flags.GLOBAL):
-+     result = managed_empty_like(array, mem_flags)
-+     result.fill(0)
-+     return result
-+diff --git a/src/cpp/cuda.hpp b/src/cpp/cuda.hpp
-+index 685216d..b06c340 100644
-+--- a/src/cpp/cuda.hpp
-++++ b/src/cpp/cuda.hpp
-+@@ -1889,7 +1889,7 @@ namespace pycuda
-+   }
-+ 
-+ #if CUDAPP_CUDA_VERSION >= 6000
-+-  inline CUdeviceptr mem_managed_alloc(size_t size, unsigned flags=0)
-++  inline CUdeviceptr mem_managed_alloc(size_t size, unsigned flags=CU_MEM_ATTACH_GLOBAL)
-+   {
-+     CUdeviceptr m_data;
-+     CUDAPP_CALL_GUARDED(cuMemAllocManaged, (&m_data, size, flags));
-+@@ -2044,7 +2044,7 @@ namespace pycuda
-+   struct managed_allocation : public device_allocation
-+   {
-+     public:
-+-      managed_allocation(size_t bytesize, unsigned flags=0)
-++      managed_allocation(size_t bytesize, unsigned flags=CU_MEM_ATTACH_GLOBAL)
-+         : device_allocation(mem_managed_alloc(bytesize, flags))
-+       { }
-+ 
-+diff --git a/src/wrapper/wrap_cudadrv.cpp b/src/wrapper/wrap_cudadrv.cpp
-+index e881d68..00e331e 100644
-+--- a/src/wrapper/wrap_cudadrv.cpp
-++++ b/src/wrapper/wrap_cudadrv.cpp
-+@@ -1455,7 +1455,7 @@ BOOST_PYTHON_MODULE(_driver)
-+ #if CUDAPP_CUDA_VERSION >= 6000
-+   py::def("managed_empty", numpy_empty<managed_allocation>,
-+       (py::arg("shape"), py::arg("dtype"), py::arg("order")="C",
-+-       py::arg("mem_flags")=0));
-++       py::arg("mem_flags")=CU_MEM_ATTACH_GLOBAL));
-+ #endif
-+ 
-+ #if CUDAPP_CUDA_VERSION >= 4000
-diff --git a/pkgs/development/python-modules/pycuda/managed-memory-test.py b/pkgs/development/python-modules/pycuda/managed-memory-test.py
-new file mode 100644
-index 000000000000..ae6d78f30343
---- /dev/null
-+++ b/pkgs/development/python-modules/pycuda/managed-memory-test.py
-@@ -0,0 +1,62 @@
-+"""Check managed allocation defaults and explicit flags on a real CUDA device."""
-+import argparse
-+import json
-+
-+import numpy as np
-+import pycuda.autoinit
-+import pycuda.driver as cuda
-+from pycuda.compiler import SourceModule
-+
-+parser = argparse.ArgumentParser(description=__doc__)
-+parser.add_argument("--arch", required=True)
-+args = parser.parse_args()
-+module = SourceModule(
-+    """
-+    __global__ void update(float *a, int n) {
-+        int i = blockIdx.x * blockDim.x + threadIdx.x;
-+        if (i < n) a[i] = 2*a[i] + 3;
++    # MLIRConfig selects its imported mlir-tblgen executable, which runs on HOST.
++    # Table generation runs on BUILD, while MLIR's libraries still target HOST.
++    + lib.optionalString (!(lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform)) ''
++      substituteInPlace CMakeLists.txt \
++        --replace-fail 'find_package(MLIR REQUIRED CONFIG PATHS ''${MLIR_DIR})' \
++          'find_package(MLIR REQUIRED CONFIG PATHS ''${MLIR_DIR})
++      set(MLIR_TABLEGEN_EXE "${lib.getExe' (llvm.__spliced.buildHost or llvm) "mlir-tblgen"}")'
+     ''
+ 
+     # triton will try dlopening libcublas.so at runtime
+@@ -133,11 +152,8 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+     cmake
+     ninja
+ 
+-    # Note for future:
+-    # These *probably* should go in depsTargetTarget
+-    # ...but we cannot test cross right now anyway
+-    # because we only support cudaPackages on x86_64-linux atm
+     lit
++    # Native tools, including mlir-tblgen, run during the build.
+     llvm
+ 
+     # Upstream's setup.py tries to write cache somewhere in ~/
+@@ -152,6 +168,14 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+     # https://cmake.org/cmake/help/latest/command/find_package.html
+     # https://github.com/triton-lang/triton/blob/c3c476f357f1e9768ea4e45aa5c17528449ab9ef/third_party/amd/CMakeLists.txt#L6
+     (lib.cmakeFeature "LLD_DIR" "${lib.getLib llvm}/lib/cmake/lld")
++  ]
++  ++ lib.optionals (!(lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform)) [
++    (lib.cmakeFeature "LLVM_DIR" "${lib.getLib llvm}/lib/cmake/llvm")
++    (lib.cmakeFeature "MLIR_DIR" "${lib.getLib llvm}/lib/cmake/mlir")
++    (lib.cmakeFeature "Python3_INCLUDE_DIR" "${lib.getInclude python}/include/${python.libPrefix}")
++    # The NVIDIA backend compiles its GSan device runtime with the clang++ in
++    # LLVM_SYSPATH, which is HOST's LLVM here; that compiler runs on BUILD.
++    (lib.cmakeFeature "TRITON_GSAN_CLANGXX" (lib.getExe' (llvm.__spliced.buildHost or llvm) "clang++"))
+   ];
+ 
+   buildInputs = [
+@@ -160,7 +184,8 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+     ncurses
+     pybind11
+     zlib
+-  ];
++  ]
++  ++ lib.optionals (!(lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform)) [ llvm ];
+ 
+   dependencies = [
+     filelock
+@@ -169,11 +194,17 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+     setuptools
+   ];
+ 
+-  preConfigure =
+-    # Ensure that the build process uses the requested number of cores
+-    ''
+-      export MAX_JOBS="$NIX_BUILD_CORES"
+-    '';
++  preBuild = ''
++    export MAX_JOBS="$NIX_BUILD_CORES"
++    # setup.py configures CMake after preConfigure hooks have added their flags.
++    local tritonCmakeFlags=()
++    concatTo tritonCmakeFlags cmakeFlags cmakeFlagsArray
++    export TRITON_APPEND_CMAKE_ARGS="$(
++      ${python.pythonOnBuildForHost.interpreter} -c \
++        'import shlex, sys; print(shlex.join(sys.argv[1:]))' \
++        "''${tritonCmakeFlags[@]}"
++    )''${TRITON_APPEND_CMAKE_ARGS:+ $TRITON_APPEND_CMAKE_ARGS}"
++  '';
+ 
+   # `examples/plugins` (an MLIR example dialect plugin and a unit-test helper lib) is built
+   # unconditionally with the Python module and shipped into `triton/plugins/`.
+@@ -181,6 +212,15 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+   # fails the fixup phase.
+   postInstall = ''
+     rm -rf "$out/${python.sitePackages}/triton/plugins"
++  ''
++  + lib.optionalString cudaSupport ''
++    # Upstream resolves these tools relative to the installed NVIDIA backend.
++    local nvidiaBin="$out/${python.sitePackages}/triton/backends/nvidia/bin"
++    mkdir -p "$nvidiaBin"
++    ln -s ${lib.getExe' (lib.getOutput cudaPackages.cuda_nvcc.outputBin cudaPackages.cuda_nvcc) "ptxas"} "$nvidiaBin/ptxas"
++    ln -s ptxas "$nvidiaBin/ptxas-blackwell"
++    ln -s ${lib.getExe' (lib.getOutput cudaPackages.cuda_cuobjdump.outputBin cudaPackages.cuda_cuobjdump) "cuobjdump"} "$nvidiaBin/cuobjdump"
++    ln -s ${lib.getExe' (lib.getOutput cudaPackages.cuda_nvdisasm.outputBin cudaPackages.cuda_nvdisasm) "nvdisasm"} "$nvidiaBin/nvdisasm"
+   '';
+ 
+   env = {
+@@ -193,14 +233,6 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+       # https://gist.github.com/SomeoneSerge/7d390b2b1313957c378e99ed57168219#file-gistfile0-txt-L1042
+       "-Wno-stringop-overread"
+     ];
+-
+-    # TODO: Unused because of how TRITON_OFFLINE_BUILD currently works (subject to change)
+-    TRITON_PTXAS_PATH = lib.getExe' cudaPackages.cuda_nvcc "ptxas"; # Make sure cudaPackages is the right version each update (See python/setup.py)
+-    TRITON_CUOBJDUMP_PATH = lib.getExe' cudaPackages.cuda_cuobjdump "cuobjdump";
+-    TRITON_NVDISASM_PATH = lib.getExe' cudaPackages.cuda_nvdisasm "nvdisasm";
+-    TRITON_CUDACRT_PATH = lib.getInclude cudaPackages.cuda_nvcc;
+-    TRITON_CUDART_PATH = lib.getInclude cudaPackages.cuda_cudart;
+-    TRITON_CUPTI_PATH = cudaPackages.cuda_cupti;
+   };
+ 
+   pythonRemoveDeps = [
+@@ -228,7 +260,7 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+ 
+   passthru = {
+     inherit cudaPackages;
+-    gpuCheck = effectiveStdenv.mkDerivation {
++    gpuCheck = stdenv.mkDerivation {
+       pname = "triton-pytest";
+       inherit (triton) version src;
+ 
+@@ -265,12 +297,6 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+         # ...
+         "test_print"
+ 
+-        # This test ensures that the ptxas binary is available under .../site-packages/triton/backends/nvidia/bin/ptxas
+-        # Usually, this is where the install script downloads and copies ptxas to.
+-        # However, this is not the case here, as triton is built with TRITON_OFFLINE_BUILD=1
+-        # and TRITON_PTXAS_PATH=<path_to_nix_store_ptxas>
+-        "test_nvidia_tool"
+-
+         # Assertion `ctaLayout.getNumOutDims() == rank' failed in
+         # TritonGPUAccelerateMatmul on Blackwell (compute capability 12.0).
+         "test_batched_mxfp"
+@@ -401,8 +427,6 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+             if __name__ == "__main__":
+               if os.environ.get("HOME", None) == "/homeless-shelter":
+                 os.environ["HOME"] = os.environ.get("TMPDIR", "/tmp")
+-              if "CC" not in os.environ:
+-                os.environ["CC"] = "${lib.getExe' effectiveStdenv.cc "cc"}"
+               torch.manual_seed(0)
+               size = 12345
+               x = torch.rand(size, device='cuda')
+@@ -412,6 +436,12 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+               assert output_torch.sub(output_triton).abs().max().item() < 1e-6
+               print("Triton axpy: OK")
+           '';
 +    }
-+    """,
-+    arch=args.arch,
-+)
-+update = module.get_function("update")
-+results = []
-+for name in ("managed_empty", "managed_zeros", "managed_empty_like", "managed_zeros_like"):
-+    allocate = getattr(cuda, name)
-+    for order in ("C", "F"):
-+        template = np.empty((3, 5), dtype=np.float32, order=order)
-+        positional = (template,) if name.endswith("_like") else ((3, 5), np.float32)
-+        keywords = {} if name.endswith("_like") else {"order": order}
-+        for mode in ("default", "GLOBAL", "HOST"):
-+            flags = {} if mode == "default" else {"mem_flags": getattr(cuda.mem_attach_flags, mode)}
-+            array = allocate(*positional, **keywords, **flags)
-+            assert array.shape == template.shape
-+            assert array.flags.c_contiguous if order == "C" else array.flags.f_contiguous
-+            if "zeros" in name:
-+                assert np.count_nonzero(array) == 0
-+            flat = array.ravel(order=order)
-+            flat[:] = np.arange(array.size, dtype=np.float32)
-+            expected = flat.copy()
-+            if mode != "HOST":
-+                # Pass the managed array itself, without an In/Out copy helper.
-+                update(array, np.int32(array.size), block=(32, 1, 1), grid=(1, 1))
-+                cuda.Context.synchronize()
-+                np.testing.assert_array_equal(flat, 2*expected + 3)
-+            else:
-+                # Explicit HOST association remains accepted without silently
-+                # upgrading it to globally accessible device memory.
-+                np.testing.assert_array_equal(flat, expected)
-+            results.append({"api": name, "order": order, "flags": mode,
-+                            "gpu_updated": mode != "HOST", "passed": True})
-+            del flat, array
-+        # Zero is still an invalid explicit flag; changing the default must not
-+        # rewrite the caller's value or hide the driver's validation.
-+        try:
-+            allocate(*positional, **keywords, mem_flags=0)
-+        except cuda.LogicError as error:
-+            assert "invalid argument" in str(error), str(error)
-+            results.append({"api": name, "order": order, "flags": 0,
-+                            "rejected": True, "passed": True})
-+        else:
-+            raise AssertionError((name, "explicit zero unexpectedly accepted"))
-+print(json.dumps({"passed": True, "checks": results, "arch": args.arch}))
++    // lib.optionalAttrs (stdenv.buildPlatform.canExecute stdenv.hostPlatform) {
++      runtime-compilers = callPackage ./runtime-compiler-test.nix {
++        inherit python;
++        triton = finalAttrs.finalPackage;
++      };
+     };
+   };
+ 
+diff --git a/pkgs/development/python-modules/triton/inject-nix-cmakeFlags.patch b/pkgs/development/python-modules/triton/inject-nix-cmakeFlags.patch
+deleted file mode 100644
+index 7d0757107b6d..000000000000
+--- a/pkgs/development/python-modules/triton/inject-nix-cmakeFlags.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/setup.py b/setup.py
+-index d8e0860291..bc09dada5a 100644
+---- a/setup.py
+-+++ b/setup.py
+-@@ -476,6 +476,11 @@ class CMakeBuild(build_ext):
+-             cmake_args.append("-DLLVM_EXTERNAL_LIT=" + lit_dir)
+-         cmake_args.extend(thirdparty_cmake_args)
+- 
+-+        import json
+-+
+-+        nix_attrs_json = json.load(open(os.environ["NIX_ATTRS_JSON_FILE"]))
+-+        cmake_args.extend(thirdparty_cmake_args + nix_attrs_json.get("cmakeFlags", []))
+-+
+-         # configuration
+-         cfg = get_build_type()
+-         build_args = ["--config", cfg]
+diff --git a/pkgs/development/python-modules/triton/runtime-compiler-test.nix b/pkgs/development/python-modules/triton/runtime-compiler-test.nix
+new file mode 100644
+index 000000000000..40900acf5a1c
+--- /dev/null
++++ b/pkgs/development/python-modules/triton/runtime-compiler-test.nix
+@@ -0,0 +1,30 @@
++{
++  python,
++  runCommand,
++  triton,
++}:
++let
++  pythonEnv = python.withPackages (_: [ triton ]);
++in
++runCommand "${triton.name}-runtime-compilers" { } ''
++  mkdir -p "$out" "$TMPDIR/home" "$TMPDIR/bin"
++  env -i HOME="$TMPDIR/home" TMPDIR="$TMPDIR" PATH="$TMPDIR/bin" \
++    ${pythonEnv.interpreter} - "$out" <<'PYTHON'
++  import ctypes
++  from pathlib import Path
++  import shutil
++  import sys
++  from triton.runtime.build import compile_so_from_src
++
++  assert not any(shutil.which(tool) for tool in ("cc", "c++", "gcc", "g++", "clang", "clang++"))
++  for language in ("c", "c++"):
++      name = "answer_" + language.replace("+", "x")
++      source = (
++          '#include <sstream>\nextern "C" int answer() { std::ostringstream s; s << 42; return std::stoi(s.str()); }'
++          if language == "c++" else "int answer(void) { return 42; }"
++      )
++      library = compile_so_from_src(source, name, language=language)
++      assert ctypes.CDLL(library).answer() == 42
++      Path(sys.argv[1], name).touch()
++  PYTHON
++''
