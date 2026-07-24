@@ -1,15 +1,15 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-go: 1.8.11 -> 1.8.12
-Date: Fri, 24 Jul 2026 18:01:24 +0000
-Message-ID: <545262.c5072932455@nixpkgs.nixlore.dev>
-In-Reply-To: <545262@nixpkgs.nixlore.dev>
-References: <545262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/ghostunnel-modular: disable landlock in modular service test
+Date: Fri, 24 Jul 2026 18:01:52 +0000
+Message-ID: <545295.c5072937071@nixpkgs.nixlore.dev>
+In-Reply-To: <545295@nixpkgs.nixlore.dev>
+References: <545295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545262#issuecomment-5072932455
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545295#issuecomment-5072937071
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+i'm not sure the test actually ran in CI - how might we trigger that here, and should this commit message not already have done that?
