@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.mathcomp-word:_3.4_=E2=86=92_3.5?=
-Date: Fri, 24 Jul 2026 06:35:15 +0000
-Message-ID: <544910.rc3643397801@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jul 2026 06:39:02 +0000
+Message-ID: <544910.rc3643414335@nixpkgs.nixlore.dev>
 In-Reply-To: <544910.rc3643319237@nixpkgs.nixlore.dev>
 References: <544910@nixpkgs.nixlore.dev> <544910.rc3643319237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544910#discussion_r3643397801
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544910#discussion_r3643414335
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,8 @@ Content-Transfer-Encoding: 8bit
 > -        (case (range "8.16" "9.1") (isGe "2.0") "3.4")
 > +        (case (range "8.16" "9.1") (isGe "2.0") "3.5")
 
-I don’t know how to test it.
+I'd say
+```suggestion
+        (case (range "8.16" "9.2") (isGe "2.0") "3.5")
+```
+and the toolbox will tell
