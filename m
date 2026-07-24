@@ -1,15 +1,17 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg: enable fuse for desktop portals
-Date: Fri, 24 Jul 2026 05:08:40 +0000
-Message-ID: <543168.merged.1784869720@nixpkgs.nixlore.dev>
-In-Reply-To: <543168@nixpkgs.nixlore.dev>
-References: <543168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: 15.3.0 -> 15.4.0
+Date: Fri, 24 Jul 2026 08:06:33 +0000
+Message-ID: <543226.c5067595377@nixpkgs.nixlore.dev>
+In-Reply-To: <543226@nixpkgs.nixlore.dev>
+References: <543226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543168
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543226#issuecomment-5067595377
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a515e75f6b2ea8fb89e2e8c73cb87c02f307ee13.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7294
