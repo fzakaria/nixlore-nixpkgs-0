@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "metalmatze" <metalmatze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk2: mark as being removed in 26.11
-Date: Fri, 24 Jul 2026 10:30:00 +0000
-Message-ID: <545055.c5068818345@nixpkgs.nixlore.dev>
-In-Reply-To: <545055@nixpkgs.nixlore.dev>
-References: <545055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Migrate various things off pnpm_9 (artalk, etherpad-lite, firezone-server, n8n-nodes-evaluation-api, parca, overlayed)
+Date: Fri, 24 Jul 2026 10:34:14 +0000
+Message-ID: <544878.c5068854844@nixpkgs.nixlore.dev>
+In-Reply-To: <544878@nixpkgs.nixlore.dev>
+References: <544878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545055#issuecomment-5068818345
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544878#issuecomment-5068854844
+X-GitHub-Login: metalmatze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda FYI I abandoned this project (and most of Nixpgks, really) years ago after it was bikeshedded to death and stuck in review hell.
+Oh. I didn't realize we had to update something on this side too. We updated Parca itself a while ago :+1:
