@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mirrord: 3.233.0 -> 3.237.0
-Date: Fri, 24 Jul 2026 05:43:14 +0000
-Message-ID: <545131.patch.8c6a3acb10ac@nixpkgs.nixlore.dev>
-In-Reply-To: <545131@nixpkgs.nixlore.dev>
-References: <545131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] matrix-synapse: 1.156.0 -> 1.157.1
+Date: Fri, 24 Jul 2026 05:44:01 +0000
+Message-ID: <545132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545131/commits/8c6a3acb10ac272a76de6d9fd0b5623c3b4bd6f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545132
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mirrord/manifest.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #544480.
 
-diff --git a/pkgs/by-name/mi/mirrord/manifest.json b/pkgs/by-name/mi/mirrord/manifest.json
-index 9b1f4239a8f9..985ad5e9007b 100644
---- a/pkgs/by-name/mi/mirrord/manifest.json
-+++ b/pkgs/by-name/mi/mirrord/manifest.json
-@@ -1,17 +1,17 @@
- {
--  "version": "3.233.0",
-+  "version": "3.237.0",
-   "assets": {
-     "x86_64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.233.0/mirrord_linux_x86_64",
--      "hash": "sha256-F3pnhKxGLV1fy2mKfu3KFr495vuwq4wwmmnQ2PWsn3M="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.237.0/mirrord_linux_x86_64",
-+      "hash": "sha256-dxZKf1uLKIyMT+Li4N1VsVbqE2GyAcaFk8rv4KUz1bI="
-     },
-     "aarch64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.233.0/mirrord_linux_aarch64",
--      "hash": "sha256-XHOTSr2Gxqqh7gIB5nv2nUMqUqFsNCsyPxhuQa0KCxY="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.237.0/mirrord_linux_aarch64",
-+      "hash": "sha256-+/UrxpUaFZoQDdcNRgMrTgBVQetlVg9HghcccfJymro="
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.233.0/mirrord_mac_universal",
--      "hash": "sha256-21EWgA1Ccz2HkhB/PocBT8yrhyxUhcPWOlj97F46Z6E="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.237.0/mirrord_mac_universal",
-+      "hash": "sha256-EIxUSodBjgcPfACHND2l7pqbtXUzfjGSLPZyoF8A9Ss="
-     }
-   }
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545132
+base-commit: 4e852cd28e1cd3b7e697d4ca9fa269d165fb82d9
