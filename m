@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python314Packages.paho-mqtt
-Date: Fri, 24 Jul 2026 19:03:38 +0000
-Message-ID: <542586.c5073489639@nixpkgs.nixlore.dev>
-In-Reply-To: <542586@nixpkgs.nixlore.dev>
-References: <542586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/regreet: fix docs for `services.greetd` config
+Date: Fri, 24 Jul 2026 19:38:30 +0000
+Message-ID: <542892.r4776188475@nixpkgs.nixlore.dev>
+In-Reply-To: <542892@nixpkgs.nixlore.dev>
+References: <542892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542586#issuecomment-5073489639
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542892#pullrequestreview-4776188475
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JamieMagee Mind making a PR that applies your patch to our package?
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
