@@ -1,152 +1,160 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/28] wip: cudaPackages: use a role-aware component registry and support cross-compilation
-Date: Fri, 24 Jul 2026 02:02:30 +0000
-Message-ID: <545092@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/28] gnutls: repair alert socket ownership
+Date: Fri, 24 Jul 2026 02:02:31 +0000
+Message-ID: <545092.patch.b2181debfa5e@nixpkgs.nixlore.dev>
+In-Reply-To: <545092@nixpkgs.nixlore.dev>
+References: <545092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545092/commits/b2181debfa5e29d729080c61e22c41cd536973c8
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!NOTE]
-> This PR was created with assistance from GPT 5.6 Sol, GPT 6 Astra, Opus 5, and Fable 5.1.
+Keep each alert-test socket open until its owning process finishes and handle peer disconnects without asynchronous termination.
 
-> [!CAUTION]
-> This PR is a very rough draft.
-
-## Description
-
-> [!IMPORTANT]
-> This description is out of date and does not describe the work done to make cross-compilation possible.
-
-Replace the existing CUDA toolkit-root and setup hooks with a role-aware component registry integrated with `setup.sh`.
-
-### Cause of the CMake failure
-
-Between CMake commits `0fedf1592c23bb0386f50b4c4d7b2ade8f091a46` and `a345c0e193dc97e526b7877e0fde542b415805a5`, `FindCUDAToolkit` changed how an explicitly supplied `CUDAToolkit_ROOT` is handled.
-
-Previously, when CMake could not find `nvcc` under `CUDAToolkit_ROOT`, it continued to search `PATH` and `CUDA_PATH`. The new implementation reports failure immediately after searching the explicit root.
-
-CMake does search every entry in a semicolon-delimited `CUDAToolkit_ROOT`; list handling was not the problem. The Nixpkgs hook was constructing that list from the CUDA component outputs it happened to observe. For `cudnn-frontend`, the resulting entries did not include the `cuda_nvcc` output containing `bin/nvcc`. The previous CMake fallback found `nvcc` through `PATH`, masking this incomplete model.
-
-The short “Found CUDAToolkit” list similarly represented only the marked inputs observed by the hook, not every independently packaged CUDA component.
-
-### Previous architecture
-
-The old implementation:
-
-- marked CUDA outputs for inclusion in `CUDAToolkit_ROOT`;
-- collected those markers using a hook propagated by `cuda_nvcc`;
-- constructed `CUDAToolkit_ROOT` during `preConfigureHooks`;
-- passed CMake-specific compiler flags;
-- propagated CUDA dependencies through a small number of hard-coded propagation files.
-
-This treated independently packaged CUDA components as directories belonging to one synthetic toolkit root. It was also sensitive to setup-hook ordering and required a configure phase, leaving environments such as `nix develop` incomplete unless `configurePhase` was run manually.
-
-### New architecture
-
-Every CUDA redistributable output now publishes versioned metadata in `nix-support/cuda-component`. Metadata identifies:
-
-- the component and output;
-- the component version;
-- the compatible CUDA major/minor version;
-- an optional compiler executable;
-- an optional compatible host compiler.
-
-Components opt in with `cudaPublishComponent`. Their names and versions default to `pname` and `version`, including `finalAttrs` defaults in `buildRedist`.
-
-Each component output installs a standard setup hook which loads the collector while preserving any existing package-specific setup hook. The collector:
-
-- registers components by their `setup.sh` dependency offsets;
-- distinguishes compiler providers from headers and libraries;
-- uses the role machinery shared with the compiler and bintools wrappers;
-- maintains separate BUILD, HOST, and TARGET component, include, library, version, and compiler state;
-- diagnoses duplicate components and incompatible CUDA versions.
-
-Compiler components remain registered in non-build roles for runtime and JIT consumers, but only a compiler executable runnable on BUILD is selected as the active build compiler.
-
-After `setup.sh` has visited all dependencies, the hook exports the standard variables consumed by build systems:
-
-- `CUDACXX`
-- `CUDAHOSTCXX`
-- `NVCC_CCBIN`
-- `CUDAToolkit_ROOT`
-
-`CUDAToolkit_ROOT` now identifies the component which actually contains `nvcc`. Other component outputs are represented by the component registry and CUDA include/library search paths instead of pretending to be additional toolkit roots.
-
-Because finalization happens in `setup.sh`, this also works in `nix-shell` and `nix develop` without running `configurePhase`.
-
-The hook continues to add component include directories to `NVCC_PREPEND_FLAGS` for direct and JIT compiler invocations and preserves the existing fatbin compression behavior.
-
-### Propagation
-
-CUDA dependency propagation now reuses the dependency accumulator and propagation-file mappings already established by `setup.sh`. This preserves all six valid dependency-offset combinations rather than reconstructing or flattening their semantics.
-
-Dependencies are deduplicated with Bash associative arrays and emitted deterministically using the existing `arrayUtilities` sorting helpers.
-
-The deprecated merged `cudatoolkit` package now propagates its underlying component outputs explicitly. This avoids `symlinkJoin` collisions between their `nix-support` metadata files.
-
-This structure follows the role-aware patterns used by `cc-wrapper`, `bintools-wrapper`, and `setup.sh`, and provides a foundation for future cross-compilation support without attempting to solve CUDA redistributable platform splitting in this change.
-
-## Testing
-
-Test coverage includes:
-
-- strict and non-strict dependency environments;
-- all six dependency-offset combinations;
-- BUILD, HOST, and TARGET component roles;
-- compiler and host-compiler selection;
-- caller-provided environment overrides;
-- component version conflicts and duplicate registration;
-- invalid compiler metadata;
-- deterministic, deduplicated propagation;
-- propagation through additional development outputs;
-- preservation of existing component setup hooks;
-- aggregate `cudatoolkit` behavior;
-- direct component metadata defaults;
-- ensuring ordinary consumers are not published as components.
-
-The following builds succeeded on `x86_64-linux` with CUDA support and capability 8.9:
-
-- `cudaPackages.tests.component-hook` and its passthru tests
-- `cudaPackages.cudnn-frontend`
-- `python3Packages.torch`
-- `nvidia-optical-flow-sdk`
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545092
-base-commit: 15e8c2dd91fdaa09e38201b0e87b407c1fd31c85
+ .../gnutls/multi-alerts-socket-lifetime.patch | 119 ++++++++++++++++++
+ pkgs/by-name/gn/gnutls/package.nix            |   1 +
+ 2 files changed, 120 insertions(+)
+ create mode 100644 pkgs/by-name/gn/gnutls/multi-alerts-socket-lifetime.patch
+
+diff --git a/pkgs/by-name/gn/gnutls/multi-alerts-socket-lifetime.patch b/pkgs/by-name/gn/gnutls/multi-alerts-socket-lifetime.patch
+new file mode 100644
+index 000000000000..ee7f0828d124
+--- /dev/null
++++ b/pkgs/by-name/gn/gnutls/multi-alerts-socket-lifetime.patch
+@@ -0,0 +1,119 @@
++From db5b05e401fd8eba84ce51596699779e2cdc3317 Mon Sep 17 00:00:00 2001
++From: Connor Baker <ConnorBaker01@gmail.com>
++Date: Sat, 26 Sep 2026 14:28:04 -0700
++Subject: [PATCH] tests: close unused alert-test sockets and bound peer
++ rejection
++
++Close unused socket ends after fork so peer closure becomes observable.
++Treat EPIPE and ECONNRESET as expected after the server rejects excess
++alerts, ignore SIGPIPE, and bound blocking I/O and process waits.
++
++Generated against GnuTLS 3.8.13 after nix-ssl-cert-file.patch.
++---
++ tests/multi-alerts.c | 17 +++++++++++++++--
++ tests/naked-alerts.c | 15 +++++++++++++--
++ 2 files changed, 28 insertions(+), 4 deletions(-)
++
++diff --git a/tests/multi-alerts.c b/tests/multi-alerts.c
++index cb6e440..729d9d7 100644
++--- a/tests/multi-alerts.c
+++++ b/tests/multi-alerts.c
++@@ -49,6 +49,8 @@ int main(int argc, char **argv)
++ #endif
++ #include <unistd.h>
++ #include <assert.h>
+++#include <errno.h>
+++#include <signal.h>
++ #include <gnutls/gnutls.h>
++ 
++ #include "utils.h"
++@@ -123,8 +125,12 @@ static void client(int sd)
++ 
++ 	for (i = 0; i < 128; i++) {
++ 		ret = send(sd, tls_alert, sizeof(tls_alert) - 1, 0);
++-		if (ret < 0)
++-			fail("error sending hello\n");
+++		if (ret < 0) {
+++			/* The server closes after rejecting the excess alerts. */
+++			if (errno == EPIPE || errno == ECONNRESET)
+++				break;
+++			fail("error sending alert\n");
+++		}
++ 	}
++ 
++ 	close(sd);
++@@ -212,6 +218,8 @@ void doit(void)
++ 		return;
++ 	}
++ 
+++	/* A closed peer is expected once the server rejects the alerts. */
+++	signal(SIGPIPE, SIG_IGN);
++ 	child = fork();
++ 	if (child < 0) {
++ 		perror("fork");
++@@ -219,13 +227,18 @@ void doit(void)
++ 		return;
++ 	}
++ 
+++	/* Bound both processes, including blocking socket I/O and wait(). */
+++	alarm(get_timeout() / 1000 + 1);
+++
++ 	if (child) {
++ 		int status;
++ 
+++		close(sockets[1]);
++ 		server(sockets[0]);
++ 		wait(&status);
++ 		check_wait_status(status);
++ 	} else {
+++		close(sockets[0]);
++ 		client(sockets[1]);
++ 		exit(0);
++ 	}
++diff --git a/tests/naked-alerts.c b/tests/naked-alerts.c
++index f9a0b9f..cec36e9 100644
++--- a/tests/naked-alerts.c
+++++ b/tests/naked-alerts.c
++@@ -48,6 +48,8 @@ int main(int argc, char **argv)
++ #endif
++ #include <unistd.h>
++ #include <assert.h>
+++#include <errno.h>
+++#include <signal.h>
++ #include <gnutls/gnutls.h>
++ 
++ #include "utils.h"
++@@ -72,8 +74,12 @@ static void client(int sd)
++ 
++ 	for (i = 0; i < 128; i++) {
++ 		ret = send(sd, tls_alert, sizeof(tls_alert) - 1, 0);
++-		if (ret < 0)
++-			fail("error sending hello\n");
+++		if (ret < 0) {
+++			/* The server closes after rejecting the unexpected alert. */
+++			if (errno == EPIPE || errno == ECONNRESET)
+++				break;
+++			fail("error sending alert\n");
+++		}
++ 	}
++ 
++ 	close(sd);
++@@ -154,6 +160,8 @@ void doit(void)
++ 		return;
++ 	}
++ 
+++	/* A closed peer is expected once the server rejects the alerts. */
+++	signal(SIGPIPE, SIG_IGN);
++ 	child = fork();
++ 	if (child < 0) {
++ 		perror("fork");
++@@ -161,6 +169,9 @@ void doit(void)
++ 		return;
++ 	}
++ 
+++	/* Bound both processes, including blocking socket I/O and wait(). */
+++	alarm(get_timeout() / 1000 + 1);
+++
++ 	if (child) {
++ 		int status;
++ 
+diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
+index df21d5943035..722d8372530f 100644
+--- a/pkgs/by-name/gn/gnutls/package.nix
++++ b/pkgs/by-name/gn/gnutls/package.nix
+@@ -83,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./nix-ssl-cert-file.patch
++    ./multi-alerts-socket-lifetime.patch
+   ];
+ 
+   # Skip some tests:
