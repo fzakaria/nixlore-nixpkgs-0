@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opendht: 3.5.4 -> 4.3.1
-Date: Wed, 15 Jul 2026 05:13:47 +0000
-Message-ID: <467101.c4977090023@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jul 2026 09:12:40 +0000
+Message-ID: <467101.c5068178833@nixpkgs.nixlore.dev>
 In-Reply-To: <467101@nixpkgs.nixlore.dev>
 References: <467101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467101#issuecomment-4977090023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467101#issuecomment-5068178833
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for opendht is: https://github.com/savoirfairelinux/opendht
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 4.1.1 with grep in /nix/store/d6xr16179x0wfjp7hw1zng2p53f6h9l1-opendht-4.1.1
-- found 4.1.1 in filename of file in /nix/store/d6xr16179x0wfjp7hw1zng2p53f6h9l1-opendht-4.1.1
+- found 4.2.1 with grep in /nix/store/cxb7vv73bkz88kqlvd9m3f6375xyfl0i-opendht-4.2.1
+- found 4.2.1 in filename of file in /nix/store/cxb7vv73bkz88kqlvd9m3f6375xyfl0i-opendht-4.2.1
 
 ---
 
@@ -53,7 +53,7 @@ opendht
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/d6xr16179x0wfjp7hw1zng2p53f6h9l1-opendht-4.1.1 \
+nix-store -r /nix/store/cxb7vv73bkz88kqlvd9m3f6375xyfl0i-opendht-4.2.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A opendht https://github.com/r-ryantm/nixpkgs/archive/2746cc6c955b806edb7379e2aa9a74c04124f132.tar.gz
+nix-build -A opendht https://github.com/r-ryantm/nixpkgs/archive/8106ead1eddff2ce6dc37eb445c8352896bbeddd.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/2746cc6c955b806edb7379e2aa9a74c04124f132#opendht
+nix build github:r-ryantm/nixpkgs/8106ead1eddff2ce6dc37eb445c8352896bbeddd#opendht
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/d6xr16179x0wfjp7hw1zng2p53f6h9l1-opendht-4.1.1
-ls -la /nix/store/d6xr16179x0wfjp7hw1zng2p53f6h9l1-opendht-4.1.1/bin
+ls -la /nix/store/cxb7vv73bkz88kqlvd9m3f6375xyfl0i-opendht-4.2.1
+ls -la /nix/store/cxb7vv73bkz88kqlvd9m3f6375xyfl0i-opendht-4.2.1/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `2746cc6c955b806edb7379e2aa9a74c04124f132`
+Commit: `8106ead1eddff2ce6dc37eb445c8352896bbeddd`
 
 ---
 ### `x86_64-linux`
