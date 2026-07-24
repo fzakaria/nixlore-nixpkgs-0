@@ -1,19 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] meta.problems: move unsupported platform support to meta.problems
-Date: Fri, 24 Jul 2026 13:24:55 +0000
-Message-ID: <545234.c5070351500@nixpkgs.nixlore.dev>
-In-Reply-To: <545234@nixpkgs.nixlore.dev>
-References: <545234@nixpkgs.nixlore.dev>
+Subject: Re: wezterm: may not send notifications on macos due to being unsigned
+Date: Fri, 24 Jul 2026 13:26:27 +0000
+Message-ID: <545211.c5070365562@nixpkgs.nixlore.dev>
+In-Reply-To: <545211@nixpkgs.nixlore.dev>
+References: <545211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545234#issuecomment-5070351500
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545211#issuecomment-5070365562
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Performance protector here - diff looks good on a readthrough. Once CI passes, I'm curious how much this will hurt our numbers. Hopefully not much, since we've already paid the toplevel cost of `any`.
+not really nixpkgs-fixable. the crash version of this was fixed here (bundling issue, see nixos/nixpkgs#397866), but the underlying notification failure itself is expected: wez confirmed upstream that UNUserNotificationCenter needs a real Developer ID signature, and unsigned/nix builds can't get that (wezterm/wezterm#6731). his suggested fix was to gate the notification call to no-op when unsigned rather than error, but that hasn't landed as far as I can tell. worth flagging upstream to check if that gating landed, since that's the real fix here, not something nixpkgs packaging can solve.
 
-Yeah, I think this might not hurt much, if at all. We've already done the exact same checks previously. It is just that the point in the eval when we do it has shifted. Also note that since there isn't a handler defined at all they currently aren't even failing eval in this PR. Likely meaning they are even cheaper *currently*. We've to enable them for it to carry a cost.
-
-I'm also very much interested in keeping them cheap / making it cheaper to compute. I'll have to carve out some idea to measure the actual impact properly. Eval times are often very noisy in my experience. Perhaps *forced* thunk counts could be useful as a proxy metric.
+cc @bew
