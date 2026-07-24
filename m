@@ -2,35 +2,26 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dms-greeter: init at 1.6.0
 Date: Fri, 24 Jul 2026 12:54:26 +0000
-Message-ID: <545231.r4773315271@nixpkgs.nixlore.dev>
-In-Reply-To: <545231@nixpkgs.nixlore.dev>
-References: <545231@nixpkgs.nixlore.dev>
+Message-ID: <545231.rc3645438392@nixpkgs.nixlore.dev>
+In-Reply-To: <545231.r4773315271@nixpkgs.nixlore.dev>
+References: <545231@nixpkgs.nixlore.dev> <545231.r4773315271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545231#pullrequestreview-4773315271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545231#discussion_r3645438392
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/by-name/dm/dms-greeter/update.sh b/pkgs/by-name/dm/dms-greeter/update.sh
+> @@ -0,0 +1,143 @@
+> [...]
+> +echo "Computing vendorHash for dms-greeter..."
+> +
+> +# Find the nixpkgs root relative to this script
+> +NIXPKGS_ROOT=$(cd "$SCRIPT_DIR/../../../.." &> /dev/null && pwd)
+> +
+> +# Run nix-build with overridden outputHash to force it to fail and print the correct hash
+> +# We use the updated info.json source automatically since it's already written
+> +vendorHash=$((nix-build --no-out-link -E "with import \"$NIXPKGS_ROOT\" {}; dms-greeter.goModules.overrideAttrs (_: { outputHash = \"\"; outputHashAlgo = \"sha256\"; })" 2>&1 || true) | awk '/got:/{print $2}')
 
-Adds a new standalone `dms-greeter` package to nixpkgs (separate from the full Dank Material Shell), pinning upstream Git revisions/hashes in `info.json` and providing an updater script to refresh those pins and recompute `vendorHash`.
-
-**Changes:**
-- Introduce a `buildGoModule`-based derivation for `dms-greeter`, embedding the bundled quickshell UI and a pinned `dank-qml-common`.
-- Add `info.json` to centralize pinned upstream rev/hash/date/vendorHash inputs.
-- Add `update.sh` to update pins and recalculate `vendorHash`.
-
-### Reviewed changes
-
-Copilot reviewed 3 out of 3 changed files in this pull request and generated 2 comments.
-
-| File | Description |
-| ---- | ----------- |
-| pkgs/by-name/dm/dms-greeter/package.nix | New `dms-greeter` derivation (Go build + embedded UI + shell completions). |
-| pkgs/by-name/dm/dms-greeter/info.json | Pin set for `dank-greeter`/`dank-qml-common` plus computed `vendorHash`. |
-| pkgs/by-name/dm/dms-greeter/update.sh | Updater for GitHub pins and `vendorHash` refresh. |
-
----
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+The vendorHash computation uses arithmetic expansion (`$(( ... ))`) instead of command substitution (`$( ... )`), so with `set -u` this will fail before running `nix-build`. Also, setting `outputHash = ""` may prevent the fixed-output derivation mismatch output you want to parse; using a standard fake SRI hash is more reliable.
