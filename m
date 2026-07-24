@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] nixos/systemd-resolved: fix resolve section transformation
-Date: Fri, 24 Jul 2026 21:33:40 +0000
-Message-ID: <545403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "nixos/resolved: apply transformations to keys within resolved section"
+Date: Fri, 24 Jul 2026 21:33:41 +0000
+Message-ID: <545403.patch.6d342f51fee3@nixpkgs.nixlore.dev>
+In-Reply-To: <545403@nixpkgs.nixlore.dev>
+References: <545403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545403/commits/6d342f51fee31e739a49cd3c0c314cad02da90df
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545392.
+This reverts commit 66353ca989dd68b3070f8932c048860e8354bc01.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+In the meantime a new option was added that consumes the
+`transformSettings` function, which broke by looking at just at the
+Resolve section.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9f42db501a7ed2b7fb6094f335e5b56e9b30816b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545403
-base-commit: 3b0783d65529d07c60ef6b51a91eee3e6ee806c7
+ nixos/modules/system/boot/resolved.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+index 78863eb82b4d..da2b57285a76 100644
+--- a/nixos/modules/system/boot/resolved.nix
++++ b/nixos/modules/system/boot/resolved.nix
+@@ -30,8 +30,9 @@ let
+ 
+   dnsmasqResolve = config.services.dnsmasq.enable && config.services.dnsmasq.resolveLocalQueries;
+ 
+-  transformSettings = settings: {
+-    Resolve = lib.mapAttrs (
++  transformSettings =
++    settings:
++    lib.mapAttrs (
+       key: value:
+       # concat lists for options that should result in space-separated values
+       if
+@@ -45,8 +46,7 @@ let
+         concatStringsSep " " value
+       else
+         value
+-    ) settings.Resolve;
+-  };
++    ) settings;
+ 
+   resolvedConf = settingsToSections (transformSettings cfg.settings);
+ in
