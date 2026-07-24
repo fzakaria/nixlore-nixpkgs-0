@@ -1,47 +1,21 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "sophiebsw" <sophiebsw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
-Date: Fri, 24 Jul 2026 07:42:24 +0000
-Message-ID: <544859.c5067407529@nixpkgs.nixlore.dev>
-In-Reply-To: <544859@nixpkgs.nixlore.dev>
-References: <544859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: use buildFHSEnv to fix krisp
+Date: Fri, 24 Jul 2026 07:54:02 +0000
+Message-ID: <544831.c5067493727@nixpkgs.nixlore.dev>
+In-Reply-To: <544831@nixpkgs.nixlore.dev>
+References: <544831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#issuecomment-5067407529
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544831#issuecomment-5067493727
+X-GitHub-Login: sophiebsw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+What do you think of something like this: https://github.com/sophiebsw/nixpkgs/commit/de8f98882abb67d7a545dbae4e467698d4991dac?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+It's kinda the inverse of what you described, a wrapper package that either wraps or directly outputs the platform packages (as opposed to two different wrappers of one underlying unwrapped package, as the Darwin and Linux packages seem too different for this). I did expose the unwrapped package as part of the fhsenv derivation and use finalAttrs, which means it's dependent on https://github.com/NixOS/nixpkgs/pull/498806. But given that this is a major change that doesn't need to be backported, I don't mind waiting for that to be merged and aiming for the next release.
 
-Command: `nixpkgs-review pr 544859`
-Commit: [`0590249c6b63c2aec5a031c8ba3944c6b6d505fc`](https://github.com/NixOS/nixpkgs/commit/0590249c6b63c2aec5a031c8ba3944c6b6d505fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0590249c6b63c2aec5a031c8ba3944c6b6d505fc..pull/544859/head))
-Merge: [`c05e5a8ac7e5c34de749dbf7f2a7b5be28e434f0`](https://github.com/NixOS/nixpkgs/commit/c05e5a8ac7e5c34de749dbf7f2a7b5be28e434f0)
+I'm not sure if the state it's in is any good, I threw it together quickly and still am new and unsure on best practices when working with nixpkgs. I can confirm it builds and runs on both Linux and Darwin, but I haven't meaningfully tested functionality. Also, if you want, I could preserve the existing approach to the package (i.e. autopatchelf) as an option, given that I added an option to disable fhsenv on Linux but right now that would just cause errors by default.
 
-Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/30075604218/attempts/1
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- paperless-ngx
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- paperless-ngx
+I would really appreciate if you could give your thoughts on this approach/feedback on my implementation. And if you think it's reasonable, I would be happy to finalize it and follow through on getting it merged once the required PR is landed.
