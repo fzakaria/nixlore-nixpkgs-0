@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-storage-queue: 12.15.0 -> 12.17.0
-Date: Fri, 24 Jul 2026 12:56:26 +0000
-Message-ID: <520407.merged.1784897786@nixpkgs.nixlore.dev>
-In-Reply-To: <520407@nixpkgs.nixlore.dev>
-References: <520407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modular-services: document VM test best practices
+Date: Fri, 24 Jul 2026 14:56:25 +0000
+Message-ID: <520118.r4774322584@nixpkgs.nixlore.dev>
+In-Reply-To: <520118@nixpkgs.nixlore.dev>
+References: <520118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520407
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520118#pullrequestreview-4774322584
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f6cb15a6ef61aa453dd71fc1c90ec87b1be0b0a.
+Approved.
+
+General guidance is a good start. Thanks!
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
