@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-06-26 -> 0-unstable-2026-07-23
-Date: Fri, 24 Jul 2026 18:54:55 +0000
-Message-ID: <545130.r4775951639@nixpkgs.nixlore.dev>
-In-Reply-To: <545130@nixpkgs.nixlore.dev>
-References: <545130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bumpp: 11.1.0 -> 12.0.0
+Date: Fri, 24 Jul 2026 18:56:01 +0000
+Message-ID: <545124.merged.1784919361@nixpkgs.nixlore.dev>
+In-Reply-To: <545124@nixpkgs.nixlore.dev>
+References: <545124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545130#pullrequestreview-4775951639
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545124
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as e6273cfc205d588a67cb0c2559d1e38b365a9130.
