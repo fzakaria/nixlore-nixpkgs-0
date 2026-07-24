@@ -1,15 +1,29 @@
-From: "i-love-lean" <i-love-lean@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lean4: 4.30.0 -> 4.33.0
-Date: Fri, 24 Jul 2026 19:36:59 +0000
-Message-ID: <545312.c5073684148@nixpkgs.nixlore.dev>
-In-Reply-To: <545312@nixpkgs.nixlore.dev>
-References: <545312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.mypyllant: 0.9.18 -> 0.9.19
+Date: Fri, 24 Jul 2026 19:37:19 +0000
+Message-ID: <545224.c5073685360@nixpkgs.nixlore.dev>
+In-Reply-To: <545224@nixpkgs.nixlore.dev>
+References: <545224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545312#issuecomment-5073684148
-X-GitHub-Login: i-love-lean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545224#issuecomment-5073685360
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, v4.32.1 has been released: https://github.com/leanprover/lean4/releases/tag/v4.32.1
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545224`
+Commit: `7f072a5804d3371a0c7e8ceb31f0862cefb551cc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- home-assistant-custom-components.mypyllant
+- python313Packages.mypyllant
+- python314Packages.mypyllant
