@@ -1,19 +1,74 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qBittorrent: add configFile option
-Date: Fri, 24 Jul 2026 16:05:18 +0000
-Message-ID: <545150.c5071855604@nixpkgs.nixlore.dev>
-In-Reply-To: <545150@nixpkgs.nixlore.dev>
-References: <545150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ketesa: 1.3.0 -> 1.4.0
+Date: Fri, 24 Jul 2026 16:06:28 +0000
+Message-ID: <545278.c5071863205@nixpkgs.nixlore.dev>
+In-Reply-To: <545278@nixpkgs.nixlore.dev>
+References: <545278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545150#issuecomment-5071855604
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545278#issuecomment-5071863205
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-True, having a `configFile` option is pretty common in nixpkgs. However, when the `serverConfig` option is there, having a `configFile` option is a bit redundant imo. As explained in this [rfc](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) a `serverConfig` option has benefits over a string/file. 
+## :white_check_mark: `nixpkgs-review` result
 
-The current module allows users to specify their config through `serverConfig`. Additionally it doesn't block users, who don't want to use this option, from supplying their own config. Lastly, user can edit the config through the webui and not declare any config. 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`9667cdd`](https://github.com/Defelo/nixpkgs-review-gha/commit/9667cdd93107bb213bf8aebb8b38ee89e066af5a))
 
-I don't see the need to add an option for `configFile` right now. Don't be discouraged to open another PR, having this discussion is already useful, even if this PR doesn't get merged.
+Command: `nixpkgs-review pr 545278`
+Commit: [`3cae914df3f5200c359c8a774eab0f19589047d8`](https://github.com/NixOS/nixpkgs/commit/3cae914df3f5200c359c8a774eab0f19589047d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3cae914df3f5200c359c8a774eab0f19589047d8..pull/545278/head))
+Merge: [`1070e54aa1fccf73d01b10e837dad0a381339529`](https://github.com/NixOS/nixpkgs/commit/1070e54aa1fccf73d01b10e837dad0a381339529)
+
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/30107506458/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/xa57cbdcpvjdqm70amz7drmv4vihj8c6-ketesa-1.4.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/16rdniyrc6qw5g45d3z7xdix956fxmy1-ketesa-1.4.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/vr1zdzjwy0vwqjd0ryz1nr7nxz685m3m-ketesa-1.4.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ketesa
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ketesa
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- ketesa
