@@ -1,72 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] anubis: 1.25.0 -> 1.26.0
-Date: Fri, 24 Jul 2026 15:44:25 +0000
-Message-ID: <545271.c5071680864@nixpkgs.nixlore.dev>
-In-Reply-To: <545271@nixpkgs.nixlore.dev>
-References: <545271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] komikku: 50.9.0 -> 50.10.0
+Date: Fri, 24 Jul 2026 15:45:15 +0000
+Message-ID: <545274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545271#issuecomment-5071680864
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545274
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+https://codeberg.org/valos/Komikku/releases/tag/v50.10.0
+https://codeberg.org/valos/Komikku/compare/v50.9.0...v50.10.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`9667cdd`](https://github.com/Defelo/nixpkgs-review-gha/commit/9667cdd93107bb213bf8aebb8b38ee89e066af5a))
+## Things done
 
-Command: `nixpkgs-review pr 545271 -a anubis.tests`
-Commit: [`129a5cbb8a48e045b430649a2dffec57fbb2e0ad`](https://github.com/NixOS/nixpkgs/commit/129a5cbb8a48e045b430649a2dffec57fbb2e0ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/129a5cbb8a48e045b430649a2dffec57fbb2e0ad..pull/545271/head))
-Merge: [`545b776def7fe83fd3815fcc63c73f7e6de6a708`](https://github.com/NixOS/nixpkgs/commit/545b776def7fe83fd3815fcc63c73f7e6de6a708)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/30105892877/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/bcwwg4gs3q6lsfg62flwlpqfcalvjk4h-vm-test-run-anubis \
-  /nix/store/ndjd8l882y5apzf5f1fkswaykrrqfp83-anubis-1.26.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/5mq5vifqsdb65yxyn9yj1lnk0i7yi64y-anubis-1.26.0
-```
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- anubis
-- anubis.tests.anubis
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- anubis
-:grey_question: 1 package not supported on this runner:
-
-- anubis.tests.anubis
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- anubis
-:grey_question: 1 package not supported on this runner:
-
-- anubis.tests.anubis
+GitHub: https://github.com/NixOS/nixpkgs/pull/545274
+base-commit: 519b09fb676799f032a9f92108d7a91ffbcd4b07
