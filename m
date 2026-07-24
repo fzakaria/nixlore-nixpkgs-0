@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] holo-daemon: 0.8.0 -> 0.9.0; init modular service
-Date: Fri, 24 Jul 2026 15:09:24 +0000
-Message-ID: <533562.merged.1784905764@nixpkgs.nixlore.dev>
-In-Reply-To: <533562@nixpkgs.nixlore.dev>
-References: <533562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {nqp,rakudo, moarvm}: 2026.02 -> 2026.07, zef: 1.0.0 -> 1.1.3
+Date: Fri, 24 Jul 2026 23:37:26 +0000
+Message-ID: <533924.c5075582893@nixpkgs.nixlore.dev>
+In-Reply-To: <533924@nixpkgs.nixlore.dev>
+References: <533924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533562
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533924#issuecomment-5075582893
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 14326421039b431a9b49bb070b2889a0cab1ede2.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7297
