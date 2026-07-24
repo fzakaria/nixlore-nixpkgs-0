@@ -1,43 +1,30 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "Jacek Galowicz" <jacek@applicative.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/41] nixos/tests/login{,-nosuid}: assert yescrypt password format
-Date: Fri, 24 Jul 2026 16:37:35 +0000
-Message-ID: <545290.patch.56f89898daeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/41] qemu_test: Remove hostCpuOnly flag
+Date: Fri, 24 Jul 2026 16:37:36 +0000
+Message-ID: <545290.patch.00c97895aa82@nixpkgs.nixlore.dev>
 In-Reply-To: <545290@nixpkgs.nixlore.dev>
 References: <545290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545290/commits/56f89898daebb29e85eb6bd62329b8e9469e28c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545290/commits/00c97895aa823459f6326c3dd83e6da7bebcf5b8
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/login-nosuid.nix | 1 +
- nixos/tests/login.nix        | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/tests/login-nosuid.nix b/nixos/tests/login-nosuid.nix
-index 1f00c37d0886..69d11803387f 100644
---- a/nixos/tests/login-nosuid.nix
-+++ b/nixos/tests/login-nosuid.nix
-@@ -49,6 +49,7 @@
-     with subtest("create user"):
-         machine.succeed("useradd -m alice")
-         machine.succeed("(echo foobar; echo foobar) | passwd alice")
-+        machine.succeed("grep -F 'alice:$y$' /etc/shadow")
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 73ab09a75de3..24cd14a30caa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8022,7 +8022,6 @@ with pkgs;
  
-     with subtest("Check whether switching VTs works"):
-         machine.fail("pgrep -f 'agetty.*tty2'")
-diff --git a/nixos/tests/login.nix b/nixos/tests/login.nix
-index bd0d3b7bc005..0eb0f8bf6ee3 100644
---- a/nixos/tests/login.nix
-+++ b/nixos/tests/login.nix
-@@ -28,6 +28,7 @@
-     with subtest("create user"):
-         machine.succeed("useradd -m alice")
-         machine.succeed("(echo foobar; echo foobar) | passwd alice")
-+        machine.succeed("grep -F 'alice:$y$' /etc/shadow")
- 
-     with subtest("Check whether switching VTs works"):
-         machine.fail("pgrep -f 'agetty.*tty2'")
+   qemu_test = lowPrio (
+     qemu.override {
+-      hostCpuOnly = true;
+       nixosTestRunner = true;
+     }
+   );
