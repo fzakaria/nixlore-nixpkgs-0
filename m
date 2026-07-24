@@ -1,21 +1,17 @@
-From: "stanpapa" <stanpapa@users.noreply.github.com>
+From: "diwangs" <diwangs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libint: 2.11.2 -> 2.13.1
-Date: Fri, 24 Jul 2026 19:01:19 +0000
-Message-ID: <537092.c5073471473@nixpkgs.nixlore.dev>
-In-Reply-To: <537092@nixpkgs.nixlore.dev>
-References: <537092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
+Date: Fri, 24 Jul 2026 21:48:31 +0000
+Message-ID: <537215.c5074740683@nixpkgs.nixlore.dev>
+In-Reply-To: <537215@nixpkgs.nixlore.dev>
+References: <537215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537092#issuecomment-5073471473
-X-GitHub-Login: stanpapa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-5074740683
+X-GitHub-Login: diwangs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there is a direct way to "fix" it. It's unfortunately, a very time-consuming step without any output. 
+Regarding `pipewire` specifically: it is needed by Chromium, but not by Claude Desktop itself. Computer Use is not available on Linux yet (see [docs](https://code.claude.com/docs/en/desktop-linux), bottom section). If an update were to enable it, we could add it then.
 
-One thing we can try would be to use `lld` or `mold` for faster linking.
-
-If timeout is still reached, we could try to increase `max-silent-time` to the time it takes to complete this step.
-
-Do you think any of these options are suitable?
+@minegameYTB @ooonea I'll create a self-add PR soon!
