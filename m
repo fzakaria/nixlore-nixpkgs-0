@@ -1,54 +1,21 @@
-From: "VlaDexa" <VlaDexa@users.noreply.github.com>
+From: "vmfunc" <vmfunc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zluda: 6-preview63 -> 6
-Date: Fri, 24 Jul 2026 04:47:38 +0000
-Message-ID: <545108.c5066246621@nixpkgs.nixlore.dev>
-In-Reply-To: <545108@nixpkgs.nixlore.dev>
-References: <545108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plume: init at 0-unstable-2026-07-23
+Date: Fri, 24 Jul 2026 04:49:17 +0000
+Message-ID: <545063.c5066255068@nixpkgs.nixlore.dev>
+In-Reply-To: <545063@nixpkgs.nixlore.dev>
+References: <545063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545108#issuecomment-5066246621
-X-GitHub-Login: VlaDexa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545063#issuecomment-5066255068
+X-GitHub-Login: vmfunc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+thanks for taking a look! fair concern, though i'd lean towards landing it now and iterating in-tree.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+i'm the author and the maintainer here, so i'm committed to keeping it green. ci runs `nix flake check` on every push, that's the package build, the full doctest suite, plus format and lint, so regressions surface immediately rather than rotting.
 
-Command: `nixpkgs-review pr 545108`
-Commit: [`bdac3e6488c7d76e08f3761561064a665f6407d5`](https://github.com/NixOS/nixpkgs/commit/bdac3e6488c7d76e08f3761561064a665f6407d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bdac3e6488c7d76e08f3761561064a665f6407d5..pull/545108/head))
-Merge: [`0a02131a932b601764d53f2a0d6441ee3dbc2379`](https://github.com/NixOS/nixpkgs/commit/0a02131a932b601764d53f2a0d6441ee3dbc2379)
+the `0-unstable` versioning is deliberate for now, same approach as my [sif](https://github.com/NixOS/nixpkgs/pull/488317) package: `nix-update --version=branch` tracks the repo so it stays current, and i'll cut a tagged release once it settles into a proper cadence. i'd rather have it in nixpkgs as unstable and keep it healthy than sit on it until some fuzzy "mature" bar.
 
-Logs: https://github.com/VlaDexa/nixpkgs-review-gha/actions/runs/30064356620/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
-  ' \
-  /nix/store/q52ild9lp4vvq44x7fr7x9zlzhj2x9jf-zluda-6
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zluda
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+totally open to any changes you'd want in the derivation itself.
