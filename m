@@ -1,15 +1,15 @@
-From: "metalmatze" <metalmatze@users.noreply.github.com>
+From: "HugoMartel" <HugoMartel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Migrate various things off pnpm_9 (artalk, etherpad-lite, firezone-server, n8n-nodes-evaluation-api, parca, overlayed)
-Date: Fri, 24 Jul 2026 10:34:14 +0000
-Message-ID: <544878.c5068854844@nixpkgs.nixlore.dev>
-In-Reply-To: <544878@nixpkgs.nixlore.dev>
-References: <544878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
+Date: Fri, 24 Jul 2026 10:44:16 +0000
+Message-ID: <544993.c5068954111@nixpkgs.nixlore.dev>
+In-Reply-To: <544993@nixpkgs.nixlore.dev>
+References: <544993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544878#issuecomment-5068854844
-X-GitHub-Login: metalmatze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#issuecomment-5068954111
+X-GitHub-Login: HugoMartel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh. I didn't realize we had to update something on this side too. We updated Parca itself a while ago :+1:
+Thanks a lot for the detailed and kind review! I've changed the commits according to your comments.
