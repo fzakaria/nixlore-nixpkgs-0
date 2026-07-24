@@ -1,52 +1,53 @@
 From: "Matej Urbas" <matej.urbas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.mypyllant: 0.9.17 -> 0.9.18
-Date: Fri, 24 Jul 2026 12:33:26 +0000
-Message-ID: <545224.patch.c8e953f1d854@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.mypyllant: 0.9.18 -> 0.9.19
+Date: Fri, 24 Jul 2026 12:33:27 +0000
+Message-ID: <545224.patch.7f072a5804d3@nixpkgs.nixlore.dev>
 In-Reply-To: <545224@nixpkgs.nixlore.dev>
 References: <545224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545224/commits/c8e953f1d854912711d447b5d2a0b55f840d3fa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545224/commits/7f072a5804d3371a0c7e8ceb31f0862cefb551cc
 X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/mypyllant/default.nix | 12 ++++++------
+ .../custom-components/mypyllant/package.nix          | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypyllant/default.nix b/pkgs/development/python-modules/mypyllant/default.nix
-index 300f956e4efb..06a6811b118a 100644
---- a/pkgs/development/python-modules/mypyllant/default.nix
-+++ b/pkgs/development/python-modules/mypyllant/default.nix
-@@ -24,16 +24,16 @@
-   requests,
+diff --git a/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix b/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
+index 12c6360210a1..ea2c69a8f5b6 100644
+--- a/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
+@@ -16,16 +16,16 @@
+   pytestCheckHook,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "mypyllant";
--  version = "0.9.17";
-+  version = "0.9.18";
-   pyproject = true;
+-buildHomeAssistantComponent rec {
++buildHomeAssistantComponent (finalAttrs: {
+   owner = "signalkraft";
+   domain = "mypyllant";
+-  version = "0.9.18";
++  version = "0.9.19";
  
    src = fetchFromGitHub {
      owner = "signalkraft";
-     repo = "myPyllant";
+     repo = "mypyllant-component";
 -    tag = "v${version}";
--    hash = "sha256-C6/rCpY4Pn8j8dNo1mlz2GRzMBeMo9CZMitlmtuBRE0=";
+-    hash = "sha256-7huCAslbm5CLzArYMzSGkKPHlQoX6Qc0WLuv7e6OYLQ=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-wLdyajxakYvO27DOmWNk9QnGdprdKnQNZHKPFQg0yM8=";
++    hash = "sha256-7+KHmsgfGPIIWu+TTumswcaEoyQF9KvBVAKNGtNhZuQ=";
    };
  
-   build-system = [
-@@ -66,8 +66,8 @@ buildPythonPackage rec {
+   dependencies = [
+@@ -44,9 +44,9 @@ buildHomeAssistantComponent rec {
+ 
    meta = {
-     description = "Python library to interact with the API behind the myVAILLANT app";
-     homepage = "https://github.com/signalkraft/myPyllant";
--    changelog = "https://github.com/signalkraft/myPyllant/releases/tag/${src.tag}";
-+    changelog = "https://github.com/signalkraft/myPyllant/releases/tag/${finalAttrs.src.tag}";
+     description = "Unofficial Home Assistant integration for interacting with myVAILLANT";
+-    changelog = "https://github.com/signalkraft/mypyllant-component/releases/tag/${src.tag}";
++    changelog = "https://github.com/signalkraft/mypyllant-component/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://github.com/signalkraft/mypyllant-component";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ urbas ];
    };
