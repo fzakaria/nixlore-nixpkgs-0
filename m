@@ -1,54 +1,30 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 3.7.6 -> 3.7.8
-Date: Fri, 24 Jul 2026 06:50:08 +0000
-Message-ID: <545148.patch.d46c595b6833@nixpkgs.nixlore.dev>
-In-Reply-To: <545148@nixpkgs.nixlore.dev>
-References: <545148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telemt: 3.4.23 -> 3.4.25
+Date: Fri, 24 Jul 2026 07:03:59 +0000
+Message-ID: <545106.c5067085458@nixpkgs.nixlore.dev>
+In-Reply-To: <545106@nixpkgs.nixlore.dev>
+References: <545106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545148/commits/d46c595b68333f23405286de80b1ae1f51b006a5
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545106#issuecomment-5067085458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/traefik/traefik/releases/tag/v3.7.8
+@r4v3n6101 wants to merge this PR.
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
----
- pkgs/by-name/tr/traefik/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: r4v3n6101 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: r4v3n6101 is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
-index bf296048c478..11fed9b343ef 100644
---- a/pkgs/by-name/tr/traefik/package.nix
-+++ b/pkgs/by-name/tr/traefik/package.nix
-@@ -1,23 +1,23 @@
- {
-   lib,
-   fetchzip,
--  buildGo125Module,
-+  buildGo126Module,
-   nixosTests,
-   nix-update-script,
- }:
- 
--buildGo125Module (finalAttrs: {
-+buildGo126Module (finalAttrs: {
-   pname = "traefik";
--  version = "3.7.6";
-+  version = "3.7.8";
- 
-   # Archive with static assets for webui
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${finalAttrs.version}/traefik-v${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-7osOcFQIqsMQ0ZiGQMy6Joet/Tlou9BYlzmtyytaMh8=";
-+    hash = "sha256-nFc3Mcy0kbeEvyrKfrF9AR60RZOEIMMwsUmefUAi84Y=";
-     stripRoot = false;
-   };
- 
--  vendorHash = "sha256-lMGuyp3GdcMUdzxu/e3c3ZV1/XWnsqVho2uj230GXzw=";
-+  vendorHash = "sha256-z+Ku6GOecoiZ8eJVHUiD/GxV2blSIfLOs+Yr4B8coI8=";
- 
-   proxyVendor = true;
- 
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
