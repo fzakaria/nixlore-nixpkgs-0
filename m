@@ -1,63 +1,64 @@
-From: "a-kenji" <aks.kenji@protonmail.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/41] nixos-test-driver: reintroduce `--test-script` flag
-Date: Fri, 24 Jul 2026 16:37:33 +0000
-Message-ID: <545290.patch.aaba92e0cc6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/41] nixos/pam: remove explicit hardcoded yescrypt
+Date: Fri, 24 Jul 2026 16:37:34 +0000
+Message-ID: <545290.patch.3d32e0705a3e@nixpkgs.nixlore.dev>
 In-Reply-To: <545290@nixpkgs.nixlore.dev>
 References: <545290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545290/commits/aaba92e0cc6e37c4ef9eb951ac9b94bae9034ecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545290/commits/3d32e0705a3e04ef756b6852364ac273ff67b23f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Restore the ability to pass a test script on the command line through:
-```
---test-script [PATH]
-```
-which was possible prior to its removal in: f1bcb61731224bd8440510fc620d3c51f3e51c85
-
-I have found the flag to be quite practical for NixOS test iteration and propose
-hereby to reintroduce it again.
-
-While it is still possible without this flag to pass an external test
-script, it now needs to be done through the indirection of a `--config`
-configuration file - which now has to have configuration which points towards
-the test script, which adds enough friction as to not make it ergonomic anymore.
-
-The `--test-script` flag overwrites the configuration from the test config.
+Both `pam_unix.so` and `pam_unix_ng.so` look at `ENCRYPT_METHOD` in
+`/etc/login.defs` to determine the algorithm to use for password
+encryption: https://github.com/thkukuk/account-utils/blob/66fbd0382be49d99cb70410a4696c796684ffbf8/src/pam_unix_ng-common.c#L27-L62
+If this is not set, both already default to `YESCRYPT`.
+The shadow module makes this configurable via
+`security.loginDefs.settings.ENCRYPT_METHOD`, which also defaults to `YESCRYPT`.
+Seeing as what was previously hardcoded is default anyways, with a global
+configuration option to change it, there is no point to keep this.
 ---
- nixos/lib/test-driver/src/test_driver/__init__.py | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ nixos/modules/security/pam.nix                          | 1 -
+ nixos/modules/services/display-managers/gdm.nix         | 1 -
+ nixos/modules/services/x11/display-managers/lightdm.nix | 1 -
+ 3 files changed, 3 deletions(-)
 
-diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
-index 62c2a6073e6c..3e0588bf7bce 100644
---- a/nixos/lib/test-driver/src/test_driver/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/__init__.py
-@@ -88,6 +88,11 @@ def main() -> None:
-         type=Path,
-         required=True,
-     )
-+    arg_parser.add_argument(
-+        "--test-script",
-+        help="path to a test script to run, taking precedence over the one defined in the config file",
-+        type=Path,
-+    )
-     arg_parser.add_argument(
-         "--keep-vm-state",
-         help=argparse.SUPPRESS,
-@@ -162,8 +167,12 @@ def main() -> None:
-     if args.debug_hook_attach is not None:
-         debugger = Debug(logger, args.debug_hook_attach)
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index 96fce08754c9..356aa3b8cbd2 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -1422,7 +1422,6 @@ let
+                 modulePath = config.security.pam.pam_unixModulePath;
+                 settings = {
+                   nullok = true;
+-                  yescrypt = lib.mkIf config.security.pam.enableLegacySettings true;
+                 };
+               }
+               {
+diff --git a/nixos/modules/services/display-managers/gdm.nix b/nixos/modules/services/display-managers/gdm.nix
+index c6d5c9337e10..1b3705a2787a 100644
+--- a/nixos/modules/services/display-managers/gdm.nix
++++ b/nixos/modules/services/display-managers/gdm.nix
+@@ -577,7 +577,6 @@ in
+               control = "requisite";
+               modulePath = "${config.security.pam.package}/lib/security/pam_unix.so";
+               settings.nullok = true;
+-              settings.yescrypt = true;
+             }
+           ];
  
-+    config = load_driver_configuration(args.config)
-+    if args.test_script is not None:
-+        config.test_script = args.test_script
-+
-     with Driver(
--        config=load_driver_configuration(args.config),
-+        config=config,
-         out_dir=output_directory,
-         logger=logger,
-         keep_machine_state=args.keep_machine_state,
+diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+index 699a9a9a07f3..e1384e560e30 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm.nix
+@@ -456,7 +456,6 @@ in
+             control = "requisite";
+             modulePath = "${config.security.pam.package}/lib/security/pam_unix.so";
+             settings.nullok = true;
+-            settings.yescrypt = true;
+           }
+         ];
+ 
