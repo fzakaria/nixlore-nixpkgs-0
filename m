@@ -1,40 +1,42 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-ext-applet-mare-player: init at 0.3.0
-Date: Fri, 24 Jul 2026 02:23:33 +0000
-Message-ID: <543142.c5065530775@nixpkgs.nixlore.dev>
-In-Reply-To: <543142@nixpkgs.nixlore.dev>
-References: <543142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] jank: init at 0.1.0
+Date: Fri, 24 Jul 2026 02:31:44 +0000
+Message-ID: <543118.c5065572300@nixpkgs.nixlore.dev>
+In-Reply-To: <543118@nixpkgs.nixlore.dev>
+References: <543118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543142#issuecomment-5065530775
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543118#issuecomment-5065572300
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> [346](https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30053082780/job/89359133070#step:6:4348)
->   cosmic-ext-applet-mare-player> test localizer_fn::localizer_can_be_called_multiple_times ... ok
->   cosmic-ext-applet-mare-player> test localizer_fn::localizer_available_languages_includes_english ... ok
->   cosmic-ext-applet-mare-player> test localizer_fn::localizer_returns_valid_boxed_localizer ... ok
->   cosmic-ext-applet-mare-player> 
->   cosmic-ext-applet-mare-player> failures:
->   cosmic-ext-applet-mare-player> 
->   cosmic-ext-applet-mare-player> ---- language_loader::language_loader_current_language_is_english_fallback stdout ----
->   cosmic-ext-applet-mare-player> 
->   cosmic-ext-applet-mare-player> thread 'language_loader::language_loader_current_language_is_english_fallback' (38213) panicked at tests/i18n.rs:51:9:
->   cosmic-ext-applet-mare-player> assertion `left == right` failed: fallback language should be English, got LanguageIdentifier { language: Language(Some("fr")), script: None, region: None, variants: None }
->   cosmic-ext-applet-mare-player>   left: "fr"
->   cosmic-ext-applet-mare-player>  right: "en"
->   cosmic-ext-applet-mare-player> note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
->   cosmic-ext-applet-mare-player> 
->   cosmic-ext-applet-mare-player> 
->   cosmic-ext-applet-mare-player> failures:
->   cosmic-ext-applet-mare-player>     language_loader::language_loader_current_language_is_english_fallback
->   cosmic-ext-applet-mare-player> 
->   cosmic-ext-applet-mare-player> test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
->   cosmic-ext-applet-mare-player> 
->   cosmic-ext-applet-mare-player> error: test failed, to rerun pass `-p cosmic-applet-mare --test i18n`
-> ```
+## [`npb`](https://github.com/samestep/npb/tree/3c9d37de0eed98ece06a0c6fa03ac852a38d1b13) · 36a3fdf4d0b4ab51be97044744aeb1f31705bdd5 → 71375ceefb44f466b902b540a372a0e9c4edfc48
 
-I assume this is with arm? I only have a x86 machine so not sure how to test this :p
+Expand this for a reproducible command.
+```sh
+npb --base 36a3fdf4d0b4ab51be97044744aeb1f31705bdd5 --head 31cd72fdba8fa052e437ce7e6879c4fe62def10f --patch 31cd72fdba8fa052e437ce7e6879c4fe62def10f...71375ceefb44f466b902b540a372a0e9c4edfc48 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+➖ → ✅ · 1 package
+- `jank`
+
+### `aarch64-linux`
+
+➖ → ✅ · 1 package
+- `jank`
+
+### `aarch64-darwin`
+
+➖ → ✅ · 1 package
+- `jank`
