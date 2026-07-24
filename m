@@ -1,17 +1,15 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turborepo-remote-cache: 2.11.2 -> 2.11.5
-Date: Fri, 24 Jul 2026 17:40:44 +0000
-Message-ID: <545293.r4775443200@nixpkgs.nixlore.dev>
-In-Reply-To: <545293@nixpkgs.nixlore.dev>
-References: <545293@nixpkgs.nixlore.dev>
+Subject: Re: wezterm: may not send notifications on macos due to being unsigned
+Date: Fri, 24 Jul 2026 17:41:23 +0000
+Message-ID: <545211.c5072764066@nixpkgs.nixlore.dev>
+In-Reply-To: <545211@nixpkgs.nixlore.dev>
+References: <545211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545293#pullrequestreview-4775443200
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545211#issuecomment-5072764066
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ibizaman <ibizaman@users.noreply.github.com>
+I've opened a PR for this. Let's see if the package co-maintainer thinks it's worth merging.
