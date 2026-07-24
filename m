@@ -1,15 +1,19 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devmem2: drop
-Date: Fri, 24 Jul 2026 15:59:52 +0000
-Message-ID: <545198.merged.1784908792@nixpkgs.nixlore.dev>
-In-Reply-To: <545198@nixpkgs.nixlore.dev>
-References: <545198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qBittorrent: add configFile option
+Date: Fri, 24 Jul 2026 16:05:18 +0000
+Message-ID: <545150.c5071855604@nixpkgs.nixlore.dev>
+In-Reply-To: <545150@nixpkgs.nixlore.dev>
+References: <545150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545198
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545150#issuecomment-5071855604
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccf57f6b6e4609dd1b59bbc70ed17dcce3b9d56c.
+True, having a `configFile` option is pretty common in nixpkgs. However, when the `serverConfig` option is there, having a `configFile` option is a bit redundant imo. As explained in this [rfc](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) a `serverConfig` option has benefits over a string/file. 
+
+The current module allows users to specify their config through `serverConfig`. Additionally it doesn't block users, who don't want to use this option, from supplying their own config. Lastly, user can edit the config through the webui and not declare any config. 
+
+I don't see the need to add an option for `configFile` right now. Don't be discouraged to open another PR, having this discussion is already useful, even if this PR doesn't get merged.
