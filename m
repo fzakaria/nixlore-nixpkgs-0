@@ -1,17 +1,15 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 12.2.1 -> 12.3.1
-Date: Fri, 24 Jul 2026 18:24:34 +0000
-Message-ID: <545307.r4775754605@nixpkgs.nixlore.dev>
-In-Reply-To: <545307@nixpkgs.nixlore.dev>
-References: <545307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.7.6 -> 3.7.8
+Date: Fri, 24 Jul 2026 18:24:55 +0000
+Message-ID: <545148.closed.1784917495@nixpkgs.nixlore.dev>
+In-Reply-To: <545148@nixpkgs.nixlore.dev>
+References: <545148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545307#pullrequestreview-4775754605
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545148
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Rishik-Y <Rishik-Y@users.noreply.github.com>
+Closed without merging.
