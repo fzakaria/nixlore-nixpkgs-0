@@ -1,29 +1,39 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: label pull requests by size
-Date: Fri, 24 Jul 2026 14:09:30 +0000
-Message-ID: <545087.rc3645902136@nixpkgs.nixlore.dev>
-In-Reply-To: <545087.rc3645269440@nixpkgs.nixlore.dev>
-References: <545087@nixpkgs.nixlore.dev> <545087.rc3645269440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.pyfuse3: Fix cross-compilation
+Date: Fri, 24 Jul 2026 14:10:16 +0000
+Message-ID: <545210.c5070765878@nixpkgs.nixlore.dev>
+In-Reply-To: <545210@nixpkgs.nixlore.dev>
+References: <545210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545087#discussion_r3645902136
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545210#issuecomment-5070765878
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/pr-size.js b/ci/github-script/pr-size.js
-> @@ -0,0 +1,45 @@
-> [...]
-> +    maxChangedLines: 1000,
-> +    maxChangedFiles: 50,
-> +  },
-> +  {
-> +    label: '7.size: XL',
-> +    maxChangedLines: Infinity,
-> +    maxChangedFiles: Infinity,
-> +  },
+## `nixpkgs-review` result
 
-Cases to consider:
-- #545047, `-50,+1` trivial change (we are deleting the file making the diff essentially trivial)
-- #450500, 18 files changes (we have some case 50+ files hits!) but trivial removal
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545210`
+Commit: `91502a4124c890130ba1a11a1431e6197ca5f00c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- borgbackup
+- borgmatic
+- deja-dup
+- emborg (python313Packages.emborg)
+- pika-backup
+- prometheus-borgmatic-exporter
+- python313Packages.pyfuse3
+- python314Packages.emborg
+- python314Packages.pyfuse3
+- rmfuse
+- s3ql
+- vorta
+- weblate
