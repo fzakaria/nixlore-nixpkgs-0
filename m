@@ -1,36 +1,42 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] sbsigntool: make unused-but-set-variable non-fatal for gcc 16
-Date: Fri, 24 Jul 2026 15:00:06 +0000
-Message-ID: <545260.patch.fb7e01a3b646@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] libfaketime: add patch for gcc 16
+Date: Fri, 24 Jul 2026 15:00:07 +0000
+Message-ID: <545260.patch.1dd0a5d9e52f@nixpkgs.nixlore.dev>
 In-Reply-To: <545260@nixpkgs.nixlore.dev>
 References: <545260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545260/commits/fb7e01a3b6468d5d472e4a43810640cf765f7c4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545260/commits/1dd0a5d9e52ff7b929a638cad39c3658a2a52890
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since sbsigntool builds with -Werror by default, and gcc 16's unused
-variable analysis is better than previous versions, this causes a build
-failure.
+gcc 16's unused variable analysis is more advanced than previous
+versions, and detects that some variables used in tests are unused.
+upstream patched this away, so we fetch their patch. alternatively, we
+could pass `-Wno-error=unused-but-set-variable` if that is preferred.
 ---
- pkgs/by-name/sb/sbsigntool/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/li/libfaketime/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/sb/sbsigntool/package.nix b/pkgs/by-name/sb/sbsigntool/package.nix
-index 4721ada70681..f0031367fea8 100644
---- a/pkgs/by-name/sb/sbsigntool/package.nix
-+++ b/pkgs/by-name/sb/sbsigntool/package.nix
-@@ -61,6 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
-     automake --add-missing -Wno-portability
-   '';
+diff --git a/pkgs/by-name/li/libfaketime/package.nix b/pkgs/by-name/li/libfaketime/package.nix
+index 9500cdb60097..7bbd192325aa 100644
+--- a/pkgs/by-name/li/libfaketime/package.nix
++++ b/pkgs/by-name/li/libfaketime/package.nix
+@@ -34,6 +34,15 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  # GCC 16's unused variable analysis is more advanced, leading to a build
-+  # failure since sbsigntool builds with -Wno-error.
-+  configureFlags = [ "CFLAGS=-Wno-error=unused-but-set-variable" ];
+   patches = [
+     ./nix-store-date.patch
 +
-   makeFlags = [
-     "AR=${stdenv.cc.targetPrefix}ar"
-   ];
++    # GCC 16's unused variable analysis is more advanced than previous
++    # versions, and detects that these variables are unused.
++    # https://github.com/wolfcw/libfaketime/pull/528
++    (fetchpatch {
++      name = "libfaketime-silence-unused-variable-warning.patch";
++      url = "https://github.com/wolfcw/libfaketime/commit/712733e5f01e45372f3160cfdbcfd91520cb093d.patch";
++      hash = "sha256-Gu13gFhgvkncj8aowAnSRbHbUCctF5sakbX4uRwdy+A=";
++    })
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     (fetchpatch {
