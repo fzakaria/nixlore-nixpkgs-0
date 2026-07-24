@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_sfcgal,python3Packages.pysfcgal:_2.2.0_?= =?utf-8?q?=E2=86=92_2.3.0?=
-Date: Thu, 23 Jul 2026 23:03:07 +0000
-Message-ID: <533665.rc3641919117@nixpkgs.nixlore.dev>
-In-Reply-To: <533665.rc3641726021@nixpkgs.nixlore.dev>
-References: <533665@nixpkgs.nixlore.dev> <533665.rc3641726021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] holo-daemon: 0.8.0 -> 0.9.0; init modular service
+Date: Fri, 24 Jul 2026 15:09:24 +0000
+Message-ID: <533562.merged.1784905764@nixpkgs.nixlore.dev>
+In-Reply-To: <533562@nixpkgs.nixlore.dev>
+References: <533562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533665#discussion_r3641919117
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533562
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysfcgal/default.nix b/pkgs/development/python-modules/pysfcgal/default.nix
-> @@ -13,16 +14,29 @@
-> [...]
-> -    hash = "sha256-/G6yC7u2CYM7D9xO2IOB8+AjWc4ErzTIdvHmwGRxXBc=";
-> +    hash = "sha256-43+AFnXL5fTmLJBlkJrBC87xY5WRYwwwNJgRGfQqB3Y=";
->    };
->  
-> +  patches = [
-> +    # Fix test_boundary, https://gitlab.com/sfcgal/pysfcgal/-/merge_requests/246
-> +    (fetchpatch {
-> +      url = "https://gitlab.com/sfcgal/pysfcgal/-/commit/ac0f26a6860e329519ab3a1035fc5c9bc65020e4.patch";
-
-https://status.gitlab.com/
+Merged into release-26.05 as 14326421039b431a9b49bb070b2889a0cab1ede2.
