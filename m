@@ -1,15 +1,17 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] proftpd: 1.3.9a -> 1.3.9c
-Date: Fri, 24 Jul 2026 08:41:54 +0000
-Message-ID: <545015.c5067914842@nixpkgs.nixlore.dev>
-In-Reply-To: <545015@nixpkgs.nixlore.dev>
-References: <545015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libkrun-efi: 1.19.3 -> 1.19.4
+Date: Fri, 24 Jul 2026 08:47:03 +0000
+Message-ID: <544719.r4771678232@nixpkgs.nixlore.dev>
+In-Reply-To: <544719@nixpkgs.nixlore.dev>
+References: <544719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545015#issuecomment-5067914842
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544719#pullrequestreview-4771678232
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
