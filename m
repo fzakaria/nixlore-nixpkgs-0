@@ -1,31 +1,27 @@
-From: "dfjay" <mail@dfjay.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] soundsource: add dfjay as maintainer
-Date: Fri, 24 Jul 2026 16:40:17 +0000
-Message-ID: <545291.patch.ca2336b2e1fe@nixpkgs.nixlore.dev>
-In-Reply-To: <545291@nixpkgs.nixlore.dev>
-References: <545291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ani-cli: update dependencies
+Date: Fri, 24 Jul 2026 16:42:20 +0000
+Message-ID: <545289.c5072143909@nixpkgs.nixlore.dev>
+In-Reply-To: <545289@nixpkgs.nixlore.dev>
+References: <545289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545291/commits/ca2336b2e1feb7ffffcd194048ef51019df1ae87
-X-GitHub-Login: dfjay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545289#issuecomment-5072143909
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 4.8)
----
- pkgs/by-name/so/soundsource/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/soundsource/package.nix b/pkgs/by-name/so/soundsource/package.nix
-index 6ca9ff37f20d..441eb5592e2e 100644
---- a/pkgs/by-name/so/soundsource/package.nix
-+++ b/pkgs/by-name/so/soundsource/package.nix
-@@ -33,6 +33,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       emilytrau
-       _4evy
-+      dfjay
-     ];
-     platforms = lib.platforms.darwin;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545289`
+Commit: `8600ab1b17aed50ecae06ef5017210bf0f16de86`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ani-cli
