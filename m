@@ -1,55 +1,49 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "blackheaven" <blackheaven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libiec61850: 1.6.1 -> 1.6.2
-Date: Fri, 24 Jul 2026 20:23:43 +0000
-Message-ID: <545377.patch.71987224cc46@nixpkgs.nixlore.dev>
-In-Reply-To: <545377@nixpkgs.nixlore.dev>
-References: <545377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] text-embeddings-inference: init at 1.9.3
+Date: Fri, 24 Jul 2026 20:25:33 +0000
+Message-ID: <545378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545377/commits/71987224cc4617eb60874afc6ac36aac9af2c3b5
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545378
+X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/545309
+Add [text-embeddings-inference](https://github.com/huggingface/text-embeddings-inference) package and module
 
-Fixes CVE-2026-49035
-Fixes CVE-2026-50039
-Fixes CVE-2026-50032
-Fixes CVE-2026-50103
+## Things done
 
-https://github.com/mz-automation/libiec61850/releases/tag/v1.6.2
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/li/libiec61850/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libiec61850/package.nix b/pkgs/by-name/li/libiec61850/package.nix
-index 246f04845a23..b36482aa91de 100644
---- a/pkgs/by-name/li/libiec61850/package.nix
-+++ b/pkgs/by-name/li/libiec61850/package.nix
-@@ -10,17 +10,22 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libiec61850";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "mz-automation";
-     repo = "libiec61850";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-9UPXuZkAxr3SSjPN3VZRr6Hsz0GyDVJLUZEM+zZruik=";
-+    hash = "sha256-KqgQxy/4vwFDkr9tVCVWDmbNuGivN6knf7rNHS+DTxc=";
-   };
- 
-   separateDebugInfo = true;
- 
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace src/CMakeLists.txt --replace-fail "-lrt" ""
-+    substituteInPlace hal/CMakeLists.txt --replace-fail "-lrt" ""
-+  '';
-+
-   cmakeFlags = lib.optionals withTls [
-     "-DCONFIG_USE_EXTERNAL_MBEDTLS_DYNLIB=ON"
-     "-DCONFIG_EXTERNAL_MBEDTLS_DYNLIB_PATH=${mbedtls}/lib"
+GitHub: https://github.com/NixOS/nixpkgs/pull/545378
+base-commit: 695a57795e3b4650ac3bcde6a21583f1d6367dc7
