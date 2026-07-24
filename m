@@ -1,24 +1,22 @@
-From: "oliverpool" <oliverpool@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strawberry: 1.2.18 -> 1.2.21
-Date: Thu, 23 Jul 2026 21:07:09 +0000
-Message-ID: <513573.rc3641394344@nixpkgs.nixlore.dev>
-In-Reply-To: <513573.patch.4ed9282b387e@nixpkgs.nixlore.dev>
-References: <513573@nixpkgs.nixlore.dev> <513573.patch.4ed9282b387e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: fix on darwin aarch64
+Date: Fri, 24 Jul 2026 02:19:19 +0000
+Message-ID: <513735.rc3642542108@nixpkgs.nixlore.dev>
+In-Reply-To: <513735.patch.1d33f465f1ae@nixpkgs.nixlore.dev>
+References: <513735@nixpkgs.nixlore.dev> <513735.patch.1d33f465f1ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513573#discussion_r3641394344
-X-GitHub-Login: oliverpool
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513735#discussion_r3642542108
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/strawberry/package.nix b/pkgs/by-name/st/strawberry/package.nix
+> diff --git a/pkgs/development/python-modules/unsloth/default.nix b/pkgs/development/python-modules/unsloth/default.nix
+> @@ -57,6 +58,8 @@ buildPythonPackage (finalAttrs: {
+>    version = "2026.4.5";
+>    pyproject = true;
+>  
+> +  disabled = pythonAtLeast "3.15";
 
-```suggestion
-      --replace-fail pictures/strawberry.png pictures/strawberry-grey.
-
-    # Needed until the following fix is merged:
-    # https://github.com/strawberrymusicplayer/strawberry/pull/2252
-    substituteInPlace tests/CMakeLists.txt \
-      --replace-fail "PkgConfig::GSTREAMER_BASE" "PkgConfig::GSTREAMER_BASE PkgConfig::GSTREAMER_APP"
-```
+`unsloth` depends on `unsloth-zoo`, which depends on `torchao` unconditionally. `torchao` is disabled for Python >= 3.14 (pkgs/development/python-modules/torchao/default.nix:58), so leaving `unsloth` enabled on Python 3.14 will lead to a broken dependency chain. Align the Python disable guard to >=3.14.
