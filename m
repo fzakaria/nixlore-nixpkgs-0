@@ -1,23 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eventsourcingdb: init at 1.2.0
-Date: Tue, 21 Jul 2026 15:33:10 +0000
-Message-ID: <473262.rc3623487085@nixpkgs.nixlore.dev>
-In-Reply-To: <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
-References: <473262@nixpkgs.nixlore.dev> <473262.patch.f0a9b1032707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jelu: init at 0.84.2
+Date: Fri, 24 Jul 2026 08:00:33 +0000
+Message-ID: <473285.c5067546885@nixpkgs.nixlore.dev>
+In-Reply-To: <473285@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262#discussion_r3623487085
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-5067546885
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ev/eventsourcingdb/package.nix b/pkgs/by-name/ev/eventsourcingdb/package.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-
-  __structuredAttrs = true;
-  strictDeps = true;
-
-```
-Required for new packages. LGTM otherwise
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3182
