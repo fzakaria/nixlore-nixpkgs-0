@@ -1,27 +1,27 @@
-From: "Coca162" <Coca162@users.noreply.github.com>
+From: "ooonea" <ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: rename derivation; remove rec; add version; reorganize
-Date: Fri, 24 Jul 2026 12:27:41 +0000
-Message-ID: <544574.rc3645298393@nixpkgs.nixlore.dev>
-In-Reply-To: <544574.rc3631081292@nixpkgs.nixlore.dev>
-References: <544574@nixpkgs.nixlore.dev> <544574.rc3631081292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] purefetch: init at 0.2.7
+Date: Fri, 24 Jul 2026 12:38:27 +0000
+Message-ID: <545037.rc3645351344@nixpkgs.nixlore.dev>
+In-Reply-To: <545037.rc3641828827@nixpkgs.nixlore.dev>
+References: <545037@nixpkgs.nixlore.dev> <545037.rc3641828827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544574#discussion_r3645298393
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545037#discussion_r3645351344
+X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-station-14-launcher/package.nix b/pkgs/by-name/sp/space-station-14-launcher/package.nix
-> @@ -57,33 +55,32 @@ buildDotnetModule rec {
+> diff --git a/pkgs/by-name/pu/purefetch/package.nix b/pkgs/by-name/pu/purefetch/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> -  ];
-> +  # Workaround to prevent buildDotnetModule from overriding assembly versions.
-> +  # If this is not done it will break Robust.LoaderApi when connecting to a server!
-> +  # I do not believe there is any way in nix (apart from overrideAttrs) to do this
-> +  preBuild = ''
-> +    export version=""
-> +    export versionForDotnet=""
-> +  '';
+> +    changelog = "https://github.com/ooonea/purefetch/blob/v${finalAttrs.version}/CHANGELOG.md";
+> +    license = with lib.licenses; [
+> +      mit
+> +      asl20
+> +    ];
+> +    mainProgram = "purefetch";
+> +    maintainers = with lib.maintainers; [ ooonea ];
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
-Quickly trying this out It does apply the new values on top of the previous ones but having them empty just errors it out from being empty instead of using the default.
+Kept `linux ++ darwin` deliberately: the platform layer is cfg-split between a Linux backend (raw syscalls + /proc, /sys) and a Darwin one (direct libSystem FFI) — there is no BSD backend, so `platforms.unix` would advertise systems the tool cannot actually build for.
