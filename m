@@ -1,17 +1,17 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lunar-client: 3.7.11 -> 3.7.12
-Date: Fri, 24 Jul 2026 19:27:52 +0000
-Message-ID: <544738.r4776148656@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jul 2026 19:30:43 +0000
+Message-ID: <544738.c5073658999@nixpkgs.nixlore.dev>
 In-Reply-To: <544738@nixpkgs.nixlore.dev>
 References: <544738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544738#pullrequestreview-4776148656
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544738#issuecomment-5073658999
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3183
