@@ -1,65 +1,52 @@
-From: "Devin Droddy" <devin@justdeeevin.dev>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/steam: add option to open VR streaming ports in firewall
+Subject: [PATCH 0/1] jjui: 0.10.8 -> 0.10.9
 Date: Fri, 24 Jul 2026 21:32:37 +0000
-Message-ID: <545400.patch.179c7c33659c@nixpkgs.nixlore.dev>
-In-Reply-To: <545400@nixpkgs.nixlore.dev>
-References: <545400@nixpkgs.nixlore.dev>
+Message-ID: <545401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545400/commits/179c7c33659c57ea8bf04f68ded7920dd013f5d6
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545401
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To do VR streaming with Remote Rlay, these two ports need to be open in addition to the others (see https://help.steampowered.com/en/faqs/view/3E3D-BE6B-787D-A5D2).
----
- nixos/modules/programs/steam.nix | 28 ++++++++++++++++++++++------
- 1 file changed, 22 insertions(+), 6 deletions(-)
+Changelog: https://github.com/idursun/jjui/releases/tag/v0.10.9
+Diff: https://github.com/idursun/jjui/compare/v0.10.8...v0.10.9
 
-diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-index 6b9cb8767dc3..3cd5a5c9692c 100644
---- a/nixos/modules/programs/steam.nix
-+++ b/nixos/modules/programs/steam.nix
-@@ -131,12 +131,21 @@ in
-       '';
-     };
- 
--    remotePlay.openFirewall = lib.mkOption {
--      type = lib.types.bool;
--      default = false;
--      description = ''
--        Open ports in the firewall for Steam Remote Play.
--      '';
-+    remotePlay = {
-+      vr.openFirewall = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = ''
-+          Open ports in the firewall for VR streaming.
-+        '';
-+      };
-+      openFirewall = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = ''
-+          Open ports in the firewall for Steam Remote Play.
-+        '';
-+      };
-     };
- 
-     dedicatedServer.openFirewall = lib.mkOption {
-@@ -255,6 +264,13 @@ in
-         ];
-       })
- 
-+      (lib.mkIf cfg.remotePlay.vr.openFirewall {
-+        allowedUDPPorts = [
-+          10400
-+          10401
-+        ];
-+      })
-+
-       (lib.mkIf cfg.dedicatedServer.openFirewall {
-         allowedTCPPorts = [ 27015 ]; # SRCDS Rcon port
-         allowedUDPPorts = [ 27015 ]; # Gameplay traffic
+add __structuredAttrs = true
+and strictDeps = true
+
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545401
+base-commit: 1d6cffe216abdc05d61be2b3294c8b549e1622aa
