@@ -1,15 +1,16 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "SymphonySimper" <SymphonySimper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdevelop: 5.6.269 -> 5.6.274
-Date: Wed, 22 Jul 2026 20:50:09 +0000
-Message-ID: <528327.merged.1784753409@nixpkgs.nixlore.dev>
-In-Reply-To: <528327@nixpkgs.nixlore.dev>
-References: <528327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svelte-language-server: 0.18.0 -> 0.18.3
+Date: Fri, 24 Jul 2026 07:40:10 +0000
+Message-ID: <528492.c5067391458@nixpkgs.nixlore.dev>
+In-Reply-To: <528492@nixpkgs.nixlore.dev>
+References: <528492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528327
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528492#issuecomment-5067391458
+X-GitHub-Login: SymphonySimper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7719390ce794e52fcc4de7255e7657dcb695fb0.
+Can anyone merge this PR?
+Thanks!
