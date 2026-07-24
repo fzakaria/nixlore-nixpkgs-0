@@ -1,34 +1,24 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] matrix-commander-rs: add ilkecan to maintainers
-Date: Fri, 24 Jul 2026 09:31:11 +0000
-Message-ID: <545177.patch.6aa37803296b@nixpkgs.nixlore.dev>
-In-Reply-To: <545177@nixpkgs.nixlore.dev>
-References: <545177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mattermost: 11.7.6 -> 11.7.7
+Date: Fri, 24 Jul 2026 09:32:53 +0000
+Message-ID: <545178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545177/commits/6aa37803296bdbb8fb5690a6be3ada6f49b272dd
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545178
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-commander-rs/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #544725.
 
-diff --git a/pkgs/by-name/ma/matrix-commander-rs/package.nix b/pkgs/by-name/ma/matrix-commander-rs/package.nix
-index 610ce19e8aa2..89238f84df21 100644
---- a/pkgs/by-name/ma/matrix-commander-rs/package.nix
-+++ b/pkgs/by-name/ma/matrix-commander-rs/package.nix
-@@ -42,7 +42,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/8go/matrix-commander-rs";
-     changelog = "https://github.com/8go/matrix-commander-rs/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ fab ];
-+    maintainers = with lib.maintainers; [
-+      fab
-+      ilkecan
-+    ];
-     mainProgram = "matrix-commander-rs";
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545178
+base-commit: 56ca81ca9caba54d569977546f5531f0bee15914
