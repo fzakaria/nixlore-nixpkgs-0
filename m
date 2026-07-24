@@ -1,30 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jan: 0.8.3 -> 0.8.4
-Date: Fri, 24 Jul 2026 12:48:22 +0000
-Message-ID: <545039.c5070007562@nixpkgs.nixlore.dev>
-In-Reply-To: <545039@nixpkgs.nixlore.dev>
-References: <545039@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.mathcomp-word:_3.4_=E2=86=92_3.5?=
+Date: Fri, 24 Jul 2026 12:50:46 +0000
+Message-ID: <544910.rc3645415387@nixpkgs.nixlore.dev>
+In-Reply-To: <544910.rc3643319237@nixpkgs.nixlore.dev>
+References: <544910@nixpkgs.nixlore.dev> <544910.rc3643319237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545039#issuecomment-5070007562
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544910#discussion_r3645415387
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dfjay wants to merge this PR.
+> diff --git a/pkgs/development/coq-modules/mathcomp-word/default.nix b/pkgs/development/coq-modules/mathcomp-word/default.nix
+> @@ -72,7 +73,7 @@ mkCoqDerivation {
+>      lib.switch
+>        [ coq.coq-version mathcomp.version ]
+>        [
+> -        (case (range "8.16" "9.1") (isGe "2.0") "3.4")
+> +        (case (range "8.16" "9.1") (isGe "2.0") "3.5")
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: dfjay is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: dfjay is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Docker images should now be available for MC 2.6 on Rocq 9.2
