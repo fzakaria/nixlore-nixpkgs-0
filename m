@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.ansible-core: 2.21.0 -> 2.21.1
-Date: Fri, 24 Jul 2026 16:58:01 +0000
-Message-ID: <545298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ansible-core: 2.21.0 -> 2.21.1
+Date: Fri, 24 Jul 2026 16:58:02 +0000
+Message-ID: <545298.patch.9bf093c1b992@nixpkgs.nixlore.dev>
+In-Reply-To: <545298@nixpkgs.nixlore.dev>
+References: <545298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545298/commits/9bf093c1b99245fd3f845cc4b47a0590f652e878
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #533473.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 301783644aaf25909e871575a00a7ebdb2db1004)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545298
-base-commit: 2272f0de317fc557024f7e6bc59bb64f35fc9888
+ pkgs/development/python-modules/ansible/core.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
+index c812c039ed9f..58fbeb9dd021 100644
+--- a/pkgs/development/python-modules/ansible/core.nix
++++ b/pkgs/development/python-modules/ansible/core.nix
+@@ -32,7 +32,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "ansible-core";
+-  version = "2.21.0";
++  version = "2.21.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -41,7 +41,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "ansible";
+     repo = "ansible";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-I0XEEGyTMQMpGTApbzVzHRuRAALl+C28GfpW4CeeTIA=";
++    hash = "sha256-VTU+jhD5W+07FIPVpovQoHjCb4vhLdPZNxCm/MVofV8=";
+   };
+ 
+   postPatch = ''
