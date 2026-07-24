@@ -1,21 +1,21 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] silo: init at 2026-06-18T00-00-00Z
-Date: Fri, 24 Jul 2026 08:46:57 +0000
-Message-ID: <525650.r4771677576@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jul 2026 12:17:12 +0000
+Message-ID: <525650.r4773075423@nixpkgs.nixlore.dev>
 In-Reply-To: <525650@nixpkgs.nixlore.dev>
 References: <525650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525650#pullrequestreview-4771677576
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525650#pullrequestreview-4773075423
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
->   - Wait for nixpkgs to bump go_1_26 past 1.26.4
+just built it, did a real quick run... looks good to me
 
-@randoneering ~can you target `staging` branch, you can remove this patch, what I can see there golang is >1.26.4~ rebase should be enough
+thank you very much for this @randoneering - i think this is helpful to quite a few people! 🚀
 
-Reviewed-by: lblasc <lblasc@users.noreply.github.com>
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
