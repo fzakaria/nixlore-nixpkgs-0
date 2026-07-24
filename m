@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] winbox4: 4.1 -> 4.2
-Date: Fri, 24 Jul 2026 16:32:49 +0000
-Message-ID: <540495.merged.1784910769@nixpkgs.nixlore.dev>
-In-Reply-To: <540495@nixpkgs.nixlore.dev>
-References: <540495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave, brave-origin: extract shared builder, init at 1.92.144
+Date: Fri, 24 Jul 2026 16:36:21 +0000
+Message-ID: <540488.c5072094705@nixpkgs.nixlore.dev>
+In-Reply-To: <540488@nixpkgs.nixlore.dev>
+References: <540488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540495
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540488#issuecomment-5072094705
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8729f11ea6354c191131503d3d03df4cdf7640f4.
+I wish there's a 'Nixpkgs Merge Requests' matrix room similar to '[Nixpkgs Review Requests](https://app.element.io/#/room/#review-requests:nixos.org)'
+It's very hard to get committers attention on PRs unlike reviewers
+Seems like there aren't many committers or maybe something else
