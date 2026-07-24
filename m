@@ -1,15 +1,15 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.81.0 -> 0.86.0
-Date: Fri, 24 Jul 2026 09:39:11 +0000
-Message-ID: <545172.c5068387051@nixpkgs.nixlore.dev>
-In-Reply-To: <545172@nixpkgs.nixlore.dev>
-References: <545172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mattermost: 11.7.6 -> 11.7.7
+Date: Fri, 24 Jul 2026 09:42:24 +0000
+Message-ID: <545178.c5068412442@nixpkgs.nixlore.dev>
+In-Reply-To: <545178@nixpkgs.nixlore.dev>
+References: <545178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545172#issuecomment-5068387051
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545178#issuecomment-5068412442
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@ofborg build mattermost.tests
