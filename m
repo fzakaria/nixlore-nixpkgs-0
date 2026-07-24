@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yalexs-ble: 3.4.0 -> 3.4.2
-Date: Fri, 24 Jul 2026 18:30:49 +0000
-Message-ID: <545033.r4775793393@nixpkgs.nixlore.dev>
-In-Reply-To: <545033@nixpkgs.nixlore.dev>
-References: <545033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdl: 2.7 -> 2.7.1
+Date: Fri, 24 Jul 2026 18:31:16 +0000
+Message-ID: <545045.r4775796022@nixpkgs.nixlore.dev>
+In-Reply-To: <545045@nixpkgs.nixlore.dev>
+References: <545045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545033#pullrequestreview-4775793393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545045#pullrequestreview-4775796022
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
