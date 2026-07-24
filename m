@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: 0.50.3 -> 0.91.1
-Date: Thu, 23 Jul 2026 22:31:27 +0000
-Message-ID: <538095.c5064176904@nixpkgs.nixlore.dev>
-In-Reply-To: <538095@nixpkgs.nixlore.dev>
-References: <538095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] level-zero: 1.31.0 -> 1.32.0
+Date: Fri, 24 Jul 2026 15:05:40 +0000
+Message-ID: <538072.closed.1784905540@nixpkgs.nixlore.dev>
+In-Reply-To: <538072@nixpkgs.nixlore.dev>
+References: <538072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538095#issuecomment-5064176904
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538072
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #545060
+Closed without merging.
