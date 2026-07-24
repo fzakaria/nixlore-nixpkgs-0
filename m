@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-opensearch-datasource: 2.33.1 -> 2.34.0
-Date: Fri, 24 Jul 2026 22:20:18 +0000
-Message-ID: <545418.patch.e16ea1e997dd@nixpkgs.nixlore.dev>
-In-Reply-To: <545418@nixpkgs.nixlore.dev>
-References: <545418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitmproxy: unpinn all dependencies
+Date: Fri, 24 Jul 2026 22:21:53 +0000
+Message-ID: <545405.c5075022286@nixpkgs.nixlore.dev>
+In-Reply-To: <545405@nixpkgs.nixlore.dev>
+References: <545405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545418/commits/e16ea1e997ddb1e65733d9b33001f8365d4a856c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545405#issuecomment-5075022286
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/grafana-opensearch-datasource/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-opensearch-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-opensearch-datasource/default.nix
-index 4c987ac2427e..5a414111d888 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-opensearch-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-opensearch-datasource/default.nix
-@@ -2,11 +2,11 @@
- 
- grafanaPlugin {
-   pname = "grafana-opensearch-datasource";
--  version = "2.33.1";
-+  version = "2.34.0";
-   zipHash = {
--    x86_64-linux = "sha256-IH1y3tbY++piN+Zlw9Jw2Z7c7pFcPQ7z/X3C0t3iAo8=";
--    aarch64-linux = "sha256-3Zm3omgkdYwHe0/39QCR+iwqe0bURKLB1k1cDkUYiAc=";
--    aarch64-darwin = "sha256-QU+0jig8y/+7cshDTJ0J0LGGRVd1uJ5jtSyZcfDjx2k=";
-+    x86_64-linux = "sha256-/NG+38zeIcoiQTm/QJFwwZSpo0zdovh1a4QntndcphE=";
-+    aarch64-linux = "sha256-jGRMlbOsOd7fglTMmdOSGxNv4GiV9aiusXz6CnCefaY=";
-+    aarch64-darwin = "sha256-WzhbYvgkuIzB8coJMinLiEyW3RIFxftM2ZGPG9rGGxU=";
-   };
-   meta = {
-     description = "Empowers you to seamlessly integrate JSON data into Grafana";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
+
+Command: `nixpkgs-review pr 545405`
+Commit: [`eb7e56fe88c5ff359dac98d2a86587820d2a3740`](https://github.com/NixOS/nixpkgs/commit/eb7e56fe88c5ff359dac98d2a86587820d2a3740) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb7e56fe88c5ff359dac98d2a86587820d2a3740..pull/545405/head))
+Merge: [`d8aee7c9fd5a5f305ca902fb10ae147f107266f4`](https://github.com/NixOS/nixpkgs/commit/d8aee7c9fd5a5f305ca902fb10ae147f107266f4)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30130439047/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mitmproxy
+- mitmproxy2swagger
+- python313Packages.mitmproxy
+- python314Packages.mitmproxy
+- wapiti
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mitmproxy
+- mitmproxy2swagger
+- python313Packages.mitmproxy
+- python314Packages.mitmproxy
+- wapiti
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- mitmproxy
+- mitmproxy2swagger
+- python313Packages.mitmproxy
+- python314Packages.mitmproxy
+- wapiti
