@@ -1,27 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerva: 1.42.6 -> 1.42.12
-Date: Fri, 24 Jul 2026 20:08:34 +0000
-Message-ID: <544997.c5073905775@nixpkgs.nixlore.dev>
-In-Reply-To: <544997@nixpkgs.nixlore.dev>
-References: <544997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] picard: bump python to 3.13, move update script comment to proper update script
+Date: Fri, 24 Jul 2026 20:09:37 +0000
+Message-ID: <544655.rc3647847370@nixpkgs.nixlore.dev>
+In-Reply-To: <544655.rc3645029470@nixpkgs.nixlore.dev>
+References: <544655@nixpkgs.nixlore.dev> <544655.rc3645029470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544997#issuecomment-5073905775
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544655#discussion_r3647847370
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pi/picard/package.nix b/pkgs/by-name/pi/picard/package.nix
+> @@ -16,7 +16,7 @@
+>  }:
+>  
+>  let
+> -  pythonPackages = python312Packages;
+> +  pythonPackages = python313Packages;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 544997`
-Commit: `da38e61aad055441fc57bafcb842e1feedb6f36e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nerva
+Nice, I kinda forgot that.
