@@ -1,10 +1,12 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ketesa: 1.3.0 -> 1.4.0
-Date: Fri, 24 Jul 2026 15:57:30 +0000
-Message-ID: <545278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ketesa: 1.3.0 -> 1.4.0
+Date: Fri, 24 Jul 2026 15:57:31 +0000
+Message-ID: <545278.patch.3cae914df3f5@nixpkgs.nixlore.dev>
+In-Reply-To: <545278@nixpkgs.nixlore.dev>
+References: <545278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545278/commits/3cae914df3f5200c359c8a774eab0f19589047d8
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/etkecc/ketesa/releases/tag/v1.4.0
 Diff: https://github.com/etkecc/ketesa/compare/v1.3.0...v1.4.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545278
-base-commit: d97cc5ffd38063b1d70bf15bf10da94408be49ca
+ pkgs/by-name/ke/ketesa/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ke/ketesa/package.nix b/pkgs/by-name/ke/ketesa/package.nix
+index 9afc27b5184d..67d1a01fdcee 100644
+--- a/pkgs/by-name/ke/ketesa/package.nix
++++ b/pkgs/by-name/ke/ketesa/package.nix
+@@ -17,18 +17,18 @@ assert lib.asserts.assertMsg (
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ketesa";
+-  version = "1.3.0";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "etkecc";
+     repo = "ketesa";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0YNCPOkWIzXMfs6Jptn+PBRHxuees6zVh7RpTXZKywQ=";
++    hash = "sha256-tW7lOYl/TNQgvsMFMDQKXzqzzfnxNIUQ8Iqld8M5Hjc=";
+   };
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = finalAttrs.src + "/yarn.lock";
+-    hash = "sha256-NJGAchoEVgIOjQyH9mNh7h4BZmq4HV2FjHOBhL88ZWw=";
++    hash = "sha256-+xWyq/jGJke4HQ6p37y+fJJ73wxNmNMKA3zrP6ANh8E=";
+   };
+ 
+   nativeBuildInputs = [
