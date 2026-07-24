@@ -1,111 +1,124 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lean4: cleanup
-Date: Fri, 24 Jul 2026 17:43:50 +0000
-Message-ID: <545312.patch.93329e23b7d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lake: cleanup, set LEAN_NUM_THREADS to NIX_BUILD_CORES
+Date: Fri, 24 Jul 2026 17:43:51 +0000
+Message-ID: <545312.patch.e50fd71fce11@nixpkgs.nixlore.dev>
 In-Reply-To: <545312@nixpkgs.nixlore.dev>
 References: <545312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545312/commits/93329e23b7d3624582b486bb66ccf30e7be6736f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545312/commits/e50fd71fce112a18059045c99d46f79a39f48735
 X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/le/lean4/package.nix | 52 +++++++++++++++++--------------
- 1 file changed, 29 insertions(+), 23 deletions(-)
+ pkgs/build-support/lake/default.nix | 81 ++++++++++++++++-------------
+ 1 file changed, 46 insertions(+), 35 deletions(-)
 
-diff --git a/pkgs/by-name/le/lean4/package.nix b/pkgs/by-name/le/lean4/package.nix
-index bf9701788dfb..7653d910e195 100644
---- a/pkgs/by-name/le/lean4/package.nix
-+++ b/pkgs/by-name/le/lean4/package.nix
-@@ -5,7 +5,7 @@
-   cctools,
-   fetchFromGitHub,
-   fetchpatch,
--  git,
-+  gitMinimal,
-   gmp,
-   cadical,
-   leangz,
-@@ -75,26 +75,21 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
+diff --git a/pkgs/build-support/lake/default.nix b/pkgs/build-support/lake/default.nix
+index d2353fe0056a..f4baa5fae3cf 100644
+--- a/pkgs/build-support/lake/default.nix
++++ b/pkgs/build-support/lake/default.nix
+@@ -13,6 +13,7 @@
+   gitMinimal,
+   cacert,
+   jq,
++  writableTmpDirAsHomeHook,
+   writeText,
+   stdenvNoCC,
+ }:
+@@ -113,48 +114,58 @@ lib.extendMkDerivation {
+         lean4
+         gitMinimal
+         jq
++        writableTmpDirAsHomeHook
+       ];
  
--  # Using a vendored version rather than nixpkgs' version to match the exact version required by
--  # Lean.  Apparently, even a slight version change can impact greatly the final performance.
--  mimalloc-src = fetchFromGitHub {
--    owner = "microsoft";
--    repo = "mimalloc";
--    tag = "v2.2.3";
--    hash = "sha256-B0gngv16WFLBtrtG5NqA2m5e95bYVcQraeITcOX9A74=";
--  };
+       propagatedBuildInputs = lib.optionals isLibrary leanDeps;
+       buildInputs = lib.optionals (!isLibrary) leanDeps;
+ 
+       configurePhase =
+-        args.configurePhase or ''
+-          runHook preConfigure
 -
-   postPatch =
-     let
-       pattern = "\${LEAN_BINARY_DIR}/../mimalloc/src/mimalloc";
-     in
-     ''
--      for file in stage0/src/CMakeLists.txt stage0/src/runtime/CMakeLists.txt src/CMakeLists.txt src/runtime/CMakeLists.txt; do
--        substituteInPlace "$file" \
--          --replace-fail '${pattern}' '${finalAttrs.mimalloc-src}'
--      done
--      # Remove tests that fails in sandbox.
--      # It expects `sourceRoot` to be a git repository.
-+      substituteInPlace \
-+        src/CMakeLists.txt \
-+        src/runtime/CMakeLists.txt \
-+        stage0/src/CMakeLists.txt \
-+        stage0/src/runtime/CMakeLists.txt \
-+        --replace-fail '${pattern}' '${finalAttrs.mimalloc-src}'
-+    ''
-+    # Remove tests that fails in sandbox.
-+    # It expects `sourceRoot` to be a git repository.
-+    + ''
-       rm -rf src/lake/examples/git/
-     '';
- 
-@@ -109,7 +104,9 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper
-     leangz # Provides leantar
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools.libtool ];
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    cctools.libtool
-+  ];
- 
-   buildInputs = [
-     gmp
-@@ -123,16 +120,25 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   nativeCheckInputs = [
--    git
-+    gitMinimal
-     perl
-   ];
- 
-+  # Using a vendored version rather than nixpkgs' version to match the exact version required by
-+  # Lean.  Apparently, even a slight version change can impact greatly the final performance.
-+  mimalloc-src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "mimalloc";
-+    tag = "v2.2.3";
-+    hash = "sha256-B0gngv16WFLBtrtG5NqA2m5e95bYVcQraeITcOX9A74=";
-+  };
+-          export HOME="$TMPDIR"
+-
++        args.configurePhase or (
++          ''
++            runHook preConfigure
++          ''
+           # Disable cloud caching and Reservoir lookups.
+-          export LAKE_NO_CACHE=1
+-          export RESERVOIR_API_URL=""
+-          export LEAN_CC="${stdenv.cc}/bin/cc"
+-
+-          if [ -n "''${LEAN_PATH:-}" ]; then
+-            echo "buildLakePackage: LEAN_PATH=$LEAN_PATH"
+-          fi
+-
+-          ${lib.optionalString (computedLakeDeps != null) ''
+-            mkdir -p .lake/packages
+-            for dep in ${computedLakeDeps}/*; do
+-              depName="$(basename "$dep")"
+-              cp -r "$dep" ".lake/packages/$depName"
+-              chmod -R u+w ".lake/packages/$depName"
+-            done
+-
+-            # FOD deps use package-overrides.json (the on-disk mechanism).
+-            # Nix-managed deps use --packages (the CLI mechanism, takes precedence).
+-            jq -n --argjson pkgs "$(
+-              for dep in .lake/packages/*/; do
+-                [ -d "$dep" ] || continue
+-                depName="$(basename "$dep")"
+-                jq -n --arg name "$depName" --arg dir ".lake/packages/$depName" \
+-                  '{type: "path", name: $name, inherited: false, dir: $dir}'
+-              done | jq -s '.'
+-            )" '{schemaVersion: "1.2.0", packages: $pkgs}' > .lake/package-overrides.json
+-          ''}
+-
+-          runHook postConfigure
+-        '';
++          + ''
++            export LAKE_NO_CACHE=1
++            export RESERVOIR_API_URL=""
++            export LEAN_CC="${stdenv.cc}/bin/cc"
++          ''
++          # `lake` has no `-j`: it schedules build jobs on Lean's task manager, which otherwise
++          # sizes itself from `hardware_concurrency()` and ignores the builder's core budget.
++          + ''
++            export LEAN_NUM_THREADS="$NIX_BUILD_CORES"
 +
-   cmakeFlags = [
--    "-DUSE_GITHASH=OFF"
--    "-DINSTALL_LICENSE=OFF"
--    "-DINSTALL_CADICAL=OFF"
--    "-DUSE_MIMALLOC=${if enableMimalloc then "ON" else "OFF"}"
--    "-DFETCHCONTENT_SOURCE_DIR_MIMALLOC=${finalAttrs.mimalloc-src}"
-+    (lib.cmakeBool "USE_GITHASH" false)
-+    (lib.cmakeBool "INSTALL_LICENSE" false)
-+    (lib.cmakeBool "INSTALL_CADICAL" false)
-+    (lib.cmakeBool "USE_MIMALLOC" enableMimalloc)
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_MIMALLOC" finalAttrs.mimalloc-src.outPath)
-   ];
++            if [ -n "''${LEAN_PATH:-}" ]; then
++              echo "buildLakePackage: LEAN_PATH=$LEAN_PATH"
++            fi
++
++            ${lib.optionalString (computedLakeDeps != null) (
++              ''
++                mkdir -p .lake/packages
++                for dep in ${computedLakeDeps}/*; do
++                  depName="$(basename "$dep")"
++                  cp -r "$dep" ".lake/packages/$depName"
++                  chmod -R u+w ".lake/packages/$depName"
++                done
++              ''
++              # FOD deps use package-overrides.json (the on-disk mechanism).
++              # Nix-managed deps use --packages (the CLI mechanism, takes precedence).
++              + ''
++                jq -n --argjson pkgs "$(
++                  for dep in .lake/packages/*/; do
++                    [ -d "$dep" ] || continue
++                    depName="$(basename "$dep")"
++                    jq -n --arg name "$depName" --arg dir ".lake/packages/$depName" \
++                      '{type: "path", name: $name, inherited: false, dir: $dir}'
++                  done | jq -s '.'
++                )" '{schemaVersion: "1.2.0", packages: $pkgs}' > .lake/package-overrides.json
++              ''
++            )}
++
++            runHook postConfigure
++          ''
++        );
  
-   nativeInstallCheckInputs = [
+       buildPhase =
+         args.buildPhase or ''
