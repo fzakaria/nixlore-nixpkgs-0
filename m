@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telemt: 3.4.23 -> 3.4.25
-Date: Fri, 24 Jul 2026 07:03:59 +0000
-Message-ID: <545106.c5067085458@nixpkgs.nixlore.dev>
-In-Reply-To: <545106@nixpkgs.nixlore.dev>
-References: <545106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kloak: 0.8.5-1 -> 0.8.6-1
+Date: Fri, 24 Jul 2026 07:04:00 +0000
+Message-ID: <545126.c5067085588@nixpkgs.nixlore.dev>
+In-Reply-To: <545126@nixpkgs.nixlore.dev>
+References: <545126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545106#issuecomment-5067085458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545126#issuecomment-5067085588
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r4v3n6101 wants to merge this PR.
+@sotormd wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: r4v3n6101 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: r4v3n6101 is a maintainer of all touched packages on the master branch.
+- :white_check_mark: sotormd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sotormd is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
