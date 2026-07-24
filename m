@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.paho-mqtt: backport fix for flaky tests
-Date: Fri, 24 Jul 2026 21:42:41 +0000
-Message-ID: <545193.closed.1784929361@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jul 2026 21:42:42 +0000
+Message-ID: <545193.reopened.1784929362@nixpkgs.nixlore.dev>
 In-Reply-To: <545193@nixpkgs.nixlore.dev>
 References: <545193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
