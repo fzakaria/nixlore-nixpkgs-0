@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dia
-Date: Fri, 24 Jul 2026 20:17:58 +0000
-Message-ID: <545149.c5073991801@nixpkgs.nixlore.dev>
-In-Reply-To: <545149@nixpkgs.nixlore.dev>
-References: <545149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] anubis: fix build on darwin with sandbox enabled
+Date: Fri, 24 Jul 2026 20:18:08 +0000
+Message-ID: <545367.r4776403328@nixpkgs.nixlore.dev>
+In-Reply-To: <545367@nixpkgs.nixlore.dev>
+References: <545367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545149#issuecomment-5073991801
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545367#pullrequestreview-4776403328
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #545336
+Approved.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
