@@ -1,20 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sbcl 2.4.6
-Date: Fri, 24 Jul 2026 00:00:19 +0000
-Message-ID: <544703.c5064714370@nixpkgs.nixlore.dev>
-In-Reply-To: <544703@nixpkgs.nixlore.dev>
-References: <544703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: fix optional-dependencies.all
+Date: Fri, 24 Jul 2026 00:03:08 +0000
+Message-ID: <544749.rc3642118584@nixpkgs.nixlore.dev>
+In-Reply-To: <544749.rc3639127064@nixpkgs.nixlore.dev>
+References: <544749@nixpkgs.nixlore.dev> <544749.rc3639127064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544703#issuecomment-5064714370
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544749#discussion_r3642118584
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-8752988+  365714  0.0  0.0 1263416   16 ?        D    Jul16   0:03 /build/sbcl-2.4.6/tests/../src/runtime/sbcl --lose-on-corruption --core /build/sbcl-2.4.6/tests/../output/sbcl.core --disable-ldb --noinform --no-sysinit --no-userinit --noprint --disable-debugger --eval (setf sb-ext:*evaluator-mode* :compile) --load ../tools-for-build/elftool --eval (sb-editcore:move-dynamic-code-to-text-space "../output/sbcl.core" "/build/elf-sans-immobile-test-75617/elf-sans-immobile-test-patched.core") --eval (sb-editcore:redirect-text-space-calls "/build/elf-sans-immobile-test-75617/elf-sans-immobile-test-patched.core") --eval (sb-editcore:split-core "/build/elf-sans-immobile-test-75617/elf-sans-immobile-test-patched.core" "/build/elf-sans-immobile-test-75617/elf-sans-immobile-test-src.s") --quit
-8725463+ 3449556  0.0  0.0 1263424   16 ?        D    Jul21   0:03 /build/sbcl-2.4.6/tests/../src/runtime/sbcl --lose-on-corruption --core /build/sbcl-2.4.6/tests/../output/sbcl.core --disable-ldb --noinform --no-sysinit --no-userinit --noprint --disable-debugger --eval (setf sb-ext:*evaluator-mode* :compile) --load ../tools-for-build/elftool --eval (sb-editcore:move-dynamic-code-to-text-space "../output/sbcl.core" "/build/elf-sans-immobile-test-75587/elf-sans-immobile-test-patched.core") --eval (sb-editcore:redirect-text-space-calls "/build/elf-sans-immobile-test-75587/elf-sans-immobile-test-patched.core") --eval (sb-editcore:split-core "/build/elf-sans-immobile-test-75587/elf-sans-immobile-test-patched.core" "/build/elf-sans-immobile-test-75587/elf-sans-immobile-test-src.s") --quit
-```
+> diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+> @@ -18,6 +18,12 @@ let
+> [...]
+>    };
+>  
+> +  # we need datasets_3 for SpeechT5 embeddings
+> +  datasets = python3Packages.datasets_3;
+> +  colbert-ai = python3Packages.colbert-ai.override {
+> +    inherit datasets;
+> +  };
+> +
 
-The two builds are deadlocked and unkillable.
+@SuperSandro2000 What is `pythonPackageExtensions`?..
+
+---
+
+If you mean what's in the suggestion, then the reason to do it the original way is because I need to refer to the same `datasets` variable below, to make sure that both the `datasets` injected into `colbert-ai` **and** the `datasets` injected via `dependencies` are of the same major version. Otherwise there's a risk they diverge again and the package `optional-dependencies.all` gets broken again.
