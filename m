@@ -1,33 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duckdb: 1.5.4 -> 1.5.5
-Date: Fri, 24 Jul 2026 21:50:53 +0000
-Message-ID: <545407.patch.eba134eca772@nixpkgs.nixlore.dev>
-In-Reply-To: <545407@nixpkgs.nixlore.dev>
-References: <545407@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_anki_25.09.4_=E2=86=92_26.05?=
+Date: Fri, 24 Jul 2026 21:53:05 +0000
+Message-ID: <545408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545407/commits/eba134eca772f724793b48416ccc8528be743283
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545408
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/duckdb/versions.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/du/duckdb/versions.json b/pkgs/by-name/du/duckdb/versions.json
-index 0f1ac213431c..09a078b65907 100644
---- a/pkgs/by-name/du/duckdb/versions.json
-+++ b/pkgs/by-name/du/duckdb/versions.json
-@@ -1,6 +1,6 @@
- {
--  "version": "1.5.4",
--  "rev": "08e34c447bae34eaee3723cac61f2878b6bdf787",
--  "hash": "sha256-6xpKZKfH5/nwE2nU5kcpgITKFm3ilb1PYf9QEk+bKoM=",
--  "python_hash": "sha256-2TgMuaeAehJ5rvpfA57KTmHtTZnvfa/nl/Y9ASCwVs0="
-+  "version": "1.5.5",
-+  "rev": "d8cdaa33fda8df955cc76ef58a280f68f4cd43fa",
-+  "hash": "sha256-vFXrMcWF5KDYYRjWZb6iJdhGnCAb6SMlSgzlcr+FQ8Y=",
-+  "python_hash": "sha256-O4tYdPz6H2By7WXT9GzfyBGNeJruCkzSmTYIbiEq2dQ="
- }
+- Unstable (26.11)
+
+### Package name
+
+anki
+
+### Upstream version
+
+26.05
+
+### Nixpkgs version
+
+25.09.4
+
+### Changelog
+
+https://github.com/ankitects/anki/releases/tag/26.05
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@euank
+@junestepp
+@oxij
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/545408
