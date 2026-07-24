@@ -1,19 +1,53 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 3.5.2 -> 4.0.0
-Date: Fri, 24 Jul 2026 13:46:36 +0000
-Message-ID: <545164.r4773737827@nixpkgs.nixlore.dev>
-In-Reply-To: <545164@nixpkgs.nixlore.dev>
-References: <545164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] halloy: use makeBinaryWrapper for MacOS App
+Date: Fri, 24 Jul 2026 13:50:38 +0000
+Message-ID: <545240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545164#pullrequestreview-4773737827
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545240
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Without this, starting the application using `open Halloy.app` will fail with:
+```
+_LSOpenURLsWithCompletionHandler() failed with error -10669.
+```
+MacOS seems to expect a binary here rather than a shell script, as this fix makes it work.
 
-This is working for me. I see the disabled image fetching during building only results in remote image fetches at runtime so there should be no broken functionality. I wish image fetching during a build could be disabled more robustly but when I briefly toyed with setting the `BRUNO_REMOTE_IMAGE_DOMAINS` (that may not be the exact name, I'm writing this from memory now) it did not stop the build from failing to fetch so what you've got here is better in that it actually works.
+## Things done
 
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545240
+base-commit: 42f1ee567128867bfca9acfb6f10013f9a4ecbec
