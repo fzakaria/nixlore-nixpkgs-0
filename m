@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.95.9 -> 3.96.0
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202607231 -> 0.1.202607241
 Date: Fri, 24 Jul 2026 20:39:51 +0000
-Message-ID: <545345.merged.1784925591@nixpkgs.nixlore.dev>
-In-Reply-To: <545345@nixpkgs.nixlore.dev>
-References: <545345@nixpkgs.nixlore.dev>
+Message-ID: <545371.merged.1784925591@nixpkgs.nixlore.dev>
+In-Reply-To: <545371@nixpkgs.nixlore.dev>
+References: <545371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545371
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21cd9f606c1a85ff3e69b32b3b00bdf787bfbe0f.
+Merged into master as ab74782632598b3f00d27e846033e8646ff2b5f6.
