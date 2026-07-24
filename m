@@ -1,30 +1,27 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todo-tree: init at 0.6.1
-Date: Fri, 24 Jul 2026 22:33:22 +0000
-Message-ID: <544510.rc3648534502@nixpkgs.nixlore.dev>
-In-Reply-To: <544510.patch.9ddcf98bf55a@nixpkgs.nixlore.dev>
-References: <544510@nixpkgs.nixlore.dev> <544510.patch.9ddcf98bf55a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysconfig: init at 1.28.0.4712
+Date: Fri, 24 Jul 2026 23:00:10 +0000
+Message-ID: <544280.rc3648619621@nixpkgs.nixlore.dev>
+In-Reply-To: <544280.patch.28286d801bf1@nixpkgs.nixlore.dev>
+References: <544280@nixpkgs.nixlore.dev> <544280.patch.28286d801bf1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544510#discussion_r3648534502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544280#discussion_r3648619621
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/todo-tree/package.nix b/pkgs/by-name/to/todo-tree/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/sy/sysconfig/package.nix b/pkgs/by-name/sy/sysconfig/package.nix
+> @@ -0,0 +1,178 @@
 > [...]
+> +  pango,
+> +  systemd,
+> +  # FHS runtime deps (dlopen'd)
+> +  libGL,
+> +}:
 > +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Command-line tool to find and display TODO-style comments in your codebase";
-> +    homepage = "https://github.com/atrtde/todo-tree";
-> +    changelog = "https://github.com/atrtde/todo-tree/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-> +    license = lib.licenses.gpl3Only;
+> +let
+> +  package = stdenvNoCC.mkDerivation rec {
 
-```suggestion
-    license = lib.licenses.gpl3Plus;
-```
-or whatever its name was
+I think `(finalAttrs:` is preferred over `rec`
