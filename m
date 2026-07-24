@@ -1,28 +1,24 @@
-From: "Tenshock" <Tenshock@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtk: fix build with Rust 1.97
-Date: Fri, 24 Jul 2026 16:55:43 +0000
-Message-ID: <545266.rc3646897752@nixpkgs.nixlore.dev>
-In-Reply-To: <545266.rc3646699640@nixpkgs.nixlore.dev>
-References: <545266@nixpkgs.nixlore.dev> <545266.rc3646699640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.ansible-core: 2.21.0 -> 2.21.1
+Date: Fri, 24 Jul 2026 16:58:01 +0000
+Message-ID: <545298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545266#discussion_r3646897752
-X-GitHub-Login: Tenshock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545298
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rt/rtk/package.nix b/pkgs/by-name/rt/rtk/package.nix
-> @@ -24,6 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->    cargoHash = "sha256-XKUKdhxfnwUCOx9slqx4oUFa09HcosPLVh5Xkh87oSk=";
->  
-> +  # Rust 1.97's dead_code_pub_in_binary analysis exposes dead code in test builds.
-> +  # Fixed upstream on develop after 0.43.0:
-> +  # https://github.com/rtk-ai/rtk/commit/73b8cb3069297374a3de58552b9fe4aa2cda3a41
+Bot-based backport to `release-26.05`, triggered by a label in #533473.
 
-Cherry-picking the introduced changes by this commit would add enormous content, as you can see by checking the [very commit](https://github.com/rtk-ai/rtk/commit/73b8cb3069297374a3de58552b9fe4aa2cda3a41).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-The fix was indeed to use the `FILTERS_TOML` constant. I think the safest patch is to silent the rust compiler warning while waiting for a new rtk release.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I hope I understood clearly what you meant
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545298
+base-commit: 2272f0de317fc557024f7e6bc59bb64f35fc9888
