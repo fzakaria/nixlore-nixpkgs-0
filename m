@@ -1,44 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-lighthouse: 13.4.0 -> 13.4.1
-Date: Fri, 24 Jul 2026 15:38:22 +0000
-Message-ID: <545273.patch.6da6feeccaee@nixpkgs.nixlore.dev>
-In-Reply-To: <545273@nixpkgs.nixlore.dev>
-References: <545273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] anubis: 1.25.0 -> 1.26.0
+Date: Fri, 24 Jul 2026 15:44:25 +0000
+Message-ID: <545271.c5071680864@nixpkgs.nixlore.dev>
+In-Reply-To: <545271@nixpkgs.nixlore.dev>
+References: <545271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545273/commits/6da6feeccaee3b6dc4bda95bfd3b1acef46bb849
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545271#issuecomment-5071680864
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-lighthouse/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/google-lighthouse/package.nix b/pkgs/by-name/go/google-lighthouse/package.nix
-index 143b2a52ca96..dbfef1e3b86a 100644
---- a/pkgs/by-name/go/google-lighthouse/package.nix
-+++ b/pkgs/by-name/go/google-lighthouse/package.nix
-@@ -13,18 +13,18 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "google-lighthouse";
--  version = "13.4.0";
-+  version = "13.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleChrome";
-     repo = "lighthouse";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-diZT1SOCSpuiQfAS7kjGxea2imVAJyKYxf2WFBsE/H0=";
-+    hash = "sha256-+6UVMZTJbTJGFZaXA9yqIByrvZ8oiLKIK+p/24/41UU=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-Rp+LCYRZ5jVGiR1L8Wyd5juw8GPrwnUH2chrxrrwE6k=";
-+    hash = "sha256-pHXPurgGRoVI1WDSywAFWOSSuAhH0iFGDl2BPy1X0HI=";
-   };
- 
-   yarnBuildScript = "build-report";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`9667cdd`](https://github.com/Defelo/nixpkgs-review-gha/commit/9667cdd93107bb213bf8aebb8b38ee89e066af5a))
+
+Command: `nixpkgs-review pr 545271 -a anubis.tests`
+Commit: [`129a5cbb8a48e045b430649a2dffec57fbb2e0ad`](https://github.com/NixOS/nixpkgs/commit/129a5cbb8a48e045b430649a2dffec57fbb2e0ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/129a5cbb8a48e045b430649a2dffec57fbb2e0ad..pull/545271/head))
+Merge: [`545b776def7fe83fd3815fcc63c73f7e6de6a708`](https://github.com/NixOS/nixpkgs/commit/545b776def7fe83fd3815fcc63c73f7e6de6a708)
+
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/30105892877/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/bcwwg4gs3q6lsfg62flwlpqfcalvjk4h-vm-test-run-anubis \
+  /nix/store/ndjd8l882y5apzf5f1fkswaykrrqfp83-anubis-1.26.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/5mq5vifqsdb65yxyn9yj1lnk0i7yi64y-anubis-1.26.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- anubis
+- anubis.tests.anubis
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- anubis
+:grey_question: 1 package not supported on this runner:
+
+- anubis.tests.anubis
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- anubis
+:grey_question: 1 package not supported on this runner:
+
+- anubis.tests.anubis
