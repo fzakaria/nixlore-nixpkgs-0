@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.521.0 -> 1.526.0
-Date: Fri, 24 Jul 2026 10:02:21 +0000
-Message-ID: <545112.merged.1784887341@nixpkgs.nixlore.dev>
-In-Reply-To: <545112@nixpkgs.nixlore.dev>
-References: <545112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] matomo: 5.10.0 -> 5.12.0
+Date: Fri, 24 Jul 2026 10:02:26 +0000
+Message-ID: <545184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545184
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bd9d121dc9fead2e50d2e7041239a88260ed697.
+Bot-based backport to `release-26.05`, triggered by a label in #532827.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545184
+base-commit: aaf0139014b70dbd350af3578498ec788035c8ca
