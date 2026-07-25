@@ -1,49 +1,54 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imgcrypt: 1.1.10 -> 2.0.2
-Date: Sat, 25 Jul 2026 16:12:36 +0000
-Message-ID: <545659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imgcrypt: 1.1.10 -> 2.0.2
+Date: Sat, 25 Jul 2026 16:12:37 +0000
+Message-ID: <545659.patch.3949fdf8a3e0@nixpkgs.nixlore.dev>
+In-Reply-To: <545659@nixpkgs.nixlore.dev>
+References: <545659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545659/commits/3949fdf8a3e05d77a69920795671beb7d1977dfa
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update to 2.0.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545659
-base-commit: c41ff93dadb3e7514ac1dd4dd720b86714872be5
+ pkgs/by-name/im/imgcrypt/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/im/imgcrypt/package.nix b/pkgs/by-name/im/imgcrypt/package.nix
+index 890184f61c36..74dd378b3d15 100644
+--- a/pkgs/by-name/im/imgcrypt/package.nix
++++ b/pkgs/by-name/im/imgcrypt/package.nix
+@@ -6,24 +6,26 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "imgcrypt";
+-  version = "1.1.10";
++  version = "2.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "containerd";
+     repo = "imgcrypt";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-81jfoWHYYenGQFcQI9kk8uPnv6FcyOtcJjpo1ykdtOI=";
++    hash = "sha256-xHL+vxjGkjkDCEHMVOQsT6uokZq50iFAqGyDj6dDuG4=";
+   };
+ 
+-  vendorHash = null;
++  modRoot = "cmd";
++
++  vendorHash = "sha256-tTRYEvqhQm1XpSvXDDXEx5piZYOxAtmcjf2dLL9fGck=";
+ 
+   ldflags = [
+     "-X github.com/containerd/containerd/version.Version=${finalAttrs.version}"
+   ];
+ 
+   subPackages = [
+-    "cmd/ctd-decoder"
+-    "cmd/ctr"
++    "ctd-decoder"
++    "ctr"
+   ];
+ 
+   postFixup = ''
