@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deltachat-desktop: 2.53.1 -> 2.57.0
-Date: Sat, 25 Jul 2026 19:51:34 +0000
-Message-ID: <545726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deltachat-desktop: 2.53.1 -> 2.57.0
+Date: Sat, 25 Jul 2026 19:51:35 +0000
+Message-ID: <545726.patch.50fbbb379548@nixpkgs.nixlore.dev>
+In-Reply-To: <545726@nixpkgs.nixlore.dev>
+References: <545726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545726/commits/50fbbb379548cb57734162fbb7b1f044ccf42b6e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,80 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/deltachat/deltachat-desktop/compare/v2.53.1...v2.57.0
 
 Changelog: https://github.com/deltachat/deltachat-desktop/blob/v2.57.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545726
-base-commit: 385f25ef059aa7c45501b8031b3d0a9cdc464400
+ pkgs/by-name/de/deltachat-desktop/package.nix | 16 ++++++++--------
+ pkgs/by-name/de/deltachat-tauri/package.nix   |  2 +-
+ 2 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
+index bd2dc45d2ed6..7d0ce38c1cfe 100644
+--- a/pkgs/by-name/de/deltachat-desktop/package.nix
++++ b/pkgs/by-name/de/deltachat-desktop/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   copyDesktopItems,
+-  electron_41,
++  electron_42,
+   fetchFromGitHub,
+   deltachat-rpc-server,
+   deltachat-tauri,
+@@ -22,38 +22,38 @@
+ 
+ let
+   deltachat-rpc-server' = deltachat-rpc-server.overrideAttrs rec {
+-    version = "2.53.0";
++    version = "2.57.0";
+     src = fetchFromGitHub {
+       owner = "chatmail";
+       repo = "core";
+       tag = "v${version}";
+-      hash = "sha256-W2Yh5+6MaJ47GqJioGKge2J3RetGGTcl+0YxPPlSdDo=";
++      hash = "sha256-MZhb3w4khWjWGEA9XvXgHjYiY9hQ5jCBWRwu6yMuaho=";
+     };
+     cargoDeps = rustPlatform.fetchCargoVendor {
+       pname = "chatmail-core";
+       inherit version src;
+-      hash = "sha256-aoPc5XvjwwuA9aOTvIOpTm15wozC9glJGqn3vPqsJF4=";
++      hash = "sha256-gRtNhrKue2cMhq3J/jFQihJTpa6k1IJeIJ9C5hAbiOM=";
+     };
+   };
+-  electron = electron_41;
++  electron = electron_42;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "deltachat-desktop";
+-  version = "2.53.1";
++  version = "2.57.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "deltachat";
+     repo = "deltachat-desktop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UJ6005PeQBiL9Inj/VRZjgxZtR278Ky2RcD5MywcGD8=";
++    hash = "sha256-HQP8O2c2xSJDY4PEicyIW8md5ux0HExjiRp8uoPhIlo=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 4;
+-    hash = "sha256-t5OHx1GCaTIgGo9193Z3Kkl+jHCBIgtRypcUaO6By3I=";
++    hash = "sha256-ATfjQbCZDvTWjq3iUTTcKkRm9bbFFIJ2Dm7p3IyoIxg=";
+   };
+ 
+   strictDeps = true;
+diff --git a/pkgs/by-name/de/deltachat-tauri/package.nix b/pkgs/by-name/de/deltachat-tauri/package.nix
+index 1387196ffbae..4f6278c73cbf 100644
+--- a/pkgs/by-name/de/deltachat-tauri/package.nix
++++ b/pkgs/by-name/de/deltachat-tauri/package.nix
+@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ;
+   __structuredAttrs = true;
+ 
+-  cargoHash = "sha256-iGgsG5V0cFzoudVASGqLakpuy2h4oD979LHuBclj+3o=";
++  cargoHash = "sha256-0/TmIwg8y1vUN9SvlBhKQ3krvdaBcWFfk/+CVhBgXaU=";
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+     substituteInPlace $cargoDepsCopy/*/libappindicator-sys-*/src/lib.rs \
