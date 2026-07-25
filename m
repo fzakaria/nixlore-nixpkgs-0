@@ -1,41 +1,18 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: add transitive dependencies to check environment
-Date: Sat, 25 Jul 2026 14:10:18 +0000
-Message-ID: <545516.rc3650298482@nixpkgs.nixlore.dev>
-In-Reply-To: <545516.rc3650148154@nixpkgs.nixlore.dev>
-References: <545516@nixpkgs.nixlore.dev> <545516.rc3650148154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.setupCudaHook: include nvcc in CUDAToolkit_ROOT
+Date: Sat, 25 Jul 2026 14:10:28 +0000
+Message-ID: <545542.c5078792482@nixpkgs.nixlore.dev>
+In-Reply-To: <545542@nixpkgs.nixlore.dev>
+References: <545542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545516#discussion_r3650298482
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545542#issuecomment-5078792482
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix b/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
-> @@ -525,6 +525,7 @@ rec {
->          getRequiredLuaModules = attrs: attrs.requiredLuaModules or attrs.passthru.requiredLuaModules or [ ];
->          modules = getRequiredLuaModules finalAttrs;
->          luaEnv = lua.withPackages (_: modules);
-> +        checkPlugins = lib.filter (p: p.vimPlugin or false) (finalAttrs.checkInputs or [ ]);
-
-Yes, it should not break without the filter.
-
-Regarding Neovim plugins that depend on non plugin Lua packages:
-1. I think external Lua packages are usually not loadable via runtimepath, they have to go in `requiredLuaModules` instead, which configures `package.path` and `package.cpath`:
-```bash
-    local -a luaPathArgs=()
-    if [ -n "${nvimRequireCheckLuaPath:-}" ] || [ -n "${nvimRequireCheckLuaCPath:-}" ]; then
-        luaPathArgs=(--cmd "lua package.path='${nvimRequireCheckLuaPath:-}'..';'..package.path; package.cpath='${nvimRequireCheckLuaCPath:-}'..';'..package.cpath")
-    fi
-```
-2. Everything in `checkInputs` is merged into `buildInputs`, so they are already directly added to Neovim rtp by `neovim-require-check-hook.sh`:
-```bash
-    local checkInputs="${buildInputs[*]}"
-
-...
-
-                --cmd "set rtp+=${checkInputs// /,}" \
-```
-
-I put the filter there since the recursive traversal is intended only for the Vim plugins `dependencies` attribute. Removing it should still build correctly, but it will recursively traverse unrelated `dependencies` attribute from non plugins, and add (harmless) duplicate entries to runtimepath.
+I see your point, but I would say a few things:
+1. the cmake change requires that `CUDAToolkit_ROOT` contains `bin/nvcc` so as long as `CUDAToolkit_ROOT` is being set something like this will have to be done i think. Alternatively the hook could not set the variable or a cmake patch could be used to change the behaviour, maybe those seem better? Again I don't have much context on these packages
+2. it's a fairly bounded change, the nvcc root is appended after the host entries and the list is searched in order, so host packages still win for anything they provide
+3. I think this is acceptable at the very least as a temporary fix to get everything building again while a more correct solution is worked on, which given how many broken packages there are it seems worth doing
