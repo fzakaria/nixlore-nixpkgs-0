@@ -1,56 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotify-server: 2.9.1 -> 3.0.0
-Date: Sat, 25 Jul 2026 09:59:40 +0000
-Message-ID: <545555.patch.087d701440f5@nixpkgs.nixlore.dev>
-In-Reply-To: <545555@nixpkgs.nixlore.dev>
-References: <545555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pnpm: 11.15.0 -> 11.16.0
+Date: Sat, 25 Jul 2026 10:05:13 +0000
+Message-ID: <545294.c5078087887@nixpkgs.nixlore.dev>
+In-Reply-To: <545294@nixpkgs.nixlore.dev>
+References: <545294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545555/commits/087d701440f5126f9c102e98cc2328f88dbe5974
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545294#issuecomment-5078087887
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gotify-server/package.nix | 6 +++---
- pkgs/by-name/go/gotify-server/ui.nix      | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gotify-server/package.nix b/pkgs/by-name/go/gotify-server/package.nix
-index c35ea966bfe2..f4849c6d4447 100644
---- a/pkgs/by-name/go/gotify-server/package.nix
-+++ b/pkgs/by-name/go/gotify-server/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gotify-server";
--  version = "2.9.1";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "gotify";
-     repo = "server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kFBZbfolfTs0aUmfpPcJ2UylmB5NF317mV1X2gSYbjs=";
-+    hash = "sha256-Eh5G2QUlVvQkwn6wl9Tc7fWRL81FAj5x8M4lGc3imJQ=";
-   };
- 
--  vendorHash = "sha256-oO0wnwBQPJqeJkFoAoEIKRuvbvsbp18F7jwxPCYjsxg=";
-+  vendorHash = "sha256-ERRPIRZFhJN+QKEwBbZVUKTaTOLrlC+cb8yQNGHgMxg=";
- 
-   # No test
-   doCheck = false;
-diff --git a/pkgs/by-name/go/gotify-server/ui.nix b/pkgs/by-name/go/gotify-server/ui.nix
-index 6d0fe5e324d1..ed6d2218210f 100644
---- a/pkgs/by-name/go/gotify-server/ui.nix
-+++ b/pkgs/by-name/go/gotify-server/ui.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-MKHpdRxL12T4/JVPCUE7nQresxnRBs9kvWGvfAhMESM=";
-+    hash = "sha256-PUO8HWTjtZfzWtLkDa827HoRx0LBxxO11My3mhito+I=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545294`
+Commit: `d8150d4d669c882643d888c1b7d457801756ca6c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 45 packages built:
+
+- aonsoku
+- authelia
+- autobrr
+- backrest
+- deadlock-mod-manager
+- element-desktop
+- element-web (element-web-unwrapped)
+- emmet-language-server
+- feishin
+- feishin-web
+- folo
+- gitea
+- it-tools
+- lessc
+- matrix-authentication-service
+- misskey
+- nezha
+- nezha-theme-user
+- openlist
+- openspec
+- pgrok
+- pnpm
+- qui
+- rmfakecloud
+- siyuan
+- sketchybar-app-font
+- stylelint-lsp
+- styx
+- synchrony
+- tabby-agent
+- taler-challenger
+- taler-mdb
+- taler-merchant
+- taler-sync
+- taler-wallet-core
+- tests.pnpm.pnpm-workspaces.legacy
+- tests.pnpm.pnpm-workspaces.structured
+- tests.pnpm.pnpm_11_v3
+- tests.pnpm.pnpm_11_v4
+- tinyauth
+- vimPlugins.nvim-vtsls
+- vtsls
+- wox
+- your_spotify
+- zulip
