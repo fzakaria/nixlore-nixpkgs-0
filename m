@@ -1,63 +1,42 @@
-From: "Maxime Brunet" <max@brnt.mx>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caffeine: sign app bundle with stable identifier for TCC persistence
-Date: Sat, 25 Jul 2026 15:59:28 +0000
-Message-ID: <545653.patch.0eb2c86a7681@nixpkgs.nixlore.dev>
-In-Reply-To: <545653@nixpkgs.nixlore.dev>
-References: <545653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aseprite: 1.3.17.2 -> 1.3.18.1
+Date: Sat, 25 Jul 2026 15:59:37 +0000
+Message-ID: <545631.c5079162578@nixpkgs.nixlore.dev>
+In-Reply-To: <545631@nixpkgs.nixlore.dev>
+References: <545631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545653/commits/0eb2c86a76815e58c7672deb39adf76d5f6014f6
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545631#issuecomment-5079162578
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous autoSignDarwinBinariesHook signed only the Mach-O binary
-with an ad-hoc signature using the filename as the identifier, which
-produced a linker-signed signature that macOS TCC (Accessibility
-permissions) could not persist across rebuilds — every store-path
-change invalidated the permission grant.
+## :white_check_mark: `nixpkgs-review` result
 
-Replace it with rcodesign signing the complete app bundle, which reads
-CFBundleIdentifier from Info.plist and uses it as a stable ad-hoc
-signing identifier, sealing Info.plist and resources into the signature.
-This lets Accessibility permissions persist across rebuilds.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-Assisted-by: opencode (glm-5-2-nvfp4)
+Command: `nixpkgs-review pr 545631`
+Commit: [`df7e7b33f764ae4e543290b31dec2f3031f7d8ec`](https://github.com/NixOS/nixpkgs/commit/df7e7b33f764ae4e543290b31dec2f3031f7d8ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df7e7b33f764ae4e543290b31dec2f3031f7d8ec..pull/545631/head))
+Merge: [`af067e49f1b8ce21370bce18f195989c61d13349`](https://github.com/NixOS/nixpkgs/commit/af067e49f1b8ce21370bce18f195989c61d13349)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/30164210768/attempts/1
+
 ---
- pkgs/by-name/ca/caffeine/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/ca/caffeine/package.nix b/pkgs/by-name/ca/caffeine/package.nix
-index 195baaae0a5c..07a0d5bd2dcd 100644
---- a/pkgs/by-name/ca/caffeine/package.nix
-+++ b/pkgs/by-name/ca/caffeine/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   apple-sdk,
--  darwin,
-+  rcodesign,
-   xcbuildHook,
- }:
- 
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     xcbuildHook
--    darwin.autoSignDarwinBinariesHook
-+    rcodesign
-   ];
- 
-   buildInputs = [
-@@ -51,6 +51,10 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  postFixup = ''
-+    ${lib.getExe rcodesign} sign "$out/Applications/Caffeine.app"
-+  '';
-+
-   meta = {
-     description = "Don't let your Mac fall asleep";
-     homepage = "https://intelliscapesolutions.com/apps/caffeine";
+- aseprite
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- aseprite
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- aseprite
