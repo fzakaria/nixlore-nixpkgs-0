@@ -1,71 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-cl: avoid empty path segments in prefixed env variables
-Date: Sat, 25 Jul 2026 11:40:00 +0000
-Message-ID: <545580.patch.6bf6d4c64fa3@nixpkgs.nixlore.dev>
-In-Reply-To: <545580@nixpkgs.nixlore.dev>
-References: <545580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] zellij: avoid putting empty path segment into PATH when `extraPackages` is empty
+Date: Sat, 25 Jul 2026 11:41:57 +0000
+Message-ID: <545575.c5078352600@nixpkgs.nixlore.dev>
+In-Reply-To: <545575@nixpkgs.nixlore.dev>
+References: <545575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545580/commits/6bf6d4c64fa3673ec19b33aef7481938d05a5cbb
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545575#issuecomment-5078352600
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lisp-modules/nix-cl.nix | 42 +++++++++++++++++-------
- 1 file changed, 30 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/development/lisp-modules/nix-cl.nix b/pkgs/development/lisp-modules/nix-cl.nix
-index 8441f9e90f56..be418d13f9a9 100644
---- a/pkgs/development/lisp-modules/nix-cl.nix
-+++ b/pkgs/development/lisp-modules/nix-cl.nix
-@@ -365,18 +365,36 @@ let
-         nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
-         installPhase = ''
-           mkdir -pv $out/bin
--          makeWrapper \
--            ${o.pkg}/bin/${o.program} \
--            $out/bin/${o.program} \
--            --add-flags "${toString o.flags}" \
--            --set ASDF "${o.asdfFasl}/asdf.${o.faslExt}" \
--            --prefix CL_SOURCE_REGISTRY : "$CL_SOURCE_REGISTRY''${CL_SOURCE_REGISTRY:+:}" \
--            --prefix ASDF_OUTPUT_TRANSLATIONS : "$(echo $CL_SOURCE_REGISTRY | sed s,//:,::,g):" \
--            --prefix LD_LIBRARY_PATH : "$LD_LIBRARY_PATH" \
--            --prefix DYLD_LIBRARY_PATH : "$DYLD_LIBRARY_PATH" \
--            --prefix CLASSPATH : "$CLASSPATH" \
--            --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
--            --prefix PATH : "${makeBinPath (o.propagatedBuildInputs or [ ])}"
-+
-+          wrapperArgs=(
-+            "${o.pkg}/bin/${o.program}"
-+            "$out/bin/${o.program}"
-+            --add-flags "${toString o.flags}"
-+            --set ASDF "${o.asdfFasl}/asdf.${o.faslExt}"
-+          )
-+          if [ -n "$CL_SOURCE_REGISTRY" ]; then
-+            wrapperArgs+=(
-+              --prefix CL_SOURCE_REGISTRY : "$CL_SOURCE_REGISTRY:"
-+              --prefix ASDF_OUTPUT_TRANSLATIONS : "$(echo $CL_SOURCE_REGISTRY | sed s,//:,::,g):"
-+            )
-+          fi
-+          if [ -n "$LD_LIBRARY_PATH" ]; then
-+            wrapperArgs+=(--prefix LD_LIBRARY_PATH : "$LD_LIBRARY_PATH")
-+          fi
-+          if [ -n "$DYLD_LIBRARY_PATH" ]; then
-+            wrapperArgs+=(--prefix DYLD_LIBRARY_PATH : "$DYLD_LIBRARY_PATH")
-+          fi
-+          if [ -n "$CLASSPATH" ]; then
-+            wrapperArgs+=(--prefix CLASSPATH : "$CLASSPATH")
-+          fi
-+          if [ -n "$GI_TYPELIB_PATH" ]; then
-+            wrapperArgs+=(--prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH")
-+          fi
-+          ${lib.optionalString ((o.propagatedBuildInputs or [ ]) != [ ]) ''
-+            wrapperArgs+=(--prefix PATH : "${makeBinPath (o.propagatedBuildInputs or [ ])}")
-+          ''}
-+
-+          makeWrapper "''${wrapperArgs[@]}"
-         '';
-       });
- 
+format check fails on rust test, will retry
