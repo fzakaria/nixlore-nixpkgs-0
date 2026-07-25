@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anglesideangle" <anglesideangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow-state: 1.0.3 -> 1.0.6
-Date: Sat, 25 Jul 2026 04:25:45 +0000
-Message-ID: <545489.patch.895ff067769a@nixpkgs.nixlore.dev>
-In-Reply-To: <545489@nixpkgs.nixlore.dev>
-References: <545489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/userborn: fix cross compilation with userborn.static.enable
+Date: Sat, 25 Jul 2026 04:26:05 +0000
+Message-ID: <545490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545489/commits/895ff067769a9f83bb9ee29b1b257b3de75442a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545490
+X-GitHub-Login: anglesideangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flow-state/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`services.userborn.static = true` causes userborn to build a `static-userborn` derivation, which directly referenced `${cfg.package}`, which broke on cross compilation. This commit passes `cfg.package` as a `nativeBuildInput` so it uses the proper spliced pkgs, fixes #545478.
 
-diff --git a/pkgs/by-name/fl/flow-state/package.nix b/pkgs/by-name/fl/flow-state/package.nix
-index 25e5d59ed8db..75dda401b33c 100644
---- a/pkgs/by-name/fl/flow-state/package.nix
-+++ b/pkgs/by-name/fl/flow-state/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "flow_state";
--  version = "1.0.3";
-+  version = "1.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "Stan-breaks";
-     repo = "flow_state";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7j8W370lr/QaLL+T7N/2SlcrPe+dTW5zlNPL7+U/Vog=";
-+    hash = "sha256-xi/4vjLwpobElS5gfJKcAekItoY23p7UoMBxmGcOT0E=";
-   };
- 
--  cargoHash = "sha256-IY4Kd43zLIGRjQbkeZddl6ayRv997HuSKV1DKI8Z6BY=";
-+  cargoHash = "sha256-Sg8fxKdoZQpXR3TMY5q2b0bu4/Lqa67HqmQktdCcJK0=";
- 
-   meta = {
-     description = "Terminal-based habit tracker designed for neurodivergent users";
+A llm was used to help find the root cause of the issue.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545490
+base-commit: 461ce04b99cabe20ce41491a84944268aca95f7a
