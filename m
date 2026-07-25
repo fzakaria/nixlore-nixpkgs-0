@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] ollama-cpu: 0.30.6 -> 0.30.7
-Date: Sat, 25 Jul 2026 09:32:34 +0000
-Message-ID: <545549.patch.2630ab852af4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] ollama: mark cross as broken, fix cmake invocation
+Date: Sat, 25 Jul 2026 09:32:35 +0000
+Message-ID: <545549.patch.d50cddd6351c@nixpkgs.nixlore.dev>
 In-Reply-To: <545549@nixpkgs.nixlore.dev>
 References: <545549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545549/commits/2630ab852af46765c3ca88d66b04bdb9dfebcb1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545549/commits/d50cddd6351cfd712c9fd991964cf1cb85ce797a
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4c1a84d7fc68694ae15ec0f62ab953065250b7a4)
+(cherry picked from commit 036cf9534763fd67f1bcb399910a70c003c5f0bc)
 ---
- pkgs/by-name/ol/ollama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ol/ollama/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index d2f5b86b850b..853e7ef721c0 100644
+index 853e7ef721c0..819fcbf43cc1 100644
 --- a/pkgs/by-name/ol/ollama/package.nix
 +++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -152,13 +152,13 @@ let
- in
- goBuild (finalAttrs: {
-   pname = "ollama";
--  version = "0.30.6";
-+  version = "0.30.7";
- 
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qO+Tsjg64QekGHNNiNy5YGSDoToGSnqiN5hN+0LCp4Q=";
-+    hash = "sha256-pS6Wd//g+Q1Oqw32+mr2h5ag7C2HNwf/8ZVrTKOvdWE=";
+@@ -302,6 +302,7 @@ goBuild (finalAttrs: {
+         -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
+         -DFETCHCONTENT_SOURCE_DIR_LLAMA_CPP="$TMPDIR/llama-cpp-src" \
+         -DOLLAMA_MLX_BACKENDS="" \
++        $cmakeFlags \
+         ${cmakeFlagsCudaArchitectures} \
+         ${cmakeFlagsRocmTargets} \
+         ${cmakeFlagsBackend}
+@@ -393,5 +394,7 @@ goBuild (finalAttrs: {
+     maintainers = with maintainers; [
+       prusnak
+     ];
++    # install TARGETS RUNTIME_DEPENDENCIES is not supported when cross-compiling.
++    broken = stdenv.buildPlatform != stdenv.hostPlatform;
    };
- 
-   vendorHash = "sha256-lZdGzGb9xRjTm1Rm7/wHjqM490gLznLEndmb4mNbCX0=";
+ })
