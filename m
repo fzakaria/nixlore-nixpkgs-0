@@ -1,27 +1,26 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_dash-mpd-cli:_0.2.33_=E2=86=92_0.2.34?=
-Date: Sat, 25 Jul 2026 00:34:42 +0000
-Message-ID: <545445.c5075860936@nixpkgs.nixlore.dev>
-In-Reply-To: <545445@nixpkgs.nixlore.dev>
-References: <545445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qt: remove gtk2 from qt.platformTheme
+Date: Sat, 25 Jul 2026 00:35:09 +0000
+Message-ID: <545071.rc3648910343@nixpkgs.nixlore.dev>
+In-Reply-To: <545071.rc3648137432@nixpkgs.nixlore.dev>
+References: <545071@nixpkgs.nixlore.dev> <545071.rc3648137432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545445#issuecomment-5075860936
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545071#discussion_r3648910343
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/config/qt.nix b/nixos/modules/config/qt.nix
+> @@ -12,10 +12,6 @@ let
+>        qgnomeplatform
+>        qgnomeplatform-qt6
+>      ];
+> -    gtk2 = [
+> -      libsForQt5.qtstyleplugins
+> -      qt6Packages.qt6gtk2
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> should `qt6gtk2` also get a package drop then?
 
-Command: `nixpkgs-review pr 545445`
-Commit: `d24cdcd163eeb1af1dcf85fdf8d91d1e194a0cf0`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dash-mpd-cli
+Yes. `qt6gtk2` really is used for GTK2 integration. If we drop GTK2 it would have nothing to integrate to Qt6.
