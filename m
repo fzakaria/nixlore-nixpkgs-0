@@ -1,31 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6Packages.mapbox-gl-qml: init at 3.2.2
-Date: Sat, 25 Jul 2026 00:19:53 +0000
-Message-ID: <545444.patch.c41b9017a02b@nixpkgs.nixlore.dev>
-In-Reply-To: <545444@nixpkgs.nixlore.dev>
-References: <545444@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_dash-mpd-cli:_0.2.33_=E2=86=92_0.2.34?=
+Date: Sat, 25 Jul 2026 00:22:55 +0000
+Message-ID: <545445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545444/commits/c41b9017a02bc50d463540768eaab3f8bb67a6bc
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545445
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/qt6-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changelog: https://github.com/emarsden/dash-mpd-cli/releases/tag/v0.2.34
+Diff: https://github.com/emarsden/dash-mpd-cli/compare/v0.2.33...v0.2.34
 
-diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index 9b63e9cfb403..8528b0086dc5 100644
---- a/pkgs/top-level/qt6-packages.nix
-+++ b/pkgs/top-level/qt6-packages.nix
-@@ -89,6 +89,8 @@ makeScopeWithSplicing' {
-       libquotient = callPackage ../development/libraries/libquotient { };
-       mlt = callPackage ../by-name/ml/mlt/package.nix { };
- 
-+      mapbox-gl-qml = callPackage ../development/libraries/mapbox-gl-qml { };
-+
-       maplibre-native-qt = callPackage ../development/libraries/maplibre-native-qt { };
- 
-       pyotherside = callPackage ../development/libraries/pyotherside { };
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545445
+base-commit: 0267914b93539fd1a77d38e7244f7efeca4d76a5
