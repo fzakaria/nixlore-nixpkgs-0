@@ -1,152 +1,79 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.smbc: init at 0.6.1-unstable-2022-06-03
-Date: Sat, 25 Jul 2026 12:54:02 +0000
-Message-ID: <545598.patch.a62387c1dd12@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.nunchaku: init at 0.6-unstable-2025-12-07
+Date: Sat, 25 Jul 2026 12:54:03 +0000
+Message-ID: <545598.patch.9dfc61efa66a@nixpkgs.nixlore.dev>
 In-Reply-To: <545598@nixpkgs.nixlore.dev>
 References: <545598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545598/commits/a62387c1dd128da828d2eb357f6ba95482d1208f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545598/commits/9dfc61efa66a35bfb86d44315c8b804fe74f7f69
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add tip-parser as a small dependency, but don't expose it as an
-ocamlPackage as it is archived upstream
 ---
- .../ocaml-modules/smbc/default.nix            | 73 +++++++++++++++++++
- .../smbc/fix-menhir-and-deps.patch            | 30 ++++++++
+ .../ocaml-modules/nunchaku/default.nix        | 40 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 +
- 3 files changed, 105 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/smbc/default.nix
- create mode 100644 pkgs/development/ocaml-modules/smbc/fix-menhir-and-deps.patch
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/nunchaku/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/smbc/default.nix b/pkgs/development/ocaml-modules/smbc/default.nix
+diff --git a/pkgs/development/ocaml-modules/nunchaku/default.nix b/pkgs/development/ocaml-modules/nunchaku/default.nix
 new file mode 100644
-index 000000000000..f9b0e5369583
+index 000000000000..792de10cb7e3
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/smbc/default.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/development/ocaml-modules/nunchaku/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildDunePackage,
 +  fetchFromGitHub,
-+  containers,
-+  iter,
-+  msat,
 +  menhir,
-+  result,
++  containers,
++  containers-data,
++  iter,
++  num,
 +}:
-+
-+let
-+  tip-parser = buildDunePackage {
-+    pname = "tip-parser";
-+    version = "0.6-unstable-2019-06-14";
-+
-+    minimalOCamlVersion = "4.03";
-+
-+    src = fetchFromGitHub {
-+      owner = "c-cube";
-+      repo = "tip-parser";
-+      rev = "7d2bad590db96a2aff7815e75ccf1a51e887d326";
-+      hash = "sha256-y4fYh7TXrOaCLZJGar3sj/CTY7lJP9vRXqz9dDwFeGI=";
-+    };
-+
-+    nativeBuildInputs = [ menhir ];
-+    propagatedBuildInputs = [ result ];
-+
-+    patches = [ ./fix-menhir-and-deps.patch ];
-+
-+    meta = {
-+      description = "Obsolete parser for tip files";
-+      homepage = "https://c-cube.github.io/tip-parser/";
-+      license = lib.licenses.bsd2;
-+      platforms = lib.platforms.unix;
-+      maintainers = with lib.maintainers; [ sempiternal-aurora ];
-+    };
-+  };
-+in
-+
 +buildDunePackage {
-+  pname = "smbc";
-+  version = "0.6.1-unstable-2022-06-23";
++  pname = "nunchaku";
++  version = "0.6-unstable-2026-07-11";
 +
-+  minimalOcamlVersion = "4.03";
++  minimalOCamlVersion = "4.14";
 +
 +  src = fetchFromGitHub {
-+    owner = "c-cube";
-+    repo = "smbc";
-+    rev = "930278367b0a4a46eb0378455fe78dc99fc3133e";
-+    hash = "sha256-/etemk6bNeYzG6eijCU5rTJ4z9AhN/gtKWg8PmRlO1Q=";
++    owner = "nunchaku-inria";
++    repo = "nunchaku";
++    rev = "d23a876d788e9d7fb59ec58a003cf1d0765723f1";
++    hash = "sha256-7qpT/m22Z1LycQKXv08JYKpfafUX1eo/tDyek14AkFo=";
 +  };
 +
++  nativeBuildInputs = [ menhir ];
 +  buildInputs = [
 +    containers
++    containers-data
 +    iter
-+    msat
-+    tip-parser
++    num
 +  ];
 +
-+  passthru = {
-+    inherit tip-parser;
-+  };
-+
 +  meta = {
-+    description = "Experimental model finder/SMT solver for functional programming.";
++    description = "A counter-example finder for higher-order logic";
 +    homepage = "https://nunchaku-inria.github.io/nunchaku/";
 +    license = lib.licenses.bsd2;
 +    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ sempiternal-aurora ];
-+    mainProgram = "smbc";
++    mainProgram = "nunchaku";
 +  };
 +}
-diff --git a/pkgs/development/ocaml-modules/smbc/fix-menhir-and-deps.patch b/pkgs/development/ocaml-modules/smbc/fix-menhir-and-deps.patch
-new file mode 100644
-index 000000000000..76d073391fc6
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/smbc/fix-menhir-and-deps.patch
-@@ -0,0 +1,30 @@
-+--- a/dune-project
-++++ b/dune-project
-+@@ -1,2 +1,2 @@
-+-(lang dune 1.1)
-+-(using menhir 1.0)
-++(lang dune 1.4)
-++(using menhir 2.0)
-+--- a/src/Tip_parser.mly
-++++ b/src/Tip_parser.mly
-+@@ -8,8 +8,10 @@
-+    vim:set ft=yacc: *)
-+ 
-+ %{
-+-  module A = Tip_ast
-+-  module Loc = Tip_loc
-++  open struct
-++    module A = Tip_ast
-++    module Loc = Tip_loc
-++  end
-+ %}
-+ 
-+ %token EOI
-+--- a/src/dune
-++++ b/src/dune
-+@@ -6,4 +6,4 @@
-+   (public_name tip-parser)
-+   (wrapped false)
-+   (flags :standard -safe-string -w +a-4-44@8)
-+-  (libraries bytes result))
-++  (libraries result))
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index ba3abf469dce..cb806ebf90d3 100644
+index cb806ebf90d3..2cc6c905f2c6 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -2061,6 +2061,8 @@ let
+@@ -1486,6 +1486,8 @@ let
+           else
+             null;
  
-         slug = callPackage ../development/ocaml-modules/slug { };
- 
-+        smbc = callPackage ../development/ocaml-modules/smbc { };
++        nunchaku = callPackage ../development/ocaml-modules/nunchaku { };
 +
-         smtml = callPackage ../development/ocaml-modules/smtml {
-           mdx = mdx.override { inherit logs; };
-         };
+         ### O ###
+ 
+         ocaml_cairo = callPackage ../development/ocaml-modules/ocaml-cairo { };
