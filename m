@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] javaPackages.compiler.openjdk21: 21.0.12+2 -> 21.0.12+8
-Date: Sat, 25 Jul 2026 16:01:28 +0000
-Message-ID: <539108.c5079169187@nixpkgs.nixlore.dev>
-In-Reply-To: <539108@nixpkgs.nixlore.dev>
-References: <539108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMF: ship qemu firmware descriptors
+Date: Sat, 25 Jul 2026 17:36:05 +0000
+Message-ID: <539233.merged.1785000965@nixpkgs.nixlore.dev>
+In-Reply-To: <539233@nixpkgs.nixlore.dev>
+References: <539233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539108#issuecomment-5079169187
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539233
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #545655
+Merged into master as 1169e0abeb4c439a383e92c57b2559f23985c0b1.
