@@ -1,19 +1,15 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mihomo: 1.19.27 -> 1.19.29
-Date: Sat, 25 Jul 2026 14:23:47 +0000
-Message-ID: <545498.r4779398530@nixpkgs.nixlore.dev>
-In-Reply-To: <545498@nixpkgs.nixlore.dev>
-References: <545498@nixpkgs.nixlore.dev>
+Subject: Re: bolt-launcher: `RS3` is very laggy.
+Date: Sat, 25 Jul 2026 14:28:39 +0000
+Message-ID: <545511.c5078851357@nixpkgs.nixlore.dev>
+In-Reply-To: <545511@nixpkgs.nixlore.dev>
+References: <545511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545498#pullrequestreview-4779398530
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545511#issuecomment-5078851357
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Looking at the driver (null) error in the logs, this seems to be related to your NVIDIA driver setup (or missing 32-bit libraries) rather than a package bug.
