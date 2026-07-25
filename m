@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pdns-recursor: 5.4.3 -> 5.4.4
-Date: Sat, 25 Jul 2026 06:54:25 +0000
-Message-ID: <545517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdns-recursor: 5.4.3 -> 5.4.4
+Date: Sat, 25 Jul 2026 06:54:26 +0000
+Message-ID: <545517.patch.9955bc1ffb13@nixpkgs.nixlore.dev>
+In-Reply-To: <545517@nixpkgs.nixlore.dev>
+References: <545517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545517/commits/9955bc1ffb1362468c79cbfb1d8724f8a8718894
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545365.
+https://doc.powerdns.com/recursor/changelog/5.4.html#change-5.4.4
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+(cherry picked from commit 4bb6931eceb9c11dcd729f64200c90d0dfd80d30)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545517
-base-commit: 8c04c234bc81f2fe1f861e672c167b6f8f102f9a
+ pkgs/by-name/pd/pdns-recursor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pd/pdns-recursor/package.nix b/pkgs/by-name/pd/pdns-recursor/package.nix
+index ca52e36885b4..a9d9791723c1 100644
+--- a/pkgs/by-name/pd/pdns-recursor/package.nix
++++ b/pkgs/by-name/pd/pdns-recursor/package.nix
+@@ -21,17 +21,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pdns-recursor";
+-  version = "5.4.3";
++  version = "5.4.4";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-recursor-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-opICnFQ6xFOMpXYouBQsntypsoOjqAyzk+2UfgWE8A8=";
++    hash = "sha256-Tut86kxxvTuABQWitPyFSd1vRnW36eFkC/8bNDpJwzo=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+     sourceRoot = "pdns-recursor-${finalAttrs.version}/rec-rust-lib/rust";
+-    hash = "sha256-eAiXdsHWZca0wx5FONGfa7JDcpDHyCABJOUROhwAsZo=";
++    hash = "sha256-0/HLB9wMVQALga7ZJcPSDczjcBinMwQz2vTPep+x8p8=";
+   };
+ 
+   cargoRoot = "rec-rust-lib/rust";
