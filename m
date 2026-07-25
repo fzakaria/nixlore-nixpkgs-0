@@ -1,15 +1,42 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bento: 1.18.1 -> 1.19.0
-Date: Sat, 25 Jul 2026 19:30:18 +0000
-Message-ID: <545703.c5080257670@nixpkgs.nixlore.dev>
-In-Reply-To: <545703@nixpkgs.nixlore.dev>
-References: <545703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] skawarePackages: simplify/modernize packaging and use pkg-config
+Date: Sat, 25 Jul 2026 19:30:47 +0000
+Message-ID: <545714.c5080259441@nixpkgs.nixlore.dev>
+In-Reply-To: <545714@nixpkgs.nixlore.dev>
+References: <545714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545703#issuecomment-5080257670
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545714#issuecomment-5080259441
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545714`
+Commit: `17ac6200b87f5fe39db025e76b957168ab20553e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- execline (skawarePackages.execline)
+- fdtools
+- mdevd (skawarePackages.mdevd)
+- nsss (skawarePackages.nsss)
+- s6 (skawarePackages.s6)
+- s6-dns (skawarePackages.s6-dns)
+- s6-linux-init (skawarePackages.s6-linux-init)
+- s6-linux-utils (skawarePackages.s6-linux-utils)
+- s6-networking (skawarePackages.s6-networking)
+- s6-portable-utils (skawarePackages.s6-portable-utils)
+- s6-rc (skawarePackages.s6-rc)
+- sequoia-chameleon-gnupg
+- skalibs (skawarePackages.skalibs)
+- skalibs_2_10 (skawarePackages.skalibs_2_10)
+- tipidee (skawarePackages.tipidee)
+- utmps (skawarePackages.utmps)
