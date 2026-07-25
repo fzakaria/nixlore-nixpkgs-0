@@ -1,31 +1,19 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fatou: init at 0.6.0
-Date: Sat, 25 Jul 2026 18:14:07 +0000
-Message-ID: <545404.rc3650727160@nixpkgs.nixlore.dev>
-In-Reply-To: <545404.patch.f29c2fe3cc05@nixpkgs.nixlore.dev>
-References: <545404@nixpkgs.nixlore.dev> <545404.patch.f29c2fe3cc05@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: add transitive dependencies to check environment
+Date: Sat, 25 Jul 2026 18:16:51 +0000
+Message-ID: <545516.r4779859705@nixpkgs.nixlore.dev>
+In-Reply-To: <545516@nixpkgs.nixlore.dev>
+References: <545516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545404#discussion_r3650727160
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545516#pullrequestreview-4779859705
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fatou/package.nix b/pkgs/by-name/fa/fatou/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    installShellFiles
-> +  ];
-> +
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
+Approved.
 
-```suggestion
-  ];
-  
-  doInstallCheck = true;
-```
+`vimPlugins.orgmode` on native `aarch64-linux` builds fine
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
