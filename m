@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden: 1.36.0 -> 1.37.0
-Date: Sat, 25 Jul 2026 01:15:42 +0000
-Message-ID: <545340.merged.1784942142@nixpkgs.nixlore.dev>
-In-Reply-To: <545340@nixpkgs.nixlore.dev>
-References: <545340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vaultwarden: 1.36.0 -> 1.37.0
+Date: Sat, 25 Jul 2026 01:16:24 +0000
+Message-ID: <545456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545340
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545456
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 701b3fd657f582f3464354b24baf93e1ee579b03.
+Bot-based backport to `release-26.05`, triggered by a label in #545340.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545456
+base-commit: efeaf93cb2d9d2f43f170489f80ffcf1984b4110
