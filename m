@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ocelot-desktop: avoid putting empty segments in PATH and LD_LIBRARY_PATH
-Date: Sat, 25 Jul 2026 14:48:43 +0000
-Message-ID: <545627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocelot-desktop: avoid putting empty segments in PATH and LD_LIBRARY_PATH
+Date: Sat, 25 Jul 2026 14:48:44 +0000
+Message-ID: <545627.patch.e7d2ba1b187b@nixpkgs.nixlore.dev>
+In-Reply-To: <545627@nixpkgs.nixlore.dev>
+References: <545627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545627/commits/e7d2ba1b187b0c85f2e13b8951a18205c52d795d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545608.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d92de35181ffc884a7f88dab44d0610f1141daec)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545627
-base-commit: 6ee4c7bd27e897d8ff755ecd1570e9745ef8090a
+ pkgs/by-name/oc/ocelot-desktop/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/oc/ocelot-desktop/package.nix b/pkgs/by-name/oc/ocelot-desktop/package.nix
+index 16e9fc6d3c1a..683a8384d9c9 100644
+--- a/pkgs/by-name/oc/ocelot-desktop/package.nix
++++ b/pkgs/by-name/oc/ocelot-desktop/package.nix
+@@ -81,9 +81,13 @@ stdenv.mkDerivation (finalAttrs: {
+       install -Dm644 ${finalAttrs.src} $out/share/ocelot-desktop/ocelot-desktop.jar
+ 
+       makeBinaryWrapper ${jre}/bin/java $out/bin/ocelot-desktop \
+-        --set JAVA_HOME ${jre.home} \
+-        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
+-        --prefix PATH : "${lib.makeBinPath runtimePrograms}" \
++        --set JAVA_HOME ${jre.home} ${
++          lib.optionalString (
++            runtimeLibs != [ ]
++          ) "--prefix LD_LIBRARY_PATH : \"${lib.makeLibraryPath runtimeLibs}\""
++        } ${
++          lib.optionalString (runtimePrograms != [ ]) "--prefix PATH : \"${lib.makeBinPath runtimePrograms}\""
++        } \
+         --add-flags "-jar $out/share/ocelot-desktop/ocelot-desktop.jar"
+ 
+       # copy icons from zip file
