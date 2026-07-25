@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] traefik: 3.7.6 -> 3.7.8
-Date: Sat, 25 Jul 2026 07:41:00 +0000
-Message-ID: <545522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] traefik: 3.7.6 -> 3.7.8
+Date: Sat, 25 Jul 2026 07:41:01 +0000
+Message-ID: <545522.patch.f282aa7d941e@nixpkgs.nixlore.dev>
+In-Reply-To: <545522@nixpkgs.nixlore.dev>
+References: <545522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545522/commits/f282aa7d941eff950d4c94627854cea3201560a1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545148.
+https://github.com/traefik/traefik/releases/tag/v3.7.8
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+(cherry picked from commit d46c595b68333f23405286de80b1ae1f51b006a5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545522
-base-commit: 4d9b14754f8d4fefe57009774c4024acba495666
+ pkgs/by-name/tr/traefik/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
+index 02f6e691ac36..9d81b4b20549 100644
+--- a/pkgs/by-name/tr/traefik/package.nix
++++ b/pkgs/by-name/tr/traefik/package.nix
+@@ -1,23 +1,23 @@
+ {
+   lib,
+   fetchzip,
+-  buildGo125Module,
++  buildGo126Module,
+   nixosTests,
+   nix-update-script,
+ }:
+ 
+-buildGo125Module (finalAttrs: {
++buildGo126Module (finalAttrs: {
+   pname = "traefik";
+-  version = "3.7.6";
++  version = "3.7.8";
+ 
+   # Archive with static assets for webui
+   src = fetchzip {
+     url = "https://github.com/traefik/traefik/releases/download/v${finalAttrs.version}/traefik-v${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-7osOcFQIqsMQ0ZiGQMy6Joet/Tlou9BYlzmtyytaMh8=";
++    hash = "sha256-nFc3Mcy0kbeEvyrKfrF9AR60RZOEIMMwsUmefUAi84Y=";
+     stripRoot = false;
+   };
+ 
+-  vendorHash = "sha256-lMGuyp3GdcMUdzxu/e3c3ZV1/XWnsqVho2uj230GXzw=";
++  vendorHash = "sha256-z+Ku6GOecoiZ8eJVHUiD/GxV2blSIfLOs+Yr4B8coI8=";
+ 
+   proxyVendor = true;
+ 
