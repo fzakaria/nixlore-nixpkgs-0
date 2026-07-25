@@ -1,53 +1,27 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.locust: 2.43.1 -> 2.46.2, python3Packages.locust-cloud: relax gevent dependency
-Date: Sat, 25 Jul 2026 05:05:45 +0000
-Message-ID: <545481.c5077054413@nixpkgs.nixlore.dev>
-In-Reply-To: <545481@nixpkgs.nixlore.dev>
-References: <545481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms-greeter: init at 1.6.0
+Date: Sat, 25 Jul 2026 05:06:07 +0000
+Message-ID: <545231.rc3649489675@nixpkgs.nixlore.dev>
+In-Reply-To: <545231.patch.bef1d9e91834@nixpkgs.nixlore.dev>
+References: <545231@nixpkgs.nixlore.dev> <545231.patch.bef1d9e91834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545481#issuecomment-5077054413
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545231#discussion_r3649489675
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/dm/dms-greeter/package.nix b/pkgs/by-name/dm/dms-greeter/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  # the binary, minus dev-only files. The flake src excludes
+> +  # submodule content, so the DankCommon symlink is replaced with
+> +  # the pinned dank-qml-common input.
+> +  postPatch = ''
+> +    rm -rf core/internal/shellembed/dist
+> +    cp -r quickshell core/internal/shellembed/dist
+> +    rm -f core/internal/shellembed/dist/DankCommon
+> +    cp -r ${dank-qml-common}/DankCommon core/internal/shellembed/dist/DankCommon
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
-
-Command: `nixpkgs-review pr 545481`
-Commit: [`c741259c7649a97d00365a9dee7702e14ed6659d`](https://github.com/NixOS/nixpkgs/commit/c741259c7649a97d00365a9dee7702e14ed6659d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c741259c7649a97d00365a9dee7702e14ed6659d..pull/545481/head))
-Merge: [`f68cb6b375fa54b7d5c7147504e9216733eaefd2`](https://github.com/NixOS/nixpkgs/commit/f68cb6b375fa54b7d5c7147504e9216733eaefd2)
-
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/30144936326/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.locust
-- python313Packages.locust-cloud
-- python314Packages.locust
-- python314Packages.locust-cloud
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.locust
-- python313Packages.locust-cloud
-- python314Packages.locust
-- python314Packages.locust-cloud
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.locust
-- python313Packages.locust-cloud
-- python314Packages.locust
-- python314Packages.locust-cloud
+Here we don't really need to change the dank-qml-common given that "The flake src excludes submodule content" is not a thing in here. My suggestion is to instead, then, just use the `make -C core sync-shell` directly.
