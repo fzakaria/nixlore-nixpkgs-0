@@ -1,92 +1,123 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] workflows: appease zizmor by installing npm pkgs from lockfile
-Date: Sat, 25 Jul 2026 01:47:48 +0000
-Message-ID: <545461.patch.e6d3bf57d610@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shell: pin a Nixpkgs that supports x86_64-darwin
+Date: Sat, 25 Jul 2026 01:47:49 +0000
+Message-ID: <545461.patch.ce51e604be8b@nixpkgs.nixlore.dev>
 In-Reply-To: <545461@nixpkgs.nixlore.dev>
 References: <545461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545461/commits/e6d3bf57d610e3a877ff315684a82cb17a932842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545461/commits/ce51e604be8b521a36661d28810d72e78f4a72fe
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4a45de05bdaf305a8f18cc61b114e6f3580cad46)
----
- .github/workflows/bot.yml          | 3 ++-
- .github/workflows/check.yml        | 3 ++-
- .github/workflows/teams.yml        | 3 ++-
- ci/github-script/package-lock.json | 1 -
- ci/github-script/package.json      | 4 +---
- 5 files changed, 7 insertions(+), 7 deletions(-)
+When instantiating a dev-shell for x86_64-darwin, we cannot use 26.11's
+pinned revision. Instead, we must use a revision that still supports
+x86_64-darwin.
 
-diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
-index aa05bd3e900f..29489f008140 100644
---- a/.github/workflows/bot.yml
-+++ b/.github/workflows/bot.yml
-@@ -49,7 +49,8 @@ jobs:
-             ci/github-script
+Print a warning when we need to use that revision, because it is likely
+there will be subtle formatting & linting differences vs CI.
+
+(cherry picked from commit f86bce24974ec79a2d5e2c3668bde6475baf36cd)
+---
+ ci/pinned.json | 13 +++++++++++++
+ flake.nix      |  3 ++-
+ shell.nix      | 42 +++++++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 56 insertions(+), 2 deletions(-)
+
+diff --git a/ci/pinned.json b/ci/pinned.json
+index 0b3d817d1b06..f792ab291c44 100644
+--- a/ci/pinned.json
++++ b/ci/pinned.json
+@@ -12,6 +12,19 @@
+       "revision": "6edbf1a6a03e75886a6609c088801a0856449e88",
+       "url": "https://github.com/NixOS/nixpkgs/archive/6edbf1a6a03e75886a6609c088801a0856449e88.tar.gz",
+       "hash": "sha256-0lkauQbtrljJqwtzTCILPAiHAJyMvn6XDo264moDv30="
++    },
++    "nixpkgs-26.05-darwin": {
++      "type": "Git",
++      "repository": {
++        "type": "GitHub",
++        "owner": "NixOS",
++        "repo": "nixpkgs"
++      },
++      "branch": "nixpkgs-26.05-darwin",
++      "submodules": false,
++      "revision": "51fe96f9107566e6b8eeb7fc4ba696c01e548b04",
++      "url": "https://github.com/NixOS/nixpkgs/archive/51fe96f9107566e6b8eeb7fc4ba696c01e548b04.tar.gz",
++      "hash": "sha256-yj0LPLnsmYoLmA3FGANjeTEwej0/DHjZBXWnDQDUuIs="
+     }
+   },
+   "version": 8
+diff --git a/flake.nix b/flake.nix
+index b8e348845bc8..6cd80a6d721a 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -199,7 +199,8 @@
+         && system != "riscv64-linux"
+         # Exclude x86_64-freebsd because "Package ‘go-1.22.12-freebsd-amd64-bootstrap’ in /nix/store/0yw40qnrar3lvc5hax5n49abl57apjbn-source/pkgs/development/compilers/go/binary.nix:50 is not available on the requested hostPlatform"
+         && system != "x86_64-freebsd"
+-      ) (forAllSystems (system: (import ./ci { inherit system; }).fmt.pkg));
++        # TODO: revert to importing fmt.pkg directly from ./ci when support for 26.05 ends
++      ) (forAllSystems (system: (import ./shell.nix { inherit system; }).formatter));
  
-       - name: Install dependencies
--        run: npm install @actions/artifact@6.2.1 bottleneck@2.19.5
-+        run: npm ci --package-lock-only=false @actions/artifact bottleneck
-+        working-directory: ci/github-script
+       /**
+         A nested structure of [packages](https://nix.dev/manual/nix/latest/glossary#package-attribute-set) and other values.
+diff --git a/shell.nix b/shell.nix
+index b68b120a2529..81ef55a637f3 100644
+--- a/shell.nix
++++ b/shell.nix
+@@ -16,7 +16,44 @@
+   nixpkgs ? null,
+ }:
+ let
+-  inherit (import ./ci { inherit nixpkgs system; }) pkgs fmt;
++  version = builtins.readFile ./.version;
++
++  # On 26.05 we need a CI-pinned Nixpkgs revision that supports x86_64-darwin.
++  # TODO: remove after 26.05 support ends.
++  nixpkgs' =
++    if nixpkgs == null && system == "x86_64-darwin" && version == "26.05" then
++      let
++        pinned = (builtins.fromJSON (builtins.readFile ./ci/pinned.json)).pins;
++        warn = builtins.warn or (import ./lib).warn;
++
++        inherit (pinned."nixpkgs-26.05-darwin")
++          url
++          hash
++          revision
++          branch
++          ;
++
++        withWarning = warn (toString [
++          "The currently pinned Nixpkgs (${pinned.nixpkgs.revision}) does not support ${system},"
++          "using revision (${revision}) from ${branch}."
++          "You may experience some differences to CI."
++        ]);
++      in
++      withWarning fetchTarball {
++        inherit url;
++        sha256 = hash;
++      }
++    else
++      nixpkgs;
++
++  inherit
++    (import ./ci {
++      inherit system;
++      nixpkgs = nixpkgs';
++    })
++    pkgs
++    fmt
++    ;
  
-       # Use a GitHub App, because it has much higher rate limits: 12,500 instead of 5,000 req / hour.
-       - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
-diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index ddf9c2d78b2d..0fd3e4acfbc9 100644
---- a/.github/workflows/check.yml
-+++ b/.github/workflows/check.yml
-@@ -51,7 +51,8 @@ jobs:
-             ci/github-script
- 
-       - name: Install dependencies
--        run: npm install bottleneck@2.19.5
-+        run: npm ci --package-lock-only=false bottleneck
-+        working-directory: trusted/ci/github-script
- 
-       - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
-         if: github.event_name != 'pull_request' && vars.NIXPKGS_COMMIT_CHECK_CLIENT_ID
-diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
-index 09657b8049db..93c6d89e0a5d 100644
---- a/.github/workflows/teams.yml
-+++ b/.github/workflows/teams.yml
-@@ -38,7 +38,8 @@ jobs:
-             maintainers/github-teams.json
- 
-       - name: Install dependencies
--        run: npm install bottleneck@2.19.5
-+        run: npm ci --package-lock-only=false bottleneck
-+        working-directory: ci/github-script
- 
-       - name: Synchronise teams
-         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-diff --git a/ci/github-script/package-lock.json b/ci/github-script/package-lock.json
-index 9e354e74ae46..a557931231b6 100644
---- a/ci/github-script/package-lock.json
-+++ b/ci/github-script/package-lock.json
-@@ -4,7 +4,6 @@
-   "requires": true,
-   "packages": {
-     "": {
--      "name": "github-script",
-       "dependencies": {
-         "@actions/artifact": "6.2.1",
-         "@actions/core": "1.10.1",
-diff --git a/ci/github-script/package.json b/ci/github-script/package.json
-index 290ef068e90b..b5fb5e4a586a 100644
---- a/ci/github-script/package.json
-+++ b/ci/github-script/package.json
-@@ -2,9 +2,7 @@
-   "private": true,
-   "//": [
-     "Keep `@actions/core` and `@actions/github` in sync with",
--    "https://github.com/actions/github-script/blob/main/package.json.",
--    "Keep `@actions/artifact` and `bottleneck` in sync with",
--    "`.github/workflows/bot.yml`."
-+    "https://github.com/actions/github-script/blob/main/package.json."
-   ],
-   "dependencies": {
-     "@actions/artifact": "6.2.1",
+   # For `nix-shell -A hello`
+   curPkgs = removeAttrs (import ./. { inherit system; }) [
+@@ -39,3 +76,6 @@ curPkgs
+     fmt.pkg
+   ];
+ }
++// {
++  formatter = fmt.pkg;
++}
