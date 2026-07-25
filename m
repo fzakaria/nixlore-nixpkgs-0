@@ -1,13 +1,13 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cutefetch: init at 3.3.0
-Date: Sat, 25 Jul 2026 22:12:54 +0000
-Message-ID: <543971.rc3651148764@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 22:20:17 +0000
+Message-ID: <543971.rc3651162262@nixpkgs.nixlore.dev>
 In-Reply-To: <543971.rc3650979607@nixpkgs.nixlore.dev>
 References: <543971@nixpkgs.nixlore.dev> <543971.rc3650979607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543971#discussion_r3651148764
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543971#discussion_r3651162262
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --prefix PATH : ${lib.makeBinPath finalAttrs.buildInputs}${lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
 > +        :/usr/bin:/bin:/usr/sbin
 
-I use a built-in macOS utility `system_profiler` in the script. I thought I had to do this so the system bin dirs are made available to the script so that util can be called. If that is not the case and the script can call anything in system bin dirs, I can remove it.
+I don't *think* this needs to be here.  AFAIK, all three of these locations should already be on `$PATH`.
