@@ -1,45 +1,29 @@
 From: "aware70" <aware70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] supercell-wx: 0.5.3 -> 0.6.1
-Date: Sat, 25 Jul 2026 21:42:42 +0000
-Message-ID: <543607.c5080696491@nixpkgs.nixlore.dev>
-In-Reply-To: <543607@nixpkgs.nixlore.dev>
-References: <543607@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 22:01:48 +0000
+Message-ID: <543607.rc3651132798@nixpkgs.nixlore.dev>
+In-Reply-To: <543607.patch.d8ea41ef95df@nixpkgs.nixlore.dev>
+References: <543607@nixpkgs.nixlore.dev> <543607.patch.d8ea41ef95df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543607#issuecomment-5080696491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543607#discussion_r3651132798
 X-GitHub-Login: aware70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/su/supercell-wx/patches/skip-git-versioning.patch b/pkgs/by-name/su/supercell-wx/patches/skip-git-versioning.patch
+> @@ -29,22 +29,23 @@ index c6c94020..000f6e6e 100644
+> [...]
+>  -        copyrightYear = datetime.datetime.fromtimestamp(repo.head.commit.committed_date).year
+>  -    else:
+>  -        commitString  = commitString + "+dirty"
+>  -        copyrightYear = datetime.date.today().year
+> --
+> --    resourceDir = str(args.gitRepo_).replace("\\", "\\\\")
+> --
+> ++    releaseDate  = datetime.date.today().strftime("%Y-%m-%d")
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This may be problematic because Nix will set `SOURCE_DATE_EPOCH` in the build environment to a constant that winds up being equivalent to `1980-01-01`. I think this is mostly used for the 'About' dialogue, right? It currently looks like this:
 
-Command: `nixpkgs-review pr 543607`
-Commit: [`07d034540028ba4df731ecab500b7f4d83a4b82e`](https://github.com/NixOS/nixpkgs/commit/07d034540028ba4df731ecab500b7f4d83a4b82e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/07d034540028ba4df731ecab500b7f4d83a4b82e..pull/543607/head))
-Merge: [`1a491f9432b7aa198086c5b8e25e62fe86f9b146`](https://github.com/NixOS/nixpkgs/commit/1a491f9432b7aa198086c5b8e25e62fe86f9b146)
-
-Logs: https://github.com/aware70/nixpkgs-review-gha/actions/runs/30174479468
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- supercell-wx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- supercell-wx
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+https://github.com/user-attachments/assets/ed0b862a-cd19-4c13-9b65-fdfd5c98c942
