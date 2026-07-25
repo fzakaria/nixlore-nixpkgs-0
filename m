@@ -1,15 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neural-amp-modeler-lv2: refactor
-Date: Sat, 25 Jul 2026 19:17:06 +0000
-Message-ID: <545062.c5080211478@nixpkgs.nixlore.dev>
-In-Reply-To: <545062@nixpkgs.nixlore.dev>
-References: <545062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.daphne: 4.2.2 -> 4.2.3
+Date: Sat, 25 Jul 2026 19:20:09 +0000
+Message-ID: <545096.merged.1785007209@nixpkgs.nixlore.dev>
+In-Reply-To: <545096@nixpkgs.nixlore.dev>
+References: <545096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545062#issuecomment-5080211478
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545096
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nah you can leave that, that just shows what you did initially
+Merged into master as 877c6e9372d6dfd7d9528624ab1abe88ff7532e5.
