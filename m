@@ -1,15 +1,15 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monotone, fetchmtn: drop
-Date: Sat, 25 Jul 2026 14:04:58 +0000
-Message-ID: <545610.c5078774629@nixpkgs.nixlore.dev>
-In-Reply-To: <545610@nixpkgs.nixlore.dev>
-References: <545610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensubdiv: reduce max build core count even more
+Date: Sat, 25 Jul 2026 14:10:45 +0000
+Message-ID: <545585.c5078793382@nixpkgs.nixlore.dev>
+In-Reply-To: <545585@nixpkgs.nixlore.dev>
+References: <545585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545610#issuecomment-5078774629
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545585#issuecomment-5078793382
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-21 years of upstream inactivity is not quite correct, the mirror we are building from just has it's default branch set weirdly. The last release was in 2014 and we are building from the tip of the [`net.venge.monotone.lapo.botan2`](https://github.com/7c6f434c/monotone-mirror/tree/net.venge.monotone.lapo.botan2) branch which was last updated 5 years ago.
+There’s no level of parallelism that’s likely “safe”, it’s all probabilistic. What % of runs are you seeing fail at 16 and then at 12?
