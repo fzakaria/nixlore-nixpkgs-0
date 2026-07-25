@@ -1,44 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lstk: 0.17.0 -> 0.18.0
-Date: Sat, 25 Jul 2026 13:25:52 +0000
-Message-ID: <545606.patch.25fca87ec6d7@nixpkgs.nixlore.dev>
-In-Reply-To: <545606@nixpkgs.nixlore.dev>
-References: <545606@nixpkgs.nixlore.dev>
+Subject: (how) Should we remove Monotone?
+Date: Sat, 25 Jul 2026 13:30:05 +0000
+Message-ID: <545607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545606/commits/25fca87ec6d7d28064a5abf07b98f5dc707cda51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545607
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ls/lstk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+We've [packaged Monotone](https://search.nixos.org/packages?channel=unstable&query=monotone) and it's a dead CVS package with no upstream activity for ~21~ 12 years! So normally it easily fits the criteria and I'd just send an PR to drop it from nixpkgs. (I initially stumbled upon this as part of removing pcre https://github.com/NixOS/nixpkgs/issues/356387)
 
-diff --git a/pkgs/by-name/ls/lstk/package.nix b/pkgs/by-name/ls/lstk/package.nix
-index ac93856533fa..7a3609d407b2 100644
---- a/pkgs/by-name/ls/lstk/package.nix
-+++ b/pkgs/by-name/ls/lstk/package.nix
-@@ -7,7 +7,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "lstk";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ buildGoModule (finalAttrs: {
-     owner = "localstack";
-     repo = "lstk";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-btwXEUstvJ2z+ixVH5QeOVOhrE7AmLNESKVSTmEmNiU=";
-+    sha256 = "sha256-ukmz27Bq4yrJ0oNIwwG4dyy1nLrFLL8KNEJjnihvTEU=";
-   };
- 
--  vendorHash = "sha256-86yg2+SZ+pnCi0wTjfqyO68adVaDjT24SgCbPVgd1Ho=";
-+  vendorHash = "sha256-hia/DjlnvnjuJvTE52Twr61bDFR9Oz/gFpp94FY3pYc=";
- 
-   excludedPackages = "test/integration";
- 
+But there's also a [fetcher](https://github.com/NixOS/nixpkgs/tree/master/pkgs/build-support/fetchmtn), so I'm wondering if I can just drop it, or if we need to do anything special? There's nothing that internally makes use of the fetcher, so it's an easy removal in that regard.
+
+Any advice?
+
+cc @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/545607
