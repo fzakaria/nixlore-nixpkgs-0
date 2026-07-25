@@ -1,70 +1,78 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pki-core: dogtag-pki: redhat-pki: pki-core: ca renewal request processing omits realm authorization check performed by enrollment path
-Date: Sat, 25 Jul 2026 16:50:34 +0000
-Message-ID: <545681@nixpkgs.nixlore.dev>
+Subject: Datasets Path Traversal via Unsanitized file_name Metadata
+Date: Sat, 25 Jul 2026 16:50:37 +0000
+Message-ID: <545682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545682
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2277)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2278)
 
-## [CVE-2026-17039](https://nvd.nist.gov/vuln/detail/CVE-2026-17039)
+## [CVE-2026-66007](https://nvd.nist.gov/vuln/detail/CVE-2026-66007)
 
-**3.1 LOW** | CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N
-- CVSS version (CVSS): 3.1
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Active (A)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): None (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Active (A)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Pki-core: dogtag-pki: redhat-pki: pki-core: ca renewal request processing omits realm authorization check performed by enrollment path**
-A flaw was found in pki-core. The certificate authority (CA) renewal request path does not perform the realm-based authorization check that the enrollment path performs, allowing an authenticated user entitled to one realm to cause a certificate belonging to a different realm to be renewed without that realm's authorization.
+**Datasets Path Traversal via Unsanitized file_name Metadata**
+Datasets through 5.0.0, fixed in commit f989ef9, contains a path traversal vulnerability in folder-based dataset builders where the file_name metadata field is not properly validated before being joined to the dataset directory. Attackers can supply crafted file_name values with directory traversal sequences to read arbitrary local files, which are then embedded into output when save_to_disk or push_to_hub is called.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2021-20179
-- https://access.redhat.com/security/cve/CVE-2026-17039 (`x_refsource_REDHAT`, `vdb-entry`)
-- [RHBZ#2506720](https://bugzilla.redhat.com/show_bug.cgi?id=2506720) (`issue-tracking`, `x_refsource_REDHAT`)
-- https://github.com/dogtagpki/pki/blob/master/base/ca/database/ds/acl.ldif
-- https://github.com/dogtagpki/pki/blob/master/base/ca/src/main/java/com/netscape/cms/servlet/cert/EnrollmentProcessor.java
-- https://github.com/dogtagpki/pki/blob/master/base/ca/src/main/java/com/netscape/cms/servlet/cert/RenewalProcessor.java
-- https://github.com/dogtagpki/pki/blob/master/base/ca/src/main/java/org/dogtagpki/server/ca/rest/v2/CertServlet.java
-- https://github.com/dogtagpki/pki/commit/e2de26769761af04b9c56071bd1a1926903c49b6
+- [Researcher Disclosure](https://github.com/huggingface/datasets/issues/8324) (`technical-description`, `exploit`)
+- [Pull Request](https://github.com/huggingface/datasets/pull/8325) (`issue-tracking`)
+- [Patch Commit](https://github.com/huggingface/datasets/commit/f989ef9b4cc6c0039a7a82458eebca49e2b58b4b) (`patch`)
+- https://www.vulncheck.com/advisories/datasets-path-traversal-via-unsanitized-file-name-metadata (`third-party-advisory`)
 
 ### Affected packages
 
-- `python313Packages.dogtag-pki` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.dogtag-pki+in%3Atitle+-%3E+in%3Atitle))
-  - 11.2.1@nixos-26.05
-  - 11.2.1@nixos-unstable
-- `python314Packages.dogtag-pki` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.dogtag-pki+in%3Atitle+-%3E+in%3Atitle))
-  - 11.2.1@nixos-26.05
-  - 11.2.1@nixos-unstable
-Affected package maintainers: cc @s1341
+- `python313Packages.datasets` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.datasets+in%3Atitle+-%3E+in%3Atitle))
+  - 4.5.0@nixos-26.05
+  - 4.5.0@nixos-unstable
+- `python314Packages.datasets` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.datasets+in%3Atitle+-%3E+in%3Atitle))
+  - 4.5.0@nixos-26.05
+  - 4.5.0@nixos-unstable
+Affected package maintainers: cc @osbm
 
-### Additional comment
-```
-Fixed in 11.10.0.
-```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/545681
+GitHub: https://github.com/NixOS/nixpkgs/issues/545682
