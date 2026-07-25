@@ -1,15 +1,15 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mypyllant: 0.9.17 -> 0.9.18
-Date: Sat, 25 Jul 2026 08:07:52 +0000
-Message-ID: <545030.closed.1784966872@nixpkgs.nixlore.dev>
-In-Reply-To: <545030@nixpkgs.nixlore.dev>
-References: <545030@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages.cudnn-frontend: build fails
+Date: Sat, 25 Jul 2026 09:10:30 +0000
+Message-ID: <544701.c5077918165@nixpkgs.nixlore.dev>
+In-Reply-To: <544701@nixpkgs.nixlore.dev>
+References: <544701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545030
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544701#issuecomment-5077918165
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I created a PR with the fix #545542
