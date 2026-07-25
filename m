@@ -1,33 +1,69 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers/team-list: add boot security team
-Date: Sat, 25 Jul 2026 01:20:24 +0000
-Message-ID: <545457.patch.6367ec9e42d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] autopen: init at 0.2.0
+Date: Sat, 25 Jul 2026 01:20:25 +0000
+Message-ID: <545457.patch.914ae55ad8a7@nixpkgs.nixlore.dev>
 In-Reply-To: <545457@nixpkgs.nixlore.dev>
 References: <545457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545457/commits/6367ec9e42d7d78c1dc375a496d7c117ee38fdf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545457/commits/914ae55ad8a70ecfb5b894fea2d2badf54e03bc8
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/team-list.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/au/autopen/package.nix | 44 +++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/au/autopen/package.nix
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 1aebfe5804f9..623d65fd51ed 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -91,6 +91,10 @@ with lib.maintainers;
-     shortName = "Blockchains";
-   };
- 
-+  boot-security = {
-+    github = "boot-security";
+diff --git a/pkgs/by-name/au/autopen/package.nix b/pkgs/by-name/au/autopen/package.nix
+new file mode 100644
+index 000000000000..f64041893e8e
+--- /dev/null
++++ b/pkgs/by-name/au/autopen/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  callPackage,
++  rustPlatform,
++  fetchFromGitHub,
++  capnproto,
++  autopen,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "autopen";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "emilazy";
++    repo = "autopen";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-7/uAwpNNQByKAjrpr6R40dkVWg5t15bqLD4KJNT53wI=";
 +  };
 +
-   budgie = {
-     members = [
-       bobby285271
++  cargoHash = "sha256-baV0suVBCgV/gFnAD5uo6fpfQg/CYreyFgsiEGTmH3A=";
++
++  nativeBuildInputs = [
++    capnproto
++  ];
++
++  useNextest = true;
++
++  cargoTestFlags = [ "--max-fail=all" ];
++
++  strictDeps = true;
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Cryptographic signing tool with an object‐capability interface";
++    homepage = "https://github.com/emilazy/autopen";
++    license = lib.licenses.blueOak100;
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
++    teams = [ lib.teams.boot-security ];
++    mainProgram = "autopen";
++    platforms = lib.platforms.unix;
++  };
++})
