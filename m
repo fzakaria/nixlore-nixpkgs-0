@@ -1,15 +1,15 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bpfilter: init
-Date: Sat, 25 Jul 2026 07:51:34 +0000
-Message-ID: <543303.c5077580413@nixpkgs.nixlore.dev>
-In-Reply-To: <543303@nixpkgs.nixlore.dev>
-References: <543303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] b4: expose misc/ source tree via passthru.src-misc & emacs & vim plugin
+Date: Sat, 25 Jul 2026 08:13:17 +0000
+Message-ID: <543347.merged.1784967197@nixpkgs.nixlore.dev>
+In-Reply-To: <543347@nixpkgs.nixlore.dev>
+References: <543347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543303#issuecomment-5077580413
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543347
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh, dw then, just ignore
+Merged into master as 328e42b4f861ae88cf3643962ed5c4ff918f2ba8.
