@@ -1,19 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homebox: 0.25.0 -> 0.26.2
-Date: Fri, 24 Jul 2026 22:00:51 +0000
-Message-ID: <532071.c5074834102@nixpkgs.nixlore.dev>
-In-Reply-To: <532071@nixpkgs.nixlore.dev>
-References: <532071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miriway: 26.01 -> 26.06.3
+Date: Sat, 25 Jul 2026 15:19:01 +0000
+Message-ID: <532137.merged.1784992741@nixpkgs.nixlore.dev>
+In-Reply-To: <532137@nixpkgs.nixlore.dev>
+References: <532137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532071#issuecomment-5074834102
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532137
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi! as far as i understood this solution should work with every env variable, right? Correct me if I'm wrong. I need this to work because of OIDC env variables.
-> 
-> https://homebox.software/en/quick-start/configure/oidc/
-
-@superredstone Hey yes that was my intent. Put your env var paths in the secrets property and they should be put into LoadCredential and exported as env vars. If you try it out and it doesn't work lmk!
+Merged into master as 25a327121b1e3e1e154962c9d476257ced911f88.
