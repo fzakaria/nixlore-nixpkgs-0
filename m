@@ -1,19 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.98.8 -> 1.98.9
-Date: Sat, 25 Jul 2026 01:48:11 +0000
-Message-ID: <545359.r4777897491@nixpkgs.nixlore.dev>
-In-Reply-To: <545359@nixpkgs.nixlore.dev>
-References: <545359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 12.2.1 -> 12.3.1
+Date: Sat, 25 Jul 2026 01:50:40 +0000
+Message-ID: <545307.merged.1784944240@nixpkgs.nixlore.dev>
+In-Reply-To: <545307@nixpkgs.nixlore.dev>
+References: <545307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545359#pullrequestreview-4777897491
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545307
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+Merged into master as 0de0ef693b4851de1dfae216e2453b2fb93405c1.
