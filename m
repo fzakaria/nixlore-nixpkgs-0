@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.15
-Date: Tue, 21 Jul 2026 14:07:23 +0000
-Message-ID: <460557.c5035044707@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 16:48:32 +0000
+Message-ID: <460557.c5079340531@nixpkgs.nixlore.dev>
 In-Reply-To: <460557@nixpkgs.nixlore.dev>
 References: <460557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460557#issuecomment-5035044707
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460557#issuecomment-5079340531
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if we got a (non-draft) PR up again i can look into getting it merged
+I have submitted an updated PR (#545675) taking over this work:
