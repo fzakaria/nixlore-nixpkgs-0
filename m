@@ -1,17 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "kmjayadeep" <kmjayadeep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccstudio: init at 21.0.0.00014
-Date: Fri, 24 Jul 2026 23:09:25 +0000
-Message-ID: <535605.r4777441429@nixpkgs.nixlore.dev>
-In-Reply-To: <535605@nixpkgs.nixlore.dev>
-References: <535605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coder: add faukah to maintainers; modernize
+Date: Sat, 25 Jul 2026 06:39:41 +0000
+Message-ID: <535843.r4778698099@nixpkgs.nixlore.dev>
+In-Reply-To: <535843@nixpkgs.nixlore.dev>
+References: <535843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535605#pullrequestreview-4777441429
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535843#pullrequestreview-4778698099
+X-GitHub-Login: kmjayadeep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The entirety of my review in #544280 applies here too.
+Reviewed-by: kmjayadeep <kmjayadeep@users.noreply.github.com>
