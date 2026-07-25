@@ -1,15 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hickle: fix building
-Date: Sat, 25 Jul 2026 08:06:27 +0000
-Message-ID: <539689.c5077633402@nixpkgs.nixlore.dev>
-In-Reply-To: <539689@nixpkgs.nixlore.dev>
-References: <539689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: resolveLocalQueries with resolved
+Date: Sat, 25 Jul 2026 14:24:17 +0000
+Message-ID: <539991.merged.1784989457@nixpkgs.nixlore.dev>
+In-Reply-To: <539991@nixpkgs.nixlore.dev>
+References: <539991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539689#issuecomment-5077633402
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539991
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used the latest master since it contains all the patches vendored in the nixpkgs already and my fix was merged as well today.
+Merged into master as 7a610a393f036d34baaf2d7366d1f6112a51f553.
