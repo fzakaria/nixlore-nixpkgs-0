@@ -1,44 +1,21 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "ooonea" <ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usrsctp: make unused-but-set-variable non-fatal for gcc 16
-Date: Sat, 25 Jul 2026 14:26:54 +0000
-Message-ID: <537391.c5078845432@nixpkgs.nixlore.dev>
-In-Reply-To: <537391@nixpkgs.nixlore.dev>
-References: <537391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
+Date: Sat, 25 Jul 2026 14:51:03 +0000
+Message-ID: <537215.c5078927098@nixpkgs.nixlore.dev>
+In-Reply-To: <537215@nixpkgs.nixlore.dev>
+References: <537215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537391#issuecomment-5078845432
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-5078927098
+X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Tested the 1.24012.9 push on a live NixOS install (x86_64-linux, GNOME Wayland):
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+- Build from the PR head (76c9e84) succeeds; the dynamic chunk resolution matched exactly one file, and the rebuilt `app.asar` carries the Nix store paths for both literals (1× `…/bin/virtiofsd`, 1× `…/FV/OVMF_CODE.fd`, zero residual `/usr/…` arrays).
+- The FHS wrapper launches: `claude-desktop --version` → `1.24012.9`.
+- Full GUI + Cowork VM smoke test to follow.
 
-Command: `nixpkgs-review pr 537391 -p usrsctp`
-Commit: [`1622d8c42c604042799f4b0292bc9c894b33507e`](https://github.com/NixOS/nixpkgs/commit/1622d8c42c604042799f4b0292bc9c894b33507e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1622d8c42c604042799f4b0292bc9c894b33507e..pull/537391/head))
-Merge: [`fcf9f2582667104f8c0a3c075834ace40051f64c`](https://github.com/NixOS/nixpkgs/commit/fcf9f2582667104f8c0a3c075834ace40051f64c)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30158841589/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- usrsctp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- usrsctp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- usrsctp
+One point that got lost in the force-push: the `qemu_kvm` (hostCpuOnly) swap discussed upthread — `package.nix` still pulls full `qemu` in both `buildInputs` and the FHS `targetPkgs`. Fine as a follow-up too, if you'd rather keep this PR moving.
