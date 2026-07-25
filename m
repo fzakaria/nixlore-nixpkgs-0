@@ -1,31 +1,48 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.thewatchman: disable timing sensitive test
-Date: Sat, 25 Jul 2026 12:08:19 +0000
-Message-ID: <545584.patch.6685ba359d19@nixpkgs.nixlore.dev>
-In-Reply-To: <545584@nixpkgs.nixlore.dev>
-References: <545584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: fix illegal instructions by targetting a baseline CPU
+Date: Sat, 25 Jul 2026 12:09:19 +0000
+Message-ID: <545572.c5078429953@nixpkgs.nixlore.dev>
+In-Reply-To: <545572@nixpkgs.nixlore.dev>
+References: <545572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545584/commits/6685ba359d19903f720a8f7e1d56fcc842389034
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545572#issuecomment-5078429953
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/thewatchman/package.nix    | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-components/thewatchman/package.nix b/pkgs/servers/home-assistant/custom-components/thewatchman/package.nix
-index 80405cf4ba7e..11899f1cb21d 100644
---- a/pkgs/servers/home-assistant/custom-components/thewatchman/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/thewatchman/package.nix
-@@ -41,6 +41,8 @@ buildHomeAssistantComponent rec {
-     "test_status_sensor_safe_mode"
-     # flaky
-     "test_automations_parsing"
-+    # Timing sensitive: Should still not be called (T=2.5 < T=3)
-+    "test_debounce_rescan"
-   ];
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 545572`
+Commit: [`8ce69b14f4621fd64f088704ae2a76e219cd7fc0`](https://github.com/NixOS/nixpkgs/commit/8ce69b14f4621fd64f088704ae2a76e219cd7fc0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ce69b14f4621fd64f088704ae2a76e219cd7fc0..pull/545572/head))
+Merge: [`e9af6309669b64d4e2883e11b394fa6996f9c6e8`](https://github.com/NixOS/nixpkgs/commit/e9af6309669b64d4e2883e11b394fa6996f9c6e8)
+
+Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/30156215878
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.fff-nvim
