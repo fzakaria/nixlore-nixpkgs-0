@@ -1,30 +1,78 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.perplexityai: 0.41.0 -> 0.42.0
+Subject: Re: [PATCH 0/1] caffeine: sign app bundle with stable identifier for TCC persistence
 Date: Sat, 25 Jul 2026 16:17:41 +0000
-Message-ID: <545635.c5079225027@nixpkgs.nixlore.dev>
-In-Reply-To: <545635@nixpkgs.nixlore.dev>
-References: <545635@nixpkgs.nixlore.dev>
+Message-ID: <545653.c5079224976@nixpkgs.nixlore.dev>
+In-Reply-To: <545653@nixpkgs.nixlore.dev>
+References: <545653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545635#issuecomment-5079225027
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545653#issuecomment-5079224976
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 545635 --checkout commit`
-Commit: `61c0fc6475d5011b113dc727d1fb30c414e3502b`
+@eclairevoyant Nice find, let's try that to fix #514418
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+For some reason, I cannot comment on the issue anymore, it says "User is blocked".
 
-- python313Packages.langchain-perplexity
-- python313Packages.perplexityai
-- python314Packages.langchain-perplexity
-- python314Packages.perplexityai
+issue comment error
+The UI error only says "There was a problem saving your comment. Please try again."
+
+Needed to inspect the network requests. From `POST` on `https://github.com/_graphql`
+```json
+{
+  "data": {
+    "addComment": null
+  },
+  "errors": [
+    {
+      "type": "UNPROCESSABLE",
+      "path": [
+        "addComment"
+      ],
+      "locations": [
+        {
+          "line": 4,
+          "column": 3
+        }
+      ],
+      "message": "User is blocked"
+    }
+  ],
+  "extensions": {
+    "query_owning_catalog_service": "issues"
+  }
+}
+```
+Similar with reactions: "maxbrunet does not have the correct permissions to execute `AddReaction`"
+
+issue comment reaction error
+```json
+{
+  "data": {
+    "addReaction": null
+  },
+  "errors": [
+    {
+      "type": "FORBIDDEN",
+      "path": [
+        "addReaction"
+      ],
+      "locations": [
+        {
+          "line": 4,
+          "column": 3
+        }
+      ],
+      "message": "maxbrunet does not have the correct permissions to execute `AddReaction`"
+    }
+  ],
+  "extensions": {
+    "query_owning_catalog_service": "issues"
+  }
+}
+```
+Maybe some recent changes in the org or repo policies, not sure if this is intended. The GitHub UI/UX handling of it likely is not.
