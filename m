@@ -1,40 +1,28 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softnet: 0.7.1 -> 0.21.1
-Date: Sat, 25 Jul 2026 18:47:35 +0000
-Message-ID: <543646.c5080101732@nixpkgs.nixlore.dev>
-In-Reply-To: <543646@nixpkgs.nixlore.dev>
-References: <543646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkward: init at 0.8.3
+Date: Sat, 25 Jul 2026 20:21:15 +0000
+Message-ID: <544035.rc3650953255@nixpkgs.nixlore.dev>
+In-Reply-To: <544035.patch.89865e0e3111@nixpkgs.nixlore.dev>
+References: <544035@nixpkgs.nixlore.dev> <544035.patch.89865e0e3111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543646#issuecomment-5080101732
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544035#discussion_r3650953255
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · 136ea50568420fed03db0cb87377182bcdc735f6 → 5b08d4431c9d82da36e511a5d70b69bfa4fae05d
+> diff --git a/pkgs/by-name/rk/rkward/package.nix b/pkgs/by-name/rk/rkward/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +    homepage = "https://rkward.kde.org/";
+> +    license = with lib.licenses; [
+> +      gpl2Plus
+> +      lgpl21Plus
+> +      mit
+> +      bsd3
+> +      cc0
+> +      fdl12Only
 
-Expand this for a reproducible command.
-```sh
-npb --base 136ea50568420fed03db0cb87377182bcdc735f6 --head 7165619d525e7ca1be4b88ad16299fc47f10e22c --patch 7165619d525e7ca1be4b88ad16299fc47f10e22c...5b08d4431c9d82da36e511a5d70b69bfa4fae05d -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
-### `x86_64-linux`
-
-No changes.
-
-### `aarch64-linux`
-
-No changes.
-
-### `aarch64-darwin`
-
-✅ → ✅ · 1 package
-- `softnet`
+Genuine question: Why all these licenses?  The [homepage](https://rkward.kde.org/) says:
+>You are free to use, modify, and distribute RKWard under the terms of the [GNU General Public Licence](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html) Version 2 or later. A copy of this license should be included in all downloads.
