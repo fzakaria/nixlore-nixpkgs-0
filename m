@@ -1,44 +1,31 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openrocket: 23.09 -> 24.12
-Date: Sat, 25 Jul 2026 15:12:06 +0000
-Message-ID: <534150.c5079000383@nixpkgs.nixlore.dev>
-In-Reply-To: <534150@nixpkgs.nixlore.dev>
-References: <534150@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 15:19:57 +0000
+Message-ID: <534150.rc3650408503@nixpkgs.nixlore.dev>
+In-Reply-To: <534150.patch.6704a346c053@nixpkgs.nixlore.dev>
+References: <534150@nixpkgs.nixlore.dev> <534150.patch.6704a346c053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534150#issuecomment-5079000383
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534150#discussion_r3650408503
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/openrocket/package.nix b/pkgs/by-name/op/openrocket/package.nix
+> @@ -2,58 +2,65 @@
+> [...]
+>  
+> -    makeWrapper ${jdk}/bin/java $out/bin/openrocket \
+> -        --add-flags "-jar $out/share/openrocket/OpenRocket.jar"
+> +    makeWrapper ${lib.getExe jdk17} $out/bin/openrocket \
+> +        --add-flags "-jar $out/share/openrocket/OpenRocket-${finalAttrs.version}.jar"
+>  
+>      runHook postInstall
+>    '';
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+```suggestion
+  '';
 
-Command: `nixpkgs-review pr 534150`
-Commit: [`404c3739f36f7922723895df3e67452595db08e5`](https://github.com/NixOS/nixpkgs/commit/404c3739f36f7922723895df3e67452595db08e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/404c3739f36f7922723895df3e67452595db08e5..pull/534150/head))
-Merge: [`7414bf8f54b32cecf327a79cfea23d8ac262a6b7`](https://github.com/NixOS/nixpkgs/commit/7414bf8f54b32cecf327a79cfea23d8ac262a6b7)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30162945100/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openrocket
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openrocket
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- openrocket
+  __darwinAllowLocalNetworking = true;
+```
