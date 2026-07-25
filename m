@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oelint-parser: 8.11.6 -> 8.12.1
-Date: Sat, 25 Jul 2026 13:01:32 +0000
-Message-ID: <545599.patch.eb2ab8368b5e@nixpkgs.nixlore.dev>
-In-Reply-To: <545599@nixpkgs.nixlore.dev>
-References: <545599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildah: avoid empty segment in PATH
+Date: Sat, 25 Jul 2026 13:03:44 +0000
+Message-ID: <545600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545599/commits/eb2ab8368b5e11a83ef492f8e13b6e220ad4e836
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545600
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oelint-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/oelint-parser/default.nix b/pkgs/development/python-modules/oelint-parser/default.nix
-index f3f59f4463e5..81032de1c726 100644
---- a/pkgs/development/python-modules/oelint-parser/default.nix
-+++ b/pkgs/development/python-modules/oelint-parser/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "oelint-parser";
--  version = "8.11.6";
-+  version = "8.12.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "priv-kweihmann";
-     repo = "oelint-parser";
-     tag = finalAttrs.version;
--    hash = "sha256-lRfSrWZqkTsDjJzYXg4juPpxmrHHp3hvatyN3TdPAVw=";
-+    hash = "sha256-UY8KqItX8kj3eS3peP8okBR8i81MisMSffbhSPaqBM0=";
-   };
- 
-   pythonRelaxDeps = [ "regex" ];
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545600`
+Commit: `2a4da970ffbe0e853d7f8a9dd7a0d2834e64904f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- buildah
+- krunvm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545600
+base-commit: 897981fe692a325b05017b1d4f4ad95691b20dfe
