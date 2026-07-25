@@ -1,50 +1,57 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "eveeifyeve" <kbkk7250@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.gh-dash-nvim: init at 1.0.0
-Date: Sat, 25 Jul 2026 19:43:57 +0000
-Message-ID: <545723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.gh-dash-nvim: init at 1.0.0
+Date: Sat, 25 Jul 2026 19:43:58 +0000
+Message-ID: <545723.patch.8626d3235227@nixpkgs.nixlore.dev>
+In-Reply-To: <545723@nixpkgs.nixlore.dev>
+References: <545723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545723/commits/8626d323522793d486cd0dae668f5dda7081591f
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds https://github.com/johnseth97/gh-dash.nvim to nixpkgs.
-I plan to add this to nixvim.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/johnseth97/gh-dash.nvim
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545723
-base-commit: 9ee20e0f9494c0fcabbf8f48f3ffb1d6582ee8a8
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 2 files changed, 15 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 899dacbf34a0..0f12bdce6169 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6526,6 +6526,20 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  gh-dash-nvim = buildVimPlugin {
++    pname = "gh-dash.nvim";
++    version = "1.0.0";
++    src = fetchFromGitHub {
++      owner = "johnseth97";
++      repo = "gh-dash.nvim";
++      tag = "v1.0.0";
++      hash = "sha256-pf5LDWo3TdZWJ33sai5Xli9AsX7DCLl6+CN88RpuyxA=";
++    };
++    meta.homepage = "https://github.com/johnseth97/gh-dash.nvim/";
++    meta.license = unfree;
++    meta.hydraPlatforms = [ ];
++  };
++
+   gh-nvim = buildVimPlugin {
+     pname = "gh.nvim";
+     version = "0-unstable-2025-01-21";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 593397bf9dca..c194fa1d0f2a 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -464,6 +464,7 @@ https://github.com/Teatek/gdscript-extended-lsp.nvim/,,
+ https://github.com/David-Kunz/gen.nvim/,,
+ https://github.com/jsfaint/gen_tags.vim/,,
+ https://github.com/gentoo/gentoo-syntax/,,
++https://github.com/johnseth97/gh-dash.nvim/,,
+ https://github.com/ldelossa/gh.nvim/,,
+ https://github.com/ndmitchell/ghcid/,,
+ https://github.com/eagletmt/ghcmod-vim/,,
