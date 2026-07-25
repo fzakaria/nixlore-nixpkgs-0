@@ -1,143 +1,409 @@
 From: "patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fetchmtn: drop
-Date: Sat, 25 Jul 2026 13:33:18 +0000
-Message-ID: <545610.patch.b43d2959a950@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] monotone: drop
+Date: Sat, 25 Jul 2026 13:33:19 +0000
+Message-ID: <545610.patch.786bd352677f@nixpkgs.nixlore.dev>
 In-Reply-To: <545610@nixpkgs.nixlore.dev>
 References: <545610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545610/commits/b43d2959a950155d997d37a479695e06c897ff5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545610/commits/786bd352677f1e39fd8236280da6665b1a3f38bf
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchmtn/builder.sh  | 43 -------------------------
- pkgs/build-support/fetchmtn/default.nix | 40 -----------------------
- pkgs/top-level/aliases.nix              |  1 +
- pkgs/top-level/all-packages.nix         |  2 --
- 4 files changed, 1 insertion(+), 85 deletions(-)
- delete mode 100644 pkgs/build-support/fetchmtn/builder.sh
- delete mode 100644 pkgs/build-support/fetchmtn/default.nix
+ .../version-management/monotone/botan2.nix    | 108 ----------------
+ .../version-management/monotone/default.nix   | 117 ------------------
+ ...ne-1.1-Adapt-to-changes-in-pcre-8.42.patch |  66 ----------
+ .../monotone-1.1-adapt-to-botan2.patch        |  15 ---
+ .../monotone/monotone-1.1-gcc-14.patch        |  17 ---
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |   4 -
+ 7 files changed, 1 insertion(+), 327 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/monotone/botan2.nix
+ delete mode 100644 pkgs/applications/version-management/monotone/default.nix
+ delete mode 100644 pkgs/applications/version-management/monotone/monotone-1.1-Adapt-to-changes-in-pcre-8.42.patch
+ delete mode 100644 pkgs/applications/version-management/monotone/monotone-1.1-adapt-to-botan2.patch
+ delete mode 100644 pkgs/applications/version-management/monotone/monotone-1.1-gcc-14.patch
 
-diff --git a/pkgs/build-support/fetchmtn/builder.sh b/pkgs/build-support/fetchmtn/builder.sh
+diff --git a/pkgs/applications/version-management/monotone/botan2.nix b/pkgs/applications/version-management/monotone/botan2.nix
 deleted file mode 100644
-index cace650df841..000000000000
---- a/pkgs/build-support/fetchmtn/builder.sh
+index e97561f0a058..000000000000
+--- a/pkgs/applications/version-management/monotone/botan2.nix
 +++ /dev/null
-@@ -1,43 +0,0 @@
--set -x
--
--if ! [ -f "$cacheDB" ]; then
--    echo "Creating cache DB $cacheDB"
--    mtn --db "$cacheDB" db init
--fi
--
--echo "getting revision $selector";
--
--done=;
--for source in $dbs; do
--    if mtn pull --db "$cacheDB" "$source" "${branch}"; then
--        revision="$(mtn --db "$cacheDB" au toposort $(mtn --db "$cacheDB" au select "$selector") | tail -1)";
--        if [ -n "$revision" ]; then
--            if mtn --db "$cacheDB" au get_revision "$revision"; then
--                echo "found revision $revision"
--                done=1;
--            else
--                echo "revision $revision does not exist";
--            fi
--        else
--            echo "selector $selector does not match any revision";
--        fi
--    else
--        echo "pulling branch $branch wasn't successful";
--    fi;
--    if test -n "$done"; then
--        break;
--    fi;
--done;
--
--echo "checking out the revision $revision";
--
--if test -n "$done"; then
--    mtn checkout --db "$cacheDB" -r "$revision" "$out" -b "${branch}"
--else
--    echo "Needed revision still not found. Exiting";
--    exit 1;
--fi;
--
--echo "clearing _MTN in the output"
--
--rm -rf "$out/_MTN"
-diff --git a/pkgs/build-support/fetchmtn/default.nix b/pkgs/build-support/fetchmtn/default.nix
-deleted file mode 100644
-index 1332bace3b12..000000000000
---- a/pkgs/build-support/fetchmtn/default.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--# You can specify some extra mirrors and a cache DB via options
+@@ -1,108 +0,0 @@
 -{
 -  lib,
--  stdenvNoCC,
--  monotone,
--  defaultDBMirrors ? [ ],
--  cacheDB ? "./mtn-checkout.db",
+-  stdenv,
+-  fetchurl,
+-  pkgsStatic,
+-  python3,
+-  docutils,
+-  bzip2,
+-  zlib,
+-  darwin,
+-  static ? stdenv.hostPlatform.isStatic, # generates static libraries *only*
+-  enableForMonotone ? false, # Is it being imported for Monotone use?
 -}:
 -
--lib.fetchers.withNormalizedHash { } (
--  # dbs is a list of strings, each is an url for sync
--  # selector is mtn selector, like h:org.example.branch
--  {
--    name ? "mtn-checkout",
--    dbs ? [ ],
--    outputHash,
--    outputHashAlgo,
--    selector ? "h:" + branch,
--    branch,
--  }:
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "botan";
+-  version = "2.19.5";
 -
--  stdenvNoCC.mkDerivation {
--    builder = ./builder.sh;
--    nativeBuildInputs = [ monotone ];
+-  __structuredAttrs = true;
+-  enableParallelBuilding = true;
+-  strictDeps = true;
 -
--    inherit outputHash outputHashAlgo;
--    outputHashMode = "recursive";
+-  outputs = [
+-    "bin"
+-    "out"
+-    "dev"
+-    "doc"
+-    "man"
+-  ];
 -
--    dbs = defaultDBMirrors ++ dbs;
--    inherit
--      branch
--      cacheDB
--      name
--      selector
--      ;
+-  src = fetchurl {
+-    url = "http://botan.randombit.net/releases/Botan-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-3+6g4KbybWckxK8B2pp7iEh62y2Bunxy/K9S21IsmtQ=";
+-  };
 -
--    impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+-  postPatch = ''
+-    sed -e '1i#include <cstdint>' -i src/cli/cli.h
+-  '';
 -
--  }
--)
+-  nativeBuildInputs = [
+-    python3
+-    docutils
+-  ];
+-
+-  buildInputs = [
+-    bzip2
+-    zlib
+-  ];
+-
+-  buildTargets = [
+-    "cli"
+-  ]
+-  ++ lib.optionals finalAttrs.finalPackage.doCheck [ "tests" ]
+-  ++ lib.optionals static [ "static" ]
+-  ++ lib.optionals (!static) [ "shared" ];
+-
+-  botanConfigureFlags = [
+-    "--prefix=${placeholder "out"}"
+-    "--bindir=${placeholder "bin"}/bin"
+-    "--docdir=${placeholder "doc"}/share/doc"
+-    "--mandir=${placeholder "man"}/share/man"
+-    "--no-install-python-module"
+-    "--build-targets=${lib.concatStringsSep "," finalAttrs.buildTargets}"
+-    "--with-bzip2"
+-    "--with-zlib"
+-    "--with-rst2man"
+-    "--cpu=${stdenv.hostPlatform.parsed.cpu.name}"
+-  ]
+-  ++ lib.optionals stdenv.cc.isClang [
+-    "--cc=clang"
+-  ]
+-  ++ lib.optionals (stdenv.hostPlatform.isMinGW) [
+-    "--os=mingw"
+-  ];
+-
+-  configurePhase = ''
+-    runHook preConfigure
+-    python configure.py ''${botanConfigureFlags[@]}
+-    runHook postConfigure
+-  '';
+-
+-  preInstall = ''
+-    if [ -d src/scripts ]; then
+-      patchShebangs src/scripts
+-    fi
+-  '';
+-
+-  postInstall = ''
+-    cd "$out"/lib/pkgconfig
+-    ln -s botan-*.pc botan.pc || true
+-  '';
+-
+-  doCheck = true;
+-
+-  meta = {
+-    description = "Cryptographic algorithms library";
+-    homepage = "https://botan.randombit.net";
+-    mainProgram = "botan";
+-    maintainers = with lib.maintainers; [
+-      raskin
+-    ];
+-    platforms = lib.platforms.unix;
+-    license = lib.licenses.bsd2;
+-    knownVulnerabilities = lib.optional (
+-      !enableForMonotone
+-    ) "Botan2 is EOL and its full interface surface contains unpatched vulnerabilities";
+-  };
+-})
+diff --git a/pkgs/applications/version-management/monotone/default.nix b/pkgs/applications/version-management/monotone/default.nix
+deleted file mode 100644
+index 0bc7b6a2044e..000000000000
+--- a/pkgs/applications/version-management/monotone/default.nix
++++ /dev/null
+@@ -1,117 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  boost,
+-  zlib,
+-  libidn,
+-  lua,
+-  pcre,
+-  sqlite,
+-  perl,
+-  pkg-config,
+-  expect,
+-  less,
+-  bzip2,
+-  gmp,
+-  openssl,
+-  autoreconfHook,
+-  texinfo,
+-  fetchpatch,
+-  callPackage,
+-}:
+-
+-let
+-  version = "1.1-unstable-2021-05-01";
+-  perlVersion = lib.getVersion perl;
+-
+-  botan = callPackage ./botan2.nix { enableForMonotone = true; };
+-in
+-
+-assert perlVersion != "";
+-
+-stdenv.mkDerivation rec {
+-  pname = "monotone";
+-  inherit version;
+-
+-  #  src = fetchurl {
+-  #    url = "http://monotone.ca/downloads/${version}/monotone-${version}.tar.bz2";
+-  #    sha256 = "124cwgi2q86hagslbk5idxbs9j896rfjzryhr6z63r6l485gcp7r";
+-  #  };
+-
+-  # My mirror of upstream Monotone repository
+-  # Could fetchmtn, but circular dependency; snapshot requested
+-  # https://lists.nongnu.org/archive/html/monotone-devel/2021-05/msg00000.html
+-  src = fetchFromGitHub {
+-    owner = "7c6f434c";
+-    repo = "monotone-mirror";
+-    rev = "b30b0e1c16def043d2dad57d1467d5bfdecdb070";
+-    hash = "sha256:1hfy8vaap3184cd7h3qhz0da7c992idkc6q2nz9frhma45c5vgmd";
+-  };
+-
+-  patches = [
+-    ./monotone-1.1-Adapt-to-changes-in-pcre-8.42.patch
+-    ./monotone-1.1-adapt-to-botan2.patch
+-    (fetchpatch {
+-      name = "rm-clang-float128-hack.patch";
+-      url = "https://github.com/7c6f434c/monotone-mirror/commit/5f01a3a9326a8dbdae7fc911b208b7c319e5f456.patch";
+-      revert = true;
+-      sha256 = "0fzjdv49dx5lzvqhkvk50lkccagwx8h0bfha4a0k6l4qh36f9j7c";
+-    })
+-    ./monotone-1.1-gcc-14.patch
+-  ];
+-
+-  postPatch = ''
+-    sed -e 's@/usr/bin/less@${less}/bin/less@' -i src/unix/terminal.cc
+-  ''
+-  + lib.optionalString (lib.versionAtLeast boost.version "1.73") ''
+-    find . -type f -exec sed -i \
+-      -e 's/ E(/ internal_E(/g' \
+-      -e 's/{E(/{internal_E(/g' \
+-      {} +
+-  '';
+-
+-  env.CXXFLAGS = " --std=c++11 ";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    autoreconfHook
+-    texinfo
+-  ];
+-  buildInputs = [
+-    boost
+-    zlib
+-    botan
+-    libidn
+-    lua
+-    pcre
+-    sqlite
+-    expect
+-    openssl
+-    gmp
+-    bzip2
+-    perl
+-  ];
+-
+-  postInstall = ''
+-    mkdir -p $out/share/${pname}-${version}
+-    cp -rv contrib/ $out/share/${pname}-${version}/contrib
+-    mkdir -p $out/${perl.libPrefix}/${perlVersion}
+-    cp -v contrib/Monotone.pm $out/${perl.libPrefix}/${perlVersion}
+-
+-    patchShebangs "$out/share/monotone"
+-    patchShebangs "$out/share/${pname}-${version}"
+-
+-    find "$out"/share/{doc/monotone,${pname}-${version}}/contrib/ -type f | xargs sed -e 's@! */usr/bin/@!/usr/bin/env @; s@! */bin/bash@!/usr/bin/env bash@' -i
+-  '';
+-
+-  #doCheck = true; # some tests fail (and they take VERY long)
+-
+-  meta = {
+-    description = "Free distributed version control system";
+-    homepage = "https://github.com/7c6f434c/monotone-mirror";
+-    maintainers = [ lib.maintainers.raskin ];
+-    platforms = lib.platforms.unix;
+-    license = lib.licenses.gpl2Plus;
+-  };
+-}
+diff --git a/pkgs/applications/version-management/monotone/monotone-1.1-Adapt-to-changes-in-pcre-8.42.patch b/pkgs/applications/version-management/monotone/monotone-1.1-Adapt-to-changes-in-pcre-8.42.patch
+deleted file mode 100644
+index 1ecda436c251..000000000000
+--- a/pkgs/applications/version-management/monotone/monotone-1.1-Adapt-to-changes-in-pcre-8.42.patch
++++ /dev/null
+@@ -1,66 +0,0 @@
+-From 70f209ad582121750d54e3692b1e62c7f36af6f9 Mon Sep 17 00:00:00 2001
+-From: =?UTF-8?q?Petr=20P=C3=ADsa=C5=99?= <ppisar@redhat.com>
+-Date: Mon, 7 May 2018 14:09:06 +0200
+-Subject: [PATCH] Adapt to changes in pcre-8.42
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-pcre-8.42 replaced internal real_pcre with real_pcre8_or_16. This
+-broke monotone that decided not to use the public "pcre" type.
+-
+-This patch adapts monotone to the pcre >= 8.42.
+-
+-Signed-off-by: Petr Písař <ppisar@redhat.com>
+----
+- src/pcrewrap.cc | 4 ++--
+- src/pcrewrap.hh | 4 ++--
+- 2 files changed, 4 insertions(+), 4 deletions(-)
+-
+-diff --git a/src/pcrewrap.cc b/src/pcrewrap.cc
+-index 8c0c9d1..30bafff 100644
+---- a/src/pcrewrap.cc
+-+++ b/src/pcrewrap.cc
+-@@ -74,7 +74,7 @@ get_capturecount(void const * bd)
+- namespace pcre
+- {
+-   typedef map<char const *,
+--              pair<struct real_pcre const *, struct pcre_extra const *> >
+-+              pair<struct real_pcre8_or_16 const *, struct pcre_extra const *> >
+-               regex_cache;
+- 
+-   class regex_cache_manager
+-@@ -86,7 +86,7 @@ public:
+-       }
+- 
+-     void store(char const * pattern,
+--               pair<struct real_pcre const *, struct pcre_extra const *>
+-+               pair<struct real_pcre8_or_16 const *, struct pcre_extra const *>
+-                data)
+-       {
+-         cache[pattern] = data;
+-diff --git a/src/pcrewrap.hh b/src/pcrewrap.hh
+-index 3359cdd..5008e88 100644
+---- a/src/pcrewrap.hh
+-+++ b/src/pcrewrap.hh
+-@@ -18,7 +18,7 @@
+- // definitions and so we don't actually expose it here. Unfortunately, this
+- // means we have to hope this pair of forward declarations will not change...
+- 
+--struct real_pcre;
+-+struct real_pcre8_or_16;
+- struct pcre_extra;
+- 
+- namespace pcre
+-@@ -61,7 +61,7 @@ namespace pcre
+-     regex & operator=(regex const &);
+- 
+-     // data
+--    struct real_pcre const * basedat;
+-+    struct real_pcre8_or_16 const * basedat;
+-     struct pcre_extra const * extradat;
+- 
+-     // used by constructors
+--- 
+-2.14.3
+-
+diff --git a/pkgs/applications/version-management/monotone/monotone-1.1-adapt-to-botan2.patch b/pkgs/applications/version-management/monotone/monotone-1.1-adapt-to-botan2.patch
+deleted file mode 100644
+index 1df6a4717d5a..000000000000
+--- a/pkgs/applications/version-management/monotone/monotone-1.1-adapt-to-botan2.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-Botan2 has switched the parameter order in encryption descriptions
+-
+---- monotone-upstream/src/botan_glue.hh 2021-08-17 19:06:32.736753732 +0200
+-+++ monotone-patched/src/botan_glue.hh  2021-08-17 19:07:44.437750535 +0200
+-@@ -45,7 +45,9 @@
+- // In Botan revision d8021f3e (back when it still used monotone) the name
+- // of SHA-1 changed to SHA-160.
+- const static char * PBE_PKCS5_KEY_FORMAT =
+--#if BOTAN_VERSION_CODE >= BOTAN_VERSION_CODE_FOR(1,11,0)
+-+#if BOTAN_VERSION_CODE >= BOTAN_VERSION_CODE_FOR(2,0,0)
+-+  "PBE-PKCS5v20(TripleDES/CBC,SHA-160)";
+-+#elif BOTAN_VERSION_CODE >= BOTAN_VERSION_CODE_FOR(1,11,0)
+-   "PBE-PKCS5v20(SHA-160,TripleDES/CBC)";
+- #else
+-   "PBE-PKCS5v20(SHA-1,TripleDES/CBC)";
+diff --git a/pkgs/applications/version-management/monotone/monotone-1.1-gcc-14.patch b/pkgs/applications/version-management/monotone/monotone-1.1-gcc-14.patch
+deleted file mode 100644
+index a5b79b6d02fb..000000000000
+--- a/pkgs/applications/version-management/monotone/monotone-1.1-gcc-14.patch
++++ /dev/null
+@@ -1,17 +0,0 @@
+-Unsetting __STRICT_ANSI__ is not a supported configuration for gcc
+-nowadays. gcc-14 started failing libstdc++ build as it uses gcc
+-extensions without __STRICT_ANSI__: https://gcc.gnu.org/PR111824
+---- a/src/base.hh
+-+++ b/src/base.hh
+-@@ -34,11 +34,6 @@
+- #define WIN32_LEAN_AND_MEAN
+- #endif
+- 
+--// Cygwin somehow enables strict ansi, which we don't want.
+--#ifdef __STRICT_ANSI__
+--#undef __STRICT_ANSI__
+--#endif
+--
+- #include <iosfwd>
+- #include <string>  // it would be nice if there were a <stringfwd>
+- 
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 505d9f3de0fa..abdb32036c7f 100644
+index abdb32036c7f..27480dc19949 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -788,6 +788,7 @@ mapAliases {
-   fedifetcher = throw "'fedifetcher' has been removed because there is now a similar native feature in Mastodon."; # Added 2025-12-08
-   fennel = throw "'fennel' has been renamed to/replaced by 'luaPackages.fennel'"; # Converted to throw 2025-10-27
-   fetchbower = throw "fetchbower has been removed as bower was removed. It is recommended to migrate to yarn."; # Added 2025-09-17
-+  fetchmtn = throw "fetchmtn has been removed as monotone was unmaintained upstream."; # Added 2026-07-25
-   fflogs = throw "fflogs has been removed because it stopped working on 2026-06-29 and was replaced by archon-lite"; # Added 2026-07-03
-   FIL-plugins = throw "'FIL-plugins' has been renamed to/replaced by 'fil-plugins'"; # Converted to throw 2025-10-27
-   filesender = throw "'filesender' has been removed because of its simplesamlphp dependency"; # Added 2025-10-17
+@@ -1575,6 +1575,7 @@ mapAliases {
+   mono4 = mono6; # Added 2025-08-25
+   mono5 = mono6; # Added 2025-08-25
+   mono-addins = throw "mono-addins has been removed due to its dependency on the removed mono4. Consider alternative frameworks or migrate to newer .NET technologies."; # Added 2025-08-25
++  monotone = throw "monotone has been removed due to being unmaintained upstream"; # Added 2026-07-25
+   monotoneViz = throw "monotoneViz was removed because it relies on a broken version of graphviz"; # Added 2025-10-19
+   mooSpace = moospace; # Added 2026-02-08
+   moralerspace-hwnf = throw "moralerspace-hwnf has been removed, use moralerspace-hw instead."; # Added 2025-08-30
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 52e2b978bf71..7fa977181f87 100644
+index 7fa977181f87..4949e7b11bc1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -462,8 +462,6 @@ with pkgs;
+@@ -9032,10 +9032,6 @@ with pkgs;
  
-   fetchgitLocal = callPackage ../build-support/fetchgitlocal { };
+   mercurialFull = mercurial.override { fullBuild = true; };
  
--  fetchmtn = callPackage ../build-support/fetchmtn (config.fetchmtn or { });
+-  monotone = callPackage ../applications/version-management/monotone {
+-    lua = lua5;
+-  };
 -
-   fetchMavenArtifact = callPackage ../build-support/fetchmavenartifact { };
- 
-   fetchpijul = callPackage ../build-support/fetchpijul { };
+   mopidyPackages = recurseIntoAttrs (
+     callPackages ../applications/audio/mopidy {
+       python = python3;
