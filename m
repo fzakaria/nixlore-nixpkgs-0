@@ -1,21 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dvaerum" <dvaerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jbig2enc: 0.31 -> 0.32
-Date: Sat, 25 Jul 2026 05:18:17 +0000
-Message-ID: <533417.r4778546328@nixpkgs.nixlore.dev>
-In-Reply-To: <533417@nixpkgs.nixlore.dev>
-References: <533417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustnet: 1.3.0 -> 1.5.0
+Date: Sat, 25 Jul 2026 18:15:11 +0000
+Message-ID: <533408.c5079787997@nixpkgs.nixlore.dev>
+In-Reply-To: <533408@nixpkgs.nixlore.dev>
+References: <533408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533417#pullrequestreview-4778546328
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533408#issuecomment-5079787997
+X-GitHub-Login: dvaerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-> @dotlambda do you know how much an update to jbig2enc can influence ocrmypdf?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It shouldn't matter much because OCRmyPDF just (optionally) runs its executable and there are also tests for this functionality.
+Command: `nixpkgs-review pr 533408`
+Commit: `f34ccff1bf32ef76823d74d7d5c097044de3d3e6`
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustnet
