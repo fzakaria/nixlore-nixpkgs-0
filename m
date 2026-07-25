@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] openasar: 0-unstable-2026-07-12 -> 0-unstable-2026-07-24
-Date: Sat, 25 Jul 2026 07:45:31 +0000
-Message-ID: <545523.patch.78917f536485@nixpkgs.nixlore.dev>
-In-Reply-To: <545523@nixpkgs.nixlore.dev>
-References: <545523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gridtracker2: 2.260714.0 -> 2.260723.0
+Date: Sat, 25 Jul 2026 07:45:33 +0000
+Message-ID: <545420.c5077561631@nixpkgs.nixlore.dev>
+In-Reply-To: <545420@nixpkgs.nixlore.dev>
+References: <545420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545523/commits/78917f536485ca31aa3dcf551b928110d9c6e977
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545420#issuecomment-5077561631
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b19aa3bf5f6ee12fad3138ab47980f9ecaf7532d)
----
- pkgs/by-name/op/openasar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Cryolitia wants to merge this PR.
 
-diff --git a/pkgs/by-name/op/openasar/package.nix b/pkgs/by-name/op/openasar/package.nix
-index 6f99b91daa12..71fab60c5546 100644
---- a/pkgs/by-name/op/openasar/package.nix
-+++ b/pkgs/by-name/op/openasar/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "openasar";
--  version = "0-unstable-2026-07-12";
-+  version = "0-unstable-2026-07-24";
- 
-   src = fetchFromGitHub {
-     owner = "GooseMod";
-     repo = "OpenAsar";
--    rev = "5a05f49043d169fe0832e5c5a2e74d08a06f0bd3";
--    hash = "sha256-fVOoqdnD2PKmpJKIzjFcGNa5Yg73CvzDH4Y1fu11xVE=";
-+    rev = "5a44615cad9db23ae57573c498b26bae4e6e255b";
-+    hash = "sha256-aKyhFsecE1nRYYQVSYPUm5MY69dfEv2MnmiyVxfrwhk=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Cryolitia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Cryolitia is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
