@@ -1,27 +1,15 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.21
-Date: Sat, 25 Jul 2026 18:47:14 +0000
-Message-ID: <545675.rc3650808072@nixpkgs.nixlore.dev>
-In-Reply-To: <545675.rc3650794794@nixpkgs.nixlore.dev>
-References: <545675@nixpkgs.nixlore.dev> <545675.rc3650794794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell-plugin-hcl: 0.114.0 -> 0.114.1
+Date: Sat, 25 Jul 2026 18:48:55 +0000
+Message-ID: <545710.merged.1785005335@nixpkgs.nixlore.dev>
+In-Reply-To: <545710@nixpkgs.nixlore.dev>
+References: <545710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545675#discussion_r3650808072
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545710
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stremio-service/package.nix b/pkgs/by-name/st/stremio-service/package.nix
-> @@ -0,0 +1,178 @@
-> [...]
-> +    inherit server;
-> +  };
-> +
-> +  meta = {
-> +    mainProgram = "stremio-service";
-> +    description = "Modern media center that gives you the freedom to watch everything you want (Service only)";
-> +    homepage = "https://www.stremio.com/";
-> +    license = with lib.licenses; [
-
-Updated to use compound license `license = with lib.licenses; AND [ gpl2Only unfree ];`.
+Merged into master as 9a346bf20ed49d0a9b82c015dc6358426ebe4648.
