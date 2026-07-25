@@ -1,15 +1,19 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "albfsg" <albfsg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro-cli: wrap in an FHS environment to fix the embedded bun
-Date: Sat, 25 Jul 2026 21:25:28 +0000
-Message-ID: <545426.r4780234501@nixpkgs.nixlore.dev>
-In-Reply-To: <545426@nixpkgs.nixlore.dev>
-References: <545426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] valgrind: add albfsg as maintainer
+Date: Sat, 25 Jul 2026 21:26:24 +0000
+Message-ID: <545510.c5080646211@nixpkgs.nixlore.dev>
+In-Reply-To: <545510@nixpkgs.nixlore.dev>
+References: <545510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545426#pullrequestreview-4780234501
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545510#issuecomment-5080646211
+X-GitHub-Login: albfsg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In that case, you should split the package into `kiro-cli-unwrapped` and `kiro-cli`, as is the usual pattern for these kinds of wrappers. Then the consumer can decide whether they will want the wrapped version or not. You can make the `kiro-cli` package still point to the unwrapped package on darwin if it really doesn't make any difference.
+> > Don't have any aarch64 machine at the moment.
+> 
+> This is fine! Like many other maintainers, I don't either. You should check out [nixpkgs-review-gha](https://github.com/Defelo/nixpkgs-review-gha), which lets you test builds on machines that you don't have physical access to through Github actions.
+
+Thank you! Seems super useful for sure, will check out.
