@@ -1,19 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odiff: 4.3.8 -> 4.5.0; modernize
-Date: Sat, 25 Jul 2026 04:43:43 +0000
-Message-ID: <545050.r4778440754@nixpkgs.nixlore.dev>
-In-Reply-To: <545050@nixpkgs.nixlore.dev>
-References: <545050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] electron_{41,42,43}: updates
+Date: Sat, 25 Jul 2026 07:14:07 +0000
+Message-ID: <544849.c5077457552@nixpkgs.nixlore.dev>
+In-Reply-To: <544849@nixpkgs.nixlore.dev>
+References: <544849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545050#pullrequestreview-4778440754
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544849#issuecomment-5077457552
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Would be better IMO broken out in 2 commits: 1 updating version, 1 tweaking the code style, but otherwise this looks good.
-
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+Built `electron_41`, `electron_42`, `electron_43` on `aarch64-linux`.
