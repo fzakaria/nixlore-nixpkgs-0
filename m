@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neocmakelsp: 0.10.4 -> 0.11.0
-Date: Sat, 25 Jul 2026 13:56:59 +0000
-Message-ID: <545614.patch.a608783b6184@nixpkgs.nixlore.dev>
-In-Reply-To: <545614@nixpkgs.nixlore.dev>
-References: <545614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gearboy: 3.8.9 -> 3.8.11
+Date: Sat, 25 Jul 2026 13:57:07 +0000
+Message-ID: <545605.c5078748981@nixpkgs.nixlore.dev>
+In-Reply-To: <545605@nixpkgs.nixlore.dev>
+References: <545605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545614/commits/a608783b6184d0b2bc664557746b422f3b0191d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545605#issuecomment-5078748981
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neocmakelsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@nekowinston wants to merge this PR.
 
-diff --git a/pkgs/by-name/ne/neocmakelsp/package.nix b/pkgs/by-name/ne/neocmakelsp/package.nix
-index 5c9d81724dfc..f57b28a1715c 100644
---- a/pkgs/by-name/ne/neocmakelsp/package.nix
-+++ b/pkgs/by-name/ne/neocmakelsp/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "neocmakelsp";
--  version = "0.10.4";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "neocmakelsp";
-     repo = "neocmakelsp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-HTyLLhpCDlWoOHllVsB6V6BGvRpFQgsx7KCOfRq5UhE=";
-+    hash = "sha256-OQ8DAM610YxilThJaAZ26NwOP6r/1k8Gzc0BEiCus+Q=";
-   };
- 
--  cargoHash = "sha256-PA9KP17l9EVJQn9sUoZ02EZsw3xgiIMidDXk+tYdsIY=";
-+  cargoHash = "sha256-UbvabrM+rWAX80RjHW7uZJ8k4veAhp2LSX71ygvEjF8=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nekowinston is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nekowinston is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
