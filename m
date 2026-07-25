@@ -1,15 +1,24 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensubdiv: reduce max build core count even more
-Date: Sat, 25 Jul 2026 14:10:45 +0000
-Message-ID: <545585.c5078793382@nixpkgs.nixlore.dev>
-In-Reply-To: <545585@nixpkgs.nixlore.dev>
-References: <545585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pnpm: 11.16.0 -> 11.17.0
+Date: Sat, 25 Jul 2026 14:10:48 +0000
+Message-ID: <545618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545585#issuecomment-5078793382
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545618
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There’s no level of parallelism that’s likely “safe”, it’s all probabilistic. What % of runs are you seeing fail at 16 and then at 12?
+Bot-based backport to `release-26.05`, triggered by a label in #545526.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545618
+base-commit: 3d58728a25493785c8f76ad6eb2fc07fdb056665
