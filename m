@@ -1,47 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youki: 0.6.0 -> 0.7.0
-Date: Sat, 25 Jul 2026 18:31:44 +0000
-Message-ID: <545709.patch.4c897d3c26cf@nixpkgs.nixlore.dev>
-In-Reply-To: <545709@nixpkgs.nixlore.dev>
-References: <545709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.21
+Date: Sat, 25 Jul 2026 18:38:25 +0000
+Message-ID: <545675.c5080033840@nixpkgs.nixlore.dev>
+In-Reply-To: <545675@nixpkgs.nixlore.dev>
+References: <545675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545709/commits/4c897d3c26cf15bde453e4bfaf7cc544fbe205b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545675#issuecomment-5080033840
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yo/youki/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/yo/youki/package.nix b/pkgs/by-name/yo/youki/package.nix
-index 2ccfe1d80c6d..3afc1019513b 100644
---- a/pkgs/by-name/yo/youki/package.nix
-+++ b/pkgs/by-name/yo/youki/package.nix
-@@ -13,13 +13,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "youki";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "youki";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-O5tk/W2Bybq+6aY7FX/AcJtBKWEYI2Ywk7vYLqvuFos=";
-+    hash = "sha256-EiBQDMiqqDrJ+FpMbdNZW1DtKxTpVMSfibQlHXs+iLM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -53,7 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "youki"
-   ];
- 
--  cargoHash = "sha256-QOugjSoJVqeiRfpzyuD6nFsBUdlfJLvbXavXFyiHWSo=";
-+  cargoHash = "sha256-v4yyEhJ5Gm0Z9Zs8CQiU+EKgRujeCqKfxt2C4OPdF5M=";
- 
-   meta = {
-     description = "Container runtime written in Rust";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 545675`
+Commit: [`0263b1d9dedb22a415ed176cee9741e2e57f42cc`](https://github.com/NixOS/nixpkgs/commit/0263b1d9dedb22a415ed176cee9741e2e57f42cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0263b1d9dedb22a415ed176cee9741e2e57f42cc..pull/545675/head))
+Merge: [`27300c8585ba771922d86a1974610e8dfd874fc4`](https://github.com/NixOS/nixpkgs/commit/27300c8585ba771922d86a1974610e8dfd874fc4)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30169280368/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stremio-service
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stremio-service
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- stremio-service
