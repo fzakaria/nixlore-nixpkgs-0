@@ -1,35 +1,31 @@
 From: "Talles Coelho" <talles.hoc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add tallesCoelho
-Date: Sat, 25 Jul 2026 18:03:34 +0000
-Message-ID: <545702.patch.7b093a6f3abe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] megasync: add tallesCoelho as maintainer
+Date: Sat, 25 Jul 2026 18:03:35 +0000
+Message-ID: <545702.patch.0fe3e26f74e2@nixpkgs.nixlore.dev>
 In-Reply-To: <545702@nixpkgs.nixlore.dev>
 References: <545702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545702/commits/7b093a6f3abe58ba190839e5ca4dc15d50e5dbbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545702/commits/0fe3e26f74e2d959be9d822d3ff9dbab196aed11
 X-GitHub-Login: tallesCoelho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/me/megasync/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e73a83bed24c..16b811e75292 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -27666,6 +27666,12 @@
-     githubId = 51232929;
-     name = "Taito Horiuchi";
+diff --git a/pkgs/by-name/me/megasync/package.nix b/pkgs/by-name/me/megasync/package.nix
+index b554fefd2237..cd1b46912f2b 100644
+--- a/pkgs/by-name/me/megasync/package.nix
++++ b/pkgs/by-name/me/megasync/package.nix
+@@ -152,7 +152,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "i686-linux"
+       "x86_64-linux"
+     ];
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ tallesCoelho ];
+     mainProgram = "megasync";
    };
-+  tallesCoelho = {
-+    email = "talles.hoc@gmail.com";
-+    github = "tallesCoelho";
-+    githubId = 7442204;
-+    name = "Talles Coelho";
-+  };
-   talyz = {
-     email = "kim.lindberger@gmail.com";
-     matrix = "@talyz:matrix.org";
+ })
