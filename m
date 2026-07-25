@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/services: fix test expectations for the reload options
-Date: Sat, 25 Jul 2026 21:44:19 +0000
-Message-ID: <545732.c5080701611@nixpkgs.nixlore.dev>
-In-Reply-To: <545732@nixpkgs.nixlore.dev>
-References: <545732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] par-lang: 0-unstable-2026-07-15 -> 0-unstable-2026-07-24
+Date: Sat, 25 Jul 2026 21:44:32 +0000
+Message-ID: <545765.merged.1785015872@nixpkgs.nixlore.dev>
+In-Reply-To: <545765@nixpkgs.nixlore.dev>
+References: <545765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545732#issuecomment-5080701611
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545765
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3187
+Merged into master as 91f1117bdd1c9ee1cb07733146db7c93c71dd3ac.
