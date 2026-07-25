@@ -1,43 +1,82 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calf: don't build gtk2 gui
-Date: Sat, 25 Jul 2026 13:11:32 +0000
-Message-ID: <544722.c5078606586@nixpkgs.nixlore.dev>
-In-Reply-To: <544722@nixpkgs.nixlore.dev>
-References: <544722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] Cosmic stable 1.4.0
+Date: Sat, 25 Jul 2026 13:52:25 +0000
+Message-ID: <544750.c5078734747@nixpkgs.nixlore.dev>
+In-Reply-To: <544750@nixpkgs.nixlore.dev>
+References: <544750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544722#issuecomment-5078606586
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544750#issuecomment-5078734747
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 544722`
-Commit: [`b96d14846006c0b162389896c2507a870a27b6f0`](https://github.com/NixOS/nixpkgs/commit/b96d14846006c0b162389896c2507a870a27b6f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b96d14846006c0b162389896c2507a870a27b6f0..pull/544722/head))
-Merge: [`6f54d72e99c3df9f22cb6a79f6b4d33719623888`](https://github.com/NixOS/nixpkgs/commit/6f54d72e99c3df9f22cb6a79f6b4d33719623888)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30158673003/attempts/1
+Command: `nixpkgs-review pr 544750 --extra-nixpkgs-config '{ allowBroken = true; allowUnfree = true; }' --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic`
+Commit: `cd8b0289be628b1f6330f7dcca7355866a27d78e`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :fast_forward: 2 packages blacklisted:
 
-- calf
-- easyeffects
-- gnomeExtensions.easyeffects-preset-selector
-- pulseeffects-legacy
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
----
-### `aarch64-linux`
+  :white_check_mark: 4 tests built:
 
-  :white_check_mark: 4 packages built:
+- nixosTests.cosmic
+- nixosTests.cosmic-autologin
+- nixosTests.cosmic-autologin-noxwayland
+- nixosTests.cosmic-noxwayland
 
-- calf
-- easyeffects
-- gnomeExtensions.easyeffects-preset-selector
-- pulseeffects-legacy
+  :white_check_mark: 44 packages built:
+
+- cosmic-app-library
+- cosmic-applets
+- cosmic-bg
+- cosmic-comp
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-applet-sysinfo
+- cosmic-ext-applet-weather
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-icons
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-monitor
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-randr
+- cosmic-reader
+- cosmic-screenshot
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-sound-theme
+- cosmic-store
+- cosmic-term
+- cosmic-wallpapers
+- cosmic-workspaces-epoch
+- examine
+- forecast
+- libcosmicAppHook
+- miro
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
