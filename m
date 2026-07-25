@@ -1,32 +1,34 @@
-From: "avhb" <avhb@users.noreply.github.com>
+From: "avhb" <66175168+avhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] filen-cli-rs: init at 0.2.7
-Date: Sat, 25 Jul 2026 02:13:07 +0000
-Message-ID: <545467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add avhb
+Date: Sat, 25 Jul 2026 02:13:08 +0000
+Message-ID: <545467.patch.c01f82de46f1@nixpkgs.nixlore.dev>
+In-Reply-To: <545467@nixpkgs.nixlore.dev>
+References: <545467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545467/commits/c01f82de46f1d123bab22c223e3ddb2cea6a5b44
 X-GitHub-Login: avhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests
-  - [ ] Package tests
-  - [ ] Tests in lib/tests or pkgs/test
-- [ ] Ran nixpkgs-review on this PR
-- [x] Tested basic functionality of all binary files, usually in ./result/bin/
-- [ ] Nixpkgs Release Notes
-- [ ] NixOS Release Notes
-- [x] Fits CONTRIBUTING.md
-- [x] Follows the automation/AI policy
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545467
-base-commit: 6d37c01148921d4134814a484b84f9d41c206f39
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9c17a6897e42..04d64dadcc4e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2851,6 +2851,11 @@
+     githubId = 1222;
+     name = "Aaron VonderHaar";
+   };
++  avhb = {
++    name = "avhb";
++    github = "avhb";
++    githubId = 66175168;
++  };
+   aviallon = {
+     email = "antoine-nixos@lesviallon.fr";
+     github = "aviallon";
