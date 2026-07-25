@@ -1,27 +1,15 @@
-From: "nelind3" <nelind3@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polonium: 1.2.0 -> 1.2.1
-Date: Sat, 25 Jul 2026 22:07:45 +0000
-Message-ID: <545536.c5080774181@nixpkgs.nixlore.dev>
-In-Reply-To: <545536@nixpkgs.nixlore.dev>
-References: <545536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fstar: fix build of z3-4.8.5 after setuptool update
+Date: Sat, 25 Jul 2026 22:09:27 +0000
+Message-ID: <545244.c5080779369@nixpkgs.nixlore.dev>
+In-Reply-To: <545244@nixpkgs.nixlore.dev>
+References: <545244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545536#issuecomment-5080774181
-X-GitHub-Login: nelind3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545244#issuecomment-5080779369
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 545536`
-Commit: `bb213d9d4a2bcb94e45b3db34aa8a90ede1625ce`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- polonium
+@ofborg build fstar
