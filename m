@@ -1,45 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.general-sam: 1.0.4.post0 -> 1.0.5
-Date: Sat, 25 Jul 2026 17:50:04 +0000
-Message-ID: <545698.patch.09a0c4f7e6ad@nixpkgs.nixlore.dev>
-In-Reply-To: <545698@nixpkgs.nixlore.dev>
-References: <545698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcli: 2.11.0 -> 2.12.0, point to sourcehut, use finalAttrs
+Date: Sat, 25 Jul 2026 17:53:28 +0000
+Message-ID: <545660.c5079680838@nixpkgs.nixlore.dev>
+In-Reply-To: <545660@nixpkgs.nixlore.dev>
+References: <545660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545698/commits/09a0c4f7e6ad69d6ff38981b93dee7c8ce481ac4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545660#issuecomment-5079680838
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/general-sam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/general-sam/default.nix b/pkgs/development/python-modules/general-sam/default.nix
-index 955c9df7a6cb..d92bc3943beb 100644
---- a/pkgs/development/python-modules/general-sam/default.nix
-+++ b/pkgs/development/python-modules/general-sam/default.nix
-@@ -10,19 +10,19 @@
- 
- buildPythonPackage rec {
-   pname = "general-sam";
--  version = "1.0.4.post0";
-+  version = "1.0.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ModelTC";
-     repo = "general-sam-py";
-     rev = "v${version}";
--    hash = "sha256-bpJL6kpcpMWNNUOSLUnRLsAi7yp3fl0WKzvfXiGwYeE=";
-+    hash = "sha256-/hfq14oFNPhPrhjlIDCyjMfdCuhMdKZ5DBc/nlEQKno=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-kmc1sGlSTQHdLaW7fDk0AmkEDmttEEljVEsc6inLRuw=";
-+    hash = "sha256-8uUCe/isN1qos8cBml16NOzUYHfr94G/GzllQt/5vWg=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 545660`
+Commit: [`f8f49559bfaba2bfe7eb090805e417ff2275dedf`](https://github.com/NixOS/nixpkgs/commit/f8f49559bfaba2bfe7eb090805e417ff2275dedf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f8f49559bfaba2bfe7eb090805e417ff2275dedf..pull/545660/head))
+Merge: [`1f18806f2e3b47b737e2f4d3a5617534d92b3945`](https://github.com/NixOS/nixpkgs/commit/1f18806f2e3b47b737e2f4d3a5617534d92b3945)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/30168399662/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- gcli
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gcli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gcli
