@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xaltsc" <xaltsc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk2: set meta.problems
-Date: Thu, 23 Jul 2026 23:25:50 +0000
-Message-ID: <523738.c5064513000@nixpkgs.nixlore.dev>
-In-Reply-To: <523738@nixpkgs.nixlore.dev>
-References: <523738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "nixos/nixpkgs.config: make use of the module defined in config
+Date: Sat, 25 Jul 2026 17:07:48 +0000
+Message-ID: <523622.c5079412267@nixpkgs.nixlore.dev>
+In-Reply-To: <523622@nixpkgs.nixlore.dev>
+References: <523622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523738#issuecomment-5064513000
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523622#issuecomment-5079412267
+X-GitHub-Login: xaltsc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since it doesn't look like this approach will work, I suggest we go ahead and implement my proposal to turn gtk2 into an empty shell: https://github.com/NixOS/nixpkgs/pull/545066
+I'm not at the reviewing point yet, but please rebase and solve the merge conflict that was introduced a week ago.
