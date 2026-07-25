@@ -1,15 +1,15 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: rename python package from sagelib to sagemath
-Date: Sat, 25 Jul 2026 19:28:30 +0000
-Message-ID: <545640.c5080251957@nixpkgs.nixlore.dev>
-In-Reply-To: <545640@nixpkgs.nixlore.dev>
-References: <545640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustfs: 1.0.0-beta.10 -> 1.0.0-beta.11
+Date: Sat, 25 Jul 2026 19:29:02 +0000
+Message-ID: <545692.merged.1785007742@nixpkgs.nixlore.dev>
+In-Reply-To: <545692@nixpkgs.nixlore.dev>
+References: <545692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545640#issuecomment-5080251957
-X-GitHub-Login: t0yv0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545692
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into master as 7b130a7b75349d5a7de37784cff9da88dab34ce3.
