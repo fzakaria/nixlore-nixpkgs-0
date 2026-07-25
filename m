@@ -1,50 +1,37 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 10063 -> 10121
-Date: Sat, 25 Jul 2026 12:52:19 +0000
-Message-ID: <545597.patch.2efbe86bc808@nixpkgs.nixlore.dev>
-In-Reply-To: <545597@nixpkgs.nixlore.dev>
-References: <545597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.thewatchman: disable timing sensitive test
+Date: Sat, 25 Jul 2026 12:53:12 +0000
+Message-ID: <545584.c5078550700@nixpkgs.nixlore.dev>
+In-Reply-To: <545584@nixpkgs.nixlore.dev>
+References: <545584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545597/commits/2efbe86bc8088ba17d56bd274541d31ada21dd9d
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545584#issuecomment-5078550700
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ggml-org/llama.cpp/compare/b10063...b10107
----
- pkgs/by-name/ll/llama-cpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 23d9e48f3ef4..04a0371f9a2d 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -80,7 +80,7 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "10063";
-+  version = "10121";
- 
-   outputs = [
-     "out"
-@@ -91,7 +91,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = "b${finalAttrs.version}";
--    hash = "sha256-mkvRK5vn0qK6iE8kMyN9Zo/zaaaKTzp6WV9QfrKrHWc=";
-+    hash = "sha256-9joXzqqWrNnVzgo5GrOIN6+hxIUS1Kdg4KfLQbNmjYo=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > $out/COMMIT
-@@ -124,7 +124,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     ++ [ openssl ];
- 
-   npmRoot = "tools/ui";
--  npmDepsHash = "sha256-6s9skw1wzEfm9QKktTqea3J+oudQAsS6O2VnZEMXAdw=";
-+  npmDepsHash = "sha256-B7uEynAG70a3xauBKc20RuFa9cnWaWzVBCh+LPLBnIM=";
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src patches;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 545584`
+Commit: [`6685ba359d19903f720a8f7e1d56fcc842389034`](https://github.com/NixOS/nixpkgs/commit/6685ba359d19903f720a8f7e1d56fcc842389034) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6685ba359d19903f720a8f7e1d56fcc842389034..pull/545584/head))
+Merge: [`cbead2f4015863de638b91cc3e26c78b6f46250f`](https://github.com/NixOS/nixpkgs/commit/cbead2f4015863de638b91cc3e26c78b6f46250f)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30158626495/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.thewatchman
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.thewatchman
