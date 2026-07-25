@@ -1,12 +1,12 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pysimplesoap: migrate to pyproject
-Date: Sat, 25 Jul 2026 13:20:43 +0000
-Message-ID: <543346.c5078634462@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 13:21:17 +0000
+Message-ID: <543346.c5078636120@nixpkgs.nixlore.dev>
 In-Reply-To: <543346@nixpkgs.nixlore.dev>
 References: <543346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543346#issuecomment-5078634462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543346#issuecomment-5078636120
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 543346`
 Commit: `c504fe64e2e6e9d18b520ad763566bfe258c00bd`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :white_check_mark: 6 packages built:
 
