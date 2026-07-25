@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hey-mail: 1.3.3 -> 1.3.6
-Date: Sat, 25 Jul 2026 03:47:06 +0000
-Message-ID: <545479.patch.82a27d0ffdcf@nixpkgs.nixlore.dev>
-In-Reply-To: <545479@nixpkgs.nixlore.dev>
-References: <545479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] switch-to-configuration-ng: /etc/os-release should not be required
+Date: Sat, 25 Jul 2026 03:50:11 +0000
+Message-ID: <545466.r4778316708@nixpkgs.nixlore.dev>
+In-Reply-To: <545466@nixpkgs.nixlore.dev>
+References: <545466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545479/commits/82a27d0ffdcf82049933f2d6ba31b2e9afd88350
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545466#pullrequestreview-4778316708
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hey-mail/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/he/hey-mail/package.nix b/pkgs/by-name/he/hey-mail/package.nix
-index 26c2a482e23d..bee1c1725011 100644
---- a/pkgs/by-name/he/hey-mail/package.nix
-+++ b/pkgs/by-name/he/hey-mail/package.nix
-@@ -94,12 +94,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hey-mail";
--  version = "1.3.3";
--  rev = "31";
-+  version = "1.3.6";
-+  rev = "33";
- 
-   src = fetchurl {
-     url = "https://api.snapcraft.io/api/v1/snaps/download/lfWUNpR7PrPGsDfuxIhVxbj0wZHoH7bK_${finalAttrs.rev}.snap";
--    hash = "sha512-0KhmZ1xkEPuuzukeKbWW7jeNh2TOINMnOtuwpZQIM7sgDhCSl2DEZnguEKY2DvGNTTQxVWSZcuU/KSSblqIE4Q==";
-+    hash = "sha512-UVutihbA/CDPefCqiJtSbHSWDZj5yHGAEpVO9kd/a72DEszcUid7Xg5HzDQYifDEXyP//AfLFP1rAa058K2SNg==";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
