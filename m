@@ -1,35 +1,49 @@
-From: "Sakurai Momoka" <sakumomo@proton.me>
+From: "tallesCoelho" <tallesCoelho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tetrd: document 26.11 breaking changes
-Date: Sat, 25 Jul 2026 18:03:27 +0000
-Message-ID: <545701.patch.3c59f046803b@nixpkgs.nixlore.dev>
-In-Reply-To: <545701@nixpkgs.nixlore.dev>
-References: <545701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] megasync: add tallesCoelho as maintainer
+Date: Sat, 25 Jul 2026 18:03:33 +0000
+Message-ID: <545702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545701/commits/3c59f046803b50e1a14a2b58163282b8a4634054
-X-GitHub-Login: sakuumomo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545702
+X-GitHub-Login: tallesCoelho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that services.tetrd no longer hijacks host resolv.conf, publishes
-DNS only via optional resolvconf, and requires the module for GUI/USB.
+Adding myself as a maintainer of `megasync`.
 
-Assisted-by: Grok 4.5 (xAI)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 450f2e754acd..a84be3fa00c6 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -117,6 +117,8 @@
-   and [containers-registries.conf(5)](https://github.com/containers/image/blob/main/docs/containers-registries.conf.5.md)
-   to migrate to the new configuration format.
- 
-+- [`services.tetrd`](#opt-services.tetrd.enable) no longer forces `networking.resolvconf.enable = false` or takes over host `/etc/resolv.conf`. Phone DNS is written to a private file under `/run/tetrd-dns/` and is published into resolvconf only when resolvconf is already enabled. The GUI needs this module (socket linker under `/run/wrappers` and USB rules via the `tetrd-usb` group + udev `uaccess`); prefer it over the app’s “run at startup” toggle, which does not work with the service’s DynamicUser. USB device nodes are restricted with a cgroup allow-list (`char-usb_device` and `/dev/net/tun`).
-+
- - When Avahi's mDNS resolver is enabled (`services.avahi.nssmdns4` or `services.avahi.nssmdns6`), only the minimal mDNS resolver is enabled by default to avoid adding a 5 second delay to every failed reverse hostname lookup (e.g., delaying ping by 5 seconds). The "full" mDNS resolver now remains disabled unless `services.avahi.nssmdnsFull` is also enabled. Users who have customized [`/etc/mdns.allow`](https://github.com/avahi/nss-mdns/tree/master#etcmdnsallow) to allow mDNS domains not ending `.local` must enable `services.avahi.nssmdnsFull` to continue to resolve such domains.
- 
- - String values passed to `services.phpfpm.settings`, `services.phpfpm.pools.<name>.phpEnv`, and `services.phpfpm.pools.<name>.settings` are now properly quoted and escaped, except for the `${}` syntax that is left as-is. If you are manually escaping these values, please adjust accordingly.
+GitHub: https://github.com/NixOS/nixpkgs/pull/545702
+base-commit: ec01aa24a0b29dc0d8dda783a0d4af5763c7d5f9
