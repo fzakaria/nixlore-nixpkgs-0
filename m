@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-container: 2.64.0 -> 2.65.0
-Date: Sat, 25 Jul 2026 02:27:38 +0000
-Message-ID: <528664.merged.1784946458@nixpkgs.nixlore.dev>
-In-Reply-To: <528664@nixpkgs.nixlore.dev>
-References: <528664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pappl: 1.4.10 -> 1.4.11
+Date: Sat, 25 Jul 2026 23:28:01 +0000
+Message-ID: <528597.merged.1785022081@nixpkgs.nixlore.dev>
+In-Reply-To: <528597@nixpkgs.nixlore.dev>
+References: <528597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528664
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528597
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1055989ba1432e82ff143d6485350a7dbc148df4.
+Merged into master as 025c5c6988ea7160806cc47983ca3653491adf54.
