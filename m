@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pulumi-python: Mark tests to be re-enabled with v3.255.0
-Date: Sat, 25 Jul 2026 13:34:30 +0000
-Message-ID: <545609.c5078678889@nixpkgs.nixlore.dev>
-In-Reply-To: <545609@nixpkgs.nixlore.dev>
-References: <545609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: avoid setting empty path segments into PATH
+Date: Sat, 25 Jul 2026 13:36:38 +0000
+Message-ID: <545560.merged.1784986598@nixpkgs.nixlore.dev>
+In-Reply-To: <545560@nixpkgs.nixlore.dev>
+References: <545560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545609#issuecomment-5078678889
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545560
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@untio11, now that you were added to `maintainers-list.nix`, you should soon receive an invite for the NixOS org.  Joining it would allow requesting your review etc.  ;3
+Merged into master as 827022194a7cf7e3949ec3ba1f06df3dd2e5c00a.
