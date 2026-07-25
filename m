@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wildergarden-maim: __structuredAttrs fix
-Date: Sat, 25 Jul 2026 22:14:17 +0000
-Message-ID: <545771.merged.1785017657@nixpkgs.nixlore.dev>
-In-Reply-To: <545771@nixpkgs.nixlore.dev>
-References: <545771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hedgedoc: 1.11.0 -> 1.11.1
+Date: Sat, 25 Jul 2026 22:15:31 +0000
+Message-ID: <545772.merged.1785017731@nixpkgs.nixlore.dev>
+In-Reply-To: <545772@nixpkgs.nixlore.dev>
+References: <545772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545771
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545772
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbccc899b577565ba5c0deb8f2a3485d7ac0ad78.
+Merged into release-26.05 as f52f5138416e42b61269d870336a3fe9a1cac4b7.
