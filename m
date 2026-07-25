@@ -1,17 +1,23 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.61 -> 0.0.63
-Date: Sat, 25 Jul 2026 15:22:14 +0000
-Message-ID: <544469.r4779504337@nixpkgs.nixlore.dev>
-In-Reply-To: <544469@nixpkgs.nixlore.dev>
-References: <544469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slskd: 0.24.5 -> 0.26.0
+Date: Sat, 25 Jul 2026 15:34:46 +0000
+Message-ID: <544340.rc3650430352@nixpkgs.nixlore.dev>
+In-Reply-To: <544340.patch.918cd8f1706c@nixpkgs.nixlore.dev>
+References: <544340@nixpkgs.nixlore.dev> <544340.patch.918cd8f1706c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544469#pullrequestreview-4779504337
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544340#discussion_r3650430352
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/web-apps/slskd.nix b/nixos/modules/services/web-apps/slskd.nix
+> @@ -145,7 +145,7 @@ in
+>                };
+>              };
+>  
+> -            global = {
+> +            transfers = {
 
-`nixosTests.simple-container` failed to type check
+Don't we need a mkRenamedOption here?
