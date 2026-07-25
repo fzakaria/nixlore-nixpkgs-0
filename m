@@ -1,89 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains.*: oss: mark as insecure; others: 2026.1.* -> 2026.2.0.*
-Date: Sat, 25 Jul 2026 21:26:08 +0000
-Message-ID: <545759.c5080645423@nixpkgs.nixlore.dev>
-In-Reply-To: <545759@nixpkgs.nixlore.dev>
-References: <545759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-shear: 1.13.2 -> 1.13.3
+Date: Sat, 25 Jul 2026 21:26:48 +0000
+Message-ID: <545700.c5080647487@nixpkgs.nixlore.dev>
+In-Reply-To: <545700@nixpkgs.nixlore.dev>
+References: <545700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545759#issuecomment-5080645423
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545700#issuecomment-5080647487
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@CathalMullan wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: CathalMullan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: CathalMullan is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 545759`
-Commit: [`03631f803df578002d3a98b1b18800b9e3d9d3c8`](https://github.com/NixOS/nixpkgs/commit/03631f803df578002d3a98b1b18800b9e3d9d3c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03631f803df578002d3a98b1b18800b9e3d9d3c8..pull/545759/head))
-Merge: [`ce676ba1902be7c05b18e38b6c160425130cf96e`](https://github.com/NixOS/nixpkgs/commit/ce676ba1902be7c05b18e38b6c160425130cf96e)
-
-Triggered by @theCapypara (3512122)
-Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/30175202869/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 2 packages marked as broken and skipped:
-
-- jetbrains.idea-oss
-- jetbrains.pycharm-oss
-:white_check_mark: 13 packages built:
-
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages marked as broken and skipped:
-
-- jetbrains.idea-oss
-- jetbrains.pycharm-oss
-:white_check_mark: 13 packages built:
-
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 12 packages built:
-
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
