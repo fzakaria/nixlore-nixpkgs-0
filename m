@@ -1,28 +1,42 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] thunderbird-153: init at 153.0.1esr; thunderbird-latest: 152.0.1 -> 153.0
-Date: Sat, 25 Jul 2026 02:49:18 +0000
-Message-ID: <545320.c5076527789@nixpkgs.nixlore.dev>
-In-Reply-To: <545320@nixpkgs.nixlore.dev>
-References: <545320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nftables: fix version & modernize
+Date: Sat, 25 Jul 2026 02:51:13 +0000
+Message-ID: <545471.c5076535202@nixpkgs.nixlore.dev>
+In-Reply-To: <545471@nixpkgs.nixlore.dev>
+References: <545471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545320#issuecomment-5076527789
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545471#issuecomment-5076535202
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-Command: `nixpkgs-review pr 545320`
-Commit: `051e8ab4b16f51b5e2cc3aa4277b0bc0e80c945a`
+Command: `nixpkgs-review pr 545471`
+Commit: [`c40e052b8e3989dd4c6d3883c315ad886d74ca77`](https://github.com/NixOS/nixpkgs/commit/c40e052b8e3989dd4c6d3883c315ad886d74ca77) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c40e052b8e3989dd4c6d3883c315ad886d74ca77..pull/545471/head))
+Merge: [`fe9c4f8354a17c076d75533d8e67fb7817346cb7`](https://github.com/NixOS/nixpkgs/commit/fe9c4f8354a17c076d75533d8e67fb7817346cb7)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/30141078542/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 4 packages built:
 
-  :white_check_mark: 2 packages built:
+- firewalld
+- firewalld-gui
+- python313Packages.nftables
+- python314Packages.nftables
 
-- thunderbird-153-unwrapped (thunderbirdPackages.thunderbird-153)
-- thunderbird-unwrapped (thunderbird-latest-unwrapped, thunderbirdPackages.thunderbird, thunderbirdPackages.thunderbird-latest)
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- firewalld
+- firewalld-gui
+- python313Packages.nftables
+- python314Packages.nftables
