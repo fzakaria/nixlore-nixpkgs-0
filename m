@@ -1,19 +1,44 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monotone, fetchmtn: drop
-Date: Sat, 25 Jul 2026 21:48:04 +0000
-Message-ID: <545610.c5080712812@nixpkgs.nixlore.dev>
-In-Reply-To: <545610@nixpkgs.nixlore.dev>
-References: <545610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-bot-api: 10.1 -> 10.2
+Date: Sat, 25 Jul 2026 21:54:48 +0000
+Message-ID: <545760.c5080733167@nixpkgs.nixlore.dev>
+In-Reply-To: <545760@nixpkgs.nixlore.dev>
+References: <545760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545610#issuecomment-5080712812
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545760#issuecomment-5080733167
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, first of all 12 years is also false. There is even a Botan3 compat update from an upstream developer, which I haven't yet got around to including.
+## :white_check_mark: `nixpkgs-review` result
 
-And on the one hand, this is a tool useful for access to archived data, on the other hand, there is not much choice in DVCS passing the basic durability expectations under power-loss conditions (git fails it hard on filesystems in mainline kernel now, as opposed to the more robust old-time version of ext3), so while I support removing monotone support from ikiwiki and dropping fetchmtn as no longer used, I object to removal of monotone proper.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-Now that it is fully summer break (the first day of fully summer break here; hopefully the foirest fires nearby will not become my problem) I guess I can look into replacing PCRE version (unlike Botan, auditing for problematic and non-problematic parts of the library seems harder than just updating the calls)
+Command: `nixpkgs-review pr 545760`
+Commit: [`bcf4cf6bd46f79219ff7f48454171abdb18293b3`](https://github.com/NixOS/nixpkgs/commit/bcf4cf6bd46f79219ff7f48454171abdb18293b3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bcf4cf6bd46f79219ff7f48454171abdb18293b3..pull/545760/head))
+Merge: [`ddbae4d5a33bdba1c60ec4fec300f0223fe512b9`](https://github.com/NixOS/nixpkgs/commit/ddbae4d5a33bdba1c60ec4fec300f0223fe512b9)
+
+Logs: https://github.com/nartsisss/nixpkgs-review-gha/actions/runs/30175513186/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- telegram-bot-api
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- telegram-bot-api
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- telegram-bot-api
