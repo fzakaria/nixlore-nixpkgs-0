@@ -1,21 +1,44 @@
-From: "iopq" <iopq@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xray: 26.9.9 -> 26.10.29
-Date: Sat, 25 Jul 2026 11:06:52 +0000
-Message-ID: <491310.c5078258493@nixpkgs.nixlore.dev>
-In-Reply-To: <491310@nixpkgs.nixlore.dev>
-References: <491310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-mcp: init at 3.0.0-beta.10
+Date: Sat, 25 Jul 2026 15:41:25 +0000
+Message-ID: <491453.c5079102130@nixpkgs.nixlore.dev>
+In-Reply-To: <491453@nixpkgs.nixlore.dev>
+References: <491453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491310#issuecomment-5078258493
-X-GitHub-Login: iopq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491453#issuecomment-5079102130
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @iopq anything wrong with this PR?
-> 
-> 26.3.27 is from Mar 27 Fore example its missing [XTLS/Xray-core#6366](https://github.com/XTLS/Xray-core/pull/6366)
-> 
-> Do you thing it's wrong to update the unstable?
+## :white_check_mark: `nixpkgs-review` result
 
-The only thing is you would have to check what the changes are by going through all of the commits because there's no official change log
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 491453`
+Commit: [`83419e790f38be5dd1088737199945d8bb518850`](https://github.com/NixOS/nixpkgs/commit/83419e790f38be5dd1088737199945d8bb518850) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83419e790f38be5dd1088737199945d8bb518850..pull/491453/head))
+Merge: [`c76572403ca34e4a0edf1e341c274afa31190796`](https://github.com/NixOS/nixpkgs/commit/c76572403ca34e4a0edf1e341c274afa31190796)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30163949113/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- azure-mcp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- azure-mcp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- azure-mcp
