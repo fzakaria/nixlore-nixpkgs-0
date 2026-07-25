@@ -1,15 +1,17 @@
-From: "rohan-datar" <rohan-datar@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.44.0 -> 0.45.0
-Date: Sat, 25 Jul 2026 18:08:00 +0000
-Message-ID: <545669.c5079739582@nixpkgs.nixlore.dev>
-In-Reply-To: <545669@nixpkgs.nixlore.dev>
-References: <545669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edopro: Fix passthru.updateScript
+Date: Sat, 25 Jul 2026 18:10:19 +0000
+Message-ID: <545645.c5079755835@nixpkgs.nixlore.dev>
+In-Reply-To: <545645@nixpkgs.nixlore.dev>
+References: <545645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545669#issuecomment-5079739582
-X-GitHub-Login: rohan-datar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545645#issuecomment-5079755835
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested locally on Darwin as well. PR looks good!
+Iunno, maybe a change in the GitHub REST API (I think there are different versions of it you can access) or in the githubkit library? If you open https://api.github.com/repos/edo9300/edopro/tags rn, then the first tag returned is that `old-core` one.
+
+¯\\\_(ツ)\_/¯
