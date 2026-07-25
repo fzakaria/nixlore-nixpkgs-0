@@ -1,22 +1,49 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: (how) Should we remove Monotone?
-Date: Sat, 25 Jul 2026 13:30:05 +0000
-Message-ID: <545607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocelot-desktop: avoid putting empty segments in PATH and LD_LIBRARY_PATH
+Date: Sat, 25 Jul 2026 13:30:14 +0000
+Message-ID: <545608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545607
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545608
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've [packaged Monotone](https://search.nixos.org/packages?channel=unstable&query=monotone) and it's a dead CVS package with no upstream activity for ~21~ 12 years! So normally it easily fits the criteria and I'd just send an PR to drop it from nixpkgs. (I initially stumbled upon this as part of removing pcre https://github.com/NixOS/nixpkgs/issues/356387)
+Only Darwin can be impacted and aarch64 is marked as badPlatorms, mainly doing the change for 26.05.
 
-But there's also a [fetcher](https://github.com/NixOS/nixpkgs/tree/master/pkgs/build-support/fetchmtn), so I'm wondering if I can just drop it, or if we need to do anything special? There's nothing that internally makes use of the fetcher, so it's an easy removal in that regard.
+## Things done
 
-Any advice?
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-cc @7c6f434c
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/545607
+GitHub: https://github.com/NixOS/nixpkgs/pull/545608
+base-commit: 335d4b802d64e384440ecd48d3cbcc65b263a829
