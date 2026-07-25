@@ -1,57 +1,49 @@
-From: "dramforever" <dramforever@live.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv-bootstrap-tools: Fix lib*_asneeded problem on gcc16
-Date: Sat, 25 Jul 2026 16:12:17 +0000
-Message-ID: <545658.patch.cd01953447f1@nixpkgs.nixlore.dev>
-In-Reply-To: <545658@nixpkgs.nixlore.dev>
-References: <545658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imgcrypt: 1.1.10 -> 2.0.2
+Date: Sat, 25 Jul 2026 16:12:36 +0000
+Message-ID: <545659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545658/commits/cd01953447f1d35c6dcbb97451db1bd813c13cda
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545659
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 16 added and starts using -latomic_asneeded and -lgcc_s_asneeded to
-pull in the corresponding libraries as if --as-needed. Add these linker
-scripts.
+update to 2.0.2
 
-After fixing this, gcc in turn wants libatomic, so reuse the existing
-line copying it for riscv, and use it for all platforms.
+## Things done
 
-See https://gcc.gnu.org/bugzilla/show_bug.cgi?id=123650 for why this was
-added.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/stdenv/linux/stdenv-bootstrap-tools.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/stdenv/linux/stdenv-bootstrap-tools.nix b/pkgs/stdenv/linux/stdenv-bootstrap-tools.nix
-index eb052a915ba2..7156fd7dba52 100644
---- a/pkgs/stdenv/linux/stdenv-bootstrap-tools.nix
-+++ b/pkgs/stdenv/linux/stdenv-bootstrap-tools.nix
-@@ -135,6 +135,9 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -d ${bootGCC.lib}/lib/libstdc++.so* $out/lib
-     cp -d ${bootGCC.out}/lib/libssp.a* $out/lib
-     cp -d ${bootGCC.out}/lib/libssp_nonshared.a $out/lib
-+    cp -d ${bootGCC.lib}/lib/libgcc_s_asneeded.so $out/lib
-+    cp -d ${bootGCC.lib}/lib/libatomic_asneeded.so $out/lib
-+    cp -d ${bootGCC.out}/lib/libatomic.a* $out/lib
-     cp -rd ${bootGCC.out}/lib/gcc $out/lib
-     chmod -R u+w $out/lib
-     rm -f $out/lib/gcc/*/*/include*/linux
-@@ -156,15 +159,6 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -d ${mpfr.out}/lib/libmpfr*.so* $out/lib
-     cp -d ${libmpc.out}/lib/libmpc*.so* $out/lib
-     cp -d ${zlib.out}/lib/libz.so* $out/lib
--
--  ''
--  + lib.optionalString (stdenv.hostPlatform.isRiscV) ''
--    # libatomic is required on RiscV platform for C/C++ atomics and pthread
--    # even though they may be translated into native instructions.
--    cp -d ${bootGCC.out}/lib/libatomic.a* $out/lib
--
--  ''
--  + ''
-     cp -d ${bzip2.out}/lib/libbz2.so* $out/lib
- 
-     # Copy binutils.
+GitHub: https://github.com/NixOS/nixpkgs/pull/545659
+base-commit: c41ff93dadb3e7514ac1dd4dd720b86714872be5
