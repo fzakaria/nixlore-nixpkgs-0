@@ -1,39 +1,41 @@
-From: "Mynacol" <git@mynacol.xyz>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] deno: de-vendor lcms2
-Date: Sat, 25 Jul 2026 15:10:45 +0000
-Message-ID: <545634.patch.758cb24c4c37@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] deno: de-vendor zlib
+Date: Sat, 25 Jul 2026 15:10:46 +0000
+Message-ID: <545634.patch.c5c5d1c84763@nixpkgs.nixlore.dev>
 In-Reply-To: <545634@nixpkgs.nixlore.dev>
 References: <545634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545634/commits/758cb24c4c37a88bf19aa2fa627e08a0f9a7c3eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545634/commits/c5c5d1c84763a3b04576eb7d107266e228729126
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/deno/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/de/deno/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index 64b6ca5a23a6..5a8a92767de4 100644
+index 5a8a92767de4..c4fcb50fda5f 100644
 --- a/pkgs/by-name/de/deno/package.nix
 +++ b/pkgs/by-name/de/deno/package.nix
-@@ -15,6 +15,7 @@
-   sqlite,
-   pkg-config,
-   zstd,
-+  lcms2,
-   lld,
-   writableTmpDirAsHomeHook,
+@@ -71,8 +71,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     zstd
+   ];
  
-@@ -110,6 +111,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   env.LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
-   # de-vendor zstd
-   env.ZSTD_SYS_USE_PKG_CONFIG = true;
-+  # de-vendor lcms2
-+  env.LCMS2_LIB_DIR = lib.makeLibraryPath [ lcms2 ];
+-  # uses zlib-ng but can't dynamically link yet
+-  # https://github.com/rust-lang/libz-sys/issues/158
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+     # for tomlq to adjust Cargo.toml
+@@ -97,9 +95,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   # Don't run checks on hydra as they've been observed to be flakey for us and
-   # other distros CI: https://gitlab.alpinelinux.org/alpine/aports/-/blob/bec8b026686323b496365b825ad14fdf4473adf2/community/deno/APKBUILD#L79
+   # Disable the default feature `upgrade` (which controls the self-update subcommand and update checks)
+   buildNoDefaultFeatures = true;
+-  buildFeatures = [
+-    "__vendored_zlib_ng"
+-  ];
+ 
+   # work around "error: unknown warning group '-Wunused-but-set-parameter'"
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-unknown-warning-option";
