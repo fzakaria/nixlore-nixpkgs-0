@@ -1,17 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "rohan-datar" <rohan-datar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmap: 0.3.3 -> 0.4.0
-Date: Sat, 25 Jul 2026 18:05:26 +0000
-Message-ID: <545657.r4779839818@nixpkgs.nixlore.dev>
-In-Reply-To: <545657@nixpkgs.nixlore.dev>
-References: <545657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.44.0 -> 0.45.0
+Date: Sat, 25 Jul 2026 18:08:00 +0000
+Message-ID: <545669.c5079739582@nixpkgs.nixlore.dev>
+In-Reply-To: <545669@nixpkgs.nixlore.dev>
+References: <545669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545657#pullrequestreview-4779839818
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545669#issuecomment-5079739582
+X-GitHub-Login: rohan-datar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+Tested locally on Darwin as well. PR looks good!
