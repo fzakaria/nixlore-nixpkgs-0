@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bcachefs-tools: Fetch patch to fix compile-time assertion failure on big-endian
-Date: Sat, 25 Jul 2026 20:12:50 +0000
-Message-ID: <545733.closed.1785010370@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 20:12:51 +0000
+Message-ID: <545733.reopened.1785010371@nixpkgs.nixlore.dev>
 In-Reply-To: <545733@nixpkgs.nixlore.dev>
 References: <545733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
