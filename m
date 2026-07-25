@@ -1,42 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nftables: fix version & modernize
-Date: Sat, 25 Jul 2026 02:51:13 +0000
-Message-ID: <545471.c5076535202@nixpkgs.nixlore.dev>
-In-Reply-To: <545471@nixpkgs.nixlore.dev>
-References: <545471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenv: 4.14.8 -> 4.15.1
+Date: Sat, 25 Jul 2026 02:56:55 +0000
+Message-ID: <545251.merged.1784948215@nixpkgs.nixlore.dev>
+In-Reply-To: <545251@nixpkgs.nixlore.dev>
+References: <545251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545471#issuecomment-5076535202
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545251
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
-
-Command: `nixpkgs-review pr 545471`
-Commit: [`c40e052b8e3989dd4c6d3883c315ad886d74ca77`](https://github.com/NixOS/nixpkgs/commit/c40e052b8e3989dd4c6d3883c315ad886d74ca77) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c40e052b8e3989dd4c6d3883c315ad886d74ca77..pull/545471/head))
-Merge: [`fe9c4f8354a17c076d75533d8e67fb7817346cb7`](https://github.com/NixOS/nixpkgs/commit/fe9c4f8354a17c076d75533d8e67fb7817346cb7)
-
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/30141078542/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- firewalld
-- firewalld-gui
-- python313Packages.nftables
-- python314Packages.nftables
-
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- firewalld
-- firewalld-gui
-- python313Packages.nftables
-- python314Packages.nftables
+Merged into master as c2d648625cd0c18a803a392855ce184514efe379.
