@@ -1,55 +1,57 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] freenet-core: init at 0.2.135
-Date: Sat, 25 Jul 2026 16:37:56 +0000
-Message-ID: <545671.patch.7678d51bb837@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] freenet-riverctl: init at 0.2.16
+Date: Sat, 25 Jul 2026 16:37:57 +0000
+Message-ID: <545671.patch.50c13f78d76e@nixpkgs.nixlore.dev>
 In-Reply-To: <545671@nixpkgs.nixlore.dev>
 References: <545671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545671/commits/7678d51bb837fe5df89b19d5c77041a8fd7b3be8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545671/commits/50c13f78d76e98385ece1ceba65333f5360c4e7d
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/freenet-core/package.nix | 57 ++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/fr/freenet-core/package.nix
+ pkgs/by-name/fr/freenet-riverctl/package.nix | 54 ++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/fr/freenet-riverctl/package.nix
 
-diff --git a/pkgs/by-name/fr/freenet-core/package.nix b/pkgs/by-name/fr/freenet-core/package.nix
+diff --git a/pkgs/by-name/fr/freenet-riverctl/package.nix b/pkgs/by-name/fr/freenet-riverctl/package.nix
 new file mode 100644
-index 000000000000..9695a5e8f999
+index 000000000000..d1d9c35d6a8d
 --- /dev/null
-+++ b/pkgs/by-name/fr/freenet-core/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/fr/freenet-riverctl/package.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
 +  rustPlatform,
++  fetchFromGitHub,
 +  pkg-config,
 +  openssl,
-+  versionCheckHook,
 +  rustc,
++  versionCheckHook,
 +  nix-update-script,
 +}:
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "freenet-core";
-+  version = "0.2.135";
++  pname = "freenet-riverctl";
++  version = "0.2.16";
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "freenet";
-+    repo = "freenet-core";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-mmPuq9t20TXjJO78C12gJr6mOK44QfZ8Kq3/ePdle0g=";
++    repo = "river";
++    tag = "riverctl-v${finalAttrs.version}";
++    hash = "sha256-ruDIbsIKEbfGIcxdwih/ye+sLHvxRFO9Ddghr40L0Qc=";
 +  };
 +
-+  cargoHash = "sha256-JMzYfn7IFRB1Jq5ME/6QIHuIbuYqzPLV4TYwdtEcIiU=";
++  cargoHash = "sha256-oQwbnAkGifnzHyRes91ay/w/zcXmbTzNDfyx3dCYJCQ=";
 +
-+  cargoBuildFlags = [ "--package=freenet" ];
++  # This integration test needs a sibling freenet-core workspace checkout
++  postPatch = ''
++    rm cli/tests/message_flow.rs
++  '';
 +
 +  nativeBuildInputs = [ pkg-config ];
 +  buildInputs = [ openssl ];
@@ -57,26 +59,21 @@ index 000000000000..9695a5e8f999
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  doInstallCheck = true;
 +
-+  postPatch = ''
-+    substituteInPlace crates/core/build.rs \
-+      --replace-fail 'chrono::Utc::now()' \
-+        'chrono::TimeZone::timestamp_opt(&chrono::Utc, '$SOURCE_DATE_EPOCH', 0).unwrap()'
-+  '';
++  cargoBuildFlags = [ "--package=riverctl" ];
++  cargoTestFlags = [ "--package=riverctl" ];
 +
-+  # So many of the tests require network connectivity that it isn't
-+  # worth trying to skip specific ones
-+  doCheck = false;
-+
-+  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=riverctl-v([\\d.]+)" ];
++  };
 +
 +  meta = {
-+    description = "Peer-to-peer platform for decentralized applications";
-+    homepage = "https://freenet.org/";
++    description = "Command-line client for driving River rooms";
++    homepage = "https://freenet.org/river/";
 +    donationPage = "https://freenet.org/donate/";
-+    changelog = "https://github.com/freenet/freenet-core/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.agpl3Only;
++    changelog = "https://github.com/freenet/river/releases/tag/riverctl-v${finalAttrs.version}";
++    license = lib.licenses.lgpl3Only;
 +    maintainers = [ lib.maintainers.skyesoss ];
-+    mainProgram = "freenet";
++    mainProgram = "riverctl";
 +    inherit (rustc.meta) platforms;
 +  };
 +})
