@@ -1,27 +1,41 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.ron: init
-Date: Wed, 22 Jul 2026 03:11:35 +0000
-Message-ID: <440544.rc3627156627@nixpkgs.nixlore.dev>
-In-Reply-To: <440544.rc3627031257@nixpkgs.nixlore.dev>
-References: <440544@nixpkgs.nixlore.dev> <440544.rc3627031257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flux-build: init at 3.0.10
+Date: Sat, 25 Jul 2026 15:29:39 +0000
+Message-ID: <440282.c5079061501@nixpkgs.nixlore.dev>
+In-Reply-To: <440282@nixpkgs.nixlore.dev>
+References: <440282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440544#discussion_r3627156627
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440282#issuecomment-5079061501
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/ron.nix b/lib/ron.nix
-> @@ -0,0 +1,741 @@
-> [...]
-> +    options
-> +    : Options attribute set containing:
-> +      - `indent`: Indentation string to use (defaults to empty string, which uses 4 spaces per level)
-> +
-> +    value
-> +    : The Nix value to convert to RON format
-> +  */
-> +  toRON =
+## `nixpkgs-review` result
 
-There is no package for that currently, I can probably create it just fine, but not sure how better that would be
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 440282`
+Commit: `95d4c6bc0b9baf044bc9dff10830c519c8afe093`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flux-build
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flux-build
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- flux-build
