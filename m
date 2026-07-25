@@ -1,50 +1,92 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.05] shell: pin a Nixpkgs that supports x86_64-darwin
-Date: Sat, 25 Jul 2026 01:47:47 +0000
-Message-ID: <545461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] workflows: appease zizmor by installing npm pkgs from lockfile
+Date: Sat, 25 Jul 2026 01:47:48 +0000
+Message-ID: <545461.patch.e6d3bf57d610@nixpkgs.nixlore.dev>
+In-Reply-To: <545461@nixpkgs.nixlore.dev>
+References: <545461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545461/commits/e6d3bf57d610e3a877ff315684a82cb17a932842
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **workflows: appease zizmor by installing npm pkgs from lockfile** (from #544224)
-- **shell: pin a Nixpkgs that supports x86_64-darwin** (from #545390)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 4a45de05bdaf305a8f18cc61b114e6f3580cad46)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545461
-base-commit: 2576004e669df7918fd24ea0ab3a9acb8272b06d
+ .github/workflows/bot.yml          | 3 ++-
+ .github/workflows/check.yml        | 3 ++-
+ .github/workflows/teams.yml        | 3 ++-
+ ci/github-script/package-lock.json | 1 -
+ ci/github-script/package.json      | 4 +---
+ 5 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
+index aa05bd3e900f..29489f008140 100644
+--- a/.github/workflows/bot.yml
++++ b/.github/workflows/bot.yml
+@@ -49,7 +49,8 @@ jobs:
+             ci/github-script
+ 
+       - name: Install dependencies
+-        run: npm install @actions/artifact@6.2.1 bottleneck@2.19.5
++        run: npm ci --package-lock-only=false @actions/artifact bottleneck
++        working-directory: ci/github-script
+ 
+       # Use a GitHub App, because it has much higher rate limits: 12,500 instead of 5,000 req / hour.
+       - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index ddf9c2d78b2d..0fd3e4acfbc9 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -51,7 +51,8 @@ jobs:
+             ci/github-script
+ 
+       - name: Install dependencies
+-        run: npm install bottleneck@2.19.5
++        run: npm ci --package-lock-only=false bottleneck
++        working-directory: trusted/ci/github-script
+ 
+       - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+         if: github.event_name != 'pull_request' && vars.NIXPKGS_COMMIT_CHECK_CLIENT_ID
+diff --git a/.github/workflows/teams.yml b/.github/workflows/teams.yml
+index 09657b8049db..93c6d89e0a5d 100644
+--- a/.github/workflows/teams.yml
++++ b/.github/workflows/teams.yml
+@@ -38,7 +38,8 @@ jobs:
+             maintainers/github-teams.json
+ 
+       - name: Install dependencies
+-        run: npm install bottleneck@2.19.5
++        run: npm ci --package-lock-only=false bottleneck
++        working-directory: ci/github-script
+ 
+       - name: Synchronise teams
+         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+diff --git a/ci/github-script/package-lock.json b/ci/github-script/package-lock.json
+index 9e354e74ae46..a557931231b6 100644
+--- a/ci/github-script/package-lock.json
++++ b/ci/github-script/package-lock.json
+@@ -4,7 +4,6 @@
+   "requires": true,
+   "packages": {
+     "": {
+-      "name": "github-script",
+       "dependencies": {
+         "@actions/artifact": "6.2.1",
+         "@actions/core": "1.10.1",
+diff --git a/ci/github-script/package.json b/ci/github-script/package.json
+index 290ef068e90b..b5fb5e4a586a 100644
+--- a/ci/github-script/package.json
++++ b/ci/github-script/package.json
+@@ -2,9 +2,7 @@
+   "private": true,
+   "//": [
+     "Keep `@actions/core` and `@actions/github` in sync with",
+-    "https://github.com/actions/github-script/blob/main/package.json.",
+-    "Keep `@actions/artifact` and `bottleneck` in sync with",
+-    "`.github/workflows/bot.yml`."
++    "https://github.com/actions/github-script/blob/main/package.json."
+   ],
+   "dependencies": {
+     "@actions/artifact": "6.2.1",
