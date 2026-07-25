@@ -1,45 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] nginxModules.set-misc: test build with develkit
-Date: Sat, 25 Jul 2026 19:19:12 +0000
-Message-ID: <545717.patch.13642e6f8c69@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] nginxModules.njs: fix configure flags
+Date: Sat, 25 Jul 2026 19:19:13 +0000
+Message-ID: <545717.patch.7672ed9a5f85@nixpkgs.nixlore.dev>
 In-Reply-To: <545717@nixpkgs.nixlore.dev>
 References: <545717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545717/commits/13642e6f8c6960230ecf50e51da679c02001c9d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545717/commits/7672ed9a5f852e4b950747cbe18eb2853bc1ff6f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/nginx/modules/set-misc/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/servers/http/nginx/modules/njs/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/servers/http/nginx/modules/set-misc/package.nix b/pkgs/servers/http/nginx/modules/set-misc/package.nix
-index 9eaf8b2cb982..0f299ad65240 100644
---- a/pkgs/servers/http/nginx/modules/set-misc/package.nix
-+++ b/pkgs/servers/http/nginx/modules/set-misc/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   fetchFromGitHub,
-   mkNginxPlugin,
-+  nginx,
-+  nginxModules,
- }:
- 
- mkNginxPlugin (finalAttrs: {
-@@ -15,6 +17,13 @@ mkNginxPlugin (finalAttrs: {
-     hash = "sha256-jMMj3Ki1uSfQzagoB/O4NarxPjiaF9YRwjSKo+cgMxo=";
+diff --git a/pkgs/servers/http/nginx/modules/njs/package.nix b/pkgs/servers/http/nginx/modules/njs/package.nix
+index b75eca3078ea..a6b3af2f36ff 100644
+--- a/pkgs/servers/http/nginx/modules/njs/package.nix
++++ b/pkgs/servers/http/nginx/modules/njs/package.nix
+@@ -18,6 +18,12 @@ mkNginxPlugin (finalAttrs: {
+     hash = "sha256-Ee55QKaeZ0mYGKUroKr/AYGoOCakEonU483qkhmZdzU=";
    };
  
-+  passthru.tests.nginx = nginx.override {
-+    modules = [
-+      nginxModules.develkit
-+      finalAttrs.finalPackage
-+    ];
-+  };
++  preConfigure = ''
++    configureFlags="''${configureFlags/--add-module=*nginx-mod-${finalAttrs.pname}-${finalAttrs.version}/&/nginx}"
 +
-   meta = {
-     description = "Various set_xxx directives added to the rewrite module (md5/sha1, sql/json quoting and many more)";
-     homepage = "https://github.com/openresty/set-misc-nginx-module";
++    appendToVar configureFlags "--with-ld-opt=-lz"
++  '';
++
+   buildInputs = [
+     which
+     zlib
