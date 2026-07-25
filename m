@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-firmware: init
-Date: Sat, 25 Jul 2026 16:18:10 +0000
-Message-ID: <538983.merged.1784996290@nixpkgs.nixlore.dev>
-In-Reply-To: <538983@nixpkgs.nixlore.dev>
-References: <538983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mango: rename from mangowc
+Date: Sat, 25 Jul 2026 16:45:38 +0000
+Message-ID: <539030.r4779655907@nixpkgs.nixlore.dev>
+In-Reply-To: <539030@nixpkgs.nixlore.dev>
+References: <539030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538983
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539030#pullrequestreview-4779655907
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 997a0b100d1535837a3cf694e54df4a23f239daf.
+Approved.
+
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
