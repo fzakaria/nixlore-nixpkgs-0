@@ -1,17 +1,17 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-boot: use correct flag for EFI variables
-Date: Sat, 25 Jul 2026 19:53:43 +0000
-Message-ID: <544611.r4780056417@nixpkgs.nixlore.dev>
-In-Reply-To: <544611@nixpkgs.nixlore.dev>
-References: <544611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-pup: init at 1.7.0
+Date: Sat, 25 Jul 2026 19:56:22 +0000
+Message-ID: <544884.c5080344285@nixpkgs.nixlore.dev>
+In-Reply-To: <544884@nixpkgs.nixlore.dev>
+References: <544884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544611#pullrequestreview-4780056417
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544884#issuecomment-5080344285
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This duplicates #544884. It might be better to try to work with @deejayem instead of doing a new PR here.
 
-Reviewed-by: cvengler <cvengler@users.noreply.github.com>
+You linked to the wrong PR. It's a duplicate of https://github.com/NixOS/nixpkgs/pull/533338 which already has working tests. I've been trying to get it merged for over a month, but without success so far.
