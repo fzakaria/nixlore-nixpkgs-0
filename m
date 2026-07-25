@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.bitarray: 3.8.0 -> 3.10.1
-Date: Thu, 16 Jul 2026 05:58:40 +0000
-Message-ID: <437941.c4988691877@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 09:54:55 +0000
+Message-ID: <437941.c5078050765@nixpkgs.nixlore.dev>
 In-Reply-To: <437941@nixpkgs.nixlore.dev>
 References: <437941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437941#issuecomment-4988691877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437941#issuecomment-5078050765
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python3Packages.bitarray is: Efficient arrays of booleans
 
 meta.homepage for python3Packages.bitarray is: https://github.com/ilanschnell/bitarray
 
-meta.changelog for python3Packages.bitarray is: https://github.com/ilanschnell/bitarray/raw/3.9.0/CHANGE_LOG
+meta.changelog for python3Packages.bitarray is: https://github.com/ilanschnell/bitarray/raw/3.9.2/CHANGE_LOG
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for python3Packages.bitarray is: https://github.com/ilanschnell/b
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.9.0 with grep in /nix/store/an8biavv8i3phfnq9rgvpy4vpcz93rrx-python3.14-bitarray-3.9.0
-- found 3.9.0 in filename of file in /nix/store/an8biavv8i3phfnq9rgvpy4vpcz93rrx-python3.14-bitarray-3.9.0
+- found 3.9.2 with grep in /nix/store/rrj5g29jsb1qfzh4vxyvj4p7wr0h1iaq-python3.14-bitarray-3.9.2
+- found 3.9.2 in filename of file in /nix/store/rrj5g29jsb1qfzh4vxyvj4p7wr0h1iaq-python3.14-bitarray-3.9.2
 
 ---
 
@@ -101,7 +101,7 @@ python314Packages.aiolifx-connection
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/an8biavv8i3phfnq9rgvpy4vpcz93rrx-python3.14-bitarray-3.9.0 \
+nix-store -r /nix/store/rrj5g29jsb1qfzh4vxyvj4p7wr0h1iaq-python3.14-bitarray-3.9.2 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -113,16 +113,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.bitarray https://github.com/r-ryantm/nixpkgs/archive/155fe64c805148d8703ac12a176520355b27dce2.tar.gz
+nix-build -A python3Packages.bitarray https://github.com/r-ryantm/nixpkgs/archive/440dd871554ae09c9cf27d78117d42758b96a509.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/155fe64c805148d8703ac12a176520355b27dce2#python3Packages.bitarray
+nix build github:r-ryantm/nixpkgs/440dd871554ae09c9cf27d78117d42758b96a509#python3Packages.bitarray
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/an8biavv8i3phfnq9rgvpy4vpcz93rrx-python3.14-bitarray-3.9.0
-ls -la /nix/store/an8biavv8i3phfnq9rgvpy4vpcz93rrx-python3.14-bitarray-3.9.0/bin
+ls -la /nix/store/rrj5g29jsb1qfzh4vxyvj4p7wr0h1iaq-python3.14-bitarray-3.9.2
+ls -la /nix/store/rrj5g29jsb1qfzh4vxyvj4p7wr0h1iaq-python3.14-bitarray-3.9.2/bin
 ```
 ---
 
@@ -140,60 +140,60 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `155fe64c805148d8703ac12a176520355b27dce2`
+Commit: `440dd871554ae09c9cf27d78117d42758b96a509`
 
 ---
 ### `x86_64-linux`
 
-  :x: 11 packages failed to build:
+  :x: 13 packages failed to build:
 
-- babeldoc
 - angr-management
+- babeldoc
+- ki
 - python313Packages.angr
-- python313Packages.angrop
 - python313Packages.angrcli
+- python313Packages.angrop
+- python313Packages.sourmash
 - python314Packages.angr
 - python314Packages.angrcli
 - python314Packages.angrop
 - python313Packages.spsdk
+- python314Packages.sourmash
 - python314Packages.spsdk
-- sbom-compliance-tool
 
   :white_check_mark: 64 packages built:
 
-- blockstream-electrs
 - cantoolz
 - electrum
+- blockstream-electrs
 - esptool
 - greaseweazle
-- ki
-- lookup-license (python314Packages.lookup-license)
+- lookup-license
 - lxmf
+- nomadnet
 - esphome
-- nomadnet (python314Packages.nomadnet)
 - python313Packages.ailment
 - python313Packages.aiolifx-connection
 - python313Packages.aiolifx-effects
 - python313Packages.aiolifx-themes
 - python313Packages.airtouch5py
-- python313Packages.aiolifx
 - python313Packages.bitarray
 - python313Packages.bitstring
 - python313Packages.cle
+- python313Packages.colbert-ai
+- python313Packages.aiolifx
 - python313Packages.eth-account
 - python313Packages.eth-tester
-- python313Packages.colbert-ai
+- python313Packages.lookup-license
 - python313Packages.lxmf
-- python313Packages.lxst
 - python313Packages.nomadnet
 - python313Packages.pyais
+- python313Packages.lxst
 - python313Packages.pybloom-live
-- python313Packages.pysml
 - python313Packages.pyvex
 - python313Packages.rns
-- python313Packages.lookup-license
+- python313Packages.pysml
 - python313Packages.slither-analyzer
-- python313Packages.sourmash
 - python313Packages.scancode-toolkit
 - python313Packages.web3
 - python314Packages.ailment
@@ -205,21 +205,23 @@ Commit: `155fe64c805148d8703ac12a176520355b27dce2`
 - python314Packages.bitarray
 - python314Packages.bitstring
 - python314Packages.cle
+- python314Packages.colbert-ai
 - python314Packages.eth-account
 - python314Packages.lxmf
 - python314Packages.lxst
+- python314Packages.nomadnet
 - python314Packages.pyais
 - python314Packages.pybloom-live
 - python314Packages.pysml
 - python314Packages.pyvex
 - python314Packages.rns
 - python314Packages.scancode-toolkit
-- python314Packages.sourmash
-- python314Packages.colbert-ai
+- python314Packages.lookup-license
 - reticulated
 - rnmon
 - rnsapi
 - sacad
+- sbom-compliance-tool
 - sideband
 - rns
 - tests.home-assistant-components.airtouch5
