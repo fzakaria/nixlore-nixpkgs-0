@@ -1,27 +1,15 @@
 From: "immanuwell" <immanuwell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] droast: init at 1.8.0
-Date: Sat, 25 Jul 2026 06:14:01 +0000
-Message-ID: <545343.rc3649621277@nixpkgs.nixlore.dev>
-In-Reply-To: <545343.rc3649567582@nixpkgs.nixlore.dev>
-References: <545343@nixpkgs.nixlore.dev> <545343.rc3649567582@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 06:15:11 +0000
+Message-ID: <545343.c5077271296@nixpkgs.nixlore.dev>
+In-Reply-To: <545343@nixpkgs.nixlore.dev>
+References: <545343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545343#discussion_r3649621277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545343#issuecomment-5077271296
 X-GitHub-Login: immanuwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/droast/package.nix b/pkgs/by-name/dr/droast/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  pname = "droast";
-> +  version = "1.4.10";
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "immanuwell";
-> +    repo = "dockerfile-roast";
-> +    rev = finalAttrs.version;
-
-done in the latest commit here
+@ethancedwards8 addressed your suggestion, PTAL
