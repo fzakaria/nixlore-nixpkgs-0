@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jjui: 0.10.8 -> 0.10.9
-Date: Sat, 25 Jul 2026 01:06:07 +0000
-Message-ID: <545401.merged.1784941567@nixpkgs.nixlore.dev>
-In-Reply-To: <545401@nixpkgs.nixlore.dev>
-References: <545401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden: 1.36.0 -> 1.37.0
+Date: Sat, 25 Jul 2026 01:15:42 +0000
+Message-ID: <545340.merged.1784942142@nixpkgs.nixlore.dev>
+In-Reply-To: <545340@nixpkgs.nixlore.dev>
+References: <545340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545401
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545340
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbf83bb3329fb36666a1ed8bb9f9a236eaf44b56.
+Merged into master as 701b3fd657f582f3464354b24baf93e1ee579b03.
