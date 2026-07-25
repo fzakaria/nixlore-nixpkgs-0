@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyimouapi: 1.3.0 -> 1.3.2
-Date: Sat, 25 Jul 2026 05:14:32 +0000
-Message-ID: <545503.patch.649f55119422@nixpkgs.nixlore.dev>
-In-Reply-To: <545503@nixpkgs.nixlore.dev>
-References: <545503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms-greeter: init at 1.6.0
+Date: Sat, 25 Jul 2026 05:14:46 +0000
+Message-ID: <545231.rc3649524878@nixpkgs.nixlore.dev>
+In-Reply-To: <545231.patch.bef1d9e91834@nixpkgs.nixlore.dev>
+References: <545231@nixpkgs.nixlore.dev> <545231.patch.bef1d9e91834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545503/commits/649f55119422635b4a1dd8a4aaa804b44cdf4709
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545231#discussion_r3649524878
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyimouapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/dm/dms-greeter/package.nix b/pkgs/by-name/dm/dms-greeter/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    repo = "dank-qml-common";
+> +    inherit (info.dank-qml-common) rev hash;
+> +  };
+> +in
+> +
+> +buildGoModule {
+> +  pname = "dms-greeter";
+> +  version = "${info.dms.version}-unstable-${info.dms-greeter.date}";
 
-diff --git a/pkgs/development/python-modules/pyimouapi/default.nix b/pkgs/development/python-modules/pyimouapi/default.nix
-index c5dd8b425b88..ec6c12b4cabf 100644
---- a/pkgs/development/python-modules/pyimouapi/default.nix
-+++ b/pkgs/development/python-modules/pyimouapi/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyimouapi";
--  version = "1.3.0";
-+  version = "1.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Imou-OpenPlatform";
-     repo = "Py-Imou-Open-Api";
-     tag = finalAttrs.version;
--    hash = "sha256-/ZGaJubdeEe5d4wnzrS/e6hPC5i/IRccgYc34su2iw4=";
-+    hash = "sha256-SxAeBh26pgxMGZdkiPMM9hBC40xgLkAVu81AznT8dwk=";
-   };
- 
-   build-system = [ setuptools ];
+Historically, we always kept the Nixpkgs version of DMS packages the **stable** version of them, offering users the unstable version in the upstream flake if needed. I know it's because `dms-greeter` package has currently no releases, but I'd rather to wait for it to have a stable version before getting it to Nixpkgs.
