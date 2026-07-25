@@ -1,15 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: add transitive dependencies to check environment
-Date: Sat, 25 Jul 2026 14:49:20 +0000
-Message-ID: <545516.c5078921689@nixpkgs.nixlore.dev>
-In-Reply-To: <545516@nixpkgs.nixlore.dev>
-References: <545516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsuae: drop unused gtk2
+Date: Sat, 25 Jul 2026 14:49:26 +0000
+Message-ID: <545453.r4779434048@nixpkgs.nixlore.dev>
+In-Reply-To: <545453@nixpkgs.nixlore.dev>
+References: <545453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545516#issuecomment-5078921689
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545453#pullrequestreview-4779434048
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`vectorcode-nvim` is flaky. I don't know about `fff-nvim`...
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
