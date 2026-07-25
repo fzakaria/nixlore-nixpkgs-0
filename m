@@ -1,43 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] dracut: add patch for CVE-2026-6893
-Date: Sat, 25 Jul 2026 20:57:19 +0000
-Message-ID: <545749.c5080548538@nixpkgs.nixlore.dev>
-In-Reply-To: <545749@nixpkgs.nixlore.dev>
-References: <545749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glauth: 2.5.1 -> 2.5.2
+Date: Sat, 25 Jul 2026 20:58:11 +0000
+Message-ID: <545754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545749#issuecomment-5080548538
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545754
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+## Things done
 
-Command: `nixpkgs-review pr 545749`
-Commit: [`767be395d51798d0af12bceeeaf159496cb5dffd`](https://github.com/NixOS/nixpkgs/commit/767be395d51798d0af12bceeeaf159496cb5dffd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/767be395d51798d0af12bceeeaf159496cb5dffd..pull/545749/head))
-Merge: [`7f2d773d5e5edb381aa28bad222ba6ec193a3cdf`](https://github.com/NixOS/nixpkgs/commit/7f2d773d5e5edb381aa28bad222ba6ec193a3cdf)
+Update to latest version.
 
-Triggered by @tbutter (1336537)
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/30174496734/attempts/1
+https://github.com/glauth/glauth/releases/tag/GLAuth-v2.5.2
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:x: 4 packages failed to build:
-
-- blivet-gui
-- dracut
-- python313Packages.blivet
-- python314Packages.blivet
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- dracut
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/545754
+base-commit: 953b3a389c2f99ee91fbb9593f79987b6a01ac4d
