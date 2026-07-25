@@ -1,78 +1,61 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Datasets Path Traversal via Unsanitized file_name Metadata
-Date: Sat, 25 Jul 2026 16:50:37 +0000
-Message-ID: <545682@nixpkgs.nixlore.dev>
+Subject: Libsoup: libsoup: http request smuggling via permissive chunk-size parsing in soup_body_input_stream_read_chunked()
+Date: Sat, 25 Jul 2026 16:50:40 +0000
+Message-ID: <545683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545683
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2278)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2279)
 
-## [CVE-2026-66007](https://nvd.nist.gov/vuln/detail/CVE-2026-66007)
+## [CVE-2026-66338](https://nvd.nist.gov/vuln/detail/CVE-2026-66338)
 
-**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**5.4 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
+- Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
+- Modified Attack Complexity (MAC): High (H)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): None (N)
 
-**Datasets Path Traversal via Unsanitized file_name Metadata**
-Datasets through 5.0.0, fixed in commit f989ef9, contains a path traversal vulnerability in folder-based dataset builders where the file_name metadata field is not properly validated before being joined to the dataset directory. Attackers can supply crafted file_name values with directory traversal sequences to read arbitrary local files, which are then embedded into output when save_to_disk or push_to_hub is called.
+**Libsoup: libsoup: http request smuggling via permissive chunk-size parsing in soup_body_input_stream_read_chunked()**
+A flaw was found in libsoup. The chunked transfer encoding parser uses a permissive parsing function for chunk sizes that silently accepts inputs violating RFC 9112, including leading whitespace, plus sign prefixes, and trailing invalid characters. When libsoup operates behind a strict frontend proxy, this parsing differential can be exploited to smuggle HTTP requests.
 
 ### References
 
-- [Researcher Disclosure](https://github.com/huggingface/datasets/issues/8324) (`technical-description`, `exploit`)
-- [Pull Request](https://github.com/huggingface/datasets/pull/8325) (`issue-tracking`)
-- [Patch Commit](https://github.com/huggingface/datasets/commit/f989ef9b4cc6c0039a7a82458eebca49e2b58b4b) (`patch`)
-- https://www.vulncheck.com/advisories/datasets-path-traversal-via-unsanitized-file-name-metadata (`third-party-advisory`)
+- https://access.redhat.com/security/cve/CVE-2026-66338 (`x_refsource_REDHAT`, `vdb-entry`)
+- [RHBZ#2506950](https://bugzilla.redhat.com/show_bug.cgi?id=2506950) (`issue-tracking`, `x_refsource_REDHAT`)
 
 ### Affected packages
 
-- `python313Packages.datasets` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.datasets+in%3Atitle+-%3E+in%3Atitle))
-  - 4.5.0@nixos-26.05
-  - 4.5.0@nixos-unstable
-- `python314Packages.datasets` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.datasets+in%3Atitle+-%3E+in%3Atitle))
-  - 4.5.0@nixos-26.05
-  - 4.5.0@nixos-unstable
-Affected package maintainers: cc @osbm
+- `libsoup_3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libsoup_3+in%3Atitle+-%3E+in%3Atitle))
+  - 3.6.6@nixos-26.05
+  - 3.6.6@nixos-unstable
+Affected package maintainers: cc @7c6f434c, @jtojnar, @bobby285271
 
+### Additional comment
+```
+https://gitlab.gnome.org/GNOME/libsoup/-/work_items/533
+```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/545682
+GitHub: https://github.com/NixOS/nixpkgs/issues/545683
