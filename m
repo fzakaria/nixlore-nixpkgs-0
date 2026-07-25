@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gefyra: 2.5.3 -> 2.5.4
-Date: Sat, 25 Jul 2026 16:22:33 +0000
-Message-ID: <545663.patch.eccd9ad21680@nixpkgs.nixlore.dev>
-In-Reply-To: <545663@nixpkgs.nixlore.dev>
-References: <545663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.udatetime: migrate to pyproject
+Date: Sat, 25 Jul 2026 16:23:26 +0000
+Message-ID: <545642.rc3650521600@nixpkgs.nixlore.dev>
+In-Reply-To: <545642.rc3650519347@nixpkgs.nixlore.dev>
+References: <545642@nixpkgs.nixlore.dev> <545642.rc3650519347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545663/commits/eccd9ad2168045b230d747768ee2dd5c45c74865
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545642#discussion_r3650521600
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gefyra/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/udatetime/default.nix b/pkgs/development/python-modules/udatetime/default.nix
+> @@ -2,18 +2,24 @@
+> [...]
+> +    inherit (finalAttrs) version;
+>      hash = "sha256-sQvFVwaZpDinLitaZOdr2MKO4779FvIJOHpVB/oLgwE=";
+>    };
+>  
+> +  build-system = [ setuptools ];
+> +
+>    # tests not included on pypi
+>    doCheck = false;
 
-diff --git a/pkgs/by-name/ge/gefyra/package.nix b/pkgs/by-name/ge/gefyra/package.nix
-index 1a5bf842ad90..e840748d61d6 100644
---- a/pkgs/by-name/ge/gefyra/package.nix
-+++ b/pkgs/by-name/ge/gefyra/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gefyra";
--  version = "2.5.3";
-+  version = "2.5.4";
- 
-   src = fetchzip {
-     url = "https://github.com/gefyrahq/gefyra/releases/download/${finalAttrs.version}/gefyra-${finalAttrs.version}-linux-amd64.zip";
--    hash = "sha256-0bSFeXvoLmlVwOfTEWpnXt3yHm7YwSoo5W9u4yPccHo=";
-+    hash = "sha256-C7HNGRcqW/eGOvvVstxQaddAx3oBMAprAM5Tt6zWjAM=";
-     stripRoot = false;
-   };
- 
+welp, i guess i shouldn't trust comments anymore 🤣
