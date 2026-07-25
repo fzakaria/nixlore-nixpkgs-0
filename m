@@ -1,58 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual-slider: 91e64baf -> 0.2.0 (fix build of isponsorblocktv)
-Date: Sat, 25 Jul 2026 23:49:21 +0000
-Message-ID: <545790.c5081089160@nixpkgs.nixlore.dev>
-In-Reply-To: <545790@nixpkgs.nixlore.dev>
-References: <545790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] justify: fix version scheme
+Date: Sat, 25 Jul 2026 23:49:30 +0000
+Message-ID: <545792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545790#issuecomment-5081089160
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545792
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+- fix version scheme (#541820)
 
-Command: `nixpkgs-review pr 545790`
-Commit: [`11fbe212f49715f65e66247ecf229d21838b7bf9`](https://github.com/NixOS/nixpkgs/commit/11fbe212f49715f65e66247ecf229d21838b7bf9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11fbe212f49715f65e66247ecf229d21838b7bf9..pull/545790/head))
-Merge: [`026b6fa18e0ed404098abbab130a979ade499512`](https://github.com/NixOS/nixpkgs/commit/026b6fa18e0ed404098abbab130a979ade499512)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @gaelj (8884632)
-Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/30179977935/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- isponsorblocktv
-:white_check_mark: 2 packages built:
-
-- python313Packages.textual-slider
-- python314Packages.textual-slider
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- isponsorblocktv
-:white_check_mark: 2 packages built:
-
-- python313Packages.textual-slider
-- python314Packages.textual-slider
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- isponsorblocktv
-:white_check_mark: 2 packages built:
-
-- python313Packages.textual-slider
-- python314Packages.textual-slider
+GitHub: https://github.com/NixOS/nixpkgs/pull/545792
+base-commit: e488d836cf79d439d29b442494f254dde9a4574e
