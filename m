@@ -1,48 +1,61 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wildergarden-maim: __structuredAttrs fix
-Date: Sat, 25 Jul 2026 21:43:11 +0000
-Message-ID: <545771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wildergarden-maim: __structuredAttrs fix
+Date: Sat, 25 Jul 2026 21:43:12 +0000
+Message-ID: <545771.patch.39b8e3e86219@nixpkgs.nixlore.dev>
+In-Reply-To: <545771@nixpkgs.nixlore.dev>
+References: <545771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545771/commits/39b8e3e86219bb9cb94c0fa2112932f033cdce53
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545771
-base-commit: c6a0ce5b104b6f133074f618a16dd375b557d501
+ pkgs/by-name/wi/wildergarden-maim/package.nix | 28 ++++++++++---------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/wi/wildergarden-maim/package.nix b/pkgs/by-name/wi/wildergarden-maim/package.nix
+index 2b79b70629aa..54bc00f569ed 100644
+--- a/pkgs/by-name/wi/wildergarden-maim/package.nix
++++ b/pkgs/by-name/wi/wildergarden-maim/package.nix
+@@ -77,23 +77,25 @@ stdenv.mkDerivation (finalAttrs: {
+     alsa-lib
+   ];
+ 
+-  # Needed for standalone
+-  NIX_LDFLAGS = "-lX11";
+-
+   cmakeFlags = [
+     (lib.cmakeFeature "LAME_LIB" "lib/lame/libmp3lame/.libs/libmp3lame.a")
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    # juce, compiled in this build as part of a Git submodule, uses `-flto` as
+-    # a Link Time Optimization flag, and instructs the plugin compiled here to
+-    # use this flag to. This breaks the build for us. Using _fat_ LTO allows
+-    # successful linking while still providing LTO benefits. If our build of
+-    # `juce` was used as a dependency, we could have patched that `-flto` line
+-    # in our juce's source, but that is not possible because it is used as a
+-    # Git Submodule.
+-    "-ffat-lto-objects"
+-  ];
++  env = {
++    NIX_CFLAGS_COMPILE = toString [
++      # juce, compiled in this build as part of a Git submodule, uses `-flto` as
++      # a Link Time Optimization flag, and instructs the plugin compiled here to
++      # use this flag to. This breaks the build for us. Using _fat_ LTO allows
++      # successful linking while still providing LTO benefits. If our build of
++      # `juce` was used as a dependency, we could have patched that `-flto` line
++      # in our juce's source, but that is not possible because it is used as a
++      # Git Submodule.
++      "-ffat-lto-objects"
++    ];
++
++    # Needed for standalone
++    NIX_LDFLAGS = "-lX11";
++  };
+ 
+   installPhase = ''
+     runHook preInstall
