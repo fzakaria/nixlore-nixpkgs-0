@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calf: don't build gtk2 gui
-Date: Sat, 25 Jul 2026 12:51:35 +0000
-Message-ID: <544722.r4779277194@nixpkgs.nixlore.dev>
-In-Reply-To: <544722@nixpkgs.nixlore.dev>
-References: <544722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c2ffi: llvmPackages_18 -> llvmPackages_21
+Date: Sat, 25 Jul 2026 12:52:33 +0000
+Message-ID: <545017.r4779279036@nixpkgs.nixlore.dev>
+In-Reply-To: <545017@nixpkgs.nixlore.dev>
+References: <545017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544722#pullrequestreview-4779277194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545017#pullrequestreview-4779279036
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
