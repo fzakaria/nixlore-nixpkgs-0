@@ -1,93 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] nginx: make module source trees writable
-Date: Sat, 25 Jul 2026 19:19:08 +0000
-Message-ID: <545717.patch.8d6d3999f98c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] nginxModules.http_proxy_connect_module_v24: drop
+Date: Sat, 25 Jul 2026 19:19:09 +0000
+Message-ID: <545717.patch.33b28330e73b@nixpkgs.nixlore.dev>
 In-Reply-To: <545717@nixpkgs.nixlore.dev>
 References: <545717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545717/commits/8d6d3999f98c8c76e5554d869efa3f89c65f0562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545717/commits/33b28330e73b75d3f02b73074ea3b28e53521be7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The config script of multiple nginx modules must be able to write into
-its source tree, so let's accumulate this logic once in nginx instead of
-in multiple modules.
+No compatible nginx version remains.
 ---
- pkgs/servers/http/nginx/generic.nix             | 12 ++++++++++--
- pkgs/servers/http/nginx/modules/lua/package.nix |  7 -------
- pkgs/servers/http/nginx/modules/njs/package.nix | 11 -----------
- 3 files changed, 10 insertions(+), 20 deletions(-)
+ pkgs/servers/http/nginx/modules/aliases.nix   |  2 ++
+ .../http_proxy_connect_module_v24/package.nix | 30 -------------------
+ 2 files changed, 2 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/servers/http/nginx/modules/http_proxy_connect_module_v24/package.nix
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index c3f7f0e8a703..362a0defe732 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -167,8 +167,7 @@ stdenv.mkDerivation {
-   ++ lib.optional (
-     stdenv.buildPlatform != stdenv.hostPlatform
-   ) "--crossbuild=${stdenv.hostPlatform.uname.system}::${stdenv.hostPlatform.uname.processor}"
--  ++ configureFlags
--  ++ map (mod: "--add-module=${mod}") modules;
-+  ++ configureFlags;
+diff --git a/pkgs/servers/http/nginx/modules/aliases.nix b/pkgs/servers/http/nginx/modules/aliases.nix
+index f1a2c352364a..1120d531430b 100644
+--- a/pkgs/servers/http/nginx/modules/aliases.nix
++++ b/pkgs/servers/http/nginx/modules/aliases.nix
+@@ -1,8 +1,10 @@
+ # Removed or renamed nginx modules
  
-   env = {
-     NIX_CFLAGS_COMPILE = toString (
-@@ -209,6 +208,15 @@ stdenv.mkDerivation {
-   preConfigure = ''
-     setOutputFlags=
-   ''
-+  # Make all modules source trees writable
-+  + ''
-+    for module in ${toString modules}; do
-+      dst="$NIX_BUILD_TOP/$(basename "$module")"
-+      cp --recursive "$module" "$dst"
-+      chmod --recursive +w "$dst"
-+      appendToVar configureFlags "--add-module=$dst"
-+    done
-+  ''
-   + preConfigure
-   + lib.concatMapStringsSep "\n" (mod: mod.preConfigure or "") modules;
- 
-diff --git a/pkgs/servers/http/nginx/modules/lua/package.nix b/pkgs/servers/http/nginx/modules/lua/package.nix
-index 38a1043492ab..58c3094376ad 100644
---- a/pkgs/servers/http/nginx/modules/lua/package.nix
-+++ b/pkgs/servers/http/nginx/modules/lua/package.nix
-@@ -21,13 +21,6 @@ mkNginxPlugin (finalAttrs: {
-   preConfigure = ''
-     export LUAJIT_LIB="${luajit_openresty}/lib"
-     export LUAJIT_INC="$(realpath ${luajit_openresty}/include/luajit-*)"
+ self: {
++  
+   modsecurity-nginx = self.modsecurity;
+   fastcgi-cache-purge = throw "fastcgi-cache-purge was renamed to cache-purge";
++  http_proxy_connect_module_v24 = throw "http_proxy_connect_module_v24 was removed because it was not compatible with any supported nginx version"; # Added 2026-07-29
+   ngx_aws_auth = throw "ngx_aws_auth was renamed to aws-auth";
+   opentracing = throw "opentracing-cpp was removed because opentracing as been archived upstream"; # Added 2025-10-19
+   statsd = throw "statsd was removed because its upstream source vanished"; # Added 2026-07-28
+diff --git a/pkgs/servers/http/nginx/modules/http_proxy_connect_module_v24/package.nix b/pkgs/servers/http/nginx/modules/http_proxy_connect_module_v24/package.nix
+deleted file mode 100644
+index 24bed391f672..000000000000
+--- a/pkgs/servers/http/nginx/modules/http_proxy_connect_module_v24/package.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{
+-  fetchFromGitHub,
+-  lib,
+-  mkNginxPlugin,
+-}:
 -
--    # make source directory writable to allow generating src/ngx_http_lua_autoconf.h
--    lua_src=$TMPDIR/lua-src
--    cp -r "${finalAttrs.src}/" "$lua_src"
--    chmod -R +w "$lua_src"
--    export configureFlags="''${configureFlags//"${finalAttrs.src}"/"$lua_src"}"
--    unset lua_src
-   '';
- 
-   allowMemoryWriteExecute = true;
-diff --git a/pkgs/servers/http/nginx/modules/njs/package.nix b/pkgs/servers/http/nginx/modules/njs/package.nix
-index 34f40898aa3d..b75eca3078ea 100644
---- a/pkgs/servers/http/nginx/modules/njs/package.nix
-+++ b/pkgs/servers/http/nginx/modules/njs/package.nix
-@@ -18,17 +18,6 @@ mkNginxPlugin (finalAttrs: {
-     hash = "sha256-Ee55QKaeZ0mYGKUroKr/AYGoOCakEonU483qkhmZdzU=";
-   };
- 
--  # njs module sources have to be writable during nginx build, so we copy them
--  # to a temporary directory and change the module path in the configureFlags
--  preConfigure = ''
--    NJS_SOURCE_DIR=$(readlink -m "$TMPDIR/${finalAttrs.src}")
--    mkdir -p "$(dirname "$NJS_SOURCE_DIR")"
--    cp --recursive "${finalAttrs.src}" "$NJS_SOURCE_DIR"
--    chmod -R u+rwX,go+rX "$NJS_SOURCE_DIR"
--    export configureFlags="''${configureFlags/"${finalAttrs.src}"/"$NJS_SOURCE_DIR/nginx"} --with-ld-opt='-lz'"
--    unset NJS_SOURCE_DIR
--  '';
+-mkNginxPlugin (finalAttrs: {
+-  pname = "http_proxy_connect";
+-  version = "0.0.5-unstable-2023-06-19";
 -
-   buildInputs = [
-     which
-     zlib
+-  src = fetchFromGitHub {
+-    owner = "chobits";
+-    repo = "ngx_http_proxy_connect_module";
+-    rev = "dcb9a2c614d376b820d774db510d4da12dfe1e5b";
+-    hash = "sha256-AzMhTSzmk3osSYy2q28/hko1v2AOTnY/dP5IprqGlQo=";
+-  };
+-
+-  nginxPatches = [
+-    "${finalAttrs.src}/patch/proxy_connect_rewrite_102101.patch"
+-  ];
+-
+-  passthru.supports = with lib.versions; version: major version == "1" && minor version == "24";
+-
+-  meta = {
+-    description = "Forward proxy module for CONNECT request handling";
+-    homepage = "https://github.com/chobits/ngx_http_proxy_connect_module";
+-    license = lib.licenses.bsd2;
+-    maintainers = [ ];
+-  };
+-})
