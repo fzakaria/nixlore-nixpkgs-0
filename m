@@ -1,38 +1,36 @@
-From: "TheJonaz" <TheJonaz@users.noreply.github.com>
+From: "Jonaz Thern" <info@thern.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] moraine: init at 0.2.2
-Date: Sat, 25 Jul 2026 21:05:54 +0000
-Message-ID: <545756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add thejonaz
+Date: Sat, 25 Jul 2026 21:05:55 +0000
+Message-ID: <545756.patch.6773c0b760b9@nixpkgs.nixlore.dev>
+In-Reply-To: <545756@nixpkgs.nixlore.dev>
+References: <545756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545756/commits/6773c0b760b97fcca2282a56251d7d5901c7aa16
 X-GitHub-Login: TheJonaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds **moraine**, a snapshot backup tool written in Rust — hard-linked snapshots over SSH/rsync, plus an rclone backend for cloud/SFTP/FTP/SMB/WebDAV/S3. It ships the `moraine` CLI and the `moraine-gui` GTK 4 desktop app (`buildFeatures = [ "gui" ]`); `wrapGAppsHook4` puts `rsync`/`openssh`/`rclone` on the runtime PATH. Homepage: https://moraine.thern.io — source: https://github.com/TheJonaz/moraine-backup (MIT).
-
-Also adds `thejonaz` (the upstream author) to the maintainer list.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests]
-  - [ ] [Package tests] at `passthru.tests`
-  - [ ] Tests in [lib/tests] or [pkgs/test]
-- [ ] Ran `nixpkgs-review` on this PR.
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - The derivation builds and both binaries are wrapped correctly; I did not run them from the `result` in the (sandboxed) build environment used here. The same v0.2.2 code runs fine from a native build.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs (by-name layout, maintainer added).
-- [x] Follows the [automation/AI policy].
-
-### Automation/AI disclosure
-Prepared with **Claude Code (Claude Opus 4.8)** — disclosed via `Assisted-by:` trailers on both commits. The `src`/`cargoHash` were computed and the derivation was **built and verified locally** (via nix); the packaging was reviewed for correctness. The maintainer is the upstream author (@TheJonaz), who is accountable for the submission and will answer review questions directly.
-
+Assisted-by: Claude Opus 4.8 via Claude Code
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545756
-base-commit: b24b67fec5c0e1a26a7e46fe5cde4724f2496070
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a0724337763f..a507580628cf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28147,6 +28147,12 @@
+     github = "thegu5";
+     githubId = 58223632;
+   };
++  thejonaz = {
++    name = "Jonaz Thern";
++    email = "info@thern.io";
++    github = "TheJonaz";
++    githubId = 44526342;
++  };
+   thekostins = {
+     name = "Konstantin";
+     email = "anisimovkosta19@gmail.com";
