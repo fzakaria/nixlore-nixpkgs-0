@@ -1,18 +1,17 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ratbagd: add extraDevices and verbose options, update libratbag and piper
-Date: Fri, 24 Jul 2026 23:53:50 +0000
-Message-ID: <533006.c5075660670@nixpkgs.nixlore.dev>
-In-Reply-To: <533006@nixpkgs.nixlore.dev>
-References: <533006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Mestrenova: init at 14.3.3
+Date: Sat, 25 Jul 2026 13:58:47 +0000
+Message-ID: <532828.rc3650282700@nixpkgs.nixlore.dev>
+In-Reply-To: <532828.patch.9a2e0d251877@nixpkgs.nixlore.dev>
+References: <532828@nixpkgs.nixlore.dev> <532828.patch.9a2e0d251877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533006#issuecomment-5075660670
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532828#discussion_r3650282700
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related issues:
-#412741
-#474338
-#309453
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+
+This file should be updated in a separate commit.
