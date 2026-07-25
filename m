@@ -1,36 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tutanota-desktop: 355.260710.0 -> 355.260720.0
-Date: Sat, 25 Jul 2026 20:57:09 +0000
-Message-ID: <545753.patch.e279b47c1a0a@nixpkgs.nixlore.dev>
-In-Reply-To: <545753@nixpkgs.nixlore.dev>
-References: <545753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] dracut: add patch for CVE-2026-6893
+Date: Sat, 25 Jul 2026 20:57:19 +0000
+Message-ID: <545749.c5080548538@nixpkgs.nixlore.dev>
+In-Reply-To: <545749@nixpkgs.nixlore.dev>
+References: <545749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545753/commits/e279b47c1a0a61b869aa6903173813da7f2ce539
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545749#issuecomment-5080548538
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tutanota-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index 4bcdbca68547..e3266e3d1778 100644
---- a/pkgs/by-name/tu/tutanota-desktop/package.nix
-+++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -8,11 +8,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "tutanota-desktop";
--  version = "355.260710.0";
-+  version = "355.260720.0";
- 
-   src = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
--    hash = "sha256-HlR9dXXxnXwUTM0Xlovu1+G5rgH87dYxLgbp2qyAFbM=";
-+    hash = "sha256-sdKth9sy5yQ9cs4xQg4/zsgdvitxByKl8NCJgo3lL4o=";
-   };
- 
-   extraPkgs = pkgs: [ pkgs.libsecret ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 545749`
+Commit: [`767be395d51798d0af12bceeeaf159496cb5dffd`](https://github.com/NixOS/nixpkgs/commit/767be395d51798d0af12bceeeaf159496cb5dffd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/767be395d51798d0af12bceeeaf159496cb5dffd..pull/545749/head))
+Merge: [`7f2d773d5e5edb381aa28bad222ba6ec193a3cdf`](https://github.com/NixOS/nixpkgs/commit/7f2d773d5e5edb381aa28bad222ba6ec193a3cdf)
+
+Triggered by @tbutter (1336537)
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/30174496734/attempts/1
+
+---
+### `x86_64-linux`
+:x: 4 packages failed to build:
+
+- blivet-gui
+- dracut
+- python313Packages.blivet
+- python314Packages.blivet
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- dracut
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
