@@ -1,34 +1,38 @@
-From: "maxskokov" <maxskokov@users.noreply.github.com>
+From: "Maxim Skokov" <skokov.m020709@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubus: unstable-202-10-17 -> 0-unstable-2025-10-17
-Date: Sat, 25 Jul 2026 16:34:15 +0000
-Message-ID: <545667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubus: unstable-202-10-17 -> 0-unstable-2025-10-17
+Date: Sat, 25 Jul 2026 16:34:16 +0000
+Message-ID: <545667.patch.c66a333e1ee0@nixpkgs.nixlore.dev>
+In-Reply-To: <545667@nixpkgs.nixlore.dev>
+References: <545667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545667/commits/c66a333e1ee03d9948895262eb98be615d78e0ac
 X-GitHub-Login: maxskokov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The pinned revision 60e04048a0e2f3e33651c19e62861b41be4c290f was committed
+on 2025-10-17, but the version string dropped a digit from the year.
 
-`ubus` is pinned to revision `60e04048a0e2f3e33651c19e62861b41be4c290f`, whose committer date is **2025-10-17**, but the version string reads `unstable-202-10-17` — the year is missing a digit.
-
-This corrects the date and adopts the `0-unstable-<date>` convention that the sibling OpenWrt packages already follow:
-
-- `libubox` → `0-unstable-2025-10-14`
-- `ustream-ssl` → `0-unstable-2025-10-03`
-
-The `0-` prefix also keeps version comparisons ordering correctly against any future tagged release.
-
-No functional change — the source revision and hash are untouched.
-
-## Things done
-
-- Built on platform(s): **x86_64-linux** via `nix-build -A ubus`. Only the `ubus` derivation rebuilds; `ubus` and `ubusd` run and `libubus.so` is installed as before.
-
-cc @mkg20001
-
+Also adopt the `0-unstable-<date>` convention already used by the sibling
+packages libubox (0-unstable-2025-10-14) and ustream-ssl
+(0-unstable-2025-10-03), so that version comparisons order correctly
+against any future tagged release.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545667
-base-commit: 337eba06129ee933eb1c8b84d20800dd17257726
+ pkgs/by-name/ub/ubus/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ub/ubus/package.nix b/pkgs/by-name/ub/ubus/package.nix
+index 387d362ee93c..d64e5688da27 100644
+--- a/pkgs/by-name/ub/ubus/package.nix
++++ b/pkgs/by-name/ub/ubus/package.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "ubus";
+-  version = "unstable-202-10-17";
++  version = "0-unstable-2025-10-17";
+ 
+   src = fetchgit {
+     url = "https://git.openwrt.org/project/ubus.git";
