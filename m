@@ -1,27 +1,23 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: 2.3.0 -> 2.4.0
-Date: Sat, 25 Jul 2026 18:49:07 +0000
-Message-ID: <545633.c5080106777@nixpkgs.nixlore.dev>
-In-Reply-To: <545633@nixpkgs.nixlore.dev>
-References: <545633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.44.0 -> 0.45.0
+Date: Sat, 25 Jul 2026 18:50:09 +0000
+Message-ID: <545669.rc3650812282@nixpkgs.nixlore.dev>
+In-Reply-To: <545669.rc3650759967@nixpkgs.nixlore.dev>
+References: <545669@nixpkgs.nixlore.dev> <545669.rc3650759967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545633#issuecomment-5080106777
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545669#discussion_r3650812282
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
+> @@ -54,13 +54,13 @@ in
+>  melpaBuild (finalAttrs: {
+>    pname = "ghostel";
+>  
+> -  version = "0.44.0";
+> +  version = "0.45.0";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 545633`
-Commit: `4547e5925e7c9180f33535c5191b2da010c9e1bf`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- espanso (espanso-wayland)
+When that happens, it is better to patch ghostel so that it can build with new zig than to pin an old zig, if possible.
