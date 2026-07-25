@@ -1,23 +1,23 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: add transitive dependencies to check environment
-Date: Sat, 25 Jul 2026 11:24:32 +0000
-Message-ID: <545516.c5078306966@nixpkgs.nixlore.dev>
-In-Reply-To: <545516@nixpkgs.nixlore.dev>
-References: <545516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: add system clipboard support
+Date: Sat, 25 Jul 2026 11:37:17 +0000
+Message-ID: <545553.rc3650109406@nixpkgs.nixlore.dev>
+In-Reply-To: <545553.patch.93b681203026@nixpkgs.nixlore.dev>
+References: <545553@nixpkgs.nixlore.dev> <545553.patch.93b681203026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545516#issuecomment-5078306966
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545553#discussion_r3650109406
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All failures are unrelated:
+> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+> @@ -103,7 +104,9 @@ symlinkJoin {
+>    nativeBuildInputs = [ makeBinaryWrapper ];
+>  
+>    postBuild = ''
+> -    wrapProgram $out/bin/hx --set HELIX_RUNTIME "${runtimeDir}"
+> +    wrapProgram $out/bin/hx \
 
-# x86_64-linux
-- avante-nvim and rocks-nvim: Both fail with `Invalid log level: 3`. Their logging in `lua/avante/utils/log.lua` and `lua/rocks/log.lua` add entries to a table while iterating over the same table
-- fff-nvim: https://github.com/NixOS/nixpkgs/pull/545572
-- vectorcode-nvim: Known flaky test
-# aarch64-linux
-- luajitPackages.neotest: `tests/unit/client/strategies/integrated_spec.lua` fails, but unrelated to this PR
-- Other 4 failures are cascading dependencies of the above
+xsel builds on darwin, but maybe make this linux only  ?
