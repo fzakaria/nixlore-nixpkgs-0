@@ -1,51 +1,349 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "bitbloxhub" <45184892+bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] skawarePackages: simplify/modernize packaging and use pkg-config
-Date: Sat, 25 Jul 2026 19:10:11 +0000
-Message-ID: <545714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] skawarePackages: use output placeholders
+Date: Sat, 25 Jul 2026 19:10:12 +0000
+Message-ID: <545714.patch.33c132d1e400@nixpkgs.nixlore.dev>
+In-Reply-To: <545714@nixpkgs.nixlore.dev>
+References: <545714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545714/commits/33c132d1e4006326b741e39b28e46fb3433e0564
 X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Forward all attributes to the derivation with `...}@attrs`
-- Use `pkg-config` (Fixes https://github.com/NixOS/nixpkgs/issues/544293)
-- use `placeholder`
+Use per-package output placeholders for split output paths.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: pi (GPT-5.6-Luna)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545714
-base-commit: ba63c93c8f42f53ccbdb7dd52ed17985e4649e22
+ .../skaware-packages/build-skaware-package.nix      | 10 ++++++++++
+ .../skaware-packages/execline/default.nix           | 10 ++++++----
+ pkgs/development/skaware-packages/mdevd/default.nix |  6 ++++++
+ pkgs/development/skaware-packages/nsss/default.nix  | 10 ++++++----
+ .../development/skaware-packages/s6-dns/default.nix | 11 ++++++-----
+ .../skaware-packages/s6-linux-init/default.nix      |  8 ++++++--
+ .../skaware-packages/s6-linux-utils/default.nix     |  8 ++++++--
+ .../skaware-packages/s6-networking/default.nix      | 11 ++++++-----
+ .../skaware-packages/s6-portable-utils/default.nix  |  8 ++++++--
+ pkgs/development/skaware-packages/s6-rc/default.nix | 11 ++++++-----
+ pkgs/development/skaware-packages/s6/default.nix    | 11 ++++++-----
+ pkgs/development/skaware-packages/skalibs/2_10.nix  |  5 +++++
+ .../skaware-packages/skalibs/default.nix            |  5 +++++
+ .../skaware-packages/tipidee/default.nix            | 13 +++++++------
+ pkgs/development/skaware-packages/utmps/default.nix | 10 ++++++----
+ 15 files changed, 93 insertions(+), 44 deletions(-)
+
+diff --git a/pkgs/development/skaware-packages/build-skaware-package.nix b/pkgs/development/skaware-packages/build-skaware-package.nix
+index 063a1d9461b2..6c7a862727f8 100644
+--- a/pkgs/development/skaware-packages/build-skaware-package.nix
++++ b/pkgs/development/skaware-packages/build-skaware-package.nix
+@@ -69,6 +69,8 @@ let
+     "CONTRIBUTING"
+   ];
+ 
++  libraryOutput = if lib.elem "lib" outputs then "lib" else "out";
++
+ in
+ stdenv.mkDerivation {
+   inherit pname version;
+@@ -146,6 +148,14 @@ stdenv.mkDerivation {
+   '';
+ 
+   postFixup = ''
++    if [ -d "$dev/lib/pkgconfig" ]; then
++      for pc in "$dev"/lib/pkgconfig/*.pc; do
++        sed -i "s|^libdir=.*|libdir=${placeholder libraryOutput}/lib|" "$pc"
++        if ! grep -q '^Libs.private:' "$pc"; then
++          sed -i "/^Libs:/a Libs.private: -L${placeholder libraryOutput}/lib" "$pc"
++        fi
++      done
++    fi
+     ${cleanPackaging.checkForRemainingFiles}
+   '';
+ 
+diff --git a/pkgs/development/skaware-packages/execline/default.nix b/pkgs/development/skaware-packages/execline/default.nix
+index f49e79712c38..17c04a432370 100644
+--- a/pkgs/development/skaware-packages/execline/default.nix
++++ b/pkgs/development/skaware-packages/execline/default.nix
+@@ -40,10 +40,12 @@ skawarePackages.buildPackage {
+ 
+   # TODO: nsss support
+   configureFlags = [
+-    "--libdir=\${lib}/lib"
+-    "--dynlibdir=\${lib}/lib"
+-    "--bindir=\${bin}/bin"
+-    "--includedir=\${dev}/include"
++    "--libdir=${placeholder "lib"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "lib"}/libexec"
++    "--bindir=${placeholder "bin"}/bin"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs.dev}/include"
+     "--with-lib=${skalibs.lib}/lib"
+diff --git a/pkgs/development/skaware-packages/mdevd/default.nix b/pkgs/development/skaware-packages/mdevd/default.nix
+index 2804326b3218..374f2e72b731 100644
+--- a/pkgs/development/skaware-packages/mdevd/default.nix
++++ b/pkgs/development/skaware-packages/mdevd/default.nix
+@@ -20,6 +20,12 @@ skawarePackages.buildPackage {
+   ];
+ 
+   configureFlags = [
++    "--libdir=${placeholder "out"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "out"}/libexec"
++    "--bindir=${placeholder "bin"}/bin"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs.dev}/include"
+     "--with-lib=${skalibs.lib}/lib"
+diff --git a/pkgs/development/skaware-packages/nsss/default.nix b/pkgs/development/skaware-packages/nsss/default.nix
+index f10e1cc4454a..9c8a7bb99ecd 100644
+--- a/pkgs/development/skaware-packages/nsss/default.nix
++++ b/pkgs/development/skaware-packages/nsss/default.nix
+@@ -9,10 +9,12 @@ skawarePackages.buildPackage {
+ 
+   # TODO: nsss support
+   configureFlags = [
+-    "--libdir=\${lib}/lib"
+-    "--dynlibdir=\${lib}/lib"
+-    "--bindir=\${bin}/bin"
+-    "--includedir=\${dev}/include"
++    "--libdir=${placeholder "lib"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "lib"}/libexec"
++    "--bindir=${placeholder "bin"}/bin"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs.dev}/include"
+     "--with-lib=${skalibs.lib}/lib"
+diff --git a/pkgs/development/skaware-packages/s6-dns/default.nix b/pkgs/development/skaware-packages/s6-dns/default.nix
+index df5d39f1b5cf..4056fee8073f 100644
+--- a/pkgs/development/skaware-packages/s6-dns/default.nix
++++ b/pkgs/development/skaware-packages/s6-dns/default.nix
+@@ -16,11 +16,12 @@ skawarePackages.buildPackage {
+   ];
+ 
+   configureFlags = [
+-    "--libdir=\${lib}/lib"
+-    "--libexecdir=\${lib}/libexec"
+-    "--dynlibdir=\${lib}/lib"
+-    "--bindir=\${bin}/bin"
+-    "--includedir=\${dev}/include"
++    "--libdir=${placeholder "lib"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "lib"}/libexec"
++    "--bindir=${placeholder "bin"}/bin"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs.dev}/include"
+     "--with-lib=${skalibs.lib}/lib"
+diff --git a/pkgs/development/skaware-packages/s6-linux-init/default.nix b/pkgs/development/skaware-packages/s6-linux-init/default.nix
+index 03b79d9ad513..0495d24f4dfa 100644
+--- a/pkgs/development/skaware-packages/s6-linux-init/default.nix
++++ b/pkgs/development/skaware-packages/s6-linux-init/default.nix
+@@ -24,8 +24,12 @@ skawarePackages.buildPackage {
+   ];
+ 
+   configureFlags = [
+-    "--bindir=\${bin}/bin"
+-    "--includedir=\${dev}/include"
++    "--libdir=${placeholder "out"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "out"}/libexec"
++    "--bindir=${placeholder "bin"}/bin"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs.dev}/include"
+     "--with-include=${execline.dev}/include"
+diff --git a/pkgs/development/skaware-packages/s6-linux-utils/default.nix b/pkgs/development/skaware-packages/s6-linux-utils/default.nix
+index 0b91b576b217..cce44ea4784d 100644
+--- a/pkgs/development/skaware-packages/s6-linux-utils/default.nix
++++ b/pkgs/development/skaware-packages/s6-linux-utils/default.nix
+@@ -22,8 +22,12 @@ skawarePackages.buildPackage {
+ 
+   # TODO: nsss support
+   configureFlags = [
+-    "--bindir=\${bin}/bin"
+-    "--includedir=\${dev}/include"
++    "--libdir=${placeholder "out"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "out"}/libexec"
++    "--bindir=${placeholder "bin"}/bin"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs.dev}/include"
+     "--with-include=${execline.dev}/include"
+diff --git a/pkgs/development/skaware-packages/s6-networking/default.nix b/pkgs/development/skaware-packages/s6-networking/default.nix
+index 344ad98aa42b..d9ce2152b4a5 100644
+--- a/pkgs/development/skaware-packages/s6-networking/default.nix
++++ b/pkgs/development/skaware-packages/s6-networking/default.nix
+@@ -48,11 +48,12 @@ skawarePackages.buildPackage {
+ 
+   # TODO: nsss support
+   configureFlags = [
+-    "--libdir=\${lib}/lib"
+-    "--libexecdir=\${lib}/libexec"
+-    "--dynlibdir=\${lib}/lib"
+-    "--bindir=\${bin}/bin"
+-    "--includedir=\${dev}/include"
++    "--libdir=${placeholder "lib"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "lib"}/libexec"
++    "--bindir=${placeholder "bin"}/bin"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs.dev}/include"
+     "--with-include=${execline.dev}/include"
+diff --git a/pkgs/development/skaware-packages/s6-portable-utils/default.nix b/pkgs/development/skaware-packages/s6-portable-utils/default.nix
+index cb6c1148f05d..62f75cb2cd7b 100644
+--- a/pkgs/development/skaware-packages/s6-portable-utils/default.nix
++++ b/pkgs/development/skaware-packages/s6-portable-utils/default.nix
+@@ -27,8 +27,12 @@ skawarePackages.buildPackage {
+   ];
+ 
+   configureFlags = [
+-    "--bindir=\${bin}/bin"
+-    "--includedir=\${dev}/include"
++    "--libdir=${placeholder "out"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "out"}/libexec"
++    "--bindir=${placeholder "bin"}/bin"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs.dev}/include"
+     "--with-lib=${skalibs.lib}/lib"
+diff --git a/pkgs/development/skaware-packages/s6-rc/default.nix b/pkgs/development/skaware-packages/s6-rc/default.nix
+index 69f1b2034a04..696286df4cc5 100644
+--- a/pkgs/development/skaware-packages/s6-rc/default.nix
++++ b/pkgs/development/skaware-packages/s6-rc/default.nix
+@@ -32,11 +32,12 @@ skawarePackages.buildPackage {
+   ];
+ 
+   configureFlags = [
+-    "--libdir=\${out}/lib"
+-    "--libexecdir=\${out}/libexec"
+-    "--dynlibdir=\${out}/lib"
+-    "--bindir=\${out}/bin"
+-    "--includedir=\${dev}/include"
++    "--libdir=${placeholder "out"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "out"}/libexec"
++    "--bindir=${placeholder "out"}/bin"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs.dev}/include"
+     "--with-include=${execline.dev}/include"
+diff --git a/pkgs/development/skaware-packages/s6/default.nix b/pkgs/development/skaware-packages/s6/default.nix
+index 8fb427878dae..ae593b1a6f6d 100644
+--- a/pkgs/development/skaware-packages/s6/default.nix
++++ b/pkgs/development/skaware-packages/s6/default.nix
+@@ -32,11 +32,12 @@ skawarePackages.buildPackage {
+ 
+   # TODO: nsss support
+   configureFlags = [
+-    "--libdir=\${out}/lib"
+-    "--libexecdir=\${out}/libexec"
+-    "--dynlibdir=\${out}/lib"
+-    "--bindir=\${out}/bin"
+-    "--includedir=\${dev}/include"
++    "--libdir=${placeholder "out"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "out"}/libexec"
++    "--bindir=${placeholder "out"}/bin"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs.dev}/include"
+     "--with-include=${execline.dev}/include"
+diff --git a/pkgs/development/skaware-packages/skalibs/2_10.nix b/pkgs/development/skaware-packages/skalibs/2_10.nix
+index 478939661954..2ca852bb77e6 100644
+--- a/pkgs/development/skaware-packages/skalibs/2_10.nix
++++ b/pkgs/development/skaware-packages/skalibs/2_10.nix
+@@ -15,6 +15,11 @@ skawarePackages.buildPackage {
+   ];
+ 
+   configureFlags = [
++    "--libdir=${placeholder "lib"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "lib"}/libexec"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     # assume /dev/random works
+     "--enable-force-devr"
+     "--libdir=\${lib}/lib"
+diff --git a/pkgs/development/skaware-packages/skalibs/default.nix b/pkgs/development/skaware-packages/skalibs/default.nix
+index 1a3ee89624c8..35ee57ca3bbf 100644
+--- a/pkgs/development/skaware-packages/skalibs/default.nix
++++ b/pkgs/development/skaware-packages/skalibs/default.nix
+@@ -20,6 +20,11 @@ skawarePackages.buildPackage {
+   ];
+ 
+   configureFlags = [
++    "--libdir=${placeholder "lib"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "lib"}/libexec"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     # assume /dev/random works
+     "--enable-force-devr"
+     "--libdir=\${lib}/lib"
+diff --git a/pkgs/development/skaware-packages/tipidee/default.nix b/pkgs/development/skaware-packages/tipidee/default.nix
+index 245417379777..239231eb9e69 100644
+--- a/pkgs/development/skaware-packages/tipidee/default.nix
++++ b/pkgs/development/skaware-packages/tipidee/default.nix
+@@ -14,17 +14,18 @@ skawarePackages.buildPackage {
+   outputs = [
+     "bin"
+     "lib"
+-    "out"
+     "dev"
+     "doc"
++    "out"
+   ];
+ 
+   configureFlags = [
+-    "--libdir=\${lib}/lib"
+-    "--libexecdir=\${lib}/libexec"
+-    "--dynlibdir=\${lib}/lib"
+-    "--bindir=\${bin}/bin"
+-    "--includedir=\${dev}/include"
++    "--libdir=${placeholder "lib"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "lib"}/libexec"
++    "--bindir=${placeholder "bin"}/bin"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs.dev}/include"
+     "--with-lib=${skalibs.lib}/lib"
+diff --git a/pkgs/development/skaware-packages/utmps/default.nix b/pkgs/development/skaware-packages/utmps/default.nix
+index 70b5e138a0ed..d9253c37af9a 100644
+--- a/pkgs/development/skaware-packages/utmps/default.nix
++++ b/pkgs/development/skaware-packages/utmps/default.nix
+@@ -8,10 +8,12 @@ skawarePackages.buildPackage {
+   description = "Secure utmpx and wtmp implementation";
+ 
+   configureFlags = [
+-    "--libdir=\${lib}/lib"
+-    "--dynlibdir=\${lib}/lib"
+-    "--bindir=\${bin}/bin"
+-    "--includedir=\${dev}/include"
++    "--libdir=${placeholder "lib"}/lib"
++    "--dynlibdir=${placeholder "out"}/lib"
++    "--libexecdir=${placeholder "lib"}/libexec"
++    "--bindir=${placeholder "bin"}/bin"
++    "--includedir=${placeholder "dev"}/include"
++    "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
+     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs.dev}/include"
+     "--with-lib=${skalibs.lib}/lib"
