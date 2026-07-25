@@ -1,15 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Heap-based Buffer Overflow in GNU diffutils
-Date: Sat, 25 Jul 2026 17:06:46 +0000
-Message-ID: <544976.c5079407654@nixpkgs.nixlore.dev>
-In-Reply-To: <544976@nixpkgs.nixlore.dev>
-References: <544976@nixpkgs.nixlore.dev>
+Subject: Re: traefik: security issues < 3.7.7
+Date: Sat, 25 Jul 2026 17:09:43 +0000
+Message-ID: <544968.c5079419106@nixpkgs.nixlore.dev>
+In-Reply-To: <544968@nixpkgs.nixlore.dev>
+References: <544968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544976#issuecomment-5079407654
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544968#issuecomment-5079419106
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2026/07/25/2
+Master-Fix #545148
+Stable-Backport #545522
