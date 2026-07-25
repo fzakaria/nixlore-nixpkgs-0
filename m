@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] socket-vmnet: init at 1.2.2; minikube: add socket_vmnet support
-Date: Sat, 25 Jul 2026 02:15:52 +0000
-Message-ID: <543157.c5076336177@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 07:44:40 +0000
+Message-ID: <543157.merged.1784965480@nixpkgs.nixlore.dev>
 In-Reply-To: <543157@nixpkgs.nixlore.dev>
 References: <543157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543157#issuecomment-5076336177
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543157
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3184
+Merged into master as 94edb8027863f277bf60bf2f2de2a0ccfa2d037e.
