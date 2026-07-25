@@ -1,17 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-store-veritysetup-generator: 1.0.0 -> 1.0.1
-Date: Sat, 25 Jul 2026 22:05:25 +0000
-Message-ID: <545728.r4780289022@nixpkgs.nixlore.dev>
-In-Reply-To: <545728@nixpkgs.nixlore.dev>
-References: <545728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panache: enable install check
+Date: Sat, 25 Jul 2026 22:07:36 +0000
+Message-ID: <545712.merged.1785017256@nixpkgs.nixlore.dev>
+In-Reply-To: <545712@nixpkgs.nixlore.dev>
+References: <545712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545728#pullrequestreview-4780289022
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545712
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Merged into master as 393884397a3a7e75200e984cb95ebe3d5203b93b.
