@@ -1,44 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] nginxModules: use nix-update-script with stable version policy
-Date: Sat, 25 Jul 2026 19:19:05 +0000
-Message-ID: <545717.patch.e2f0c106f8e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] nginxModules.vod: 1.7.0 -> 1.9.1
+Date: Sat, 25 Jul 2026 19:19:06 +0000
+Message-ID: <545717.patch.1af39c19caef@nixpkgs.nixlore.dev>
 In-Reply-To: <545717@nixpkgs.nixlore.dev>
 References: <545717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545717/commits/e2f0c106f8e4ea646a94a337410c8a9c0269ae9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545717/commits/1af39c19caef126436c5c89466c79c8b53cd5955
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/dio-az/nginx-vod-module/releases/tag/v1.7.1
+https://github.com/dio-az/nginx-vod-module/releases/tag/v1.7.2
+https://github.com/dio-az/nginx-vod-module/releases/tag/v1.7.3
+https://github.com/dio-az/nginx-vod-module/releases/tag/v1.7.4
+https://github.com/dio-az/nginx-vod-module/releases/tag/v1.8.0
+https://github.com/dio-az/nginx-vod-module/releases/tag/v1.8.1
+https://github.com/dio-az/nginx-vod-module/releases/tag/v1.9.0
+https://github.com/dio-az/nginx-vod-module/releases/tag/v1.9.1
 ---
- pkgs/servers/http/nginx/modules/builder.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/servers/http/nginx/modules/vod/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/http/nginx/modules/builder.nix b/pkgs/servers/http/nginx/modules/builder.nix
-index a5cfcbf0d218..c6d25f1111a8 100644
---- a/pkgs/servers/http/nginx/modules/builder.nix
-+++ b/pkgs/servers/http/nginx/modules/builder.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  nix-update-script,
- }:
+diff --git a/pkgs/servers/http/nginx/modules/vod/package.nix b/pkgs/servers/http/nginx/modules/vod/package.nix
+index a0e19c525fd0..29ac8fdf85c3 100644
+--- a/pkgs/servers/http/nginx/modules/vod/package.nix
++++ b/pkgs/servers/http/nginx/modules/vod/package.nix
+@@ -12,13 +12,13 @@
  
- # This builder provides a thin facade that wraps the fod into a derivation
-@@ -26,6 +27,13 @@ lib.extendMkDerivation {
-       runHook postInstall
-     '';
+ mkNginxPlugin (finalAttrs: {
+   pname = "vod";
+-  version = "1.7.0";
++  version = "1.9.1";
  
-+    passthru = args.passthru or { } // {
-+      updateScript =
-+        args.passthru.updateScript or (nix-update-script {
-+          extraArgs = [ "--version=stable" ];
-+        });
-+    };
-+
-     meta = (
-       args.meta or { }
-       // {
+   src = fetchFromGitHub {
+     owner = "dio-az";
+     repo = "nginx-vod-module";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IcXbbmAs16F9qOEJWgH6XqP5sBMYszclGByVghj0eBM=";
++    hash = "sha256-18LA3Thiz4EnVkRp6j5BuTyIcd0zXgyyvW6yuzm7vRs=";
+   };
+ 
+   postPatch = ''
+@@ -34,9 +34,10 @@ mkNginxPlugin (finalAttrs: {
+     libiconv
+   ];
+ 
+-  passthru.tests = nixosTests.frigate;
++  passthru.tests = { inherit (nixosTests) frigate; };
+ 
+   meta = {
++    changelog = "https://github.com/dio-az/nginx-vod-module/releases/tag/${finalAttrs.src.tag}";
+     description = "VOD packager";
+     homepage = "https://github.com/dio-az/nginx-vod-module";
+     license = lib.licenses.agpl3Only;
