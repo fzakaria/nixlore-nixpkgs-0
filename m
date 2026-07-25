@@ -1,15 +1,46 @@
-From: "panicrune" <panicrune@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat: 2.6.0 -> 2.8.0
-Date: Sat, 25 Jul 2026 15:27:34 +0000
-Message-ID: <543772.c5079054442@nixpkgs.nixlore.dev>
-In-Reply-To: <543772@nixpkgs.nixlore.dev>
-References: <543772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyportainer: 1.0.41 -> 1.0.42
+Date: Sat, 25 Jul 2026 16:19:33 +0000
+Message-ID: <543673.c5079231482@nixpkgs.nixlore.dev>
+In-Reply-To: <543673@nixpkgs.nixlore.dev>
+References: <543673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543772#issuecomment-5079054442
-X-GitHub-Login: panicrune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543673#issuecomment-5079231482
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have a PR technical question: shouldt you close the superseeded PR so to not cause confusion between the two?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543673`
+Commit: `030773f8f8571b871282225061ccc0bf4cd3b5de`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.pyportainer
+- python314Packages.pyportainer
+- tests.home-assistant-components.portainer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.pyportainer
+- python314Packages.pyportainer
+- tests.home-assistant-components.portainer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyportainer
+- python314Packages.pyportainer
