@@ -1,15 +1,23 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gotosocial: fix cross-compilation on RISCV
-Date: Sat, 25 Jul 2026 15:00:15 +0000
-Message-ID: <545574.merged.1784991615@nixpkgs.nixlore.dev>
-In-Reply-To: <545574@nixpkgs.nixlore.dev>
-References: <545574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/bird: Add birdc run0(8) wrapper
+Date: Sat, 25 Jul 2026 15:01:47 +0000
+Message-ID: <545617.rc3650377861@nixpkgs.nixlore.dev>
+In-Reply-To: <545617.rc3650338403@nixpkgs.nixlore.dev>
+References: <545617@nixpkgs.nixlore.dev> <545617.rc3650338403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545574
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545617#discussion_r3650377861
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e17ed6f05dec0b3a302f310b39e2e9ca1b930e71.
+> diff --git a/nixos/modules/services/networking/bird.nix b/nixos/modules/services/networking/bird.nix
+> @@ -77,7 +98,7 @@ in
+>  
+>    ###### implementation
+>    config = mkIf cfg.enable {
+> -    environment.systemPackages = [ cfg.package ];
+> +    environment.systemPackages = (lib.optional cfg.installWrapper userWrapper) ++ [ cfg.package ];
+
+I don't have a strong opinion on it; happy to change it though but I don’t think there is functional difference?
