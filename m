@@ -1,38 +1,410 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filebrowser: 2.63.18 -> 2.63.20
-Date: Sat, 25 Jul 2026 23:40:56 +0000
-Message-ID: <545789.patch.f76482dde7b6@nixpkgs.nixlore.dev>
-In-Reply-To: <545789@nixpkgs.nixlore.dev>
-References: <545789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] blueprint-compiler: set strictDeps
+Date: Sat, 25 Jul 2026 23:41:20 +0000
+Message-ID: <545768.c5081065821@nixpkgs.nixlore.dev>
+In-Reply-To: <545768@nixpkgs.nixlore.dev>
+References: <545768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545789/commits/f76482dde7b60a3b108d998081371c7ce32882f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545768#issuecomment-5081065821
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/filebrowser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
-index 0fcaa3ca2041..f4b7cef3a0ec 100644
---- a/pkgs/by-name/fi/filebrowser/package.nix
-+++ b/pkgs/by-name/fi/filebrowser/package.nix
-@@ -15,13 +15,13 @@
- }:
- 
- let
--  version = "2.63.18";
-+  version = "2.63.20";
- 
-   src = fetchFromGitHub {
-     owner = "filebrowser";
-     repo = "filebrowser";
-     tag = "v${version}";
--    hash = "sha256-0j0i6bKKbyUi4O0wBT+xYjvywjRzAGd0/13Yh/dG5GA=";
-+    hash = "sha256-TyCd3AAfc/qMSG1mYZ9OF5kiHTrSRuJ8EzBM5fNzqnA=";
-   };
- 
-   frontend = stdenvNoCC.mkDerivation (finalAttrs: {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545768`
+Commit: `70252347da9884ca491335357e85f6389d9948cb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 166 packages built:
+
+- addwater
+- adw-bluetooth
+- adwsteamgtk
+- ags
+- alpaca
+- amberol
+- aurea
+- bazaar
+- biblioteca
+- binary
+- blanket
+- blueprint-compiler
+- bottles
+- bottles-unwrapped
+- cartero
+- cartridges
+- cassette
+- cavalier
+- chance
+- chcase
+- cine
+- cinnamon-gsettings-overrides
+- clapgrep
+- cobang
+- code-nautilus
+- collision
+- commit
+- concessio
+- confy
+- constrict
+- curtail
+- daikhan
+- decibels
+- deja-dup
+- denaro
+- design
+- devtoolbox
+- dialect
+- diebahn
+- dippi
+- door-knocker
+- dosage-tracker
+- dropbox-cli
+- drum-machine
+- dynamic-wallpaper
+- eartag
+- eiciel
+- elastic
+- eloquent
+- embellish
+- epiphany
+- escambo
+- exercise-timer
+- eyedropper
+- field-monitor
+- file-roller
+- flare-signal
+- flowtime
+- folio
+- footage
+- forge-sparks
+- fractal
+- fretboard
+- gdm-settings
+- geopard
+- ghostty
+- giara
+- gnome-calculator
+- gnome-calendar
+- gnome-contacts
+- gnome-control-center
+- gnome-extension-manager
+- gnome-feeds
+- gnome-frog
+- gnome-graphs
+- gnome-maps
+- gnome-solanum
+- gnome-sudoku
+- gnome-terminal
+- gnomeExtensions.desktop-icons-ng-ding
+- gnomeExtensions.gtk4-desktop-icons-ng-ding
+- gradia
+- halftone
+- health
+- high-tide
+- highscore
+- highscore-unwrapped
+- hydrapaper
+- hyprpanel
+- iconic
+- identity
+- ignition
+- impression
+- insync-nautilus
+- jogger
+- junction
+- karere
+- keypunch
+- komikku
+- konbucase
+- learn6502
+- lenspect
+- letterpress
+- lock
+- memorado
+- mission-center
+- morphosis
+- multiplex
+- musicus
+- nautilus
+- nautilus-open-any-terminal
+- nautilus-open-in-blackbox
+- nautilus-python
+- nemo-fileroller
+- nemo-with-extensions
+- newsflash
+- nocturne
+- notify-client
+- nucleus
+- nxdumpclient
+- overskride
+- packet
+- pantheon.epiphany
+- pantheon.file-roller-contract
+- papers
+- parabolic
+- passes
+- phosh
+- phosh-mobile-settings
+- pinit
+- pipeline
+- pods
+- pomodoro-gtk
+- pwvucontrol
+- quadrapassel
+- raider
+- reco
+- recordbox
+- refine
+- rewaita
+- saldo
+- serigy
+- showtime
+- slobdict
+- speedtest
+- spot
+- stockpile
+- swaynotificationcenter
+- swaysettings
+- switcheroo
+- tagger
+- tangram
+- televido
+- textpieces
+- themechanger
+- ticketbooth
+- turnon
+- typewriter
+- upscaler
+- valuta
+- video-trimmer
+- warehouse
+- wayfarer
+- webfont-bundler
+- whatip
+- wildcard
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 164 packages built:
+
+- addwater
+- adw-bluetooth
+- adwsteamgtk
+- ags
+- alpaca
+- amberol
+- aurea
+- bazaar
+- biblioteca
+- binary
+- blanket
+- blueprint-compiler
+- bottles
+- bottles-unwrapped
+- cartero
+- cartridges
+- cassette
+- cavalier
+- chance
+- chcase
+- cine
+- cinnamon-gsettings-overrides
+- clapgrep
+- cobang
+- code-nautilus
+- collision
+- commit
+- concessio
+- confy
+- constrict
+- curtail
+- daikhan
+- decibels
+- deja-dup
+- denaro
+- design
+- devtoolbox
+- dialect
+- diebahn
+- dippi
+- door-knocker
+- dosage-tracker
+- drum-machine
+- dynamic-wallpaper
+- eartag
+- eiciel
+- elastic
+- eloquent
+- embellish
+- epiphany
+- escambo
+- exercise-timer
+- eyedropper
+- field-monitor
+- file-roller
+- flare-signal
+- flowtime
+- folio
+- footage
+- forge-sparks
+- fractal
+- fretboard
+- gdm-settings
+- geopard
+- ghostty
+- giara
+- gnome-calculator
+- gnome-calendar
+- gnome-contacts
+- gnome-control-center
+- gnome-extension-manager
+- gnome-feeds
+- gnome-frog
+- gnome-graphs
+- gnome-maps
+- gnome-solanum
+- gnome-sudoku
+- gnome-terminal
+- gnomeExtensions.desktop-icons-ng-ding
+- gnomeExtensions.gtk4-desktop-icons-ng-ding
+- gradia
+- halftone
+- health
+- high-tide
+- highscore
+- highscore-unwrapped
+- hydrapaper
+- hyprpanel
+- iconic
+- identity
+- ignition
+- impression
+- jogger
+- junction
+- karere
+- keypunch
+- komikku
+- konbucase
+- learn6502
+- lenspect
+- letterpress
+- lock
+- memorado
+- mission-center
+- morphosis
+- multiplex
+- musicus
+- nautilus
+- nautilus-open-any-terminal
+- nautilus-open-in-blackbox
+- nautilus-python
+- nemo-fileroller
+- nemo-with-extensions
+- newsflash
+- nocturne
+- notify-client
+- nucleus
+- nxdumpclient
+- overskride
+- packet
+- pantheon.epiphany
+- pantheon.file-roller-contract
+- papers
+- parabolic
+- passes
+- phosh
+- phosh-mobile-settings
+- pinit
+- pipeline
+- pods
+- pomodoro-gtk
+- pwvucontrol
+- quadrapassel
+- raider
+- reco
+- recordbox
+- refine
+- rewaita
+- saldo
+- serigy
+- showtime
+- slobdict
+- speedtest
+- spot
+- stockpile
+- swaynotificationcenter
+- swaysettings
+- switcheroo
+- tagger
+- tangram
+- televido
+- textpieces
+- themechanger
+- ticketbooth
+- turnon
+- typewriter
+- upscaler
+- valuta
+- video-trimmer
+- warehouse
+- wayfarer
+- webfont-bundler
+- whatip
+- wildcard
+
+---
+### `x86_64-darwin`
+
+  :x: 18 packages failed to build:
+
+- blueprint-compiler
+- confy
+- curtail
+- diebahn
+- eartag
+- elastic
+- folio
+- gnome-calculator
+- gnome-sudoku
+- lock
+- memorado
+- multiplex
+- papers
+- raider
+- saldo
+- showtime
+- switcheroo
+- webfont-bundler
+
+---
+### `aarch64-darwin`
+
+  :x: 18 packages failed to build:
+
+- blueprint-compiler
+- confy
+- curtail
+- diebahn
+- eartag
+- elastic
+- folio
+- gnome-calculator
+- gnome-sudoku
+- lock
+- memorado
+- multiplex
+- papers
+- raider
+- saldo
+- showtime
+- switcheroo
+- webfont-bundler
