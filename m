@@ -1,15 +1,25 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_sgdboop_1.3.2_=E2=86=92_1.4.1?=
-Date: Sat, 25 Jul 2026 18:26:17 +0000
-Message-ID: <545707.c5079882491@nixpkgs.nixlore.dev>
-In-Reply-To: <545707@nixpkgs.nixlore.dev>
-References: <545707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.44.0 -> 0.45.0
+Date: Sat, 25 Jul 2026 18:28:38 +0000
+Message-ID: <545669.rc3650759967@nixpkgs.nixlore.dev>
+In-Reply-To: <545669.patch.51ae3bcfd373@nixpkgs.nixlore.dev>
+References: <545669@nixpkgs.nixlore.dev> <545669.patch.51ae3bcfd373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545707#issuecomment-5079882491
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545669#discussion_r3650759967
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for notifying. I am aware of the update, just waiting for the nixpkgs update bot to create the PR. That'll allow me to merge it without needing approval and merge from a commiter
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
+> @@ -54,13 +54,13 @@ in
+>  melpaBuild (finalAttrs: {
+>    pname = "ghostel";
+>  
+> -  version = "0.44.0";
+> +  version = "0.45.0";
+
+They [need][1] _exact_ 0.15.2 version of zig.  This can cause issue if our `zig_0_15` changes in the future.
+
+[1]: https://redirect.github.com/dakra/ghostel/pull/541
