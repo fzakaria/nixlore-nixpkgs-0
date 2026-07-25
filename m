@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2026-07-16 -> 0-unstable-2026-07-25
-Date: Sat, 25 Jul 2026 14:05:03 +0000
-Message-ID: <545525.merged.1784988303@nixpkgs.nixlore.dev>
-In-Reply-To: <545525@nixpkgs.nixlore.dev>
-References: <545525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm: 11.16.0 -> 11.17.0
+Date: Sat, 25 Jul 2026 14:10:05 +0000
+Message-ID: <545526.merged.1784988605@nixpkgs.nixlore.dev>
+In-Reply-To: <545526@nixpkgs.nixlore.dev>
+References: <545526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545525
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545526
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8dc89327ee5134e9289cc115b07ee6dd5b47398.
+Merged into master as bd3349d2dbbbc7f790800ec27f52fee2be44932a.
