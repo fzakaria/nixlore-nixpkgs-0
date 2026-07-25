@@ -1,8 +1,8 @@
 From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zed-editor: 1.11.3 -> 1.12.0
-Date: Sat, 25 Jul 2026 18:45:36 +0000
-Message-ID: <545590.closed.1785005136@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 18:45:39 +0000
+Message-ID: <545590.reopened.1785005139@nixpkgs.nixlore.dev>
 In-Reply-To: <545590@nixpkgs.nixlore.dev>
 References: <545590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
