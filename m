@@ -1,45 +1,47 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.udatetime: migrate to pyproject
-Date: Sat, 25 Jul 2026 15:39:14 +0000
-Message-ID: <545642.patch.bd10e9034d3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.udatetime: modernize
+Date: Sat, 25 Jul 2026 15:39:15 +0000
+Message-ID: <545642.patch.92e86d0f2135@nixpkgs.nixlore.dev>
 In-Reply-To: <545642@nixpkgs.nixlore.dev>
 References: <545642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545642/commits/bd10e9034d3bbce5545c24bc99f704afec5a6d75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545642/commits/92e86d0f2135c616de67be2ac887bad63d64dd95
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/udatetime/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/udatetime/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/udatetime/default.nix b/pkgs/development/python-modules/udatetime/default.nix
-index e161e0f00ff6..fb4388ac9302 100644
+index fb4388ac9302..f49df8e4750e 100644
 --- a/pkgs/development/python-modules/udatetime/default.nix
 +++ b/pkgs/development/python-modules/udatetime/default.nix
-@@ -2,18 +2,21 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
+@@ -5,13 +5,16 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "udatetime";
    version = "0.0.17";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit pname version;
+-    inherit pname version;
++    pname = "udatetime";
++    inherit (finalAttrs) version;
      hash = "sha256-sQvFVwaZpDinLitaZOdr2MKO4779FvIJOHpVB/oLgwE=";
    };
  
-+  build-system = [ setuptools ];
-+
-   # tests not included on pypi
-   doCheck = false;
- 
+@@ -29,4 +32,4 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
+-}
++})
