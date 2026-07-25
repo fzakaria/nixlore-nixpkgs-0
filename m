@@ -1,15 +1,15 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: add transitive dependencies to check environment
-Date: Sat, 25 Jul 2026 15:16:46 +0000
-Message-ID: <545516.c5079017480@nixpkgs.nixlore.dev>
-In-Reply-To: <545516@nixpkgs.nixlore.dev>
-References: <545516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stripe: 15.3.0 -> 15.3.1
+Date: Sat, 25 Jul 2026 15:30:00 +0000
+Message-ID: <545452.merged.1784993400@nixpkgs.nixlore.dev>
+In-Reply-To: <545452@nixpkgs.nixlore.dev>
+References: <545452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545516#issuecomment-5079017480
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545452
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just rebased onto master which contains https://github.com/NixOS/nixpkgs/pull/545572 and should fix fff-nvim
+Merged into master as 37bfb33419c6e367e8bb6f44041eaecf953b5236.
