@@ -1,410 +1,66 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] blueprint-compiler: set strictDeps
-Date: Sat, 25 Jul 2026 23:41:27 +0000
-Message-ID: <545768.c5081066108@nixpkgs.nixlore.dev>
-In-Reply-To: <545768@nixpkgs.nixlore.dev>
-References: <545768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.textual-slider: 91e64baf -> 0.2.0 (fix build of isponsorblocktv)
+Date: Sat, 25 Jul 2026 23:43:49 +0000
+Message-ID: <545790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545768#issuecomment-5081066108
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545790
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+fixes build of isponsorblocktv:
+```
+/nix/store/s49vn2bkzlzbli55bgmyg7jm0vk3zxvh-python3.14-textual-slider-0.2.0-dist
+       > Executing pythonRemoveTestsDir
+       > Finished executing pythonRemoveTestsDir
+       > Running phase: installCheckPhase
+       > no Makefile or custom installCheckPhase, doing nothing
+       > Running phase: pythonCatchConflictsPhase
+       > Running phase: pythonRemoveBinBytecodePhase
+       > Running phase: pythonImportsCheckPhase
+       > Executing pythonImportsCheckPhase
+       > Running phase: pythonMetadataCheckPhase
+       > Executing pythonMetadataCheckPhase
+       > The 'textual-slider' derivation has version '0.2.0' but .dist-info/METADATA specifies version '0.1.2'.
+       > This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
+       > Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation's version.
+       For full logs, run:
+         nix log /nix/store/hv1gkf7p6wbngc938pnn7c5az2irm1xq-python3.14-textual-slider-0.2.0.drv
+```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 545768 --checkout base`
-Commit: `70252347da9884ca491335357e85f6389d9948cb`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 166 packages built:
-
-- addwater
-- adw-bluetooth
-- adwsteamgtk
-- ags
-- alpaca
-- amberol
-- aurea
-- bazaar
-- biblioteca
-- binary
-- blanket
-- blueprint-compiler
-- bottles
-- bottles-unwrapped
-- cartero
-- cartridges
-- cassette
-- cavalier
-- chance
-- chcase
-- cine
-- cinnamon-gsettings-overrides
-- clapgrep
-- cobang
-- code-nautilus
-- collision
-- commit
-- concessio
-- confy
-- constrict
-- curtail
-- daikhan
-- decibels
-- deja-dup
-- denaro
-- design
-- devtoolbox
-- dialect
-- diebahn
-- dippi
-- door-knocker
-- dosage-tracker
-- dropbox-cli
-- drum-machine
-- dynamic-wallpaper
-- eartag
-- eiciel
-- elastic
-- eloquent
-- embellish
-- epiphany
-- escambo
-- exercise-timer
-- eyedropper
-- field-monitor
-- file-roller
-- flare-signal
-- flowtime
-- folio
-- footage
-- forge-sparks
-- fractal
-- fretboard
-- gdm-settings
-- geopard
-- ghostty
-- giara
-- gnome-calculator
-- gnome-calendar
-- gnome-contacts
-- gnome-control-center
-- gnome-extension-manager
-- gnome-feeds
-- gnome-frog
-- gnome-graphs
-- gnome-maps
-- gnome-solanum
-- gnome-sudoku
-- gnome-terminal
-- gnomeExtensions.desktop-icons-ng-ding
-- gnomeExtensions.gtk4-desktop-icons-ng-ding
-- gradia
-- halftone
-- health
-- high-tide
-- highscore
-- highscore-unwrapped
-- hydrapaper
-- hyprpanel
-- iconic
-- identity
-- ignition
-- impression
-- insync-nautilus
-- jogger
-- junction
-- karere
-- keypunch
-- komikku
-- konbucase
-- learn6502
-- lenspect
-- letterpress
-- lock
-- memorado
-- mission-center
-- morphosis
-- multiplex
-- musicus
-- nautilus
-- nautilus-open-any-terminal
-- nautilus-open-in-blackbox
-- nautilus-python
-- nemo-fileroller
-- nemo-with-extensions
-- newsflash
-- nocturne
-- notify-client
-- nucleus
-- nxdumpclient
-- overskride
-- packet
-- pantheon.epiphany
-- pantheon.file-roller-contract
-- papers
-- parabolic
-- passes
-- phosh
-- phosh-mobile-settings
-- pinit
-- pipeline
-- pods
-- pomodoro-gtk
-- pwvucontrol
-- quadrapassel
-- raider
-- reco
-- recordbox
-- refine
-- rewaita
-- saldo
-- serigy
-- showtime
-- slobdict
-- speedtest
-- spot
-- stockpile
-- swaynotificationcenter
-- swaysettings
-- switcheroo
-- tagger
-- tangram
-- televido
-- textpieces
-- themechanger
-- ticketbooth
-- turnon
-- typewriter
-- upscaler
-- valuta
-- video-trimmer
-- warehouse
-- wayfarer
-- webfont-bundler
-- whatip
-- wildcard
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 164 packages built:
-
-- addwater
-- adw-bluetooth
-- adwsteamgtk
-- ags
-- alpaca
-- amberol
-- aurea
-- bazaar
-- biblioteca
-- binary
-- blanket
-- blueprint-compiler
-- bottles
-- bottles-unwrapped
-- cartero
-- cartridges
-- cassette
-- cavalier
-- chance
-- chcase
-- cine
-- cinnamon-gsettings-overrides
-- clapgrep
-- cobang
-- code-nautilus
-- collision
-- commit
-- concessio
-- confy
-- constrict
-- curtail
-- daikhan
-- decibels
-- deja-dup
-- denaro
-- design
-- devtoolbox
-- dialect
-- diebahn
-- dippi
-- door-knocker
-- dosage-tracker
-- drum-machine
-- dynamic-wallpaper
-- eartag
-- eiciel
-- elastic
-- eloquent
-- embellish
-- epiphany
-- escambo
-- exercise-timer
-- eyedropper
-- field-monitor
-- file-roller
-- flare-signal
-- flowtime
-- folio
-- footage
-- forge-sparks
-- fractal
-- fretboard
-- gdm-settings
-- geopard
-- ghostty
-- giara
-- gnome-calculator
-- gnome-calendar
-- gnome-contacts
-- gnome-control-center
-- gnome-extension-manager
-- gnome-feeds
-- gnome-frog
-- gnome-graphs
-- gnome-maps
-- gnome-solanum
-- gnome-sudoku
-- gnome-terminal
-- gnomeExtensions.desktop-icons-ng-ding
-- gnomeExtensions.gtk4-desktop-icons-ng-ding
-- gradia
-- halftone
-- health
-- high-tide
-- highscore
-- highscore-unwrapped
-- hydrapaper
-- hyprpanel
-- iconic
-- identity
-- ignition
-- impression
-- jogger
-- junction
-- karere
-- keypunch
-- komikku
-- konbucase
-- learn6502
-- lenspect
-- letterpress
-- lock
-- memorado
-- mission-center
-- morphosis
-- multiplex
-- musicus
-- nautilus
-- nautilus-open-any-terminal
-- nautilus-open-in-blackbox
-- nautilus-python
-- nemo-fileroller
-- nemo-with-extensions
-- newsflash
-- nocturne
-- notify-client
-- nucleus
-- nxdumpclient
-- overskride
-- packet
-- pantheon.epiphany
-- pantheon.file-roller-contract
-- papers
-- parabolic
-- passes
-- phosh
-- phosh-mobile-settings
-- pinit
-- pipeline
-- pods
-- pomodoro-gtk
-- pwvucontrol
-- quadrapassel
-- raider
-- reco
-- recordbox
-- refine
-- rewaita
-- saldo
-- serigy
-- showtime
-- slobdict
-- speedtest
-- spot
-- stockpile
-- swaynotificationcenter
-- swaysettings
-- switcheroo
-- tagger
-- tangram
-- televido
-- textpieces
-- themechanger
-- ticketbooth
-- turnon
-- typewriter
-- upscaler
-- valuta
-- video-trimmer
-- warehouse
-- wayfarer
-- webfont-bundler
-- whatip
-- wildcard
-
----
-### `x86_64-darwin`
-
-  :x: 18 packages failed to build:
-
-- blueprint-compiler
-- confy
-- curtail
-- diebahn
-- eartag
-- elastic
-- folio
-- gnome-calculator
-- gnome-sudoku
-- lock
-- memorado
-- multiplex
-- papers
-- raider
-- saldo
-- showtime
-- switcheroo
-- webfont-bundler
-
----
-### `aarch64-darwin`
-
-  :x: 18 packages failed to build:
-
-- blueprint-compiler
-- confy
-- curtail
-- diebahn
-- eartag
-- elastic
-- folio
-- gnome-calculator
-- gnome-sudoku
-- lock
-- memorado
-- multiplex
-- papers
-- raider
-- saldo
-- showtime
-- switcheroo
-- webfont-bundler
+GitHub: https://github.com/NixOS/nixpkgs/pull/545790
+base-commit: acc5fb904035c2c354774d9580ce8ef03308c548
