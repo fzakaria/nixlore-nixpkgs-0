@@ -1,12 +1,12 @@
 From: =?utf-8?q?C=C3=A9dric_Prezelin?= <cedric.prezelin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.audiolab: init at 0.5.2
-Date: Sat, 25 Jul 2026 23:34:33 +0000
-Message-ID: <545786.patch.d99e6ace43c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pyrnnoise: init at 0.4.5
+Date: Sat, 25 Jul 2026 23:34:34 +0000
+Message-ID: <545786.patch.92a137d666fe@nixpkgs.nixlore.dev>
 In-Reply-To: <545786@nixpkgs.nixlore.dev>
 References: <545786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545786/commits/d99e6ace43c23ec035b46762cf71c92e69f981fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545786/commits/92a137d666fe1487e7cf0da806238485d9825507
 X-GitHub-Login: Tenshock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,83 +14,115 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-5)
 ---
- .../python-modules/audiolab/default.nix       | 56 +++++++++++++++++++
+ .../python-modules/pyrnnoise/default.nix      | 88 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/audiolab/default.nix
+ 2 files changed, 90 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyrnnoise/default.nix
 
-diff --git a/pkgs/development/python-modules/audiolab/default.nix b/pkgs/development/python-modules/audiolab/default.nix
+diff --git a/pkgs/development/python-modules/pyrnnoise/default.nix b/pkgs/development/python-modules/pyrnnoise/default.nix
 new file mode 100644
-index 000000000000..03318aff03a3
+index 000000000000..a28baee63fdb
 --- /dev/null
-+++ b/pkgs/development/python-modules/audiolab/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/pyrnnoise/default.nix
+@@ -0,0 +1,88 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  pytestCheckHook,
++  rnnoise,
++  stdenv,
++  python,
 +  setuptools,
-+  av,
++  audiolab,
 +  click,
-+  humanize,
-+  jinja2,
-+  requests,
-+  smart-open,
-+  soundfile,
-+  soxr,
++  matplotlib,
++  numpy,
++  tqdm,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "audiolab";
-+  version = "0.5.2";
++  pname = "pyrnnoise";
++  version = "0.4.5";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "pengzhendong";
-+    repo = "audiolab";
-+    rev = "5b4fc5fd61921c4751c2311e296ee2c09fdc5e19";
-+    hash = "sha256-EW9XKsHWzgaGxgXPaf1vbiQotwemzt03FBMwW4aWZ38=";
++    repo = "pyrnnoise";
++    rev = "fe603b252ccc7d3bacadb77d6ab766c48acc6fce";
++    hash = "sha256-oQa7Se6debpG8Vwsu+gcOCwLdQ+RwfnQCFGrNyekoYc=";
 +  };
 +
 +  postPatch = ''
 +    echo ${finalAttrs.version} > VERSION
++    substituteInPlace setup.py \
++      --replace-fail "from wheel.bdist_wheel import bdist_wheel" \
++        "from setuptools.command.bdist_wheel import bdist_wheel"
++    substituteInPlace pyrnnoise/rnnoise.py \
++      --replace-fail 'os.path.join(os.path.dirname(__file__), "librnnoise.dylib")' \
++        '"${lib.getLib rnnoise}/lib/librnnoise${stdenv.hostPlatform.extensions.sharedLibrary}"' \
++      --replace-fail 'os.path.join(os.path.dirname(__file__), "librnnoise.so")' \
++        '"${lib.getLib rnnoise}/lib/librnnoise${stdenv.hostPlatform.extensions.sharedLibrary}"'
 +  '';
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    av
++    audiolab
 +    click
-+    humanize
-+    jinja2
-+    requests
-+    smart-open
-+    soundfile
-+    soxr
++    matplotlib
++    numpy
++    tqdm
 +  ];
 +
-+  pythonImportsCheck = [ "audiolab" ];
++  pythonImportsCheck = [ "pyrnnoise" ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  installCheckPhase = ''
++    runHook preInstallCheck
++    ${python.interpreter} - <<'PY'
++    import numpy as np
++    from pyrnnoise import rnnoise
++
++    assert rnnoise.lib._name == "${lib.getLib rnnoise}/lib/librnnoise${stdenv.hostPlatform.extensions.sharedLibrary}"
++    for channels in (1, 2):
++        states = [rnnoise.create() for _ in range(channels)]
++        assert all(states)
++        try:
++            rng = np.random.default_rng(0)
++            for _ in range(3):
++                frame = rng.integers(-10000, 10000, (channels, rnnoise.FRAME_SIZE), dtype=np.int16)
++                output, probability = rnnoise.process_frame(states, frame)
++                assert output.shape == frame.shape
++                assert output.dtype == frame.dtype
++                assert np.isfinite(output).all()
++                assert np.all((0 <= probability) & (probability <= 1))
++        finally:
++            for state in states:
++                rnnoise.destroy(state)
++    PY
++    runHook postInstallCheck
++  '';
 +
 +  meta = {
-+    description = "Python library for audio processing built on top of SoundFile and PyAV";
-+    homepage = "https://github.com/pengzhendong/audiolab";
-+    license = lib.licenses.asl20;
++    description = "Python bindings for RNNoise";
++    homepage = "https://github.com/pengzhendong/pyrnnoise";
++    license = [
++      lib.licenses.asl20
++      lib.licenses.bsd3
++    ];
 +    maintainers = with lib.maintainers; [ Tenshock ];
++    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8517f8a53971..87a7d2caf6b7 100644
+index 87a7d2caf6b7..1004932c80bc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1577,6 +1577,8 @@ self: super: with self; {
+@@ -16081,6 +16081,8 @@ self: super: with self; {
  
-   audio-hotplug = callPackage ../development/python-modules/audio-hotplug { };
+   pyrmvtransport = callPackage ../development/python-modules/pyrmvtransport { };
  
-+  audiolab = callPackage ../development/python-modules/audiolab { };
++  pyrnnoise = callPackage ../development/python-modules/pyrnnoise { };
 +
-   audioop-lts =
-     if pythonAtLeast "3.13" then callPackage ../development/python-modules/audioop-lts { } else null;
+   pyro-api = callPackage ../development/python-modules/pyro-api { };
  
+   pyro-ppl = callPackage ../development/python-modules/pyro-ppl { };
