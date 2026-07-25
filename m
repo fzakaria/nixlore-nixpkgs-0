@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "sorooris" <sorooris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todo-tree: init at 0.6.1
-Date: Sat, 25 Jul 2026 05:50:37 +0000
-Message-ID: <544510.r4778601118@nixpkgs.nixlore.dev>
-In-Reply-To: <544510@nixpkgs.nixlore.dev>
-References: <544510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] civicrm: 6.15.3 -> 6.16.1
+Date: Sat, 25 Jul 2026 09:26:43 +0000
+Message-ID: <544540.c5077981786@nixpkgs.nixlore.dev>
+In-Reply-To: <544540@nixpkgs.nixlore.dev>
+References: <544540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544510#pullrequestreview-4778601118
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544540#issuecomment-5077981786
+X-GitHub-Login: sorooris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
