@@ -1,54 +1,54 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipcat: 0.25.0 -> 0.26.0
-Date: Sat, 25 Jul 2026 23:09:40 +0000
-Message-ID: <545780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipcat: 0.25.0 -> 0.26.0
+Date: Sat, 25 Jul 2026 23:09:41 +0000
+Message-ID: <545780.patch.b9142fa985a1@nixpkgs.nixlore.dev>
+In-Reply-To: <545780@nixpkgs.nixlore.dev>
+References: <545780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545780/commits/b9142fa985a18129067ae5ecdc73cfcbf872c70f
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Update `clipcat` to the latest release.
-
-https://github.com/xrelkd/clipcat/releases/tag/v0.26.0
-
 Diff: https://github.com/xrelkd/clipcat/compare/v0.25.0...v0.26.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545780
-base-commit: aa3f875ae298a1ff17ccbb59162099a048f4401a
+ pkgs/by-name/cl/clipcat/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
+index f09fcae4b4f5..60ac11ccee4d 100644
+--- a/pkgs/by-name/cl/clipcat/package.nix
++++ b/pkgs/by-name/cl/clipcat/package.nix
+@@ -10,16 +10,19 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "clipcat";
+-  version = "0.25.0";
++  version = "0.26.0";
++
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "xrelkd";
+     repo = "clipcat";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ht+9TFugVckj5xCCHgwPHbXqeJRBP4MzBROMBIbYAYI=";
++    hash = "sha256-M7B6QLyABsGoy6dbKsCx1AKEfEoDhkY/cbzGbk59TiU=";
+   };
+ 
+-  cargoHash = "sha256-pejtrvCD1HkAZ+pMynRRLw+EV/pHwzh/7OnnoI5LHoc=";
++  cargoHash = "sha256-YYlNH95A2aGVWd0vw2vmTMXTA3ornCBHbcFrg59uh3I=";
+ 
+   nativeBuildInputs = [
+     protobuf
+@@ -55,7 +58,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       xrelkd
+       bot-wxt1221
+     ];
+-    broken = stdenv.hostPlatform.isDarwin;
+     mainProgram = "clipcatd";
+   };
+ })
