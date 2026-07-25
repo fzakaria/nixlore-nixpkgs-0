@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgedoc: 1.11.0 -> 1.11.1
-Date: Sat, 25 Jul 2026 21:58:34 +0000
-Message-ID: <545446.c5080744593@nixpkgs.nixlore.dev>
-In-Reply-To: <545446@nixpkgs.nixlore.dev>
-References: <545446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] valgrind: add albfsg as maintainer
+Date: Sat, 25 Jul 2026 22:00:29 +0000
+Message-ID: <545510.merged.1785016829@nixpkgs.nixlore.dev>
+In-Reply-To: <545510@nixpkgs.nixlore.dev>
+References: <545510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545446#issuecomment-5080744593
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545510
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #545772
+Merged into master as 2f478a0b4a50c38e4bcf17a16e276e2b531debef.
