@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ycm-cmake-modules: 0.18.5 -> 0.18.6
-Date: Sat, 25 Jul 2026 04:40:32 +0000
-Message-ID: <545495.patch.8b01f0eebc0f@nixpkgs.nixlore.dev>
-In-Reply-To: <545495@nixpkgs.nixlore.dev>
-References: <545495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/regreet: fix docs for `services.greetd` config
+Date: Sat, 25 Jul 2026 04:40:54 +0000
+Message-ID: <545496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545495/commits/8b01f0eebc0fe8527008c7dcdf99c22ff7c79b06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545496
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yc/ycm-cmake-modules/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #542892.
 
-diff --git a/pkgs/by-name/yc/ycm-cmake-modules/package.nix b/pkgs/by-name/yc/ycm-cmake-modules/package.nix
-index e2da4e96c4f8..2d6b861a6b77 100644
---- a/pkgs/by-name/yc/ycm-cmake-modules/package.nix
-+++ b/pkgs/by-name/yc/ycm-cmake-modules/package.nix
-@@ -8,12 +8,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ycm-cmake-modules";
--  version = "0.18.5";
-+  version = "0.18.6";
-   src = fetchFromGitHub {
-     owner = "robotology";
-     repo = "ycm-cmake-modules";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ZizhvKKTOpkpjgIbh0JJSBwCh46UZxccjrqg3J1ObTg=";
-+    hash = "sha256-fU9MreKdyWySfBVqiVw0sY1XjpaCuygQE0k/LWPGU7g=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545496
+base-commit: 6e6fceba6e1c004e50e828ef164b9966e478ad33
