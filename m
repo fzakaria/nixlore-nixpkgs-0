@@ -1,49 +1,152 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.{smbc, nunchaku}: init
-Date: Sat, 25 Jul 2026 12:54:01 +0000
-Message-ID: <545598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.smbc: init at 0.6.1-unstable-2022-06-03
+Date: Sat, 25 Jul 2026 12:54:02 +0000
+Message-ID: <545598.patch.a62387c1dd12@nixpkgs.nixlore.dev>
+In-Reply-To: <545598@nixpkgs.nixlore.dev>
+References: <545598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545598/commits/a62387c1dd128da828d2eb357f6ba95482d1208f
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add some model checkers and dependencies of Isabelle. Don't hook them up for now, I'll do that in a future PR.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add tip-parser as a small dependency, but don't expose it as an
+ocamlPackage as it is archived upstream
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545598
-base-commit: beafba482d95158c60f7842b0a9c7e83f08c5741
+ .../ocaml-modules/smbc/default.nix            | 73 +++++++++++++++++++
+ .../smbc/fix-menhir-and-deps.patch            | 30 ++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 3 files changed, 105 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/smbc/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/smbc/fix-menhir-and-deps.patch
+
+diff --git a/pkgs/development/ocaml-modules/smbc/default.nix b/pkgs/development/ocaml-modules/smbc/default.nix
+new file mode 100644
+index 000000000000..f9b0e5369583
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/smbc/default.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  buildDunePackage,
++  fetchFromGitHub,
++  containers,
++  iter,
++  msat,
++  menhir,
++  result,
++}:
++
++let
++  tip-parser = buildDunePackage {
++    pname = "tip-parser";
++    version = "0.6-unstable-2019-06-14";
++
++    minimalOCamlVersion = "4.03";
++
++    src = fetchFromGitHub {
++      owner = "c-cube";
++      repo = "tip-parser";
++      rev = "7d2bad590db96a2aff7815e75ccf1a51e887d326";
++      hash = "sha256-y4fYh7TXrOaCLZJGar3sj/CTY7lJP9vRXqz9dDwFeGI=";
++    };
++
++    nativeBuildInputs = [ menhir ];
++    propagatedBuildInputs = [ result ];
++
++    patches = [ ./fix-menhir-and-deps.patch ];
++
++    meta = {
++      description = "Obsolete parser for tip files";
++      homepage = "https://c-cube.github.io/tip-parser/";
++      license = lib.licenses.bsd2;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ sempiternal-aurora ];
++    };
++  };
++in
++
++buildDunePackage {
++  pname = "smbc";
++  version = "0.6.1-unstable-2022-06-23";
++
++  minimalOcamlVersion = "4.03";
++
++  src = fetchFromGitHub {
++    owner = "c-cube";
++    repo = "smbc";
++    rev = "930278367b0a4a46eb0378455fe78dc99fc3133e";
++    hash = "sha256-/etemk6bNeYzG6eijCU5rTJ4z9AhN/gtKWg8PmRlO1Q=";
++  };
++
++  buildInputs = [
++    containers
++    iter
++    msat
++    tip-parser
++  ];
++
++  passthru = {
++    inherit tip-parser;
++  };
++
++  meta = {
++    description = "Experimental model finder/SMT solver for functional programming.";
++    homepage = "https://nunchaku-inria.github.io/nunchaku/";
++    license = lib.licenses.bsd2;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ sempiternal-aurora ];
++    mainProgram = "smbc";
++  };
++}
+diff --git a/pkgs/development/ocaml-modules/smbc/fix-menhir-and-deps.patch b/pkgs/development/ocaml-modules/smbc/fix-menhir-and-deps.patch
+new file mode 100644
+index 000000000000..76d073391fc6
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/smbc/fix-menhir-and-deps.patch
+@@ -0,0 +1,30 @@
++--- a/dune-project
+++++ b/dune-project
++@@ -1,2 +1,2 @@
++-(lang dune 1.1)
++-(using menhir 1.0)
+++(lang dune 1.4)
+++(using menhir 2.0)
++--- a/src/Tip_parser.mly
+++++ b/src/Tip_parser.mly
++@@ -8,8 +8,10 @@
++    vim:set ft=yacc: *)
++ 
++ %{
++-  module A = Tip_ast
++-  module Loc = Tip_loc
+++  open struct
+++    module A = Tip_ast
+++    module Loc = Tip_loc
+++  end
++ %}
++ 
++ %token EOI
++--- a/src/dune
+++++ b/src/dune
++@@ -6,4 +6,4 @@
++   (public_name tip-parser)
++   (wrapped false)
++   (flags :standard -safe-string -w +a-4-44@8)
++-  (libraries bytes result))
+++  (libraries result))
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index ba3abf469dce..cb806ebf90d3 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -2061,6 +2061,8 @@ let
+ 
+         slug = callPackage ../development/ocaml-modules/slug { };
+ 
++        smbc = callPackage ../development/ocaml-modules/smbc { };
++
+         smtml = callPackage ../development/ocaml-modules/smtml {
+           mdx = mdx.override { inherit logs; };
+         };
