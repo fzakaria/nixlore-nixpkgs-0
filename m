@@ -1,19 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2026-07-16 -> 0-unstable-2026-07-25
-Date: Sat, 25 Jul 2026 13:59:55 +0000
-Message-ID: <545525.r4779368692@nixpkgs.nixlore.dev>
-In-Reply-To: <545525@nixpkgs.nixlore.dev>
-References: <545525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.9.3 -> 2.9.4
+Date: Sat, 25 Jul 2026 14:02:00 +0000
+Message-ID: <545216.merged.1784988120@nixpkgs.nixlore.dev>
+In-Reply-To: <545216@nixpkgs.nixlore.dev>
+References: <545216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545525#pullrequestreview-4779368692
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545216
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Mainly windows changes, shouldn't affect us.
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Merged into master as e3e28ba32aea83cc429f27bd23aff88e4e0d2ec0.
