@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "joeljosephreji" <joeljosephreji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/regreet: move to services.displayManager
-Date: Sat, 25 Jul 2026 07:36:42 +0000
-Message-ID: <545504.r4778845961@nixpkgs.nixlore.dev>
-In-Reply-To: <545504@nixpkgs.nixlore.dev>
-References: <545504@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ollama-cuda
+Date: Sat, 25 Jul 2026 07:37:31 +0000
+Message-ID: <545286.c5077536572@nixpkgs.nixlore.dev>
+In-Reply-To: <545286@nixpkgs.nixlore.dev>
+References: <545286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545504#pullrequestreview-4778845961
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545286#issuecomment-5077536572
+X-GitHub-Login: joeljosephreji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Can't we still keep the issue open till we don't have to override?
