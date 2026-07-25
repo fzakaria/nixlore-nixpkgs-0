@@ -1,19 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sbcl 2.4.6
-Date: Sat, 25 Jul 2026 00:00:21 +0000
-Message-ID: <544703.c5075690408@nixpkgs.nixlore.dev>
-In-Reply-To: <544703@nixpkgs.nixlore.dev>
-References: <544703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vivaldi-ffmpeg-codecs: fixes
+Date: Sat, 25 Jul 2026 00:10:07 +0000
+Message-ID: <544617.rc3648836237@nixpkgs.nixlore.dev>
+In-Reply-To: <544617.rc3638860929@nixpkgs.nixlore.dev>
+References: <544617@nixpkgs.nixlore.dev> <544617.rc3638860929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544703#issuecomment-5075690408
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544617#discussion_r3648836237
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh right, sorry, I forgot that `strace` can't show the pending syscalls started before the attachment.
+> diff --git a/pkgs/by-name/vi/vivaldi-ffmpeg-codecs/update.sh b/pkgs/by-name/vi/vivaldi-ffmpeg-codecs/update.sh
+> @@ -1,44 +1,63 @@
+>  #!/usr/bin/env nix-shell
+> -#!nix-shell -i bash -p common-updater-scripts coreutils gnugrep jq squashfsTools
+> +#!nix-shell -i bash -p gawk common-updater-scripts coreutils jq squashfsTools
+> +
+> +# CHANGELOG:
+> +# - 2026-07-21: JSON no longer contains version information. Extract it from the .snap file.
 
-Given that SBCL 2.4.6. is an older version and should not be able to have changed behaviour recently, I am tempted to ask whether the first time this happened corresponds to an ZFS update…
-
-@mguentner Apparently fresh pgloader has now been migrated to Clojure? Maybe this could be updated and the we can drop the old version of SBCL?
+Okay, I removed it.
