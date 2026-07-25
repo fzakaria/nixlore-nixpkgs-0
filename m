@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RicArch97" <RicArch97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unbound: resolveLocalQueries with resolved
-Date: Sat, 25 Jul 2026 14:24:17 +0000
-Message-ID: <539991.merged.1784989457@nixpkgs.nixlore.dev>
-In-Reply-To: <539991@nixpkgs.nixlore.dev>
-References: <539991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] scenefx: split into scenefx_0_4 and scenefx_0_5, update mango and swayfx
+Date: Sat, 25 Jul 2026 19:49:19 +0000
+Message-ID: <539969.r4780049727@nixpkgs.nixlore.dev>
+In-Reply-To: <539969@nixpkgs.nixlore.dev>
+References: <539969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539991
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539969#pullrequestreview-4780049727
+X-GitHub-Login: RicArch97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a610a393f036d34baaf2d7366d1f6112a51f553.
+Approved.
+
+Reviewed-by: RicArch97 <RicArch97@users.noreply.github.com>
