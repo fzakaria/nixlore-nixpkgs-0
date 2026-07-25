@@ -1,15 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "albassort" <albassort@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s-search: 0.7.5 -> 0.8.0
-Date: Sat, 25 Jul 2026 05:13:04 +0000
-Message-ID: <545185.merged.1784956384@nixpkgs.nixlore.dev>
-In-Reply-To: <545185@nixpkgs.nixlore.dev>
-References: <545185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libriscv: init at unstable-2026-07-25
+Date: Sat, 25 Jul 2026 05:14:29 +0000
+Message-ID: <545477.rc3649522556@nixpkgs.nixlore.dev>
+In-Reply-To: <545477.rc3649508746@nixpkgs.nixlore.dev>
+References: <545477@nixpkgs.nixlore.dev> <545477.rc3649508746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545185
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545477#discussion_r3649522556
+X-GitHub-Login: albassort
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ac61b583e50ab1ae334afbe5deb3cc51ce286ba.
+> diff --git a/pkgs/by-name/li/libriscv/package.nix b/pkgs/by-name/li/libriscv/package.nix
+> @@ -0,0 +1,52 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  stdenv,
+> +  cmake,
+> +}:
+> +let
+> +  tinycc = fetchFromGitHub {
+
+I strictly am just complying with what the source code does. I looked into the differences, they look quite substantial.
