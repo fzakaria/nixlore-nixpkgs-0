@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.imgw-pib: 2.4.3 -> 2.5.0
-Date: Sat, 25 Jul 2026 04:17:44 +0000
-Message-ID: <545488.patch.57e38620cea7@nixpkgs.nixlore.dev>
-In-Reply-To: <545488@nixpkgs.nixlore.dev>
-References: <545488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffsubsync: 0.4.31 -> 0.5.1
+Date: Sat, 25 Jul 2026 04:17:46 +0000
+Message-ID: <545486.c5076890841@nixpkgs.nixlore.dev>
+In-Reply-To: <545486@nixpkgs.nixlore.dev>
+References: <545486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545488/commits/57e38620cea7aa143acec10156da72fb8ac95623
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545486#issuecomment-5076890841
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/imgw-pib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/imgw-pib/default.nix b/pkgs/development/python-modules/imgw-pib/default.nix
-index 4346488707c2..8754970e098a 100644
---- a/pkgs/development/python-modules/imgw-pib/default.nix
-+++ b/pkgs/development/python-modules/imgw-pib/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "imgw-pib";
--  version = "2.4.3";
-+  version = "2.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bieniu";
-     repo = "imgw-pib";
-     tag = finalAttrs.version;
--    hash = "sha256-aGsvgAdj5PlVvLgE+PsgDUzmgDeXhsBJBNnxLn/K8XU=";
-+    hash = "sha256-fbW350Foj9X3JgtcN+M3LpHcmnh/eWvULW2w7cc7lig=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
+
+Command: `nixpkgs-review pr 545486`
+Commit: [`f558356de3feb21652bf45698a2032c633afcedc`](https://github.com/NixOS/nixpkgs/commit/f558356de3feb21652bf45698a2032c633afcedc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f558356de3feb21652bf45698a2032c633afcedc..pull/545486/head))
+Merge: [`4c727ead6184bf471af426756a2f6124b552cc64`](https://github.com/NixOS/nixpkgs/commit/4c727ead6184bf471af426756a2f6124b552cc64)
+
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/30143632391
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ffsubsync
+- mpvScripts.autosubsync-mpv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ffsubsync
+- mpvScripts.autosubsync-mpv
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- ffsubsync
+- mpvScripts.autosubsync-mpv
