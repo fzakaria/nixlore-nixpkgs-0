@@ -1,15 +1,28 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL_mixer: 1.2.12 -> 1.2.12-unstable-2026-05-11
-Date: Sat, 25 Jul 2026 14:18:53 +0000
-Message-ID: <544613.merged.1784989133@nixpkgs.nixlore.dev>
-In-Reply-To: <544613@nixpkgs.nixlore.dev>
-References: <544613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] emacs: refactor withPackages test and add more tests
+Date: Sat, 25 Jul 2026 14:31:06 +0000
+Message-ID: <544747.rc3650327298@nixpkgs.nixlore.dev>
+In-Reply-To: <544747.patch.1af17f1be6fd@nixpkgs.nixlore.dev>
+References: <544747@nixpkgs.nixlore.dev> <544747.patch.1af17f1be6fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544613
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544747#discussion_r3650327298
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d271bcee7ea3e0106c2e4a8de00439c419ee82db.
+> diff --git a/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el b/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el
+> @@ -108,10 +108,22 @@ Return t if the test passes.  Otherwise, return nil."
+>    with-packages-default-is-loaded
+>    with-packages-early-default-is-loaded-before-default)
+>  
+> +(defun with-packages-no-jit-native-comp ()
+> +  "Test no JIT native-comp is triggered during non-batch tests.
+> +This is a regression test for URL `https://github.com/NixOS/nixpkgs/pull/538964'."
+> +  ;; Give Emacs some time to generate JIT native-comp results.
+> +  (sleep-for 2.5)
+
+I’m not so sure about doing this with a `sleep`. I think this test would perhaps be better served with a shell check **after** the emacs process has finished, in order to avoid the possibly racy, surely time-leaky, sleep.
+
+Just a thought, not blocking, though.
