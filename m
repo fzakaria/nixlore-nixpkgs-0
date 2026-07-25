@@ -1,30 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fasmg: l7xm -> l8vn
-Date: Sat, 25 Jul 2026 05:11:14 +0000
-Message-ID: <545473.c5077074602@nixpkgs.nixlore.dev>
-In-Reply-To: <545473@nixpkgs.nixlore.dev>
-References: <545473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libriscv: init at unstable-2026-07-25
+Date: Sat, 25 Jul 2026 05:11:16 +0000
+Message-ID: <545477.rc3649508746@nixpkgs.nixlore.dev>
+In-Reply-To: <545477.patch.37f66e920968@nixpkgs.nixlore.dev>
+References: <545477@nixpkgs.nixlore.dev> <545477.patch.37f66e920968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545473#issuecomment-5077074602
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545477#discussion_r3649508746
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamanaws wants to merge this PR.
+> diff --git a/pkgs/by-name/li/libriscv/package.nix b/pkgs/by-name/li/libriscv/package.nix
+> @@ -0,0 +1,52 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  stdenv,
+> +  cmake,
+> +}:
+> +let
+> +  tinycc = fetchFromGitHub {
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+something here still seems a bit off… does the base tinycc not work? Can it not be `override`’d to include `patches` instead? https://search.nixos.org/packages?channel=unstable&query=tinycc#show=tinycc
