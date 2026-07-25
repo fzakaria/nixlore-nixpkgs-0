@@ -1,17 +1,29 @@
 From: "diwangs" <diwangs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
-Date: Fri, 24 Jul 2026 21:48:31 +0000
-Message-ID: <537215.c5074740683@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 00:01:17 +0000
+Message-ID: <537215.c5075694901@nixpkgs.nixlore.dev>
 In-Reply-To: <537215@nixpkgs.nixlore.dev>
 References: <537215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-5074740683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-5075694901
 X-GitHub-Login: diwangs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding `pipewire` specifically: it is needed by Chromium, but not by Claude Desktop itself. Computer Use is not available on Linux yet (see [docs](https://code.claude.com/docs/en/desktop-linux), bottom section). If an update were to enable it, we could add it then.
+I think the maintainer's list must be updated from this PR. Could you add it? @minegameYTB 
 
-@minegameYTB @ooonea I'll create a self-add PR soon!
+```nix
+diwangs = {
+  name = "S. Diwangkara";
+  github = "diwangs";
+  githubId = 27280516;
+  email = "git+nixpkgs@diwangs.is";
+};
+ooonea = {
+  name = "ooonea";
+  github = "ooonea";
+  githubId = 35407790;
+};
+```
