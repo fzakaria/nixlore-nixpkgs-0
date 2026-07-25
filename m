@@ -1,27 +1,25 @@
-From: "Tadomika-Ari" <Tadomika-Ari@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-wallpaperengine: 0-unstable-2026-05-12 -> 0-unstable-2026-06-09
-Date: Sat, 25 Jul 2026 11:13:28 +0000
-Message-ID: <544371.c5078277471@nixpkgs.nixlore.dev>
-In-Reply-To: <544371@nixpkgs.nixlore.dev>
-References: <544371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ksnip: remove /usr/bin in .desktop file
+Date: Sat, 25 Jul 2026 12:15:05 +0000
+Message-ID: <544387.rc3650147990@nixpkgs.nixlore.dev>
+In-Reply-To: <544387.patch.42cf0fed7422@nixpkgs.nixlore.dev>
+References: <544387@nixpkgs.nixlore.dev> <544387.patch.42cf0fed7422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544371#issuecomment-5078277471
-X-GitHub-Login: Tadomika-Ari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544387#discussion_r3650147990
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ks/ksnip/package.nix b/pkgs/by-name/ks/ksnip/package.nix
+> @@ -36,6 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      qt6.qtsvg
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace $out/share/applications/org.ksnip.ksnip.desktop \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 544371 --package linux-wallpaperengine`
-Commit: `b4bb86ea2d6adfc863b597fa9c70ab7c34fd8f83`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- linux-wallpaperengine
+```suggestion
+    substituteInPlace desktop/org.ksnip.ksnip.desktop \
+```
