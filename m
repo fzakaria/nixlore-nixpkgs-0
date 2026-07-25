@@ -1,70 +1,49 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Username404-59" <Username404-59@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edopro: Fix passthru.updateScript
-Date: Sat, 25 Jul 2026 15:45:55 +0000
-Message-ID: <545645.patch.5b0fc7e18d16@nixpkgs.nixlore.dev>
-In-Reply-To: <545645@nixpkgs.nixlore.dev>
-References: <545645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wayle: 0.6.0 -> 0.7.0
+Date: Sat, 25 Jul 2026 15:46:08 +0000
+Message-ID: <545646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545645/commits/5b0fc7e18d16772149f38354a763b077828b7d06
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545646
+X-GitHub-Login: Username404-59
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub REST API currently returns a tag called "old-core" from 2015 as the first result. Filter that out.
+https://github.com/wayle-rs/wayle/releases/tag/v0.7.0
 
-Co-authored-by: Redhawk18 <redhawk76767676@gmail.com>
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ed/edopro/update.py | 31 ++++++++++++++++++++++++-------
- 1 file changed, 24 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/ed/edopro/update.py b/pkgs/by-name/ed/edopro/update.py
-index f582fe6a9d89..cbb572b72f72 100755
---- a/pkgs/by-name/ed/edopro/update.py
-+++ b/pkgs/by-name/ed/edopro/update.py
-@@ -1,20 +1,37 @@
- #!/usr/bin/env nix-shell
--#! nix-shell -i python -p nix-prefetch-github python3Packages.githubkit
-+#! nix-shell -i python -p nix-prefetch-github python3Packages.githubkit python3Packages.packaging
- import json
- import subprocess
- import sys
- 
- from githubkit import GitHub, UnauthAuthStrategy
--from githubkit.versions.latest.models import (
--    Commit,
--    ContentSubmodule,
--    Tag,
--)
-+from githubkit.versions.latest.models import Commit, ContentSubmodule, Tag
-+from packaging.version import InvalidVersion, Version
- 
- DEPS_PATH: str = "./pkgs/by-name/ed/edopro/deps.nix"
- 
-+
-+def parse_tag(parsed_tag_data) -> Version | None:
-+    # The GitHub REST API does not guarantee that tags are returned newest-first,
-+    # and it also returns non-version tags such as "old-core" from 2015. Parse each
-+    # tag as a version so we can drop the ones that aren't versions and sort the rest.
-+    try:
-+        return Version(parsed_tag_data.name)
-+    except InvalidVersion:
-+        return None
-+
-+
- with GitHub(UnauthAuthStrategy()) as github:
--    edopro: Tag = github.rest.repos.list_tags("edo9300", "edopro").parsed_data[0]
-+    edopro_tags: list[Tag] = github.rest.repos.list_tags(
-+        "edo9300", "edopro"
-+    ).parsed_data
-+    versioned_tags: list[Tag] = [
-+        tag for tag in edopro_tags if parse_tag(tag) is not None
-+    ]
-+    if not versioned_tags:
-+        print("Error: No valid version tags found.", file=sys.stderr)
-+        exit(3)
-+    edopro: Tag = max(versioned_tags, key=lambda tag: Version(tag.name))
- 
-     # This dep is not versioned in any way and is why we check below to see if this is a new version.
-     irrlicht: Commit = github.rest.repos.list_commits(
+GitHub: https://github.com/NixOS/nixpkgs/pull/545646
+base-commit: 4ad1e78bb643e1f202ac2d15a35a827b9f37f70d
