@@ -1,22 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dracut: add patch for CVE-2026-6893
-Date: Sat, 25 Jul 2026 20:15:23 +0000
-Message-ID: <545539.rc3650944746@nixpkgs.nixlore.dev>
-In-Reply-To: <545539.rc3650939699@nixpkgs.nixlore.dev>
-References: <545539@nixpkgs.nixlore.dev> <545539.rc3650939699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: allow easily overriding manifest
+Date: Sat, 25 Jul 2026 20:21:07 +0000
+Message-ID: <545424.merged.1785010867@nixpkgs.nixlore.dev>
+In-Reply-To: <545424@nixpkgs.nixlore.dev>
+References: <545424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545539#discussion_r3650944746
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545424
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/dracut/package.nix b/pkgs/by-name/dr/dracut/package.nix
-> @@ -38,6 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-2jdS7/LGuLSBBXv1R/o8yjgwdXl2l2wNbZWxq01wSb0";
->    };
->  
-> +  # Patch from https://github.com/dracut-ng/dracut/commit/11577739221ff38c1fd29abbba51a6c797376ed6a included in main branch.
-
-I think there's a trailing `a` that shouldn't be there.
+Merged into master as c2809ca95b82bef1a29b77c0c723026c95fcff30.
