@@ -1,15 +1,15 @@
-From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patool: fix build
-Date: Sat, 25 Jul 2026 00:37:31 +0000
-Message-ID: <544037.closed.1784939851@nixpkgs.nixlore.dev>
-In-Reply-To: <544037@nixpkgs.nixlore.dev>
-References: <544037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg-server: re-enable strictflexarrays1 on darwin
+Date: Sat, 25 Jul 2026 00:38:38 +0000
+Message-ID: <543662.c5075878169@nixpkgs.nixlore.dev>
+In-Reply-To: <543662@nixpkgs.nixlore.dev>
+References: <543662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544037
-X-GitHub-Login: aliheidary1381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543662#issuecomment-5075878169
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+FWIW I do run with this patch and re-enabled hardening rule in my config, and I don't experience crashes on launchd socket activation. So it should work. (Obviously, I don't pull from staging.)
