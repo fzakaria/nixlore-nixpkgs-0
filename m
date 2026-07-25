@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "xhalo32" <xhalo32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: 0.81.1 -> 0.82.0
-Date: Sat, 25 Jul 2026 13:44:58 +0000
-Message-ID: <545361.closed.1784987098@nixpkgs.nixlore.dev>
-In-Reply-To: <545361@nixpkgs.nixlore.dev>
-References: <545361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lean4: 4.30.0 -> 4.33.0
+Date: Sat, 25 Jul 2026 13:50:57 +0000
+Message-ID: <545312.r4779354616@nixpkgs.nixlore.dev>
+In-Reply-To: <545312@nixpkgs.nixlore.dev>
+References: <545312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545361
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545312#pullrequestreview-4779354616
+X-GitHub-Login: xhalo32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: xhalo32 <xhalo32@users.noreply.github.com>
