@@ -1,16 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/modular-services: reload/restart on `configData` change
-Date: Fri, 24 Jul 2026 17:19:02 +0000
-Message-ID: <518717.r4775278456@nixpkgs.nixlore.dev>
-In-Reply-To: <518717@nixpkgs.nixlore.dev>
-References: <518717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godns: 3.3.6 -> 3.4.1
+Date: Sat, 25 Jul 2026 16:02:15 +0000
+Message-ID: <518713.rc3650473629@nixpkgs.nixlore.dev>
+In-Reply-To: <518713.rc3245303672@nixpkgs.nixlore.dev>
+References: <518713@nixpkgs.nixlore.dev> <518713.rc3245303672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518717#pullrequestreview-4775278456
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518713#discussion_r3650473629
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One suggestion. Other than that, LGTM.
-Would be nice to add a concept of specialisations to the compliance suite so we can test the behavior there as well, but that's not a blocker.
+> diff --git a/pkgs/by-name/go/godns/package.nix b/pkgs/by-name/go/godns/package.nix
+> @@ -10,27 +11,45 @@
+> [...]
+> +
+>    npmDeps = fetchNpmDeps {
+> -    src = "${finalAttrs.src}/web";
+> -    hash = "sha256-OsYBmDawDUCt/+s5kyOPawMA9BWQwJhd7TQNc55rPlc=";
+> +    src = stdenv.mkDerivation {
+> +      name = "godns-web-src";
+> +      src = "${finalAttrs.src}/web";
+> +      packageLock = ./package-lock.json;
+
+you are right - fixed
