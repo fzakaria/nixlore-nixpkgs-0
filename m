@@ -1,27 +1,26 @@
-From: "Llamato" <Llamato@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm-mos: init at 0-unstable-2026-04-23
-Date: Sat, 25 Jul 2026 05:20:34 +0000
-Message-ID: <541616.c5077105215@nixpkgs.nixlore.dev>
-In-Reply-To: <541616@nixpkgs.nixlore.dev>
-References: <541616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-container: set pname and version
+Date: Sat, 25 Jul 2026 06:46:33 +0000
+Message-ID: <541953.rc3649670826@nixpkgs.nixlore.dev>
+In-Reply-To: <541953.rc3638733920@nixpkgs.nixlore.dev>
+References: <541953@nixpkgs.nixlore.dev> <541953.rc3638733920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541616#issuecomment-5077105215
-X-GitHub-Login: Llamato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541953#discussion_r3649670826
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ni/nixos-container/package.nix b/pkgs/by-name/ni/nixos-container/package.nix
+> @@ -8,9 +8,11 @@
+>    stateDirectory ? "/var/lib/nixos-containers",
+>    nixosTests,
+>    path,
+> +  lib,
+>  }:
+>  replaceVarsWith {
+> -  name = "nixos-container";
+> +  pname = "nixos-container";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 541616`
-Commit: `cf67ef06f4d8e2bbb735d2b9453f8fb470730833`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- llvm-mos
+I did, and now it should be fixed now that https://github.com/NixOS/nixpkgs/pull/545009 was merged.
