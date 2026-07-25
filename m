@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "tecosaur" <tecosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-vb: 0-unstable-2026-06-14 -> 0-unstable-2026-07-22
-Date: Sat, 25 Jul 2026 09:30:04 +0000
-Message-ID: <545532.r4779049566@nixpkgs.nixlore.dev>
-In-Reply-To: <545532@nixpkgs.nixlore.dev>
-References: <545532@nixpkgs.nixlore.dev>
+Subject: Re: OIDC secret not part of secret credential env vars in Dawarich module
+Date: Sat, 25 Jul 2026 09:30:21 +0000
+Message-ID: <545545.c5077990545@nixpkgs.nixlore.dev>
+In-Reply-To: <545545@nixpkgs.nixlore.dev>
+References: <545545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545532#pullrequestreview-4779049566
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545545#issuecomment-5077990545
+X-GitHub-Login: tecosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm correctly using `extraEnvFile` too, but this makes Dawarich the odd one out in my NixOS config.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+I don't think any other env vars need secret file treatment, given what's already covered?
