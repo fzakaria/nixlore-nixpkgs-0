@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-store-veritysetup-generator: 1.0.0 -> 1.0.1
-Date: Sat, 25 Jul 2026 19:56:19 +0000
-Message-ID: <545728.patch.1f6d4ed2df03@nixpkgs.nixlore.dev>
-In-Reply-To: <545728@nixpkgs.nixlore.dev>
-References: <545728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbit-manage: 4.9.1 -> 4.11.0
+Date: Sat, 25 Jul 2026 19:56:52 +0000
+Message-ID: <545725.c5080345987@nixpkgs.nixlore.dev>
+In-Reply-To: <545725@nixpkgs.nixlore.dev>
+References: <545725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545728/commits/1f6d4ed2df039ba8e7ee4eb67a33669d52e381ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545725#issuecomment-5080345987
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nix-store-veritysetup-generator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/nix-store-veritysetup-generator/package.nix b/pkgs/by-name/ni/nix-store-veritysetup-generator/package.nix
-index b74a805a4bb3..399b14c99382 100644
---- a/pkgs/by-name/ni/nix-store-veritysetup-generator/package.nix
-+++ b/pkgs/by-name/ni/nix-store-veritysetup-generator/package.nix
-@@ -8,18 +8,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nix-store-veritysetup-generator";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "nikstur";
-     repo = "nix-store-veritysetup-generator";
-     rev = finalAttrs.version;
--    hash = "sha256-RTGdcLn4zuZAcC1Td4gJcywIerCYyaD0JYz8g5ybmho=";
-+    hash = "sha256-4VIPyhvPKRlEgX7roUMIyhSBqfrWPbbsdhyccxH8EIM=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/rust";
- 
--  cargoHash = "sha256-9DwED8X/RHjBCInm+VbzoeVSb28U+XIE2IjNAGon6+E=";
-+  cargoHash = "sha256-nL9GiluLV12J/Kwkq2gAYmOWtPr6sG4ELoLj3UCgDtg=";
- 
-   env = {
-     SYSTEMD_VERITYSETUP_PATH = "${systemd}/lib/systemd/systemd-veritysetup";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545725`
+Commit: `4fc70f13dcf81fe9cd10ec9aa9749b8f101a0cf7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qbit-manage
