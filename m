@@ -1,13 +1,13 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "albassort" <albassort@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libriscv: init at unstable-2026-07-25
-Date: Sat, 25 Jul 2026 04:09:06 +0000
-Message-ID: <545477.rc3649379542@nixpkgs.nixlore.dev>
-In-Reply-To: <545477.patch.37f66e920968@nixpkgs.nixlore.dev>
-References: <545477@nixpkgs.nixlore.dev> <545477.patch.37f66e920968@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 04:10:04 +0000
+Message-ID: <545477.rc3649381652@nixpkgs.nixlore.dev>
+In-Reply-To: <545477.rc3649379542@nixpkgs.nixlore.dev>
+References: <545477@nixpkgs.nixlore.dev> <545477.rc3649379542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545477#discussion_r3649379542
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545477#discussion_r3649381652
+X-GitHub-Login: albassort
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  stdenv,
 > +  pkgs,
 
-why not just `cmake` here? This `pkgs` is smelly.
+Well you see, I fixed that but somehow I lost that edit.
