@@ -1,15 +1,15 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] grayjay: unvendor and aarch64 support; curl-impersonate[Full]: add support for optional features/init
-Date: Sat, 25 Jul 2026 23:32:04 +0000
-Message-ID: <545422.c5081038785@nixpkgs.nixlore.dev>
-In-Reply-To: <545422@nixpkgs.nixlore.dev>
-References: <545422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polonium: 1.2.0 -> 1.2.1
+Date: Sat, 25 Jul 2026 23:33:03 +0000
+Message-ID: <545536.merged.1785022383@nixpkgs.nixlore.dev>
+In-Reply-To: <545536@nixpkgs.nixlore.dev>
+References: <545536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545422#issuecomment-5081038785
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545536
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm this builds and runs on x86_64-linux
+Merged into master as e9370c55d1eab1084d2f878f974d3a28e0c84585.
