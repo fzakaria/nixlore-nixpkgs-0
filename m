@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremotesf: 2.9.1 -> 2.10.0
-Date: Sat, 25 Jul 2026 08:37:15 +0000
-Message-ID: <544020.merged.1784968635@nixpkgs.nixlore.dev>
-In-Reply-To: <544020@nixpkgs.nixlore.dev>
-References: <544020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantor: fix dependencies
+Date: Sat, 25 Jul 2026 10:43:48 +0000
+Message-ID: <544033.rc3650045891@nixpkgs.nixlore.dev>
+In-Reply-To: <544033.rc3649693834@nixpkgs.nixlore.dev>
+References: <544033@nixpkgs.nixlore.dev> <544033.rc3649693834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544020
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544033#discussion_r3650045891
+X-GitHub-Login: aliheidary1381
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56931fcce4733117a313031edba7e587f8b747c7.
+> diff --git a/pkgs/kde/gear/cantor/default.nix b/pkgs/kde/gear/cantor/default.nix
+
+Yes. I used it after build. Seems to work fine.
