@@ -1,31 +1,28 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fsuae: enable parallel building
-Date: Sat, 25 Jul 2026 14:53:31 +0000
-Message-ID: <545629.patch.88c98a0d79de@nixpkgs.nixlore.dev>
-In-Reply-To: <545629@nixpkgs.nixlore.dev>
-References: <545629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gotosocial: fix cross-compilation on RISCV
+Date: Sat, 25 Jul 2026 14:55:08 +0000
+Message-ID: <545574.c5078940428@nixpkgs.nixlore.dev>
+In-Reply-To: <545574@nixpkgs.nixlore.dev>
+References: <545574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545629/commits/88c98a0d79def77c3b10df4f972c824e72cc09c9
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545574#issuecomment-5078940428
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fs/fsuae/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fs/fsuae/package.nix b/pkgs/by-name/fs/fsuae/package.nix
-index 9ff2a17e17f4..cd998faf0993 100644
---- a/pkgs/by-name/fs/fsuae/package.nix
-+++ b/pkgs/by-name/fs/fsuae/package.nix
-@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-e+Q+PC6Kpq3OBKsgoRvmu2p9dQfJeRCdFO1agXIGcU8=";
-   };
- 
-+  enableParallelBuilding = true;
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545574 --package pkgsCross.riscv64.gotosocial --package gotosocial`
+Commit: `090973a56206a47b475357ed2db76a30217efecf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gotosocial
+- pkgsCross.riscv64.gotosocial
