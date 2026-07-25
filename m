@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flannel: 0.28.7 -> 0.28.8
-Date: Sat, 25 Jul 2026 20:22:04 +0000
-Message-ID: <545738.patch.b6ca2f083bf0@nixpkgs.nixlore.dev>
-In-Reply-To: <545738@nixpkgs.nixlore.dev>
-References: <545738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nspawn-container: fix build
+Date: Sat, 25 Jul 2026 20:23:42 +0000
+Message-ID: <545722.r4780104211@nixpkgs.nixlore.dev>
+In-Reply-To: <545722@nixpkgs.nixlore.dev>
+References: <545722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545738/commits/b6ca2f083bf0f7dc9c34ad2c2563e9d10d6712a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545722#pullrequestreview-4780104211
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flannel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/fl/flannel/package.nix b/pkgs/by-name/fl/flannel/package.nix
-index d873f3e8c261..bd403fd05aeb 100644
---- a/pkgs/by-name/fl/flannel/package.nix
-+++ b/pkgs/by-name/fl/flannel/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "flannel";
--  version = "0.28.7";
-+  version = "0.28.8";
-   rev = "v${version}";
- 
--  vendorHash = "sha256-io2xUh5jM2x7P01MIpPgLAVXC/CAL22zrC6kfi4uYFs=";
-+  vendorHash = "sha256-qBRsqeW7FxyefQoJZ44FgPMUD20y7izWlXgwb6xJT5s=";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "flannel-io";
-     repo = "flannel";
--    sha256 = "sha256-K810ikYfDdOtOUTSGqeAwczxNO/XPB+2RbelHBc8tok=";
-+    sha256 = "sha256-f1ZMf45lQ9lRYLu6mlyDrcFl7VG6E2dG9UoqP9bOI4U=";
-   };
- 
-   ldflags = [ "-X github.com/flannel-io/flannel/pkg/version.Version=${rev}" ];
+I know that `Popen.pid` does give you the PID, but I'm perturbed by `preexec_fn`'s seeming lack of direct replacement.
+> If preexec_fn is set to a callable object, this object will be called in the child process just before the child is executed. (POSIX only)
+
+which clashes with the comment of
+```py
+# Need to flush stdout before systemd-nspawn gets exec-ed.
+flush=True
+```
+emphasis on the *before*. this `flush` looks to be executed after the `systemd-nspawn` is `exec`-ed.
+
+can the `Popen` command be extended by something that does the flush for us?
