@@ -1,42 +1,25 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] skawarePackages: simplify/modernize packaging and use pkg-config
-Date: Sat, 25 Jul 2026 19:30:47 +0000
-Message-ID: <545714.c5080259441@nixpkgs.nixlore.dev>
-In-Reply-To: <545714@nixpkgs.nixlore.dev>
-References: <545714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.44.0 -> 0.45.0
+Date: Sat, 25 Jul 2026 19:34:07 +0000
+Message-ID: <545669.rc3650878093@nixpkgs.nixlore.dev>
+In-Reply-To: <545669.rc3650759967@nixpkgs.nixlore.dev>
+References: <545669@nixpkgs.nixlore.dev> <545669.rc3650759967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545714#issuecomment-5080259441
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545669#discussion_r3650878093
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
+> @@ -54,13 +54,13 @@ in
+>  melpaBuild (finalAttrs: {
+>    pname = "ghostel";
+>  
+> -  version = "0.44.0";
+> +  version = "0.45.0";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> maybe it is common to pin the _full_ version of a zig compiler?
 
-Command: `nixpkgs-review pr 545714`
-Commit: `17ac6200b87f5fe39db025e76b957168ab20553e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- execline (skawarePackages.execline)
-- fdtools
-- mdevd (skawarePackages.mdevd)
-- nsss (skawarePackages.nsss)
-- s6 (skawarePackages.s6)
-- s6-dns (skawarePackages.s6-dns)
-- s6-linux-init (skawarePackages.s6-linux-init)
-- s6-linux-utils (skawarePackages.s6-linux-utils)
-- s6-networking (skawarePackages.s6-networking)
-- s6-portable-utils (skawarePackages.s6-portable-utils)
-- s6-rc (skawarePackages.s6-rc)
-- sequoia-chameleon-gnupg
-- skalibs (skawarePackages.skalibs)
-- skalibs_2_10 (skawarePackages.skalibs_2_10)
-- tipidee (skawarePackages.tipidee)
-- utmps (skawarePackages.utmps)
+Given how fast the Zig language is changing, still very much in flux, I find it understandable.
