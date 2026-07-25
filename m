@@ -1,19 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.oxc.oxc-vscode: 1.58.0 -> 1.59.0
-Date: Sat, 25 Jul 2026 16:18:23 +0000
-Message-ID: <545656.r4779602251@nixpkgs.nixlore.dev>
-In-Reply-To: <545656@nixpkgs.nixlore.dev>
-References: <545656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcli: 2.11.0 -> 2.12.0, point to sourcehut, use finalAttrs
+Date: Sat, 25 Jul 2026 16:19:16 +0000
+Message-ID: <545660.c5079230519@nixpkgs.nixlore.dev>
+In-Reply-To: <545660@nixpkgs.nixlore.dev>
+References: <545660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545656#pullrequestreview-4779602251
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545660#issuecomment-5079230519
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Command: `nixpkgs-review pr 545660`
+Commit: `f8f49559bfaba2bfe7eb090805e417ff2275dedf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gcli
