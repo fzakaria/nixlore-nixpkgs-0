@@ -1,73 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zellij: avoid putting empty path segment into PATH when `extraPackages` is empty
-Date: Sat, 25 Jul 2026 10:31:50 +0000
-Message-ID: <545564.patch.d782d6e1dbe7@nixpkgs.nixlore.dev>
-In-Reply-To: <545564@nixpkgs.nixlore.dev>
-References: <545564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxKernel.kernels.linux_zen: 7.1.3 -> 7.1.4
+Date: Sat, 25 Jul 2026 10:35:50 +0000
+Message-ID: <545561.merged.1784975750@nixpkgs.nixlore.dev>
+In-Reply-To: <545561@nixpkgs.nixlore.dev>
+References: <545561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545564/commits/d782d6e1dbe7df9e300307b8ef154305c1ea43c0
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545561
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zellij/package.nix | 40 +++++++++++++++++++-----------
- 1 file changed, 26 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/by-name/ze/zellij/package.nix b/pkgs/by-name/ze/zellij/package.nix
-index 38ba70d37b1e..feb18262db1b 100644
---- a/pkgs/by-name/ze/zellij/package.nix
-+++ b/pkgs/by-name/ze/zellij/package.nix
-@@ -3,24 +3,36 @@
-   zellij-unwrapped,
-   makeBinaryWrapper,
-   stdenvNoCC,
-+  symlinkJoin,
- 
-   extraPackages ? [ ],
- }:
--stdenvNoCC.mkDerivation {
--  inherit (zellij-unwrapped) version meta;
--  pname = "zellij";
-+if extraPackages == [ ] then
-+  symlinkJoin {
-+    inherit (zellij-unwrapped) version meta;
-+    pname = "zellij";
- 
--  __structuredAttrs = true;
--  strictDeps = true;
-+    __structuredAttrs = true;
-+    strictDeps = true;
- 
--  src = zellij-unwrapped;
--  dontUnpack = true;
-+    paths = [ zellij-unwrapped ];
-+  }
-+else
-+  stdenvNoCC.mkDerivation {
-+    inherit (zellij-unwrapped) version meta;
-+    pname = "zellij";
- 
--  nativeBuildInputs = [ makeBinaryWrapper ];
--  buildPhase = ''
--    cp -rs --no-preserve=mode "$src" "$out"
-+    __structuredAttrs = true;
-+    strictDeps = true;
- 
--    wrapProgram "$out/bin/zellij" \
--      --prefix PATH : '${lib.makeBinPath extraPackages}'
--  '';
--}
-+    src = zellij-unwrapped;
-+    dontUnpack = true;
-+
-+    nativeBuildInputs = [ makeBinaryWrapper ];
-+    buildPhase = ''
-+      cp -rs --no-preserve=mode "$src" "$out"
-+
-+      wrapProgram "$out/bin/zellij" \
-+        --prefix PATH : '${lib.makeBinPath extraPackages}'
-+    '';
-+  }
+Merged into release-26.05 as d4e217736e8833baf0e01255c360ae02919617d2.
