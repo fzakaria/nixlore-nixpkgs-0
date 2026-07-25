@@ -1,25 +1,25 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nextcloud32Packages: update
-Date: Sat, 25 Jul 2026 18:17:21 +0000
-Message-ID: <545706.patch.f3e0c8655d15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nextcloud33Packages: update
+Date: Sat, 25 Jul 2026 18:17:22 +0000
+Message-ID: <545706.patch.f5c3aebdcc1c@nixpkgs.nixlore.dev>
 In-Reply-To: <545706@nixpkgs.nixlore.dev>
 References: <545706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545706/commits/f3e0c8655d15fd89f4dc98b8ace4ad41e9aebc83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545706/commits/f5c3aebdcc1c4416fb20f1f5b84a986f5b3932fe
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nextcloud/packages/32.json | 60 ++++++++++++-------------
- 1 file changed, 30 insertions(+), 30 deletions(-)
+ pkgs/servers/nextcloud/packages/33.json | 72 ++++++++++++-------------
+ 1 file changed, 36 insertions(+), 36 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/packages/32.json b/pkgs/servers/nextcloud/packages/32.json
-index 9c3afac7e3b1..85e5d7cb67da 100644
---- a/pkgs/servers/nextcloud/packages/32.json
-+++ b/pkgs/servers/nextcloud/packages/32.json
+diff --git a/pkgs/servers/nextcloud/packages/33.json b/pkgs/servers/nextcloud/packages/33.json
+index fb38f293f2b8..c0d45aa065f3 100644
+--- a/pkgs/servers/nextcloud/packages/33.json
++++ b/pkgs/servers/nextcloud/packages/33.json
 @@ -50,9 +50,9 @@
      ]
    },
@@ -37,12 +37,12 @@ index 9c3afac7e3b1..85e5d7cb67da 100644
      ]
    },
    "drawio": {
--    "hash": "sha256-CPwTRdS9pHNzIeLYSqSbY9nVUGqBT3awr9IlKng0baI=",
--    "url": "https://github.com/arnowelzel/drawio-nextcloud/releases/download/v4.1.2/drawio-v4.1.2.tar.gz",
--    "version": "4.1.2",
-+    "hash": "sha256-0QhvtGe7WtySzBAIicSEyfgRlCjs8gZsmIosZ8pv7bg=",
-+    "url": "https://github.com/arnowelzel/drawio-nextcloud/releases/download/v4.1.4/drawio-v4.1.4.tar.gz",
-+    "version": "4.1.4",
+-    "hash": "sha256-nVcO2V0zo7VdL/o8c6IRbiIqFnGBH7NdqL/eefQ/ip0=",
+-    "url": "https://github.com/arnowelzel/drawio-nextcloud/releases/download/v4.3.0/drawio-v4.3.0.tar.gz",
+-    "version": "4.3.0",
++    "hash": "sha256-VLG6dA0WwnImhNA+JtsS+NLVFxyD7UcxEdCu/zjNjtM=",
++    "url": "https://github.com/arnowelzel/drawio-nextcloud/releases/download/v4.3.5/drawio-v4.3.5.tar.gz",
++    "version": "4.3.5",
      "description": "Integrates the diagrams.net diagram editor with Nextcloud. Users can create and edit .drawio diagrams and .dwb whiteboards directly within the Nextcloud file manager.\n\n**Features:**\n\n- Create and edit diagrams and whiteboards from the Nextcloud \"+\" menu\n- Click any .drawio or .dwb file to open the editor inline\n- Autosave with optimistic conflict detection\n- Inline diagram previews in Text, Collectives, Talk, Notes, and Deck\n- Supports public share links (read-only and editable)\n- Offline mode for privacy-sensitive deployments\n- Configurable editor URL for self-hosted diagrams.net instances",
      "homepage": "https://github.com/arnowelzel/drawio-nextcloud",
      "licenses": [
@@ -71,6 +71,19 @@ index 9c3afac7e3b1..85e5d7cb67da 100644
 +    "version": "5.3.5",
      "description": "**Simple surveys and questionnaires, self-hosted!**\n\n- **📝 Simple design:** No mass of options, only the essentials. Works well on mobile of course.\n- **📊 View & export results:** Results are visualized and can also be exported as CSV in the same format used by Google Forms.\n- **🔒 Data under your control!** Unlike in Google Forms, Typeform, Doodle and others, the survey info and responses are kept private on your instance.\n- **🧑‍💻 Connect to your software:** Easily integrate Forms into your service with our full-fledged [REST-API](https://github.com/nextcloud/forms/blob/main/docs/API_v3.md).\n- **🙋 Get involved!** We have lots of stuff planned like more question types, collaboration on forms, [and much more](https://github.com/nextcloud/forms/milestones)!",
      "homepage": "https://github.com/nextcloud/forms",
+     "licenses": [
+@@ -160,9 +160,9 @@
+     ]
+   },
+   "groupfolders": {
+-    "hash": "sha256-elHsIh1LD/5c1BT/+YLMSMLtMXdLacTPpU4SSORdjw0=",
+-    "url": "https://github.com/nextcloud-releases/groupfolders/releases/download/v21.0.10/groupfolders-v21.0.10.tar.gz",
+-    "version": "21.0.10",
++    "hash": "sha256-rFboyIuU8HO5KImbbgYFRfa8YTOLS3SLXh4/cxCnSCE=",
++    "url": "https://github.com/nextcloud-releases/groupfolders/releases/download/v21.0.12/groupfolders-v21.0.12.tar.gz",
++    "version": "21.0.12",
+     "description": "Team Folders (formerly \"Group Folders\") allows administrators to create and manage shared\nfolders for selected teams within Nextcloud.\n\nAdmins can grant one or more teams access to a folder, configure permissions (such as read,\nwrite, and sharing rights), and assign storage quotas from the Team Folders section (under\nadmin settings). The app also supports advanced permissions and integration with Nextcloud’s\ntrash and versioning systems.\n\nAs of Hub 10 / Nextcloud 31, admins must be members of a team to assign that team to a Team\nFolder.",
+     "homepage": "https://github.com/nextcloud/groupfolders",
      "licenses": [
 @@ -220,9 +220,9 @@
      ]
@@ -102,12 +115,12 @@ index 9c3afac7e3b1..85e5d7cb67da 100644
      ]
    },
    "richdocuments": {
--    "hash": "sha256-s/3SPckGmlTH+nS7VTqbDcBOgiLjW6RQsc6dwdg/zYE=",
--    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v9.1.1/richdocuments-v9.1.1.tar.gz",
--    "version": "9.1.1",
-+    "hash": "sha256-A9+QNq9CSwfGkBDfSz4lJH2TY8pdvmOeTJS+Cd1urAc=",
-+    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v9.2.0/richdocuments-v9.2.0.tar.gz",
-+    "version": "9.2.0",
+-    "hash": "sha256-MfqxhuPGUiKBP8a8yrzFWORaMxyOWRhkYPCPFDh2K/A=",
+-    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v10.2.1/richdocuments-v10.2.1.tar.gz",
+-    "version": "10.2.1",
++    "hash": "sha256-HAAbZuG6okWnNuqO6p+fD0bdnGv0wU3O73aHC6SEepE=",
++    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v10.3.0/richdocuments-v10.3.0.tar.gz",
++    "version": "10.3.0",
      "description": "This application can connect to a Collabora Online (or other) server (WOPI-like Client). Nextcloud is the WOPI Host. Please read the documentation to learn more about that.\n\nYou can also edit your documents off-line with the Collabora Office app from the **[Android](https://play.google.com/store/apps/details?id=com.collabora.libreoffice)** and **[iOS](https://apps.apple.com/us/app/collabora-office/id1440482071)** store.",
      "homepage": "https://collaboraoffice.com/",
      "licenses": [
@@ -128,14 +141,27 @@ index 9c3afac7e3b1..85e5d7cb67da 100644
      ]
    },
    "spreed": {
--    "hash": "sha256-Px8WFUNSRRWMcR/keUhoss7sjOUfXB9IAKdFKPzuSqs=",
--    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v22.0.15/spreed-v22.0.15.tar.gz",
--    "version": "22.0.15",
-+    "hash": "sha256-bYTR4bv0BoNB9syzXRuRYB2TXNqD7shTWrhAd2csVtU=",
-+    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v22.0.16/spreed-v22.0.16.tar.gz",
-+    "version": "22.0.16",
+-    "hash": "sha256-/katcYNLcsdnjHA+4ES+kdvhzuPNdDSv5Ann7X0+5xI=",
+-    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v23.0.8/spreed-v23.0.8.tar.gz",
+-    "version": "23.0.8",
++    "hash": "sha256-4wltvkDx1Dnt5ybKj850+dqr4jqkB0Jt3IU75dpirCA=",
++    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v23.0.9/spreed-v23.0.9.tar.gz",
++    "version": "23.0.9",
      "description": "Chat, video & audio-conferencing using WebRTC\n\n* 💬 **Chat** Nextcloud Talk comes with a simple text chat, allowing you to share or upload files from your Nextcloud Files app or local device and mention other participants.\n* 👥 **Private, group, public and password protected calls!** Invite someone, a whole group or send a public link to invite to a call.\n* 🌐 **Federated chats** Chat with other Nextcloud users on their servers\n* 💻 **Screen sharing!** Share your screen with the participants of your call.\n* 🚀 **Integration with other Nextcloud apps** like Files, Calendar, User status, Dashboard, Flow, Maps, Smart picker, Contacts, Deck, and many more.\n* 🌉 **Sync with other chat solutions** With [Matterbridge](https://github.com/42wim/matterbridge/) being integrated in Talk, you can easily sync a lot of other chat solutions to Nextcloud Talk and vice-versa.",
      "homepage": "https://github.com/nextcloud/spreed",
+     "licenses": [
+@@ -410,9 +410,9 @@
+     ]
+   },
+   "tables": {
+-    "hash": "sha256-ZAvytGd4S5dMNLbWi2bURaBOZRGNk5F+vjqKmRfYSL0=",
+-    "url": "https://github.com/nextcloud-releases/tables/releases/download/v2.2.0/tables-v2.2.0.tar.gz",
+-    "version": "2.2.0",
++    "hash": "sha256-C4dCB4TV30L6KmD8oiMsblMibQEF5HbBVrRhCWuerEU=",
++    "url": "https://github.com/nextcloud-releases/tables/releases/download/v2.2.1/tables-v2.2.1.tar.gz",
++    "version": "2.2.1",
+     "description": "Manage data the way you need it.\n\nWith this app you are able to create your own tables with individual columns. You can start with a template or from scratch and add your wanted columns.\nYou can choose from the following column types:\n- Text line or rich text\n- Link to urls or other nextcloud resources\n- Numbers\n- Progress bar\n- Stars rating\n- Yes/No tick\n- Date and/or time\n- (Multi) selection\n- Users, groups and teams\n\nShare your tables and views with users and groups within your cloud.\n\nHave a good time and manage whatever you want.",
+     "homepage": "https://github.com/nextcloud/tables",
      "licenses": [
 @@ -430,9 +430,9 @@
      ]
