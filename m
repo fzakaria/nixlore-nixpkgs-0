@@ -1,15 +1,25 @@
-From: "c4patino" <c4patino@users.noreply.github.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsuae: enable parallel building
-Date: Sat, 25 Jul 2026 16:09:43 +0000
-Message-ID: <545629.c5079197941@nixpkgs.nixlore.dev>
-In-Reply-To: <545629@nixpkgs.nixlore.dev>
-References: <545629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/bird: Add birdc run0(8) wrapper
+Date: Sat, 25 Jul 2026 16:10:19 +0000
+Message-ID: <545617.rc3650496288@nixpkgs.nixlore.dev>
+In-Reply-To: <545617.rc3650381043@nixpkgs.nixlore.dev>
+References: <545617@nixpkgs.nixlore.dev> <545617.rc3650381043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545629#issuecomment-5079197941
-X-GitHub-Login: c4patino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545617#discussion_r3650496288
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/nixos/modules/services/networking/bird.nix b/nixos/modules/services/networking/bird.nix
+> @@ -20,6 +20,14 @@ let
+>      "CAP_NET_BIND_SERVICE"
+>      "CAP_NET_RAW"
+>    ];
+> +  userWrapper = pkgs.writeShellApplication {
+> +    name = "birdc";
+> +    text = ''
+> +      exec sudo -u bird \
+
+Sounds like a good idea! Fixed it to use run0 instead. Please let me know about the current implementation first; we can then proceed to try out the approach with `ReadWritePaths` but I am generally in favor of it :)
