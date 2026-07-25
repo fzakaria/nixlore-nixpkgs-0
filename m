@@ -1,84 +1,34 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "maxskokov" <maxskokov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soundconverter: 4.0.6 -> 4.1.3
-Date: Sat, 25 Jul 2026 16:32:24 +0000
-Message-ID: <545666.patch.fd5f3f8710c2@nixpkgs.nixlore.dev>
-In-Reply-To: <545666@nixpkgs.nixlore.dev>
-References: <545666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ubus: unstable-202-10-17 -> 0-unstable-2025-10-17
+Date: Sat, 25 Jul 2026 16:34:15 +0000
+Message-ID: <545667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545666/commits/fd5f3f8710c281c8a1576529c7b395cb8ac7b6fe
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545667
+X-GitHub-Login: maxskokov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soundconverter/package.nix | 42 +++-------------------
- 1 file changed, 5 insertions(+), 37 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/so/soundconverter/package.nix b/pkgs/by-name/so/soundconverter/package.nix
-index c00328903d71..dba91f11b562 100644
---- a/pkgs/by-name/so/soundconverter/package.nix
-+++ b/pkgs/by-name/so/soundconverter/package.nix
-@@ -17,14 +17,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "soundconverter";
--  version = "4.0.6";
-+  version = "4.1.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "kassoulet";
-     repo = "soundconverter";
-     tag = version;
--    hash = "sha256-qa8VBPpB27hw+mYXGi6I35dxjJAOucH/SevxqKeu6o0=";
-+    hash = "sha256-EyiptrbtlSk64zNAZrNz0FxSLUlwG3TKs/AR6gyCG6w=";
-   };
- 
-   buildInputs = [
-@@ -53,41 +53,9 @@ python3Packages.buildPythonApplication rec {
-   nativeCheckInputs = [ xvfb-run ];
- 
-   postPatch = ''
--    substituteInPlace  bin/soundconverter --replace \
--      "DATA_PATH = os.path.join(SOURCE_PATH, 'data')" \
--      "DATA_PATH = '$out/share/soundconverter'"
--  '';
--
--  preCheck =
--    let
--      self = {
--        outPath = "$out";
--        name = "${pname}-${version}";
--      };
--      xdgPaths = lib.concatMapStringsSep ":" glib.getSchemaDataDirPath;
--    in
--    ''
--      export HOME=$TMPDIR
--      export XDG_DATA_DIRS=$XDG_DATA_DIRS:${
--        xdgPaths [
--          gtk3
--          gsettings-desktop-schemas
--          self
--        ]
--      }
--      # FIXME: Fails due to weird Gio.file_parse_name() behavior.
--      sed -i '49 a\    @unittest.skip("Gio.file_parse_name issues")' tests/testcases/names.py
--    ''
--    + lib.optionalString (!faacSupport) ''
--      substituteInPlace tests/testcases/gui_integration.py --replace \
--        "for encoder in ['fdkaacenc', 'faac', 'avenc_aac']:" \
--        "for encoder in ['fdkaacenc', 'avenc_aac']:"
--    '';
--
--  checkPhase = ''
--    runHook preCheck
--    xvfb-run python tests/test.py
--    runHook postCheck
-+    substituteInPlace  bin/soundconverter --replace-fail \
-+      "data/soundconverter.glade" \
-+      "$out/share/soundconverter/soundconverter.glade"
-   '';
- 
-   # Necessary to set GDK_PIXBUF_MODULE_FILE.
+`ubus` is pinned to revision `60e04048a0e2f3e33651c19e62861b41be4c290f`, whose committer date is **2025-10-17**, but the version string reads `unstable-202-10-17` — the year is missing a digit.
+
+This corrects the date and adopts the `0-unstable-<date>` convention that the sibling OpenWrt packages already follow:
+
+- `libubox` → `0-unstable-2025-10-14`
+- `ustream-ssl` → `0-unstable-2025-10-03`
+
+The `0-` prefix also keeps version comparisons ordering correctly against any future tagged release.
+
+No functional change — the source revision and hash are untouched.
+
+## Things done
+
+- Built on platform(s): **x86_64-linux** via `nix-build -A ubus`. Only the `ubus` derivation rebuilds; `ubus` and `ubusd` run and `libubus.so` is installed as before.
+
+cc @mkg20001
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545667
+base-commit: 337eba06129ee933eb1c8b84d20800dd17257726
