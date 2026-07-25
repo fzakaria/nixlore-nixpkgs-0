@@ -1,31 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202607241 -> 0.1.202607251
-Date: Sat, 25 Jul 2026 20:47:49 +0000
-Message-ID: <545740.c5080516625@nixpkgs.nixlore.dev>
-In-Reply-To: <545740@nixpkgs.nixlore.dev>
-References: <545740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monotone, fetchmtn: drop
+Date: Sat, 25 Jul 2026 20:47:52 +0000
+Message-ID: <545610.c5080516807@nixpkgs.nixlore.dev>
+In-Reply-To: <545610@nixpkgs.nixlore.dev>
+References: <545610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545740#issuecomment-5080516625
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545610#issuecomment-5080516807
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 545740`
-Commit: `90076235a195376d8f241931521fe0fe65d83762`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- prowler
-- python313Packages.iamdata
-- python313Packages.py-iam-expand
-- python314Packages.iamdata
-- python314Packages.py-iam-expand
+https://github.com/user-attachments/assets/1cc31d88-88f4-4fd7-8361-af78d131aa57
+something is still weird with the first commit message (should be about `ikiwiki`), other than that i am happy with this
