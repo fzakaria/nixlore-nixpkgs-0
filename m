@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tecosaur" <tecosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libaribcaption: 1.1.1 -> 1.1.2
-Date: Sat, 25 Jul 2026 09:18:08 +0000
-Message-ID: <545544.patch.e51a4d900d80@nixpkgs.nixlore.dev>
-In-Reply-To: <545544@nixpkgs.nixlore.dev>
-References: <545544@nixpkgs.nixlore.dev>
+Subject: OIDC secret not part of secret credential env vars in Dawarich module
+Date: Sat, 25 Jul 2026 09:18:42 +0000
+Message-ID: <545545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545544/commits/e51a4d900d80c6ce87cc8a5f37318ec5dce96f7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545545
+X-GitHub-Login: tecosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libaribcaption/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Currently `OIDC_CLIENT_SECRET` is left out, see:
 
-diff --git a/pkgs/by-name/li/libaribcaption/package.nix b/pkgs/by-name/li/libaribcaption/package.nix
-index 622242e10daa..fbb51631d1f2 100644
---- a/pkgs/by-name/li/libaribcaption/package.nix
-+++ b/pkgs/by-name/li/libaribcaption/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libaribcaption";
--  version = "1.1.1";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "xqq";
-     repo = "libaribcaption";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-x6l0ZrTktSsqfDLVRXpQtUOruhfc8RF3yT991UVZiKA=";
-+    hash = "sha256-y2POfwIcn3Fs3h7aoEYJo6IjRZNKqwDPbV3LHwPdYT8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+https://github.com/NixOS/nixpkgs/blob/e2587caef70cea85dd97d7daab492899902dbf5d/nixos/modules/services/web-apps/dawarich.nix#L133-L146
+
+cc: @diogotcorreia, @tmarkus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/545545
