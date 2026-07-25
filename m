@@ -1,15 +1,53 @@
-From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] unsloth: fix build on aarch64-darwin
-Date: Fri, 24 Jul 2026 02:13:03 +0000
-Message-ID: <513504.c5065471248@nixpkgs.nixlore.dev>
-In-Reply-To: <513504@nixpkgs.nixlore.dev>
-References: <513504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fromager: 0.71.0 -> 0.91.0; python3Packages.pypi-simple: init at 1.8.0; python3Packages.mailbits: init at 0.2.3
+Date: Sat, 25 Jul 2026 03:26:06 +0000
+Message-ID: <513528.c5076677167@nixpkgs.nixlore.dev>
+In-Reply-To: <513528@nixpkgs.nixlore.dev>
+References: <513528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513504#issuecomment-5065471248
-X-GitHub-Login: dzmitry-lahoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513528#issuecomment-5076677167
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mkg20001 seems triton supports mac, so may be better solution is to enable triton and else on macs https://github.com/NixOS/nixpkgs/pull/513735 . so unfortunately, even after all PR comments fix, PR was not merged. so i went with other tools more friendly to mac users and of less endless bureaucracy nixpkgs are these days
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 513528`
+Commit: `350b25e579c6928b5a72df7ac17e062c7e1fb6f8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- fromager
+- python313Packages.mailbits
+- python313Packages.pypi-simple
+- python314Packages.mailbits
+- python314Packages.pypi-simple
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- fromager
+- python313Packages.mailbits
+- python313Packages.pypi-simple
+- python314Packages.mailbits
+- python314Packages.pypi-simple
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- fromager
+- python313Packages.mailbits
+- python313Packages.pypi-simple
+- python314Packages.mailbits
+- python314Packages.pypi-simple
