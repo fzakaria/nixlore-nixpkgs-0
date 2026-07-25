@@ -1,10 +1,12 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "Clara Engler" <cve@cve.cx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/routinator: Add support for reloading
-Date: Sat, 25 Jul 2026 12:00:38 +0000
-Message-ID: <545583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/routinator: Add support for reloading
+Date: Sat, 25 Jul 2026 12:00:39 +0000
+Message-ID: <545583.patch.98d62bf6fbd0@nixpkgs.nixlore.dev>
+In-Reply-To: <545583@nixpkgs.nixlore.dev>
+References: <545583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545583/commits/98d62bf6fbd0401b7f18c38ae4076be0f9641327
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,56 @@ Content-Transfer-Encoding: 8bit
 
 Routinator reloads the configuration when sending SIGUSR1 to it.
 
-This commit adds support for this by storing the configuration in /etc/routinator.conf instead while adding a systemd reload trigger for it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This commit adds support for this by storing the configuration in
+/etc/routinator/routinator.conf instead while adding a systemd
+reload trigger for it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545583
-base-commit: df2408af568bb39f08d850f7f546f1b59ab32e41
+ nixos/modules/services/networking/routinator.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/routinator.nix b/nixos/modules/services/networking/routinator.nix
+index 22b3c4aafd86..85d12745c733 100644
+--- a/nixos/modules/services/networking/routinator.nix
++++ b/nixos/modules/services/networking/routinator.nix
+@@ -19,6 +19,9 @@ let
+   inherit (utils) escapeSystemdExecArgs;
+   cfg = config.services.routinator;
+   settingsFormat = pkgs.formats.toml { };
++  configFile = settingsFormat.generate "routinator.conf" (
++    filterAttrsRecursive (n: v: v != null) cfg.settings
++  );
+ in
+ {
+   options.services.routinator = {
+@@ -137,19 +140,20 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
++    environment.etc."routinator/routinator.conf".source = configFile;
++
+     systemd.services.routinator = {
+       description = "Routinator 3000 is free, open-source RPKI Relying Party software made by NLnet Labs.";
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network.target" ];
++      reloadTriggers = [ configFile ];
+       path = with pkgs; [ rsync ];
+       serviceConfig = {
+         Type = "exec";
+         ExecStart = escapeSystemdExecArgs (
+           [
+             (getExe cfg.package)
+-            "--config=${
+-              settingsFormat.generate "routinator.conf" (filterAttrsRecursive (n: v: v != null) cfg.settings)
+-            }"
++            "--config=/etc/routinator/routinator.conf"
+           ]
+           ++ cfg.extraArgs
+           ++ [
+@@ -157,6 +161,7 @@ in
+           ]
+           ++ cfg.extraServerArgs
+         );
++        ExecReload = "${pkgs.coreutils}/bin/kill -s USR1 $MAINPID";
+         Restart = "on-failure";
+         CapabilityBoundingSet = [ "" ];
+         DynamicUser = true;
