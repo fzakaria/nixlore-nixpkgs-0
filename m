@@ -1,17 +1,22 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: Fetch patch to fix compile-time assertion failure on big-endian
-Date: Sat, 25 Jul 2026 20:10:44 +0000
-Message-ID: <545733.r4780086724@nixpkgs.nixlore.dev>
-In-Reply-To: <545733@nixpkgs.nixlore.dev>
-References: <545733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] dbeaver-bin: 26.0.5 -> 26.1.3
+Date: Sat, 25 Jul 2026 20:11:32 +0000
+Message-ID: <545735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545733#pullrequestreview-4780086724
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545735
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+Backport of https://github.com/NixOS/nixpkgs/pull/544907
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Ultraworked with [Sisyphus](https://github.com/code-yeongyu/oh-my-openagent)
+Assisted-by: Sisyphus (OpenAI GPT-5.6 Sol)
+
+(cherry picked from commit 17f903b426fcc13161d4cf340fd85e820a89d3d3)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545735
+base-commit: 6868fdfa841fc69d283b32afad8d4f5d8f742db9
