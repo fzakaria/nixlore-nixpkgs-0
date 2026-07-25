@@ -1,17 +1,31 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "swebra" <swebra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modular-services: allow running as user-level systemd services
-Date: Tue, 21 Jul 2026 19:35:02 +0000
-Message-ID: <524517.c5038253605@nixpkgs.nixlore.dev>
-In-Reply-To: <524517@nixpkgs.nixlore.dev>
-References: <524517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: remove unnecessary bwrap wrapper
+Date: Sat, 25 Jul 2026 20:07:12 +0000
+Message-ID: <524488.c5080380776@nixpkgs.nixlore.dev>
+In-Reply-To: <524488@nixpkgs.nixlore.dev>
+References: <524488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524517#issuecomment-5038253605
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524488#issuecomment-5080380776
+X-GitHub-Login: swebra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i think over at modular services we've wanted this, yeah - https://nixos.org/manual/nixos/stable/#modular-services had a mention of:
+> But gamescope -e -- steam with CAP_SYS_NICE for gamescope enabled still not working
 
-> - an option for user services (TBD)
+> It still failed to launch inside the /run/wrappers/bin/gamescope. I guess gamescope is not dropping the capabilities like Hyprland.
+
+> There is also the Gamescope leaking CAP_SYS_NICE bug, but that could be fixed in its own PR, and probably first submit the patch to Valve.
+
+Are there any issues/PRs tracking the gamescope side of things?
+
+To clarify, the merge has resolved running `steam` for myself, but when running `steam-gamescope` post-merge the error has just changed from
+```
+bwrap: setuid use of bubblewrap is not supported in this build
+```
+to
+```
+bwrap: Unexpected capabilities but not setuid, old file caps config?
+```
+like was previously seen with Hyperland's leaking. I assume that's the behavior you were alluding to in the above messages @PedroHLC?
