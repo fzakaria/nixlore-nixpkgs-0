@@ -1,49 +1,50 @@
-From: "zeidlos" <zeidlos@users.noreply.github.com>
+From: "Julius Zeidler" <jz@chaos.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-sbx: 0.34.0 -> 0.37.0
-Date: Sat, 25 Jul 2026 22:56:30 +0000
-Message-ID: <545778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-sbx: 0.34.0 -> 0.37.0
+Date: Sat, 25 Jul 2026 22:56:31 +0000
+Message-ID: <545778.patch.e4adc3a4b23a@nixpkgs.nixlore.dev>
+In-Reply-To: <545778@nixpkgs.nixlore.dev>
+References: <545778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545778/commits/e4adc3a4b23a4ea406854a642e740ff3b3078cb6
 X-GitHub-Login: zeidlos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/docker/sbx-releases/releases/tag/v0.37.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545778
-base-commit: aa3f875ae298a1ff17ccbb59162099a048f4401a
+ pkgs/by-name/do/docker-sbx/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
+index 74cecebba681..a79b957678a4 100644
+--- a/pkgs/by-name/do/docker-sbx/package.nix
++++ b/pkgs/by-name/do/docker-sbx/package.nix
+@@ -16,22 +16,22 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "docker-sbx";
+-  version = "0.34.0";
++  version = "0.37.0";
+   src =
+     if stdenvNoCC.hostPlatform.system == "x86_64-linux" then
+       fetchurl {
+         url = "https://github.com/docker/sbx-releases/releases/download/v${finalAttrs.version}/DockerSandboxes-linux-amd64.tar.gz";
+-        hash = "sha256-5H9LOyKi0/SBVJ0ld6OkcP1h9r9eHrAb4fsVVVdMusg=";
++        hash = "sha256-dwq/f5GxOrqGzHu31Ui44HyBLVoQkyGQXnt9oK0H2Zg=";
+       }
+     else if stdenvNoCC.hostPlatform.system == "aarch64-linux" then
+       fetchurl {
+         url = "https://github.com/docker/sbx-releases/releases/download/v${finalAttrs.version}/DockerSandboxes-linux-arm64.tar.gz";
+-        hash = "sha256-dZ/ttnmaf62rA5Cs8YSmZGHVQoy9PQh3Ok/AnIjCqZ4=";
++        hash = "sha256-tV65eOO1Zh3cpnGC+1wz086s/7wlnEw8YUGlRcmyvOw=";
+       }
+     else if stdenvNoCC.hostPlatform.system == "aarch64-darwin" then
+       fetchurl {
+         url = "https://github.com/docker/sbx-releases/releases/download/v${finalAttrs.version}/DockerSandboxes-darwin.tar.gz";
+-        hash = "sha256-aBh6NbtQ5o2zxuR+d1U1gZpm2bch/J3Y8GZ73DeUBUk=";
++        hash = "sha256-uEb+wFj0z3pDQzQ5EyBsZbDDkWrd6iT82xmj2QyKuI8=";
+       }
+     else
+       throw "Unsupported host platform ${stdenvNoCC.hostPlatform.system}";
