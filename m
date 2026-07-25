@@ -1,15 +1,19 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sage
-Date: Sat, 25 Jul 2026 15:40:56 +0000
-Message-ID: <545171.c5079100453@nixpkgs.nixlore.dev>
-In-Reply-To: <545171@nixpkgs.nixlore.dev>
-References: <545171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: remove-references-to cuda llvm
+Date: Sat, 25 Jul 2026 15:53:52 +0000
+Message-ID: <545412.r4779548644@nixpkgs.nixlore.dev>
+In-Reply-To: <545412@nixpkgs.nixlore.dev>
+References: <545412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545171#issuecomment-5079100453
-X-GitHub-Login: t0yv0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545412#pullrequestreview-4779548644
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was bumping into this also. I've tried the minimal fix for the renaming pathway; this gets sage to build for me in #545640.
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
