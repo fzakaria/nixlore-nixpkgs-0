@@ -1,17 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aube: 1.29.1 -> 1.32.0
-Date: Sat, 25 Jul 2026 08:16:35 +0000
-Message-ID: <545440.r4778948879@nixpkgs.nixlore.dev>
-In-Reply-To: <545440@nixpkgs.nixlore.dev>
-References: <545440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/ghostunnel-modular: disable landlock in modular service test
+Date: Sat, 25 Jul 2026 08:17:16 +0000
+Message-ID: <545295.c5077667644@nixpkgs.nixlore.dev>
+In-Reply-To: <545295@nixpkgs.nixlore.dev>
+References: <545295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545440#pullrequestreview-4778948879
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545295#issuecomment-5077667644
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+i knew this sounded familiar - closing in favor of yours (and labeling it for discoverability).
