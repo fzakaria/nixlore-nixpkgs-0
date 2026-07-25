@@ -1,22 +1,19 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: remove-references-to cuda llvm
-Date: Sat, 25 Jul 2026 18:46:54 +0000
-Message-ID: <545412.rc3650807508@nixpkgs.nixlore.dev>
-In-Reply-To: <545412.rc3650707503@nixpkgs.nixlore.dev>
-References: <545412@nixpkgs.nixlore.dev> <545412.rc3650707503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: add transitive dependencies to check environment
+Date: Sat, 25 Jul 2026 18:49:35 +0000
+Message-ID: <545516.r4779944669@nixpkgs.nixlore.dev>
+In-Reply-To: <545516@nixpkgs.nixlore.dev>
+References: <545516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545412#discussion_r3650807508
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545516#pullrequestreview-4779944669
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -819,9 +819,10 @@ stdenv.mkDerivation (
->          toStrip =
->            map placeholder (lib.remove "data" finalAttrs.outputs) # We want to keep references to the data dir.
->            ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.stdenv.cc
-> +          ++ lib.optional withCudaLLVM buildPackages.clang.cc
+Tested on `aarch64-darwin` against `5d7ea01` to verify mechanism works, I dropped `plenary-nvim` from `codecompanion-history-nvim`'s `dependencies` and it fails on `5d7ea01^`, passes here.
 
-It doesn't actually depend on cuda toolchain and just uses plain llvm? This was introduced for Jellyfin hardware acceleration I think.
+While you're in there: `run-nvim`'s `plenary-nvim` `checkInput` is commented `# Issue: .../394939`, but it's still needed after this PR, it's the transitive `requiredLuaModules` case you flagged as unfixed. Worth repointing that comment at #352742 before #394939 gets closed, or the next person deletes it.
+
+`neovim.section.md` §`neovimRequireCheck` doesn't mention `checkInputs` or transitive deps at all, worth a line so these workarounds don't accumulate again.
