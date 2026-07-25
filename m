@@ -1,27 +1,24 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia: 5.0.0-beta.4 -> 5.0.0-beta.5
-Date: Sat, 25 Jul 2026 20:45:00 +0000
-Message-ID: <545720.c5080506964@nixpkgs.nixlore.dev>
-In-Reply-To: <545720@nixpkgs.nixlore.dev>
-References: <545720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] dracut: add patch for CVE-2026-6893
+Date: Sat, 25 Jul 2026 20:46:14 +0000
+Message-ID: <545749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545720#issuecomment-5080506964
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545749
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #545539.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 545720`
-Commit: `46d10e507c2f5f97e8e929ae8144833c1d8e0609`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- noctalia
+GitHub: https://github.com/NixOS/nixpkgs/pull/545749
+base-commit: f7a2e428f5d71c47a5a938a3c5ad7138bb291093
