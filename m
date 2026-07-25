@@ -1,19 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildFHSEnv, appimageTools: support finalAttrs
-Date: Sat, 25 Jul 2026 16:54:52 +0000
-Message-ID: <498806.r4779675602@nixpkgs.nixlore.dev>
-In-Reply-To: <498806@nixpkgs.nixlore.dev>
-References: <498806@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 19:13:35 +0000
+Message-ID: <498806.rc3650847893@nixpkgs.nixlore.dev>
+In-Reply-To: <498806.rc3650578776@nixpkgs.nixlore.dev>
+References: <498806@nixpkgs.nixlore.dev> <498806.rc3650578776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806#pullrequestreview-4779675602
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806#discussion_r3650847893
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pi/pixinsight/package.nix b/pkgs/by-name/pi/pixinsight/package.nix
+> @@ -163,13 +163,5 @@ buildFHSEnv {
+> [...]
+> -    homepage
+> -    license
+> -    maintainers
+> -    platforms
+> -    sourceProvenance
+> -    hydraPlatforms
+> -    ;
+> +  inherit (pixinsight) meta;
 
-Main changes look good to me, just some minor issues not related to the core change here that could take some fixup.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+iirc you can also do `meta = pixinsight.meta // {};` to get a new position info, i think? will have to check that though
