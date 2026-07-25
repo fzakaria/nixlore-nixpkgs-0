@@ -1,15 +1,30 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpz: init at 2.1.1
-Date: Sat, 25 Jul 2026 22:16:37 +0000
-Message-ID: <545358.c5080802230@nixpkgs.nixlore.dev>
-In-Reply-To: <545358@nixpkgs.nixlore.dev>
-References: <545358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-newt: 1.14.0 -> 1.15.0
+Date: Sat, 25 Jul 2026 22:27:00 +0000
+Message-ID: <545433.c5080836734@nixpkgs.nixlore.dev>
+In-Reply-To: <545433@nixpkgs.nixlore.dev>
+References: <545433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545358#issuecomment-5080802230
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545433#issuecomment-5080836734
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, my question was a little unclear.  Is there a good way to (during the build process) test if the executable actually works (i.e. a useless CLI flag or something)?  The issue is that we usually do this by checking something like `mpz --version`, but in this case, that command outputs errors along with the actual version information, so it's tricky.  Also, you should check out [nixpkgs-review-gha](https://github.com/Defelo/nixpkgs-review-gha), which lets you check if your PR builds on other devices you might not have access to.
+@water-sucks wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: water-sucks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: water-sucks is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
