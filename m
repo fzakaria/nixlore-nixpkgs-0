@@ -1,23 +1,17 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.44.0 -> 0.45.0
-Date: Sat, 25 Jul 2026 18:30:40 +0000
-Message-ID: <545669.rc3650767106@nixpkgs.nixlore.dev>
-In-Reply-To: <545669.rc3650759967@nixpkgs.nixlore.dev>
-References: <545669@nixpkgs.nixlore.dev> <545669.rc3650759967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopuz: 0.10.0 -> 0.12.0
+Date: Sat, 25 Jul 2026 18:30:54 +0000
+Message-ID: <545694.r4779903540@nixpkgs.nixlore.dev>
+In-Reply-To: <545694@nixpkgs.nixlore.dev>
+References: <545694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545669#discussion_r3650767106
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545694#pullrequestreview-4779903540
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-> @@ -54,13 +54,13 @@ in
->  melpaBuild (finalAttrs: {
->    pname = "ghostel";
->  
-> -  version = "0.44.0";
-> +  version = "0.45.0";
+Approved.
 
-Good catch, @jian-lin.
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
