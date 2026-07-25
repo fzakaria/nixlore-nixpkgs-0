@@ -1,61 +1,71 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-cl: avoid empty path segments in prefixed env variables
-Date: Sat, 25 Jul 2026 11:39:59 +0000
-Message-ID: <545580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-cl: avoid empty path segments in prefixed env variables
+Date: Sat, 25 Jul 2026 11:40:00 +0000
+Message-ID: <545580.patch.6bf6d4c64fa3@nixpkgs.nixlore.dev>
+In-Reply-To: <545580@nixpkgs.nixlore.dev>
+References: <545580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545580/commits/6bf6d4c64fa3673ec19b33aef7481938d05a5cbb
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `6bf6d4c64fa3673ec19b33aef7481938d05a5cbb`
-
 ---
-### `x86_64-linux`
+ pkgs/development/lisp-modules/nix-cl.nix | 42 +++++++++++++++++-------
+ 1 file changed, 30 insertions(+), 12 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- stumpwm
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/545580
-base-commit: 3c293e782c514503f6c6b623c0ec80c9b1a605f8
+diff --git a/pkgs/development/lisp-modules/nix-cl.nix b/pkgs/development/lisp-modules/nix-cl.nix
+index 8441f9e90f56..be418d13f9a9 100644
+--- a/pkgs/development/lisp-modules/nix-cl.nix
++++ b/pkgs/development/lisp-modules/nix-cl.nix
+@@ -365,18 +365,36 @@ let
+         nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
+         installPhase = ''
+           mkdir -pv $out/bin
+-          makeWrapper \
+-            ${o.pkg}/bin/${o.program} \
+-            $out/bin/${o.program} \
+-            --add-flags "${toString o.flags}" \
+-            --set ASDF "${o.asdfFasl}/asdf.${o.faslExt}" \
+-            --prefix CL_SOURCE_REGISTRY : "$CL_SOURCE_REGISTRY''${CL_SOURCE_REGISTRY:+:}" \
+-            --prefix ASDF_OUTPUT_TRANSLATIONS : "$(echo $CL_SOURCE_REGISTRY | sed s,//:,::,g):" \
+-            --prefix LD_LIBRARY_PATH : "$LD_LIBRARY_PATH" \
+-            --prefix DYLD_LIBRARY_PATH : "$DYLD_LIBRARY_PATH" \
+-            --prefix CLASSPATH : "$CLASSPATH" \
+-            --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
+-            --prefix PATH : "${makeBinPath (o.propagatedBuildInputs or [ ])}"
++
++          wrapperArgs=(
++            "${o.pkg}/bin/${o.program}"
++            "$out/bin/${o.program}"
++            --add-flags "${toString o.flags}"
++            --set ASDF "${o.asdfFasl}/asdf.${o.faslExt}"
++          )
++          if [ -n "$CL_SOURCE_REGISTRY" ]; then
++            wrapperArgs+=(
++              --prefix CL_SOURCE_REGISTRY : "$CL_SOURCE_REGISTRY:"
++              --prefix ASDF_OUTPUT_TRANSLATIONS : "$(echo $CL_SOURCE_REGISTRY | sed s,//:,::,g):"
++            )
++          fi
++          if [ -n "$LD_LIBRARY_PATH" ]; then
++            wrapperArgs+=(--prefix LD_LIBRARY_PATH : "$LD_LIBRARY_PATH")
++          fi
++          if [ -n "$DYLD_LIBRARY_PATH" ]; then
++            wrapperArgs+=(--prefix DYLD_LIBRARY_PATH : "$DYLD_LIBRARY_PATH")
++          fi
++          if [ -n "$CLASSPATH" ]; then
++            wrapperArgs+=(--prefix CLASSPATH : "$CLASSPATH")
++          fi
++          if [ -n "$GI_TYPELIB_PATH" ]; then
++            wrapperArgs+=(--prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH")
++          fi
++          ${lib.optionalString ((o.propagatedBuildInputs or [ ]) != [ ]) ''
++            wrapperArgs+=(--prefix PATH : "${makeBinPath (o.propagatedBuildInputs or [ ])}")
++          ''}
++
++          makeWrapper "''${wrapperArgs[@]}"
+         '';
+       });
+ 
