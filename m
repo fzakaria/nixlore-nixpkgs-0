@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayle: 0.6.0 -> 0.7.0
-Date: Sat, 25 Jul 2026 19:03:19 +0000
-Message-ID: <545646.c5080156657@nixpkgs.nixlore.dev>
-In-Reply-To: <545646@nixpkgs.nixlore.dev>
-References: <545646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.21
+Date: Sat, 25 Jul 2026 19:03:27 +0000
+Message-ID: <545675.r4779972858@nixpkgs.nixlore.dev>
+In-Reply-To: <545675@nixpkgs.nixlore.dev>
+References: <545675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545646#issuecomment-5080156657
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545675#pullrequestreview-4779972858
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3186
+Reviewed-by: griffi-gh <griffi-gh@users.noreply.github.com>
