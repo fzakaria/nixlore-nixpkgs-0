@@ -1,57 +1,61 @@
-From: "onatustun" <git@onatustun.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bambuddy: 0.2.4.8 -> 1.2.5.1
-Date: Sat, 25 Jul 2026 20:54:05 +0000
-Message-ID: <545752.patch.347aa08f1354@nixpkgs.nixlore.dev>
-In-Reply-To: <545752@nixpkgs.nixlore.dev>
-References: <545752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-parser: 8.11.6 -> 8.12.1
+Date: Sat, 25 Jul 2026 20:56:09 +0000
+Message-ID: <545599.c5080544474@nixpkgs.nixlore.dev>
+In-Reply-To: <545599@nixpkgs.nixlore.dev>
+References: <545599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545752/commits/347aa08f13542502a209191f0986afdca9a1a1db
-X-GitHub-Login: onatustun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545599#issuecomment-5080544474
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/maziggy/bambuddy/releases#release-v1.2.5
-https://github.com/maziggy/bambuddy/compare/v0.2.4.8...v1.2.5
----
- pkgs/by-name/ba/bambuddy/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/bambuddy/package.nix b/pkgs/by-name/ba/bambuddy/package.nix
-index f18e9781c66f..7d5af1704d6b 100644
---- a/pkgs/by-name/ba/bambuddy/package.nix
-+++ b/pkgs/by-name/ba/bambuddy/package.nix
-@@ -8,13 +8,13 @@
-   ffmpeg,
- }:
- let
--  version = "0.2.4.8";
-+  version = "1.2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "maziggy";
-     repo = "bambuddy";
-     tag = "v${version}";
--    hash = "sha256-6qeIidvi62NUok7I9UQ8DblT0/Wscju4FMnVuPXzMdM=";
-+    hash = "sha256-cYDl1QbIMECqE0zkKL92Vnoh1M6PIpVdsb3tGJHYPJ8=";
-   };
- 
-   frontend = buildNpmPackage {
-@@ -22,7 +22,7 @@ let
-     inherit version src;
- 
-     sourceRoot = "${src.name}/frontend";
--    npmDepsHash = "sha256-/22FkXus5f3wYivyadZWU6ZKPYFLF8xA8mkVGxvdXm0=";
-+    npmDepsHash = "sha256-v8ejfkuMxnybhdc9CD4Y/UmGCxUDGtVr9KAEQ5a6ca4=";
- 
-     preBuild = "chmod -R u+w ../static";
- 
-@@ -45,6 +45,7 @@ let
-       asyncpg
-       asyncssh
-       bcrypt
-+      certifi
-       cryptography
-       curl-cffi
-       defusedxml
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 545599`
+Commit: [`eb2ab8368b5e11a83ef492f8e13b6e220ad4e836`](https://github.com/NixOS/nixpkgs/commit/eb2ab8368b5e11a83ef492f8e13b6e220ad4e836) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb2ab8368b5e11a83ef492f8e13b6e220ad4e836..pull/545599/head))
+Merge: [`72ee09af8555fa4a4eea197fa9d84758dbd04481`](https://github.com/NixOS/nixpkgs/commit/72ee09af8555fa4a4eea197fa9d84758dbd04481)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/30174310356/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 6 packages built:
+
+- bitbake-language-server
+- oelint-adv
+- python313Packages.oelint-data
+- python313Packages.oelint-parser
+- python314Packages.oelint-data
+- python314Packages.oelint-parser
+
+---
+### `aarch64-linux`
+:white_check_mark: 6 packages built:
+
+- bitbake-language-server
+- oelint-adv
+- python313Packages.oelint-data
+- python313Packages.oelint-parser
+- python314Packages.oelint-data
+- python314Packages.oelint-parser
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 6 packages built:
+
+- bitbake-language-server
+- oelint-adv
+- python313Packages.oelint-data
+- python313Packages.oelint-parser
+- python314Packages.oelint-data
+- python314Packages.oelint-parser
