@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden: 1.36.0 -> 1.37.0
-Date: Sat, 25 Jul 2026 00:13:43 +0000
-Message-ID: <545340.r4777686680@nixpkgs.nixlore.dev>
-In-Reply-To: <545340@nixpkgs.nixlore.dev>
-References: <545340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.aliyun_alicloud: 1.285.0 -> 1.286.0
+Date: Sat, 25 Jul 2026 00:14:06 +0000
+Message-ID: <545441.merged.1784938446@nixpkgs.nixlore.dev>
+In-Reply-To: <545441@nixpkgs.nixlore.dev>
+References: <545441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545340#pullrequestreview-4777686680
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545441
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as c3d0233c447b4024c84f42dd97951b955d90ec2b.
