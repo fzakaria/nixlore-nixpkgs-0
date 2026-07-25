@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kas2020-commits" <kas2020-commits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.psycopg.c: nuke libpq.dev refs in cython files
-Date: Fri, 24 Jul 2026 15:42:16 +0000
-Message-ID: <526000.merged.1784907736@nixpkgs.nixlore.dev>
-In-Reply-To: <526000@nixpkgs.nixlore.dev>
-References: <526000@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gdm: UID mismatch of gdm-greeter-* users due to update
+Date: Sat, 25 Jul 2026 14:30:34 +0000
+Message-ID: <525919.c5078857804@nixpkgs.nixlore.dev>
+In-Reply-To: <525919@nixpkgs.nixlore.dev>
+References: <525919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526000
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525919#issuecomment-5078857804
+X-GitHub-Login: kas2020-commits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 21017fadcc9fbfdd7606524130d8c60d7cd29e9b.
+Unsure if this is the same root cause, but I'm running into a new failure mode on 26.11 where gdm auto logs in as user `gdm-greeter`. I don't get the usual user login page.
+
+This might have to do with me using systemd-homed? I'm not sure, but it's very weird and might be related to this.
