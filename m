@@ -1,19 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] Cosmic stable 1.4.0
-Date: Sat, 25 Jul 2026 16:34:48 +0000
-Message-ID: <544750.r4779628684@nixpkgs.nixlore.dev>
-In-Reply-To: <544750@nixpkgs.nixlore.dev>
-References: <544750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_lqx: reintroduce at 7.1.4
+Date: Sat, 25 Jul 2026 16:47:24 +0000
+Message-ID: <545006.r4779660498@nixpkgs.nixlore.dev>
+In-Reply-To: <545006@nixpkgs.nixlore.dev>
+References: <545006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544750#pullrequestreview-4779628684
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545006#pullrequestreview-4779660498
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Diff LGTM; should be okay to backport since we're not dropping the old pop theme in this PR
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+The other reason against introducing new kernels in general is that we as kernel team decided to not allow any new downstream kernels, even if they were (for good reasons) removed.
