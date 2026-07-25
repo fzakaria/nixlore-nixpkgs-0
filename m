@@ -1,69 +1,19 @@
-From: "Emily" <vcs@emily.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] autopen: init at 0.2.0
-Date: Sat, 25 Jul 2026 01:20:25 +0000
-Message-ID: <545457.patch.914ae55ad8a7@nixpkgs.nixlore.dev>
-In-Reply-To: <545457@nixpkgs.nixlore.dev>
-References: <545457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Sat, 25 Jul 2026 01:23:26 +0000
+Message-ID: <545458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545457/commits/914ae55ad8a70ecfb5b894fea2d2badf54e03bc8
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autopen/package.nix | 44 +++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/au/autopen/package.nix
+This is an automated PR to sync the GitHub teams with access to this repository to the `lib.teams` list.
 
-diff --git a/pkgs/by-name/au/autopen/package.nix b/pkgs/by-name/au/autopen/package.nix
-new file mode 100644
-index 000000000000..f64041893e8e
---- /dev/null
-+++ b/pkgs/by-name/au/autopen/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  callPackage,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  capnproto,
-+  autopen,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "autopen";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "emilazy";
-+    repo = "autopen";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7/uAwpNNQByKAjrpr6R40dkVWg5t15bqLD4KJNT53wI=";
-+  };
-+
-+  cargoHash = "sha256-baV0suVBCgV/gFnAD5uo6fpfQg/CYreyFgsiEGTmH3A=";
-+
-+  nativeBuildInputs = [
-+    capnproto
-+  ];
-+
-+  useNextest = true;
-+
-+  cargoTestFlags = [ "--max-fail=all" ];
-+
-+  strictDeps = true;
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Cryptographic signing tool with an object‐capability interface";
-+    homepage = "https://github.com/emilazy/autopen";
-+    license = lib.licenses.blueOak100;
-+    sourceProvenance = [ lib.sourceTypes.fromSource ];
-+    teams = [ lib.teams.boot-security ];
-+    mainProgram = "autopen";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+This PR can be merged without taking any further action.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545458
+base-commit: 4b0320094b801cf17d055c56f3b17ba384df76f3
