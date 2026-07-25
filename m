@@ -1,41 +1,24 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "lavecat" <lavecat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helix: add system clipboard support
-Date: Sat, 25 Jul 2026 09:37:48 +0000
-Message-ID: <545553.patch.93b681203026@nixpkgs.nixlore.dev>
-In-Reply-To: <545553@nixpkgs.nixlore.dev>
-References: <545553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: 1.12.23 -> 1.12.24
+Date: Sat, 25 Jul 2026 09:38:12 +0000
+Message-ID: <545187.c5078010828@nixpkgs.nixlore.dev>
+In-Reply-To: <545187@nixpkgs.nixlore.dev>
+References: <545187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545553/commits/93b68120302645a44afdbc9bf2d53356762b220b
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545187#issuecomment-5078010828
+X-GitHub-Login: lavecat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/helix/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
-index e301693489f6..408d2ac243fe 100644
---- a/pkgs/by-name/he/helix/package.nix
-+++ b/pkgs/by-name/he/helix/package.nix
-@@ -6,6 +6,7 @@
-   helix-unwrapped,
-   removeReferencesTo,
-   pkgs,
-+  xsel,
-   tree-sitter-grammars,
-   lockedGrammars ? lib.importJSON ./grammars.json,
-   grammarsOverlay ? (
-@@ -103,7 +104,9 @@ symlinkJoin {
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
-   postBuild = ''
--    wrapProgram $out/bin/hx --set HELIX_RUNTIME "${runtimeDir}"
-+    wrapProgram $out/bin/hx \
-+      --prefix PATH : ${lib.makeBinPath [ xsel ]} \
-+      --set HELIX_RUNTIME "${runtimeDir}"
-   '';
- 
-   passthru = {
+> Thanks for taking care of the update. Please change the commit message to:
+> 
+> ```
+> element-{web,desktop}: 1.12.23 -> 1.12.24
+> 
+> https://github.com/element-hq/element-web/releases/tag/v1.12.24
+> 
+> https://github.com/element-hq/element-web/compare/v1.12.23...v1.12.24
+> ```
+You're welcome :) , Is it good now?
