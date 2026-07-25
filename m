@@ -1,29 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyeconet: 0.2.2 -> 0.2.5
-Date: Sat, 25 Jul 2026 20:34:53 +0000
-Message-ID: <544457.c5080472024@nixpkgs.nixlore.dev>
-In-Reply-To: <544457@nixpkgs.nixlore.dev>
-References: <544457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slskd: 0.24.5 -> 0.26.0
+Date: Sat, 25 Jul 2026 20:37:47 +0000
+Message-ID: <544340.rc3650984057@nixpkgs.nixlore.dev>
+In-Reply-To: <544340.rc3650430352@nixpkgs.nixlore.dev>
+References: <544340@nixpkgs.nixlore.dev> <544340.rc3650430352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544457#issuecomment-5080472024
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544340#discussion_r3650984057
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/slskd.nix b/nixos/modules/services/web-apps/slskd.nix
+> @@ -145,7 +145,7 @@ in
+>                };
+>              };
+>  
+> -            global = {
+> +            transfers = {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 544457`
-Commit: `916c050a13eb9e280b304445874b31952068ef85`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.pyeconet
-- python314Packages.pyeconet
-- tests.home-assistant-components.econet
+I would still suggest having a release note anyways, it can help users.
