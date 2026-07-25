@@ -1,26 +1,15 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libriscv: init at unstable-2026-07-25
-Date: Sat, 25 Jul 2026 04:13:13 +0000
-Message-ID: <545477.rc3649387622@nixpkgs.nixlore.dev>
-In-Reply-To: <545477.rc3649386860@nixpkgs.nixlore.dev>
-References: <545477@nixpkgs.nixlore.dev> <545477.rc3649386860@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 04:16:36 +0000
+Message-ID: <545477.c5076887085@nixpkgs.nixlore.dev>
+In-Reply-To: <545477@nixpkgs.nixlore.dev>
+References: <545477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545477#discussion_r3649387622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545477#issuecomment-5076887085
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libriscv/package.nix b/pkgs/by-name/li/libriscv/package.nix
-> @@ -0,0 +1,52 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  stdenv,
-> +  pkgs,
-> +}:
-> +let
-> +  tinycc = fetchFromGitHub {
-
-Not sure who best to check with about that tho—it just feels off.
+MS GitHub PR title needs to be `libriscv: init at …` (just like the commits need a certain naming convention) or someone will complain. That said, all of the commits here should be fixups into 1 `libriscv: init at …` commit rather than having review noise. Nixpkgs prefers the rebase model with force-with-lease pushes to fixup during review.
