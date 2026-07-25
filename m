@@ -1,13 +1,13 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lib/services: expose portable service lib as `lib.services`
-Date: Fri, 24 Jul 2026 23:21:40 +0000
-Message-ID: <507052.rc3648687472@nixpkgs.nixlore.dev>
-In-Reply-To: <507052.patch.37bc26ef2434@nixpkgs.nixlore.dev>
-References: <507052@nixpkgs.nixlore.dev> <507052.patch.37bc26ef2434@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 06:33:49 +0000
+Message-ID: <507052.rc3649649484@nixpkgs.nixlore.dev>
+In-Reply-To: <507052.rc3648687472@nixpkgs.nixlore.dev>
+References: <507052@nixpkgs.nixlore.dev> <507052.rc3648687472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507052#discussion_r3648687472
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507052#discussion_r3649649484
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      (lib.modules.importApply ../../../../../lib/services/service.nix { inherit pkgs; })
 > +    ];
 
-@KiaraGrouwstra Do you know how you could do this in finix?
+i can't actually find such a [manual](https://github.com/search?q=repo%3Afinix-community%2Ffinix%20manual&type=code) on their end (/cc @aanderse) so i think they would not even need funny workarounds like this second commit here
