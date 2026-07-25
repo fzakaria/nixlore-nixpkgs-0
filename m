@@ -1,17 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/ghostunnel-modular: disable landlock in modular service test
-Date: Sat, 25 Jul 2026 06:45:11 +0000
-Message-ID: <545295.c5077363343@nixpkgs.nixlore.dev>
-In-Reply-To: <545295@nixpkgs.nixlore.dev>
-References: <545295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 5.4.3 -> 5.4.4
+Date: Sat, 25 Jul 2026 06:48:20 +0000
+Message-ID: <545365.r4778711997@nixpkgs.nixlore.dev>
+In-Reply-To: <545365@nixpkgs.nixlore.dev>
+References: <545365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545295#issuecomment-5077363343
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545365#pullrequestreview-4778711997
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/541269
+Approved.
 
-Let me know if I should close my pr
+Built and tested with `pdns-recusor.tests`.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
