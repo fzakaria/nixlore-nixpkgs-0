@@ -1,12 +1,12 @@
 From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cutefetch: init at 3.3.0
-Date: Sat, 25 Jul 2026 20:25:06 +0000
-Message-ID: <543971.rc3650959642@nixpkgs.nixlore.dev>
+Date: Sat, 25 Jul 2026 20:33:50 +0000
+Message-ID: <543971.rc3650978129@nixpkgs.nixlore.dev>
 In-Reply-To: <543971.patch.f16c5d14d6e8@nixpkgs.nixlore.dev>
 References: <543971@nixpkgs.nixlore.dev> <543971.patch.f16c5d14d6e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543971#discussion_r3650959642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543971#discussion_r3650978129
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/cu/cutefetch/package.nix b/pkgs/by-name/cu/cutefetch/package.nix
 > @@ -0,0 +1,87 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchFromGitHub,
-> +  makeWrapper,
-> +  versionCheckHook,
-> +  nix-update-script,
-> +  bash,
+> [...]
+> +    xprop
+> +  ];
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  postPatch = ''
+> +    patchShebangs --host cutefetch
+> +  '';
 
 ```suggestion
-  bashNonInteractive,
 ```
+As long as `bash` (or `bashNonInteractive`) is a `buildInput`, this will be taken care of in the fixup phase.
