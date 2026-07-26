@@ -1,22 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: remove-references-to cuda llvm
-Date: Sun, 26 Jul 2026 13:55:22 +0000
-Message-ID: <545412.rc3652642418@nixpkgs.nixlore.dev>
-In-Reply-To: <545412.rc3650707503@nixpkgs.nixlore.dev>
-References: <545412@nixpkgs.nixlore.dev> <545412.rc3650707503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: add transitive dependencies to check environment
+Date: Sun, 26 Jul 2026 14:39:53 +0000
+Message-ID: <545516.c5083953035@nixpkgs.nixlore.dev>
+In-Reply-To: <545516@nixpkgs.nixlore.dev>
+References: <545516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545412#discussion_r3652642418
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545516#issuecomment-5083953035
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -819,9 +819,10 @@ stdenv.mkDerivation (
->          toStrip =
->            map placeholder (lib.remove "data" finalAttrs.outputs) # We want to keep references to the data dir.
->            ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.stdenv.cc
-> +          ++ lib.optional withCudaLLVM buildPackages.clang.cc
+Thanks for pointing that out, I didn't notice that `plenary-nvim` is included in `telescope-nvim`'s `requiredLuaModules`, so I'll look into handling transitive `requiredLuaModules` after this.
 
-Yeah its, a noop when that one is enabled.
+I have linked to the correct issue for `run-nvim`, and added documentation for transitive deps and `checkInputs`.
