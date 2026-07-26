@@ -1,27 +1,27 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godns: 3.3.6 -> 3.4.1
-Date: Sat, 25 Jul 2026 16:02:15 +0000
-Message-ID: <518713.rc3650473629@nixpkgs.nixlore.dev>
-In-Reply-To: <518713.rc3245303672@nixpkgs.nixlore.dev>
-References: <518713@nixpkgs.nixlore.dev> <518713.rc3245303672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] schedctl: init at 1.2.1
+Date: Sun, 26 Jul 2026 00:50:14 +0000
+Message-ID: <518782.rc3651385540@nixpkgs.nixlore.dev>
+In-Reply-To: <518782.rc3633741873@nixpkgs.nixlore.dev>
+References: <518782@nixpkgs.nixlore.dev> <518782.rc3633741873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518713#discussion_r3650473629
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518782#discussion_r3651385540
+X-GitHub-Login: koalalorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/godns/package.nix b/pkgs/by-name/go/godns/package.nix
-> @@ -10,27 +11,45 @@
+> diff --git a/pkgs/by-name/sc/schedctl/package.nix b/pkgs/by-name/sc/schedctl/package.nix
+> @@ -0,0 +1,49 @@
 > [...]
 > +
->    npmDeps = fetchNpmDeps {
-> -    src = "${finalAttrs.src}/web";
-> -    hash = "sha256-OsYBmDawDUCt/+s5kyOPawMA9BWQwJhd7TQNc55rPlc=";
-> +    src = stdenv.mkDerivation {
-> +      name = "godns-web-src";
-> +      src = "${finalAttrs.src}/web";
-> +      packageLock = ./package-lock.json;
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+> +    btrfs-progs
+> +    gpgme
 
-you are right - fixed
+It is not supposed to run on Darwin, I updated so that it targets only GNU/Linux platforms
