@@ -1,22 +1,22 @@
 From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_easycrypt:_2026.06_=E2=86=92_2026.07?=
-Date: Sun, 26 Jul 2026 11:56:22 +0000
-Message-ID: <545249.c5083359578@nixpkgs.nixlore.dev>
-In-Reply-To: <545249@nixpkgs.nixlore.dev>
-References: <545249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fstar: fix build of z3-4.8.5 after setuptool update
+Date: Sun, 26 Jul 2026 11:56:50 +0000
+Message-ID: <545244.c5083361064@nixpkgs.nixlore.dev>
+In-Reply-To: <545244@nixpkgs.nixlore.dev>
+References: <545244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545249#issuecomment-5083359578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545244#issuecomment-5083361064
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · 3f3869661092ebeab3cf2ba1b4f215c950090aac → f06fb2a37347cb020e561f76602262f47c79a104
+## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · 393884397a3a7e75200e984cb95ebe3d5203b93b → 210237e80bd3d8eb6936d17747dfdb681ace1448
 
 Expand this for a reproducible command.
 ```sh
-npb --base 3f3869661092ebeab3cf2ba1b4f215c950090aac --head 5af4939525f6a9ae54d82d2a851c15c825dfa436 --patch 5af4939525f6a9ae54d82d2a851c15c825dfa436...f06fb2a37347cb020e561f76602262f47c79a104 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+npb --base 393884397a3a7e75200e984cb95ebe3d5203b93b --head 0712e4c80cdcc659097dbca239d9ea2dca1f2273 --patch 0712e4c80cdcc659097dbca239d9ea2dca1f2273...210237e80bd3d8eb6936d17747dfdb681ace1448 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
 ```
 Expand this for a legend of all symbols below.
 - ✅ = successfully built
@@ -28,18 +28,15 @@ Expand this for a legend of all symbols below.
 
 ### `x86_64-linux`
 
-✅ → ✅ · 2 packages
-- `easycrypt-runtest`
-- `easycrypt`
+🚫 → ✅ · 1 package
+- `fstar`
 
 ### `aarch64-linux`
 
-✅ → ✅ · 2 packages
-- `easycrypt-runtest`
-- `easycrypt`
+🚫 → ✅ · 1 package
+- `fstar`
 
 ### `aarch64-darwin`
 
-✅ → ✅ · 2 packages
-- `easycrypt-runtest`
-- `easycrypt`
+🚫 → ✅ · 1 package
+- `fstar`
