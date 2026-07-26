@@ -1,15 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ollama-cuda
-Date: Sun, 26 Jul 2026 07:36:15 +0000
-Message-ID: <545286.c5082563986@nixpkgs.nixlore.dev>
-In-Reply-To: <545286@nixpkgs.nixlore.dev>
-References: <545286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alibabacloud-tea-util: 0.3.14 -> 0.3.15
+Date: Sun, 26 Jul 2026 07:40:25 +0000
+Message-ID: <545380.merged.1785051625@nixpkgs.nixlore.dev>
+In-Reply-To: <545380@nixpkgs.nixlore.dev>
+References: <545380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545286#issuecomment-5082563986
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545380
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's useful to track that both the packages are still failing to build even though they have the same underlying cause
+Merged into master as e62f85c8a702baa8800a91450baf5067fb9ff3ba.
