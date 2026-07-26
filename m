@@ -1,31 +1,25 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hecate: fix version
-Date: Sun, 26 Jul 2026 00:47:28 +0000
-Message-ID: <545807.patch.476a18394d07@nixpkgs.nixlore.dev>
-In-Reply-To: <545807@nixpkgs.nixlore.dev>
-References: <545807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meh: fix version scheme
+Date: Sun, 26 Jul 2026 00:47:29 +0000
+Message-ID: <545788.rc3651380925@nixpkgs.nixlore.dev>
+In-Reply-To: <545788.patch.a6c5047f4ff7@nixpkgs.nixlore.dev>
+References: <545788@nixpkgs.nixlore.dev> <545788.patch.a6c5047f4ff7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545807/commits/476a18394d071d9f7dc3446fc42e671fbc2110e3
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545788#discussion_r3651380925
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hecate/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/me/meh/package.nix b/pkgs/by-name/me/meh/package.nix
+> @@ -11,7 +11,7 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "meh";
+> -  version = "unstable-2018-10-22";
+> +  version = "0-unstable-2018-10-22";
 
-diff --git a/pkgs/by-name/he/hecate/package.nix b/pkgs/by-name/he/hecate/package.nix
-index d4c37415ed26..4f7f7e09045f 100644
---- a/pkgs/by-name/he/hecate/package.nix
-+++ b/pkgs/by-name/he/hecate/package.nix
-@@ -6,7 +6,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "hecate";
--  version = "unstable-2022-05-03";
-+  version = "0.0.1-unstable-2022-05-02";
- 
-   src = fetchFromGitHub {
-     owner = "evanmiller";
+```suggestion
+  version = "0.3-unstable-2018-10-22";
+```
