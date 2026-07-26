@@ -1,25 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ayu-theme-gtk: fix version scheme
-Date: Sun, 26 Jul 2026 01:15:20 +0000
-Message-ID: <542402.rc3651419491@nixpkgs.nixlore.dev>
-In-Reply-To: <542402.patch.fc8e5a02baf3@nixpkgs.nixlore.dev>
-References: <542402@nixpkgs.nixlore.dev> <542402.patch.fc8e5a02baf3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bicgl: fix version scheme
+Date: Sun, 26 Jul 2026 01:26:41 +0000
+Message-ID: <542408.rc3651438791@nixpkgs.nixlore.dev>
+In-Reply-To: <542408.patch.dc0feca5115a@nixpkgs.nixlore.dev>
+References: <542408@nixpkgs.nixlore.dev> <542408.patch.dc0feca5115a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542402#discussion_r3651419491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542408#discussion_r3651438791
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ay/ayu-theme-gtk/package.nix b/pkgs/by-name/ay/ayu-theme-gtk/package.nix
-> @@ -15,7 +15,7 @@
+> diff --git a/pkgs/by-name/bi/bicgl/package.nix b/pkgs/by-name/bi/bicgl/package.nix
+> @@ -9,14 +9,12 @@
+> [...]
 >  
->  stdenv.mkDerivation rec {
->    pname = "ayu-theme-gtk";
-> -  version = "unstable-2017-05-12";
-> +  version = "0-unstable-2017-05-12";
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation {
+>    pname = "bicgl";
+> -  version = "unstable-2018-04-06";
+> -
+> -  owner = "BIC-MNI";
+> +  version = "1-3-60-unstable-2018-04-06";
 
 ```suggestion
-  version = "20170302-unstable-2017-05-12";
+  version = "1.3.60-unstable-2018-04-06";
 ```
+
+https://github.com/BIC-MNI/bicgl/blob/76ae8dd84f105699df72df9f67df1c595dd3dce6/CMakeLists.txt#L38
