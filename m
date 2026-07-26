@@ -1,52 +1,24 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-desktop: 2.53.1 -> 2.57.0
-Date: Sun, 26 Jul 2026 11:21:30 +0000
-Message-ID: <545726.c5083252056@nixpkgs.nixlore.dev>
-In-Reply-To: <545726@nixpkgs.nixlore.dev>
-References: <545726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] komikku: 50.9.0 -> 50.10.0
+Date: Sun, 26 Jul 2026 11:22:11 +0000
+Message-ID: <545916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545726#issuecomment-5083252056
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545916
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #545274.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 545726`
-Commit: [`d30c27b2f013afcd7a8b466888b5049f286ebc48`](https://github.com/NixOS/nixpkgs/commit/d30c27b2f013afcd7a8b466888b5049f286ebc48) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d30c27b2f013afcd7a8b466888b5049f286ebc48..pull/545726/head))
-Merge: [`284ea5d1b0df47455da08885cc94f4294c2dfb4d`](https://github.com/NixOS/nixpkgs/commit/284ea5d1b0df47455da08885cc94f4294c2dfb4d)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30199830180/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- deltachat-tauri
-
-  :white_check_mark: 1 package built:
-
-- deltachat-desktop
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- deltachat-tauri
-
-  :white_check_mark: 1 package built:
-
-- deltachat-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- deltachat-tauri
+GitHub: https://github.com/NixOS/nixpkgs/pull/545916
+base-commit: c8e2d0dfb2e7460069fcbe090b4d9084d3c12843
