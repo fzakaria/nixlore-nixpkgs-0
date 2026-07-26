@@ -1,43 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polkit-stdin-agent: 0.3.1 -> 0.3.2
-Date: Sun, 26 Jul 2026 00:25:24 +0000
-Message-ID: <545803.patch.a146b872eb64@nixpkgs.nixlore.dev>
-In-Reply-To: <545803@nixpkgs.nixlore.dev>
-References: <545803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: 3.16.24 -> 3.16.25
+Date: Sun, 26 Jul 2026 00:28:36 +0000
+Message-ID: <545589.r4780509775@nixpkgs.nixlore.dev>
+In-Reply-To: <545589@nixpkgs.nixlore.dev>
+References: <545589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545803/commits/a146b872eb645de9886acef5079fc727bd114442
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545589#pullrequestreview-4780509775
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polkit-stdin-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/po/polkit-stdin-agent/package.nix b/pkgs/by-name/po/polkit-stdin-agent/package.nix
-index 55cfe56966da..9f9cffd49fc5 100644
---- a/pkgs/by-name/po/polkit-stdin-agent/package.nix
-+++ b/pkgs/by-name/po/polkit-stdin-agent/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "polkit-stdin-agent";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "r-vdp";
-     repo = "polkit-stdin-agent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Na3v1773UZmsI6EdK0SwGeSOAPC890jy0J8EUwBBH2E=";
-+    hash = "sha256-8eqom9btX5JnlOGzeQLPPSop9MSGqfIeBC4XAHCReCs=";
-   };
- 
--  cargoHash = "sha256-F/cbNrI6qC4rxUNHIRHE9ZfLh5WuKcE3xz/FaBz5eSw=";
-+  cargoHash = "sha256-BDPVpF+nIHCmZwUZNp6fzUL60NXWrz+eacDNTgFU+AA=";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
+Changelog: https://github.com/ValveSoftware/gamescope/compare/3.16.24...3.16.25
+
+Only interesting change is wlroots bump, and that's vendored, so nothing for us to worry.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
