@@ -1,22 +1,22 @@
 From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcd*: update
-Date: Sun, 26 Jul 2026 12:06:39 +0000
-Message-ID: <545040.c5083393278@nixpkgs.nixlore.dev>
-In-Reply-To: <545040@nixpkgs.nixlore.dev>
-References: <545040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add python3Packages.spacetrack
+Date: Sun, 26 Jul 2026 12:08:56 +0000
+Message-ID: <545028.c5083400567@nixpkgs.nixlore.dev>
+In-Reply-To: <545028@nixpkgs.nixlore.dev>
+References: <545028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545040#issuecomment-5083393278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545028#issuecomment-5083400567
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · 897981fe692a325b05017b1d4f4ad95691b20dfe → a94cc7f6b43d6bff11665a9cbc14436e9c4b8c0f
+## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · c3d0233c447b4024c84f42dd97951b955d90ec2b → fde747b5a459974347d4da8408abe8baecc21c94
 
 Expand this for a reproducible command.
 ```sh
-npb --base 897981fe692a325b05017b1d4f4ad95691b20dfe --head ff24c6076613ca99b41b3d7fb33daa6f30aefc9d --patch ff24c6076613ca99b41b3d7fb33daa6f30aefc9d...a94cc7f6b43d6bff11665a9cbc14436e9c4b8c0f -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+npb --base c3d0233c447b4024c84f42dd97951b955d90ec2b --head d4221905ef70b7f4a40701ce98e3e25c3d95d082 --patch d4221905ef70b7f4a40701ce98e3e25c3d95d082...fde747b5a459974347d4da8408abe8baecc21c94 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
 ```
 Expand this for a legend of all symbols below.
 - ✅ = successfully built
@@ -28,26 +28,30 @@ Expand this for a legend of all symbols below.
 
 ### `x86_64-linux`
 
-✅ → ✅ · 9 packages (6 unique)
-- `etcd.tests.multi-node` = `etcd_3_6.tests.multi-node`
-- `etcd.tests.single-node` = `etcd_3_6.tests.single-node`
-- `etcd_3_5.tests.multi-node`
-- `etcd_3_5.tests.single-node`
-- `etcd_3_5`
-- `etcd` = `etcd_3_6`
+➖ → ✅ · 6 packages
+- `python313Packages.represent`
+- `python313Packages.rush`
+- `python313Packages.spacetrack`
+- `python314Packages.represent`
+- `python314Packages.rush`
+- `python314Packages.spacetrack`
 
 ### `aarch64-linux`
 
-✅ → ✅ · 9 packages (6 unique)
-- `etcd.tests.multi-node` = `etcd_3_6.tests.multi-node`
-- `etcd.tests.single-node` = `etcd_3_6.tests.single-node`
-- `etcd_3_5.tests.multi-node`
-- `etcd_3_5.tests.single-node`
-- `etcd_3_5`
-- `etcd` = `etcd_3_6`
+➖ → ✅ · 6 packages
+- `python313Packages.represent`
+- `python313Packages.rush`
+- `python313Packages.spacetrack`
+- `python314Packages.represent`
+- `python314Packages.rush`
+- `python314Packages.spacetrack`
 
 ### `aarch64-darwin`
 
-✅ → ✅ · 3 packages (2 unique)
-- `etcd_3_5`
-- `etcd` = `etcd_3_6`
+➖ → ✅ · 6 packages
+- `python313Packages.represent`
+- `python313Packages.rush`
+- `python313Packages.spacetrack`
+- `python314Packages.represent`
+- `python314Packages.rush`
+- `python314Packages.spacetrack`
