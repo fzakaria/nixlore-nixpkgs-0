@@ -1,75 +1,57 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] maintainers/scripts/build.nix: mask by-name dirs without package.nix
-Date: Sun, 26 Jul 2026 20:13:10 +0000
-Message-ID: <546052.patch.4540aff9c591@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] top-level/by-name-overlay: drop no-op empty shard check
+Date: Sun, 26 Jul 2026 20:13:11 +0000
+Message-ID: <546052.patch.6011ce26d19a@nixpkgs.nixlore.dev>
 In-Reply-To: <546052@nixpkgs.nixlore.dev>
 References: <546052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052/commits/4540aff9c59135e33107c8cd351d19e1d13a0032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052/commits/6011ce26d19a5d2c02afe4c751177e37b2b3c4c7
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous commits removed `_internalCallByNamePackageFile`, which this
-script overrode to skip `pkgs/by-name` entries whose `package.nix` is
-missing. Git doesn't track directories, so switching branches commonly
-leaves such a directory behind (empty, or holding only untracked files),
-and without the override evaluation of this script fails again with:
+`result == { }` only skips empty shard directories (`pkgs/by-name/xx`),
+and those already contributed nothing, since `mapAttrs` over an empty
+`readDir` result is `{ }`. It does not skip package directories that
+lack a `package.nix`, which is the case from #338227; that case is now
+handled in `maintainers/scripts/build.nix`.
 
-    error: path '.../pkgs/by-name/xx/foo/package.nix' does not exist
-
-Find those entries here and set them to `null` with an overlay instead.
-This keeps the check out of `pkgs/top-level/by-name-overlay.nix`, so no
-other evaluation of Nixpkgs pays for it.
-
-See https://github.com/NixOS/nixpkgs/issues/338227.
+Restore the previous `namesForShard`.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- maintainers/scripts/build.nix | 31 ++++++++++++++++++++++++++++---
- 1 file changed, 28 insertions(+), 3 deletions(-)
+ pkgs/top-level/by-name-overlay.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/maintainers/scripts/build.nix b/maintainers/scripts/build.nix
-index 272e65ef4188..b7f5b40a4b09 100644
---- a/maintainers/scripts/build.nix
-+++ b/maintainers/scripts/build.nix
-@@ -15,9 +15,34 @@
- # nix-build build.nix --argstr maintainer <yourname> --argstr system aarch64-linux
+diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
+index c20fb9ec2e59..e0248906ba5f 100644
+--- a/pkgs/top-level/by-name-overlay.nix
++++ b/pkgs/top-level/by-name-overlay.nix
+@@ -29,12 +29,8 @@ let
+   # Type: String -> String -> AttrsOf Path
+   namesForShard =
+     shard: type:
+-    let
+-      result = readDir (baseDirectory + "/${shard}");
+-    in
+-    if type != "directory" || result == { } then
+-      # Ignore all non-directories and empty directories
+-      # Technically only README.md is allowed as a file in the base directory, so we could alternatively:
++    if type != "directory" then
++      # Ignore all non-directories. Technically only README.md is allowed as a file in the base directory, so we could alternatively:
+       # - Assume that README.md is the only file and change the condition to `shard == "README.md"` for a minor performance improvement.
+       #   This would however cause very poor error messages if there's other files.
+       # - Ensure that README.md is the only file, throwing a better error message if that's not the case.
+@@ -42,7 +38,9 @@ let
+       # Additionally in either of those alternatives, we would have to duplicate the hardcoding of "README.md"
+       { }
+     else
+-      mapAttrs (name: _: baseDirectory + "/${shard}/${name}/package.nix") result;
++      mapAttrs (name: _: baseDirectory + "/${shard}/${name}/package.nix") (
++        readDir (baseDirectory + "/${shard}")
++      );
  
- let
--  nixpkgsArgs = removeAttrs args [
--    "maintainer"
--  ];
-+  lib = import ../../lib;
-+
-+  # Git doesn't track directories, so switching branches can leave a `pkgs/by-name/xx/foo` directory
-+  # behind that is empty or holds only untracked files. The by-name overlay would then call its
-+  # nonexistent `package.nix` and fail evaluation of this whole script. Mask such entries here,
-+  # rather than in `pkgs/top-level/by-name-overlay.nix`, so that every other evaluation of Nixpkgs
-+  # doesn't pay for the check. See <https://github.com/NixOS/nixpkgs/issues/338227>.
-+  byNameDir = ../../pkgs/by-name;
-+  missingByNamePackages = lib.concatMapAttrs (
-+    shard: type:
-+    lib.optionalAttrs (type == "directory") (
-+      lib.concatMapAttrs (
-+        name: _:
-+        lib.optionalAttrs (!builtins.pathExists (byNameDir + "/${shard}/${name}/package.nix")) {
-+          ${name} = null;
-+        }
-+      ) (builtins.readDir (byNameDir + "/${shard}"))
-+    )
-+  ) (builtins.readDir byNameDir);
-+
-+  nixpkgsArgs =
-+    removeAttrs args [
-+      "maintainer"
-+      "overlays"
-+    ]
-+    // {
-+      overlays = [ (_: _: missingByNamePackages) ] ++ args.overlays or [ ];
-+    };
- 
-   pkgs = import ./../../default.nix nixpkgsArgs;
- 
+   # The attribute set mapping names to the package files defining them
+   # This is defined up here in order to allow reuse of the value (it's kind of expensive to compute)
