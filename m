@@ -1,51 +1,88 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] electron{,-bin,-chromedriver}: 41 -> 43
-Date: Sun, 26 Jul 2026 14:22:57 +0000
-Message-ID: <545971@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.github3-py: fix build
+Date: Sun, 26 Jul 2026 14:22:58 +0000
+Message-ID: <545970.patch.2199399c76e9@nixpkgs.nixlore.dev>
+In-Reply-To: <545970@nixpkgs.nixlore.dev>
+References: <545970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545971
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545970/commits/2199399c76e938531b81afdc31d12eecf5de9620
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps the default electron version to `electron_43`. `electron_41` will be EOL on 2026-08-25.
+Caused by requests bump to 2.34
 
-Previously: #501642
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545971
-base-commit: 7af591c43cb3d88d03b2b4c8941f6f89943c0876
+ .../0001-fix-tests-with-requests-2.34.patch   | 43 +++++++++++++++++++
+ .../python-modules/github3-py/default.nix     |  5 +++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/github3-py/0001-fix-tests-with-requests-2.34.patch
+
+diff --git a/pkgs/development/python-modules/github3-py/0001-fix-tests-with-requests-2.34.patch b/pkgs/development/python-modules/github3-py/0001-fix-tests-with-requests-2.34.patch
+new file mode 100644
+index 000000000000..e8f7f325362e
+--- /dev/null
++++ b/pkgs/development/python-modules/github3-py/0001-fix-tests-with-requests-2.34.patch
+@@ -0,0 +1,43 @@
++From d3882be89d276646281de9aadc2b6fbcfbca0f08 Mon Sep 17 00:00:00 2001
++From: phanirithvij <phanirithvij2000@gmail.com>
++Date: Sun, 26 Jul 2026 19:30:35 +0530
++Subject: [PATCH] fix tests with requests 2.34
++
++Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
++---
++ tests/unit/test_github_session.py | 5 +++--
++ 1 file changed, 3 insertions(+), 2 deletions(-)
++
++diff --git a/tests/unit/test_github_session.py b/tests/unit/test_github_session.py
++index d57e9b41..d7b4a051 100644
++--- a/tests/unit/test_github_session.py
+++++ b/tests/unit/test_github_session.py
++@@ -40,7 +40,7 @@ class TestGitHubSession:
++         r = s.get("http://example.com")
++         assert r is response
++         request_mock.assert_called_once_with(
++-            "GET", "http://example.com", allow_redirects=True, timeout=(4, 10)
+++            "GET", "http://example.com", params=None, allow_redirects=True, timeout=(4, 10)
++         )
++ 
++     @unittest.mock.patch.object(requests.Session, "request")
++@@ -57,6 +57,7 @@ class TestGitHubSession:
++         request_mock.assert_called_once_with(
++             "GET",
++             "http://example.com",
+++            params=None,
++             allow_redirects=True,
++             timeout=(300, 400),
++         )
++@@ -148,7 +149,7 @@ class TestGitHubSession:
++         r = s.get("http://example.com")
++         assert r is response
++         request_mock.assert_called_once_with(
++-            "GET", "http://example.com", allow_redirects=True, timeout=(4, 10)
+++            "GET", "http://example.com", params=None, allow_redirects=True, timeout=(4, 10)
++         )
++ 
++     @unittest.mock.patch.object(requests.Session, "request")
++-- 
++2.54.0
++
+diff --git a/pkgs/development/python-modules/github3-py/default.nix b/pkgs/development/python-modules/github3-py/default.nix
+index ac00f0965b70..109f46cba9ae 100644
+--- a/pkgs/development/python-modules/github3-py/default.nix
++++ b/pkgs/development/python-modules/github3-py/default.nix
+@@ -25,6 +25,11 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-iaI9FqsPGM5R7JGoG+qRdQygMzbYUDX28j1S/IeLfrA=";
+   };
+ 
++  patches = [
++    # https://github.com/sigmavirus24/github3.py/pull/1359
++    ./0001-fix-tests-with-requests-2.34.patch
++  ];
++
+   build-system = [ hatchling ];
+ 
+   dependencies = [
