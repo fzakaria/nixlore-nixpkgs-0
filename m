@@ -1,27 +1,42 @@
-From: "xZecora" <xZecora@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turnstile: init at 0.1.11
-Date: Sun, 26 Jul 2026 03:43:06 +0000
-Message-ID: <544378.rc3651679784@nixpkgs.nixlore.dev>
-In-Reply-To: <544378.rc3643065726@nixpkgs.nixlore.dev>
-References: <544378@nixpkgs.nixlore.dev> <544378.rc3643065726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcx: 0.4.4 -> 0.5.0
+Date: Sun, 26 Jul 2026 07:19:03 +0000
+Message-ID: <544195.c5082513404@nixpkgs.nixlore.dev>
+In-Reply-To: <544195@nixpkgs.nixlore.dev>
+References: <544195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544378#discussion_r3651679784
-X-GitHub-Login: xZecora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544195#issuecomment-5082513404
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/turnstile/package.nix b/pkgs/by-name/tu/turnstile/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/chimera-linux/turnstile";
-> +    description = "This program waits for user logins and then runs the associated user-service manager";
-> +    license = licenses.bsd2;
-> +    maintainers = with maintainers; [ vitrial ];
-> +    platforms = platforms.linux;
+## :white_check_mark: `nixpkgs-review` result
 
-I believe you're correct, though I'm unable to test things outside of linux myself. I simply removed the platforms setting as I see most packages seem to. Let me know if I should approach this differently.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 544195`
+Commit: [`d29e9dfe0584af822db44992d31e29ab7b687741`](https://github.com/NixOS/nixpkgs/commit/d29e9dfe0584af822db44992d31e29ab7b687741) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d29e9dfe0584af822db44992d31e29ab7b687741..pull/544195/head))
+Merge: [`1d4c5c5f16aa867c00fdb20219c8bcb1d6eec3ad`](https://github.com/NixOS/nixpkgs/commit/1d4c5c5f16aa867c00fdb20219c8bcb1d6eec3ad)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/30192334402/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- gcx
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gcx
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gcx
