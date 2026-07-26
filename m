@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.quixote: 3.7 -> 3.8
-Date: Sun, 26 Jul 2026 09:10:10 +0000
-Message-ID: <545203.merged.1785057010@nixpkgs.nixlore.dev>
-In-Reply-To: <545203@nixpkgs.nixlore.dev>
-References: <545203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_1_1: drop
+Date: Sun, 26 Jul 2026 09:10:26 +0000
+Message-ID: <545128.r4781345697@nixpkgs.nixlore.dev>
+In-Reply-To: <545128@nixpkgs.nixlore.dev>
+References: <545128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545203
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545128#pullrequestreview-4781345697
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a448c11d4c2662d930ac340daf9444436ac6f912.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
