@@ -1,15 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] navidromePlugins: refactor to add buildNavidromeRustPlugin; lyrics-plugin: init at 8.1.0
-Date: Sun, 26 Jul 2026 15:36:07 +0000
-Message-ID: <541813.c5084160939@nixpkgs.nixlore.dev>
-In-Reply-To: <541813@nixpkgs.nixlore.dev>
-References: <541813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keycloak.plugins: drop scim-for-keycloak and scim-keycloak-user-storage-spi
+Date: Sun, 26 Jul 2026 15:58:40 +0000
+Message-ID: <541716.r4782097586@nixpkgs.nixlore.dev>
+In-Reply-To: <541716@nixpkgs.nixlore.dev>
+References: <541716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541813#issuecomment-5084160939
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541716#pullrequestreview-4782097586
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@staticdev thanks for the review, done!
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
