@@ -1,33 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
-Date: Sun, 26 Jul 2026 08:14:59 +0000
-Message-ID: <535735.c5082679049@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jul 2026 11:29:45 +0000
+Message-ID: <535735.r4781563382@nixpkgs.nixlore.dev>
 In-Reply-To: <535735@nixpkgs.nixlore.dev>
 References: <535735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-5082679049
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#pullrequestreview-4781563382
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> These are personal attacks
+Changes requested.
 
-No they're not. You know they're not! Do we need more tequila and loyly for you to accept this? Just stop being Graham...
+as the original author of the changes in question here we are **very displeased** by this entire situation. we loathe our work being passed through plagiarism machinery without so much as a note that it would be taken up again being given, let alone an offer to work together to finally get this finished. the patchelf pr does not contain any attribution to us at all, unless you generously count a single line in the pr text that didn't even make it into the git log.
 
-> ...actual code reviews
+we've wanted this for *years*, but ultimately abandoned it because the nixos community became too unhealthy for us to deal with. this pr, with the repeated attempts to undermine accountability in changes made here and to patchelf, deflecting criticism of the patchelf procedure as "not in scope" (despite being inextricably linked to this pr!), construing criticism as personal attacks, all this proves to us that we were correct.
 
-Code is not the bottleneck. Code was not the blocker in 2022, it's not the blocker now. "How is this going to interact with the fhs LD so or with future versions of LD so or with dlmopen or with relocatable binaries experiments or with our moving the random strings-hashes out of the headers so we perturb fewer chunks across rebuilds" is the discussion that's missing, not the low level "is this memcmp reading past boundary?" or "what is ≥2?"
-
-> (I've already responded to his previous claims that turned out all to be a bunch of woohoo).
-
-No they didn't, and you'd responded before you let the first review sink in. You're still either missing or ignoring the actual point of that review.
-
-On 26 July 2026 06:49:09 UTC, "Domen Kožar" ***@***.***> wrote:
->domenkozar left a comment (NixOS/nixpkgs#535735)
->
->> I'm far from being able to help with this, but I do wish to add my hope that @domenkozar and collaborators receive @SomeoneSerge's feedback stoicly and respond to the notion of conferring with glibc maintainers.
->
->These are personal attacks, there's nothing to respond to. I'm going to wait for actual code reviews to come and address them hoping for some leadership courage to get this moving.
->
+we do not endorse this pr, we do not endorse the patchelf pr, and we do not endorse the process that got our work into this state. we do not want this merged.
