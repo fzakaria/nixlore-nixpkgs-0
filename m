@@ -1,33 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kaylacreates" <kaylacreates@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomcat: 11.0.22 -> 11.0.24
-Date: Sun, 26 Jul 2026 22:13:10 +0000
-Message-ID: <546095.patch.390848e31fd8@nixpkgs.nixlore.dev>
-In-Reply-To: <546095@nixpkgs.nixlore.dev>
-References: <546095@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_osu-lazer{,-bin}_2026.711.0_=E2=86=92_2026.726.?= =?utf-8?q?0?=
+Date: Sun, 26 Jul 2026 22:13:13 +0000
+Message-ID: <546096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546095/commits/390848e31fd8f4f5314742fee5d39b3b5ca3bf50
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546096
+X-GitHub-Login: kaylacreates
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 322b9e93891d6bd08369eb232aed36557f39af01)
----
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 43f6f752704f..498b6b838dff 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -70,7 +70,7 @@ in
-   };
- 
-   tomcat11 = common {
--    version = "11.0.22";
--    hash = "sha256-c9I5Iy8U394ieOjZMfdn7UVK7ZsBjk1wodQEwlebWZg=";
-+    version = "11.0.24";
-+    hash = "sha256-EO/tkL8zARSvZieeQ9zyEez897iOYYdXlUrIgylgDLo=";
-   };
- }
+- Stable (26.05)
+
+### Package name
+
+osu-lazer{,-bin}
+
+### Upstream version
+
+2026.726.0
+
+### Nixpkgs version
+
+2026.711.0
+
+### Changelog
+
+https://osu.ppy.sh/home/changelog/lazer/2026.726.0
+
+### Additional context
+
+Update required for real time play and makes quality of life changes for Stable players.
+
+### Notify maintainers
+
+@gepbird @stepbrobd @Guanran928 @thiagokokada 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/546096
