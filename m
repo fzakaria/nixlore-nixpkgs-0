@@ -1,29 +1,17 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart_0_16: install webui to webui.zip instead of webui.tar.gz
-Date: Sun, 26 Jul 2026 01:40:01 +0000
-Message-ID: <545282.rc3651456639@nixpkgs.nixlore.dev>
-In-Reply-To: <545282.rc3651405470@nixpkgs.nixlore.dev>
-References: <545282@nixpkgs.nixlore.dev> <545282.rc3651405470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-opensearch-datasource: 2.33.1 -> 2.34.0
+Date: Sun, 26 Jul 2026 01:41:28 +0000
+Message-ID: <545418.r4780620151@nixpkgs.nixlore.dev>
+In-Reply-To: <545418@nixpkgs.nixlore.dev>
+References: <545418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545282#discussion_r3651456639
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545418#pullrequestreview-4780620151
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart_0_16/webui.nix b/pkgs/by-name/st/stalwart_0_16/webui.nix
-> @@ -42,7 +42,9 @@ buildNpmPackage (finalAttrs: {
->    installPhase = ''
->      runHook preInstall
->      mkdir -p $out
-> -    tar -czvf $out/webui.tar.gz dist
-> +    cd dist
-> +    zip -r $out/webui.zip *
-> +    cd ..
+Approved.
 
-Suggestion by @Pandapip1 is good alternative or can use more concise one liner with subshell
-
-```suggestion
-    (cd dist && zip -r $out/webui *)
-```
+Reviewed-by: nagisa <nagisa@users.noreply.github.com>
