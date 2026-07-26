@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "alexandrutocar" <alexandrutocar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stalwart_0_16: install webui to webui.zip instead of webui.tar.gz
-Date: Sun, 26 Jul 2026 02:11:10 +0000
-Message-ID: <545282.rc3651524980@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jul 2026 02:59:53 +0000
+Message-ID: <545282.rc3651613536@nixpkgs.nixlore.dev>
 In-Reply-To: <545282.rc3651405470@nixpkgs.nixlore.dev>
 References: <545282@nixpkgs.nixlore.dev> <545282.rc3651405470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545282#discussion_r3651524980
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545282#discussion_r3651613536
+X-GitHub-Login: alexandrutocar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,9 @@ Content-Transfer-Encoding: 8bit
 > +    zip -r $out/webui.zip *
 > +    cd ..
 
-I think the pushd/popd makes it clear that the CWD hasn't changed; with your subshell one, it's not obvious.
+It is okay to use stack but to minimize clutter:
+```suggestion
+    pushd dist >/dev/null
+    zip -r $out/webui.zip *
+    popd >/dev/null
+```
