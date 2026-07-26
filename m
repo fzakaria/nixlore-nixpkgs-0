@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: WordPress Merge + Minify + Refresh plugin <= 2.14 - Cross Site Request Forgery (CSRF) vulnerability
-Date: Fri, 24 Jul 2026 20:48:46 +0000
-Message-ID: <482975.closed.1784926126@nixpkgs.nixlore.dev>
-In-Reply-To: <482975@nixpkgs.nixlore.dev>
-References: <482975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-bisect: 0.4.1 -> 0.4.2
+Date: Sun, 26 Jul 2026 14:55:05 +0000
+Message-ID: <482718.closed.1785077705@nixpkgs.nixlore.dev>
+In-Reply-To: <482718@nixpkgs.nixlore.dev>
+References: <482718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482975
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482718
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
