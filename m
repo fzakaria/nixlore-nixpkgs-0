@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimir: 3.1.3 -> 3.1.4
-Date: Sun, 26 Jul 2026 21:42:30 +0000
-Message-ID: <546040.merged.1785102150@nixpkgs.nixlore.dev>
-In-Reply-To: <546040@nixpkgs.nixlore.dev>
-References: <546040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.rstanarm: reduce log size by disabling warning spam
+Date: Sun, 26 Jul 2026 22:04:27 +0000
+Message-ID: <545957.c5085613548@nixpkgs.nixlore.dev>
+In-Reply-To: <545957@nixpkgs.nixlore.dev>
+References: <545957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546040
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545957#issuecomment-5085613548
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 782936aede316b96833143354089ecb3d86dc952.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545957`
+Commit: `614b2b8c2b20c3562d0150d50e7792a3fbe563a8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jasp-desktop
