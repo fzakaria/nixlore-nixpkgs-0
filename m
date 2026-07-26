@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.py-ocsf-models: 0.9.0 -> 0.10.0
-Date: Sun, 26 Jul 2026 11:13:04 +0000
-Message-ID: <545883.c5083226178@nixpkgs.nixlore.dev>
-In-Reply-To: <545883@nixpkgs.nixlore.dev>
-References: <545883@nixpkgs.nixlore.dev>
+Subject: Re: nixos/paperless: Startup error when passwordFile is unset
+Date: Sun, 26 Jul 2026 11:13:11 +0000
+Message-ID: <545905.c5083226607@nixpkgs.nixlore.dev>
+In-Reply-To: <545905@nixpkgs.nixlore.dev>
+References: <545905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545883#issuecomment-5083226178
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545905#issuecomment-5083226607
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> The failing script starts with `set -o nounset`, which seems to cause the issue. Instead, the variable should be checked with `[[ -n ${PAPERLESS_ADMIN_USER-} ]]` or similar in line 36.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 545883`
-Commit: `58e0525c1acaaf7383b8700ef57a8f211db8478e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- prowler
-- python313Packages.py-ocsf-models
-- python314Packages.py-ocsf-models
+Please open a PR with that, thanks!
