@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Anillc" <Anillc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rc: fix version scheme
-Date: Sun, 26 Jul 2026 08:20:30 +0000
-Message-ID: <545794.merged.1785054030@nixpkgs.nixlore.dev>
-In-Reply-To: <545794@nixpkgs.nixlore.dev>
-References: <545794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] telegram-bot-api: 10.1 -> 10.2
+Date: Sun, 26 Jul 2026 08:21:07 +0000
+Message-ID: <545865.r4781271746@nixpkgs.nixlore.dev>
+In-Reply-To: <545865@nixpkgs.nixlore.dev>
+References: <545865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545794
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545865#pullrequestreview-4781271746
+X-GitHub-Login: Anillc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c9b82f71b5c270e5ae70db75e783080125f2c31.
+Approved.
+
+Reviewed-by: Anillc <Anillc@users.noreply.github.com>
