@@ -1,19 +1,37 @@
-From: "scheemik" <scheemik@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.98.5 -> 1.98.8
-Date: Sun, 26 Jul 2026 13:28:49 +0000
-Message-ID: <537129.c5083675785@nixpkgs.nixlore.dev>
-In-Reply-To: <537129@nixpkgs.nixlore.dev>
-References: <537129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hw-probe: migrate to finalAttrs; enable strictDeps and __structuredAttrs
+Date: Sun, 26 Jul 2026 13:38:08 +0000
+Message-ID: <537512.c5083717469@nixpkgs.nixlore.dev>
+In-Reply-To: <537512@nixpkgs.nixlore.dev>
+References: <537512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537129#issuecomment-5083675785
-X-GitHub-Login: scheemik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537512#issuecomment-5083717469
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Was the `tailscale-1.98.8` branch supposed to be backported to the `nixos-26.05` branch? I see that Tailscale v1.98.8 is available in the `unstable` channel, but the most recent version available in `nixos-26.05` is v1.98.5. 
+## :white_check_mark: `nixpkgs-review` result
 
-I took a look at how to [manually backport changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests) to see if I could write a PR for this, but it went a bit over my head.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-Edit: I see this is now a moot point as [Commit 5f9ab4d](https://github.com/NixOS/nixpkgs/commit/5f9ab4dd736783c5d05ecd39ba9829b6c4792f76) backported Tailscale v1.98.9 to the 26.05 branch.
+Command: `nixpkgs-review pr 537512`
+Commit: [`a3836902fc6e4b024547879fe9738b19491abbcd`](https://github.com/NixOS/nixpkgs/commit/a3836902fc6e4b024547879fe9738b19491abbcd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a3836902fc6e4b024547879fe9738b19491abbcd..pull/537512/head))
+Merge: [`e0cca9784984d84213639bcd22b5915d0691879c`](https://github.com/NixOS/nixpkgs/commit/e0cca9784984d84213639bcd22b5915d0691879c)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/30204304081/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hw-probe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hw-probe
