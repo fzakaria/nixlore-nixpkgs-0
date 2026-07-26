@@ -1,27 +1,15 @@
-From: "edror12" <edror12@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellium-desktop: init at 0-unstable-2026-07-23
-Date: Sun, 26 Jul 2026 22:59:06 +0000
-Message-ID: <546102.rc3653632625@nixpkgs.nixlore.dev>
-In-Reply-To: <546102.rc3653615801@nixpkgs.nixlore.dev>
-References: <546102@nixpkgs.nixlore.dev> <546102.rc3653615801@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_osu-lazer{,-bin}_2026.711.0_=E2=86=92_2026.?= =?utf-8?q?726.0?=
+Date: Sun, 26 Jul 2026 22:59:46 +0000
+Message-ID: <546096.c5085803600@nixpkgs.nixlore.dev>
+In-Reply-To: <546096@nixpkgs.nixlore.dev>
+References: <546096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546102#discussion_r3653632625
-X-GitHub-Login: edror12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546096#issuecomment-5085803600
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jellium-desktop/package.nix b/pkgs/by-name/je/jellium-desktop/package.nix
-> @@ -0,0 +1,208 @@
-> [...]
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +        cargo run \
-> +        --release \
-> +        --manifest-path src/xtask/Cargo.toml \
-> +        -- build --cef-path ${cef}
-> +        runHook postBuild
-
-I agree, `nixfmt` leaves it as is. How would you prefer it to be formatted?
+This is done in https://github.com/NixOS/nixpkgs/pull/545928, you can track when it will reach 26.05 here: https://nixpk.gs/pr-tracker.html?pr=545928
