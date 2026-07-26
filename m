@@ -1,25 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gguf: add pyprojectVersionPatchHook
-Date: Sun, 26 Jul 2026 23:09:25 +0000
-Message-ID: <545442.c5085840412@nixpkgs.nixlore.dev>
-In-Reply-To: <545442@nixpkgs.nixlore.dev>
-References: <545442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woxi: init at 0.2.0
+Date: Sun, 26 Jul 2026 23:10:46 +0000
+Message-ID: <545375.c5085846636@nixpkgs.nixlore.dev>
+In-Reply-To: <545375@nixpkgs.nixlore.dev>
+References: <545375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545442#issuecomment-5085840412
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545375#issuecomment-5085846636
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But do you specifically mean that you'd suggest that I collapse ❌ and 🚫 into just ❌?
+## `nixpkgs-review` result
 
-I would collapse them on the left-hand side, but you might add a category just for the dependencies:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> ⏩ 3 packages marked as broken and skipped:
-> 🚫 3 dependencies failed to build:
-> ❌ 1 package failed to build:
->   exo (python3Packages.foo) <-- if a dependency fails
-> ✅ 4 packages built:
+Command: `nixpkgs-review pr 545375`
+Commit: `25a2d2b0c0d8b5303d86854ba9ed33b084bc8e16`
 
-Making a minor design change from nixpkgs-review and preserving the ability to scan quickly would help uptake.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- woxi
