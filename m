@@ -1,17 +1,30 @@
-From: "immanuwell" <immanuwell@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] droast: init at 1.8.0
-Date: Sun, 26 Jul 2026 07:11:39 +0000
-Message-ID: <545343.c5082491490@nixpkgs.nixlore.dev>
-In-Reply-To: <545343@nixpkgs.nixlore.dev>
-References: <545343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwproton-bin: dwproton-11.0-7 -> dwproton-11.0-9
+Date: Sun, 26 Jul 2026 07:29:43 +0000
+Message-ID: <545146.c5082545345@nixpkgs.nixlore.dev>
+In-Reply-To: <545146@nixpkgs.nixlore.dev>
+References: <545146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545343#issuecomment-5082491490
-X-GitHub-Login: immanuwell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545146#issuecomment-5082545345
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you also want to maintain this package?
+@Renna42 wants to merge this PR.
 
-@coolcuber yes, added myself as a maintainer
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Renna42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Renna42 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
