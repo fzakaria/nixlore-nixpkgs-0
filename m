@@ -1,38 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/README: explain better why to use a `passthru.updateScript`
-Date: Sun, 26 Jul 2026 17:26:35 +0000
-Message-ID: <545903.rc3653028448@nixpkgs.nixlore.dev>
-In-Reply-To: <545903.patch.9ac8839b3b44@nixpkgs.nixlore.dev>
-References: <545903@nixpkgs.nixlore.dev> <545903.patch.9ac8839b3b44@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kubelogin-oidc: 1.36.2 -> 1.36.3
+Date: Sun, 26 Jul 2026 17:26:49 +0000
+Message-ID: <546012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545903#discussion_r3653028448
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546012
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -914,27 +914,37 @@ stdenv.mkDerivation {
-> [...]
-> +  extraArgs = [
-> +    "--version-regex"
-> +    "release-(.*)"
-> +  ];
-> +}
-> +```
-> +
-> +In case the package is too complex for `nix-update` to handle automatically, you can set `passthru.updateScript` attribute to one of the following:
+Bot-based backport to `release-26.05`, triggered by a label in #545750.
 
-```diff
-- The `passthru.updateScript` attribute can contain one of the following:
-+ In case the package is too complex for `nix-update` to handle automatically, you can set `passthru.updateScript` attribute to one of the following:
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I am strongly against this diff, which _encourages_ the usage `nix-update` over other updaters, such as in-tree ones like `unstableGitUpdater` and `gitUpdater`.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I do not think we should give `nix-update` such a privilege over other updaters, especially since in-tree updaters are [gaining][1] the ability to update hash of vendored deps, which makes in-tree updaters and `nix-update` feature-parity _when used as `passthru.updateScript`_.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-[1]: https://github.com/NixOS/nixpkgs/pull/544413
-
-(BTW, I am already not happy with mentioning _only_ `nix-update` without other updaters such as the in-tree ones in this doc.  `nix-update` in the doc before #502056 can be seen as just an example, so I am OK with that.  Please do not privilege nix-update more.)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546012
+base-commit: 4671f0e4d619efa4c89681187e323c3df68d56eb
