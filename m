@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "kakooch" <kakooch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lix: init buildMachines
-Date: Sun, 26 Jul 2026 21:04:53 +0000
-Message-ID: <537162.c5085392485@nixpkgs.nixlore.dev>
-In-Reply-To: <537162@nixpkgs.nixlore.dev>
-References: <537162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whisper-cli: init at 0.211.0
+Date: Sun, 26 Jul 2026 21:06:43 +0000
+Message-ID: <537432.c5085400063@nixpkgs.nixlore.dev>
+In-Reply-To: <537432@nixpkgs.nixlore.dev>
+References: <537432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537162#issuecomment-5085392485
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537432#issuecomment-5085400063
+X-GitHub-Login: kakooch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, lacking any response form existing lix maintainers here, having received a screenshot of what probably was zulip packaging room, the author being one of the developers of this feature upstream and another upstream lix maintaienr approving already, i'll just go ahead and merge this. It has been long enough to voice disagreements with this PR publicly imo, which has not happened. Any future work may need `mkRemovedOptionModule` or `mkRenamedOptionModule`. As it stands, this addition seems more valuable than waiting for public feedback that may never arrive, and i am willing to take the potential cost of fixups down the line once necessary.
+Consolidated: closed the duplicate #537919 (which used the colliding pname `whisper`); this PR (`whisper-cli`) is the single canonical one. Updating it to the current upstream release 0.132.0 and adding the `Assisted-by:` commit trailer per the AI-assistance disclosure guideline.
