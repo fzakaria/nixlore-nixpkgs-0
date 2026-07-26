@@ -1,17 +1,15 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint: 10.7.0 -> 10.8.0
-Date: Sun, 26 Jul 2026 18:34:25 +0000
-Message-ID: <545472.r4782340116@nixpkgs.nixlore.dev>
-In-Reply-To: <545472@nixpkgs.nixlore.dev>
-References: <545472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydemumble: 0.1.2 -> 0.1.3
+Date: Sun, 26 Jul 2026 18:47:15 +0000
+Message-ID: <545431.merged.1785091635@nixpkgs.nixlore.dev>
+In-Reply-To: <545431@nixpkgs.nixlore.dev>
+References: <545431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545472#pullrequestreview-4782340116
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545431
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Merged into master as 76ceb2fc11045456cba10d4f2641b4e261b77cde.
