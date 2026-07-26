@@ -1,30 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 26.7.7 -> 26.7.9
-Date: Sun, 26 Jul 2026 17:12:47 +0000
-Message-ID: <545977.c5084536583@nixpkgs.nixlore.dev>
-In-Reply-To: <545977@nixpkgs.nixlore.dev>
-References: <545977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs/README: explain better why to use a `passthru.updateScript`
+Date: Sun, 26 Jul 2026 17:14:59 +0000
+Message-ID: <545903.rc3653006601@nixpkgs.nixlore.dev>
+In-Reply-To: <545903.patch.9ac8839b3b44@nixpkgs.nixlore.dev>
+References: <545903@nixpkgs.nixlore.dev> <545903.patch.9ac8839b3b44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545977#issuecomment-5084536583
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545903#discussion_r3653006601
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbek wants to merge this PR.
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -914,27 +914,37 @@ stdenv.mkDerivation {
+> [...]
+>  The [community bot `r-ryantm`](https://nix-community.org/update-bot/), periodically tries to update all packages in Nixpkgs.
+>  `r-ryantm` runs the program [`nixpkgs-update`](https://nix-community.github.io/nixpkgs-update/) to find new versions of packages.
+> -In most cases, `nixpkgs-update` will be capable of finding new versions and perform the update with out any special instructions.
+> -Putting a `passthru.updateScript` attribute sets an explicit update procedure for `nixpkgs-update`, but this is not required for most cases.
+> -To learn more about the default update procedures, read their [FAQ for Nixpkgs maintainers](https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/).
+> +`nixpkgs-update` has limited capabilities of finding new versions for a package, and updating the Nix files accordingly (see their [FAQ](https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/)).
+> +However, putting a `passthru.updateScript` attribute sets an explicit update procedure for `nixpkgs-update`.
+> +Fortunately, the program [`nix-update`](https://github.com/Mic92/nix-update) is much more versatile in the process of finding new versions and updating the Nix files correctly.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pbek is a maintainer of all touched packages on the master branch.
+> nixpkgs-update has limited capabilities of finding new versions for a package ...
+> nix-update is much more versatile in the process of finding new versions ...
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I am afraid this is not correct.  `nixpkgs-update` can looks up repology for new versions, which nix-update can not.
