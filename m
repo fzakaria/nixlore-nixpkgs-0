@@ -1,36 +1,45 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gurk-rs: modernize; add faukah to maintainers
-Date: Sun, 26 Jul 2026 09:02:16 +0000
-Message-ID: <544007.c5082822186@nixpkgs.nixlore.dev>
-In-Reply-To: <544007@nixpkgs.nixlore.dev>
-References: <544007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.starfile: init at 0.5.13
+Date: Sun, 26 Jul 2026 12:11:58 +0000
+Message-ID: <543565.c5083410084@nixpkgs.nixlore.dev>
+In-Reply-To: <543565@nixpkgs.nixlore.dev>
+References: <543565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544007#issuecomment-5082822186
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543565#issuecomment-5083410084
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · 8eb42e621f4b097374e3f96eb85399e5b0eeee2c → 17e6b74b63759dc11d4d9685e67476c5f271629d
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+Expand this for a reproducible command.
+```sh
+npb --base 8eb42e621f4b097374e3f96eb85399e5b0eeee2c --head eb3b798dd1cf9ce120b7be2e044a9ecc100200c0 --patch eb3b798dd1cf9ce120b7be2e044a9ecc100200c0...17e6b74b63759dc11d4d9685e67476c5f271629d -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Command: `nixpkgs-review pr 544007`
-Commit: [`6a917e38105aef5f1808fa0cc6e0938db31cf2f3`](https://github.com/NixOS/nixpkgs/commit/6a917e38105aef5f1808fa0cc6e0938db31cf2f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a917e38105aef5f1808fa0cc6e0938db31cf2f3..pull/544007/head))
-Merge: [`99ee2e2ed30411ae2f38729b4756db34ec3f8f74`](https://github.com/NixOS/nixpkgs/commit/99ee2e2ed30411ae2f38729b4756db34ec3f8f74)
+### `x86_64-linux`
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/30195212387/attempts/1
+➖ → ✅ · 2 packages
+- `python313Packages.starfile`
+- `python314Packages.starfile`
 
----
 ### `aarch64-linux`
-:x: 1 package failed to build:
 
-- gurk-rs
+➖ → ✅ · 2 packages
+- `python313Packages.starfile`
+- `python314Packages.starfile`
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `aarch64-darwin`
 
-- gurk-rs
+➖ → ✅ · 2 packages
+- `python313Packages.starfile`
+- `python314Packages.starfile`
