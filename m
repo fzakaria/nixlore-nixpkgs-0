@@ -1,92 +1,112 @@
 From: "nanoknot" <nanoknot2@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] hunspellDicts.fr-*: 5.3 -> 7.7, dicollecte.org -> grammalecte.net
-Date: Sun, 26 Jul 2026 23:41:42 +0000
-Message-ID: <546121.patch.922f1e2b5d30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] hunspellDicts.fr-moderne: remove
+Date: Sun, 26 Jul 2026 23:41:43 +0000
+Message-ID: <546121.patch.39334deb767f@nixpkgs.nixlore.dev>
 In-Reply-To: <546121@nixpkgs.nixlore.dev>
 References: <546121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546121/commits/922f1e2b5d30fdfca3c215ebde8c33f1d252cc5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546121/commits/39334deb767feafb4b1ac9a2111bd57d507eb0dc
 X-GitHub-Login: attoknot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch to Grammalecte because Dicollecte is defunct. See #480639
----
- pkgs/by-name/hu/hunspell/dictionaries.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+It doesn't exist in the new versions of the french dictionary.
 
+- Update the description of fr-classique which references fr-moderne.
+- Update the ibus-typing-booster's default dictionary list from
+  fr-moderne to fr-classique
+- Update the ibus-typing-booster's documentation
+---
+ doc/packages/ibus.section.md                  |  2 +-
+ doc/release-notes/rl-2611.section.md          |  2 ++
+ pkgs/by-name/hu/hunspell/dictionaries.nix     | 21 ++++++-------------
+ .../ibus-typing-booster/wrapper.nix           |  2 +-
+ 4 files changed, 10 insertions(+), 17 deletions(-)
+
+diff --git a/doc/packages/ibus.section.md b/doc/packages/ibus.section.md
+index 4f298db35943..3aaed07efa30 100644
+--- a/doc/packages/ibus.section.md
++++ b/doc/packages/ibus.section.md
+@@ -21,7 +21,7 @@ On NixOS, you need to explicitly enable `ibus` with given engines before customi
+ 
+ ## Using custom hunspell dictionaries {#sec-ibus-typing-booster-customize-hunspell}
+ 
+-The IBus engine is based on `hunspell` to support completion in many languages. By default, the dictionaries `de-de`, `en-us`, `fr-moderne` `es-es`, `it-it`, `sv-se` and `sv-fi` are in use. To add another dictionary, the package can be overridden like this:
++The IBus engine is based on `hunspell` to support completion in many languages. By default, the dictionaries `de-de`, `en-us`, `fr-classique`, `es-es`, `it-it`, `sv-se` and `sv-fi` are in use. To add another dictionary, the package can be overridden like this:
+ 
+ ```nix
+ ibus-engines.typing-booster.override {
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 177671d046e3..9692d242f2b9 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -155,6 +155,8 @@
+ 
+ - `fittrackee` 1.0.0 now requires postgres with postgis. The [upgrade guide](https://docs.fittrackee.org/en/upgrading-to-1.0.0.html) has steps to prepare for this upgrade.
+ 
++- `hunspellDicts.fr-moderne` has been removed because it was removed upstream. `fr-classique` is now the default. `hunspellDicts.fr-*` packages have been updated to 7.7 and they now use [Grammalecte](https://www.grammalecte.net/).
++
+ ### Deprecations {#sec-nixpkgs-release-26.11-lib-deprecations}
+ 
+ - Setting `config.allowBrokenPredicate` is deprecated in favor of
 diff --git a/pkgs/by-name/hu/hunspell/dictionaries.nix b/pkgs/by-name/hu/hunspell/dictionaries.nix
-index 9ca7e0e7a303..d23a0a9dd674 100644
+index d23a0a9dd674..66ec6f19b1bd 100644
 --- a/pkgs/by-name/hu/hunspell/dictionaries.nix
 +++ b/pkgs/by-name/hu/hunspell/dictionaries.nix
-@@ -146,7 +146,7 @@ let
-       '';
-     };
+@@ -1,6 +1,7 @@
+ # hunspell dictionaries
  
--  mkDictFromDicollecte =
-+  mkDictFromGrammalecte =
-     {
-       shortName,
-       shortDescription,
-@@ -156,17 +156,17 @@ let
-     }:
-     mkDict rec {
-       inherit dictFileName;
--      version = "5.3";
--      pname = "hunspell-dict-${shortName}-dicollecte";
-+      version = "7.7";
-+      pname = "hunspell-dict-${shortName}-grammalecte";
-       readmeFile = "README_dict_fr.txt";
-       src = fetchurl {
--        url = "http://www.dicollecte.org/download/fr/hunspell-french-dictionaries-v${version}.zip";
--        sha256 = "0ca7084jm7zb1ikwzh1frvpb97jn27i7a5d48288h2qlfp068ik0";
-+        url = "https://www.grammalecte.net/dic/hunspell-french-dictionaries-v${version}.zip";
-+        sha256 = "sha256-RDFNmS+UtGWMMahu8jUXJKQwZ1MbCvNkP5G/AiDu5hY=";
-       };
-       meta = {
-         inherit longDescription;
--        description = "Hunspell dictionary for ${shortDescription} from Dicollecte";
--        homepage = "https://www.dicollecte.org/home.php?prj=fr";
-+        description = "Hunspell dictionary for ${shortDescription} from Grammalecte";
-+        homepage = "https://www.grammalecte.net";
-         license = lib.licenses.mpl20;
-         maintainers = with lib.maintainers; [ renzo ];
-         platforms = lib.platforms.all;
-@@ -628,7 +628,7 @@ rec {
- 
-   # FRENCH
- 
--  fr-any = mkDictFromDicollecte {
-+  fr-any = mkDictFromGrammalecte {
-     shortName = "fr-any";
-     dictFileName = "fr-toutesvariantes";
-     shortDescription = "French (any variant)";
-@@ -638,7 +638,7 @@ rec {
-     '';
-   };
- 
--  fr-classique = mkDictFromDicollecte {
-+  fr-classique = mkDictFromGrammalecte {
-     shortName = "fr-classique";
+ {
++  config,
+   lib,
+   stdenv,
+   fetchurl,
+@@ -643,24 +644,11 @@ rec {
      dictFileName = "fr-classique";
      shortDescription = "French (classic)";
-@@ -649,7 +649,7 @@ rec {
+     longDescription = ''
+-      Ce dictionnaire est une extension du dictionnaire «Moderne» et propose
+-      en sus des graphies alternatives, parfois encore très usitées, parfois
+-      tombées en désuétude.
++      Ce dictionnaire propose l’orthographe usuelle du français, avec en sus
++      quelques graphies nouvelles rectifiant les incohérences passées.
      '';
    };
  
--  fr-moderne = mkDictFromDicollecte {
-+  fr-moderne = mkDictFromGrammalecte {
-     shortName = "fr-moderne";
-     dictFileName = "fr-moderne";
-     shortDescription = "French (modern)";
-@@ -661,7 +661,7 @@ rec {
-     isDefault = true;
-   };
- 
--  fr-reforme1990 = mkDictFromDicollecte {
-+  fr-reforme1990 = mkDictFromGrammalecte {
+-  fr-moderne = mkDictFromGrammalecte {
+-    shortName = "fr-moderne";
+-    dictFileName = "fr-moderne";
+-    shortDescription = "French (modern)";
+-    longDescription = ''
+-      Ce dictionnaire propose une sélection des graphies classiques et
+-      réformées, suivant la lente évolution de l’orthographe actuelle. Ce
+-      dictionnaire contient les graphies les moins polémiques de la réforme.
+-    '';
+-    isDefault = true;
+-  };
+-
+   fr-reforme1990 = mkDictFromGrammalecte {
      shortName = "fr-reforme1990";
      dictFileName = "fr-reforme1990";
-     shortDescription = "French (1990 reform)";
+@@ -1305,3 +1293,6 @@ rec {
+     };
+   };
+ }
++// lib.optionalAttrs config.allowAliases {
++  fr-moderne = throw "'fr-moderne' was removed because it doesn't exist upstream anymore"; # Added 2026-07-27
++}
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/wrapper.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/wrapper.nix
+index bd25b492bb78..b6af8a3e4f1b 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/wrapper.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/wrapper.nix
+@@ -9,7 +9,7 @@
+     "en-gb-ise"
+     "en-us"
+     "es-es"
+-    "fr-moderne"
++    "fr-classique"
+     "it-it"
+     "sv-se"
+     "sv-fi"
