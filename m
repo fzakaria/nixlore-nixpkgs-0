@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-option: implement `--extra-experimental-features` flag
-Date: Sun, 26 Jul 2026 19:38:44 +0000
-Message-ID: <546044.reopened.1785094724@nixpkgs.nixlore.dev>
-In-Reply-To: <546044@nixpkgs.nixlore.dev>
-References: <546044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Joplin server init
+Date: Sun, 26 Jul 2026 19:41:10 +0000
+Message-ID: <546014.c5085082201@nixpkgs.nixlore.dev>
+In-Reply-To: <546014@nixpkgs.nixlore.dev>
+References: <546014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546044
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546014#issuecomment-5085082201
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7305
