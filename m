@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea-mcp-server: 1.3.0 -> 1.4.0
-Date: Sun, 26 Jul 2026 18:28:32 +0000
-Message-ID: <543839.merged.1785090512@nixpkgs.nixlore.dev>
-In-Reply-To: <543839@nixpkgs.nixlore.dev>
-References: <543839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.inline-snapshot: 0.34.2 -> 0.36.0
+Date: Sun, 26 Jul 2026 18:32:40 +0000
+Message-ID: <543695.rc3653147725@nixpkgs.nixlore.dev>
+In-Reply-To: <543695.rc3615522266@nixpkgs.nixlore.dev>
+References: <543695@nixpkgs.nixlore.dev> <543695.rc3615522266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543839
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543695#discussion_r3653147725
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f9085f52e44295fb5f6de96e90eb673c5edb3f0.
+> diff --git a/pkgs/development/python-modules/inline-snapshot/default.nix b/pkgs/development/python-modules/inline-snapshot/default.nix
+> @@ -62,16 +76,19 @@ buildPythonPackage rec {
+> [...]
+> -  ];
+> +  # upstream's non-interactive CI mode
+> +  pytestFlags = [ "--inline-snapshot=disable" ];
+> +
+> +  # broken by pytest 9 assert rewriting
+> +  disabledTests = [ "test_unknown_flag" ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+
+Deleted.
