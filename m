@@ -1,17 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] proton-vpn-cli: 1.0.1 -> 1.0.2
-Date: Sun, 26 Jul 2026 21:40:19 +0000
-Message-ID: <545135.r4782648472@nixpkgs.nixlore.dev>
-In-Reply-To: <545135@nixpkgs.nixlore.dev>
-References: <545135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lidarr: harden systemd
+Date: Sun, 26 Jul 2026 21:47:21 +0000
+Message-ID: <545384.c5085547981@nixpkgs.nixlore.dev>
+In-Reply-To: <545384@nixpkgs.nixlore.dev>
+References: <545384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545135#pullrequestreview-4782648472
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545384#issuecomment-5085547981
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+I'm running this in my config, and after adding chmod to the syscall whitelist it is running fine. I also set it to return `EPERM` rather than segfault as it is much easier to see anything that fails.
