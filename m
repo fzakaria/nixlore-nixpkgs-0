@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] gerrit: Make package definition generic and add other supported releases
-Date: Sun, 26 Jul 2026 18:50:37 +0000
-Message-ID: <475734.rc3653182854@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jul 2026 19:00:20 +0000
+Message-ID: <475734.rc3653200196@nixpkgs.nixlore.dev>
 In-Reply-To: <475734.rc3646336163@nixpkgs.nixlore.dev>
 References: <475734@nixpkgs.nixlore.dev> <475734.rc3646336163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475734#discussion_r3653182854
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475734#discussion_r3653200196
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      allowedVersions = "^${lib.versions.majorMinor finalAttrs.version}.[0-9]+$";
 > +    };
 
-No idea, but if the update script doesn't work, it should be a draft.
+Sorry, I've just marked it as a draft. I thought it's good enough to mark it as ready for review and also to get some eyes on this issue.
