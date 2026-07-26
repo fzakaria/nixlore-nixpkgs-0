@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlit: 1.58.0 -> 1.59.0
-Date: Sun, 26 Jul 2026 06:38:16 +0000
-Message-ID: <539129.closed.1785047896@nixpkgs.nixlore.dev>
-In-Reply-To: <539129@nixpkgs.nixlore.dev>
-References: <539129@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services.authelia: assertion triggers when authelia instance is disabled
+Date: Sun, 26 Jul 2026 06:52:30 +0000
+Message-ID: <539408.c5082431593@nixpkgs.nixlore.dev>
+In-Reply-To: <539408@nixpkgs.nixlore.dev>
+References: <539408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539129
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539408#issuecomment-5082431593
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@mfortner If you put the `@...` inside code blocks, maintainers are not notified (which is why I did not see this before I searched for authelia issues manually).
+
+Indeed, the assertions are checked for all instances instead of only the enabled ones. I'll fix this
