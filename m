@@ -1,17 +1,17 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libdisplay-info{,_0_2}: make generic, libdisplay-info_0_3: init at 0.3.0, niri: pin libdisplay-info_0_3
-Date: Sun, 26 Jul 2026 18:20:09 +0000
-Message-ID: <546004.r4782318629@nixpkgs.nixlore.dev>
-In-Reply-To: <546004@nixpkgs.nixlore.dev>
-References: <546004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: fix segfaults and test timeout on darwin
+Date: Sun, 26 Jul 2026 18:21:50 +0000
+Message-ID: <545925.c5084791723@nixpkgs.nixlore.dev>
+In-Reply-To: <545925@nixpkgs.nixlore.dev>
+References: <545925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546004#pullrequestreview-4782318629
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545925#issuecomment-5084791723
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `NTL_TLS_HACK=off` data point: I still get the same linker failure as without it. This does not seem to be the right fix.
 
-Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
+Just to check, this is on top of the present PR, right? That is, making all dependencies use a NTL built with NTL_TLS_HACK=off  (but with threads) as well.
