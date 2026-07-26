@@ -1,17 +1,23 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 1.22.8 -> 2.0.6
-Date: Sun, 26 Jul 2026 04:23:59 +0000
-Message-ID: <543611.c5082012817@nixpkgs.nixlore.dev>
-In-Reply-To: <543611@nixpkgs.nixlore.dev>
-References: <543611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: nixos/test-driver: expose as a python library
+Date: Sun, 26 Jul 2026 07:11:20 +0000
+Message-ID: <543820.rc3651982363@nixpkgs.nixlore.dev>
+In-Reply-To: <543820.rc3615420106@nixpkgs.nixlore.dev>
+References: <543820@nixpkgs.nixlore.dev> <543820.rc3615420106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543611#issuecomment-5082012817
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543820#discussion_r3651982363
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is expected. Faugus sets UMU_CONTAINER_NSENTER=1, which looks for an already existing Proton namespace for the game to be ran inside it, instead of creating another one.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -11753,6 +11753,10 @@ self: super: with self; {
+>      nixl = pkgs.nixl.override { python3Packages = self; };
+>    };
+>  
+> +  nixos-test-driver = toPythonModule (
+> +    callPackage ../../nixos/lib/test-driver { enableRuntimeDeps = false; }
 
-From what I understand, it allows programs to talk to each other, and it was actually the default behavior, [but it got changed because of a Lutris quirk](https://github.com/Open-Wine-Components/umu-launcher/pull/633).
+Ideally we move the driver into pythonpackages completely?
