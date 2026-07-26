@@ -1,17 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shell: cleanup 26.05 x86_64-darwin special case
-Date: Sun, 26 Jul 2026 20:00:47 +0000
-Message-ID: <546047.r4782489945@nixpkgs.nixlore.dev>
-In-Reply-To: <546047@nixpkgs.nixlore.dev>
-References: <546047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Joplin server init
+Date: Sun, 26 Jul 2026 20:11:05 +0000
+Message-ID: <546014.r4782505848@nixpkgs.nixlore.dev>
+In-Reply-To: <546014@nixpkgs.nixlore.dev>
+References: <546014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546047#pullrequestreview-4782489945
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546014#pullrequestreview-4782505848
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 62018 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
