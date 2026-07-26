@@ -1,52 +1,35 @@
-From: "Apollo-sudo767" <Apollo-sudo767@users.noreply.github.com>
+From: "Apollo-sudo767" <fireshifter767@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Joplin server init
-Date: Sun, 26 Jul 2026 17:29:22 +0000
-Message-ID: <546014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add Apollo-sudo767
+Date: Sun, 26 Jul 2026 17:29:23 +0000
+Message-ID: <546014.patch.b5c1df575c0a@nixpkgs.nixlore.dev>
+In-Reply-To: <546014@nixpkgs.nixlore.dev>
+References: <546014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546014/commits/b5c1df575c0a41995766f75023cc140046fc70df
 X-GitHub-Login: Apollo-sudo767
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-This PR introduces 'joplin-server' at version '3.7.1' that comes bundled with a NixOS service module under 'services.joplin-server'.
-
-The package is under 'pkgs/by-name/jo/joplin-server/package.nix', the module is under 'nixos/modules/services/web-apps/joplin-server.nix', and the homepage for the software is at https://joplinapp.org/
-
-The joplin server allows for self-hosted note synchronization, sharing, and collaboration for Joplin note-taking programs. This pr wraps the official Joplin Server application as well as service modules including PostgreSQL & an SQLite database backend option with local PostgreSQL provisioning. Systemd security sandboxing ('systemdHardening'). Built in reverse proxy integrations for Nginx and Caddy.
-
-- Built on platform:
-  - [x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ x] [NixOS tests] in [nixos/tests].
-  - [ x] [Package tests] at `passthru.tests`.
-  - [ x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546014
-base-commit: d039d87b9726d8aa3f6c1ffb8c84338762159da5
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0879bd044069..3772e7668c91 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2128,6 +2128,12 @@
+     name = "Austin Lund";
+     keys = [ { fingerprint = "7083 E268 4BFD 845F 2B84  9E74 B695 8918 ED23 32CE"; } ];
+   };
++  Apollo-sudo767 = {
++    email = "fireshifter767@gmail.com";
++    github = "Apollo-sudo767";
++    githubId = 179651890;
++    name = "Apollo";
++  };
+   aporro = {
+     email = "git@aporro.dev";
+     github = "aporro1";
