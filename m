@@ -1,27 +1,32 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.arch-web: Jailbreak to allow latest http-client-tls
-Date: Sun, 26 Jul 2026 11:17:35 +0000
-Message-ID: <545911.rc3652359045@nixpkgs.nixlore.dev>
-In-Reply-To: <545911.patch.5df69cc62169@nixpkgs.nixlore.dev>
-References: <545911@nixpkgs.nixlore.dev> <545911.patch.5df69cc62169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: 2026.05.27-11 -> 2026.07.23-6
+Date: Sun, 26 Jul 2026 11:18:15 +0000
+Message-ID: <545737.rc3652360218@nixpkgs.nixlore.dev>
+In-Reply-To: <545737.patch.1762d66add74@nixpkgs.nixlore.dev>
+References: <545737@nixpkgs.nixlore.dev> <545737.patch.1762d66add74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545911#discussion_r3652359045
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545737#discussion_r3652360218
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -312,6 +312,9 @@ with haskellLib;
->    ### END HASKELL-LANGUAGE-SERVER SECTION ###
->    ###########################################
-> 
-> +  # 2026-07-26: Too strict bounds on http-client-tls < 0.11
-> +  arch-web = doJailbreak super.arch-web;
+> diff --git a/pkgs/by-name/or/organicmaps/package.nix b/pkgs/by-name/or/organicmaps/package.nix
+> @@ -85,6 +79,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  # We create a dummy one and clean up everything afterwards.
+> +  preInstall = ''
+> +    touch libblake3.pc
+> +  '';
+> +  postInstall = ''
+> +    # Only contains static libblake3 stuff
+> +    rm -r $out/lib
+> +  '';
+
+I find this a bit risky, why not:
 
 ```suggestion
-  # 2026-07-26: Allow http-client-tls 0.4
-  # https://github.com/berberman/arch-web/pull/20
-  arch-web = doJailbreak super.arch-web;
+    rm -r $out/lib/libblake3*
+  '';
 ```
