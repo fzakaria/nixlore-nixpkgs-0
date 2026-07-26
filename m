@@ -1,48 +1,55 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jug: modernize
-Date: Sun, 26 Jul 2026 19:10:36 +0000
-Message-ID: <546035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jug: modernize
+Date: Sun, 26 Jul 2026 19:10:37 +0000
+Message-ID: <546035.patch.d1fa8e685df0@nixpkgs.nixlore.dev>
+In-Reply-To: <546035@nixpkgs.nixlore.dev>
+References: <546035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546035/commits/d1fa8e685df0130106f6c9c801725edf18073292
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546035
-base-commit: d3126d20e82db3e427af5bee7c8963adf576fb15
+ pkgs/development/python-modules/jug/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jug/default.nix b/pkgs/development/python-modules/jug/default.nix
+index 309d0b83cbf2..8dd117848790 100644
+--- a/pkgs/development/python-modules/jug/default.nix
++++ b/pkgs/development/python-modules/jug/default.nix
+@@ -10,15 +10,17 @@
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "jug";
+   version = "2.5.0";
+   pyproject = true;
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "luispedro";
+     repo = "jug";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-YjBhA+yEdMQ/4yYf25kkXwbvw+ta9Nb4CX8Rnr0du6k=";
+   };
+ 
+@@ -38,8 +40,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Task-Based Parallelization Framework";
+     homepage = "https://jug.readthedocs.io/";
+-    changelog = "https://github.com/luispedro/jug/blob/v${version}/ChangeLog";
++    downloadPage = "https://github.com/luispedro/jug";
++    changelog = "https://github.com/luispedro/jug/blob/v${finalAttrs.version}/ChangeLog";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ luispedro ];
+   };
+-}
++})
