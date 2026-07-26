@@ -1,15 +1,30 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: fix segfaults and test timeout on darwin
-Date: Sun, 26 Jul 2026 18:07:39 +0000
-Message-ID: <545925.c5084739110@nixpkgs.nixlore.dev>
-In-Reply-To: <545925@nixpkgs.nixlore.dev>
-References: <545925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-semver-checks: 0.48.0 -> 0.49.0
+Date: Sun, 26 Jul 2026 18:09:35 +0000
+Message-ID: <546001.c5084746276@nixpkgs.nixlore.dev>
+In-Reply-To: <546001@nixpkgs.nixlore.dev>
+References: <546001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545925#issuecomment-5084739110
-X-GitHub-Login: t0yv0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546001#issuecomment-5084746276
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`NTL_TLS_HACK=off` data point: I still get the same linker failure as without it. This does not seem to be the right fix.
+@matthiasbeyer wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
