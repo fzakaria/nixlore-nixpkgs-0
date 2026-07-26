@@ -1,39 +1,44 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexiv2: init at 2.16.0
-Date: Sun, 26 Jul 2026 19:48:19 +0000
-Message-ID: <546026.c5085108286@nixpkgs.nixlore.dev>
-In-Reply-To: <546026@nixpkgs.nixlore.dev>
-References: <546026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shell: cleanup 26.05 x86_64-darwin special case
+Date: Sun, 26 Jul 2026 19:49:12 +0000
+Message-ID: <546047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546026#issuecomment-5085108286
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546047
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Followup to #545390
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+Move the 26.05 x86_64-darwin special case directly into the `nixpkgs` parameter default, avoiding the need for a `nixpkgs'` binding.
 
-Command: `nixpkgs-review pr 546026`
-Commit: [`4c29e38b6c0146aa6d3b2642bf71fbff137bc505`](https://github.com/NixOS/nixpkgs/commit/4c29e38b6c0146aa6d3b2642bf71fbff137bc505) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c29e38b6c0146aa6d3b2642bf71fbff137bc505..pull/546026/head))
-Merge: [`333daa187effc7ac97c74a2d79774516992189b4`](https://github.com/NixOS/nixpkgs/commit/333daa187effc7ac97c74a2d79774516992189b4)
+This allows reverting the formatting change to the `inherit (import ./ci { … })` line, making post-26.05 cleanup easier.
 
-Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/30217517178/attempts/1
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Used `shell.nix`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.pyexiv2
-- python314Packages.pyexiv2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.pyexiv2
-- python314Packages.pyexiv2
+GitHub: https://github.com/NixOS/nixpkgs/pull/546047
+base-commit: 6b3ca5ee7bc35e33047a3165ea317072f94776c9
