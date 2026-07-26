@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarlint-ls: remove unused pcre dependency
-Date: Sun, 26 Jul 2026 08:50:05 +0000
-Message-ID: <545879.merged.1785055805@nixpkgs.nixlore.dev>
-In-Reply-To: <545879@nixpkgs.nixlore.dev>
-References: <545879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.1.219 -> 2.1.220
+Date: Sun, 26 Jul 2026 08:51:53 +0000
+Message-ID: <545573.c5082790275@nixpkgs.nixlore.dev>
+In-Reply-To: <545573@nixpkgs.nixlore.dev>
+References: <545573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545879
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545573#issuecomment-5082790275
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00c4ab8224e9746101cee34f6b2a1f670d6a6382.
+@adamcstephens seems fine to me, it does update both :)
