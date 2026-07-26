@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cambrinary: fix version scheme
-Date: Sun, 26 Jul 2026 19:50:44 +0000
-Message-ID: <542421.merged.1785095444@nixpkgs.nixlore.dev>
-In-Reply-To: <542421@nixpkgs.nixlore.dev>
-References: <542421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ipu7: init
+Date: Sun, 26 Jul 2026 20:10:01 +0000
+Message-ID: <542085.c5085192629@nixpkgs.nixlore.dev>
+In-Reply-To: <542085@nixpkgs.nixlore.dev>
+References: <542085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542421
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542085#issuecomment-5085192629
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b75ebdeae3e5f8495769db9808c2cab0fba3b15f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3191
