@@ -1,23 +1,22 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gitlab: 18.11.7 -> 19.0.4
-Date: Sun, 26 Jul 2026 14:49:58 +0000
-Message-ID: <535595.rc3652742409@nixpkgs.nixlore.dev>
-In-Reply-To: <535595.rc3650177894@nixpkgs.nixlore.dev>
-References: <535595@nixpkgs.nixlore.dev> <535595.rc3650177894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
+Date: Sun, 26 Jul 2026 16:20:33 +0000
+Message-ID: <535735.c5084328769@nixpkgs.nixlore.dev>
+In-Reply-To: <535735@nixpkgs.nixlore.dev>
+References: <535735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535595#discussion_r3652742409
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-5084328769
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitlab/rubyEnv/Gemfile b/pkgs/by-name/gi/gitlab/rubyEnv/Gemfile
-> @@ -21,33 +15,30 @@ end
->  
->  extend ignore_feature_category
->  
-> -gem 'bundler-checksum', '~> 0.1.0', path: 'gems/bundler-checksum', require: false, feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
-> +# Deprecated
+I am not sure what I am tagged for. 
+Candidly, I can't follow the conversation because it is lots of subtle hints and jabs to avoid moderation. 
 
-This is the gemfile provided by GitLab so it's their comment. I'll not modify anything here ^^
+Since now I have this text box open, my 2c:
+I think the contribution technically is useful and warranted. I judge contributions by their technical merit.
+Nixpkgs should be patching upstream more. Patches aren't scary, especially when they give this benefit. 
+
+I was with @domenkozar over tacosprint when he worked on this. He's tried to properly attribute work as necessary and we spoke about the history of it. Any omission at this point is a small mistake. Punching down when someone tried does not foster positive engagement.
