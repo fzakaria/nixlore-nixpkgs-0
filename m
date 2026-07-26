@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: 1.12.23 -> 1.12.24
-Date: Sun, 26 Jul 2026 13:46:41 +0000
-Message-ID: <545187.c5083749669@nixpkgs.nixlore.dev>
-In-Reply-To: <545187@nixpkgs.nixlore.dev>
-References: <545187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: remove-references-to cuda llvm
+Date: Sun, 26 Jul 2026 13:55:22 +0000
+Message-ID: <545412.rc3652642418@nixpkgs.nixlore.dev>
+In-Reply-To: <545412.rc3650707503@nixpkgs.nixlore.dev>
+References: <545412@nixpkgs.nixlore.dev> <545412.rc3650707503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545187#issuecomment-5083749669
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545412#discussion_r3652642418
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #545952
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -819,9 +819,10 @@ stdenv.mkDerivation (
+>          toStrip =
+>            map placeholder (lib.remove "data" finalAttrs.outputs) # We want to keep references to the data dir.
+>            ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.stdenv.cc
+> +          ++ lib.optional withCudaLLVM buildPackages.clang.cc
+
+Yeah its, a noop when that one is enabled.
