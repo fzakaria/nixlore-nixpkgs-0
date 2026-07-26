@@ -1,15 +1,15 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkbutils: 1.0.6 -> 1.0.7
-Date: Sun, 26 Jul 2026 22:43:23 +0000
-Message-ID: <541910.merged.1785105803@nixpkgs.nixlore.dev>
-In-Reply-To: <541910@nixpkgs.nixlore.dev>
-References: <541910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xstdcmap: 1.0.5 -> 1.0.6
+Date: Sun, 26 Jul 2026 22:46:33 +0000
+Message-ID: <541915.merged.1785105993@nixpkgs.nixlore.dev>
+In-Reply-To: <541915@nixpkgs.nixlore.dev>
+References: <541915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541915
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b708ffb92ebfa65e70933e9f1d611d0e0a917242.
+Merged into master as f1331d5a69f58d237f32e151b7acfcdd11844e4f.
