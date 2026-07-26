@@ -1,23 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.parselmouth: fix pname
-Date: Sun, 26 Jul 2026 11:17:27 +0000
-Message-ID: <545730.rc3652358832@nixpkgs.nixlore.dev>
-In-Reply-To: <545730.patch.294de7382cb3@nixpkgs.nixlore.dev>
-References: <545730@nixpkgs.nixlore.dev> <545730.patch.294de7382cb3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.arch-web: Jailbreak to allow latest http-client-tls
+Date: Sun, 26 Jul 2026 11:17:35 +0000
+Message-ID: <545911.rc3652359045@nixpkgs.nixlore.dev>
+In-Reply-To: <545911.patch.5df69cc62169@nixpkgs.nixlore.dev>
+References: <545911@nixpkgs.nixlore.dev> <545911.patch.5df69cc62169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545730#discussion_r3652358832
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545911#discussion_r3652359045
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12823,7 +12823,7 @@ self: super: with self; {
->  
->    parsel = callPackage ../development/python-modules/parsel { };
->  
-> -  parselmouth = callPackage ../development/python-modules/parselmouth { };
-> +  praat-parselmouth = callPackage ../development/python-modules/praat-parselmouth { };
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -312,6 +312,9 @@ with haskellLib;
+>    ### END HASKELL-LANGUAGE-SERVER SECTION ###
+>    ###########################################
+> 
+> +  # 2026-07-26: Too strict bounds on http-client-tls < 0.11
+> +  arch-web = doJailbreak super.arch-web;
 
-The linter demands that we fix the alphabetical sorting here
+```suggestion
+  # 2026-07-26: Allow http-client-tls 0.4
+  # https://github.com/berberman/arch-web/pull/20
+  arch-web = doJailbreak super.arch-web;
+```
