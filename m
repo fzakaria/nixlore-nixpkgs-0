@@ -1,19 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/README: explain better why to use a `passthru.updateScript`
-Date: Sun, 26 Jul 2026 17:32:50 +0000
-Message-ID: <545903.r4782215707@nixpkgs.nixlore.dev>
-In-Reply-To: <545903@nixpkgs.nixlore.dev>
-References: <545903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.bytezap: Jailbreak to support base 4.22
+Date: Sun, 26 Jul 2026 17:33:14 +0000
+Message-ID: <546007.merged.1785087194@nixpkgs.nixlore.dev>
+In-Reply-To: <546007@nixpkgs.nixlore.dev>
+References: <546007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545903#pullrequestreview-4782215707
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546007
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-#502056 encourages _not to_ add `passthru.updateScript`.  We should revert that encouragement.  In that regard, this PR is good.
-
-However, this PR should not give `nix-update`, one updater among many, too much privilege when reverting that encouragement.
+Merged into haskell-updates as b92b966ae050e4e4eca57eafdb945aa66a74c33f.
