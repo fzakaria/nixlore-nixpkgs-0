@@ -1,27 +1,27 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "dpaulat" <dpaulat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cutefetch: init at 3.3.0
-Date: Sat, 25 Jul 2026 22:20:17 +0000
-Message-ID: <543971.rc3651162262@nixpkgs.nixlore.dev>
-In-Reply-To: <543971.rc3650979607@nixpkgs.nixlore.dev>
-References: <543971@nixpkgs.nixlore.dev> <543971.rc3650979607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] supercell-wx: 0.5.3 -> 0.6.1
+Date: Sun, 26 Jul 2026 00:29:22 +0000
+Message-ID: <543607.rc3651354618@nixpkgs.nixlore.dev>
+In-Reply-To: <543607.rc3651136723@nixpkgs.nixlore.dev>
+References: <543607@nixpkgs.nixlore.dev> <543607.rc3651136723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543971#discussion_r3651162262
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543607#discussion_r3651354618
+X-GitHub-Login: dpaulat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cutefetch/package.nix b/pkgs/by-name/cu/cutefetch/package.nix
-> @@ -0,0 +1,87 @@
+> diff --git a/pkgs/by-name/su/supercell-wx/patches/libtiff-cxx.patch b/pkgs/by-name/su/supercell-wx/patches/libtiff-cxx.patch
+> @@ -0,0 +1,22 @@
 > [...]
-> +    chmod +x "$out/bin/cutefetch"
-> +    runHook postInstall
-> +  '';
-> +
-> +  postInstall = ''
-> +    wrapProgram "$out/bin/cutefetch" \
-> +      --prefix PATH : ${lib.makeBinPath finalAttrs.buildInputs}${lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
-> +        :/usr/bin:/bin:/usr/sbin
+> + find_package(QT NAMES Qt6
+> +              COMPONENTS Gui
+> +@@ -875,7 +875,7 @@ target_link_libraries(scwx-qt PUBLIC Qt${QT_VERSION_MAJOR}::Widgets
+> +                                      qt6ct-widgets
+> +                                      SQLite::SQLite3
+> +                                      PNG::PNG
+> +-                                     TIFF::TIFF
+> ++                                     TIFF::tiffxx
 
-I don't *think* this needs to be here.  AFAIK, all three of these locations should already be on `$PATH`.
+Yes, that is my understanding, but I'm not too sure about the CMake internals. To invoke libtiff, the code uses boost::gil, which makes use of C++ template tags. Without `TIFF::tiffxx`, I get linker errors due to missing C++ symbols.
