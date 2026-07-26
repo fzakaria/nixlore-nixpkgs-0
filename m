@@ -1,19 +1,17 @@
-From: "Renna42" <Renna42@users.noreply.github.com>
+From: "immanuwell" <immanuwell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwproton-bin: dwproton-11.0-7 -> dwproton-11.0-9
-Date: Sun, 26 Jul 2026 07:08:38 +0000
-Message-ID: <545146.r4781175634@nixpkgs.nixlore.dev>
-In-Reply-To: <545146@nixpkgs.nixlore.dev>
-References: <545146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] droast: init at 1.8.0
+Date: Sun, 26 Jul 2026 07:11:39 +0000
+Message-ID: <545343.c5082491490@nixpkgs.nixlore.dev>
+In-Reply-To: <545343@nixpkgs.nixlore.dev>
+References: <545343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545146#pullrequestreview-4781175634
-X-GitHub-Login: Renna42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545343#issuecomment-5082491490
+X-GitHub-Login: immanuwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Do you also want to maintain this package?
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Renna42 <Renna42@users.noreply.github.com>
+@coolcuber yes, added myself as a maintainer
