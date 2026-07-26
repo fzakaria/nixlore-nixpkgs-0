@@ -1,15 +1,17 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] various: partially apply prefix/suffix/infix checks
-Date: Sun, 26 Jul 2026 21:46:36 +0000
-Message-ID: <543869.merged.1785102396@nixpkgs.nixlore.dev>
-In-Reply-To: <543869@nixpkgs.nixlore.dev>
-References: <543869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper-bridge-manager: 0.14.0 -> 0.15.0
+Date: Sun, 26 Jul 2026 22:18:14 +0000
+Message-ID: <543879.r4782714259@nixpkgs.nixlore.dev>
+In-Reply-To: <543879@nixpkgs.nixlore.dev>
+References: <543879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543869
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543879#pullrequestreview-4782714259
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c483d4767f023f41ef8e2eff4b0880e7d92bbc5.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
