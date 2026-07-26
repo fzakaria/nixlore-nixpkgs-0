@@ -1,13 +1,13 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nix: add systemd credential support
-Date: Sun, 26 Jul 2026 09:38:34 +0000
-Message-ID: <534307.rc3652200063@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jul 2026 10:48:00 +0000
+Message-ID: <534307.rc3652308899@nixpkgs.nixlore.dev>
 In-Reply-To: <534307.rc3453943748@nixpkgs.nixlore.dev>
 References: <534307@nixpkgs.nixlore.dev> <534307.rc3453943748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534307#discussion_r3652200063
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534307#discussion_r3652308899
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        default = ''
 > +          !include /etc/nix/provision.conf
 
-@RaitoBezarius are you fine with this? Or still prefer this being gated by an `mkEnableOption`? 
-
-the `!include` should gracefully work if the file doesn't exist. So there shouldn't be any behavioral change if we include this snippet by default as far as I know
+Fine by me, with a comment explaining this refers to sd-credentials support and has no consequence if the file doesn't exist.
