@@ -1,28 +1,24 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-07-25
-Date: Sun, 26 Jul 2026 07:24:28 +0000
-Message-ID: <545845.c5082530101@nixpkgs.nixlore.dev>
-In-Reply-To: <545845@nixpkgs.nixlore.dev>
-References: <545845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] dbeaver-bin: 26.0.5 -> 26.1.0
+Date: Sun, 26 Jul 2026 07:26:14 +0000
+Message-ID: <545868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545845#issuecomment-5082530101
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545868
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #529807.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 545845 --package linux_xanmod --package linux_xanmod_latest`
-Commit: `1e3f9e15800fb025381e31e73c21c1374af14fbf`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- linux_xanmod
-- linux_xanmod_latest
+GitHub: https://github.com/NixOS/nixpkgs/pull/545868
+base-commit: aacad802f4a205cc6331bf7017548a1ad1ed77ca
