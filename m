@@ -1,25 +1,15 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisrs: init at 0.1.23
-Date: Sun, 26 Jul 2026 23:25:36 +0000
-Message-ID: <545837.rc3653680956@nixpkgs.nixlore.dev>
-In-Reply-To: <545837.patch.1055f24e8f33@nixpkgs.nixlore.dev>
-References: <545837@nixpkgs.nixlore.dev> <545837.patch.1055f24e8f33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmms: add wayland support
+Date: Sun, 26 Jul 2026 23:28:03 +0000
+Message-ID: <545963.merged.1785108483@nixpkgs.nixlore.dev>
+In-Reply-To: <545963@nixpkgs.nixlore.dev>
+References: <545963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545837#discussion_r3653680956
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545963
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wh/whisrs/package.nix b/pkgs/by-name/wh/whisrs/package.nix
-> @@ -0,0 +1,65 @@
-> +{
-> +  lib,
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +
-> +  # nativeBuildInputs
-
-```suggestion
-```
+Merged into master as ec7e8af3d79386bc2aadf24828479e8e1114e875.
