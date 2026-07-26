@@ -1,17 +1,30 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] censor: 0.8.0 -> 0.9.1
-Date: Sun, 26 Jul 2026 12:33:31 +0000
-Message-ID: <545931.r4781737416@nixpkgs.nixlore.dev>
-In-Reply-To: <545931@nixpkgs.nixlore.dev>
-References: <545931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bbrew: 2.3.1 -> 2.3.2
+Date: Sun, 26 Jul 2026 12:33:55 +0000
+Message-ID: <545912.c5083485855@nixpkgs.nixlore.dev>
+In-Reply-To: <545912@nixpkgs.nixlore.dev>
+References: <545912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545931#pullrequestreview-4781737416
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545912#issuecomment-5083485855
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@TyceHerrman wants to merge this PR.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: TyceHerrman is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TyceHerrman is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
