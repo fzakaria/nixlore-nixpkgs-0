@@ -1,66 +1,119 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "lassulus" <git@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lib/services: fix test expectations for the reload options
-Date: Sun, 26 Jul 2026 17:11:17 +0000
-Message-ID: <546008.patch.58558fec0bbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lib/services/service: add flags and flagFormat options
+Date: Sun, 26 Jul 2026 17:11:18 +0000
+Message-ID: <546008.patch.85f295f5665e@nixpkgs.nixlore.dev>
 In-Reply-To: <546008@nixpkgs.nixlore.dev>
 References: <546008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546008/commits/58558fec0bbccdf8c9c5124d3cdbcfa5305c9850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546008/commits/85f295f5665e2d66ac5bb8af8d60e52389f8c5a6
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`process` gained `reloadCommand` and `reloadSignal`, and every service now
-carries an assertion guarding their combination, so the expected values in
-`test.nix` no longer matched.
-
-Compare only `process.argv` and only the assertions that are violated, so the
-test keeps expressing what it is about rather than restating every option.
-
-Assisted-by: Claude:claude-opus-5
+Add `process.flags` for declarative command-line flag generation
+using `lib.cli.toCommandLine`, with per-flag ordering via valueMeta.
+Add `process.flagFormat` to control flag rendering.
 ---
- lib/services/test.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ lib/services/service.nix | 81 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
 
-diff --git a/lib/services/test.nix b/lib/services/test.nix
-index 65d05ceb39e9..767a954f675f 100644
---- a/lib/services/test.nix
-+++ b/lib/services/test.nix
-@@ -91,10 +91,16 @@ let
-     ];
-   };
- 
-+  # Every service carries some assertions that hold; only the violated ones are of interest here.
-+  failures = lib.filter (a: !a.assertion);
+diff --git a/lib/services/service.nix b/lib/services/service.nix
+index 5911202547fe..63fe7a085ce5 100644
+--- a/lib/services/service.nix
++++ b/lib/services/service.nix
+@@ -49,6 +49,83 @@ in
+           This is a raw command-line that should not contain any shell escaping.
+           If expansion of environmental variables is required then use
+           a shell script or `importas` from `pkgs.execline`.
 +
-   filterEval =
-     config:
-     lib.optionalAttrs (config ? process) {
--      inherit (config) assertions warnings process;
-+      inherit (config) warnings;
-+      assertions = failures config.assertions;
-+      # Only `argv` is relevant here; `process` also carries the reload options.
-+      process = { inherit (config.process) argv; };
-     }
-     // {
-       services = lib.mapAttrs (k: filterEval) config.services;
-@@ -165,7 +171,7 @@ let
-       ];
++          When `flags` are set, the generated arguments are appended to `argv`.
++        '';
++      };
++
++      flagFormat = mkOption {
++        type = types.functionTo (types.attrsOf types.anything);
++        default = name: {
++          option = name;
++          sep = null;
++          explicitBool = false;
++        };
++        description = ''
++          Function mapping flag names to option format specs
++          for `lib.cli.toCommandLine`.
++
++          Receives the flag name and returns `{ option, sep, explicitBool, formatArg? }`.
++        '';
++        example = lib.literalExpression ''
++          name: {
++            option = name;
++            sep = "=";
++            explicitBool = false;
++          }
++        '';
++      };
++
++      flags = mkOption {
++        type = types.attrListWith {
++          elemType = types.nullOr (
++            types.oneOf [
++              types.bool
++              types.int
++              types.path
++              types.str
++            ]
++          );
++          asAttrs = true;
++        };
++        default = { };
++        description = ''
++          Flags to pass to the service process.
++          The key is the flag name (e.g. `"--port"`), the value is the flag value.
++
++          Each `name = value` pair is rendered via `lib.cli.toCommandLine`
++          using `flagFormat`.
++
++          - `null`: the flag is omitted (regardless of `flagFormat`)
++          - bool: rendered per `flagFormat.explicitBool`
++            - `explicitBool = false` (default): `true` emits the bare flag,
++              `false` is omitted
++            - `explicitBool = true`: both `true` and `false` are rendered as
++              explicit arguments via `flagFormat.formatArg`
++          - string / path / int: rendered as the option's argument, joined to the
++            option name per `flagFormat.sep` and stringified by
++            `flagFormat.formatArg`
++
++          To pass the same flag multiple times, use the list form with
++          repeated keys, e.g.
++          `[ { "--host" = "a"; } { "--host" = "b"; } ]`.
++
++          Use `lib.mkOrder` to influence ordering between flags
++          (lower = earlier, default 1000).
++
++          The generated arguments are appended to `argv`.
++        '';
++        example = lib.literalExpression ''
++          {
++            "--port" = "8080";
++            "--verbose" = true;
++            "--config" = lib.mkOrder 500 "/etc/foo.conf";
++          }
++          # or, for repeated flags:
++          [
++            { "--host" = "localhost"; }
++            { "--host" = "0.0.0.0"; }
++          ]
+         '';
+       };
  
-     assert
--      portable-lib.getAssertions [ "service1" ] exampleEval.config.services.service1 == [
-+      failures (portable-lib.getAssertions [ "service1" ] exampleEval.config.services.service1) == [
-         {
-           message = "in service1: you can't enable this for that reason";
-           assertion = false;
-@@ -177,7 +183,7 @@ let
-         "in service3.services.exclacow: The `bar' service is deprecated and will go away soon!"
-       ];
-     assert
--      portable-lib.getAssertions [ "service3" ] exampleEval.config.services.service3 == [
-+      failures (portable-lib.getAssertions [ "service3" ] exampleEval.config.services.service3) == [
-         {
-           message = "in service3.services.exclacow: you can't enable this for such reason";
-           assertion = false;
+@@ -103,5 +180,9 @@ in
+     process.reloadCommand = lib.mkIf (config.process.reloadSignal != null) (
+       lib.mkDefault "${pkgs.coreutils}/bin/kill -${config.process.reloadSignal} $MAINPID"
+     );
++
++    process.argv = lib.modules.mapDefinitionValue (
++      attr: lib.cli.toCommandLine config.process.flagFormat attr
++    ) (lib.mkMerge options.process.flags.valueMeta.definitions);
+   };
+ }
