@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dankmolot" <dankmolot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neural-amp-modeler-lv2: refactor
-Date: Sun, 26 Jul 2026 21:58:17 +0000
-Message-ID: <545062.c5085591567@nixpkgs.nixlore.dev>
-In-Reply-To: <545062@nixpkgs.nixlore.dev>
-References: <545062@nixpkgs.nixlore.dev>
+Subject: Re: stalwart_0_16: segfaults since last staging merge
+Date: Sun, 26 Jul 2026 22:03:59 +0000
+Message-ID: <545218.c5085611727@nixpkgs.nixlore.dev>
+In-Reply-To: <545218@nixpkgs.nixlore.dev>
+References: <545218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545062#issuecomment-5085591567
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545218#issuecomment-5085611727
+X-GitHub-Login: dankmolot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3192
+https://github.com/facebook/rocksdb/issues/6494 and https://github.com/facebook/rocksdb/issues/12401 seems related
