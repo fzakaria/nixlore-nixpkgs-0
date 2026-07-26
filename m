@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c2patool: 0.26.72 -> 0.27.3
-Date: Sun, 26 Jul 2026 15:27:03 +0000
-Message-ID: <545985.patch.491bb995d773@nixpkgs.nixlore.dev>
-In-Reply-To: <545985@nixpkgs.nixlore.dev>
-References: <545985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgloader: 3.6.9 -> 4.0.0-unstable
+Date: Sun, 26 Jul 2026 15:32:01 +0000
+Message-ID: <545986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545985/commits/491bb995d773c15d998a87d83c7de5dff3370891
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545986
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/c2/c2patool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Switch from common lisp pgloader to the clojure port, making it possible to drop sbcl 2.4.6 (relevant issues #544703, #496575, #491773) eventually.
+The derivation is unfortunately not deterministic.
 
-diff --git a/pkgs/by-name/c2/c2patool/package.nix b/pkgs/by-name/c2/c2patool/package.nix
-index 5bf0118ce675..5de694338d74 100644
---- a/pkgs/by-name/c2/c2patool/package.nix
-+++ b/pkgs/by-name/c2/c2patool/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "c2patool";
--  version = "0.26.72";
-+  version = "0.27.3";
- 
-   src = fetchFromGitHub {
-     owner = "contentauth";
-     repo = "c2pa-rs";
-     tag = "c2patool-v${finalAttrs.version}";
--    hash = "sha256-miK2AphIhpnbIsWa8eWrEPrdngEn6VVeq7k2m9zOGzk=";
-+    hash = "sha256-eowUxpxWS3ur/fFDz5V3zhrbZNwEE33PYesoUZk3GXE=";
-   };
- 
--  cargoHash = "sha256-/bJjrfvWNowFsf2d7vWAi7+3I/0TFMnQw7DKMyYOnNY=";
-+  cargoHash = "sha256-FAdz/NBpSXrpLFbQlpk7MWJkB/gUz4Ib5uRs+eS2Cd0=";
- 
-   # use the non-vendored openssl
-   env.OPENSSL_NO_VENDOR = 1;
+Upstream notes on v4:
+
+https://github.com/dimitri/pgloader/tree/ea152ef47711af0cc821067b95065e9f2e76c45b#version-4--clojurejvm-rewrite
+
+Assisted-by: Claude Code:claude-opus-5
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545986
+base-commit: 64ee4947e287f3fc7e58e6037568f12b056b131d
