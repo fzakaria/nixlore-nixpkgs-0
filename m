@@ -1,17 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql_18: missing oauth2 support
-Date: Sun, 26 Jul 2026 15:07:42 +0000
-Message-ID: <504158.c5084059107@nixpkgs.nixlore.dev>
-In-Reply-To: <504158@nixpkgs.nixlore.dev>
-References: <504158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bulwark: init at 1.9.0, nixos/bulwark: init, nixos/tests/bulwark: add bulwark test
+Date: Sun, 26 Jul 2026 20:09:56 +0000
+Message-ID: <504200.c5085192321@nixpkgs.nixlore.dev>
+In-Reply-To: <504200@nixpkgs.nixlore.dev>
+References: <504200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504158#issuecomment-5084059107
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-5085192321
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately the example given in the OP is not reproducible without real access to a PostgreSQL server with OAuth.
+I'm running this module to try it out. 
+My setup uses OIDC for users, but not setting `services.bulwark.admin` errors with:
 
-Is it possible to share an independent reproducer, ideally as a NixOS VM test?
+ ```
+   The option `services.bulwark.admin.passwordHashFile' was accessed but has no value defined.
+ ```
+
+For a pure OIDC (`oauth.only = true`) setup the admin dashboard isn't used at all, so it'd be nice to run without inventing an admin credential. Is there a good reason to not make it optional to set this?
