@@ -1,27 +1,30 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] top-level/by-name-overlay: don't set _internalCallByNamePackageFile attr
-Date: Sun, 26 Jul 2026 20:56:59 +0000
-Message-ID: <546052.rc3653416645@nixpkgs.nixlore.dev>
-In-Reply-To: <546052.patch.b6b6e6c98122@nixpkgs.nixlore.dev>
-References: <546052@nixpkgs.nixlore.dev> <546052.patch.b6b6e6c98122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: disable NCCL per default as it fails to compile since the last update
+Date: Sun, 26 Jul 2026 20:57:02 +0000
+Message-ID: <546053.c5085363290@nixpkgs.nixlore.dev>
+In-Reply-To: <546053@nixpkgs.nixlore.dev>
+References: <546053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052#discussion_r3653416645
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546053#issuecomment-5085363290
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
-> @@ -45,14 +41,4 @@ let
-> [...]
-> -  # It achieves that with an overlay that modifies both `callPackage` and this attribute to signal whether `callPackage` is used
-> -  # and whether it's defined by this file here or `all-packages.nix`.
-> -  # TODO: This can be removed once `pkgs/by-name` can handle custom `callPackage` arguments without `all-packages.nix` (or any other way of achieving the same result).
-> -  # Because at that point the code in ./stage.nix can be changed to not allow definitions in `all-packages.nix` to override ones from `pkgs/by-name` anymore and throw an error if that happens instead.
-> -  _internalCallByNamePackageFile = flip self.callPackage { };
-> -}
-> -// mapAttrs (name: self._internalCallByNamePackageFile) packageFiles
-> +self: super: mapAttrs (_name: pkg: self.callPackage pkg { }) packageFiles
+Its onnxruntime when NCCL is enabled.
 
-_Technically_, not using `flip` here is a performance regression, as it allocates the memory for `{}` every time. Not a big deal, though.
+The last log lines related to the failures:
+
+```
+[ 88%] Building CXX object CMakeFiles/onnxruntime_providers_cuda.dir/build/source/onnxruntime/contrib_ops/cuda/collective/sharding.cc.o
+In file included from /build/source/onnxruntime/contrib_ops/cuda/collective/sharded_moe.cc:10:
+/build/source/onnxruntime/contrib_ops/cuda/collective/sharded_moe.h:6:10: fatal error: contrib_ops/cuda/moe/ft_moe/moe_kernel.h: No such file or directory
+    6 | #include "contrib_ops/cuda/moe/ft_moe/moe_kernel.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [CMakeFiles/onnxruntime_providers_cuda.dir/build.make:5365: CMakeFiles/onnxruntime_providers_cuda.dir/build/source/onnxruntime/contrib_ops/cuda/collective/sharded_moe.cc.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:1504: CMakeFiles/onnxruntime_providers_cuda.dir/all] Error 2
+make: *** [Makefile:146: all] Error 2
+```
