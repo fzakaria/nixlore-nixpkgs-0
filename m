@@ -1,15 +1,27 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fnox: 1.31.0 -> 1.31.1
-Date: Sun, 26 Jul 2026 20:46:23 +0000
-Message-ID: <546034.merged.1785098783@nixpkgs.nixlore.dev>
-In-Reply-To: <546034@nixpkgs.nixlore.dev>
-References: <546034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] top-level/by-name-overlay: don't set _internalCallByNamePackageFile attr
+Date: Sun, 26 Jul 2026 20:56:59 +0000
+Message-ID: <546052.rc3653416645@nixpkgs.nixlore.dev>
+In-Reply-To: <546052.patch.b6b6e6c98122@nixpkgs.nixlore.dev>
+References: <546052@nixpkgs.nixlore.dev> <546052.patch.b6b6e6c98122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546034
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052#discussion_r3653416645
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03b47e1817e3752ffd314cb7f5ced6492b8a9dd0.
+> diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
+> @@ -45,14 +41,4 @@ let
+> [...]
+> -  # It achieves that with an overlay that modifies both `callPackage` and this attribute to signal whether `callPackage` is used
+> -  # and whether it's defined by this file here or `all-packages.nix`.
+> -  # TODO: This can be removed once `pkgs/by-name` can handle custom `callPackage` arguments without `all-packages.nix` (or any other way of achieving the same result).
+> -  # Because at that point the code in ./stage.nix can be changed to not allow definitions in `all-packages.nix` to override ones from `pkgs/by-name` anymore and throw an error if that happens instead.
+> -  _internalCallByNamePackageFile = flip self.callPackage { };
+> -}
+> -// mapAttrs (name: self._internalCallByNamePackageFile) packageFiles
+> +self: super: mapAttrs (_name: pkg: self.callPackage pkg { }) packageFiles
+
+_Technically_, not using `flip` here is a performance regression, as it allocates the memory for `{}` every time. Not a big deal, though.
