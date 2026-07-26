@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moon: 2.3.2 -> 2.4.5
-Date: Fri, 17 Jul 2026 14:47:54 +0000
-Message-ID: <492984.c5004469575@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jul 2026 18:32:58 +0000
+Message-ID: <492984.c5084833117@nixpkgs.nixlore.dev>
 In-Reply-To: <492984@nixpkgs.nixlore.dev>
 References: <492984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492984#issuecomment-5004469575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492984#issuecomment-5084833117
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for moon is: Task runner and repo management tool for the web e
 
 meta.homepage for moon is: https://github.com/moonrepo/moon
 
-meta.changelog for moon is: https://github.com/moonrepo/moon/releases/tag/v2.4.3
+meta.changelog for moon is: https://github.com/moonrepo/moon/releases/tag/v2.4.5
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for moon is: https://github.com/moonrepo/moon/releases/tag/v2.4.3
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2.4.3 with grep in /nix/store/yi6w6vw82rqaq8yqfzw12fhskkg42r1a-moon-2.4.3
-- found 2.4.3 in filename of file in /nix/store/yi6w6vw82rqaq8yqfzw12fhskkg42r1a-moon-2.4.3
+- found 2.4.5 with grep in /nix/store/svgx8lm32gbwmjmn4z1b76pw7xrm047c-moon-2.4.5
+- found 2.4.5 in filename of file in /nix/store/svgx8lm32gbwmjmn4z1b76pw7xrm047c-moon-2.4.5
 
 ---
 
@@ -53,7 +53,7 @@ moon
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/yi6w6vw82rqaq8yqfzw12fhskkg42r1a-moon-2.4.3 \
+nix-store -r /nix/store/svgx8lm32gbwmjmn4z1b76pw7xrm047c-moon-2.4.5 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A moon https://github.com/r-ryantm/nixpkgs/archive/b488e7b2e7896739fc48ae1efa8d297c058108f6.tar.gz
+nix-build -A moon https://github.com/r-ryantm/nixpkgs/archive/a16079d27906f1938cab0ddc36362260a0d275d6.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/b488e7b2e7896739fc48ae1efa8d297c058108f6#moon
+nix build github:r-ryantm/nixpkgs/a16079d27906f1938cab0ddc36362260a0d275d6#moon
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/yi6w6vw82rqaq8yqfzw12fhskkg42r1a-moon-2.4.3
-ls -la /nix/store/yi6w6vw82rqaq8yqfzw12fhskkg42r1a-moon-2.4.3/bin
+ls -la /nix/store/svgx8lm32gbwmjmn4z1b76pw7xrm047c-moon-2.4.5
+ls -la /nix/store/svgx8lm32gbwmjmn4z1b76pw7xrm047c-moon-2.4.5/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `b488e7b2e7896739fc48ae1efa8d297c058108f6`
+Commit: `a16079d27906f1938cab0ddc36362260a0d275d6`
 
 ---
 ### `x86_64-linux`
