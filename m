@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.jose-jwt: use crypton 1.1 and ram
-Date: Sun, 26 Jul 2026 14:53:29 +0000
-Message-ID: <545887.closed.1785077609@nixpkgs.nixlore.dev>
-In-Reply-To: <545887@nixpkgs.nixlore.dev>
-References: <545887@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: niri
+Date: Sun, 26 Jul 2026 14:54:35 +0000
+Message-ID: <545976.c5084010323@nixpkgs.nixlore.dev>
+In-Reply-To: <545976@nixpkgs.nixlore.dev>
+References: <545976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545887
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545976#issuecomment-5084010323
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+broken by https://github.com/NixOS/nixpkgs/pull/545480. maybe need to init a `libdisplay-info_0_3`, like we currently have `libdisplay-info_0_2`.
