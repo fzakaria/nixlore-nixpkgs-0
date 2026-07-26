@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypaper-engine: init at 3.0.0
-Date: Thu, 23 Jul 2026 17:53:24 +0000
-Message-ID: <527401.c5061629879@nixpkgs.nixlore.dev>
-In-Reply-To: <527401@nixpkgs.nixlore.dev>
-References: <527401@nixpkgs.nixlore.dev>
+Subject: Re: steam: compatibility tools missing fonts - displays missing character squares
+Date: Sun, 26 Jul 2026 02:14:50 +0000
+Message-ID: <527373.c5081573935@nixpkgs.nixlore.dev>
+In-Reply-To: <527373@nixpkgs.nixlore.dev>
+References: <527373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527401#issuecomment-5061629879
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527373#issuecomment-5081573935
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3176
+Not sure if this still needs to be kept open. I will add a +1 for this issue https://github.com/NixOS/nixpkgs/issues/57780 and close out.
