@@ -1,27 +1,15 @@
-From: "enjeck" <enjeck@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] doc: apply styleguide to the Haskell languages-frameworks section
-Date: Sun, 26 Jul 2026 14:07:34 +0000
-Message-ID: <543687.rc3652663580@nixpkgs.nixlore.dev>
-In-Reply-To: <543687.rc3620579323@nixpkgs.nixlore.dev>
-References: <543687@nixpkgs.nixlore.dev> <543687.rc3620579323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: 2.6.0 -> 2.8.0
+Date: Sun, 26 Jul 2026 15:57:04 +0000
+Message-ID: <543772.c5084239843@nixpkgs.nixlore.dev>
+In-Reply-To: <543772@nixpkgs.nixlore.dev>
+References: <543772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543687#discussion_r3652663580
-X-GitHub-Login: enjeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543772#issuecomment-5084239843
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-> @@ -1,204 +1,161 @@
-> [...]
-> +Development environments come with trade-offs. See [](#haskell-limitations) for the constraints.
-> +
-> +## Quick start {#haskell-quick-start}
-> +
-> +Install a Haskell package:
-> +
-> +```console
-> +$ nix-shell -p haskellPackages.lens
-
-I removed this part to make the PR smaller. But to be sure I understand, the right thing to do would have been `nix-shell -p "haskellPackages.ghcWithPackages (ps: [ ps.lens ])"` ? I assumed this was right and could replace "ghcWithPackages" because when I ran `nix-shell -p haskellPackages.lens` locally, there was no error @sternenseemann
+I've changed my mind let's just mark it broken and maybe create an issue in the repo so that hopefully someone will have capacity to sort it out?
