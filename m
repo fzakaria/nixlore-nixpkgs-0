@@ -1,19 +1,23 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] navidromePlugins: refactor to add buildNavidromeRustPlugin; lyrics-plugin: init at 8.1.0
-Date: Sun, 26 Jul 2026 10:03:00 +0000
-Message-ID: <541813.r4781427479@nixpkgs.nixlore.dev>
-In-Reply-To: <541813@nixpkgs.nixlore.dev>
-References: <541813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.changefinder: drop
+Date: Sun, 26 Jul 2026 11:28:29 +0000
+Message-ID: <541974.rc3652376327@nixpkgs.nixlore.dev>
+In-Reply-To: <541974.rc3651393365@nixpkgs.nixlore.dev>
+References: <541974@nixpkgs.nixlore.dev> <541974.rc3651393365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541813#pullrequestreview-4781427479
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541974#discussion_r3652376327
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/changefinder/default.nix b/pkgs/development/python-modules/changefinder/default.nix
+> @@ -11,7 +11,7 @@
+>  
+>  buildPythonPackage {
+>    pname = "changefinder";
+> -  version = "unstable-2024-03-24";
+> +  version = "0.1";
 
-@tebriel this one is a great addition! Could you please solve the conflicts and maybe already add [latest release](https://github.com/J0R6IT0/navidrome-lyrics-plugin/releases)?
-
-Also lyrics is misspelled in the name of the PR ;)
+yeah it's very questionnable, i was not sure what to use
