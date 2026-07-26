@@ -1,17 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-26.05] nextcloud: 32.0.12 -> 32.0.13, 33.0.6 -> 33.0.7, 34.0.1 -> 34.0.2
-Date: Sun, 26 Jul 2026 09:18:36 +0000
-Message-ID: <545874.r4781358136@nixpkgs.nixlore.dev>
-In-Reply-To: <545874@nixpkgs.nixlore.dev>
-References: <545874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-insta: 1.47.2 -> 1.48.0
+Date: Sun, 26 Jul 2026 09:18:48 +0000
+Message-ID: <545819.c5082873239@nixpkgs.nixlore.dev>
+In-Reply-To: <545819@nixpkgs.nixlore.dev>
+References: <545819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545874#pullrequestreview-4781358136
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545819#issuecomment-5082873239
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
