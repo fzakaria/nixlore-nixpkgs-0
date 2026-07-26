@@ -1,19 +1,26 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix segger jlink update script and update
-Date: Sat, 25 Jul 2026 22:28:42 +0000
-Message-ID: <534231.r4780331681@nixpkgs.nixlore.dev>
-In-Reply-To: <534231@nixpkgs.nixlore.dev>
-References: <534231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: add systemd credential support
+Date: Sun, 26 Jul 2026 09:38:34 +0000
+Message-ID: <534307.rc3652200063@nixpkgs.nixlore.dev>
+In-Reply-To: <534307.rc3453943748@nixpkgs.nixlore.dev>
+References: <534307@nixpkgs.nixlore.dev> <534307.rc3453943748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534231#pullrequestreview-4780331681
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534307#discussion_r3652200063
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+> @@ -153,7 +153,9 @@ in
+>  
+>        extraOptions = mkOption {
+>          type = types.lines;
+> -        default = "";
+> +        default = ''
+> +          !include /etc/nix/provision.conf
 
-Built and did some basic testing. Looks good 👍
+@RaitoBezarius are you fine with this? Or still prefer this being gated by an `mkEnableOption`? 
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+the `!include` should gracefully work if the file doesn't exist. So there shouldn't be any behavioral change if we include this snippet by default as far as I know
