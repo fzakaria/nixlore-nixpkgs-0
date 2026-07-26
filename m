@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemminx: remove unused pcre dependency
-Date: Sun, 26 Jul 2026 08:19:58 +0000
-Message-ID: <545764.r4781270253@nixpkgs.nixlore.dev>
-In-Reply-To: <545764@nixpkgs.nixlore.dev>
-References: <545764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rc: fix version scheme
+Date: Sun, 26 Jul 2026 08:20:30 +0000
+Message-ID: <545794.merged.1785054030@nixpkgs.nixlore.dev>
+In-Reply-To: <545794@nixpkgs.nixlore.dev>
+References: <545794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545764#pullrequestreview-4781270253
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545794
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-pcre in a script runtime input is almost never necessary, and certainly not here. ty
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Merged into master as 6c9b82f71b5c270e5ae70db75e783080125f2c31.
