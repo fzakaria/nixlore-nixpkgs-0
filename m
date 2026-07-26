@@ -1,27 +1,37 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos: drop `x86_64-darwin` support
-Date: Sun, 26 Jul 2026 15:52:41 +0000
-Message-ID: <535511.rc3652860051@nixpkgs.nixlore.dev>
-In-Reply-To: <535511.rc3619780157@nixpkgs.nixlore.dev>
-References: <535511@nixpkgs.nixlore.dev> <535511.rc3619780157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat: 11.0.22 -> 11.0.24
+Date: Sun, 26 Jul 2026 22:06:22 +0000
+Message-ID: <535542.r4782696412@nixpkgs.nixlore.dev>
+In-Reply-To: <535542@nixpkgs.nixlore.dev>
+References: <535542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535511#discussion_r3652860051
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535542#pullrequestreview-4782696412
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/qemu-common.nix b/nixos/lib/qemu-common.nix
-> @@ -46,15 +46,10 @@ rec {
-> [...]
->          riscv32-linux = "${qemuPkg}/bin/qemu-system-riscv32 -machine virt";
->          riscv64-linux = "${qemuPkg}/bin/qemu-system-riscv64 -machine virt";
-> -        x86_64-darwin = "${qemuPkg}/bin/qemu-system-x86_64 -machine accel=${accel "kvm"} -cpu max";
->        };
->        otherHostGuestMatrix = {
->          aarch64-darwin = {
->            aarch64-linux = "${qemuPkg}/bin/qemu-system-aarch64 -machine virt,gic-version=2,accel=${accel "hvf"} -cpu max";
-> -          inherit (otherHostGuestMatrix.x86_64-darwin) x86_64-linux;
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/545991 created a PR to restore this line, but someone with a mac need to test it.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535542`
+Commit: `322b9e93891d6bd08369eb232aed36557f39af01`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tomcat (tomcat11)
+
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tomcat
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
