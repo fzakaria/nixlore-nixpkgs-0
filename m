@@ -1,44 +1,30 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "gitlab-container-registry: 4.39.0 -> 4.40.2"
-Date: Sun, 26 Jul 2026 14:46:09 +0000
-Message-ID: <545979.patch.2cf9acd6475d@nixpkgs.nixlore.dev>
-In-Reply-To: <545979@nixpkgs.nixlore.dev>
-References: <545979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: sdk-v0.0.5-unstable-2026-07-17 -> sdk-v0.0.5-unstable-2026-07-26
+Date: Sun, 26 Jul 2026 14:51:52 +0000
+Message-ID: <545844.c5084000253@nixpkgs.nixlore.dev>
+In-Reply-To: <545844@nixpkgs.nixlore.dev>
+References: <545844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545979/commits/2cf9acd6475d41fb2b4c2aba050a30c5c8234ac6
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545844#issuecomment-5084000253
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlab-container-registry/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@delafthi wants to merge this PR.
 
-diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
-index 01f8f222233e..6f7021ae3974 100644
---- a/pkgs/by-name/gi/gitlab-container-registry/package.nix
-+++ b/pkgs/by-name/gi/gitlab-container-registry/package.nix
-@@ -6,7 +6,7 @@
- 
- buildGo125Module rec {
-   pname = "gitlab-container-registry";
--  version = "4.40.2";
-+  version = "4.39.0";
-   rev = "v${version}-gitlab";
- 
-   # nixpkgs-update: no auto update
-@@ -14,10 +14,10 @@ buildGo125Module rec {
-     owner = "gitlab-org";
-     repo = "container-registry";
-     inherit rev;
--    hash = "sha256-k94uEM2VoOtdFRXWm6CDmeRt8LMXSNegRGes3ZKPg0I=";
-+    hash = "sha256-7dGKV2Pc3OPdM4OZqYjp3B9/s6DHtPvrqcWnWb3wHYw=";
-   };
- 
--  vendorHash = "sha256-MD98JYwTo/t5/E7clIlUfjmv8t7nDPpVElbuYDRjMMc=";
-+  vendorHash = "sha256-s08LsgYZTRJm0sWkbEUsmTYGkfb/5PJl9o9ozY1KOms=";
- 
-   excludedPackages = [
-     "devvm/*"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: delafthi is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
