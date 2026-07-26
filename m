@@ -1,15 +1,27 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.711.0 -> 2026.726.0
-Date: Sun, 26 Jul 2026 12:15:07 +0000
-Message-ID: <545927.merged.1785068107@nixpkgs.nixlore.dev>
-In-Reply-To: <545927@nixpkgs.nixlore.dev>
-References: <545927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: 1.2.0 -> 2.0.0
+Date: Sun, 26 Jul 2026 12:15:24 +0000
+Message-ID: <545915.c5083421127@nixpkgs.nixlore.dev>
+In-Reply-To: <545915@nixpkgs.nixlore.dev>
+References: <545915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545927
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545915#issuecomment-5083421127
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d85e7a50ce7f8b6bb94dbdf37023ad8f4a8f849.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545915`
+Commit: `e886813ca78ec0caa1b94f18f07b3a76c24ba80e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- himalaya
