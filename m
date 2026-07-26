@@ -1,53 +1,37 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pqrs: modernize
-Date: Sun, 26 Jul 2026 21:45:57 +0000
-Message-ID: <546084.patch.cb93ffd5fafe@nixpkgs.nixlore.dev>
-In-Reply-To: <546084@nixpkgs.nixlore.dev>
-References: <546084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u3-tool: modernize
+Date: Sun, 26 Jul 2026 21:46:33 +0000
+Message-ID: <546073.rc3653505150@nixpkgs.nixlore.dev>
+In-Reply-To: <546073.patch.75417cf0ff12@nixpkgs.nixlore.dev>
+References: <546073@nixpkgs.nixlore.dev> <546073.patch.75417cf0ff12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546084/commits/cb93ffd5fafe27cfcc9c2fdf3109aec853ee140e
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546073#discussion_r3653505150
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/pq/pqrs/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/u3/u3-tool/package.nix b/pkgs/by-name/u3/u3-tool/package.nix
+> @@ -10,13 +10,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +
+>    enableParallelBuilding = true;
+>  
+>    src = fetchFromGitHub {
+>      # original sourceforge mirror does not provide direct access to tag 1.0
+>      owner = "marcusrugger";
+>      repo = "u3-tool";
+> -    rev = "${finalAttrs.pname}-${finalAttrs.version}";
 
-diff --git a/pkgs/by-name/pq/pqrs/package.nix b/pkgs/by-name/pq/pqrs/package.nix
-index c115bac72a31..94d58ec90634 100644
---- a/pkgs/by-name/pq/pqrs/package.nix
-+++ b/pkgs/by-name/pq/pqrs/package.nix
-@@ -2,21 +2,27 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pqrs";
-   version = "0.3.2";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "manojkarthick";
-     repo = "pqrs";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-0oSSoGZga0OGAKUNsLmKkUl8N1l0pVi4KIqrKJbeVVU=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-0oSSoGZga0OGAKUNsLmKkUl8N1l0pVi4KIqrKJbeVVU=";
-   };
- 
-   cargoHash = "sha256-P3yTmECj0K0mjWUiWlQCwuQVbnbVR1xFV5cE8Uo3U90=";
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "CLI tool to inspect Parquet files";
-     mainProgram = "pqrs";
+not sure why this was changed but tag is called u3-tool-1.0:
+
+```
+
+trying https://github.com/marcusrugger/u3-tool/archive/refs/tags/u3-tools-1.0.tar.gz
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+curl: (22) The requested URL returned error: 404
+```
