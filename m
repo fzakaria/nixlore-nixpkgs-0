@@ -1,53 +1,92 @@
-From: "attoknot" <attoknot@users.noreply.github.com>
+From: "nanoknot" <nanoknot2@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hunspellDicts.fr-*: 5.3 -> 7.7, dicollecte.org -> grammalecte.net; fr-moderne: remove
-Date: Sun, 26 Jul 2026 23:41:41 +0000
-Message-ID: <546121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hunspellDicts.fr-*: 5.3 -> 7.7, dicollecte.org -> grammalecte.net
+Date: Sun, 26 Jul 2026 23:41:42 +0000
+Message-ID: <546121.patch.922f1e2b5d30@nixpkgs.nixlore.dev>
+In-Reply-To: <546121@nixpkgs.nixlore.dev>
+References: <546121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546121/commits/922f1e2b5d30fdfca3c215ebde8c33f1d252cc5d
 X-GitHub-Login: attoknot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated french hunspell dictionaries. Now it fetches them from grammalecte.net instead of dicollecte.org because the website is gone. Closes #480639
-
-- hunspellDicts.fr-*: 5.3 -> 7.7
-- hunspellDicts.fr-moderne: remove
-- Update ibus-typing-booster's default dictionary list: switch from fr-moderne to fr-classique
-
-The readme the old dictionary says that classique is a superset of moderne, so it shouldn't cause many problems. The readme of both the old and the new dictionary recommends using classique.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`. (none)
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality. (none)
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. (no binary files)
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes (not applicable)
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Switch to Grammalecte because Dicollecte is defunct. See #480639
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546121
-base-commit: a986d397d7e52f53dac4700bfd3e066025913d55
+ pkgs/by-name/hu/hunspell/dictionaries.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/hu/hunspell/dictionaries.nix b/pkgs/by-name/hu/hunspell/dictionaries.nix
+index 9ca7e0e7a303..d23a0a9dd674 100644
+--- a/pkgs/by-name/hu/hunspell/dictionaries.nix
++++ b/pkgs/by-name/hu/hunspell/dictionaries.nix
+@@ -146,7 +146,7 @@ let
+       '';
+     };
+ 
+-  mkDictFromDicollecte =
++  mkDictFromGrammalecte =
+     {
+       shortName,
+       shortDescription,
+@@ -156,17 +156,17 @@ let
+     }:
+     mkDict rec {
+       inherit dictFileName;
+-      version = "5.3";
+-      pname = "hunspell-dict-${shortName}-dicollecte";
++      version = "7.7";
++      pname = "hunspell-dict-${shortName}-grammalecte";
+       readmeFile = "README_dict_fr.txt";
+       src = fetchurl {
+-        url = "http://www.dicollecte.org/download/fr/hunspell-french-dictionaries-v${version}.zip";
+-        sha256 = "0ca7084jm7zb1ikwzh1frvpb97jn27i7a5d48288h2qlfp068ik0";
++        url = "https://www.grammalecte.net/dic/hunspell-french-dictionaries-v${version}.zip";
++        sha256 = "sha256-RDFNmS+UtGWMMahu8jUXJKQwZ1MbCvNkP5G/AiDu5hY=";
+       };
+       meta = {
+         inherit longDescription;
+-        description = "Hunspell dictionary for ${shortDescription} from Dicollecte";
+-        homepage = "https://www.dicollecte.org/home.php?prj=fr";
++        description = "Hunspell dictionary for ${shortDescription} from Grammalecte";
++        homepage = "https://www.grammalecte.net";
+         license = lib.licenses.mpl20;
+         maintainers = with lib.maintainers; [ renzo ];
+         platforms = lib.platforms.all;
+@@ -628,7 +628,7 @@ rec {
+ 
+   # FRENCH
+ 
+-  fr-any = mkDictFromDicollecte {
++  fr-any = mkDictFromGrammalecte {
+     shortName = "fr-any";
+     dictFileName = "fr-toutesvariantes";
+     shortDescription = "French (any variant)";
+@@ -638,7 +638,7 @@ rec {
+     '';
+   };
+ 
+-  fr-classique = mkDictFromDicollecte {
++  fr-classique = mkDictFromGrammalecte {
+     shortName = "fr-classique";
+     dictFileName = "fr-classique";
+     shortDescription = "French (classic)";
+@@ -649,7 +649,7 @@ rec {
+     '';
+   };
+ 
+-  fr-moderne = mkDictFromDicollecte {
++  fr-moderne = mkDictFromGrammalecte {
+     shortName = "fr-moderne";
+     dictFileName = "fr-moderne";
+     shortDescription = "French (modern)";
+@@ -661,7 +661,7 @@ rec {
+     isDefault = true;
+   };
+ 
+-  fr-reforme1990 = mkDictFromDicollecte {
++  fr-reforme1990 = mkDictFromGrammalecte {
+     shortName = "fr-reforme1990";
+     dictFileName = "fr-reforme1990";
+     shortDescription = "French (1990 reform)";
