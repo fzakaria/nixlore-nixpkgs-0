@@ -1,25 +1,32 @@
-From: "tristanqtn" <tristanqtn@users.noreply.github.com>
+From: "tristanqtn" <tristan.querton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] exegol: refactor
-Date: Sun, 26 Jul 2026 12:32:46 +0000
-Message-ID: <545934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] exegol: refactor
+Date: Sun, 26 Jul 2026 12:32:47 +0000
+Message-ID: <545934.patch.0438a7b8094c@nixpkgs.nixlore.dev>
+In-Reply-To: <545934@nixpkgs.nixlore.dev>
+References: <545934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545934/commits/0438a7b8094c8e19e52ac454472518e269ed7b5f
 X-GitHub-Login: tristanqtn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-- Bump `exegol` to [5.1.11](https://github.com/ThePorgs/Exegol/releases/tag/5.1.11).
-- Upstream also tightened the `docker` dependency pin (`docker~=7.1.0`) and now requires `tzlocal` unconditionally on all platforms rather than only non-Linux, so `pythonRelaxDeps`/`dependencies` are updated to match.
-- Add myself (`tristanqtn`) as a co-maintainer.
-
-## Things done
-- Built on platform(s): x86_64-linux
-- Tested the built binary reports the correct version: `exegol version` -> `v5.1.11`
-- Ran `nixfmt` on the changed files
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545934
-base-commit: 8ff36cc4da2caa4e7c81d7321dae5fa0cb3a4d0d
+ pkgs/by-name/ex/exegol/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ex/exegol/package.nix b/pkgs/by-name/ex/exegol/package.nix
+index a4e3026ab0cf..d3ac55b8d445 100644
+--- a/pkgs/by-name/ex/exegol/package.nix
++++ b/pkgs/by-name/ex/exegol/package.nix
+@@ -50,8 +50,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   pythonImportsCheck = [ "exegol" ];
+ 
+-  # No relevant python tests nor --version flag
+-  doCheck = false;
++  doCheck = true;
+ 
+   meta = {
+     description = "Fully featured and community-driven hacking environment";
