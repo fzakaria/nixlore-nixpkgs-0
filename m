@@ -1,10 +1,12 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.org: update src hash
-Date: Sun, 26 Jul 2026 14:13:33 +0000
-Message-ID: <545964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.org: update src hash
+Date: Sun, 26 Jul 2026 14:13:34 +0000
+Message-ID: <545964.patch.7492b063a3b4@nixpkgs.nixlore.dev>
+In-Reply-To: <545964@nixpkgs.nixlore.dev>
+References: <545964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545964/commits/7492b063a3b4e7b0184f9784a9751a38bea3ed77
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,39 +17,20 @@ The tarball metadata and content about date are changed.
 See https://github.com/NixOS/nixpkgs/issues/545949
 
 Fixes: #545949
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545964
-base-commit: e013e5eff0ac901bac2e9c85d860bcc3ae53fd31
+ .../editors/emacs/elisp-packages/elpa-generated.nix             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
+index 95b2b716ab6d..59ed7d50f97e 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
+@@ -6648,7 +6648,7 @@
+       version = "9.8.7";
+       src = fetchurl {
+         url = "https://elpa.gnu.org/packages/org-9.8.7.tar";
+-        sha256 = "1y7sf3p9jqkfw8k6wddy2p9hfskiq4a5hkx8sq39dgb4sri6v03d";
++        sha256 = "1pxljdl67f3lajsafrwb46dc4wgy3kd6x3g4n2hkdab915xkqlnr";
+       };
+       packageRequires = [ ];
+       meta = {
