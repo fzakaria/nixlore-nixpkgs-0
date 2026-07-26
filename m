@@ -1,15 +1,31 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodejs_24: fd tracking warnings ("opened in unmanaged mode twice") on aarch64-darwin due to libcxx 21 change
-Date: Fri, 24 Jul 2026 07:33:28 +0000
-Message-ID: <536039.c5067343696@nixpkgs.nixlore.dev>
-In-Reply-To: <536039@nixpkgs.nixlore.dev>
-References: <536039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat9: 9.0.118 -> 9.0.120
+Date: Sun, 26 Jul 2026 22:18:48 +0000
+Message-ID: <535916.r4782715012@nixpkgs.nixlore.dev>
+In-Reply-To: <535916@nixpkgs.nixlore.dev>
+References: <535916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536039#issuecomment-5067343696
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535916#pullrequestreview-4782715012
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: Hydra has built the patched version on both stable and unstable channels
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535916`
+Commit: `3016353d3ab187ae71442c0316aaa74374c4b891`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tomcat9
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
