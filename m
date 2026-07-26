@@ -1,47 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onnxruntime: disable NCCL per default as it fails to compile since the last update
-Date: Sun, 26 Jul 2026 20:15:28 +0000
-Message-ID: <546053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onnxruntime: disable NCCL per default as it fails to compile since the last update
+Date: Sun, 26 Jul 2026 20:15:29 +0000
+Message-ID: <546053.patch.a9bd0db5fbb7@nixpkgs.nixlore.dev>
+In-Reply-To: <546053@nixpkgs.nixlore.dev>
+References: <546053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546053/commits/a9bd0db5fbb77f471bf1f21ced347b1e9828221e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546053
-base-commit: 298ab705fd9e13321f4551ba9b092a08306e8d49
+ pkgs/by-name/on/onnxruntime/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+index b1a972d4d220..9cd81cb98993 100644
+--- a/pkgs/by-name/on/onnxruntime/package.nix
++++ b/pkgs/by-name/on/onnxruntime/package.nix
+@@ -24,7 +24,12 @@
+   darwinMinVersionHook,
+   pythonSupport ? (stdenv.buildPlatform.canExecute stdenv.hostPlatform),
+   cudaSupport ? config.cudaSupport,
+-  ncclSupport ? cudaSupport && cudaPackages.nccl.meta.available,
++  # CUDA+NCCL fail to compile since 1.27.0
++  # onnxruntime> /build/source/onnxruntime/contrib_ops/cuda/collective/sharded_moe.h:6:10: fatal error: contrib_ops/cuda/moe/ft_moe/moe_kernel.h: No such file or directory
++  # onnxruntime>     6 | #include "contrib_ops/cuda/moe/ft_moe/moe_kernel.h"
++  # onnxruntime>       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++  # onnxruntime> compilation terminated
++  ncclSupport ? cudaSupport && cudaPackages.nccl.meta.available && false,
+   openvinoSupport ? stdenv.isLinux,
+   rocmSupport ? config.rocmSupport,
+   coremlSupport ? stdenv.hostPlatform.isDarwin,
