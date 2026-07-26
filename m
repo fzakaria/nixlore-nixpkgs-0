@@ -1,17 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcloud: 2.1.1 -> 2.2.1
-Date: Sun, 26 Jul 2026 16:33:37 +0000
-Message-ID: <545464.r4782151221@nixpkgs.nixlore.dev>
-In-Reply-To: <545464@nixpkgs.nixlore.dev>
-References: <545464@nixpkgs.nixlore.dev>
+Subject: Re: JetBrains IDEs: security issues < 2026.2
+Date: Sun, 26 Jul 2026 16:35:28 +0000
+Message-ID: <545332.closed.1785083728@nixpkgs.nixlore.dev>
+In-Reply-To: <545332@nixpkgs.nixlore.dev>
+References: <545332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545464#pullrequestreview-4782151221
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545332
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+Closed.
