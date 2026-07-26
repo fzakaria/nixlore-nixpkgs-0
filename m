@@ -1,17 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmbd: 0.14.1 -> 0.15.0
-Date: Sun, 26 Jul 2026 18:44:16 +0000
-Message-ID: <546018.r4782355679@nixpkgs.nixlore.dev>
-In-Reply-To: <546018@nixpkgs.nixlore.dev>
-References: <546018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: fix segfaults and test timeout on darwin
+Date: Sun, 26 Jul 2026 18:47:47 +0000
+Message-ID: <545925.c5084887152@nixpkgs.nixlore.dev>
+In-Reply-To: <545925@nixpkgs.nixlore.dev>
+References: <545925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546018#pullrequestreview-4782355679
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545925#issuecomment-5084887152
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+I think I prefer this PR to tweaking linker options at Sage build time. Feels a bit funny to build eclib (say) with one version of NTL and then link it with another.
