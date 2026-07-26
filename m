@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
-Date: Sun, 26 Jul 2026 20:03:50 +0000
-Message-ID: <544859.c5085169346@nixpkgs.nixlore.dev>
-In-Reply-To: <544859@nixpkgs.nixlore.dev>
-References: <544859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastmail-desktop: 1.4.0 -> 1.7.0 (linux), 1.7.1 (darwin)
+Date: Sun, 26 Jul 2026 20:05:53 +0000
+Message-ID: <544808.c5085177327@nixpkgs.nixlore.dev>
+In-Reply-To: <544808@nixpkgs.nixlore.dev>
+References: <544808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#issuecomment-5085169346
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544808#issuecomment-5085177327
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had quite some trouble with the last staging-next merge, lets hope I can finally deploy it and test it now 🙈
+The 1.4.0 AppImage is now also offline for x86_64-linux https://dl.fastmailcdn.com/desktop/production/linux/x64/com.fastmail.Fastmail-1.4.0.AppImage
