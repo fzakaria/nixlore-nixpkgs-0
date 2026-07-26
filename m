@@ -1,15 +1,17 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Slint viewer: Fix macos build, compile with gettext feature
-Date: Sun, 26 Jul 2026 22:34:31 +0000
-Message-ID: <541996.c5085718637@nixpkgs.nixlore.dev>
-In-Reply-To: <541996@nixpkgs.nixlore.dev>
-References: <541996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xkbutils: 1.0.6 -> 1.0.7
+Date: Sun, 26 Jul 2026 22:38:16 +0000
+Message-ID: <541910.r4782743348@nixpkgs.nixlore.dev>
+In-Reply-To: <541910@nixpkgs.nixlore.dev>
+References: <541910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541996#issuecomment-5085718637
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541910#pullrequestreview-4782743348
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump?
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
