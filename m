@@ -1,15 +1,36 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] n8n: 2.28.6 -> 2.31.4
-Date: Sun, 26 Jul 2026 10:06:37 +0000
-Message-ID: <545636.merged.1785060397@nixpkgs.nixlore.dev>
-In-Reply-To: <545636@nixpkgs.nixlore.dev>
-References: <545636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.dhall: fix build with http-client-tls 0.4
+Date: Sun, 26 Jul 2026 10:07:20 +0000
+Message-ID: <545900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545636
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545900
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79d313ad3369e2f0c3d7d184d9349482145502bb.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545900
+base-commit: ea31f133dae2dbcf254f9f49a6c219b42324c6f0
