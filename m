@@ -1,13 +1,13 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] miniflux: 2.3.2 -> 2.3.3
-Date: Sun, 26 Jul 2026 16:22:23 +0000
-Message-ID: <545826.c5084335629@nixpkgs.nixlore.dev>
-In-Reply-To: <545826@nixpkgs.nixlore.dev>
-References: <545826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zandronum: build without gtk2 support
+Date: Sun, 26 Jul 2026 16:22:54 +0000
+Message-ID: <545919.c5084337779@nixpkgs.nixlore.dev>
+In-Reply-To: <545919@nixpkgs.nixlore.dev>
+References: <545919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545826#issuecomment-5084335629
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545919#issuecomment-5084337779
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 545826 --additional-package miniflux.tests`
-Commit: `531ae260c470b39cd79b8c6161d9592c37d060bf`
+Command: `nixpkgs-review pr 545919 --skip-package-regex .*(tensor|torch|webengine).*`
+Commit: `1a4991a36b9394d3b9645a15102140d09f29e289`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- miniflux
-- miniflux.tests
+- zandronum
+- zandronum-server
