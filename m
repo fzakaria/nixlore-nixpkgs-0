@@ -1,82 +1,30 @@
-From: "Leon Hubrich" <git@leon-hubrich.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] technitium-dns-server{,-library}: modernize package with structuredAttrs and finalAttrs
-Date: Sun, 26 Jul 2026 23:36:55 +0000
-Message-ID: <546118.patch.00a57db57c5f@nixpkgs.nixlore.dev>
-In-Reply-To: <546118@nixpkgs.nixlore.dev>
-References: <546118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocatcli: 1.2.1 -> 1.3.1
+Date: Sun, 26 Jul 2026 23:37:21 +0000
+Message-ID: <546107.c5085941039@nixpkgs.nixlore.dev>
+In-Reply-To: <546107@nixpkgs.nixlore.dev>
+References: <546107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546118/commits/00a57db57c5fd91b350b33ba703b8f0042fb5810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546107#issuecomment-5085941039
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cae8a466bdb4af671fd428ef4863ca0ff4e413e3)
----
- .../by-name/te/technitium-dns-server-library/package.nix | 9 +++++----
- pkgs/by-name/te/technitium-dns-server/package.nix        | 9 +++++----
- 2 files changed, 10 insertions(+), 8 deletions(-)
+@nadir-ishiguro wants to merge this PR.
 
-diff --git a/pkgs/by-name/te/technitium-dns-server-library/package.nix b/pkgs/by-name/te/technitium-dns-server-library/package.nix
-index c5db4bfb27f8..0f1f5ddcc550 100644
---- a/pkgs/by-name/te/technitium-dns-server-library/package.nix
-+++ b/pkgs/by-name/te/technitium-dns-server-library/package.nix
-@@ -5,16 +5,17 @@
-   dotnetCorePackages,
-   nix-update-script,
- }:
--buildDotnetModule rec {
-+buildDotnetModule (finalAttrs: {
-   pname = "technitium-dns-server-library";
-   version = "15.3.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "TechnitiumSoftware";
-     repo = "TechnitiumLibrary";
--    tag = "dns-server-v${version}";
-+    tag = "dns-server-v${finalAttrs.version}";
-     hash = "sha256-BQWDzMEiChY8uX1wUUZNWFDomGqUyDrZ6+UEncC5G5U=";
--    name = "${pname}-${version}";
-   };
- 
-   dotnet-sdk = dotnetCorePackages.sdk_10_0;
-@@ -41,4 +42,4 @@ buildDotnetModule rec {
-     ];
-     platforms = lib.platforms.linux;
-   };
--}
-+})
-diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
-index 6ddd88f61f89..812d429995a2 100644
---- a/pkgs/by-name/te/technitium-dns-server/package.nix
-+++ b/pkgs/by-name/te/technitium-dns-server/package.nix
-@@ -8,16 +8,17 @@
-   nixosTests,
-   nix-update-script,
- }:
--buildDotnetModule rec {
-+buildDotnetModule (finalAttrs: {
-   pname = "technitium-dns-server";
-   version = "15.3.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "TechnitiumSoftware";
-     repo = "DnsServer";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-nopmnQpozvN0p/SyUCH3Yej/oAhDvNdfJssUA1JyGsk=";
--    name = "${pname}-${version}";
-   };
- 
-   dotnet-sdk = dotnetCorePackages.sdk_10_0;
-@@ -59,4 +60,4 @@ buildDotnetModule rec {
-     ];
-     platforms = lib.platforms.linux;
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nadir-ishiguro is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nadir-ishiguro is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
