@@ -1,47 +1,31 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] json-tui: Fix linux build
-Date: Sun, 26 Jul 2026 12:59:45 +0000
-Message-ID: <545944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] json-tui: Fix linux build
+Date: Sun, 26 Jul 2026 12:59:46 +0000
+Message-ID: <545944.patch.eb2f61377317@nixpkgs.nixlore.dev>
+In-Reply-To: <545944@nixpkgs.nixlore.dev>
+References: <545944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545944/commits/eb2f613773179ab59b39a1ba480303a51dbdcce0
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545944
-base-commit: 646dd7009cbdb4e43a1577eefeb14af3661271f3
+ pkgs/by-name/js/json-tui/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/js/json-tui/package.nix b/pkgs/by-name/js/json-tui/package.nix
+index 6dcac51bbb47..05cc08c6f76c 100644
+--- a/pkgs/by-name/js/json-tui/package.nix
++++ b/pkgs/by-name/js/json-tui/package.nix
+@@ -47,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ 
++  env.NIX_CFLAGS_COMPILE = "-fexceptions";
++
+   cmakeFlags = [
+     "-Wno-dev" # suppress cmake warning about deprecated usage
+     (lib.cmakeBool "JSON_TUI_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
