@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey: add update script
-Date: Sun, 26 Jul 2026 18:29:22 +0000
-Message-ID: <544248.merged.1785090562@nixpkgs.nixlore.dev>
-In-Reply-To: <544248@nixpkgs.nixlore.dev>
-References: <544248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] h2o: backport 2.3.0-rolling-2026-06-26 fixing CVE 2026-44452
+Date: Sun, 26 Jul 2026 18:42:15 +0000
+Message-ID: <544241.rc3653164634@nixpkgs.nixlore.dev>
+In-Reply-To: <544241.rc3638254279@nixpkgs.nixlore.dev>
+References: <544241@nixpkgs.nixlore.dev> <544241.rc3638254279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544248
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544241#discussion_r3653164634
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4fb0089fb39c21153a2b9439543186c8262d75d.
+> diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
+> @@ -61,9 +63,11 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      zlib
+>      wslay
+> -  ];
+> +  ]
+> +  ++ lib.optional withBrotli brotli;
+>  
+>    cmakeFlags = [
+> +    "-DWITH_BROTLI=${if withBrotli then "ON" else "OFF"}"
+
+Addressed in https://github.com/NixOS/nixpkgs/pull/546029
