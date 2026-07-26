@@ -1,17 +1,15 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ckan: remove gtk2
-Date: Sun, 26 Jul 2026 00:39:24 +0000
-Message-ID: <545661.r4780519395@nixpkgs.nixlore.dev>
-In-Reply-To: <545661@nixpkgs.nixlore.dev>
-References: <545661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] dbeaver-bin: 26.0.5 -> 26.1.3
+Date: Sun, 26 Jul 2026 00:39:41 +0000
+Message-ID: <545735.r4780525608@nixpkgs.nixlore.dev>
+In-Reply-To: <545735@nixpkgs.nixlore.dev>
+References: <545735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545661#pullrequestreview-4780519395
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545735#pullrequestreview-4780525608
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Beat me to it! 
-
-CKAN looks awful without GTK2, (`Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme`), but it does work.
+This PR updates the version from 26.0.5 and not from 26.1.1, can you fix it in the commit message?
