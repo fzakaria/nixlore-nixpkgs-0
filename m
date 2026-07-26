@@ -1,49 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phira-unwrapped: 0.7.1 -> 0.8.1
-Date: Sun, 26 Jul 2026 14:14:40 +0000
-Message-ID: <545965.patch.c372d95b82c8@nixpkgs.nixlore.dev>
-In-Reply-To: <545965@nixpkgs.nixlore.dev>
-References: <545965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 12.5.1 -> 12.5.2
+Date: Sun, 26 Jul 2026 14:14:55 +0000
+Message-ID: <545958.c5083848482@nixpkgs.nixlore.dev>
+In-Reply-To: <545958@nixpkgs.nixlore.dev>
+References: <545958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545965/commits/c372d95b82c8ad3eaad612c66eb43ec7fceafe5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545958#issuecomment-5083848482
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phira-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ph/phira-unwrapped/package.nix b/pkgs/by-name/ph/phira-unwrapped/package.nix
-index 1daece210526..020f0e9c8f16 100644
---- a/pkgs/by-name/ph/phira-unwrapped/package.nix
-+++ b/pkgs/by-name/ph/phira-unwrapped/package.nix
-@@ -14,7 +14,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "phira-unwrapped";
--  version = "0.7.1";
-+  version = "0.8.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "TeamFlos";
-     repo = "phira";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bn1vRxL4O32Txna3RqafOzXISziDiL//S8NwiIK5c4M=";
-+    hash = "sha256-v0gx5+I36J0gTS+uy2dw5+q6evg9xPmdMC4IGNawQd0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./assets.patch
-   ];
- 
--  cargoHash = "sha256-a+bQ5d9n18jrsgnqygBlMKWlu7KPU5tbQQSXRXE5zWY=";
-+  cargoHash = "sha256-cQ0yq4jMdf32lL5IKxg7h3+YlAJZwNW22vpPsyH1JH0=";
- 
-   # The developer put assets necessary for this test in gitignore, so it cannot run.
-   checkFlags = [ "--skip=test_parse_chart" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 545958 -p limine -p limine.tests`
+Commit: [`0dcfd77351fa88819e1be679171360c657f1530d`](https://github.com/NixOS/nixpkgs/commit/0dcfd77351fa88819e1be679171360c657f1530d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0dcfd77351fa88819e1be679171360c657f1530d..pull/545958/head))
+Merge: [`9121940d363bca3fb6d96e75a16ab1a07f736446`](https://github.com/NixOS/nixpkgs/commit/9121940d363bca3fb6d96e75a16ab1a07f736446)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/30205386618/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 8 packages built:
+
+- limine
+- limine.tests.additionalFiles
+- limine.tests.bios
+- limine.tests.checksum
+- limine.tests.distroName
+- limine.tests.secureBoot
+- limine.tests.specialisations
+- limine.tests.uefi
+
+---
+### `aarch64-linux`
+:x: 5 packages failed to build:
+
+- limine.tests.checksum
+- limine.tests.distroName
+- limine.tests.secureBoot
+- limine.tests.specialisations
+- limine.tests.uefi
+:white_check_mark: 1 package built:
+
+- limine
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 4 packages failed to build:
+
+- limine.tests.checksum
+- limine.tests.distroName
+- limine.tests.specialisations
+- limine.tests.uefi
