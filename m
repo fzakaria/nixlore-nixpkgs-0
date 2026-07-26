@@ -1,34 +1,75 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] by-name-overlay: perf test hoisting let block above super
-Date: Sun, 26 Jul 2026 20:13:09 +0000
-Message-ID: <546052.patch.21f33880f5ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] maintainers/scripts/build.nix: mask by-name dirs without package.nix
+Date: Sun, 26 Jul 2026 20:13:10 +0000
+Message-ID: <546052.patch.4540aff9c591@nixpkgs.nixlore.dev>
 In-Reply-To: <546052@nixpkgs.nixlore.dev>
 References: <546052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052/commits/21f33880f5ed949e29090ef1917c0473f66e4bd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052/commits/4540aff9c59135e33107c8cd351d19e1d13a0032
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/by-name-overlay.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The previous commits removed `_internalCallByNamePackageFile`, which this
+script overrode to skip `pkgs/by-name` entries whose `package.nix` is
+missing. Git doesn't track directories, so switching branches commonly
+leaves such a directory behind (empty, or holding only untracked files),
+and without the override evaluation of this script fails again with:
 
-diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
-index 601bca10faa4..c20fb9ec2e59 100644
---- a/pkgs/top-level/by-name-overlay.nix
-+++ b/pkgs/top-level/by-name-overlay.nix
-@@ -49,9 +49,9 @@ let
-   # if the overlay has to be applied multiple times
-   packageFiles = mergeAttrsList (mapAttrsToList namesForShard (readDir baseDirectory));
- in
--self: super:
-+self:
+    error: path '.../pkgs/by-name/xx/foo/package.nix' does not exist
+
+Find those entries here and set them to `null` with an overlay instead.
+This keeps the check out of `pkgs/top-level/by-name-overlay.nix`, so no
+other evaluation of Nixpkgs pays for it.
+
+See https://github.com/NixOS/nixpkgs/issues/338227.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ maintainers/scripts/build.nix | 31 ++++++++++++++++++++++++++++---
+ 1 file changed, 28 insertions(+), 3 deletions(-)
+
+diff --git a/maintainers/scripts/build.nix b/maintainers/scripts/build.nix
+index 272e65ef4188..b7f5b40a4b09 100644
+--- a/maintainers/scripts/build.nix
++++ b/maintainers/scripts/build.nix
+@@ -15,9 +15,34 @@
+ # nix-build build.nix --argstr maintainer <yourname> --argstr system aarch64-linux
+ 
  let
-   # Avoid allocating `{ }` for every package.
-   flippedCallPackage = flip self.callPackage { };
- in
--mapAttrs (_attrName: flippedCallPackage) packageFiles
-+super: mapAttrs (_attrName: flippedCallPackage) packageFiles
+-  nixpkgsArgs = removeAttrs args [
+-    "maintainer"
+-  ];
++  lib = import ../../lib;
++
++  # Git doesn't track directories, so switching branches can leave a `pkgs/by-name/xx/foo` directory
++  # behind that is empty or holds only untracked files. The by-name overlay would then call its
++  # nonexistent `package.nix` and fail evaluation of this whole script. Mask such entries here,
++  # rather than in `pkgs/top-level/by-name-overlay.nix`, so that every other evaluation of Nixpkgs
++  # doesn't pay for the check. See <https://github.com/NixOS/nixpkgs/issues/338227>.
++  byNameDir = ../../pkgs/by-name;
++  missingByNamePackages = lib.concatMapAttrs (
++    shard: type:
++    lib.optionalAttrs (type == "directory") (
++      lib.concatMapAttrs (
++        name: _:
++        lib.optionalAttrs (!builtins.pathExists (byNameDir + "/${shard}/${name}/package.nix")) {
++          ${name} = null;
++        }
++      ) (builtins.readDir (byNameDir + "/${shard}"))
++    )
++  ) (builtins.readDir byNameDir);
++
++  nixpkgsArgs =
++    removeAttrs args [
++      "maintainer"
++      "overlays"
++    ]
++    // {
++      overlays = [ (_: _: missingByNamePackages) ] ++ args.overlays or [ ];
++    };
+ 
+   pkgs = import ./../../default.nix nixpkgsArgs;
+ 
