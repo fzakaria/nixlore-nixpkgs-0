@@ -1,19 +1,30 @@
-From: "enjeck" <enjeck@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] doc: apply styleguide to the JavaScript languages-frameworks section
-Date: Sun, 26 Jul 2026 18:03:17 +0000
-Message-ID: <543682.c5084720775@nixpkgs.nixlore.dev>
-In-Reply-To: <543682@nixpkgs.nixlore.dev>
-References: <543682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vita3k: 4064 -> 4065
+Date: Sun, 26 Jul 2026 18:09:33 +0000
+Message-ID: <543768.c5084746162@nixpkgs.nixlore.dev>
+In-Reply-To: <543768@nixpkgs.nixlore.dev>
+References: <543768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543682#issuecomment-5084720775
-X-GitHub-Login: enjeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543768#issuecomment-5084746162
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for your contribution. We really need to clean up our documentation on the language sections.
-> 
-> I find it quite hard to review this PR. I would appreciate smaller chunking. I.e. we could review the filler cutting seperately and merge quickly. Rewrite of the intro, rewrite of buildNpmArgument reference documentation and so on. Currently I feel like this PR is trying to do too much at once.
+@ekisu wants to merge this PR.
 
-Hopefully better now? It was easier to redo from scratch instead of trying to pick apart the changes i made, so that's what I did. So some of your review comments were no longer applicable.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ekisu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ekisu is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
