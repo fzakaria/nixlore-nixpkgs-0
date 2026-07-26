@@ -1,12 +1,12 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkbutils: 1.0.6 -> 1.0.7
-Date: Sun, 26 Jul 2026 22:38:16 +0000
-Message-ID: <541910.r4782743348@nixpkgs.nixlore.dev>
-In-Reply-To: <541910@nixpkgs.nixlore.dev>
-References: <541910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xstdcmap: 1.0.5 -> 1.0.6
+Date: Sun, 26 Jul 2026 22:41:27 +0000
+Message-ID: <541915.r4782748536@nixpkgs.nixlore.dev>
+In-Reply-To: <541915@nixpkgs.nixlore.dev>
+References: <541915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541910#pullrequestreview-4782743348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541915#pullrequestreview-4782748536
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
