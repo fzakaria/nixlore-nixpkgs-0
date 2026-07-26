@@ -1,22 +1,22 @@
 From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 2.4.0.5397 -> 2.5.2.5491
-Date: Sun, 26 Jul 2026 11:52:16 +0000
-Message-ID: <545363.c5083346851@nixpkgs.nixlore.dev>
-In-Reply-To: <545363@nixpkgs.nixlore.dev>
-References: <545363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpz: init at 2.1.1
+Date: Sun, 26 Jul 2026 11:52:55 +0000
+Message-ID: <545358.c5083348897@nixpkgs.nixlore.dev>
+In-Reply-To: <545358@nixpkgs.nixlore.dev>
+References: <545358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545363#issuecomment-5083346851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545358#issuecomment-5083348897
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · e9518a982afd402d4e3dc71c2d5449e80b76998a → 9a1f41b1d26a19f1108253a22a79a7d2431384c7
+## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · a4d98e40c78ec6cb9729f8e8bb66d822db37a074 → 1d0932633c19caaac1bb660b36308af981e2fcf1
 
 Expand this for a reproducible command.
 ```sh
-npb --base e9518a982afd402d4e3dc71c2d5449e80b76998a --head e98ebbf661e2cce36658de8dafb164ff00c1cd20 --patch e98ebbf661e2cce36658de8dafb164ff00c1cd20...9a1f41b1d26a19f1108253a22a79a7d2431384c7 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+npb --base a4d98e40c78ec6cb9729f8e8bb66d822db37a074 --head 48c4d62b4b6b7a33c3fbd7a10381c9efdfbb151a --patch 48c4d62b4b6b7a33c3fbd7a10381c9efdfbb151a...1d0932633c19caaac1bb660b36308af981e2fcf1 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
 ```
 Expand this for a legend of all symbols below.
 - ✅ = successfully built
@@ -28,20 +28,15 @@ Expand this for a legend of all symbols below.
 
 ### `x86_64-linux`
 
-✅ → ✅ · 2 packages
-- `prowlarr.tests.prowlarr`
-- `prowlarr`
+➖ → ✅ · 1 package
+- `mpz`
 
 ### `aarch64-linux`
 
-✅ → ✅ · 2 packages
-- `prowlarr.tests.prowlarr`
-- `prowlarr`
+➖ → ✅ · 1 package
+- `mpz`
 
 ### `aarch64-darwin`
 
-✅ → ✅ · 1 package
-- `prowlarr`
-
-❔ → ❔ · 1 package
-- `prowlarr.tests.prowlarr`
+➖ → ❌ · 1 package
+- `mpz`
