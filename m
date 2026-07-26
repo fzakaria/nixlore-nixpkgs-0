@@ -1,44 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zerofs: 2.0.10 -> 2.1.1
-Date: Sun, 26 Jul 2026 17:26:31 +0000
-Message-ID: <546011.patch.24151b6706ad@nixpkgs.nixlore.dev>
-In-Reply-To: <546011@nixpkgs.nixlore.dev>
-References: <546011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs/README: explain better why to use a `passthru.updateScript`
+Date: Sun, 26 Jul 2026 17:26:35 +0000
+Message-ID: <545903.rc3653028448@nixpkgs.nixlore.dev>
+In-Reply-To: <545903.patch.9ac8839b3b44@nixpkgs.nixlore.dev>
+References: <545903@nixpkgs.nixlore.dev> <545903.patch.9ac8839b3b44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546011/commits/24151b6706ad1cd8dfed47ba5d20e69849be0eb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545903#discussion_r3653028448
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zerofs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -914,27 +914,37 @@ stdenv.mkDerivation {
+> [...]
+> +  extraArgs = [
+> +    "--version-regex"
+> +    "release-(.*)"
+> +  ];
+> +}
+> +```
+> +
+> +In case the package is too complex for `nix-update` to handle automatically, you can set `passthru.updateScript` attribute to one of the following:
 
-diff --git a/pkgs/by-name/ze/zerofs/package.nix b/pkgs/by-name/ze/zerofs/package.nix
-index 2c559d06ae87..217529e80762 100644
---- a/pkgs/by-name/ze/zerofs/package.nix
-+++ b/pkgs/by-name/ze/zerofs/package.nix
-@@ -10,18 +10,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zerofs";
--  version = "2.0.10";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "Barre";
-     repo = "ZeroFS";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0F+FSQbW5lKHzODskdaxRwXwe3zdXwZr/d7Iw1R+IUE=";
-+    hash = "sha256-9GSGMAI4Jhgd7hCTp2XkXPqrU0amYTN47p8LG1b2SDg=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/zerofs";
- 
--  cargoHash = "sha256-BFaOd0yIcqFp9u4sg+SMCEdffz3eFQfRFSahXXeTk6A=";
-+  cargoHash = "sha256-f/4kL1RxZ+IGFEzVbni1F4BEyydU5hpLphFssYWFvX0=";
- 
-   nativeBuildInputs = [ cmake ];
- 
+```diff
+- The `passthru.updateScript` attribute can contain one of the following:
++ In case the package is too complex for `nix-update` to handle automatically, you can set `passthru.updateScript` attribute to one of the following:
+```
+
+I am strongly against this diff, which _encourages_ the usage `nix-update` over other updaters, such as in-tree ones like `unstableGitUpdater` and `gitUpdater`.
+
+I do not think we should give `nix-update` such a privilege over other updaters, especially since in-tree updaters are [gaining][1] the ability to update hash of vendored deps, which makes in-tree updaters and `nix-update` feature-parity _when used as `passthru.updateScript`_.
+
+[1]: https://github.com/NixOS/nixpkgs/pull/544413
+
+(BTW, I am already not happy with mentioning _only_ `nix-update` without other updaters such as the in-tree ones in this doc.  `nix-update` in the doc before #502056 can be seen as just an example, so I am OK with that.  Please do not privilege nix-update more.)
