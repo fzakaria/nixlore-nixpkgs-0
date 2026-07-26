@@ -1,13 +1,13 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] gerrit: Make package definition generic and add other supported releases
-Date: Fri, 24 Jul 2026 15:10:21 +0000
-Message-ID: <475734.rc3646336163@nixpkgs.nixlore.dev>
-In-Reply-To: <475734.patch.08eac1bc2b23@nixpkgs.nixlore.dev>
-References: <475734@nixpkgs.nixlore.dev> <475734.patch.08eac1bc2b23@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jul 2026 18:50:37 +0000
+Message-ID: <475734.rc3653182854@nixpkgs.nixlore.dev>
+In-Reply-To: <475734.rc3646336163@nixpkgs.nixlore.dev>
+References: <475734@nixpkgs.nixlore.dev> <475734.rc3646336163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475734#discussion_r3646336163
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475734#discussion_r3653182854
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      allowedVersions = "^${lib.versions.majorMinor finalAttrs.version}.[0-9]+$";
 > +    };
 
-Even if the allowed versions are detected correctly, the updater script tries to patch generic.nix instead of e.g. 3_12.nix. Any ideas on how to fix that?
+No idea, but if the update script doesn't work, it should be a draft.
