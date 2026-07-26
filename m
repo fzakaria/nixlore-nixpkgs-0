@@ -1,78 +1,51 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/kubernetes/scheduler: use lib.cli.toCommandLineShell for ExecStart
-Date: Sun, 26 Jul 2026 18:39:10 +0000
-Message-ID: <546028.patch.bf52dbdb9139@nixpkgs.nixlore.dev>
-In-Reply-To: <546028@nixpkgs.nixlore.dev>
-References: <546028@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_h2o:_2.3.0-rolling-2026-06-29_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2026-07-31?=
+Date: Sun, 26 Jul 2026 18:41:49 +0000
+Message-ID: <546029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546028/commits/bf52dbdb913957265060dc54ca960004dc8a8925
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546029
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:claude-fable-5
----
- .../services/cluster/kubernetes/scheduler.nix | 41 +++++++++++--------
- 1 file changed, 24 insertions(+), 17 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/services/cluster/kubernetes/scheduler.nix b/nixos/modules/services/cluster/kubernetes/scheduler.nix
-index 3cab4ce492b2..a6ce9f86b536 100644
---- a/nixos/modules/services/cluster/kubernetes/scheduler.nix
-+++ b/nixos/modules/services/cluster/kubernetes/scheduler.nix
-@@ -9,6 +9,14 @@ let
-   top = config.services.kubernetes;
-   otop = options.services.kubernetes;
-   cfg = top.scheduler;
-+
-+  # --flag=value form; interpolate path literals so they end up in the store
-+  optionFormat = option: {
-+    option = "--${option}";
-+    sep = "=";
-+    explicitBool = true;
-+    formatArg = v: if builtins.isPath v then "${v}" else lib.generators.mkValueStringDefault { } v;
-+  };
- in
- {
-   ###### interface
-@@ -68,23 +76,22 @@ in
-       after = [ "kube-apiserver.service" ];
-       serviceConfig = {
-         Slice = "kubernetes.slice";
--        ExecStart = ''
--          ${top.package}/bin/kube-scheduler \
--                    --bind-address=${cfg.address} \
--                    ${
--                      lib.optionalString (cfg.featureGates != { })
--                        "--feature-gates=${
--                          lib.concatStringsSep "," (
--                            builtins.attrValues (lib.mapAttrs (n: v: "${n}=${lib.trivial.boolToString v}") cfg.featureGates)
--                          )
--                        }"
--                    } \
--                    --kubeconfig=${top.lib.mkKubeConfig "kube-scheduler" cfg.kubeconfig} \
--                    --leader-elect=${lib.boolToString cfg.leaderElect} \
--                    --secure-port=${toString cfg.port} \
--                    ${lib.optionalString (cfg.verbosity != null) "--v=${toString cfg.verbosity}"} \
--                    ${cfg.extraOpts}
--        '';
-+        ExecStart = lib.concatStringsSep " " [
-+          "${top.package}/bin/kube-scheduler"
-+          (lib.cli.toCommandLineShell optionFormat {
-+            bind-address = cfg.address;
-+            feature-gates =
-+              if cfg.featureGates == { } then
-+                null
-+              else
-+                lib.concatStringsSep "," (lib.mapAttrsToList (n: v: "${n}=${lib.boolToString v}") cfg.featureGates);
-+            kubeconfig = top.lib.mkKubeConfig "kube-scheduler" cfg.kubeconfig;
-+            leader-elect = cfg.leaderElect;
-+            secure-port = cfg.port;
-+            v = cfg.verbosity;
-+          })
-+          cfg.extraOpts
-+        ];
-         WorkingDirectory = top.dataDir;
-         User = "kubernetes";
-         Group = "kubernetes";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546029
+base-commit: e69fdcc12b65ac4594f920ae7c127a47753391c3
