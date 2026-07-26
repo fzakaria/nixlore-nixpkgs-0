@@ -1,56 +1,34 @@
-From: "ryuryu333" <ryuryu333@users.noreply.github.com>
+From: "ryuryu333" <135518701+ryuryu333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gh-infra: init at 0.13.0
-Date: Sun, 26 Jul 2026 14:45:36 +0000
-Message-ID: <545978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ryuryu333
+Date: Sun, 26 Jul 2026 14:45:37 +0000
+Message-ID: <545978.patch.0c3a0483c148@nixpkgs.nixlore.dev>
+In-Reply-To: <545978@nixpkgs.nixlore.dev>
+References: <545978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545978/commits/0c3a0483c148f66167b8cae56247988336f1ed94
 X-GitHub-Login: ryuryu333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds gh-infra, a CLI for declaratively managing GitHub infrastructure using YAML configuration.
-
-Homepage
-https://github.com/babarot/gh-infra
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-```
-> nix-build -A gh-infra
-> result/bin/gh-infra --version
-gh-infra version v0.13.0 (d77097a)
-```
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545978
-base-commit: a57a2093cd639aca269920172b157d9367dcbda8
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ba3ae502d07c..28595f4da6d8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25353,6 +25353,11 @@
+     name = "Ryota";
+     keys = [ { fingerprint = "2FAC 1A25 5175 125E F60B  BC04 B89E C8B6 EE43 39C4"; } ];
+   };
++  ryuryu333 = {
++    name = "ryu";
++    github = "ryuryu333";
++    githubId = 135518701;
++  };
+   ryze = {
+     name = "Ryze";
+     github = "ryze312";
