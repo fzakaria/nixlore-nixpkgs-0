@@ -1,17 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] grayjay: unvendor and aarch64 support; curl-impersonate[Full]: add support for optional features/init
-Date: Sun, 26 Jul 2026 23:08:53 +0000
-Message-ID: <545422.rc3653649633@nixpkgs.nixlore.dev>
-In-Reply-To: <545422.rc3653631321@nixpkgs.nixlore.dev>
-References: <545422@nixpkgs.nixlore.dev> <545422.rc3653631321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gguf: add pyprojectVersionPatchHook
+Date: Sun, 26 Jul 2026 23:09:25 +0000
+Message-ID: <545442.c5085840412@nixpkgs.nixlore.dev>
+In-Reply-To: <545442@nixpkgs.nixlore.dev>
+References: <545442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545422#discussion_r3653649633
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545442#issuecomment-5085840412
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/curl-impersonate/package.nix b/pkgs/by-name/cu/curl-impersonate/package.nix
+> But do you specifically mean that you'd suggest that I collapse ❌ and 🚫 into just ❌?
 
-Also I would be very happy when we can extract curl-impersonate and already merge the change. :)
+I would collapse them on the left-hand side, but you might add a category just for the dependencies:
+
+> ⏩ 3 packages marked as broken and skipped:
+> 🚫 3 dependencies failed to build:
+> ❌ 1 package failed to build:
+>   exo (python3Packages.foo) <-- if a dependency fails
+> ✅ 4 packages built:
+
+Making a minor design change from nixpkgs-review and preserving the ability to scan quickly would help uptake.
