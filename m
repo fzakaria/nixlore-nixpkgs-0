@@ -1,18 +1,54 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] dbeaver-bin: 26.0.5 -> 26.1.3
-Date: Sun, 26 Jul 2026 08:57:50 +0000
-Message-ID: <545735.c5082808348@nixpkgs.nixlore.dev>
-In-Reply-To: <545735@nixpkgs.nixlore.dev>
-References: <545735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium-hsts-preload-list: 152.0.7937.0 -> 152.0.7972.1
+Date: Sun, 26 Jul 2026 08:59:40 +0000
+Message-ID: <545787.c5082813726@nixpkgs.nixlore.dev>
+In-Reply-To: <545787@nixpkgs.nixlore.dev>
+References: <545787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545735#issuecomment-5082808348
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545787#issuecomment-5082813726
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @gepbird commit message updated. But now Github automatically closed my PR saying it was me and does not let me reopen the PR for some reason. It seems I need to create a new branch and PR.
+## :white_check_mark: `nixpkgs-review` result
 
-You messed something up while rebasing and the PR has thousands of lines changed, that's why it got closed most likely.
-Rebasing instructions are in the 7th point of https://github.com/NixOS/nixpkgs/blob/00c4ab8224e9746101cee34f6b2a1f670d6a6382/CONTRIBUTING.md#how-to-create-pull-requests.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 545787`
+Commit: [`793c12d8e6c85ad211596054ed308f8f9d9b6d49`](https://github.com/NixOS/nixpkgs/commit/793c12d8e6c85ad211596054ed308f8f9d9b6d49) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/793c12d8e6c85ad211596054ed308f8f9d9b6d49..pull/545787/head))
+Merge: [`c953db6e42d68bcbaf99eb1d2cb142d68316d09c`](https://github.com/NixOS/nixpkgs/commit/c953db6e42d68bcbaf99eb1d2cb142d68316d09c)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/30193681169/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- chromium-hsts-preload-list
+- ladybird
+- libhsts
+- wget2
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- chromium-hsts-preload-list
+- ladybird
+- libhsts
+- wget2
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
+
+- chromium-hsts-preload-list
+- libhsts
+- wget2
