@@ -1,31 +1,22 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellModules.darcs: drop unused fgl
-Date: Sun, 26 Jul 2026 08:51:03 +0000
-Message-ID: <543351.rc3652130562@nixpkgs.nixlore.dev>
-In-Reply-To: <543351.patch.a8a9d12bac0d@nixpkgs.nixlore.dev>
-References: <543351@nixpkgs.nixlore.dev> <543351.patch.a8a9d12bac0d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal-add: update patch
+Date: Sun, 26 Jul 2026 08:52:55 +0000
+Message-ID: <543503.rc3652133479@nixpkgs.nixlore.dev>
+In-Reply-To: <543503@nixpkgs.nixlore.dev>
+References: <543503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543351#discussion_r3652130562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543503#discussion_r3652133479
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2042,14 +2042,26 @@ with haskellLib;
-> [...]
-> -    # GHC 9.10 patch plus lifted constraints for hashable
-> -    # https://hub.darcs.net/darcs/darcs-reviewed/patch/32646b190e019de21a103e950c4eccdd66f7eadc
-> -    ./patches/darcs-stackage-lts-23.patch
-> -  ] super.darcs;
-> +  darcs = lib.pipe (super.darcs.override { fgl = null; }) [
-> +    (overrideCabal (drv: {
-> +      # fgl isn’t used; removing it avoids Template Haskell & its
-> +      # cross-compilation failures.
+> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+> @@ -25,6 +25,7 @@
+>  # not work.
+>  # keep-sorted start skip_lines=1 case=no numeric=yes
+>  default-package-overrides:
+> +  - cabal-add == 0.2
 
-As I mentioned earlier, I don't think this is necessarily TH specific.
-
-```suggestion
-      # fgl isn’t used; removing it avoids cross-compilation failures.
-```
+Needs a comment explaining the why so that we know when we can (try to) remove it.
