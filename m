@@ -1,44 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LisaScheers" <LisaScheers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autopush-rs: 1.82.2 -> 1.82.3
-Date: Sun, 26 Jul 2026 03:49:02 +0000
-Message-ID: <545832.patch.cc1d8f8ce348@nixpkgs.nixlore.dev>
-In-Reply-To: <545832@nixpkgs.nixlore.dev>
-References: <545832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] freenet-core: init at 0.2.106, nixos/freenet-core: add service
+Date: Sun, 26 Jul 2026 03:49:47 +0000
+Message-ID: <545814.rc3651688876@nixpkgs.nixlore.dev>
+In-Reply-To: <545814.rc3651588628@nixpkgs.nixlore.dev>
+References: <545814@nixpkgs.nixlore.dev> <545814.rc3651588628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545832/commits/cc1d8f8ce348a9068e5e02ceeeb336547fe459c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545814#discussion_r3651688876
+X-GitHub-Login: LisaScheers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autopush-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/freenet-core.nix b/nixos/modules/services/networking/freenet-core.nix
+> @@ -0,0 +1,188 @@
+> [...]
+> +      documentation = [ "https://freenet.org/" ];
+> +      after = [ "network-online.target" ];
+> +      wants = [ "network-online.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      environment = cfg.environment;
+> +      serviceConfig = {
+> +        ExecStart = lib.escapeShellArgs command;
+> +        User = cfg.user;
 
-diff --git a/pkgs/by-name/au/autopush-rs/package.nix b/pkgs/by-name/au/autopush-rs/package.nix
-index 2fcc3e9db310..0df14e4c5ad0 100644
---- a/pkgs/by-name/au/autopush-rs/package.nix
-+++ b/pkgs/by-name/au/autopush-rs/package.nix
-@@ -47,7 +47,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "autopush";
--  version = "1.82.2";
-+  version = "1.82.3";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -61,10 +61,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "mozilla-services";
-     repo = "autopush-rs";
-     tag = finalAttrs.version;
--    hash = "sha256-do0EllSpXlJtPM9FnIWgwKemXHhDcj0P+aH6rnt4poE=";
-+    hash = "sha256-lUmwy5ncMDp4wVP8cwvYV6/QBOPL3NUtlWbxMW1p5bc=";
-   };
- 
--  cargoHash = "sha256-tXkNjgHW4sVWNCQehumbDW1H2azelqyqp5Wxk8M6sPc=";
-+  cargoHash = "sha256-b61aBbc1DdsT9UeUdbCz4xUHnvj9ans7O0fH3DizFl0=";
- 
-   nativeBuildInputs = [
-     pkg-config
+I do not think `/etc/freenet-core` is the right location for this directory. In 0.2.106 it is not read-only administrator configuration: Freenet creates the directory, persists the effective configuration to `config.toml`, and saves its fetched gateway set to `gateways.toml` at runtime. Giving the dynamic service a writable `ConfigurationDirectory` under `/etc` would therefore put application-managed mutable state in the system configuration tree.
+
+Keeping it below `StateDirectory` makes those semantics explicit and keeps all private mutable node state under `/var/lib/freenet-core`; the `ExecStartPre` only creates the nested directory that Freenet requires to exist. So I would prefer to keep the current layout.
+
+Drafted with assistance from OpenAI Codex (GPT-5).
