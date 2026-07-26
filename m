@@ -1,33 +1,22 @@
-From: "Akshay Mankar" <axeman@mailbox.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.arch-web: Jailbreak to allow latest http-client-tls
-Date: Sun, 26 Jul 2026 10:53:33 +0000
-Message-ID: <545911.patch.5df69cc62169@nixpkgs.nixlore.dev>
-In-Reply-To: <545911@nixpkgs.nixlore.dev>
-References: <545911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.http-message-signatures: add typing-extensions
+Date: Sun, 26 Jul 2026 11:04:50 +0000
+Message-ID: <545891.rc3652337074@nixpkgs.nixlore.dev>
+In-Reply-To: <545891.patch.1ad27597c315@nixpkgs.nixlore.dev>
+References: <545891@nixpkgs.nixlore.dev> <545891.patch.1ad27597c315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545911/commits/5df69cc621697c7692842b844380f0cef1cacda7
-X-GitHub-Login: akshaymankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545891#discussion_r3652337074
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/development/python-modules/http-message-signatures/default.nix b/pkgs/development/python-modules/http-message-signatures/default.nix
+> @@ -31,6 +32,7 @@ buildPythonPackage (finalAttrs: {
+>    nativeCheckInputs = [
+>      pytestCheckHook
+>      requests
+> +    typing-extensions
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index f911e528c6a1..3514860674a7 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -312,6 +312,10 @@ with haskellLib;
-   ### END HASKELL-LANGUAGE-SERVER SECTION ###
-   ###########################################
- 
-+  # 2026-07-26: Allow http-client-tls 0.4
-+  # https://github.com/berberman/arch-web/pull/20
-+  arch-web = doJailbreak super.arch-web;
-+
-   # network < 3.2.8
-   # bound only required when running under WINE: https://github.com/haskell/network/issues/604
-   iserv-proxy = doJailbreak super.iserv-proxy;
+It is not in the deps, but probably a runtime dependency https://github.com/pyauth/http-message-signatures/blob/v2.0.1/http_message_signatures/http_sfv/item.py#L8
