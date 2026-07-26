@@ -1,76 +1,39 @@
-From: "nartsisss" <nartsiss@proton.me>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packsquash: init at 0.4.1
-Date: Sun, 26 Jul 2026 19:47:09 +0000
-Message-ID: <546046.patch.0a4d5d7dff1b@nixpkgs.nixlore.dev>
-In-Reply-To: <546046@nixpkgs.nixlore.dev>
-References: <546046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyexiv2: init at 2.16.0
+Date: Sun, 26 Jul 2026 19:48:19 +0000
+Message-ID: <546026.c5085108286@nixpkgs.nixlore.dev>
+In-Reply-To: <546026@nixpkgs.nixlore.dev>
+References: <546026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546046/commits/0a4d5d7dff1b92eb836f67d5a64ac7cd2644b000
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546026#issuecomment-5085108286
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/packsquash/package.nix | 51 ++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/pa/packsquash/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/packsquash/package.nix b/pkgs/by-name/pa/packsquash/package.nix
-new file mode 100644
-index 000000000000..9915b296aab4
---- /dev/null
-+++ b/pkgs/by-name/pa/packsquash/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  cmake,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "packsquash";
-+  version = "0.4.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    repo = "PackSquash";
-+    owner = "ComunidadAylas";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-c2nVG9qjla3E5O5oD57+KxYh21Iu+fL1LFNC+rw6QR0=";
-+  };
-+
-+  cargoHash = "sha256-dx2Cm2zNr9FARd1fc6ehynxrA1qHwtQQGMmEbGuc0dk=";
-+
-+  env = {
-+    # Requires nightly toolchain for feature(core_intrinsics)
-+    RUSTC_BOOTSTRAP = 1;
-+    # if_let_guard is stable since Rust 1.95.0, but some deps still carry
-+    # the stale #![feature(if_let_guard)] attribute.
-+    RUSTFLAGS = "-A stable-features";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  # Fails in sandbox
-+  checkFlags = [
-+    "--skip=squash_zip::system_id::tests"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Resource and data pack optimizer for Minecraft: Java Edition";
-+    homepage = "https://packsquash.aylas.org/";
-+    changelog = "https://github.com/ComunidadAylas/PackSquash/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ nartsiss ];
-+    mainProgram = "packsquash";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 546026`
+Commit: [`4c29e38b6c0146aa6d3b2642bf71fbff137bc505`](https://github.com/NixOS/nixpkgs/commit/4c29e38b6c0146aa6d3b2642bf71fbff137bc505) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c29e38b6c0146aa6d3b2642bf71fbff137bc505..pull/546026/head))
+Merge: [`333daa187effc7ac97c74a2d79774516992189b4`](https://github.com/NixOS/nixpkgs/commit/333daa187effc7ac97c74a2d79774516992189b4)
+
+Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/30217517178/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyexiv2
+- python314Packages.pyexiv2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyexiv2
+- python314Packages.pyexiv2
