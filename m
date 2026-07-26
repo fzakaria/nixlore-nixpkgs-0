@@ -1,15 +1,15 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanoboyadvance: 1.8.2 -> 1.8.3
-Date: Sun, 26 Jul 2026 14:21:09 +0000
-Message-ID: <538223.c5083870740@nixpkgs.nixlore.dev>
-In-Reply-To: <538223@nixpkgs.nixlore.dev>
-References: <538223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmfile: 1.6.0 -> 1.7.1
+Date: Sun, 26 Jul 2026 14:23:35 +0000
+Message-ID: <538393.merged.1785075815@nixpkgs.nixlore.dev>
+In-Reply-To: <538393@nixpkgs.nixlore.dev>
+References: <538393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538223#issuecomment-5083870740
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538393
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @TomaSajt @MiniHarinn could you review it please :)
+Merged into master as ae80835b80e620b368f47c27e69bff95f65c96ad.
