@@ -1,30 +1,30 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vermouth: init at 1.9.7
-Date: Sun, 26 Jul 2026 18:36:16 +0000
-Message-ID: <545601.rc3653154030@nixpkgs.nixlore.dev>
-In-Reply-To: <545601.patch.0e7a2df1cd5d@nixpkgs.nixlore.dev>
-References: <545601@nixpkgs.nixlore.dev> <545601.patch.0e7a2df1cd5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talos-pilot: 0.1.9 -> 0.1.11
+Date: Sun, 26 Jul 2026 18:38:28 +0000
+Message-ID: <546010.c5084852833@nixpkgs.nixlore.dev>
+In-Reply-To: <546010@nixpkgs.nixlore.dev>
+References: <546010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545601#discussion_r3653154030
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546010#issuecomment-5084852833
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vermouth/package.nix b/pkgs/by-name/ve/vermouth/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  SDL2,
-> +  umu-launcher,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "vermouth";
-> +  version = "1.9.7";
-> +  __structuredAttrs = true;
+@frantathefranta wants to merge this PR.
 
-```suggestion
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: frantathefranta is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: frantathefranta is a maintainer of all touched packages on the master branch.
 
-  __structuredAttrs = true;
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
