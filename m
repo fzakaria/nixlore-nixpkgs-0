@@ -1,28 +1,19 @@
-From: "sophiebsw" <sophiebsw@users.noreply.github.com>
+From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: use buildFHSEnv to fix krisp
-Date: Sun, 26 Jul 2026 04:31:05 +0000
-Message-ID: <544831.c5082031776@nixpkgs.nixlore.dev>
-In-Reply-To: <544831@nixpkgs.nixlore.dev>
-References: <544831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] txm: 0.1.4 -> 0.1.5
+Date: Sun, 26 Jul 2026 06:12:09 +0000
+Message-ID: <544764.r4781103786@nixpkgs.nixlore.dev>
+In-Reply-To: <544764@nixpkgs.nixlore.dev>
+References: <544764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544831#issuecomment-5082031776
-X-GitHub-Login: sophiebsw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544764#pullrequestreview-4781103786
+X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also believe you can chain overrides by doing something like this, although it's definitely not the most elegant:
+Approved.
 
-```
-discord' = discord.override (prev: {
-  let
-    prevUnwrapped = if prev.unwrapped != null then prev.unwrapped else pkgs.discord.unwrapped;
-  in
-    unwrapped = prevUnwrapped.overrideAttrs { ... };
-})
-```
+Tested
 
-(Where this should work regardless of if `discord` in this case is `pkgs.discord` or an overridden version)
-
-Either way, I think I'm likely to lean towards whatever solution you prefer here, as it's not something I have particularly strong feelings on.
+Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
