@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: remove broken `pulseSupport = false;` override
-Date: Sat, 25 Jul 2026 23:23:11 +0000
-Message-ID: <540868.merged.1785021791@nixpkgs.nixlore.dev>
-In-Reply-To: <540868@nixpkgs.nixlore.dev>
-References: <540868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: 4.6.0 -> 4.6.1
+Date: Sun, 26 Jul 2026 00:07:42 +0000
+Message-ID: <540949.closed.1785024462@nixpkgs.nixlore.dev>
+In-Reply-To: <540949@nixpkgs.nixlore.dev>
+References: <540949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540868
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540949
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4d98e40c78ec6cb9729f8e8bb66d822db37a074.
+Closed without merging.
