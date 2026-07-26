@@ -1,42 +1,52 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plugp100: 5.1.5 -> 6.0.0.dev2
-Date: Sun, 26 Jul 2026 11:42:08 +0000
-Message-ID: <545576.c5083315110@nixpkgs.nixlore.dev>
-In-Reply-To: <545576@nixpkgs.nixlore.dev>
-References: <545576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openbox-menu: drop
+Date: Sun, 26 Jul 2026 11:44:10 +0000
+Message-ID: <545923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545576#issuecomment-5083315110
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545923
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · 3c293e782c514503f6c6b623c0ec80c9b1a605f8 → 09070019403e6152bbdc828c9176afe46e77cad2
+* `src` pointed to a BitBucket repo that no longer exists
+* [GitHub repository](https://github.com/fabriceT/openbox-menu) specified at the homepage was archived
 
-Expand this for a reproducible command.
-```sh
-npb --base 3c293e782c514503f6c6b623c0ec80c9b1a605f8 --head 90136fe8a3a83598148f5323041839b2fb86891b --patch 90136fe8a3a83598148f5323041839b2fb86891b...09070019403e6152bbdc828c9176afe46e77cad2 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Part of #410814
 
-### `x86_64-linux`
+## Things done
 
-✅ → 🚫 · 1 package
-- `python313Packages.plugp100`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-### `aarch64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-✅ → 🚫 · 1 package
-- `python313Packages.plugp100`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-### `aarch64-darwin`
-
-✅ → 🚫 · 1 package
-- `python313Packages.plugp100`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545923
+base-commit: ffe5c3286563406c34f2a29fe808380efdbdd545
