@@ -1,12 +1,12 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/kubernetes/controller-manager: use lib.cli.toCommandLineShell for ExecStart
-Date: Sun, 26 Jul 2026 18:39:07 +0000
-Message-ID: <546028.patch.f5b02bf028c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/kubernetes/kubelet: use lib.cli.toCommandLineShell for ExecStart
+Date: Sun, 26 Jul 2026 18:39:08 +0000
+Message-ID: <546028.patch.e99099850e1e@nixpkgs.nixlore.dev>
 In-Reply-To: <546028@nixpkgs.nixlore.dev>
 References: <546028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546028/commits/f5b02bf028c3a07fa9c4b49c28d8643f3e41a41f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546028/commits/e99099850e1e56bd2d3a8a4f6f47fb7949ac7125
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,87 +14,58 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-fable-5
 ---
- .../cluster/kubernetes/controller-manager.nix | 63 ++++++++++---------
- 1 file changed, 33 insertions(+), 30 deletions(-)
+ .../services/cluster/kubernetes/kubelet.nix   | 34 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/cluster/kubernetes/controller-manager.nix b/nixos/modules/services/cluster/kubernetes/controller-manager.nix
-index 788749cd4330..dacce7d44497 100644
---- a/nixos/modules/services/cluster/kubernetes/controller-manager.nix
-+++ b/nixos/modules/services/cluster/kubernetes/controller-manager.nix
-@@ -9,6 +9,14 @@ let
-   top = config.services.kubernetes;
+diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+index 9290ba8e7237..48c92f34d973 100644
+--- a/nixos/modules/services/cluster/kubernetes/kubelet.nix
++++ b/nixos/modules/services/cluster/kubernetes/kubelet.nix
+@@ -13,6 +13,14 @@ let
    otop = options.services.kubernetes;
-   cfg = top.controllerManager;
-+
+   cfg = top.kubelet;
+ 
 +  # --flag=value form; interpolate path literals so they end up in the store
 +  optionFormat = option: {
 +    option = "--${option}";
 +    sep = "=";
-+    explicitBool = option != "use-service-account-credentials";
++    explicitBool = true;
 +    formatArg = v: if builtins.isPath v then "${v}" else lib.generators.mkValueStringDefault { } v;
 +  };
- in
- {
-   imports = [
-@@ -122,36 +130,31 @@ in
-         RestartSec = "30s";
-         Restart = "on-failure";
-         Slice = "kubernetes.slice";
--        ExecStart = ''
--          ${top.package}/bin/kube-controller-manager \
--                    --allocate-node-cidrs=${lib.boolToString cfg.allocateNodeCIDRs} \
--                    --bind-address=${cfg.bindAddress} \
--                    ${lib.optionalString (cfg.clusterCidr != null) "--cluster-cidr=${cfg.clusterCidr}"} \
--                    ${
--                      lib.optionalString (cfg.featureGates != { })
--                        "--feature-gates=${
--                          lib.concatStringsSep "," (
--                            builtins.attrValues (lib.mapAttrs (n: v: "${n}=${lib.trivial.boolToString v}") cfg.featureGates)
--                          )
--                        }"
--                    } \
--                    --kubeconfig=${top.lib.mkKubeConfig "kube-controller-manager" cfg.kubeconfig} \
--                    --leader-elect=${lib.boolToString cfg.leaderElect} \
--                    ${lib.optionalString (cfg.rootCaFile != null) "--root-ca-file=${cfg.rootCaFile}"} \
--                    --secure-port=${toString cfg.securePort} \
--                    ${
--                      lib.optionalString (
--                        cfg.serviceAccountKeyFile != null
--                      ) "--service-account-private-key-file=${cfg.serviceAccountKeyFile}"
--                    } \
--                    ${lib.optionalString (cfg.tlsCertFile != null) "--tls-cert-file=${cfg.tlsCertFile}"} \
--                    ${
--                      lib.optionalString (cfg.tlsKeyFile != null) "--tls-private-key-file=${cfg.tlsKeyFile}"
--                    } \
--                    ${lib.optionalString (lib.elem "RBAC" top.apiserver.authorizationMode) "--use-service-account-credentials"} \
--                    ${lib.optionalString (cfg.verbosity != null) "--v=${toString cfg.verbosity}"} \
--                    ${cfg.extraOpts}
--        '';
-+        ExecStart = lib.concatStringsSep " " [
-+          "${top.package}/bin/kube-controller-manager"
-+          (lib.cli.toCommandLineShell optionFormat {
-+            allocate-node-cidrs = cfg.allocateNodeCIDRs;
-+            bind-address = cfg.bindAddress;
-+            cluster-cidr = cfg.clusterCidr;
-+            feature-gates =
-+              if cfg.featureGates != { } then
-+                lib.concatStringsSep "," (
-+                  builtins.attrValues (lib.mapAttrs (n: v: "${n}=${lib.trivial.boolToString v}") cfg.featureGates)
-+                )
-+              else
-+                null;
-+            kubeconfig = top.lib.mkKubeConfig "kube-controller-manager" cfg.kubeconfig;
-+            leader-elect = cfg.leaderElect;
-+            root-ca-file = cfg.rootCaFile;
-+            secure-port = cfg.securePort;
-+            service-account-private-key-file = cfg.serviceAccountKeyFile;
-+            tls-cert-file = cfg.tlsCertFile;
-+            tls-private-key-file = cfg.tlsKeyFile;
-+            use-service-account-credentials = lib.elem "RBAC" top.apiserver.authorizationMode;
-+            v = cfg.verbosity;
-+          })
-+          cfg.extraOpts
-+        ];
-         WorkingDirectory = top.dataDir;
-         User = "kubernetes";
-         Group = "kubernetes";
++
+   cniConfig =
+     if cfg.cni.config != [ ] && cfg.cni.configDir != null then
+       throw "Verbatim CNI-config and CNI configDir cannot both be set."
+@@ -365,18 +373,20 @@ in
+           MemoryAccounting = true;
+           Restart = "on-failure";
+           RestartSec = "1000ms";
+-          ExecStart = ''
+-            ${top.package}/bin/kubelet \
+-                        --config=${kubeletConfig} \
+-                        --hostname-override=${cfg.hostname} \
+-                        --kubeconfig=${kubeconfig} \
+-                        ${optionalString (cfg.nodeIp != null) "--node-ip=${cfg.nodeIp}"} \
+-                        ${optionalString (cfg.manifests != { }) "--pod-manifest-path=/etc/${manifestPath}"} \
+-                        ${optionalString (taints != "") "--register-with-taints=${taints}"} \
+-                        --root-dir=${top.dataDir} \
+-                        ${optionalString (cfg.verbosity != null) "--v=${toString cfg.verbosity}"} \
+-                        ${cfg.extraOpts}
+-          '';
++          ExecStart = lib.concatStringsSep " " [
++            "${top.package}/bin/kubelet"
++            (lib.cli.toCommandLineShell optionFormat {
++              config = kubeletConfig;
++              hostname-override = cfg.hostname;
++              inherit kubeconfig;
++              node-ip = cfg.nodeIp;
++              pod-manifest-path = if cfg.manifests != { } then "/etc/${manifestPath}" else null;
++              register-with-taints = if taints != "" then taints else null;
++              root-dir = top.dataDir;
++              v = cfg.verbosity;
++            })
++            cfg.extraOpts
++          ];
+           WorkingDirectory = top.dataDir;
+         };
+         unitConfig = {
