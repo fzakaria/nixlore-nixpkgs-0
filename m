@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-olm: 1.7.0 -> 1.8.0
-Date: Sun, 26 Jul 2026 10:49:39 +0000
-Message-ID: <545910.patch.a09d9242baaa@nixpkgs.nixlore.dev>
-In-Reply-To: <545910@nixpkgs.nixlore.dev>
-References: <545910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] miniflux: 2.3.2 -> 2.3.3
+Date: Sun, 26 Jul 2026 10:51:57 +0000
+Message-ID: <545826.c5083155060@nixpkgs.nixlore.dev>
+In-Reply-To: <545826@nixpkgs.nixlore.dev>
+References: <545826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545910/commits/a09d9242baaadaf1539222e035418745b7308022
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545826#issuecomment-5083155060
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fosrl-olm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@dtomvan wants to merge this PR.
 
-diff --git a/pkgs/by-name/fo/fosrl-olm/package.nix b/pkgs/by-name/fo/fosrl-olm/package.nix
-index 17278da184c5..f166a9e91a5c 100644
---- a/pkgs/by-name/fo/fosrl-olm/package.nix
-+++ b/pkgs/by-name/fo/fosrl-olm/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "olm";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "fosrl";
-     repo = "olm";
-     tag = finalAttrs.version;
--    hash = "sha256-kPxFjGpwFjz5BZfgtbo5o/NveFLjAGjOh4o1h2RtGWI=";
-+    hash = "sha256-WJBdeAJdsu1hgAlqHpUqJys2blFLEqCLlZJektu7wtk=";
-   };
- 
--  vendorHash = "sha256-OSW7WRIIHg0xXp7Zanxy9PJEthMSsHYWn8WdPjzt0fc=";
-+  vendorHash = "sha256-7eKAftMOnVBnZhC800fRmOoV+8+Tq+RlSEpVUdZKSlk=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: dtomvan is a maintainer of all touched packages on the release-26.05 branch.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - benpye
+> - adamcstephens
+> - rvolosatovs
+> - emilylange
+
+:x: Pull Request could not be merged (#305350)
