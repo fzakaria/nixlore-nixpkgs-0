@@ -1,24 +1,26 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] freenet-core: init at 0.2.106, nixos/freenet-core: add service
-Date: Sun, 26 Jul 2026 02:52:55 +0000
-Message-ID: <545814.rc3651605233@nixpkgs.nixlore.dev>
-In-Reply-To: <545814.patch.9c3c096a7739@nixpkgs.nixlore.dev>
-References: <545814@nixpkgs.nixlore.dev> <545814.patch.9c3c096a7739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.44.0 -> 0.45.0
+Date: Sun, 26 Jul 2026 02:53:47 +0000
+Message-ID: <545669.rc3651606334@nixpkgs.nixlore.dev>
+In-Reply-To: <545669.rc3650759967@nixpkgs.nixlore.dev>
+References: <545669@nixpkgs.nixlore.dev> <545669.rc3650759967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545814#discussion_r3651605233
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545669#discussion_r3651606334
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freenet-core/package.nix b/pkgs/by-name/fr/freenet-core/package.nix
-> @@ -24,6 +24,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
+> @@ -54,13 +54,13 @@ in
+>  melpaBuild (finalAttrs: {
+>    pname = "ghostel";
 >  
->    cargoHash = "sha256-n+Tj1zrCzAZ/7k+ZK9Wbw1L9xXZhkrOtGudZFvcDdPo=";
->  
-> +  # No upstream fix exists yet; avoid embedding the build machine's wall-clock time.
-> +  patches = [ ./use-source-date-epoch.patch ];
+> -  version = "0.44.0";
+> +  version = "0.45.0";
 
-I'll move this into my PR, though this should be upstreamed.
-I made an issue [here](https://github.com/freenet/freenet-core/issues/4935)
+> They need exact 0.15.2 version of zig. This can cause issue if our zig_0_15 changes in the future.
+
+In fact, the need is mainly caused by [ghostty](https://github.com/ghostty-org/ghostty/issues/12228) instead of ghostel itself. And ghostty is migrating into 0.16. As my expect, the 0.15.3 won't have too much break changes, the current zig_0_15 will be fine in a short future.
+For zig 0.16, we have to wait ghostty to support it fully. ghostel's zig module is just a bridge between ghostty and emacs. The compatibility is mainly on the pinned ghostty instead of zig version for ghostel.
