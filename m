@@ -1,15 +1,16 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rmlint: modernize
-Date: Fri, 24 Jul 2026 23:31:05 +0000
-Message-ID: <529961.closed.1784935865@nixpkgs.nixlore.dev>
-In-Reply-To: <529961@nixpkgs.nixlore.dev>
-References: <529961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: 26.0.5 -> 26.1.0
+Date: Sun, 26 Jul 2026 07:26:15 +0000
+Message-ID: <529807.c5082535678@nixpkgs.nixlore.dev>
+In-Reply-To: <529807@nixpkgs.nixlore.dev>
+References: <529807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529961
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529807#issuecomment-5082535678
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #545868
