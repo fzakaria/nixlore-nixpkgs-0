@@ -1,21 +1,27 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcd*: update
-Date: Sun, 26 Jul 2026 13:32:57 +0000
-Message-ID: <545040.c5083691194@nixpkgs.nixlore.dev>
-In-Reply-To: <545040@nixpkgs.nixlore.dev>
-References: <545040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
+Date: Sun, 26 Jul 2026 13:38:13 +0000
+Message-ID: <544993.rc3652609541@nixpkgs.nixlore.dev>
+In-Reply-To: <544993.patch.cad267360399@nixpkgs.nixlore.dev>
+References: <544993@nixpkgs.nixlore.dev> <544993.patch.cad267360399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545040#issuecomment-5083691194
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r3652609541
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Okay... weird. I think that's unrelated to the security bumps though, so I think this is ready for merge?
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -11427,6 +11427,13 @@
+> [...]
+>      name = "Hugo Lageneste";
+>    };
+> +  hugomartel = {
+> +    email = "hugo.martel@ik.me";
+> +    github = "HugoMartel";
+> +    githubId = 56939649;
+> +    name = "Hugo Martel";
+> +    keys = [ { fingerprint = "460D E18E 12B5 5B5F 49AC  213A 12CB 9757 F51C 86A5"; } ];
 
-Yeah it's unrelated.
-
-> Edit: also, quick suggestion for npb: could be nice if it included build logs (or tails) for failures, as nixpkgs-review does
-
-Yep good idea, thanks! I've been thinking about that; haven't yet looked into how specifically nixpkgs-review filters the logs. One idea I've had is that to use GitHub's ability to upload files if you drag-and-drop them into PR comments, since then it could include the _whole_ log instead of just a snippet of it.
+This GPG key is on keys.openppg.org, but it isn't associated with any User IDs, which means I can't download it with GnuPG. Neither of your emails are on any OpenPGP keyservers so this isn't a keys.openpgp.org privacy thing.
