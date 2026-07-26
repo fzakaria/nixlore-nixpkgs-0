@@ -1,47 +1,22 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkward: init at 0.8.3
-Date: Sun, 26 Jul 2026 02:54:32 +0000
-Message-ID: <544035.rc3651607297@nixpkgs.nixlore.dev>
-In-Reply-To: <544035.patch.89865e0e3111@nixpkgs.nixlore.dev>
-References: <544035@nixpkgs.nixlore.dev> <544035.patch.89865e0e3111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.22.8 -> 2.0.6
+Date: Sun, 26 Jul 2026 03:28:26 +0000
+Message-ID: <543611.c5081795537@nixpkgs.nixlore.dev>
+In-Reply-To: <543611@nixpkgs.nixlore.dev>
+References: <543611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544035#discussion_r3651607297
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543611#issuecomment-5081795537
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rk/rkward/package.nix b/pkgs/by-name/rk/rkward/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +    license = with lib.licenses; [
-> +      gpl2Plus
-> +      lgpl21Plus
-> +      mit
-> +      bsd3
-> +      cc0
-> +      fdl12Only
-> +    ];
-
-```suggestion
-      license =
-        with lib.licenses;
-        OR [
-          gpl2Plus
-          [
-            gpl2Plus
-            lgpl21Plus
-            mit
-            bsd3
-            cc0
-            fdl12Plus
-          ]
-        ];
+I have noticed a small quirk with there being a 5 second delay to launch. Seems that the information logs comes from this `umu` [change](https://github.com/Open-Wine-Components/umu-launcher/pull/633/changes).
 ```
-Per the [source](https://invent.kde.org/education/rkward/-/blob/a87ffa743577ffc4bead53bdd8b1125112348040/README?blame=1#L13),
->The software as a whole is distributable under the terms of the GNU General Public Licence version 2.0 or later
-
-The first element describes licensing the whole package as GPL2, and the second one is licensing it with the various licenses used in the source, at the end user's discretion.  The formatting is wacky because that's what `treefmt` wants.
-
-I also think that `fdl12Only` should be `f2l12Plus` because the [file](https://invent.kde.org/education/rkward/-/blob/a87ffa743577ffc4bead53bdd8b1125112348040/LICENSES/GFDL-1.2-no-invariants-or-later.txt) in `LICENSES/` is called `GFDL-1.2-no-invariants-or-later.txt`, which, confusingly, means "GFDL v1.2 or later - no invariants" ([source](https://spdx.org/licenses/GFDL-1.2-no-invariants-or-later.html)).
+[umu.umu_run:405] INFO: Failed to find bus name com.steampowered.Appfd7c1090a7cc282dad73809d476a8551 (retry 1)
+[umu.umu_run:405] INFO: Failed to find bus name com.steampowered.Appfd7c1090a7cc282dad73809d476a8551 (retry 2)
+[umu.umu_run:405] INFO: Failed to find bus name com.steampowered.Appfd7c1090a7cc282dad73809d476a8551 (retry 3)
+[umu.umu_run:405] INFO: Failed to find bus name com.steampowered.Appfd7c1090a7cc282dad73809d476a8551 (retry 4)
+[umu.umu_run:405] INFO: Failed to find bus name com.steampowered.Appfd7c1090a7cc282dad73809d476a8551 (retry 5)
+```
