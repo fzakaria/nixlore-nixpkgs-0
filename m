@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-pce-fast: 0-unstable-2026-07-10 -> 0-unstable-2026-07-18
-Date: Sun, 26 Jul 2026 05:38:36 +0000
-Message-ID: <545848.patch.c14f581ad176@nixpkgs.nixlore.dev>
-In-Reply-To: <545848@nixpkgs.nixlore.dev>
-References: <545848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] freenet-core: init at 0.2.106, nixos/freenet-core: add service
+Date: Sun, 26 Jul 2026 05:43:57 +0000
+Message-ID: <545814.c5082239718@nixpkgs.nixlore.dev>
+In-Reply-To: <545814@nixpkgs.nixlore.dev>
+References: <545814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545848/commits/c14f581ad1764605b3fc02f82d110a6ab966c0e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545814#issuecomment-5082239718
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emulators/libretro/cores/beetle-pce-fast.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix b/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix
-index 8a89ec55c87b..937af1911ef4 100644
---- a/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix
-+++ b/pkgs/applications/emulators/libretro/cores/beetle-pce-fast.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-pce-fast";
--  version = "0-unstable-2026-07-10";
-+  version = "0-unstable-2026-07-18";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-pce-fast-libretro";
--    rev = "0bc6c86928343ca4202c5b6ef33fa4387c47fc12";
--    hash = "sha256-TgUueogxf5KZ1S5pt0WiYtoHXWQI81C6QUts1xJClh8=";
-+    rev = "9e6510023545007e235117753329946cbc5f311a";
-+    hash = "sha256-hU74dUis2zsqV3o5wkC7+16uBIaJ6+MAS3Iho2DK6HI=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 545814`
+Commit: [`2c9ddc2274c4733934ea1574d2e51724d3c2f26d`](https://github.com/NixOS/nixpkgs/commit/2c9ddc2274c4733934ea1574d2e51724d3c2f26d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c9ddc2274c4733934ea1574d2e51724d3c2f26d..pull/545814/head))
+Merge: [`5551ce129bceaa310c58dbf6abb25c946df051d5`](https://github.com/NixOS/nixpkgs/commit/5551ce129bceaa310c58dbf6abb25c946df051d5)
+
+Triggered by @LisaScheers (34404302)
+Logs: https://github.com/LisaScheers/nixpkgs-review-gha/actions/runs/30189398737/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- freenet-core
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- freenet-core
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- freenet-core
