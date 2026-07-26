@@ -1,47 +1,30 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nftables: fix version & modernize
-Date: Sun, 26 Jul 2026 05:27:04 +0000
-Message-ID: <545846.patch.ca41c4bad173@nixpkgs.nixlore.dev>
-In-Reply-To: <545846@nixpkgs.nixlore.dev>
-References: <545846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.73.0 -> 1.75.0
+Date: Sun, 26 Jul 2026 05:28:25 +0000
+Message-ID: <545830.c5082199075@nixpkgs.nixlore.dev>
+In-Reply-To: <545830@nixpkgs.nixlore.dev>
+References: <545830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545846/commits/ca41c4bad173fd7bce434435b77551fb77946be3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545830#issuecomment-5082199075
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c40e052b8e3989dd4c6d3883c315ad886d74ca77)
----
- pkgs/os-specific/linux/nftables/python.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+@iamanaws wants to merge this PR.
 
-diff --git a/pkgs/os-specific/linux/nftables/python.nix b/pkgs/os-specific/linux/nftables/python.nix
-index f010993a9083..0a7856ea6535 100644
---- a/pkgs/os-specific/linux/nftables/python.nix
-+++ b/pkgs/os-specific/linux/nftables/python.nix
-@@ -4,13 +4,16 @@
-   nftables,
- }:
- 
--buildPythonPackage {
-+buildPythonPackage (finalAttrs: {
-   pname = "nftables";
-   inherit (nftables) version src;
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   postPatch = ''
-     substituteInPlace "src/nftables.py" \
-+      --replace-fail 'NFTABLES_VERSION = "0.1"' 'NFTABLES_VERSION = "${finalAttrs.version}"' \
-       --replace-fail "libnftables.so.1" "${nftables}/lib/libnftables.so.1"
-   '';
- 
-@@ -29,4 +32,4 @@ buildPythonPackage {
-       maintainers
-       ;
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
