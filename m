@@ -1,19 +1,15 @@
-From: "mfortner" <mfortner@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.authelia: assertion triggers when authelia instance is disabled
-Date: Sun, 26 Jul 2026 10:52:45 +0000
-Message-ID: <539408.c5083157605@nixpkgs.nixlore.dev>
-In-Reply-To: <539408@nixpkgs.nixlore.dev>
-References: <539408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxigraph: 0.5.7 -> 0.5.9
+Date: Sun, 26 Jul 2026 14:26:00 +0000
+Message-ID: <539249.merged.1785075960@nixpkgs.nixlore.dev>
+In-Reply-To: <539249@nixpkgs.nixlore.dev>
+References: <539249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539408#issuecomment-5083157605
-X-GitHub-Login: mfortner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539249
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@mfortner](https://github.com/mfortner) If you put the `@...` inside code blocks, maintainers are not notified (which is why I did not see this before I searched for authelia issues manually).
-> 
-> Indeed, the assertions are checked for all instances instead of only the enabled ones. I'll fix this
-
-Thanks for explaining that, and for the fix!
+Merged into master as 362b08fb1a3aa63d90278494064bfc099027c3d0.
