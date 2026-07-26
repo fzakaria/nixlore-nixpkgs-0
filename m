@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spring: cleanup undropped files
+Subject: Re: [PATCH 0/1] nixos/authelia: Only check assertions on enabled instances
 Date: Sun, 26 Jul 2026 07:27:46 +0000
-Message-ID: <545825.merged.1785050866@nixpkgs.nixlore.dev>
-In-Reply-To: <545825@nixpkgs.nixlore.dev>
-References: <545825@nixpkgs.nixlore.dev>
+Message-ID: <545867.r4781200178@nixpkgs.nixlore.dev>
+In-Reply-To: <545867@nixpkgs.nixlore.dev>
+References: <545867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545825
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545867#pullrequestreview-4781200178
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4b93f8d6ba975ecd82e87120bbde1c015620449.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
