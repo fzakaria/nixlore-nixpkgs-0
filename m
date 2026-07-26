@@ -1,49 +1,77 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] _81voltd: init at 1.2.0
-Date: Sun, 26 Jul 2026 14:12:41 +0000
-Message-ID: <545961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _81voltd: init at 1.2.0
+Date: Sun, 26 Jul 2026 14:12:42 +0000
+Message-ID: <545961.patch.666d97817e15@nixpkgs.nixlore.dev>
+In-Reply-To: <545961@nixpkgs.nixlore.dev>
+References: <545961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545961/commits/666d97817e15381b4ef2ca5eefa200e346cfee17
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This makes VoLTE calls work on mobile devices. Packaging assisted by nix-init.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545961
-base-commit: 6d6798af508bf42c570debf0c442acfeb9320abc
+ pkgs/by-name/_8/_81voltd/package.nix | 52 ++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/_8/_81voltd/package.nix
+
+diff --git a/pkgs/by-name/_8/_81voltd/package.nix b/pkgs/by-name/_8/_81voltd/package.nix
+new file mode 100644
+index 000000000000..aa8e50a2628e
+--- /dev/null
++++ b/pkgs/by-name/_8/_81voltd/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  meson,
++  ninja,
++  pkg-config,
++  nix-update-script,
++  modemmanager,
++  glib,
++  libqmi,
++  qrtr,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "81voltd";
++  version = "1.2.0";
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitLab {
++    domain = "gitlab.postmarketos.org";
++    owner = "modem";
++    repo = "81voltd";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-4Pezn0nuaN5HRyh9WrazS6lKpX3SyAfZcPdck21st7I=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    modemmanager
++    glib
++    libqmi
++    qrtr
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Server-side implementation of the QMI IMS Data service";
++    homepage = "https://gitlab.postmarketos.org/modem/81voltd";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ matthewcroughan ];
++    mainProgram = "81voltd";
++    platforms = lib.platforms.linux;
++  };
++})
