@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bbrew: 2.3.1 -> 2.3.2
-Date: Sun, 26 Jul 2026 11:07:42 +0000
-Message-ID: <545912.patch.271b95e43c33@nixpkgs.nixlore.dev>
-In-Reply-To: <545912@nixpkgs.nixlore.dev>
-References: <545912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eiskaltdcpp: pcre-cpp -> pcre2
+Date: Sun, 26 Jul 2026 11:08:27 +0000
+Message-ID: <545913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545912/commits/271b95e43c33a4ce631d606db117985ca4d5bb11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545913
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bb/bbrew/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The old pcre has a cpp variant, but pcre2 works out of the box without specifically having to enable cpp. Just replacing pcre-cpp with pcre2 didn't work for this specific package, but the solution was easy to find in [the upstream changelog](https://github.com/eiskaltdcpp/eiskaltdcpp/blob/master/ChangeLog.txt). They have a version 2.4.3 with "Port ADL search from PCRECPP to PCRE2". There's no official release for 2.4.3 so I just opted for a patch of that commit.
 
-diff --git a/pkgs/by-name/bb/bbrew/package.nix b/pkgs/by-name/bb/bbrew/package.nix
-index 6c0ed0daf9d2..d65b9dc3740b 100644
---- a/pkgs/by-name/bb/bbrew/package.nix
-+++ b/pkgs/by-name/bb/bbrew/package.nix
-@@ -8,14 +8,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "bbrew";
--  version = "2.3.1";
-+  version = "2.3.2";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "Valkyrie00";
-     repo = "bold-brew";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g74rBvBlw/rlLmZdJtIeIp0sba0Q6kFyhlHTwegOA+0=";
-+    hash = "sha256-auHOKirhRtrYCaKqWeOgRVI+zzVIEGhkkuO290Zh3SA=";
-   };
- 
-   vendorHash = "sha256-5gFyfyerRKfq0uGkyIJ1W4XLhyRR5qPyhc/f2Y2skrI=";
+Relates to: https://github.com/NixOS/nixpkgs/issues/356387
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545913
+base-commit: 7f1f57346cc7a7f98c038406dd2ef20f46aa9e73
