@@ -1,47 +1,49 @@
-From: "Lisa Scheers" <lisa@scheers.tech>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/freenet-core: adapt to Hyphanet rename
-Date: Sun, 26 Jul 2026 01:14:27 +0000
-Message-ID: <545814.patch.6b486acbd901@nixpkgs.nixlore.dev>
-In-Reply-To: <545814@nixpkgs.nixlore.dev>
-References: <545814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.django-scopes: use pep517 build; relax constraint on pretalx/pretix
+Date: Sun, 26 Jul 2026 01:16:03 +0000
+Message-ID: <545815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545814/commits/6b486acbd9016828932e69e56c99988d6c55b6dd
-X-GitHub-Login: LisaScheers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545815
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Keep the module list aligned with master and refer to the renamed Hyphanet service in the release notes.
+Follow-up to https://github.com/NixOS/nixpkgs/pull/545578
 
-Assisted-by: OpenAI Codex (GPT-6)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 +-
- nixos/modules/module-list.nix                     | 1 -
- 2 files changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 2426392dea33..f1c70e237ad9 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -36,7 +36,7 @@
-   called Locutus, is now available as
-   [services.freenet-core](#opt-services.freenet-core.enable). It is not
-   compatible with [Hyphanet](https://www.hyphanet.org/), the Java project
--  formerly named Freenet, which remains available as `services.freenet`.
-+  formerly named Freenet, which remains available as `services.hyphanet`.
- 
- - [tranquil](https://tangled.org/tranquil.farm/tranquil-pds) is an ATProto PDS (personal data server) implementation in Rust. A featureful, spec conscious and community driven alternative to the Bluesky reference implementation PDS. Available as [services.tranquil-pds](#opt-services.tranquil-pds.enable).
- 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 64ff9f5b77d1..beadafc401e1 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1246,7 +1246,6 @@
-   ./services/networking/firezone/server.nix
-   ./services/networking/flannel.nix
-   ./services/networking/freenet-core.nix
--  ./services/networking/freenet.nix
-   ./services/networking/freeradius.nix
-   ./services/networking/frp.nix
-   ./services/networking/frr.nix
+GitHub: https://github.com/NixOS/nixpkgs/pull/545815
+base-commit: 41e85e442ad1ef3001b03e099f4cc4836df284fc
