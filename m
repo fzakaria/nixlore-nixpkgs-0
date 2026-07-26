@@ -1,131 +1,78 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pkgs/README: explain better why to use a `passthru.updateScript`
-Date: Sun, 26 Jul 2026 10:13:12 +0000
-Message-ID: <545903.patch.9ac8839b3b44@nixpkgs.nixlore.dev>
-In-Reply-To: <545903@nixpkgs.nixlore.dev>
-References: <545903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neural-amp-modeler-lv2: 0.1.4 -> 0.2.3
+Date: Sun, 26 Jul 2026 10:14:07 +0000
+Message-ID: <545895.c5083041318@nixpkgs.nixlore.dev>
+In-Reply-To: <545895@nixpkgs.nixlore.dev>
+References: <545895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545903/commits/9ac8839b3b446bf4c5ed4949b9b11971dc174077
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545895#issuecomment-5083041318
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/README.md | 95 +++++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 70 insertions(+), 25 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/README.md b/pkgs/README.md
-index f08a67d6d4e2..f3a46a4c9ceb 100644
---- a/pkgs/README.md
-+++ b/pkgs/README.md
-@@ -913,31 +913,9 @@ stdenv.mkDerivation {
- [automatic-package-updates]: #automatic-package-updates
- 
- The [community bot `r-ryantm`](https://nix-community.org/update-bot/), periodically tries to update all packages in Nixpkgs.
--`r-ryantm` runs the program [`nixpkgs-update`](https://nix-community.github.io/nixpkgs-update/) to find new versions of packages.
--In most cases, `nixpkgs-update` will be capable of finding new versions and perform the update with out any special instructions.
--Putting a `passthru.updateScript` attribute sets an explicit update procedure for `nixpkgs-update`, but this is not required for most cases.
--To learn more about the default update procedures, read their [FAQ for Nixpkgs maintainers](https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/).
--
--> [!Note]
--> A common pattern is to use the [`nix-update-script`](../pkgs/by-name/ni/nix-update/nix-update-script.nix) function provided in Nixpkgs, which makes automatic updates use [`nix-update`](https://github.com/Mic92/nix-update):
-->
--> ```nix
--> {
--    stdenv,
--    nix-update-script,
--  }:
-->
--> stdenv.mkDerivation (finalAttrs: {
-->   # ...
-->   passthru.updateScript = nix-update-script { };
-->   # ...
--> })
--> ```
-->
--> `nix-update` is a little bit more flexible than `nixpkgs-update` in performing updates, so it can be useful for cases such as:
-->
-->  - A `nix-update` CLI flag like `--version branch` or `--version-regex` are needed to make the update work.
-->  - You don't want to rely upon new versions to be listed in [Repology](https://repology.org/), and `nix-update` finds new versions easily (e.g GitLab projects).
-+It runs the program [`nixpkgs-update`](https://nix-community.github.io/nixpkgs-update/) which finds new versions of packages, modifies the relevant files, and opens a Nixpkgs PR.
-+`nixpkgs-update` has a specific set of capabilities of finding new versions for a package, and updating Nix files accordingly (see their [FAQ](https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/)).
-+However, setting a `passthru.updateScript` for a package, sets an explicit update procedure for `nixpkgs-update`, that can find the latest version more reliably than `nixpkgs-update`, and modify the necessary files more correctly.
- 
- ### Valid `passthru.updateScript` values
- 
-@@ -1079,6 +1057,73 @@ The commit object contains the following values:
- 
- If the returned list contains exactly one object (e.g. `[{}]`), all values are optional and will be determined automatically.
- 
-+### General Purpose Update Scripts
-+
-+For most software distributed by Nixpkgs, you don't have to write a custom `passthru.updateScript`.
-+Nixpkgs provides a few general purpose Nix functions that can be used instead, described below.
-+
-+#### `nix-update-script`
-+
-+The program [`nix-update`](https://github.com/Mic92/nix-update) is a Python utility that is capable of finding new versions from numerous repositories and updating the Nix files accordingly.
-+Below is an example usage of it as a `passthru.updateScript`.
-+
-+```nix
-+{
-+  stdenv,
-+  # ...
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  # ...
-+  passthru.updateScript = nix-update-script { };
-+  # ...
-+})
-+```
-+
-+Adding a `nix-update` CLI flag like `--version branch` or `--version-regex` can be done with e.g:
-+
-+```nix
-+nix-update-script {
-+  extraArgs = [
-+    "--version-regex"
-+    "release-(.*)"
-+  ];
-+}
-+```
-+
-+The main `nix-update` argument - the attribute path, can be controlled via the `attrPath` Nix argument:
-+
-+```nix
-+nix-update-script {
-+  attrPath = "my-attr";
-+}
-+```
-+
-+#### `genericUpdater`
-+
-+Used to implement other updaters. `gitUpdater`, `directoryListingUpdater` and more are implemented via it.
-+
-+#### `gitUpdater`
-+
-+Used to update `src` attributes to new Git tags, for fetchers like `fetchgit`, `fetchFromGitHub`, `fetchFromGitLab` and alike. Accepted arguments:
-+
-+TODO...
-+
-+#### `unstableGitUpdater`
-+
-+Similar to `gitUpdater`, but updates the `rev` and `version` attribute per [Nixpkgs versioning conventions](#versioning) to the latest untagged revision.
-+
-+<!-- TODO: Describe `httpTwoLevelsUpdater`? -->
-+
-+#### `directoryListingUpdater`
-+
-+TODO...
-+
-+#### `_experimental-update-script-combinators`
-+
-+TODO...
-+
- ### How are update scripts executed?
- 
- Update scripts are to be invoked by the [automatic package update script](../maintainers/scripts/update.nix).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 545895`
+Commit: [`72d54f0473d4eec7ef0374e085e0cff7ab384948`](https://github.com/NixOS/nixpkgs/commit/72d54f0473d4eec7ef0374e085e0cff7ab384948) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/72d54f0473d4eec7ef0374e085e0cff7ab384948..pull/545895/head))
+Merge: [`2e6f7e76469d63b76391ded727215f1732e7f8c8`](https://github.com/NixOS/nixpkgs/commit/2e6f7e76469d63b76391ded727215f1732e7f8c8)
+
+Triggered by @gabyx (647437)
+Logs: https://github.com/gabyx/nixpkgs-review-gha/actions/runs/30197716541/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gabyx-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gabyx-nixpkgs-review-gha.cachix.org-1:WmO023mKYUX1kbPU+7usdmSQ5T8wGdTePPJHkcmlYws=
+  ' \
+  /nix/store/2rhwwizp207lj7ln0y3hiz4dzscj4xi3-neural-amp-modeler-lv2-0.2.3
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gabyx-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gabyx-nixpkgs-review-gha.cachix.org-1:WmO023mKYUX1kbPU+7usdmSQ5T8wGdTePPJHkcmlYws=
+  ' \
+  /nix/store/1gskzlk0va4k1442cszrac7cg6ir5cdk-neural-amp-modeler-lv2-0.2.3
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gabyx-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gabyx-nixpkgs-review-gha.cachix.org-1:WmO023mKYUX1kbPU+7usdmSQ5T8wGdTePPJHkcmlYws=
+  ' \
+  /nix/store/mmb3vdb69m0l8zywlqxanz9sz2wczhsl-neural-amp-modeler-lv2-0.2.3
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- neural-amp-modeler-lv2
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- neural-amp-modeler-lv2
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- neural-amp-modeler-lv2
