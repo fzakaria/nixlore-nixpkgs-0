@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xaos: 4.3.6 -> 4.3.7
-Date: Sun, 26 Jul 2026 18:29:23 +0000
-Message-ID: <546024.patch.886a36ea0c15@nixpkgs.nixlore.dev>
-In-Reply-To: <546024@nixpkgs.nixlore.dev>
-References: <546024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openexr: init at 3.4.13
+Date: Sun, 26 Jul 2026 18:29:51 +0000
+Message-ID: <546021.c5084821559@nixpkgs.nixlore.dev>
+In-Reply-To: <546021@nixpkgs.nixlore.dev>
+References: <546021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546024/commits/886a36ea0c157749fb497f6229943dbca1b2879a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546021#issuecomment-5084821559
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xa/xaos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#546021](https://github.com/NixOS/nixpkgs/pull/546021)
 
-diff --git a/pkgs/by-name/xa/xaos/package.nix b/pkgs/by-name/xa/xaos/package.nix
-index e0c07b43f34d..0390da2b6bbb 100644
---- a/pkgs/by-name/xa/xaos/package.nix
-+++ b/pkgs/by-name/xa/xaos/package.nix
-@@ -11,7 +11,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xaos";
--  version = "4.3.6";
-+  version = "4.3.7";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "xaos-project";
-     repo = "XaoS";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-1Tr9R4xfqQwky2o3uBqyL9su2YPYgJySDTpQkabjVM4=";
-+    hash = "sha256-3fXWUDja4DDc2+c17L4ifHN5vz25B42kapLJ15Ed0QI=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 546021`
+Commit: [`e7da8f2864f01de1ab68fef36c239f4804858138`](https://github.com/NixOS/nixpkgs/commit/e7da8f2864f01de1ab68fef36c239f4804858138) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e7da8f2864f01de1ab68fef36c239f4804858138..pull/546021/head))
+Merge: [`0955a0be9d551570793a274261d8e1f2edcad097`](https://github.com/NixOS/nixpkgs/commit/0955a0be9d551570793a274261d8e1f2edcad097)
+
+Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/30214484532/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.openexr
+- python314Packages.openexr
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.openexr
+- python314Packages.openexr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.openexr
+- python314Packages.openexr
