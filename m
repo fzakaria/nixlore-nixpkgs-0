@@ -1,15 +1,15 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
-Date: Sun, 26 Jul 2026 12:01:27 +0000
-Message-ID: <535735.c5083376006@nixpkgs.nixlore.dev>
-In-Reply-To: <535735@nixpkgs.nixlore.dev>
-References: <535735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gitlab: 18.11.7 -> 19.0.4
+Date: Sun, 26 Jul 2026 14:49:28 +0000
+Message-ID: <535595.c5083990371@nixpkgs.nixlore.dev>
+In-Reply-To: <535595@nixpkgs.nixlore.dev>
+References: <535595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-5083376006
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535595#issuecomment-5083990371
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, forgetting attribution is unfortunately an easy mistake to make. And I can only imagine it can evoke strong emotions. I'm trying to be a calm and reasonable voice. @domenkozar, even though you are facing a significantly charged backlash, would you mind answering whether you think that appropriate attribution was omitted? Also, I can't imagine anyone would enjoy participating in this conversation, so I only reluctantly invite @fzakaria to consider responding, as well.
+I'm sorry that this took so long, I'm currently moving.. I'll work on this today!
