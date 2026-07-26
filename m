@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.cohttp: 6.2.1 -> 6.2.2
-Date: Sun, 26 Jul 2026 13:41:02 +0000
-Message-ID: <545951.patch.30308b37f415@nixpkgs.nixlore.dev>
-In-Reply-To: <545951@nixpkgs.nixlore.dev>
-References: <545951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] element-desktop: 1.12.23 -> 1.12.24
+Date: Sun, 26 Jul 2026 13:46:40 +0000
+Message-ID: <545952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545951/commits/30308b37f4158d1c50a140ef36c69f90151678be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545952
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/cohttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #545187.
 
-diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
-index cd54c29f00b9..44a37e360440 100644
---- a/pkgs/development/ocaml-modules/cohttp/default.nix
-+++ b/pkgs/development/ocaml-modules/cohttp/default.nix
-@@ -19,7 +19,7 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "cohttp";
--  version = if lib.versionAtLeast ocaml.version "4.13" then "6.2.1" else "5.3.1";
-+  version = if lib.versionAtLeast ocaml.version "4.13" then "6.2.2" else "5.3.1";
- 
-   minimalOCamlVersion = "4.08";
- 
-@@ -27,7 +27,7 @@ buildDunePackage (finalAttrs: {
-     url = "https://github.com/mirage/ocaml-cohttp/releases/download/v${finalAttrs.version}/cohttp-${finalAttrs.version}.tbz";
-     hash =
-       {
--        "6.2.1" = "sha256-ZQgCR3Y0QtHcPNkGeLgjO3mHcvA2rIHNHqreH11mpl8=";
-+        "6.2.2" = "sha256-SZzYsJTO5LAP5rn2MiaA+B/ocWHpY6GWsQnBiCYQr2I=";
-         "5.3.1" = "sha256-9eJz08Lyn/R71+Ftsj4fPWzQGkC+ACCJhbxDTIjUV2s=";
-       }
-       ."${finalAttrs.version}";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/545952
+base-commit: 329c3d2af6d1b618705150ea39f72c15eb4e613e
