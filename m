@@ -1,17 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-insta: 1.47.2 -> 1.48.0
-Date: Sun, 26 Jul 2026 09:11:14 +0000
-Message-ID: <545819.r4781347246@nixpkgs.nixlore.dev>
-In-Reply-To: <545819@nixpkgs.nixlore.dev>
-References: <545819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] signal-desktop: 8.15.0 -> 8.18.0
+Date: Sun, 26 Jul 2026 09:12:48 +0000
+Message-ID: <545877.r4781350165@nixpkgs.nixlore.dev>
+In-Reply-To: <545877@nixpkgs.nixlore.dev>
+References: <545877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545819#pullrequestreview-4781347246
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545877#pullrequestreview-4781350165
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Tested on x86_64-linux.
+
+@iamanaws you mentioned in https://github.com/NixOS/nixpkgs/pull/538739#issuecomment-5017922568 that x86_64-darwin requires manual intervention, could you explain why?
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
