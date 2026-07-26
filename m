@@ -1,76 +1,30 @@
-From: "lassulus" <git@lassul.us>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] snid: use process.flags to construct process.argv
-Date: Sun, 26 Jul 2026 17:11:20 +0000
-Message-ID: <546008.patch.89e1ea15f2c1@nixpkgs.nixlore.dev>
-In-Reply-To: <546008@nixpkgs.nixlore.dev>
-References: <546008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 26.7.7 -> 26.7.9
+Date: Sun, 26 Jul 2026 17:12:47 +0000
+Message-ID: <545977.c5084536583@nixpkgs.nixlore.dev>
+In-Reply-To: <545977@nixpkgs.nixlore.dev>
+References: <545977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546008/commits/89e1ea15f2c1e16775401206ef235f496611d399
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545977#issuecomment-5084536583
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snid/service.nix | 38 +++++++++++++++++---------------
- 1 file changed, 20 insertions(+), 18 deletions(-)
+@pbek wants to merge this PR.
 
-diff --git a/pkgs/by-name/sn/snid/service.nix b/pkgs/by-name/sn/snid/service.nix
-index f536cdb54825..5e4d279b87c2 100644
---- a/pkgs/by-name/sn/snid/service.nix
-+++ b/pkgs/by-name/sn/snid/service.nix
-@@ -10,10 +10,8 @@
- }:
- let
-   inherit (lib)
--    concatMap
-     getExe
-     mkOption
--    optional
-     types
-     ;
-   cfg = config.snid;
-@@ -141,22 +139,26 @@ in
- 
-     process.argv = [
-       (getExe cfg.package)
--      "-mode"
--      cfg.mode
--    ]
--    ++ concatMap (l: [
--      "-listen"
--      l
--    ]) cfg.listen
--    ++ concatMap (c: [
--      "-backend-cidr"
--      c
--    ]) cfg.backendCidrs
--    ++ optional (cfg.defaultHostname != null) "-default-hostname=${cfg.defaultHostname}"
--    ++ optional (cfg.nat46Prefix != null) "-nat46-prefix=${cfg.nat46Prefix}"
--    ++ optional (cfg.backendPort != null) "-backend-port=${toString cfg.backendPort}"
--    ++ optional (cfg.unixDirectory != null) "-unix-directory=${cfg.unixDirectory}"
--    ++ optional cfg.proxyProto "-proxy-proto";
-+    ];
-+
-+    process.flagFormat = flag: {
-+      option = "-${flag}";
-+      explicitBool = false;
-+      sep = null;
-+    };
-+
-+    process.flags = lib.mkMerge [
-+      {
-+        mode = cfg.mode;
-+        default-hostname = cfg.defaultHostname;
-+        nat46-prefix = cfg.nat46Prefix;
-+        backend-port = cfg.backendPort;
-+        unix-directory = cfg.unixDirectory;
-+        proxy-proto = cfg.proxyProto;
-+      }
-+      (map (v: { listen = v; }) cfg.listen)
-+      (map (v: { backend-cidr = v; }) cfg.backendCidrs)
-+    ];
-   }
-   // lib.optionalAttrs (options ? systemd) {
-     systemd.service = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
