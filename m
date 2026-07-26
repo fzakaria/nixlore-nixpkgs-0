@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.itables: 2.8.1 -> 2.9.1
-Date: Sun, 26 Jul 2026 10:40:30 +0000
-Message-ID: <545907.patch.ae10855cc4be@nixpkgs.nixlore.dev>
-In-Reply-To: <545907@nixpkgs.nixlore.dev>
-References: <545907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.policy-sentry: use pyprojectVersionPatchHook
+Date: Sun, 26 Jul 2026 10:41:09 +0000
+Message-ID: <545906.c5083121524@nixpkgs.nixlore.dev>
+In-Reply-To: <545906@nixpkgs.nixlore.dev>
+References: <545906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545907/commits/ae10855cc4be0b15416a6f4843a068c66a9512e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545906#issuecomment-5083121524
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/itables/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/itables/default.nix b/pkgs/development/python-modules/itables/default.nix
-index adb7eca7b2ce..d148c2390784 100644
---- a/pkgs/development/python-modules/itables/default.nix
-+++ b/pkgs/development/python-modules/itables/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "itables";
--  version = "2.8.1";
-+  version = "2.9.1";
- 
-   # itables has 4 different node packages, each with their own
-   # package-lock.json, and partially depending on each other.
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-   # the source tarball from pypi, which includes the javascript bundle already.
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Vix9cW1mfz+vh//hBEoZdHo7Ix7mqncl62+QjKoYxCk=";
-+    hash = "sha256-tUfwiCtW5eN+1qiEULPjRJKqA/WqpM8P4AtUkzuet+k=";
-   };
- 
-   pyproject = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545906`
+Commit: `8b028bd36bffa32e5b5b8ff5336194038a3cce04`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- checkov
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.cloudsplaining
+- python313Packages.policy-sentry
+- python314Packages.cloudsplaining
+- python314Packages.policy-sentry
