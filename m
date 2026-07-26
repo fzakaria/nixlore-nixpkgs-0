@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pydaikin: 2.18.1 -> 2.18.3
-Date: Sun, 26 Jul 2026 10:01:19 +0000
-Message-ID: <544459.merged.1785060079@nixpkgs.nixlore.dev>
-In-Reply-To: <544459@nixpkgs.nixlore.dev>
-References: <544459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Darwin linux-builder drop-in solution with Rosetta support
+Date: Sun, 26 Jul 2026 10:06:07 +0000
+Message-ID: <544193.rc3652245653@nixpkgs.nixlore.dev>
+In-Reply-To: <544193.patch.e7c55acd40fc@nixpkgs.nixlore.dev>
+References: <544193@nixpkgs.nixlore.dev> <544193.patch.e7c55acd40fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544459
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544193#discussion_r3652245653
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d737daf79056c556d317b7b480fad316b29e660f.
+> diff --git a/nixos/modules/virtualisation/vm-base.nix b/nixos/modules/virtualisation/vm-base.nix
+> @@ -0,0 +1,204 @@
+> [...]
+> +
+> +let
+> +  cfg = config.virtualisation;
+> +in
+> +{
+> +  options = {
+> +
+> +    virtualisation.memorySize = lib.mkOption {
+
+cc @nikstur as you were working on a similar split-up of the vm module at BornHack
