@@ -1,19 +1,17 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monotone, fetchmtn: drop
-Date: Sun, 26 Jul 2026 06:49:45 +0000
-Message-ID: <545610.r4781149112@nixpkgs.nixlore.dev>
-In-Reply-To: <545610@nixpkgs.nixlore.dev>
-References: <545610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.johnpapa.winteriscoming: 1.4.4 -> 1.5.0
+Date: Sun, 26 Jul 2026 06:53:03 +0000
+Message-ID: <545820.r4781153024@nixpkgs.nixlore.dev>
+In-Reply-To: <545820@nixpkgs.nixlore.dev>
+References: <545820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545610#pullrequestreview-4781149112
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545820#pullrequestreview-4781153024
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I'm fine with removing [monotone support](https://ikiwiki.info/rcs/monotone/) from ikiwiki.
-
-Reviewed-by: wentasah <wentasah@users.noreply.github.com>
+Reviewed-by: TheRobot2105 <TheRobot2105@users.noreply.github.com>
