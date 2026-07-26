@@ -1,41 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adguardhome: 0.107.77 -> 0.107.78
-Date: Sun, 26 Jul 2026 06:22:16 +0000
-Message-ID: <545858.patch.b0dfa948c120@nixpkgs.nixlore.dev>
-In-Reply-To: <545858@nixpkgs.nixlore.dev>
-References: <545858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishu-cli: 1.35.0 -> 1.37.1
+Date: Sun, 26 Jul 2026 06:29:25 +0000
+Message-ID: <545623.c5082366408@nixpkgs.nixlore.dev>
+In-Reply-To: <545623@nixpkgs.nixlore.dev>
+References: <545623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545858/commits/b0dfa948c120bc1fdc87fa351fceb845679d5fc7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545623#issuecomment-5082366408
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adguardhome/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@chillcicada wants to merge this PR.
 
-diff --git a/pkgs/by-name/ad/adguardhome/package.nix b/pkgs/by-name/ad/adguardhome/package.nix
-index b5a8ed558ab8..c73bbc938c33 100644
---- a/pkgs/by-name/ad/adguardhome/package.nix
-+++ b/pkgs/by-name/ad/adguardhome/package.nix
-@@ -9,15 +9,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "adguardhome";
--  version = "0.107.77";
-+  version = "0.107.78";
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = "AdGuardHome";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CwM8Zi5FXNwb+5gdESoP31Ja1O6PrnOgFfJaT8Yc890=";
-+    hash = "sha256-u/fAvBgaoGph+BeTO/QzFtuFvJnnwaJRK3qmRhubj5w=";
-   };
- 
--  vendorHash = "sha256-D91mHBG78LOG1O5oVlaA3T8HWIISPeKMB06VpWuxxqo=";
-+  vendorHash = "sha256-+LqNok2kaHQnVJA5cVX1MB31uLFfNxb952lzZk8V8Z8=";
- 
-   dashboard = buildNpmPackage {
-     inherit (finalAttrs) src version;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
