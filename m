@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markitdown: add top-level alias
-Date: Fri, 24 Jul 2026 18:39:56 +0000
-Message-ID: <521382.merged.1784918396@nixpkgs.nixlore.dev>
-In-Reply-To: <521382@nixpkgs.nixlore.dev>
-References: <521382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.38 -> Nightly 2026-09-13; ghc: 9.10.3 -> 9.12.5-rc3
+Date: Sun, 26 Jul 2026 17:18:55 +0000
+Message-ID: <521260.c5084559471@nixpkgs.nixlore.dev>
+In-Reply-To: <521260@nixpkgs.nixlore.dev>
+References: <521260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521382
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-5084559471
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 309ab303689ea68e7f02c769e8a1f46bde71c2cc.
+> `haskellPackages.implicit` fails in the test-suite with:
+> [...]
+> Did not look into it further, but we should check whether that's indeed a GHC bug and already known for rc2?
+
+This builds fine for me now with 9.12.5-rc3.
