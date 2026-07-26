@@ -1,15 +1,17 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastmail-desktop: 1.4.0 -> 1.7.0 (linux), 1.7.1 (darwin)
-Date: Sun, 26 Jul 2026 20:05:53 +0000
-Message-ID: <544808.c5085177327@nixpkgs.nixlore.dev>
-In-Reply-To: <544808@nixpkgs.nixlore.dev>
-References: <544808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] emacs: refactor withPackages test and add more tests
+Date: Sun, 26 Jul 2026 22:20:54 +0000
+Message-ID: <544747.c5085671563@nixpkgs.nixlore.dev>
+In-Reply-To: <544747@nixpkgs.nixlore.dev>
+References: <544747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544808#issuecomment-5085177327
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544747#issuecomment-5085671563
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 1.4.0 AppImage is now also offline for x86_64-linux https://dl.fastmailcdn.com/desktop/production/linux/x64/com.fastmail.Fastmail-1.4.0.AppImage
+Before using `dtach`, I tried to use server-mode Emacs but failed.  I just tried again and `dtach` indeed can be replaced by server-mode Emacs.  (Guess I did not try hard enough😅)
+
+Now `dtach` has been replaced by server-mode Emacs and the code looks simpler.
