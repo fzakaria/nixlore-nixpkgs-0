@@ -1,24 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] n8n: 2.28.6 -> 2.31.4
-Date: Sun, 26 Jul 2026 10:07:22 +0000
-Message-ID: <545901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] n8n: 2.28.6 -> 2.31.4
+Date: Sun, 26 Jul 2026 10:07:23 +0000
+Message-ID: <545901.patch.fb23113e599b@nixpkgs.nixlore.dev>
+In-Reply-To: <545901@nixpkgs.nixlore.dev>
+References: <545901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545901/commits/fb23113e599ba3990afa8e347c5072250b55dcd9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545636.
+Since upstream removed shamefully-hoist from .npmrc, most packages are
+no longer in the root node_modules directory, but only in
+packages/**/node_modules.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 052d503aee086ab432109d9e58d01a41ca5cca15)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545901
-base-commit: c8e2d0dfb2e7460069fcbe090b4d9084d3c12843
+ pkgs/by-name/n8/n8n/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+index cd465d9422de..ea6aa1b83e0c 100644
+--- a/pkgs/by-name/n8/n8n/package.nix
++++ b/pkgs/by-name/n8/n8n/package.nix
+@@ -26,7 +26,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "n8n";
+-  version = "2.28.6";
++  version = "2.31.4";
+ 
+   src = fetchFromGitHub {
+     owner = "n8n-io";
+@@ -38,8 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+-    fetcherVersion = 3;
+-    hash = "sha256-SjmKXjxIuRY1uFbFLTMlXd0WW+3cVfu4TU+NoZtEYSo=";
++    fetcherVersion = 4;
++    hash = "sha256-uitkmRccuj+exZF0hM8tsVozGtxiTVN+V5hIzHs8Es8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -66,10 +66,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preBuild
+ 
+     # Force sass-embedded npm package to use our dart-sass instead of bundled binaries
+-    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
++    substituteInPlace packages/frontend/editor-ui/node_modules/sass-embedded/dist/lib/src/compiler-path.js \
+       --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["${lib.getExe dart-sass}"];'
+ 
+-    pushd node_modules/sqlite3
++    pushd packages/cli/node_modules/sqlite3
+     node-gyp rebuild
+     popd
+ 
