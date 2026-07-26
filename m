@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "randoneering" <randoneering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shaarli vulnerable to stored XSS via Suggested Tags
-Date: Tue, 14 Jul 2026 20:10:49 +0000
-Message-ID: <484454.closed.1784059849@nixpkgs.nixlore.dev>
-In-Reply-To: <484454@nixpkgs.nixlore.dev>
-References: <484454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] napi-rs-cli_3: init at 3.7.4
+Date: Sun, 26 Jul 2026 01:26:57 +0000
+Message-ID: <484061.r4780599004@nixpkgs.nixlore.dev>
+In-Reply-To: <484061@nixpkgs.nixlore.dev>
+References: <484061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484454
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484061#pullrequestreview-4780599004
+X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Looks good to me, no comments.
+
+Reviewed-by: randoneering <randoneering@users.noreply.github.com>
