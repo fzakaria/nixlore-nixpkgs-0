@@ -1,17 +1,38 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "Hobr" <Hobr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] n8n: 2.28.6 -> 2.31.4
-Date: Sun, 26 Jul 2026 09:36:50 +0000
-Message-ID: <545636.r4781381628@nixpkgs.nixlore.dev>
-In-Reply-To: <545636@nixpkgs.nixlore.dev>
-References: <545636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] harbor: init at 0.20.0
+Date: Sun, 26 Jul 2026 09:40:07 +0000
+Message-ID: <545885.c5082936079@nixpkgs.nixlore.dev>
+In-Reply-To: <545885@nixpkgs.nixlore.dev>
+References: <545885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545636#pullrequestreview-4781381628
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545885#issuecomment-5082936079
+X-GitHub-Login: Hobr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: wrbbz <wrbbz@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545885`
+Commit: `26dd9af5460dd5239a26634bd2990189bed53040`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- harbor
+- harbor-rewardkit
+- python313Packages.dirhash
+- python313Packages.harbor
+- python313Packages.harbor-atif2otel
+- python313Packages.harbor-langsmith
+- python313Packages.harbor-rewardkit
+- python314Packages.dirhash
+- python314Packages.harbor
+- python314Packages.harbor-atif2otel
+- python314Packages.harbor-langsmith
+- python314Packages.harbor-rewardkit
