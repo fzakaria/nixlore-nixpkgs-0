@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "collinfunk" <collinfunk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rns: 1.4.1 -> 1.4.2
-Date: Sun, 26 Jul 2026 18:23:50 +0000
-Message-ID: <546019.merged.1785090230@nixpkgs.nixlore.dev>
-In-Reply-To: <546019@nixpkgs.nixlore.dev>
-References: <546019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: security patches
+Date: Sun, 26 Jul 2026 18:25:51 +0000
+Message-ID: <545997.c5084806860@nixpkgs.nixlore.dev>
+In-Reply-To: <545997@nixpkgs.nixlore.dev>
+References: <545997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546019
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545997#issuecomment-5084806860
+X-GitHub-Login: collinfunk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 089465d6d7b255b9ade21fc109346f088fcd3e54.
+Note that the worst that can happen with these are crashes with strange inputs. I am not too sure why they had CVEs filed.
