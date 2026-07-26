@@ -1,33 +1,15 @@
-From: "Akshay Mankar" <axeman@mailbox.org>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.bytezap: Jailbreak to support base 4.22
-Date: Sun, 26 Jul 2026 17:10:28 +0000
-Message-ID: <546007.patch.1ae532eb7703@nixpkgs.nixlore.dev>
-In-Reply-To: <546007@nixpkgs.nixlore.dev>
-References: <546007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 26.7.7 -> 26.7.9
+Date: Sun, 26 Jul 2026 17:11:11 +0000
+Message-ID: <545977.c5084529991@nixpkgs.nixlore.dev>
+In-Reply-To: <545977@nixpkgs.nixlore.dev>
+References: <545977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546007/commits/1ae532eb77032fd285c6d87a1db855d7a05a3324
-X-GitHub-Login: akshaymankar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545977#issuecomment-5084529991
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 3514860674a7..ca842883fe8d 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -316,6 +316,10 @@ with haskellLib;
-   # https://github.com/berberman/arch-web/pull/20
-   arch-web = doJailbreak super.arch-web;
- 
-+  # 2026-07-26: Allow base 4.22
-+  # https://github.com/raehik/bytezap/pull/4
-+  bytezap = doJailbreak super.bytezap;
-+
-   # network < 3.2.8
-   # bound only required when running under WINE: https://github.com/haskell/network/issues/604
-   iserv-proxy = doJailbreak super.iserv-proxy;
+@NixOS/nixpkgs-merge-bot merge
