@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.bsnes-mercury: 0-unstable-2026-04-20 -> 0-unstable-2026-07-26
-Date: Sun, 26 Jul 2026 22:11:07 +0000
-Message-ID: <546094.patch.ba294b11f6c7@nixpkgs.nixlore.dev>
-In-Reply-To: <546094@nixpkgs.nixlore.dev>
-References: <546094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tomcat: 11.0.22 -> 11.0.24
+Date: Sun, 26 Jul 2026 22:13:09 +0000
+Message-ID: <546095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546094/commits/ba294b11f6c7db1733db52710c94ec017e6cc31c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546095
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/emulators/libretro/cores/bsnes-mercury.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #535542.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/bsnes-mercury.nix b/pkgs/applications/emulators/libretro/cores/bsnes-mercury.nix
-index 2c57a7de7d07..4b942a59b238 100644
---- a/pkgs/applications/emulators/libretro/cores/bsnes-mercury.nix
-+++ b/pkgs/applications/emulators/libretro/cores/bsnes-mercury.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "bsnes-mercury-${withProfile}";
--  version = "0-unstable-2026-04-20";
-+  version = "0-unstable-2026-07-26";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "bsnes-mercury";
--    rev = "ac0b6b1fe5cb9448492f4c6b3d815205eefbd142";
--    hash = "sha256-DLT7Do3FWL6N63tSxeVqFW82GiCkpG5kOs82nsjCtPw=";
-+    rev = "d83bf7ab607e09131731b3a81825f986f91c1f84";
-+    hash = "sha256-VIjB3h8BKlq7Xx3xchgoKp1UxGuVXk7Ylix+hfiRR7A=";
-   };
- 
-   makefile = "Makefile";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546095
+base-commit: 1f53b41753047cf2af602e8fb5c1bb61ebeea71c
