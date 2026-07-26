@@ -1,17 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tomcat9: 9.0.118 -> 9.0.120
-Date: Sun, 26 Jul 2026 22:29:45 +0000
-Message-ID: <546101.r4782730731@nixpkgs.nixlore.dev>
-In-Reply-To: <546101@nixpkgs.nixlore.dev>
-References: <546101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pql: modernize
+Date: Sun, 26 Jul 2026 22:30:37 +0000
+Message-ID: <546085.r4782731976@nixpkgs.nixlore.dev>
+In-Reply-To: <546085@nixpkgs.nixlore.dev>
+References: <546085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546101#pullrequestreview-4782730731
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546085#pullrequestreview-4782731976
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
