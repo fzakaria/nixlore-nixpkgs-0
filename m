@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "untio11" <untio11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] telegram-bot-api: 10.1 -> 10.2
-Date: Sun, 26 Jul 2026 12:03:34 +0000
-Message-ID: <545865.merged.1785067414@nixpkgs.nixlore.dev>
-In-Reply-To: <545865@nixpkgs.nixlore.dev>
-References: <545865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pulumi-python: Mark tests to be re-enabled with v3.255.0
+Date: Sun, 26 Jul 2026 12:06:36 +0000
+Message-ID: <545609.c5083393133@nixpkgs.nixlore.dev>
+In-Reply-To: <545609@nixpkgs.nixlore.dev>
+References: <545609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545865
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545609#issuecomment-5083393133
+X-GitHub-Login: untio11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 329c3d2af6d1b618705150ea39f72c15eb4e613e.
+Indeed! I accepted the invite. Let's see if I can put my new role to use :)
