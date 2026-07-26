@@ -1,22 +1,22 @@
 From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-storagebox-exporter: 1.0.0 -> 1.1.0
-Date: Sun, 26 Jul 2026 11:50:18 +0000
-Message-ID: <545427.c5083340949@nixpkgs.nixlore.dev>
-In-Reply-To: <545427@nixpkgs.nixlore.dev>
-References: <545427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam-lancache-prefill: 3.5.1 -> 3.6.1
+Date: Sun, 26 Jul 2026 11:50:52 +0000
+Message-ID: <545416.c5083342692@nixpkgs.nixlore.dev>
+In-Reply-To: <545416@nixpkgs.nixlore.dev>
+References: <545416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545427#issuecomment-5083340949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545416#issuecomment-5083342692
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · 136ea50568420fed03db0cb87377182bcdc735f6 → 4c9fbba869f8bcbe7a66fae9e1d03ca82d2c0a22
+## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · 897981fe692a325b05017b1d4f4ad95691b20dfe → b03d20386858618793c2cf61fca59931700a16d8
 
 Expand this for a reproducible command.
 ```sh
-npb --base 136ea50568420fed03db0cb87377182bcdc735f6 --head 81ab242a79bf6a009aec54b23c5bea1334df028e --patch 81ab242a79bf6a009aec54b23c5bea1334df028e...4c9fbba869f8bcbe7a66fae9e1d03ca82d2c0a22 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+npb --base 897981fe692a325b05017b1d4f4ad95691b20dfe --head 218492e3fd0806b3089858479b45cc44fc95b24a --patch 218492e3fd0806b3089858479b45cc44fc95b24a...b03d20386858618793c2cf61fca59931700a16d8 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
 ```
 Expand this for a legend of all symbols below.
 - ✅ = successfully built
@@ -29,14 +29,14 @@ Expand this for a legend of all symbols below.
 ### `x86_64-linux`
 
 ✅ → ✅ · 1 package
-- `prometheus-storagebox-exporter`
+- `steam-lancache-prefill`
 
 ### `aarch64-linux`
 
 ✅ → ✅ · 1 package
-- `prometheus-storagebox-exporter`
+- `steam-lancache-prefill`
 
 ### `aarch64-darwin`
 
 ✅ → ✅ · 1 package
-- `prometheus-storagebox-exporter`
+- `steam-lancache-prefill`
