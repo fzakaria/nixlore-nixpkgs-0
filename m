@@ -1,17 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus-broker: fix CVE-2026-16730
-Date: Sun, 26 Jul 2026 14:07:41 +0000
-Message-ID: <545948.c5083822855@nixpkgs.nixlore.dev>
-In-Reply-To: <545948@nixpkgs.nixlore.dev>
-References: <545948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: Fetch patch to fix compile-time assertion failure on big-endian
+Date: Sun, 26 Jul 2026 14:07:43 +0000
+Message-ID: <545733.merged.1785074863@nixpkgs.nixlore.dev>
+In-Reply-To: <545733@nixpkgs.nixlore.dev>
+References: <545733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545948#issuecomment-5083822855
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545733
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we just fetch the two commits separately using the commit hashes instead of using a range like this? That would make it a lot easier to see at a glance which commits we are including exactly.
-
-Done, I’ve changed this to fetch each commit separately.
+Merged into staging-nixos as 7a6aa4c3ba67fad8d6550ab286ef23f9b89c27cd.
