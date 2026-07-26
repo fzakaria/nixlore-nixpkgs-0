@@ -1,51 +1,66 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osu-lazer-bin: use new appimageTools wrapper pattern
-Date: Sun, 26 Jul 2026 03:55:58 +0000
-Message-ID: <545833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osu-lazer-bin: use new appimageTools wrapper pattern
+Date: Sun, 26 Jul 2026 03:55:59 +0000
+Message-ID: <545833.patch.a87dac715ccb@nixpkgs.nixlore.dev>
+In-Reply-To: <545833@nixpkgs.nixlore.dev>
+References: <545833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545833/commits/a87dac715ccb0c25eae3bbc85610b174b9710121
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ref https://github.com/NixOS/nixpkgs/pull/498806
-
-now this should be easy to override fhs apps!
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545833
-base-commit: e521890a8b96e148ecb75f59538591af069b84e4
+ pkgs/by-name/os/osu-lazer-bin/package.nix | 30 ++++++++++-------------
+ 1 file changed, 13 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
+index f45fcc84c347..0bd65d6f0ec3 100644
+--- a/pkgs/by-name/os/osu-lazer-bin/package.nix
++++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
+@@ -73,7 +73,7 @@ if stdenvNoCC.hostPlatform.isDarwin then
+     '';
+   }
+ else
+-  appimageTools.wrapType2 {
++  appimageTools.wrapType2 (finalAttrs: {
+     inherit
+       pname
+       version
+@@ -89,21 +89,17 @@ else
+       "--ro-bind-try /etc/egl/egl_external_platform.d /etc/egl/egl_external_platform.d"
+     ];
+ 
+-    extraInstallCommands =
+-      let
+-        contents = appimageTools.extract { inherit pname version src; };
+-      in
+-      ''
+-        . ${makeWrapper}/nix-support/setup-hook
+-        mv -v $out/bin/${pname} $out/bin/osu!
++    extraInstallCommands = ''
++      . ${makeWrapper}/nix-support/setup-hook
++      mv -v $out/bin/${pname} $out/bin/osu!
+ 
+-        wrapProgram $out/bin/osu! \
+-          ${lib.optionalString nativeWayland "--set SDL_VIDEODRIVER wayland"} \
+-          --set OSU_EXTERNAL_UPDATE_PROVIDER 1
++      wrapProgram $out/bin/osu! \
++        ${lib.optionalString nativeWayland "--set SDL_VIDEODRIVER wayland"} \
++        --set OSU_EXTERNAL_UPDATE_PROVIDER 1
+ 
+-        install -m 444 -D ${contents}/osu!.desktop -t $out/share/applications
+-        for i in 16 32 48 64 96 128 256 512 1024; do
+-          install -D ${contents}/osu.png $out/share/icons/hicolor/''${i}x$i/apps/osu.png
+-        done
+-      '';
+-  }
++      install -m 444 -D ${finalAttrs.contents}/osu!.desktop -t $out/share/applications
++      for i in 16 32 48 64 96 128 256 512 1024; do
++        install -D ${finalAttrs.contents}/osu.png $out/share/icons/hicolor/''${i}x$i/apps/osu.png
++      done
++    '';
++  })
