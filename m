@@ -1,39 +1,15 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limine: 12.5.1 -> 12.5.2
-Date: Sun, 26 Jul 2026 14:05:15 +0000
-Message-ID: <545958.patch.0dcfd77351fa@nixpkgs.nixlore.dev>
-In-Reply-To: <545958@nixpkgs.nixlore.dev>
-References: <545958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] freenet-core: init at 0.2.106, nixos/freenet-core: add service
+Date: Sun, 26 Jul 2026 14:06:17 +0000
+Message-ID: <545814.c5083817953@nixpkgs.nixlore.dev>
+In-Reply-To: <545814@nixpkgs.nixlore.dev>
+References: <545814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545958/commits/0dcfd77351fa88819e1be679171360c657f1530d
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545814#issuecomment-5083817953
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/limine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index 1b5f6193612a..78458d785ef0 100644
---- a/pkgs/by-name/li/limine/package.nix
-+++ b/pkgs/by-name/li/limine/package.nix
-@@ -47,14 +47,14 @@ in
- # as bootloader for various platforms and corresponding binary and helper files.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "limine";
--  version = "12.5.1";
-+  version = "12.5.2";
- 
-   # We don't use the Git source but the release tarball, as the source has a
-   # `./bootstrap` script performing network access to download resources.
-   # Packaging that in Nix is very cumbersome.
-   src = fetchurl {
-     url = "https://github.com/Limine-Bootloader/Limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
--    hash = "sha256-aGdx+IynrVBtI3Z5Zic/e5aVNWQeAFsxXr8xjIV1MTM=";
-+    hash = "sha256-F4B4EzbWkMVR/FMFYEtMPj10mfbOvFBL+gzaO3EiE8E=";
-   };
- 
-   enableParallelBuilding = true;
+Because Freenet updates extremely often (the version was bumped 3x yesterday) we may actually want to ship an auto-update option that would bypass the nix build. I’m not sure what the nixpkgs policy on that is though.
