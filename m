@@ -1,19 +1,15 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs.pkgs.org: update src hash
-Date: Sun, 26 Jul 2026 15:24:20 +0000
-Message-ID: <545964.r4782045502@nixpkgs.nixlore.dev>
-In-Reply-To: <545964@nixpkgs.nixlore.dev>
-References: <545964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leafnode: pcre -> pcre2
+Date: Sun, 26 Jul 2026 15:24:38 +0000
+Message-ID: <545974.closed.1785079478@nixpkgs.nixlore.dev>
+In-Reply-To: <545974@nixpkgs.nixlore.dev>
+References: <545974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545964#pullrequestreview-4782045502
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545974
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Haven’t tested it, but it’s clear from the issue, that that’s what’s needed.
-
-Reviewed-by: panchoh <panchoh@users.noreply.github.com>
+Closed without merging.
