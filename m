@@ -1,38 +1,37 @@
-From: "Hobr" <Hobr@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] harbor: init at 0.20.0
-Date: Sun, 26 Jul 2026 09:40:07 +0000
-Message-ID: <545885.c5082936079@nixpkgs.nixlore.dev>
-In-Reply-To: <545885@nixpkgs.nixlore.dev>
-References: <545885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.jose-jwt: use crypton 1.1 and ram
+Date: Sun, 26 Jul 2026 09:41:02 +0000
+Message-ID: <545887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545885#issuecomment-5082936079
-X-GitHub-Login: Hobr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545887
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 545885`
-Commit: `26dd9af5460dd5239a26634bd2990189bed53040`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- harbor
-- harbor-rewardkit
-- python313Packages.dirhash
-- python313Packages.harbor
-- python313Packages.harbor-atif2otel
-- python313Packages.harbor-langsmith
-- python313Packages.harbor-rewardkit
-- python314Packages.dirhash
-- python314Packages.harbor
-- python314Packages.harbor-atif2otel
-- python314Packages.harbor-langsmith
-- python314Packages.harbor-rewardkit
+GitHub: https://github.com/NixOS/nixpkgs/pull/545887
+base-commit: a428929e729395fdeaf31d15d955b9336a5060d1
