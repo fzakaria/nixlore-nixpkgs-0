@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goimapnotify: 2.5.6 -> 2.5.7
-Date: Sun, 26 Jul 2026 12:40:29 +0000
-Message-ID: <545938.patch.9a634ef5accc@nixpkgs.nixlore.dev>
-In-Reply-To: <545938@nixpkgs.nixlore.dev>
-References: <545938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentrack: 2026.1.0-unstable-2026-07-14 -> 2026.1.0-unstable-2026-07-24
+Date: Sun, 26 Jul 2026 12:43:32 +0000
+Message-ID: <545914.r4781756549@nixpkgs.nixlore.dev>
+In-Reply-To: <545914@nixpkgs.nixlore.dev>
+References: <545914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545938/commits/9a634ef5accc1db1a9a69d77b950079f1751919b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545914#pullrequestreview-4781756549
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goimapnotify/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/goimapnotify/package.nix b/pkgs/by-name/go/goimapnotify/package.nix
-index 5810a15871cb..fca8347707e5 100644
---- a/pkgs/by-name/go/goimapnotify/package.nix
-+++ b/pkgs/by-name/go/goimapnotify/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "goimapnotify";
--  version = "2.5.6";
-+  version = "2.5.7";
- 
-   src = fetchFromGitLab {
-     owner = "shackra";
-     repo = "goimapnotify";
-     tag = finalAttrs.version;
--    hash = "sha256-3sHksrutag7gznxUrETDmd3VbJaTH1BqaGKEPTCCtL0=";
-+    hash = "sha256-c84vjn9oYb6EdKG3gLrW6kF+IESgdVyEAKE4JulEQ8k=";
-   };
- 
-   vendorHash = "sha256-3yavkH0b4ZLLt1a7MhdeHSNVAAOYKiKC+D9zfEv9bSA=";
+@NixOS/nixpkgs-merge-bot merge
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545914`
+Commit: `41e1d2f7de6ba6bc544df4e645685c0dc1c6abd4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opentrack
+
+Reviewed-by: nekowinston <nekowinston@users.noreply.github.com>
