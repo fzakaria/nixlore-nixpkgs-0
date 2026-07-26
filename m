@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] tomcat9: 9.0.118 -> 9.0.120
-Date: Sun, 26 Jul 2026 22:24:15 +0000
-Message-ID: <546101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tomcat9: 9.0.118 -> 9.0.120
+Date: Sun, 26 Jul 2026 22:24:16 +0000
+Message-ID: <546101.patch.3f10436d3f19@nixpkgs.nixlore.dev>
+In-Reply-To: <546101@nixpkgs.nixlore.dev>
+References: <546101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546101/commits/3f10436d3f19de3bf13367c3b225787245e9b1f3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535916.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3016353d3ab187ae71442c0316aaa74374c4b891)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546101
-base-commit: 97ed6f0e5099b767763f4046562a798dde014178
+ pkgs/servers/http/tomcat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
+index 498b6b838dff..e4e72f1d7741 100644
+--- a/pkgs/servers/http/tomcat/default.nix
++++ b/pkgs/servers/http/tomcat/default.nix
+@@ -60,8 +60,8 @@ let
+ in
+ {
+   tomcat9 = common {
+-    version = "9.0.118";
+-    hash = "sha256-L9Me+dqZKbh4mX9zHPJVNv6sV0FhwC2TmXJ0ccfEBrI=";
++    version = "9.0.120";
++    hash = "sha256-HevX6bz17tjIpyccn6r2mfSUGoOZLaxa2BSg52fOXiY=";
+   };
+ 
+   tomcat10 = common {
