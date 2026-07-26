@@ -1,51 +1,58 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitea: handle secrets for `email.incoming`
-Date: Sun, 26 Jul 2026 12:18:14 +0000
-Message-ID: <545930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitea: handle secrets for `email.incoming` config section
+Date: Sun, 26 Jul 2026 12:18:15 +0000
+Message-ID: <545930.patch.bc37e97bfd32@nixpkgs.nixlore.dev>
+In-Reply-To: <545930@nixpkgs.nixlore.dev>
+References: <545930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545930/commits/bc37e97bfd32ee51ac7d6de38ed77e2aeb6dc1c6
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add secret handling for the password option in [`email.incoming`](https://docs.gitea.com/administration/config-cheat-sheet#incoming-email-emailincoming)
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-Built `nixosTests.gitea.postgres` as a quick backwards compat check.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/545930
-base-commit: 116e3485d174e7123a2b98392c79c4ff62c4720b
+ nixos/modules/services/misc/gitea.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 80f70173bb35..3a0f637c5ca6 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -369,6 +369,13 @@ in
+         description = "Path to a file containing the SMTP password.";
+       };
+ 
++      incomingMailPasswordFile = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "/var/lib/secrets/gitea/incomingmailpw";
++        description = "Path to a file containing the IMAP password.";
++      };
++
+       metricsTokenFile = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+@@ -698,6 +705,10 @@ in
+           PASSWD = "#mailerpass#";
+         };
+ 
++        "email.incoming" = mkIf (cfg.incomingMailPasswordFile != null) {
++          PASSWORD = "#incomingmailpass#";
++        };
++
+         metrics = mkIf (cfg.metricsTokenFile != null) {
+           TOKEN = "#metricstoken#";
+         };
+@@ -858,6 +869,10 @@ in
+               ${replaceSecretBin} '#mailerpass#' '${cfg.mailerPasswordFile}' '${runConfig}'
+             ''}
+ 
++            ${lib.optionalString (cfg.incomingMailPasswordFile != null) ''
++              ${replaceSecretBin} '#incomingmailpass#' '${cfg.incomingMailPasswordFile}' '${runConfig}'
++            ''}
++
+             ${lib.optionalString (cfg.metricsTokenFile != null) ''
+               ${replaceSecretBin} '#metricstoken#' '${cfg.metricsTokenFile}' '${runConfig}'
+             ''}
