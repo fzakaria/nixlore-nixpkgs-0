@@ -1,15 +1,15 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: niri
-Date: Sun, 26 Jul 2026 14:57:51 +0000
-Message-ID: <545976.c5084021985@nixpkgs.nixlore.dev>
-In-Reply-To: <545976@nixpkgs.nixlore.dev>
-References: <545976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.56.0 -> 1.57.0
+Date: Sun, 26 Jul 2026 14:58:19 +0000
+Message-ID: <545854.c5084023576@nixpkgs.nixlore.dev>
+In-Reply-To: <545854@nixpkgs.nixlore.dev>
+References: <545854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545976#issuecomment-5084021985
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545854#issuecomment-5084023576
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe try to find the equivalent file of [this](https://github.com/Smithay/libdisplay-info-rs/blob/main/libdisplay-info-sys/Cargo.toml#L34) in the vendored deps output and patch it. Change it to `<= 0.4.0` should do the trick.
+@NixOS/nixpkgs-merge-bot merge
