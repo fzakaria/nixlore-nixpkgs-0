@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrok: 2.0.1 -> 2.0.4
-Date: Sun, 26 Jul 2026 00:20:08 +0000
-Message-ID: <479197.c5081180980@nixpkgs.nixlore.dev>
-In-Reply-To: <479197@nixpkgs.nixlore.dev>
-References: <479197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eca: init at 0.173.1
+Date: Sun, 26 Jul 2026 03:33:59 +0000
+Message-ID: <479537.rc3651655981@nixpkgs.nixlore.dev>
+In-Reply-To: <479537.rc3650433946@nixpkgs.nixlore.dev>
+References: <479537@nixpkgs.nixlore.dev> <479537.rc3650433946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479197#issuecomment-5081180980
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479537#discussion_r3651655981
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please open a PR with the merge conflict resolved to get an update to fix the security issue.
+> diff --git a/pkgs/by-name/ec/eca/package.nix b/pkgs/by-name/ec/eca/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  ];
+> +
+> +  passthru.updateScript = writeScript "update-eca" ''
+> +    #!/usr/bin/env nix-shell
+> +    #!nix-shell -i bash -p curl common-updater-scripts gnused jq nix
+> +
+> +    set -eu -o pipefail
+> +    source "${stdenvNoCC}/setup"
+
+We don't! Removed.
