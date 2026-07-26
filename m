@@ -1,21 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-x11 595.71.05 on release-26.05 ships an empty nvidia-dbus.conf, breaking dbus-broker (unbootable)
-Date: Sun, 26 Jul 2026 15:21:45 +0000
-Message-ID: <545966.c5084108876@nixpkgs.nixlore.dev>
-In-Reply-To: <545966@nixpkgs.nixlore.dev>
-References: <545966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "gitlab-container-registry: 4.39.0 -> 4.40.2"
+Date: Sun, 26 Jul 2026 15:22:54 +0000
+Message-ID: <545979.merged.1785079374@nixpkgs.nixlore.dev>
+In-Reply-To: <545979@nixpkgs.nixlore.dev>
+References: <545979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545966#issuecomment-5084108876
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545979
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I run `nix build --no-link --print-out-paths 'github:NixOS/nixpkgs/release-26.05#linuxPackages.nvidiaPackages.production.bin'`  I can't reproduce the issue you're describing.
-
-It produces the output path `/nix/store/wlfmcl2p1ky39plx7xba4azgn0y74mi0-nvidia-x11-595.71.05-bin` and the dbus config has the expected output.
-
-You reference this is revision `b1c96f0e36847458605a0d8d4f6748771e758543` of nixpkgs.
-
-Please try building with the `--rebuild` flag to see if the problem persists with a clean build.
+Merged into master as 6d6798af508bf42c570debf0c442acfeb9320abc.
