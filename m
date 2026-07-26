@@ -1,15 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-town: 23.0.3 -> 24.0.0
-Date: Sun, 26 Jul 2026 07:50:43 +0000
-Message-ID: <544918.merged.1785052243@nixpkgs.nixlore.dev>
-In-Reply-To: <544918@nixpkgs.nixlore.dev>
-References: <544918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: fix corrupt hosts files
+Date: Sun, 26 Jul 2026 07:56:22 +0000
+Message-ID: <545014.c5082622470@nixpkgs.nixlore.dev>
+In-Reply-To: <545014@nixpkgs.nixlore.dev>
+References: <545014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544918
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545014#issuecomment-5082622470
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d29cd67f142b64734e8be443892e88947edcc2af.
+26.05 should also be affected, no?
+Starting a backport.
