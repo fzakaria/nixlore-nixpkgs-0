@@ -1,63 +1,42 @@
-From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-swap: define cache directories
-Date: Sun, 26 Jul 2026 11:45:27 +0000
-Message-ID: <545924.patch.ae065a2d8353@nixpkgs.nixlore.dev>
-In-Reply-To: <545924@nixpkgs.nixlore.dev>
-References: <545924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taterclient-ddnet: add git shortrev hash
+Date: Sun, 26 Jul 2026 11:46:17 +0000
+Message-ID: <545563.c5083328282@nixpkgs.nixlore.dev>
+In-Reply-To: <545563@nixpkgs.nixlore.dev>
+References: <545563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545924/commits/ae065a2d83537d2039259547bc4dadd3d0d26db1
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545563#issuecomment-5083328282
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/networking/llama-swap.nix        | 20 ++++---------------
- 1 file changed, 4 insertions(+), 16 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · b798baf9c428eade2871a981e45463650789f037 → 7450f4f070d049a01dbb81f7c76b5d5838b8d006
 
-diff --git a/nixos/modules/services/networking/llama-swap.nix b/nixos/modules/services/networking/llama-swap.nix
-index b1ca322756db..b68c1b650c93 100644
---- a/nixos/modules/services/networking/llama-swap.nix
-+++ b/nixos/modules/services/networking/llama-swap.nix
-@@ -42,15 +42,6 @@ in
-       '';
-     };
- 
--    useLlamaCppCacheDir = lib.mkOption {
--      type = lib.types.bool;
--      default = false;
--      description = ''
--        Whether to use {file}`/var/cache/llama-cpp` as {env}`LLAMA_CACHE` instead
--        of {file}`/var/cache/llama-swap` to share models and other cache with {option}`services.llama-cpp`.
--      '';
--    };
--
-     tls = {
-       enable = lib.mkEnableOption "TLS encryption";
- 
-@@ -122,8 +113,9 @@ in
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
- 
--      environment = {
--        LLAMA_CACHE = lib.mkDefault "/var/cache/${config.systemd.services.llama-swap.serviceConfig.CacheDirectory}";
-+      environment = rec {
-+        XDG_CACHE_HOME = "/var/cache/${config.systemd.services.llama-swap.serviceConfig.CacheDirectory}";
-+        LLAMA_CACHE = "${XDG_CACHE_HOME}/huggingface/hub";
-       };
- 
-       serviceConfig = {
-@@ -143,11 +135,7 @@ in
-         Restart = "on-failure";
-         RestartSec = 3;
- 
--        CacheDirectory =
--          if cfg.useLlamaCppCacheDir then
--            config.systemd.services.llama-cpp.serviceConfig.CacheDirectory
--          else
--            "llama-swap";
-+        CacheDirectory = "llama-swap";
- 
-         # for GPU acceleration
-         PrivateDevices = false;
+Expand this for a reproducible command.
+```sh
+npb --base b798baf9c428eade2871a981e45463650789f037 --head 7ac4a2b5001b4f4b01747284bf8244de32427585 --patch 7ac4a2b5001b4f4b01747284bf8244de32427585...7450f4f070d049a01dbb81f7c76b5d5838b8d006 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `taterclient-ddnet`
+
+### `aarch64-linux`
+
+✅ → ✅ · 1 package
+- `taterclient-ddnet`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 1 package
+- `taterclient-ddnet`
