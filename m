@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 25.09.4 -> 26.08, fix build
-Date: Mon, 27 Jul 2026 04:44:44 +0000
-Message-ID: <545869.rc3654453893@nixpkgs.nixlore.dev>
-In-Reply-To: <545869.rc3654429487@nixpkgs.nixlore.dev>
-References: <545869@nixpkgs.nixlore.dev> <545869.rc3654429487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0.3.0-unstable-2026-07-16 -> 0.3.0-unstable-2026-07-24
+Date: Mon, 27 Jul 2026 05:01:21 +0000
+Message-ID: <545926.c5087444292@nixpkgs.nixlore.dev>
+In-Reply-To: <545926@nixpkgs.nixlore.dev>
+References: <545926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545869#discussion_r3654453893
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545926#issuecomment-5087444292
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anki/patches/remove-failing-installer-tests.patch b/pkgs/by-name/an/anki/patches/remove-failing-installer-tests.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +index cd1d7a033..da5ee24bc 100644
-> +--- a/qt/tests/test_installer.py
-> ++++ b/qt/tests/test_installer.py
-> +@@ -24,6 +24,8 @@ from tools.build_installer import (
-> +     package,
-> + )
-> + 
-> ++pytestmark = pytest.mark.skip()
-
-Because it's not using pytestCheckHook. So use that or specify the pytest flags directly.
+@NixOS/nixpkgs-merge-bot merge
