@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlyre: 0.9.0 -> 0.10.1
-Date: Mon, 27 Jul 2026 06:53:03 +0000
-Message-ID: <546120.merged.1785135183@nixpkgs.nixlore.dev>
-In-Reply-To: <546120@nixpkgs.nixlore.dev>
-References: <546120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whosthere: 0.8.2 -> 0.8.3
+Date: Mon, 27 Jul 2026 06:53:20 +0000
+Message-ID: <546138.merged.1785135200@nixpkgs.nixlore.dev>
+In-Reply-To: <546138@nixpkgs.nixlore.dev>
+References: <546138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546138
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95d9cb365fb52c26ca9bc9367cc2d1f92f63def0.
+Merged into master as e6f29799c8d6c6161babd94a431470709d5bf916.
