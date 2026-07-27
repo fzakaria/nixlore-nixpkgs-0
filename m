@@ -1,17 +1,22 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python3-sipsimple: fix build
-Date: Mon, 27 Jul 2026 06:34:18 +0000
-Message-ID: <546189.r4784259424@nixpkgs.nixlore.dev>
-In-Reply-To: <546189@nixpkgs.nixlore.dev>
-References: <546189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python3-otr: fix build, modernize
+Date: Mon, 27 Jul 2026 06:34:34 +0000
+Message-ID: <546133.rc3654887952@nixpkgs.nixlore.dev>
+In-Reply-To: <546133.rc3654506799@nixpkgs.nixlore.dev>
+References: <546133@nixpkgs.nixlore.dev> <546133.rc3654506799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546189#pullrequestreview-4784259424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546133#discussion_r3654887952
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -426,11 +426,11 @@ mapAliases {
+>    orange-widgets-base = throw "'orange-widgets-base' has been removed as it was unmaintained and depended on qt5 webengine"; # Added 2026-02-10
+>    orderedset = throw "orderedset has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
+>    orm = throw "orm has been removed as it is unmaintained"; # added 2025-08-27
+> +  otr = warnAlias "otr has been renamed to python3-otr" python3-otr;
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+oh yes sorry I'll add this later
