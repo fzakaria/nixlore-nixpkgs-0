@@ -1,22 +1,22 @@
 From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] probe-rs-tools: 0.31.0 -> 0.32.0
-Date: Mon, 27 Jul 2026 12:42:26 +0000
-Message-ID: <545708.c5091423679@nixpkgs.nixlore.dev>
-In-Reply-To: <545708@nixpkgs.nixlore.dev>
-References: <545708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libresidfp: 1.1.1 -> 1.1.2
+Date: Mon, 27 Jul 2026 12:42:44 +0000
+Message-ID: <545672.c5091426585@nixpkgs.nixlore.dev>
+In-Reply-To: <545672@nixpkgs.nixlore.dev>
+References: <545672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545708#issuecomment-5091423679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545672#issuecomment-5091426585
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · 52f703d660668fc0d51de840b87eb47b16f4fbc1 → cde0d916452b249f1c87f6ec093a2ae4277e9a94
+## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · 94a9730314351929f8e4ca5dd28d461f87e7ba76 → 990ad6d2d39bf9b35c19ea9224037927677e4b22
 
 Expand this for a reproducible command.
 ```sh
-npb --base 52f703d660668fc0d51de840b87eb47b16f4fbc1 --head 4ad1e78bb643e1f202ac2d15a35a827b9f37f70d --patch 4ad1e78bb643e1f202ac2d15a35a827b9f37f70d...cde0d916452b249f1c87f6ec093a2ae4277e9a94 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+npb --base 94a9730314351929f8e4ca5dd28d461f87e7ba76 --head 2252d3e2ad46674729a4fecad7dcb0ddb79af1b8 --patch 2252d3e2ad46674729a4fecad7dcb0ddb79af1b8...990ad6d2d39bf9b35c19ea9224037927677e4b22 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
 ```
 Expand this for a legend of all symbols below.
 - ✅ = successfully built
@@ -28,15 +28,40 @@ Expand this for a legend of all symbols below.
 
 ### `x86_64-linux`
 
-✅ → ✅ · 1 package
-- `probe-rs-tools`
+✅ → ✅ · 12 packages (11 unique)
+- `audacious-plugins`
+- `audacious`
+- `libresidfp.tests.pkg-config`
+- `libresidfp`
+- `libsidplayfp.tests.pkg-config`
+- `libsidplayfp`
+- `qmmp`
+- `qmplay2-qt5`
+- `qmplay2` = `qmplay2-qt6`
+- `sidplayfp.tests.version`
+- `sidplayfp`
 
 ### `aarch64-linux`
 
-✅ → ✅ · 1 package
-- `probe-rs-tools`
+✅ → ✅ · 12 packages (11 unique)
+- `audacious-plugins`
+- `audacious`
+- `libresidfp.tests.pkg-config`
+- `libresidfp`
+- `libsidplayfp.tests.pkg-config`
+- `libsidplayfp`
+- `qmmp`
+- `qmplay2-qt5`
+- `qmplay2` = `qmplay2-qt6`
+- `sidplayfp.tests.version`
+- `sidplayfp`
 
 ### `aarch64-darwin`
 
-✅ → ✅ · 1 package
-- `probe-rs-tools`
+✅ → ✅ · 6 packages
+- `libresidfp.tests.pkg-config`
+- `libresidfp`
+- `libsidplayfp.tests.pkg-config`
+- `libsidplayfp`
+- `sidplayfp.tests.version`
+- `sidplayfp`
