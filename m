@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk2: mark broken because it will be removed
-Date: Mon, 27 Jul 2026 18:14:10 +0000
-Message-ID: <545066.c5095064814@nixpkgs.nixlore.dev>
-In-Reply-To: <545066@nixpkgs.nixlore.dev>
-References: <545066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quickjs: 2025-09-13-2 -> 2026-06-04, unmark as insecure
+Date: Mon, 27 Jul 2026 18:48:31 +0000
+Message-ID: <545059.r4790404544@nixpkgs.nixlore.dev>
+In-Reply-To: <545059@nixpkgs.nixlore.dev>
+References: <545059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545066#issuecomment-5095064814
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545059#pullrequestreview-4790404544
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does someone know what's causing the CI failure on x86_64-linux?
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
