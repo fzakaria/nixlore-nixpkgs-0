@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squeezelite: 2.0.0.1577 -> 2.0.0.1584
-Date: Mon, 27 Jul 2026 23:08:52 +0000
-Message-ID: <546471.patch.2b48a332d2f3@nixpkgs.nixlore.dev>
-In-Reply-To: <546471@nixpkgs.nixlore.dev>
-References: <546471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bioawk: fix version
+Date: Mon, 27 Jul 2026 23:10:00 +0000
+Message-ID: <546472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546471/commits/2b48a332d2f3ab2e9bcf58765b3cf7ee2eab73f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546472
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/squeezelite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sq/squeezelite/package.nix b/pkgs/by-name/sq/squeezelite/package.nix
-index c3cd72ebf313..ec794271e2c9 100644
---- a/pkgs/by-name/sq/squeezelite/package.nix
-+++ b/pkgs/by-name/sq/squeezelite/package.nix
-@@ -39,13 +39,13 @@ stdenv.mkDerivation {
-   pname = binName;
-   # versions are specified in `squeezelite.h`
-   # see https://github.com/ralph-irving/squeezelite/issues/29
--  version = "2.0.0.1577";
-+  version = "2.0.0.1584";
- 
-   src = fetchFromGitHub {
-     owner = "ralph-irving";
-     repo = "squeezelite";
--    rev = "d0d17404467bc18326d9de94eaf3949cf8fb8f59";
--    hash = "sha256-mKMlm6oQdrECckBJ7Et6pehimAWd1z07BQsu1njKA50=";
-+    rev = "e1028f3cd058789c12b765d68b82e8b3b0b43a7b";
-+    hash = "sha256-FKO+5oYQhufN8kMIYYvoskR43BBjqI0fK70/jLH0Oj4=";
-   };
- 
-   buildInputs = [
+- fixed version (#541820)
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546472
+base-commit: e2dc9b10b4294fec311100ff3fb27e92f3e38b07
