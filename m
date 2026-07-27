@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python3-otr: fix build, modernize
-Date: Mon, 27 Jul 2026 05:08:30 +0000
-Message-ID: <546133.c5087481683@nixpkgs.nixlore.dev>
-In-Reply-To: <546133@nixpkgs.nixlore.dev>
-References: <546133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfding: 1.10.0 -> 1.11.0
+Date: Mon, 27 Jul 2026 05:12:40 +0000
+Message-ID: <546175.c5087506868@nixpkgs.nixlore.dev>
+In-Reply-To: <546175@nixpkgs.nixlore.dev>
+References: <546175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546133#issuecomment-5087481683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546175#issuecomment-5087506868
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,40 +16,28 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-Command: `nixpkgs-review pr 546133`
-Commit: [`4c3f61de877746d7de6ea57074077a69f87de265`](https://github.com/NixOS/nixpkgs/commit/4c3f61de877746d7de6ea57074077a69f87de265) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c3f61de877746d7de6ea57074077a69f87de265..pull/546133/head))
-Merge: [`689e52f6fec44503e3d6dd00b1158befd0f879a9`](https://github.com/NixOS/nixpkgs/commit/689e52f6fec44503e3d6dd00b1158befd0f879a9)
+Command: `nixpkgs-review pr 546175 -p pdfding -p pdfding.passthru.tests.basic -p pdfding.passthru.tests.s3-backups -p pdfding.passthru.tests.postgres`
+Commit: [`a8e422fc2dca3d7c44e9b356e506cb47f22cca81`](https://github.com/NixOS/nixpkgs/commit/a8e422fc2dca3d7c44e9b356e506cb47f22cca81) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8e422fc2dca3d7c44e9b356e506cb47f22cca81..pull/546175/head))
+Merge: [`f137284407f274e87f3f6914f5a1d22bb96a0c23`](https://github.com/NixOS/nixpkgs/commit/f137284407f274e87f3f6914f5a1d22bb96a0c23)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30238579003/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30238409355/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 4 packages built:
 
-- blink-qt
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.python3-otr
-- python314Packages.python3-otr
+- pdfding
+- pdfding.passthru.tests.basic
+- pdfding.passthru.tests.postgres
+- pdfding.passthru.tests.s3-backups
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 4 packages built:
 
-- blink-qt
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.python3-otr
-- python314Packages.python3-otr
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.python3-otr
-- python314Packages.python3-otr
+- pdfding
+- pdfding.passthru.tests.basic
+- pdfding.passthru.tests.postgres
+- pdfding.passthru.tests.s3-backups
