@@ -1,19 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sssd: enable __structuredAttrs, strictDeps
-Date: Mon, 27 Jul 2026 09:58:03 +0000
-Message-ID: <543831.r4785771141@nixpkgs.nixlore.dev>
-In-Reply-To: <543831@nixpkgs.nixlore.dev>
-References: <543831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vesktop: 1.6.5 -> 1.6.5-unstable-2026-07-16
+Date: Mon, 27 Jul 2026 10:19:13 +0000
+Message-ID: <543909.closed.1785147553@nixpkgs.nixlore.dev>
+In-Reply-To: <543909@nixpkgs.nixlore.dev>
+References: <543909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543831#pullrequestreview-4785771141
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543909
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+Closed without merging.
