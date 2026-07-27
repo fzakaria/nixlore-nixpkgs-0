@@ -1,15 +1,44 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build failure: No package metadata was found for python-tree-sitter-bash/...
-Date: Mon, 27 Jul 2026 04:37:14 +0000
-Message-ID: <545533.c5087323089@nixpkgs.nixlore.dev>
-In-Reply-To: <545533@nixpkgs.nixlore.dev>
-References: <545533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dutctl: 1.0.0-alpha.1-unstable-2026-07-05 -> 1.0.0-alpha.1-unstable-2026-07-24
+Date: Mon, 27 Jul 2026 05:09:44 +0000
+Message-ID: <545394.c5087488821@nixpkgs.nixlore.dev>
+In-Reply-To: <545394@nixpkgs.nixlore.dev>
+References: <545394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545533#issuecomment-5087323089
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545394#issuecomment-5087488821
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `python-` prefix needs to be removed from the pname: https://pypi.org/project/tree-sitter-bash/.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 545394`
+Commit: [`aec4b0a8f3af7940541f28c65b60a02bb24ce4d8`](https://github.com/NixOS/nixpkgs/commit/aec4b0a8f3af7940541f28c65b60a02bb24ce4d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aec4b0a8f3af7940541f28c65b60a02bb24ce4d8..pull/545394/head))
+Merge: [`e6b3c30aea752bf91b7ba400326a1fa76a2a3fce`](https://github.com/NixOS/nixpkgs/commit/e6b3c30aea752bf91b7ba400326a1fa76a2a3fce)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30238733868/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dutctl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dutctl
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- dutctl
