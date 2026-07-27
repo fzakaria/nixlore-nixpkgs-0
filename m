@@ -1,12 +1,12 @@
 From: "attoknot" <attoknot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] anki: 25.09.4 -> 26.08, fix build
-Date: Mon, 27 Jul 2026 04:41:56 +0000
-Message-ID: <545869.rc3654445425@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 04:42:11 +0000
+Message-ID: <545869.rc3654446195@nixpkgs.nixlore.dev>
 In-Reply-To: <545869.rc3654429487@nixpkgs.nixlore.dev>
 References: <545869@nixpkgs.nixlore.dev> <545869.rc3654429487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545869#discussion_r3654445425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545869#discussion_r3654446195
 X-GitHub-Login: attoknot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > + 
 > ++pytestmark = pytest.mark.skip()
 
-For some reason it was being ignored. I will try again but it will take a while to rebuild :')
+This is what I tried before: https://pastebin.com/R4Wf8eqW
