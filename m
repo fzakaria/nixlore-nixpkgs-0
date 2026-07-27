@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "maj0e" <maj0e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] zensical: 0.0.43 -> 0.0.51
-Date: Mon, 27 Jul 2026 19:14:23 +0000
-Message-ID: <546393.reopened.1785179663@nixpkgs.nixlore.dev>
-In-Reply-To: <546393@nixpkgs.nixlore.dev>
-References: <546393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zettlr: 4.6.0 -> 4.7.0
+Date: Mon, 27 Jul 2026 19:14:48 +0000
+Message-ID: <546374.r4790635910@nixpkgs.nixlore.dev>
+In-Reply-To: <546374@nixpkgs.nixlore.dev>
+References: <546374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546393
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546374#pullrequestreview-4790635910
+X-GitHub-Login: maj0e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: maj0e <maj0e@users.noreply.github.com>
