@@ -1,12 +1,12 @@
 From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.github3-py: fix build
-Date: Mon, 27 Jul 2026 12:47:52 +0000
-Message-ID: <545970.c5091478414@nixpkgs.nixlore.dev>
-In-Reply-To: <545970@nixpkgs.nixlore.dev>
-References: <545970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonic-server: 1.4.9 -> 1.7.4
+Date: Mon, 27 Jul 2026 12:52:56 +0000
+Message-ID: <545941.c5091527714@nixpkgs.nixlore.dev>
+In-Reply-To: <545941@nixpkgs.nixlore.dev>
+References: <545941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545970#issuecomment-5091478414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545941#issuecomment-5091527714
 X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,35 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-Command: `nixpkgs-review pr 545970`
-Commit: [`2199399c76e938531b81afdc31d12eecf5de9620`](https://github.com/NixOS/nixpkgs/commit/2199399c76e938531b81afdc31d12eecf5de9620) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2199399c76e938531b81afdc31d12eecf5de9620..pull/545970/head))
-Merge: [`7b31c37e4fce4aa5a065596541fe4e95694a3722`](https://github.com/NixOS/nixpkgs/commit/7b31c37e4fce4aa5a065596541fe4e95694a3722)
+Command: `nixpkgs-review pr 545941`
+Commit: [`03f0d91e5acbdbcc8eaa3939e18b7a00e51c36a8`](https://github.com/NixOS/nixpkgs/commit/03f0d91e5acbdbcc8eaa3939e18b7a00e51c36a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03f0d91e5acbdbcc8eaa3939e18b7a00e51c36a8..pull/545941/head))
+Merge: [`efbcc8251a2301dfb54cce9e6c3c8238ae857b7c`](https://github.com/NixOS/nixpkgs/commit/efbcc8251a2301dfb54cce9e6c3c8238ae857b7c)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30266962827/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30266734942/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- packj
-- python313Packages.github3-py
-- python314Packages.github3-py
+- sonic-server
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- packj
-- python313Packages.github3-py
-- python314Packages.github3-py
+- sonic-server
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- packj
-- python313Packages.github3-py
-- python314Packages.github3-py
+- sonic-server
