@@ -1,37 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfding: 1.10.0 -> 1.11.0
-Date: Mon, 27 Jul 2026 05:26:17 +0000
-Message-ID: <546175.c5087586386@nixpkgs.nixlore.dev>
-In-Reply-To: <546175@nixpkgs.nixlore.dev>
-References: <546175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.streamlit-folium: 0.27.2 -> 0.27.3
+Date: Mon, 27 Jul 2026 05:29:31 +0000
+Message-ID: <546166.merged.1785130171@nixpkgs.nixlore.dev>
+In-Reply-To: <546166@nixpkgs.nixlore.dev>
+References: <546166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546175#issuecomment-5087586386
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546166
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
-
-Command: `nixpkgs-review pr 546175 -p pdfding.passthru.tests.e2e`
-Commit: [`a8e422fc2dca3d7c44e9b356e506cb47f22cca81`](https://github.com/NixOS/nixpkgs/commit/a8e422fc2dca3d7c44e9b356e506cb47f22cca81) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8e422fc2dca3d7c44e9b356e506cb47f22cca81..pull/546175/head))
-Merge: [`f137284407f274e87f3f6914f5a1d22bb96a0c23`](https://github.com/NixOS/nixpkgs/commit/f137284407f274e87f3f6914f5a1d22bb96a0c23)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30238396041/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pdfding.passthru.tests.e2e
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- pdfding.passthru.tests.e2e
+Merged into master as cd016641f6dc81efd06881b6195657c9d5d6acc9.
