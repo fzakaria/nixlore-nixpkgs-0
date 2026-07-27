@@ -1,27 +1,15 @@
-From: "attoknot" <attoknot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 25.09.4 -> 26.08, fix build
-Date: Mon, 27 Jul 2026 20:37:38 +0000
-Message-ID: <545869.rc3660728934@nixpkgs.nixlore.dev>
-In-Reply-To: <545869.rc3660642998@nixpkgs.nixlore.dev>
-References: <545869@nixpkgs.nixlore.dev> <545869.rc3660642998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmer: 7.2.0 -> 7.2.1
+Date: Mon, 27 Jul 2026 20:38:40 +0000
+Message-ID: <545705.merged.1785184720@nixpkgs.nixlore.dev>
+In-Reply-To: <545705@nixpkgs.nixlore.dev>
+References: <545705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545869#discussion_r3660728934
-X-GitHub-Login: attoknot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545705
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
-> @@ -289,15 +290,26 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> +          ];
->      in
->      ''
->        runHook preCheck
->        export PYTHONPATH=$PYTHONPATH:$PWD/out/pyenv/${python3.sitePackages}
->        HOME=$TMP ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib \
-> -        pytest -p no:cacheprovider pylib/tests -k ${disabledTestsString}
-> +        pytest -p no:cacheprovider pylib/tests -k ${disabledTestsString} ${disabledTestPathssString}
-
-I wasn't sure if it was possible to set the environment variables with it. Should I just use preCheck/postCheck for that?
+Merged into master as 100b3da436834fbc94656f7ccb36ec8fc454deca.
