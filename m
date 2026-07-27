@@ -1,15 +1,17 @@
-From: "appleboblin" <appleboblin@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.backtesting: 0.6.5 -> 0.6.6
-Date: Mon, 27 Jul 2026 15:17:06 +0000
-Message-ID: <545541.c5093160083@nixpkgs.nixlore.dev>
-In-Reply-To: <545541@nixpkgs.nixlore.dev>
-References: <545541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 7.2.12 -> 7.2.14
+Date: Mon, 27 Jul 2026 15:20:28 +0000
+Message-ID: <545200.r4788605269@nixpkgs.nixlore.dev>
+In-Reply-To: <545200@nixpkgs.nixlore.dev>
+References: <545200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545541#issuecomment-5093160083
-X-GitHub-Login: appleboblin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545200#pullrequestreview-4788605269
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me
+Approved.
+
+Reviewed-by: FriedrichAltheide <FriedrichAltheide@users.noreply.github.com>
