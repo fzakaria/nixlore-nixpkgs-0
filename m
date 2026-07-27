@@ -1,54 +1,56 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/48] python3Packages.pytest: enable structuredAttrs, use finalAttrs
-Date: Mon, 27 Jul 2026 10:43:12 +0000
-Message-ID: <546248.patch.834ee107bb02@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/48] python3Packages.flit: enable structuredAttrs, use finalAttrs, tag
+Date: Mon, 27 Jul 2026 10:43:13 +0000
+Message-ID: <546248.patch.5eebf651ca53@nixpkgs.nixlore.dev>
 In-Reply-To: <546248@nixpkgs.nixlore.dev>
 References: <546248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/834ee107bb02356594b62fed00337a739373a502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/5eebf651ca53a96a6268248145242c49e7598376
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest/default.nix | 10 ++++++----
+ pkgs/development/python-modules/flit/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index d093192551ff..0c721a52a9b5 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -24,13 +24,13 @@
-   xmlschema,
- }:
+diff --git a/pkgs/development/python-modules/flit/default.nix b/pkgs/development/python-modules/flit/default.nix
+index f0a68487c733..b672b11ca778 100644
+--- a/pkgs/development/python-modules/flit/default.nix
++++ b/pkgs/development/python-modules/flit/default.nix
+@@ -23,7 +23,7 @@
+ # python-packages.nix. When it will be used to build wheels,
+ # care should be taken that there is no mingling of PYTHONPATH.
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pytest";
-   version = "9.1.1";
+   pname = "flit";
+   version = "3.12.0";
    pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-EIj73o8rSdlaVJoZVwevp6dqPOm8rcJrbXHw/9pf4xM=";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = "flit";
+-    rev = version;
++    tag = finalAttrs.version;
+     hash = "sha256-oWV+KK22+iK99iCOCKCV1OCLq2Ef1bcYRKXT5GHwiL8=";
    };
  
-@@ -94,11 +94,13 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "pytest" ];
+@@ -61,11 +61,13 @@ buildPythonPackage rec {
+     "test_symlink_module_pep621"
+   ];
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Framework for writing tests";
-     homepage = "https://docs.pytest.org";
--    changelog = "https://github.com/pytest-dev/pytest/releases/tag/${version}";
-+    changelog = "https://github.com/pytest-dev/pytest/releases/tag/${finalAttrs.version}";
-     teams = [ lib.teams.python ];
-     license = lib.licenses.mit;
+-    changelog = "https://github.com/pypa/flit/blob/${version}/doc/history.rst";
++    changelog = "https://github.com/pypa/flit/blob/${finalAttrs.version}/doc/history.rst";
+     description = "Simple packaging tool for simple packages";
+     mainProgram = "flit";
+     homepage = "https://github.com/pypa/flit";
+     license = lib.licenses.bsd3;
    };
 -}
 +})
