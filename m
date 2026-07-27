@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] minimal-bootstrap: Add supporting packages for gcc-ng refactor
-Date: Sun, 26 Jul 2026 06:51:11 +0000
-Message-ID: <532616.r4781147637@nixpkgs.nixlore.dev>
-In-Reply-To: <532616@nixpkgs.nixlore.dev>
-References: <532616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pythonMetadataCheckHook: init
+Date: Mon, 27 Jul 2026 12:48:51 +0000
+Message-ID: <532778.c5091488050@nixpkgs.nixlore.dev>
+In-Reply-To: <532778@nixpkgs.nixlore.dev>
+References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532616#pullrequestreview-4781147637
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778#issuecomment-5091488050
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of the meta attrs look of to me otherwise this looks good.
+* https://github.com/NixOS/nixpkgs/pull/546295
