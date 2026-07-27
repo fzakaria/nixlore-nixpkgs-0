@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.goharbor_harbor: 3.12.1 -> 3.12.3
-Date: Mon, 27 Jul 2026 21:41:07 +0000
-Message-ID: <546383.merged.1785188467@nixpkgs.nixlore.dev>
-In-Reply-To: <546383@nixpkgs.nixlore.dev>
-References: <546383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_testing: 7.2-rc4 -> 7.2-rc5
+Date: Mon, 27 Jul 2026 21:41:23 +0000
+Message-ID: <546321.merged.1785188483@nixpkgs.nixlore.dev>
+In-Reply-To: <546321@nixpkgs.nixlore.dev>
+References: <546321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546321
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97e3d966f4099d4d54f9b76dc7fc18ab73f3e4ff.
+Merged into master as f47bbbac6a75cf26a69c100fe38fbf5a5e7c3264.
