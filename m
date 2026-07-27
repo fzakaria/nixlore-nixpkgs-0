@@ -1,54 +1,54 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/48] python3Packages.pytest-instafail: enable structuredAttrs, use finalAttrs
-Date: Mon, 27 Jul 2026 10:42:49 +0000
-Message-ID: <546248.patch.4a255fd9f1a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/48] python3Packages.tomli: enable structuredAttrs, use finalAttrs, tag
+Date: Mon, 27 Jul 2026 10:42:50 +0000
+Message-ID: <546248.patch.549c7c4a9feb@nixpkgs.nixlore.dev>
 In-Reply-To: <546248@nixpkgs.nixlore.dev>
 References: <546248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/4a255fd9f1a0ad7a7c1e596aa5ae3ff709dda7ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/549c7c4a9febb2276f20d0e908365a5c63c53d30
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-instafail/default.nix        | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/tomli/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-instafail/default.nix b/pkgs/development/python-modules/pytest-instafail/default.nix
-index 1f0b7241e9de..80127553a215 100644
---- a/pkgs/development/python-modules/pytest-instafail/default.nix
-+++ b/pkgs/development/python-modules/pytest-instafail/default.nix
-@@ -6,13 +6,13 @@
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/tomli/default.nix b/pkgs/development/python-modules/tomli/default.nix
+index be5af903241f..ef6983741734 100644
+--- a/pkgs/development/python-modules/tomli/default.nix
++++ b/pkgs/development/python-modules/tomli/default.nix
+@@ -12,7 +12,7 @@
+   setuptools-scm,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pytest-instafail";
-   version = "0.5.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-M6YG9+DI5kbcO/7g1eOkt7eO98NhaM+h89k698pwbJ4=";
+   pname = "tomli";
+   version = "2.4.1";
+   pyproject = true;
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "hukkin";
+     repo = "tomli";
+-    rev = version;
++    tag = finalAttrs.version;
+     hash = "sha256-MBcmp0SeK/wum3c2c/eu8VEofXDguolHI30QwKahAGE=";
    };
  
-@@ -22,11 +22,13 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "pytest_instafail" ];
+@@ -40,10 +40,12 @@ buildPythonPackage rec {
+       ;
+   };
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Pytest plugin that shows failures and errors instantly instead of waiting until the end of test session";
-     homepage = "https://github.com/pytest-dev/pytest-instafail";
--    changelog = "https://github.com/pytest-dev/pytest-instafail/blob/v${version}/CHANGES.rst";
-+    changelog = "https://github.com/pytest-dev/pytest-instafail/blob/v${finalAttrs.version}/CHANGES.rst";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ jacg ];
+     description = "Python library for parsing TOML, fully compatible with TOML v1.0.0";
+     homepage = "https://github.com/hukkin/tomli";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ veehaitch ];
    };
 -}
 +})
