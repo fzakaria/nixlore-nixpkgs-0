@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glauth: 2.5.1 -> 2.5.2
-Date: Mon, 27 Jul 2026 09:30:04 +0000
-Message-ID: <545754.c5089653012@nixpkgs.nixlore.dev>
-In-Reply-To: <545754@nixpkgs.nixlore.dev>
-References: <545754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig-zlint: 0.9.0 -> 0.9.1
+Date: Mon, 27 Jul 2026 09:30:19 +0000
+Message-ID: <546025.c5089655447@nixpkgs.nixlore.dev>
+In-Reply-To: <546025@nixpkgs.nixlore.dev>
+References: <546025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545754#issuecomment-5089653012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546025#issuecomment-5089655447
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,8 +20,8 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: christoph-heiss is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
