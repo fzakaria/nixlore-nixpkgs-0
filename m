@@ -1,20 +1,17 @@
-From: "roock" <roock@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql_18: missing oauth2 support
-Date: Mon, 27 Jul 2026 09:01:33 +0000
-Message-ID: <504158.c5089356055@nixpkgs.nixlore.dev>
-In-Reply-To: <504158@nixpkgs.nixlore.dev>
-References: <504158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bulwark: init at 1.9.0, nixos/bulwark: init, nixos/tests/bulwark: add bulwark test
+Date: Mon, 27 Jul 2026 11:29:27 +0000
+Message-ID: <504200.c5090743125@nixpkgs.nixlore.dev>
+In-Reply-To: <504200@nixpkgs.nixlore.dev>
+References: <504200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504158#issuecomment-5089356055
-X-GitHub-Login: roock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-5090743125
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther Theoretically I could try to share an example config with postgresql and an oauth2 (OIDC) server, but the main issue is, that in order to successfully use oauth2 on a postgresql server, the server requires a 3rd party library for verifying the oauth2 tokens.
+I just stumbled across another feature I would like to use: plugins. Would it be possible to deploy those via some option like `services.bulwark.plugins`? With the current `ADMIN_CONFIG_READONLY=true` plugins cannot be installed (correct me if I'm wrong).
 
-From: https://www.postgresql.org/docs/current/oauth-validators.html
-> PostgreSQL provides infrastructure for creating custom modules to perform server-side validation of OAuth bearer tokens. Because OAuth implementations vary so wildly, and bearer token validation is heavily dependent on the issuing party, the server cannot check the token itself; validator modules provide the integration layer between the server and the OAuth provider in use. 
-
-There's an example library implementation from percona that could be used (I already tested this library on a Debian postgresql server): https://github.com/percona/pg_oidc_validator
+Both plugins from the [marketplace](https://extensions.bulwarkmail.org/plugins) and custom ones (which I'm more interested in) are supported, they can normally be added via the WebUI ("+" in the sidbar).
