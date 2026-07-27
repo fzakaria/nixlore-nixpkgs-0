@@ -1,17 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "r0chd" <r0chd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2026-07-16 -> 0-unstable-2026-07-26
-Date: Mon, 27 Jul 2026 07:49:52 +0000
-Message-ID: <546174.r4784788296@nixpkgs.nixlore.dev>
-In-Reply-To: <546174@nixpkgs.nixlore.dev>
-References: <546174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sessiond: init at 0.1.1
+Date: Mon, 27 Jul 2026 07:51:27 +0000
+Message-ID: <546074.rc3655314383@nixpkgs.nixlore.dev>
+In-Reply-To: <546074.rc3655214028@nixpkgs.nixlore.dev>
+References: <546074@nixpkgs.nixlore.dev> <546074.rc3655214028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546174#pullrequestreview-4784788296
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546074#discussion_r3655314383
+X-GitHub-Login: r0chd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/se/sessiond/package.nix b/pkgs/by-name/se/sessiond/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "session and seat management daemon";
+> +    homepage = "https://tangled.org/r0chd.pl/sessiond";
+> +    license = lib.licenses.gpl3;
+> +    maintainers = builtins.attrValues { inherit (lib.maintainers) r0chd; };
+> +    platforms = lib.platforms.linux;
+> +  };
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/di/dinit/package.nix#L48
+
+I took the inspiration to not add `mainProgram` from the `dinit` package, it's hard to tell whether the ctl or daemon should be `mainProgram`
