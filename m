@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Lubsch" <Lubsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd: 3.6.13 -> 3.6.14
-Date: Mon, 27 Jul 2026 14:13:39 +0000
-Message-ID: <545996.c5092441545@nixpkgs.nixlore.dev>
-In-Reply-To: <545996@nixpkgs.nixlore.dev>
-References: <545996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-patina: 1.7.0 -> 1.9.0
+Date: Mon, 27 Jul 2026 14:13:45 +0000
+Message-ID: <546002.r4787978699@nixpkgs.nixlore.dev>
+In-Reply-To: <546002@nixpkgs.nixlore.dev>
+References: <546002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545996#issuecomment-5092441545
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546002#pullrequestreview-4787978699
+X-GitHub-Login: Lubsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtomvan wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: dtomvan is a maintainer of all touched packages on the master branch.
+Inspected diff here and upstream diffs, downloaded built program and confirmed it's functional.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: Lubsch <Lubsch@users.noreply.github.com>
