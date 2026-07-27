@@ -1,29 +1,62 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] quickjs: 2025-09-13-2 -> 2026-06-04, unmark as insecure
-Date: Mon, 27 Jul 2026 08:21:57 +0000
-Message-ID: <545059.rc3655489368@nixpkgs.nixlore.dev>
-In-Reply-To: <545059.patch.13bee6d6ed6c@nixpkgs.nixlore.dev>
-References: <545059@nixpkgs.nixlore.dev> <545059.patch.13bee6d6ed6c@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 08:30:04 +0000
+Message-ID: <545059.c5089059306@nixpkgs.nixlore.dev>
+In-Reply-To: <545059@nixpkgs.nixlore.dev>
+References: <545059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545059#discussion_r3655489368
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545059#issuecomment-5089059306
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/quickjs/default.nix b/pkgs/development/python-modules/quickjs/default.nix
-> @@ -24,7 +24,15 @@ buildPythonPackage rec {
-> [...]
-> -  patches = [ ./0001-Update-for-QuickJS-2025-04-26-release.patch ];
-> +  patches = [
-> +    ./0001-Update-for-QuickJS-2025-04-26-release.patch
-> +    # Refreshes two stale resource-limit test expectations for the newer quickjs
-> +    # nixpkgs de-vendors in — both limits stay enforced: the out-of-memory
-> +    # message is now `InternalError: out of memory` (was `null`), and the
-> +    # stack-overflow guard fires deeper, so the recursion-depth test needs 3000
-> +    # to overflow (500, then 1500 from 0001, no longer do on aarch64-linux).
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
-    # Refreshes two stale resource-limit test expectations for the newer quickjs nixpkgs de-vendors
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 545059`
+Commit: [`d91418369734164614b6922040c2e147e7535c48`](https://github.com/NixOS/nixpkgs/commit/d91418369734164614b6922040c2e147e7535c48) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d91418369734164614b6922040c2e147e7535c48..pull/545059/head))
+Merge: [`b5c62211f8e7e6e3d0bc088139ec850da5dc508f`](https://github.com/NixOS/nixpkgs/commit/b5c62211f8e7e6e3d0bc088139ec850da5dc508f)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30249647585/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.llm-tools-quickjs
+- python313Packages.quickjs
+- python314Packages.llm-tools-quickjs
+- python314Packages.quickjs
+- quickjs
+- tic-80
+- wallrizz
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.llm-tools-quickjs
+- python313Packages.quickjs
+- python314Packages.llm-tools-quickjs
+- python314Packages.quickjs
+- quickjs
+- tic-80
+- wallrizz
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.llm-tools-quickjs
+- python313Packages.quickjs
+- python314Packages.llm-tools-quickjs
+- python314Packages.quickjs
+- quickjs
+- tic-80
+- wallrizz
