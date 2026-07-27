@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amneziawg-go: 0.2.19 -> 3.0.1
-Date: Mon, 27 Jul 2026 06:22:50 +0000
-Message-ID: <546190.patch.6a4c0c8acdca@nixpkgs.nixlore.dev>
-In-Reply-To: <546190@nixpkgs.nixlore.dev>
-References: <546190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] thunderbird-latest-bin-unwrapped: 152.0.1 -> 153.0
+Date: Mon, 27 Jul 2026 06:23:19 +0000
+Message-ID: <546191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546190/commits/6a4c0c8acdca4fb1c99566656fba7b7197319dd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amneziawg-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #545776.
 
-diff --git a/pkgs/by-name/am/amneziawg-go/package.nix b/pkgs/by-name/am/amneziawg-go/package.nix
-index 054f4f2d6642..0558dbaaa879 100644
---- a/pkgs/by-name/am/amneziawg-go/package.nix
-+++ b/pkgs/by-name/am/amneziawg-go/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "amneziawg-go";
--  version = "0.2.19";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "amnezia-vpn";
-     repo = "amneziawg-go";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3Uy/zsdmNpcOpohwewPbSNBOzLpyV+zoTdZJJm7XxKI=";
-+    hash = "sha256-wtjUJSTDWWgJLedyQPlPa+TtOztciyDWIbyZ24N5ELM=";
-   };
- 
-   postPatch = ''
-@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
-     rm -f format_test.go
-   '';
- 
--  vendorHash = "sha256-oqnDK3H+ssgAc1F85OS/qfJRE+LCnfxDy3v7bf4RxUQ=";
-+  vendorHash = "sha256-Y2dCwlKMVLrkzDcNKyCPxFJwMbCA2mQKkakvzwbamCY=";
- 
-   subPackages = [ "." ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546191
+base-commit: b4e7070cfbea488aa0d86218b4c3d604b7e71747
