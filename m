@@ -1,50 +1,94 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "bokicoder" <1556588440@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] profile-sync-daemon: 6.50 -> 7.04
-Date: Mon, 27 Jul 2026 17:21:09 +0000
-Message-ID: <546369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] profile-sync-daemon: 6.50 -> 7.04
+Date: Mon, 27 Jul 2026 17:21:10 +0000
+Message-ID: <546369.patch.c92dc66eafa3@nixpkgs.nixlore.dev>
+In-Reply-To: <546369@nixpkgs.nixlore.dev>
+References: <546369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546369/commits/c92dc66eafa346cf100321045ca5ba30f4a42e71
 X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #500548
-Closes #482135
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546369
-base-commit: adac20fd3a5407fdef237b5f32b63ce59b28edd4
+ .../pr/profile-sync-daemon/package.nix        | 56 +++++++++++++------
+ 1 file changed, 39 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/pr/profile-sync-daemon/package.nix b/pkgs/by-name/pr/profile-sync-daemon/package.nix
+index c5117b370235..fec4387b294a 100644
+--- a/pkgs/by-name/pr/profile-sync-daemon/package.nix
++++ b/pkgs/by-name/pr/profile-sync-daemon/package.nix
+@@ -1,32 +1,54 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
+   fetchFromGitHub,
+-  util-linux,
+-  coreutils,
++  makeWrapper,
++  rsync,
++  kmod,
++  gawk,
++  glib,
++  fuse-overlayfs,
++  fuse3,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "profile-sync-daemon";
+-  version = "6.50";
++  version = "7.04";
+ 
+   src = fetchFromGitHub {
+     owner = "graysky2";
+     repo = "profile-sync-daemon";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-Wb9YLxuu9i9s/Y6trz5NZDU9WRywe3138cp5Q2gWbxM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-G2w5V9Eq19Jjx7PZcKH8bBZ3tOoghYaPQyMjlwFkARY=";
+   };
+ 
+-  installPhase = ''
+-    PREFIX=\"\" DESTDIR=$out make install
+-    substituteInPlace $out/bin/profile-sync-daemon \
+-      --replace "/usr/" "$out/" \
+-      --replace "sudo " "/run/wrappers/bin/sudo "
+-    # $HOME detection fails (and is unnecessary)
+-    sed -i '/^HOME/d' $out/bin/profile-sync-daemon
+-    substituteInPlace $out/bin/psd-overlay-helper \
+-      --replace "PATH=/usr/bin:/bin" "PATH=${util-linux.bin}/bin:${coreutils}/bin" \
+-      --replace "sudo " "/run/wrappers/bin/sudo "
++  nativeBuildInputs = [ makeWrapper ];
++
++  makeFlags = [
++    "PREFIX=$(out)"
++    "INITDIR_SYSTEMD=$(out)/lib/systemd/user"
++  ];
++
++  postInstall = ''
++    substituteInPlace \
++      $out/bin/{profile-sync-daemon,psd-suspend-sync} \
++      $out/lib/systemd/user/psd{.service,-resync.service} \
++      --replace-fail /usr $out
++
++    for f in $out/bin/*; do
++      if [ ! -L "$f" ]; then
++        wrapProgram $f --prefix PATH : ${
++          lib.makeBinPath [
++            rsync
++            kmod
++            gawk
++            glib
++            fuse-overlayfs
++            fuse3
++          ]
++        }
++      fi
++    done
+   '';
+ 
+   meta = {
