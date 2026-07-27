@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direwolf-unstable: 1.8.1-unstable-2026-07-16 -> 1.8.1-unstable-2026-07-19
-Date: Mon, 27 Jul 2026 05:41:30 +0000
-Message-ID: <545954.merged.1785130890@nixpkgs.nixlore.dev>
-In-Reply-To: <545954@nixpkgs.nixlore.dev>
-References: <545954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.http-message-signatures: add typing-extensions
+Date: Mon, 27 Jul 2026 05:53:42 +0000
+Message-ID: <545891.r4783995955@nixpkgs.nixlore.dev>
+In-Reply-To: <545891@nixpkgs.nixlore.dev>
+References: <545891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545954
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545891#pullrequestreview-4783995955
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f53be8b554554b80b9a04e6338204b5a148e2b6a.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
