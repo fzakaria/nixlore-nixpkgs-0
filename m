@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmeters: 1.11.0 -> 1.11.0-2
-Date: Mon, 27 Jul 2026 05:07:56 +0000
-Message-ID: <546179.patch.971bac5dcf38@nixpkgs.nixlore.dev>
-In-Reply-To: <546179@nixpkgs.nixlore.dev>
-References: <546179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python3-otr: fix build, modernize
+Date: Mon, 27 Jul 2026 05:08:30 +0000
+Message-ID: <546133.c5087481683@nixpkgs.nixlore.dev>
+In-Reply-To: <546133@nixpkgs.nixlore.dev>
+References: <546133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546179/commits/971bac5dcf3883e9bdc2f334a23d83c64dca0e9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546133#issuecomment-5087481683
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openmeters/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openmeters/package.nix b/pkgs/by-name/op/openmeters/package.nix
-index e2cf8902a6c2..1e2c399cb441 100644
---- a/pkgs/by-name/op/openmeters/package.nix
-+++ b/pkgs/by-name/op/openmeters/package.nix
-@@ -18,13 +18,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "openmeters";
--  version = "1.11.0";
-+  version = "1.11.0-2";
- 
-   src = fetchFromGitHub {
-     owner = "httpsworldview";
-     repo = "openmeters";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NDn8VfmDP07pgRvotzeJRCphacARCfcaYOAD8ayDyK4=";
-+    hash = "sha256-zkPIHpFN0gfwVXupXIvmF8wiPDeF6uynHfuYH6XyJnY=";
-   };
- 
-   cargoHash = "sha256-u+UtgvgAQ4hWXk5aYSrRp86zaZgO/NmdMmVs+lJYcII=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 546133`
+Commit: [`4c3f61de877746d7de6ea57074077a69f87de265`](https://github.com/NixOS/nixpkgs/commit/4c3f61de877746d7de6ea57074077a69f87de265) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c3f61de877746d7de6ea57074077a69f87de265..pull/546133/head))
+Merge: [`689e52f6fec44503e3d6dd00b1158befd0f879a9`](https://github.com/NixOS/nixpkgs/commit/689e52f6fec44503e3d6dd00b1158befd0f879a9)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30238579003/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- blink-qt
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python3-otr
+- python314Packages.python3-otr
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- blink-qt
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python3-otr
+- python314Packages.python3-otr
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python3-otr
+- python314Packages.python3-otr
