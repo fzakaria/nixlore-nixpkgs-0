@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "different-name" <different-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimega: init at 3.0.1
-Date: Mon, 27 Jul 2026 08:25:38 +0000
-Message-ID: <544060.rc3655510494@nixpkgs.nixlore.dev>
-In-Reply-To: <544060.patch.cdaea70f2bcf@nixpkgs.nixlore.dev>
-References: <544060@nixpkgs.nixlore.dev> <544060.patch.cdaea70f2bcf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spinshare: init at 3.32.1
+Date: Mon, 27 Jul 2026 10:07:22 +0000
+Message-ID: <544470.rc3656170868@nixpkgs.nixlore.dev>
+In-Reply-To: <544470.rc3631231466@nixpkgs.nixlore.dev>
+References: <544470@nixpkgs.nixlore.dev> <544470.rc3631231466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544060#discussion_r3655510494
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544470#discussion_r3656170868
+X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/minimega/package.nix b/pkgs/by-name/mi/minimega/package.nix
-> @@ -0,0 +1,102 @@
+> diff --git a/pkgs/by-name/sp/spinshare/package.nix b/pkgs/by-name/sp/spinshare/package.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +  '';
+> +  appimageContents = appimageTools.extract {
+> +    inherit pname version src;
+> +  };
+> +in
+> +(appimageTools.wrapType2 {
+> +  inherit pname version src;
 > +
-> +  postFixup = ''
-> +    # Wrap miniweb to pass the webroot
-> +    wrapProgram $out/bin/miniweb \
-> +      --add-flags "-root $out/share/web"
-> +
-> +    # Wrap minidoc to pass the base and root paths
+> +  nativeBuildInputs = [ makeWrapper ];
 
-```suggstion
-```
+This needs the runtime evaluation of makeWrapper for the --add-flags to read the env var
