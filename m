@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saga: 9.12.6 -> 9.13.0
-Date: Mon, 27 Jul 2026 06:53:46 +0000
-Message-ID: <546198.patch.e0964aa6d248@nixpkgs.nixlore.dev>
-In-Reply-To: <546198@nixpkgs.nixlore.dev>
-References: <546198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonschema-cli: 0.48.0 -> 0.49.1
+Date: Mon, 27 Jul 2026 06:57:51 +0000
+Message-ID: <546158.r4784396127@nixpkgs.nixlore.dev>
+In-Reply-To: <546158@nixpkgs.nixlore.dev>
+References: <546158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546198/commits/e0964aa6d248ca7c8a25d2bcddfe8fbe3ea1c7df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546158#pullrequestreview-4784396127
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/saga/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sa/saga/package.nix b/pkgs/by-name/sa/saga/package.nix
-index 0d30f9e95401..eae2c4c2778a 100644
---- a/pkgs/by-name/sa/saga/package.nix
-+++ b/pkgs/by-name/sa/saga/package.nix
-@@ -43,11 +43,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "saga";
--  version = "9.12.6";
-+  version = "9.13.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/saga-gis/saga-${finalAttrs.version}.tar.gz";
--    hash = "sha256-1A8Irbl135Uh+ywU4xQrmrp5Byr7UJRfBhvbcc70CIY=";
-+    hash = "sha256-My3u4Z9+Mr5vh+aZLD+pm38vGqmdHzX/u4bGaa9eA7E=";
-   };
- 
-   sourceRoot = "saga-${finalAttrs.version}/saga-gis";
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546158`
+Commit: `43238bf8c074bc9748f04dd0974af277bfaaa5a8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jsonschema-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jsonschema-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jsonschema-cli
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
