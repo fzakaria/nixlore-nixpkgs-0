@@ -1,27 +1,42 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] statime: init at 0.4.0
-Date: Mon, 27 Jul 2026 11:16:31 +0000
-Message-ID: <543624.rc3656590668@nixpkgs.nixlore.dev>
-In-Reply-To: <543624.rc3647732803@nixpkgs.nixlore.dev>
-References: <543624@nixpkgs.nixlore.dev> <543624.rc3647732803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wfview: fix build on Qt 6.11.1
+Date: Mon, 27 Jul 2026 12:44:41 +0000
+Message-ID: <543974.c5091446111@nixpkgs.nixlore.dev>
+In-Reply-To: <543974@nixpkgs.nixlore.dev>
+References: <543974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543624#discussion_r3656590668
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543974#issuecomment-5091446111
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/statime/package.nix b/pkgs/by-name/st/statime/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  meta = {
-> +    description = "Implementation of the Precision Time Protocol (PTP) in Rust";
-> +    homepage = "https://github.com/pendulum-project/statime";
-> +    changelog = "https://github.com/pendulum-project/statime/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-> +    license = with lib.licenses; [
-> +      asl20
-> +      mit
-> +    ];
+## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · 4542486eefa7b574f87d04e1e73f4d48308ff99f → a44cb2f821a6bcd3bcc80f23cb96a4193fd5d2e1
 
-What's the use of this? "OR"?
+Expand this for a reproducible command.
+```sh
+npb --base 4542486eefa7b574f87d04e1e73f4d48308ff99f --head 7d623801ddef35cda66c4a8ae9e851050ae4c871 --patch 7d623801ddef35cda66c4a8ae9e851050ae4c871...a44cb2f821a6bcd3bcc80f23cb96a4193fd5d2e1 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+❌ → ✅ · 1 package
+- `wfview`
+
+### `aarch64-linux`
+
+❌ → ✅ · 1 package
+- `wfview`
+
+### `aarch64-darwin`
+
+❌ → ✅ · 1 package
+- `wfview`
