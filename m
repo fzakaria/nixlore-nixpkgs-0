@@ -1,12 +1,12 @@
 From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ultrastardx: on darwin
-Date: Mon, 27 Jul 2026 15:37:39 +0000
-Message-ID: <521960.rc3658655300@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 15:58:45 +0000
+Message-ID: <521960.rc3658828512@nixpkgs.nixlore.dev>
 In-Reply-To: <521960.rc3274984024@nixpkgs.nixlore.dev>
 References: <521960@nixpkgs.nixlore.dev> <521960.rc3274984024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521960#discussion_r3658655300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521960#discussion_r3658828512
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-Interesting, let me fix.
+Ah! The patch is now redundant :)
