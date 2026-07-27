@@ -1,44 +1,63 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] opengist: 1.13.1 -> 1.14.0
-Date: Mon, 27 Jul 2026 06:06:06 +0000
-Message-ID: <546187.c5087840744@nixpkgs.nixlore.dev>
-In-Reply-To: <546187@nixpkgs.nixlore.dev>
-References: <546187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-paramiko: 5.0.0.20260617 -> 5.0.0.20260724
+Date: Mon, 27 Jul 2026 06:07:37 +0000
+Message-ID: <546169.c5087851750@nixpkgs.nixlore.dev>
+In-Reply-To: <546169@nixpkgs.nixlore.dev>
+References: <546169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546187#issuecomment-5087840744
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546169#issuecomment-5087851750
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`53fa3b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/53fa3b851218d456eb68b5681e4d9e8fd4995c76))
 
-Command: `nixpkgs-review pr 546187`
-Commit: [`e0595901bdc5b93da4473c84784289a80bd153b9`](https://github.com/NixOS/nixpkgs/commit/e0595901bdc5b93da4473c84784289a80bd153b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e0595901bdc5b93da4473c84784289a80bd153b9..pull/546187/head))
-Merge: [`5b2ff4b1105970139732eaad92d7b2fd8a8edde4`](https://github.com/NixOS/nixpkgs/commit/5b2ff4b1105970139732eaad92d7b2fd8a8edde4)
+Command: `nixpkgs-review pr 546169`
+Commit: [`976693b4b149bbb822b91609402219a1f33a9b1f`](https://github.com/NixOS/nixpkgs/commit/976693b4b149bbb822b91609402219a1f33a9b1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/976693b4b149bbb822b91609402219a1f33a9b1f..pull/546169/head))
+Merge: [`e28c783268f5539db54b7ceb6ff661e4862359b6`](https://github.com/NixOS/nixpkgs/commit/e28c783268f5539db54b7ceb6ff661e4862359b6)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30241308266/attempts/1
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/30241482733/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 6 packages built:
 
-- opengist
+- pyinfra
+- python313Packages.pyinfra
+- python313Packages.types-paramiko
+- python314Packages.pyinfra
+- python314Packages.types-paramiko
+- skypilot
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 6 packages built:
 
-- opengist
+- pyinfra
+- python313Packages.pyinfra
+- python313Packages.types-paramiko
+- python314Packages.pyinfra
+- python314Packages.types-paramiko
+- skypilot
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 1 package built:
+---
+### `aarch64-darwin` (sandbox = relaxed)
 
-- opengist
+  :white_check_mark: 6 packages built:
+
+- pyinfra
+- python313Packages.pyinfra
+- python313Packages.types-paramiko
+- python314Packages.pyinfra
+- python314Packages.types-paramiko
+- skypilot
