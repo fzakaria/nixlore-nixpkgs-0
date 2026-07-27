@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] zsh-patina: init at 1.7.0
-Date: Mon, 27 Jul 2026 14:18:06 +0000
-Message-ID: <543328.c5092490773@nixpkgs.nixlore.dev>
-In-Reply-To: <543328@nixpkgs.nixlore.dev>
-References: <543328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-call: 0.20.3 -> 0.22.0
+Date: Mon, 27 Jul 2026 15:24:18 +0000
+Message-ID: <543298.merged.1785165858@nixpkgs.nixlore.dev>
+In-Reply-To: <543298@nixpkgs.nixlore.dev>
+References: <543298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543328#issuecomment-5092490773
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543298
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7307
+Merged into master as eba82a29a9806aca238697001b9bbdfa6a287f86.
