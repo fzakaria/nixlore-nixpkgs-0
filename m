@@ -1,96 +1,97 @@
 From: "Mish Ushakov" <10400064+mishushakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.protobuf-py-ext: init at 0.1.1
-Date: Mon, 27 Jul 2026 13:51:43 +0000
-Message-ID: <546306.patch.57d07f5e7f8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.protobuf-py: init at 0.1.1
+Date: Mon, 27 Jul 2026 13:51:44 +0000
+Message-ID: <546306.patch.f4e22d09baba@nixpkgs.nixlore.dev>
 In-Reply-To: <546306@nixpkgs.nixlore.dev>
 References: <546306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546306/commits/57d07f5e7f8d5605ea296f69907e7a8ebaf85f49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546306/commits/f4e22d09baba1c87ef9c01559d234eba55ac1664
 X-GitHub-Login: mishushakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Native codec accelerator for protobuf-py, which declares it as a dependency
-on every platform nixpkgs builds for. protobuf-py silently falls back to a
-pure Python codec when it is missing, so packaging it keeps nixpkgs on the
-same path as upstream's wheels.
+Buf's idiomatic Protocol Buffers runtime for Python, required by connectrpc
+and the E2B Python SDK.
 
-Fetched from PyPI because upstream has no tag for this release.
+Fetched from PyPI because upstream has no tag for this release; its only tag
+is v0.2.0, which neither connectrpc nor e2b accepts yet.
 
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- .../protobuf-py-ext/default.nix               | 49 +++++++++++++++++++
+ .../python-modules/protobuf-py/default.nix    | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/protobuf-py-ext/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/protobuf-py/default.nix
 
-diff --git a/pkgs/development/python-modules/protobuf-py-ext/default.nix b/pkgs/development/python-modules/protobuf-py-ext/default.nix
+diff --git a/pkgs/development/python-modules/protobuf-py/default.nix b/pkgs/development/python-modules/protobuf-py/default.nix
 new file mode 100644
-index 000000000000..1dff2edb46f0
+index 000000000000..8a01100ac9c5
 --- /dev/null
-+++ b/pkgs/development/python-modules/protobuf-py-ext/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/protobuf-py/default.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +
 +  # build-system
-+  rustPlatform,
++  uv-build,
++
++  # dependencies
++  protobuf-py-ext,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "protobuf-py-ext";
++  pname = "protobuf-py";
++  # connectrpc requires this exact version and e2b requires <0.2; bump all three
++  # together.
 +  version = "0.1.1";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
-+  # No tag on GitHub for this release: bufbuild/protobuf-py's only tag is v0.2.0.
-+  # This has to stay in lockstep with protobuf-py, which is held at 0.1.1.
++  # No tag on GitHub for this release: bufbuild/protobuf-py's only tag is v0.2.0,
++  # which connectrpc (`protobuf-py==0.1.1`) and e2b (`<0.2`) do not accept yet.
 +  src = fetchPypi {
-+    pname = "protobuf_py_ext";
++    pname = "protobuf_py";
 +    inherit (finalAttrs) version;
-+    hash = "sha256-6Fv9/bPtUGNNuMzHQp3ZKGUgEJSJxzVGOXGkGHB7T+8=";
++    hash = "sha256-a9CKxNjxZhllu+JoVCnXkENwTN0e5yCnqJYXMxdCJAs=";
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-oC9LPNUDVigOVqTHm3bRZlK0ToEHKlEpCtBRxqViFtg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
++  build-system = [
++    uv-build
 +  ];
 +
-+  pythonImportsCheck = [ "protobuf_ext" ];
++  dependencies = [
++    protobuf-py-ext
++  ];
 +
-+  # The test suite lives in the protobuf-py repository and covers this extension
-+  # only through protobuf-py's own tests, which the sdist does not ship.
-+  # pythonImportsCheck confirms the extension loads for this interpreter, which
-+  # is what packaging can get wrong.
++  pythonImportsCheck = [ "protobuf" ];
++
++  # The test suite is not part of the PyPI sdist and there is no git tag for this
++  # release. Note that protobuf swallows an ImportError from protobuf_ext and
++  # falls back to pure Python, so a broken accelerator would not surface here —
++  # protobuf-py-ext's own pythonImportsCheck is what guards that.
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Native accelerator for the protobuf-py runtime";
++    description = "Idiomatic Protocol Buffers for Python";
 +    homepage = "https://github.com/bufbuild/protobuf-py";
-+    # The sdist declares no license; the source repository is Apache-2.0.
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ mishushakov ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 26ef2413b091..e4034114f142 100644
+index e4034114f142..e0ae79a0b42a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -13663,6 +13663,8 @@ self: super: with self; {
    # If a protobuf upgrade causes many Python packages to fail, please pin it here to the previous version.
    protobuf = protobuf7;
  
-+  protobuf-py-ext = callPackage ../development/python-modules/protobuf-py-ext { };
++  protobuf-py = callPackage ../development/python-modules/protobuf-py { };
 +
-   protobuf3-to-dict = callPackage ../development/python-modules/protobuf3-to-dict { };
+   protobuf-py-ext = callPackage ../development/python-modules/protobuf-py-ext { };
  
-   # Protobuf 4.x
+   protobuf3-to-dict = callPackage ../development/python-modules/protobuf3-to-dict { };
