@@ -1,17 +1,29 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "mvitale1989" <mvitale1989@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netplan: 0.106.1 -> 1.2.2
-Date: Sun, 26 Jul 2026 22:48:19 +0000
-Message-ID: <521006.r4782756081@nixpkgs.nixlore.dev>
-In-Reply-To: <521006@nixpkgs.nixlore.dev>
-References: <521006@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 19:13:37 +0000
+Message-ID: <521006.rc3660191802@nixpkgs.nixlore.dev>
+In-Reply-To: <521006.rc3653609920@nixpkgs.nixlore.dev>
+References: <521006@nixpkgs.nixlore.dev> <521006.rc3653609920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521006#pullrequestreview-4782756081
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521006#discussion_r3660191802
+X-GitHub-Login: mvitale1989
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After these last comments are addressed, this is good to go. 
+> diff --git a/nixos/modules/services/networking/netplan.nix b/nixos/modules/services/networking/netplan.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +          }
+> +        '';
+> +        description = "Netplan YAML configuration files to write under /etc/netplan/";
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.install {
 
-Please also squash all your changes into a single commit with the appropriate commit message.
+If a user only wants to install the CLI tool, `enviroment.systemPackages = [ pkgs.netplan ]` is not sufficient, due to `netplan` relying on systemd generators during normal invocations. So `systemd.packages = [ pkgs.netplan ]` must be set to get a functioning netplan CLI.
+
+Still it should be fine to be consistent and merge `install` into `enable`, since netplan is anyway a noop if the configuration is empty
