@@ -1,104 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.tmodbus: 0.4.1 -> 0.5.0
-Date: Mon, 27 Jul 2026 19:45:55 +0000
-Message-ID: <546406.patch.2dd36e88dea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.modbus-connection: 3.8.1 -> 3.9.0
+Date: Mon, 27 Jul 2026 19:45:56 +0000
+Message-ID: <546406.patch.5f633eec056e@nixpkgs.nixlore.dev>
 In-Reply-To: <546406@nixpkgs.nixlore.dev>
 References: <546406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546406/commits/2dd36e88dea0c270266002ecfe4f6223e5f33a47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546406/commits/5f633eec056e9100e2b0e04c3e488dc611699515
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wlcrs/tmodbus/releases/tag/v0.5.0
+https://github.com/home-assistant-libs/modbus-connection/releases/tag/3.9.0
 ---
- .../python-modules/tmodbus/default.nix        | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ .../python-modules/modbus-connection/default.nix           | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tmodbus/default.nix b/pkgs/development/python-modules/tmodbus/default.nix
-index c2add12f2075..76eca42fe43b 100644
---- a/pkgs/development/python-modules/tmodbus/default.nix
-+++ b/pkgs/development/python-modules/tmodbus/default.nix
-@@ -1,5 +1,6 @@
- {
-   buildPythonPackage,
-+  cryptography,
-   fetchFromGitHub,
-   hatchling,
-   hatch-vcs,
-@@ -9,17 +10,18 @@
-   rustPlatform,
-   serialx,
-   socat,
-+  sybil,
-   tenacity,
- }:
+diff --git a/pkgs/development/python-modules/modbus-connection/default.nix b/pkgs/development/python-modules/modbus-connection/default.nix
+index 112ff7ad48b8..7ba1641e9cd2 100644
+--- a/pkgs/development/python-modules/modbus-connection/default.nix
++++ b/pkgs/development/python-modules/modbus-connection/default.nix
+@@ -12,7 +12,7 @@
  
- let
--  version = "0.4.1";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "wlcrs";
-     repo = "tmodbus";
-     tag = "v${version}";
--    hash = "sha256-pVP2QaCYkeeKhlEha7qIyNhbN1DfVyRxTSZBloEMXxc=";
-+    hash = "sha256-NbDa6AEhk28qGg2URqdfySXN6JIu/CMEQt8raNWv+A4=";
-   };
- 
-   rmodbus-server = rustPlatform.buildRustPackage (finalAttrs: {
-@@ -30,7 +32,7 @@ let
- 
-     sourceRoot = "${src.name}/integration_tests/rmodbus";
- 
--    cargoHash = "sha256-t7lJ7zC5+z1E/EDWTPR6cbGhcy/RmtXQXon+FiXRZlI=";
-+    cargoHash = "sha256-wJ6HVtl7X+1M3By06q02K2naBFEvZNWh42StOhJbYt0=";
- 
-     meta = {
-       description = "Rust Modbus server";
-@@ -47,7 +49,7 @@ let
- 
-     sourceRoot = "${src.name}/integration_tests/tokio";
- 
--    cargoHash = "sha256-grYnQxf0CH7hkFq1zTMxw6brtHfCheh/O2EtPPPpVqA=";
-+    cargoHash = "sha256-/V10uVQPgiqp05557OvhVgo/jDyWopRUUAkf4Ibfh/E=";
- 
-     meta = {
-       description = "Rust Tokio Modbus server";
-@@ -65,9 +67,7 @@ buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
+   pname = "modbus-connection";
+-  version = "3.8.1";
++  version = "3.9.0";
+   pyproject = true;
    __structuredAttrs = true;
  
-   postPatch = ''
--    substituteInPlace \
--      integration_tests/tokio/test_tokio_client.py \
--      integration_tests/rmodbus/test_rmodbus_client.py \
-+    substituteInPlace integration_tests/helpers.py \
-       --replace-fail "/usr/bin/socat" "${lib.getExe socat}"
+@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "home-assistant-libs";
+     repo = "modbus-connection";
+     tag = finalAttrs.version;
+-    hash = "sha256-2XuOrouOnK6MyhX8Pf7RSma49/V8/5ZlHRqYZl0JY90=";
++    hash = "sha256-WmPjIAxC9e6tYxPJSQpvdhUNj2tbYim5e1RP5MIiL9M=";
+   };
  
-     mkdir -p integration_tests/{rmodbus,tokio}/target/release
-@@ -81,18 +81,21 @@ buildPythonPackage (finalAttrs: {
-     hatchling
-   ];
- 
-+  dependencies = [ tenacity ];
-+
-   optional-dependencies = {
-     async-serial = [
-       serialx
-     ];
--    smart = [
--      tenacity
-+    security = [
-+      cryptography
-     ];
+   nativeBuildInputs = [
+@@ -39,8 +39,7 @@ buildPythonPackage (finalAttrs: {
+     tmodbus = [
+       tmodbus
+     ]
+-    ++ tmodbus.optional-dependencies.async-serial
+-    ++ tmodbus.optional-dependencies.smart;
++    ++ tmodbus.optional-dependencies.async-serial;
    };
  
    nativeCheckInputs = [
-     pytest-asyncio
-     pytestCheckHook
-+    sybil
-   ]
-   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
