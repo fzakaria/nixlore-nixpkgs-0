@@ -1,48 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbgate: 7.2.1 -> 7.2.3
-Date: Mon, 27 Jul 2026 18:19:37 +0000
-Message-ID: <546377.patch.de8d86294e10@nixpkgs.nixlore.dev>
-In-Reply-To: <546377@nixpkgs.nixlore.dev>
-References: <546377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.bittensor: 10.5.0 -> 11.0.1
+Date: Mon, 27 Jul 2026 18:21:05 +0000
+Message-ID: <546372.c5095131066@nixpkgs.nixlore.dev>
+In-Reply-To: <546372@nixpkgs.nixlore.dev>
+References: <546372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546377/commits/de8d86294e10e91ed2978a216f667c39f908e6ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546372#issuecomment-5095131066
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbgate/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/db/dbgate/package.nix b/pkgs/by-name/db/dbgate/package.nix
-index 8a8c8d042914..a97529298609 100644
---- a/pkgs/by-name/db/dbgate/package.nix
-+++ b/pkgs/by-name/db/dbgate/package.nix
-@@ -8,21 +8,21 @@
- 
- let
-   pname = "dbgate";
--  version = "7.2.1";
-+  version = "7.2.3";
-   src =
-     fetchurl
-       {
-         aarch64-linux = {
-           url = "https://github.com/dbgate/dbgate/releases/download/v${version}/dbgate-${version}-linux_arm64.AppImage";
--          hash = "sha256-OkAyKMXOYxvZomVUB5xIpPKR+b4p3+US7TDMIYeCsoo=";
-+          hash = "sha256-CgzhxCITg9MvB3c4bL3ffTszBdJM4xubYfEdJ51LgXU=";
-         };
-         x86_64-linux = {
-           url = "https://github.com/dbgate/dbgate/releases/download/v${version}/dbgate-${version}-linux_x86_64.AppImage";
--          hash = "sha256-QR44QZ5QNz/q9Cfp/d5EYjlG84ZmCtBFe8a4aMFEhjQ=";
-+          hash = "sha256-WCRI8THno6e+vHj+PxuiZqX/idI2aVJN8v4aykmNq5U=";
-         };
-         aarch64-darwin = {
-           url = "https://github.com/dbgate/dbgate/releases/download/v${version}/dbgate-${version}-mac_universal.dmg";
--          hash = "sha256-luk0vWRc4x3QMYAPquTWiSW9FqTe1IsBm9qOoOeHOps=";
-+          hash = "sha256-Dj0C0M1AZd5VHqsnUd6GLDQcOvtw21qAL+DQaxEx8iI=";
-         };
-       }
-       .${stdenv.hostPlatform.system} or (throw "dbgate: ${stdenv.hostPlatform.system} is unsupported.");
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 546372`
+Commit: [`ab9cbfccb64fd02965c3239b63f7436c3e2cd3e1`](https://github.com/NixOS/nixpkgs/commit/ab9cbfccb64fd02965c3239b63f7436c3e2cd3e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab9cbfccb64fd02965c3239b63f7436c3e2cd3e1..pull/546372/head))
+Merge: [`b73d967f11f54bf3a6a43651498408d3cf3e956b`](https://github.com/NixOS/nixpkgs/commit/b73d967f11f54bf3a6a43651498408d3cf3e956b)
+
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/30291530482/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- btcli
+- python313Packages.bittensor
+- python313Packages.bittensor-core
+- python314Packages.bittensor
+- python314Packages.bittensor-core
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- btcli
+- python313Packages.bittensor
+- python313Packages.bittensor-core
+- python314Packages.bittensor
+- python314Packages.bittensor-core
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- btcli
+- python313Packages.bittensor
+- python314Packages.bittensor
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.bittensor-core
+- python314Packages.bittensor-core
