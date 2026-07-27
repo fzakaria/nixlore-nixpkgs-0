@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] etcd: 3.6.13 -> 3.6.14
-Date: Mon, 27 Jul 2026 14:18:42 +0000
-Message-ID: <546318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] etcd: 3.6.13 -> 3.6.14
+Date: Mon, 27 Jul 2026 14:18:43 +0000
+Message-ID: <546318.patch.82f441ec5d04@nixpkgs.nixlore.dev>
+In-Reply-To: <546318@nixpkgs.nixlore.dev>
+References: <546318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546318/commits/82f441ec5d04429b42facf520279dc49c2fe0561
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545996.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 25034476d464265a70e058543fdd623fe3cb0d6c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546318
-base-commit: 878b6bec4c350230083f54fbc6e4d9f89a60b02d
+ pkgs/by-name/et/etcd_3_6/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/et/etcd_3_6/package.nix b/pkgs/by-name/et/etcd_3_6/package.nix
+index a045e84639a7..cc006c9de8b3 100644
+--- a/pkgs/by-name/et/etcd_3_6/package.nix
++++ b/pkgs/by-name/et/etcd_3_6/package.nix
+@@ -9,11 +9,11 @@
+ }:
+ 
+ let
+-  version = "3.6.13";
+-  etcdSrcHash = "sha256-L6wnvexUxFlN4r2D9rIQPDIYWMvs6DqY8eWU1FToi3M=";
+-  etcdCtlVendorHash = "sha256-UKuxCQi1RriPvX9cM+Nd1jXs/H0smwJJU9CEM/cI/sA=";
+-  etcdUtlVendorHash = "sha256-molkWWxxKLCCbocqVaij1jcHeoYYHSuI/cAfieeZH+0=";
+-  etcdServerVendorHash = "sha256-o58rJPOSeT14SAEjBSbXwPDuAsOT/YNAqZRCM15unJQ=";
++  version = "3.6.14";
++  etcdSrcHash = "sha256-kALMdhbZSzc+WLAjiSFQL093TTm/sQ2C2keQch8cB7E=";
++  etcdCtlVendorHash = "sha256-9aOCatgY5ov/b4NuYlK6osSP06WavUXMnf+UZHG3Qrc=";
++  etcdUtlVendorHash = "sha256-ABDOp5QenMh4sCrMDQtXdtumcolyVSDb9H2vMWBSQYI=";
++  etcdServerVendorHash = "sha256-H0C6rPP0QOYQxPmHKw/z90Am/VXQRrp1lDlOI1LHGYQ=";
+ 
+   src = fetchFromGitHub {
+     owner = "etcd-io";
