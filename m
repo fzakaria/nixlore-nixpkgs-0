@@ -1,56 +1,47 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/48] python3Packages.pytest-asyncio: enable structuredAttrs, use finalAttrs
-Date: Mon, 27 Jul 2026 10:42:29 +0000
-Message-ID: <546248.patch.180ee399d62b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/48] python3Packages.flit-core: enable structuredAttrs, use finalAttrs
+Date: Mon, 27 Jul 2026 10:42:30 +0000
+Message-ID: <546248.patch.cfa8af6768ee@nixpkgs.nixlore.dev>
 In-Reply-To: <546248@nixpkgs.nixlore.dev>
 References: <546248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/180ee399d62beb4b91c9322a2da5e356eebf2282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/cfa8af6768eec6cd8e0a6affa08ec6d24a5cd411
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-asyncio/default.nix          | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/flit-core/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-asyncio/default.nix b/pkgs/development/python-modules/pytest-asyncio/default.nix
-index a166439fdac9..66bfe613fe74 100644
---- a/pkgs/development/python-modules/pytest-asyncio/default.nix
-+++ b/pkgs/development/python-modules/pytest-asyncio/default.nix
-@@ -9,7 +9,7 @@
-   typing-extensions,
+diff --git a/pkgs/development/python-modules/flit-core/default.nix b/pkgs/development/python-modules/flit-core/default.nix
+index bd48a212f19c..e5c34a1b1ea2 100644
+--- a/pkgs/development/python-modules/flit-core/default.nix
++++ b/pkgs/development/python-modules/flit-core/default.nix
+@@ -4,7 +4,7 @@
+   flit,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pytest-asyncio";
-   version = "1.4.0"; # N.B.: when updating, tests bleak and aioesphomeapi tests
+   pname = "flit-core";
+   inherit (flit) version;
    pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pytest-dev";
-     repo = "pytest-asyncio";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-MuTLCRHCuD9TwJkMiFIC5Xv5Xz6NL8j4JZpW8BA45SI=";
+@@ -20,11 +20,13 @@ buildPythonPackage rec {
+     inherit flit;
    };
- 
-@@ -46,11 +46,13 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "pytest_asyncio" ];
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Library for testing asyncio code with pytest";
-     homepage = "https://github.com/pytest-dev/pytest-asyncio";
--    changelog = "https://github.com/pytest-dev/pytest-asyncio/blob/${src.tag}/docs/reference/changelog.rst";
-+    changelog = "https://github.com/pytest-dev/pytest-asyncio/blob/${finalAttrs.src.tag}/docs/reference/changelog.rst";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ dotlambda ];
+     description = "Distribution-building parts of Flit. See flit package for more information";
+     homepage = "https://github.com/pypa/flit";
+-    changelog = "https://github.com/pypa/flit/blob/${src.rev}/doc/history.rst";
++    changelog = "https://github.com/pypa/flit/blob/${finalAttrs.src.tag}/doc/history.rst";
+     license = lib.licenses.bsd3;
+     teams = [ lib.teams.python ];
    };
 -}
 +})
