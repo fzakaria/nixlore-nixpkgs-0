@@ -1,15 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libcap_ng: support building python bindings
-Date: Mon, 27 Jul 2026 13:04:19 +0000
-Message-ID: <546283.merged.1785157459@nixpkgs.nixlore.dev>
-In-Reply-To: <546283@nixpkgs.nixlore.dev>
-References: <546283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] anubis: 1.26.0 -> 1.26.2
+Date: Mon, 27 Jul 2026 13:04:59 +0000
+Message-ID: <546299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546283
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546299
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 10f3cbc260e26013b93f425c263771a0a19744f6.
+Bot-based backport to `release-26.05`, triggered by a label in #546210.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546299
+base-commit: ca899b7ffbe04a5e573e67e2931bec4bffe65c11
