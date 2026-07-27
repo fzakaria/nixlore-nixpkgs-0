@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.stringzilla: 4.6.2 -> 5.0.3
-Date: Mon, 27 Jul 2026 20:47:34 +0000
-Message-ID: <546414.r4791374000@nixpkgs.nixlore.dev>
-In-Reply-To: <546414@nixpkgs.nixlore.dev>
-References: <546414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seanime: 3.10.1 -> 3.10.2
+Date: Mon, 27 Jul 2026 20:48:10 +0000
+Message-ID: <546422.c5096654792@nixpkgs.nixlore.dev>
+In-Reply-To: <546422@nixpkgs.nixlore.dev>
+References: <546422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546414#pullrequestreview-4791374000
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546422#issuecomment-5096654792
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
