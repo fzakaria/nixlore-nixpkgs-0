@@ -1,24 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poppler: fix mat2 build on Darwin by backporting upstream bugfix
-Date: Mon, 27 Jul 2026 07:31:44 +0000
-Message-ID: <546126.rc3655197158@nixpkgs.nixlore.dev>
-In-Reply-To: <546126.rc3654382670@nixpkgs.nixlore.dev>
-References: <546126@nixpkgs.nixlore.dev> <546126.rc3654382670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] coreutils: security patches
+Date: Mon, 27 Jul 2026 07:33:24 +0000
+Message-ID: <546205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546126#discussion_r3655197158
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546205
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-> @@ -62,7 +64,10 @@ let
->  in
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "poppler-${suffix}";
-> -  version = "26.06.0"; # beware: updates often break cups-filters build, check scribus too!
-> +  # beware: updates often break cups-filters build, check scribus too! inkscape also seems to need
-> +  # special handling for poppler versions, and the current upstream release also breaks it because
+Bot-based backport to `staging-26.05`, triggered by a label in #545997.
 
-Actually, we started adding them to passthru.tests so maybe just make this comment refer to that.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546205
+base-commit: d9792e8d416b05178a82f1901df717ca090c4835
