@@ -1,19 +1,19 @@
-From: "nettika-cat" <nettika-cat@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimega: init at 3.0.1
-Date: Mon, 27 Jul 2026 04:23:53 +0000
-Message-ID: <544060.r4783530482@nixpkgs.nixlore.dev>
-In-Reply-To: <544060@nixpkgs.nixlore.dev>
-References: <544060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] h2o: backport 2.3.0-rolling-2026-06-26 fixing CVE 2026-44452
+Date: Mon, 27 Jul 2026 06:23:09 +0000
+Message-ID: <544241.r4784193341@nixpkgs.nixlore.dev>
+In-Reply-To: <544241@nixpkgs.nixlore.dev>
+References: <544241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544060#pullrequestreview-4783530482
-X-GitHub-Login: nettika-cat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544241#pullrequestreview-4784193341
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-https://github.com/user-attachments/assets/e9fab51b-9791-40bc-8449-4483274eb885
+It builds.  Just cherry-picks from the package's maintainer.
 
-Builds and runs on my laptop. Please address the requested issues. Otherwise looks good! Thank you
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
