@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vopono: 0.10.18 -> 0.10.19
-Date: Mon, 27 Jul 2026 16:26:33 +0000
-Message-ID: <546027.merged.1785169593@nixpkgs.nixlore.dev>
-In-Reply-To: <546027@nixpkgs.nixlore.dev>
-References: <546027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deno: de-vendor lcms2, zstd, sqlite, libz
+Date: Mon, 27 Jul 2026 16:32:25 +0000
+Message-ID: <545634.c5093998676@nixpkgs.nixlore.dev>
+In-Reply-To: <545634@nixpkgs.nixlore.dev>
+References: <545634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546027
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545634#issuecomment-5093998676
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 791129c0462b35d27aa7ee3e320aaefc6b61e383.
+> > We can also remove the `__vendored_zlib_ng` build feature and properly de-vendor zlib.
+> 
+> As in, you'll add that to this PR?
+
+Yes. I didn't have this on my radar until today and want to better understand what's happening regarding zlib before committing it.
