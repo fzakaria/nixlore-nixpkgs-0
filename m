@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github: Bump actions/checkout from 6.0.3 to 7.0.1
-Date: Mon, 27 Jul 2026 20:09:41 +0000
-Message-ID: <545205.merged.1785182981@nixpkgs.nixlore.dev>
-In-Reply-To: <545205@nixpkgs.nixlore.dev>
-References: <545205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopify-cli: 4.5.1 -> 4.5.2
+Date: Mon, 27 Jul 2026 20:10:12 +0000
+Message-ID: <545470.r4791089533@nixpkgs.nixlore.dev>
+In-Reply-To: <545470@nixpkgs.nixlore.dev>
+References: <545470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545205
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545470#pullrequestreview-4791089533
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b0320094b801cf17d055c56f3b17ba384df76f3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
