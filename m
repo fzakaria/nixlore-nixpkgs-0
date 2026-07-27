@@ -1,33 +1,30 @@
-From: "provokateurin" <kate@provokateurin.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/paperless: Configure Tika and Gotenberg endpoints to work with non-default listen addresses and ports
-Date: Mon, 27 Jul 2026 16:08:05 +0000
-Message-ID: <546347.patch.e7ad6059f4bc@nixpkgs.nixlore.dev>
-In-Reply-To: <546347@nixpkgs.nixlore.dev>
-References: <546347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli: 2.13.0 -> 2.14.2
+Date: Mon, 27 Jul 2026 16:13:13 +0000
+Message-ID: <546137.c5093798011@nixpkgs.nixlore.dev>
+In-Reply-To: <546137@nixpkgs.nixlore.dev>
+References: <546137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546347/commits/e7ad6059f4bc740e9eadc21a98f200e702fd7684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546137#issuecomment-5093798011
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit baf70ba44350f0c2ac264138936fdec2b871c8cc)
----
- nixos/modules/services/misc/paperless.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@jamesward wants to merge this PR.
 
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 9df4e99ff9a5..681fa7536f2a 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -445,7 +445,9 @@ in
-           })
-           (lib.mkIf cfg.configureTika {
-             PAPERLESS_GOTENBERG_ENABLED = true;
-+            PAPERLESS_TIKA_GOTENBERG_ENDPOINT = "http://${config.services.gotenberg.bindIP}:${toString config.services.gotenberg.port}";
-             PAPERLESS_TIKA_ENABLED = true;
-+            PAPERLESS_TIKA_ENDPOINT = "http://${config.services.tika.listenAddress}:${toString config.services.tika.port}";
-           })
-         ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jamesward is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jamesward is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
