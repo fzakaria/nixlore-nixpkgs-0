@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "grandjeanlab" <grandjeanlab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] narsil: 1.4.0-143-g086e3b6af -> 1.4.0-174-gd19206481
-Date: Mon, 27 Jul 2026 08:11:29 +0000
-Message-ID: <536813.merged.1785139889@nixpkgs.nixlore.dev>
-In-Reply-To: <536813@nixpkgs.nixlore.dev>
-References: <536813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.metbrewer: init at 0-unstable-2025-01-03
+Date: Mon, 27 Jul 2026 11:24:16 +0000
+Message-ID: <536963.rc3656634716@nixpkgs.nixlore.dev>
+In-Reply-To: <536963.rc3611514559@nixpkgs.nixlore.dev>
+References: <536963@nixpkgs.nixlore.dev> <536963.rc3611514559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536813
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536963#discussion_r3656634716
+X-GitHub-Login: grandjeanlab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1048c566912bddda426331dd502559f5c6b50a50.
+> diff --git a/pkgs/development/python-modules/metbrewer/default.nix b/pkgs/development/python-modules/metbrewer/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  version = "1,0.2";
+> +  format = "setuptools";
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "BlakeRMills";
+> +    repo = "MetBrewer";
+> +    rev = "${finalAttrs.version}";
+
+correct. thanks @doronbehar for keen eyes on the code.  should be good now.
