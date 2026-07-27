@@ -1,10 +1,12 @@
-From: "attoknot" <attoknot@users.noreply.github.com>
+From: "nanoknot" <nanoknot2@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] workrave: 1.10.54 -> 1.11.1
-Date: Mon, 27 Jul 2026 03:54:20 +0000
-Message-ID: <546163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] workrave: 1.10.54 -> 1.11.1
+Date: Mon, 27 Jul 2026 03:54:21 +0000
+Message-ID: <546163.patch.d819dd352f7b@nixpkgs.nixlore.dev>
+In-Reply-To: <546163@nixpkgs.nixlore.dev>
+References: <546163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546163/commits/d819dd352f7b9e5bbe4480af2cabcaa31751d0ad
 X-GitHub-Login: attoknot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,40 +17,79 @@ https://github.com/rcaelers/workrave/blob/release/v1.11/NEWS
 - switch to cmake from automake because of upstream.
 - add fmt and spdlog
 - add more optional dependencies
-
-Closes #544850. @jjramsey Could you test whether the app features are working? Also, please tell me your operating system and whether you use X or Wayland.
-
-I used an LLM to check if there are any unnecessary dependencies. While `libtool` seems to be not used anymore, it also told me to remove `intltool`, which I am not so sure about, hence I kept it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes (not applicable)
-- NixOS Release Notes (not applicable)
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546163
-base-commit: f8e81fc7eb063db454f563cdd596fb96a5ad1497
+ pkgs/by-name/wo/workrave/package.nix | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/wo/workrave/package.nix b/pkgs/by-name/wo/workrave/package.nix
+index 033167a6788d..e8f71ab4c1ca 100644
+--- a/pkgs/by-name/wo/workrave/package.nix
++++ b/pkgs/by-name/wo/workrave/package.nix
+@@ -3,12 +3,9 @@
+   stdenv,
+   fetchFromGitHub,
+   wrapGAppsHook3,
+-  autoconf,
+-  autoconf-archive,
+-  automake,
++  cmake,
+   gettext,
+   intltool,
+-  libtool,
+   pkg-config,
+   libice,
+   libsm,
+@@ -28,31 +25,34 @@
+   gst_all_1,
+   libsigcxx,
+   boost,
++  fmt,
++  spdlog,
++  pulseaudio,
++  wayland-scanner,
+   python3Packages,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "workrave";
+-  version = "1.10.54";
++  version = "1.11.1";
+ 
+   src = fetchFromGitHub {
+     repo = "workrave";
+     owner = "rcaelers";
+     rev = "v" + lib.concatStringsSep "_" (lib.splitVersion finalAttrs.version);
+-    sha256 = "sha256-pbMkzwxgKc4vjFhBeOf513hFytYiTPST19L8Nq4CVTg=";
++    sha256 = "sha256-NfGgcJyTKokcAIffO7YrW3Zs8AHFJGyRaXOvw+n5KZk=";
+   };
+ 
+   nativeBuildInputs = [
+-    autoconf
+-    autoconf-archive
+-    automake
++    cmake
+     gettext
+     intltool
+-    libtool
+     pkg-config
+     wrapGAppsHook3
+     python3Packages.jinja2
+     gobject-introspection
++    wayland-scanner
++    spdlog
+   ];
+ 
+   buildInputs = [
+@@ -75,10 +75,10 @@ stdenv.mkDerivation (finalAttrs: {
+     gst_all_1.gst-plugins-good
+     libsigcxx
+     boost
++    fmt
++    pulseaudio
+   ];
+ 
+-  preConfigure = "./autogen.sh";
+-
+   enableParallelBuilding = true;
+ 
+   meta = {
