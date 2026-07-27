@@ -1,23 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "opdavies" <opdavies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arandr: make xrandr a propagated build input
-Date: Sun, 19 Jul 2026 12:32:44 +0000
-Message-ID: <476233.rc3610553579@nixpkgs.nixlore.dev>
-In-Reply-To: <476233.rc3548606514@nixpkgs.nixlore.dev>
-References: <476233@nixpkgs.nixlore.dev> <476233.rc3548606514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sculpin: init at 3.3.1
+Date: Mon, 27 Jul 2026 11:11:05 +0000
+Message-ID: <476433.c5090586535@nixpkgs.nixlore.dev>
+In-Reply-To: <476433@nixpkgs.nixlore.dev>
+References: <476433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476233#discussion_r3610553579
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476433#issuecomment-5090586535
+X-GitHub-Login: opdavies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arandr/package.nix b/pkgs/by-name/ar/arandr/package.nix
-> @@ -39,10 +39,13 @@ buildPythonApplication rec {
->      wrapGAppsHook3
->    ];
->  
-> +  propagatedBuildInputs = [
-> +    xrandr
+@SuperSandro2000 There was been a new tagged version, so the project is alive. :)
 
-patching was awkward so I went with `makeWrapperArgs` https://github.com/NixOS/nixpkgs/pull/543498
+I've updated my PR to init the package at 3.3.1 instead of the old 3.2.0 version.
