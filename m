@@ -1,49 +1,32 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.opaque: fix version in python metadata
-Date: Mon, 27 Jul 2026 12:04:52 +0000
-Message-ID: <546274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.opaque: fix version in python metadata
+Date: Mon, 27 Jul 2026 12:04:53 +0000
+Message-ID: <546274.patch.33a51a626dfc@nixpkgs.nixlore.dev>
+In-Reply-To: <546274@nixpkgs.nixlore.dev>
+References: <546274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546274/commits/33a51a626dfca1d5ad9638a22f89f17143b0cf2e
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes #546260
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546274
-base-commit: aac3a899cc6ce8d928dfc5818dafc093b7936010
+ pkgs/development/python-modules/opaque/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/opaque/default.nix b/pkgs/development/python-modules/opaque/default.nix
+index 7c9996dcf2e1..7f9b09a9fe08 100644
+--- a/pkgs/development/python-modules/opaque/default.nix
++++ b/pkgs/development/python-modules/opaque/default.nix
+@@ -26,6 +26,8 @@ buildPythonPackage rec {
+     ''
+       substituteInPlace ./opaque/__init__.py --replace-fail \
+         "ctypes.util.find_library('opaque') or ctypes.util.find_library('libopaque')" "'${lib.getLib libopaque}/lib/libopaque${soext}'"
++      substituteInPlace ./setup.py --replace-fail \
++        'version="1.0.0",' 'version="${version}",'
+     '';
+ 
+   build-system = [ setuptools ];
