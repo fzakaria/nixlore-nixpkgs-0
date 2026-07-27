@@ -1,55 +1,67 @@
-From: "euxane" <euxane.trangirard@euxane.eu>
+From: "Sam Estep" <sam@samestep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] quickjs: 2025-09-13-2 -> 2026-06-04, unmark as insecure
-Date: Mon, 27 Jul 2026 19:04:18 +0000
-Message-ID: <546391.patch.b61c76500e32@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.quickjs: fix build/test for quickjs 2026-06-04
+Date: Mon, 27 Jul 2026 19:04:19 +0000
+Message-ID: <546391.patch.ad38bb1b38fd@nixpkgs.nixlore.dev>
 In-Reply-To: <546391@nixpkgs.nixlore.dev>
 References: <546391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546391/commits/b61c76500e32444782d7dc56568a9561edb6dc6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546391/commits/ad38bb1b38fdc1991af00c9b97313e8ebdcdcf9a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2026-1144 and CVE-2026-1144 were addressed in this release:
-https://github.com/bellard/quickjs/pull/483#issuecomment-4103524255
+From https://github.com/NixOS/nixpkgs/pull/545059#pullrequestreview-4773650921
 
-CVE-2026-3979 (use-after-free in js_iterator_concat_return) affected
-a past version of quickjs-ng/quickjs, not bellard/quickjs.
-
-(cherry picked from commit 7cc27bdfa5b8e51717f66ade7fa901c13f1b716b)
+Assisted-by: Claude
+(cherry picked from commit 13bee6d6ed6cfe666b4aabecddf551f6205a2883)
 ---
- pkgs/by-name/qu/quickjs/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ ...pdate-for-QuickJS-2026-06-04-release.patch | 20 +++++++++++++++++++
+ .../python-modules/quickjs/default.nix        |  6 +++++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/quickjs/0002-Update-for-QuickJS-2026-06-04-release.patch
 
-diff --git a/pkgs/by-name/qu/quickjs/package.nix b/pkgs/by-name/qu/quickjs/package.nix
-index 344f873f03b3..6bad55b66e82 100644
---- a/pkgs/by-name/qu/quickjs/package.nix
-+++ b/pkgs/by-name/qu/quickjs/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quickjs";
--  version = "2025-09-13-2";
-+  version = "2026-06-04";
- 
-   src = fetchurl {
-     url = "https://bellard.org/quickjs/quickjs-${finalAttrs.version}.tar.xz";
--    hash = "sha256-mWxrUBj8lVrU0GQm0OnLcTaFoAyCWqXAQYvVP334sLQ=";
-+    hash = "sha256-s3boObMil4MT2Sn9IGY7EbpYt131pGwSbdGeovpwrSo=";
+diff --git a/pkgs/development/python-modules/quickjs/0002-Update-for-QuickJS-2026-06-04-release.patch b/pkgs/development/python-modules/quickjs/0002-Update-for-QuickJS-2026-06-04-release.patch
+new file mode 100644
+index 000000000000..fde39064e8c2
+--- /dev/null
++++ b/pkgs/development/python-modules/quickjs/0002-Update-for-QuickJS-2026-06-04-release.patch
+@@ -0,0 +1,20 @@
++--- a/test_quickjs.py
+++++ b/test_quickjs.py
++@@ -119,7 +119,7 @@
++         """
++         self.context.eval(code)
++         self.context.set_memory_limit(1000)
++-        with self.assertRaisesRegex(quickjs.JSException, "null"):
+++        with self.assertRaisesRegex(quickjs.JSException, "out of memory"):
++             self.context.eval(code)
++         self.context.set_memory_limit(1000000)
++         self.context.eval(code)
++@@ -508,7 +508,7 @@
++         """)
++
++         self.assertEqual(f(100), 100)
++-        limit = 1500
+++        limit = 3000
++         with self.assertRaises(quickjs.StackOverflow):
++             f(limit)
++         f.set_max_stack_size(2000 * limit)
+diff --git a/pkgs/development/python-modules/quickjs/default.nix b/pkgs/development/python-modules/quickjs/default.nix
+index 1d5726bee259..3be0bd06a147 100644
+--- a/pkgs/development/python-modules/quickjs/default.nix
++++ b/pkgs/development/python-modules/quickjs/default.nix
+@@ -24,7 +24,11 @@ buildPythonPackage rec {
+     hash = "sha256-nLloXJWOuaK/enZfwXJI94IcsAMYrkBtG4i3gmxuhfw=";
    };
  
-   outputs = [
-@@ -121,11 +121,5 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = [ ];
-     mainProgram = "qjs";
-     platforms = lib.platforms.all;
--    # Pending upstream fix: https://github.com/bellard/quickjs/pull/483
--    knownVulnerabilities = [
--      "CVE-2026-1144"
--      "CVE-2026-1145"
--      "CVE-2026-3979"
--    ];
-   };
- })
+-  patches = [ ./0001-Update-for-QuickJS-2025-04-26-release.patch ];
++  patches = [
++    ./0001-Update-for-QuickJS-2025-04-26-release.patch
++    # Refreshes two stale resource-limit test expectations for the newer quickjs nixpkgs de-vendors
++    ./0002-Update-for-QuickJS-2026-06-04-release.patch
++  ];
+ 
+   # Upstream uses Git submodules; let's de-vendor and use Nix, so that we gain security fixes like
+   # https://github.com/NixOS/nixpkgs/pull/407469
