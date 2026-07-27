@@ -1,41 +1,47 @@
 From: "kataokatsuki" <kataokatsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] nodejs: fix cross-compilation
-Date: Mon, 27 Jul 2026 09:17:23 +0000
-Message-ID: <546221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: fix cross-compilation
+Date: Mon, 27 Jul 2026 09:17:24 +0000
+Message-ID: <546221.patch.3674f00b4d68@nixpkgs.nixlore.dev>
+In-Reply-To: <546221@nixpkgs.nixlore.dev>
+References: <546221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546221/commits/3674f00b4d68a19a6959bb1d7ecb2c4f1429a985
 X-GitHub-Login: kataokatsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #546154 to 26.05.
+configureScript interpolates python.interpreter, which resolves to the
+hostPlatform interpreter. When cross-compiling, that binary cannot be executed
+on the build platform:
 
-The regression came from #536002, which was backported to `staging-26.05` in
-#536227, so `release-26.05` is affected as well. `configureScript` currently uses
-`python.interpreter`, the hostPlatform interpreter, which cannot be executed on
-the build platform when cross-compiling:
-
-```
-/nix/store/...-stdenv-linux/setup: line 1503:
   /nix/store/...-python3-aarch64-unknown-linux-musl-3.13.14/bin/python3.13:
   cannot execute binary file: Exec format error
-```
 
-See #543641 for the report and #546154 for the full analysis.
+python is also listed in nativeBuildInputs, where splicing substitutes the
+buildPackages variant. The previous python.executable was a bare basename, so
+it resolved to that build-platform interpreter through PATH.
 
-Targeting `release-26.05` rather than `staging-26.05` because this causes no
-rebuilds: `pythonOnBuildForHost` is `python` itself when buildPlatform equals
-hostPlatform, so `configureScript` is unchanged for native builds. The eval on
-#546154 reported `Rebuild: linux 0, darwin 0`.
+Use python.pythonOnBuildForHost.interpreter, which refers to the same
+derivation that nativeBuildInputs puts on PATH. For native builds the value is
+unchanged.
 
-## Testing
-
-On #546154, ofborg built both `nodejs-slim` and
-`pkgsCross.aarch64-multiplatform-musl.nodejs-slim` successfully on x86_64-linux,
-which is the same build platform as in the report.
-
+(cherry picked from commit a976d21b1bff4f1a00550b41c3c6eac110644907)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546221
-base-commit: 31f902a8b025670ecae5c90fa81a03da31b8022c
+ pkgs/development/web/nodejs/nodejs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 2b8d3d51efaa..3eac6698f68c 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -348,7 +348,7 @@ let
+ 
+       dontDisableStatic = true;
+ 
+-      configureScript = "${python.interpreter} configure.py";
++      configureScript = "${python.pythonOnBuildForHost.interpreter} configure.py";
+ 
+       # In order to support unsupported cross configurations, we copy some intermediate executables
+       # from a native build and replace all the build-system tools with a script which simply touches
