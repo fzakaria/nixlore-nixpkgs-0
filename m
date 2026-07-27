@@ -1,29 +1,37 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lix: gate libcpuid/libseccomp to what was linked
-Date: Sun, 26 Jul 2026 21:24:28 +0000
-Message-ID: <539280.rc3653464084@nixpkgs.nixlore.dev>
-In-Reply-To: <539280.rc3624595601@nixpkgs.nixlore.dev>
-References: <539280@nixpkgs.nixlore.dev> <539280.rc3624595601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eval-config.nix: remove a no-op extendModules
+Date: Mon, 27 Jul 2026 19:39:20 +0000
+Message-ID: <539159.r4790842515@nixpkgs.nixlore.dev>
+In-Reply-To: <539159@nixpkgs.nixlore.dev>
+References: <539159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539280#discussion_r3653464084
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539159#pullrequestreview-4790842515
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-> @@ -226,6 +227,10 @@ lib.makeExtensible (
->            inherit src;
->            hash = "sha256-a5XtutX+NS4wOqxeqbscWZMs99teKick5+cQfbCRGxQ=";
->          };
-> +
-> +        patches = [
-> +          ./gate-pkgconfig-optional-deps-2.95.patch
+Changes requested.
 
-@RaitoBezarius I've rewritten this PR in the way you described, but unfortunately, your 2.94 patch is wrong; see the `lixPackageSets.lix_2_94.nix-serve-ng` failure on `aarch64-darwin` in [my updated `npb` report below](https://github.com/NixOS/nixpkgs/pull/539280#issuecomment-5085453181). Claude pointed out to me that this is because it's missing the necessary change to `lix/libstore/lix-store.pc.in` that can be found in 17a97c09e0d9467dd191a2cfbc800c2a984b5f1b:
+This breaks things, sadly, in a couple ways. I found these through diffing NixOS configs and grepping about.
 
-```diff
--Requires.private: @AWS_SDK_IF_FOUND@ capnp-rpc libcrypto libcurl libarchive libseccomp sqlite3
-+Requires.private: @AWS_SDK_IF_FOUND@ capnp-rpc libcrypto libcurl libarchive @SECCOMP_IF_FOUND@ sqlite3
-```
+## `inheritParentConfig`
+
+It breaks `specialisation.<name>.inheritParentConfig = false`.
+
+https://github.com/NixOS/nixpkgs/blob/624af665418d3c65d544145b4d34ad696439570e/nixos/modules/system/activation/specialisation.nix#L1-L8
+
+This module takes `noUserModules` as a module argument and uses `noUserModules.extendModules` to build a from-scratch system when the specialisation opts out of inheriting the parent config.
+
+https://github.com/NixOS/nixpkgs/blob/624af665418d3c65d544145b4d34ad696439570e/nixos/modules/system/activation/specialisation.nix#L56-L61
+
+Any PR removing `noUserModules` has to deal with `inheritParentConfig` in some way.
+
+## Module ordering
+
+Module ordering changes even for ordinary configs that don't set `inheritParentConfig`. Previously user modules were appended by `extendModules` (after `extraModules`/`pkgsModule`); now they're spliced between `baseModules` and `extraModules`.
+
+Merge order of list options follows module order -- and I confirmed `environment.systemPackages` comes out in a different order under the PR. That reorders system-path, which changes real systems' PATH precedence.
+
+I'm amenable to changing this order -- like everything in nixpkgs, it's one PR away from being changed -- but it's not a "remove no-op" sort of thing to do.
