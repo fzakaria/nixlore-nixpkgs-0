@@ -1,15 +1,15 @@
-From: "attoknot" <attoknot@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.checksumdir: fix build by switching to poetry-core
-Date: Mon, 27 Jul 2026 20:14:57 +0000
-Message-ID: <546402.c5096324601@nixpkgs.nixlore.dev>
-In-Reply-To: <546402@nixpkgs.nixlore.dev>
-References: <546402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tlds: 2026041800 -> 2026072401
+Date: Mon, 27 Jul 2026 20:15:50 +0000
+Message-ID: <546415.merged.1785183350@nixpkgs.nixlore.dev>
+In-Reply-To: <546415@nixpkgs.nixlore.dev>
+References: <546415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546402#issuecomment-5096324601
-X-GitHub-Login: attoknot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546415
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I understand it myself now. Added a comment.
+Merged into master as ed45a5f0a768d6c3c8290a3c6fc17a7d2b95d4ca.
