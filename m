@@ -1,49 +1,55 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] speedtest-tracker: 1.14.1 -> 1.14.6
-Date: Mon, 27 Jul 2026 16:27:15 +0000
-Message-ID: <546351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] speedtest-tracker: 1.14.1 -> 1.14.6
+Date: Mon, 27 Jul 2026 16:27:16 +0000
+Message-ID: <546351.patch.182227e72af0@nixpkgs.nixlore.dev>
+In-Reply-To: <546351@nixpkgs.nixlore.dev>
+References: <546351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546351/commits/182227e72af03365b0fdb4ef61b3c5d90e18ddec
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://www.github.com/alexjustesen/speedtest-tracker/compare/v1.14.1...v1.14.6
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546351
-base-commit: 791129c0462b35d27aa7ee3e320aaefc6b61e383
+ pkgs/by-name/sp/speedtest-tracker/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sp/speedtest-tracker/package.nix b/pkgs/by-name/sp/speedtest-tracker/package.nix
+index a70114b31142..de8a8fe36cdc 100644
+--- a/pkgs/by-name/sp/speedtest-tracker/package.nix
++++ b/pkgs/by-name/sp/speedtest-tracker/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "speedtest-tracker";
+-  version = "1.14.1";
++  version = "1.14.6";
+ 
+   src = fetchFromGitHub {
+     owner = "alexjustesen";
+     repo = "speedtest-tracker";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YI/LHTynR9AiC1MhXdO788imIUB/XndXozIepXkeuyc=";
++    hash = "sha256-mqZz1/dJIpWK+w5h7YQiRcIY8MCBchhDI2omDqNs99Q=";
+   };
+ 
+   buildInputs = [ php84 ];
+@@ -35,13 +35,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     composerNoScripts = true;
+     composerStrictValidation = false;
+     strictDeps = true;
+-    vendorHash = "sha256-Xu8Zsz5FkXiyotOZRwA9KPMHapMThmQQdVdanRGzaJc=";
++    vendorHash = "sha256-a8y0W8kTzvR3wdqiUfzVt2ui5jksneggRqsMsex0Vrc=";
+   };
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+     name = "${finalAttrs.pname}-npm-deps";
+-    hash = "sha256-Ys3hCLLjoIrno9ztSh/m2xz1HiTn20g3Vu/Pnymy/Fc=";
++    hash = "sha256-JjHtsW1lfI4xp6qw7ZMCWLF953lKB5bDlBVq4G/Wrz0=";
+   };
+ 
+   preInstall = ''
