@@ -1,30 +1,27 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualbox-guest: Prefix udev rules with number < 72
-Date: Mon, 27 Jul 2026 15:26:06 +0000
-Message-ID: <546335.rc3658558097@nixpkgs.nixlore.dev>
-In-Reply-To: <546335.patch.1edff5e3ecf1@nixpkgs.nixlore.dev>
-References: <546335@nixpkgs.nixlore.dev> <546335.patch.1edff5e3ecf1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flow-control: switch to `zig.fetchDeps`, switch update script to `nix-update-script`
+Date: Mon, 27 Jul 2026 15:26:31 +0000
+Message-ID: <546296.c5093278396@nixpkgs.nixlore.dev>
+In-Reply-To: <546296@nixpkgs.nixlore.dev>
+References: <546296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546335#discussion_r3658558097
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546296#issuecomment-5093278396
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
-> @@ -133,14 +133,19 @@ in
-> [...]
-> -          SUBSYSTEM=="misc", KERNEL=="vboxguest", TAG+="systemd"
-> -        '';
-> +        services.udev.packages = lib.singleton (
-> +          pkgs.writeTextFile {
-> +            name = "virtualboxGuestAdditions";
-> +            text = ''
-> +              # /dev/vboxuser is necessary for VBoxClient to work
-> +              KERNEL=="vboxuser",  OWNER="root", GROUP="vboxuserdev", MODE="0660", TAG+="uaccess"
+## `nixpkgs-review` result
 
-Just a nitpick, but when we are touching those rules, we could also fix this whitespace:
-```suggestion
-              KERNEL=="vboxuser", OWNER="root", GROUP="vboxuserdev", MODE="0660", TAG+="uaccess"
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546296`
+Commit: `161a171b1c7e08addf375de0946f521a05b81536`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flow-control
