@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: vlc: install makemkv bluray library
-Date: Mon, 27 Jul 2026 00:25:13 +0000
-Message-ID: <514890.closed.1785111913@nixpkgs.nixlore.dev>
-In-Reply-To: <514890@nixpkgs.nixlore.dev>
-References: <514890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: clarify profileDir option documentation
+Date: Mon, 27 Jul 2026 10:33:45 +0000
+Message-ID: <514837.c5090255768@nixpkgs.nixlore.dev>
+In-Reply-To: <514837@nixpkgs.nixlore.dev>
+References: <514837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514890
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514837#issuecomment-5090255768
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for the merge!
