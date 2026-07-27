@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z3: 4.16.0 -> 5.0.0
-Date: Mon, 27 Jul 2026 23:52:21 +0000
-Message-ID: <545892.c5098158491@nixpkgs.nixlore.dev>
-In-Reply-To: <545892@nixpkgs.nixlore.dev>
-References: <545892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm-luks: drop
+Date: Mon, 27 Jul 2026 23:53:24 +0000
+Message-ID: <545813.merged.1785196404@nixpkgs.nixlore.dev>
+In-Reply-To: <545813@nixpkgs.nixlore.dev>
+References: <545813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545892#issuecomment-5098158491
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545813
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh this one will be fun
+Merged into master as 63e9d4af17d57fc1ea780a713c1f5fea222c03bc.
