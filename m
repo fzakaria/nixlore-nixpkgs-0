@@ -1,15 +1,28 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Navidrome: Unable to access library directories outside CWD
-Date: Mon, 27 Jul 2026 18:56:11 +0000
-Message-ID: <546083.c5095503893@nixpkgs.nixlore.dev>
-In-Reply-To: <546083@nixpkgs.nixlore.dev>
-References: <546083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.changelog-d: Jailbreak to support latest deps
+Date: Mon, 27 Jul 2026 18:56:31 +0000
+Message-ID: <546290.c5095507116@nixpkgs.nixlore.dev>
+In-Reply-To: <546290@nixpkgs.nixlore.dev>
+References: <546290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546083#issuecomment-5095503893
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546290#issuecomment-5095507116
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks and glad we got it sorted!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546290`
+Commit: `d6499c4e3cfdde36da6417d47c319243b945bb8a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- changelog-d
+- haskellPackages.changelog-d
