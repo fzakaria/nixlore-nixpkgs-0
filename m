@@ -1,12 +1,12 @@
 From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] slskd: 0.24.5 -> 0.26.0
-Date: Mon, 27 Jul 2026 18:43:45 +0000
-Message-ID: <544340.rc3659979687@nixpkgs.nixlore.dev>
-In-Reply-To: <544340.rc3659506565@nixpkgs.nixlore.dev>
-References: <544340@nixpkgs.nixlore.dev> <544340.rc3659506565@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 18:46:31 +0000
+Message-ID: <544340.rc3659997502@nixpkgs.nixlore.dev>
+In-Reply-To: <544340.rc3659535000@nixpkgs.nixlore.dev>
+References: <544340@nixpkgs.nixlore.dev> <544340.rc3659535000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544340#discussion_r3659979687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544340#discussion_r3659997502
 X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- `slskd` has been updated to v0.25.0, which includes breaking changes to `global` option renamed to `transfers`. Please review the [changelog](https://github.com/slskd/slskd/releases#release-0.25.0)
 
-@whispersofthedawn but actually it is 1 change, not several. And also the breaking change was introduced in release 0.25.0 not 0.26.0.
+@pyrox0 I literally took this as an almost identical example from [previous release](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2505.section.md):
 
-Also if we later upgrade it to 0.26.1 or 0.27.0 we would not need to update this documentation again.
+https://github.com/user-attachments/assets/d48378d8-b70e-4c3e-8527-bd38bc231afe
