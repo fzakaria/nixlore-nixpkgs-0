@@ -1,15 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.7.15 -> 2026.7.22
-Date: Mon, 27 Jul 2026 11:16:18 +0000
-Message-ID: <546255.c5090632995@nixpkgs.nixlore.dev>
-In-Reply-To: <546255@nixpkgs.nixlore.dev>
-References: <546255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 10.4.13 -> 10.6.0
+Date: Mon, 27 Jul 2026 11:16:54 +0000
+Message-ID: <546253.r4786346298@nixpkgs.nixlore.dev>
+In-Reply-To: <546253@nixpkgs.nixlore.dev>
+References: <546253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546255#issuecomment-5090632995
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546253#pullrequestreview-4786346298
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Mostly dependency updates upstream.
+
+Reviewed-by: kaynetik <kaynetik@users.noreply.github.com>
