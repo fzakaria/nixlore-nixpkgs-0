@@ -1,23 +1,49 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-rebuild-ng: introduce option to use `nom`
-Date: Mon, 27 Jul 2026 20:52:48 +0000
-Message-ID: <546382.rc3660822147@nixpkgs.nixlore.dev>
-In-Reply-To: <546382.rc3660617255@nixpkgs.nixlore.dev>
-References: <546382@nixpkgs.nixlore.dev> <546382.rc3660617255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pypaperless: 5.2.2 -> 5.2.3
+Date: Mon, 27 Jul 2026 20:54:34 +0000
+Message-ID: <546404.c5096715145@nixpkgs.nixlore.dev>
+In-Reply-To: <546404@nixpkgs.nixlore.dev>
+References: <546404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546382#discussion_r3660822147
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546404#issuecomment-5096715145
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-> @@ -80,10 +94,13 @@ def build_flake(
->  
->      Returns the built attribute as path.
->      """
-> +    if ambient_nom_available_as("nom"):
-> +        # nom only understands flags after its `build` subcommand
+## :white_check_mark: `nixpkgs-review` result
 
-Done.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 546404`
+Commit: [`294e09aafd0692c9107785006faedaab402920b9`](https://github.com/NixOS/nixpkgs/commit/294e09aafd0692c9107785006faedaab402920b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/294e09aafd0692c9107785006faedaab402920b9..pull/546404/head))
+Merge: [`86cb5fcdf642d61257afd3ddd8c7823a6f7b7c16`](https://github.com/NixOS/nixpkgs/commit/86cb5fcdf642d61257afd3ddd8c7823a6f7b7c16)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30304234709/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.pypaperless
+- python314Packages.pypaperless
+- tests.home-assistant-components.paperless_ngx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.pypaperless
+- python314Packages.pypaperless
+- tests.home-assistant-components.paperless_ngx
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pypaperless
+- python314Packages.pypaperless
