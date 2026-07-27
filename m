@@ -1,15 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] droast: init at 1.8.0
-Date: Mon, 27 Jul 2026 12:48:33 +0000
-Message-ID: <545343.c5091485075@nixpkgs.nixlore.dev>
-In-Reply-To: <545343@nixpkgs.nixlore.dev>
-References: <545343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.stdlib: 9.1.0 -> 9.2.0
+Date: Mon, 27 Jul 2026 12:53:03 +0000
+Message-ID: <545209.merged.1785156783@nixpkgs.nixlore.dev>
+In-Reply-To: <545209@nixpkgs.nixlore.dev>
+References: <545209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545343#issuecomment-5091485075
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545209
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned in [`maintainers/README.md`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer), can you split your commit into two commits: one adding yourself as a maintainer, followed by one initializing the package?
+Merged into master as 1a551c8b67e85012971fb5063dff88627d7abcd8.
