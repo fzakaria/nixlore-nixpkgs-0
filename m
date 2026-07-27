@@ -1,44 +1,27 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sea-orm-cli: 1.1.19 -> 2.0.0
-Date: Mon, 27 Jul 2026 19:49:17 +0000
-Message-ID: <546400.c5096059580@nixpkgs.nixlore.dev>
-In-Reply-To: <546400@nixpkgs.nixlore.dev>
-References: <546400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: backport regression fixes for boost.context
+Date: Mon, 27 Jul 2026 19:49:21 +0000
+Message-ID: <546405.rc3660434166@nixpkgs.nixlore.dev>
+In-Reply-To: <546405.patch.7bb72161e1de@nixpkgs.nixlore.dev>
+References: <546405@nixpkgs.nixlore.dev> <546405.patch.7bb72161e1de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546400#issuecomment-5096059580
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546405#discussion_r3660434166
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+> @@ -194,6 +194,35 @@ stdenv.mkDerivation {
+> [...]
+> +          relative = "include";
+> +          hash = "sha256-nQYMd3HFsDLxijnGdyas0ZHs3ylQVMGQL14K7F6MkF0=";
+> +        })
+> +    # Backports https://github.com/boostorg/context/pull/337 which fixes a regression that breaks
+> +    # std::uncaught_exceptions for abandoned coroutines under libstdc++ and fcontext implementation.
+> +    # This bug also caused subtle breakage in Nix. See https://github.com/NixOS/nix/issues/16174.
+> +    ++
+> +      lib.optional (lib.versionAtLeast version "1.88.0" && lib.versionOlder version "1.93.0")
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
-
-Command: `nixpkgs-review pr 546400`
-Commit: [`185d011b91ff6869d25477589e70cebfde1c39fc`](https://github.com/NixOS/nixpkgs/commit/185d011b91ff6869d25477589e70cebfde1c39fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/185d011b91ff6869d25477589e70cebfde1c39fc..pull/546400/head))
-Merge: [`a53fe39df8781cda1dcccf5c6d7f7c4b409e71c8`](https://github.com/NixOS/nixpkgs/commit/a53fe39df8781cda1dcccf5c6d7f7c4b409e71c8)
-
-Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/30299193543/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sea-orm-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sea-orm-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sea-orm-cli
+This isn't yet included in any release, so I left the 1.93.0 as the placeholder for the next release that patch of mine should be included in.
