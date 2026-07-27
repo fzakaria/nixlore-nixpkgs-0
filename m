@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] emacs: refactor withPackages test and add more tests
-Date: Mon, 27 Jul 2026 18:58:16 +0000
-Message-ID: <544747.merged.1785178696@nixpkgs.nixlore.dev>
-In-Reply-To: <544747@nixpkgs.nixlore.dev>
-References: <544747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticsearch: tag with knownVulnerabililities
+Date: Mon, 27 Jul 2026 20:21:17 +0000
+Message-ID: <544687.merged.1785183677@nixpkgs.nixlore.dev>
+In-Reply-To: <544687@nixpkgs.nixlore.dev>
+References: <544687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544747
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544687
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33b9069d16f6f02f2b1ac717e2f4dd6aeeb56a13.
+Merged into master as db6d41e3cb6264182400508d8810a2d65a57a207.
