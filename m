@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] navidromePlugins: Clean-up builder, to extendMkDerivation, use patched manifest
-Date: Mon, 27 Jul 2026 21:09:23 +0000
-Message-ID: <546416.c5096847799@nixpkgs.nixlore.dev>
-In-Reply-To: <546416@nixpkgs.nixlore.dev>
-References: <546416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-continuwuity: 26.6.2 -> 26.7.1
+Date: Mon, 27 Jul 2026 21:11:37 +0000
+Message-ID: <546426.c5096866847@nixpkgs.nixlore.dev>
+In-Reply-To: <546426@nixpkgs.nixlore.dev>
+References: <546426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546416#issuecomment-5096847799
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546426#issuecomment-5096866847
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I see you have that. My patchset trends toward a generic mechanism rather than needing specialty tools for each langauge
+The label/request review workflow did not run, reopening...
