@@ -1,27 +1,24 @@
-From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidraw: 1.5.9 -> 1.6.0
-Date: Mon, 27 Jul 2026 16:27:24 +0000
-Message-ID: <546344.c5093950436@nixpkgs.nixlore.dev>
-In-Reply-To: <546344@nixpkgs.nixlore.dev>
-References: <546344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gradle: fix update script with structuredAttrs
+Date: Mon, 27 Jul 2026 16:28:24 +0000
+Message-ID: <546352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546344#issuecomment-5093950436
-X-GitHub-Login: taciturnaxolotl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546352
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #532975.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 546344`
-Commit: `b6e94cdaf10fbf047b66e81adc2ae98de98765a7`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rapidraw
+GitHub: https://github.com/NixOS/nixpkgs/pull/546352
+base-commit: 4528a339e459379eed72736c97539ea72c672ca0
