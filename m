@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quickjs: 2025-09-13-2 -> 2026-06-04, unmark as insecure
-Date: Mon, 27 Jul 2026 19:04:19 +0000
-Message-ID: <545059.c5095582469@nixpkgs.nixlore.dev>
-In-Reply-To: <545059@nixpkgs.nixlore.dev>
-References: <545059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ani-cli: update dependencies
+Date: Mon, 27 Jul 2026 19:22:24 +0000
+Message-ID: <545289.c5095768529@nixpkgs.nixlore.dev>
+In-Reply-To: <545289@nixpkgs.nixlore.dev>
+References: <545289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545059#issuecomment-5095582469
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545289#issuecomment-5095768529
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #546391
+update: seems that 4.15.0 is now also broken
