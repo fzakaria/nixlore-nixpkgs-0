@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.datamodel-code-generator: 0.68.1 -> 0.71.0
-Date: Mon, 27 Jul 2026 14:56:04 +0000
-Message-ID: <546325.closed.1785164164@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 14:56:05 +0000
+Message-ID: <546325.reopened.1785164165@nixpkgs.nixlore.dev>
 In-Reply-To: <546325@nixpkgs.nixlore.dev>
 References: <546325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
