@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: add MODULE_DECOMPRESS to common-config.nix
-Date: Mon, 27 Jul 2026 07:23:54 +0000
-Message-ID: <546157.c5088468397@nixpkgs.nixlore.dev>
-In-Reply-To: <546157@nixpkgs.nixlore.dev>
-References: <546157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poppler: fix mat2 build on Darwin by backporting upstream bugfix
+Date: Mon, 27 Jul 2026 07:26:38 +0000
+Message-ID: <546126.rc3655167191@nixpkgs.nixlore.dev>
+In-Reply-To: <546126.rc3654382670@nixpkgs.nixlore.dev>
+References: <546126@nixpkgs.nixlore.dev> <546126.rc3654382670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546157#issuecomment-5088468397
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546126#discussion_r3655167191
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then what do we gain by moving this into kernel space? My intuition is "more attack surface", but I might be missing something.
+> diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+> @@ -62,7 +64,10 @@ let
+>  in
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "poppler-${suffix}";
+> -  version = "26.06.0"; # beware: updates often break cups-filters build, check scribus too!
+> +  # beware: updates often break cups-filters build, check scribus too! inkscape also seems to need
+> +  # special handling for poppler versions, and the current upstream release also breaks it because
+
+poppler often changes the C++ API in a way that breaks consumers. This is the list of packages we noticed are typically affected. Not each poppler version update breaks all of these but usually some subset is affected on most bumps, depending on what API they use.
