@@ -1,15 +1,27 @@
-From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkward: init at 0.8.3
-Date: Mon, 27 Jul 2026 20:55:01 +0000
-Message-ID: <544035.c5096719474@nixpkgs.nixlore.dev>
-In-Reply-To: <544035@nixpkgs.nixlore.dev>
-References: <544035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hercules: 4.8 -> 4.9.1
+Date: Mon, 27 Jul 2026 21:42:01 +0000
+Message-ID: <543609.c5097133236@nixpkgs.nixlore.dev>
+In-Reply-To: <543609@nixpkgs.nixlore.dev>
+References: <543609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544035#issuecomment-5096719474
-X-GitHub-Login: aliheidary1381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543609#issuecomment-5097133236
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so everything's settled?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543609`
+Commit: `ed20164679d7997c2e531a667051855f4b29d3a7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hercules
