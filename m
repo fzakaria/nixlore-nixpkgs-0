@@ -1,98 +1,28 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "jdannenberg" <jdannenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xstatic-*: pin to setuptools_80 to fix build
-Date: Mon, 27 Jul 2026 08:26:57 +0000
-Message-ID: <546199.c5089032380@nixpkgs.nixlore.dev>
-In-Reply-To: <546199@nixpkgs.nixlore.dev>
-References: <546199@nixpkgs.nixlore.dev>
+Subject: Re: firefox: UI renders no text
+Date: Mon, 27 Jul 2026 08:29:45 +0000
+Message-ID: <546204.c5089056467@nixpkgs.nixlore.dev>
+In-Reply-To: <546204@nixpkgs.nixlore.dev>
+References: <546204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546199#issuecomment-5089032380
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546204#issuecomment-5089056467
+X-GitHub-Login: jdannenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+I can confirm the issue.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+> Firefox run is safe mode is fine.
 
-Command: `nixpkgs-review pr 546199`
-Commit: [`dfdfb695d14ab12b1b7045d48bdc9e71b2309e06`](https://github.com/NixOS/nixpkgs/commit/dfdfb695d14ab12b1b7045d48bdc9e71b2309e06) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dfdfb695d14ab12b1b7045d48bdc9e71b2309e06..pull/546199/head))
-Merge: [`932f09933dcbddb68320c3e615dd85849489ed57`](https://github.com/NixOS/nixpkgs/commit/932f09933dcbddb68320c3e615dd85849489ed57)
+I can't confirm that. safe mode does not work for me.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30249519672/attempts/1
+I can confirm that the commit before https://github.com/NixOS/nixpkgs/pull/545437 (I'm also on nixos-26.05) works, so adding an overlay for firefox and firefox-unwrapped to `a3b975b22c917516129ccdae0d50336ba6cfbf41` works.
 
----
-### `x86_64-linux`
+`nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/a3b975b22c917516129ccdae0d50336ba6cfbf41.tar.gz -p firefox`
+works **not (edit)** for me. EDIT: This only works if overlay is in place, being on nixos-26.05 and trying this also has text missing.
 
-  :white_check_mark: 19 packages built:
+Thank you for noticing @drzero42 ; initially I downgraded to 152.0.6 which also worked.
 
-- bepasty
-- python313Packages.xstatic
-- python313Packages.xstatic-asciinema-player
-- python313Packages.xstatic-bootbox
-- python313Packages.xstatic-bootstrap
-- python313Packages.xstatic-font-awesome
-- python313Packages.xstatic-jquery
-- python313Packages.xstatic-jquery-file-upload
-- python313Packages.xstatic-jquery-ui
-- python313Packages.xstatic-pygments
-- python314Packages.xstatic
-- python314Packages.xstatic-asciinema-player
-- python314Packages.xstatic-bootbox
-- python314Packages.xstatic-bootstrap
-- python314Packages.xstatic-font-awesome
-- python314Packages.xstatic-jquery
-- python314Packages.xstatic-jquery-file-upload
-- python314Packages.xstatic-jquery-ui
-- python314Packages.xstatic-pygments
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 19 packages built:
-
-- bepasty
-- python313Packages.xstatic
-- python313Packages.xstatic-asciinema-player
-- python313Packages.xstatic-bootbox
-- python313Packages.xstatic-bootstrap
-- python313Packages.xstatic-font-awesome
-- python313Packages.xstatic-jquery
-- python313Packages.xstatic-jquery-file-upload
-- python313Packages.xstatic-jquery-ui
-- python313Packages.xstatic-pygments
-- python314Packages.xstatic
-- python314Packages.xstatic-asciinema-player
-- python314Packages.xstatic-bootbox
-- python314Packages.xstatic-bootstrap
-- python314Packages.xstatic-font-awesome
-- python314Packages.xstatic-jquery
-- python314Packages.xstatic-jquery-file-upload
-- python314Packages.xstatic-jquery-ui
-- python314Packages.xstatic-pygments
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 19 packages built:
-
-- bepasty
-- python313Packages.xstatic
-- python313Packages.xstatic-asciinema-player
-- python313Packages.xstatic-bootbox
-- python313Packages.xstatic-bootstrap
-- python313Packages.xstatic-font-awesome
-- python313Packages.xstatic-jquery
-- python313Packages.xstatic-jquery-file-upload
-- python313Packages.xstatic-jquery-ui
-- python313Packages.xstatic-pygments
-- python314Packages.xstatic
-- python314Packages.xstatic-asciinema-player
-- python314Packages.xstatic-bootbox
-- python314Packages.xstatic-bootstrap
-- python314Packages.xstatic-font-awesome
-- python314Packages.xstatic-jquery
-- python314Packages.xstatic-jquery-file-upload
-- python314Packages.xstatic-jquery-ui
-- python314Packages.xstatic-pygments
+What also works is `MOZ_ENABLE_WAYLAND=0 firefox` if that helps.
