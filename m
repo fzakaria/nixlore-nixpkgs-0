@@ -1,77 +1,15 @@
-From: "cl0vrfi3ld" <cl0vr@noreply.git.cl0vr.co>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tbs-agent-desktop: init at 4.5.1
-Date: Mon, 27 Jul 2026 18:12:08 +0000
-Message-ID: <546375.patch.d883b3c7a78c@nixpkgs.nixlore.dev>
-In-Reply-To: <546375@nixpkgs.nixlore.dev>
-References: <546375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: 9.12.6 -> 9.13.0
+Date: Mon, 27 Jul 2026 18:14:01 +0000
+Message-ID: <546198.merged.1785176041@nixpkgs.nixlore.dev>
+In-Reply-To: <546198@nixpkgs.nixlore.dev>
+References: <546198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546375/commits/d883b3c7a78c7f89e0a9f370fa23f08e5a434e33
-X-GitHub-Login: cl0vrfi3ld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546198
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tb/tbs-agent-desktop/package.nix | 52 +++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/tb/tbs-agent-desktop/package.nix
-
-diff --git a/pkgs/by-name/tb/tbs-agent-desktop/package.nix b/pkgs/by-name/tb/tbs-agent-desktop/package.nix
-new file mode 100644
-index 000000000000..59549cb7a337
---- /dev/null
-+++ b/pkgs/by-name/tb/tbs-agent-desktop/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  appimageTools,
-+  fetchzip,
-+}:
-+let
-+  pname = "tbs-agent-desktop";
-+  version = "4.5.1";
-+
-+  src = fetchzip {
-+    # upstream only publishes this mutable "latest" URL and the pinned version is
-+    # taken from the AppImage filename inside the zip.
-+    # we could snapshot this using the wayback machine.
-+    url = "https://agent.team-blacksheep.com/agent/TBS-Agent-v4-latest-linux.zip";
-+    hash = "sha256-XHdk9rqe34WX+ajPEC3yHrwCWD9eX3dusfjwgGXb3qM=";
-+    stripRoot = false;
-+    # The AppImage filename contains a space, which appimageTools cannot handle.
-+    postFetch = ''
-+      mv "$out/TBS Agent-${version}.AppImage" $out/tbs-agent-desktop.AppImage
-+    '';
-+  };
-+
-+  appimageContents = appimageTools.extract {
-+    inherit pname version;
-+    src = "${src}/tbs-agent-desktop.AppImage";
-+  };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version;
-+  src = "${src}/tbs-agent-desktop.AppImage";
-+
-+  extraInstallCommands = ''
-+    install -Dm444 ${appimageContents}/@tbsagent.desktop \
-+      $out/share/applications/tbs-agent-desktop.desktop
-+    install -Dm444 ${appimageContents}/usr/share/icons/hicolor/512x512/apps/@tbsagent.png \
-+      $out/share/icons/hicolor/512x512/apps/tbs-agent-desktop.png
-+    substituteInPlace $out/share/applications/tbs-agent-desktop.desktop \
-+      --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=tbs-agent-desktop %U' \
-+      --replace-fail 'Icon=@tbsagent' 'Icon=tbs-agent-desktop'
-+  '';
-+
-+  meta = {
-+    description = "The one-stop Software for updating and configuring your TBS gear";
-+    homepage = "https://www.team-blacksheep.com/products/prod:agentx";
-+    downloadPage = "https://www.team-blacksheep.com/download";
-+    license = lib.licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    mainProgram = "tbs-agent-desktop";
-+    maintainers = with lib.maintainers; [ cl0vr ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
+Merged into master as edcd8f2040d2b922e4adc094f1945ca0f59cd185.
