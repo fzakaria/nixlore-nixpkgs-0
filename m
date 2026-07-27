@@ -1,94 +1,99 @@
 From: "bokicoder" <1556588440@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] profile-sync-daemon: 6.50 -> 7.04
-Date: Mon, 27 Jul 2026 17:21:10 +0000
-Message-ID: <546369.patch.c92dc66eafa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/psd: refactor
+Date: Mon, 27 Jul 2026 17:21:11 +0000
+Message-ID: <546369.patch.8326d64a480f@nixpkgs.nixlore.dev>
 In-Reply-To: <546369@nixpkgs.nixlore.dev>
 References: <546369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546369/commits/c92dc66eafa346cf100321045ca5ba30f4a42e71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546369/commits/8326d64a480ffad4ad656db77e8cc0018dc97fd2
 X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pr/profile-sync-daemon/package.nix        | 56 +++++++++++++------
- 1 file changed, 39 insertions(+), 17 deletions(-)
+ .../services/desktops/profile-sync-daemon.nix | 68 +++----------------
+ 1 file changed, 10 insertions(+), 58 deletions(-)
 
-diff --git a/pkgs/by-name/pr/profile-sync-daemon/package.nix b/pkgs/by-name/pr/profile-sync-daemon/package.nix
-index c5117b370235..fec4387b294a 100644
---- a/pkgs/by-name/pr/profile-sync-daemon/package.nix
-+++ b/pkgs/by-name/pr/profile-sync-daemon/package.nix
-@@ -1,32 +1,54 @@
- {
-   lib,
--  stdenv,
-+  stdenvNoCC,
-   fetchFromGitHub,
--  util-linux,
--  coreutils,
-+  makeWrapper,
-+  rsync,
-+  kmod,
-+  gawk,
-+  glib,
-+  fuse-overlayfs,
-+  fuse3,
- }:
- 
--stdenv.mkDerivation (finalAttrs: {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "profile-sync-daemon";
--  version = "6.50";
-+  version = "7.04";
- 
-   src = fetchFromGitHub {
-     owner = "graysky2";
-     repo = "profile-sync-daemon";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-Wb9YLxuu9i9s/Y6trz5NZDU9WRywe3138cp5Q2gWbxM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-G2w5V9Eq19Jjx7PZcKH8bBZ3tOoghYaPQyMjlwFkARY=";
+diff --git a/nixos/modules/services/desktops/profile-sync-daemon.nix b/nixos/modules/services/desktops/profile-sync-daemon.nix
+index 4dccffc6debe..b0d611408f89 100644
+--- a/nixos/modules/services/desktops/profile-sync-daemon.nix
++++ b/nixos/modules/services/desktops/profile-sync-daemon.nix
+@@ -31,66 +31,18 @@ in
    };
  
--  installPhase = ''
--    PREFIX=\"\" DESTDIR=$out make install
--    substituteInPlace $out/bin/profile-sync-daemon \
--      --replace "/usr/" "$out/" \
--      --replace "sudo " "/run/wrappers/bin/sudo "
--    # $HOME detection fails (and is unnecessary)
--    sed -i '/^HOME/d' $out/bin/profile-sync-daemon
--    substituteInPlace $out/bin/psd-overlay-helper \
--      --replace "PATH=/usr/bin:/bin" "PATH=${util-linux.bin}/bin:${coreutils}/bin" \
--      --replace "sudo " "/run/wrappers/bin/sudo "
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "INITDIR_SYSTEMD=$(out)/lib/systemd/user"
-+  ];
-+
-+  postInstall = ''
-+    substituteInPlace \
-+      $out/bin/{profile-sync-daemon,psd-suspend-sync} \
-+      $out/lib/systemd/user/psd{.service,-resync.service} \
-+      --replace-fail /usr $out
-+
-+    for f in $out/bin/*; do
-+      if [ ! -L "$f" ]; then
-+        wrapProgram $f --prefix PATH : ${
-+          lib.makeBinPath [
-+            rsync
-+            kmod
-+            gawk
-+            glib
-+            fuse-overlayfs
-+            fuse3
-+          ]
-+        }
-+      fi
-+    done
-   '';
+   config = lib.mkIf cfg.enable {
+-    systemd = {
+-      user = {
+-        services = {
+-          psd = {
+-            enable = true;
+-            description = "Profile Sync daemon";
+-            wants = [ "psd-resync.service" ];
+-            wantedBy = [ "default.target" ];
+-            path = with pkgs; [
+-              rsync
+-              kmod
+-              gawk
+-              net-tools
+-              util-linux
+-              profile-sync-daemon
+-            ];
+-            unitConfig = {
+-              RequiresMountsFor = [ "/home/" ];
+-            };
+-            serviceConfig = {
+-              Type = "oneshot";
+-              RemainAfterExit = "yes";
+-              ExecStart = "${pkgs.profile-sync-daemon}/bin/profile-sync-daemon sync";
+-              ExecStop = "${pkgs.profile-sync-daemon}/bin/profile-sync-daemon unsync";
+-            };
+-          };
++    environment.systemPackages = [ pkgs.profile-sync-daemon ];
  
-   meta = {
+-          psd-resync = {
+-            enable = true;
+-            description = "Timed profile resync";
+-            after = [ "psd.service" ];
+-            wants = [ "psd-resync.timer" ];
+-            partOf = [ "psd.service" ];
+-            wantedBy = [ "default.target" ];
+-            path = with pkgs; [
+-              rsync
+-              kmod
+-              gawk
+-              net-tools
+-              util-linux
+-              profile-sync-daemon
+-            ];
+-            serviceConfig = {
+-              Type = "oneshot";
+-              ExecStart = "${pkgs.profile-sync-daemon}/bin/profile-sync-daemon resync";
+-            };
+-          };
+-        };
++    systemd.packages = [ pkgs.profile-sync-daemon ];
+ 
+-        timers.psd-resync = {
+-          description = "Timer for profile sync daemon - ${cfg.resyncTimer}";
+-          partOf = [
+-            "psd-resync.service"
+-            "psd.service"
+-          ];
+-
+-          timerConfig = {
+-            OnUnitActiveSec = "${cfg.resyncTimer}";
+-          };
+-        };
++    systemd.user = {
++      services.psd = {
++        wantedBy = [ "default.target" ];
++        enableDefaultPath = false;
++      };
++      timers.psd-resync.timerConfig = {
++        OnCalendar = "";
++        OnUnitActiveSec = cfg.resyncTimer;
+       };
+     };
+   };
