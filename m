@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librime-octagram: 0-unstable-2026-07-11 -> 0-unstable-2026-08-31
-Date: Mon, 27 Jul 2026 18:49:30 +0000
-Message-ID: <546385.patch.9cd142462808@nixpkgs.nixlore.dev>
-In-Reply-To: <546385@nixpkgs.nixlore.dev>
-References: <546385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakectl: 1.83.0 -> 1.84.1
+Date: Mon, 27 Jul 2026 18:51:59 +0000
+Message-ID: <546380.c5095464092@nixpkgs.nixlore.dev>
+In-Reply-To: <546380@nixpkgs.nixlore.dev>
+References: <546380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546385/commits/9cd14246280832e4c8282864daf5463a9f00d279
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546380#issuecomment-5095464092
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librime-octagram/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/librime-octagram/package.nix b/pkgs/by-name/li/librime-octagram/package.nix
-index 4df378a3f315..b805126f855a 100644
---- a/pkgs/by-name/li/librime-octagram/package.nix
-+++ b/pkgs/by-name/li/librime-octagram/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "librime-octagram";
--  version = "0-unstable-2026-07-11";
-+  version = "0-unstable-2026-08-31";
- 
-   src = fetchFromGitHub {
-     owner = "lotem";
-     repo = "librime-octagram";
--    rev = "c030e30e4df01a806841b64a438b55ec7b617b1f";
--    hash = "sha256-kjUsG9Qm29nBYl/G/7FvHKirOq298scKFmaXtZfrcss=";
-+    rev = "57d18b9f58e5284bd891d559f6bdd16cf60341e9";
-+    hash = "sha256-nQA8u0iqioLBM2rA57NPd7TOS49aHQl+mHKfu0sRwhY=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`53fa3b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/53fa3b851218d456eb68b5681e4d9e8fd4995c76))
+
+Command: `nixpkgs-review pr 546380`
+Commit: [`fd915fe8e7026dd9746da1988e238ca54df08972`](https://github.com/NixOS/nixpkgs/commit/fd915fe8e7026dd9746da1988e238ca54df08972) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd915fe8e7026dd9746da1988e238ca54df08972..pull/546380/head))
+Merge: [`b14c81f2709dbe26a039e437fd70cde3dbd5af00`](https://github.com/NixOS/nixpkgs/commit/b14c81f2709dbe26a039e437fd70cde3dbd5af00)
+
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/30294992243/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lakectl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lakectl
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lakectl
