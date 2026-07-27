@@ -1,47 +1,24 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opaque: fix version in python metadata
-Date: Mon, 27 Jul 2026 12:13:27 +0000
-Message-ID: <546274.c5091139815@nixpkgs.nixlore.dev>
-In-Reply-To: <546274@nixpkgs.nixlore.dev>
-References: <546274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] wrapGAppsHook: prepare for structuredAttrs
+Date: Mon, 27 Jul 2026 12:13:35 +0000
+Message-ID: <546281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546274#issuecomment-5091139815
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546281
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-26.05`, triggered by a label in #511330.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 546274`
-Commit: [`33a51a626dfca1d5ad9638a22f89f17143b0cf2e`](https://github.com/NixOS/nixpkgs/commit/33a51a626dfca1d5ad9638a22f89f17143b0cf2e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33a51a626dfca1d5ad9638a22f89f17143b0cf2e..pull/546274/head))
-Merge: [`c72130176cd73b9dcae99a23ae180f4d7e584c59`](https://github.com/NixOS/nixpkgs/commit/c72130176cd73b9dcae99a23ae180f4d7e584c59)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30264663702/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.opaque
-- python314Packages.opaque
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.opaque
-- python314Packages.opaque
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.opaque
-- python314Packages.opaque
+GitHub: https://github.com/NixOS/nixpkgs/pull/546281
+base-commit: d9792e8d416b05178a82f1901df717ca090c4835
