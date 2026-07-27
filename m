@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] adguardhome: 0.107.77 -> 0.107.78
-Date: Mon, 27 Jul 2026 08:26:19 +0000
-Message-ID: <546211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adguardhome: 0.107.77 -> 0.107.78
+Date: Mon, 27 Jul 2026 08:26:20 +0000
+Message-ID: <546211.patch.d8fbec87cb40@nixpkgs.nixlore.dev>
+In-Reply-To: <546211@nixpkgs.nixlore.dev>
+References: <546211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546211/commits/d8fbec87cb4060e4801890df1aa36bdf884bde8a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545858.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b0dfa948c120bc1fdc87fa351fceb845679d5fc7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546211
-base-commit: 31f902a8b025670ecae5c90fa81a03da31b8022c
+ pkgs/by-name/ad/adguardhome/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ad/adguardhome/package.nix b/pkgs/by-name/ad/adguardhome/package.nix
+index b5a8ed558ab8..c73bbc938c33 100644
+--- a/pkgs/by-name/ad/adguardhome/package.nix
++++ b/pkgs/by-name/ad/adguardhome/package.nix
+@@ -9,15 +9,15 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "adguardhome";
+-  version = "0.107.77";
++  version = "0.107.78";
+   src = fetchFromGitHub {
+     owner = "AdguardTeam";
+     repo = "AdGuardHome";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CwM8Zi5FXNwb+5gdESoP31Ja1O6PrnOgFfJaT8Yc890=";
++    hash = "sha256-u/fAvBgaoGph+BeTO/QzFtuFvJnnwaJRK3qmRhubj5w=";
+   };
+ 
+-  vendorHash = "sha256-D91mHBG78LOG1O5oVlaA3T8HWIISPeKMB06VpWuxxqo=";
++  vendorHash = "sha256-+LqNok2kaHQnVJA5cVX1MB31uLFfNxb952lzZk8V8Z8=";
+ 
+   dashboard = buildNpmPackage {
+     inherit (finalAttrs) src version;
