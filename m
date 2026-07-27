@@ -1,52 +1,61 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anubis: 1.26.0 -> 1.26.2
-Date: Mon, 27 Jul 2026 08:25:45 +0000
-Message-ID: <546210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anubis: 1.26.0 -> 1.26.2
+Date: Mon, 27 Jul 2026 08:25:46 +0000
+Message-ID: <546210.patch.894d1ab4f0f5@nixpkgs.nixlore.dev>
+In-Reply-To: <546210@nixpkgs.nixlore.dev>
+References: <546210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546210/commits/894d1ab4f0f5caaaaf88ab2e999176990f6f42a9
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/TecharoHQ/anubis/releases/tag/v1.26.2
-https://github.com/TecharoHQ/anubis/releases/tag/v1.26.1
-
 Diff: https://github.com/TecharoHQ/anubis/compare/v1.26.0...v1.26.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546210
-base-commit: c2dd023547d1ca51decf1850ea9107e61edede7c
+ pkgs/by-name/an/anubis/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
+index 903051ed27bb..7c9dbd0585a8 100644
+--- a/pkgs/by-name/an/anubis/package.nix
++++ b/pkgs/by-name/an/anubis/package.nix
+@@ -15,13 +15,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "anubis";
+-  version = "1.26.0";
++  version = "1.26.2";
+ 
+   src = fetchFromGitHub {
+     owner = "TecharoHQ";
+     repo = "anubis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0ceF4Te0H5edBhvGJgGc/NLJxEAcDVGnnKlqHKnpW60=";
++    hash = "sha256-yY8dwWyQy/N3A32MYtxLWAJCmR9rtSyzaYUHBNXRm/0=";
+   };
+ 
+   vendorHash = "sha256-+NPwL4p0p/s74m1Ld0z2GEcsWk5FqhcLbHrTNP3yEzk=";
+@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
+   npmDeps = fetchNpmDeps {
+     name = "anubis-npm-deps";
+     inherit (finalAttrs) src;
+-    hash = "sha256-6sj9C8GHm+RzFl/X5HIPhIDl5l8muBzDSXSRCHumGBs=";
++    hash = "sha256-SPoI66jy2XS4FM6BaJPt18dV1QM12nIOdeD5sAMaOzQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -58,7 +58,10 @@ buildGoModule (finalAttrs: {
+   '';
+ 
+   postPatch = ''
+-    patchShebangs ./web/build.sh ./lib/challenge/preact/build.sh
++    patchShebangs \
++      ./web/build.sh \
++      ./lib/challenge/preact/build.sh \
++      ./lib/challenge/proofofwork/build.sh
+   '';
+ 
+   preBuild = ''
