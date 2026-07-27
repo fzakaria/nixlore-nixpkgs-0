@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zettlr: 4.6.0 -> 4.7.0
-Date: Mon, 27 Jul 2026 19:28:21 +0000
-Message-ID: <546374.c5095832057@nixpkgs.nixlore.dev>
-In-Reply-To: <546374@nixpkgs.nixlore.dev>
-References: <546374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakectl: 1.83.0 -> 1.84.1
+Date: Mon, 27 Jul 2026 19:28:22 +0000
+Message-ID: <546380.c5095832224@nixpkgs.nixlore.dev>
+In-Reply-To: <546380@nixpkgs.nixlore.dev>
+References: <546380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546374#issuecomment-5095832057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546380#issuecomment-5095832224
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maj0e wants to merge this PR.
+@daspk04 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: maj0e is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: maj0e is a maintainer of all touched packages on the master branch.
+- :white_check_mark: daspk04 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: daspk04 is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
