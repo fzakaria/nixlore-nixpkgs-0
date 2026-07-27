@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.jaraco-collections: enable tests
-Date: Mon, 27 Jul 2026 01:11:43 +0000
-Message-ID: <546134.closed.1785114703@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 01:11:44 +0000
+Message-ID: <546134.reopened.1785114704@nixpkgs.nixlore.dev>
 In-Reply-To: <546134@nixpkgs.nixlore.dev>
 References: <546134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
