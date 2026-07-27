@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "attoknot" <attoknot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.patchright: disable python metadata check
-Date: Mon, 27 Jul 2026 04:10:08 +0000
-Message-ID: <545878.r4783533090@nixpkgs.nixlore.dev>
-In-Reply-To: <545878@nixpkgs.nixlore.dev>
-References: <545878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: 25.09.4 -> 26.08, fix build
+Date: Mon, 27 Jul 2026 04:24:22 +0000
+Message-ID: <545869.rc3654391418@nixpkgs.nixlore.dev>
+In-Reply-To: <545869.rc3654278697@nixpkgs.nixlore.dev>
+References: <545869@nixpkgs.nixlore.dev> <545869.rc3654278697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545878#pullrequestreview-4783533090
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545869#discussion_r3654391418
+X-GitHub-Login: attoknot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
 
-Please package the correct package instead: https://github.com/NixOS/nixpkgs/pull/538059#pullrequestreview-4783521020
+Yeah, it is working! Looks like `wrapt` (transitive dep) is also no longer needed, so I removed it too.
