@@ -1,19 +1,15 @@
-From: "AndrewBastin" <AndrewBastin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-07-16 -> 0-unstable-2026-07-23
-Date: Mon, 27 Jul 2026 13:11:02 +0000
-Message-ID: <546258.r4787282709@nixpkgs.nixlore.dev>
-In-Reply-To: <546258@nixpkgs.nixlore.dev>
-References: <546258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttyd: modernize
+Date: Mon, 27 Jul 2026 13:11:11 +0000
+Message-ID: <546064.merged.1785157871@nixpkgs.nixlore.dev>
+In-Reply-To: <546064@nixpkgs.nixlore.dev>
+References: <546064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546258#pullrequestreview-4787282709
-X-GitHub-Login: AndrewBastin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Verified on `x86_64-linux`.
-
-Reviewed-by: AndrewBastin <AndrewBastin@users.noreply.github.com>
+Merged into master as 6a977dcc65ffbd37969ee39aeff693e02ce0ddfb.
