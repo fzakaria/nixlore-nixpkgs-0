@@ -1,40 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardopc: fix version, homepage
-Date: Mon, 27 Jul 2026 23:28:20 +0000
-Message-ID: <546478.c5097996985@nixpkgs.nixlore.dev>
-In-Reply-To: <546478@nixpkgs.nixlore.dev>
-References: <546478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] noctalia: 5.0.0-beta.5 -> 5.0.0-beta.6
+Date: Mon, 27 Jul 2026 23:28:22 +0000
+Message-ID: <546480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546478#issuecomment-5097996985
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546480
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://noctalia.dev/changelogs#v5.0.0-beta.6
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+Needs libjxl dependency per release notes
 
-Command: `nixpkgs-review pr 546478`
-Commit: [`67a0e40e7706558aa22e430e1bd061fac68aa78d`](https://github.com/NixOS/nixpkgs/commit/67a0e40e7706558aa22e430e1bd061fac68aa78d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67a0e40e7706558aa22e430e1bd061fac68aa78d..pull/546478/head))
-Merge: [`8c2fe4be2ada4df5286474d7dd800824a9373db2`](https://github.com/NixOS/nixpkgs/commit/8c2fe4be2ada4df5286474d7dd800824a9373db2)
+## Things done
 
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/30313964407/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- ardopc
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ardopc
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/546480
+base-commit: 1dce89d61685a3ae479f206e91bf82a9872df552
