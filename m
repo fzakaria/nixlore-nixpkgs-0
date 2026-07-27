@@ -1,115 +1,119 @@
 From: "kilyanni" <github@nkilian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.bittensor-drand: drop
-Date: Mon, 27 Jul 2026 17:56:31 +0000
-Message-ID: <546372.patch.5a683af5fafc@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python3Packages.async-substrate-interface: drop
+Date: Mon, 27 Jul 2026 17:56:32 +0000
+Message-ID: <546372.patch.2da3773043ef@nixpkgs.nixlore.dev>
 In-Reply-To: <546372@nixpkgs.nixlore.dev>
 References: <546372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546372/commits/5a683af5fafc103489902fd5b5ccc634be6379af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546372/commits/2da3773043ef47c6b30d85bea44478c39be7d895
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bittensor-drand/default.nix               | 63 -------------------
+ .../async-substrate-interface/default.nix     | 67 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 65 deletions(-)
- delete mode 100644 pkgs/development/python-modules/bittensor-drand/default.nix
+ 3 files changed, 1 insertion(+), 69 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/async-substrate-interface/default.nix
 
-diff --git a/pkgs/development/python-modules/bittensor-drand/default.nix b/pkgs/development/python-modules/bittensor-drand/default.nix
+diff --git a/pkgs/development/python-modules/async-substrate-interface/default.nix b/pkgs/development/python-modules/async-substrate-interface/default.nix
 deleted file mode 100644
-index 31423cd98558..000000000000
---- a/pkgs/development/python-modules/bittensor-drand/default.nix
+index 9a833a6693b1..000000000000
+--- a/pkgs/development/python-modules/async-substrate-interface/default.nix
 +++ /dev/null
-@@ -1,63 +0,0 @@
+@@ -1,67 +0,0 @@
 -{
 -  lib,
+-  stdenv,
 -  buildPythonPackage,
 -  fetchFromGitHub,
--  rustPlatform,
+-  setuptools,
+-  aiosqlite,
+-  cyscale,
+-  websockets,
+-  xxhash,
 -  pytestCheckHook,
+-  pytest-asyncio,
 -}:
 -
 -buildPythonPackage (finalAttrs: {
--  pname = "bittensor-drand";
--  version = "2.0.0";
+-  pname = "async-substrate-interface";
+-  version = "2.2.1";
 -  pyproject = true;
 -
 -  __structuredAttrs = true;
 -
 -  src = fetchFromGitHub {
 -    owner = "latent-to";
--    repo = "bittensor-drand";
+-    repo = "async-substrate-interface";
 -    tag = "v${finalAttrs.version}";
--    hash = "sha256-c1dAbHlVpQ9+x8ASmOO3zAwJLvyJBTzti1qEOfoKzxg=";
+-    hash = "sha256-JEyB2UyvtTWIszuJ8Hf9S6WzK+Hb4L1L36E/KywfkYw=";
 -  };
 -
--  cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit (finalAttrs) pname version src;
--    hash = "sha256-XpAuoJfBpXNgI3MeMXuMOi9l91oJDb0qfbQ1acflM9s=";
--  };
--
--  nativeBuildInputs = with rustPlatform; [
--    cargoSetupHook
--    maturinBuildHook
--  ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  # remove source package so tests import the installed Rust extension, not the stub __init__.py
--  preCheck = ''
--    rm -rf bittensor_drand
+-  # On darwin the sandbox isolation is not as strict as on linux,
+-  # and we can get permission erros when trying to create/delete arbitrary dirs in /tmp
+-  postPatch = lib.optionalString stdenv.isDarwin ''
+-    substituteInPlace tests/unit_tests/test_types.py \
+-      --replace-fail '/tmp/async-substrate-interface-test-cache' "$(mktemp -d)/cache"
 -  '';
 -
--  # All tests in test_commit_reveal.py and most in test_all_functions.py call
--  # the live drand network beacon, which is unavailable in the build sandbox.
--  disabledTests = [
--    "test_get_latest_round"
--    "test_encrypt_and_decrypt"
--    "test_encrypt_at_round_and_decrypt"
--    "test_get_signature_for_round"
--    "test_decrypt_with_signature"
--    "test_batch_decryption_optimization"
--    "test_get_encrypted_commitment"
--    "test_get_encrypted_commit"
--    "test_get_encrypted_commits"
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    aiosqlite
+-    cyscale
+-    websockets
+-    xxhash
 -  ];
 -
--  pythonImportsCheck = [ "bittensor_drand" ];
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    pytest-asyncio
+-  ];
+-
+-  # these tests open a live websocket/subtensor endpoint, unavailable in the build sandbox
+-  disabledTestPaths = [
+-    "tests/integration_tests"
+-    "tests/e2e_tests"
+-    "tests/unit_tests/sync/test_block.py"
+-  ];
+-
+-  pythonImportsCheck = [ "async_substrate_interface" ];
 -
 -  meta = {
--    description = "Bittensor drand integration for commit-reveal";
--    homepage = "https://github.com/latent-to/bittensor-drand";
--    changelog = "https://github.com/latent-to/bittensor-drand/releases/tag/${finalAttrs.src.tag}";
+-    description = "Modernised py-substrate-interface and associated utils";
+-    longDescription = "This project provides an asynchronous interface for interacting with Substrate-based blockchains. It is based on the py-substrate-interface project.";
+-    homepage = "https://github.com/latent-to/async-substrate-interface";
+-    changelog = "https://github.com/latent-to/async-substrate-interface/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ kilyanni ];
 -  };
 -})
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index a6c63d333b1f..c30761fc758c 100644
+index c30761fc758c..b9e1bc0722a2 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -132,6 +132,7 @@ mapAliases {
-   bimmer-connected = throw "'bimmer-connected' was removed because BMW started blocking third parties"; # added 2026-03-30
-   bip_utils = throw "'bip_utils' has been renamed to/replaced by 'bip-utils'"; # Converted to throw 2025-10-29
-   bittensor-cli = throw "'bittensor-cli' was removed because 'bittensor' now provides btcli"; # Added 2026-07-26
-+  bittensor-drand = throw "'bittensor-drand' was removed because 'bittensor' 11 absorbed it upstream"; # Added 2026-07-26
-   bittensor-wallet = throw "'bittensor-wallet' was removed because 'bittensor' 11 absorbed it upstream"; # Added 2026-07-26
-   bjoern = throw "'bjoern' has been removed, as the upstream repository was unmaintained and it was using libraries with severe security issues."; # Added 2025-09-01
-   bkcharts = throw "'bkcharts' has been removed as the upstream repository was archived in 2018"; # added 2025-08-26
+@@ -102,6 +102,7 @@ mapAliases {
+   astropy-extension-helpers = extension-helpers; # Added 2025-10-15
+   asyauth-bad = throw "'asyauth-bad' has been renamed to/replaced by 'badauth'"; # added 2025-11-06
+   async-dns = throw "'async-dns' has been removed as it was unmaintained upstream"; # Added 2026-03-23
++  async-substrate-interface = throw "'async-substrate-interface' was removed because 'bittensor' 11 replaced it with its own transport"; # Added 2026-07-26
+   async_generator = throw "'async_generator' has been renamed to/replaced by 'async-generator'"; # Converted to throw 2025-10-29
+   async_stagger = throw "'async_stagger' has been renamed to/replaced by 'async-stagger'"; # Converted to throw 2025-10-29
+   asyncio-nats-client = throw "'asyncio-nats-client' has been renamed to/replaced by 'nats-py'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ff21a4499f89..8b3ac0756df8 100644
+index 8b3ac0756df8..df6b03ec5ba0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2443,8 +2443,6 @@ self: super: with self; {
+@@ -1457,8 +1457,6 @@ self: super: with self; {
  
-   bittensor-core = callPackage ../development/python-modules/bittensor-core { };
+   async-stagger = callPackage ../development/python-modules/async-stagger { };
  
--  bittensor-drand = callPackage ../development/python-modules/bittensor-drand { };
+-  async-substrate-interface = callPackage ../development/python-modules/async-substrate-interface { };
 -
-   bitvavo-aio = callPackage ../development/python-modules/bitvavo-aio { };
+   async-tiff = callPackage ../development/python-modules/async-tiff { };
  
-   bitvector-for-humans = callPackage ../development/python-modules/bitvector-for-humans { };
+   async-timeout = callPackage ../development/python-modules/async-timeout { };
