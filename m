@@ -1,17 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aver: 0.27.0 -> 0.27.1
-Date: Mon, 27 Jul 2026 15:34:00 +0000
-Message-ID: <546336.r4788742771@nixpkgs.nixlore.dev>
-In-Reply-To: <546336@nixpkgs.nixlore.dev>
-References: <546336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mastodon: 4.6.3 -> 4.6.4
+Date: Mon, 27 Jul 2026 15:36:31 +0000
+Message-ID: <546326.merged.1785166591@nixpkgs.nixlore.dev>
+In-Reply-To: <546326@nixpkgs.nixlore.dev>
+References: <546326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546336#pullrequestreview-4788742771
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546326
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+Merged into release-26.05 as df32cd6b6bcd2a150a06cf6dcad05018b865643f.
