@@ -1,47 +1,37 @@
-From: "Ruddickmg" <Ruddickmg@users.noreply.github.com>
+From: "Ruddickmg" <ruddickmg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.hermes-nvim: init at 0.12.1
-Date: Mon, 27 Jul 2026 04:21:38 +0000
-Message-ID: <546167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ruddickmg
+Date: Mon, 27 Jul 2026 04:21:39 +0000
+Message-ID: <546167.patch.ef43fffdb0da@nixpkgs.nixlore.dev>
+In-Reply-To: <546167@nixpkgs.nixlore.dev>
+References: <546167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546167/commits/ef43fffdb0dab491f9e93345bdbd2a4a8477100d
 X-GitHub-Login: Ruddickmg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: opencode/kimi-k2.7-code
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546167
-base-commit: 1ee84934a3f050fbc5acd675a5111c70c2da4aca
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 37e51bb1f40f..6515196c895e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24599,6 +24599,13 @@
+     githubId = 6445619;
+     name = "Ruben Cano Diaz";
+   };
++  Ruddickmg = {
++    name = "Marcus Ruddick";
++    github = "Ruddickmg";
++    githubId = 8334416;
++    email = "ruddickmg@gmail.com";
++    keys = [ { fingerprint = "74FF 0519 D478 AD06 9C23  4F93 343E 322A 4E3B 4C82"; } ];
++  };
+   RudiOnTheAir = {
+     name = "Rüdiger Schwoon";
+     email = "wolf@schwoon.info";
