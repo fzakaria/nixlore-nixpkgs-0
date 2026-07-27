@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgpt: 2.11.1 -> 2.12.0
-Date: Mon, 27 Jul 2026 21:23:48 +0000
-Message-ID: <546032.r4791627196@nixpkgs.nixlore.dev>
-In-Reply-To: <546032@nixpkgs.nixlore.dev>
-References: <546032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tagoio-sdk: 5.1.3 -> 5.1.4
+Date: Mon, 27 Jul 2026 21:24:21 +0000
+Message-ID: <546016.r4791630834@nixpkgs.nixlore.dev>
+In-Reply-To: <546016@nixpkgs.nixlore.dev>
+References: <546016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546032#pullrequestreview-4791627196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546016#pullrequestreview-4791630834
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
