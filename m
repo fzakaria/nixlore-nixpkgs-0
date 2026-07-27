@@ -1,44 +1,43 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/48] python3Packages.installer: enable structuredAttrs, use finalAttrs, tag
-Date: Mon, 27 Jul 2026 10:43:06 +0000
-Message-ID: <546248.patch.66dfb3a2d1f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/48] python3Packages.pyproject-hooks: enable structuredAttrs, use finalAttrs
+Date: Mon, 27 Jul 2026 10:43:07 +0000
+Message-ID: <546248.patch.02f457904542@nixpkgs.nixlore.dev>
 In-Reply-To: <546248@nixpkgs.nixlore.dev>
 References: <546248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/66dfb3a2d1f1d9fc44aacf12a388f2d4a8d03f00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/02f4579045429ec244bc5a3a94495c9435fcc268
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/installer/default.nix           | 14 ++++++++------
+ .../python-modules/pyproject-hooks/default.nix     | 14 ++++++++------
  1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/installer/default.nix b/pkgs/development/python-modules/installer/default.nix
-index 677be93995a5..431d8851eaa1 100644
---- a/pkgs/development/python-modules/installer/default.nix
-+++ b/pkgs/development/python-modules/installer/default.nix
-@@ -8,7 +8,7 @@
-   mock,
+diff --git a/pkgs/development/python-modules/pyproject-hooks/default.nix b/pkgs/development/python-modules/pyproject-hooks/default.nix
+index 09ff87c3c6df..c989001f233a 100644
+--- a/pkgs/development/python-modules/pyproject-hooks/default.nix
++++ b/pkgs/development/python-modules/pyproject-hooks/default.nix
+@@ -9,14 +9,14 @@
+   testpath,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "installer";
-   version = "1.0.1";
+   pname = "pyproject-hooks";
+   version = "1.2.0";
    pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = "installer";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-GkHLZfzHfTcBL8wQmIGlNkVodEw9Pih4i1SS36mSfBo=";
+ 
+   src = fetchPypi {
+     pname = "pyproject_hooks";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-HoWb1cQPrpRIZC3Yca30WeXiCEGG6NLCp5qCTJcNofg=";
    };
  
-@@ -34,8 +34,8 @@ buildPythonPackage rec {
+@@ -28,8 +28,8 @@ buildPythonPackage rec {
  
    passthru.tests = {
      pytest = buildPythonPackage {
@@ -49,19 +48,18 @@ index 677be93995a5..431d8851eaa1 100644
        pyproject = false;
  
        dontBuild = true;
-@@ -49,12 +49,14 @@ buildPythonPackage rec {
-     };
-   };
+@@ -52,11 +52,13 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pyproject_hooks" ];
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Low-level library for installing a Python package from a wheel distribution";
-     homepage = "https://github.com/pypa/installer";
--    changelog = "https://github.com/pypa/installer/blob/${src.rev}/docs/changelog.md";
-+    changelog = "https://github.com/pypa/installer/blob/${finalAttrs.src.rev}/docs/changelog.md";
+     description = "Low-level library for calling build-backends in `pyproject.toml`-based project";
+     homepage = "https://github.com/pypa/pyproject-hooks";
+-    changelog = "https://github.com/pypa/pyproject-hooks/blob/v${version}/docs/changelog.rst";
++    changelog = "https://github.com/pypa/pyproject-hooks/blob/v${finalAttrs.version}/docs/changelog.rst";
      license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.cpcloud ];
      teams = [ lib.teams.python ];
    };
 -}
