@@ -1,15 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm-luks: drop
-Date: Mon, 27 Jul 2026 15:18:28 +0000
-Message-ID: <545813.r4788583955@nixpkgs.nixlore.dev>
-In-Reply-To: <545813@nixpkgs.nixlore.dev>
-References: <545813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deno: de-vendor lcms2, zstd, sqlite, libz
+Date: Mon, 27 Jul 2026 15:18:36 +0000
+Message-ID: <545634.c5093178150@nixpkgs.nixlore.dev>
+In-Reply-To: <545634@nixpkgs.nixlore.dev>
+References: <545634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545813#pullrequestreview-4788583955
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545634#issuecomment-5093178150
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+We can also remove the `__vendored_zlib_ng` build feature and properly de-vendor zlib.
