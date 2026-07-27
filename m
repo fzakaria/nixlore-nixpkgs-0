@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jasigal" <jasigal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-jsonschema: 0.23.1 -> 0.24.0
-Date: Mon, 27 Jul 2026 09:16:42 +0000
-Message-ID: <546220.patch.b7d1f215aa11@nixpkgs.nixlore.dev>
-In-Reply-To: <546220@nixpkgs.nixlore.dev>
-References: <546220@nixpkgs.nixlore.dev>
+Subject: Re: firefox: UI renders no text
+Date: Mon, 27 Jul 2026 09:17:16 +0000
+Message-ID: <546204.c5089519108@nixpkgs.nixlore.dev>
+In-Reply-To: <546204@nixpkgs.nixlore.dev>
+References: <546204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546220/commits/b7d1f215aa11aa86706fd698addb3e0125ca7469
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546204#issuecomment-5089519108
+X-GitHub-Login: jasigal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-jsonschema/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@drzero42 thanks for the quick report, the snippet you provided as a workaround worked for me!
 
-diff --git a/pkgs/by-name/go/go-jsonschema/package.nix b/pkgs/by-name/go/go-jsonschema/package.nix
-index a9e40d530878..c3dbde804c26 100644
---- a/pkgs/by-name/go/go-jsonschema/package.nix
-+++ b/pkgs/by-name/go/go-jsonschema/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "go-jsonschema";
--  version = "0.23.1";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "omissis";
-     repo = "go-jsonschema";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BUDxCytvs0Aas8yQwVedy9gYFhPMpNEYFzyOEgmMpJo=";
-+    hash = "sha256-4nQ5sJQnEoOwjfN+8FAnNpc9pnnTM8eKiK6kyl3BbS8=";
-   };
- 
-   vendorHash = "sha256-NkqAeSGWVKvIkik4j9wE2O5LV9sDP3RE/B0LilYml7A=";
+There seems to be a formatting issue after the snippet, I don't think the @'s to the maintainers worked as they're in a markdown block.
