@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.27.0 -> 1.27.1
-Date: Mon, 27 Jul 2026 23:29:03 +0000
-Message-ID: <546431.merged.1785194943@nixpkgs.nixlore.dev>
-In-Reply-To: <546431@nixpkgs.nixlore.dev>
-References: <546431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gitea: 1.27.0 -> 1.27.1
+Date: Mon, 27 Jul 2026 23:29:50 +0000
+Message-ID: <546481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546431
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546481
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cbbe5a4bfec84178e62f3ac48a39362788c1ed3.
+Bot-based backport to `release-26.05`, triggered by a label in #546431.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546481
+base-commit: c5e4db0e30c13ef2c9db384d0c14599d87da4e49
