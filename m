@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weave: init at 0.3.6
-Date: Mon, 27 Jul 2026 08:32:39 +0000
-Message-ID: <543667.merged.1785141159@nixpkgs.nixlore.dev>
-In-Reply-To: <543667@nixpkgs.nixlore.dev>
-References: <543667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ld64 workaround reverts
+Date: Mon, 27 Jul 2026 08:36:27 +0000
+Message-ID: <544048.merged.1785141387@nixpkgs.nixlore.dev>
+In-Reply-To: <544048@nixpkgs.nixlore.dev>
+References: <544048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543667
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544048
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e8eea3ac224ab6efdf66d998938aba0a70e7c93.
+Merged into staging as 60cfcf1578cfd2477c76840ec447566211e0ba30.
