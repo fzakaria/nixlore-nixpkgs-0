@@ -1,37 +1,165 @@
 From: "Ruddickmg" <ruddickmg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ruddickmg
-Date: Mon, 27 Jul 2026 04:21:39 +0000
-Message-ID: <546167.patch.ef43fffdb0da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.hermes-nvim: init at 0.12.1
+Date: Mon, 27 Jul 2026 04:21:40 +0000
+Message-ID: <546167.patch.3d1ce5f5e071@nixpkgs.nixlore.dev>
 In-Reply-To: <546167@nixpkgs.nixlore.dev>
 References: <546167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546167/commits/ef43fffdb0dab491f9e93345bdbd2a4a8477100d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546167/commits/3d1ce5f5e071ed96f5a969197f81e4b514cfa903
 X-GitHub-Login: Ruddickmg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: opencode/kimi-k2.7-code
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../non-generated/hermes-nvim/default.nix     | 140 ++++++++++++++++++
+ 1 file changed, 140 insertions(+)
+ create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/hermes-nvim/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 37e51bb1f40f..6515196c895e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24599,6 +24599,13 @@
-     githubId = 6445619;
-     name = "Ruben Cano Diaz";
-   };
-+  Ruddickmg = {
-+    name = "Marcus Ruddick";
-+    github = "Ruddickmg";
-+    githubId = 8334416;
-+    email = "ruddickmg@gmail.com";
-+    keys = [ { fingerprint = "74FF 0519 D478 AD06 9C23  4F93 343E 322A 4E3B 4C82"; } ];
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/hermes-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/hermes-nvim/default.nix
+new file mode 100644
+index 000000000000..3f42d8339f7f
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/non-generated/hermes-nvim/default.nix
+@@ -0,0 +1,140 @@
++{
++  lib,
++  fetchzip,
++  rustPlatform,
++  runCommand,
++  writeShellScript,
++  stdenv,
++  curl,
++  cacert,
++  jq,
++  common-updater-scripts,
++  nix-prefetch-scripts,
++  pkg-config,
++}:
++
++let
++  version = "0.12.1";
++
++  src = fetchzip {
++    url = "https://github.com/Ruddickmg/hermes.nvim/archive/refs/tags/v${version}.tar.gz";
++    hash = "sha256-chPhu7e3LG28DAzkJRWEIG5tVnKXrF+ctc23ZwQc8o0=";
 +  };
-   RudiOnTheAir = {
-     name = "Rüdiger Schwoon";
-     email = "wolf@schwoon.info";
++
++  dejavuFont = fetchzip {
++    url = "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip";
++    hash = "sha256-JM75TClUBnQ7qKMHXbOD96ZoTxOhBFnsN5xH0QSafjc=";
++    stripRoot = false;
++  };
++
++  agentSvgs = stdenv.mkDerivation {
++    name = "hermes-agent-svgs";
++    nativeBuildInputs = [
++      curl
++      cacert
++      jq
++    ];
++    phases = [
++      "buildPhase"
++      "installPhase"
++    ];
++    buildPhase = ''
++      mkdir -p "$out"
++      jq -r '.agents[].icon | select(. != null)' \
++        "${src}/src/acp/registry/registry.json" \
++        | while read -r url; do
++          curl -sfLo "$out/$(basename "$url")" "$url" \
++            || echo "warning: failed $url" >&2
++      done
++    '';
++    installPhase = "true";
++    outputHashMode = "recursive";
++    outputHash = "sha256-N8eyv3wcohj0l/giOmwzwy3drduhHhA/klFYqffmHQ0=";
++  };
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "hermes-nvim";
++  inherit version src;
++  __structuredAttrs = true;
++
++  cargoHash = "sha256-cKMurBrYpCv0F6AvAKycsCFbY1tl35WNgyBwh5T3oao=";
++
++  cargoBuildFeatures = [ "with-icons" ];
++
++  nativeBuildInputs = [ pkg-config ];
++
++  env = {
++    HERMES_FONT_PATH = "${dejavuFont}/dejavu-fonts-ttf-2.37/ttf/DejaVuSansMono.ttf";
++    HERMES_ICONS_DIR = agentSvgs;
++  };
++
++  doCheck = false;
++
++  forceShare = [
++    "man"
++    "info"
++  ];
++
++  postInstall = ''
++    cp -r lua $out/
++    cp -r plugin $out/
++    cp -r doc $out/ 2>/dev/null || true
++  '';
++
++  passthru = {
++    vimPlugin = true;
++    inherit agentSvgs dejavuFont;
++
++    tests.basic =
++      runCommand "hermes-nvim-test-basic" { nativeBuildInputs = [ finalAttrs.finalPackage ]; }
++        ''
++          test -f "${finalAttrs.finalPackage}/lua/hermes/init.lua"
++          test -f "${finalAttrs.finalPackage}/plugin/hermes.lua"
++          test -f "${finalAttrs.finalPackage}/doc/hermes.txt"
++          ls "${finalAttrs.finalPackage}/lib/" | grep -q 'libhermes'
++          mkdir -p $out
++        '';
++
++    updateScript = writeShellScript "update-hermes-nvim" ''
++      set -o errexit
++      export PATH="${
++        lib.makeBinPath [
++          curl
++          jq
++          common-updater-scripts
++          nix-prefetch-scripts
++        ]
++      }"
++      NEW_VERSION=$(curl --silent https://api.github.com/repos/Ruddickmg/hermes.nvim/releases/latest | jq '.tag_name | ltrimstr("v")' --raw-output)
++      if [[ "${version}" = "$NEW_VERSION" ]]; then
++          echo "Version has not changed, skipping update."
++          exit 0
++      fi
++      update-source-version "vimPlugins.hermes-nvim" "$NEW_VERSION" --ignore-same-version
++
++      NEW_SVG_HASH=$(
++        nix-build --no-out-link -E '
++          let
++            pkgs = import ./. {};
++            pkg = pkgs.vimPlugins.hermes-nvim;
++          in pkg.passthru.agentSvgs.overrideAttrs (_: {
++            outputHash = "";
++            outputHashAlgo = "sha256";
++          })
++        ' 2>&1 | grep -oP 'got: \K.*'
++      ) || true
++      if [[ -n "$NEW_SVG_HASH" ]]; then
++        sed -i "s|outputHash = \"[^\"]*\";|outputHash = \"$NEW_SVG_HASH\";|" \
++          "pkgs/applications/editors/vim/plugins/non-generated/hermes-nvim/default.nix"
++      fi
++    '';
++  };
++
++  meta = {
++    description = "ACP (Agent Client Protocol) client for Neovim";
++    homepage = "https://github.com/Ruddickmg/hermes.nvim";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.Ruddickmg ];
++    platforms = lib.platforms.unix;
++  };
++})
