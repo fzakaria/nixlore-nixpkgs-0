@@ -1,21 +1,27 @@
 From: "nettika-cat" <nettika-cat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scholarsome: init at 1.2.0-unstable-2024-07-24, nixos/scholarsome: init
-Date: Mon, 27 Jul 2026 03:46:06 +0000
-Message-ID: <544112.r4782615254@nixpkgs.nixlore.dev>
-In-Reply-To: <544112@nixpkgs.nixlore.dev>
-References: <544112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimega: init at 3.0.1
+Date: Mon, 27 Jul 2026 04:09:25 +0000
+Message-ID: <544060.rc3654335718@nixpkgs.nixlore.dev>
+In-Reply-To: <544060.patch.73991120004c@nixpkgs.nixlore.dev>
+References: <544060@nixpkgs.nixlore.dev> <544060.patch.73991120004c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544112#pullrequestreview-4782615254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544060#discussion_r3654335718
 X-GitHub-Login: nettika-cat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/minimega/default.nix b/pkgs/development/python-modules/minimega/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Python bindings for minimega";
+> +    homepage = "https://www.sandia.gov/minimega/";
+> +    changelog = "https://github.com/sandia-minimega/minimega/releases/tag/${finalAttrs.src.tag}";
+> +    license = lib.licenses.gpl3;
+> +    platforms = lib.platforms.unix;
 
-https://github.com/user-attachments/assets/51ffe67b-a973-4b73-af77-75fb808cbd36
-
-https://github.com/user-attachments/assets/7adbae6c-c582-4735-bf02-9502c1dfd72a
-
-Builds and service deploys on my machine. Please fix the bug in the Systemd unit config, and take the two nits into consideration, but looks good otherwise. Thank you
+I think this should be `lib.platforms.linux`
