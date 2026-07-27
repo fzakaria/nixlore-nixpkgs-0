@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilem: switch to GTK 3 fork
-Date: Fri, 24 Jul 2026 19:56:51 +0000
-Message-ID: <522842.merged.1784923011@nixpkgs.nixlore.dev>
-In-Reply-To: <522842@nixpkgs.nixlore.dev>
-References: <522842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayback-machine-archiver: 1.9.1 -> 3.5.0
+Date: Mon, 27 Jul 2026 05:45:31 +0000
+Message-ID: <522849.closed.1785131131@nixpkgs.nixlore.dev>
+In-Reply-To: <522849@nixpkgs.nixlore.dev>
+References: <522849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522842
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522849
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e752fb6f9b168816d1b98f5c65549ec45f3ce955.
+Closed without merging.
