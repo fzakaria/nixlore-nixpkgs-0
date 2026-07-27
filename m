@@ -1,49 +1,50 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "Friedrich Altheide" <friedrich.altheide@w34you.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/virtualbox-guest: Prefix udev rules with number < 72
-Date: Mon, 27 Jul 2026 15:09:57 +0000
-Message-ID: <546335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/virtualbox-guest: Prefix udev rules with number < 72 for uaccess to work
+Date: Mon, 27 Jul 2026 15:09:58 +0000
+Message-ID: <546335.patch.1edff5e3ecf1@nixpkgs.nixlore.dev>
+In-Reply-To: <546335@nixpkgs.nixlore.dev>
+References: <546335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546335/commits/1edff5e3ecf1cafc2af712245ef75d0c903d3d1d
 X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-uaccess does not work for the current udev rule for /dev/vboxuser because the udev filename does not start with a number less than 72. Therefore, the udev rules from virtualboxGuestAdditions have been moved to the dev package with the correct filename convention.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546335
-base-commit: f35b16b14b62502a84ba8a689afe51ba290f6744
+ .../virtualisation/virtualbox-guest.nix       | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
+index 606f89e8bc81..882cdf1f0cde 100644
+--- a/nixos/modules/virtualisation/virtualbox-guest.nix
++++ b/nixos/modules/virtualisation/virtualbox-guest.nix
+@@ -133,14 +133,19 @@ in
+ 
+         users.groups.vboxuserdev = { };
+ 
+-        services.udev.extraRules = ''
+-          # /dev/vboxuser is necessary for VBoxClient to work.  Maybe we
+-          # should restrict this to logged-in users.
+-          KERNEL=="vboxuser",  OWNER="root", GROUP="vboxuserdev", MODE="0660", TAG+="uaccess"
+-
+-          # Allow systemd dependencies on vboxguest.
+-          SUBSYSTEM=="misc", KERNEL=="vboxguest", TAG+="systemd"
+-        '';
++        services.udev.packages = lib.singleton (
++          pkgs.writeTextFile {
++            name = "virtualboxGuestAdditions";
++            text = ''
++              # /dev/vboxuser is necessary for VBoxClient to work
++              KERNEL=="vboxuser", OWNER="root", GROUP="vboxuserdev", MODE="0660", TAG+="uaccess"
++
++              # Allow systemd dependencies on vboxguest.
++              SUBSYSTEM=="misc", KERNEL=="vboxguest", TAG+="systemd"
++            '';
++            destination = "/etc/udev/rules.d/70-virtualboxGuestAdditions.rules";
++          }
++        );
+ 
+         systemd.user.services.virtualboxClientVmsvga = mkVirtualBoxUserService "--vmsvga-session" cfg.verbose;
+       }
