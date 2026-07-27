@@ -1,15 +1,21 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aver: 0.27.0 -> 0.27.1
-Date: Mon, 27 Jul 2026 15:39:08 +0000
-Message-ID: <546336.merged.1785166748@nixpkgs.nixlore.dev>
-In-Reply-To: <546336@nixpkgs.nixlore.dev>
-References: <546336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide: Update upgrade scripts to use pcre2grep instead of pcregrep
+Date: Mon, 27 Jul 2026 15:40:13 +0000
+Message-ID: <546333.r4788806632@nixpkgs.nixlore.dev>
+In-Reply-To: <546333@nixpkgs.nixlore.dev>
+References: <546333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546336
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546333#pullrequestreview-4788806632
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 542a6141aed2cc4ce83a6317c480443330c9084a.
+Approved.
+
+Thanks @fliiiix! I've verified the update script still works on poke after the version bump. 
+
+I also noticed that all the commit messages were capitalized. This isn't strictly against the commit conventions, but typically they're lowercase. I don't think it should block merging, but I wanted to mention it.
+
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
