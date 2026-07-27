@@ -1,24 +1,52 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] maintainers/github-teams.json: Automated sync
-Date: Mon, 27 Jul 2026 21:02:17 +0000
-Message-ID: <546433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 27 Jul 2026 21:02:18 +0000
+Message-ID: <546433.patch.93ae442ddeba@nixpkgs.nixlore.dev>
+In-Reply-To: <546433@nixpkgs.nixlore.dev>
+References: <546433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546433/commits/93ae442ddeba22b497260f672c724cd7442e469a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545458.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cdfcd7416a9ef9bdc7cde4c9729c700586a81ce6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546433
-base-commit: c16bd64b5b27532171c491005c69ffe9a1ea3132
+ maintainers/github-teams.json | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index 8c1abf72ed9e..5df1479fcfbf 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -65,6 +65,17 @@
+     },
+     "name": "Beam"
+   },
++  "boot-security": {
++    "description": "Maintain support for boot security technologies like Secure Boot",
++    "id": 18686947,
++    "maintainers": {
++      "emilazy": 18535642
++    },
++    "members": {
++      "ElvishJerricco": 1365692
++    },
++    "name": "Boot security"
++  },
+   "bootstrapping": {
+     "description": "coordinates efforts towards bootstrappable builds (see https://bootstrappable.org/)",
+     "id": 9141350,
+@@ -369,7 +380,9 @@
+     "maintainers": {
+       "jtojnar": 705123
+     },
+-    "members": {},
++    "members": {
++      "Hythera": 87016780
++    },
+     "name": "Freedesktop"
+   },
+   "geospatial": {
