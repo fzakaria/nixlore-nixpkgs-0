@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 7.2-rc4 -> 7.2-rc5
-Date: Mon, 27 Jul 2026 21:42:15 +0000
-Message-ID: <546321.c5097134891@nixpkgs.nixlore.dev>
-In-Reply-To: <546321@nixpkgs.nixlore.dev>
-References: <546321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datamodel-code-generator: 0.68.1 -> 0.71.0
+Date: Mon, 27 Jul 2026 21:43:22 +0000
+Message-ID: <546325.r4791752851@nixpkgs.nixlore.dev>
+In-Reply-To: <546325@nixpkgs.nixlore.dev>
+References: <546325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546321#issuecomment-5097134891
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546325#pullrequestreview-4791752851
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #546448
+Approved.
+
+> ❌ 563 packages failed to build
+
+all of them also fail on staging-next
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
