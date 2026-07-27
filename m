@@ -1,52 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cursor-cli: 0-unstable-2026-07-16 -> 0-unstable-2026-07-23
-Date: Mon, 27 Jul 2026 11:08:36 +0000
-Message-ID: <546258.patch.0ac3798258d7@nixpkgs.nixlore.dev>
-In-Reply-To: <546258@nixpkgs.nixlore.dev>
-References: <546258@nixpkgs.nixlore.dev>
+Subject: Build failure: aerogramme
+Date: Mon, 27 Jul 2026 11:08:43 +0000
+Message-ID: <546259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546258/commits/0ac3798258d730398b28114d582d73f62605b764
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546259
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cursor-cli/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/cu/cursor-cli/package.nix b/pkgs/by-name/cu/cursor-cli/package.nix
-index a9169ec971c7..9e42836bf76b 100644
---- a/pkgs/by-name/cu/cursor-cli/package.nix
-+++ b/pkgs/by-name/cu/cursor-cli/package.nix
-@@ -10,22 +10,22 @@ let
-   inherit (stdenv) hostPlatform;
-   sources = {
-     x86_64-linux = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.07.16-899851b/linux/x64/agent-cli-package.tar.gz";
--      hash = "sha256-EGrPazo3gc0nkDhyarxPefmHRJufUhmw9uYtlsiP7m0=";
-+      url = "https://downloads.cursor.com/lab/2026.07.23-e383d2b/linux/x64/agent-cli-package.tar.gz";
-+      hash = "sha256-cCrVlSE77l3wJovp+AoZ8p/M6qKkL8VeOfK1GZBR8MQ=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.07.16-899851b/linux/arm64/agent-cli-package.tar.gz";
--      hash = "sha256-jujK8/VKymxztowTwNZL25ibGmXftldEFNmwMNDRCRg=";
-+      url = "https://downloads.cursor.com/lab/2026.07.23-e383d2b/linux/arm64/agent-cli-package.tar.gz";
-+      hash = "sha256-9AuZZHyyTg2ohel2IKIEgDTx/olhkQ1XPYJ9d8TSbcs=";
-     };
-     aarch64-darwin = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.07.16-899851b/darwin/arm64/agent-cli-package.tar.gz";
--      hash = "sha256-wM17Y8AftjtE4zx6JhNDLo/YyxOIHacqwWE8nxQIEV8=";
-+      url = "https://downloads.cursor.com/lab/2026.07.23-e383d2b/darwin/arm64/agent-cli-package.tar.gz";
-+      hash = "sha256-8uslhR8gedzfBVioFuBsQC0Yer/KkyVdNRZwIEOeu/I=";
-     };
-   };
- in
- stdenv.mkDerivation {
-   pname = "cursor-cli";
--  version = "0-unstable-2026-07-16";
-+  version = "0-unstable-2026-07-23";
- 
-   src = sources.${hostPlatform.system};
- 
+Please select a version.
+
+### Steps to reproduce
+
+`nix-build -A aerogramme`
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/338636531
+
+### Relevant log output
+
+```console
+See hydra log.
+```
+
+### Additional context
+
+-
+
+### System metadata
+
+-
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/546259
