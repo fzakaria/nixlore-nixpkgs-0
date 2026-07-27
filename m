@@ -1,15 +1,27 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vesktop: 1.6.5 -> 1.6.5-unstable-2026-07-16
-Date: Mon, 27 Jul 2026 10:19:16 +0000
-Message-ID: <543909.reopened.1785147556@nixpkgs.nixlore.dev>
-In-Reply-To: <543909@nixpkgs.nixlore.dev>
-References: <543909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] statime: init at 0.4.0
+Date: Mon, 27 Jul 2026 11:16:31 +0000
+Message-ID: <543624.rc3656590668@nixpkgs.nixlore.dev>
+In-Reply-To: <543624.rc3647732803@nixpkgs.nixlore.dev>
+References: <543624@nixpkgs.nixlore.dev> <543624.rc3647732803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543909
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543624#discussion_r3656590668
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/st/statime/package.nix b/pkgs/by-name/st/statime/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  meta = {
+> +    description = "Implementation of the Precision Time Protocol (PTP) in Rust";
+> +    homepage = "https://github.com/pendulum-project/statime";
+> +    changelog = "https://github.com/pendulum-project/statime/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+> +    license = with lib.licenses; [
+> +      asl20
+> +      mit
+> +    ];
+
+What's the use of this? "OR"?
