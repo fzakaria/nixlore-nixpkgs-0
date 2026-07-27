@@ -1,63 +1,51 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-paramiko: 5.0.0.20260617 -> 5.0.0.20260724
-Date: Mon, 27 Jul 2026 06:07:37 +0000
-Message-ID: <546169.c5087851750@nixpkgs.nixlore.dev>
-In-Reply-To: <546169@nixpkgs.nixlore.dev>
-References: <546169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python3-sipsimple: fix build
+Date: Mon, 27 Jul 2026 06:09:39 +0000
+Message-ID: <546189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546169#issuecomment-5087851750
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546189
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Was failing at `pythonMetadataCheckPhase`.
+This project has no pyproject.toml.
+- closes https://github.com/ngi-nix/projects/issues/1280
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`53fa3b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/53fa3b851218d456eb68b5681e4d9e8fd4995c76))
+## Things done
 
-Command: `nixpkgs-review pr 546169`
-Commit: [`976693b4b149bbb822b91609402219a1f33a9b1f`](https://github.com/NixOS/nixpkgs/commit/976693b4b149bbb822b91609402219a1f33a9b1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/976693b4b149bbb822b91609402219a1f33a9b1f..pull/546169/head))
-Merge: [`e28c783268f5539db54b7ceb6ff661e4862359b6`](https://github.com/NixOS/nixpkgs/commit/e28c783268f5539db54b7ceb6ff661e4862359b6)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/30241482733/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- pyinfra
-- python313Packages.pyinfra
-- python313Packages.types-paramiko
-- python314Packages.pyinfra
-- python314Packages.types-paramiko
-- skypilot
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- pyinfra
-- python313Packages.pyinfra
-- python313Packages.types-paramiko
-- python314Packages.pyinfra
-- python314Packages.types-paramiko
-- skypilot
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- pyinfra
-- python313Packages.pyinfra
-- python313Packages.types-paramiko
-- python314Packages.pyinfra
-- python314Packages.types-paramiko
-- skypilot
+GitHub: https://github.com/NixOS/nixpkgs/pull/546189
+base-commit: a15c97d18aba239453b1ce118cf4105670aecd1a
