@@ -1,19 +1,22 @@
 From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.uring:_2.7.0_=E2=86=92_2.15.0;_oc?= =?utf-8?q?amlPackages.eio:_1.3_=E2=86=92_1.4?=
-Date: Mon, 27 Jul 2026 13:58:58 +0000
-Message-ID: <524459.r4787842593@nixpkgs.nixlore.dev>
-In-Reply-To: <524459@nixpkgs.nixlore.dev>
-References: <524459@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 13:59:36 +0000
+Message-ID: <524459.rc3657893998@nixpkgs.nixlore.dev>
+In-Reply-To: <524459.patch.c52cb8ad5790@nixpkgs.nixlore.dev>
+References: <524459@nixpkgs.nixlore.dev> <524459.patch.c52cb8ad5790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524459#pullrequestreview-4787842593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524459#discussion_r3657893998
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/eio/default.nix b/pkgs/development/ocaml-modules/eio/default.nix
+> @@ -52,6 +53,8 @@ buildDunePackage {
+>      inherit (param) hash;
+>    };
+>  
+> +  buildInputs = lib.optional (lib.versionAtLeast finalAttrs.version "1.4") dune-configurator;
 
-LGTM
-
-Reviewed-by: marijanp <marijanp@users.noreply.github.com>
+Should this be a nativeBuildInput?
