@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kitty: Requiring confirmation to leave fresh terminal
-Date: Thu, 21 May 2026 12:34:11 +0000
-Message-ID: <439385.closed.1779366851@nixpkgs.nixlore.dev>
-In-Reply-To: <439385@nixpkgs.nixlore.dev>
-References: <439385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: add uutils-coreutils stdenv (rebased)
+Date: Mon, 27 Jul 2026 03:53:26 +0000
+Message-ID: <439351.c5087083666@nixpkgs.nixlore.dev>
+In-Reply-To: <439351@nixpkgs.nixlore.dev>
+References: <439351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/439385
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/439351#issuecomment-5087083666
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Note: issue in your first commit should be fixed by #543332
