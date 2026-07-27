@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.altcha: 2.0.2 -> 2.1.0
-Date: Mon, 27 Jul 2026 11:22:51 +0000
-Message-ID: <546261.patch.4df53647ad0c@nixpkgs.nixlore.dev>
-In-Reply-To: <546261@nixpkgs.nixlore.dev>
-References: <546261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-post-office: init at 3.11.2
+Date: Mon, 27 Jul 2026 11:24:32 +0000
+Message-ID: <546257.c5090702325@nixpkgs.nixlore.dev>
+In-Reply-To: <546257@nixpkgs.nixlore.dev>
+References: <546257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546261/commits/4df53647ad0c81c51d5d8ed6575861c69814c30f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546257#issuecomment-5090702325
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/altcha/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/altcha/default.nix b/pkgs/development/python-modules/altcha/default.nix
-index 757668cdefc0..e00bd56512b0 100644
---- a/pkgs/development/python-modules/altcha/default.nix
-+++ b/pkgs/development/python-modules/altcha/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "altcha";
--  version = "2.0.2";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "altcha-org";
-     repo = "altcha-lib-py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7KepW5PAl2prWdylBqBM/GDvsLGW+6le/itUiMBvFFU=";
-+    hash = "sha256-GPHmyt+5a/sGVt2ZwsWON1xkwNhYcmb3PShILiOhaoM=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546257`
+Commit: `32ed9cc7777e3af497f6da62f678ca7fd910f7f1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.django-post_office
+- python314Packages.django-post_office
