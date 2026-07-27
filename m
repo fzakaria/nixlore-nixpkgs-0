@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayland-proxy-virtwl: 0-unstable-2026-04-16 -> 0-unstable-2026-07-08
-Date: Mon, 27 Jul 2026 16:58:41 +0000
-Message-ID: <541482.merged.1785171521@nixpkgs.nixlore.dev>
-In-Reply-To: <541482@nixpkgs.nixlore.dev>
-References: <541482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/linkding: add options to configure process and thread counts
+Date: Mon, 27 Jul 2026 19:28:38 +0000
+Message-ID: <541090.c5095834802@nixpkgs.nixlore.dev>
+In-Reply-To: <541090@nixpkgs.nixlore.dev>
+References: <541090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541482
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541090#issuecomment-5095834802
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8507ef13c07fc501e802cd01409a63c7372b095c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3194
