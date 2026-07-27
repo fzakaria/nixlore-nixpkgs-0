@@ -1,17 +1,28 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.lua.pkgs.luarocks_bootstrap: fix build
-Date: Mon, 27 Jul 2026 13:15:04 +0000
-Message-ID: <545386.r4787333839@nixpkgs.nixlore.dev>
-In-Reply-To: <545386@nixpkgs.nixlore.dev>
-References: <545386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsStatic.lua.pkgs.libluv: fix build
+Date: Mon, 27 Jul 2026 13:29:57 +0000
+Message-ID: <545270.rc3657586811@nixpkgs.nixlore.dev>
+In-Reply-To: <545270.patch.4c82c0d5e05e@nixpkgs.nixlore.dev>
+References: <545270@nixpkgs.nixlore.dev> <545270.patch.4c82c0d5e05e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545386#pullrequestreview-4787333839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545270#discussion_r3657586811
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/lua-modules/luv/lib.nix b/pkgs/development/lua-modules/luv/lib.nix
+> @@ -30,13 +32,11 @@ stdenv.mkDerivation {
+> [...]
+> -  ]
+> -  ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
+> +  nativeBuildInputs = [ cmake ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
+>  
+>    passthru.tests = {
+>      # Test luv too
+>      luv = lua.pkgs.luv.passthru.tests.test;
+> +    static = pkgsStatic.lua.pkgs.libluv;
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+I noticed you used this in several PRs, which I find a bit odd. This doesn't add anything that can be done automatically so why add it there ? 
+My - perhaps flawed - understanding of `pkgsStatic` is that it's best effort (as in "not tested by CI").
