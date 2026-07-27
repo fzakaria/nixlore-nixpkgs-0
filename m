@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-pup: init at 1.8.0
-Date: Sun, 26 Jul 2026 22:47:07 +0000
-Message-ID: <533338.merged.1785106027@nixpkgs.nixlore.dev>
-In-Reply-To: <533338@nixpkgs.nixlore.dev>
-References: <533338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zine-ssg: init at 0.14.1
+Date: Mon, 27 Jul 2026 15:55:26 +0000
+Message-ID: <533116.c5093606048@nixpkgs.nixlore.dev>
+In-Reply-To: <533116@nixpkgs.nixlore.dev>
+References: <533116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533338
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533116#issuecomment-5093606048
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b72815fcc03fce62c16a614d4c5755286ae77db9.
+If you want to, you can try to use the `zig.fetchDeps` pattern, e.g. like in #546296 or like I did here https://github.com/NixOS/nixpkgs/pull/546277/changes/6a8acfbba61e425a16f8ab3decf27ab1337020ca). If that works, you don't have to add the `deps.nix` file and can add `passthru.updateScript = nix-update-script { };` for bot auto updates.
+
+If it doesn't work we can investigate and further refine `zig.fetchDeps`.
