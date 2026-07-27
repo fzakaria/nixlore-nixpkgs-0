@@ -1,87 +1,61 @@
 From: "Jacob Zak" <jagu.sayan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] scryer: init at 0.17.2
-Date: Mon, 27 Jul 2026 14:48:12 +0000
-Message-ID: <546327.patch.e3f996ad9deb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] scryer: use dev profile for checkPhase
+Date: Mon, 27 Jul 2026 14:48:13 +0000
+Message-ID: <546327.patch.cc7f93eadc7f@nixpkgs.nixlore.dev>
 In-Reply-To: <546327@nixpkgs.nixlore.dev>
 References: <546327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546327/commits/e3f996ad9deb24485afac2a692c53ab8b629c73d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546327/commits/cc7f93eadc7f0667197cb9d2b55977847b8e8d31
 X-GitHub-Login: jagu-sayan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also:
+- disable failling tests
+- add missing cacert check input
 ---
- pkgs/by-name/sc/scryer/package.nix | 62 ++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/sc/scryer/package.nix
+ pkgs/by-name/sc/scryer/package.nix | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/sc/scryer/package.nix b/pkgs/by-name/sc/scryer/package.nix
-new file mode 100644
-index 000000000000..4551b51a7b41
---- /dev/null
+index 4551b51a7b41..17f7bf4c93e2 100644
+--- a/pkgs/by-name/sc/scryer/package.nix
 +++ b/pkgs/by-name/sc/scryer/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  buildNpmPackage,
-+  nodejs,
-+  nix-update-script,
-+  nasm,
-+}:
-+let
-+  pname = "scryer";
-+  version = "0.17.2";
+@@ -6,6 +6,7 @@
+   nodejs,
+   nix-update-script,
+   nasm,
++  cacert,
+ }:
+ let
+   pname = "scryer";
+@@ -42,9 +43,24 @@ rustPlatform.buildRustPackage {
+ 
+   nativeBuildInputs = [ nasm ];
+ 
+-  preConfigure = ''
+-    export SCRYER_EMBED_UI_DIR=${webui}
+-  '';
++  nativeCheckInputs = [ cacert ];
 +
-+  src = fetchFromGitHub {
-+    owner = "scryer-media";
-+    repo = "scryer";
-+    tag = "scryer-v${version}";
-+    hash = "sha256-zIz9qsH+nTgfrpE6Aikd/fVp0wfTSzKQdE6clpVejy8=";
-+  };
++  # Upstream's own CI runs its test suite on the plain `dev` profile rather
++  # than `release`, which compiles far faster and needs no LTO.
++  checkType = "debug";
 +
-+  webui = buildNpmPackage {
-+    pname = "scryer-webui";
-+    inherit version src nodejs;
++  checkFlags = [
++    # The embedded Sigstore TUF trust root has a hardcoded expiry date that
++    # has passed, so this fails regardless of the sandbox/environment.
++    "--skip=plugins::catalog::tests::sigstore_trust_root_rekor_keys_parse_as_der"
++    # Expects chmod/chown of a freshly created file to fully apply a setgid
++    # mask, which the build sandbox's permission model doesn't allow.
++    "--skip=workflow::file_importer::tests::enabled_permissions_apply_file_mask_and_created_folder_mask"
++    # Hardcodes /usr/bin/env, which doesn't exist on NixOS/Nix (no FHS paths).
++    "--skip=process_host::tests::execute_strips_dynamic_linker_env_and_forces_clean_path"
++  ];
 +
-+    sourceRoot = "${src.name}/apps/scryer-web";
-+
-+    npmDepsHash = "sha256-5vKgjayikva5RxF7C8vI+iwRHs1fXV2QG55rpL51KaA=";
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out
-+      cp -r dist/* $out/
-+      runHook postInstall
-+    '';
-+  };
-+in
-+rustPlatform.buildRustPackage {
-+  inherit pname version src;
-+  __structuredAttrs = true;
-+
-+  cargoHash = "sha256-82AQ90QHNpTExip9y/Lp7I1UNIYNdrnmLHTYNtObTYM=";
-+
-+  nativeBuildInputs = [ nasm ];
-+
-+  preConfigure = ''
-+    export SCRYER_EMBED_UI_DIR=${webui}
-+  '';
-+
-+  passthru = {
-+    inherit webui;
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Self-hosted media management application for movies, TV series, and anime";
-+    homepage = "https://www.scryer.media";
-+    changelog = "https://github.com/scryer-media/scryer/releases/tag/${src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ jagu-sayan ];
-+    mainProgram = "scryer";
-+  };
-+}
++  env.SCRYER_EMBED_UI_DIR = webui;
+ 
+   passthru = {
+     inherit webui;
