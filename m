@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iocsearcher: 2.8.3 -> 3.1.0
-Date: Mon, 27 Jul 2026 21:20:27 +0000
-Message-ID: <546151.r4791603966@nixpkgs.nixlore.dev>
-In-Reply-To: <546151@nixpkgs.nixlore.dev>
-References: <546151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal: remove unused input
+Date: Mon, 27 Jul 2026 21:20:45 +0000
+Message-ID: <546368.merged.1785187245@nixpkgs.nixlore.dev>
+In-Reply-To: <546368@nixpkgs.nixlore.dev>
+References: <546368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546151#pullrequestreview-4791603966
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546368
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 5f0dc9a0153be4a724176e0b436e06a7e1bfe4fe.
