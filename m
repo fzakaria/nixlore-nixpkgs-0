@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.datadog: 0.52.2 -> 0.53.0
-Date: Mon, 27 Jul 2026 16:44:13 +0000
-Message-ID: <546360.patch.f6484a62ca8c@nixpkgs.nixlore.dev>
-In-Reply-To: <546360@nixpkgs.nixlore.dev>
-References: <546360@nixpkgs.nixlore.dev>
+Subject: Re: Navidrome: Unable to access library directories outside CWD
+Date: Mon, 27 Jul 2026 16:44:37 +0000
+Message-ID: <546083.c5094123102@nixpkgs.nixlore.dev>
+In-Reply-To: <546083@nixpkgs.nixlore.dev>
+References: <546083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546360/commits/f6484a62ca8ca51995018a188069d27e9346e6e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546083#issuecomment-5094123102
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datadog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
-index 003ff707af55..20c2ff788f81 100644
---- a/pkgs/development/python-modules/datadog/default.nix
-+++ b/pkgs/development/python-modules/datadog/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "datadog";
--  version = "0.52.2";
-+  version = "0.53.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "DataDog";
-     repo = "datadogpy";
-     tag = "v${version}";
--    hash = "sha256-ykZb6wm/hwYyQu6+cdtA33J82SLle5iJlmV5mNHTkv0=";
-+    hash = "sha256-CCbeHDaRg+BV+nwoLbrhMUqtWFkjbvyq1XHAEtkXgW4=";
-   };
- 
-   build-system = [ hatchling ];
+I was able to write a failing test, but in writing it I realized what was wrong with my config before. The working directory was a red herring. The true culprit was `744` perms.
