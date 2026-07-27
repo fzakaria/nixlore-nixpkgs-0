@@ -1,64 +1,24 @@
-From: "KangaZero" <samuelyongw@gmail.com>
+From: "ETCaton" <ETCaton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asmc-linux: 2.36.25 -> 2.39.07
-Date: Mon, 27 Jul 2026 05:12:55 +0000
-Message-ID: <546180.patch.d80cceda10dd@nixpkgs.nixlore.dev>
-In-Reply-To: <546180@nixpkgs.nixlore.dev>
-References: <546180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poppler: fix mat2 build on Darwin by backporting upstream bugfix
+Date: Mon, 27 Jul 2026 05:13:59 +0000
+Message-ID: <546126.rc3654555837@nixpkgs.nixlore.dev>
+In-Reply-To: <546126.rc3654382670@nixpkgs.nixlore.dev>
+References: <546126@nixpkgs.nixlore.dev> <546126.rc3654382670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546180/commits/d80cceda10ddf95f1daedf97cf9e55b78b07c828
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546126#discussion_r3654555837
+X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also refactor to the finalAttrs pattern, switched out rev for tag, add                                        meta.changelog, and add versionCheckHook to guard against version drift.
+> diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+> @@ -62,7 +64,10 @@ let
+>  in
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "poppler-${suffix}";
+> -  version = "26.06.0"; # beware: updates often break cups-filters build, check scribus too!
+> +  # beware: updates often break cups-filters build, check scribus too! inkscape also seems to need
+> +  # special handling for poppler versions, and the current upstream release also breaks it because
 
-Changelog: https://github.com/nidud/asmc/blob/v2.39/source/asmc/history.txt
----
- pkgs/by-name/as/asmc-linux/package.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/as/asmc-linux/package.nix b/pkgs/by-name/as/asmc-linux/package.nix
-index 0b8073e9cee5..05877430e0d3 100644
---- a/pkgs/by-name/as/asmc-linux/package.nix
-+++ b/pkgs/by-name/as/asmc-linux/package.nix
-@@ -2,15 +2,16 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  versionCheckHook,
- }:
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "asmc-linux";
--  version = "2.36.25";
-+  version = "2.39.07";
-   src = fetchFromGitHub {
-     owner = "nidud";
-     repo = "asmc_linux";
--    rev = "4ee70bde4439bdd9c772d08527dba6d50f2e5a88";
--    hash = "sha256-/yJC1OQGRgy9T/U2VB0MohSsD1ImLnHYM/8Y8fIWhVE=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JtJsyaw4UqMf9epMLGH+iQA0FYYlE9k2NG1aPOu6pec=";
-   };
- 
-   enableParallelBuilding = true;
-@@ -23,12 +24,16 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "MASM-compatible assembler";
-     homepage = "https://github.com/nidud/asmc_linux";
-+    changelog = "https://github.com/nidud/asmc/blob/v${lib.versions.majorMinor finalAttrs.version}/source/asmc/history.txt";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ ccicnce113424 ];
-     platforms = with lib.systems.inspect; patternLogicalAnd patterns.isx86_64 patterns.isLinux;
-     mainProgram = "asmc";
-   };
--}
-+})
+This is copying the style of the existing comments because Inkscape already has one patch to it to get it working with Poppler and I do not know if this incoming patchset, which breaks the current build, is indicative of a pattern of Inkscape not working with the latest Poppler versions or one-off
