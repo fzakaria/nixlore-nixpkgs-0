@@ -1,41 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.1.2-27 -> 7.1.2-28
-Date: Mon, 27 Jul 2026 04:58:12 +0000
-Message-ID: <546177.patch.465aa74425d2@nixpkgs.nixlore.dev>
-In-Reply-To: <546177@nixpkgs.nixlore.dev>
-References: <546177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python3-otr: fix build, modernize
+Date: Mon, 27 Jul 2026 04:59:11 +0000
+Message-ID: <546133.rc3654506799@nixpkgs.nixlore.dev>
+In-Reply-To: <546133.patch.383949df6458@nixpkgs.nixlore.dev>
+References: <546133@nixpkgs.nixlore.dev> <546133.patch.383949df6458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546177/commits/465aa74425d28f11bcc285a0c45d078c38331639
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546133#discussion_r3654506799
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-27...7.1.2-28
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -426,11 +426,11 @@ mapAliases {
+>    orange-widgets-base = throw "'orange-widgets-base' has been removed as it was unmaintained and depended on qt5 webengine"; # Added 2026-02-10
+>    orderedset = throw "orderedset has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
+>    orm = throw "orm has been removed as it is unmaintained"; # added 2025-08-27
+> +  otr = warnAlias "otr has been renamed to python3-otr" python3-otr;
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/docs/changelog/index.md
----
- pkgs/by-name/im/imagemagick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
-index 918d97c640fa..742d5ac06493 100644
---- a/pkgs/by-name/im/imagemagick/package.nix
-+++ b/pkgs/by-name/im/imagemagick/package.nix
-@@ -89,13 +89,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-27";
-+  version = "7.1.2-28";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-QCC2CO2zkhwlEWymwF739uSNuS7QCqqGIJnF/LtYzVc=";
-+    hash = "sha256-CO1FZJy3rAoyw8WSmXIzmTIjC3iHJc5JxmSNCVZ3TPo=";
-   };
- 
-   outputs = [
+I'm not sure the reason but the `added <date>` comment is usually required.
