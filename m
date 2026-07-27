@@ -1,22 +1,15 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.nominatim-api: fix pname to match python metadata
-Date: Mon, 27 Jul 2026 13:13:21 +0000
-Message-ID: <546265.rc3657409495@nixpkgs.nixlore.dev>
-In-Reply-To: <546265.rc3657014809@nixpkgs.nixlore.dev>
-References: <546265@nixpkgs.nixlore.dev> <546265.rc3657014809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opaque: fix version in python metadata
+Date: Mon, 27 Jul 2026 13:13:59 +0000
+Message-ID: <546274.merged.1785158039@nixpkgs.nixlore.dev>
+In-Reply-To: <546274@nixpkgs.nixlore.dev>
+References: <546274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546265#discussion_r3657409495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546274
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -410,6 +410,7 @@ mapAliases {
->    ninja-python = throw "'ninja-python' has been renamed to/replaced by 'ninja'"; # Converted to throw 2025-10-29
->    nitpick = throw "'nitpick' has been removed because it was unmaintained upstream since 2017 and using python2"; # added 2025-08-25
->    nixpkgs = throw "nixpkgs has been removed as its dependency pythonix was removed"; # added 2025-07-24
-> +  nominatim = throw "'nominatim' has been renamed to/replaced by 'nominatim-api'"; # Added 2026-07-27
-
-Thanks, I didn't know about it. Fixed now.
+Merged into master as 30dc57b0cb5ee7ae4eafca6a07f32746245bd119.
