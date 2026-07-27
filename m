@@ -1,65 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pythonMetadataCheckHook: skip only version comparison for unstable version
-Date: Mon, 27 Jul 2026 18:08:13 +0000
-Message-ID: <546373.patch.6612bf03f48e@nixpkgs.nixlore.dev>
-In-Reply-To: <546373@nixpkgs.nixlore.dev>
-References: <546373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmeters: 1.11.0 -> 1.11.0-2
+Date: Mon, 27 Jul 2026 18:09:46 +0000
+Message-ID: <546179.c5095023019@nixpkgs.nixlore.dev>
+In-Reply-To: <546179@nixpkgs.nixlore.dev>
+References: <546179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546373/commits/6612bf03f48e4f6e00e9e88231075c7659141cec
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546179#issuecomment-5095023019
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This way we still compare the pname to the name in METADATA.
----
- .../python-metadata-check-hook-compare.py     | 24 +++++++++----------
- .../python/mk-python-derivation.nix           |  1 -
- 2 files changed, 12 insertions(+), 13 deletions(-)
+@bitbloxhub wants to merge this PR.
 
-diff --git a/pkgs/development/interpreters/python/hooks/python-metadata-check-hook-compare.py b/pkgs/development/interpreters/python/hooks/python-metadata-check-hook-compare.py
-index 09de970cbd4c..1bc378a3c449 100644
---- a/pkgs/development/interpreters/python/hooks/python-metadata-check-hook-compare.py
-+++ b/pkgs/development/interpreters/python/hooks/python-metadata-check-hook-compare.py
-@@ -6,16 +6,16 @@ derivation_pname = argv[1]
- derivation_version = argv[2]
- metadata_version = argv[3]
- 
-+if 'unstable-' not in derivation_version:
-+    try:
-+        parse(derivation_version)
-+    except InvalidVersion as e:
-+        print(e)
-+        print('Make sure you follow https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning.')
-+        exit(1)
- 
--try:
--    parse(derivation_version)
--except InvalidVersion as e:
--    print(e)
--    print('Make sure you follow https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning.')
--    exit(1)
--
--if Version(derivation_version) != Version(metadata_version):
--    print(f"The '{derivation_pname}' derivation has version '{derivation_version}' but .dist-info/METADATA specifies version '{metadata_version}'.")
--    print('This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.')
--    print("Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation's version.")
--    exit(1)
-+    if Version(derivation_version) != Version(metadata_version):
-+        print(f"The '{derivation_pname}' derivation has version '{derivation_version}' but .dist-info/METADATA specifies version '{metadata_version}'.")
-+        print('This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.')
-+        print("Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation's version.")
-+        exit(1)
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 387f97ccd072..085ad135fe09 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -370,7 +370,6 @@ lib.extendMkDerivation {
-             && isPythonModule finalAttrs.passthru
-             # METADATA is unlikely to be correct if pyproject is false or null.
-             && pyproject == true
--            && !lib.hasInfix "unstable-" finalAttrs.version
-             && !isBootstrapPackage
-           )
-           [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bitbloxhub is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bitbloxhub is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
