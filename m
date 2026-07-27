@@ -1,27 +1,30 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.44.0 -> 0.45.0
-Date: Mon, 27 Jul 2026 15:01:20 +0000
-Message-ID: <545669.rc3658368023@nixpkgs.nixlore.dev>
-In-Reply-To: <545669.rc3650759967@nixpkgs.nixlore.dev>
-References: <545669@nixpkgs.nixlore.dev> <545669.rc3650759967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliamp: 1.61.0 -> 1.62.0
+Date: Mon, 27 Jul 2026 15:12:41 +0000
+Message-ID: <545849.c5093109876@nixpkgs.nixlore.dev>
+In-Reply-To: <545849@nixpkgs.nixlore.dev>
+References: <545849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545669#discussion_r3658368023
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545849#issuecomment-5093109876
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-> @@ -54,13 +54,13 @@ in
->  melpaBuild (finalAttrs: {
->    pname = "ghostel";
->  
-> -  version = "0.44.0";
-> +  version = "0.45.0";
+@supermarin wants to merge this PR.
 
-This is presumably offtopic for ghostel:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: supermarin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: supermarin is a maintainer of all touched packages on the master branch.
 
-> Similar to other fully static linking languages, such as rust ..., languages' own dependencies aren't able to reuse for others
-
-IIRC, Guix's rust packaging shares crates.  There is also interest in this direction in Nixpkgs: https://github.com/NixOS/nixpkgs/issues/333702
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
