@@ -1,15 +1,17 @@
-From: "kataokatsuki" <kataokatsuki@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: fix cross-compilation
-Date: Mon, 27 Jul 2026 03:17:51 +0000
-Message-ID: <546154.c5086922992@nixpkgs.nixlore.dev>
-In-Reply-To: <546154@nixpkgs.nixlore.dev>
-References: <546154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypridle: 0.1.7 -> 0.1.8
+Date: Mon, 27 Jul 2026 03:18:38 +0000
+Message-ID: <546080.r4783386335@nixpkgs.nixlore.dev>
+In-Reply-To: <546080@nixpkgs.nixlore.dev>
+References: <546080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546154#issuecomment-5086922992
-X-GitHub-Login: kataokatsuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546080#pullrequestreview-4783386335
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.aarch64-multiplatform-musl.nodejs-slim nodejs-slim
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
