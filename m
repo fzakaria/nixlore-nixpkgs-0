@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fitfile: fix version metadata, modernize
-Date: Mon, 27 Jul 2026 00:45:45 +0000
-Message-ID: <546127.r4782985673@nixpkgs.nixlore.dev>
-In-Reply-To: <546127@nixpkgs.nixlore.dev>
-References: <546127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poppler: fix mat2 build on Darwin by backporting upstream bugfix
+Date: Mon, 27 Jul 2026 00:55:06 +0000
+Message-ID: <546126.c5086265235@nixpkgs.nixlore.dev>
+In-Reply-To: <546126@nixpkgs.nixlore.dev>
+References: <546126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546127#pullrequestreview-4782985673
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546126#issuecomment-5086265235
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+I think the title should mention the derivation you touch, not the one that has the downstream effect.
