@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicad{,-small,-unstable,-unstable-small}: 10.0.4 -> 10.0.5
-Date: Mon, 27 Jul 2026 16:49:12 +0000
-Message-ID: <544499.merged.1785170952@nixpkgs.nixlore.dev>
-In-Reply-To: <544499@nixpkgs.nixlore.dev>
-References: <544499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slskd: 0.24.5 -> 0.26.0
+Date: Mon, 27 Jul 2026 16:54:51 +0000
+Message-ID: <544340.c5094226800@nixpkgs.nixlore.dev>
+In-Reply-To: <544340@nixpkgs.nixlore.dev>
+References: <544340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544499
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544340#issuecomment-5094226800
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41a6639f693a79cb4d5c09e9704688bfc2d0f184.
+Still needs a release note under the breaking changes section.
