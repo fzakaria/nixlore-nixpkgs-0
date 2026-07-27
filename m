@@ -1,19 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.7.15 -> 2026.7.22
-Date: Mon, 27 Jul 2026 11:15:38 +0000
-Message-ID: <546255.r4786338060@nixpkgs.nixlore.dev>
-In-Reply-To: <546255@nixpkgs.nixlore.dev>
-References: <546255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2026.1.3.5 -> 2026.1.3.6
+Date: Mon, 27 Jul 2026 11:15:44 +0000
+Message-ID: <546244.merged.1785150944@nixpkgs.nixlore.dev>
+In-Reply-To: <546244@nixpkgs.nixlore.dev>
+References: <546244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546255#pullrequestreview-4786338060
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546244
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: liberodark <liberodark@users.noreply.github.com>
+Merged into master as bbb301b36a3b227e1dc39d64321f31b7db0f07fa.
