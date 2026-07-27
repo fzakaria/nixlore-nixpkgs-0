@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.140 -> 3.1.142
-Date: Mon, 27 Jul 2026 21:31:52 +0000
-Message-ID: <546441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tencentcloud-sdk-python: 3.1.140 -> 3.1.142
+Date: Mon, 27 Jul 2026 21:31:53 +0000
+Message-ID: <546441.patch.dd699acc84c7@nixpkgs.nixlore.dev>
+In-Reply-To: <546441@nixpkgs.nixlore.dev>
+References: <546441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546441/commits/dd699acc84c7e2b7c7429e0fcba6e193d9f314f1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.140...3.1.142
 
 Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.142/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546441
-base-commit: 49df05be1c1d9140a116c5da64219315170f4875
+ .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
+index 6a8f7a76b6cc..e6b91fcbcb02 100644
+--- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
++++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "tencentcloud-sdk-python";
+-  version = "3.1.140";
++  version = "3.1.142";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "TencentCloud";
+     repo = "tencentcloud-sdk-python";
+     tag = finalAttrs.version;
+-    hash = "sha256-VEIEWfubjhvMDP/Hywd3bIlTexsAZZf0mtkq20MiCWw=";
++    hash = "sha256-4TRWR5Jggm4Hn0bZFP2wvhWQZLmGWdSmwZTuKh8LQzg=";
+   };
+ 
+   build-system = [ setuptools ];
