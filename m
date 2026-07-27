@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openrocket: 23.09 -> 24.12
-Date: Mon, 27 Jul 2026 20:23:16 +0000
-Message-ID: <534150.rc3660641738@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 21:30:56 +0000
+Message-ID: <534150.rc3661046143@nixpkgs.nixlore.dev>
 In-Reply-To: <534150.rc3650408503@nixpkgs.nixlore.dev>
 References: <534150@nixpkgs.nixlore.dev> <534150.rc3650408503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534150#discussion_r3660641738
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534150#discussion_r3661046143
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      runHook postInstall
 >    '';
 
-Doesn't work, I do not really know why. Maybe we just mark it broken.
+IIRC you have to build without the sandbox for this to work. Or does it not work even like that?
