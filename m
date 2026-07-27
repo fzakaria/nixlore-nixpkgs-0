@@ -1,36 +1,24 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.beets-audible: fix uv_build version constraint
-Date: Mon, 27 Jul 2026 10:37:10 +0000
-Message-ID: <546243.patch.eee9f7857ba5@nixpkgs.nixlore.dev>
-In-Reply-To: <546243@nixpkgs.nixlore.dev>
-References: <546243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poppler: fix mat2 build on Darwin by backporting upstream bugfix
+Date: Mon, 27 Jul 2026 10:37:33 +0000
+Message-ID: <546126.rc3656360427@nixpkgs.nixlore.dev>
+In-Reply-To: <546126.rc3653879207@nixpkgs.nixlore.dev>
+References: <546126@nixpkgs.nixlore.dev> <546126.rc3653879207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546243/commits/eee9f7857ba5f0f114102fd1267708a2aedbbafd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546126#discussion_r3656360427
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build, see https://github.com/Neurrone/beets-audible/issues/87
----
- pkgs/development/python-modules/beets-audible/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+> @@ -187,6 +205,15 @@ stdenv.mkDerivation (finalAttrs: {
+>        pkg-config = testers.hasPkgConfigModules {
+>          package = finalAttrs.finalPackage;
+>        };
+> +    }
+> +    // lib.optionalAttrs (!minimal) {
+> +      # Poppler will skip tests if GTK3 is not detected, but this masks issues that downstream
 
-diff --git a/pkgs/development/python-modules/beets-audible/default.nix b/pkgs/development/python-modules/beets-audible/default.nix
-index aced8946e5cc..92131d28e434 100644
---- a/pkgs/development/python-modules/beets-audible/default.nix
-+++ b/pkgs/development/python-modules/beets-audible/default.nix
-@@ -30,6 +30,12 @@ buildPythonPackage rec {
-     hash = "sha256-u4EbUmUsaCs22QBGaKWzPjz0nzxH/zQBIQ8vsyVHBoE=";
-   };
- 
-+  # https://github.com/Neurrone/beets-audible/issues/87
-+  preBuild = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.10.0,<0.11.0" "uv_build>=0.10.0"
-+  '';
-+
-   build-system = [
-     uv-build
-   ];
+poppler and popplerůglib has some tests that use GTK 3. But we do not want to pull gtk3 into the build closure since we are trying to get rid of GTK 3 in favour of GTK 4.
