@@ -1,928 +1,429 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/tests/nixos-rebuild: share scaffolding between tests
-Date: Mon, 27 Jul 2026 18:41:11 +0000
-Message-ID: <546382.patch.b9144238c7f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos-rebuild-ng: optionally use nix-output-monitor
+Date: Mon, 27 Jul 2026 18:41:12 +0000
+Message-ID: <546382.patch.10ec429b4c1b@nixpkgs.nixlore.dev>
 In-Reply-To: <546382@nixpkgs.nixlore.dev>
 References: <546382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546382/commits/b9144238c7f9a1f5f509e4b397343686a4223443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546382/commits/10ec429b4c1b5fb4378b6332acdc81745eedd562
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're about to introduce a third variant with the same copy-and-paste approach, so this is the right moment to unify.
+Add a `useNom` build-time flag (default false).
 
-Move the nixos-rebuild-specialisations and nixos-rebuild-store-path tests into nixos/tests/nixos-rebuild/, extracting their identical machine definition and configuration.nix boilerplate into a common.nix module with a mkConfigFile helper.
+When enabled, a pinned nix-output-monitor is added to the wrapper PATH alongside nix.
+nixos-rebuild uses `nom`/`nom-build` for local builds whenever stderr is a terminal, falling back to plain Nix otherwise.
+This is because `nom` is a terminal application and is not appropriate for unattended usecases.
 
-Also move nixos-rebuild-target-host there for co-location; being a two-node deploy test, it keeps its own scaffolding instead of importing common.nix.
+The NIXOS_REBUILD_USE_NOM environment variable overrides the build-time default at runtime.
+Setting it to an empty value or "0" disables nom; any other value enables it, in which case nom is taken from PATH.
 
-Behavior of these tests does not change.
+Remote builds are unaffected. Re-exec is unaffected.
+
+Suggested-by: Thiago Kenji Okada <thiagokokada@gmail.com>
 ---
- nixos/tests/all-tests.nix                     |   6 +-
- nixos/tests/nixos-rebuild-specialisations.nix | 132 ------------
- nixos/tests/nixos-rebuild-store-path.nix      | 101 ---------
- nixos/tests/nixos-rebuild-target-host.nix     | 198 ------------------
- nixos/tests/nixos-rebuild/common.nix          |  65 ++++++
- nixos/tests/nixos-rebuild/specialisations.nix |  81 +++++++
- nixos/tests/nixos-rebuild/store-path.nix      |  51 +++++
- nixos/tests/nixos-rebuild/target-host.nix     | 198 ++++++++++++++++++
- 8 files changed, 398 insertions(+), 434 deletions(-)
- delete mode 100644 nixos/tests/nixos-rebuild-specialisations.nix
- delete mode 100644 nixos/tests/nixos-rebuild-store-path.nix
- delete mode 100644 nixos/tests/nixos-rebuild-target-host.nix
- create mode 100644 nixos/tests/nixos-rebuild/common.nix
- create mode 100644 nixos/tests/nixos-rebuild/specialisations.nix
- create mode 100644 nixos/tests/nixos-rebuild/store-path.nix
- create mode 100644 nixos/tests/nixos-rebuild/target-host.nix
+ .../ni/nixos-rebuild-ng/nixos-rebuild.8.scd   |  8 ++
+ pkgs/by-name/ni/nixos-rebuild-ng/package.nix  | 10 ++-
+ .../src/nixos_rebuild/constants.py            |  9 +++
+ .../nixos-rebuild-ng/src/nixos_rebuild/nix.py | 22 +++++-
+ .../src/nixos_rebuild/services.py             |  8 +-
+ .../nixos-rebuild-ng/src/tests/test_main.py   | 10 +--
+ .../ni/nixos-rebuild-ng/src/tests/test_nix.py | 74 ++++++++++++++++++-
+ .../src/tests/test_services.py                |  4 +
+ 8 files changed, 133 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 58f8a3fe71a4..f07ccfa273f0 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1193,13 +1193,13 @@ in
-     "x86_64-linux"
-   ] ./nixos-rebuild-install-bootloader.nix { };
-   nixos-rebuild-specialisations = runTestOn [ "x86_64-linux" ] {
--    imports = [ ./nixos-rebuild-specialisations.nix ];
-+    imports = [ ./nixos-rebuild/specialisations.nix ];
-   };
-   nixos-rebuild-store-path = runTestOn [ "x86_64-linux" ] {
--    imports = [ ./nixos-rebuild-store-path.nix ];
-+    imports = [ ./nixos-rebuild/store-path.nix ];
-   };
-   nixos-rebuild-target-host = runTest {
--    imports = [ ./nixos-rebuild-target-host.nix ];
-+    imports = [ ./nixos-rebuild/target-host.nix ];
-   };
-   nixpkgs = pkgs.callPackage ../modules/misc/nixpkgs/test.nix { inherit evalMinimalConfig; };
-   nixpkgs-config-allow-unfree =
-diff --git a/nixos/tests/nixos-rebuild-specialisations.nix b/nixos/tests/nixos-rebuild-specialisations.nix
-deleted file mode 100644
-index 96ae337c8c58..000000000000
---- a/nixos/tests/nixos-rebuild-specialisations.nix
-+++ /dev/null
-@@ -1,132 +0,0 @@
--{ hostPkgs, ... }:
--{
--  name = "nixos-rebuild-specialisations";
--
--  # TODO: remove overlay from  nixos/modules/profiles/installation-device.nix
--  #        make it a _small package instead, then remove pkgsReadOnly = false;.
--  node.pkgsReadOnly = false;
--
--  nodes = {
--    machine =
--      { lib, pkgs, ... }:
--      {
--        imports = [
--          ../modules/profiles/installation-device.nix
--          ../modules/profiles/base.nix
--        ];
--
--        nix.settings = {
--          substituters = lib.mkForce [ ];
--          hashed-mirrors = null;
--          connect-timeout = 1;
--        };
--
--        system.includeBuildDependencies = true;
--
--        system.extraDependencies = [
--          # Not part of the initial build apparently?
--          pkgs.grub2
--        ];
--
--        system.switch.enable = true;
--
--        virtualisation = {
--          cores = 2;
--          memorySize = 4096;
--        };
--      };
--  };
--
--  testScript =
--    let
--      configFile =
--        hostPkgs.writeText "configuration.nix" # nix
--          ''
--            { lib, pkgs, ... }: {
--              imports = [
--                ./hardware-configuration.nix
--                <nixpkgs/nixos/modules/testing/test-instrumentation.nix>
--              ];
--
--              boot.loader.grub = {
--                enable = true;
--                device = "/dev/vda";
--                forceInstall = true;
--              };
--
--              documentation.enable = false;
--
--              environment.systemPackages = [
--                (pkgs.writeShellScriptBin "parent" "")
--              ];
--
--              specialisation.foo = {
--                inheritParentConfig = true;
--
--                configuration = { ... }: {
--                  environment.systemPackages = [
--                    (pkgs.writeShellScriptBin "foo" "")
--                  ];
--                };
--              };
--
--              specialisation.bar = {
--                inheritParentConfig = true;
--
--                configuration = { ... }: {
--                  environment.systemPackages = [
--                    (pkgs.writeShellScriptBin "bar" "")
--                  ];
--                };
--              };
--            }
--          '';
--
--    in
--    # python
--    ''
--      machine.start()
--      machine.succeed("udevadm settle")
--      machine.wait_for_unit("multi-user.target")
--
--      machine.succeed("nixos-generate-config")
--      machine.copy_from_host(
--          "${configFile}",
--          "/etc/nixos/configuration.nix",
--      )
--
--      with subtest("Switch to the base system"):
--          machine.succeed("nixos-rebuild switch")
--          machine.succeed("parent")
--          machine.fail("foo")
--          machine.fail("bar")
--
--      with subtest("Switch from base system into a specialization"):
--          machine.succeed("nixos-rebuild switch --specialisation foo")
--          machine.succeed("parent")
--          machine.succeed("foo")
--          machine.fail("bar")
--
--      with subtest("Switch from specialization into another specialization"):
--          machine.succeed("nixos-rebuild switch -c bar")
--          machine.succeed("parent")
--          machine.fail("foo")
--          machine.succeed("bar")
--
--      with subtest("Switch from specialization into the base system"):
--          machine.succeed("nixos-rebuild switch")
--          machine.succeed("parent")
--          machine.fail("foo")
--          machine.fail("bar")
--
--      with subtest("Switch into specialization using `nixos-rebuild test`"):
--          machine.succeed("nixos-rebuild test --specialisation foo")
--          machine.succeed("parent")
--          machine.succeed("foo")
--          machine.fail("bar")
--
--      with subtest("Make sure nonsense command combinations are forbidden"):
--          machine.fail("nixos-rebuild boot --specialisation foo")
--          machine.fail("nixos-rebuild boot -c foo")
--    '';
--}
-diff --git a/nixos/tests/nixos-rebuild-store-path.nix b/nixos/tests/nixos-rebuild-store-path.nix
-deleted file mode 100644
-index c451ff865744..000000000000
---- a/nixos/tests/nixos-rebuild-store-path.nix
-+++ /dev/null
-@@ -1,101 +0,0 @@
--{ hostPkgs, ... }:
--{
--  name = "nixos-rebuild-store-path";
--
--  # TODO: remove overlay from  nixos/modules/profiles/installation-device.nix
--  #        make it a _small package instead, then remove pkgsReadOnly = false;.
--  node.pkgsReadOnly = false;
--
--  nodes = {
--    machine =
--      { lib, pkgs, ... }:
--      {
--        imports = [
--          ../modules/profiles/installation-device.nix
--          ../modules/profiles/base.nix
--        ];
--
--        nix.settings = {
--          substituters = lib.mkForce [ ];
--          hashed-mirrors = null;
--          connect-timeout = 1;
--        };
--
--        system.includeBuildDependencies = true;
--
--        system.extraDependencies = [
--          # Not part of the initial build apparently?
--          pkgs.grub2
--        ];
--
--        system.switch.enable = true;
--
--        virtualisation = {
--          cores = 2;
--          memorySize = 4096;
--        };
--      };
--  };
--
--  testScript =
--    let
--      configFile =
--        hostname:
--        hostPkgs.writeText "configuration.nix" # nix
--          ''
--            { lib, pkgs, ... }: {
--              imports = [
--                ./hardware-configuration.nix
--                <nixpkgs/nixos/modules/testing/test-instrumentation.nix>
--              ];
--
--              boot.loader.grub = {
--                enable = true;
--                device = "/dev/vda";
--                forceInstall = true;
--              };
--
--              documentation.enable = false;
--
--              networking.hostName = "${hostname}";
--            }
--          '';
--
--    in
--    # python
--    ''
--      machine.start()
--      machine.succeed("udevadm settle")
--      machine.wait_for_unit("multi-user.target")
--
--      machine.succeed("nixos-generate-config")
--
--      with subtest("Build configuration without switching"):
--          machine.copy_from_host(
--              "${configFile "store-path-test"}",
--              "/etc/nixos/configuration.nix",
--          )
--          store_path = machine.succeed("nix-build '<nixpkgs/nixos>' -A system --no-out-link").strip()
--          machine.succeed(f"test -f {store_path}/nixos-version")
--
--      with subtest("Switch using --store-path"):
--          machine.succeed(f"nixos-rebuild switch --store-path {store_path}")
--          hostname = machine.succeed("cat /etc/hostname").strip()
--          assert hostname == "store-path-test", f"Expected hostname 'store-path-test', got '{hostname}'"
--
--      with subtest("Test using --store-path"):
--          machine.copy_from_host(
--              "${configFile "store-path-test-2"}",
--              "/etc/nixos/configuration.nix",
--          )
--          store_path_2 = machine.succeed("nix-build '<nixpkgs/nixos>' -A system --no-out-link").strip()
--          machine.succeed(f"nixos-rebuild test --store-path {store_path_2}")
--          hostname = machine.succeed("cat /etc/hostname").strip()
--          assert hostname == "store-path-test-2", f"Expected hostname 'store-path-test-2', got '{hostname}'"
--
--      with subtest("Ensure --store-path rejects invalid combinations"):
--          machine.fail(f"nixos-rebuild switch --store-path {store_path} --rollback")
--          machine.fail(f"nixos-rebuild switch --store-path {store_path} --flake .")
--          machine.fail(f"nixos-rebuild build --store-path {store_path}")
--    '';
--}
-diff --git a/nixos/tests/nixos-rebuild-target-host.nix b/nixos/tests/nixos-rebuild-target-host.nix
-deleted file mode 100644
-index ae872a205a0e..000000000000
---- a/nixos/tests/nixos-rebuild-target-host.nix
-+++ /dev/null
-@@ -1,198 +0,0 @@
--{ hostPkgs, ... }:
--{
--  name = "nixos-rebuild-target-host";
--
--  # TODO: remove overlay from  nixos/modules/profiles/installation-device.nix
--  #        make it a _small package instead, then remove pkgsReadOnly = false;.
--  node.pkgsReadOnly = false;
--
--  nodes = {
--    deployer =
--      { lib, pkgs, ... }:
--      let
--        inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
--      in
--      {
--        imports = [ ../modules/profiles/installation-device.nix ];
--
--        nix.settings = {
--          substituters = lib.mkForce [ ];
--          hashed-mirrors = null;
--          connect-timeout = 1;
--        };
--
--        system.includeBuildDependencies = true;
--        # Needed so the offline build of the target config succeeds.
--        system.extraDependencies = [ pkgs.polkit-stdin-agent ];
--
--        virtualisation = {
--          cores = 2;
--          memorySize = 3072;
--        };
--
--        system.build.privateKey = snakeOilPrivateKey;
--        system.build.publicKey = snakeOilPublicKey;
--        system.switch.enable = true;
--
--        services.getty.autologinUser = lib.mkForce "root";
--      };
--
--    target =
--      { nodes, lib, ... }:
--      let
--        targetConfig = {
--          documentation.enable = false;
--          services.openssh.enable = true;
--
--          users.users.root.openssh.authorizedKeys.keys = [ nodes.deployer.system.build.publicKey ];
--          users.users.alice.openssh.authorizedKeys.keys = [ nodes.deployer.system.build.publicKey ];
--          users.users.bob.openssh.authorizedKeys.keys = [ nodes.deployer.system.build.publicKey ];
--
--          users.users.alice.extraGroups = [ "wheel" ];
--          users.users.bob.extraGroups = [ "wheel" ];
--
--          # Needed for --elevate=run0. NixOS's default polkit admin rule is
--          # `unix-group:wheel`, so bob (in wheel) can authenticate with his
--          # own password via polkit-stdin-agent.
--          system.tools.nixos-rebuild.enableRun0Elevation = true;
--
--          # Disable sudo for root to ensure sudo isn't called without `--sudo`
--          security.sudo.extraRules = lib.mkForce [
--            {
--              groups = [ "wheel" ];
--              commands = [ { command = "ALL"; } ];
--            }
--            {
--              users = [ "alice" ];
--              commands = [
--                {
--                  command = "ALL";
--                  options = [ "NOPASSWD" ];
--                }
--              ];
--            }
--          ];
--
--          nix.settings.trusted-users = [ "@wheel" ];
--        };
--      in
--      {
--        imports = [ ./common/user-account.nix ];
--
--        config = lib.mkMerge [
--          targetConfig
--          {
--            system.build = {
--              inherit targetConfig;
--            };
--            system.switch.enable = true;
--
--            networking.hostName = "target";
--          }
--        ];
--      };
--  };
--
--  testScript =
--    { nodes, ... }:
--    let
--      sshConfig = builtins.toFile "ssh.conf" ''
--        UserKnownHostsFile=/dev/null
--        StrictHostKeyChecking=no
--      '';
--
--      targetConfigJSON = hostPkgs.writeText "target-configuration.json" (
--        builtins.toJSON nodes.target.system.build.targetConfig
--      );
--
--      targetNetworkJSON = hostPkgs.writeText "target-network.json" (
--        builtins.toJSON nodes.target.system.build.networkConfig
--      );
--
--      configFile =
--        hostname:
--        hostPkgs.writeText "configuration.nix" # nix
--          ''
--            { lib, modulesPath, ... }: {
--              imports = [
--                (modulesPath + "/virtualisation/qemu-vm.nix")
--                (modulesPath + "/testing/test-instrumentation.nix")
--                (modulesPath + "/../tests/common/user-account.nix")
--                (lib.modules.importJSON ./target-configuration.json)
--                (lib.modules.importJSON ./target-network.json)
--                ./hardware-configuration.nix
--              ];
--
--              boot.loader.grub = {
--                enable = true;
--                device = "/dev/vda";
--                forceInstall = true;
--              };
--
--              # this will be asserted
--              networking.hostName = "${hostname}";
--            }
--          '';
--    in
--    # python
--    ''
--      start_all()
--      target.wait_for_open_port(22)
--
--      deployer.wait_until_succeeds("ping -c1 target")
--      deployer.succeed("install -Dm 600 ${nodes.deployer.system.build.privateKey} ~root/.ssh/id_ecdsa")
--      deployer.succeed("install ${sshConfig} ~root/.ssh/config")
--
--      target.succeed("nixos-generate-config")
--      deployer.succeed("scp alice@target:/etc/nixos/hardware-configuration.nix /root/hardware-configuration.nix")
--
--      deployer.copy_from_host("${configFile "config-1-deployed"}", "/root/configuration-1.nix")
--      deployer.copy_from_host("${configFile "config-2-deployed"}", "/root/configuration-2.nix")
--      deployer.copy_from_host("${configFile "config-3-deployed"}", "/root/configuration-3.nix")
--      deployer.copy_from_host("${configFile "config-4-deployed"}", "/root/configuration-4.nix")
--      deployer.copy_from_host("${targetNetworkJSON}", "/root/target-network.json")
--      deployer.copy_from_host("${targetConfigJSON}", "/root/target-configuration.json")
--
--      # Ensure sudo is disabled for root
--      target.fail("sudo true")
--
--      # This test also ensures that sudo is not called without --sudo
--      with subtest("Deploy to root@target"):
--        deployer.succeed("nixos-rebuild switch -I nixos-config=/root/configuration-1.nix --target-host root@target &>/dev/console")
--        target_hostname = deployer.succeed("ssh alice@target cat /etc/hostname").rstrip()
--        assert target_hostname == "config-1-deployed", f"{target_hostname=}"
--
--      with subtest("Deploy to alice@target with passwordless sudo"):
--        deployer.succeed("nixos-rebuild switch -I nixos-config=/root/configuration-2.nix --target-host alice@target --sudo &>/dev/console")
--        target_hostname = deployer.succeed("ssh alice@target cat /etc/hostname").rstrip()
--        assert target_hostname == "config-2-deployed", f"{target_hostname=}"
--
--      with subtest("Deploy to bob@target with password-based sudo"):
--        deployer.wait_for_unit("multi-user.target")
--        deployer.send_chars("nixos-rebuild switch -I nixos-config=/root/configuration-3.nix --target-host bob@target --ask-sudo-password\n")
--        deployer.wait_until_tty_matches("1", "password for bob")
--        deployer.send_chars("${nodes.target.users.users.bob.password}\n")
--        deployer.wait_until_tty_matches("1", "Done. The new configuration is /nix/store/.*config-3-deployed")
--        target_hostname = deployer.succeed("ssh alice@target cat /etc/hostname").rstrip()
--        assert target_hostname == "config-3-deployed", f"{target_hostname=}"
--
--      with subtest("Deploy to bob@target with run0 and password"):
--        # polkit-stdin-agent registers an agent for systemd-run on the
--        # target and answers the PAM conversation with the password we
--        # supply locally. The agent is resolved on the target from
--        # <toplevel>/sw/bin (see Run0Elevator._remote_agent_argv).
--        deployer.send_chars("nixos-rebuild switch -I nixos-config=/root/configuration-4.nix --target-host bob@target --elevate=run0 --ask-elevate-password\n")
--        deployer.wait_until_tty_matches("1", "\\[run0\\] password for bob@target")
--        deployer.send_chars("${nodes.target.users.users.bob.password}\n")
--        deployer.wait_until_tty_matches("1", "Done. The new configuration is /nix/store/.*config-4-deployed")
--        target_hostname = deployer.succeed("ssh alice@target cat /etc/hostname").rstrip()
--        assert target_hostname == "config-4-deployed", f"{target_hostname=}"
--        # The target-arch agent is reachable at the stable sw/bin path.
--        target.succeed("test -x /run/current-system/sw/bin/polkit-stdin-agent")
--
--      with subtest("Deploy works with very long TMPDIR"):
--        tmp_dir = "/var/folder/veryveryveryveryverylongpathnamethatdoesnotworkwithcontrolpath"
--        deployer.succeed(f"mkdir -p {tmp_dir}")
--        deployer.succeed(f"TMPDIR={tmp_dir} nixos-rebuild switch -I nixos-config=/root/configuration-1.nix --target-host root@target &>/dev/console")
--    '';
--}
-diff --git a/nixos/tests/nixos-rebuild/common.nix b/nixos/tests/nixos-rebuild/common.nix
-new file mode 100644
-index 000000000000..6f2adca821eb
---- /dev/null
-+++ b/nixos/tests/nixos-rebuild/common.nix
-@@ -0,0 +1,65 @@
-+# Shared scaffolding for the nixos-rebuild VM tests: a self-contained
-+# machine that can run `nixos-rebuild` offline against a configuration
-+# derived from its own, plus a helper to write that configuration.
-+{ hostPkgs, ... }:
-+{
-+  # TODO: remove overlay from  nixos/modules/profiles/installation-device.nix
-+  #        make it a _small package instead, then remove pkgsReadOnly = false;.
-+  node.pkgsReadOnly = false;
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd b/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
+index 305c39a2c2ac..f06669984b1b 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
+@@ -391,6 +391,14 @@ NIXOS_REBUILD_NO_SYSTEMD_RUN
+ 	If set, then *nixos-rebuild* will run without the
+ 	_systemd-run_ wrapper.
+ 
++NIXOS_REBUILD_USE_NOM
++	Enables using *nix-output-monitor* (i.e.: *nom*) to display local
++	builds, overriding the build-time default (the _useNom_ package flag).
++	Setting it to an empty value or ‘0’ disables it instead. Even when
++	enabled, *nom* is only used when it is available in PATH and stderr is
++	a terminal; otherwise plain Nix is used. Builds on a *--build-host*
++	are unaffected.
 +
-+  nodes = {
-+    machine =
-+      { lib, pkgs, ... }:
-+      {
-+        imports = [
-+          ../../modules/profiles/installation-device.nix
-+          ../../modules/profiles/base.nix
-+        ];
+ # FILES
+ 
+ /etc/nixos/system.nix
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+index 8112f3d867f8..3b80ced875de 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+@@ -4,11 +4,13 @@
+   installShellFiles,
+   mkShell,
+   nix,
++  nix-output-monitor,
+   python3,
+   python3Packages,
+   runCommand,
+   scdoc,
+   withShellFiles ? true,
++  useNom ? false,
+   # passthru.tests
+   nixosTests,
+ }:
+@@ -41,12 +43,16 @@ python3Packages.buildPythonApplication rec {
+     # next reboot.
+     # The binary will be included in the wrapper for Python.
+     (lib.getBin nix)
+-  ];
++  ]
++  # For the same reason, pin nix-output-monitor when its use is enabled at
++  # build time, instead of picking up an ambient one from the PATH.
++  ++ lib.optionals useNom [ (lib.getBin nix-output-monitor) ];
+ 
+   postPatch = ''
+     substituteInPlace nixos_rebuild/constants.py \
+       --subst-var-by executable ${executable} \
+-      --subst-var-by withShellFiles ${lib.boolToString withShellFiles}
++      --subst-var-by withShellFiles ${lib.boolToString withShellFiles} \
++      --subst-var-by useNom ${lib.boolToString useNom}
+   '';
+ 
+   postInstall = lib.optionalString withShellFiles ''
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py
+index 88f59111669f..073741486563 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/constants.py
+@@ -1,4 +1,5 @@
+ # mypy: disable-error-code=comparison-overlap
++import os
+ from typing import Final
+ 
+ # Build-time flags
+@@ -8,3 +9,11 @@ EXECUTABLE: Final[str] = "@executable@"
+ # Use either `== "true"` if the default (e.g.: `python -m nixos_rebuild`) is
+ # `False` or `!= "false"` if the default is `True`
+ WITH_SHELL_FILES: Final[bool] = "@withShellFiles@" == "true"
++# Whether using nix-output-monitor for builds is enabled: the
++# NIXOS_REBUILD_USE_NOM environment variable if set (empty and "0" meaning
++# false), the build-time flag otherwise
++USE_NOM: Final[bool] = (
++    env not in ("", "0")
++    if (env := os.environ.get("NIXOS_REBUILD_USE_NOM")) is not None
++    else "@useNom@" == "true"
++)
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index 5a4be4d1a557..bad7a8572d07 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -1,6 +1,7 @@
+ import json
+ import logging
+ import os
++import shutil
+ import sys
+ import textwrap
+ import uuid
+@@ -51,17 +52,31 @@ SWITCH_TO_CONFIGURATION_CMD_PREFIX: Final = [
+ logger: Final = logging.getLogger(__name__)
+ 
+ 
++def use_nix_or_nom(nix_cmd: str, nom_cmd: str, use_nom: bool) -> str:
++    """Select between plain Nix and nix-output-monitor for a build.
 +
-+        nix.settings = {
-+          substituters = lib.mkForce [ ];
-+          hashed-mirrors = null;
-+          connect-timeout = 1;
-+        };
++    nix-output-monitor is never a dependency of this package; even when its
++    use is enabled, it is only picked up when it is already in PATH, and only
++    when stderr is a terminal (it draws its build tree there).
++    """
++    if use_nom and sys.stderr.isatty() and shutil.which(nom_cmd) is not None:
++        logger.debug("using %s from PATH to monitor the build", nom_cmd)
++        return nom_cmd
++    return nix_cmd
 +
-+        system.includeBuildDependencies = true;
 +
-+        system.extraDependencies = [
-+          # Not part of the initial build apparently?
-+          pkgs.grub2
-+        ];
+ def build(
+     attr: str,
+     build_attr: BuildAttr,
+     build_flags: Args | None = None,
++    use_nom: bool = False,
+ ) -> Path:
+     """Build NixOS attribute using classic Nix.
+ 
+     Returns the built attribute as path.
+     """
+     run_args = [
+-        "nix-build",
++        use_nix_or_nom("nix-build", "nom-build", use_nom),
+         build_attr.path,
+         "--attr",
+         build_attr.to_attr(attr),
+@@ -75,15 +90,16 @@ def build_flake(
+     attr: str,
+     flake: Flake,
+     flake_build_flags: Args | None = None,
++    use_nom: bool = False,
+ ) -> Path:
+     """Build NixOS attribute using Flakes.
+ 
+     Returns the built attribute as path.
+     """
+     run_args = [
+-        "nix",
+-        *FLAKE_FLAGS,
++        use_nix_or_nom("nix", "nom", use_nom),
+         "build",
++        *FLAKE_FLAGS,
+         "--print-out-paths",
+         flake.to_attr(attr),
+         *dict_to_flags(flake_build_flags),
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
+index 9994941ebb4d..46af4ab49a73 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
+@@ -7,7 +7,7 @@ from pathlib import Path
+ from typing import Final
+ 
+ from . import nix, tmpdir
+-from .constants import EXECUTABLE
++from .constants import EXECUTABLE, USE_NOM
+ from .models import (
+     Action,
+     BuildAttr,
+@@ -42,6 +42,7 @@ def reexec(
+             grouped_nix_args.flake_build_flags
+             | grouped_nix_args.flake_eval_flags
+             | {"no_link": True},
++            use_nom=USE_NOM,
+         )
+     else:
+         build_attr = BuildAttr.from_arg(args.attr, args.file)
+@@ -49,6 +50,7 @@ def reexec(
+             NIXOS_REBUILD_ATTR,
+             build_attr,
+             grouped_nix_args.build_flags | {"no_out_link": True},
++            use_nom=USE_NOM,
+         )
+ 
+     if drv:
+@@ -151,6 +153,7 @@ def _build_system(
+     flake: Flake | None,
+     build_attr: BuildAttr,
+     grouped_nix_args: GroupedNixArgs,
++    use_nom: bool,
+ ) -> Path:
+     dry_run = action == Action.DRY_BUILD
+     # actions that we will not add a /result symlink in CWD
+@@ -175,6 +178,7 @@ def _build_system(
+                 flake_build_flags={"no_link": no_link, "dry_run": dry_run}
+                 | grouped_nix_args.flake_build_flags
+                 | grouped_nix_args.flake_eval_flags,
++                use_nom=use_nom,
+             )
+         case (Remote(_), None):
+             path_to_config = nix.build_remote(
+@@ -191,6 +195,7 @@ def _build_system(
+                 build_attr,
+                 build_flags={"no_out_link": no_link, "dry_run": dry_run}
+                 | grouped_nix_args.build_flags,
++                use_nom=use_nom,
+             )
+ 
+     # In dry_run mode there is nothing to copy
+@@ -318,6 +323,7 @@ def build_and_activate_system(
+             flake=flake,
+             build_attr=build_attr,
+             grouped_nix_args=grouped_nix_args,
++            use_nom=USE_NOM,
+         )
+ 
+     if target_host is not None and not args.rollback:
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+index 12bacafba8d5..7a9d356c30ce 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+@@ -344,9 +344,9 @@ def test_execute_nix_build(mock_run: Mock, tmp_path: Path) -> None:
+             call(
+                 [
+                     "nix",
++                    "build",
+                     "--extra-experimental-features",
+                     "nix-command flakes",
+-                    "build",
+                     "--print-out-paths",
+                     '/path/to/config#nixosConfigurations."hostname".config.system.build.toplevel',
+                     "--no-link",
+@@ -476,9 +476,9 @@ def test_execute_nix_build_image_flake(mock_run: Mock, tmp_path: Path) -> None:
+             call(
+                 [
+                     "nix",
++                    "build",
+                     "--extra-experimental-features",
+                     "nix-command flakes",
+-                    "build",
+                     "--print-out-paths",
+                     '/path/to/config#nixosConfigurations."hostname".config.system.build.images.azure',
+                 ],
+@@ -552,9 +552,9 @@ def test_execute_nix_switch_flake(mock_run: Mock, tmp_path: Path) -> None:
+             call(
+                 [
+                     "nix",
++                    "build",
+                     "--extra-experimental-features",
+                     "nix-command flakes",
+-                    "build",
+                     "--print-out-paths",
+                     '/path/to/config#nixosConfigurations."hostname".config.system.build.toplevel',
+                     "--no-link",
+@@ -901,9 +901,9 @@ def test_execute_nix_switch_flake_target_host(
+             call(
+                 [
+                     "nix",
++                    "build",
+                     "--extra-experimental-features",
+                     "nix-command flakes",
+-                    "build",
+                     "--print-out-paths",
+                     '/path/to/config#nixosConfigurations."hostname".config.system.build.toplevel',
+                     "--no-link",
+@@ -1341,9 +1341,9 @@ def test_execute_test_flake(mock_run: Mock, tmp_path: Path) -> None:
+             call(
+                 [
+                     "nix",
++                    "build",
+                     "--extra-experimental-features",
+                     "nix-command flakes",
+-                    "build",
+                     "--print-out-paths",
+                     'github:user/repo#nixosConfigurations."hostname".config.system.build.toplevel',
+                     "--no-link",
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index 848a09bb742b..49ddfafaa62d 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -19,6 +19,78 @@ from .helpers import get_qualified_name
+ SUDO = e.SudoElevator()
+ 
+ 
++@patch("shutil.which", autospec=True)
++def test_use_nix_or_nom(mock_which: Mock, monkeypatch: MonkeyPatch) -> None:
++    mock_stderr = Mock(spec=sys.stderr)
++    monkeypatch.setattr(sys, "stderr", mock_stderr)
 +
-+        system.switch.enable = true;
++    mock_stderr.isatty.return_value = True
++    mock_which.return_value = "/path/to/nom-build"
++    assert n.use_nix_or_nom("nix-build", "nom-build", use_nom=True) == "nom-build"
++    assert n.use_nix_or_nom("nix-build", "nom-build", use_nom=False) == "nix-build"
 +
-+        virtualisation = {
-+          cores = 2;
-+          memorySize = 4096;
-+        };
-+      };
-+  };
++    # fall back to plain Nix when nom is not in PATH
++    mock_which.return_value = None
++    assert n.use_nix_or_nom("nix-build", "nom-build", use_nom=True) == "nix-build"
 +
-+  # Writes a configuration.nix for use inside the machine: `extraConfig` is
-+  # spliced into a configuration matching the machine's own, so that
-+  # `nixos-rebuild` can rebuild it without network access.
-+  _module.args.mkConfigFile =
-+    extraConfig:
-+    hostPkgs.writeText "configuration.nix" # nix
-+      ''
-+        { lib, pkgs, ... }: {
-+          imports = [
-+            ./hardware-configuration.nix
-+            <nixpkgs/nixos/modules/testing/test-instrumentation.nix>
-+          ];
++    # fall back to plain Nix when stderr is not a terminal
++    mock_stderr.isatty.return_value = False
++    mock_which.return_value = "/path/to/nom-build"
++    assert n.use_nix_or_nom("nix-build", "nom-build", use_nom=True) == "nix-build"
 +
-+          boot.loader.grub = {
-+            enable = true;
-+            device = "/dev/vda";
-+            forceInstall = true;
-+          };
 +
-+          documentation.enable = false;
++@patch("sys.stderr.isatty", return_value=True)
++@patch("shutil.which", autospec=True, return_value="/path/to/nom-build")
++@patch(
++    get_qualified_name(n.run_wrapper, n),
++    autospec=True,
++    return_value=CompletedProcess([], 0, stdout=" \n/path/to/file\n "),
++)
++def test_build_with_nom(mock_run: Mock, mock_which: Mock, mock_isatty: Mock) -> None:
++    assert n.build(
++        "config.system.build.attr",
++        m.BuildAttr("<nixpkgs/nixos>", None),
++        use_nom=True,
++    ) == Path("/path/to/file")
++    mock_run.assert_called_with(
++        ["nom-build", "<nixpkgs/nixos>", "--attr", "config.system.build.attr"],
++        stdout=PIPE,
++    )
 +
-+        ${extraConfig}
-+        }
-+      '';
-+}
-diff --git a/nixos/tests/nixos-rebuild/specialisations.nix b/nixos/tests/nixos-rebuild/specialisations.nix
-new file mode 100644
-index 000000000000..5bc67e8eec05
---- /dev/null
-+++ b/nixos/tests/nixos-rebuild/specialisations.nix
-@@ -0,0 +1,81 @@
-+{ mkConfigFile, ... }:
-+{
-+  name = "nixos-rebuild-specialisations";
 +
-+  imports = [ ./common.nix ];
++@patch("sys.stderr.isatty", return_value=True)
++@patch("shutil.which", autospec=True, return_value="/path/to/nom")
++@patch(
++    get_qualified_name(n.run_wrapper, n),
++    autospec=True,
++    return_value=CompletedProcess([], 0, stdout=" \n/path/to/file\n "),
++)
++def test_build_flake_with_nom(
++    mock_run: Mock,
++    mock_which: Mock,
++    mock_isatty: Mock,
++    monkeypatch: MonkeyPatch,
++    tmpdir: Path,
++) -> None:
++    monkeypatch.chdir(tmpdir)
++    flake = m.Flake.parse("/flake.nix#hostname")
 +
-+  testScript =
-+    let
-+      configFile = mkConfigFile ''
-+        environment.systemPackages = [
-+          (pkgs.writeShellScriptBin "parent" "")
-+        ];
++    assert n.build_flake("config.system.build.toplevel", flake, use_nom=True) == Path(
++        "/path/to/file"
++    )
++    mock_run.assert_called_with(
++        [
++            "nom",
++            "build",
++            "--extra-experimental-features",
++            "nix-command flakes",
++            "--print-out-paths",
++            '/flake.nix#nixosConfigurations."hostname".config.system.build.toplevel',
++        ],
++        stdout=PIPE,
++    )
 +
-+        specialisation.foo = {
-+          inheritParentConfig = true;
 +
-+          configuration = { ... }: {
-+            environment.systemPackages = [
-+              (pkgs.writeShellScriptBin "foo" "")
-+            ];
-+          };
-+        };
-+
-+        specialisation.bar = {
-+          inheritParentConfig = true;
-+
-+          configuration = { ... }: {
-+            environment.systemPackages = [
-+              (pkgs.writeShellScriptBin "bar" "")
-+            ];
-+          };
-+        };
-+      '';
-+    in
-+    # python
-+    ''
-+      machine.start()
-+      machine.succeed("udevadm settle")
-+      machine.wait_for_unit("multi-user.target")
-+
-+      machine.succeed("nixos-generate-config")
-+      machine.copy_from_host(
-+          "${configFile}",
-+          "/etc/nixos/configuration.nix",
-+      )
-+
-+      with subtest("Switch to the base system"):
-+          machine.succeed("nixos-rebuild switch")
-+          machine.succeed("parent")
-+          machine.fail("foo")
-+          machine.fail("bar")
-+
-+      with subtest("Switch from base system into a specialization"):
-+          machine.succeed("nixos-rebuild switch --specialisation foo")
-+          machine.succeed("parent")
-+          machine.succeed("foo")
-+          machine.fail("bar")
-+
-+      with subtest("Switch from specialization into another specialization"):
-+          machine.succeed("nixos-rebuild switch -c bar")
-+          machine.succeed("parent")
-+          machine.fail("foo")
-+          machine.succeed("bar")
-+
-+      with subtest("Switch from specialization into the base system"):
-+          machine.succeed("nixos-rebuild switch")
-+          machine.succeed("parent")
-+          machine.fail("foo")
-+          machine.fail("bar")
-+
-+      with subtest("Switch into specialization using `nixos-rebuild test`"):
-+          machine.succeed("nixos-rebuild test --specialisation foo")
-+          machine.succeed("parent")
-+          machine.succeed("foo")
-+          machine.fail("bar")
-+
-+      with subtest("Make sure nonsense command combinations are forbidden"):
-+          machine.fail("nixos-rebuild boot --specialisation foo")
-+          machine.fail("nixos-rebuild boot -c foo")
-+    '';
-+}
-diff --git a/nixos/tests/nixos-rebuild/store-path.nix b/nixos/tests/nixos-rebuild/store-path.nix
-new file mode 100644
-index 000000000000..8c0c448237ab
---- /dev/null
-+++ b/nixos/tests/nixos-rebuild/store-path.nix
-@@ -0,0 +1,51 @@
-+{ mkConfigFile, ... }:
-+{
-+  name = "nixos-rebuild-store-path";
-+
-+  imports = [ ./common.nix ];
-+
-+  testScript =
-+    let
-+      configFile =
-+        hostname:
-+        mkConfigFile ''
-+          networking.hostName = "${hostname}";
-+        '';
-+    in
-+    # python
-+    ''
-+      machine.start()
-+      machine.succeed("udevadm settle")
-+      machine.wait_for_unit("multi-user.target")
-+
-+      machine.succeed("nixos-generate-config")
-+
-+      with subtest("Build configuration without switching"):
-+          machine.copy_from_host(
-+              "${configFile "store-path-test"}",
-+              "/etc/nixos/configuration.nix",
-+          )
-+          store_path = machine.succeed("nix-build '<nixpkgs/nixos>' -A system --no-out-link").strip()
-+          machine.succeed(f"test -f {store_path}/nixos-version")
-+
-+      with subtest("Switch using --store-path"):
-+          machine.succeed(f"nixos-rebuild switch --store-path {store_path}")
-+          hostname = machine.succeed("cat /etc/hostname").strip()
-+          assert hostname == "store-path-test", f"Expected hostname 'store-path-test', got '{hostname}'"
-+
-+      with subtest("Test using --store-path"):
-+          machine.copy_from_host(
-+              "${configFile "store-path-test-2"}",
-+              "/etc/nixos/configuration.nix",
-+          )
-+          store_path_2 = machine.succeed("nix-build '<nixpkgs/nixos>' -A system --no-out-link").strip()
-+          machine.succeed(f"nixos-rebuild test --store-path {store_path_2}")
-+          hostname = machine.succeed("cat /etc/hostname").strip()
-+          assert hostname == "store-path-test-2", f"Expected hostname 'store-path-test-2', got '{hostname}'"
-+
-+      with subtest("Ensure --store-path rejects invalid combinations"):
-+          machine.fail(f"nixos-rebuild switch --store-path {store_path} --rollback")
-+          machine.fail(f"nixos-rebuild switch --store-path {store_path} --flake .")
-+          machine.fail(f"nixos-rebuild build --store-path {store_path}")
-+    '';
-+}
-diff --git a/nixos/tests/nixos-rebuild/target-host.nix b/nixos/tests/nixos-rebuild/target-host.nix
-new file mode 100644
-index 000000000000..c2e9e3951c39
---- /dev/null
-+++ b/nixos/tests/nixos-rebuild/target-host.nix
-@@ -0,0 +1,198 @@
-+{ hostPkgs, ... }:
-+{
-+  name = "nixos-rebuild-target-host";
-+
-+  # TODO: remove overlay from  nixos/modules/profiles/installation-device.nix
-+  #        make it a _small package instead, then remove pkgsReadOnly = false;.
-+  node.pkgsReadOnly = false;
-+
-+  nodes = {
-+    deployer =
-+      { lib, pkgs, ... }:
-+      let
-+        inherit (import ../ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
-+      in
-+      {
-+        imports = [ ../../modules/profiles/installation-device.nix ];
-+
-+        nix.settings = {
-+          substituters = lib.mkForce [ ];
-+          hashed-mirrors = null;
-+          connect-timeout = 1;
-+        };
-+
-+        system.includeBuildDependencies = true;
-+        # Needed so the offline build of the target config succeeds.
-+        system.extraDependencies = [ pkgs.polkit-stdin-agent ];
-+
-+        virtualisation = {
-+          cores = 2;
-+          memorySize = 3072;
-+        };
-+
-+        system.build.privateKey = snakeOilPrivateKey;
-+        system.build.publicKey = snakeOilPublicKey;
-+        system.switch.enable = true;
-+
-+        services.getty.autologinUser = lib.mkForce "root";
-+      };
-+
-+    target =
-+      { nodes, lib, ... }:
-+      let
-+        targetConfig = {
-+          documentation.enable = false;
-+          services.openssh.enable = true;
-+
-+          users.users.root.openssh.authorizedKeys.keys = [ nodes.deployer.system.build.publicKey ];
-+          users.users.alice.openssh.authorizedKeys.keys = [ nodes.deployer.system.build.publicKey ];
-+          users.users.bob.openssh.authorizedKeys.keys = [ nodes.deployer.system.build.publicKey ];
-+
-+          users.users.alice.extraGroups = [ "wheel" ];
-+          users.users.bob.extraGroups = [ "wheel" ];
-+
-+          # Needed for --elevate=run0. NixOS's default polkit admin rule is
-+          # `unix-group:wheel`, so bob (in wheel) can authenticate with his
-+          # own password via polkit-stdin-agent.
-+          system.tools.nixos-rebuild.enableRun0Elevation = true;
-+
-+          # Disable sudo for root to ensure sudo isn't called without `--sudo`
-+          security.sudo.extraRules = lib.mkForce [
-+            {
-+              groups = [ "wheel" ];
-+              commands = [ { command = "ALL"; } ];
-+            }
-+            {
-+              users = [ "alice" ];
-+              commands = [
-+                {
-+                  command = "ALL";
-+                  options = [ "NOPASSWD" ];
-+                }
-+              ];
-+            }
-+          ];
-+
-+          nix.settings.trusted-users = [ "@wheel" ];
-+        };
-+      in
-+      {
-+        imports = [ ../common/user-account.nix ];
-+
-+        config = lib.mkMerge [
-+          targetConfig
-+          {
-+            system.build = {
-+              inherit targetConfig;
-+            };
-+            system.switch.enable = true;
-+
-+            networking.hostName = "target";
-+          }
-+        ];
-+      };
-+  };
-+
-+  testScript =
-+    { nodes, ... }:
-+    let
-+      sshConfig = builtins.toFile "ssh.conf" ''
-+        UserKnownHostsFile=/dev/null
-+        StrictHostKeyChecking=no
-+      '';
-+
-+      targetConfigJSON = hostPkgs.writeText "target-configuration.json" (
-+        builtins.toJSON nodes.target.system.build.targetConfig
-+      );
-+
-+      targetNetworkJSON = hostPkgs.writeText "target-network.json" (
-+        builtins.toJSON nodes.target.system.build.networkConfig
-+      );
-+
-+      configFile =
-+        hostname:
-+        hostPkgs.writeText "configuration.nix" # nix
-+          ''
-+            { lib, modulesPath, ... }: {
-+              imports = [
-+                (modulesPath + "/virtualisation/qemu-vm.nix")
-+                (modulesPath + "/testing/test-instrumentation.nix")
-+                (modulesPath + "/../tests/common/user-account.nix")
-+                (lib.modules.importJSON ./target-configuration.json)
-+                (lib.modules.importJSON ./target-network.json)
-+                ./hardware-configuration.nix
-+              ];
-+
-+              boot.loader.grub = {
-+                enable = true;
-+                device = "/dev/vda";
-+                forceInstall = true;
-+              };
-+
-+              # this will be asserted
-+              networking.hostName = "${hostname}";
-+            }
-+          '';
-+    in
-+    # python
-+    ''
-+      start_all()
-+      target.wait_for_open_port(22)
-+
-+      deployer.wait_until_succeeds("ping -c1 target")
-+      deployer.succeed("install -Dm 600 ${nodes.deployer.system.build.privateKey} ~root/.ssh/id_ecdsa")
-+      deployer.succeed("install ${sshConfig} ~root/.ssh/config")
-+
-+      target.succeed("nixos-generate-config")
-+      deployer.succeed("scp alice@target:/etc/nixos/hardware-configuration.nix /root/hardware-configuration.nix")
-+
-+      deployer.copy_from_host("${configFile "config-1-deployed"}", "/root/configuration-1.nix")
-+      deployer.copy_from_host("${configFile "config-2-deployed"}", "/root/configuration-2.nix")
-+      deployer.copy_from_host("${configFile "config-3-deployed"}", "/root/configuration-3.nix")
-+      deployer.copy_from_host("${configFile "config-4-deployed"}", "/root/configuration-4.nix")
-+      deployer.copy_from_host("${targetNetworkJSON}", "/root/target-network.json")
-+      deployer.copy_from_host("${targetConfigJSON}", "/root/target-configuration.json")
-+
-+      # Ensure sudo is disabled for root
-+      target.fail("sudo true")
-+
-+      # This test also ensures that sudo is not called without --sudo
-+      with subtest("Deploy to root@target"):
-+        deployer.succeed("nixos-rebuild switch -I nixos-config=/root/configuration-1.nix --target-host root@target &>/dev/console")
-+        target_hostname = deployer.succeed("ssh alice@target cat /etc/hostname").rstrip()
-+        assert target_hostname == "config-1-deployed", f"{target_hostname=}"
-+
-+      with subtest("Deploy to alice@target with passwordless sudo"):
-+        deployer.succeed("nixos-rebuild switch -I nixos-config=/root/configuration-2.nix --target-host alice@target --sudo &>/dev/console")
-+        target_hostname = deployer.succeed("ssh alice@target cat /etc/hostname").rstrip()
-+        assert target_hostname == "config-2-deployed", f"{target_hostname=}"
-+
-+      with subtest("Deploy to bob@target with password-based sudo"):
-+        deployer.wait_for_unit("multi-user.target")
-+        deployer.send_chars("nixos-rebuild switch -I nixos-config=/root/configuration-3.nix --target-host bob@target --ask-sudo-password\n")
-+        deployer.wait_until_tty_matches("1", "password for bob")
-+        deployer.send_chars("${nodes.target.users.users.bob.password}\n")
-+        deployer.wait_until_tty_matches("1", "Done. The new configuration is /nix/store/.*config-3-deployed")
-+        target_hostname = deployer.succeed("ssh alice@target cat /etc/hostname").rstrip()
-+        assert target_hostname == "config-3-deployed", f"{target_hostname=}"
-+
-+      with subtest("Deploy to bob@target with run0 and password"):
-+        # polkit-stdin-agent registers an agent for systemd-run on the
-+        # target and answers the PAM conversation with the password we
-+        # supply locally. The agent is resolved on the target from
-+        # <toplevel>/sw/bin (see Run0Elevator._remote_agent_argv).
-+        deployer.send_chars("nixos-rebuild switch -I nixos-config=/root/configuration-4.nix --target-host bob@target --elevate=run0 --ask-elevate-password\n")
-+        deployer.wait_until_tty_matches("1", "\\[run0\\] password for bob@target")
-+        deployer.send_chars("${nodes.target.users.users.bob.password}\n")
-+        deployer.wait_until_tty_matches("1", "Done. The new configuration is /nix/store/.*config-4-deployed")
-+        target_hostname = deployer.succeed("ssh alice@target cat /etc/hostname").rstrip()
-+        assert target_hostname == "config-4-deployed", f"{target_hostname=}"
-+        # The target-arch agent is reachable at the stable sw/bin path.
-+        target.succeed("test -x /run/current-system/sw/bin/polkit-stdin-agent")
-+
-+      with subtest("Deploy works with very long TMPDIR"):
-+        tmp_dir = "/var/folder/veryveryveryveryverylongpathnamethatdoesnotworkwithcontrolpath"
-+        deployer.succeed(f"mkdir -p {tmp_dir}")
-+        deployer.succeed(f"TMPDIR={tmp_dir} nixos-rebuild switch -I nixos-config=/root/configuration-1.nix --target-host root@target &>/dev/console")
-+    '';
-+}
+ @patch(
+     get_qualified_name(n.run_wrapper, n),
+     autospec=True,
+@@ -68,9 +140,9 @@ def test_build_flake(mock_run: Mock, monkeypatch: MonkeyPatch, tmpdir: Path) ->
+     mock_run.assert_called_with(
+         [
+             "nix",
++            "build",
+             "--extra-experimental-features",
+             "nix-command flakes",
+-            "build",
+             "--print-out-paths",
+             '/flake.nix#nixosConfigurations."hostname".config.system.build.toplevel',
+             "--no-link",
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_services.py
+index 6bd823b1d48d..f49b88a3caba 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_services.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_services.py
+@@ -11,6 +11,7 @@ import nixos_rebuild.services as s
+ from .helpers import get_qualified_name
+ 
+ 
++@patch.object(s, "USE_NOM", False)
+ @patch.dict(os.environ, {}, clear=True)
+ @patch("os.execve", autospec=True)
+ @patch(get_qualified_name(n.nix.run_wrapper, n.nix), autospec=True)
+@@ -39,6 +40,7 @@ def test_reexec(
+                 s.NIXOS_REBUILD_ATTR,
+                 n.models.BuildAttr(ANY, ANY),
+                 {"build": True, "no_out_link": True},
++                use_nom=False,
+             )
+         ]
+     )
+@@ -67,6 +69,7 @@ def test_reexec(
+     )
+ 
+ 
++@patch.object(s, "USE_NOM", False)
+ @patch.dict(os.environ, {}, clear=True)
+ @patch("os.execve", autospec=True)
+ @patch(get_qualified_name(s.nix.build_flake), autospec=True)
+@@ -90,6 +93,7 @@ def test_reexec_flake(
+         s.NIXOS_REBUILD_ATTR,
+         n.models.Flake(ANY, ANY),
+         {"flake_build": True, "flake_eval": True, "no_link": True},
++        use_nom=False,
+     )
+     # do not exec if there is no new version
+     mock_execve.assert_not_called()
