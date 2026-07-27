@@ -1,55 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/48] python3Packages.wheel: enable structuredAttrs, use finalAttrs
-Date: Mon, 27 Jul 2026 10:42:34 +0000
-Message-ID: <546248.patch.f74bc2cddfbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/48] python3Packages.certifi: enable structuredAttrs
+Date: Mon, 27 Jul 2026 10:42:35 +0000
+Message-ID: <546248.patch.d4f6f25d8643@nixpkgs.nixlore.dev>
 In-Reply-To: <546248@nixpkgs.nixlore.dev>
 References: <546248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/f74bc2cddfbec8662bbff6b28754b0760cfca408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/d4f6f25d8643bb14b859f6bd5d3c76e63d77a32d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wheel/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/certifi/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
-index 26d34354d33c..154258d1c191 100644
---- a/pkgs/development/python-modules/wheel/default.nix
-+++ b/pkgs/development/python-modules/wheel/default.nix
-@@ -5,7 +5,7 @@
-   flit-core,
- }:
+diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
+index ef37d8952751..efb6e20ce264 100644
+--- a/pkgs/development/python-modules/certifi/default.nix
++++ b/pkgs/development/python-modules/certifi/default.nix
+@@ -41,6 +41,8 @@ buildPythonPackage (finalAttrs: {
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "wheel";
-   version = "0.47.0";
-   pyproject = true;
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = "wheel";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-/5OxFySesdsFsuUbhdhcgFPsry8RSy5ZshG0TWGncVY=";
-   };
- 
-@@ -24,6 +24,8 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "wheel" ];
+   pythonImportsCheck = [ "certifi" ];
  
 +  __structuredAttrs = true;
 +
    meta = {
-     homepage = "https://github.com/pypa/wheel";
-     description = "Built-package format for Python";
-@@ -43,4 +45,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ siriobalmelli ];
-   };
--}
-+})
+     homepage = "https://github.com/certifi/python-certifi";
+     description = "Python package for providing Mozilla's CA Bundle";
