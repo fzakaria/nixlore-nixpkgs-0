@@ -1,23 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pythonMetadataCheckHook: add pythonMetadataCheckName escape-hatch
-Date: Mon, 27 Jul 2026 14:50:03 +0000
-Message-ID: <546295.c5092847882@nixpkgs.nixlore.dev>
-In-Reply-To: <546295@nixpkgs.nixlore.dev>
-References: <546295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.10.2 -> 0.11.0
+Date: Mon, 27 Jul 2026 14:50:06 +0000
+Message-ID: <546262.r4788313549@nixpkgs.nixlore.dev>
+In-Reply-To: <546262@nixpkgs.nixlore.dev>
+References: <546262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546295#issuecomment-5092847882
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546262#pullrequestreview-4788313549
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Right but is there a good reason to do so for python3Packages, where you always need to choose your variant inside overrideScope?
+## Pull request overview
 
-I dislike attributes like pytorchWithCuda. But often i check when i apply a change in `config` or with an override whether it actually worked, by for example inspecting the updated pname. IMO a mismatch between the pname and attrname is not a big deal
+This PR updates the `open-webui` Nix package to upstream release `0.11.0`, refreshing source hashes and aligning both frontend (npm/Pyodide) and backend (Python) dependencies with upstream changes.
 
-> But I definitely want to keep the commit making variables local.
+**Changes:**
+- Bump `open-webui` from `0.10.2` to `0.11.0` and update the `fetchFromGitHub` hash accordingly.
+- Update frontend build inputs: npm dependency hash and Pyodide version/hash.
+- Refresh Python runtime dependencies to match upstream migrations (notably `python-jose -> joserfc` and `rapidocr-onnxruntime -> rapidocr`) and add new dependencies.
 
-alternative here
+---
 
-* https://github.com/NixOS/nixpkgs/pull/546328
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
