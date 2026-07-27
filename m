@@ -1,27 +1,29 @@
-From: "bjsowa" <bjsowa@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysconfig: init at 1.28.0.4712
-Date: Mon, 27 Jul 2026 17:38:06 +0000
-Message-ID: <544280.rc3659547099@nixpkgs.nixlore.dev>
-In-Reply-To: <544280.rc3648639846@nixpkgs.nixlore.dev>
-References: <544280@nixpkgs.nixlore.dev> <544280.rc3648639846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slskd: 0.24.5 -> 0.26.0
+Date: Mon, 27 Jul 2026 18:43:45 +0000
+Message-ID: <544340.rc3659979687@nixpkgs.nixlore.dev>
+In-Reply-To: <544340.rc3659506565@nixpkgs.nixlore.dev>
+References: <544340@nixpkgs.nixlore.dev> <544340.rc3659506565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544280#discussion_r3659547099
-X-GitHub-Login: bjsowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544340#discussion_r3659979687
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/sysconfig/package.nix b/pkgs/by-name/sy/sysconfig/package.nix
-> @@ -0,0 +1,178 @@
+> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+> @@ -31,32 +31,26 @@
 > [...]
-> +      cd $TMPDIR
-> +      ./sysconfig-setup.run \
-> +        --mode unattended \
-> +        --prefix $out/opt/sysconfig \
-> +        --debuglevel 4 \
-> +        --debugtrace $TMPDIR/sysconfig_install_debug.log
-> +
-> +      mkdir -p $out/bin
+>  - `databricks-cli` has been updated from `0.290.2` to `1.x.x`, the first major release. OAuth tokens for interactive logins (`auth_type = databricks-cli`) are now stored in the OS-native secure store by default (Secret Service on Linux) instead of `~/.databricks/token-cache.json`; cached tokens from older versions are not migrated, so run `databricks auth login` once per profile after upgrading. To keep the previous file-backed storage, set `DATABRICKS_AUTH_STORAGE=plaintext` or add `auth_storage = plaintext` under `[__settings__]` in `~/.databrickscfg`. Additionally, the `vector_search_endpoints` DABs resource renamed `min_qps` to `target_qps` (and the `vector-search-endpoints` command renamed `--min-qps` to `--target-qps`). See the [upstream changelog](https://github.com/databricks/cli/blob/main/CHANGELOG.md) for details.
+>  
+>  - `hurl` has been updated to `8.x.x` which has some breaking changes. See [upstream changelog](https://github.com/Orange-OpenSource/hurl/releases/tag/8.0.0) for details.
+>  
+>  - `gotosocial` has been updated to 0.22.0. This release contains a very long database migration, which should not be cancelled or interrupted under any circumstances.
+>   -  Postgres users: Following the migration, if you encounter slowdown on Postgres specifically (ie., timing out while loading timelines) you may need to run some manual database maintenance steps. Please check https://docs.gotosocial.org/en/stable/admin/database_maintenance/#postgres.
+>  
+> +- `slskd` has been updated to v0.25.0, which includes breaking changes to `global` option renamed to `transfers`. Please review the [changelog](https://github.com/slskd/slskd/releases#release-0.25.0)
 
-Or did you mean only the part starting from this line?
+@whispersofthedawn but actually it is 1 change, not several. And also the breaking change was introduced in release 0.25.0 not 0.26.0.
+
+Also if we later upgrade it to 0.26.1 or 0.27.0 we would not need to update this documentation again.
