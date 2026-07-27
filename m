@@ -1,47 +1,52 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.pyscf: 2.13.1 -> 2.14.0
-Date: Mon, 27 Jul 2026 12:41:14 +0000
-Message-ID: <546291.patch.d15727cb7f15@nixpkgs.nixlore.dev>
-In-Reply-To: <546291@nixpkgs.nixlore.dev>
-References: <546291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmp: fix licensing
+Date: Mon, 27 Jul 2026 12:41:15 +0000
+Message-ID: <546292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546291/commits/d15727cb7f15bb21edc72cb64e87444b0baab323
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546292
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyscf/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
-index 62db4dfa5c42..ddf32de381ed 100644
---- a/pkgs/development/python-modules/pyscf/default.nix
-+++ b/pkgs/development/python-modules/pyscf/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyscf";
--  version = "2.13.1";
-+  version = "2.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pyscf";
-     repo = "pyscf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IEgbm7sZqxKxI+VPE9IoH+BAHkNgasGmRsdDykUFCeM=";
-+    hash = "sha256-9FyiN5VrFpZ6Q4JFvNn1gVQJq4KQysiL5Sz5E+fSC5U=";
-   };
- 
-   # setup.py calls Cmake and passes the arguments in CMAKE_CONFIGURE_ARGS to cmake.
-@@ -116,6 +116,7 @@ buildPythonPackage (finalAttrs: {
-     "test_libxc_gga_deriv4"
-     "test_sacasscf_grad"
-     "test_sparse_dot"
-+    "test_set_param_named"
-   ];
- 
-   disabledTestPaths = [
+The GMP documentation says ([source](https://gmplib.org/manual/Copying)):
+>More precisely, the GNU MP library is dual licensed, under the conditions of the GNU Lesser General Public License version 3 (see COPYING.LESSERv3), or the GNU General Public License version 2 (see COPYINGv2). This is the recipient’s choice, and the recipient also has the additional option of applying later versions of these licenses.
+
+This is a small PR to implement that.  I don't think any issues could arise because this just makes the licensing more permissive.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546292
+base-commit: 61dbb6cad59b67382875d08f3f0d6f28dd81d6e0
