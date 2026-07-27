@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "attoknot" <attoknot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.general-sam: 1.0.4.post0 -> 1.0.5
-Date: Mon, 27 Jul 2026 20:37:27 +0000
-Message-ID: <545698.merged.1785184647@nixpkgs.nixlore.dev>
-In-Reply-To: <545698@nixpkgs.nixlore.dev>
-References: <545698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: 25.09.4 -> 26.08, fix build
+Date: Mon, 27 Jul 2026 20:37:38 +0000
+Message-ID: <545869.rc3660728934@nixpkgs.nixlore.dev>
+In-Reply-To: <545869.rc3660642998@nixpkgs.nixlore.dev>
+References: <545869@nixpkgs.nixlore.dev> <545869.rc3660642998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545698
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545869#discussion_r3660728934
+X-GitHub-Login: attoknot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eea64c969c887c423f6d6353ac8a5e3b214503b.
+> diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
+> @@ -289,15 +290,26 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> +          ];
+>      in
+>      ''
+>        runHook preCheck
+>        export PYTHONPATH=$PYTHONPATH:$PWD/out/pyenv/${python3.sitePackages}
+>        HOME=$TMP ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib \
+> -        pytest -p no:cacheprovider pylib/tests -k ${disabledTestsString}
+> +        pytest -p no:cacheprovider pylib/tests -k ${disabledTestsString} ${disabledTestPathssString}
+
+I wasn't sure if it was possible to set the environment variables with it. Should I just use preCheck/postCheck for that?
