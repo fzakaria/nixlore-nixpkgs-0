@@ -1,313 +1,50 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_electron-fiddle:_0.37.2_=E2=86=92_0.40.1?=
-Date: Mon, 27 Jul 2026 23:30:23 +0000
-Message-ID: <546482.patch.434a2eb95357@nixpkgs.nixlore.dev>
-In-Reply-To: <546482@nixpkgs.nixlore.dev>
-References: <546482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] byzanz: fix version, homepage
+Date: Mon, 27 Jul 2026 23:30:48 +0000
+Message-ID: <546483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546482/commits/434a2eb953579e095bf4dd2ff9f78e4d18547828
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546483
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- .../el/electron-fiddle/bump-yauzl.patch       | 90 ++++++++++---------
- .../el/electron-fiddle/missing-hashes.json    | 56 ++++++++++++
- pkgs/by-name/el/electron-fiddle/package.nix   | 42 ++++++---
- .../yarn-metadata-version.patch               | 13 +++
- 4 files changed, 144 insertions(+), 57 deletions(-)
- create mode 100644 pkgs/by-name/el/electron-fiddle/missing-hashes.json
- create mode 100644 pkgs/by-name/el/electron-fiddle/yarn-metadata-version.patch
+## Things done
 
-diff --git a/pkgs/by-name/el/electron-fiddle/bump-yauzl.patch b/pkgs/by-name/el/electron-fiddle/bump-yauzl.patch
-index d1bdf7b757c2..97c8207b0fa3 100644
---- a/pkgs/by-name/el/electron-fiddle/bump-yauzl.patch
-+++ b/pkgs/by-name/el/electron-fiddle/bump-yauzl.patch
-@@ -1,61 +1,65 @@
- diff --git a/package.json b/package.json
--index 7e49e7a..ab5c306 100644
-+index f69931cc..3963bbb6 100644
- --- a/package.json
- +++ b/package.json
--@@ -166,6 +166,7 @@
-+@@ -156,6 +156,7 @@
-      ]
-    },
-    "resolutions": {
- +    "yauzl": "^3.3.1",
--     "@electron-forge/maker-base": "7.8.1",
--     "@electron-forge/shared-types": "7.8.1"
--   }
-+     "@electron-forge/maker-base": "8.0.0-alpha.9",
-+     "@electron-forge/shared-types": "8.0.0-alpha.9",
-+     "electron-windows-msix@npm:^2.0.4": "patch:electron-windows-msix@npm%3A2.0.4#~/.yarn/patches/electron-windows-msix-npm-2.0.4-954aec946e.patch"
- diff --git a/yarn.lock b/yarn.lock
--index a4d91bb..8ae6ff9 100644
-+index 365f8b4d..b805b8af 100644
- --- a/yarn.lock
- +++ b/yarn.lock
--@@ -3653,11 +3653,6 @@ browserslist@^4.21.10:
--     node-releases "^2.0.18"
--     update-browserslist-db "^1.1.0"
-+@@ -4146,13 +4146,6 @@ __metadata:
-+   languageName: node
-+   linkType: hard
-  
---buffer-crc32@~0.2.3:
---  version "0.2.13"
---  resolved "https://registry.npmjs.org/buffer-crc32/-/buffer-crc32-0.2.13.tgz"
---  integrity sha512-VO9Ht/+p3SN7SKWqcrgEzjGbRSJYTx+Q1pTQC0wrWqHx0vpJraQ6GtHx8tvcg1rlK1byhU5gccxgOgj7B0TDkQ==
-+-"buffer-crc32@npm:~0.2.3":
-+-  version: 0.2.13
-+-  resolution: "buffer-crc32@npm:0.2.13"
-+-  checksum: 10c0/cb0a8ddf5cf4f766466db63279e47761eb825693eeba6a5a95ee4ec8cb8f81ede70aa7f9d8aeec083e781d47154290eb5d4d26b3f7a465ec57fb9e7d59c47150
-+-  languageName: node
-+-  linkType: hard
- -
-- buffer-from@^1.0.0:
--   version "1.1.2"
--   resolved "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz"
--@@ -5746,13 +5741,6 @@ faye-websocket@^0.11.3:
--   dependencies:
--     websocket-driver ">=0.5.1"
-+ "buffer-from@npm:^1.0.0":
-+   version: 1.1.2
-+   resolution: "buffer-from@npm:1.1.2"
-+@@ -6442,15 +6435,6 @@ __metadata:
-+   languageName: node
-+   linkType: hard
-  
---fd-slicer@~1.1.0:
---  version "1.1.0"
---  resolved "https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.1.0.tgz"
---  integrity sha512-cE1qsB/VwyQozZ+q1dGxR8LBYNZeofhEdUNGSMbQD3Gw2lAzX9Zb3uIU6Ebc/Fmyjo9AWWfnn0AUCHqtevs/8g==
-+-"fd-slicer@npm:~1.1.0":
-+-  version: 1.1.0
-+-  resolution: "fd-slicer@npm:1.1.0"
- -  dependencies:
---    pend "~1.2.0"
-+-    pend: "npm:~1.2.0"
-+-  checksum: 10c0/304dd70270298e3ffe3bcc05e6f7ade2511acc278bc52d025f8918b48b6aa3b77f10361bddfadfe2a28163f7af7adbdce96f4d22c31b2f648ba2901f0c5fc20e
-+-  languageName: node
-+-  linkType: hard
- -
-- fdir@^6.4.4, fdir@^6.4.6:
--   version "6.4.6"
--   resolved "https://registry.yarnpkg.com/fdir/-/fdir-6.4.6.tgz#2b268c0232697063111bbf3f64810a2a741ba281"
--@@ -12352,13 +12340,12 @@ yargs@^17.0.1:
--     y18n "^5.0.5"
--     yargs-parser "^21.1.1"
-+ "fdir@npm:^6.5.0":
-+   version: 6.5.0
-+   resolution: "fdir@npm:6.5.0"
-+@@ -13869,13 +13853,12 @@ __metadata:
-+   languageName: node
-+   linkType: hard
-  
---yauzl@^2.10.0:
---  version "2.10.0"
---  resolved "https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz"
---  integrity sha512-p4a9I6X6nu6IhoGmBqAcbJy1mlC4j27vEPZX9F4L4/vZT3Lyq1VkFHw/V/PUcB9Buo+DG3iHkT0x3Qya58zc3g==
--+yauzl@^2.10.0, yauzl@^3.3.1:
--+  version "3.4.0"
--+  resolved "https://registry.yarnpkg.com/yauzl/-/yauzl-3.4.0.tgz#88b2a21455f37ca7dccf2eeb33bacb4392322719"
--+  integrity sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==
-+-"yauzl@npm:^2.10.0":
-+-  version: 2.10.0
-+-  resolution: "yauzl@npm:2.10.0"
-++"yauzl@npm:^3.3.1":
-++  version: 3.4.0
-++  resolution: "yauzl@npm:3.4.0"
-    dependencies:
---    buffer-crc32 "~0.2.3"
---    fd-slicer "~1.1.0"
--+    pend "~1.2.0"
-+-    buffer-crc32: "npm:~0.2.3"
-+-    fd-slicer: "npm:~1.1.0"
-+-  checksum: 10c0/f265002af7541b9ec3589a27f5fb8f11cf348b53cc15e2751272e3c062cd73f3e715bc72d43257de71bbaecae446c3f1b14af7559e8ab0261625375541816422
-++    pend: "npm:~1.2.0"
-++  checksum: 10c0/17a98c42c0065e8af429eb8a61f7a0e4562181ed54080366b838f34f741b6829f167f804787c86b7646bb042707f35871739f053de0548285e405a2eae4da025
-+   languageName: node
-+   linkType: hard
-  
-- yocto-queue@^0.1.0:
--   version "0.1.0"
-diff --git a/pkgs/by-name/el/electron-fiddle/missing-hashes.json b/pkgs/by-name/el/electron-fiddle/missing-hashes.json
-new file mode 100644
-index 000000000000..1239fbc5f71c
---- /dev/null
-+++ b/pkgs/by-name/el/electron-fiddle/missing-hashes.json
-@@ -0,0 +1,56 @@
-+{
-+  "@esbuild/aix-ppc64@npm:0.25.8": "37fc14b17214c1f6bf41175029b62a43664a6a5a5b802614fe1d837bbf7abf5eaf2f6b735b6a446ebcfabb632e038c8ad9cccd87a259c45a1846689f8527874a",
-+  "@esbuild/android-arm64@npm:0.25.8": "e367e989238292ccee72013511dde1aef2d2160d8d5d669a12272f693cf9a0970fac9d7835178b3c46ed6936a0c4b29d21d58ed11851a3697bf98b4320be4b74",
-+  "@esbuild/android-arm@npm:0.25.8": "cbfa2c802d8931e5f4d06582f20573cb34774ab713b4712c37eb15bfab6f90b693878b661de2a3bb9c81eecf45b37e0ddf2e9c79ef4ff932bbc37da588c40183",
-+  "@esbuild/android-x64@npm:0.25.8": "1d4b900dd2f43790415745d20ae6cadb53e9412911578aaf43462277169c22800eca1f49a9f8ce9c37236e1691279494f91967d28310720707911910ec765013",
-+  "@esbuild/darwin-arm64@npm:0.25.8": "a8a50e303056e668e99370a88d1744de4a83e62e2f3f7fcf2ff611142346505229568b0ec5edda93ec96e33e842a585880a312790553202750f123d9636fa97d",
-+  "@esbuild/darwin-x64@npm:0.25.8": "9806fe9d54f3228a01f535e7c51aea26bd1bab3c5d64d5f77f4606de44f361f049222776d32bfd262d45991b7aecca645ed576ea338edbf4f8044b22b3e331ad",
-+  "@esbuild/freebsd-arm64@npm:0.25.8": "8e6cbdd45819390ecdb62a70a4f119a9269a90895f3e1237788b36a512248a756233ef59f55f9033658af372a196f0edc3567f078f1387e150238d2bd51f733b",
-+  "@esbuild/freebsd-x64@npm:0.25.8": "3f920c686037f825859a2fe82104085f4b254b77821cc71a71db512ef0679dd01481c136c3f7057ba7250daff2458aa3ffd101cc28cb5fff2d55270ba5930ec8",
-+  "@esbuild/linux-arm64@npm:0.25.8": "234edc9f815cdc74d21c6a90a3542c941deeaf3a24b408c74a4651616bd270383ba5a15eaef837ab347a374032c7028fc29e4f1da0becb33f0b8dd8f744934d7",
-+  "@esbuild/linux-arm@npm:0.25.8": "dc6dc225ae278cb3383e11d9829d22f301e1b79f2ed4efde1a01896ae67e45efde98caa61f10cb425a809e9b61e9a4651b60d2b6a3e9ad6174519e8ce74bc02a",
-+  "@esbuild/linux-ia32@npm:0.25.8": "1c780012035552e27adea34d11f959a3ddd4a4d576cddd03d320b1db18110e777c1adca2c6d10affd587a4454900d3ffcad9371956855e56739babdc2e4edcd3",
-+  "@esbuild/linux-loong64@npm:0.25.8": "d3d39691d301d144c7d61f52163a2fe64caaf928f4117d906707dc1456f3d88d1a7a3b16fb988ccfc0b0bc203f4bcd56665a9c7405dc380b3165a26ab195b9ec",
-+  "@esbuild/linux-mips64el@npm:0.25.8": "437e51b2be977cf7774114e04c141e3c0f1ceb7f12b961b7b3ac7f99c4e203afdd74c41e072ecdc4bab3cde4f14feedd78653727d1b2013ed3611bd89117ee8c",
-+  "@esbuild/linux-ppc64@npm:0.25.8": "29d2e344b1c8b767518d25b23eb9e98d85deae1f2def2e01c1939536ac7d1fc9e92749a8d29b29277b3340d3613e4b0f96213c6aa2de7e06885a19d3d269870a",
-+  "@esbuild/linux-riscv64@npm:0.25.8": "82b2ef7fd5a00b465da97bd797246269d7460ed710c0533517a1f8ad8e32527f405509b2ce27e29f8f3df1affa04e45cf5d1a71205f69dab5c1a27118cf10fb8",
-+  "@esbuild/linux-s390x@npm:0.25.8": "74168a6e8927d12c883dba56006f5277f8888c7b1b5e4d132a3c235b8629c3015b4715968ba128a79ff55c9f08a23df84fe44047e8cda4366b9699c5c45f27a4",
-+  "@esbuild/linux-x64@npm:0.25.8": "d531002ac2ead0bdb293ec1a4eceea687d37815e298196af2471107cdd4c1f76ef7d12417052b51852b80f66111abfb5ad8375c58b97da92306b975e9a8f0649",
-+  "@esbuild/netbsd-arm64@npm:0.25.8": "55626924ae946a6225707062648aabb79c70d61e7e094b067338ea1adf72493b502e99e59440fe0d3abfe20eb36c33f78115815d63e72fa99f5e90146c2ee5d9",
-+  "@esbuild/netbsd-x64@npm:0.25.8": "d03122aaa3e9a8bda686bc4120820805b5d9701099458a2c928ee1a292fabcc47df0cb178c8c428edb78a058e75cf7c0d80fa25b71fb91db43d73fe6e4062c41",
-+  "@esbuild/openbsd-arm64@npm:0.25.8": "113ed8722788986b5b703c791bb9c954e80a861b92f453c66c79318d71cc6eac509c1dc79d20671b4af92165eee05a28eb7b3122537d8701447d30f58c428942",
-+  "@esbuild/openbsd-x64@npm:0.25.8": "dfa68d80d68ae825de85aeccc118724ced6b232dcf25da6d862ba03abda2f55e75483dccbf8cb3a7338e7882a05e5425fcf5a902b7dced72c9f1a9c2650912bd",
-+  "@esbuild/openharmony-arm64@npm:0.25.8": "8dab5710d93ad4a78a34a0016f6ea0bf2e16489845f9895ecaf354c1c3db209bed8f05a31309b95c358bfeaea53829605f4e315e9a53dae4d9fdb58e31ca4688",
-+  "@esbuild/sunos-x64@npm:0.25.8": "ccc940bd687d1f6d320d2538ac594b7fe5e291e194380a8b392dd2348d738cf8d322f9f62bcea82b3809f98796a0a004cd02ba9c4d563e5e336665e1ec8e1e1d",
-+  "@esbuild/win32-arm64@npm:0.25.8": "b0a9a86548d4a62e68b12a89e21aaadda3d6d3e96541a2714b74df370cc344e1a2d91604998a26951da28c2f932bd2ee033adc9346bb232622c3ac419107136a",
-+  "@esbuild/win32-ia32@npm:0.25.8": "5880e933c8fb8dc1de1225128c171ea64f4b27fe52fc11ed9cfe6b0ca8ae091c2703d4cb629f08c06731810c46f48cf881516d0d54b3ac408dec34586ea84d27",
-+  "@esbuild/win32-x64@npm:0.25.8": "9e98fe0e7eef7a0e774ab761c59d520ea1c997a7a6e4c7f9cbc967471a4a7ffb14bc27c60d2aa10796c4e945c3da2613fcc297054566fe3f5191e1250691d622",
-+  "@rolldown/binding-android-arm64@npm:1.0.0-rc.12": "1fe38430414fef2eb817ad10c50744c757e74b105850f9bec12016312c3b9ce0a03c14eb65c04f79ec06795005d52bf97d3a6ca62446184f5ca0c41300256d15",
-+  "@rolldown/binding-darwin-arm64@npm:1.0.0-rc.12": "39aa446385e9b0b3d4843478f440c452cabe4f826407986f085d0f6a73467d0e6642f3718facd4ea3c4f7687890ba0a9568e97b9f0ec816fbf5a271f2fdd56e0",
-+  "@rolldown/binding-darwin-x64@npm:1.0.0-rc.12": "3cb24f9a29f0ddbfa9c7734f22786ee436129b0cea963b7b9a8e09e5ad3a37516591deacf5c952d01a582de6ba1a069e39b3d056c455986c89448ba57dc99c05",
-+  "@rolldown/binding-freebsd-x64@npm:1.0.0-rc.12": "02033ccde0b7383adbe16d0df36dd74e20b3973bcd1c791822246c9314c2cbd52d2b0d37704de591e237d1db6a92108fb12c5d07afce07d9598b024576a66754",
-+  "@rolldown/binding-linux-arm-gnueabihf@npm:1.0.0-rc.12": "4d5daa86125e95ec7c1da4804d1aa259715fff3f966e0f15aabbe8488fb46e6c69e2289119f4dd8ba5bcd1b1c94fcd2f2c5a1f59477253cea020ebdcc2c7c652",
-+  "@rolldown/binding-linux-arm64-gnu@npm:1.0.0-rc.12": "87311abc5e88ebb12b1f17fd840b72d3dfad98d4a36d3c9215e75b0e4cc20d378372efb3c40a79176067764857b3def4eaafeae13b385a10866d383ca69b9168",
-+  "@rolldown/binding-linux-arm64-musl@npm:1.0.0-rc.12": "e9fa1956b2f2afce1479a6e1a850dca09ffecffbb4f7f90680dfaef2503fdc0fcea2a13e0cce9303b72125f225d798ef7c5d1fc6d36466a36dece61cddb98848",
-+  "@rolldown/binding-linux-ppc64-gnu@npm:1.0.0-rc.12": "e4c86e1145f0605c708c0facf1cb717ac7410010812c1bcb50cd55481a3ea4802fc610b9ef2ff9f65f05c5baed788bd7c0d015702b9b9056d62efdb209d6cd47",
-+  "@rolldown/binding-linux-s390x-gnu@npm:1.0.0-rc.12": "52bb2a9c287fb59c394ed2194d47222fadb72f0516683f7d1ad19eb73e73c1e3a3917d0598e483c5bf2c7cc942eb010e8ebf091515369c90f45dcb4a375563c7",
-+  "@rolldown/binding-linux-x64-gnu@npm:1.0.0-rc.12": "f1f604d49ad2d47a0f8d00152c045756016e422a5f93d8548e2a2388d1af43b597ae22a349ba30d94413352999a2526a5865ed65fe1045743759f5e4f6293cf2",
-+  "@rolldown/binding-linux-x64-musl@npm:1.0.0-rc.12": "1db5ea4ae644892004e7bc00b3dd0515c8bbe196f0abe71ecbd5862c9bf72d2658f2c40ca6f637764c795ad3cc182d449b7239da1057837aa5a874b923cb7f51",
-+  "@rolldown/binding-openharmony-arm64@npm:1.0.0-rc.12": "e2145fb3bfd2ab8ac1ecba1b70284b47a4bdb12559d6efb3146180a6e5b6827c78b613c5d23bf0afff2692b37a2019d0ae39d6554969508478d9e840520e3fc8",
-+  "@rolldown/binding-wasm32-wasi@npm:1.0.0-rc.12": "3fec2099b45f6982dd5655ab5b45416413951d22f4cfd726e7ed3cb1a37ca499fc322b5b7b8b5258de49591cc1d1f6344a707f5541dc748591e2dbb38c200389",
-+  "@rolldown/binding-win32-arm64-msvc@npm:1.0.0-rc.12": "de6e85e0826c1daed00b6020fbf8a61fe8842e48a56eee6b64bc33be514d084d2f3969428e871b7f66db60529ac601c6b0a37ac86c36e34af6454d70f95f98cd",
-+  "@rolldown/binding-win32-x64-msvc@npm:1.0.0-rc.12": "7db443359da15f8b7947e585ff9a388e0a66e318d12ba96d435f0a436c6fe92c67620672c1c15b82645ab5bd1da9a1c20957a99a3d8bf5c122fdad03dfc0d117",
-+  "electron-installer-debian@npm:3.2.0": "9ffb1fe15cf291ab23cd6ef51e20b30ebe003c58f745bc5373a3c0800f793f0cfccebfc01eec1cd6658672522a7dcb9733441cdcf9657624606333a5738538a1",
-+  "electron-installer-redhat@npm:3.3.0": "82b49fc9447b658e8ee718d008b7785335608e110bde8d8e1c9baa69ff6d6ca0c7913e03fc58aee12ded7e5705f5787d08c7c993e14c0d7d0fb12909c632188c",
-+  "lightningcss-android-arm64@npm:1.32.0": "1cb326ad39dcb02cf9f45025c167b6900e3a04b08f5149d3c5ee26054b00d08db3736fb69183a6c3ed1cb32dddd148608c784b6631b4777623f7dd0c032c392d",
-+  "lightningcss-darwin-arm64@npm:1.32.0": "da954d0c215d0e95f15a92c8717f871017586e1332b98fd40e96196571d2fd3d51a727dc530768afee9f6a04da210510740574dd0c8dbf2ecced79e5996f1a06",
-+  "lightningcss-darwin-x64@npm:1.32.0": "b1d298c9173f839e8447d1917ed8bc5ab098ed0fc4e4b419d36ac5afe8b27bf21cb47d00a35c3d2edadcac598086e9b4f26c992a809d79f9681d6865a230d79e",
-+  "lightningcss-freebsd-x64@npm:1.32.0": "0eb59f6acf2fcdc944c921b0ac2a16ee803452b9438f573ad6bc41be00040b791ed698698ed5c06f98ef43a6fed0a54987ba3a88da204de9978db2fca96a4a65",
-+  "lightningcss-linux-arm-gnueabihf@npm:1.32.0": "7d1ea43986d2370a90cefc920dac3e041e0d19445cc4fdaf244644b57b6937588d7c3a464c31440617231f55a6dad79744cf707912e05f3b46a1694abb5b4e00",
-+  "lightningcss-linux-arm64-gnu@npm:1.32.0": "f01ede75f41480a164d18338fa46d9fccdb4a821717174ce848ff8b2aa4badba4f1d331deb3ebec3ee2f0eb95bfa2e35f54877f371427b04e6f36a4783aa1414",
-+  "lightningcss-linux-arm64-musl@npm:1.32.0": "38d373f99768f1c5ab6a9c87e1c0ec45eccdb3fe4d216dd5cd06629648c4b0689570ad4e89285d490662cde1790cd36e6b3d176c14e5e31f6869c604aa2df820",
-+  "lightningcss-linux-x64-gnu@npm:1.32.0": "0a1433d46a4a010f87b615c3fa43725a456bae259858a2c927899cbf93074f0ae40f49901bf6af6daa30a4d169c86f594f6341fd775bf7b59293b8d7947b81c5",
-+  "lightningcss-linux-x64-musl@npm:1.32.0": "a6f48ccc30a73d30563c7b61856d1fd6a8812ce62b1bee797f227e06612df70aab4ccd1908552952f77ca7ff2a51019f62d14ae5310ca67311635eeec55d3a9e",
-+  "lightningcss-win32-arm64-msvc@npm:1.32.0": "a919be7fb298c1102bccf18b6f83d54946adfac70ab2ac9c95e4ae38ded76d8f530215b0bcda4d38df4ffc40a70abe3afd91d01d35fd122e7d119ed0e46972d0",
-+  "lightningcss-win32-x64-msvc@npm:1.32.0": "5b8d3431aadbdc40a0a7eae32f2415e4f28b547af1a1cd5b35a35d67f772a89492c7fa03e9fc88ce804b14f5f88e412e49fff40d1b0aad67177de815c434207e"
-+}
-diff --git a/pkgs/by-name/el/electron-fiddle/package.nix b/pkgs/by-name/el/electron-fiddle/package.nix
-index fc8d78f0f6e8..6d1761f3ed3c 100644
---- a/pkgs/by-name/el/electron-fiddle/package.nix
-+++ b/pkgs/by-name/el/electron-fiddle/package.nix
-@@ -9,20 +9,20 @@
-   nodejs,
-   stdenvNoCC,
-   util-linux,
--  yarnBuildHook,
--  yarnConfigHook,
-+  yarn-berry_4,
-   zip,
- }:
- 
- let
-   pname = "electron-fiddle";
--  version = "0.37.2";
-+  version = "0.40.1";
-+  yarn-berry = yarn-berry_4;
- 
-   src = fetchFromGitHub {
-     owner = "electron";
-     repo = "fiddle";
-     tag = "v${version}";
--    hash = "sha256-e9PLgkqWBNLBw7uuNpPluOQ6+aGLYQLyTzcLa+LMOzs=";
-+    hash = "sha256-nmmj1PvW9LOoEdwwWRRXe9q9J8z6Fp45Tt038BjWD+k=";
-   };
- 
-   patches = [
-@@ -31,27 +31,39 @@ let
- 
-     # zip extraction fails on newer nodejs versions without this fix
-     ./bump-yauzl.patch
-+
-+    # https://github.com/nixos/nixpkgs/issues/542343
-+    ./yarn-metadata-version.patch
-   ];
- 
-+  missingHashes = ./missing-hashes.json;
-+
-   unwrapped = stdenvNoCC.mkDerivation {
-     pname = "${pname}-unwrapped";
--    inherit version src patches;
--
--    offlineCache = fetchYarnDeps {
--      inherit src patches;
--      hash = "sha256-5yUsjXQ3OHwEGFgMTUJAXAuTdAl4zkb8zxTs5OT6sw4=";
-+    inherit
-+      version
-+      src
-+      patches
-+      missingHashes
-+      ;
-+
-+    offlineCache = yarn-berry.fetchYarnBerryDeps {
-+      inherit src patches missingHashes;
-+      hash = "sha256-xxguRiyZDGdVt3eYh+KUI/odLZZ/LeScRBfexMxAOVI=";
-     };
- 
-     nativeBuildInputs = [
-       git
-       nodejs
-       util-linux
--      yarnBuildHook
--      yarnConfigHook
-+      yarn-berry
-+      yarn-berry.yarnBerryConfigHook
-       zip
-     ];
- 
--    preBuild = ''
-+    buildPhase = ''
-+      runHook preBuild
-+
-       # electron files need to be writable on Darwin
-       cp -r ${electron.dist} electron-dist
-       chmod -R u+w electron-dist
-@@ -65,13 +77,15 @@ let
-       # force @electron/packager to use our electron instead of downloading it, even if it is a different version
-       substituteInPlace node_modules/@electron/packager/dist/packager.js \
-         --replace-fail 'await this.getElectronZipPath(downloadOpts)' '"electron.zip"'
-+
-+      node --run package
-+
-+      runHook postBuild
-     '';
- 
-     # electron-forge's console output is squeezed into one narrow column if unset
-     env.CI = "1";
- 
--    yarnBuildScript = "package";
--
-     installPhase = ''
-       runHook preInstall
- 
-diff --git a/pkgs/by-name/el/electron-fiddle/yarn-metadata-version.patch b/pkgs/by-name/el/electron-fiddle/yarn-metadata-version.patch
-new file mode 100644
-index 000000000000..780b7265824a
---- /dev/null
-+++ b/pkgs/by-name/el/electron-fiddle/yarn-metadata-version.patch
-@@ -0,0 +1,13 @@
-+diff --git a/yarn.lock b/yarn.lock
-+index 365f8b4d..ffa89a3d 100644
-+--- a/yarn.lock
-++++ b/yarn.lock
-+@@ -2,7 +2,7 @@
-+ # Manual changes might be lost - proceed with caution!
-+ 
-+ __metadata:
-+-  version: 8
-++  version: 9
-+   cacheKey: 10c0
-+ 
-+ "@aashutoshrathi/word-wrap@npm:^1.2.3":
+- fixed version (#541820)
+- fixed homepage (the old link was broken)
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546483
+base-commit: 0cbbe5a4bfec84178e62f3ac48a39362788c1ed3
