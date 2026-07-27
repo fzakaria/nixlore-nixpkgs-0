@@ -1,56 +1,52 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/48] python3Packages.pluggy: enable structuredAttrs, use finalAttrs
-Date: Mon, 27 Jul 2026 10:43:00 +0000
-Message-ID: <546248.patch.8293ad8be55d@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/48] python3Packages.iniconfig: enable structuredAttrs, use finalAttrs
+Date: Mon, 27 Jul 2026 10:43:01 +0000
+Message-ID: <546248.patch.7650df106fc3@nixpkgs.nixlore.dev>
 In-Reply-To: <546248@nixpkgs.nixlore.dev>
 References: <546248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/8293ad8be55d328fd7c939ad5724470cd5e8f990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/7650df106fc33f98fffdc63dddfa3a58c7338600
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pluggy/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/iniconfig/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pluggy/default.nix b/pkgs/development/python-modules/pluggy/default.nix
-index 0a7eaabb2100..cdcfec5533b4 100644
---- a/pkgs/development/python-modules/pluggy/default.nix
-+++ b/pkgs/development/python-modules/pluggy/default.nix
-@@ -6,7 +6,7 @@
-   callPackage,
+diff --git a/pkgs/development/python-modules/iniconfig/default.nix b/pkgs/development/python-modules/iniconfig/default.nix
+index cc04d54ca9b3..214c2187c43e 100644
+--- a/pkgs/development/python-modules/iniconfig/default.nix
++++ b/pkgs/development/python-modules/iniconfig/default.nix
+@@ -6,13 +6,13 @@
+   setuptools-scm,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pluggy";
-   version = "1.6.0";
+   pname = "iniconfig";
+   version = "2.3.0";
+   pyproject = true;
  
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pytest-dev";
-     repo = "pluggy";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-pkQjPJuSASWmzwzp9H/UTJBQDr2r2RiofxpF135lAgc=";
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-x2MVx32waGUNScW1YxR3SngE3xb+5EAsHxnW0V2MRzA=";
    };
  
-@@ -27,11 +27,13 @@ buildPythonPackage rec {
-     pytest = callPackage ./tests.nix { };
-   };
+@@ -27,10 +27,12 @@ buildPythonPackage rec {
+   # recursion. See also: https://github.com/NixOS/nixpkgs/issues/63168
+   doCheck = false;
  
 +  __structuredAttrs = true;
 +
    meta = {
--    changelog = "https://github.com/pytest-dev/pluggy/blob/${src.rev}/CHANGELOG.rst";
-+    changelog = "https://github.com/pytest-dev/pluggy/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     description = "Plugin and hook calling mechanisms for Python";
-     homepage = "https://github.com/pytest-dev/pluggy";
+     description = "Brain-dead simple parsing of ini files";
+     homepage = "https://github.com/pytest-dev/iniconfig";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
+     maintainers = [ ];
    };
 -}
 +})
