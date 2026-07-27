@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kataokatsuki" <kataokatsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tektoncd-cli: 0.45.0 -> 0.45.1
-Date: Mon, 27 Jul 2026 09:21:42 +0000
-Message-ID: <546222.patch.f5f460d322ae@nixpkgs.nixlore.dev>
-In-Reply-To: <546222@nixpkgs.nixlore.dev>
-References: <546222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] nodejs: fix cross-compilation
+Date: Mon, 27 Jul 2026 09:24:24 +0000
+Message-ID: <546221.c5089596415@nixpkgs.nixlore.dev>
+In-Reply-To: <546221@nixpkgs.nixlore.dev>
+References: <546221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546222/commits/f5f460d322ae04a1f44a79c1a7653854d726f29e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546221#issuecomment-5089596415
+X-GitHub-Login: kataokatsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tektoncd-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Opened manually since the backport label wasn't applied after #546154 was merged.
 
-diff --git a/pkgs/by-name/te/tektoncd-cli/package.nix b/pkgs/by-name/te/tektoncd-cli/package.nix
-index 390fe27f4615..e080c5e98a38 100644
---- a/pkgs/by-name/te/tektoncd-cli/package.nix
-+++ b/pkgs/by-name/te/tektoncd-cli/package.nix
-@@ -14,13 +14,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tektoncd-cli";
--  version = "0.45.0";
-+  version = "0.45.1";
- 
-   src = fetchFromGitHub {
-     owner = "tektoncd";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-2n/RBMy3mkG9F9PtFaZ1TCyW9MYbGF1nr6GgL+ps7ok=";
-+    sha256 = "sha256-KkxNX0wIteW0DQkoEGshIITumMqoHTcJtFZUwdzTm4k=";
-   };
- 
-   vendorHash = null;
+`release-26.05` still has `python.interpreter` on that line, and the report in #543641 was against `nixos-26.05`, so it seemed worth having. Close this if you'd rather not carry it in 26.05.
