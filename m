@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rich-rst: 2.0.2 -> 2.1.0
-Date: Mon, 27 Jul 2026 13:15:50 +0000
-Message-ID: <538518.merged.1785158150@nixpkgs.nixlore.dev>
-In-Reply-To: <538518@nixpkgs.nixlore.dev>
-References: <538518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanoboyadvance: 1.8.2 -> 1.8.3
+Date: Mon, 27 Jul 2026 21:16:30 +0000
+Message-ID: <538223.closed.1785186990@nixpkgs.nixlore.dev>
+In-Reply-To: <538223@nixpkgs.nixlore.dev>
+References: <538223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538518
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538223
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ce2c4ab3775248ff1b340c3d3b782877572d35d.
+Closed without merging.
