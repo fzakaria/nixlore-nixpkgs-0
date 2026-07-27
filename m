@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vytautassurvila.csharp-ls: 0.0.33 -> 0.0.34
-Date: Mon, 27 Jul 2026 19:56:54 +0000
-Message-ID: <545421.merged.1785182214@nixpkgs.nixlore.dev>
-In-Reply-To: <545421@nixpkgs.nixlore.dev>
-References: <545421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-watcher: 0.30.0 -> 0.32.0
+Date: Mon, 27 Jul 2026 19:59:23 +0000
+Message-ID: <545436.r4791003435@nixpkgs.nixlore.dev>
+In-Reply-To: <545436@nixpkgs.nixlore.dev>
+References: <545436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545436#pullrequestreview-4791003435
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 853bcf7557934b0123f2ff473994ef918dcf12f7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
