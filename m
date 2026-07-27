@@ -1,138 +1,114 @@
 From: "kilyanni" <github@nkilian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.bittensor-wallet: drop
-Date: Mon, 27 Jul 2026 17:56:30 +0000
-Message-ID: <546372.patch.b57ec6cc858e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.bittensor-drand: drop
+Date: Mon, 27 Jul 2026 17:56:31 +0000
+Message-ID: <546372.patch.5a683af5fafc@nixpkgs.nixlore.dev>
 In-Reply-To: <546372@nixpkgs.nixlore.dev>
 References: <546372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546372/commits/b57ec6cc858ede21532f12d79623b7238fed5acc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546372/commits/5a683af5fafc103489902fd5b5ccc634be6379af
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bittensor-wallet/default.nix              | 87 -------------------
+ .../bittensor-drand/default.nix               | 63 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 89 deletions(-)
- delete mode 100644 pkgs/development/python-modules/bittensor-wallet/default.nix
+ 3 files changed, 1 insertion(+), 65 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/bittensor-drand/default.nix
 
-diff --git a/pkgs/development/python-modules/bittensor-wallet/default.nix b/pkgs/development/python-modules/bittensor-wallet/default.nix
+diff --git a/pkgs/development/python-modules/bittensor-drand/default.nix b/pkgs/development/python-modules/bittensor-drand/default.nix
 deleted file mode 100644
-index d6e04065d52c..000000000000
---- a/pkgs/development/python-modules/bittensor-wallet/default.nix
+index 31423cd98558..000000000000
+--- a/pkgs/development/python-modules/bittensor-drand/default.nix
 +++ /dev/null
-@@ -1,87 +0,0 @@
+@@ -1,63 +0,0 @@
 -{
 -  lib,
--  stdenv,
 -  buildPythonPackage,
 -  fetchFromGitHub,
 -  rustPlatform,
--  pkg-config,
--  openssl,
--  libsodium,
--  libiconv,
 -  pytestCheckHook,
--  ansible-vault,
--  setuptools,
 -}:
 -
 -buildPythonPackage (finalAttrs: {
--  pname = "bittensor-wallet";
--  version = "4.1.0";
+-  pname = "bittensor-drand";
+-  version = "2.0.0";
 -  pyproject = true;
 -
 -  __structuredAttrs = true;
 -
 -  src = fetchFromGitHub {
 -    owner = "latent-to";
--    repo = "btwallet";
+-    repo = "bittensor-drand";
 -    tag = "v${finalAttrs.version}";
--    hash = "sha256-XjDldS3B3d9cR21M7HElqTAIyWjCdhSw1yBWHarVOcI=";
+-    hash = "sha256-c1dAbHlVpQ9+x8ASmOO3zAwJLvyJBTzti1qEOfoKzxg=";
 -  };
 -
 -  cargoDeps = rustPlatform.fetchCargoVendor {
 -    inherit (finalAttrs) pname version src;
--    hash = "sha256-Dy9/yD/dT7cjKpM7S+h0iaXQUBnqYDMtQVZfIuaY1Ck=";
+-    hash = "sha256-XpAuoJfBpXNgI3MeMXuMOi9l91oJDb0qfbQ1acflM9s=";
 -  };
 -
--  nativeBuildInputs = [
--    pkg-config
--  ]
--  ++ (with rustPlatform; [
+-  nativeBuildInputs = with rustPlatform; [
 -    cargoSetupHook
 -    maturinBuildHook
--  ]);
--
--  buildInputs = [
--    openssl
--    libsodium
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    ansible-vault
--    setuptools
 -  ];
 -
--  # On darwin /tmp accesses are restricted inside the nix sandbox.
--  # mock_wallet is part of the installed package and used by downstream packages' tests,
--  # so it has to resolve a writable path at runtime.
--  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    substituteInPlace bittensor_wallet/mock/wallet_mock.py \
--      --replace-fail 'import os' $'import os\nimport tempfile' \
--      --replace-fail '"/tmp/mock_wallet"' 'tempfile.gettempdir() + "/mock_wallet"'
--  '';
+-  nativeCheckInputs = [ pytestCheckHook ];
 -
+-  # remove source package so tests import the installed Rust extension, not the stub __init__.py
 -  preCheck = ''
--    # remove source package so tests import the installed Rust extension
--    rm -rf bittensor_wallet
--    # ansible-vault writes to HOME
--    export HOME=$(mktemp -d)
--  ''
--  + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    walletTestPath=$(mktemp -d)
--    sed -i "s|/tmp/tests_wallets|$walletTestPath/tests_wallets|g" tests/test_wallet.py tests/test_keypair.py
+-    rm -rf bittensor_drand
 -  '';
 -
--  # test_common_calls.py requires bittensor, which depends on this package, which'd create a circular dependency
--  disabledTestPaths = [ "tests/test_common_calls.py" ];
+-  # All tests in test_commit_reveal.py and most in test_all_functions.py call
+-  # the live drand network beacon, which is unavailable in the build sandbox.
+-  disabledTests = [
+-    "test_get_latest_round"
+-    "test_encrypt_and_decrypt"
+-    "test_encrypt_at_round_and_decrypt"
+-    "test_get_signature_for_round"
+-    "test_decrypt_with_signature"
+-    "test_batch_decryption_optimization"
+-    "test_get_encrypted_commitment"
+-    "test_get_encrypted_commit"
+-    "test_get_encrypted_commits"
+-  ];
 -
--  pythonImportsCheck = [ "bittensor_wallet" ];
+-  pythonImportsCheck = [ "bittensor_drand" ];
 -
 -  meta = {
--    description = "Bittensor wallet implementation";
--    homepage = "https://github.com/latent-to/btwallet";
--    changelog = "https://github.com/latent-to/btwallet/releases/tag/${finalAttrs.src.tag}";
+-    description = "Bittensor drand integration for commit-reveal";
+-    homepage = "https://github.com/latent-to/bittensor-drand";
+-    changelog = "https://github.com/latent-to/bittensor-drand/releases/tag/${finalAttrs.src.tag}";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ kilyanni ];
 -  };
 -})
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index c0e014126d98..a6c63d333b1f 100644
+index a6c63d333b1f..c30761fc758c 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
 @@ -132,6 +132,7 @@ mapAliases {
    bimmer-connected = throw "'bimmer-connected' was removed because BMW started blocking third parties"; # added 2026-03-30
    bip_utils = throw "'bip_utils' has been renamed to/replaced by 'bip-utils'"; # Converted to throw 2025-10-29
    bittensor-cli = throw "'bittensor-cli' was removed because 'bittensor' now provides btcli"; # Added 2026-07-26
-+  bittensor-wallet = throw "'bittensor-wallet' was removed because 'bittensor' 11 absorbed it upstream"; # Added 2026-07-26
++  bittensor-drand = throw "'bittensor-drand' was removed because 'bittensor' 11 absorbed it upstream"; # Added 2026-07-26
+   bittensor-wallet = throw "'bittensor-wallet' was removed because 'bittensor' 11 absorbed it upstream"; # Added 2026-07-26
    bjoern = throw "'bjoern' has been removed, as the upstream repository was unmaintained and it was using libraries with severe security issues."; # Added 2025-09-01
    bkcharts = throw "'bkcharts' has been removed as the upstream repository was archived in 2018"; # added 2025-08-26
-   BlinkStick = throw "'BlinkStick' has been renamed to/replaced by 'blinkstick'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8630058facc4..ff21a4499f89 100644
+index ff21a4499f89..8b3ac0756df8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2445,8 +2445,6 @@ self: super: with self; {
+@@ -2443,8 +2443,6 @@ self: super: with self; {
  
-   bittensor-drand = callPackage ../development/python-modules/bittensor-drand { };
+   bittensor-core = callPackage ../development/python-modules/bittensor-core { };
  
--  bittensor-wallet = callPackage ../development/python-modules/bittensor-wallet { };
+-  bittensor-drand = callPackage ../development/python-modules/bittensor-drand { };
 -
    bitvavo-aio = callPackage ../development/python-modules/bitvavo-aio { };
  
