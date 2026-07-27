@@ -1,13 +1,13 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ultrastardx: on darwin
-Date: Mon, 27 Jul 2026 13:05:52 +0000
-Message-ID: <521960.rc3657330624@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 15:37:39 +0000
+Message-ID: <521960.rc3658655300@nixpkgs.nixlore.dev>
 In-Reply-To: <521960.rc3274984024@nixpkgs.nixlore.dev>
 References: <521960@nixpkgs.nixlore.dev> <521960.rc3274984024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521960#discussion_r3657330624
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521960#discussion_r3658655300
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-Just tried to build and:
-```
-patching file src/base/USkins.pas
-Reversed (or previously applied) patch detected!  Assume -R? [n]
-Apply anyway? [n]
-Skipping patch.
-1 out of 1 hunk ignored -- saving rejects to file src/base/USkins.pas.rej
-```
+Interesting, let me fix.
