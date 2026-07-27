@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-diet: 1.3.2 -> 1.4.0
-Date: Mon, 27 Jul 2026 06:48:09 +0000
-Message-ID: <546196.patch.a56d290ba2fc@nixpkgs.nixlore.dev>
-In-Reply-To: <546196@nixpkgs.nixlore.dev>
-References: <546196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlyre: 0.9.0 -> 0.10.1
+Date: Mon, 27 Jul 2026 06:48:16 +0000
+Message-ID: <546120.c5088162468@nixpkgs.nixlore.dev>
+In-Reply-To: <546120@nixpkgs.nixlore.dev>
+References: <546120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546196/commits/a56d290ba2fcb590e996a11069f33eb5521f5c60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546120#issuecomment-5088162468
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-diet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/by-name/ca/cargo-diet/package.nix b/pkgs/by-name/ca/cargo-diet/package.nix
-index 3c55e294ef75..18380b5d98f2 100644
---- a/pkgs/by-name/ca/cargo-diet/package.nix
-+++ b/pkgs/by-name/ca/cargo-diet/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-diet";
--  version = "1.3.2";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "the-lean-crate";
-     repo = "cargo-diet";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/f5GbNWkx/pOQgsaxg+HeI4Z9joX3pCL8u4Pu7VZg08=";
-+    hash = "sha256-3fH4x83uSRuLwjTatBNicUODCb37HGuLBdTR34yXV8k=";
-   };
- 
--  cargoHash = "sha256-PK5Ru/Slz1MTD9DxVY0zratzAeXAokJZ+Kz/MznaeB0=";
-+  cargoHash = "sha256-3oz+q8Hxa/ZzmvlJzt/8xGlFWgWArbHAEVr7chNgl5M=";
- 
-   meta = {
-     description = "Help computing optimal include directives for your Cargo.toml manifest";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
