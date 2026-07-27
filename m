@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.10.2 -> 0.11.0
-Date: Mon, 27 Jul 2026 16:31:47 +0000
-Message-ID: <546262.r4789291145@nixpkgs.nixlore.dev>
-In-Reply-To: <546262@nixpkgs.nixlore.dev>
-References: <546262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: include flatpak-spawn-env patch
+Date: Mon, 27 Jul 2026 16:32:23 +0000
+Message-ID: <546087.c5093998420@nixpkgs.nixlore.dev>
+In-Reply-To: <546087@nixpkgs.nixlore.dev>
+References: <546087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546262#pullrequestreview-4789291145
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546087#issuecomment-5093998420
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+I am taking a liberty of merging it, since upstream merged it as well. Needs to be removed on the next version bump.
