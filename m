@@ -1,19 +1,19 @@
-From: "filips123" <filips123@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: caddy: using withPlugins fails update on new caddy version
-Date: Sun, 26 Jul 2026 09:09:56 +0000
-Message-ID: <450289.c5082846067@nixpkgs.nixlore.dev>
-In-Reply-To: <450289@nixpkgs.nixlore.dev>
-References: <450289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] overseerr: migrate overseerr to seerr
+Date: Mon, 27 Jul 2026 14:17:05 +0000
+Message-ID: <450096.c5092479098@nixpkgs.nixlore.dev>
+In-Reply-To: <450096@nixpkgs.nixlore.dev>
+References: <450096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450289#issuecomment-5082846067
-X-GitHub-Login: filips123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450096#issuecomment-5092479098
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there some way how the hashes could be stored for example in `flake.lock` and updated automatically with `nix flake update`?
+> The "Seerr" project will provide a migration script to convert an existing SQLite "Overseerr" instance to "Seerr", making **the replacement in the Nix configuration a drop-in replacement. The migration will automatically launch when the application starts, if the instance comes from "Overseerr".**
 
-Hardcoding hashes along with the normal config doesn't seem like a good way, as they kinda represent different stages of config, and if the hash could be updated automatically along with other flake inputs, this would solve the problem of changing hashes as the hashes would update automatically when nixpkgs is updated (or when a plugin is added/changed).
+@M0NsTeRRR @pyrox0 this is a dangerous and incorrect statement. The replacement in the Nix configuration is not drop-in at all: performing it gives you an unconfigured Seerr instance presenting the setup page. To be fair, I should've given this claim more critical thought - the old DB is still at the old location and the module doesn't move the files.
 
-Possibly, specific plugins may also have to be declared as flake inputs. The easy way of just specifying those plugins as inputs probably won't work, as it wouldn't include all transitive dependencies, and manually declaring all of them would be too much work, but maybe there is some way all dependencies could be automatically included?
+Context: I ended up here looking for the migration procedure, saw that claim in the PR body, and went ahead and replaced the module, hoping for a drop-in replacement.
