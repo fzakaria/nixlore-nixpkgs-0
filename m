@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] llvmPackages_{18,19,20,21}.compiler-rt: backport santizier fix for Linux
-Date: Mon, 27 Jul 2026 15:47:08 +0000
-Message-ID: <546164.reopened.1785167228@nixpkgs.nixlore.dev>
-In-Reply-To: <546164@nixpkgs.nixlore.dev>
-References: <546164@nixpkgs.nixlore.dev>
+Subject: Re: Flutter: Flutter build fails on android/android devices/emulator
+Date: Mon, 27 Jul 2026 15:47:23 +0000
+Message-ID: <546305.c5093516094@nixpkgs.nixlore.dev>
+In-Reply-To: <546305@nixpkgs.nixlore.dev>
+References: <546305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546164
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546305#issuecomment-5093516094
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+https://github.com/NixOS/nixpkgs/issues/542493
