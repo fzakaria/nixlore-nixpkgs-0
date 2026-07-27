@@ -1,27 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_sfcgal,python3Packages.pysfcgal:_2.2.0_?= =?utf-8?q?=E2=86=92_2.3.0?=
-Date: Mon, 27 Jul 2026 11:31:04 +0000
-Message-ID: <533665.rc3656674204@nixpkgs.nixlore.dev>
-In-Reply-To: <533665.rc3641726021@nixpkgs.nixlore.dev>
-References: <533665@nixpkgs.nixlore.dev> <533665.rc3641726021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] battleships: init at 2.15
+Date: Mon, 27 Jul 2026 12:50:15 +0000
+Message-ID: <533855.c5091501780@nixpkgs.nixlore.dev>
+In-Reply-To: <533855@nixpkgs.nixlore.dev>
+References: <533855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533665#discussion_r3656674204
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533855#issuecomment-5091501780
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysfcgal/default.nix b/pkgs/development/python-modules/pysfcgal/default.nix
-> @@ -13,16 +14,29 @@
-> [...]
-> -    hash = "sha256-/G6yC7u2CYM7D9xO2IOB8+AjWc4ErzTIdvHmwGRxXBc=";
-> +    hash = "sha256-43+AFnXL5fTmLJBlkJrBC87xY5WRYwwwNJgRGfQqB3Y=";
->    };
->  
-> +  patches = [
-> +    # Fix test_boundary, https://gitlab.com/sfcgal/pysfcgal/-/merge_requests/246
-> +    (fetchpatch {
-> +      url = "https://gitlab.com/sfcgal/pysfcgal/-/commit/ac0f26a6860e329519ab3a1035fc5c9bc65020e4.patch";
+## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · d75fa859c45eff1c2f9b59c72ef84d4dd465fb5e → c7e7d44f555793bc8d169a0c060ebccf64b7581b
 
-There was no downtime...
+Expand this for a reproducible command.
+```sh
+npb --base d75fa859c45eff1c2f9b59c72ef84d4dd465fb5e --head 897247363f0a330bb01091ea57d22769326e323d --patch 897247363f0a330bb01091ea57d22769326e323d...c7e7d44f555793bc8d169a0c060ebccf64b7581b -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+➖ → ✅ · 1 package
+- `battleships`
+
+### `aarch64-linux`
+
+➖ → ✅ · 1 package
+- `battleships`
+
+### `aarch64-darwin`
+
+➖ → ❌ · 1 package
+- `battleships`
