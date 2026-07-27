@@ -1,15 +1,15 @@
-From: "ETCaton" <ETCaton@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poppler: fix mat2 build on Darwin by backporting upstream bugfix
-Date: Mon, 27 Jul 2026 13:20:51 +0000
-Message-ID: <546126.c5091839489@nixpkgs.nixlore.dev>
-In-Reply-To: <546126@nixpkgs.nixlore.dev>
-References: <546126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torrserver: 142.1 -> 142.2
+Date: Mon, 27 Jul 2026 13:21:45 +0000
+Message-ID: <546122.merged.1785158505@nixpkgs.nixlore.dev>
+In-Reply-To: <546122@nixpkgs.nixlore.dev>
+References: <546122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546126#issuecomment-5091839489
-X-GitHub-Login: ETCaton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546122
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-graphite2 seems flakey, it keeps popping a timeout for at least one of linebreak, clusters, and featuremaptest by them running a hair over 3 seconds; I doubt it's related to this change
+Merged into master as 3a43b500e619b7d225c5b6cac182fa70342bdeda.
