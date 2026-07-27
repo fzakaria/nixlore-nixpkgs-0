@@ -1,27 +1,22 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmp: fix licensing
-Date: Mon, 27 Jul 2026 13:12:15 +0000
-Message-ID: <546292.rc3657396955@nixpkgs.nixlore.dev>
-In-Reply-To: <546292.patch.31c2a17e67aa@nixpkgs.nixlore.dev>
-References: <546292@nixpkgs.nixlore.dev> <546292.patch.31c2a17e67aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.nominatim-api: fix pname to match python metadata
+Date: Mon, 27 Jul 2026 13:13:21 +0000
+Message-ID: <546265.rc3657409495@nixpkgs.nixlore.dev>
+In-Reply-To: <546265.rc3657014809@nixpkgs.nixlore.dev>
+References: <546265@nixpkgs.nixlore.dev> <546265.rc3657014809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546292#discussion_r3657396955
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546265#discussion_r3657409495
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
-> @@ -81,10 +81,12 @@ let
-> [...]
->        description = "GNU multiple precision arithmetic library";
-> -      license = with lib.licenses; [
-> -        lgpl3Only
-> -        gpl2Only
-> -      ];
-> +      license =
-> +        with lib.licenses;
-> +        OR [
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -410,6 +410,7 @@ mapAliases {
+>    ninja-python = throw "'ninja-python' has been renamed to/replaced by 'ninja'"; # Converted to throw 2025-10-29
+>    nitpick = throw "'nitpick' has been removed because it was unmaintained upstream since 2017 and using python2"; # added 2025-08-25
+>    nixpkgs = throw "nixpkgs has been removed as its dependency pythonix was removed"; # added 2025-07-24
+> +  nominatim = throw "'nominatim' has been renamed to/replaced by 'nominatim-api'"; # Added 2026-07-27
 
-~~I'll preempt any questions about this line- despite that license lists are `OR`'d by default, I think this is more readable because the way license lists and the license operators work isn't very well documented at the moment.~~
+Thanks, I didn't know about it. Fixed now.
