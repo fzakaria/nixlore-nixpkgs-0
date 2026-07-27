@@ -1,49 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] podman-compose: drop pypaBuildHook
-Date: Mon, 27 Jul 2026 20:16:37 +0000
-Message-ID: <546420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podman-compose: drop pypaBuildHook
+Date: Mon, 27 Jul 2026 20:16:38 +0000
+Message-ID: <546420.patch.428d923acb17@nixpkgs.nixlore.dev>
+In-Reply-To: <546420@nixpkgs.nixlore.dev>
+References: <546420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546420/commits/428d923acb176924c12aadabac86f08c099d3931
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea why and for what it could be useful, but it propagates wheel and seems rather smelly code style.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+I have no idea why and for what it could be useful, but it propagates
+wheel and seems rather smelly code style.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546420
-base-commit: d6952db92996a1b326567d27a6652259a5909e6e
+ pkgs/by-name/po/podman-compose/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/po/podman-compose/package.nix b/pkgs/by-name/po/podman-compose/package.nix
+index b3c452607184..229ae6d048b5 100644
+--- a/pkgs/by-name/po/podman-compose/package.nix
++++ b/pkgs/by-name/po/podman-compose/package.nix
+@@ -25,8 +25,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     pyyaml
+   ];
+ 
+-  propagatedBuildInputs = [ python3Packages.pypaBuildHook ];
+-
+   nativeCheckInputs = with python3Packages; [
+     pytestCheckHook
+     parameterized
