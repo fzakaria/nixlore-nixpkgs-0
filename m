@@ -1,13 +1,13 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] npm-cache-prefetch: allow to fetch multiple lock files into single cache
-Date: Sun, 26 Jul 2026 08:18:13 +0000
-Message-ID: <545734.rc3652080585@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 14:37:17 +0000
+Message-ID: <545734.rc3658177926@nixpkgs.nixlore.dev>
 In-Reply-To: <545734.rc3650943789@nixpkgs.nixlore.dev>
 References: <545734@nixpkgs.nixlore.dev> <545734.rc3650943789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545734#discussion_r3652080585
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545734#discussion_r3658177926
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,8 +23,8 @@ Content-Transfer-Encoding: 8bit
 > +    /// Per-bucket-file locks to serialise concurrent upserts within one process (rayon threads).
 > +    locks: Mutex<HashMap<PathBuf, Arc<Mutex<()>>>>,
 
-`fetch_packuments`, the function which calls `cache.has_with_headers` and subsequently `cache.put` is calling the cache from an iterator created with [`into_par_iter`](https://docs.rs/rayon/latest/rayon/iter/trait.IntoParallelIterator.html) (into parallel iterator, this means the closure in  `try_for_each` may be called concurrently from rayon). 
+You're right about the lock. However, this PR didn't introduce any parallelism, so why didn't we need the lock before? Looking into this question, [sent me down a bit of a rabbit hole](https://github.com/NixOS/nixpkgs/issues/471535#issuecomment-5092430648), but bottom line:
 
-As far as I can tell you actually do need the locks, a Mutex might be an appropriate choice depending on iff you expect bucket conflicts and how they will occur. This is also why your LLM generated the comment `Serialise upserts to the same bucket file across rayon threads.`. 
+If we already need to be dealing with locks, I think it would be best to base our locking scheme on `flock(2)`, in such a way that we enable parallel runs.
 
-I won't review this further but please actually understand the code before you submit it, this was part of why I pointed to this in Matrix. The concurrent access source is literally pointed out in the comment above the (presumable) critical section.
+Naively implemented, that would mean protecting the content download also from the index bucket lock (which should be good enough in practice). An accurate implementation would download to locked temporary files, named after their cache key
