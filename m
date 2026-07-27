@@ -1,104 +1,47 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] various: replace copy_from_vm -> copy_from_machine
-Date: Mon, 27 Jul 2026 12:13:18 +0000
-Message-ID: <546280.patch.20dfd7ba1556@nixpkgs.nixlore.dev>
-In-Reply-To: <546280@nixpkgs.nixlore.dev>
-References: <546280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opaque: fix version in python metadata
+Date: Mon, 27 Jul 2026 12:13:27 +0000
+Message-ID: <546274.c5091139815@nixpkgs.nixlore.dev>
+In-Reply-To: <546274@nixpkgs.nixlore.dev>
+References: <546274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546280/commits/20dfd7ba1556201d99fbd1e8c9eb0acdd1b0a64a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546274#issuecomment-5091139815
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- nixos/tests/web-apps/goupile/default.nix |  2 +-
- pkgs/by-name/lo/local-ai/tests.nix       | 20 ++++++++++----------
- 2 files changed, 11 insertions(+), 11 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/web-apps/goupile/default.nix b/nixos/tests/web-apps/goupile/default.nix
-index 66134685aca3..f38606830871 100644
---- a/nixos/tests/web-apps/goupile/default.nix
-+++ b/nixos/tests/web-apps/goupile/default.nix
-@@ -114,7 +114,7 @@ in
-           machine.succeed("run-goupile-test")
-       finally:
-           out_dir = os.environ.get("out", os.getcwd())
--          machine.copy_from_vm("/tmp/videos", out_dir)
-+          machine.copy_from_machine("/tmp/videos", out_dir)
-     '';
- 
-   # Debug interactively with:
-diff --git a/pkgs/by-name/lo/local-ai/tests.nix b/pkgs/by-name/lo/local-ai/tests.nix
-index ba8479582ca4..517a3d8208b8 100644
---- a/pkgs/by-name/lo/local-ai/tests.nix
-+++ b/pkgs/by-name/lo/local-ai/tests.nix
-@@ -50,7 +50,7 @@ in
-         # check if following issue is still valid
-         # https://github.com/mudler/LocalAI/issues/2207
-         machine.succeed("${jq}/bin/jq --exit-status '.[] | select(.name == \"api_call\").metrics | debug | any(.labels.path == \"/metricsls\" and .count == \"1\")' metrics.json")
--        machine.copy_from_vm("metrics.json")
-+        machine.copy_from_machine("metrics.json")
-       '';
-   };
- 
-@@ -101,11 +101,11 @@ in
-               machine.succeed("${jq}/bin/jq --exit-status 'debug | .data[].id == \"${model}\"' models.json")
- 
-               machine.succeed("curl -f http://localhost:${port}/embeddings --json @${writers.writeJSON "request.json" requests.request} --output embeddings.json")
--              machine.copy_from_vm("embeddings.json")
-+              machine.copy_from_machine("embeddings.json")
-               machine.succeed("${jq}/bin/jq --exit-status 'debug | .model == \"${model}\"' embeddings.json")
- 
-               machine.succeed("${prom2json}/bin/prom2json http://localhost:${port}/metrics > metrics.json")
--              machine.copy_from_vm("metrics.json")
-+              machine.copy_from_machine("metrics.json")
-             '';
-         };
- 
-@@ -206,21 +206,21 @@ in
-               machine.succeed("${jq}/bin/jq --exit-status 'debug | .data[].id == \"${model}\"' models.json")
- 
-               machine.succeed("curl -f http://localhost:${port}/v1/chat/completions --json @${writers.writeJSON "request-chat-completions.json" requests.chat-completions} --output chat-completions.json")
--              machine.copy_from_vm("chat-completions.json")
-+              machine.copy_from_machine("chat-completions.json")
-               machine.succeed("${jq}/bin/jq --exit-status 'debug | .object == \"chat.completion\"' chat-completions.json")
-               machine.succeed("${jq}/bin/jq --exit-status 'debug | .choices | first.message.content | split(\" \") | last | tonumber == 3' chat-completions.json")
- 
-               machine.succeed("curl -f http://localhost:${port}/v1/edits --json @${writers.writeJSON "request-edit-completions.json" requests.edit-completions} --output edit-completions.json")
--              machine.copy_from_vm("edit-completions.json")
-+              machine.copy_from_machine("edit-completions.json")
-               machine.succeed("${jq}/bin/jq --exit-status 'debug | .object == \"edit\"' edit-completions.json")
-               machine.succeed("${jq}/bin/jq --exit-status '.usage.completion_tokens | debug == ${toString requests.edit-completions.max_tokens}' edit-completions.json")
- 
-               machine.succeed("curl -f http://localhost:${port}/v1/completions --json @${writers.writeJSON "request-completions.json" requests.completions} --output completions.json")
--              machine.copy_from_vm("completions.json")
-+              machine.copy_from_machine("completions.json")
-               machine.succeed("${jq}/bin/jq --exit-status 'debug | .object ==\"text_completion\"' completions.json")
- 
-               machine.succeed("${prom2json}/bin/prom2json http://localhost:${port}/metrics > metrics.json")
--              machine.copy_from_vm("metrics.json")
-+              machine.copy_from_machine("metrics.json")
-             '';
-         };
- 
-@@ -289,14 +289,14 @@ in
-               machine.succeed("${jq}/bin/jq --exit-status 'debug' models.json")
- 
-               machine.succeed("curl -f http://localhost:${port}/tts --json @${writers.writeJSON "request.json" requests.request} --output out.wav")
--              machine.copy_from_vm("out.wav")
-+              machine.copy_from_machine("out.wav")
- 
-               machine.succeed("curl -f http://localhost:${port}/v1/audio/transcriptions --header 'Content-Type: multipart/form-data' --form file=@out.wav --form model=${model-stt} --output transcription.json")
--              machine.copy_from_vm("transcription.json")
-+              machine.copy_from_machine("transcription.json")
-               machine.succeed("${jq}/bin/jq --exit-status 'debug | .segments | first.text == \"${requests.request.input}\"' transcription.json")
- 
-               machine.succeed("${prom2json}/bin/prom2json http://localhost:${port}/metrics > metrics.json")
--              machine.copy_from_vm("metrics.json")
-+              machine.copy_from_machine("metrics.json")
-             '';
-         };
-     }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 546274`
+Commit: [`33a51a626dfca1d5ad9638a22f89f17143b0cf2e`](https://github.com/NixOS/nixpkgs/commit/33a51a626dfca1d5ad9638a22f89f17143b0cf2e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33a51a626dfca1d5ad9638a22f89f17143b0cf2e..pull/546274/head))
+Merge: [`c72130176cd73b9dcae99a23ae180f4d7e584c59`](https://github.com/NixOS/nixpkgs/commit/c72130176cd73b9dcae99a23ae180f4d7e584c59)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30264663702/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.opaque
+- python314Packages.opaque
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.opaque
+- python314Packages.opaque
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.opaque
+- python314Packages.opaque
