@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.26.32 -> 1.27.10
-Date: Mon, 27 Jul 2026 16:51:38 +0000
-Message-ID: <546356.c5094190029@nixpkgs.nixlore.dev>
-In-Reply-To: <546356@nixpkgs.nixlore.dev>
-References: <546356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 1.43.0 -> 1.45.0
+Date: Mon, 27 Jul 2026 16:54:08 +0000
+Message-ID: <546355.c5094217466@nixpkgs.nixlore.dev>
+In-Reply-To: <546355@nixpkgs.nixlore.dev>
+References: <546355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546356#issuecomment-5094190029
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546355#issuecomment-5094217466
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@talal wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: talal is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: talal is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 546355`
+Commit: `e620377e486b4f1750d336a4cfe47da3606d0cb6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mago
