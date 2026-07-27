@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1784391370-g49c6a1 -> 0.0.1785170481-ga5b614
-Date: Mon, 27 Jul 2026 22:25:07 +0000
-Message-ID: <546425.merged.1785191107@nixpkgs.nixlore.dev>
-In-Reply-To: <546425@nixpkgs.nixlore.dev>
-References: <546425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coreboot-toolchain: add clang, fix update script, add myself as maintainer
+Date: Mon, 27 Jul 2026 22:25:45 +0000
+Message-ID: <546168.rc3661338275@nixpkgs.nixlore.dev>
+In-Reply-To: <546168.patch.606eb3062d6a@nixpkgs.nixlore.dev>
+References: <546168@nixpkgs.nixlore.dev> <546168.patch.606eb3062d6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546425
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546168#discussion_r3661338275
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db9e72023234b4d41a84c5db2e820da118238ea7.
+> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+> @@ -88,6 +95,7 @@ let
+>            maintainers = with lib.maintainers; [
+>              felixsinger
+>              jmbaur
+> +            ninelore
+
+I'm not in favor of this. Sorry. I would prefer to work with you just in reviews for now. Please remove.
