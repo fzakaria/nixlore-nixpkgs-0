@@ -1,17 +1,15 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-wayland-hotkeys: 1.1.0 -> 1.1.1
-Date: Mon, 27 Jul 2026 17:03:18 +0000
-Message-ID: <543297.c5094327719@nixpkgs.nixlore.dev>
-In-Reply-To: <543297@nixpkgs.nixlore.dev>
-References: <543297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nushell: mv plugins under by-name/, add nushell.withPlugins via makeBinaryWrapper, add nixos nushell module
+Date: Mon, 27 Jul 2026 17:11:00 +0000
+Message-ID: <543446.c5094404472@nixpkgs.nixlore.dev>
+In-Reply-To: <543446@nixpkgs.nixlore.dev>
+References: <543446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543297#issuecomment-5094327719
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543446#issuecomment-5094404472
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the PR, I had release notifications on for the GitHub repo, but since the tag didn't get a release I missed it.
-
-no problem, update script has been added now as well so a version bump PR should be created automatically in the future
+I don't use flatpaks so can't comment on that but ssh works fine (including to hosts that have nu set as default shell). With that said why is user shell even a configurable option if NixOS will subtly break when it's set to not-bash? Unless the relevant configuration all happens via environment variables in which case a better solution would be to add them to auto-loaded nushellconfig, not force users to put on a bash shaped condom.
