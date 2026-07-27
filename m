@@ -1,47 +1,65 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python314Packages.iterm2: 2.13 -> 2.20, clean up
-Date: Mon, 27 Jul 2026 23:11:51 +0000
-Message-ID: <546474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314Packages.iterm2: 2.13 -> 2.20, clean up
+Date: Mon, 27 Jul 2026 23:11:52 +0000
+Message-ID: <546474.patch.6c73d88ff3fd@nixpkgs.nixlore.dev>
+In-Reply-To: <546474@nixpkgs.nixlore.dev>
+References: <546474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546474/commits/6c73d88ff3fdb22252a468fab81e3547b3b11e42
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546474
-base-commit: 70a9c9eeda59b146162b2718047e4d37ce0b0143
+ .../python-modules/iterm2/default.nix         | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/iterm2/default.nix b/pkgs/development/python-modules/iterm2/default.nix
+index ad0dca14632b..f0e4347b5e5a 100644
+--- a/pkgs/development/python-modules/iterm2/default.nix
++++ b/pkgs/development/python-modules/iterm2/default.nix
+@@ -3,29 +3,33 @@
+   buildPythonPackage,
+   fetchPypi,
+   protobuf,
++  pytestCheckHook,
++  setuptools,
+   websockets,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "iterm2";
+-  version = "2.13";
+-  format = "setuptools";
++  version = "2.20";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-vslDklETWNlOfD+E4xvMOAJXyyYYVs9/CKHk5WPXI34=";
++    hash = "sha256-Fo04B81Ys+Z4R2hSviu0pc2J8AjZXjfSd32YEHMc/wg=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     protobuf
+     websockets
+   ];
+ 
+-  # The tests require pyobjc. We can't use pyobjc because at
+-  # time of writing the pyobjc derivation is disabled on python 3.
+-  # iterm2 won't build on python 2 because it depends on websockets
+-  # which is disabled below python 3.3.
+-  doCheck = false;
++  nativeBuildInputs = [
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "iterm2" ];
+ 
