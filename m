@@ -1,15 +1,25 @@
-From: "Aietes" <Aietes@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smux: 0.4.0 -> 0.6.0
-Date: Mon, 27 Jul 2026 16:25:31 +0000
-Message-ID: <542258.c5093931448@nixpkgs.nixlore.dev>
-In-Reply-To: <542258@nixpkgs.nixlore.dev>
-References: <542258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/systemd-lib: remove optionalAttrs chain
+Date: Mon, 27 Jul 2026 19:16:56 +0000
+Message-ID: <542083.r4790657396@nixpkgs.nixlore.dev>
+In-Reply-To: <542083@nixpkgs.nixlore.dev>
+References: <542083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542258#issuecomment-5093931448
-X-GitHub-Login: Aietes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542083#pullrequestreview-4790657396
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to 0.6.0, which was released today — same routine as before, packaging the latest release directly since the PR hadn't been picked up yet. Built and verified on aarch64-darwin: binary reports 0.6.0, 19 man1 pages (including the new smux-list-repos.1) plus smux-config.5, zsh completion, and the tmux/fzf/zoxide PATH wrapper. nixfmt clean.
+Approved.
+
+I like the stupid dynamic attribute syntax, though I think I have a preference for 
+
+```
+${if condition-that-is-null then null else "key"} = value;
+```
+
+since that names the key closest textually to the value. Since the condition that is null is usually a positive condition, rather than a negative condition, it *also* in my view reads more nicely.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
