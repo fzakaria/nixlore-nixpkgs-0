@@ -1,15 +1,16 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualbox: 7.2.12 -> 7.2.14
-Date: Mon, 27 Jul 2026 15:39:54 +0000
-Message-ID: <545200.merged.1785166794@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 15:41:02 +0000
+Message-ID: <545200.c5093444118@nixpkgs.nixlore.dev>
 In-Reply-To: <545200@nixpkgs.nixlore.dev>
 References: <545200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545200
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545200#issuecomment-5093444118
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac775e94ec4760139e6ed347c21a3edfc07b2161.
+Successfully created backport PR for `release-26.05`:
+- #546342
