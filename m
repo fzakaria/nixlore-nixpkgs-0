@@ -1,15 +1,27 @@
-From: "tobifroe" <tobifroe@users.noreply.github.com>
+From: "attoknot" <attoknot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gefyra: 2.5.3 -> 2.5.4
-Date: Mon, 27 Jul 2026 06:01:37 +0000
-Message-ID: <545663.c5087808389@nixpkgs.nixlore.dev>
-In-Reply-To: <545663@nixpkgs.nixlore.dev>
-References: <545663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: 25.09.4 -> 26.08, fix build
+Date: Mon, 27 Jul 2026 06:01:47 +0000
+Message-ID: <545869.rc3654733972@nixpkgs.nixlore.dev>
+In-Reply-To: <545869.rc3654429487@nixpkgs.nixlore.dev>
+References: <545869@nixpkgs.nixlore.dev> <545869.rc3654429487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545663#issuecomment-5087808389
-X-GitHub-Login: tobifroe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545869#discussion_r3654733972
+X-GitHub-Login: attoknot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/an/anki/patches/remove-failing-installer-tests.patch b/pkgs/by-name/an/anki/patches/remove-failing-installer-tests.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +index cd1d7a033..da5ee24bc 100644
+> +--- a/qt/tests/test_installer.py
+> ++++ b/qt/tests/test_installer.py
+> +@@ -24,6 +24,8 @@ from tools.build_installer import (
+> +     package,
+> + )
+> + 
+> ++pytestmark = pytest.mark.skip()
+
+It is now fixed. I added a flag directly. (I had to wrangle with shallow repos.)
