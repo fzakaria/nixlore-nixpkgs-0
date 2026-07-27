@@ -1,25 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: explain more accurately passthru.updateScript & r-ryantm
-Date: Sun, 26 Jul 2026 17:41:08 +0000
-Message-ID: <502056.rc3653054063@nixpkgs.nixlore.dev>
-In-Reply-To: <502056.rc3625378872@nixpkgs.nixlore.dev>
-References: <502056@nixpkgs.nixlore.dev> <502056.rc3625378872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wrappers: verify that capabilities strings are valid
+Date: Mon, 27 Jul 2026 01:36:15 +0000
+Message-ID: <502310.c5086445110@nixpkgs.nixlore.dev>
+In-Reply-To: <502310@nixpkgs.nixlore.dev>
+References: <502310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502056#discussion_r3653054063
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502310#issuecomment-5086445110
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -919,9 +923,10 @@ Nixpkgs periodically tries to update all packages that have a `passthru.updateSc
->  > }
->  > ```
->  >
-> -> For simple packages, this is often enough, and will ensure that the package is updated automatically by [`nixpkgs-update`](https://github.com/nix-community/nixpkgs-update) when a new version is released.
-> -> The [update bot](https://nix-community.org/update-bot) runs periodically to attempt to automatically update packages, and will run `passthru.updateScript` if set.
-> -> While not strictly necessary if the project is listed on [Repology](https://repology.org), using `nix-update-script` allows the package to update via many more sources (e.g. GitHub releases).
-> +> `nix-update` is a little bit more flexible than `nixpkgs-update` in performing updates, so it can be useful for cases such as:
+This is perhaps an odd scenario where the source does exist externally already (see the comment in the file), but is “locked-up” in an example in a manpage. Though: 1) there is already some fully-vendored pkgs in Nixpkgs and 2) this is likely to be extremely low maintenance given the small size and narrow purpose.
 
-What I want to say is that the fact that `nix-update` can use `updateScript` should not be considered in the context of this doc, because here `nix-update` is _only_ used as a `updateScript`, not used to run `updateScript`.  Hope it is more clear now.
+IMO this package should probably not be used for anything outside of the check, and I’m open to an idiomatic way to vendor it better to not expose it so.
