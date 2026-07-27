@@ -1,17 +1,28 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicad{,-small,-unstable,-unstable-small}: 10.0.4 -> 10.0.5
-Date: Mon, 27 Jul 2026 07:05:50 +0000
-Message-ID: <544499.r4784459636@nixpkgs.nixlore.dev>
-In-Reply-To: <544499@nixpkgs.nixlore.dev>
-References: <544499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimega: init at 3.0.1
+Date: Mon, 27 Jul 2026 08:24:03 +0000
+Message-ID: <544060.rc3655501340@nixpkgs.nixlore.dev>
+In-Reply-To: <544060.rc3654355108@nixpkgs.nixlore.dev>
+References: <544060@nixpkgs.nixlore.dev> <544060.rc3654355108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544499#pullrequestreview-4784459636
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544060#discussion_r3655501340
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mi/minimega/package.nix b/pkgs/by-name/mi/minimega/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +  makeWrapper,
+> +  libpcap,
+> +  libnl,
+> +}:
+> +buildGoModule (finalAttrs: {
+> +  pname = "minimega";
+> +  version = "3.0.1";
+> +  rev = "1fe073faa4eceb6056de1bc400fd782c0e40c164";
 
-Reviewed-by: korken89 <korken89@users.noreply.github.com>
+```suggestion
+```
