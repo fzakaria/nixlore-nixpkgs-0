@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leafnode: pcre -> pcre2
-Date: Mon, 27 Jul 2026 20:55:12 +0000
-Message-ID: <545974.c5096721263@nixpkgs.nixlore.dev>
-In-Reply-To: <545974@nixpkgs.nixlore.dev>
-References: <545974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioswitcher: 6.1.1 -> 6.1.3
+Date: Mon, 27 Jul 2026 20:55:37 +0000
+Message-ID: <545812.merged.1785185737@nixpkgs.nixlore.dev>
+In-Reply-To: <545812@nixpkgs.nixlore.dev>
+References: <545812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545974#issuecomment-5096721263
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545812
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw there is newer leafnode 2 at https://gitlab.com/leafnode-2/leafnode-2 (the repo was moved), but that too doesn't support pcre2 yet
+Merged into master as bb78693cd224bc55a3105029aa7a545718a1d59d.
