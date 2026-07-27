@@ -1,15 +1,24 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tmaze: init at 1.18.0
-Date: Mon, 27 Jul 2026 09:30:18 +0000
-Message-ID: <497038.r4785565164@nixpkgs.nixlore.dev>
-In-Reply-To: <497038@nixpkgs.nixlore.dev>
-References: <497038@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 14:41:23 +0000
+Message-ID: <497038.rc3658209966@nixpkgs.nixlore.dev>
+In-Reply-To: <497038.patch.dddf4d6a376b@nixpkgs.nixlore.dev>
+References: <497038@nixpkgs.nixlore.dev> <497038.patch.dddf4d6a376b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497038#pullrequestreview-4785565164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497038#discussion_r3658209966
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/tm/tmaze/package.nix b/pkgs/by-name/tm/tmaze/package.nix
+
+```suggestion
+
+  __structuredAttrs = true;
+
+```
+This is required for new packages.
+
+If you also upgrade to 1.18.0, I can merge the PR :)
