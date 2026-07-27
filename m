@@ -1,27 +1,165 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] top-level/by-name-overlay: don't set _internalCallByNamePackageFile attr
-Date: Mon, 27 Jul 2026 22:31:54 +0000
-Message-ID: <546052.rc3661372865@nixpkgs.nixlore.dev>
-In-Reply-To: <546052.rc3661212901@nixpkgs.nixlore.dev>
-References: <546052@nixpkgs.nixlore.dev> <546052.rc3661212901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-source: 3.11.4 -> 3.12.2
+Date: Mon, 27 Jul 2026 22:39:23 +0000
+Message-ID: <546005.c5097573990@nixpkgs.nixlore.dev>
+In-Reply-To: <546005@nixpkgs.nixlore.dev>
+References: <546005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052#discussion_r3661372865
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546005#issuecomment-5097573990
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
-> @@ -46,13 +49,20 @@ let
-> [...]
-> +# We inline the function passed to `mapAttrs` below,
-> +# instead of using a let expr, for performance reasons.
-> +mapAttrs (
-> +  _name: file:
-> +  # nixpkgs-vet will error if the file doesn't exist. (NPV-143)
-> +  # But due to to git's handling of empty directories, it's possible that empty
-> +  # by-name directories exist locally. It's better to always do the
-> +  # pathExists check: adding a config option for this is a 20% slowdown.
+## `nixpkgs-review` result
 
-It seems far more preferable to avoid pathExists altogether. We could run it on the toplevel directories if we must.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546005`
+Commit: `807a4d22671cf844efd615b21e0130c2f113e17a`
+
+---
+### `aarch64-linux`
+
+  :x: 9 packages failed to build:
+
+- dart_frog_cli
+- discourse
+- discourseAllPlugins
+- jaspr_cli
+- mono_repo
+- n8n
+- tuliprox
+- voicevox
+- webdev
+
+  :white_check_mark: 41 packages built:
+
+- adw-gtk3
+- ags
+- bazarr
+- bitfocus-companion
+- bitwarden-desktop
+- cosmic-settings-daemon
+- dart (dart-source)
+- dart-sass
+- domine
+- flutterPackages-source.v3_32
+- fvm
+- gitbutler
+- gitlab
+- gitlab-ee
+- homer
+- jekyll
+- jsonnet
+- mealie
+- melos
+- misskey
+- pana
+- peertube
+- protoc-gen-dart
+- quarkdown
+- quarto
+- quartoMinimal
+- r2modman
+- redisinsight
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- rustdesk-flutter
+- serverpod_cli
+- shopware-cli
+- unsure
+- vaultwarden-webvault
+- vikunja
+- vikunja-desktop
+- vscode-runner
+- zammad
+
+---
+
+Error logs: `aarch64-linux`
+
+dart_frog_cli
+<pre>structuredAttrs is enabled
+Using versionCheckHook
+Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/l7089whs9yzijv4rkcghj1va45ary60s-source
+source root is source/packages/dart_frog_cli
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+ln: failed to create symbolic link &#x27;pubspec.lock&#x27; -&gt; &#x27;&#x27;: No such file or directory</pre>
+
+jaspr_cli
+<pre>structuredAttrs is enabled
+Using versionCheckHook
+Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/289hnn056izfa6bb58pa1rm3jqykarfl-source
+source root is source/packages/jaspr_cli
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+ln: failed to create symbolic link &#x27;pubspec.lock&#x27; -&gt; &#x27;&#x27;: No such file or directory</pre>
+
+mono_repo
+<pre>structuredAttrs is enabled
+Using versionCheckHook
+Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/f314rh41s9g3xgvazkc4fz9jfakiczwq-source
+source root is source/mono_repo
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+ln: failed to create symbolic link &#x27;pubspec.lock&#x27; -&gt; &#x27;&#x27;: No such file or directory</pre>
+
+tuliprox
+<pre>
+warning: struct `PlaylistAssistantContext` is never constructed
+ --&gt; frontend/src/app/components/playlist/assistant/playlist_assistant_context.rs:4:12
+  |
+4 | pub struct PlaylistAssistantContext {
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `frontend` (lib) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 4m 16s
+[parse exception: duplicate export name (at 0:23411)]
+Fatal: error parsing wasm (try --debug for more info)
+2026-07-27T22:06:45.027811Z ERROR error
+error from build pipeline
+
+Caused by:
+    0: HTML build pipeline failed (1 errors), showing first
+    1: error from asset pipeline
+    2: running wasm-opt
+    3: wasm-opt call to executable &#x27;/nix/store/mcmnn6raw1s7496nssxcnb8j5c84ykk8-binaryen-129/bin/wasm-opt&#x27; with args: &#x27;[&quot;--output=/build/source/target/wasm-opt/release/frontend_bg.wasm&quot;, &quot;-O&quot;, &quot;/build/source/frontend/dist/.stage/frontend-dffb6ae1f3402d98_bg.wasm&quot;, &quot;--all-features&quot;]&#x27; returned a bad status: exit status: 1
+2026-07-27T22:06:45.027853Z ERROR error from build pipeline</pre>
+
+webdev
+<pre>structuredAttrs is enabled
+Using versionCheckHook
+Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/s39nc1p2ijs78f7f78wci9hlmky3lcj1-source
+source root is source/webdev
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+ln: failed to create symbolic link &#x27;pubspec.lock&#x27; -&gt; &#x27;&#x27;: No such file or directory</pre>
