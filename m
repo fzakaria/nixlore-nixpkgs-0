@@ -1,27 +1,30 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] top-level/by-name-overlay: don't set _internalCallByNamePackageFile attr
-Date: Mon, 27 Jul 2026 22:58:38 +0000
-Message-ID: <546052.rc3661501539@nixpkgs.nixlore.dev>
-In-Reply-To: <546052.rc3661217365@nixpkgs.nixlore.dev>
-References: <546052@nixpkgs.nixlore.dev> <546052.rc3661217365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packsquash: init at 0.4.1
+Date: Mon, 27 Jul 2026 22:59:19 +0000
+Message-ID: <546046.rc3661504455@nixpkgs.nixlore.dev>
+In-Reply-To: <546046.patch.0a4d5d7dff1b@nixpkgs.nixlore.dev>
+References: <546046@nixpkgs.nixlore.dev> <546046.patch.0a4d5d7dff1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052#discussion_r3661501539
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546046#discussion_r3661504455
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
-> @@ -46,13 +49,20 @@ let
+> diff --git a/pkgs/by-name/pa/packsquash/package.nix b/pkgs/by-name/pa/packsquash/package.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +  # nixpkgs-vet will error if the file doesn't exist. (NPV-143)
-> +  # But due to to git's handling of empty directories, it's possible that empty
-> +  # by-name directories exist locally. It's better to always do the
-> +  # pathExists check: adding a config option for this is a 20% slowdown.
-> +  if pathExists file then
-> +    (
-> +      # Avoid allocating `{ }` for every package.
-> +      flip self.callPackage { }
+> +  version = "0.4.1";
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    repo = "PackSquash";
+> +    owner = "ComunidadAylas";
+> +    hash = "sha256-c2nVG9qjla3E5O5oD57+KxYh21Iu+fL1LFNC+rw6QR0=";
+> +    tag = "v${finalAttrs.version}";
 
-envs.bytes goes from +260k to +90k.
+```suggestion
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-c2nVG9qjla3E5O5oD57+KxYh21Iu+fL1LFNC+rw6QR0=";
+```
