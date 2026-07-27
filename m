@@ -1,174 +1,257 @@
 From: "Rasmus Enevoldsen" <rasmus@enev.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] piper-tts: add binaries for the different entry points
-Date: Mon, 27 Jul 2026 15:40:50 +0000
-Message-ID: <546341.patch.8611a94f68ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] nixos/services/piper-tts: init with nixos test
+Date: Mon, 27 Jul 2026 15:40:51 +0000
+Message-ID: <546341.patch.12f093a0a2d0@nixpkgs.nixlore.dev>
 In-Reply-To: <546341@nixpkgs.nixlore.dev>
 References: <546341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546341/commits/8611a94f68ca61f338fea0bc4a720c03998e33c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546341/commits/12f093a0a2d0bd8ade7dd2c6991ac5c110d5e1bd
 X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream only exposes these entry points via
-- `python3 -m piper.train`
-- `python3 -m piper.http_server`
-- `python3 -m piper.patch_voice_with_alignment`
-with no console_scripts entry.
-
-This commit patches setup.py to add entry points mirroring the existing
-`piper`.
-Guards have also been added for missing optional dependencies.
-The toggles withTrain, withHTTP, and withAlignment also control
-if the binaries are stripped from the install process.
-
-Assisted-by: Claude Sonnet 5 Low
 ---
- .../pi/piper-tts/add-entry-points.patch       | 83 +++++++++++++++++++
- pkgs/by-name/pi/piper-tts/package.nix         | 15 ++++
- pkgs/by-name/pi/piper-tts/wrapper.nix         |  5 ++
- 3 files changed, 103 insertions(+)
- create mode 100644 pkgs/by-name/pi/piper-tts/add-entry-points.patch
+ nixos/modules/module-list.nix              |   1 +
+ nixos/modules/services/audio/piper-tts.nix | 128 +++++++++++++++++++++
+ nixos/tests/piper-tts.nix                  |  56 ++++++++-
+ 3 files changed, 179 insertions(+), 6 deletions(-)
+ create mode 100644 nixos/modules/services/audio/piper-tts.nix
 
-diff --git a/pkgs/by-name/pi/piper-tts/add-entry-points.patch b/pkgs/by-name/pi/piper-tts/add-entry-points.patch
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index df23a29b9d91..26719b591759 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -454,6 +454,7 @@
+   ./services/audio/mympd.nix
+   ./services/audio/navidrome.nix
+   ./services/audio/networkaudiod.nix
++  ./services/audio/piper-tts.nix
+   ./services/audio/pulseaudio.nix
+   ./services/audio/roon-bridge.nix
+   ./services/audio/roon-server.nix
+diff --git a/nixos/modules/services/audio/piper-tts.nix b/nixos/modules/services/audio/piper-tts.nix
 new file mode 100644
-index 000000000000..6d31e76a6ca1
+index 000000000000..14bbb9bb0374
 --- /dev/null
-+++ b/pkgs/by-name/pi/piper-tts/add-entry-points.patch
-@@ -0,0 +1,83 @@
-+diff --git a/setup.py b/setup.py
-+index d6f988f..7aeba9f 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -128,6 +128,9 @@ setup(
-+     entry_points={
-+         "console_scripts": [
-+             "piper = piper.__main__:main",
-++            "piper-train = piper.train.__main__:main",
-++            "piper-server = piper.http_server:main",
-++            "piper-alignment = piper.patch_voice_with_alignment:main",
-+         ]
-+     },
-+ )
-+diff --git a/src/piper/http_server.py b/src/piper/http_server.py
-+index 901d6ae..513015b 100644
-+--- a/src/piper/http_server.py
-++++ b/src/piper/http_server.py
-+@@ -10,8 +10,6 @@ from pathlib import Path
-+ from typing import Any, Dict, List, Optional
-+ from urllib.request import urlopen
-+ 
-+-from flask import Flask, render_template, request
-+-
-+ from . import PiperVoice, SynthesisConfig
-+ from .download_voices import VOICES_JSON, download_voice
-+ 
-+@@ -20,6 +18,15 @@ _LOGGER = logging.getLogger()
-+ 
-+ def main() -> None:
-+     """Run HTTP server."""
-++
-++    try:
-++        from flask import Flask, render_template, request
-++    except ImportError as e:
-++        raise SystemExit(
-++            "The HTTP server requires additional dependencies. "
-++            "Install with: pip install piper-tts[http]"
-++        ) from e
-++
-+     parser = argparse.ArgumentParser()
-+     parser.add_argument("--host", default="0.0.0.0", help="HTTP server host")
-+     parser.add_argument("--port", type=int, default=5000, help="HTTP server port")
-+diff --git a/src/piper/train/__main__.py b/src/piper/train/__main__.py
-+index e07c799..86edf23 100644
-+--- a/src/piper/train/__main__.py
-++++ b/src/piper/train/__main__.py
-+@@ -1,8 +1,14 @@
-+ import logging
-+ 
-+-import torch
-+-from lightning.pytorch.callbacks import ModelCheckpoint
-+-from lightning.pytorch.cli import LightningCLI
-++try:
-++    import torch
-++    from lightning.pytorch.callbacks import ModelCheckpoint
-++    from lightning.pytorch.cli import LightningCLI
-++except ImportError as e:
-++    raise SystemExit(
-++        "Training requires additional dependencies. "
-++        "Install with: pip install piper-tts[train]"
-++    ) from e
-+ 
-+ from .vits.dataset import VitsDataModule
-+ from .vits.lightning import VitsModel
-+diff --git a/src/piper/patch_voice_with_alignment.py b/src/piper/patch_voice_with_alignment.py
-+index 6487a9b..fc7d5ea 100644
-+--- a/src/piper/patch_voice_with_alignment.py
-++++ b/src/piper/patch_voice_with_alignment.py
-+@@ -7,7 +7,13 @@ import argparse
-+ import logging
-+ from typing import Optional, Set
-+ 
-+-import onnx
-++try:
-++    import onnx
-++except ImportError as e:
-++    raise SystemExit(
-++        "Alignment requires additional dependencies. "
-++        "Install with: pip install piper-tts[alignment]"
-++    ) from e
-+ 
-+ _LOGGER = logging.getLogger(__name__)
-diff --git a/pkgs/by-name/pi/piper-tts/package.nix b/pkgs/by-name/pi/piper-tts/package.nix
-index 6c5df66faefa..f34e4b5c3099 100644
---- a/pkgs/by-name/pi/piper-tts/package.nix
-+++ b/pkgs/by-name/pi/piper-tts/package.nix
-@@ -73,6 +73,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     # Add extra models flag to give extra non-voice modesl like g2pW
-     # https://github.com/OHF-Voice/piper1-gpl/pull/245
-     ./add-extra-models-flag.patch
++++ b/nixos/modules/services/audio/piper-tts.nix
+@@ -0,0 +1,128 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  inherit (lib) mkIf mkOption types;
++  cfg = config.services.piper-tts;
++  progCfg = config.programs.piper-tts;
++in
++{
++  options.services.piper-tts = {
++    enable = lib.mkEnableOption "the Piper TTS server";
 +
-+    # Add train, server, and alignment entry points
-+    # https://github.com/OHF-Voice/piper1-gpl/pull/246
-+    ./add-entry-points.patch
-   ];
- 
-   build-system =
-@@ -195,9 +199,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     train=$out/${python3Packages.python.sitePackages}/piper/train/vits
-     rm -v src/piper/train/vits/monotonic_align/{Makefile,setup.py,core.c,core.pyx}
-     cp -Rv src/piper/train/vits $train/
-+  ''
-+  + lib.optionalString (!withTrain) ''
-+    rm $out/bin/piper-train
-+  ''
-+  + lib.optionalString (!withHTTP) ''
-+    rm $out/bin/piper-server
-+  ''
-+  + lib.optionalString (!withAlignment) ''
-+    rm $out/bin/piper-alignment
-   '';
- 
-   passthru = {
-+    inherit withTrain withHTTP withAlignment;
++    package = lib.mkPackageOption pkgs "piper-tts" { };
 +
-     tests = {
-       version = testers.testVersion {
-         package = finalAttrs.finalPackage;
-diff --git a/pkgs/by-name/pi/piper-tts/wrapper.nix b/pkgs/by-name/pi/piper-tts/wrapper.nix
-index 7cbce05847b2..8fbcc912f05c 100644
---- a/pkgs/by-name/pi/piper-tts/wrapper.nix
-+++ b/pkgs/by-name/pi/piper-tts/wrapper.nix
-@@ -36,5 +36,10 @@ symlinkJoin {
-     wrapProgram $out/bin/piper \
-       --add-flags "--data-dir $out/share/piper-voices" \
-       --add-flags "--extra-models-dir $out/share/piper-extra-models-dir"
-+  ''
-+  + lib.optionalString piper-tts'.withHTTP ''
-+    wrapProgram $out/bin/piper-server \
-+      --add-flags "--data-dir $out/share/piper-voices" \
-+      --add-flags "--extra-models-dir $out/share/piper-extra-models-dir"
-   '';
- }
++    voices = mkOption {
++      type = types.functionTo (types.listOf types.package);
++      default = progCfg.voices or (voices: with voices; [ en_US-amy-low ]);
++      defaultText = lib.literalExpression ''
++        if config.programs.piper-tts.enable
++        then config.programs.piper-tts.voices
++        else voices: with voices; [ en_US-amy-low ]
++      '';
++      description = ''
++        The set of voices available to the Piper TTS server.
++        This option will take the voices from {option}`programs.piper-tts.voices`
++        if {option}`programs.piper-tts` is enabled.
++        However, it can always be overridden.
++      '';
++      example = lib.literalExpression "voices: with voices; [ en_US-amy-medium en_GB-alan-medium ]";
++    };
++
++    defaultVoice = mkOption {
++      type = types.package;
++      default = pkgs.piperTtsVoices.voices.en_US-amy-low;
++      defaultText = lib.literalExpression "pkgs.piperTtsVoices.voices.en_US-amy-low";
++      description = ''
++        The voice used as the server's default (`-m`/`--model`).
++
++        Will alway be available regardless of what
++        {option}`services.piper-tts.voices` is.
++      '';
++      example = lib.literalExpression "pkgs.piperTtsVoices.voices.en_US-amy-medium";
++    };
++
++    host = mkOption {
++      type = types.str;
++      default = "0.0.0.0";
++      description = ''
++        Host address for the Piper TTS server to listen on.
++      '';
++    };
++
++    port = mkOption {
++      type = types.port;
++      default = 5000;
++      description = ''
++        Port for the Piper TTS server to listen on.
++      '';
++    };
++
++    debug = lib.mkOption {
++      type = types.bool;
++      default = false;
++      description = "Enable debug logging for the Piper TTS server.";
++    };
++
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Whether to open port {option}`services.piper-tts.port` in the firewall.
++      '';
++    };
++
++    finalPackage = mkOption {
++      type = types.package;
++      visible = false;
++      readOnly = true;
++      description = ''
++        The Piper TTS package used by the server.
++      '';
++    };
++  };
++
++  config = mkIf cfg.enable {
++    services.piper-tts.finalPackage =
++      let
++        allVoices = voices: lib.unique (cfg.voices voices ++ [ cfg.defaultVoice ]);
++      in
++      (cfg.package.override {
++        # Training is a build-time dev workflow, not a TTS runtime feature.
++        withTrain = false;
++        withHTTP = true;
++        withAlignment = true;
++        withFfplay = false;
++      }).withVoices
++        allVoices;
++
++    systemd.user.services.piper-tts = {
++      description = "Piper TTS speech synthesis server";
++      wantedBy = [ "default.target" ];
++      restartTriggers = [ cfg.finalPackage ];
++      serviceConfig = {
++        ExecStart = lib.concatStringsSep " " (
++          [
++            "${cfg.finalPackage}/bin/piper-server"
++            "--host ${cfg.host}"
++            "--port ${toString cfg.port}"
++            "-m ${lib.escapeShellArg cfg.defaultVoice.key}"
++          ]
++          ++ lib.optional cfg.debug "--debug"
++        );
++        Restart = "on-failure";
++      };
++    };
++
++    networking.firewall = lib.mkIf cfg.openFirewall {
++      allowedTCPPorts = [ cfg.port ];
++    };
++  };
++
++  meta = {
++    maintainers = with lib.maintainers; [ WiredMic ];
++  };
++}
+diff --git a/nixos/tests/piper-tts.nix b/nixos/tests/piper-tts.nix
+index d9296c9ae06c..7e750df12f8e 100644
+--- a/nixos/tests/piper-tts.nix
++++ b/nixos/tests/piper-tts.nix
+@@ -4,12 +4,26 @@
+ {
+   name = "piper-tts";
+ 
+-  nodes.machine =
++  nodes.server =
+     { config, pkgs, ... }:
+     {
+       virtualisation.memorySize = 3072;
+       virtualisation.cores = 2;
+ 
++      services.piper-tts = {
++        enable = true;
++        host = "0.0.0.0";
++        port = 5000;
++        openFirewall = true;
++        defaultVoice = pkgs.piperTtsVoices.en_US-amy-low;
++        voices = (
++          v: with v; [
++            en_US-amy-low
++            zh_CN-xiao_ya-medium
++          ]
++        );
++      };
++
+       programs.piper-tts = {
+         enable = true;
+         voices = (
+@@ -26,22 +40,52 @@
+         password = "machine";
+       };
+     };
++  nodes.client =
++    { config, pkgs, ... }:
++    {
++
++    };
+ 
+   testScript = { nodes, ... }: ''
+-    machine.start()
+-    machine.wait_for_unit("multi-user.target")
++    server.start()
++    server.wait_for_unit("multi-user.target")
++    server.wait_for_unit("piper-tts.service", "machine")
++
++    client.start()
++    client.wait_for_unit("multi-user.target")
++
++    # Test server audio synthesize
++    # Warm up English
++    print(client.succeed(
++      "server_english=$(mktemp) && "
++      "time curl -s -X POST -H 'Content-Type: application/json' "
++      "-d '{ \"text\": \"This is a test sentence.\", \"voice\": \"en_US-amy-low\" }' "
++      "server:${toString nodes.server.services.piper-tts.port}/synthesize -o \"$server_english\" && "
++      "size=$(stat -c%s \"$server_english\") && "
++      "test \"$size\" -gt 44"
++    ))
++
++    # Warm up Chinese
++    print(client.succeed(
++      "server_chinese=$(mktemp) && "
++      "time curl -s -X POST -H 'Content-Type: application/json' "
++      "-d '{ \"text\": \"你好，世界。\", \"voice\": \"zh_CN-xiao_ya-medium\" }' "
++      "server:${toString nodes.server.services.piper-tts.port}/synthesize -o \"$server_chinese\" && "
++      "size=$(stat -c%s \"$server_chinese\") && "
++      "test \"$size\" -gt 44"
++    ))
+ 
+     # Test local audio synthesize
+-    machine.succeed("command -v piper")
++    server.succeed("command -v piper")
+ 
+-    machine.succeed(
++    server.succeed(
+         "local_english=$(mktemp) && "
+         "time echo 'This is a test sentence.' | piper -m en_US-amy-low -f \"$local_english\" && "
+         "size=$(stat -c%s \"$local_english\") && "
+         "test \"$size\" -gt 44"
+     )
+ 
+-    machine.succeed(
++    server.succeed(
+         "local_chinese=$(mktemp) && "
+         "time echo '你好，世界。' | piper -m zh_CN-xiao_ya-medium -f \"$local_chinese\" && "
+         "size=$(stat -c%s \"$local_chinese\") && "
