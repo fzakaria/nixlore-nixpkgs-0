@@ -1,17 +1,24 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wrappers: verify that capabilities strings are valid
-Date: Mon, 27 Jul 2026 01:36:15 +0000
-Message-ID: <502310.c5086445110@nixpkgs.nixlore.dev>
-In-Reply-To: <502310@nixpkgs.nixlore.dev>
-References: <502310@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 08:13:18 +0000
+Message-ID: <502310.rc3655440133@nixpkgs.nixlore.dev>
+In-Reply-To: <502310.r4784964280@nixpkgs.nixlore.dev>
+References: <502310@nixpkgs.nixlore.dev> <502310.r4784964280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502310#issuecomment-5086445110
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502310#discussion_r3655440133
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is perhaps an odd scenario where the source does exist externally already (see the comment in the file), but is “locked-up” in an example in a manpage. Though: 1) there is already some fully-vendored pkgs in Nixpkgs and 2) this is likely to be extremely low maintenance given the small size and narrow purpose.
+> diff --git a/pkgs/by-name/re/redo-c/package.nix b/pkgs/by-name/re/redo-c/package.nix
+> @@ -7,6 +7,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    pname = "redo-c";
+>    version = "0.3";
+>  
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +
 
-IMO this package should probably not be used for anything outside of the check, and I’m open to an idiomatic way to vendor it better to not expose it so.
+unrelated change?
