@@ -1,42 +1,98 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adguardhome: 0.107.77 -> 0.107.78
-Date: Mon, 27 Jul 2026 08:26:20 +0000
-Message-ID: <546211.patch.d8fbec87cb40@nixpkgs.nixlore.dev>
-In-Reply-To: <546211@nixpkgs.nixlore.dev>
-References: <546211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xstatic-*: pin to setuptools_80 to fix build
+Date: Mon, 27 Jul 2026 08:26:57 +0000
+Message-ID: <546199.c5089032380@nixpkgs.nixlore.dev>
+In-Reply-To: <546199@nixpkgs.nixlore.dev>
+References: <546199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546211/commits/d8fbec87cb4060e4801890df1aa36bdf884bde8a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546199#issuecomment-5089032380
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b0dfa948c120bc1fdc87fa351fceb845679d5fc7)
----
- pkgs/by-name/ad/adguardhome/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ad/adguardhome/package.nix b/pkgs/by-name/ad/adguardhome/package.nix
-index b5a8ed558ab8..c73bbc938c33 100644
---- a/pkgs/by-name/ad/adguardhome/package.nix
-+++ b/pkgs/by-name/ad/adguardhome/package.nix
-@@ -9,15 +9,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "adguardhome";
--  version = "0.107.77";
-+  version = "0.107.78";
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = "AdGuardHome";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CwM8Zi5FXNwb+5gdESoP31Ja1O6PrnOgFfJaT8Yc890=";
-+    hash = "sha256-u/fAvBgaoGph+BeTO/QzFtuFvJnnwaJRK3qmRhubj5w=";
-   };
- 
--  vendorHash = "sha256-D91mHBG78LOG1O5oVlaA3T8HWIISPeKMB06VpWuxxqo=";
-+  vendorHash = "sha256-+LqNok2kaHQnVJA5cVX1MB31uLFfNxb952lzZk8V8Z8=";
- 
-   dashboard = buildNpmPackage {
-     inherit (finalAttrs) src version;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 546199`
+Commit: [`dfdfb695d14ab12b1b7045d48bdc9e71b2309e06`](https://github.com/NixOS/nixpkgs/commit/dfdfb695d14ab12b1b7045d48bdc9e71b2309e06) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dfdfb695d14ab12b1b7045d48bdc9e71b2309e06..pull/546199/head))
+Merge: [`932f09933dcbddb68320c3e615dd85849489ed57`](https://github.com/NixOS/nixpkgs/commit/932f09933dcbddb68320c3e615dd85849489ed57)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30249519672/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- bepasty
+- python313Packages.xstatic
+- python313Packages.xstatic-asciinema-player
+- python313Packages.xstatic-bootbox
+- python313Packages.xstatic-bootstrap
+- python313Packages.xstatic-font-awesome
+- python313Packages.xstatic-jquery
+- python313Packages.xstatic-jquery-file-upload
+- python313Packages.xstatic-jquery-ui
+- python313Packages.xstatic-pygments
+- python314Packages.xstatic
+- python314Packages.xstatic-asciinema-player
+- python314Packages.xstatic-bootbox
+- python314Packages.xstatic-bootstrap
+- python314Packages.xstatic-font-awesome
+- python314Packages.xstatic-jquery
+- python314Packages.xstatic-jquery-file-upload
+- python314Packages.xstatic-jquery-ui
+- python314Packages.xstatic-pygments
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- bepasty
+- python313Packages.xstatic
+- python313Packages.xstatic-asciinema-player
+- python313Packages.xstatic-bootbox
+- python313Packages.xstatic-bootstrap
+- python313Packages.xstatic-font-awesome
+- python313Packages.xstatic-jquery
+- python313Packages.xstatic-jquery-file-upload
+- python313Packages.xstatic-jquery-ui
+- python313Packages.xstatic-pygments
+- python314Packages.xstatic
+- python314Packages.xstatic-asciinema-player
+- python314Packages.xstatic-bootbox
+- python314Packages.xstatic-bootstrap
+- python314Packages.xstatic-font-awesome
+- python314Packages.xstatic-jquery
+- python314Packages.xstatic-jquery-file-upload
+- python314Packages.xstatic-jquery-ui
+- python314Packages.xstatic-pygments
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 19 packages built:
+
+- bepasty
+- python313Packages.xstatic
+- python313Packages.xstatic-asciinema-player
+- python313Packages.xstatic-bootbox
+- python313Packages.xstatic-bootstrap
+- python313Packages.xstatic-font-awesome
+- python313Packages.xstatic-jquery
+- python313Packages.xstatic-jquery-file-upload
+- python313Packages.xstatic-jquery-ui
+- python313Packages.xstatic-pygments
+- python314Packages.xstatic
+- python314Packages.xstatic-asciinema-player
+- python314Packages.xstatic-bootbox
+- python314Packages.xstatic-bootstrap
+- python314Packages.xstatic-font-awesome
+- python314Packages.xstatic-jquery
+- python314Packages.xstatic-jquery-file-upload
+- python314Packages.xstatic-jquery-ui
+- python314Packages.xstatic-pygments
