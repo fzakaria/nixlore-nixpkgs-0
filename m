@@ -1,27 +1,27 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libcap_ng: support building python bindings
-Date: Mon, 27 Jul 2026 14:20:22 +0000
-Message-ID: <546283.rc3658051543@nixpkgs.nixlore.dev>
-In-Reply-To: <546283.rc3658036112@nixpkgs.nixlore.dev>
-References: <546283@nixpkgs.nixlore.dev> <546283.rc3658036112@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 14:20:47 +0000
+Message-ID: <546283.rc3658054685@nixpkgs.nixlore.dev>
+In-Reply-To: <546283.rc3658026807@nixpkgs.nixlore.dev>
+References: <546283@nixpkgs.nixlore.dev> <546283.rc3658026807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546283#discussion_r3658051543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546283#discussion_r3658054685
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -9210,6 +9210,19 @@ self: super: with self; {
+> diff --git a/pkgs/by-name/li/libcap_ng/package.nix b/pkgs/by-name/li/libcap_ng/package.nix
+> @@ -28,12 +31,24 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +      python,
-> +      pythonImportsCheckHook,
-> +    }@python3Packages:
-> +    toPythonModule (
-> +      pkgs.libcap_ng.override {
-> +        withPython = true;
-> +        inherit python3Packages;
-> +      }
+>  
+>    nativeBuildInputs = [
+>      autoreconfHook
+>      pkg-config
+>      swig
+> +  ]
+> +  ++ lib.optionals withPython [
+> +    python3Packages.python # m4
 
-No, this causes issues with cross, see e.g. https://github.com/NixOS/nixpkgs/pull/476808
+yes, same issue as in `libapparmor` for different bits, and m4 does do python, yes
