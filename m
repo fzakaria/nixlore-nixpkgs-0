@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix: add systemd credential support
-Date: Sun, 26 Jul 2026 11:55:51 +0000
-Message-ID: <534307.r4781643802@nixpkgs.nixlore.dev>
-In-Reply-To: <534307@nixpkgs.nixlore.dev>
-References: <534307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydantic-yaml: init at 1.8.0
+Date: Mon, 27 Jul 2026 07:17:37 +0000
+Message-ID: <534224.c5088412186@nixpkgs.nixlore.dev>
+In-Reply-To: <534224@nixpkgs.nixlore.dev>
+References: <534224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534307#pullrequestreview-4781643802
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534224#issuecomment-5088412186
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+Any blockers on a merge here?
