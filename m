@@ -1,15 +1,17 @@
-From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perfetto-ui: init at 57.2
-Date: Mon, 27 Jul 2026 08:35:34 +0000
-Message-ID: <546213.closed.1785141334@nixpkgs.nixlore.dev>
-In-Reply-To: <546213@nixpkgs.nixlore.dev>
-References: <546213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-27 -> 7.1.2-28
+Date: Mon, 27 Jul 2026 08:35:50 +0000
+Message-ID: <546177.r4785125898@nixpkgs.nixlore.dev>
+In-Reply-To: <546177@nixpkgs.nixlore.dev>
+References: <546177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546213
-X-GitHub-Login: dev-null-undefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546177#pullrequestreview-4785125898
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
