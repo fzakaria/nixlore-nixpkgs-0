@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python3-sipsimple: fix build
-Date: Mon, 27 Jul 2026 14:22:51 +0000
-Message-ID: <546189.merged.1785162171@nixpkgs.nixlore.dev>
-In-Reply-To: <546189@nixpkgs.nixlore.dev>
-References: <546189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-httpbin: 2.24.0 -> 2.25.0
+Date: Mon, 27 Jul 2026 14:23:08 +0000
+Message-ID: <546316.merged.1785162188@nixpkgs.nixlore.dev>
+In-Reply-To: <546316@nixpkgs.nixlore.dev>
+References: <546316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546189
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546316
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a5d1a0b09f7eacd2579d9099a9ba08edfc1c1e3.
+Merged into master as 29ddcbd361f43cb9012072cc113f96153d048859.
