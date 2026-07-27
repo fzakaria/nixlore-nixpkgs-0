@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite-vec: 0.1.6 -> 0.1.9
-Date: Wed, 22 Jul 2026 12:02:26 +0000
-Message-ID: <500665.merged.1784721746@nixpkgs.nixlore.dev>
-In-Reply-To: <500665@nixpkgs.nixlore.dev>
-References: <500665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angular-language-server: 21.2.2 -> 22.0.1
+Date: Mon, 27 Jul 2026 08:47:15 +0000
+Message-ID: <501000.c5089210654@nixpkgs.nixlore.dev>
+In-Reply-To: <501000@nixpkgs.nixlore.dev>
+References: <501000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500665
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501000#issuecomment-5089210654
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08cd17b3b7e445fae3ebee597829ab1523ed12c3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 501000`
+Commit: `4331ea9fd7dd65dcbfae3f6f78dc2d662c91736a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- angular-language-server
