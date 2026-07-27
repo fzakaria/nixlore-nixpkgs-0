@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama-vulkan: 0.32.3 -> 0.32.4
-Date: Mon, 27 Jul 2026 07:49:46 +0000
-Message-ID: <546194.closed.1785138586@nixpkgs.nixlore.dev>
-In-Reply-To: <546194@nixpkgs.nixlore.dev>
-References: <546194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2026-07-16 -> 0-unstable-2026-07-26
+Date: Mon, 27 Jul 2026 07:49:52 +0000
+Message-ID: <546174.r4784788296@nixpkgs.nixlore.dev>
+In-Reply-To: <546174@nixpkgs.nixlore.dev>
+References: <546174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546194
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546174#pullrequestreview-4784788296
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
