@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] limine: 12.4.1 -> 12.5.1
-Date: Mon, 27 Jul 2026 11:13:08 +0000
-Message-ID: <545968.merged.1785150788@nixpkgs.nixlore.dev>
-In-Reply-To: <545968@nixpkgs.nixlore.dev>
-References: <545968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal-plan-bounds: Jailbreak to support latest deps
+Date: Mon, 27 Jul 2026 11:17:33 +0000
+Message-ID: <546033.merged.1785151053@nixpkgs.nixlore.dev>
+In-Reply-To: <546033@nixpkgs.nixlore.dev>
+References: <546033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545968
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546033
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as c0432f52b05c2c30e60e6bb24f139fad5cab0de6.
+Merged into haskell-updates as e1f0c809644264ca3618c832539338b6c6315005.
