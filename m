@@ -1,10 +1,10 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: aerogramme
-Date: Mon, 27 Jul 2026 11:08:43 +0000
-Message-ID: <546259@nixpkgs.nixlore.dev>
+Subject: Build failure: opaque
+Date: Mon, 27 Jul 2026 11:11:36 +0000
+Message-ID: <546260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546260
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Please select a version.
 
 ### Steps to reproduce
 
-`nix-build -A aerogramme`
+`nix-build -A python3Packages.opaque`
 
 ### Can Hydra reproduce this build failure?
 
@@ -24,7 +24,7 @@ Please select the Hydra Status.
 
 ### Link to Hydra build job
 
-https://hydra.nixos.org/build/338636531
+https://hydra.nixos.org/build/338764421/nixlog/1
 
 ### Relevant log output
 
@@ -64,4 +64,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/546259
+GitHub: https://github.com/NixOS/nixpkgs/issues/546260
