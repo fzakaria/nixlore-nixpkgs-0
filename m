@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "xoconoch" <xoconoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ollama-cuda fails to build with CMake 4.3 due to split CUDAToolkit_ROOT
-Date: Mon, 27 Jul 2026 17:05:24 +0000
-Message-ID: <546362.closed.1785171924@nixpkgs.nixlore.dev>
-In-Reply-To: <546362@nixpkgs.nixlore.dev>
-References: <546362@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tailscale 26.05
+Date: Mon, 27 Jul 2026 17:05:50 +0000
+Message-ID: <546129.c5094352550@nixpkgs.nixlore.dev>
+In-Reply-To: <546129@nixpkgs.nixlore.dev>
+References: <546129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546362
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546129#issuecomment-5094352550
+X-GitHub-Login: xoconoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is there a way of preventing certain commits to hit the channels beforehand? So that in cases like this, where it is known a certain build will fail *and* a fix has already been merged, it is possible to prevent unnecessary reports
