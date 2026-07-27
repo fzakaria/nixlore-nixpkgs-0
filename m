@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] top-level/by-name-overlay: don't set _internalCallByNamePackageFile attr
-Date: Mon, 27 Jul 2026 22:54:46 +0000
-Message-ID: <546052.rc3661485207@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 22:57:12 +0000
+Message-ID: <546052.rc3661495148@nixpkgs.nixlore.dev>
 In-Reply-To: <546052.rc3661217365@nixpkgs.nixlore.dev>
 References: <546052@nixpkgs.nixlore.dev> <546052.rc3661217365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052#discussion_r3661485207
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052#discussion_r3661495148
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # Avoid allocating `{ }` for every package.
 > +      flip self.callPackage { }
 
-After: 7cb941a5e91c337414b4e926b17f5be7841de657, https://github.com/NixOS/nixpkgs/actions/runs/30310705248?pr=546052
-
-Results in +1% instead of -1%. Could be within margin of error.
+Ignore cpuTime, it's nondeterministic and varies by multiple percentage points between identical runs. The other metrics are the relevant ones.
