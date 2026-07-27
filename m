@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "66HEX" <66HEX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/linkding: add options to configure process and thread counts
-Date: Mon, 27 Jul 2026 19:28:38 +0000
-Message-ID: <541090.c5095834802@nixpkgs.nixlore.dev>
-In-Reply-To: <541090@nixpkgs.nixlore.dev>
-References: <541090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frame-media-converter: init at 0.31.1
+Date: Mon, 27 Jul 2026 20:26:45 +0000
+Message-ID: <541119.c5096437980@nixpkgs.nixlore.dev>
+In-Reply-To: <541119@nixpkgs.nixlore.dev>
+References: <541119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541090#issuecomment-5095834802
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541119#issuecomment-5096437980
+X-GitHub-Login: 66HEX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3194
+@hatch01  Hey, this is my first time publishing an app on nixpkgs - is there anything else I should do, or is it enough to just wait? And actually, what am I waiting for? What stage am I waiting for? 😅
