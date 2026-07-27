@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jiratui: 1.10.1 -> 1.11.2
-Date: Mon, 27 Jul 2026 23:23:47 +0000
-Message-ID: <546479.patch.72fa90da006b@nixpkgs.nixlore.dev>
-In-Reply-To: <546479@nixpkgs.nixlore.dev>
-References: <546479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-readme: 3.3.3 -> 3.4.0
+Date: Mon, 27 Jul 2026 23:26:17 +0000
+Message-ID: <546451.c5097984098@nixpkgs.nixlore.dev>
+In-Reply-To: <546451@nixpkgs.nixlore.dev>
+References: <546451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546479/commits/72fa90da006b47e4ff86aece6d900acda4d50987
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546451#issuecomment-5097984098
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ji/jiratui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@sshine wants to merge this PR.
 
-diff --git a/pkgs/by-name/ji/jiratui/package.nix b/pkgs/by-name/ji/jiratui/package.nix
-index 407fb5c1bafa..32fd8ae9dfaf 100644
---- a/pkgs/by-name/ji/jiratui/package.nix
-+++ b/pkgs/by-name/ji/jiratui/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "jiratui";
--  version = "1.10.1";
-+  version = "1.11.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "whyisdifficult";
-     repo = "jiratui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yXVc3evYK3lbiLwn09M++lZfbb5F9bXSR5ge6Pfgs6w=";
-+    hash = "sha256-QxYMaTM6/LmecaBBBNz6wghr3IAF4CyvDDGopdNpzmA=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :x: sshine is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sshine is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
