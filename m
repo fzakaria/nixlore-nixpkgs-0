@@ -1,15 +1,19 @@
-From: "sshine" <sshine@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-readme: transfer maintainership
-Date: Mon, 27 Jul 2026 15:07:46 +0000
-Message-ID: <544633.c5093054808@nixpkgs.nixlore.dev>
-In-Reply-To: <544633@nixpkgs.nixlore.dev>
-References: <544633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-notify_push: 1.3.3 -> 1.3.5
+Date: Mon, 27 Jul 2026 16:05:01 +0000
+Message-ID: <544669.r4789052667@nixpkgs.nixlore.dev>
+In-Reply-To: <544669@nixpkgs.nixlore.dev>
+References: <544669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544633#issuecomment-5093054808
-X-GitHub-Login: sshine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544669#pullrequestreview-4789052667
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@baloo, @matthiasbeyer: Alright, thanks! :)
+Approved.
+
+tested and now without regressions
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
