@@ -1,51 +1,40 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-26.05] zensical: 0.0.43 -> 0.0.51
-Date: Mon, 27 Jul 2026 19:12:27 +0000
-Message-ID: <546393@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/5]_python3Packages.pymdown-extensions:_10.21.2_?= =?utf-8?q?=E2=86=92_10.21.3?=
+Date: Mon, 27 Jul 2026 19:12:28 +0000
+Message-ID: <546393.patch.982bcf8455df@nixpkgs.nixlore.dev>
+In-Reply-To: <546393@nixpkgs.nixlore.dev>
+References: <546393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546393/commits/982bcf8455dff9c4f70078efaf0b8bb064985dc1
 X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport the zensical updates from #546395, #528108, #541652, #535681 and  #544768.
-
-#528107 is also required for the new zensical versions.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 9c6576c9290b1f92ca04872f182151fc5bc6264a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546393
-base-commit: f456acfc85d745217bf426091ecb2247c3bac677
+ .../development/python-modules/pymdown-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymdown-extensions/default.nix b/pkgs/development/python-modules/pymdown-extensions/default.nix
+index 7ba31d5ed9ab..859d85554535 100644
+--- a/pkgs/development/python-modules/pymdown-extensions/default.nix
++++ b/pkgs/development/python-modules/pymdown-extensions/default.nix
+@@ -45,14 +45,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pymdown-extensions";
+-  version = "10.21.2";
++  version = "10.21.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "facelessuser";
+     repo = "pymdown-extensions";
+     tag = version;
+-    hash = "sha256-BKnrq8m+xQYZs6V+x+3al7yS8531UvvaC4V+ny+f+Qg=";
++    hash = "sha256-hu9fXjZxlris3AhPS7bz3kcSyQtSeh0B6ZAZBsCO4+g=";
+   };
+ 
+   build-system = [ hatchling ];
