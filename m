@@ -1,15 +1,22 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] bulwark: init at 1.9.0, nixos/bulwark: init, nixos/tests/bulwark: add bulwark test
-Date: Mon, 27 Jul 2026 11:31:23 +0000
-Message-ID: <504200.c5090759348@nixpkgs.nixlore.dev>
-In-Reply-To: <504200@nixpkgs.nixlore.dev>
-References: <504200@nixpkgs.nixlore.dev>
+Subject: Re: postgresql_18: missing oauth2 support
+Date: Mon, 27 Jul 2026 19:12:35 +0000
+Message-ID: <504158.c5095669663@nixpkgs.nixlore.dev>
+In-Reply-To: <504158@nixpkgs.nixlore.dev>
+References: <504158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-5090759348
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504158#issuecomment-5095669663
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That’s definitely something I want to add
+> There's an example library implementation from percona that could be used (I already tested this library on a Debian postgresql server): https://github.com/percona/pg_oidc_validator
+
+So the plan of action would be to:
+- package `pg_oidc_validator`
+- write a NixOS test with PostgreSQL, the OIDC validator, something like keycloak or so to test the connection
+- with a failing NixOS test, work on a fix
+
+I don't have time to do that right now, but at least that sounds like a plan.
