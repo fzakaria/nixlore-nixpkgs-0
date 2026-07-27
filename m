@@ -1,30 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-readme: 3.3.3 -> 3.4.0
-Date: Mon, 27 Jul 2026 23:26:17 +0000
-Message-ID: <546451.c5097984098@nixpkgs.nixlore.dev>
-In-Reply-To: <546451@nixpkgs.nixlore.dev>
-References: <546451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardopc: fix version, homepage
+Date: Mon, 27 Jul 2026 23:28:20 +0000
+Message-ID: <546478.c5097996985@nixpkgs.nixlore.dev>
+In-Reply-To: <546478@nixpkgs.nixlore.dev>
+References: <546478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546451#issuecomment-5097984098
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546478#issuecomment-5097996985
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sshine wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: sshine is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sshine is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 546478`
+Commit: [`67a0e40e7706558aa22e430e1bd061fac68aa78d`](https://github.com/NixOS/nixpkgs/commit/67a0e40e7706558aa22e430e1bd061fac68aa78d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67a0e40e7706558aa22e430e1bd061fac68aa78d..pull/546478/head))
+Merge: [`8c2fe4be2ada4df5286474d7dd800824a9373db2`](https://github.com/NixOS/nixpkgs/commit/8c2fe4be2ada4df5286474d7dd800824a9373db2)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/30313964407/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ardopc
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ardopc
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
