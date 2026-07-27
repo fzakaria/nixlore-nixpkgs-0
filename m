@@ -1,51 +1,24 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 0.0.63 -> 0.0.64
-Date: Mon, 27 Jul 2026 20:34:20 +0000
-Message-ID: <546428.patch.3d6a4d6b5e39@nixpkgs.nixlore.dev>
-In-Reply-To: <546428@nixpkgs.nixlore.dev>
-References: <546428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert ".github: Bump actions/checkout from 6.0.3 to 7.0.1"
+Date: Mon, 27 Jul 2026 20:34:52 +0000
+Message-ID: <546423.c5096520314@nixpkgs.nixlore.dev>
+In-Reply-To: <546423@nixpkgs.nixlore.dev>
+References: <546423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546428/commits/3d6a4d6b5e39738d243e9c29a56c289c0e553225
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546423#issuecomment-5096520314
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.64
-Diff: https://github.com/astral-sh/ty/compare/0.0.63...0.0.64
----
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index b5081a0bf240..39a8f7263080 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -17,7 +17,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.63";
-+  version = "0.0.64";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-Y4wTDSLjzjxgYCwrHwnf/2hDfwamgialmWre6ql6jI8=";
-+    hash = "sha256-Czk1MpUzWiSNynUtm+hO3NbU+HGLtBWrNnuo1jy4NvA=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-dW6GPbGoQ9Roo0GJA6zmFTZG+Fv36o7dKC5mvqaCJsc=";
-+  cargoHash = "sha256-Jpm6te8+I0Qlq+wA7DIPpIlLoF38pwgChgntKYZY5uc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = [ rust-jemalloc-sys ];
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-546423-to-release-26.05 origin/release-26.05
+cd .worktree/backport-546423-to-release-26.05
+git switch --create backport-546423-to-release-26.05
+git cherry-pick -x efa8264ee0bc05b552a9a4c60db8b5cc16fe3625
+```
