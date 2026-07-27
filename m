@@ -1,42 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.polars: fix build
-Date: Mon, 27 Jul 2026 16:34:22 +0000
-Message-ID: <546343.c5094017230@nixpkgs.nixlore.dev>
-In-Reply-To: <546343@nixpkgs.nixlore.dev>
-References: <546343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] forgejo-runner: 12.13.1 -> 12.13.2
+Date: Mon, 27 Jul 2026 16:34:29 +0000
+Message-ID: <546357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546343#issuecomment-5094017230
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546357
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://code.forgejo.org/forgejo/runner/releases/tag/v12.13.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+## Things done
 
-Command: `nixpkgs-review pr 546343`
-Commit: [`858fd859d80d82381a2bddf995625310577c6b9a`](https://github.com/NixOS/nixpkgs/commit/858fd859d80d82381a2bddf995625310577c6b9a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/858fd859d80d82381a2bddf995625310577c6b9a..pull/546343/head))
-Merge: [`dfca30c9a9530f19e3c2ccd5b48e1b2bf4f5d1e7`](https://github.com/NixOS/nixpkgs/commit/dfca30c9a9530f19e3c2ccd5b48e1b2bf4f5d1e7)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Triggered by @LisaScheers (34404302)
-Logs: https://github.com/LisaScheers/nixpkgs-review-gha/actions/runs/30281868526/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- nushell-plugin-polars (nushellPlugins.polars)
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- nushell-plugin-polars (nushellPlugins.polars)
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- nushell-plugin-polars (nushellPlugins.polars)
+GitHub: https://github.com/NixOS/nixpkgs/pull/546357
+base-commit: 791129c0462b35d27aa7ee3e320aaefc6b61e383
