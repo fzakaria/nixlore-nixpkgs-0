@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdrive: init at 3.8.1.4
-Date: Sat, 25 Jul 2026 15:48:38 +0000
-Message-ID: <483592.closed.1784994518@nixpkgs.nixlore.dev>
-In-Reply-To: <483592@nixpkgs.nixlore.dev>
-References: <483592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apachetomcatscanner: Remove urllib3 DEFAULT_CIPHERS to support urllib3 2.x & Fix mainProgram executable
+Date: Mon, 27 Jul 2026 12:39:09 +0000
+Message-ID: <483857.c5091391416@nixpkgs.nixlore.dev>
+In-Reply-To: <483857@nixpkgs.nixlore.dev>
+References: <483857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483592
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483857#issuecomment-5091391416
+X-GitHub-Login: Mag1cByt3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@SuperSandro2000 merge conflict resolved.
