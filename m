@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dutctl: 1.0.0-alpha.1-unstable-2026-07-05 -> 1.0.0-alpha.1-unstable-2026-07-24
-Date: Mon, 27 Jul 2026 05:09:44 +0000
-Message-ID: <545394.c5087488821@nixpkgs.nixlore.dev>
-In-Reply-To: <545394@nixpkgs.nixlore.dev>
-References: <545394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inko: 0.20.0 -> 0.21.1
+Date: Mon, 27 Jul 2026 05:11:11 +0000
+Message-ID: <545369.c5087498057@nixpkgs.nixlore.dev>
+In-Reply-To: <545369@nixpkgs.nixlore.dev>
+References: <545369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545394#issuecomment-5087488821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545369#issuecomment-5087498057
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-Command: `nixpkgs-review pr 545394`
-Commit: [`aec4b0a8f3af7940541f28c65b60a02bb24ce4d8`](https://github.com/NixOS/nixpkgs/commit/aec4b0a8f3af7940541f28c65b60a02bb24ce4d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aec4b0a8f3af7940541f28c65b60a02bb24ce4d8..pull/545394/head))
-Merge: [`e6b3c30aea752bf91b7ba400326a1fa76a2a3fce`](https://github.com/NixOS/nixpkgs/commit/e6b3c30aea752bf91b7ba400326a1fa76a2a3fce)
+Command: `nixpkgs-review pr 545369`
+Commit: [`85c5d0e6652c6e08c21d5c1d399d4cf76be83f7e`](https://github.com/NixOS/nixpkgs/commit/85c5d0e6652c6e08c21d5c1d399d4cf76be83f7e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/85c5d0e6652c6e08c21d5c1d399d4cf76be83f7e..pull/545369/head))
+Merge: [`da90ff3e772052f1650aef9a380e2e401940f0b5`](https://github.com/NixOS/nixpkgs/commit/da90ff3e772052f1650aef9a380e2e401940f0b5)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30238733868/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30238770595/attempts/1
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- dutctl
+- inko
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- dutctl
+- inko
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- dutctl
+- inko
