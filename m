@@ -1,101 +1,67 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: proxysql
-Date: Mon, 27 Jul 2026 18:40:58 +0000
-Message-ID: <546381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos-rebuild-ng: introduce option to use `nom`
+Date: Mon, 27 Jul 2026 18:41:10 +0000
+Message-ID: <546382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546381
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546382
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+When `nom` / `nom-build` is already in PATH and stderr is a terminal, use it to display the build.
 
-- Stable (26.05)
+Note that nix-output-monitor is never a dependency of this package and nothing is baked in at build time; it is purely detected in the ambient environment at runtime. Remote builds are unaffected. Re-exec is unaffected.
 
-### Steps to reproduce
+It's my belief that this produces a beautiful upgrade in experience for users that use `nom`.
 
-`nix build .#proxysql ` on current `master` and `release-26.05`
+## On re-exec
 
-### Can Hydra reproduce this build failure?
+Note that PATH survives into the re-exec'd process. `services.reexec` calls `os.execve(new, argv, os.environ | {...})` so it passes the current environment through unmodified, with PATH (containing the user's nom in it) intact.
 
-Please select the Hydra Status.
+The stderr TTY is also unchanged by `os.execve`. On the other side of that `os.execve`, `buildPythonApplication`'s wrapper for the new binary prefixes PATH with its pinned nix; it doesn't replace PATH, so `shutil.which("nom")` still finds the ambient nom.
 
-### Link to Hydra build job
+Which nix does nom then run? The pinned one. nom resolves `nix`/`nix-build` from its process PATH, and it inherits `nixos-rebuild`'s PATH where the wrapper put the pinned nix first.
 
-_No response_
+The re-exec bootstrap build also gets nom. `reexec()` itself calls `nix.build_flake`/`nix.build` to build the nixos-rebuild attribute before exec'ing, so that small build gets the nom treatment too. Harmless, arguably nice.
 
-### Relevant log output
+## AI assistance
 
-```console
-[~] # nix shell nixpkgs#proxysql
-error: builder for '/nix/store/jnp7xnlfj00b4l61lswsh5r0krsmjbir-proxysql-3.0.2.drv' failed with exit code 2;
-       last 25 log lines:
-       >   CC       ../lib/curlx/libcurltool_la-strdup.lo
-       >   CC       ../lib/curlx/libcurltool_la-strerr.lo
-       >   CC       ../lib/curlx/libcurltool_la-strparse.lo
-       >   CC       ../lib/curlx/libcurltool_la-timediff.lo
-       >   CC       ../lib/curlx/libcurltool_la-timeval.lo
-       >   CC       ../lib/curlx/libcurltool_la-version_win32.lo
-       >   CC       ../lib/curlx/libcurltool_la-wait.lo
-       >   CC       ../lib/curlx/libcurltool_la-warnless.lo
-       >   CC       ../lib/curlx/libcurltool_la-winapi.lo
-       >   CC       toolx/curl-tool_time.o
-       >   CC       curl-tool_ca_embed.o
-       >   CCLD     curlinfo
-       >   CCLD     curl
-       >   CCLD     libcurltool.la
-       > make[3]: Leaving directory '/build/source/deps/curl/curl/src'
-       > Making all in scripts
-       > make[3]: Entering directory '/build/source/deps/curl/curl/scripts'
-       > make[3]: Nothing to be done for 'all'.
-       > make[3]: Leaving directory '/build/source/deps/curl/curl/scripts'
-       > make[3]: Entering directory '/build/source/deps/curl/curl'
-       > make[3]: Nothing to be done for 'all-am'.
-       > make[3]: Leaving directory '/build/source/deps/curl/curl'
-       > make[2]: Leaving directory '/build/source/deps/curl/curl'
-       > make[1]: Leaving directory '/build/source/deps'
-       > make: *** [Makefile:269: build_deps_default] Error 2
-       For full logs, run:
-          nix log /nix/store/jnp7xnlfj00b4l61lswsh5r0krsmjbir-proxysql-3.0.2.drv
-```
+I wrote this myself while on vacation. It supersedes #455383. 
 
-### Additional context
+## Things done
 
-_No response_
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-### System metadata
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.38, NixOS, 26.05 (Yarara), 26.05.20260716.f00eddb`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.94.2
- - nixpkgs: `/nix/store/w1idak7r9lxgnbhml3r890ayid38m796-source`
-
-### Notify maintainers
-
-@dasJ @helsinki-Jo @Scriptkiddi @SlothOfAnarchy
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/546381
+GitHub: https://github.com/NixOS/nixpkgs/pull/546382
+base-commit: 7443a1973d0bf46ba8feffcba4d5715f22cfd45d
