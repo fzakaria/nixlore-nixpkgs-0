@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svxlink: 26.05 -> 26.05.1
-Date: Mon, 27 Jul 2026 21:12:23 +0000
-Message-ID: <545994.merged.1785186743@nixpkgs.nixlore.dev>
-In-Reply-To: <545994@nixpkgs.nixlore.dev>
-References: <545994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: 25.09.4 -> 26.08, fix build
+Date: Mon, 27 Jul 2026 21:13:12 +0000
+Message-ID: <545869.rc3660941300@nixpkgs.nixlore.dev>
+In-Reply-To: <545869.rc3660642998@nixpkgs.nixlore.dev>
+References: <545869@nixpkgs.nixlore.dev> <545869.rc3660642998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545994
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545869#discussion_r3660941300
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f3211cb9f299ea49cce2f1fe60d1e906e77407c.
+> diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
+> @@ -289,15 +290,26 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> +          ];
+>      in
+>      ''
+>        runHook preCheck
+>        export PYTHONPATH=$PYTHONPATH:$PWD/out/pyenv/${python3.sitePackages}
+>        HOME=$TMP ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib \
+> -        pytest -p no:cacheprovider pylib/tests -k ${disabledTestsString}
+> +        pytest -p no:cacheprovider pylib/tests -k ${disabledTestsString} ${disabledTestPathssString}
+
+Yes, set them in preCheck and use writableTmpDirAsHomeHook.
