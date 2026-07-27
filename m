@@ -1,45 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "KennethHoff" <KennethHoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.osmapi: 5.0.0 -> 6.0.0
-Date: Mon, 27 Jul 2026 17:35:40 +0000
-Message-ID: <546300.c5094666699@nixpkgs.nixlore.dev>
-In-Reply-To: <546300@nixpkgs.nixlore.dev>
-References: <546300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellium-desktop: init at 0-unstable-2026-07-23
+Date: Mon, 27 Jul 2026 17:35:59 +0000
+Message-ID: <546102.c5094669817@nixpkgs.nixlore.dev>
+In-Reply-To: <546102@nixpkgs.nixlore.dev>
+References: <546102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546300#issuecomment-5094666699
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546102#issuecomment-5094669817
+X-GitHub-Login: KennethHoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> > This is a renaming of `jellyfin-desktop` and should probably be managed accordingly
+> 
+> `jellyfin-desktop` is the official desktop client for Jellyfin based on QT, this is a port of [andrewrabert/jellium-desktop](https://github.com/andrewrabert/jellium-desktop?rgh-link-date=2026-07-27T17%3A25%3A39Z) which is unofficial and is based on DEF and MPV
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+The `jellyfin-desktop` `.nix` file points to the same repo. Go to that URL and you'll be redirected to jellium-desktop.
 
-Command: `nixpkgs-review pr 546300`
-Commit: [`22644f4626174c3053be9067b0f2bbb3b6a4f570`](https://github.com/NixOS/nixpkgs/commit/22644f4626174c3053be9067b0f2bbb3b6a4f570) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22644f4626174c3053be9067b0f2bbb3b6a4f570..pull/546300/head))
-Merge: [`55567a3a0b0b6e1c1b7d0c796a95d1447dfe0fbe`](https://github.com/NixOS/nixpkgs/commit/55567a3a0b0b6e1c1b7d0c796a95d1447dfe0fbe)
+https://github.com/NixOS/nixpkgs/blob/8507ef13c07fc501e802cd01409a63c7372b095c/pkgs/by-name/je/jellyfin-desktop/package.nix#L79
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/30289603882/attempts/1
+For context:
 
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
+https://github.com/andrewrabert/jellium-desktop/issues/609
 
-- python313Packages.osmapi
-- python314Packages.osmapi
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.osmapi
-- python314Packages.osmapi
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- python313Packages.osmapi
-- python314Packages.osmapi
+https://github.com/andrewrabert/jellium-desktop/commit/cbb8f9a29b29945283412f07f32f492099bc8144
