@@ -1,49 +1,55 @@
-From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
+From: "MuntasirSZN" <muntasir.joypurhat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openbangla-keyboard: fix build caused by cmake update
-Date: Mon, 27 Jul 2026 15:56:33 +0000
-Message-ID: <546345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openbangla-keyboard: fix build caused by cmake update
+Date: Mon, 27 Jul 2026 15:56:34 +0000
+Message-ID: <546345.patch.25bffce9dfb7@nixpkgs.nixlore.dev>
+In-Reply-To: <546345@nixpkgs.nixlore.dev>
+References: <546345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546345/commits/25bffce9dfb7ad8e33f6b805296d890bb337f05c
 X-GitHub-Login: MuntasirSZN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CMake introduced experimental rust support, but that caused `enable_language()` to fail, as now `CMAKE_Rust_EXPERIMENTAL="hash"` must be set, which is dynamic. This fixes it by removing that `enable_language()` call and uses REQUIRED instead.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546345
-base-commit: 6ab76eb90d0ac2a06c10a29e1b7808d861669829
+ .../0001-skip-enable-language-rust.patch           | 14 ++++++++++++++
+ pkgs/by-name/op/openbangla-keyboard/package.nix    |  4 ++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/by-name/op/openbangla-keyboard/0001-skip-enable-language-rust.patch
+
+diff --git a/pkgs/by-name/op/openbangla-keyboard/0001-skip-enable-language-rust.patch b/pkgs/by-name/op/openbangla-keyboard/0001-skip-enable-language-rust.patch
+new file mode 100644
+index 000000000000..c3558f04836a
+--- /dev/null
++++ b/pkgs/by-name/op/openbangla-keyboard/0001-skip-enable-language-rust.patch
+@@ -0,0 +1,14 @@
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -12,8 +12,9 @@ add_definitions(-DPROJECT_VERSION="${PROJECT_VERSION}")
++ set(CMAKE_CXX_STANDARD 17)
++
++ if(NOT WIN32)
++-    enable_language(Rust)
++-    include(CMakeCargo)
+++    find_program(CARGO_EXECUTABLE cargo REQUIRED)
+++    find_program(RUSTC_EXECUTABLE rustc REQUIRED)
+++    include(CMakeCargo)
++ endif()
++
++ find_package(Qt5 COMPONENTS Widgets Network REQUIRED)
+diff --git a/pkgs/by-name/op/openbangla-keyboard/package.nix b/pkgs/by-name/op/openbangla-keyboard/package.nix
+index 167fc76cc8b7..7830bab1fe4c 100644
+--- a/pkgs/by-name/op/openbangla-keyboard/package.nix
++++ b/pkgs/by-name/op/openbangla-keyboard/package.nix
+@@ -64,6 +64,10 @@ stdenv.mkDerivation (finalAttrs: {
+       "-DENABLE_IBUS=YES"
+     ];
+ 
++  patches = [
++    ./0001-skip-enable-language-rust.patch
++  ];
++
+   cargoRoot = "src/engine/riti";
+   postPatch = ''
+     cp ${./Cargo.lock} ${finalAttrs.cargoRoot}/Cargo.lock
