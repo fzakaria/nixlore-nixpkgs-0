@@ -1,30 +1,15 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] libssh2: remove SuperSandro2000 as maintainer
-Date: Mon, 27 Jul 2026 13:50:11 +0000
-Message-ID: <546304.patch.19c05bc5b549@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.feedgen: migrate to pyproject (#544010)
+Date: Mon, 27 Jul 2026 13:50:12 +0000
+Message-ID: <546304.patch.9bcdcbe201c4@nixpkgs.nixlore.dev>
 In-Reply-To: <546304@nixpkgs.nixlore.dev>
 References: <546304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546304/commits/19c05bc5b549b436bd25fcd136d3af9d0bc964dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546304/commits/9bcdcbe201c4185b2e2e5a5f6b83f9fdc3562a40
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/543937#pullrequestreview-4745170669
----
- pkgs/by-name/li/libssh2/package.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/by-name/li/libssh2/package.nix b/pkgs/by-name/li/libssh2/package.nix
-index cbe3942ae80e..4237f6d421fa 100644
---- a/pkgs/by-name/li/libssh2/package.nix
-+++ b/pkgs/by-name/li/libssh2/package.nix
-@@ -95,6 +95,5 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.libssh2.org";
-     platforms = lib.platforms.all;
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ SuperSandro2000 ];
-   };
- })
+[nixlore: commit 9bcdcbe201c4185b2e2e5a5f6b83f9fdc3562a40 is a merge and has no patch of its own.]
