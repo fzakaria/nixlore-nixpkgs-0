@@ -1,60 +1,50 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/48] python3Packages.pyelftools: enable structuredAttrs, use finalAttrs
-Date: Mon, 27 Jul 2026 10:42:32 +0000
-Message-ID: <546248.patch.8f2a97731f43@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/48] python3Packages.pysocks: enable structuredAttrs, use finalAttrs
+Date: Mon, 27 Jul 2026 10:42:33 +0000
+Message-ID: <546248.patch.799504026db1@nixpkgs.nixlore.dev>
 In-Reply-To: <546248@nixpkgs.nixlore.dev>
 References: <546248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/8f2a97731f434f868dd7cf20b5990c0f9203d890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248/commits/799504026db178b941a5c75703702acd1cd4ad29
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyelftools/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pysocks/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
-index e37e87140255..0f678f306f55 100644
---- a/pkgs/development/python-modules/pyelftools/default.nix
-+++ b/pkgs/development/python-modules/pyelftools/default.nix
-@@ -7,7 +7,7 @@
-   setuptools,
+diff --git a/pkgs/development/python-modules/pysocks/default.nix b/pkgs/development/python-modules/pysocks/default.nix
+index 6c521221391c..b6b89ccae574 100644
+--- a/pkgs/development/python-modules/pysocks/default.nix
++++ b/pkgs/development/python-modules/pysocks/default.nix
+@@ -4,22 +4,24 @@
+   fetchPypi,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pyelftools";
-   version = "0.32";
-   pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "eliben";
-     repo = "pyelftools";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-58Twjf7ECOPynQ5KPCTDQWdD3nb7ADJZISozWGRGoXM=";
+   pname = "pysocks";
+   version = "1.7.1";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     pname = "PySocks";
+-    inherit version;
++    inherit (finalAttrs) version;
+     sha256 = "184sg65mbmih6ljblfsxcmq5js5l7dj3gpn618w9q5dy3rbh921z";
    };
  
-@@ -32,10 +32,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "elftools" ];
+   doCheck = false;
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Python library for analyzing ELF files and DWARF debugging information";
-     homepage = "https://github.com/eliben/pyelftools";
--    changelog = "https://github.com/eliben/pyelftools/blob/v${version}/CHANGES";
-+    changelog = "https://github.com/eliben/pyelftools/blob/${finalAttrs.src.tag}/CHANGES";
-     license = with lib.licenses; [
-       # Public domain with Unlicense waiver.
-       unlicense
-@@ -49,4 +51,4 @@ buildPythonPackage rec {
-     ];
-     mainProgram = "readelf.py";
+     description = "SOCKS module for Python";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ thoughtpolice ];
    };
 -}
 +})
