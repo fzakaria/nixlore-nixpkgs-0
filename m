@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] protobuf_{21,25,27,29,30,31}: fix 32-bit build
-Date: Mon, 27 Jul 2026 23:12:01 +0000
-Message-ID: <546475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protobuf_{21,25,27,29,30,31}: fix 32-bit build
+Date: Mon, 27 Jul 2026 23:12:02 +0000
+Message-ID: <546475.patch.df5bbfcf4ebd@nixpkgs.nixlore.dev>
+In-Reply-To: <546475@nixpkgs.nixlore.dev>
+References: <546475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546475/commits/df5bbfcf4ebdfe39f423b0777d4b45092d205b3d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #542815.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 412579fa0cb95f1e6e6fc32d67808f705d6b807f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546475
-base-commit: c5e4db0e30c13ef2c9db384d0c14599d87da4e49
+ pkgs/development/libraries/protobuf/generic.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
+index 91e6bc878b01..29e4988bf52d 100644
+--- a/pkgs/development/libraries/protobuf/generic.nix
++++ b/pkgs/development/libraries/protobuf/generic.nix
+@@ -89,6 +89,14 @@ stdenv.mkDerivation (finalAttrs: {
+       substituteInPlace src/google/protobuf/testing/googletest.cc \
+         --replace-fail 'tmpnam(b)' '"'$TMPDIR'/foo"'
+     ''
++    # Adapt https://github.com/protocolbuffers/protobuf/pull/22412 for various
++    # older versions. sed -z spans newlines, so this can capture and replace
++    # the full multiline #if macro.
++    + lib.optionalString (lib.versionOlder version "32") ''
++      sed -zi 's/\(#if \w*(clang::musttail)\)[^\n]*\(\\\n[^\n]*\)*/'\
++      '\1 \&\& (defined(__aarch64__) || defined(__x86_64__) || defined(_M_X64))/' \
++        src/google/protobuf/port_def.inc
++    ''
+     # Keep the sentinel macro non-retained for GCC 15+ to match generated
+     # extension objects in linker arrays and avoid section type conflicts.
+     + lib.optionalString (lib.versionAtLeast version "34") ''
