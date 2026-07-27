@@ -1,15 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lact 0.9.1
-Date: Mon, 27 Jul 2026 02:34:54 +0000
-Message-ID: <546141.c5086717607@nixpkgs.nixlore.dev>
-In-Reply-To: <546141@nixpkgs.nixlore.dev>
-References: <546141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.checkly_checkly: 1.26.0 -> 1.27.0
+Date: Mon, 27 Jul 2026 02:36:36 +0000
+Message-ID: <546143.merged.1785119796@nixpkgs.nixlore.dev>
+In-Reply-To: <546143@nixpkgs.nixlore.dev>
+References: <546143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546141#issuecomment-5086717607
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546143
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs to adopt an older version like https://github.com/NixOS/nixpkgs/pull/546004
+Merged into master as 52f703d660668fc0d51de840b87eb47b16f4fbc1.
