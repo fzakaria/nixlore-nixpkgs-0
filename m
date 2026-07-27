@@ -1,43 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SiYuan before v3.7.2 Unauthenticated Administrator Takeover via MCP
-Date: Mon, 27 Jul 2026 11:46:22 +0000
-Message-ID: <546267@nixpkgs.nixlore.dev>
+Subject: datamodel-code-generator Code Injection via Unvalidated customBasePath Schema Field
+Date: Mon, 27 Jul 2026 11:46:24 +0000
+Message-ID: <546268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546268
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2281)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2282)
 
-## [CVE-2026-66012](https://nvd.nist.gov/vuln/detail/CVE-2026-66012)
+## [CVE-2026-63720](https://nvd.nist.gov/vuln/detail/CVE-2026-63720)
 
-**10.0 CRITICAL** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H
+**7.5 HIGH** | CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
+- Attack Complexity (AC): High (H)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
+- User Interaction (UI): Active (A)
 - Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): High (H)
 - Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): High (H)
-- Subsequent System Impact Integrity (SI): High (H)
-- Subsequent System Impact Availability (SA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Complexity (MAC): High (H)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
+- Modified User Interaction (MUI): Active (A)
 - Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): High (H)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): High (H)
-- Modified Subsequent System Impact Integrity (MSI): High (H)
-- Modified Subsequent System Impact Availability (MSA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
 - Recovery (R): Not Defined (X)
@@ -49,21 +49,27 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**SiYuan before v3.7.2 Unauthenticated Administrator Takeover via MCP**
-SiYuan before v3.7.2 contains a missing authorization vulnerability in the POST /mcp kernel endpoint, which is gated only by a general auth check (model.CheckAuth) with no admin-role or read-only enforcement. This exposes 31 MCP tools, including a file tool with list/read/write/delete/rename/copy actions across the entire workspace. When the Publish server is enabled in anonymous mode (Conf.Publish.Enable=true and Conf.Publish.Auth.Enable=false), the Publish reverse proxy attaches an anonymous RoleReader JWT to proxied requests, allowing a remote unauthenticated attacker to reach /mcp. The attacker can read conf/conf.json to extract accessAuthCode, api.token, and cookieKey in plaintext, write arbitrary files in the workspace, and plant a plugin into data/plugins/ that executes with nodeIntegration:true and no contextIsolation on the next desktop launch, leading to administrator takeover.
+**datamodel-code-generator Code Injection via Unvalidated customBasePath Schema Field**
+datamodel-code-generator prior to version 0.70.0 contains a code injection vulnerability that allows attackers who control input schemas to achieve remote code execution by supplying a malicious customBasePath value containing embedded newlines and a dot-free Python expression. The crafted value is emitted verbatim into a generated 'from ... import ...' statement without identifier validation, causing arbitrary Python code to execute when the generated module is imported.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-cvhv-7xhj-xjp8)](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-cvhv-7xhj-xjp8) (`vendor-advisory`)
-- [https://github.com/siyuan-note/siyuan/commit/c72ca4cd09019e5f64afdee8f8c6ec5ef34858db](https://github.com/siyuan-note/siyuan/commit/c72ca4cd09019e5f64afdee8f8c6ec5ef34858db) (`patch`)
-- [VulnCheck Advisory: SiYuan before v3.7.2 Unauthenticated Administrator Takeover via MCP](https://www.vulncheck.com/advisories/siyuan-before-unauthenticated-administrator-takeover-via-mcp) (`third-party-advisory`)
+- [Patch Commit](https://github.com/koxudaxi/datamodel-code-generator/commit/545a96c5) (`patch`, `product`)
+- [Product](https://github.com/koxudaxi/datamodel-code-generator) (`product`)
+- https://www.vulncheck.com/advisories/datamodel-code-generator-code-injection-via-unvalidated-custombasepath-schema-field (`third-party-advisory`)
 
 ### Affected packages
 
-- `siyuan` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+siyuan+in%3Atitle+-%3E+in%3Atitle))
-  - 3.6.5@nixos-26.05
-  - 3.6.5@nixos-unstable
-Affected package maintainers: cc @L-Trump, @myul, @TomaSajt
+- `datamodel-code-generator` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+datamodel-code-generator+in%3Atitle+-%3E+in%3Atitle))
+  - 0.55.0@nixos-26.05
+  - 0.55.0@nixos-unstable
+- `python313Packages.datamodel-code-generator` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.datamodel-code-generator+in%3Atitle+-%3E+in%3Atitle))
+  - 0.55.0@nixos-26.05
+  - 0.55.0@nixos-unstable
+- `python314Packages.datamodel-code-generator` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.datamodel-code-generator+in%3Atitle+-%3E+in%3Atitle))
+  - 0.55.0@nixos-26.05
+  - 0.55.0@nixos-unstable
+Affected package maintainers: cc @Tochiaha
 
 # Next steps
 
@@ -71,4 +77,4 @@ Affected package maintainers: cc @L-Trump, @myul, @TomaSajt
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/546267
+GitHub: https://github.com/NixOS/nixpkgs/issues/546268
