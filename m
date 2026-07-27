@@ -1,32 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/README: explain better why to use a `passthru.updateScript`
-Date: Mon, 27 Jul 2026 14:10:45 +0000
-Message-ID: <545903.rc3657978005@nixpkgs.nixlore.dev>
-In-Reply-To: <545903.rc3653006601@nixpkgs.nixlore.dev>
-References: <545903@nixpkgs.nixlore.dev> <545903.rc3653006601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd: 3.6.13 -> 3.6.14
+Date: Mon, 27 Jul 2026 14:13:39 +0000
+Message-ID: <545996.c5092441545@nixpkgs.nixlore.dev>
+In-Reply-To: <545996@nixpkgs.nixlore.dev>
+References: <545996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545903#discussion_r3657978005
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545996#issuecomment-5092441545
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -914,27 +914,37 @@ stdenv.mkDerivation {
-> [...]
->  The [community bot `r-ryantm`](https://nix-community.org/update-bot/), periodically tries to update all packages in Nixpkgs.
->  `r-ryantm` runs the program [`nixpkgs-update`](https://nix-community.github.io/nixpkgs-update/) to find new versions of packages.
-> -In most cases, `nixpkgs-update` will be capable of finding new versions and perform the update with out any special instructions.
-> -Putting a `passthru.updateScript` attribute sets an explicit update procedure for `nixpkgs-update`, but this is not required for most cases.
-> -To learn more about the default update procedures, read their [FAQ for Nixpkgs maintainers](https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/).
-> +`nixpkgs-update` has limited capabilities of finding new versions for a package, and updating the Nix files accordingly (see their [FAQ](https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/)).
-> +However, putting a `passthru.updateScript` attribute sets an explicit update procedure for `nixpkgs-update`.
-> +Fortunately, the program [`nix-update`](https://github.com/Mic92/nix-update) is much more versatile in the process of finding new versions and updating the Nix files correctly.
+@dtomvan wants to merge this PR.
 
-> > nixpkgs-update has limited capabilities of finding new versions for a package ...
-> > nix-update is much more versatile in the process of finding new versions ...
-> 
-> I am afraid this is not correct. `nixpkgs-update` can looks up repology for new versions, which nix-update can not.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dtomvan is a maintainer of all touched packages on the master branch.
 
-But @jian-lin I don't want to go into a full comparison with all the details of the advantages and disadvantages of `nixpkgs-update` v.s `nix-update`. We did agree that `nix-update` is more versatile at least when it comes down to update dependencies' hashes, and finding new versions in the sources. The versatility drawback of not using repology is a small drawback IMO compared to the other advantages.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
