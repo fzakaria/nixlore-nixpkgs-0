@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] activate-linux: 1.1.0 -> 1.2.0
-Date: Mon, 27 Jul 2026 12:41:20 +0000
-Message-ID: <546152.merged.1785156080@nixpkgs.nixlore.dev>
-In-Reply-To: <546152@nixpkgs.nixlore.dev>
-References: <546152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: replace copy_from_vm -> copy_from_machine
+Date: Mon, 27 Jul 2026 12:41:38 +0000
+Message-ID: <546280.c5091416081@nixpkgs.nixlore.dev>
+In-Reply-To: <546280@nixpkgs.nixlore.dev>
+References: <546280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546152
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546280#issuecomment-5091416081
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fbfc793f296dd7492e34cc481eca1b60d6e57fb.
+aarch64-linux on github actions doesn't have kvm and is not reliable for nixos tests.
