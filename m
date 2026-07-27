@@ -1,15 +1,17 @@
-From: "Kirottu" <Kirottu@users.noreply.github.com>
+From: "oliverpool" <oliverpool@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/keycloak: Add option for configuring a vault
-Date: Sun, 26 Jul 2026 21:10:17 +0000
-Message-ID: <513785.c5085413083@nixpkgs.nixlore.dev>
-In-Reply-To: <513785@nixpkgs.nixlore.dev>
-References: <513785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry: 1.2.18 -> 1.2.21
+Date: Mon, 27 Jul 2026 07:33:18 +0000
+Message-ID: <513573.c5088549863@nixpkgs.nixlore.dev>
+In-Reply-To: <513573@nixpkgs.nixlore.dev>
+References: <513573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513785#issuecomment-5085413083
-X-GitHub-Login: Kirottu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513573#issuecomment-5088549863
+X-GitHub-Login: oliverpool
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not quite sure what the way to go forward is given this has been approved, do I need to do something still to have this merged?
+Thanks!
+
+FYI, https://github.com/strawberrymusicplayer/strawberry/pull/2252 has been merged and is part of strawberry 1.2.25, so the `./strawberry-tests-link-gst-app.patch` patch can be dropped soon.
