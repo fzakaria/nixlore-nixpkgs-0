@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux: add MODULE_DECOMPRESS to common-config.nix
-Date: Mon, 27 Jul 2026 03:35:11 +0000
-Message-ID: <546157.closed.1785123311@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 03:35:13 +0000
+Message-ID: <546157.reopened.1785123313@nixpkgs.nixlore.dev>
 In-Reply-To: <546157@nixpkgs.nixlore.dev>
 References: <546157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
