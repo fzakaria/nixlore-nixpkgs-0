@@ -1,121 +1,96 @@
 From: "Mish Ushakov" <10400064+mishushakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python3Packages.pyqwest: init at 0.9.0
-Date: Mon, 27 Jul 2026 13:51:42 +0000
-Message-ID: <546306.patch.e1cdbc74caab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python3Packages.protobuf-py-ext: init at 0.1.1
+Date: Mon, 27 Jul 2026 13:51:43 +0000
+Message-ID: <546306.patch.57d07f5e7f8d@nixpkgs.nixlore.dev>
 In-Reply-To: <546306@nixpkgs.nixlore.dev>
 References: <546306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546306/commits/e1cdbc74caab5f854dc4af7369f25025e8ff1ee7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546306/commits/57d07f5e7f8d5605ea296f69907e7a8ebaf85f49
 X-GitHub-Login: mishushakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A reqwest-based HTTP client for Python, required by connectrpc and the
-E2B Python SDK.
+Native codec accelerator for protobuf-py, which declares it as a dependency
+on every platform nixpkgs builds for. protobuf-py silently falls back to a
+pure Python codec when it is missing, so packaging it keeps nixpkgs on the
+same path as upstream's wheels.
 
-reqwest' http3 feature does not compile without --cfg reqwest_unstable.
-Upstream sets that under `[build]` in .cargo/config.toml, which cargo ignores
-once cargoSetupHook has appended its own `[target.<host>]` rustflags. Retarget
-it to `cfg(all())`, which cargo joins with the host section instead of
-shadowing, so nixpkgs' rustflags survive too.
+Fetched from PyPI because upstream has no tag for this release.
 
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- .../python-modules/pyqwest/default.nix        | 72 +++++++++++++++++++
+ .../protobuf-py-ext/default.nix               | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyqwest/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/protobuf-py-ext/default.nix
 
-diff --git a/pkgs/development/python-modules/pyqwest/default.nix b/pkgs/development/python-modules/pyqwest/default.nix
+diff --git a/pkgs/development/python-modules/protobuf-py-ext/default.nix b/pkgs/development/python-modules/protobuf-py-ext/default.nix
 new file mode 100644
-index 000000000000..c44d0a863ccd
+index 000000000000..1dff2edb46f0
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyqwest/default.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/development/python-modules/protobuf-py-ext/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +
 +  # build-system
-+  cmake,
 +  rustPlatform,
-+
-+  # dependencies
-+  opentelemetry-api,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pyqwest";
-+  version = "0.9.0";
++  pname = "protobuf-py-ext";
++  version = "0.1.1";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "curioswitch";
-+    repo = "pyqwest";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-K/zkPD7x3qKRPo7YJDWFrTLczaXvayKc8Zf/SQr2xL0=";
++  # No tag on GitHub for this release: bufbuild/protobuf-py's only tag is v0.2.0.
++  # This has to stay in lockstep with protobuf-py, which is held at 0.1.1.
++  src = fetchPypi {
++    pname = "protobuf_py_ext";
++    inherit (finalAttrs) version;
++    hash = "sha256-6Fv9/bPtUGNNuMzHQp3ZKGUgEJSJxzVGOXGkGHB7T+8=";
 +  };
 +
 +  cargoDeps = rustPlatform.fetchCargoVendor {
 +    inherit (finalAttrs) pname version src;
-+    hash = "sha256-ztlUPsqEJz1WB2pXuoUyyhmUWY6MoWI/gErgg+6Fkcg=";
++    hash = "sha256-oC9LPNUDVigOVqTHm3bRZlK0ToEHKlEpCtBRxqViFtg=";
 +  };
 +
-+  # reqwest' http3 feature refuses to compile without these cfgs, which upstream
-+  # sets under `[build]`. Cargo ignores that section once cargoSetupHook has
-+  # appended its own `[target.<host>]` rustflags, and setting RUSTFLAGS instead
-+  # would shadow those. Flags from `cfg(...)` and `<triple>` sections are joined,
-+  # so retargeting upstream's section keeps both sets.
-+  postPatch = ''
-+    substituteInPlace .cargo/config.toml \
-+      --replace-fail '[build]' "[target.'cfg(all())']"
-+  '';
-+
 +  nativeBuildInputs = [
-+    # Only invoked by aws-lc-sys' build script; there is no top-level
-+    # CMakeLists.txt to configure.
-+    cmake
-+    rustPlatform.bindgenHook
 +    rustPlatform.cargoSetupHook
 +    rustPlatform.maturinBuildHook
 +  ];
 +
-+  dontUseCmakeConfigure = true;
++  pythonImportsCheck = [ "protobuf_ext" ];
 +
-+  dependencies = [
-+    opentelemetry-api
-+  ];
-+
-+  pythonImportsCheck = [ "pyqwest" ];
-+
-+  # The test suite spins up local HTTP/1, HTTP/2 and HTTP/3 servers through
-+  # `pyvoy`, which is not packaged in nixpkgs. Nothing it covers is
-+  # nixpkgs-specific: the packaging risk here is that the Rust extension fails
-+  # to build or load, which pythonImportsCheck catches.
++  # The test suite lives in the protobuf-py repository and covers this extension
++  # only through protobuf-py's own tests, which the sdist does not ship.
++  # pythonImportsCheck confirms the extension loads for this interpreter, which
++  # is what packaging can get wrong.
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Modern, high-performance HTTP client for Python built on reqwest";
-+    homepage = "https://github.com/curioswitch/pyqwest";
-+    changelog = "https://github.com/curioswitch/pyqwest/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "Native accelerator for the protobuf-py runtime";
++    homepage = "https://github.com/bufbuild/protobuf-py";
++    # The sdist declares no license; the source repository is Apache-2.0.
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ mishushakov ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2fab74470676..26ef2413b091 100644
+index 26ef2413b091..e4034114f142 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15557,6 +15557,8 @@ self: super: with self; {
+@@ -13663,6 +13663,8 @@ self: super: with self; {
+   # If a protobuf upgrade causes many Python packages to fail, please pin it here to the previous version.
+   protobuf = protobuf7;
  
-   pyqvrpro = callPackage ../development/python-modules/pyqvrpro { };
- 
-+  pyqwest = callPackage ../development/python-modules/pyqwest { };
++  protobuf-py-ext = callPackage ../development/python-modules/protobuf-py-ext { };
 +
-   pyqwikswitch = callPackage ../development/python-modules/pyqwikswitch { };
+   protobuf3-to-dict = callPackage ../development/python-modules/protobuf3-to-dict { };
  
-   pyrabbit2 = callPackage ../development/python-modules/pyrabbit2 { };
+   # Protobuf 4.x
