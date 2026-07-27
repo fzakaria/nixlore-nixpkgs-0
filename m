@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tagoio-sdk: 5.1.3 -> 5.1.4
-Date: Mon, 27 Jul 2026 21:33:06 +0000
-Message-ID: <546016.merged.1785187986@nixpkgs.nixlore.dev>
-In-Reply-To: <546016@nixpkgs.nixlore.dev>
-References: <546016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozillavpn: 2.38.0 -> 2.39.0
+Date: Mon, 27 Jul 2026 21:40:58 +0000
+Message-ID: <545781.r4791738887@nixpkgs.nixlore.dev>
+In-Reply-To: <545781@nixpkgs.nixlore.dev>
+References: <545781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546016
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545781#pullrequestreview-4791738887
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87c5d6720976faf2a6b7e1a0c2d3bb88d1c0ab1a.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: andersk <andersk@users.noreply.github.com>
