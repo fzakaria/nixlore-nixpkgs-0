@@ -1,54 +1,37 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpufetch: Fix build on POWER
-Date: Mon, 27 Jul 2026 16:07:56 +0000
-Message-ID: <546346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpufetch: Fix build on POWER
+Date: Mon, 27 Jul 2026 16:07:57 +0000
+Message-ID: <546346.patch.e9373995a0bf@nixpkgs.nixlore.dev>
+In-Reply-To: <546346@nixpkgs.nixlore.dev>
+References: <546346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546346/commits/e9373995a0bfa618eba2a4dde1fb165a77271bf7
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Dr-Noob/cpufetch/issues/350
-
-Repo doesn't accept pull requests. :(
-
-https://github.com/user-attachments/assets/76da5cad-0004-445e-8cb6-e77dc2879e92
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] powerpc64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546346
-base-commit: f35bc49940d58d8add1b28b5db3b669f98462d87
+ pkgs/by-name/cp/cpufetch/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/cp/cpufetch/package.nix b/pkgs/by-name/cp/cpufetch/package.nix
+index cd046f27b87a..ed990b71d18a 100644
+--- a/pkgs/by-name/cp/cpufetch/package.nix
++++ b/pkgs/by-name/cp/cpufetch/package.nix
+@@ -16,6 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-qmT7WBWKtSWGIK/dEd3/bF1bBjqSjfkP99htfnlFLCw=";
+   };
+ 
++  postPatch =
++    # Copy-pasting typo
++    # https://github.com/Dr-Noob/cpufetch/issues/350
++    ''
++      substituteInPlace src/ppc/udev.c \
++        --replace-fail 'memset(name, 0, sizeof(char) * 128)' 'memset(path, 0, sizeof(char) * 128)'
++    '';
++
+   nativeBuildInputs = [
+     installShellFiles
+   ];
