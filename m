@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-six: 1.17.0.20260518 -> 1.17.0.20260724
-Date: Mon, 27 Jul 2026 10:17:20 +0000
-Message-ID: <546234.patch.f297ba4ac797@nixpkgs.nixlore.dev>
-In-Reply-To: <546234@nixpkgs.nixlore.dev>
-References: <546234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.2-27 -> 7.1.2-28
+Date: Mon, 27 Jul 2026 10:18:38 +0000
+Message-ID: <546177.merged.1785147518@nixpkgs.nixlore.dev>
+In-Reply-To: <546177@nixpkgs.nixlore.dev>
+References: <546177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546234/commits/f297ba4ac79735f4c5b46769335541a6f93b8588
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546177
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-six/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/types-six/default.nix b/pkgs/development/python-modules/types-six/default.nix
-index 4a877e9ccfd8..739b9cb65482 100644
---- a/pkgs/development/python-modules/types-six/default.nix
-+++ b/pkgs/development/python-modules/types-six/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "types-six";
--  version = "1.17.0.20260518";
-+  version = "1.17.0.20260724";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_six";
-     inherit (finalAttrs) version;
--    hash = "sha256-sBltUYi9WJvFq5KQHtwaT/PF/UsNwZ0HSl8fghPlITo=";
-+    hash = "sha256-16v6gtQOt9+7Y1bFsau03ch+CFRRWiE1Eua+mMXWvAI=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into staging as f48e5dc2be67febf6803fba2c52eeb4178131b10.
