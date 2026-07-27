@@ -1,25 +1,46 @@
-From: "sur4y" <sur4y@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickup: 3.5.185 -> 3.5.230
-Date: Mon, 27 Jul 2026 12:22:40 +0000
-Message-ID: <542323.c5091232091@nixpkgs.nixlore.dev>
-In-Reply-To: <542323@nixpkgs.nixlore.dev>
-References: <542323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudflare-warp: 2026.3.846.0 -> 2026.6.836.0 (Darwin: 2026.6.822.0)
+Date: Mon, 27 Jul 2026 12:46:34 +0000
+Message-ID: <542553.c5091464711@nixpkgs.nixlore.dev>
+In-Reply-To: <542553@nixpkgs.nixlore.dev>
+References: <542553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542323#issuecomment-5091232091
-X-GitHub-Login: sur4y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542553#issuecomment-5091464711
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey! I independently came across this PR while updating ClickUp myself, and ended up with a patch that addresses the updater failure discussed here.
+## [`npb`](https://github.com/samestep/npb/tree/69cd9a39fc635def51e8ab438d146086b45fc2a6) · 52f703d660668fc0d51de840b87eb47b16f4fbc1 → 4dabb067c738a08711bacadcacbd3858fb7f5fe1
 
-My patch fixes the update script by having it pass `--source-key=src.src`, since `clickup.src` is the AppImage wrapper while the fixed-output source is nested at `clickup.src.src`. I also updated the package to the latest version, 3.5.262, and updated the desktop entry handling to use `desktop-file-edit`.
+Expand this for a reproducible command.
+```sh
+npb --base 52f703d660668fc0d51de840b87eb47b16f4fbc1 --head 2350bde469c4f37c24ab8cd598f751e653a5f21e --patch 2350bde469c4f37c24ab8cd598f751e653a5f21e...4dabb067c738a08711bacadcacbd3858fb7f5fe1 --no-tests -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-I verified that the updater completes successfully and that the package builds and launches on x86_64-linux.
+### `x86_64-linux`
 
-My commit is available here: https://github.com/sur4y/nixpkgs/commit/86ddb6e2f2ef
+✅ → ✅ · 3 packages
+- `cloudflare-warp`
+- `nixos-install-tools`
+- `tests.nixos-functions.nixos-test`
 
-Happy for this to be cherry-picked, or I can open a new PR. Lmk!
+### `aarch64-linux`
 
-cc @booxter
+✅ → ✅ · 3 packages
+- `cloudflare-warp`
+- `nixos-install-tools`
+- `tests.nixos-functions.nixos-test`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 1 package
+- `cloudflare-warp`
