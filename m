@@ -1,74 +1,73 @@
 From: "Varun Biniwale" <vbiniwale@qumulo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] binutils: add zstdSupport option
-Date: Mon, 27 Jul 2026 21:24:49 +0000
-Message-ID: <546439.patch.dd2f2850dc2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perf: read zstd-compressed debug sections
+Date: Mon, 27 Jul 2026 21:24:50 +0000
+Message-ID: <546439.patch.145092238bd5@nixpkgs.nixlore.dev>
 In-Reply-To: <546439@nixpkgs.nixlore.dev>
 References: <546439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546439/commits/dd2f2850dc2b5714642933caa2cb63e033810c6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546439/commits/145092238bd5697a44b78c85dba0a5e810101f12
 X-GitHub-Login: varun-qumulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-binutils reads and writes zstd-compressed ELF debug sections when built
-against libzstd (--with-zstd). Off by default: binutils is rebuilt
-during the stdenv bootstrap, whose package set cannot provide zstd, and
-enabling it by default would be a mass rebuild.
+perf resolves source lines and inline frames by spawning the addr2line
+found on its wrapper PATH, and annotates with objdump from the same
+place. Both come from binutils-unwrapped, which is built without zstd
+support, so profiling a binary with zstd-compressed debug sections
+fails:
+
+    addr2line configuration failed
+
+Wrap perf with a zstd-enabled binutils instead.
 
 Assisted-by: Claude Code (Claude Fable 5)
 ---
- pkgs/development/tools/misc/binutils/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/pe/perf/package.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index 05f863742d31..22a78ac143c4 100644
---- a/pkgs/development/tools/misc/binutils/default.nix
-+++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -14,8 +14,10 @@ in
-   lib,
-   noSysDirs,
-   perl,
-+  pkg-config,
-   runCommand,
-   zlib,
-+  zstd,
- 
-   enableGold ? withGold stdenv.targetPlatform,
-   enableGoldDefault ? false,
-@@ -24,6 +26,8 @@ in
-   enableShared ? (!stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isCygwin),
-   # WARN: Enabling all targets increases output size to a multiple.
-   withAllTargets ? false,
-+  # Off by default: the stdenv bootstrap rebuilds binutils and cannot build zstd.
-+  zstdSupport ? false,
+diff --git a/pkgs/by-name/pe/perf/package.nix b/pkgs/by-name/pe/perf/package.nix
+index 2bd4953a7231..ab50aa513fc6 100644
+--- a/pkgs/by-name/pe/perf/package.nix
++++ b/pkgs/by-name/pe/perf/package.nix
+@@ -36,8 +36,15 @@
+   libcap,
+   withPython ? true,
+   buildPackages,
++  runCommandCC,
  }:
+ let
++  binutilsWithZstd = binutils-unwrapped.override {
++    zstdSupport = true;
++    # the bootstrap-built binutils cannot resolve new inputs itself
++    inherit pkg-config zstd;
++  };
++
+   d3-flame-graph-templates = stdenv.mkDerivation rec {
+     pname = "d3-flame-graph-templates";
+     version = "4.1.3";
+@@ -162,13 +169,22 @@ stdenv.mkDerivation {
+       --prefix PATH : ${
+         lib.makeBinPath (
+           [
+-            binutils-unwrapped
++            binutilsWithZstd
+           ]
+           ++ lib.optional withPython python3
+         )
+       }
+   '';
  
- # WARN: configure silently disables ld.gold if it's unsupported, so we need to
-@@ -146,6 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
-     bison
-     perl
-   ]
-+  ++ lib.optionals zstdSupport [ pkg-config ]
-   ++ lib.optionals buildPlatform.isDarwin [
-     autoconf269
-     automake
-@@ -156,7 +161,8 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     zlib
-     gettext
--  ];
-+  ]
-+  ++ lib.optionals zstdSupport [ zstd ];
- 
-   inherit noSysDirs;
- 
-@@ -251,6 +257,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-gold${lib.optionalString enableGoldDefault "=default"}"
-     "--enable-plugins"
-   ]
-+  ++ lib.optionals zstdSupport [ "--with-zstd" ]
-   ++ (
-     if enableShared then
-       [
++  passthru.tests.zstd-debug-sections = runCommandCC "perf-zstd-debug-sections" { } ''
++    echo 'int main(void) { return 0; }' > test.c
++    $CC -g -o test test.c
++    ${binutilsWithZstd}/bin/objcopy --compress-debug-sections=zstd test
++    main_addr=$(${binutilsWithZstd}/bin/nm test | awk '$3 == "main" { print $1 }')
++    ${binutilsWithZstd}/bin/addr2line -e test "$main_addr" | grep -q test.c
++    touch $out
++  '';
++
+   meta = {
+     homepage = "https://perf.wiki.kernel.org/";
+     description = "Linux tools to profile with performance counters";
