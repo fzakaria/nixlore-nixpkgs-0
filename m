@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] algia: 0.0.131 -> 0.0.132
-Date: Mon, 27 Jul 2026 00:27:57 +0000
-Message-ID: <546131.patch.4ae2274f4b4a@nixpkgs.nixlore.dev>
-In-Reply-To: <546131@nixpkgs.nixlore.dev>
-References: <546131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poppler: fix mat2 build on Darwin by backporting upstream bugfix
+Date: Mon, 27 Jul 2026 00:28:14 +0000
+Message-ID: <546126.r4782948591@nixpkgs.nixlore.dev>
+In-Reply-To: <546126@nixpkgs.nixlore.dev>
+References: <546126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546131/commits/4ae2274f4b4af4ff087e1f0d5b10b110d6814461
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546126#pullrequestreview-4782948591
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/algia/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/al/algia/package.nix b/pkgs/by-name/al/algia/package.nix
-index f3d10cdafe20..acd58433b0dc 100644
---- a/pkgs/by-name/al/algia/package.nix
-+++ b/pkgs/by-name/al/algia/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "algia";
--  version = "0.0.131";
-+  version = "0.0.132";
- 
-   src = fetchFromGitHub {
-     owner = "mattn";
-     repo = "algia";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ywpaMeJ7vyf4uwoUHyZf7kK3/em7vj86AvfdC2T/UwQ=";
-+    hash = "sha256-4D11W/aHB5hdqftAyGvT6HN66qfS184+3FvV/Mn1hY4=";
-   };
- 
-   vendorHash = "sha256-mim8EImPFHF2vf1vCi9jgECbVAOB32oXxsPMgUwYDBA=";
+The PR's base branch is set to `staging`, but 129 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 7d6ff01cfaded02e38e110a0220704ba2307c103 ec7e8af3d79386bc2aadf24828479e8e1114e875
+  git push --force-with-lease
+  ```
