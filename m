@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc-client-cli: 1.24.6 -> 1.24.7
-Date: Mon, 27 Jul 2026 07:53:03 +0000
-Message-ID: <546207.patch.3c00d4c2b81f@nixpkgs.nixlore.dev>
-In-Reply-To: <546207@nixpkgs.nixlore.dev>
-References: <546207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfding: 1.10.0 -> 1.11.0
+Date: Mon, 27 Jul 2026 07:53:22 +0000
+Message-ID: <546175.c5088721744@nixpkgs.nixlore.dev>
+In-Reply-To: <546175@nixpkgs.nixlore.dev>
+References: <546175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546207/commits/3c00d4c2b81fbbc83cd68334bb6728a84b85dc5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546175#issuecomment-5088721744
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grpc-client-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grpc-client-cli/package.nix b/pkgs/by-name/gr/grpc-client-cli/package.nix
-index 71a31fea8340..54e877cddc79 100644
---- a/pkgs/by-name/gr/grpc-client-cli/package.nix
-+++ b/pkgs/by-name/gr/grpc-client-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grpc-client-cli";
--  version = "1.24.6";
-+  version = "1.24.7";
- 
-   src = fetchFromGitHub {
-     owner = "vadimi";
-     repo = "grpc-client-cli";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-5T5Ks98nOQmK3wexnSEZ5q1J9JNGorXpkLGWG5ie6Y4=";
-+    sha256 = "sha256-F7huQ5iVdhwfMvG5GEyg3s2S1I9SiFuBznJpYnxoMsY=";
-   };
- 
--  vendorHash = "sha256-lwat8cp+Tr2KeUc5S2yNZtd3Jadxug0eQKLSsDZlT54=";
-+  vendorHash = "sha256-LjLV3WcmbUU3x1JPC4qennwH3ZQxD96CyhjeFo6H2XY=";
- 
-   meta = {
-     description = "Generic gRPC command line client";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 546175`
+Commit: [`8c58aab60ba394eccb3477151cc11cda5869aa14`](https://github.com/NixOS/nixpkgs/commit/8c58aab60ba394eccb3477151cc11cda5869aa14) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c58aab60ba394eccb3477151cc11cda5869aa14..pull/546175/head))
+Merge: [`86c710854e5f7fc7a84cd573e247e9afcc6cef2c`](https://github.com/NixOS/nixpkgs/commit/86c710854e5f7fc7a84cd573e247e9afcc6cef2c)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30247445750/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdfding
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdfding
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pdfding
