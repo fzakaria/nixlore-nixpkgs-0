@@ -1,42 +1,46 @@
-From: "jamesbrink" <jamesbrink@users.noreply.github.com>
+From: "James Brink" <brink.james@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nxv: 0.6.0 -> 0.6.1
-Date: Tue, 28 Jul 2026 15:46:51 +0000
-Message-ID: <546738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nxv: 0.6.0 -> 0.6.1
+Date: Tue, 28 Jul 2026 15:46:52 +0000
+Message-ID: <546738.patch.432bf1a0461d@nixpkgs.nixlore.dev>
+In-Reply-To: <546738@nixpkgs.nixlore.dev>
+References: <546738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546738/commits/432bf1a0461d61ebc29af89024334528b08662f0
 X-GitHub-Login: jamesbrink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch release follow-up to #544893.
-
 Diff: https://github.com/utensils/nxv/compare/v0.6.0...v0.6.1
 Changelog: https://github.com/utensils/nxv/blob/v0.6.1/CHANGELOG.md
 
-Supersedes #514996, which diffs against the pre-0.6.0 file (it would reintroduce `fetchSubmodules = true`, dropped in 0.6.0 since the vestigial submodule was removed upstream).
-
-cc @yzhou216 (co-maintainer)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html#conf-sandbox))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [x] Package tests, including when applicable:
-    - [x] Tests exercised by the build (`checkPhase`) and `versionCheckHook`
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/` (`nxv --version`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs as applicable.
-
-This PR was made with AI assistance (Claude Code); commits carry `Assisted-by:` trailers and were reviewed by me.
-
+Assisted-by: Claude Code (Claude Fable 5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546738
-base-commit: 023b63b43493cdc3f8fff8261c105418171fb305
+ pkgs/by-name/nx/nxv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/nx/nxv/package.nix b/pkgs/by-name/nx/nxv/package.nix
+index af4ed4d0ad6e..d7eeeb03e416 100644
+--- a/pkgs/by-name/nx/nxv/package.nix
++++ b/pkgs/by-name/nx/nxv/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nxv";
+-  version = "0.6.0";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "utensils";
+     repo = "nxv";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ym30QiImry+3Io933SFQw5q6Lyl5p8nuidQhrXHSv54=";
++    hash = "sha256-2B3J+jrZZUF1CE/chdSXNO6IAuruXfRUd6pG8dyWjpQ=";
+   };
+ 
+-  cargoHash = "sha256-syAlYsXPxMUIyPNankujiVD3lXaAgGmr5v585ysxIWI=";
++  cargoHash = "sha256-1WiG2jIVPf0ess3oLbpPvaYSRzvwEJDe9BKaEWWptGE=";
+ 
+   # Tests use mockito which needs to bind to localhost
+   __darwinAllowLocalNetworking = true;
