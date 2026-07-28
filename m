@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghqr: 0.5.0 -> 0.5.1
-Date: Tue, 28 Jul 2026 15:58:55 +0000
-Message-ID: <545348.merged.1785254335@nixpkgs.nixlore.dev>
-In-Reply-To: <545348@nixpkgs.nixlore.dev>
-References: <545348@nixpkgs.nixlore.dev>
+Subject: Re: discoverability on which modular services are supported where
+Date: Tue, 28 Jul 2026 16:01:46 +0000
+Message-ID: <545204.c5106574416@nixpkgs.nixlore.dev>
+In-Reply-To: <545204@nixpkgs.nixlore.dev>
+References: <545204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545348
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545204#issuecomment-5106574416
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bb8e69f0a43f015439ffa73e6181f08ebad3675.
+maybe an open question here is how to express that a service is not supported on a given environment (`meta.unsupported = "this is why not";`?)
