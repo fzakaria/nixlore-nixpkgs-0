@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aljazerzen" <aljazerzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_yaziPlugins.vcs-files:_0-unstable-2026-06-18_?= =?utf-8?q?=E2=86=92_0-unstable-2026-07-26?=
-Date: Tue, 28 Jul 2026 06:02:46 +0000
-Message-ID: <546536.merged.1785218566@nixpkgs.nixlore.dev>
-In-Reply-To: <546536@nixpkgs.nixlore.dev>
-References: <546536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.05] zensical: 0.0.43 -> 0.0.51
+Date: Tue, 28 Jul 2026 06:04:21 +0000
+Message-ID: <546393.r4794272839@nixpkgs.nixlore.dev>
+In-Reply-To: <546393@nixpkgs.nixlore.dev>
+References: <546393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546536
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546393#pullrequestreview-4794272839
+X-GitHub-Login: aljazerzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7242cb9422059f6092502c679898f454ed6451c.
+Approved.
+
+Reviewed-by: aljazerzen <aljazerzen@users.noreply.github.com>
