@@ -1,15 +1,15 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_system76-scheduler_2.0.2-unstable-2025-01-1?= =?utf-8?q?5_=E2=86=92_2.0.2-unstable-2026-07-22?=
-Date: Tue, 28 Jul 2026 10:22:16 +0000
-Message-ID: <546607.c5102905272@nixpkgs.nixlore.dev>
-In-Reply-To: <546607@nixpkgs.nixlore.dev>
-References: <546607@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: firefox -> onnxruntime
+Date: Tue, 28 Jul 2026 10:24:44 +0000
+Message-ID: <546608.c5102929406@nixpkgs.nixlore.dev>
+In-Reply-To: <546608@nixpkgs.nixlore.dev>
+References: <546608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546607#issuecomment-5102905272
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546608#issuecomment-5102929406
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sounds worth upgrading.  can you submit a PR?
+one fix was merged at https://github.com/NixOS/nixpkgs/issues/544701 . You'll probably need https://github.com/NixOS/nixpkgs/pull/546053 as well. I was able to compile it by disabling parallel builds via `  enableParallelBuilding = false;` (else the build runs out of memory even with 64GB, probably because I have > 12 cores) which took ~6 hours. I should probably just limit the parallelization to fewer cores instead but I dunno if NIX_BUILD_CORES is enough for that.
