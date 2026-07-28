@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] netbox_4_6: init at 4.6.8
-Date: Tue, 28 Jul 2026 15:57:38 +0000
-Message-ID: <530025.rc3667147970@nixpkgs.nixlore.dev>
-In-Reply-To: <530025.patch.bf1777e48ecf@nixpkgs.nixlore.dev>
-References: <530025@nixpkgs.nixlore.dev> <530025.patch.bf1777e48ecf@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jul 2026 16:10:23 +0000
+Message-ID: <530025.rc3667250119@nixpkgs.nixlore.dev>
+In-Reply-To: <530025.rc3667147970@nixpkgs.nixlore.dev>
+References: <530025@nixpkgs.nixlore.dev> <530025.rc3667147970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025#discussion_r3667147970
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025#discussion_r3667250119
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      minijackson
 > +      raitobezarius
 
-```suggestion
-```
-
-He removed himself from netbox maintenance.
+Removed.
