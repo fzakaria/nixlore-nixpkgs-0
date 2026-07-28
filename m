@@ -1,15 +1,15 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "randoneering" <randoneering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkus: 3.37.1 -> 3.38.2
-Date: Tue, 28 Jul 2026 19:25:49 +0000
-Message-ID: <540841.c5108728542@nixpkgs.nixlore.dev>
-In-Reply-To: <540841@nixpkgs.nixlore.dev>
-References: <540841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-pi: init at 17.1.5
+Date: Tue, 28 Jul 2026 21:47:05 +0000
+Message-ID: <541035.c5110031126@nixpkgs.nixlore.dev>
+In-Reply-To: <541035@nixpkgs.nixlore.dev>
+References: <541035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540841#issuecomment-5108728542
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541035#issuecomment-5110031126
+X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Thank you for your work on this. I really appreciate it.
