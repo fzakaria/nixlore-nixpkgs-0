@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimble: 0.20.1 -> 0.24.1
-Date: Tue, 28 Jul 2026 14:17:03 +0000
-Message-ID: <542689.merged.1785248223@nixpkgs.nixlore.dev>
-In-Reply-To: <542689@nixpkgs.nixlore.dev>
-References: <542689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rufin: 0.8.0 -> 0.9.0
+Date: Tue, 28 Jul 2026 14:32:33 +0000
+Message-ID: <542721.merged.1785249153@nixpkgs.nixlore.dev>
+In-Reply-To: <542721@nixpkgs.nixlore.dev>
+References: <542721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542721
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4bbcff315940b8bd4fa8e650659add4b13dea29.
+Merged into master as 5212938cb1071f995d6500a4289ae2f75da62610.
