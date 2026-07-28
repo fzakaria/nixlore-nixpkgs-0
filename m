@@ -1,46 +1,21 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "an1nf" <an1nf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dlinfo: select platform-appropriate tests
-Date: Tue, 28 Jul 2026 17:22:42 +0000
-Message-ID: <546760.patch.47e0278a5bd7@nixpkgs.nixlore.dev>
-In-Reply-To: <546760@nixpkgs.nixlore.dev>
-References: <546760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deluge: use standard-pkg-resources
+Date: Tue, 28 Jul 2026 17:23:18 +0000
+Message-ID: <546761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546760/commits/47e0278a5bd75447c7507a4346c6d5e1dd0d8ffd
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546761
+X-GitHub-Login: an1nf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*nix with glibc needs a different test than darwinhas a specific test as
-does darwin.
----
- pkgs/development/python-modules/dlinfo/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Fixes #540545
 
-diff --git a/pkgs/development/python-modules/dlinfo/default.nix b/pkgs/development/python-modules/dlinfo/default.nix
-index 1937f601ff22..b418484fec03 100644
---- a/pkgs/development/python-modules/dlinfo/default.nix
-+++ b/pkgs/development/python-modules/dlinfo/default.nix
-@@ -23,6 +23,14 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  enabledTestPaths =
-+    if stdenv.hostPlatform.isDarwin then
-+      [
-+        "tests/dlinfo_macosx_mock_test.py"
-+      ]
-+    else
-+      [ "tests/dlinfo_glibc_test.py" ];
-+
-   pythonImportsCheck = [ "dlinfo" ];
- 
-   meta = {
-@@ -31,6 +39,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/fphammerle/python-dlinfo";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+deluge 2.2.0 still imports `pkg_resources` in `pluginmanagerbase.py`, which setuptools>=82 removed. No direct `importlib.metadata` equivalent exists for this API. Adding `setuptools_80` alongside `setuptools` instead of pinning was tried, but nixpkgs' duplicate-package check rejects it.
+
+Temporary workaround until upstream migrates (deluge-torrent/deluge#485) and cuts a new release. Tested: `deluged`/`deluge-gtk` start without the error; only one `setuptools` version in the closure.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546761
+base-commit: 1a8051aaab50851a3372ce941aa6b9f4302e6d23
