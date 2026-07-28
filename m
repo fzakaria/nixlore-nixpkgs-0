@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/bind: print invalid config with lines
-Date: Tue, 28 Jul 2026 17:06:57 +0000
-Message-ID: <546757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bind: print invalid config with lines
+Date: Tue, 28 Jul 2026 17:06:58 +0000
+Message-ID: <546757.patch.a81b333b9312@nixpkgs.nixlore.dev>
+In-Reply-To: <546757@nixpkgs.nixlore.dev>
+References: <546757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546757/commits/a81b333b93126684fdb598be4aa682ea154447b7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531782.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6b95de29eda49925c3bb5c39702e68831e508c2e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546757
-base-commit: b3a6f175efd43eb1b819edc7b6e7e8abeb6e8341
+ nixos/modules/services/networking/bind.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+index 28b4a1b306bb..0f1e12058f09 100644
+--- a/nixos/modules/services/networking/bind.nix
++++ b/nixos/modules/services/networking/bind.nix
+@@ -89,7 +89,7 @@ let
+       ${lib.optionalString cfg.checkConfig ''
+         echo "Checking named configuration file...";
+         mkdir -p ${testFakeDir}
+-        ${lib.getExe' bindPkg "named-checkconf"} -z $target
++        ${lib.getExe' bindPkg "named-checkconf"} -z $target || { exit=$?; cat -n $target; exit $exit; }
+       ''}
+ 
+       substituteInPlace $target \
