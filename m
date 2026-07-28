@@ -1,45 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andreacfromtheapp" <andreacfromtheapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-rules-dat: 202607182241 -> 202607272255
-Date: Tue, 28 Jul 2026 09:58:19 +0000
-Message-ID: <546609.patch.d29f7416dbda@nixpkgs.nixlore.dev>
-In-Reply-To: <546609@nixpkgs.nixlore.dev>
-References: <546609@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_elmPackages.elm_0.19.1_=E2=86=92_0.19.2?=
+Date: Tue, 28 Jul 2026 10:00:57 +0000
+Message-ID: <546610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546609/commits/d29f7416dbda032067e18a4d9a56e35bf8b6f362
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546610
+X-GitHub-Login: andreacfromtheapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v2/v2ray-rules-dat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/v2/v2ray-rules-dat/package.nix b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-index f741b7a82582..be6da9aaaab5 100644
---- a/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-+++ b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-@@ -5,7 +5,7 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "v2ray-rules-dat";
--  version = "202607182241";
-+  version = "202607272255";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -25,11 +25,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   passthru = {
-     geoipDat = fetchurl {
-       url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${finalAttrs.version}/geoip.dat";
--      hash = "sha256-rzMquI60uxXjzRDwP1VC6QZV7kvVvw4jlJz70eRrwg8=";
-+      hash = "sha256-zfQR/Ol3ofSK22o7Ik4+K9fsz81Nbi4wxtxEPxoOjlI=";
-     };
-     geositeDat = fetchurl {
-       url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${finalAttrs.version}/geosite.dat";
--      hash = "sha256-wfz4r43we+6qI4gxMwmHQXIZoPXUV+foqMFVC7GVnj8=";
-+      hash = "sha256-6o2BfEeCqE20EEukFjKbsUAk9pVoxmb1zKbEMD7xlC4=";
-     };
-     updateScript = ./update.sh;
-   };
+- Unstable (26.11)
+
+### Package name
+
+elmPackages.elm
+
+### Upstream version
+
+0.19.2
+
+### Nixpkgs version
+
+0.19.1
+
+### Changelog
+
+https://github.com/elm/compiler/releases/tag/0.19.2
+
+### Additional context
+
+More about it here: https://elm-lang.org/news/faster-builds
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/546610
