@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.hatari: 0-unstable-2026-06-10 -> 0-unstable-2026-07-28
-Date: Tue, 28 Jul 2026 20:35:38 +0000
-Message-ID: <546612.merged.1785270938@nixpkgs.nixlore.dev>
-In-Reply-To: <546612@nixpkgs.nixlore.dev>
-References: <546612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cine: 1.7.4 -> 1.8.0
+Date: Tue, 28 Jul 2026 20:36:07 +0000
+Message-ID: <546619.merged.1785270967@nixpkgs.nixlore.dev>
+In-Reply-To: <546619@nixpkgs.nixlore.dev>
+References: <546619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546619
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35011af6e10814df8ff0232fe9661fc42954e23d.
+Merged into master as 87f09baed4d9705d4becf91ba1d27a190a8347ec.
