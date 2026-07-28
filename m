@@ -1,12 +1,12 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] poppler: fix mat2 build on Darwin by backporting upstream bugfix
-Date: Tue, 28 Jul 2026 23:01:32 +0000
-Message-ID: <546126.rc3669764188@nixpkgs.nixlore.dev>
-In-Reply-To: <546126.rc3653859099@nixpkgs.nixlore.dev>
-References: <546126@nixpkgs.nixlore.dev> <546126.rc3653859099@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jul 2026 23:05:10 +0000
+Message-ID: <546126.rc3669778682@nixpkgs.nixlore.dev>
+In-Reply-To: <546126.patch.0d6d1e535f58@nixpkgs.nixlore.dev>
+References: <546126@nixpkgs.nixlore.dev> <546126.patch.0d6d1e535f58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546126#discussion_r3669764188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546126#discussion_r3669778682
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,6 @@ Content-Transfer-Encoding: 8bit
 >        };
 > +    }
 > +    // lib.optionalAttrs (!minimal) {
+> +      # Poppler will skip tests if GTK3 is not detected, but this masks issues that downstream
 
-I get it. But it arguably belongs to a separate commit (in this same PR).
+nit: `poppler will skip gtk3 tests if it's not in build closure`
