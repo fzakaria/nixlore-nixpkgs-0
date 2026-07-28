@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RizRiyz" <RizRiyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.types-regex: 2026.7.10.20260711 -> 2026.7.19.20260720
-Date: Tue, 28 Jul 2026 04:07:38 +0000
-Message-ID: <546544.patch.4f9caf70e013@nixpkgs.nixlore.dev>
-In-Reply-To: <546544@nixpkgs.nixlore.dev>
-References: <546544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] luvus: init at 0.11.0
+Date: Tue, 28 Jul 2026 04:10:13 +0000
+Message-ID: <546545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546544/commits/4f9caf70e0139801ed08530726166e62d3e6c8f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546545
+X-GitHub-Login: RizRiyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-regex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+#### Description of changes
 
-diff --git a/pkgs/development/python-modules/types-regex/default.nix b/pkgs/development/python-modules/types-regex/default.nix
-index a10e18231182..2ce28b0ca900 100644
---- a/pkgs/development/python-modules/types-regex/default.nix
-+++ b/pkgs/development/python-modules/types-regex/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "types-regex";
--  version = "2026.7.10.20260711";
-+  version = "2026.7.19.20260720";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types_regex";
-     inherit (finalAttrs) version;
--    hash = "sha256-mqGxQgYK3V1KT0IUbry3DgHnsniefORzJVMj88Xu3e0=";
-+    hash = "sha256-SauCYb1G+iFSRbnLDS/tHBBW+9x2MwNxT2EyIIkJr88=";
-   };
- 
-   build-system = [ setuptools ];
+Adds **Luvus** ([luvus.dev](https://luvus.dev)), mission control for AI coding agents. Luvus provides persistent panes, tabs, and workspaces that survive detach, a live sidebar of agent states, zero-config session resume, a built-in Git tab, first-class Git worktrees, and remote attach over SSH. It ships as a static Rust binary.
+
+This replaces the earlier Bohay submission with Luvus v0.11.0. The upstream project, repository, package path, and installed binary are now all named `luvus`.
+
+Upstream: https://github.com/RizRiyz/luvus
+
+Notes for reviewers:
+
+- `doCheck = false` because the upstream test suite spawns real PTYs and child processes and reads `$HOME`, which the Nix sandbox does not provide. Upstream CI runs the full suite on every push.
+- The runtime tools Luvus invokes, `git`, `gh`, and `openssh`, are wrapped into `PATH` with `makeWrapper`. The user PATH remains appended, so user-installed newer tools take precedence.
+- License: `agpl3Plus`.
+
+#### AI assistance disclosure
+
+Per the [Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy), the packaging commit was prepared with assistance from Claude Code and OpenAI Codex and carries the appropriate trailers. The `maintainers: add rizriyz` commit was written by me without agent assistance. I am the upstream author and listed maintainer, have reviewed the derivation, built it locally on aarch64-darwin, and stand behind this submission.
+
+#### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`?
+- [x] Tested basic functionality: `nix-build -A luvus --no-out-link` succeeds and `luvus --version` prints `luvus 0.11.0`.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546545
+base-commit: a77731fd53197b90863ac5aaed62263e4f61490d
