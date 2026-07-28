@@ -1,59 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdevelop: 5.6.274 -> 5.6.276
-Date: Tue, 28 Jul 2026 17:10:19 +0000
-Message-ID: <546758.patch.ad2190c90294@nixpkgs.nixlore.dev>
-In-Reply-To: <546758@nixpkgs.nixlore.dev>
-References: <546758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopuz: 0.12.0 -> 0.13.0
+Date: Tue, 28 Jul 2026 17:10:31 +0000
+Message-ID: <546753.r4799995583@nixpkgs.nixlore.dev>
+In-Reply-To: <546753@nixpkgs.nixlore.dev>
+References: <546753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546758/commits/ad2190c9029432b36cca2828c2abc4583a3121d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546753#pullrequestreview-4799995583
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gd/gdevelop/darwin.nix  | 2 +-
- pkgs/by-name/gd/gdevelop/linux.nix   | 2 +-
- pkgs/by-name/gd/gdevelop/package.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gd/gdevelop/darwin.nix b/pkgs/by-name/gd/gdevelop/darwin.nix
-index e6ec9675ed0e..2aaf4e05ae91 100644
---- a/pkgs/by-name/gd/gdevelop/darwin.nix
-+++ b/pkgs/by-name/gd/gdevelop/darwin.nix
-@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/4ian/GDevelop/releases/download/v${version}/GDevelop-5-${version}-universal-mac.zip";
--    hash = "sha256-6nM9dJ6eoQ4ec6VfW1p6rxQ2U8CnOKe9unQ32jSnAWY=";
-+    hash = "sha256-qRMYHLkNmAoea3eNlpja8F5a6R1OpZGHSRP1p9xq30g=";
-   };
- 
-   sourceRoot = ".";
-diff --git a/pkgs/by-name/gd/gdevelop/linux.nix b/pkgs/by-name/gd/gdevelop/linux.nix
-index ccf9210d9d99..8e795dc3e82c 100644
---- a/pkgs/by-name/gd/gdevelop/linux.nix
-+++ b/pkgs/by-name/gd/gdevelop/linux.nix
-@@ -13,7 +13,7 @@ let
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://github.com/4ian/GDevelop/releases/download/v${version}/GDevelop-5-${version}.AppImage";
--        hash = "sha256-r4drlfi1jz86w1b7LIt6pz7sW4WB7UiU49uVwxtXKdw=";
-+        hash = "sha256-e27G6L17llfPHRv1Cymp3mNZuPar7h0FiPh2sOqQk1E=";
-       }
-     else
-       throw "${pname}-${version} is not supported on ${stdenv.hostPlatform.system}";
-diff --git a/pkgs/by-name/gd/gdevelop/package.nix b/pkgs/by-name/gd/gdevelop/package.nix
-index 2eb0046f8f15..f6892db92e33 100644
---- a/pkgs/by-name/gd/gdevelop/package.nix
-+++ b/pkgs/by-name/gd/gdevelop/package.nix
-@@ -4,7 +4,7 @@
-   callPackage,
- }:
- let
--  version = "5.6.274";
-+  version = "5.6.276";
-   pname = "gdevelop";
-   meta = {
-     description = "Graphical Game Development Studio";
+Reviewed-by: teto <teto@users.noreply.github.com>
