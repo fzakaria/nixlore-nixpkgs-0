@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Kisel13" <Kisel13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.streamlit: 1.58.0 -> 1.60.0
-Date: Sun, 26 Jul 2026 06:38:15 +0000
-Message-ID: <506038.merged.1785047895@nixpkgs.nixlore.dev>
-In-Reply-To: <506038@nixpkgs.nixlore.dev>
-References: <506038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: filter-repo options
+Date: Tue, 28 Jul 2026 09:47:14 +0000
+Message-ID: <506051.closed.1785232034@nixpkgs.nixlore.dev>
+In-Reply-To: <506051@nixpkgs.nixlore.dev>
+References: <506051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506038
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506051
+X-GitHub-Login: Kisel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e9ff4540c22a347edb83b4c119292ae0cdc1c6a.
+Closed without merging.
