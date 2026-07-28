@@ -1,21 +1,24 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superfile: 1.3.3 -> 1.6.0
-Date: Tue, 28 Jul 2026 01:28:57 +0000
-Message-ID: <546443.rc3662102491@nixpkgs.nixlore.dev>
-In-Reply-To: <546443@nixpkgs.nixlore.dev>
-References: <546443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pkgsStatic.coreutils: fix build
+Date: Tue, 28 Jul 2026 01:29:11 +0000
+Message-ID: <546513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546443#discussion_r3662102491
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546513
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/superfile/package.nix b/pkgs/by-name/su/superfile/package.nix
-> @@ -51,6 +65,7 @@ buildGoModule {
->      changelog = "https://github.com/yorukot/superfile/blob/${tag}/changelog.md";
+Bot-based backport to `release-26.05`, triggered by a label in #544897.
 
-```suggestion
-    changelog = "https://github.com/yorukot/superfile/blob/${finalAttrs.src.tag}/changelog.md";
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546513
+base-commit: c5dca9b42a170875d7c02ffda4e8dea1faafa4ca
