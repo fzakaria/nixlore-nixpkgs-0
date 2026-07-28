@@ -1,15 +1,15 @@
-From: "rharish101" <rharish101@users.noreply.github.com>
+From: "i-love-lean" <i-love-lean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/feishin: init module
-Date: Tue, 28 Jul 2026 20:23:32 +0000
-Message-ID: <545362.c5109281810@nixpkgs.nixlore.dev>
-In-Reply-To: <545362@nixpkgs.nixlore.dev>
-References: <545362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lean4: 4.30.0 -> 4.33.0
+Date: Tue, 28 Jul 2026 20:26:14 +0000
+Message-ID: <545312.c5109306768@nixpkgs.nixlore.dev>
+In-Reply-To: <545312@nixpkgs.nixlore.dev>
+References: <545312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545362#issuecomment-5109281810
-X-GitHub-Login: rharish101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545312#issuecomment-5109306768
+X-GitHub-Login: i-love-lean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also added tests by adapting the BentoPDF tests.
+Lean v4.32.2 was released: https://github.com/leanprover/lean4/releases/tag/v4.32.2
