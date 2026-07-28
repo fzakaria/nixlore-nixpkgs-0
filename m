@@ -1,17 +1,15 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: winboat: electron eol
-Date: Tue, 28 Jul 2026 20:37:56 +0000
-Message-ID: <546238.c5109416121@nixpkgs.nixlore.dev>
-In-Reply-To: <546238@nixpkgs.nixlore.dev>
-References: <546238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig-zlint: modernize
+Date: Tue, 28 Jul 2026 20:42:49 +0000
+Message-ID: <546224.merged.1785271369@nixpkgs.nixlore.dev>
+In-Reply-To: <546224@nixpkgs.nixlore.dev>
+References: <546224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546238#issuecomment-5109416121
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546224
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This probably have to be dealt upstream first: https://github.com/TibixDev/winboat/issues/825
-
-Or maybe we can patch it from our end?
+Merged into master as 42299dcf4c3a93533322ff40e677533f258fb96d.
