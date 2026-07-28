@@ -1,27 +1,27 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] top-level/by-name-overlay: don't set _internalCallByNamePackageFile attr
-Date: Tue, 28 Jul 2026 00:32:49 +0000
-Message-ID: <546052.rc3661893169@nixpkgs.nixlore.dev>
-In-Reply-To: <546052.patch.b6b6e6c98122@nixpkgs.nixlore.dev>
-References: <546052@nixpkgs.nixlore.dev> <546052.patch.b6b6e6c98122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-with-addons: avoid empty path segment in `LD_LIBRARY_PATH`
+Date: Tue, 28 Jul 2026 00:50:08 +0000
+Message-ID: <545592.rc3661963612@nixpkgs.nixlore.dev>
+In-Reply-To: <545592.patch.eb0ce37186bb@nixpkgs.nixlore.dev>
+References: <545592@nixpkgs.nixlore.dev> <545592.patch.eb0ce37186bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052#discussion_r3661893169
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545592#discussion_r3661963612
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
-> @@ -22,37 +23,41 @@ let
+> diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
+> @@ -32,29 +32,34 @@ symlinkJoin {
 > [...]
-> +  flippedCallPackage = flip self.callPackage { };
-> +  # nixpkgs-vet will error if the file doesn't exist. (NPV-143)
-> +  # But due to to git's handling of empty directories, it's possible that empty
-> +  # by-name directories exist locally. It's better to always do the
-> +  # pathExists check: adding a config option for this is a 20% slowdown.
-> +  callPackageForFile = _name: file: if pathExists file then flippedCallPackage file else null;
-> +in
-> +mapAttrs callPackageForFile packageFiles
+> -      rm $file
+> -      cp ${fcitx5}/$file $file
+> -      substituteInPlace $file --replace-fail ${fcitx5} $out
+> -    done
+> -    popd
+> -  '';
+> +  postBuild =
+> +    let
 
-And we can inline this.
+Move the let block to the top so that the diff and nix indention are more readable.
