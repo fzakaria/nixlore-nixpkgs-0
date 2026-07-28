@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "pjungkamp" <pjungkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/regreet: move to services.displayManager
-Date: Tue, 28 Jul 2026 16:06:49 +0000
-Message-ID: <545504.merged.1785254809@nixpkgs.nixlore.dev>
-In-Reply-To: <545504@nixpkgs.nixlore.dev>
-References: <545504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libiec61850: 1.6.1 -> 1.6.2
+Date: Tue, 28 Jul 2026 18:15:26 +0000
+Message-ID: <545377.c5108012495@nixpkgs.nixlore.dev>
+In-Reply-To: <545377@nixpkgs.nixlore.dev>
+References: <545377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545504
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545377#issuecomment-5108012495
+X-GitHub-Login: pjungkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 997d810af26dfd22cf1ec94133b104dff843d1eb.
+I'm not sure. The last hydra build is marked ["cancelled"](https://hydra.nixos.org/build/339664472#tabs-summary). The previous build from 2026-07-20 was fine. The only user of `libiec61850` within nixpkgs seems to be glpi-agent, which is marked as supported on `aarch64-darwin` and will be broken following this MR.
+
+I don't have a darwin machine to test so I'll need some support or we'll have to mark it broken on darwin for now.
