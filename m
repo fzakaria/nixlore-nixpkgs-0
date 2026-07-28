@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.157.1 -> 1.157.2
-Date: Tue, 28 Jul 2026 15:28:07 +0000
-Message-ID: <546697.c5106159471@nixpkgs.nixlore.dev>
-In-Reply-To: <546697@nixpkgs.nixlore.dev>
-References: <546697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kikit: fix for zone duplication
+Date: Tue, 28 Jul 2026 15:29:50 +0000
+Message-ID: <546688.r4799023044@nixpkgs.nixlore.dev>
+In-Reply-To: <546688@nixpkgs.nixlore.dev>
+References: <546688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546697#issuecomment-5106159471
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546688#pullrequestreview-4799023044
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #546731
+Approved.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
