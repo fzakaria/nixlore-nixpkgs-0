@@ -1,26 +1,34 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] gnome2: drop package set
-Date: Tue, 28 Jul 2026 00:09:06 +0000
-Message-ID: <544888.rc3661796384@nixpkgs.nixlore.dev>
-In-Reply-To: <544888.rc3661405530@nixpkgs.nixlore.dev>
-References: <544888@nixpkgs.nixlore.dev> <544888.rc3661405530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.coreutils: fix build
+Date: Tue, 28 Jul 2026 01:22:39 +0000
+Message-ID: <544897.c5098776024@nixpkgs.nixlore.dev>
+In-Reply-To: <544897@nixpkgs.nixlore.dev>
+References: <544897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544888#discussion_r3661796384
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544897#issuecomment-5098776024
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/el/electron-fiddle/package.nix b/pkgs/by-name/el/electron-fiddle/package.nix
-> @@ -167,9 +167,6 @@ buildFHSEnv {
->        # for running Electron before 4.0.0 inside
->        fontconfig
->  
-> -      # for running Electron before 3.0.0 inside
-> -      gnome2.GConf
-> -
->        # Electron 2.0.8 is the earliest working version, due to
->        # https://github.com/electron/electron/issues/13972
+## `nixpkgs-review` result
 
-@whispersofthedawn While not familar with Electron too, I found this: https://github.com/electron/electron/pull/19498 saying Chromium 66 removed GConf (along with dconf) usages, and likely since 3.0.0 ([used Chromium 66](https://releases.electronjs.org/release/v3.0.0)) we don't need GConf anymore
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544897 --additional-package coreutils.passthru.tests`
+Commit: `dd68e5b8d5b0f65b34fb7ebdb07de424bdb49c9f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- coreutils.passthru.tests.static
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- coreutils.passthru.tests.static
