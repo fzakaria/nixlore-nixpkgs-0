@@ -1,17 +1,15 @@
-From: "LucasOe" <LucasOe@users.noreply.github.com>
+From: "marcelmanz" <marcelmanz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: init
-Date: Tue, 28 Jul 2026 21:53:39 +0000
-Message-ID: <540530.c5110082422@nixpkgs.nixlore.dev>
-In-Reply-To: <540530@nixpkgs.nixlore.dev>
-References: <540530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave, brave-origin: extract shared builder, init at 1.92.144
+Date: Tue, 28 Jul 2026 21:56:21 +0000
+Message-ID: <540488.c5110102848@nixpkgs.nixlore.dev>
+In-Reply-To: <540488@nixpkgs.nixlore.dev>
+References: <540488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540530#issuecomment-5110082422
-X-GitHub-Login: LucasOe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540488#issuecomment-5110102848
+X-GitHub-Login: marcelmanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noctalia Greeter also uses polkit for syncing configuration from Noctalia[^1]. Maybe consider adding `security.polkit.enable = mkDefault true;`, although this option should be enabled by most desktop environments or compositors already.
-
-[^1]: https://docs.noctalia.dev/v5/greeter/?section=installing#installing
+I created a separate flake repo for the nightly + beta channels in case anyone is interested: https://codeberg.org/marcelmanz/brave-origin-channels
