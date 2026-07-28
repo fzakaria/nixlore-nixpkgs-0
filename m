@@ -1,24 +1,50 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphify: 0.4.23 -> 0.9.28
-Date: Tue, 28 Jul 2026 10:18:27 +0000
-Message-ID: <546600.c5102867743@nixpkgs.nixlore.dev>
-In-Reply-To: <546600@nixpkgs.nixlore.dev>
-References: <546600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plezy: 2.9.1 -> 2.10.0
+Date: Tue, 28 Jul 2026 10:21:45 +0000
+Message-ID: <546616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546600#issuecomment-5102867743
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546616
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed an update: also set `dontCheckPythonMetadata` on `graphify`.
+https://github.com/edde746/plezy/releases/tag/2.10.0
+https://github.com/edde746/plezy/compare/2.9.1...2.10.0
 
-The attribute and command are `graphify`, but upstream publishes the distribution as `graphifyy`, and `pythonMetadataCheckPhase` resolves the distribution by `pname`. The plain `nix-build -A graphify` does not run that phase, so this is latent there, but any consumer hits it:
+## Things done
 
-```
-nix-build -E 'with import ./. {}; python3.withPackages (_: [ (python3.pkgs.toPythonModule graphify) ])'
-=> importlib.metadata.PackageNotFoundError: No package metadata was found for graphify
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Verified both `nix-build -A graphify` and the `toPythonModule` expression above now succeed on x86_64-linux.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546616
+base-commit: b7a3820e9ee222085c654bb4a0aee7ecccdd26ea
