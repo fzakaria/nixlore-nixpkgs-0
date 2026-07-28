@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] top-level/by-name-overlay: don't set _internalCallByNamePackageFile attr
-Date: Tue, 28 Jul 2026 21:59:59 +0000
-Message-ID: <546052.c5110129709@nixpkgs.nixlore.dev>
-In-Reply-To: <546052@nixpkgs.nixlore.dev>
-References: <546052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: disable NCCL per default as it fails to compile since the last update
+Date: Tue, 28 Jul 2026 22:15:10 +0000
+Message-ID: <546053.c5110242416@nixpkgs.nixlore.dev>
+In-Reply-To: <546053@nixpkgs.nixlore.dev>
+References: <546053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052#issuecomment-5110129709
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546053#issuecomment-5110242416
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> are you open to her pushing to your branch?
-
-Totally!
+Does naively patching out the include fix compilation?
