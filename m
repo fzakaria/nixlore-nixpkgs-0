@@ -1,15 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "sshine" <sshine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kicadAddons.kikit: fix build
-Date: Tue, 28 Jul 2026 13:56:28 +0000
-Message-ID: <546647.c5105073774@nixpkgs.nixlore.dev>
-In-Reply-To: <546647@nixpkgs.nixlore.dev>
-References: <546647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hk: add git to nativeCheckInputs, add sshine to maintainers
+Date: Tue, 28 Jul 2026 13:57:53 +0000
+Message-ID: <546621.c5105090272@nixpkgs.nixlore.dev>
+In-Reply-To: <546621@nixpkgs.nixlore.dev>
+References: <546621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546647#issuecomment-5105073774
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546621#issuecomment-5105090272
+X-GitHub-Login: sshine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> You can just squash both commits into one (and you don't need to add me as a co-author for such a small suggestion :) ).
+
+And you don't need the Hermite normal form for a two-row diff, but we go the extra mile!
