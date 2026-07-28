@@ -1,44 +1,52 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: reorganize app bundle and codesign to enable notifications on darwin
-Date: Tue, 28 Jul 2026 11:16:36 +0000
-Message-ID: <546589.c5103437639@nixpkgs.nixlore.dev>
-In-Reply-To: <546589@nixpkgs.nixlore.dev>
-References: <546589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cosmic-comp: libdisplay-info_0_2 -> libdisplay-info_0_3
+Date: Tue, 28 Jul 2026 11:17:44 +0000
+Message-ID: <546631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546589#issuecomment-5103437639
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546631
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+libdisplay-info-rs has supported libdisplay-info 0.3 for some time.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+libdisplay-info-rs release: https://github.com/Smithay/libdisplay-info-rs/releases/tag/v0.3.0
+cosmic-comp upgrade to libdisplay-info-rs version: https://github.com/pop-os/cosmic-comp/pull/1746
 
-Command: `nixpkgs-review pr 546589`
-Commit: [`76ba86cf8bc53026d9dd48b0cc195b551829910c`](https://github.com/NixOS/nixpkgs/commit/76ba86cf8bc53026d9dd48b0cc195b551829910c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76ba86cf8bc53026d9dd48b0cc195b551829910c..pull/546589/head))
-Merge: [`4db86a3bb901ce712acb6ab3fffd5c771161b5ae`](https://github.com/NixOS/nixpkgs/commit/4db86a3bb901ce712acb6ab3fffd5c771161b5ae)
+## Things done
 
-Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/30352512667/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wezterm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wezterm
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- wezterm
+GitHub: https://github.com/NixOS/nixpkgs/pull/546631
+base-commit: 7294e2baedd62112c436817180c9bae4f016827a
