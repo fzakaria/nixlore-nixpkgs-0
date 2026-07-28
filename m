@@ -1,24 +1,17 @@
-From: "i-like-noodles" <i-like-noodles@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.systemd-python: Unable to read from journald since `buildInputs` change
-Date: Tue, 28 Jul 2026 19:36:11 +0000
-Message-ID: <546650.c5108825500@nixpkgs.nixlore.dev>
-In-Reply-To: <546650@nixpkgs.nixlore.dev>
-References: <546650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh-unwrapped: 4.4.1 -> 4.4.2
+Date: Tue, 28 Jul 2026 19:37:15 +0000
+Message-ID: <546732.r4801181087@nixpkgs.nixlore.dev>
+In-Reply-To: <546732@nixpkgs.nixlore.dev>
+References: <546732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546650#issuecomment-5108825500
-X-GitHub-Login: i-like-noodles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546732#pullrequestreview-4801181087
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one also affects fail2ban which uses the python systemd library. Running `fail2ban-regex systemd-journal nginx-forbidden`
+Approved.
 
-Before:
-```
-Lines: 20950 lines, 0 ignored, 18754 matched, 2196 missed
-```
-After:
-```
-Lines: 0 lines, 0 ignored, 0 matched, 0 missed
-```
+Reviewed-by: faukah <faukah@users.noreply.github.com>
