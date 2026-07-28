@@ -1,62 +1,52 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] xen: patch with XSAs 495, 497, 499-508
-Date: Tue, 28 Jul 2026 12:36:44 +0000
-Message-ID: <546656@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] xen: patch with XSA-495
+Date: Tue, 28 Jul 2026 12:36:45 +0000
+Message-ID: <546656.patch.f30591491f64@nixpkgs.nixlore.dev>
+In-Reply-To: <546656@nixpkgs.nixlore.dev>
+References: <546656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546656/commits/f30591491f647f75f89a50b2e5cbf7ce08ae0555
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skipped 496 as that only affects 4.21, and 498 as that's for XAPI, not Xen.
+            Xen Security Advisory CVE-2026-42493 / XSA-495
+
+                    x86 shadow paging is deprecated
+
+Addressing certain issues, in particular related to operations which may
+take excessively long and therefore would need preemption, has turned out
+overly costly.  Since alternatives (HVM/PVH: HAP, PV: shim) are commonly
+available, the decision was to deprecate the functionality, while still
+retaining it for people to use at their own (security) risk.  Memory-wise
+small enough guests may still be okay to run.
+
+An unprivileged guest may be able to cause Denial of Service (DoS)
+affecting the entire host.
 
 https://xenbits.xen.org/xsa/advisory-495.html
-https://xenbits.xen.org/xsa/advisory-497.html
-https://xenbits.xen.org/xsa/advisory-499.html
-https://xenbits.xen.org/xsa/advisory-500.html
-https://xenbits.xen.org/xsa/advisory-501.html
-https://xenbits.xen.org/xsa/advisory-502.html
-https://xenbits.xen.org/xsa/advisory-503.html
-https://xenbits.xen.org/xsa/advisory-504.html
-https://xenbits.xen.org/xsa/advisory-505.html
-https://xenbits.xen.org/xsa/advisory-506.html
-https://xenbits.xen.org/xsa/advisory-507.html
-https://xenbits.xen.org/xsa/advisory-508.html
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546656
-base-commit: e9eeadbc754a038b54a7927e150c43f3fd387be5
+ pkgs/by-name/xe/xen/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+index ed25d4d3e2df..0d0b0fd0e0e2 100644
+--- a/pkgs/by-name/xe/xen/package.nix
++++ b/pkgs/by-name/xe/xen/package.nix
+@@ -324,6 +324,12 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-ns0s++J2adUD/HWuMiYad/g3MITs+twlMnkpFnP7T0w=";
+     })
+ 
++    # XSA #495
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa495-4.20.patch";
++      hash = "sha256-SAMu8r0yyPvD3zLCaQL53oNs+ZhV3puKUq4cCofkut8=";
++    })
++
+     # patch `libxl` to search for `qemu-system-i386` properly. (Before 4.21)
+     (fetchpatch {
+       url = "https://github.com/xen-project/xen/commit/f6281291704aa356489f4bd927cc7348a920bd01.diff?full_index=1";
