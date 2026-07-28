@@ -1,22 +1,27 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell-modules/generic-builder: move logic to higher scope
-Date: Tue, 28 Jul 2026 21:07:17 +0000
-Message-ID: <546701.rc3669192301@nixpkgs.nixlore.dev>
-In-Reply-To: <546701.rc3669098743@nixpkgs.nixlore.dev>
-References: <546701@nixpkgs.nixlore.dev> <546701.rc3669098743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.patchright: fix build by correcting pyproject.toml
+Date: Tue, 28 Jul 2026 21:07:22 +0000
+Message-ID: <546804.rc3669192738@nixpkgs.nixlore.dev>
+In-Reply-To: <546804.patch.8599eac855a2@nixpkgs.nixlore.dev>
+References: <546804@nixpkgs.nixlore.dev> <546804.patch.8599eac855a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546701#discussion_r3669192301
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546804#discussion_r3669192738
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -43,16 +43,28 @@ let
->      ;
+> diff --git a/pkgs/development/python-modules/patchright/default.nix b/pkgs/development/python-modules/patchright/default.nix
+> @@ -18,15 +18,16 @@ buildPythonPackage (finalAttrs: {
+> [...]
+>    build-system = [ setuptools ];
 >  
->    isCross = stdenv.buildPlatform != stdenv.hostPlatform;
-> +  inherit (stdenv.hostPlatform)
+> -  dependencies = [
+> -    playwright
+> -    toml
+> -  ];
+> +  # Uses only builtin python packages. No external dependencies.
+> +  dependencies = [ ];
 
-I can change it to `hostPlatform.` as a compromise? Halves the attrset lookups instead of removing them entirely.
+If there are no deps then we don't need this. Or is it needed because of the patching?
