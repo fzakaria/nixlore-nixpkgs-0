@@ -1,55 +1,35 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "Antoine Cotten" <hello@acotten.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cider-2: capture hotfix increment in update script
-Date: Tue, 28 Jul 2026 20:56:03 +0000
-Message-ID: <546826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cider-2: capture hotfix increment in update script
+Date: Tue, 28 Jul 2026 20:56:04 +0000
+Message-ID: <546826.patch.04f7f28c5a9d@nixpkgs.nixlore.dev>
+In-Reply-To: <546826@nixpkgs.nixlore.dev>
+References: <546826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546826/commits/04f7f28c5a9df100b34fe973d2d9b38d4433eea5
 X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cider has so far been following a semantic versioning, but the latest hotfix release (v4.0.9.1) obliges us to consider a fourth segment in the version to prevent the update bot from returning the package to its non hotfixed version.
-
-Ref. #543478 #546808
-```console
-$ pkgs/by-name/ci/cider-2/updater.sh
-comparing versions 4.0.9.1 -> 4.0.9.1
-Already up to date!
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Cider has so far been following a semantic versioning, but the latest
+hotfix release (v4.0.9.1) obliges us to consider a fourth segment in the
+version to prevent the update bot from returning the package to its non
+hotfixed version.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546826
-base-commit: 37e4adfdc331ef0986a99fdf2c1d3832d34ff644
+ pkgs/by-name/ci/cider-2/updater.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ci/cider-2/updater.sh b/pkgs/by-name/ci/cider-2/updater.sh
+index 6c0166806e4c..ddc0cd6afbed 100755
+--- a/pkgs/by-name/ci/cider-2/updater.sh
++++ b/pkgs/by-name/ci/cider-2/updater.sh
+@@ -5,7 +5,7 @@ set -euo pipefail
+ cd "$(dirname "${BASH_SOURCE[0]}")"
+ 
+ LATEST_DEB=$(curl -s https://repo.cider.sh/apt/pool/main/ | \
+-    grep -oP 'cider-v(\d+\.\d+\.\d+)-linux-x64\.deb' | \
++    grep -oP 'cider-v(\d+\.\d+\.\d+(?:\.\d+)?)-linux-x64\.deb' | \
+     sort -rV | head -n 1)
+ 
+ if [[ -z "$LATEST_DEB" ]]; then
