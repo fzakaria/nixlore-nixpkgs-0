@@ -1,37 +1,24 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.45.0 -> 0.47.0
-Date: Tue, 28 Jul 2026 13:38:43 +0000
-Message-ID: <546637.c5104879065@nixpkgs.nixlore.dev>
-In-Reply-To: <546637@nixpkgs.nixlore.dev>
-References: <546637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] papra: 26.4.0 -> 26.5.0
+Date: Tue, 28 Jul 2026 13:39:50 +0000
+Message-ID: <546695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546637#issuecomment-5104879065
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546695
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hat about enabling [strictDeps](https://nixos.org/manual/nixpkgs/unstable/#var-stdenv-strictDeps) and [__structuredAttrs](https://nixos.org/manual/nixpkgs/unstable/#var-stdenv-__structuredAttrs)?
+Bot-based backport to `release-26.05`, triggered by a label in #531079.
 
-I’ve enabled them locally, no issues.
-**EDIT**: Not sure if I’ve effectively applied them.
-**EDIT 2:** I think I have:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```diff
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-@@ -27,8 +27,12 @@ let
-         zigDeps
-         ;
- 
-+      strictDeps = true;
-+
-        nativeBuildInputs = [ zig ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild ];
-  
-+      __structuredAttrs = true;
-+
-       env.EMACS_INCLUDE_DIR = "${emacs}/include";
- 
-       dontSetZigDefaultFlags = true;
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546695
+base-commit: cb5214dd6b2fbc2ec2eceb159c7b1c305618a21a
