@@ -1,66 +1,53 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] blasfeo: 0.1.4.2 -> 0.1.4.3
-Date: Tue, 28 Jul 2026 09:46:35 +0000
-Message-ID: <546606.patch.8dd40962742a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] hpipm: 0.1.3 -> 0.1.4
+Date: Tue, 28 Jul 2026 09:46:36 +0000
+Message-ID: <546606.patch.3048eafe520f@nixpkgs.nixlore.dev>
 In-Reply-To: <546606@nixpkgs.nixlore.dev>
 References: <546606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546606/commits/8dd40962742aef1a40290fd80514fdc4c7438aec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546606/commits/3048eafe520fe79172c68b22dde9a15ca6c20b85
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/giaf/blasfeo/compare/0.1.4.2...0.1.4.3
+Diff: https://github.com/giaf/hpipm/compare/0.1.3...0.1.4
 
-Changelog: https://github.com/giaf/blasfeo/blob/0.1.4.3/Changelog.txt
+Changelog: https://github.com/giaf/hpipm/blob/refs/tags/0.1.4/Changelog.txt
 ---
- pkgs/by-name/bl/blasfeo/package.nix | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+ pkgs/by-name/hp/hpipm/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/bl/blasfeo/package.nix b/pkgs/by-name/bl/blasfeo/package.nix
-index b754e844dea9..343b463254ac 100644
---- a/pkgs/by-name/bl/blasfeo/package.nix
-+++ b/pkgs/by-name/bl/blasfeo/package.nix
-@@ -1,7 +1,6 @@
- {
-   cmake,
-   fetchFromGitHub,
--  fetchpatch,
-   lib,
-   stdenv,
-   withTarget ? "GENERIC",
-@@ -9,27 +8,22 @@
+diff --git a/pkgs/by-name/hp/hpipm/package.nix b/pkgs/by-name/hp/hpipm/package.nix
+index d818a4c05140..cce36789013a 100644
+--- a/pkgs/by-name/hp/hpipm/package.nix
++++ b/pkgs/by-name/hp/hpipm/package.nix
+@@ -9,14 +9,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "blasfeo";
--  version = "0.1.4.2";
-+  version = "0.1.4.3";
+   pname = "hpipm";
+-  #version = "0.1.3";  not building, use master instead
+-  version = "0.1.3-unstable-2025-07-25";
++  version = "0.1.4";
  
    src = fetchFromGitHub {
      owner = "giaf";
-     repo = "blasfeo";
-     tag = finalAttrs.version;
--    hash = "sha256-p1pxqJ38h6RKXMg1t+2RHlfmRKPuM18pbUarUx/w9lw=";
-+    hash = "sha256-+hdS/HGw49pSKOOL4jzAhScVGIFTsEqYwXSpQi3GBm0=";
+     repo = "hpipm";
+-    rev = "00c2a084e059e2e1b79877f668e282d0c4282110";
+-    hash = "sha256-Lg7po7xTs9jc8FiYFMbNFJooTjOpzBFiyd5f+TPMWQA=";
++    tag = finalAttrs.version;
++    hash = "sha256-URsO+QZwD+f5DgwWvknBNQGjDrhP0hUYJwynPQrg/BE=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "blasfeo-fix-cmake-4.patch";
--      url = "https://github.com/giaf/blasfeo/commit/75078e2b6153d1c8bc5329e83a82d4d4d3eefd76.patch";
--      hash = "sha256-bH5xUKAjNFCO9rRc655BcMiUesNFFln+iEPC5JHcQAU=";
--    })
--  ];
--
    nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = [ "-DTARGET=${withTarget}" ];
+@@ -31,6 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals (!stdenv.hostPlatform.isx86_64) [ "-DTARGET=GENERIC" ];
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Basic linear algebra subroutines for embedded optimization";
-     homepage = "https://github.com/giaf/blasfeo";
+     description = "High-performance interior-point-method QP and QCQP solvers";
+     homepage = "https://github.com/giaf/hpipm";
