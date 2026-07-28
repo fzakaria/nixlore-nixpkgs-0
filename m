@@ -1,24 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ceph: 19.2.3 -> 20.2.1
-Date: Sat, 25 Jul 2026 16:16:18 +0000
-Message-ID: <494583.rc3650510141@nixpkgs.nixlore.dev>
-In-Reply-To: <494583.rc3070631445@nixpkgs.nixlore.dev>
-References: <494583@nixpkgs.nixlore.dev> <494583.rc3070631445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix build with llvm 22 for several packages
+Date: Tue, 28 Jul 2026 22:53:28 +0000
+Message-ID: <494634.c5110531788@nixpkgs.nixlore.dev>
+In-Reply-To: <494634@nixpkgs.nixlore.dev>
+References: <494634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494583#discussion_r3650510141
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494634#issuecomment-5110531788
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/ceph/rocksdb.nix b/pkgs/by-name/ce/ceph/rocksdb.nix
-> @@ -0,0 +1,14 @@
-> +{
-> +  rocksdb,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +rocksdb.overrideAttrs rec {
+> Fair point. I don't mind having a go at that, but it might take a while
 
-I asked how to best do such things concretely in https://github.com/NixOS/nixpkgs/pull/421201#issuecomment-5079218224.
+Merging to unblock the bump, will circle back on the patches
