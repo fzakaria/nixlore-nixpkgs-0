@@ -1,24 +1,16 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poppler: fix mat2 build on Darwin by backporting upstream bugfix
-Date: Tue, 28 Jul 2026 23:05:10 +0000
-Message-ID: <546126.rc3669778682@nixpkgs.nixlore.dev>
-In-Reply-To: <546126.patch.0d6d1e535f58@nixpkgs.nixlore.dev>
-References: <546126@nixpkgs.nixlore.dev> <546126.patch.0d6d1e535f58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buck2: add cbarrete as maintainer
+Date: Tue, 28 Jul 2026 23:07:03 +0000
+Message-ID: <546487.c5110641995@nixpkgs.nixlore.dev>
+In-Reply-To: <546487@nixpkgs.nixlore.dev>
+References: <546487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546126#discussion_r3669778682
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546487#issuecomment-5110641995
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-> @@ -187,6 +205,15 @@ stdenv.mkDerivation (finalAttrs: {
->        pkg-config = testers.hasPkgConfigModules {
->          package = finalAttrs.finalPackage;
->        };
-> +    }
-> +    // lib.optionalAttrs (!minimal) {
-> +      # Poppler will skip tests if GTK3 is not detected, but this masks issues that downstream
-
-nit: `poppler will skip gtk3 tests if it's not in build closure`
+Successfully created backport PR for `release-26.05`:
+- #546865
