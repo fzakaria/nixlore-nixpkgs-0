@@ -1,47 +1,27 @@
 From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: init
-Date: Tue, 28 Jul 2026 18:37:51 +0000
-Message-ID: <540530.c5108268699@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jul 2026 18:59:09 +0000
+Message-ID: <540530.rc3668403135@nixpkgs.nixlore.dev>
 In-Reply-To: <540530@nixpkgs.nixlore.dev>
 References: <540530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540530#issuecomment-5108268699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540530#discussion_r3668403135
 X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-one thing is the default cursor search path (`~/.icons:/usr/share/icons:/usr/share/pixmaps`) won't work on nixos. The readme in the repo suggests this
-```
-  settings = {
-    cursor = {
-      theme = "Bibata-Modern-Ice";
-      size = 24;
-      path = "${pkgs.bibata-cursors}/share/icons";
-    };
-    keyboard = {
-      layout = "us";
-    };
-  };
-```
-which works, but i think it would be better not having to interpolate it into the config option, something like what `programs.regreet.cursorTheme` does:
-```
-  cursorTheme = {
-    name = "Bibata-Modern-Ice";
-    package = pkgs.bibata-cursors;
-  };
+> diff --git a/nixos/modules/programs/noctalia-greeter.nix b/nixos/modules/programs/noctalia-greeter.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +
+> +      systemd.tmpfiles.settings."10-noctalia-greeter" = {
+> +        "/var/lib/noctalia-greeter".d = {
+> +          inherit user group;
+> +          mode = "0750";
+> +        };
+> +
+> +        "/var/lib/noctalia-greeter/greeter.toml".C = {
 
-  settings = {
-    cursor.size = 24;
-    keyboard.layout = "us";
-  };
-```
-which we could do with this and a corresponding `cursorTheme` option declaration
-```nix
-  programs.noctalia-greeter.settings.cursor = mkIf (cfg.cursorTheme != null) {
-    theme = mkDefault cfg.cursorTheme.name;
-    path = mkDefault "${cfg.cursorTheme.package}/share/icons";
-  };
-```
-using mkDefault so folks could set the path with the readme method if they wanted. what do people think?
+with using `C` here means the file is only copied if it doesn't exist, meaning settings changes in the module wont apply after the first activation. upstream do this because the greeter writes some state to the file, but its not ideal. using `C+` would write the file every time but it might clobber some state. upstream plan is to move state out of `greeter.toml` so when they implement that we can change this to `C+` but for now i think the behavior would be unexpected so it would be worth documenting in the option description
