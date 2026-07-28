@@ -1,17 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] vimPlugins: update on 2026-07-27
-Date: Tue, 28 Jul 2026 12:03:02 +0000
-Message-ID: <546535.r4797006267@nixpkgs.nixlore.dev>
-In-Reply-To: <546535@nixpkgs.nixlore.dev>
-References: <546535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicadAddons.kikit: fix build
+Date: Tue, 28 Jul 2026 12:05:01 +0000
+Message-ID: <546237.c5103906471@nixpkgs.nixlore.dev>
+In-Reply-To: <546237@nixpkgs.nixlore.dev>
+References: <546237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546535#pullrequestreview-4797006267
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546237#issuecomment-5103906471
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #546647
