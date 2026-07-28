@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "airRnot1106" <airRnot1106@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinyauth: 5.1.1 -> 5.1.2
-Date: Tue, 28 Jul 2026 14:34:09 +0000
-Message-ID: <545247.merged.1785249249@nixpkgs.nixlore.dev>
-In-Reply-To: <545247@nixpkgs.nixlore.dev>
-References: <545247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghqr: 0.5.0 -> 0.5.1
+Date: Tue, 28 Jul 2026 14:35:17 +0000
+Message-ID: <545348.c5105540188@nixpkgs.nixlore.dev>
+In-Reply-To: <545348@nixpkgs.nixlore.dev>
+References: <545348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545247
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545348#issuecomment-5105540188
+X-GitHub-Login: airRnot1106
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83083d24326f76a5e802a4c761863357c627cd9e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545348`
+Commit: `6f97a4f3631c3b03d2e317ca53da0d73d303b808`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ghqr
