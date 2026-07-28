@@ -1,27 +1,50 @@
 From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rPackages: strip dynamic libraries
-Date: Tue, 28 Jul 2026 14:38:06 +0000
-Message-ID: <542871.rc3666469180@nixpkgs.nixlore.dev>
-In-Reply-To: <542871.rc3655506061@nixpkgs.nixlore.dev>
-References: <542871@nixpkgs.nixlore.dev> <542871.rc3655506061@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jul 2026 14:57:31 +0000
+Message-ID: <542871.c5105797771@nixpkgs.nixlore.dev>
+In-Reply-To: <542871@nixpkgs.nixlore.dev>
+References: <542871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542871#discussion_r3666469180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542871#issuecomment-5105797771
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
-> @@ -71,18 +73,32 @@ stdenv.mkDerivation (
-> [...]
-> +
-> +    postFixup = ''
-> +      if test -e $out/nix-support/propagated-build-inputs; then
-> +          ln -s $out/nix-support/propagated-build-inputs $out/nix-support/propagated-user-env-packages
-> +      fi
-> +
-> +      find $out -type f \( -name '*.so' -o -name '*.dylib' \) -exec \
-> +        remove-references-to -t ${stdenv.cc} -t ${stdenv.cc.cc} {} +
+## `nixpkgs-review` result
 
-I removed this change, turned out it was not necessary
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542871 --skip-package-regex .*sage.*`
+Commit: `84d3ef3490804a75f4f0203183d46b089710d96a`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.otter-grader
+- python314Packages.otter-grader
+
+  :white_check_mark: 19 packages built:
+
+- git-unroll
+- macaulay2
+- python313Packages.cnvkit
+- python313Packages.rchitect
+- python313Packages.rpy2
+- python313Packages.rpy2-rinterface
+- python313Packages.rpy2-robjects
+- python314Packages.cnvkit
+- python314Packages.rchitect
+- python314Packages.rpy2
+- python314Packages.rpy2-rinterface
+- python314Packages.rpy2-robjects
+- quarto
+- radian
+- resorter
+- rstudio
+- rstudioWrapper
+- spip
+- vscode-extensions.reditorsupport.r
