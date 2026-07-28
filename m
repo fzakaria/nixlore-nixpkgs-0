@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SiYuan before v3.7.3 Stored and Reflected XSS via SVG Sanitizer Bypass
-Date: Tue, 28 Jul 2026 13:02:21 +0000
-Message-ID: <546673@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?XMLRPC-C_Library_versions_1.07_through_1.67.01_are_vulnerable_t?= =?utf-8?q?o_a_=E2=80=A6?=
+Date: Tue, 28 Jul 2026 13:02:23 +0000
+Message-ID: <546674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546674
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2289)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2290)
 
-## [CVE-2026-66394](https://nvd.nist.gov/vuln/detail/CVE-2026-66394)
+## [CVE-2026-15928](https://nvd.nist.gov/vuln/detail/CVE-2026-15928)
 
-**9.3 CRITICAL** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N
+**8.2 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): Passive (P)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Active (A)
 - Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): High (H)
-- Subsequent System Impact Integrity (SI): High (H)
+- Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): Passive (P)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Active (A)
 - Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): High (H)
-- Modified Subsequent System Impact Integrity (MSI): High (H)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,20 +49,19 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**SiYuan before v3.7.3 Stored and Reflected XSS via SVG Sanitizer Bypass**
-SiYuan before v3.7.3 contains stored and reflected cross-site scripting vulnerabilities in SVG sanitization that allows authenticated attackers to execute scripts by bypassing the HTML parser-based cleaner. Attackers can hide script tags within desc, style, or noscript elements which the HTML parser treats as raw text but browsers interpret as executable SVG content when served as image/svg+xml, enabling script execution in the application origin.
+**XMLRPC-C Library versions 1.07 through 1.67.01 are vulnerable to a …**
+XMLRPC-C Library versions 1.07 through 1.67.01 are vulnerable to a reflected cross-site scripting (XSS) vulnerability in the error page component.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-99rq-75j6-5j9f)](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-99rq-75j6-5j9f) (`vendor-advisory`, `exploit`)
-- [VulnCheck Advisory: SiYuan before v3.7.3 Stored and Reflected XSS via SVG Sanitizer Bypass](https://www.vulncheck.com/advisories/siyuan-before-stored-and-reflected-xss-via-svg-sanitizer-bypass) (`third-party-advisory`)
+- https://www.themissinglink.com.au/security-advisories/cve-2026-15928 (`third-party-advisory`)
 
 ### Affected packages
 
-- `siyuan` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+siyuan+in%3Atitle+-%3E+in%3Atitle))
-  - 3.6.5@nixos-26.05
-  - 3.6.5@nixos-unstable
-Affected package maintainers: cc @TomaSajt, @myul, @L-Trump
+- `xmlrpc_c` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+xmlrpc_c+in%3Atitle+-%3E+in%3Atitle))
+  - 1.60.05@nixos-26.05
+  - 1.60.05@nixos-unstable
+Affected package maintainers: cc @bjornfor
 
 # Next steps
 
@@ -70,4 +69,4 @@ Affected package maintainers: cc @TomaSajt, @myul, @L-Trump
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/546673
+GitHub: https://github.com/NixOS/nixpkgs/issues/546674
