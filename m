@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: avoid empty segment in PATH
-Date: Tue, 28 Jul 2026 15:07:31 +0000
-Message-ID: <545600.c5105916708@nixpkgs.nixlore.dev>
-In-Reply-To: <545600@nixpkgs.nixlore.dev>
-References: <545600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snowemu: 1.3.0 -> 1.5.0
+Date: Tue, 28 Jul 2026 15:10:53 +0000
+Message-ID: <545637.merged.1785251453@nixpkgs.nixlore.dev>
+In-Reply-To: <545637@nixpkgs.nixlore.dev>
+References: <545637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545600#issuecomment-5105916708
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545637
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #546719
+Merged into master as 5c119980891a3d72e9d081ca04e3ecca6908cc37.
