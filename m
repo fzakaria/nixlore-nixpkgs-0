@@ -1,40 +1,50 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] copyparty: 1.20.18 -> 1.20.19
-Date: Tue, 28 Jul 2026 02:42:15 +0000
-Message-ID: <546528.patch.b215905338df@nixpkgs.nixlore.dev>
-In-Reply-To: <546528@nixpkgs.nixlore.dev>
-References: <546528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsgolint: 0.25.0 -> 7.0.2001
+Date: Tue, 28 Jul 2026 02:45:01 +0000
+Message-ID: <546522.c5099338522@nixpkgs.nixlore.dev>
+In-Reply-To: <546522@nixpkgs.nixlore.dev>
+References: <546522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546528/commits/b215905338dfa4ddad7bdf793544a6ef6738752d
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546522#issuecomment-5099338522
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/9001/copyparty/compare/v1.20.18...v1.20.19
-Changelog: https://github.com/9001/copyparty/releases/tag/v1.20.19
-Fixes: GHSA-phv8-wgjp-g4p9
-(cherry picked from commit b58ac64f4211d2d3574e137d0f0fe0775ee95af8)
----
- pkgs/by-name/co/copyparty/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/copyparty/package.nix b/pkgs/by-name/co/copyparty/package.nix
-index 0c30e8233d48..de361a6f91fd 100644
---- a/pkgs/by-name/co/copyparty/package.nix
-+++ b/pkgs/by-name/co/copyparty/package.nix
-@@ -71,11 +71,11 @@ in
- 
- python3Packages.buildPythonApplication rec {
-   pname = "copyparty${nameSuffix}";
--  version = "1.20.18";
-+  version = "1.20.19";
- 
-   src = fetchurl {
-     url = "https://github.com/9001/copyparty/releases/download/v${version}/copyparty-${version}.tar.gz";
--    hash = "sha256-6hNHouMLQmEoKsRgnJuER2ipJe7XF6yK8f+HqKMmUI4=";
-+    hash = "sha256-g02X1jdXXLmy1TBSeQtlEvRisyQd/0ic9kFTnvYk/Ww=";
-   };
- 
-   pyproject = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 546522`
+Commit: [`7b49b14c94652a895d7e0524ef802e4416d963d6`](https://github.com/NixOS/nixpkgs/commit/7b49b14c94652a895d7e0524ef802e4416d963d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b49b14c94652a895d7e0524ef802e4416d963d6..pull/546522/head))
+Merge: [`d117e1750f1fe76d01e0dfc45027b5ab5cc87d02`](https://github.com/NixOS/nixpkgs/commit/d117e1750f1fe76d01e0dfc45027b5ab5cc87d02)
+
+Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/30322618187/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- oxlint
+- tsgolint
+- vscode-extensions.oxc.oxc-vscode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- oxlint
+- tsgolint
+- vscode-extensions.oxc.oxc-vscode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- oxlint
+- tsgolint
+- vscode-extensions.oxc.oxc-vscode
