@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dashy-ui: 4.4.2 -> 4.4.5
-Date: Mon, 27 Jul 2026 22:05:01 +0000
-Message-ID: <543196.c5097310616@nixpkgs.nixlore.dev>
-In-Reply-To: <543196@nixpkgs.nixlore.dev>
-References: <543196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-wanxiang: 16.0.1 -> 16.3.2
+Date: Tue, 28 Jul 2026 06:00:52 +0000
+Message-ID: <543213.r4794254949@nixpkgs.nixlore.dev>
+In-Reply-To: <543213@nixpkgs.nixlore.dev>
+References: <543213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543196#issuecomment-5097310616
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543213#pullrequestreview-4794254949
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #546460
+Approved.
+
+Reviewed-by: rc-zb <rc-zb@users.noreply.github.com>
