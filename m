@@ -1,62 +1,73 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Papra: Cross-organization tag deletion and modification via authenticated cross-tenant request
-Date: Tue, 28 Jul 2026 13:02:39 +0000
-Message-ID: <546677@nixpkgs.nixlore.dev>
+Subject: SiYuan Desktop before v3.7.2 Reflected XSS to RCE via siyuan Protocol
+Date: Tue, 28 Jul 2026 13:02:41 +0000
+Message-ID: <546678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546678
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2293)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2294)
 
-## [CVE-2026-48052](https://nvd.nist.gov/vuln/detail/CVE-2026-48052)
+## [CVE-2026-66395](https://nvd.nist.gov/vuln/detail/CVE-2026-66395)
 
-**5.4 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L
-- CVSS version (CVSS): 3.1
+**9.4 CRITICAL** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): High (H)
+- Subsequent System Impact Integrity (SI): High (H)
+- Subsequent System Impact Availability (SA): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): High (H)
+- Modified Subsequent System Impact Integrity (MSI): High (H)
+- Modified Subsequent System Impact Availability (MSA): High (H)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Papra: Cross-organization tag deletion and modification via authenticated cross-tenant request**
-Papra is a minimalistic document management and archiving platform. Prior to version 26.5.0, an authenticated user who is a member of any organization can delete or rename tags belonging to a different organization, given the target tag's ID. The route handler verifies the caller's membership of the ":organizationId" in the URL, but the repository write filters on tag.id alone, so the URL-level org scope never reaches the database. This issue has been patched in version 26.5.0.
+**SiYuan Desktop before v3.7.2 Reflected XSS to RCE via siyuan Protocol**
+SiYuan desktop before v3.7.2 contains a reflected cross-site scripting vulnerability in the bazaar plugin readme handler that allows attackers to execute arbitrary code by crafting a malicious siyuan:// deep link. Attackers can inject HTML payloads via the plugin name parameter that execute with full Node.js access through insertAdjacentHTML rendering in an insecurely configured Electron renderer.
 
 ### References
 
-- [https://github.com/papra-hq/papra/security/advisories/GHSA-wrx4-3vff-jm94](https://github.com/papra-hq/papra/security/advisories/GHSA-wrx4-3vff-jm94) (`x_refsource_CONFIRM`)
-- [https://github.com/papra-hq/papra/pull/1080](https://github.com/papra-hq/papra/pull/1080) (`x_refsource_MISC`)
-- [https://github.com/papra-hq/papra/commit/47d44e0681bf59da0638b140d1c5ef5b970f6b67](https://github.com/papra-hq/papra/commit/47d44e0681bf59da0638b140d1c5ef5b970f6b67) (`x_refsource_MISC`)
+- [GitHub Security Advisory (GHSA-6gx2-8gcr-x83f)](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-6gx2-8gcr-x83f) (`vendor-advisory`, `exploit`)
+- [VulnCheck Advisory: SiYuan Desktop before v3.7.2 Reflected XSS to RCE via siyuan Protocol](https://www.vulncheck.com/advisories/siyuan-desktop-before-reflected-xss-to-rce-via-siyuan-protocol) (`third-party-advisory`)
 
 ### Affected packages
 
-- `papra` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+papra+in%3Atitle+-%3E+in%3Atitle))
-  - 26.4.0@nixos-26.05
-  - 26.4.0@nixos-unstable
-Affected package maintainers: cc @MiniHarinn, @wariuccio
+- `siyuan` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+siyuan+in%3Atitle+-%3E+in%3Atitle))
+  - 3.6.5@nixos-26.05
+  - 3.6.5@nixos-unstable
+Affected package maintainers: cc @TomaSajt, @myul, @L-Trump
 
-### Additional comment
-```
-Needs backport to stable
-```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/546677
+GitHub: https://github.com/NixOS/nixpkgs/issues/546678
