@@ -1,19 +1,17 @@
-From: "Sittymin" <Sittymin@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] blender-oneapi: init
-Date: Tue, 28 Jul 2026 15:01:29 +0000
-Message-ID: <541907.c5105843999@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jul 2026 15:05:08 +0000
+Message-ID: <541907.c5105887645@nixpkgs.nixlore.dev>
 In-Reply-To: <541907@nixpkgs.nixlore.dev>
 References: <541907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541907#issuecomment-5105843999
-X-GitHub-Login: Sittymin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541907#issuecomment-5105887645
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like `intel-ocloc` is inside [`intel-compute-runtime`](https://github.com/NixOS/nixpkgs/blob/f35e9e85dc87c3333aca7897e653c291198f08cc/pkgs/by-name/in/intel-compute-runtime/package.nix).
+Yeah blender is [looking for `${OCLOC_INSTALL_DIR}/bin/ocloc` specifically](https://github.com/blender/blender/blob/fae91bee18b6d950b4f3040d7191acb659ecd6df/intern/cycles/cmake/external_libs.cmake#L156). I don't have a chance to test it for the next week FYI, so this PR will have to pause for a bit.
 
-However, [`intel/compute-runtime@bbe11205e3`](https://github.com/intel/compute-runtime/commit/bbe11205e3#diff-c42e2d42b12df261cbf12e3c039b5f8f0c9beb9e5e0204bd45ad9915cd1f54fbR446) changed the binary name to `ocloc-<version>`, which broke compatibility with [Blender's CMake configuration](https://projects.blender.org/blender/blender/src/branch/blender-v5.2-release/intern/cycles/cmake/external_libs.cmake#L155-L157).
-
-Following commit [`cffd5c74c1`](https://github.com/intel/compute-runtime/commit/cffd5c74c1), setting [this](https://github.com/Sittymin/NUR/blob/fda496d01894a04a9eebd20cfe775dbd2d2e9c9f/pkgs/blender/default.nix#L7-L9) fixed the issue.
+But I don't think we should override `intel-compute-runtime` in any case, as that's an entire build just for one filename change; I'd rather just patch blender's cmake files as needed, or at worst just have `intel-compute-runtime` create an unversioned symlink
