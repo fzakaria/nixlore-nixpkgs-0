@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos-rebuild-ng: introduce option to use `nom`
-Date: Tue, 28 Jul 2026 16:23:03 +0000
-Message-ID: <546382.rc3667357659@nixpkgs.nixlore.dev>
-In-Reply-To: <546382.patch.10ec429b4c1b@nixpkgs.nixlore.dev>
-References: <546382@nixpkgs.nixlore.dev> <546382.patch.10ec429b4c1b@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jul 2026 16:23:51 +0000
+Message-ID: <546382.rc3667364211@nixpkgs.nixlore.dev>
+In-Reply-To: <546382.rc3667357659@nixpkgs.nixlore.dev>
+References: <546382@nixpkgs.nixlore.dev> <546382.rc3667357659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546382#discussion_r3667357659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546382#discussion_r3667364211
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    else "@useNom@" == "true"
 > +)
 
-This package is explicitly for build-time constants, please move the `os.environ.get` call somewhere else.
+And somewhere else in this case is in `services.py`, where the functions are called.
