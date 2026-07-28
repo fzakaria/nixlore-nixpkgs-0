@@ -1,65 +1,79 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] xen: patch with XSA-497
-Date: Tue, 28 Jul 2026 12:36:46 +0000
-Message-ID: <546656.patch.e26179ae6de0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] xen: patch with XSA-499
+Date: Tue, 28 Jul 2026 12:36:47 +0000
+Message-ID: <546656.patch.3233257af835@nixpkgs.nixlore.dev>
 In-Reply-To: <546656@nixpkgs.nixlore.dev>
 References: <546656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546656/commits/e26179ae6de02e213bbcce750973719a264b1e4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546656/commits/3233257af835946854c2fda0d1a7b36a362fd7ac
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Xen Security Advisory CVE-2026-42494, CVE-2026-42495, CVE-2026-62423, CVE-2026-62424, CVE-2026-62425 / XSA-497
+     Xen Security Advisory CVE-2026-62426,CVE-2026-62427 / XSA-499
 
-            buffer overruns in libfsimage iso9660 handling
+               sysctl and platform-op locks open to abuse
 
-The directory and Rock Ridge / SUSP walk in libfsimage's iso9660 driver
-derives several lengths directly from attacker-controlled on-disk fields
-without validating them:
+To manage the system, sysctl and platform operations are used by the
+control domain or a possible Xenstore domain.  Some of these operations
+may not be executed in parallel, so a system-wide lock each is used.
+The way those locks are acquired is, however, not providing any fairness.
+Furthermore, with XSM/Flask in use, the lock acquire will, for some
+operations, occur ahead of any permission checking.
 
- * The directory loop itself assumes a good record length.  This is
-   CVE-2026-42494.
+The sysctl issue is CVE-2026-62426.
 
- * The calculation of the System Use area may underflow.  This is
-   CVE-2026-42495.
+The platform-op issue is CVE-2026-62427.
 
- * The Rock Ridge extension loop assumes a good (inner) record length.
-   This is CVE-2026-62423.
+A less privileged entity may stall an equally or more privileged entity,
+potentially leading to a Denial od Service (DoS) of up to the entire
+host.
 
- * The Rock Ridge NM record processing assumes a good entry length.
-   This is CVE-2026-62424.
-
- * The Rock Ridge CE record processing assumes a good size and offset.
-   This is CVE-2026-62425.
-
-A guest using pygrub can escalate its privilege to that of the domain
-construction tools (i.e., normally, to control of the host).
-
-If the mechanism introduced by XSA-443 (see the mitigation section below)
-is in use, then the guest can only escalate to this limited context.
-
-https://xenbits.xen.org/xsa/advisory-497.html
+https://xenbits.xen.org/xsa/advisory-499.html
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/xe/xen/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/xe/xen/package.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 0d0b0fd0e0e2..7701a8396d3d 100644
+index 7701a8396d3d..439ad6ba0ded 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -330,6 +330,12 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-SAMu8r0yyPvD3zLCaQL53oNs+ZhV3puKUq4cCofkut8=";
+@@ -336,6 +336,36 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-xftChrVcwMJYgkH22HUlUQXSTPee0ghPRnPVymWJr3o=";
      })
  
-+    # XSA #497
++    # XSA #499
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa497.patch";
-+      hash = "sha256-xftChrVcwMJYgkH22HUlUQXSTPee0ghPRnPVymWJr3o=";
++      url = "https://xenbits.xenproject.org/xsa/xsa499/xsa499-4.20-1.patch";
++      hash = "sha256-Xk8+g/mEAtf3HIWqHL2+0iYSihtWy/tohaP6DcLo1+s=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa499/xsa499-4.20-2.patch";
++      hash = "sha256-YiDERwBeOvXtgsKjLbpCoLrfYQ1aw/QnXv9i4lKMrDs=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa499/xsa499-4.20-3.patch";
++      hash = "sha256-wyEc7GW83Vf++J10s/pqJTghXgqQhwUymPjpryuq8Wg=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa499/xsa499-4.20-4.patch";
++      hash = "sha256-bK6VYiMorwGHi25q9tPu5r/YQCMPc6NWBirLAx6oCPg=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa499/xsa499-4.20-5.patch";
++      hash = "sha256-Vj5vcpVvuuExK2NvDBP6vrIRjTPsgx8Yv4zVt0ftUnk=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa499/xsa499-4.20-6.patch";
++      hash = "sha256-uTBGP6WMfE5FipQ7rzOKY7FxCztQUV6jqbROtHZozoY=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa499/xsa499-4.20-7.patch";
++      hash = "sha256-UsAx2ouUB/BNpCQCObvcjj+DLPuRBqyxlI6QQsPXtWM=";
 +    })
 +
      # patch `libxl` to search for `qemu-system-i386` properly. (Before 4.21)
