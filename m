@@ -1,49 +1,82 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qdrant-web-ui: 0.1.40 -> 0.2.15
-Date: Tue, 28 Jul 2026 11:12:49 +0000
-Message-ID: <546630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qdrant-web-ui: 0.1.40 -> 0.2.15
+Date: Tue, 28 Jul 2026 11:12:50 +0000
+Message-ID: <546630.patch.c407966f11e7@nixpkgs.nixlore.dev>
+In-Reply-To: <546630@nixpkgs.nixlore.dev>
+References: <546630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546630/commits/c407966f11e7972fa2fb63d9cd9dc3ae5364bac6
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the package and add myself as maintainer.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546630
-base-commit: d0ddb216ef2798ff260f8207d6cf769cc630b11a
+ pkgs/by-name/qd/qdrant-web-ui/package.nix | 28 +++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/qd/qdrant-web-ui/package.nix b/pkgs/by-name/qd/qdrant-web-ui/package.nix
+index 7c6fb3c2dc8f..e7a1a621f049 100644
+--- a/pkgs/by-name/qd/qdrant-web-ui/package.nix
++++ b/pkgs/by-name/qd/qdrant-web-ui/package.nix
+@@ -1,22 +1,37 @@
+ {
+   buildNpmPackage,
+   fetchFromGitHub,
++  fetchurl,
+   lib,
++  nixosTests,
+ }:
+ buildNpmPackage rec {
+   pname = "qdrant-web-ui";
+-  version = "0.1.40";
++  version = "0.2.20";
+ 
+   src = fetchFromGitHub {
+     owner = "qdrant";
+     repo = "qdrant-web-ui";
+     tag = "v${version}";
+-    hash = "sha256-fkgTQZ5172T/reUk9luv9lWON1gkRO6sXPUmfe6f4oc=";
++    hash = "sha256-Z1MCPGM4TFtaydZfyFs2Xr00x3W+kPKKGcuuiqJoF8A=";
+   };
+ 
+-  npmDepsHash = "sha256-tET15Dcu8V7ssHgjC09w2zcFSU8Oyb0V+nlpptxmqjo=";
++  # Restore missing lockfile URLs and integrity hashes.
++  # https://github.com/qdrant/qdrant-web-ui/pull/453
++  postPatch = ''
++    cp ${
++      fetchurl {
++        url = "https://raw.githubusercontent.com/qdrant/qdrant-web-ui/8682e0c2bfb21e2470bfa7f37e7611e8e3ea1847/package-lock.json";
++        hash = "sha256-r5kkzFI/PwwRvXlxIUiMSz7rTl9xVWfrxoaiflMQ0go=";
++      }
++    } package-lock.json
++  '';
++
++  npmDepsFetcherVersion = 2;
++  npmDepsHash = "sha256-mwPwtu05vZHwikiF5fwP9tg5gJfWosThfHm5nLh++ko=";
+ 
+   npmBuildScript = "build-qdrant";
++  npmFlags = [ "--legacy-peer-deps" ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -24,12 +39,17 @@ buildNpmPackage rec {
+     runHook postInstall
+   '';
+ 
++  passthru.tests = { inherit (nixosTests) qdrant; };
++
+   meta = {
+     description = "Self-hosted web UI for Qdrant";
+     homepage = "https://github.com/qdrant/qdrant-web-ui";
+     changelog = "https://github.com/qdrant/qdrant-web-ui/releases/tag/v${version}";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ xzfc ];
++    maintainers = with lib.maintainers; [
++      xzfc
++      patrickdag
++    ];
+     platforms = lib.platforms.all;
+   };
+ }
