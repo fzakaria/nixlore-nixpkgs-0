@@ -1,17 +1,22 @@
-From: "martinkontsek" <martinkontsek@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] winbox4: 4.2 -> 4.3
-Date: Tue, 28 Jul 2026 20:52:11 +0000
-Message-ID: <546822.r4801716673@nixpkgs.nixlore.dev>
-In-Reply-To: <546822@nixpkgs.nixlore.dev>
-References: <546822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell-modules/generic-builder: move logic to higher scope
+Date: Tue, 28 Jul 2026 20:52:25 +0000
+Message-ID: <546701.rc3669098743@nixpkgs.nixlore.dev>
+In-Reply-To: <546701.patch.4d207448ccf8@nixpkgs.nixlore.dev>
+References: <546701@nixpkgs.nixlore.dev> <546701.patch.4d207448ccf8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546822#pullrequestreview-4801716673
-X-GitHub-Login: martinkontsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546701#discussion_r3669098743
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -43,16 +43,28 @@ let
+>      ;
+>  
+>    isCross = stdenv.buildPlatform != stdenv.hostPlatform;
+> +  inherit (stdenv.hostPlatform)
 
-Reviewed-by: martinkontsek <martinkontsek@users.noreply.github.com>
+I'm not sure about inheriting from hostPlatform either. I think it has value to be explicit everywhere to really understand what you're actually looking at.
