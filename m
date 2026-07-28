@@ -1,49 +1,35 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lib4vex: fix version in code
-Date: Tue, 28 Jul 2026 12:07:03 +0000
-Message-ID: <546649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lib4vex: fix version in code
+Date: Tue, 28 Jul 2026 12:07:04 +0000
+Message-ID: <546649.patch.38c83a495d82@nixpkgs.nixlore.dev>
+In-Reply-To: <546649@nixpkgs.nixlore.dev>
+References: <546649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546649/commits/38c83a495d829bbacd88fb4314954a38cab10360
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream published a new tag without updating the version in the python metadata.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546649
-base-commit: df51e123f074f23f8b30a6e9b17452bad283d6b8
+ pkgs/development/python-modules/lib4vex/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/lib4vex/default.nix b/pkgs/development/python-modules/lib4vex/default.nix
+index c46caeac38be..9406be0270e9 100644
+--- a/pkgs/development/python-modules/lib4vex/default.nix
++++ b/pkgs/development/python-modules/lib4vex/default.nix
+@@ -20,6 +20,12 @@ buildPythonPackage rec {
+     hash = "sha256-XH3Y2kbsJFR202F8bmcd3IWpgHS36W+ylDObtBFNFFg=";
+   };
+ 
++  # https://github.com/anthonyharrison/lib4vex/pull/7
++  postPatch = ''
++    substituteInPlace lib4vex/version.py \
++      --replace-fail '"0.2.2"' '"0.2.3"'
++  '';
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
