@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ipsavitsky" <ipsavitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: build and bundle lrclib-solver
-Date: Tue, 28 Jul 2026 15:14:47 +0000
-Message-ID: <521432.merged.1785251687@nixpkgs.nixlore.dev>
-In-Reply-To: <521432@nixpkgs.nixlore.dev>
-References: <521432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: build from source
+Date: Tue, 28 Jul 2026 22:39:44 +0000
+Message-ID: <521289.c5110426235@nixpkgs.nixlore.dev>
+In-Reply-To: <521289@nixpkgs.nixlore.dev>
+References: <521289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521432
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521289#issuecomment-5110426235
+X-GitHub-Login: ipsavitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 505b5e2e82c0061cf5ce6e1de279341889703d33.
+can this be backported to 26.05 please :pray:
