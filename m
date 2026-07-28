@@ -1,15 +1,17 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_{21,25,27,29,30,31}: fix 32-bit build
-Date: Mon, 27 Jul 2026 23:13:55 +0000
-Message-ID: <542815.c5097884332@nixpkgs.nixlore.dev>
-In-Reply-To: <542815@nixpkgs.nixlore.dev>
-References: <542815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stash-clipboard: create symlinks, allow setting serviceArguments
+Date: Tue, 28 Jul 2026 11:38:48 +0000
+Message-ID: <542997.r4796799720@nixpkgs.nixlore.dev>
+In-Reply-To: <542997@nixpkgs.nixlore.dev>
+References: <542997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542815#issuecomment-5097884332
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542997#pullrequestreview-4796799720
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
