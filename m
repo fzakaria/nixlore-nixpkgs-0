@@ -1,55 +1,43 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] luaPackages.std-normalize: 2.0.3-1 -> 2.0.4-1
-Date: Tue, 28 Jul 2026 03:12:39 +0000
-Message-ID: <546534.patch.77eca6938e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] luaPackages.tree-sitter-kulala_http: 0.3.0-1 -> 0.3.1-1
+Date: Tue, 28 Jul 2026 03:12:40 +0000
+Message-ID: <546534.patch.dfd8844b8e73@nixpkgs.nixlore.dev>
 In-Reply-To: <546534@nixpkgs.nixlore.dev>
 References: <546534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546534/commits/77eca6938e3024c5bbee04ee695003ab73858e74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546534/commits/dfd8844b8e73f86c8ed65dbcd9ed8c79b3c332f8
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/lua-modules/generated-packages.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 95f06216bf59..de5ccf6d9ede 100644
+index de5ccf6d9ede..3287016fd392 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -6086,24 +6086,26 @@ final: prev: {
-       buildLuarocksPackage,
-       fetchurl,
-       fetchzip,
-+      ldoc,
-       luaAtLeast,
-       luaOlder,
-       std-_debug,
+@@ -6503,15 +6503,15 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "std.normalize";
--      version = "2.0.3-1";
-+      version = "2.0.4-1";
+       pname = "tree-sitter-kulala_http";
+-      version = "0.3.0-1";
++      version = "0.3.1-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/std.normalize-2.0.3-1.rockspec";
--          sha256 = "1l83ikiaw4dch2r69cxpl93b9d4wf54vbjb6fcggnkxxgm0amj3a";
-+          url = "mirror://luarocks/std.normalize-2.0.4-1.rockspec";
-+          sha256 = "0w53z4430hd722jbdr1p93k8fllqlrbvmyvp7w034l7ziqv3zbdj";
+-          url = "mirror://luarocks/tree-sitter-kulala_http-0.3.0-1.rockspec";
+-          sha256 = "15wvlzf7ggr1bli32zi865y4gfsdwiqmrl2kz7vga9c58gqb05pz";
++          url = "mirror://luarocks/tree-sitter-kulala_http-0.3.1-1.rockspec";
++          sha256 = "0ghap9fsk6bdilsc9pzlnfbhxsik9aifpwp3vcrx76wlfwws6bk6";
          }).outPath;
        src = fetchzip {
--        url = "http://github.com/lua-stdlib/normalize/archive/v2.0.3.zip";
--        sha256 = "1gyywglxd2y7ck3hk8ap73w0x7hf9irpg6vgs8yc6k9k4c5g3fgi";
-+        url = "http://github.com/lua-stdlib/normalize/archive/v2.0.4.zip";
-+        sha256 = "0my9q65a4pgmjd88b8ljc53x0wp1aq19b19inahk304q6ay92whq";
+-        url = "https://github.com/mistweaverco/tree-sitter-kulala-http/archive/v0.3.0.zip";
+-        sha256 = "08f9hx939xpnz772yc5zywkksgp9v0hhbj3xd2bb6xwf52avnfmm";
++        url = "https://github.com/mistweaverco/tree-sitter-kulala-http/archive/v0.3.1.zip";
++        sha256 = "1xc6bgdp9ppn8bik43rdxfn8701m33glmdbx2mg0dhll27pm86zq";
        };
  
--      disabled = luaOlder "5.1" || luaAtLeast "5.5";
-+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
-+      nativeBuildInputs = [ ldoc ];
-       propagatedBuildInputs = [ std-_debug ];
- 
-       meta = {
+       nativeBuildInputs = [ luarocks-build-treesitter-parser ];
