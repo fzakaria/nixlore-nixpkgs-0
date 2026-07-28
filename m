@@ -1,57 +1,84 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] stb: 0-unstable-2023-01-29 -> 0-unstable-2026-04-15
-Date: Tue, 28 Jul 2026 02:14:26 +0000
-Message-ID: <546521.patch.e9c40c11afed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] noctalia{,-greeter}: Remove stb override
+Date: Tue, 28 Jul 2026 02:14:27 +0000
+Message-ID: <546521.patch.a47159a51a7f@nixpkgs.nixlore.dev>
 In-Reply-To: <546521@nixpkgs.nixlore.dev>
 References: <546521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546521/commits/e9c40c11afed1a6135abd5947b8ca924e8678048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546521/commits/a47159a51a7f37e59cca3b2c0cd8ac44b5c6fa84
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing major, just some updates and adding an updateScript. many
-packages rely on a later version since it ships with a new image
-resizing header that the current version does not have. Let's get this
-updated to reduce the amount of duplicated packages in nixpkgs.
+Unneeded since stb has been updated
 ---
- pkgs/by-name/st/stb/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/no/noctalia-greeter/package.nix | 14 +-------------
+ pkgs/by-name/no/noctalia/package.nix         | 14 +-------------
+ 2 files changed, 2 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/by-name/st/stb/package.nix b/pkgs/by-name/st/stb/package.nix
-index 3283dcc11f17..cd3e8b268a66 100644
---- a/pkgs/by-name/st/stb/package.nix
-+++ b/pkgs/by-name/st/stb/package.nix
-@@ -4,17 +4,18 @@
-   fetchFromGitHub,
-   copyPkgconfigItems,
-   makePkgconfigItem,
-+  unstableGitUpdater,
+diff --git a/pkgs/by-name/no/noctalia-greeter/package.nix b/pkgs/by-name/no/noctalia-greeter/package.nix
+index e223372a8a8a..2025ae76565b 100644
+--- a/pkgs/by-name/no/noctalia-greeter/package.nix
++++ b/pkgs/by-name/no/noctalia-greeter/package.nix
+@@ -28,18 +28,6 @@
+   nix-update-script,
  }:
  
+-let
+-  # nixpkgs stb doesn't have stb_image_resize2.h which noctalia-greeter needs
+-  stb' = stb.overrideAttrs {
+-    version = "0-unstable-2025-10-26";
+-    src = fetchFromGitHub {
+-      owner = "nothings";
+-      repo = "stb";
+-      rev = "f1c79c02822848a9bed4315b12c8c8f3761e1296";
+-      hash = "sha256-BlyXJtAI7WqXCTT3ylww8zoG0hBxaojJnQDvdQOXJPE=";
+-    };
+-  };
+-in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "stb";
--  version = "0-unstable-2023-01-29";
-+  version = "0-unstable-2026-04-15";
+   pname = "noctalia-greeter";
+   version = "1.2.1";
+@@ -73,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxkbcommon
+     nlohmann_json
+     pango
+-    stb'
++    stb
+     tomlplusplus
+     wayland
+     wayland-protocols
+diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
+index 445d0e3dd69b..db034268800e 100644
+--- a/pkgs/by-name/no/noctalia/package.nix
++++ b/pkgs/by-name/no/noctalia/package.nix
+@@ -49,18 +49,6 @@
+   gitMinimal,
+ }:
  
-   src = fetchFromGitHub {
-     owner = "nothings";
-     repo = "stb";
--    rev = "5736b15f7ea0ffb08dd38af21067c314d6a3aae9";
--    hash = "sha256-s2ASdlT3bBNrqvwfhhN6skjbmyEnUgvNOrvhgUSRj98=";
-+    rev = "31c1ad37456438565541f4919958214b6e762fb4";
-+    hash = "sha256-m2yNUlA37hDkKQVrQ+R8nufHfW/cXLnMo+n1X1Cyun0=";
-   };
+-let
+-  # nixpkgs stb doesn't have stb_image_resize2.h which noctalia needs
+-  stb' = stb.overrideAttrs {
+-    version = "0-unstable-2025-10-26";
+-    src = fetchFromGitHub {
+-      owner = "nothings";
+-      repo = "stb";
+-      rev = "f1c79c02822848a9bed4315b12c8c8f3761e1296";
+-      hash = "sha256-BlyXJtAI7WqXCTT3ylww8zoG0hBxaojJnQDvdQOXJPE=";
+-    };
+-  };
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
  
-   nativeBuildInputs = [ copyPkgconfigItems ];
-@@ -42,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = unstableGitUpdater { };
-+
-   meta = {
-     description = "Single-file public domain libraries for C/C++";
-     homepage = "https://github.com/nothings/stb";
+@@ -111,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pipewire
+     polkit
+     sdbus-cpp_2
+-    stb'
++    stb
+     systemdLibs
+     tomlplusplus
+     wayland
