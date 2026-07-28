@@ -1,61 +1,27 @@
-From: "Mattheish" <Mattheish@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_system76-scheduler_2.0.2-unstable-2025-01-15_?= =?utf-8?q?=E2=86=92_2.0.2-unstable-2026-07-22?=
-Date: Tue, 28 Jul 2026 09:48:23 +0000
-Message-ID: <546607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.modelscope: 1.37.1 -> 1.38.1
+Date: Tue, 28 Jul 2026 09:50:32 +0000
+Message-ID: <546556.rc3664509114@nixpkgs.nixlore.dev>
+In-Reply-To: <546556.patch.fc678451e463@nixpkgs.nixlore.dev>
+References: <546556@nixpkgs.nixlore.dev> <546556.patch.fc678451e463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546607
-X-GitHub-Login: Mattheish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546556#discussion_r3664509114
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/development/python-modules/modelscope-hub/default.nix b/pkgs/development/python-modules/modelscope-hub/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    filelock
+> +    requests
+> +    tqdm
+> +    urllib3
+> +  ];
+> +
+> +  # astimezone() returns new object, test asserts identity (is) which always fails
+> +  # deploy_mcp passes payload=None as kwarg, test expects call without kwargs
 
-- Unstable (26.11)
-
-### Package name
-
-system76-scheduler
-
-### Upstream version
-
-2.0.2 (commit 8651bbf)
-
-### Nixpkgs version
-
-2.0.2-unstable-2025-01-15 
-
-### Changelog
-
-https://github.com/pop-os/system76-scheduler/commit/8651bbf74bcfc8a46443b30199b380e12defa97e
-
-### Additional context
-
-Updating to commit 8651bbf to include the pipewire-rs 0.10.0 bump, which is required to fix system76-scheduler from crashing continuously.
-
-### Notify maintainers
-
-@cmm 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/546607
+I don't understand the phrasing of this comment, and it is too technical for a Nix expression in Nixpkgs. Why don't you discuss this with upstream?? I prefer to disable the tests rather then performing these complicated fixups.
