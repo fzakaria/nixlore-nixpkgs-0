@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.gpsp: 0-unstable-2026-06-29 -> 0-unstable-2026-07-21
-Date: Tue, 28 Jul 2026 20:06:33 +0000
-Message-ID: <546298.merged.1785269193@nixpkgs.nixlore.dev>
-In-Reply-To: <546298@nixpkgs.nixlore.dev>
-References: <546298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: use threaded ntl on darwin but patch to appease linker
+Date: Tue, 28 Jul 2026 20:06:47 +0000
+Message-ID: <546056.c5109105559@nixpkgs.nixlore.dev>
+In-Reply-To: <546056@nixpkgs.nixlore.dev>
+References: <546056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546298
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546056#issuecomment-5109105559
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1faa27a69608290760b3520b3113629b49f196a.
+IMO, this looks like the correct approach. Thanks a lot for investigating this further!
+
+I think it's fine to merge it now, since we can always adopt upstream's suggestions in the future if they have any.
