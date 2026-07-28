@@ -1,29 +1,19 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 29.35.2 -> 29.37.0
-Date: Tue, 28 Jul 2026 09:40:36 +0000
-Message-ID: <546286.c5102474434@nixpkgs.nixlore.dev>
-In-Reply-To: <546286@nixpkgs.nixlore.dev>
-References: <546286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svgcleaner: fix version
+Date: Tue, 28 Jul 2026 09:41:27 +0000
+Message-ID: <546503.r4795907565@nixpkgs.nixlore.dev>
+In-Reply-To: <546503@nixpkgs.nixlore.dev>
+References: <546503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546286#issuecomment-5102474434
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546503#pullrequestreview-4795907565
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Updated to 29.37.0
+Changes requested.
 
-## `nixpkgs-review` result
+Diff LTGM, sadly upstream was archived and there is many nixpkgs' package depending on this.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 546286`
-Commit: `f0ec0077198e2ee6338df977c9bf940a3068e8bf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oh-my-posh
+> This repository was archived by the owner on Oct 31, 2021. It is now read-only.
