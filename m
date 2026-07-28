@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapGAppsHook: prepare for structuredAttrs
-Date: Mon, 27 Jul 2026 12:13:37 +0000
-Message-ID: <511330.c5091141702@nixpkgs.nixlore.dev>
-In-Reply-To: <511330@nixpkgs.nixlore.dev>
-References: <511330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brave-origin: init at 1.91.157
+Date: Tue, 28 Jul 2026 03:18:42 +0000
+Message-ID: <511131.c5099534313@nixpkgs.nixlore.dev>
+In-Reply-To: <511131@nixpkgs.nixlore.dev>
+References: <511131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511330#issuecomment-5091141702
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511131#issuecomment-5099534313
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #546281
+We now have a Brave-Origin package merged :tada:
+Thanks for the PR though. I ended up leaning towards one of the other PRs, because it seems like it will result in slightly lower maintenance long-term.
