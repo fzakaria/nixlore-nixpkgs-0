@@ -1,15 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] downkyicore: 1.0.24 -> 1.0.32
-Date: Tue, 28 Jul 2026 15:29:33 +0000
-Message-ID: <545155.c5106177017@nixpkgs.nixlore.dev>
-In-Reply-To: <545155@nixpkgs.nixlore.dev>
-References: <545155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghqr: 0.5.0 -> 0.5.1
+Date: Tue, 28 Jul 2026 15:53:57 +0000
+Message-ID: <545348.c5106460248@nixpkgs.nixlore.dev>
+In-Reply-To: <545348@nixpkgs.nixlore.dev>
+References: <545348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545155#issuecomment-5106177017
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545348#issuecomment-5106460248
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i see that the old upstream is gone, but is there any way to check if the new upstream is the new official upstream, or if there is community consensus on switching to it?
+@airRnot1106 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: airRnot1106 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: airRnot1106 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
