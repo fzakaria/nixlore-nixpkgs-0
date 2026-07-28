@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliae: 1.1.1 -> 1.5.0
-Date: Tue, 28 Jul 2026 09:11:21 +0000
-Message-ID: <544530.merged.1785229881@nixpkgs.nixlore.dev>
-In-Reply-To: <544530@nixpkgs.nixlore.dev>
-References: <544530@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: poetry
+Date: Tue, 28 Jul 2026 09:12:49 +0000
+Message-ID: <544083.c5102198099@nixpkgs.nixlore.dev>
+In-Reply-To: <544083@nixpkgs.nixlore.dev>
+References: <544083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544530
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544083#issuecomment-5102198099
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08ece9d960f5ae55ded8652cfecbbecd487db074.
+This build failure does not only affect Darwin: https://hydra.nixos.org/build/338744268
