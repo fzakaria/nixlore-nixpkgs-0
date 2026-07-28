@@ -1,27 +1,15 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrocket: 23.09 -> 24.12
-Date: Mon, 27 Jul 2026 22:59:27 +0000
-Message-ID: <534150.rc3661505022@nixpkgs.nixlore.dev>
-In-Reply-To: <534150.rc3650408503@nixpkgs.nixlore.dev>
-References: <534150@nixpkgs.nixlore.dev> <534150.rc3650408503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix segger jlink update script and update
+Date: Tue, 28 Jul 2026 13:01:52 +0000
+Message-ID: <534231.merged.1785243712@nixpkgs.nixlore.dev>
+In-Reply-To: <534231@nixpkgs.nixlore.dev>
+References: <534231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534150#discussion_r3661505022
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534231
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openrocket/package.nix b/pkgs/by-name/op/openrocket/package.nix
-> @@ -2,58 +2,65 @@
-> [...]
->  
-> -    makeWrapper ${jdk}/bin/java $out/bin/openrocket \
-> -        --add-flags "-jar $out/share/openrocket/OpenRocket.jar"
-> +    makeWrapper ${lib.getExe jdk17} $out/bin/openrocket \
-> +        --add-flags "-jar $out/share/openrocket/OpenRocket-${finalAttrs.version}.jar"
->  
->      runHook postInstall
->    '';
-
-Should the mark be done in another pr?
+Merged into master as 1ae226cc7fe34be4316a5ea64280cbe130673fad.
