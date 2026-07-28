@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2026-06-03 -> 0-unstable-2026-07-21
-Date: Tue, 28 Jul 2026 17:37:18 +0000
-Message-ID: <544474.merged.1785260238@nixpkgs.nixlore.dev>
-In-Reply-To: <544474@nixpkgs.nixlore.dev>
-References: <544474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] context7-mcp: 3.2.3 -> 3.2.4
+Date: Tue, 28 Jul 2026 19:16:06 +0000
+Message-ID: <544529.merged.1785266166@nixpkgs.nixlore.dev>
+In-Reply-To: <544529@nixpkgs.nixlore.dev>
+References: <544529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544474
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544529
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f99bb9bf157d61012dd2c0c9498fc12bc41cd8a.
+Merged into master as 36824a5ae85b0f7d5adf160ab3814866aa97792a.
