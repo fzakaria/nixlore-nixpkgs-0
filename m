@@ -1,15 +1,59 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "User-Aditya-Dhyani" <User-Aditya-Dhyani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] docker-sbx: fix the update script, 0.34.0 -> 0.37.0
-Date: Tue, 28 Jul 2026 15:09:09 +0000
-Message-ID: <546714.c5105936531@nixpkgs.nixlore.dev>
-In-Reply-To: <546714@nixpkgs.nixlore.dev>
-References: <546714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kronosnet: 1.33 -> 1.35
+Date: Tue, 28 Jul 2026 15:09:10 +0000
+Message-ID: <546721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546714#issuecomment-5105936531
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546721
+X-GitHub-Login: User-Aditya-Dhyani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update adds new functionality, but does not have any breaking changes as far as I’m aware. Thus I believe it is acceptable for backport.
+Fixes #544623 and fixes #544133
+
+Wireshark added as a dependency in upstream kronosnet repository in v1.34 which defaults to "true" by default.
+Owing to this, wireshark (and subsequently glib) added as optional dependencies using withWiresharkDissector (default: "false" to keep the closure small) argument for kronosnet v1.35
+
+Release Notes:
+  https://github.com/kronosnet/kronosnet/releases/tag/v1.35
+  https://github.com/kronosnet/kronosnet/releases/tag/v1.34
+
+Affected maintainers:
+  cc @ryantm
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests]. (ran nixosTests/pacemaker as that was the only Test found between kronosnet and its dependent corosync)
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546721
+base-commit: 77b6844e880f83804f0d2eabd7ad09b7ff3e5980
