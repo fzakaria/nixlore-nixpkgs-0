@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] team-list: Leave minimal-bootstrap team
-Date: Tue, 28 Jul 2026 22:02:07 +0000
-Message-ID: <546832.merged.1785276127@nixpkgs.nixlore.dev>
-In-Reply-To: <546832@nixpkgs.nixlore.dev>
-References: <546832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.157.1 -> 1.157.2
+Date: Tue, 28 Jul 2026 22:02:23 +0000
+Message-ID: <546844.closed.1785276143@nixpkgs.nixlore.dev>
+In-Reply-To: <546844@nixpkgs.nixlore.dev>
+References: <546844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546832
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546844
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 11c2b24843cb73a58c852d9af2bb780481d61fb7.
+Closed without merging.
