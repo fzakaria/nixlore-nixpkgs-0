@@ -1,47 +1,55 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] luaPackages.std-_debug: 1.0.1-1 -> 1.1.0-1
-Date: Tue, 28 Jul 2026 03:12:38 +0000
-Message-ID: <546534.patch.59951e829cdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] luaPackages.std-normalize: 2.0.3-1 -> 2.0.4-1
+Date: Tue, 28 Jul 2026 03:12:39 +0000
+Message-ID: <546534.patch.77eca6938e30@nixpkgs.nixlore.dev>
 In-Reply-To: <546534@nixpkgs.nixlore.dev>
 References: <546534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546534/commits/59951e829cdbc9b8f96cf8b251280de79627caea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546534/commits/77eca6938e3024c5bbee04ee695003ab73858e74
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/generated-packages.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../development/lua-modules/generated-packages.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 60440ee9e0a2..95f06216bf59 100644
+index 95f06216bf59..de5ccf6d9ede 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -6054,18 +6054,18 @@ final: prev: {
+@@ -6086,24 +6086,26 @@ final: prev: {
+       buildLuarocksPackage,
+       fetchurl,
+       fetchzip,
++      ldoc,
+       luaAtLeast,
+       luaOlder,
+       std-_debug,
      }:
      buildLuarocksPackage {
-       pname = "std._debug";
--      version = "1.0.1-1";
-+      version = "1.1.0-1";
+       pname = "std.normalize";
+-      version = "2.0.3-1";
++      version = "2.0.4-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/std._debug-1.0.1-1.rockspec";
--          sha256 = "0mr9hgzfr9v37da9rfys2wjq48hi3lv27i3g38433dlgbxipsbc4";
-+          url = "mirror://luarocks/std._debug-1.1.0-1.rockspec";
-+          sha256 = "14dv8qq00w0ri87yaaqjfgllc6q87067h7wjrniryg008vmcli4l";
+-          url = "mirror://luarocks/std.normalize-2.0.3-1.rockspec";
+-          sha256 = "1l83ikiaw4dch2r69cxpl93b9d4wf54vbjb6fcggnkxxgm0amj3a";
++          url = "mirror://luarocks/std.normalize-2.0.4-1.rockspec";
++          sha256 = "0w53z4430hd722jbdr1p93k8fllqlrbvmyvp7w034l7ziqv3zbdj";
          }).outPath;
        src = fetchzip {
--        url = "http://github.com/lua-stdlib/_debug/archive/v1.0.1.zip";
--        sha256 = "19vfpv389q79vgxwhhr09l6l6hf6h2yjp09zvnp0l07ar4v660pv";
-+        url = "http://github.com/lua-stdlib/_debug/archive/v1.1.0.zip";
-+        sha256 = "1sy10l61m228l6c80wrh8hsjvlgahlcdmg09p1n0m940wamf9zp5";
+-        url = "http://github.com/lua-stdlib/normalize/archive/v2.0.3.zip";
+-        sha256 = "1gyywglxd2y7ck3hk8ap73w0x7hf9irpg6vgs8yc6k9k4c5g3fgi";
++        url = "http://github.com/lua-stdlib/normalize/archive/v2.0.4.zip";
++        sha256 = "0my9q65a4pgmjd88b8ljc53x0wp1aq19b19inahk304q6ay92whq";
        };
  
 -      disabled = luaOlder "5.1" || luaAtLeast "5.5";
 +      disabled = luaOlder "5.1" || luaAtLeast "5.6";
++      nativeBuildInputs = [ ldoc ];
+       propagatedBuildInputs = [ std-_debug ];
  
        meta = {
-         homepage = "http://lua-stdlib.github.io/_debug";
