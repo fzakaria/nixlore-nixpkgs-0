@@ -1,50 +1,39 @@
-From: "Kaisrlik" <Kaisrlik@users.noreply.github.com>
+From: "Jan Kaisrlik" <ja.kaisrlik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-desktop-portal-wlr: 0.8.3 -> 0.8.4
-Date: Tue, 28 Jul 2026 20:27:36 +0000
-Message-ID: <546818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-desktop-portal-wlr: 0.8.3 -> 0.8.4
+Date: Tue, 28 Jul 2026 20:27:37 +0000
+Message-ID: <546818.patch.66ea0bb131f3@nixpkgs.nixlore.dev>
+In-Reply-To: <546818@nixpkgs.nixlore.dev>
+References: <546818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546818/commits/66ea0bb131f3f92d75148175c095d82f2c804d18
 X-GitHub-Login: Kaisrlik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes issue with freezes occurring during screencasting.
-Bisected - details in [discourse](https://discourse.nixos.org/t/screensharing-on-wayland-sway-niri/78387/6)
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546818
-base-commit: 3bc056bc32217dacfc54399c87591b1bb443d661
+ pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix
+index 44748289ad84..9430f779366e 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-wlr/package.nix
+@@ -22,13 +22,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xdg-desktop-portal-wlr";
+-  version = "0.8.3";
++  version = "0.8.4";
+ 
+   src = fetchFromGitHub {
+     owner = "emersion";
+     repo = "xdg-desktop-portal-wlr";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-MBPHRVw1J+z8V8V9v06L9QJl2jM6P3GxXuQ8XDOdah0=";
++    sha256 = "sha256-8Ohgkz13FcG8ddjjgreXkvFD2Q+zUDZnAM4Oh+C9P/s=";
+   };
+ 
+   strictDeps = true;
