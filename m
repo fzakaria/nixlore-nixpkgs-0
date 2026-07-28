@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server: 15.3.0 -> 15.4.0
-Date: Tue, 28 Jul 2026 15:43:46 +0000
-Message-ID: <543226.c5106346360@nixpkgs.nixlore.dev>
-In-Reply-To: <543226@nixpkgs.nixlore.dev>
-References: <543226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-mare-player: init at 0.3.0
+Date: Tue, 28 Jul 2026 19:12:33 +0000
+Message-ID: <543142.c5108605169@nixpkgs.nixlore.dev>
+In-Reply-To: <543142@nixpkgs.nixlore.dev>
+References: <543142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543226#issuecomment-5106346360
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543142#issuecomment-5108605169
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #546737
+Disabled the test and updated the package as well
