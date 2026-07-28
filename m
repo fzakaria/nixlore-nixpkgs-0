@@ -1,24 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-datauri: rename from datauri; fix pname
-Date: Tue, 28 Jul 2026 21:47:40 +0000
-Message-ID: <546693.rc3669414450@nixpkgs.nixlore.dev>
-In-Reply-To: <546693.patch.b0326a57f3aa@nixpkgs.nixlore.dev>
-References: <546693@nixpkgs.nixlore.dev> <546693.patch.b0326a57f3aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.83.0 -> 0.83.1
+Date: Tue, 28 Jul 2026 21:48:42 +0000
+Message-ID: <546744.c5110044402@nixpkgs.nixlore.dev>
+In-Reply-To: <546744@nixpkgs.nixlore.dev>
+References: <546744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546693#discussion_r3669414450
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546744#issuecomment-5110044402
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -169,6 +169,7 @@ mapAliases {
->    dataclasses-serialization = throw "'dataclasses-serialization' has been removed due to lack of upstream maintenance."; # added 2026-07-14
->    datashape = throw "'datashape' has been removed as it was unmaintained upstream"; # Added 2026-03-22
->    datatable = throw "'datatable' has been removed due to lack of upstream maintenance"; # added 2026-02-02
-> +  datauri = warnAlias "'dateutil' has been renamed to by 'python-datauri'" python-datauri; # Added 2026-07-28
+@diogotcorreia wants to merge this PR.
 
-```suggestion
-  datauri = warnAlias "'datauri' has been renamed to by 'python-datauri'" python-datauri; # Added 2026-07-28
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: diogotcorreia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: diogotcorreia is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
