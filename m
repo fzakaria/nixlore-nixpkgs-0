@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.45.0 -> 0.47.0
-Date: Tue, 28 Jul 2026 17:12:01 +0000
-Message-ID: <546637.c5107344347@nixpkgs.nixlore.dev>
-In-Reply-To: <546637@nixpkgs.nixlore.dev>
-References: <546637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: fix source hash
+Date: Tue, 28 Jul 2026 17:13:07 +0000
+Message-ID: <546599.merged.1785258787@nixpkgs.nixlore.dev>
+In-Reply-To: <546599@nixpkgs.nixlore.dev>
+References: <546599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546637#issuecomment-5107344347
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546599
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping maintainers @rohan-datar for review and test
+Merged into master as 282cf2fc3b5eabc63eedd58d61528729032d76a2.
