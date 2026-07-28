@@ -1,24 +1,36 @@
-From: "sshine" <sshine@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hk: add git to nativeCheckInputs, add sshine to maintainers
-Date: Tue, 28 Jul 2026 13:25:52 +0000
-Message-ID: <546621.rc3665867404@nixpkgs.nixlore.dev>
-In-Reply-To: <546621.rc3665857194@nixpkgs.nixlore.dev>
-References: <546621@nixpkgs.nixlore.dev> <546621.rc3665857194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lifeograph: 3.0.4 -> 3.1.4
+Date: Tue, 28 Jul 2026 13:26:11 +0000
+Message-ID: <546684.c5104737450@nixpkgs.nixlore.dev>
+In-Reply-To: <546684@nixpkgs.nixlore.dev>
+References: <546684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546621#discussion_r3665867404
-X-GitHub-Login: sshine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546684#issuecomment-5104737450
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hk/hk/package.nix b/pkgs/by-name/hk/hk/package.nix
-> @@ -10,6 +10,7 @@
->    libgit2,
->    openssl,
->    usage,
-> +  git,
+## :white_check_mark: `nixpkgs-review` result
 
-Yes, I didn't know it existed. I only knew of `gitFull`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-Can this get squash-merged, or should I do this manually?
+Command: `nixpkgs-review pr 546684`
+Commit: [`a4bee9ce6a5d101792470f012957aede5418add5`](https://github.com/NixOS/nixpkgs/commit/a4bee9ce6a5d101792470f012957aede5418add5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a4bee9ce6a5d101792470f012957aede5418add5..pull/546684/head))
+Merge: [`a131e9c6a36408a707bcd8a8095e46983d70c74c`](https://github.com/NixOS/nixpkgs/commit/a131e9c6a36408a707bcd8a8095e46983d70c74c)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/30363107778/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- lifeograph
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- lifeograph
