@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: gate Widevine handling on a widevineSupport flag
-Date: Tue, 28 Jul 2026 19:49:57 +0000
-Message-ID: <546023.c5108950452@nixpkgs.nixlore.dev>
-In-Reply-To: <546023@nixpkgs.nixlore.dev>
-References: <546023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: fix segfaults and test timeout on darwin
+Date: Tue, 28 Jul 2026 20:07:21 +0000
+Message-ID: <545925.c5109111094@nixpkgs.nixlore.dev>
+In-Reply-To: <545925@nixpkgs.nixlore.dev>
+References: <545925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546023#issuecomment-5108950452
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545925#issuecomment-5109111094
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But there is currently no other `mkChromiumDerivation` consumer with `enable_widevine = true` in nixpkgs that would need this.
+Superseded by #546056.
