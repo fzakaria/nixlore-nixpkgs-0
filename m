@@ -1,19 +1,19 @@
-From: "pgost" <pgost@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gamma-launcher: AttributeError: 'NoneType' object has no attribute 'unpackinfo'
-Date: Tue, 28 Jul 2026 17:42:59 +0000
-Message-ID: <545945.c5107660435@nixpkgs.nixlore.dev>
-In-Reply-To: <545945@nixpkgs.nixlore.dev>
-References: <545945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.patchright: disable python metadata check
+Date: Tue, 28 Jul 2026 18:00:22 +0000
+Message-ID: <545878.c5107847542@nixpkgs.nixlore.dev>
+In-Reply-To: <545878@nixpkgs.nixlore.dev>
+References: <545878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545945#issuecomment-5107660435
-X-GitHub-Login: pgost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545878#issuecomment-5107847542
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the FDDA Redone Fixes mod is obsolete and may be a broken link. I'm not sure if the issue falls on gamma-launcher or its gamma sources, but I think it should be upstream. The package might just need a version bump.
+> Please package the correct package instead: [#538059 (review)](https://github.com/NixOS/nixpkgs/pull/538059#pullrequestreview-4783521020)
 
-A workaround is to edit `<GAMMA Folder>/.Grok's Modpack Installer/G.A.M.M.A/modpack_data/modlist.txt` and remove the line for it.
-
-I'm also getting loads of connection reset errors and a vpn helps in my case.
+@dotlambda I'm encountering `python3Packages.patchright` failing with
+> importlib.metadata.PackageNotFoundError: No package metadata was found for patchright
+when built by itself.
