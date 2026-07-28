@@ -1,10 +1,12 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc13: fix build with linux 7.1 headers
-Date: Tue, 28 Jul 2026 23:10:30 +0000
-Message-ID: <546868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc13: fix build with linux 7.1 headers
+Date: Tue, 28 Jul 2026 23:10:31 +0000
+Message-ID: <546868.patch.4e34283c2eba@nixpkgs.nixlore.dev>
+In-Reply-To: <546868@nixpkgs.nixlore.dev>
+References: <546868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546868/commits/4e34283c2ebaf906175a08b8595bd82881940d1b
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Linux 7.1 removed `linux/scc.h`.
 
-Pretty much the same idea as the recent compiler-rt fix: https://github.com/NixOS/nixpkgs/pull/546164.
-
-The fetched patch was also applied upstream on the GCC 13 branch. For GCC 14 and higher, there have already been releases with the fix.
+For GCC 14 and higher, there have already been releases with the fix.
 
 Hydra: https://hydra.nixos.org/build/339623513
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux — `{gcc,gnat}13`
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`. — Tested `gcc`, `g++`
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546868
-base-commit: bf4390bca9cddb6916338b5f7112f3078c49b3ae
+ pkgs/development/compilers/gcc/patches/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+index 02bf294db332..c9ff40d8de57 100644
+--- a/pkgs/development/compilers/gcc/patches/default.nix
++++ b/pkgs/development/compilers/gcc/patches/default.nix
+@@ -108,6 +108,18 @@ optionals noSysDirs (
+ 
+ ## 2. Patches relevant on specific platforms ####################################
+ 
++## Linux
++
++# Linux 7.1 removed `linux/scc.h`.
++# For GCC 14 and higher, there have already been releases with the fix.
++++ optional (is13 && targetPlatform.isLinux) (fetchpatch {
++  name = "libsanitizer-fix-with-linux-7.1-headers.patch";
++  url = "https://github.com/llvm/llvm-project/commit/3dc4fd6dd41100f051a63642f449b16324389c96.patch";
++  relative = "compiler-rt/lib";
++  extraPrefix = "libsanitizer/";
++  hash = "sha256-UYekGGOkYdBNJEp48QFPFadf3wPFJZL2t3D+iwUeGJA=";
++})
++
+ ## Darwin
+ 
+ # Here we apply patches by Iains (https://github.com/iains)
