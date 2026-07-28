@@ -1,49 +1,33 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azure-sdk-for-cpp.c-shared-utility: fix version
-Date: Tue, 28 Jul 2026 22:38:24 +0000
-Message-ID: <546852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azure-sdk-for-cpp.c-shared-utility: fix version
+Date: Tue, 28 Jul 2026 22:38:25 +0000
+Message-ID: <546852.patch.7911dd6617cf@nixpkgs.nixlore.dev>
+In-Reply-To: <546852@nixpkgs.nixlore.dev>
+References: <546852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546852/commits/7911dd6617cf068fa8df41f39d4aed13cf1a159f
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-See (#541820).  ~~I'm unsure about this one and would love maintainer input (is it important that the version in Nixpkgs matches the version as it exists in VCPKG?)~~.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546852
-base-commit: 400112533df67567aee4e339a1c203b85e5af351
+ .../libraries/azure-sdk-for-cpp/c-shared-utility.nix          | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/azure-sdk-for-cpp/c-shared-utility.nix b/pkgs/development/libraries/azure-sdk-for-cpp/c-shared-utility.nix
+index 62f2b95eec9e..fe643df1c115 100644
+--- a/pkgs/development/libraries/azure-sdk-for-cpp/c-shared-utility.nix
++++ b/pkgs/development/libraries/azure-sdk-for-cpp/c-shared-utility.nix
+@@ -13,9 +13,7 @@
+ }:
+ stdenv.mkDerivation {
+   pname = "azure-c-shared-utility";
+-  # Same version as in VCPKG as of July 2025.
+-  # https://github.com/microsoft/vcpkg/blob/master/ports/azure-c-shared-utility/portfile.cmake
+-  version = "LTS_07_2022_Ref02-unstable-2025-03-31";
++  version = "0-unstable-2025-01-28";
+ 
+   src = fetchFromGitHub {
+     owner = "Azure";
