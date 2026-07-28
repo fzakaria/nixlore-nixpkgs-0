@@ -1,19 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: rename derivation; remove rec; add version; reorganize
-Date: Tue, 28 Jul 2026 16:40:22 +0000
-Message-ID: <544574.r4799734825@nixpkgs.nixlore.dev>
-In-Reply-To: <544574@nixpkgs.nixlore.dev>
-References: <544574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
+Date: Tue, 28 Jul 2026 17:04:05 +0000
+Message-ID: <544859.c5107264857@nixpkgs.nixlore.dev>
+In-Reply-To: <544859@nixpkgs.nixlore.dev>
+References: <544859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544574#pullrequestreview-4799734825
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#issuecomment-5107264857
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.  Thanks!
-
-Reviewed-by: corngood <corngood@users.noreply.github.com>
+I think so, everything seems to work on my end as well :+1:
