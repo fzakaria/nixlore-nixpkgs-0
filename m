@@ -1,15 +1,15 @@
-From: "Zebradil" <Zebradil@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-dynamic-dns: 4.5.1 -> 4.5.2
-Date: Tue, 28 Jul 2026 18:11:12 +0000
-Message-ID: <546565.c5107964673@nixpkgs.nixlore.dev>
-In-Reply-To: <546565@nixpkgs.nixlore.dev>
-References: <546565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.frigidaire: 0.1.33 -> 0.1.37
+Date: Tue, 28 Jul 2026 18:12:27 +0000
+Message-ID: <546772.merged.1785262347@nixpkgs.nixlore.dev>
+In-Reply-To: <546772@nixpkgs.nixlore.dev>
+References: <546772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546565#issuecomment-5107964673
-X-GitHub-Login: Zebradil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546772
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 5074d8679cc7f41dd035bff04ed8549c9b5e9d10.
