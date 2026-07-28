@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kamailio: 6.0.5 -> 6.1.3
-Date: Fri, 24 Jul 2026 21:55:07 +0000
-Message-ID: <500541.c5074791085@nixpkgs.nixlore.dev>
-In-Reply-To: <500541@nixpkgs.nixlore.dev>
-References: <500541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] framac: 31.0 -> 32.0
+Date: Tue, 28 Jul 2026 16:38:58 +0000
+Message-ID: <500387.closed.1785256738@nixpkgs.nixlore.dev>
+In-Reply-To: <500387@nixpkgs.nixlore.dev>
+References: <500387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500541#issuecomment-5074791085
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500387
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #545411
+Closed without merging.
