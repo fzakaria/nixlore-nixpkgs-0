@@ -1,19 +1,16 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] proton-vpn-cli: 1.0.1 -> 1.0.2
-Date: Tue, 28 Jul 2026 05:41:09 +0000
-Message-ID: <545135.r4794135468@nixpkgs.nixlore.dev>
-In-Reply-To: <545135@nixpkgs.nixlore.dev>
-References: <545135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neural-amp-modeler-lv2: refactor
+Date: Tue, 28 Jul 2026 07:02:47 +0000
+Message-ID: <545062.c5101008082@nixpkgs.nixlore.dev>
+In-Reply-To: <545062@nixpkgs.nixlore.dev>
+References: <545062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545135#pullrequestreview-4794135468
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545062#issuecomment-5101008082
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: Steinhagen <Steinhagen@users.noreply.github.com>
+I can't test it properly right now. It does build correctly under darwin for me, so if you confirm it works correctly for you, I'm happy to merge.
+Otherwise, I'll do it next week when I'm back from holidays.
