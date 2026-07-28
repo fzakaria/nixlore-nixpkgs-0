@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dashy-ui: 4.4.5 -> 4.5.1
-Date: Tue, 28 Jul 2026 20:00:46 +0000
-Message-ID: <546317.merged.1785268846@nixpkgs.nixlore.dev>
-In-Reply-To: <546317@nixpkgs.nixlore.dev>
-References: <546317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vue.volar: 3.3.7 -> 3.3.8
+Date: Tue, 28 Jul 2026 20:02:21 +0000
+Message-ID: <546256.merged.1785268941@nixpkgs.nixlore.dev>
+In-Reply-To: <546256@nixpkgs.nixlore.dev>
+References: <546256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546317
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546256
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 134c1857fdceb0d451054f655287e654edebeefa.
+Merged into master as aa24c3c21bb438fdfb973b03b9d4c83e259d45a1.
