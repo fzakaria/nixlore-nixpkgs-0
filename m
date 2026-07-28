@@ -1,15 +1,17 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: replace hard-coded store path with $NIX_STORE
-Date: Tue, 28 Jul 2026 08:18:16 +0000
-Message-ID: <546251.c5101681844@nixpkgs.nixlore.dev>
-In-Reply-To: <546251@nixpkgs.nixlore.dev>
-References: <546251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] courier-prime: fix version, switch to finalAttrs, use fetchFromGitHub
+Date: Tue, 28 Jul 2026 08:20:06 +0000
+Message-ID: <546504.rc3663940709@nixpkgs.nixlore.dev>
+In-Reply-To: <546504.patch.421077cca8b5@nixpkgs.nixlore.dev>
+References: <546504@nixpkgs.nixlore.dev> <546504.patch.421077cca8b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546251#issuecomment-5101681844
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546504#discussion_r3663940709
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rhendric boxes checked
+> diff --git a/pkgs/by-name/co/courier-prime/package.nix b/pkgs/by-name/co/courier-prime/package.nix
+
+This could benefit from `installFonts` hook!
