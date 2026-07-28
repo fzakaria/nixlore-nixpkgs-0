@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.36.2 -> 1.36.3
-Date: Tue, 28 Jul 2026 12:39:14 +0000
-Message-ID: <545156.c5104246437@nixpkgs.nixlore.dev>
-In-Reply-To: <545156@nixpkgs.nixlore.dev>
-References: <545156@nixpkgs.nixlore.dev>
+Subject: Re: kicad:Kikit fails to build again
+Date: Tue, 28 Jul 2026 12:55:48 +0000
+Message-ID: <545160.c5104413337@nixpkgs.nixlore.dev>
+In-Reply-To: <545160@nixpkgs.nixlore.dev>
+References: <545160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545156#issuecomment-5104246437
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545160#issuecomment-5104413337
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #546657
+@todork please ping the maintainers of a failing package whenever creating issues for package build failures, so they are aware of it.
