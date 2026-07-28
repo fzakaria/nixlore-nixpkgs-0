@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python314Packages.chromadb: remove unused build time only build dependency
-Date: Tue, 28 Jul 2026 16:39:42 +0000
-Message-ID: <546444.c5107012135@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jul 2026 16:41:31 +0000
+Message-ID: <546444.c5107031362@nixpkgs.nixlore.dev>
 In-Reply-To: <546444@nixpkgs.nixlore.dev>
 References: <546444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546444#issuecomment-5107012135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546444#issuecomment-5107031362
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 546444 --checkout commit`
+Command: `nixpkgs-review pr 546444`
 Commit: `96a0765201e00fcc88ce876781d728d2c80cbf85`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :x: 6 packages failed to build:
 
+- crewai
+- python313Packages.crewai
+- python314Packages.crewai
 - seagoat
+- vectorcode
+- vimPlugins.vectorcode-nvim
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 7 packages built:
 
+- open-webui
 - python313Packages.chromadb
 - python313Packages.langchain-chroma
 - python313Packages.llama-index-vector-stores-chroma
@@ -48,10 +54,10 @@ pypa build flags: --no-isolation --outdir dist/ --wheel
 * Building wheel...
 Successfully built seagoat-1.1.0-py3-none-any.whl
 Finished creating a wheel...
-/nix/var/nix/b/09abqzsgk2517f0aphxxxxgvpk/source/dist /nix/var/nix/b/09abqzsgk2517f0aphxxxxgvpk/source
+/build/source/dist /build/source
 Unpacking to: unpacked/seagoat-1.1.0...OK
 Repacking wheel as ./seagoat-1.1.0-py3-none-any.whl...OK
-/nix/var/nix/b/09abqzsgk2517f0aphxxxxgvpk/source
+/build/source
 Finished executing pypaBuildPhase
 Running phase: pythonRuntimeDepsCheckHook
 @nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
