@@ -1,33 +1,33 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] team-list: Leave minimal-bootstrap team
-Date: Tue, 28 Jul 2026 21:30:53 +0000
-Message-ID: <546832.patch.9353cb0cd6c6@nixpkgs.nixlore.dev>
-In-Reply-To: <546832@nixpkgs.nixlore.dev>
-References: <546832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.83.0 -> 0.83.1
+Date: Tue, 28 Jul 2026 21:33:39 +0000
+Message-ID: <546744.r4801996323@nixpkgs.nixlore.dev>
+In-Reply-To: <546744@nixpkgs.nixlore.dev>
+References: <546744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546832/commits/9353cb0cd6c6649cdda125b5e23e1a33498c7917
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546744#pullrequestreview-4801996323
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need to reduce the amount of notifs I get.
+Approved.
 
-(cherry picked from commit bba6596763820b2ec4edfefd4721ad586fc3af9d)
+Tested basic functionality locally
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546744`
+Commit: `75fe7381660c5e1fa2e38a1c92fe7af87dca01c0`
+
 ---
- maintainers/team-list.nix | 1 -
- 1 file changed, 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 0e76eddde484..28ba9a00dca2 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -519,7 +519,6 @@ with lib.maintainers;
-     members = [
-       alejandrosame
-       aleksi
--      artturin
-       emilytrau
-       ericson2314
-       jk
+  :white_check_mark: 1 package built:
+
+- dnsproxy
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
