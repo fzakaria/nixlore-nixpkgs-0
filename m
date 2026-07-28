@@ -1,30 +1,31 @@
-From: "WiredMic" <WiredMic@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pandas-stubs: pin pytest to 9.0
-Date: Tue, 28 Jul 2026 10:19:17 +0000
-Message-ID: <545267.c5102876328@nixpkgs.nixlore.dev>
-In-Reply-To: <545267@nixpkgs.nixlore.dev>
-References: <545267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsStatic.lua.pkgs.libluv: fix build
+Date: Tue, 28 Jul 2026 10:26:34 +0000
+Message-ID: <545270.rc3664739037@nixpkgs.nixlore.dev>
+In-Reply-To: <545270.rc3657586811@nixpkgs.nixlore.dev>
+References: <545270@nixpkgs.nixlore.dev> <545270.rc3657586811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545267#issuecomment-5102876328
-X-GitHub-Login: WiredMic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545270#discussion_r3664739037
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to build `crewai`, which depends on `pylance`.
-pylance's `lance-linalg` uses `#[target_feature(enable = "avx512vnni")]`:
-https://github.com/lance-format/lance/blob/e98930a661016f9d47abe9d70d1593bcd0f5f208/rust/lance-linalg/src/distance/dot_u8.rs#L88
+> diff --git a/pkgs/development/lua-modules/luv/lib.nix b/pkgs/development/lua-modules/luv/lib.nix
+> @@ -30,13 +32,11 @@ stdenv.mkDerivation {
+> [...]
+> -  ]
+> -  ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
+> +  nativeBuildInputs = [ cmake ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
+>  
+>    passthru.tests = {
+>      # Test luv too
+>      luv = lua.pkgs.luv.passthru.tests.test;
+> +    static = pkgsStatic.lua.pkgs.libluv;
 
-Since rustc 1.96, codegen for this lowers through
-`llvm.experimental.vector.partial.reduce.add` into AVX512-VNNI intrinsics
-(e.g. `llvm.x86.avx512.vpdpbusd.512`), which LLVM 21 can't instruction-select
-on baseline x86-64. nixpkgs currently builds rustc against LLVM 21 instead
-of the LLVM 22 upstream pairs with 1.96+, so this fails on NixOS.
+> If this is preferred, I can write patches so tier-1 platforms are no-rebuild. Sometimes less pretty code, but no staging.
 
-The error:
-```
-error: intrinsic signature mismatch for `llvm.x86.avx512.vpdpbusd.512`: expected signature `<16 x i32> (<16 x i32>, <16 x i32>, <16 x i32>)`, found `<16 x i32> (<16 x i32>, <64 x i8>, <64 x i8>)`
-```
-Same root cause as:
-https://github.com/NixOS/nixpkgs/pull/544495
+Bottleneck is maintainers so more readable ("prettier") code takes priority over rebuilds.
+
+Thanks for taking into account my feedback. pkgsStatic fixes are of course welcome.
