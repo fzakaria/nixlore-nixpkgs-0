@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "elliottslaughter" <elliottslaughter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tinyauth: 5.1.1 -> 5.1.2
-Date: Tue, 28 Jul 2026 16:37:31 +0000
-Message-ID: <546707.merged.1785256651@nixpkgs.nixlore.dev>
-In-Reply-To: <546707@nixpkgs.nixlore.dev>
-References: <546707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terra: 1.2.0 -> 1.2.1, llvmPackages_18 -> llvmPackages_22
+Date: Tue, 28 Jul 2026 16:39:41 +0000
+Message-ID: <546690.c5107011920@nixpkgs.nixlore.dev>
+In-Reply-To: <546690@nixpkgs.nixlore.dev>
+References: <546690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546707
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546690#issuecomment-5107011920
+X-GitHub-Login: elliottslaughter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b3a6f175efd43eb1b819edc7b6e7e8abeb6e8341.
+How urgent is this? If you give me a couple of days I can get a release out for you.
