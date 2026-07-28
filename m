@@ -1,17 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.157.1 -> 1.157.2
-Date: Tue, 28 Jul 2026 15:19:12 +0000
-Message-ID: <546697.r4798903693@nixpkgs.nixlore.dev>
-In-Reply-To: <546697@nixpkgs.nixlore.dev>
-References: <546697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] chatzone-desktop: 5.6.2 -> 5.7.0
+Date: Tue, 28 Jul 2026 15:21:01 +0000
+Message-ID: <546729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546697#pullrequestreview-4798903693
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546729
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #545685.
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546729
+base-commit: 0f2f05f9e3394997de9b7fcbf8e2eec182499b59
