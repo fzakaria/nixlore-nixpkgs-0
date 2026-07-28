@@ -1,35 +1,35 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libmpc: Update license to LGPLv3+
-Date: Tue, 28 Jul 2026 00:20:55 +0000
-Message-ID: <546495.patch.658b290eb32c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mpfr: Update license to LGPLv3+
+Date: Tue, 28 Jul 2026 00:20:56 +0000
+Message-ID: <546495.patch.e559ca8a28ea@nixpkgs.nixlore.dev>
 In-Reply-To: <546495@nixpkgs.nixlore.dev>
 References: <546495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546495/commits/658b290eb32cdab667adad47990d90d7712d49fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546495/commits/e559ca8a28eab90f8b80d961b70d841bc9b309b3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relicensed since 1.0.0:
-https://gitlab.inria.fr/mpc/mpc/-/commit/7a974f8bcd776292f32e9a40c13af210c81c0b4f
+Relicensed as LGPLv3+ since 3.0.0:
+https://gitlab.inria.fr/mpfr/mpfr/-/commit/b64fdcf1c2c6d641121db314dff8c5c976b103de
 
-(cherry picked from commit 5862773b8febd0541da90ffb876a41163f314da9)
+(cherry picked from commit b56478586a3a0e7448485ad66b0a67ddf8777abb)
 ---
- pkgs/by-name/li/libmpc/package.nix | 2 +-
+ pkgs/by-name/mp/mpfr/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libmpc/package.nix b/pkgs/by-name/li/libmpc/package.nix
-index 35328cc0023c..0e42f376c497 100644
---- a/pkgs/by-name/li/libmpc/package.nix
-+++ b/pkgs/by-name/li/libmpc/package.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/mp/mpfr/package.nix b/pkgs/by-name/mp/mpfr/package.nix
+index 91199418e254..2b6068a9e2af 100644
+--- a/pkgs/by-name/mp/mpfr/package.nix
++++ b/pkgs/by-name/mp/mpfr/package.nix
+@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
+       floating-point arithmetic (53-bit mantissa).
      '';
  
-     homepage = "https://www.multiprecision.org/mpc/";
 -    license = lib.licenses.lgpl2Plus;
 +    license = lib.licenses.lgpl3Plus;
  
-     platforms = lib.platforms.all;
      maintainers = [ ];
+     platforms = lib.platforms.all;
