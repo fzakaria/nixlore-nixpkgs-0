@@ -1,31 +1,29 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.kitty-graphics: init at 1.0.0
-Date: Tue, 28 Jul 2026 20:57:39 +0000
-Message-ID: <546716.rc3669135159@nixpkgs.nixlore.dev>
-In-Reply-To: <546716.patch.e41b1bc5eeec@nixpkgs.nixlore.dev>
-References: <546716@nixpkgs.nixlore.dev> <546716.patch.e41b1bc5eeec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules: remove usage of `with`
+Date: Tue, 28 Jul 2026 20:57:46 +0000
+Message-ID: <546793.rc3669135841@nixpkgs.nixlore.dev>
+In-Reply-To: <546793.patch.9d52526d9760@nixpkgs.nixlore.dev>
+References: <546793@nixpkgs.nixlore.dev> <546793.patch.9d52526d9760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546716#discussion_r3669135159
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546793#discussion_r3669135841
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/kitty-graphics/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/kitty-graphics/package.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
+> @@ -2,19 +2,20 @@
 > [...]
-> +melpaBuild {
-> +  pname = "kitty-graphics";
-> +  version = "1.0.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "cashmeredev";
-> +    repo = "kitty-graphics.el";
-> +    rev = "v1.0.0";
+>    inherit (pkgs) lib;
+>  
+> -  warnAfterVersion =
+> -    ver: pkg:
+> -    lib.warnIf (lib.versionOlder ver
+> -      super.${pkg.pname}.version
+> -    ) "override for haskell.packages.ghc910.${pkg.pname} may no longer be needed" pkg;
+> -
 
+There are unrelated removals in the same commit that removes `with`. These should *at least* be split up.
 
-
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+However for `warnAfterVersion` this should certainly *not* be removed, even if it's unused in some of these version specific files. We are adding and removing calls to it all the time, and we sure don't want to add the function again and again.
