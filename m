@@ -1,20 +1,30 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halloy: 2026.7.1 -> 2026.7.2
-Date: Fri, 24 Jul 2026 13:25:23 +0000
-Message-ID: <530021.c5070356006@nixpkgs.nixlore.dev>
-In-Reply-To: <530021@nixpkgs.nixlore.dev>
-References: <530021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] netbox_4_6: init at 4.6.8
+Date: Tue, 28 Jul 2026 15:57:38 +0000
+Message-ID: <530025.rc3667147970@nixpkgs.nixlore.dev>
+In-Reply-To: <530025.patch.bf1777e48ecf@nixpkgs.nixlore.dev>
+References: <530025@nixpkgs.nixlore.dev> <530025.patch.bf1777e48ecf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530021#issuecomment-5070356006
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025#discussion_r3667147970
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I am unable to do `open ~/.nix-profile/Applications/Halloy.app` after having this installed with `nix profile add nixpkgs#halloy`, failing with:
-```
-_LSOpenURLsWithCompletionHandler() failed with error -10669.
+> diff --git a/pkgs/by-name/ne/netbox_4_6/package.nix b/pkgs/by-name/ne/netbox_4_6/package.nix
+> @@ -0,0 +1,150 @@
+> [...]
+> +    homepage = "https://github.com/netbox-community/netbox";
+> +    changelog = "https://github.com/netbox-community/netbox/blob/${finalAttrs.src.tag}/docs/release-notes/version-${lib.versions.majorMinor finalAttrs.version}.md";
+> +    description = "IP address management (IPAM) and data center infrastructure management (DCIM) tool";
+> +    mainProgram = "netbox";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [
+> +      minijackson
+> +      raitobezarius
+
+```suggestion
 ```
 
-It is my first time installing Halloy via. Nix so I am not sure if this issue existed beforehand
+He removed himself from netbox maintenance.
