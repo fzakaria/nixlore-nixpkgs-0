@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "an1nf" <an1nf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-synapse: 1.157.1 -> 1.157.2
-Date: Tue, 28 Jul 2026 19:11:20 +0000
-Message-ID: <546731.merged.1785265880@nixpkgs.nixlore.dev>
-In-Reply-To: <546731@nixpkgs.nixlore.dev>
-References: <546731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deluge: use standard-pkg-resources
+Date: Tue, 28 Jul 2026 19:11:36 +0000
+Message-ID: <546761.c5108595784@nixpkgs.nixlore.dev>
+In-Reply-To: <546761@nixpkgs.nixlore.dev>
+References: <546761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546731
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546761#issuecomment-5108595784
+X-GitHub-Login: an1nf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as ba152fd8afb158b5e140aef3ebf243f60d461f15.
+> Don't propagate versioned attrs. Use overrideScope instead.
+
+`overrideScope` on `pypkgs` triggers rebuilds of unrelated packages (skia-pathops, watchdog, werkzeug, httpbin, pytest-httpbin...), and some fail on their own flaky/unrelated tests, not on anything related to setuptools.
+
+Happy to try a narrower approach if you can point me to one.
