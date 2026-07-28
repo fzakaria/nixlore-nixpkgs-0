@@ -1,17 +1,19 @@
-From: "Yoquec" <Yoquec@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smithy-cli: 1.68.0 -> 1.72.1
-Date: Tue, 28 Jul 2026 14:21:02 +0000
-Message-ID: <546252.r4798287675@nixpkgs.nixlore.dev>
-In-Reply-To: <546252@nixpkgs.nixlore.dev>
-References: <546252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bioawk: fix version
+Date: Tue, 28 Jul 2026 14:45:29 +0000
+Message-ID: <546472.r4798541688@nixpkgs.nixlore.dev>
+In-Reply-To: <546472@nixpkgs.nixlore.dev>
+References: <546472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546252#pullrequestreview-4798287675
-X-GitHub-Login: Yoquec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546472#pullrequestreview-4798541688
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Yoquec <Yoquec@users.noreply.github.com>
+thanks!
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
