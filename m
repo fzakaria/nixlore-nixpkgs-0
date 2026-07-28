@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "averyterrel" <averyterrel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeref: fix build
-Date: Tue, 28 Jul 2026 21:49:45 +0000
-Message-ID: <544739.merged.1785275385@nixpkgs.nixlore.dev>
-In-Reply-To: <544739@nixpkgs.nixlore.dev>
-References: <544739@nixpkgs.nixlore.dev>
+Subject: Re: Kernel configuration change request: CONFIG_BSD_DISKLABEL
+Date: Tue, 28 Jul 2026 22:09:34 +0000
+Message-ID: <544712.c5110201985@nixpkgs.nixlore.dev>
+In-Reply-To: <544712@nixpkgs.nixlore.dev>
+References: <544712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544739
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544712#issuecomment-5110201985
+X-GitHub-Login: averyterrel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e305c38d5289f4dddaf670c055fece879e0b80f.
+#546516
