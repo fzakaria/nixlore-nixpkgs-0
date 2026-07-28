@@ -1,17 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Misleading Documentation: GitHub issue template "build failures" on evaluation errors
-Date: Tue, 28 Jul 2026 14:55:13 +0000
-Message-ID: <546498.c5105770347@nixpkgs.nixlore.dev>
-In-Reply-To: <546498@nixpkgs.nixlore.dev>
-References: <546498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazyrsync: init at 0.1.1
+Date: Tue, 28 Jul 2026 15:26:08 +0000
+Message-ID: <546429.rc3666865927@nixpkgs.nixlore.dev>
+In-Reply-To: <546429.rc3662115326@nixpkgs.nixlore.dev>
+References: <546429@nixpkgs.nixlore.dev> <546429.rc3662115326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546498#issuecomment-5105770347
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546429#discussion_r3666865927
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maintainer for issue templates is me :)
+> diff --git a/pkgs/by-name/la/lazyrsync/package.nix b/pkgs/by-name/la/lazyrsync/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  cargoHash = "sha256-/L6N08TFqwW6yeNFiIUtmz6SxdEuxa6SHMxDoZ4Myl8=";
+> +
+> +  nativeCheckInputs = [ rsync ];
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "--version";
 
-Evaluation errors are very rarely reported as issues; when they are, it's usually user error or intended behaviour, which is why I didn't feel like a separate issue template for them was needed. That said, you raise a good point about Hydra showing successes on unstable but failures on stable. I'd welcome a PR against `.github/ISSUE_TEMPLATES` that explains this.
+address this and I can merge.
