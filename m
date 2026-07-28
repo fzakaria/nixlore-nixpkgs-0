@@ -1,15 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-tqdm: 4.68.0.20260608 -> 4.69.0.20260728
-Date: Tue, 28 Jul 2026 12:17:28 +0000
-Message-ID: <546613.merged.1785241048@nixpkgs.nixlore.dev>
-In-Reply-To: <546613@nixpkgs.nixlore.dev>
-References: <546613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lib4vex: fix version in code
+Date: Tue, 28 Jul 2026 12:18:26 +0000
+Message-ID: <546649.c5104041573@nixpkgs.nixlore.dev>
+In-Reply-To: <546649@nixpkgs.nixlore.dev>
+References: <546649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546613
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546649#issuecomment-5104041573
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9eeadbc754a038b54a7927e150c43f3fd387be5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546649`
+Commit: `40ceb70201d31e179d6b03b17f4db98bf2fab755`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cve-bin-tool
+- python313Packages.lib4vex
+- python314Packages.lib4vex
