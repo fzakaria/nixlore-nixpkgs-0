@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GBHU753" <GBHU753@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] famistudio: 4.5.1 -> 4.5.2
-Date: Tue, 28 Jul 2026 12:24:31 +0000
-Message-ID: <546653.patch.9bfe8c6be1ce@nixpkgs.nixlore.dev>
-In-Reply-To: <546653@nixpkgs.nixlore.dev>
-References: <546653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: add darwin support
+Date: Tue, 28 Jul 2026 12:24:51 +0000
+Message-ID: <546651.c5104107169@nixpkgs.nixlore.dev>
+In-Reply-To: <546651@nixpkgs.nixlore.dev>
+References: <546651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546653/commits/9bfe8c6be1ce4ff7cd0eec2fa1e2c96b25378add
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546651#issuecomment-5104107169
+X-GitHub-Login: GBHU753
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/famistudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/famistudio/package.nix b/pkgs/by-name/fa/famistudio/package.nix
-index 6493f8d92fbd..cef2e4d43aa0 100644
---- a/pkgs/by-name/fa/famistudio/package.nix
-+++ b/pkgs/by-name/fa/famistudio/package.nix
-@@ -30,13 +30,13 @@ let
- in
- buildDotnetModule (finalAttrs: {
-   pname = "famistudio";
--  version = "4.5.1";
-+  version = "4.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "BleuBleu";
-     repo = "FamiStudio";
-     tag = finalAttrs.version;
--    hash = "sha256-VbE9wdO//rAEtxHtol/4hHd9tw4berdncMjIXZvOIYE=";
-+    hash = "sha256-KWICbVN2930hn3gHF2Wo/s941+yhNFy5zqV74MVoDcM=";
-   };
- 
-   postPatch =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546651`
+Commit: `ac9ed955acf05f8a89c47988da93bc4a2257820c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vicinae
