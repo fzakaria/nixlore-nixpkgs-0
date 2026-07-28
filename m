@@ -1,17 +1,26 @@
-From: "oliverpool" <oliverpool@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strawberry: 1.2.18 -> 1.2.21
-Date: Mon, 27 Jul 2026 07:33:18 +0000
-Message-ID: <513573.c5088549863@nixpkgs.nixlore.dev>
-In-Reply-To: <513573@nixpkgs.nixlore.dev>
-References: <513573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
+Date: Tue, 28 Jul 2026 12:30:09 +0000
+Message-ID: <513841.c5104158216@nixpkgs.nixlore.dev>
+In-Reply-To: <513841@nixpkgs.nixlore.dev>
+References: <513841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513573#issuecomment-5088549863
-X-GitHub-Login: oliverpool
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#issuecomment-5104158216
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Could this be updated to 0.9.45? Current model versions are incompatible with older versions of the server:
 
-FYI, https://github.com/strawberrymusicplayer/strawberry/pull/2252 has been merged and is part of strawberry 1.2.25, so the `./strawberry-tests-link-gst-app.patch` patch can be dropped soon.
+```
+[FLM]  New version detected! (current v0.9.37, latest v0.9.45)
+[FLM]  Download link: https://github.com/FastFlowLM/FastFlowLM/releases/latest/download/flm-setup.exe
+[FLM]  Using user-specified port: 52625
+[FLM]  Loading model: /var/lib/flm/models/Whisper-V3-Turbo-NPU2
+[WARNING]  Local model version: 0.9.45 > 0.9.37
+[WARNING]  This model may not be compatible with the current FLM version.
+[WARNING]  Please update FLM to the latest version.
+flm.service: Deactivated successfully.
+```
