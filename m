@@ -1,25 +1,15 @@
-From: "mmclinton" <mmclinton@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spectral-mic: init at 0.8.0
-Date: Tue, 28 Jul 2026 14:00:06 +0000
-Message-ID: <540834.c5105115946@nixpkgs.nixlore.dev>
-In-Reply-To: <540834@nixpkgs.nixlore.dev>
-References: <540834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-pi: init at 17.1.5
+Date: Tue, 28 Jul 2026 19:16:12 +0000
+Message-ID: <541035.c5108639953@nixpkgs.nixlore.dev>
+In-Reply-To: <541035@nixpkgs.nixlore.dev>
+References: <541035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540834#issuecomment-5105115946
-X-GitHub-Login: mmclinton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541035#issuecomment-5108639953
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi SuperSandro2000,
-
-Both points are addressed in the current revision:
-
-- `LD_LIBRARY_PATH` now carries only the six libraries winit actually dlopens (`libxkbcommon`, `wayland`, and the four X11 libs). `fontconfig` and `pipewire` resolve through RUNPATH and are just `buildInputs`; `freetype` was unused and is gone. The daemon links nothing beyond `libpipewire` and execs no external tools, so its wrapper was dropped entirely. 
-- Switched to `rustPlatform.bindgenHook`, which replaces the manual `clang` + `LIBCLANG_PATH` setup.
-
- I've also bumped this to 0.6.2, a patch release of robustness fixes since 0.6.1. 
- Changelog: https://codeberg.org/mmc/spectral/src/tag/v0.6.2/CHANGELOG.md.
- 
- Thanks again for the review.
+This should be essentially good to go now.
