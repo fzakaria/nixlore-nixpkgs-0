@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchtastic: 0.10.11 -> 0.11.1
-Date: Tue, 28 Jul 2026 10:43:19 +0000
-Message-ID: <546623.patch.f7015493a33b@nixpkgs.nixlore.dev>
-In-Reply-To: <546623@nixpkgs.nixlore.dev>
-References: <546623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] stalwart_0_16: update server and webui, simplify spam-filter package
+Date: Tue, 28 Jul 2026 10:43:52 +0000
+Message-ID: <546624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546623/commits/f7015493a33b861d520f8ee575f37cbf6f25ebce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546624
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/fetchtastic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/fe/fetchtastic/package.nix b/pkgs/by-name/fe/fetchtastic/package.nix
-index 6d17d5b252f3..8c77c4b2f4df 100644
---- a/pkgs/by-name/fe/fetchtastic/package.nix
-+++ b/pkgs/by-name/fe/fetchtastic/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "fetchtastic";
--  version = "0.10.11";
-+  version = "0.11.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jeremiah-k";
-     repo = "fetchtastic";
-     tag = finalAttrs.version;
--    hash = "sha256-/kp9bfJJLffZp+9dEY7G+RQmE43XXwNozkDYjeAjPkc=";
-+    hash = "sha256-DoscB4oHAn/xCTifJ7Ltign/3vcgqPQP+aYjTvRE3SQ=";
-   };
- 
-   pythonRelaxDeps = [ "platformdirs" ];
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546624
+base-commit: eb6a816f78914717ca2b55591d6582df97523b86
