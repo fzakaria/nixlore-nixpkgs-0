@@ -1,27 +1,22 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatzone-desktop: 5.6.2 -> 5.7.0
-Date: Tue, 28 Jul 2026 15:13:25 +0000
-Message-ID: <545685.c5105985606@nixpkgs.nixlore.dev>
-In-Reply-To: <545685@nixpkgs.nixlore.dev>
-References: <545685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt.withConfig: prevent an empty path segment in PATH when `config.runtimeInputs` is empty
+Date: Tue, 28 Jul 2026 15:18:32 +0000
+Message-ID: <545570.c5106046831@nixpkgs.nixlore.dev>
+In-Reply-To: <545570@nixpkgs.nixlore.dev>
+References: <545570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545685#issuecomment-5105985606
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545570#issuecomment-5106046831
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Would it make sense for makeWrapper (and makeBinaryWrapper)'s --prefix and --suffix to skip empty segments, or is there a valid use case?
+> It seems a bit onerous to have to check this in every usage of makeWrapper, especially if it is a security issue.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Yes, I agree. I plan to make `makeBinaryWrapper` throw on such case so we can spot the packages with the issue but that's a change that needs to go through `staging` I would like to reduce breakages and fix early the package that can be fixed (not that many were impacted in nixpkgs from what I was able to find).
 
-Command: `nixpkgs-review pr 545685`
-Commit: `5e0fb7a75e18a9248241f732662885df26fd3787`
+> Could you please link to an issue or maybe a comment outlining the problem that this PR is trying to solve? Thanks.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chatzone-desktop
+At the moment motivation is in a not yet released GitHub Security Advisory but we already encountered similar issue in the past: https://github.com/NixOS/nixpkgs/issues/76802
