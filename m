@@ -1,31 +1,55 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luajit: update deprecated `substituteInPlace --replace`
-Date: Tue, 28 Jul 2026 17:37:17 +0000
-Message-ID: <546768.patch.a00e12bc536b@nixpkgs.nixlore.dev>
-In-Reply-To: <546768@nixpkgs.nixlore.dev>
-References: <546768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/nixos-rebuild: share scaffolding between tests
+Date: Tue, 28 Jul 2026 17:37:47 +0000
+Message-ID: <546769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546768/commits/a00e12bc536bd4d8ec340f8c40ec036fdf1e2012
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546769
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/luajit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+We're about to introduce [a third variant](https://github.com/NixOS/nixpkgs/pull/546382) with the same copy-and-paste approach, so this is the right moment to unify.
 
-diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-index 91c706e4efa8..fede20472a1e 100644
---- a/pkgs/development/interpreters/luajit/default.nix
-+++ b/pkgs/development/interpreters/luajit/default.nix
-@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-   luaversion = "5.1";
- 
-   postPatch = ''
--    substituteInPlace Makefile --replace ldconfig :
-+    substituteInPlace Makefile --replace-fail ldconfig :
-     if test -n "''${dontStrip-}"; then
-       # CCDEBUG must be non-empty or everything will be stripped, -g being
-       # passed by nixpkgs CC wrapper is insufficient on its own
+This commit moves the `nixos-rebuild-specialisations` and `nixos-rebuild-store-path` tests into `nixos/tests/nixos-rebuild/`, extracting their identical machine definition and `configuration.nix` boilerplate into a `common.nix` module with a `mkConfigFile` helper.
+
+I also moved `nixos-rebuild-target-host` there for co-location; since it's a two-node deploy test, it keeps its own scaffolding instead of importing `common.nix`, but it's all nice and tidy in the `nixos/tests/nixos-rebuild/` directory.
+
+Behavior of these tests does not change.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546769
+base-commit: 7f99bb9bf157d61012dd2c0c9498fc12bc41cd8a
