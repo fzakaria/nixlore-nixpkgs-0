@@ -1,50 +1,59 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bwa-mem2: unstable-2023-03-18->2.3, add versionCheckHook
-Date: Tue, 28 Jul 2026 23:37:54 +0000
-Message-ID: <546875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bwa-mem2: unstable-2023-03-18->2.3, add versionCheckHook
+Date: Tue, 28 Jul 2026 23:37:55 +0000
+Message-ID: <546875.patch.b02006abd1e4@nixpkgs.nixlore.dev>
+In-Reply-To: <546875@nixpkgs.nixlore.dev>
+References: <546875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546875/commits/b02006abd1e4e11c8d05812089618dae10c19c52
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- version upgrade (#541820)
-- added `versionCheckHook`
-  - disabled the install check with a note to re-enable after an issue with versioning gets fixed
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546875
-base-commit: 59d6bf37909291060f21005fada8cbe9fcdab66c
+ pkgs/by-name/bw/bwa-mem2/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bw/bwa-mem2/package.nix b/pkgs/by-name/bw/bwa-mem2/package.nix
+index 7ce7e218bbf0..9fe8c0a87bf6 100644
+--- a/pkgs/by-name/bw/bwa-mem2/package.nix
++++ b/pkgs/by-name/bw/bwa-mem2/package.nix
+@@ -3,18 +3,19 @@
+   stdenv,
+   fetchFromGitHub,
+   safestringlib,
++  versionCheckHook,
+   zlib,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bwa-mem2";
+-  version = "unstable-2023-03-18";
++  version = "2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "bwa-mem2";
+     repo = "bwa-mem2";
+-    rev = "cf4306a47dac35e7e79a9e75398a35f33900cfd0";
+-    hash = "sha256-hY8nLRFWt0GAElhDIcYdUX6cJrzOE3NlYRQr0tC3on4=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-DBgAX18YwXbBxUlHHCDeiYJ6fcuVzLZ2ZrEta5zPsAU=";
+   };
+ 
+   buildInputs = [ zlib ];
+@@ -82,6 +83,13 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  # TODO change this when https://github.com/bwa-mem2/bwa-mem2/issues/283 gets fixed
++  doInstallCheck = false;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  versionCheckProgramArg = "version";
++
+   meta = {
+     description = "Next version of the bwa-mem algorithm in bwa, a software package for mapping low-divergent sequences against a large reference genome";
+     mainProgram = "bwa-mem2";
