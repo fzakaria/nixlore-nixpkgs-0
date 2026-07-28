@@ -1,51 +1,35 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/resolved: filter null values from config
-Date: Tue, 28 Jul 2026 19:31:53 +0000
-Message-ID: <546801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/resolved: filter null values from config
+Date: Tue, 28 Jul 2026 19:31:54 +0000
+Message-ID: <546801.patch.61e5a270cad3@nixpkgs.nixlore.dev>
+In-Reply-To: <546801@nixpkgs.nixlore.dev>
+References: <546801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546801/commits/61e5a270cad395975a9d3234aa2b29dbee76b97e
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is valid scenarios to NOT have certain keys in /etc/resolved.conf, e.g. WSL mDNS. This was reported in https://github.com/NixOS/nixpkgs/pull/535649#issuecomment-5103574775. Empty configs can still be achieved passing an empty list (`[]`) or empty string (`""`), while passing `null` will now remove the key from the config file.
-
-cc @whitestrake
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+There is valid scenarios to NOT have certain keys in /etc/resolved.conf, e.g. WSL mDNS.
+This was reported in https://github.com/NixOS/nixpkgs/pull/535649#issuecomment-5103574775.
+Empty configs can still be achieved passing an empty list (`[]`) or empty string (`""`),
+while passing `null` will now remove the key from the config file.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546801
-base-commit: 3c4983141916df0ece5d03683c6a3870fafb06ca
+ nixos/modules/system/boot/resolved.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+index 966ddd396e11..b6ee65c56676 100644
+--- a/nixos/modules/system/boot/resolved.nix
++++ b/nixos/modules/system/boot/resolved.nix
+@@ -46,7 +46,7 @@ let
+         concatStringsSep " " value
+       else
+         value
+-    ) settings;
++    ) (lib.filterAttrs (key: value: value != null) settings);
+ 
+   resolvedConf = settingsToSections { Resolve = transformSettings cfg.settings.Resolve; };
+ in
