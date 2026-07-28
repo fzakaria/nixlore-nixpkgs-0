@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: meta: add changelog
-Date: Tue, 28 Jul 2026 11:47:18 +0000
-Message-ID: <545398.merged.1785239238@nixpkgs.nixlore.dev>
-In-Reply-To: <545398@nixpkgs.nixlore.dev>
-References: <545398@nixpkgs.nixlore.dev>
+Subject: Re: kicad:Kikit fails to build again
+Date: Tue, 28 Jul 2026 12:05:11 +0000
+Message-ID: <545160.c5103908367@nixpkgs.nixlore.dev>
+In-Reply-To: <545160@nixpkgs.nixlore.dev>
+References: <545160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545398
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545160#issuecomment-5103908367
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88fba85a355be12fed7382055947d2a99fffd771.
+The fix for this has already been [merged in master](https://github.com/NixOS/nixpkgs/pull/546237), now awaiting [backport](https://github.com/NixOS/nixpkgs/pull/546647).
