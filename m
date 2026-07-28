@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcdps-log-manager: 1.16 -> 1.16.1
-Date: Tue, 28 Jul 2026 14:04:34 +0000
-Message-ID: <546463.merged.1785247474@nixpkgs.nixlore.dev>
-In-Reply-To: <546463@nixpkgs.nixlore.dev>
-References: <546463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild-ng: introduce option to use `nom`
+Date: Tue, 28 Jul 2026 14:06:39 +0000
+Message-ID: <546382.c5105191580@nixpkgs.nixlore.dev>
+In-Reply-To: <546382@nixpkgs.nixlore.dev>
+References: <546382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546463
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546382#issuecomment-5105191580
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd8cdf219a5a2725cf3918b56be1d2ee6ce72bcc.
+> `nixpkgs-review` is much less critical than `nixos-rebuild` though.
+
+Huh, I’d say a good review tool should be very critical (of what it is reviewing …) :laughing:
