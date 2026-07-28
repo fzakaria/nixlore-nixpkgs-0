@@ -1,45 +1,36 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "ShouviT" <showhy@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zennotes-desktop: 2.14.0 -> 2.19.0
-Date: Tue, 28 Jul 2026 21:02:16 +0000
-Message-ID: <546829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add showhyt
+Date: Tue, 28 Jul 2026 21:02:17 +0000
+Message-ID: <546829.patch.948c1cdb91ff@nixpkgs.nixlore.dev>
+In-Reply-To: <546829@nixpkgs.nixlore.dev>
+References: <546829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546829/commits/948c1cdb91ff341860881faa77294e81faf558b7
 X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-zennotes-desktop: 2.14.0 -> 2.19.0
-
-Updates the package to the latest upstream release. The app was tested
-manually and launches/works correctly.
-Changelog: https://github.com/ZenNotes/zennotes/releases/tag/v2.19.0
-(cumulative since 2.14.0: v2.15.0 through v2.19.0)
-Also adds myself (@ShowhyT) as a maintainer of this package.
-
-Tested on NixOS-WSL (x86_64-linux).
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546829
-base-commit: 109963f4a91ade842ab240e1fa8cf911fcac2e0d
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3d36a1e1e9ef..0d27d8b6db48 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26050,6 +26050,13 @@
+     githubId = 819413;
+     name = "Benedict Aas";
+   };
++  showhyt = {
++    email = "mirantuten@yandex.com";
++    github = "ShowhyT";
++    githubId = 109768004;
++    keys = [ { fingerprint = "94AD E7C4 73B5 3DC7 7615  D946 3E76 7D8C 58D4 8C78"; } ];
++    name = "Miran Tuten";
++  };
+   shunueda = {
+     name = "Shun Ueda";
+     github = "shunueda";
