@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jakobhanna" <jakobhanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silverbullet-cli: init at 2.6.1
-Date: Sun, 26 Jul 2026 21:07:20 +0000
-Message-ID: <510825.merged.1785100040@nixpkgs.nixlore.dev>
-In-Reply-To: <510825@nixpkgs.nixlore.dev>
-References: <510825@nixpkgs.nixlore.dev>
+Subject: Re: Sniffnet Bug: libpcap error: Attempt to create packet socket failed - CAP_NET_RAW may be required
+Date: Tue, 28 Jul 2026 10:54:52 +0000
+Message-ID: <510631.c5103208844@nixpkgs.nixlore.dev>
+In-Reply-To: <510631@nixpkgs.nixlore.dev>
+References: <510631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510825
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510631#issuecomment-5103208844
+X-GitHub-Login: jakobhanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5e4e99dae9e564a944f1b0af7ec449fc580ed24.
+same with nixos 26.05, workaround solves the problem
