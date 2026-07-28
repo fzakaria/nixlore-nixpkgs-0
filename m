@@ -1,45 +1,37 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.plopp: fix test failures
-Date: Tue, 28 Jul 2026 10:42:46 +0000
-Message-ID: <546622.patch.1d00f7ae8b9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.sciline: disable 2 failing tests
+Date: Tue, 28 Jul 2026 10:42:47 +0000
+Message-ID: <546622.patch.88a51becdbdb@nixpkgs.nixlore.dev>
 In-Reply-To: <546622@nixpkgs.nixlore.dev>
 References: <546622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546622/commits/1d00f7ae8b9a5bdfa415bfc8900181b4558ed821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546622/commits/88a51becdbdbea27ee1aaad8a518d2c0fc74b12d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plopp/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/sciline/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/plopp/default.nix b/pkgs/development/python-modules/plopp/default.nix
-index 8ffb00e0f523..d6f95cefdfa7 100644
---- a/pkgs/development/python-modules/plopp/default.nix
-+++ b/pkgs/development/python-modules/plopp/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   pythonAtLeast,
+diff --git a/pkgs/development/python-modules/sciline/default.nix b/pkgs/development/python-modules/sciline/default.nix
+index f9f58da4b938..7f6ec3c4ffdc 100644
+--- a/pkgs/development/python-modules/sciline/default.nix
++++ b/pkgs/development/python-modules/sciline/default.nix
+@@ -60,6 +60,14 @@ buildPythonPackage (finalAttrs: {
+     "sciline"
+   ];
  
-   # build-system
-@@ -46,6 +47,14 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-TpoTOzdD8N9IcATmMRTfbSSBWwosxCW+MBa5MDtabf8=";
-   };
- 
-+  patches = [
-+    # Fixes test failures: https://github.com/scipp/plopp/pull/592
-+    (fetchpatch {
-+      url = "https://github.com/scipp/plopp/commit/4d2aac82d9ac42f5b74b4e12de689a627e1fc457.patch";
-+      hash = "sha256-Kec+AQrwCNE8X/EfUzXMZIxD8puVbmrR3y6J7EThBlk=";
-+    })
++  disabledTestPaths = [
++    # Causes all tests to abort due to TypeError, see:
++    # https://github.com/scipp/sciline/issues/233
++    "tests/complex_workflow_test.py"
++    # Fails too with a similar TypeError, reported in the above issue.
++    "tests/pipeline_test.py::test_subclasses_of_generic_array_provider_defined_with_Scope_work"
 +  ];
 +
-   build-system = [
-     setuptools
-     setuptools-scm
+   meta = {
+     description = "Build scientific pipelines for your data";
+     homepage = "https://scipp.github.io/sciline/";
