@@ -1,36 +1,30 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ultralytics: fix build
-Date: Tue, 28 Jul 2026 01:30:35 +0000
-Message-ID: <546514.patch.b498bb02f163@nixpkgs.nixlore.dev>
-In-Reply-To: <546514@nixpkgs.nixlore.dev>
-References: <546514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awakened-poe-trade: 3.28.103 -> 3.29.102
+Date: Tue, 28 Jul 2026 01:31:30 +0000
+Message-ID: <546461.c5098834653@nixpkgs.nixlore.dev>
+In-Reply-To: <546461@nixpkgs.nixlore.dev>
+References: <546461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546514/commits/b498bb02f1631e06caa56d5c5efc65a2ce573116
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546461#issuecomment-5098834653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current python3Packages.setuptools is too new for this constraint.
-Further, `pythonRelaxDeps` does not seem to apply to
-`build-system.requires`, so cannot be used.
----
- pkgs/development/python-modules/ultralytics/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@mreichardt95 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/ultralytics/default.nix b/pkgs/development/python-modules/ultralytics/default.nix
-index b4ab1b2b0d7a..97c051b3d0eb 100644
---- a/pkgs/development/python-modules/ultralytics/default.nix
-+++ b/pkgs/development/python-modules/ultralytics/default.nix
-@@ -44,6 +44,10 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-vaedx45NlFi2RbrQj16M0bAWuSz+ZlVL8Ivykp54mQU=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml --replace-fail '"setuptools>=70.0.0,<=82.0.1"' '"setuptools"'
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   pythonRelaxDeps = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mreichardt95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mreichardt95 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
