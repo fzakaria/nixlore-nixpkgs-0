@@ -1,43 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Stored Cross-Site Scripting via Unsafe Capture Tree JSON Embedding
-Date: Tue, 28 Jul 2026 13:02:27 +0000
-Message-ID: <546675@nixpkgs.nixlore.dev>
+Subject: SiYuan before v3.7.2 Stored XSS to RCE via title-img IAL
+Date: Tue, 28 Jul 2026 13:02:36 +0000
+Message-ID: <546676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546676
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2291)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2292)
 
-## [CVE-2026-66824](https://nvd.nist.gov/vuln/detail/CVE-2026-66824)
+## [CVE-2026-66396](https://nvd.nist.gov/vuln/detail/CVE-2026-66396)
 
-**9.2 CRITICAL** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:N/SC:H/SI:N/SA:N
+**9.3 CRITICAL** | CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:P/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): High (H)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Subsequent System Impact Integrity (SI): High (H)
+- Subsequent System Impact Availability (SA): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): High (H)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): High (H)
+- Modified Subsequent System Impact Availability (MSA): High (H)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
 - Recovery (R): Not Defined (X)
@@ -49,26 +49,20 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Stored Cross-Site Scripting via Unsafe Capture Tree JSON Embedding**
-A stored cross-site scripting vulnerability existed in the capture tree visualization page. The application embedded the serialized capture tree directly into an inline JavaScript block using the Jinja safe filter.
-
-Because the tree data can contain values derived from captured and potentially attacker-controlled web content, a specially crafted value could prematurely terminate the surrounding <script> element and inject arbitrary HTML or JavaScript. The malicious code would execute in the browser of a user viewing the affected capture tree.
-
-Successful exploitation could allow an attacker to perform actions using the victim’s authenticated session, access information available to the victim, or modify application data within the permissions of the affected user.
-
-The patch removes the JSON data from the HTML document and retrieves it through a dedicated API endpoint. The client then processes the response using response.json(), preventing capture data from being interpreted as executable content within the original page’s HTML or JavaScript context.
+**SiYuan before v3.7.2 Stored XSS to RCE via title-img IAL**
+SiYuan before v3.7.2 fails to escape the title-img Individual Attribute List value when rendering Gallery and Kanban cover images, allowing stored cross-site scripting via unescaped style attribute interpolation. Attackers with editor permissions can inject onload handlers that execute arbitrary code in the Electron renderer with full Node.js access when victims open affected documents.
 
 ### References
 
-- https://github.com/Lookyloo/lookyloo/commit/395187b57322ab311363ccc290c010b180389009 (`patch`)
+- [GitHub Security Advisory (GHSA-5rxg-wh59-mg34)](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-5rxg-wh59-mg34) (`vendor-advisory`, `exploit`)
+- [VulnCheck Advisory: SiYuan before v3.7.2 Stored XSS to RCE via title-img IAL](https://www.vulncheck.com/advisories/siyuan-before-stored-xss-to-rce-via-title-img-ial) (`third-party-advisory`)
 
 ### Affected packages
 
-- `python313Packages.pylookyloo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.pylookyloo+in%3Atitle+-%3E+in%3Atitle))
-  - 1.39.1@nixos-unstable
-- `python314Packages.pylookyloo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.pylookyloo+in%3Atitle+-%3E+in%3Atitle))
-  - 1.39.1@nixos-unstable
-Affected package maintainers: cc @fabaff
+- `siyuan` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+siyuan+in%3Atitle+-%3E+in%3Atitle))
+  - 3.6.5@nixos-26.05
+  - 3.6.5@nixos-unstable
+Affected package maintainers: cc @TomaSajt, @myul, @L-Trump
 
 # Next steps
 
@@ -76,4 +70,4 @@ Affected package maintainers: cc @fabaff
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/546675
+GitHub: https://github.com/NixOS/nixpkgs/issues/546676
