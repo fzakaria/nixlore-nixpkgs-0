@@ -1,35 +1,79 @@
 From: "Sean Link" <nixpkgsemail.undecided494@passmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add seanybaggins
-Date: Tue, 28 Jul 2026 16:49:47 +0000
-Message-ID: <546751.patch.e703f0bcb596@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] advcpmv: init at 0.9-9.11
+Date: Tue, 28 Jul 2026 16:49:48 +0000
+Message-ID: <546751.patch.a5d064fbe9a7@nixpkgs.nixlore.dev>
 In-Reply-To: <546751@nixpkgs.nixlore.dev>
 References: <546751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546751/commits/e703f0bcb596cce46b238f9972ec6c59057ab1f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546751/commits/a5d064fbe9a77d859293e206cf653cec61e7281f
 X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ad/advcpmv/package.nix | 54 +++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/ad/advcpmv/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index aa1d153b5c2a..897efd5e8493 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25405,6 +25405,12 @@
-     githubId = 540360;
-     name = "Sean Murphy";
-   };
-+  seanybaggins = {
-+    name = "Sean Link";
-+    github = "seanybaggins";
-+    githubId = 18423154;
-+    email = "nixpkgsemail.undecided494@passmail.net";
+diff --git a/pkgs/by-name/ad/advcpmv/package.nix b/pkgs/by-name/ad/advcpmv/package.nix
+new file mode 100644
+index 000000000000..c9a592e83476
+--- /dev/null
++++ b/pkgs/by-name/ad/advcpmv/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  coreutils,
++  fetchpatch,
++  texinfo,
++  makeWrapper,
++}:
++
++# Build standalone binaries so cp/mv exist as real files, not argv[0] dispatch
++# symlinks into a single coreutils binary.
++(coreutils.override { singleBinary = false; }).overrideAttrs (old: {
++  pname = "advcpmv";
++
++  # advcpmv patch version + the coreutils version it is applied to.
++  # Note: keep `version` unchanged so coreutils' `src` URL (derived from
++  # version) still resolves; expose the combined version via `name` instead.
++  name = "advcpmv-0.9-${old.version}";
++
++  # texinfo: the patch touches doc/coreutils.texi, so the info manual is
++  # regenerated, which requires makeinfo.
++  # makeWrapper: cpg/mvg are cp/mv wrappers that always pass --progress-bar.
++  nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
++    texinfo
++    makeWrapper
++  ];
++
++  patches = (old.patches or [ ]) ++ [
++    (fetchpatch {
++      name = "advcpmv-0.9-9.11.patch";
++      url = "https://raw.githubusercontent.com/jarun/advcpmv/1a574b81d801ec29a78e0346eeecab0495bba0c8/advcpmv-0.9-9.11.patch";
++      hash = "sha256-VCR7Vy8BXqd1Dc4ayORdoHc2cW1iv8PyZzWRbLHAQm8=";
++    })
++  ];
++
++  # Wrap the patched cp/mv as cpg/mvg with --progress-bar always enabled, then
++  # drop the other coreutils binaries.  cpg/mvg coexist with coreutils' cp/mv.
++  postInstall = (old.postInstall or "") + ''
++    install -Dm755 "$out/bin/cp" "$out/libexec/advcpmv/cp"
++    install -Dm755 "$out/bin/mv" "$out/libexec/advcpmv/mv"
++    find "$out/bin" -mindepth 1 -delete
++    makeWrapper "$out/libexec/advcpmv/cp" "$out/bin/cpg" --add-flags --progress-bar
++    makeWrapper "$out/libexec/advcpmv/mv" "$out/bin/mvg" --add-flags --progress-bar
++  '';
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = (old.meta or { }) // {
++    description = "GNU cp and mv with an added progress bar (-g/--progress-bar)";
++    homepage = "https://github.com/jarun/advcpmv";
++    mainProgram = "cpg";
++    maintainers = with lib.maintainers; [ seanybaggins ];
 +  };
-   SeanZicari = {
-     email = "sean.zicari@gmail.com";
-     github = "SeanZicari";
++})
