@@ -1,27 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry-egui: init at 0-unstable-2026-07-10
-Date: Tue, 28 Jul 2026 03:17:28 +0000
-Message-ID: <546505.rc3662493454@nixpkgs.nixlore.dev>
-In-Reply-To: <546505.rc3662037779@nixpkgs.nixlore.dev>
-References: <546505@nixpkgs.nixlore.dev> <546505.rc3662037779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2026.07.15.08.55.stable_01 -> 0.2026.07.22.09.01.stable_01
+Date: Tue, 28 Jul 2026 03:17:50 +0000
+Message-ID: <546524.merged.1785208670@nixpkgs.nixlore.dev>
+In-Reply-To: <546524@nixpkgs.nixlore.dev>
+References: <546524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546505#discussion_r3662493454
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546524
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pinentry-egui/package.nix b/pkgs/by-name/pi/pinentry-egui/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Modern, native Wayland pinentry implementation for GPG using egui";
-> +    homepage = "https://github.com/dsociative/pinentry-egui";
-> +    license = with lib.licenses; [
-> +      mit
-> +      asl20
-> +    ];
-
-That's definitely my mistake. Applied, amended, pushed. Thanks!
+Merged into master as 485c751ac1f256790d7225b205b937f6050808ba.
