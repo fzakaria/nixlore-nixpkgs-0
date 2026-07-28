@@ -1,49 +1,24 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spidermonkey: add missing runtime inputs to update script
-Date: Tue, 28 Jul 2026 20:46:35 +0000
-Message-ID: <546821.patch.0c8e548e9e08@nixpkgs.nixlore.dev>
-In-Reply-To: <546821@nixpkgs.nixlore.dev>
-References: <546821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] winbox4: 4.2 -> 4.3
+Date: Tue, 28 Jul 2026 20:47:23 +0000
+Message-ID: <546822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546821/commits/0c8e548e9e084ca3218f8cf97050671c3375940a
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546822
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we forgot the ambient environment leaked into these >.>
+Bot-based backport to `release-26.05`, triggered by a label in #544101.
 
-https://nixpkgs-update-logs.nix-community.org/spidermonkey_140/2026-07-27.log
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/interpreters/spidermonkey/update.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/development/interpreters/spidermonkey/update.nix b/pkgs/development/interpreters/spidermonkey/update.nix
-index cdf315a0b8fb..c97da8e1ade4 100644
---- a/pkgs/development/interpreters/spidermonkey/update.nix
-+++ b/pkgs/development/interpreters/spidermonkey/update.nix
-@@ -1,6 +1,11 @@
- {
-   writeShellApplication,
-   common-updater-scripts,
-+  coreutils,
-+  curl,
-+  gnugrep,
-+  gnupg,
-+  gnused,
-   xidel,
-   baseUrl ? "https://archive.mozilla.org/pub/firefox/releases/",
-   version ? "",
-@@ -9,6 +14,11 @@ writeShellApplication {
-   name = "update-spidermonkey_${version}";
-   runtimeInputs = [
-     common-updater-scripts
-+    coreutils
-+    curl
-+    gnugrep
-+    gnupg
-+    gnused
-     xidel
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/546822
+base-commit: 46cb5d831c926d20a7abddff3db521a34bc94982
