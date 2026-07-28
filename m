@@ -1,33 +1,39 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah: avoid empty segment in PATH
-Date: Tue, 28 Jul 2026 15:07:30 +0000
-Message-ID: <546719.patch.f8d394a39eef@nixpkgs.nixlore.dev>
-In-Reply-To: <546719@nixpkgs.nixlore.dev>
-References: <546719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aodhclient: 3.10.1 -> 3.11.0, rename from python3Packages.python-aodhclient to match python metadata
+Date: Tue, 28 Jul 2026 15:07:34 +0000
+Message-ID: <546717.c5105917415@nixpkgs.nixlore.dev>
+In-Reply-To: <546717@nixpkgs.nixlore.dev>
+References: <546717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546719/commits/f8d394a39eefdc5cd401e41fa55778fc76b357e6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546717#issuecomment-5105917415
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2a4da970ffbe0e853d7f8a9dd7a0d2834e64904f)
----
- pkgs/by-name/bu/buildah/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/buildah/package.nix b/pkgs/by-name/bu/buildah/package.nix
-index ff11b89b2182..a26c2e156307 100644
---- a/pkgs/by-name/bu/buildah/package.nix
-+++ b/pkgs/by-name/bu/buildah/package.nix
-@@ -73,6 +73,7 @@ runCommand buildah-unwrapped.name
-     mkdir -p $out
-     ln -s ${buildah-unwrapped}/share $out/share
-     makeWrapper ${buildah-unwrapped}/bin/buildah $out/bin/buildah \
--      --set CONTAINERS_HELPER_BINARY_DIR ${helpersBin}/bin \
--      --prefix PATH : "${binPath}"
-+      --set CONTAINERS_HELPER_BINARY_DIR ${helpersBin}/bin ${
-+        lib.optionalString (binPath != "") "--prefix PATH : \"${binPath}\""
-+      }
-   ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546717`
+Commit: `41bf54189f87824acfb8c5ce7479ea3511154c2d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- openstackclient-full
+- python313Packages.aodhclient
+- python314Packages.aodhclient
+```
+> openstack alarming capabilities list
+
++---------------+----------------------------------------------------------------------------------------------------------------------------------------+
+| Field         | Value                                                                                                                                  |
++---------------+----------------------------------------------------------------------------------------------------------------------------------------+
+| api           | {'alarms:history:query:complex': True, 'alarms:history:query:simple': True, 'alarms:query:complex': True, 'alarms:query:simple': True} |
+| alarm_storage | {'storage:production_ready': True}                                                                                                     |
++---------------+----------------------------------------------------------------------------------------------------------------------------------------+
+```
