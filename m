@@ -1,48 +1,69 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.beets: 2.12.0 -> 2.13.0
-Date: Tue, 28 Jul 2026 10:11:29 +0000
-Message-ID: <546614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.beets-filetote: replace tests exclusion with upstream patch
+Date: Tue, 28 Jul 2026 10:11:30 +0000
+Message-ID: <546614.patch.5d70ccbec8c5@nixpkgs.nixlore.dev>
+In-Reply-To: <546614@nixpkgs.nixlore.dev>
+References: <546614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546614/commits/5d70ccbec8c5be3dc0e43220f7d14291c7582657
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546614
-base-commit: 92b8c13952937d85ebdee218d2eefc1d5f7c548b
+ .../python-modules/beets-filetote/default.nix | 26 +++++++++++++------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/beets-filetote/default.nix b/pkgs/development/python-modules/beets-filetote/default.nix
+index 7f9883e664ac..61367f183638 100644
+--- a/pkgs/development/python-modules/beets-filetote/default.nix
++++ b/pkgs/development/python-modules/beets-filetote/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   buildPythonPackage,
+ 
+   # build-system
+@@ -31,6 +32,23 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-ZrF9Z3Eaem8ZzNJgQoW45MvsNOCoLsd7l/yLQ2pldR0=";
+   };
+ 
++  patches = [
++    # Fixes a few test failures needed since beets 2.12, see:
++    # https://github.com/gtronset/beets-filetote/issues/328
++    # https://github.com/gtronset/beets-filetote/pull/336
++    (fetchpatch {
++      url = "https://github.com/gtronset/beets-filetote/commit/2684482ebe0cd486512b07621e3904de7faf7dc8.patch";
++      # Cause merge conflicts
++      excludes = [
++        # The changes here mainly include ci related changes, and hence can be
++        # disabled.
++        "pyproject.toml"
++        "CHANGELOG.md"
++      ];
++      hash = "sha256-zVVJY4+f8A+GBxiHZL8OzLWUUmX9uY25tUoLCkzEHh8=";
++    })
++  ];
++
+   # https://github.com/gtronset/beets-filetote/issues/328
+   postPatch = ''
+     substituteInPlace pyproject.toml --replace-fail "uv_build>=0.11.21,<0.12" "uv-build"
+@@ -58,14 +76,6 @@ buildPythonPackage (finalAttrs: {
+     writableTmpDirAsHomeHook
+   ];
+ 
+-  disabledTestPaths = [
+-    # Tests fail for Beets 2.12.x, see:
+-    # https://github.com/gtronset/beets-filetote/issues/328
+-    "tests/test_exclude.py::TestExclude::test_exclude_strseq_of_filenames_by_string"
+-    "tests/test_exclude.py::TestExclude::test_exclude_strseq_of_filenames_by_list"
+-    "tests/test_printignored.py::TestPrintIgnored::test_print_ignored"
+-  ];
+-
+   meta = {
+     description = "Beets plugin to move non-music files during the import process";
+     homepage = "https://github.com/gtronset/beets-filetote";
