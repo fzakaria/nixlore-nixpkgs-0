@@ -1,64 +1,42 @@
-From: "Leon Hubrich" <git@leon-hubrich.de>
+From: "jamesbrink" <jamesbrink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] technitium-dns-server: 15.3.0 -> 15.4.0
-Date: Tue, 28 Jul 2026 15:43:45 +0000
-Message-ID: <546737.patch.2abd366e196d@nixpkgs.nixlore.dev>
-In-Reply-To: <546737@nixpkgs.nixlore.dev>
-References: <546737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nxv: 0.6.0 -> 0.6.1
+Date: Tue, 28 Jul 2026 15:46:51 +0000
+Message-ID: <546738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546737/commits/2abd366e196d422147ba2a085d90115379932adf
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546738
+X-GitHub-Login: jamesbrink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 13f91e3f0391b5923d804b491cb2ca6916cfcd39)
----
- pkgs/by-name/te/technitium-dns-server-library/package.nix | 4 ++--
- pkgs/by-name/te/technitium-dns-server/package.nix         | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Patch release follow-up to #544893.
 
-diff --git a/pkgs/by-name/te/technitium-dns-server-library/package.nix b/pkgs/by-name/te/technitium-dns-server-library/package.nix
-index 0f1f5ddcc550..9601f7f15115 100644
---- a/pkgs/by-name/te/technitium-dns-server-library/package.nix
-+++ b/pkgs/by-name/te/technitium-dns-server-library/package.nix
-@@ -7,7 +7,7 @@
- }:
- buildDotnetModule (finalAttrs: {
-   pname = "technitium-dns-server-library";
--  version = "15.3.0";
-+  version = "15.4.0";
- 
-   __structuredAttrs = true;
- 
-@@ -15,7 +15,7 @@ buildDotnetModule (finalAttrs: {
-     owner = "TechnitiumSoftware";
-     repo = "TechnitiumLibrary";
-     tag = "dns-server-v${finalAttrs.version}";
--    hash = "sha256-BQWDzMEiChY8uX1wUUZNWFDomGqUyDrZ6+UEncC5G5U=";
-+    hash = "sha256-h6EXPJTlYatT5IiFrIsZC/LJ5exzAAU8H4DZCimkn7Q=";
-   };
- 
-   dotnet-sdk = dotnetCorePackages.sdk_10_0;
-diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
-index 812d429995a2..b1357499b182 100644
---- a/pkgs/by-name/te/technitium-dns-server/package.nix
-+++ b/pkgs/by-name/te/technitium-dns-server/package.nix
-@@ -10,7 +10,7 @@
- }:
- buildDotnetModule (finalAttrs: {
-   pname = "technitium-dns-server";
--  version = "15.3.0";
-+  version = "15.4.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,7 +18,7 @@ buildDotnetModule (finalAttrs: {
-     owner = "TechnitiumSoftware";
-     repo = "DnsServer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nopmnQpozvN0p/SyUCH3Yej/oAhDvNdfJssUA1JyGsk=";
-+    hash = "sha256-EPqaVulPO5giURtlmj4vMDXYFKICrhJa9TQbQ9AaYJ8=";
-   };
- 
-   dotnet-sdk = dotnetCorePackages.sdk_10_0;
+Diff: https://github.com/utensils/nxv/compare/v0.6.0...v0.6.1
+Changelog: https://github.com/utensils/nxv/blob/v0.6.1/CHANGELOG.md
+
+Supersedes #514996, which diffs against the pre-0.6.0 file (it would reintroduce `fetchSubmodules = true`, dropped in 0.6.0 since the vestigial submodule was removed upstream).
+
+cc @yzhou216 (co-maintainer)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html#conf-sandbox))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [x] Package tests, including when applicable:
+    - [x] Tests exercised by the build (`checkPhase`) and `versionCheckHook`
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/` (`nxv --version`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs as applicable.
+
+This PR was made with AI assistance (Claude Code); commits carry `Assisted-by:` trailers and were reviewed by me.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546738
+base-commit: 023b63b43493cdc3f8fff8261c105418171fb305
