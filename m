@@ -1,15 +1,15 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_yaziPlugins.vcs-files:_0-unstable-2026-06-18_?= =?utf-8?q?=E2=86=92_0-unstable-2026-07-26?=
-Date: Tue, 28 Jul 2026 05:47:54 +0000
-Message-ID: <546536.c5100449359@nixpkgs.nixlore.dev>
-In-Reply-To: <546536@nixpkgs.nixlore.dev>
-References: <546536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reticulum-group-chat: 1.12.0 -> 1.15.0
+Date: Tue, 28 Jul 2026 05:48:20 +0000
+Message-ID: <546555.merged.1785217700@nixpkgs.nixlore.dev>
+In-Reply-To: <546555@nixpkgs.nixlore.dev>
+References: <546555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546536#issuecomment-5100449359
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546555
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 91426d87232232d0d45c771e20d379e92d09ee67.
