@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-rebuild-ng: flake repl: resolve flake url with `nix flake metadata`
-Date: Tue, 28 Jul 2026 21:59:03 +0000
-Message-ID: <546840.closed.1785275943@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jul 2026 21:59:04 +0000
+Message-ID: <546840.reopened.1785275944@nixpkgs.nixlore.dev>
 In-Reply-To: <546840@nixpkgs.nixlore.dev>
 References: <546840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
