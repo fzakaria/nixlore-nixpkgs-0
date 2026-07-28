@@ -1,47 +1,120 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stalwart_0_16: update server and webui, simplify spam-filter package
-Date: Tue, 28 Jul 2026 10:43:52 +0000
-Message-ID: <546624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] stalwart_0_16.spam-filter: simplify build
+Date: Tue, 28 Jul 2026 10:43:53 +0000
+Message-ID: <546624.patch.0cdf113f3812@nixpkgs.nixlore.dev>
+In-Reply-To: <546624@nixpkgs.nixlore.dev>
+References: <546624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546624/commits/0cdf113f3812ceb75712bc891132f2a88fb96c9f
 X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Stalwart v0.16 doesn't need the `spam-filter.toml` file, so let's get
+rid of it.
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546624
-base-commit: eb6a816f78914717ca2b55591d6582df97523b86
+ ...e-rules-json-use-current-working-dir.patch | 21 ----------
+ pkgs/by-name/st/stalwart_0_16/spam-filter.nix | 40 ++++---------------
+ 2 files changed, 8 insertions(+), 53 deletions(-)
+ delete mode 100644 pkgs/by-name/st/stalwart_0_16/spam-filter-generate-rules-json-use-current-working-dir.patch
+
+diff --git a/pkgs/by-name/st/stalwart_0_16/spam-filter-generate-rules-json-use-current-working-dir.patch b/pkgs/by-name/st/stalwart_0_16/spam-filter-generate-rules-json-use-current-working-dir.patch
+deleted file mode 100644
+index b11e4a83b96c..000000000000
+--- a/pkgs/by-name/st/stalwart_0_16/spam-filter-generate-rules-json-use-current-working-dir.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff --git a/generate_rules_json.py b/generate_rules_json.py
+-index d0977d3..c54e976 100644
+---- a/generate_rules_json.py
+-+++ b/generate_rules_json.py
+-@@ -1,6 +1,7 @@
+- #!/usr/bin/env python3
+- import json
+- import gzip
+-+import os
+- from pathlib import Path
+- 
+- try:
+-@@ -11,7 +12,7 @@ except ImportError:
+-     except ImportError:
+-         raise ImportError("Install tomli: pip install tomli")
+- 
+--BASE_DIR = Path(__file__).parent
+-+BASE_DIR = Path(os.getcwd())
+- 
+- def load_toml(path: Path) -> dict:
+-     raw = path.read_text(encoding="utf-8")
+diff --git a/pkgs/by-name/st/stalwart_0_16/spam-filter.nix b/pkgs/by-name/st/stalwart_0_16/spam-filter.nix
+index 934a88b0722e..3573a1911890 100644
+--- a/pkgs/by-name/st/stalwart_0_16/spam-filter.nix
++++ b/pkgs/by-name/st/stalwart_0_16/spam-filter.nix
+@@ -1,38 +1,13 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  stdenv,
++  stdenvNoCC,
+   stalwart_0_16,
+   nix-update-script,
+-  python3Packages,
++  python3,
+ }:
+-let
+-  generate_rules_json =
+-    {
+-      src,
+-      version,
+-    }:
+-    python3Packages.buildPythonApplication {
+-      pname = "generate_rules_json";
+-      inherit src version;
+-      __structuredAttrs = true;
+-      format = "other";
+-      dontBuild = true;
+-      dependencies = [ python3Packages.tomli ];
+-      installPhase = ''
+-        runHook preInstall
+-        mkdir -p $out/bin
+-        cp generate_rules_json.py $out/bin/generate_rules_json
+-        chmod +x $out/bin/generate_rules_json
+-        runHook postInstall
+-      '';
+-      postFixup = ''
+-        wrapPythonPrograms
+-      '';
+-      patches = [ ./spam-filter-generate-rules-json-use-current-working-dir.patch ];
+-    };
+-in
+-stdenv.mkDerivation (finalAttrs: {
++
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "spam-filter";
+   version = "3.0.0";
+ 
+@@ -45,17 +20,18 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   __structuredAttrs = true;
+ 
++  nativeBuildInputs = [ python3 ];
++
+   buildPhase = ''
+     runHook preBuild
+-    ${generate_rules_json { inherit (finalAttrs) src version; }}/bin/generate_rules_json
++    python3 generate_rules_json.py
+     runHook postBuild
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out
+-    cp spam-filter.toml $out/
+-    cp spam-filter-rules.json.gz $out/
++    cp spam-filter-rules.json.gz $out
+     runHook postInstall
+   '';
+ 
