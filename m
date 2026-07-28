@@ -1,51 +1,24 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] xen: patch with XSA-508
-Date: Tue, 28 Jul 2026 12:36:56 +0000
-Message-ID: <546656.patch.1489c9a1d537@nixpkgs.nixlore.dev>
-In-Reply-To: <546656@nixpkgs.nixlore.dev>
-References: <546656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kubernetes: 1.36.2 -> 1.36.3
+Date: Tue, 28 Jul 2026 12:39:13 +0000
+Message-ID: <546657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546656/commits/1489c9a1d5370a0d7fe4d204e44e40c2a8c5c304
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546657
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-                    Xen Security Advisory XSA-508
+Bot-based backport to `release-26.05`, triggered by a label in #545156.
 
-            pygrub is only supported in de-privileged mode
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-XSA-443 and XSA-497 addressed specific issues in specific file system
-drivers (libfsimage) used by pygrub.  Further issues were reported, and
-yet more are to be expected. XSA-443 introduced a means to run pygrub
-de-privileged.  Only this mode of operation is security supported from
-now on.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-A guest using pygrub can escalate its privilege to that of the domain
-construction tools (i.e., normally, to control of the host).
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-https://xenbits.xen.org/xsa/advisory-508.html
-
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/xe/xen/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index f7111fa0ecb7..8fe896762437 100644
---- a/pkgs/by-name/xe/xen/package.nix
-+++ b/pkgs/by-name/xe/xen/package.nix
-@@ -414,6 +414,12 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-3d5h0evLsFzTAyEDYstvPFcqYLirIZxMWPSY5L868ng=";
-     })
- 
-+    # XSA #508
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa508.patch";
-+      hash = "sha256-KhNGfEsVxlxFbnlO+yeeIj8Eo75NE9QOPmg0xlt8U6U=";
-+    })
-+
-     # patch `libxl` to search for `qemu-system-i386` properly. (Before 4.21)
-     (fetchpatch {
-       url = "https://github.com/xen-project/xen/commit/f6281291704aa356489f4bd927cc7348a920bd01.diff?full_index=1";
+GitHub: https://github.com/NixOS/nixpkgs/pull/546657
+base-commit: 7a2514973d9956936721f56c2be5f84fba8d153c
