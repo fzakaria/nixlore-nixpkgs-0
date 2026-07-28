@@ -1,29 +1,17 @@
-From: "Coca162" <Coca162@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: rename derivation; remove rec; add version; reorganize
-Date: Tue, 28 Jul 2026 13:30:54 +0000
-Message-ID: <544574.rc3665907693@nixpkgs.nixlore.dev>
-In-Reply-To: <544574.rc3631081292@nixpkgs.nixlore.dev>
-References: <544574@nixpkgs.nixlore.dev> <544574.rc3631081292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: remove gtk2 support where it is off by default
+Date: Tue, 28 Jul 2026 13:56:11 +0000
+Message-ID: <544746.c5105070849@nixpkgs.nixlore.dev>
+In-Reply-To: <544746@nixpkgs.nixlore.dev>
+References: <544746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544574#discussion_r3665907693
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544746#issuecomment-5105070849
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-station-14-launcher/package.nix b/pkgs/by-name/sp/space-station-14-launcher/package.nix
-> @@ -57,33 +55,32 @@ buildDotnetModule rec {
-> [...]
-> -  ];
-> +  # Workaround to prevent buildDotnetModule from overriding assembly versions.
-> +  # If this is not done it will break Robust.LoaderApi when connecting to a server!
-> +  # I do not believe there is any way in nix (apart from overrideAttrs) to do this
-> +  preBuild = ''
-> +    export version=""
-> +    export versionForDotnet=""
-> +  '';
+With `lxpanel` and `pcmanfm` dropping GTK2 support, we can also remove `libfm`'s GTK2 support, this likely also resolves `jgmenu`.
 
-> I will also try to split the package into two `buildDotnetModule`'s, though it feels a little too complex to be worth it.
-
-Nevermind, this is annoying for the update script
+`libwnck2` can be dropped later.
