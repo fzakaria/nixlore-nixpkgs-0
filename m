@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gimp: integer overflow in file-fits plugin causes a heap-based buffer overflow on crafted fits images
-Date: Tue, 28 Jul 2026 13:02:16 +0000
-Message-ID: <546671@nixpkgs.nixlore.dev>
+Subject: Gimp: out-of-bounds read in file-icns plugin causes information disclosure or crash on crafted icns images
+Date: Tue, 28 Jul 2026 13:02:19 +0000
+Message-ID: <546672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546672
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2287)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2288)
 
-## [CVE-2026-66758](https://nvd.nist.gov/vuln/detail/CVE-2026-66758)
+## [CVE-2026-66759](https://nvd.nist.gov/vuln/detail/CVE-2026-66759)
 
-**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+**7.1 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:H
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
@@ -22,7 +22,7 @@ Content-Transfer-Encoding: 8bit
 - User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): High (H)
-- Integrity (I): High (H)
+- Integrity (I): None (N)
 - Availability (A): High (H)
 - Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
@@ -30,17 +30,17 @@ Content-Transfer-Encoding: 8bit
 - Modified User Interaction (MUI): Required (R)
 - Modified Confidentiality (MC): High (H)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
+- Modified Integrity (MI): None (N)
 - Modified Availability (MA): High (H)
 
-**Gimp: integer overflow in file-fits plugin causes a heap-based buffer overflow on crafted fits images**
-A flaw was found in the file-fits plugin in GIMP. When processing a FITS image file, the plugin calculates memory allocation sizes using signed 32-bit integers for width and height. If a crafted file sets both values to large values, their product exceeds 2^31 and overflows, resulting in an undersized heap-based buffer allocation. This integer overflow issue results in a heap-based buffer overflow when cfitsio subsequently writes a full row of pixels in the buffer, causing memory corruption, potentially leading to arbitrary code execution or a denial of service.
+**Gimp: out-of-bounds read in file-icns plugin causes information disclosure or crash on crafted icns images**
+A flaw was found in the file-icns plugin in GIMP. When applying a decompressed mask during ICNS image processing, the plugin reads from the mask data buffer without verifying if the cursor exceeds the allocated resource size. If a crafted file contains a truncated mask resource, the icns_decompress function continues reading past the bounds of the buffer. This out-of-bounds read vulnerability results in information disclosure of heap contents, where memory contents are leaked as alpha channel pixel values, or a crash leading to a denial of service if unmapped memory is accessed.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-66758 (`x_refsource_REDHAT`, `vdb-entry`)
-- [RHBZ#2507475](https://bugzilla.redhat.com/show_bug.cgi?id=2507475) (`issue-tracking`, `x_refsource_REDHAT`)
-- https://gitlab.gnome.org/GNOME/gimp/-/issues/16528
+- https://access.redhat.com/security/cve/CVE-2026-66759 (`x_refsource_REDHAT`, `vdb-entry`)
+- [RHBZ#2507557](https://bugzilla.redhat.com/show_bug.cgi?id=2507557) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://gitlab.gnome.org/GNOME/gimp/-/issues/16528 (`exploit`)
 
 ### Affected packages
 
@@ -61,4 +61,4 @@ Affected package maintainers: cc @jtojnar, @bddvlpr
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/546671
+GitHub: https://github.com/NixOS/nixpkgs/issues/546672
