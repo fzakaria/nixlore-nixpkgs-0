@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plugwise: 1.12.0 -> 1.14.1
+Subject: Re: [PATCH 0/1] confluent-cli: 4.70.0 -> 4.70.1
 Date: Tue, 28 Jul 2026 19:26:26 +0000
-Message-ID: <545872.merged.1785266786@nixpkgs.nixlore.dev>
-In-Reply-To: <545872@nixpkgs.nixlore.dev>
-References: <545872@nixpkgs.nixlore.dev>
+Message-ID: <545888.merged.1785266786@nixpkgs.nixlore.dev>
+In-Reply-To: <545888@nixpkgs.nixlore.dev>
+References: <545888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545888
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bc0ffb68d4a2937ed5139dd37a8d0e59dcb572a.
+Merged into master as 3e9e817f8b2ca2531003a93ac602340d969e81a7.
