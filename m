@@ -1,10 +1,12 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] irrd: 4.5.2 -> 4.5.3
-Date: Tue, 28 Jul 2026 07:39:02 +0000
-Message-ID: <546577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] irrd: 4.5.2 -> 4.5.3
+Date: Tue, 28 Jul 2026 07:39:03 +0000
+Message-ID: <546577.patch.1df0a985d78b@nixpkgs.nixlore.dev>
+In-Reply-To: <546577@nixpkgs.nixlore.dev>
+References: <546577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546577/commits/1df0a985d78bfa4f5443827538e10dc49f41c84b
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://irrd.readthedocs.io/en/stable/releases/4.5.3/
 Diff: https://github.com/irrdnet/irrd/compare/v4.5.2...v4.5.3
-
-This also brings the build one step closer to working. The tests are still broken, but backporting this change to 26.05 at least fixes the build there.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546577
-base-commit: 3d21cb850e508353ad6d6996cd48c974c6aa1204
+ pkgs/by-name/ir/irrd/package.nix | 20 ++------------------
+ 1 file changed, 2 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/ir/irrd/package.nix b/pkgs/by-name/ir/irrd/package.nix
+index 55b5674e1f18..a45c06f5c234 100644
+--- a/pkgs/by-name/ir/irrd/package.nix
++++ b/pkgs/by-name/ir/irrd/package.nix
+@@ -47,36 +47,20 @@ let
+         doCheck = false;
+       });
+ 
+-      # ariadne 0.29+ is missing 'convert_kwargs_to_snake_case'
+-      ariadne = prev.ariadne.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.28.0";
+-        src =
+-          fetchPypi {
+-            inherit (oldAttrs) pname;
+-            inherit version;
+-            hash = "sha256-gW66L7djPo4nHjd/UN18IPYFo956wzSqM+p1AZF/qnw=";
+-          }
+-          // {
+-            tag = version;
+-          };
+-        patches = [ ];
+-        doCheck = false;
+-      });
+-
+     };
+   };
+ in
+ 
+ py.pkgs.buildPythonPackage (finalAttrs: {
+   pname = "irrd";
+-  version = "4.5.2";
++  version = "4.5.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "irrdnet";
+     repo = "irrd";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Lr2+3pG22l479mNrn1JFiea+zp+n9qWVX1yTp0Cj4Ds=";
++    hash = "sha256-XXqG/ygW5EbhKs4T5r9w/6URlv7y37+sjhWagI4n2pg=";
+   };
+ 
+   pythonRelaxDeps = true;
