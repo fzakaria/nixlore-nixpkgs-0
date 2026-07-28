@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: avoid empty segment in PATH
-Date: Tue, 28 Jul 2026 13:38:00 +0000
-Message-ID: <545600.merged.1785245880@nixpkgs.nixlore.dev>
-In-Reply-To: <545600@nixpkgs.nixlore.dev>
-References: <545600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-examples: fix build w/ latest ruff
+Date: Tue, 28 Jul 2026 13:39:10 +0000
+Message-ID: <545886.merged.1785245950@nixpkgs.nixlore.dev>
+In-Reply-To: <545886@nixpkgs.nixlore.dev>
+References: <545886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545600
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545886
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 232a2e792ab2cf2d74316989c340ce6bd508668e.
+Merged into staging-nixos as 7443a1973d0bf46ba8feffcba4d5715f22cfd45d.
