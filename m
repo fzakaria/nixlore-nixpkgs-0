@@ -1,51 +1,67 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] courier-prime: fix version, switch to finalAttrs, use fetchFromGitHub
-Date: Tue, 28 Jul 2026 00:51:47 +0000
-Message-ID: <546504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] courier-prime: fix version, various
+Date: Tue, 28 Jul 2026 00:51:48 +0000
+Message-ID: <546504.patch.4406f77ab666@nixpkgs.nixlore.dev>
+In-Reply-To: <546504@nixpkgs.nixlore.dev>
+References: <546504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546504/commits/4406f77ab66659bbdc49c2250968d92f04b161dc
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- fixed version (#541820)
-- switched to `finalAttrs` pattern
-- switched to `fetchFromGitHub`
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- switch to finalAttrs
+- use fetchFromGitHub
+- use installFonts
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546504
-base-commit: 1ae226cc7fe34be4316a5ea64280cbe130673fad
+ pkgs/by-name/co/courier-prime/package.nix | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/co/courier-prime/package.nix b/pkgs/by-name/co/courier-prime/package.nix
+index 420801623a79..7cad56151d2f 100644
+--- a/pkgs/by-name/co/courier-prime/package.nix
++++ b/pkgs/by-name/co/courier-prime/package.nix
+@@ -1,24 +1,25 @@
+ {
+   lib,
+   stdenvNoCC,
+-  fetchzip,
++  fetchFromGitHub,
++  installFonts,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "courier-prime";
+-  version = "unstable-2019-12-05";
++  version = "0-unstable-2019-11-20";
+ 
+-  src = fetchzip {
+-    url = "https://github.com/quoteunquoteapps/CourierPrime/archive/7f6d46a766acd9391d899090de467c53fd9c9cb0/courier-prime-${version}.zip";
++  src = fetchFromGitHub {
++    owner = "quotunquoteapps";
++    repo = "CourierPrime";
++    rev = "7f6d46a766acd9391d899090de467c53fd9c9cb0";
+     hash = "sha256-pMFZpytNtgoZrBj2Gj8SgJ0Lab8uVY5aQtcO2lFbHj4=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
++  nativeBuildInputs = [ installFonts ];
+ 
+-    install -m444 -Dt $out/share/fonts/truetype fonts/ttf/*.ttf
+-
+-    runHook postInstall
++  postInstall = ''
++    installFonts ttf $out/share/fonts/truetype
+   '';
+ 
+   meta = {
+@@ -28,4 +29,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ lib.maintainers.austinbutler ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
