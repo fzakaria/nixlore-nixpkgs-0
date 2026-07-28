@@ -1,29 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.tibber_local: 2026.7.0 -> 2026.7.2
-Date: Tue, 28 Jul 2026 14:58:55 +0000
-Message-ID: <545902.c5105814561@nixpkgs.nixlore.dev>
-In-Reply-To: <545902@nixpkgs.nixlore.dev>
-References: <545902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aseprite: 1.3.17.2 -> 1.3.18.1
+Date: Tue, 28 Jul 2026 14:58:56 +0000
+Message-ID: <545631.rc3666634075@nixpkgs.nixlore.dev>
+In-Reply-To: <545631.patch.df7e7b33f764@nixpkgs.nixlore.dev>
+References: <545631@nixpkgs.nixlore.dev> <545631.patch.df7e7b33f764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545902#issuecomment-5105814561
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545631#discussion_r3666634075
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hensoko wants to merge this PR.
+> diff --git a/pkgs/by-name/as/aseprite/update.sh b/pkgs/by-name/as/aseprite/update.sh
+> @@ -0,0 +1,29 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p common-updater-scripts curl jq nix nix-update
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: hensoko is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+```suggestion
+#!nix-shell --pure -i bash -p common-updater-scripts curl cacert jq nix nix-update
+```
 
-:x: Pull Request could not be merged (#305350)
+does this work?
