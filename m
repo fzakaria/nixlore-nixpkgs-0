@@ -1,27 +1,40 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry-egui: init at 0-unstable-2026-07-10
-Date: Tue, 28 Jul 2026 01:16:57 +0000
-Message-ID: <546505.rc3662062183@nixpkgs.nixlore.dev>
-In-Reply-To: <546505.rc3662037779@nixpkgs.nixlore.dev>
-References: <546505@nixpkgs.nixlore.dev> <546505.rc3662037779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] creek: 0.4.3 -> 0.4.4
+Date: Tue, 28 Jul 2026 01:19:13 +0000
+Message-ID: <546467.c5098755729@nixpkgs.nixlore.dev>
+In-Reply-To: <546467@nixpkgs.nixlore.dev>
+References: <546467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546505#discussion_r3662062183
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546467#issuecomment-5098755729
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pinentry-egui/package.nix b/pkgs/by-name/pi/pinentry-egui/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Modern, native Wayland pinentry implementation for GPG using egui";
-> +    homepage = "https://github.com/dsociative/pinentry-egui";
-> +    license = with lib.licenses; [
-> +      mit
-> +      asl20
-> +    ];
+## :white_check_mark: `nixpkgs-review` result
 
-I don't understand. I ran `nix fmt pkgs/by-name/pi/pinentry-egui/package.nix` and it produces no diff.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 546467`
+Commit: [`8fcc376936ecf757a8b28ec22ed909d3a5c3c533`](https://github.com/NixOS/nixpkgs/commit/8fcc376936ecf757a8b28ec22ed909d3a5c3c533) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8fcc376936ecf757a8b28ec22ed909d3a5c3c533..pull/546467/head))
+Merge: [`46ae29e5a674bc397cc7a74108c0ffba37aa8bbd`](https://github.com/NixOS/nixpkgs/commit/46ae29e5a674bc397cc7a74108c0ffba37aa8bbd)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/30319774973/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- creek
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- creek
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
