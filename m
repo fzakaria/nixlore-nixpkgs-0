@@ -1,39 +1,19 @@
-From: "Holiu618" <165534185+Holiu618@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] layerx: 1.5.3 -> 1.6.0
-Date: Tue, 28 Jul 2026 15:58:48 +0000
-Message-ID: <546740.patch.920eb62e834d@nixpkgs.nixlore.dev>
-In-Reply-To: <546740@nixpkgs.nixlore.dev>
-References: <546740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] docker-sbx: fix the update script, 0.34.0 -> 0.37.0
+Date: Tue, 28 Jul 2026 15:59:14 +0000
+Message-ID: <546714.c5106533356@nixpkgs.nixlore.dev>
+In-Reply-To: <546714@nixpkgs.nixlore.dev>
+References: <546714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546740/commits/920eb62e834d27cab3bdcaeef0ff6fdc1c319403
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546714#issuecomment-5106533356
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/layerx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Actually there is a breaking change in 0.35.0:
 
-diff --git a/pkgs/by-name/la/layerx/package.nix b/pkgs/by-name/la/layerx/package.nix
-index 39bc78ea88dd..f840cc5085a2 100644
---- a/pkgs/by-name/la/layerx/package.nix
-+++ b/pkgs/by-name/la/layerx/package.nix
-@@ -10,14 +10,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "layerx";
--  version = "1.5.3";
-+  version = "1.6.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "deveshctl";
-     repo = "layerx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HboWzfDiiVMwMXkrOyxUvZ+V4Hi11cEqODfWT7b5+dw=";
-+    hash = "sha256-6D/c2RDfvoVXikQ1TLq1dl6MJdxD0562tl6LgFOrSds=";
-   };
- 
-   vendorHash = "sha256-7wbyz6fKB3HMFhKJVIWrOIczLfqF4yInyszdh2Ky8WU=";
+> Host environment variables are no longer used for authentication. Previous versions automatically detected API keys in predefined environment variables (such as ANTHROPIC_API_KEY) and injected them into model provider requests. Starting with this release, sandboxes only authenticate using credentials you've explicitly stored, or OAuth for agents that support it. If you relied on environment variables, run the new sbx secret import command once to move your keys into the keychain. See the [credentials documentation](https://docs.docker.com/ai/sandboxes/security/credentials/) for details.
+
+Therefore this update is not acceptable for backport
