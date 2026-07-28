@@ -1,19 +1,27 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "GBHU753" <GBHU753@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.roma: 1.5.6 -> 1.5.7
-Date: Tue, 28 Jul 2026 13:05:20 +0000
-Message-ID: <546634.r4797511616@nixpkgs.nixlore.dev>
-In-Reply-To: <546634@nixpkgs.nixlore.dev>
-References: <546634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: add darwin support
+Date: Tue, 28 Jul 2026 13:06:25 +0000
+Message-ID: <546651.rc3665727315@nixpkgs.nixlore.dev>
+In-Reply-To: <546651.rc3665477119@nixpkgs.nixlore.dev>
+References: <546651@nixpkgs.nixlore.dev> <546651.rc3665477119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546634#pullrequestreview-4797511616
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546651#discussion_r3665727315
+X-GitHub-Login: GBHU753
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/vi/vicinae/package.nix b/pkgs/by-name/vi/vicinae/package.nix
+> @@ -15,10 +16,22 @@
+> [...]
+> +  swift,
+>    wayland,
+>    libxml2,
+>    udevCheckHook,
+>  }:
+> +
+> +let
+> +  # syntax-highlighting is tagged Linux-only in nixpkgs but builds fine on macOS;
 
-https://github.com/naver/roma/compare/v1.5.6...v1.5.7 is ok
-
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+I've opened the PR for this I will tag you once it's complete
