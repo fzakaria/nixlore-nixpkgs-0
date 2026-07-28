@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2rayn: 7.24.1 -> 7.24.3
-Date: Tue, 28 Jul 2026 08:04:31 +0000
-Message-ID: <546225.merged.1785225871@nixpkgs.nixlore.dev>
-In-Reply-To: <546225@nixpkgs.nixlore.dev>
-References: <546225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] nixos-rebuild-ng: fix too long TMPDIR detection
+Date: Tue, 28 Jul 2026 08:08:32 +0000
+Message-ID: <546399.r4795177077@nixpkgs.nixlore.dev>
+In-Reply-To: <546399@nixpkgs.nixlore.dev>
+References: <546399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546225
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546399#pullrequestreview-4795177077
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c479ffc922681a4799d139ddd212b1f92d4b1d19.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
