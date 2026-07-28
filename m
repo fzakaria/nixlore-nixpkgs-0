@@ -1,15 +1,15 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {lixPackageSets.*.,}npb: init at 0-unstable-2026-07-27
-Date: Tue, 28 Jul 2026 19:14:05 +0000
-Message-ID: <546792.c5108619945@nixpkgs.nixlore.dev>
-In-Reply-To: <546792@nixpkgs.nixlore.dev>
-References: <546792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] grafana-loki: 3.7.3 -> 3.7.4
+Date: Tue, 28 Jul 2026 19:15:01 +0000
+Message-ID: <546789.merged.1785266101@nixpkgs.nixlore.dev>
+In-Reply-To: <546789@nixpkgs.nixlore.dev>
+References: <546789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546792#issuecomment-5108619945
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546789
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this PR @dtomvan! Yeah I think there are a couple things I'll want to tidy up first, and then do an actual release so we don't need to have a silly `0-unstable-*` version string in Nixpkgs. I'll get back to you this week hopefully.
+Merged into release-26.05 as 491017080cd1c0cfa49cc750ced39964490cdc4b.
