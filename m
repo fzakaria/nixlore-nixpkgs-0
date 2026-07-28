@@ -1,17 +1,41 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: fix build failure
-Date: Tue, 28 Jul 2026 19:13:58 +0000
-Message-ID: <546780.c5108618712@nixpkgs.nixlore.dev>
-In-Reply-To: <546780@nixpkgs.nixlore.dev>
-References: <546780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: 2.49.2 -> 2.53.1
+Date: Tue, 28 Jul 2026 19:14:03 +0000
+Message-ID: <546778.c5108619628@nixpkgs.nixlore.dev>
+In-Reply-To: <546778@nixpkgs.nixlore.dev>
+References: <546778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546780#issuecomment-5108618712
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546778#issuecomment-5108619628
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Remove fetchpatch from arguments.
+## `nixpkgs-review` result
 
-Good point, done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546778`
+Commit: `2ce1be73deb0badd3d6566fe8fed9b25c9432300`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codediff-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codediff-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codediff-nvim
