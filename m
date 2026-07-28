@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] grafana-loki: 3.7.3 -> 3.7.4
-Date: Tue, 28 Jul 2026 19:15:01 +0000
-Message-ID: <546789.merged.1785266101@nixpkgs.nixlore.dev>
-In-Reply-To: <546789@nixpkgs.nixlore.dev>
-References: <546789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {lixPackageSets.*.,}npb: init at 0-unstable-2026-07-27
+Date: Tue, 28 Jul 2026 19:17:21 +0000
+Message-ID: <546792.c5108650667@nixpkgs.nixlore.dev>
+In-Reply-To: <546792@nixpkgs.nixlore.dev>
+References: <546792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546789
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546792#issuecomment-5108650667
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 491017080cd1c0cfa49cc750ced39964490cdc4b.
+Okay! Also one thing I'd appreciate for a full release is shell completions, which is builtin to clap, so it shouldn't be much trouble :)
