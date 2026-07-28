@@ -1,38 +1,61 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "Gemefoll" <Gemefoll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ausaxs: 1.2.3 -> 1.2.8
-Date: Tue, 28 Jul 2026 06:21:40 +0000
-Message-ID: <546561.patch.465253e1a5b5@nixpkgs.nixlore.dev>
-In-Reply-To: <546561@nixpkgs.nixlore.dev>
-References: <546561@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_throne_1.1.2_=E2=86=92_1.2.1?=
+Date: Tue, 28 Jul 2026 06:21:44 +0000
+Message-ID: <546562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546561/commits/465253e1a5b5abb85d6280e9cc6063844bb2cbe0
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546562
+X-GitHub-Login: Gemefoll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/ausaxs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/au/ausaxs/package.nix b/pkgs/by-name/au/ausaxs/package.nix
-index 17d73244cb61..28c515891980 100644
---- a/pkgs/by-name/au/ausaxs/package.nix
-+++ b/pkgs/by-name/au/ausaxs/package.nix
-@@ -68,13 +68,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ausaxs";
--  version = "1.2.3";
-+  version = "1.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "AUSAXS";
-     repo = "AUSAXS";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-USu0/hfccEnwMccsyQDe1l2hQq9ISQe8WjdduaLJAqs=";
-+    hash = "sha256-elzkFzLyECiDuA8TokA8/wUYBZisKY1IRxQmikMn2f4=";
-   };
- 
-   patches = [ ./cmake-no-fetchcontent.patch ];
+- Unstable (26.11)
+
+### Package name
+
+throne
+
+### Upstream version
+
+1.2.1
+
+### Nixpkgs version
+
+1.1.2
+
+### Changelog
+
+https://github.com/throneproj/Throne/releases/tag/1.2.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@TomaSajt @Aleksanaa
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/546562
