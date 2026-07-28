@@ -1,47 +1,61 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonarr: 4.0.18.2971 -> 4.0.19.2979
-Date: Tue, 28 Jul 2026 13:58:18 +0000
-Message-ID: <546698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonarr: 4.0.18.2971 -> 4.0.19.2979
+Date: Tue, 28 Jul 2026 13:58:19 +0000
+Message-ID: <546698.patch.f688bfedb94d@nixpkgs.nixlore.dev>
+In-Reply-To: <546698@nixpkgs.nixlore.dev>
+References: <546698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546698/commits/f688bfedb94dd8b1f2df8f38a99f85e6ddf6d5a0
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546698
-base-commit: 274049b6565de9f5d6f0ed7aee933a2f1c3f25d8
+ pkgs/by-name/so/sonarr/package.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
+index eb437a1f8c82..a6d1a5c00089 100644
+--- a/pkgs/by-name/so/sonarr/package.nix
++++ b/pkgs/by-name/so/sonarr/package.nix
+@@ -21,7 +21,7 @@
+   applyPatches,
+ }:
+ let
+-  version = "4.0.18.2971";
++  version = "4.0.19.2979";
+   # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
+   # the already patched lockfile to `fetchYarnDeps`.
+   src = applyPatches {
+@@ -29,7 +29,7 @@ let
+       owner = "Sonarr";
+       repo = "Sonarr";
+       tag = "v${version}";
+-      hash = "sha256-83qbbBNk42KjKZNvYaAINoWZa3uEgaV0eveGl9dKTd8=";
++      hash = "sha256-hYO7I1zaBSYgobd8GvIx/sWyRzflXMFjnnPB21pm4wQ=";
+     };
+     postPatch = ''
+       mv src/NuGet.Config NuGet.Config
+@@ -39,6 +39,20 @@ let
+         --replace-fail 'IPNetwork' 'Microsoft.AspNetCore.HttpOverrides.IPNetwork'
+     '';
+     patches = lib.optionals (lib.versionOlder version "5.0") [
++      # Prerequisite for .NET 8 patches, some commits
++      # touching the same files have to be reverted
++      (fetchpatch {
++        name = "revert-ffprobe-bump";
++        url = "https://github.com/Sonarr/Sonarr/commit/34761ca2162eb45d1f207a097f0d546239665bfa.patch";
++        revert = true;
++        hash = "sha256-8DNXrWtaTwNthI4tCXIf9a3xF2dBwo7IPdbtGStFX50=";
++      })
++      (fetchpatch {
++        name = "revert-mailkit-bump";
++        url = "https://github.com/Sonarr/Sonarr/commit/0718ba00041bf2d74749dc246bc02ad0540ec24e.patch";
++        revert = true;
++        hash = "sha256-+S4bt5Ult48nwXXOhZ57UIOYg0sInZDlvBWeySZfGyY=";
++      })
+       # See https://github.com/Sonarr/Sonarr/issues/7442 and
+       # https://github.com/Sonarr/Sonarr/pull/7443.
+       # Unfortunately, the .NET 8 upgrade was only merged into the v5 branch,
