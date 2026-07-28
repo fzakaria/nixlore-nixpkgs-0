@@ -1,19 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-rebuild-ng: introduce option to use `nom`
-Date: Tue, 28 Jul 2026 13:05:08 +0000
-Message-ID: <546382.c5104509418@nixpkgs.nixlore.dev>
-In-Reply-To: <546382@nixpkgs.nixlore.dev>
-References: <546382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] courier-prime: fix version, switch to finalAttrs, use fetchFromGitHub
+Date: Tue, 28 Jul 2026 13:09:16 +0000
+Message-ID: <546504.rc3665746683@nixpkgs.nixlore.dev>
+In-Reply-To: <546504.rc3663940709@nixpkgs.nixlore.dev>
+References: <546504@nixpkgs.nixlore.dev> <546504.rc3663940709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546382#issuecomment-5104509418
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546504#discussion_r3665746683
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In general I don't like to have the behavior of a tool to change accordingly to "if I have something in my environment or not", especially without a way to force it out (or even in, because then it is difficult to test and figure out issues).
+> diff --git a/pkgs/by-name/co/courier-prime/package.nix b/pkgs/by-name/co/courier-prime/package.nix
 
-I guess there is prior art from nixpkgs-review for this.
-
-I think opt-in would also be fine if it is discoverable via a nixos option.
+@Sigmanificient TIL. Thanks!.
