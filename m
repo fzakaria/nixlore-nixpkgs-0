@@ -1,39 +1,51 @@
-From: "kilyanni" <github@nkilian.org>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypng: 0.20231004.0 -> 0.20250521.0
-Date: Tue, 28 Jul 2026 08:58:36 +0000
-Message-ID: <546597.patch.716dc3f0a527@nixpkgs.nixlore.dev>
-In-Reply-To: <546597@nixpkgs.nixlore.dev>
-References: <546597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pam: make lastlog optional by default
+Date: Tue, 28 Jul 2026 09:01:17 +0000
+Message-ID: <546598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546597/commits/716dc3f0a527b0335f55dacf4a12c6325b7d7067
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546598
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pypng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If the disk is full, it will block *all* logins including root. So make it optional by default, so a disk failure doesn't soft brick the system.
 
-diff --git a/pkgs/development/python-modules/pypng/default.nix b/pkgs/development/python-modules/pypng/default.nix
-index d618e3266bde..2652f45d43cd 100644
---- a/pkgs/development/python-modules/pypng/default.nix
-+++ b/pkgs/development/python-modules/pypng/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pypng";
--  version = "0.20231004.0";
-+  version = "0.20250521.0";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "drj11";
-     repo = "pypng";
-     tag = "pypng-${version}";
--    hash = "sha256-xNUI3yGfwmaccCxgljIZzgJ6YgNxcuOzCXDE7RFJP2I=";
-+    hash = "sha256-Q1LXSHMM6pUKM0ZiuS1nYnlR4QKmXcN/K4raXTHr0Tg=";
-   };
- 
-   build-system = [ setuptools ];
+Setting required to true makes it required again.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546598
+base-commit: d67a1ddd7bf2e53986c82c57f75a6cbbf26b05f3
