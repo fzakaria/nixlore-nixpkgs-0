@@ -1,17 +1,17 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ONLYOFFICE DesktopEditors: updates
-Date: Tue, 28 Jul 2026 05:59:44 +0000
-Message-ID: <526315.r4794247564@nixpkgs.nixlore.dev>
-In-Reply-To: <526315@nixpkgs.nixlore.dev>
-References: <526315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{greetd, ly}: substack login in PAM
+Date: Tue, 28 Jul 2026 20:33:51 +0000
+Message-ID: <526154.c5109378187@nixpkgs.nixlore.dev>
+In-Reply-To: <526154@nixpkgs.nixlore.dev>
+References: <526154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526315#pullrequestreview-4794247564
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526154#issuecomment-5109378187
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Steinhagen <Steinhagen@users.noreply.github.com>
+https://discourse.nixos.org/t/fprintauth-in-greetd-suddenly-enabled-even-after-disabling-it-in-my-config/79211/3
