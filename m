@@ -1,51 +1,64 @@
-From: "CodeF53" <CodeF53@users.noreply.github.com>
+From: "Cassie" <37855219+CodeF53@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] readium: init at 0.10.1
-Date: Tue, 28 Jul 2026 02:31:48 +0000
-Message-ID: <546525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] readium: init at 0.10.1
+Date: Tue, 28 Jul 2026 02:31:49 +0000
+Message-ID: <546525.patch.e3da729836e8@nixpkgs.nixlore.dev>
+In-Reply-To: <546525@nixpkgs.nixlore.dev>
+References: <546525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546525/commits/e3da729836e88ef0f786b62fcc254b0ea037fd53
 X-GitHub-Login: CodeF53
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[readium](https://github.com/readium/cli) is a utility for easily interacting with publication files.
-
-No AI was used writing/testing this derivation.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546525
-base-commit: e4aa6281c94ea4079f28fa92661e162903c54b56
+ pkgs/by-name/re/readium/package.nix | 39 +++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/re/readium/package.nix
+
+diff --git a/pkgs/by-name/re/readium/package.nix b/pkgs/by-name/re/readium/package.nix
+new file mode 100644
+index 000000000000..2d312ed259d5
+--- /dev/null
++++ b/pkgs/by-name/re/readium/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++}:
++buildGoModule (finalAttrs: {
++  pname = "readium";
++  version = "0.10.1";
++  __structuredAttrs = true;
++  __darwinAllowLocalNetworking = true;
++
++  src = fetchFromGitHub {
++    owner = "readium";
++    repo = "cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-1MavPoM84W2mA5wKpxJkfoHLAsiTXapc1aRZ+jnnXvs=";
++  };
++
++  vendorHash = "sha256-7hWl7OPqFuEhnIn1oBI8kMcXwkhqTLkOV/NBQUoqqSQ=";
++
++  ldflags = [ "-X=github.com/readium/cli/internal/version.Version=v${finalAttrs.version}" ];
++
++  postInstall = ''
++    mv $out/bin/cmd $out/bin/readium
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  meta = {
++    description = "CLI utility with support for a wide range of commands for ebooks, comics and audiobooks";
++    homepage = "https://github.com/readium/cli/";
++    changelog = "https://github.com/readium/cli/blob/develop/CHANGELOG.MD";
++    license = lib.licenses.bsd3;
++    mainProgram = "readium";
++    maintainers = with lib.maintainers; [ CodeF53 ];
++  };
++})
