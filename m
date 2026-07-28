@@ -1,17 +1,15 @@
-From: "lunaticabs" <lunaticabs@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mat4py: init at 0.6.0
-Date: Wed, 22 Jul 2026 10:42:53 +0000
-Message-ID: <454464.c5044841805@nixpkgs.nixlore.dev>
-In-Reply-To: <454464@nixpkgs.nixlore.dev>
-References: <454464@nixpkgs.nixlore.dev>
+Subject: Re: framac: ivette cannot be initialized
+Date: Tue, 28 Jul 2026 16:48:07 +0000
+Message-ID: <454211.c5107098832@nixpkgs.nixlore.dev>
+In-Reply-To: <454211@nixpkgs.nixlore.dev>
+References: <454211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/454464#issuecomment-5044841805
-X-GitHub-Login: lunaticabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/454211#issuecomment-5107098832
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The upstream repository was archived on Dec 12, 2025. We could still package it, if it is feature complete. What do you think?
-
-I'm not working on or using this package recently, so I have no idea.
+Fixed in https://github.com/NixOS/nixpkgs/pull/512924.
