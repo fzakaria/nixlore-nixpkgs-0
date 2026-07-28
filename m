@@ -1,48 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostfolio: 3.29.0 -> 3.35.0
-Date: Tue, 28 Jul 2026 11:54:57 +0000
-Message-ID: <546643.patch.b8d2a65c576d@nixpkgs.nixlore.dev>
-In-Reply-To: <546643@nixpkgs.nixlore.dev>
-References: <546643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3packages.emmiai-noether: fix build
+Date: Tue, 28 Jul 2026 11:56:01 +0000
+Message-ID: <546644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546643/commits/b8d2a65c576d8a3444e140aa77374a3d27a13b15
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546644
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ba0ebacc98183f33b556ecbf450793e1ab58b6c)
----
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index 19d8af496cb4..27fc79a78ad7 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -12,13 +12,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "ghostfolio";
--  version = "3.29.0";
-+  version = "3.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = finalAttrs.version;
--    hash = "sha256-fmYE942D91beGxCnJ5Kc8fdLbsgu9/VWe+9Gd/dMYIs=";
-+    hash = "sha256-2HaEee3NZ24ZR+NGodlMgMspC5lhZLXY6jfwiGgJG3A=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
-     '';
-   };
- 
--  npmDepsHash = "sha256-DqPCKW5axDToe0iboe9MF6ea4TNif3Oo5jOzWlMnQas=";
-+  npmDepsHash = "sha256-5afjokIgi7ofNRG013irUtpmcUcScFUI+Uy0igjpCmw=";
- 
-   postPatch = ''
-     substituteInPlace replace.build.mjs \
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546644
+base-commit: 6f5d580f9bdf5e552d4e10ba488d1ff8b4edd01f
