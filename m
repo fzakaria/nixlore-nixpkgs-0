@@ -1,15 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Vagahbond" <Vagahbond@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-with-addons: avoid empty path segment in `LD_LIBRARY_PATH`
-Date: Tue, 28 Jul 2026 00:51:18 +0000
-Message-ID: <545592.r4792764999@nixpkgs.nixlore.dev>
-In-Reply-To: <545592@nixpkgs.nixlore.dev>
-References: <545592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] n8n: 2.28.6 -> 2.31.4
+Date: Tue, 28 Jul 2026 01:31:00 +0000
+Message-ID: <545636.c5098830207@nixpkgs.nixlore.dev>
+In-Reply-To: <545636@nixpkgs.nixlore.dev>
+References: <545636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545592#pullrequestreview-4792764999
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545636#issuecomment-5098830207
+X-GitHub-Login: Vagahbond
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Has this possibly created hash mismatch for anyone ?
