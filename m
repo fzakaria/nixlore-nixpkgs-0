@@ -1,67 +1,32 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "Yohann Boniface" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] courier-prime: fix version, various
-Date: Tue, 28 Jul 2026 00:51:48 +0000
-Message-ID: <546504.patch.4406f77ab666@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] courier-prime: set __structuredAttrs & strictDeps
+Date: Tue, 28 Jul 2026 00:51:49 +0000
+Message-ID: <546504.patch.421077cca8b5@nixpkgs.nixlore.dev>
 In-Reply-To: <546504@nixpkgs.nixlore.dev>
 References: <546504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546504/commits/4406f77ab66659bbdc49c2250968d92f04b161dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546504/commits/421077cca8b57c3e5e62c91d2253772a307124d1
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- switch to finalAttrs
-- use fetchFromGitHub
-- use installFonts
+Co-authored-by: SandaruKasa <SandaruKasa@ya.ru>
 ---
- pkgs/by-name/co/courier-prime/package.nix | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ pkgs/by-name/co/courier-prime/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/co/courier-prime/package.nix b/pkgs/by-name/co/courier-prime/package.nix
-index 420801623a79..7cad56151d2f 100644
+index 7cad56151d2f..3774aa31fe09 100644
 --- a/pkgs/by-name/co/courier-prime/package.nix
 +++ b/pkgs/by-name/co/courier-prime/package.nix
-@@ -1,24 +1,25 @@
- {
-   lib,
-   stdenvNoCC,
--  fetchzip,
-+  fetchFromGitHub,
-+  installFonts,
- }:
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -9,6 +9,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "courier-prime";
--  version = "unstable-2019-12-05";
-+  version = "0-unstable-2019-11-20";
+   version = "0-unstable-2019-11-20";
  
--  src = fetchzip {
--    url = "https://github.com/quoteunquoteapps/CourierPrime/archive/7f6d46a766acd9391d899090de467c53fd9c9cb0/courier-prime-${version}.zip";
-+  src = fetchFromGitHub {
-+    owner = "quotunquoteapps";
-+    repo = "CourierPrime";
-+    rev = "7f6d46a766acd9391d899090de467c53fd9c9cb0";
-     hash = "sha256-pMFZpytNtgoZrBj2Gj8SgJ0Lab8uVY5aQtcO2lFbHj4=";
-   };
- 
--  installPhase = ''
--    runHook preInstall
-+  nativeBuildInputs = [ installFonts ];
- 
--    install -m444 -Dt $out/share/fonts/truetype fonts/ttf/*.ttf
--
--    runHook postInstall
-+  postInstall = ''
-+    installFonts ttf $out/share/fonts/truetype
-   '';
- 
-   meta = {
-@@ -28,4 +29,4 @@ stdenvNoCC.mkDerivation rec {
-     maintainers = [ lib.maintainers.austinbutler ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
++  __structuredAttrs = true;
++  strictDeps = true;
+   src = fetchFromGitHub {
+     owner = "quotunquoteapps";
+     repo = "CourierPrime";
