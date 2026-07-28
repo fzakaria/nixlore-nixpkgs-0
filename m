@@ -1,16 +1,30 @@
-From: "LuminarLeaf" <LuminarLeaf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 29.35.2 -> 29.37.0
-Date: Tue, 28 Jul 2026 09:03:57 +0000
-Message-ID: <546286.r4795601124@nixpkgs.nixlore.dev>
-In-Reply-To: <546286@nixpkgs.nixlore.dev>
-References: <546286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komari-agent: 1.2.13 -> 1.2.60
+Date: Tue, 28 Jul 2026 09:06:19 +0000
+Message-ID: <546273.c5102133720@nixpkgs.nixlore.dev>
+In-Reply-To: <546273@nixpkgs.nixlore.dev>
+References: <546273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546286#pullrequestreview-4795601124
-X-GitHub-Login: LuminarLeaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546273#issuecomment-5102133720
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/JanDeDobbeleer/oh-my-posh/releases/tag/v29.37.0
-new update
+@mlyxshi wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mlyxshi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mlyxshi is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
