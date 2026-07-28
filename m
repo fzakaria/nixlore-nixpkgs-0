@@ -1,49 +1,62 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uu-shadow: init at 0.6.0
-Date: Tue, 28 Jul 2026 11:29:00 +0000
-Message-ID: <546635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uu-shadow: init at 0.6.0
+Date: Tue, 28 Jul 2026 11:29:01 +0000
+Message-ID: <546635.patch.1050d458fe13@nixpkgs.nixlore.dev>
+In-Reply-To: <546635@nixpkgs.nixlore.dev>
+References: <546635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546635/commits/1050d458fe1395326ad556b3c3e23d41a23b9955
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/uutils/shadow
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546635
-base-commit: 27347cc2965498fa03393739031c9ef8ecd72c0a
+ pkgs/by-name/uu/uu-shadow/package.nix | 37 +++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/uu/uu-shadow/package.nix
+
+diff --git a/pkgs/by-name/uu/uu-shadow/package.nix b/pkgs/by-name/uu/uu-shadow/package.nix
+new file mode 100644
+index 000000000000..fc533c15f947
+--- /dev/null
++++ b/pkgs/by-name/uu/uu-shadow/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++  libxcrypt,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "uu-shadow";
++  version = "0.6.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "uutils";
++    repo = "shadow";
++    tag = finalAttrs.version;
++    hash = "sha256-yvLvm4vBnbHgBHSy/mX0YMCt+5u33mCbSJ9EtYMLIcU=";
++  };
++
++  cargoHash = "sha256-mnNpLf27Vqhjb8/oebjRRpcy2BJvMWPC3mcbjXJlMRA=";
++
++  buildInputs = [ libxcrypt ];
++
++  cargoBuildFlags = [ "--workspace" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Memory-safe Rust reimplementation of Linux shadow-utils";
++    homepage = "https://github.com/uutils/shadow";
++    license = lib.licenses.mit;
++    mainProgram = "shadow-rs";
++    maintainers = with lib.maintainers; [ kyehn ];
++    platforms = lib.platforms.linux;
++  };
++})
