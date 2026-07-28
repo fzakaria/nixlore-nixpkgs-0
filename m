@@ -1,19 +1,23 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.metbrewer: init at 0-unstable-2025-01-03
-Date: Tue, 28 Jul 2026 09:17:58 +0000
-Message-ID: <536963.rc3664295250@nixpkgs.nixlore.dev>
-In-Reply-To: <536963.patch.19f506216e3d@nixpkgs.nixlore.dev>
-References: <536963@nixpkgs.nixlore.dev> <536963.patch.19f506216e3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Nominatim import / replicate / update mechanism
+Date: Tue, 28 Jul 2026 10:17:02 +0000
+Message-ID: <536923.rc3664677005@nixpkgs.nixlore.dev>
+In-Reply-To: <536923.rc3600973552@nixpkgs.nixlore.dev>
+References: <536923@nixpkgs.nixlore.dev> <536923.rc3600973552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536963#discussion_r3664295250
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536923#discussion_r3664677005
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/metbrewer/default.nix b/pkgs/development/python-modules/metbrewer/default.nix
+> diff --git a/nixos/modules/services/search/nominatim.nix b/nixos/modules/services/search/nominatim.nix
+> @@ -72,6 +73,89 @@ in
+>        };
+>      };
+>  
+> +    maps = lib.mkOption {
 
-```suggestion
-    description = "Palettes inspired by works at the Metropolitan Museum of Art in New York";
-```
+1. it's `maps` not `map`. would that be `mapsData` or `mapData`? One can configure multiple maps here.
+2. Maybe this is pedantic, but it's not the data we're setting in this option, but the source where one can get the data.
