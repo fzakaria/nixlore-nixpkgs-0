@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.ariadne: fix build
+Subject: Re: [PATCH 0/1] kubectl-rabbitmq: 2.22.1 -> 2.22.3
 Date: Tue, 28 Jul 2026 20:46:12 +0000
-Message-ID: <546585.merged.1785271572@nixpkgs.nixlore.dev>
-In-Reply-To: <546585@nixpkgs.nixlore.dev>
-References: <546585@nixpkgs.nixlore.dev>
+Message-ID: <546765.merged.1785271572@nixpkgs.nixlore.dev>
+In-Reply-To: <546765@nixpkgs.nixlore.dev>
+References: <546765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546585
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546765
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c94a13146012183e4129efe3277fbc66c9bdd7e.
+Merged into master as 2f91bbf8231e138b59f1886b7112cf03d3e02918.
