@@ -1,18 +1,33 @@
-From: "indium114" <indium114@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh-unwrapped: 4.4.1 -> 4.4.2
-Date: Tue, 28 Jul 2026 19:08:21 +0000
-Message-ID: <546732.c5108564494@nixpkgs.nixlore.dev>
-In-Reply-To: <546732@nixpkgs.nixlore.dev>
-References: <546732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] grafana-loki: 3.7.3 -> 3.7.4
+Date: Tue, 28 Jul 2026 19:09:08 +0000
+Message-ID: <546789.r4800969217@nixpkgs.nixlore.dev>
+In-Reply-To: <546789@nixpkgs.nixlore.dev>
+References: <546789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546732#issuecomment-5108564494
-X-GitHub-Login: indium114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546789#pullrequestreview-4800969217
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> package name is `nh-unwrapped`, not `nh`.
+Approved.
 
-Updated the PR title (:
-Should I redo the commit message and force-push, or is it fine as-is?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546789 --additional-package grafana-loki.tests`
+Commit: `4816172b2e07b41c0b7f6509453e54c612ac8ed2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- grafana-loki
+- grafana-loki.tests.loki
+- grafana-loki.tests.version
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
