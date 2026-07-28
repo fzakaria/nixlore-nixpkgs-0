@@ -1,21 +1,19 @@
-From: "Sighery" <Sighery@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/syncthing-relay: Support private relays
-Date: Tue, 28 Jul 2026 17:47:55 +0000
-Message-ID: <541149.c5107712686@nixpkgs.nixlore.dev>
-In-Reply-To: <541149@nixpkgs.nixlore.dev>
-References: <541149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/music-assistant: do not loose --config default flag when supplying custom flags via extraOptions
+Date: Tue, 28 Jul 2026 19:16:53 +0000
+Message-ID: <541175.r4801027421@nixpkgs.nixlore.dev>
+In-Reply-To: <541175@nixpkgs.nixlore.dev>
+References: <541175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541149#issuecomment-5107712686
-X-GitHub-Login: Sighery
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541175#pullrequestreview-4801027421
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Although I am unfamiliar with the `/nixos/modules/services/networking/jigasi.nix` security requirements, expanding secrets in CLI arguments leaks local credentials. Whether this should be ignored depends on the use case.
+What you are suggesting is a different interpretation of the option but with worse documentation (implicit behavior). It does not remove the ambiguity.
 
-Yes, I agree, and I have previously attached a screenshot that shows how `token` will show up in plain text when doing `sudo systemctl status syncthing-relay.service`. However, if you follow the rest of the comments, I have mentioned that the syncthing-relay codebase has **no** other method to pass or provide this value other than through a CLI flag, and I have also linked exactly where in the syncthing-relay Go codebase this value is parsed.
+Would you mind trying to argue for your change? Because I am not convinced yet.
 
-I have also mentioned that for a client to connect to a private relay, they need to hardcode the token, in plain text, in the relay connection URI. It's for this reason I concluded that turning this token into a proper secret that integrates nicely with NixOS and doesn't leak to the store or in the Systemd logs would require extensive changes to the Syncthing codebase, which is a huge undertaking that I simply do not have the time for right now.
-
-If anyone more knowledgeable on Nix or Systemd has an idea of how to secure this value without committing to a lengthy period of learning Syncthing's codebase and making PRs to turn the token into a proper secret, I am willing to try it.
+If you are trying to make this clearer and point users to `options.services.music-assistant.extraOptions.default`, you could update the example (and description) to use (or mention) `options.services.music-assistant.extraOptions.default` instead.
