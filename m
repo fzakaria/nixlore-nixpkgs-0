@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch-geometric: 2.8.0 -> 2.8.0.post1
-Date: Tue, 28 Jul 2026 19:59:57 +0000
-Message-ID: <546564.r4801341300@nixpkgs.nixlore.dev>
-In-Reply-To: <546564@nixpkgs.nixlore.dev>
-References: <546564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-mcp-server: 1.6.0 -> 1.7.0
+Date: Tue, 28 Jul 2026 20:00:41 +0000
+Message-ID: <546568.r4801346128@nixpkgs.nixlore.dev>
+In-Reply-To: <546568@nixpkgs.nixlore.dev>
+References: <546568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546564#pullrequestreview-4801341300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546568#pullrequestreview-4801346128
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
