@@ -1,17 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buck2: add cbarrete as maintainer
-Date: Tue, 28 Jul 2026 16:29:26 +0000
-Message-ID: <546487.r4799643148@nixpkgs.nixlore.dev>
-In-Reply-To: <546487@nixpkgs.nixlore.dev>
-References: <546487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shogihome: 1.28.0 -> 1.28.1
+Date: Tue, 28 Jul 2026 16:31:32 +0000
+Message-ID: <546337.c5106929225@nixpkgs.nixlore.dev>
+In-Reply-To: <546337@nixpkgs.nixlore.dev>
+References: <546337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546487#pullrequestreview-4799643148
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546337#issuecomment-5106929225
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I've submitted a refinement for the updater: https://github.com/NixOS/nixpkgs/pull/546746
 
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+However, I'm keeping this PR open for now because upstream [plans](https://github.com/sunfish-shogi/shogihome/issues/1704#issuecomment-5105936699) to officially release 1.28.1.
