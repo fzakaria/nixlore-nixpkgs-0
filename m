@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioghost: 0.4.19 -> 0.4.21
-Date: Tue, 28 Jul 2026 19:43:17 +0000
-Message-ID: <546279.r4801224648@nixpkgs.nixlore.dev>
-In-Reply-To: <546279@nixpkgs.nixlore.dev>
-References: <546279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.gpsp: 0-unstable-2026-06-29 -> 0-unstable-2026-07-21
+Date: Tue, 28 Jul 2026 19:44:20 +0000
+Message-ID: <546298.r4801232143@nixpkgs.nixlore.dev>
+In-Reply-To: <546298@nixpkgs.nixlore.dev>
+References: <546298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546279#pullrequestreview-4801224648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546298#pullrequestreview-4801232143
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
