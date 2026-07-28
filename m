@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-completion-sync: 0.4.0 -> 0.4.1
-Date: Tue, 28 Jul 2026 22:16:50 +0000
-Message-ID: <546848.patch.991c4b3aa56e@nixpkgs.nixlore.dev>
-In-Reply-To: <546848@nixpkgs.nixlore.dev>
-References: <546848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comfortaa: modernize
+Date: Tue, 28 Jul 2026 22:19:34 +0000
+Message-ID: <546831.c5110276780@nixpkgs.nixlore.dev>
+In-Reply-To: <546831@nixpkgs.nixlore.dev>
+References: <546831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546848/commits/991c4b3aa56eaf0a207e05552c1bf4837ac8ff0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546831#issuecomment-5110276780
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh-completion-sync/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zs/zsh-completion-sync/package.nix b/pkgs/by-name/zs/zsh-completion-sync/package.nix
-index fde4c3bb8522..7884b3ef7690 100644
---- a/pkgs/by-name/zs/zsh-completion-sync/package.nix
-+++ b/pkgs/by-name/zs/zsh-completion-sync/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "zsh-completion-sync";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "BronzeDeer";
-     repo = "zsh-completion-sync";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-GMZ0W8d0Qd5EhrwA/SkeOqDzoUchxDermcTR0iKYP8M=";
-+    sha256 = "sha256-1EzK6FeTBpierHP9/rfU6ZZJN0xlzhz3QCB9Uq1sZ1k=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 546831`
+Commit: [`e96be01ce2c31f77780b52c62d253c411c79c764`](https://github.com/NixOS/nixpkgs/commit/e96be01ce2c31f77780b52c62d253c411c79c764) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e96be01ce2c31f77780b52c62d253c411c79c764..pull/546831/head))
+Merge: [`c20d9cf03e86e1d6c0e50a1b007f47aa686fa5a6`](https://github.com/NixOS/nixpkgs/commit/c20d9cf03e86e1d6c0e50a1b007f47aa686fa5a6)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/30403857187/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- comfortaa
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- comfortaa
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- comfortaa
