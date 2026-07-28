@@ -1,45 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: avoid massive chain of optionalAttrs
-Date: Tue, 28 Jul 2026 14:26:49 +0000
-Message-ID: <542082.c5105430473@nixpkgs.nixlore.dev>
-In-Reply-To: <542082@nixpkgs.nixlore.dev>
-References: <542082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dawarich: 1.9.2 -> 1.10.1
+Date: Tue, 28 Jul 2026 14:46:46 +0000
+Message-ID: <542171.merged.1785250006@nixpkgs.nixlore.dev>
+In-Reply-To: <542171@nixpkgs.nixlore.dev>
+References: <542171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542082#issuecomment-5105430473
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542171
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this translate to a measurable difference in evaluation speed though? I've usually struggled to measure a significant difference since haskellPackages is so bottlenecked on the parser.
-
-In my testing, not massively, but I'd prefer to land these kinds of cleanups for the memory wins. I can introduce a local function (`nullUnless`, `maybeAttr`, `ifArgument`, etc) for readability purposes. I tried setting the attributes like this, since we have `__ignoreNulls = true` in `stdenv.mkDerivation`:
-
-```nix
-    # all of these args default to null, and stdenv.mkDerivation ignores null attributes
-    inherit
-      sourceRoot
-      setSourceRoot
-      preCompileBuildDriver
-      postCompileBuildDriver
-      preUnpack
-      postUnpack
-      patches
-      patchPhase
-      preConfigure
-      postConfigure
-      preBuild
-      postBuild
-      preCheck
-      postCheck
-      preHaddock
-      postHaddock
-      preInstall
-      postInstall
-      preFixup
-      postFixup
-      ;
-```
-
-But it means we still have to allocate each attribute in the intermediary attrset, and is a memory regression.
+Merged into master as 7abd4f30d7991e60dea35ede95450dd74b4413e0.
