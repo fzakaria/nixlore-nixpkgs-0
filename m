@@ -1,15 +1,17 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watt: 1.2.0 -> 1.4.0
-Date: Tue, 28 Jul 2026 15:55:51 +0000
-Message-ID: <546739.c5106485295@nixpkgs.nixlore.dev>
-In-Reply-To: <546739@nixpkgs.nixlore.dev>
-References: <546739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains.*: Make libraries for jcef plugin available
+Date: Tue, 28 Jul 2026 15:56:04 +0000
+Message-ID: <546636.r4799313614@nixpkgs.nixlore.dev>
+In-Reply-To: <546636@nixpkgs.nixlore.dev>
+References: <546636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546739#issuecomment-5106485295
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546636#pullrequestreview-4799313614
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NotAShelf @Soliprem hi :3c
+Changes requested.
+
+see above
