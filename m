@@ -1,95 +1,54 @@
-From: "yasunori0418" <yasunori.kirin0418@gmail.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sara: init at 0.12.1
-Date: Tue, 28 Jul 2026 17:27:50 +0000
-Message-ID: <546763.patch.debcfb756010@nixpkgs.nixlore.dev>
-In-Reply-To: <546763@nixpkgs.nixlore.dev>
-References: <546763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dawarich: 1.10.1 -> 1.10.3; fix CVE-2026-66066
+Date: Tue, 28 Jul 2026 17:28:19 +0000
+Message-ID: <546764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546763/commits/debcfb756010bc1fa7d91d6a9011b7e6f72aafdc
-X-GitHub-Login: yasunori0418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546764
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SARA manages architecture documents and requirements as an interconnected
-knowledge graph, using plain Markdown files with YAML frontmatter as the
-single source of truth for traceability between requirements, design and
-implementation.
+https://github.com/Freika/dawarich/releases/tag/1.10.2
+https://github.com/Freika/dawarich/releases/tag/1.10.3
 
-The repository is a Cargo workspace tagging sara-cli, sara-core and
-sara-mcp separately; this packages the CLI, which provides the sara
-binary and embeds the MCP server as `sara mcp`.
+Addresses https://github.com/rails/rails/security/advisories/GHSA-xr9x-r78c-5hrm (1.10.3 adds https://github.com/Freika/dawarich/blob/1.10.3/config/application.rb#L23). Bumped rails as well just as a precaution.
 
-https://github.com/cledouarec/sara/blob/sara-cli-v0.12.1/sara-cli/CHANGELOG.md
+Part of #547144
 
-Assisted-by: Claude Code (Opus 5)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/sa/sara/package.nix | 58 ++++++++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/sa/sara/package.nix
-
-diff --git a/pkgs/by-name/sa/sara/package.nix b/pkgs/by-name/sa/sara/package.nix
-new file mode 100644
-index 000000000000..963789c09ea4
---- /dev/null
-+++ b/pkgs/by-name/sa/sara/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  git,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "sara";
-+  version = "0.12.1";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cledouarec";
-+    repo = "sara";
-+    tag = "sara-cli-v${finalAttrs.version}";
-+    hash = "sha256-/Y19bcMeRy0cFoKI5p7ByqDcVL2wWQJFGn+vuyzu/UA=";
-+  };
-+
-+  cargoHash = "sha256-1R0fIzj0O8RBzEMicyqKrnk9MhG/LEUSJPzDKglQqXM=";
-+
-+  # The CLI integration tests shell out to `git` to build fixture repositories.
-+  nativeCheckInputs = [ git ];
-+
-+  checkFlags = [
-+    # Asserts that the working directory is a git repository, which only holds
-+    # when running from an upstream checkout rather than an unpacked tarball.
-+    "--skip=repository::git::tests::test_is_git_repo"
-+  ];
-+
-+  # buildRustPackage sets RUST_LOG to an empty string, which
-+  # EnvFilter::try_from_default_env() accepts as an empty filter and silences
-+  # the warnings the stderr logging tests assert on.
-+  preCheck = ''
-+    unset RUST_LOG
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      # sara-cli, sara-core and sara-mcp are tagged separately in this
-+      # repository, only follow the CLI which provides the `sara` binary.
-+      "--version-regex"
-+      "sara-cli-v([0-9.]+)"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Manage architecture documents and requirements as a knowledge graph";
-+    homepage = "https://embedded-leadership.com/projects/sara/";
-+    changelog = "https://github.com/cledouarec/sara/blob/sara-cli-v${finalAttrs.version}/sara-cli/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ yasunori0418 ];
-+    mainProgram = "sara";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/546764
+base-commit: 6633d90262032709f79ce4f38d5ea62c16897ffc
