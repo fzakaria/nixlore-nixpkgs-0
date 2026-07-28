@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trdl-client: 0.12.3 -> 0.13.0
-Date: Tue, 28 Jul 2026 18:55:33 +0000
-Message-ID: <546788.patch.52a4f7250c44@nixpkgs.nixlore.dev>
-In-Reply-To: <546788@nixpkgs.nixlore.dev>
-References: <546788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] grafana-loki: 3.7.3 -> 3.7.4
+Date: Tue, 28 Jul 2026 18:58:43 +0000
+Message-ID: <546789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546788/commits/52a4f7250c443f21d1d7d661a2b9ca10906bf15c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546789
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trdl-client/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #545360.
 
-diff --git a/pkgs/by-name/tr/trdl-client/package.nix b/pkgs/by-name/tr/trdl-client/package.nix
-index b20be5006acd..7a464b668b0a 100644
---- a/pkgs/by-name/tr/trdl-client/package.nix
-+++ b/pkgs/by-name/tr/trdl-client/package.nix
-@@ -6,18 +6,18 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "trdl-client";
--  version = "0.12.3";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "trdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RKFfljYRVEmfGTX3kqmSm6SDz5i3v0mX/bnSSPj8/ZI=";
-+    hash = "sha256-h7L8oe8SbXa0PSAizxpUfkyXW9pm9AX1A7+OkyDZugg=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/client";
- 
--  vendorHash = "sha256-veSgWyk1ytHRNHuuZJBV+1rqGDsdEb01CImm+EexFCk=";
-+  vendorHash = "sha256-x4P9/BKS+tSHs2/DzeJ3qixs+nsJZOw9dXlQd3LmDNM=";
- 
-   subPackages = [ "cmd/trdl" ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546789
+base-commit: fa1d1de28f265e5c20599ea24b577c19e811c9d8
