@@ -1,17 +1,17 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh-unwrapped: 4.4.1 -> 4.4.2
-Date: Tue, 28 Jul 2026 19:37:15 +0000
-Message-ID: <546732.r4801181087@nixpkgs.nixlore.dev>
-In-Reply-To: <546732@nixpkgs.nixlore.dev>
-References: <546732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyena: drop
+Date: Tue, 28 Jul 2026 19:39:00 +0000
+Message-ID: <546696.r4801194733@nixpkgs.nixlore.dev>
+In-Reply-To: <546696@nixpkgs.nixlore.dev>
+References: <546696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546732#pullrequestreview-4801181087
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546696#pullrequestreview-4801194733
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
