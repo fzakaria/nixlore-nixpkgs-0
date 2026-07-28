@@ -1,27 +1,27 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gladtex: unstable-2023-01-22->4.0
-Date: Tue, 28 Jul 2026 13:00:26 +0000
-Message-ID: <546510.rc3665687168@nixpkgs.nixlore.dev>
-In-Reply-To: <546510.rc3664353896@nixpkgs.nixlore.dev>
-References: <546510@nixpkgs.nixlore.dev> <546510.rc3664353896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild-ng: introduce option to use `nom`
+Date: Tue, 28 Jul 2026 13:03:04 +0000
+Message-ID: <546382.rc3665704495@nixpkgs.nixlore.dev>
+In-Reply-To: <546382.rc3665607773@nixpkgs.nixlore.dev>
+References: <546382@nixpkgs.nixlore.dev> <546382.rc3665607773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546510#discussion_r3665687168
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546382#discussion_r3665704495
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/gladtex/package.nix b/pkgs/by-name/gl/gladtex/package.nix
-> @@ -4,16 +4,16 @@
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+> @@ -51,6 +52,19 @@
 > [...]
->  
->    src = fetchFromGitHub {
->      owner = "humenda";
->      repo = "GladTeX";
-> -    rev = "f84e63836622ff1325dfddc7c5649f11a795afa0";
-> -    sha256 = "sha256-B5sNEmLO4iIJRDgcPhr9LFKV77dPJws8ITNz4R+FE08=";
-> +    tag = "v${finalAttrs.version}";
-> +    sha256 = "sha256-z8DZxQRLibEHdMAR8S4Gz1rwBqXXwkd25scUNbBHs2g=";
+> +def ambient_nom_available_as(nom_cmd: str) -> bool:
+> +    """Detect nix-output-monitor in the ambient environment.
+> +
+> +    nix-output-monitor is never a dependency of this package; it is only
+> +    picked up when it is already in PATH, and only when stderr is a terminal
+> +    (it draws its build tree there).
+> +    """
+> +    use_nom = sys.stderr.isatty() and shutil.which(nom_cmd) is not None
 
-Missed this, thanks.
+I don’t think it does. Running nom on a non-tty is really not sensible it uses much more control codes than just colors. It’s close to an ncurses application.
