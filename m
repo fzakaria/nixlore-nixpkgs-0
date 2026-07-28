@@ -1,13 +1,13 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "sshine" <sshine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hk: add git to nativeCheckInputs, add sshine to maintainers
-Date: Tue, 28 Jul 2026 13:24:34 +0000
-Message-ID: <546621.rc3665857194@nixpkgs.nixlore.dev>
-In-Reply-To: <546621.patch.35bda50e75d4@nixpkgs.nixlore.dev>
-References: <546621@nixpkgs.nixlore.dev> <546621.patch.35bda50e75d4@nixpkgs.nixlore.dev>
+Date: Tue, 28 Jul 2026 13:25:52 +0000
+Message-ID: <546621.rc3665867404@nixpkgs.nixlore.dev>
+In-Reply-To: <546621.rc3665857194@nixpkgs.nixlore.dev>
+References: <546621@nixpkgs.nixlore.dev> <546621.rc3665857194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546621#discussion_r3665857194
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546621#discussion_r3665867404
+X-GitHub-Login: sshine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,7 +19,6 @@ Content-Transfer-Encoding: 8bit
 >    usage,
 > +  git,
 
-```suggestion
-  gitMinimal,
-```
-Does `pkgs.gitMinimal` provide enough functionality?
+Yes, I didn't know it existed. I only knew of `gitFull`.
+
+Can this get squash-merged, or should I do this manually?
