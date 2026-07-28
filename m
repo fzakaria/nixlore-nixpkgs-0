@@ -1,15 +1,27 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Duplicati backup software v2.3.0.1 is vulnerable to an incorrect permission assignment vulnerability
-Date: Tue, 28 Jul 2026 12:31:07 +0000
-Message-ID: <544977.c5104167794@nixpkgs.nixlore.dev>
-In-Reply-To: <544977@nixpkgs.nixlore.dev>
-References: <544977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-station-14-launcher: rename derivation; remove rec; add version; reorganize
+Date: Tue, 28 Jul 2026 12:42:53 +0000
+Message-ID: <544574.rc3665569585@nixpkgs.nixlore.dev>
+In-Reply-To: <544574.rc3631081292@nixpkgs.nixlore.dev>
+References: <544574@nixpkgs.nixlore.dev> <544574.rc3631081292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544977#issuecomment-5104167794
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544574#discussion_r3665569585
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/546654
+> diff --git a/pkgs/by-name/sp/space-station-14-launcher/package.nix b/pkgs/by-name/sp/space-station-14-launcher/package.nix
+> @@ -57,33 +55,32 @@ buildDotnetModule rec {
+> [...]
+> -  ];
+> +  # Workaround to prevent buildDotnetModule from overriding assembly versions.
+> +  # If this is not done it will break Robust.LoaderApi when connecting to a server!
+> +  # I do not believe there is any way in nix (apart from overrideAttrs) to do this
+> +  preBuild = ''
+> +    export version=""
+> +    export versionForDotnet=""
+> +  '';
+
+I don't really have a good idea for how to fix this in the dotnet hooks other than maybe a flag to stop if from setting versions at all?  Anything like that would be a mass-rebuild, so it should be done separately.
