@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbgate: 7.2.1 -> 7.2.3
-Date: Tue, 28 Jul 2026 20:11:52 +0000
-Message-ID: <546377.merged.1785269512@nixpkgs.nixlore.dev>
-In-Reply-To: <546377@nixpkgs.nixlore.dev>
-References: <546377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig-zlint: modernize
+Date: Tue, 28 Jul 2026 20:12:13 +0000
+Message-ID: <546224.r4801427857@nixpkgs.nixlore.dev>
+In-Reply-To: <546224@nixpkgs.nixlore.dev>
+References: <546224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546377
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546224#pullrequestreview-4801427857
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3bb2c2b9f84c3036dfa462bc5eb3c9d8250cac5.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
