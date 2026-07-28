@@ -1,52 +1,39 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] copyparty: 1.20.17 -> 1.20.19
-Date: Tue, 28 Jul 2026 02:42:13 +0000
-Message-ID: <546528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] copyparty: 1.20.17 -> 1.20.18
+Date: Tue, 28 Jul 2026 02:42:14 +0000
+Message-ID: <546528.patch.20226465fcb7@nixpkgs.nixlore.dev>
+In-Reply-To: <546528@nixpkgs.nixlore.dev>
+References: <546528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546528/commits/20226465fcb75ff1f06162457f456efc9ddd1a8b
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **copyparty: 1.20.17 -> 1.20.18**
-- **copyparty: 1.20.18 -> 1.20.19**
-
-Manual backport of #546468
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/9001/copyparty/compare/v1.20.17...v1.20.18
+Changelog: https://github.com/9001/copyparty/releases/tag/v1.20.18
+(cherry picked from commit 85f65988e8813c075a792f44182d9896620b13df)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546528
-base-commit: e48fbdd914db02248f26ace0a4f760fa1b5478f8
+ pkgs/by-name/co/copyparty/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/copyparty/package.nix b/pkgs/by-name/co/copyparty/package.nix
+index 611827bb4723..0c30e8233d48 100644
+--- a/pkgs/by-name/co/copyparty/package.nix
++++ b/pkgs/by-name/co/copyparty/package.nix
+@@ -71,11 +71,11 @@ in
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "copyparty${nameSuffix}";
+-  version = "1.20.17";
++  version = "1.20.18";
+ 
+   src = fetchurl {
+     url = "https://github.com/9001/copyparty/releases/download/v${version}/copyparty-${version}.tar.gz";
+-    hash = "sha256-lJVTrv/qlCoN2r0+EtKKZD/qhi14kwuzbgrMxmxMlHU=";
++    hash = "sha256-6hNHouMLQmEoKsRgnJuER2ipJe7XF6yK8f+HqKMmUI4=";
+   };
+ 
+   pyproject = true;
