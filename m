@@ -1,15 +1,17 @@
-From: "liyangau" <liyangau@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: 1.64.0 -> 1.65.0
-Date: Tue, 28 Jul 2026 15:56:19 +0000
-Message-ID: <546659.c5106492150@nixpkgs.nixlore.dev>
-In-Reply-To: <546659@nixpkgs.nixlore.dev>
-References: <546659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyena: drop
+Date: Tue, 28 Jul 2026 15:58:43 +0000
+Message-ID: <546696.r4799341012@nixpkgs.nixlore.dev>
+In-Reply-To: <546696@nixpkgs.nixlore.dev>
+References: <546696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546659#issuecomment-5106492150
-X-GitHub-Login: liyangau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546696#pullrequestreview-4799341012
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
