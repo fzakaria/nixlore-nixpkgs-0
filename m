@@ -1,19 +1,18 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "indium114" <indium114@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flux9s: 0.12.0 -> 1.0.0
-Date: Tue, 28 Jul 2026 19:03:57 +0000
-Message-ID: <546567.r4800930759@nixpkgs.nixlore.dev>
-In-Reply-To: <546567@nixpkgs.nixlore.dev>
-References: <546567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh-unwrapped: 4.4.1 -> 4.4.2
+Date: Tue, 28 Jul 2026 19:08:21 +0000
+Message-ID: <546732.c5108564494@nixpkgs.nixlore.dev>
+In-Reply-To: <546732@nixpkgs.nixlore.dev>
+References: <546732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546567#pullrequestreview-4800930759
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546732#issuecomment-5108564494
+X-GitHub-Login: indium114
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> package name is `nh-unwrapped`, not `nh`.
 
-Compiles and runs -- wasn't able to test connection to real cluster though.
-
-Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
+Updated the PR title (:
+Should I redo the commit message and force-push, or is it fine as-is?
