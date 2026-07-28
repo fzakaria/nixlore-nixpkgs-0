@@ -1,15 +1,17 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: 0.25.0 -> 0.26.0
-Date: Tue, 28 Jul 2026 10:56:41 +0000
-Message-ID: <545780.c5103225824@nixpkgs.nixlore.dev>
-In-Reply-To: <545780@nixpkgs.nixlore.dev>
-References: <545780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomboy-ng: build Qt 6 instead of GTK 2 version
+Date: Tue, 28 Jul 2026 11:04:53 +0000
+Message-ID: <545853.r4796542999@nixpkgs.nixlore.dev>
+In-Reply-To: <545853@nixpkgs.nixlore.dev>
+References: <545853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545780#issuecomment-5103225824
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545853#pullrequestreview-4796542999
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
