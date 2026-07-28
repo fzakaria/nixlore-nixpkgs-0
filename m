@@ -1,17 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode{,-desktop}: 1.18.4 -> 1.18.9
-Date: Tue, 28 Jul 2026 18:29:56 +0000
-Message-ID: <546440.r4800574867@nixpkgs.nixlore.dev>
-In-Reply-To: <546440@nixpkgs.nixlore.dev>
-References: <546440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore-evolution: 3.7.0-unstable-2026-06-30 -> 3.7.0-unstable-2026-07-25
+Date: Tue, 28 Jul 2026 18:30:07 +0000
+Message-ID: <546458.merged.1785263407@nixpkgs.nixlore.dev>
+In-Reply-To: <546458@nixpkgs.nixlore.dev>
+References: <546458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546440#pullrequestreview-4800574867
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks, I would put all changes into one commit, since they are all related to the update (except maybe the change from `ln` to `makeWrapper` but that's such a minor change. I also never had issues with `ln` but i think `makeWrapper` is generally the cleaner approach here.)
+Merged into master as 818edbf5865fc34ace892ea72b2abeed4d2fc2fa.
