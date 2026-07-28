@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "blurrq" <blurrq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbird: 0.75.0 -> 0.75.1
-Date: Tue, 28 Jul 2026 10:30:42 +0000
-Message-ID: <546615.merged.1785234642@nixpkgs.nixlore.dev>
-In-Reply-To: <546615@nixpkgs.nixlore.dev>
-References: <546615@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: firefox -> onnxruntime
+Date: Tue, 28 Jul 2026 10:32:07 +0000
+Message-ID: <546608.c5102997271@nixpkgs.nixlore.dev>
+In-Reply-To: <546608@nixpkgs.nixlore.dev>
+References: <546608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546615
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546608#issuecomment-5102997271
+X-GitHub-Login: blurrq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06015cd61034ba39ddcf5135900fbd2035498be0.
+https://github.com/NixOS/nixpkgs/pull/546053
+https://nixpk.gs/pr-tracker.html?pr=546053
