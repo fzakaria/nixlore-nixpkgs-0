@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg-schema-diff: 1.0.7 -> 1.0.8
-Date: Tue, 28 Jul 2026 19:42:37 +0000
-Message-ID: <546802.c5108884025@nixpkgs.nixlore.dev>
-In-Reply-To: <546802@nixpkgs.nixlore.dev>
-References: <546802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] frama-c: 32.1 -> 33.0
+Date: Tue, 28 Jul 2026 19:44:09 +0000
+Message-ID: <546747.c5108897881@nixpkgs.nixlore.dev>
+In-Reply-To: <546747@nixpkgs.nixlore.dev>
+References: <546747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546802#issuecomment-5108884025
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546747#issuecomment-5108897881
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bitbloxhub wants to merge this PR.
+I can't find the PR were we discussed this but I remember @luc65r not so long ago asked the authors of Frama-C if they intended to publish new versions of luncov and lannotate.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: bitbloxhub is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: bitbloxhub is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+They said they forgot to update them and will not publish a new version for Frama-C 32 but that they would do it for the next one. Is it right @luc65r ? (maybe they forgot this time too and we should ping them?)
