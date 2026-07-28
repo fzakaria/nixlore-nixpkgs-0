@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vue.volar: 3.3.7 -> 3.3.8
-Date: Tue, 28 Jul 2026 19:41:57 +0000
-Message-ID: <546256.r4801215423@nixpkgs.nixlore.dev>
-In-Reply-To: <546256@nixpkgs.nixlore.dev>
-References: <546256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vlanguage.vscode-vlang: 0.1.14 -> 0.2.0
+Date: Tue, 28 Jul 2026 19:42:17 +0000
+Message-ID: <546128.merged.1785267737@nixpkgs.nixlore.dev>
+In-Reply-To: <546128@nixpkgs.nixlore.dev>
+References: <546128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546256#pullrequestreview-4801215423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546128
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 46ad0060a77b1e18b91a5c9aca754f98575aae2d.
