@@ -1,27 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] top-level/by-name-overlay: don't set _internalCallByNamePackageFile attr
-Date: Tue, 28 Jul 2026 00:05:16 +0000
-Message-ID: <546052.rc3661782214@nixpkgs.nixlore.dev>
-In-Reply-To: <546052.rc3661212901@nixpkgs.nixlore.dev>
-References: <546052@nixpkgs.nixlore.dev> <546052.rc3661212901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] skawarePackages: simplify/modernize packaging and use pkg-config
+Date: Tue, 28 Jul 2026 00:11:03 +0000
+Message-ID: <545714.rc3661804629@nixpkgs.nixlore.dev>
+In-Reply-To: <545714.patch.2bd54f5f8782@nixpkgs.nixlore.dev>
+References: <545714@nixpkgs.nixlore.dev> <545714.patch.2bd54f5f8782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546052#discussion_r3661782214
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545714#discussion_r3661804629
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/by-name-overlay.nix b/pkgs/top-level/by-name-overlay.nix
-> @@ -46,13 +49,20 @@ let
+> diff --git a/pkgs/development/skaware-packages/build-skaware-package.nix b/pkgs/development/skaware-packages/build-skaware-package.nix
+> @@ -26,21 +24,18 @@
 > [...]
-> +# We inline the function passed to `mapAttrs` below,
-> +# instead of using a let expr, for performance reasons.
-> +mapAttrs (
-> +  _name: file:
-> +  # nixpkgs-vet will error if the file doesn't exist. (NPV-143)
-> +  # But due to to git's handling of empty directories, it's possible that empty
-> +  # by-name directories exist locally. It's better to always do the
-> +  # pathExists check: adding a config option for this is a 20% slowdown.
+> +  postInstall ? "",
+>    # : passthru arguments (e.g. tests)
+>    passthru ? { },
+> -  # : attributes to be merged into meta
+> -  broken ? false,
+> -}:
+> +  ...
+> +}@attrs:
 
-OH! Yeah, that makes sense.
+Doesn't really matter since we don't use `rec` anywhere but this should probably be `lib.extendMkDerivation`-based for `finalAttrs` support.
