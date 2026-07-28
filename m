@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river{-classic}: fix build on aarch64
-Date: Tue, 28 Jul 2026 03:15:51 +0000
-Message-ID: <546515.merged.1785208551@nixpkgs.nixlore.dev>
-In-Reply-To: <546515@nixpkgs.nixlore.dev>
-References: <546515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinentry-egui: init at 0-unstable-2026-07-10
+Date: Tue, 28 Jul 2026 03:17:28 +0000
+Message-ID: <546505.rc3662493454@nixpkgs.nixlore.dev>
+In-Reply-To: <546505.rc3662037779@nixpkgs.nixlore.dev>
+References: <546505@nixpkgs.nixlore.dev> <546505.rc3662037779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546515
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546505#discussion_r3662493454
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee5e7aa9663c3870c5b9d8bc9fcd53e3936d5c56.
+> diff --git a/pkgs/by-name/pi/pinentry-egui/package.nix b/pkgs/by-name/pi/pinentry-egui/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Modern, native Wayland pinentry implementation for GPG using egui";
+> +    homepage = "https://github.com/dsociative/pinentry-egui";
+> +    license = with lib.licenses; [
+> +      mit
+> +      asl20
+> +    ];
+
+That's definitely my mistake. Applied, amended, pushed. Thanks!
