@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nadim147c" <Nadim147c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torch-geometric: 2.8.0 -> 2.8.0.post1
-Date: Tue, 28 Jul 2026 06:39:07 +0000
-Message-ID: <546564.patch.f8d12fb72b7c@nixpkgs.nixlore.dev>
-In-Reply-To: <546564@nixpkgs.nixlore.dev>
-References: <546564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-enum: init at 0.9.4
+Date: Tue, 28 Jul 2026 06:41:01 +0000
+Message-ID: <546560.c5100834249@nixpkgs.nixlore.dev>
+In-Reply-To: <546560@nixpkgs.nixlore.dev>
+References: <546560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546564/commits/f8d12fb72b7c08b321f575e0d7deac60ef447a49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546560#issuecomment-5100834249
+X-GitHub-Login: Nadim147c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torch-geometric/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/torch-geometric/default.nix b/pkgs/development/python-modules/torch-geometric/default.nix
-index 06863712e7c5..dc7b4a57f9c2 100644
---- a/pkgs/development/python-modules/torch-geometric/default.nix
-+++ b/pkgs/development/python-modules/torch-geometric/default.nix
-@@ -79,7 +79,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "torch-geometric";
--  version = "2.8.0";
-+  version = "2.8.0.post1";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -87,7 +87,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "pyg-team";
-     repo = "pytorch_geometric";
-     tag = finalAttrs.version;
--    hash = "sha256-O2W/68DtVimDR4wQb5UVJcqzuZv7GG+CxCj7rqNu9iE=";
-+    hash = "sha256-O9Nr+gYTz1t+h9gekukoucZDXNHYCDCIOgjF72YACLc=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546560`
+Commit: `943f2d41d8fb7e8a33f68c7e41b469211d4b9817`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-enum
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-enum
