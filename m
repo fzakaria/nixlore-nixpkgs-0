@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifupdown-ng: unstable-2025-09-12 -> 0.13.0, fix dependencies and check
-Date: Mon, 27 Jul 2026 20:34:58 +0000
-Message-ID: <536753.rc3660711712@nixpkgs.nixlore.dev>
-In-Reply-To: <536753.patch.7504f4841890@nixpkgs.nixlore.dev>
-References: <536753@nixpkgs.nixlore.dev> <536753.patch.7504f4841890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/nix: Support local-only store
+Date: Tue, 28 Jul 2026 04:01:16 +0000
+Message-ID: <536721.rc3662668984@nixpkgs.nixlore.dev>
+In-Reply-To: <536721.patch.80958945e2c2@nixpkgs.nixlore.dev>
+References: <536721@nixpkgs.nixlore.dev> <536721.patch.80958945e2c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536753#discussion_r3660711712
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536721#discussion_r3662668984
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/if/ifupdown-ng/package.nix b/pkgs/by-name/if/ifupdown-ng/package.nix
-> @@ -5,41 +5,77 @@
+> diff --git a/nixos/modules/programs/lix.nix b/nixos/modules/programs/lix.nix
+> @@ -114,17 +103,6 @@ in
 > [...]
-> -    # The Makefile hardcodes -static; remove it to build dynamically.
-> -    substituteInPlace Makefile \
-> -      --replace-fail ' -static ' ' '
+> -    );
 > -
->      # replace _PATH_STDPATH with a path that includes nix store locations.
->      # ifupdown-ng sets PATH to this value before running executor scripts.
->      substituteInPlace libifupdown/lifecycle.c \
->        --replace-fail '_PATH_STDPATH' '"${
+> -    users.users = nixbldUsers;
+> -
+> -    services.displayManager.hiddenUsers = lib.attrNames nixbldUsers;
+> -
+>      # Legacy configuration conversion.
+>      nix.settings.sandbox-fallback = false;
 
-Why not /run/current-system/sw/bin ?
+We lost this in daemon-less mode.
