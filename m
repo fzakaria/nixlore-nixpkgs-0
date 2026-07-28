@@ -1,17 +1,30 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode{,-desktop}: 1.18.4 -> 1.18.9
-Date: Tue, 28 Jul 2026 07:45:39 +0000
-Message-ID: <546440.c5101378915@nixpkgs.nixlore.dev>
-In-Reply-To: <546440@nixpkgs.nixlore.dev>
-References: <546440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smithy-cli: 1.68.0 -> 1.72.1
+Date: Tue, 28 Jul 2026 07:59:14 +0000
+Message-ID: <546252.c5101501984@nixpkgs.nixlore.dev>
+In-Reply-To: <546252@nixpkgs.nixlore.dev>
+References: <546252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546440#issuecomment-5101378915
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546252#issuecomment-5101501984
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cool that worked. did you see https://github.com/anomalyco/opencode/releases/tag/v1.18.9? 
+@joshgodsiff wants to merge this PR.
 
-I'll try to do a review today.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: joshgodsiff is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: joshgodsiff is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
