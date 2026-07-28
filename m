@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioghost: 0.4.19 -> 0.4.21
-Date: Tue, 28 Jul 2026 20:05:54 +0000
-Message-ID: <546279.merged.1785269154@nixpkgs.nixlore.dev>
-In-Reply-To: <546279@nixpkgs.nixlore.dev>
-References: <546279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.gpsp: 0-unstable-2026-06-29 -> 0-unstable-2026-07-21
+Date: Tue, 28 Jul 2026 20:06:33 +0000
+Message-ID: <546298.merged.1785269193@nixpkgs.nixlore.dev>
+In-Reply-To: <546298@nixpkgs.nixlore.dev>
+References: <546298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546298
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71f2302866ae73ada9b1affc2c70d5879a21d8d5.
+Merged into master as c1faa27a69608290760b3520b3113629b49f196a.
