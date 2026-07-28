@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.iterm2: 2.13 -> 2.20, clean up
-Date: Tue, 28 Jul 2026 00:25:17 +0000
-Message-ID: <546474.r4792615689@nixpkgs.nixlore.dev>
-In-Reply-To: <546474@nixpkgs.nixlore.dev>
-References: <546474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox/wrapper: inject gsettings schema paths into XDG_DATA_DIRS
+Date: Tue, 28 Jul 2026 00:26:13 +0000
+Message-ID: <546288.merged.1785198373@nixpkgs.nixlore.dev>
+In-Reply-To: <546288@nixpkgs.nixlore.dev>
+References: <546288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546474#pullrequestreview-4792615689
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546288
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-26.05 as c5dca9b42a170875d7c02ffda4e8dea1faafa4ca.
