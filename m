@@ -1,19 +1,15 @@
-From: "indium114" <indium114@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh-unwrapped: 4.4.1 -> 4.4.2
-Date: Tue, 28 Jul 2026 19:19:34 +0000
-Message-ID: <546732.c5108671086@nixpkgs.nixlore.dev>
-In-Reply-To: <546732@nixpkgs.nixlore.dev>
-References: <546732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {lixPackageSets.*.,}npb: init at 0-unstable-2026-07-27
+Date: Tue, 28 Jul 2026 19:20:05 +0000
+Message-ID: <546792.c5108676118@nixpkgs.nixlore.dev>
+In-Reply-To: <546792@nixpkgs.nixlore.dev>
+References: <546792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546732#issuecomment-5108671086
-X-GitHub-Login: indium114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546792#issuecomment-5108676118
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The important part is the commit message, since that lands in the git history. Thanks :D
-> 
-> Safe for that we're all good, thanks for your contribution and welcome to nixpkgs 🎉
-
-Should be good now. Thanks for the warm welcome :D
+Oh huh! Earlier on in the project I think I looked into shell completions and concluded it'd be too annoying to get them working properly, but I may have been too hasty. I'll try again and perhaps reach out if I have a question.
