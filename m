@@ -1,19 +1,23 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-sat: 1.9.dev6 -> 1.9.dev7
-Date: Tue, 28 Jul 2026 07:22:46 +0000
-Message-ID: <546339.r4794798968@nixpkgs.nixlore.dev>
-In-Reply-To: <546339@nixpkgs.nixlore.dev>
-References: <546339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaraco-collections: enable tests
+Date: Tue, 28 Jul 2026 07:22:49 +0000
+Message-ID: <546134.r4794799507@nixpkgs.nixlore.dev>
+In-Reply-To: <546134@nixpkgs.nixlore.dev>
+References: <546134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546339#pullrequestreview-4794798968
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546134#pullrequestreview-4794799507
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+- Diff LGTM
+- Verified that all of `python3{13,14}Packages.{jaraco-collections,jaraco-email,distutils,importlib-resources}` build on `x86_64-linux`
+- Verified that the output of both `python3{13,14}Packages.jaraco-collections` stays the same minus store path differences
 
-Reviewed-by: chrjabs <chrjabs@users.noreply.github.com>
+Thanks!
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
