@@ -1,17 +1,17 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cider-2: 4.0.9.1 -> 4.0.9
-Date: Tue, 28 Jul 2026 20:05:10 +0000
-Message-ID: <546808.r4801376412@nixpkgs.nixlore.dev>
-In-Reply-To: <546808@nixpkgs.nixlore.dev>
-References: <546808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cine: 1.7.4 -> 1.8.0
+Date: Tue, 28 Jul 2026 20:05:15 +0000
+Message-ID: <546619.r4801377079@nixpkgs.nixlore.dev>
+In-Reply-To: <546619@nixpkgs.nixlore.dev>
+References: <546619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546808#pullrequestreview-4801376412
-X-GitHub-Login: antoineco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546619#pullrequestreview-4801377079
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-It seems like we will need to amend that update script after all: https://github.com/NixOS/nixpkgs/pull/543478#issuecomment-5022464949
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
