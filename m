@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atop: 2.12.1 -> 2.13.0
-Date: Wed, 29 Jul 2026 08:48:23 +0000
-Message-ID: <547014.patch.db6568dfd814@nixpkgs.nixlore.dev>
-In-Reply-To: <547014@nixpkgs.nixlore.dev>
-References: <547014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poetry: fix tests broken due to virtualenv update
+Date: Wed, 29 Jul 2026 08:51:52 +0000
+Message-ID: <546940.rc3672528012@nixpkgs.nixlore.dev>
+In-Reply-To: <546940.r4805822465@nixpkgs.nixlore.dev>
+References: <546940@nixpkgs.nixlore.dev> <546940.r4805822465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547014/commits/db6568dfd8141963f46d8e125eade0c8fa256133
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546940#discussion_r3672528012
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/atop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/po/poetry/plugins/poetry-plugin-migrate.nix b/pkgs/by-name/po/poetry/plugins/poetry-plugin-migrate.nix
+> @@ -34,6 +34,13 @@ buildPythonPackage rec {
+> [...]
+>    ];
+>  
+> +  disabledTests = [
+> +    # Fails due to a formatting mismatch caused by the tomlkit 0.15.0 update.
+> +    # The new tomlkit version serializes arrays slightly differently (extra commas),
+> +    # breaking the exact string match assertion in this test.
+> +    "test_non_interactive"
+> +  ];
 
-diff --git a/pkgs/by-name/at/atop/package.nix b/pkgs/by-name/at/atop/package.nix
-index 0463c91245ea..f5dcfc82c50b 100644
---- a/pkgs/by-name/at/atop/package.nix
-+++ b/pkgs/by-name/at/atop/package.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "atop";
--  version = "2.12.1";
-+  version = "2.13.0";
- 
-   src = fetchurl {
-     url = "https://www.atoptool.nl/download/atop-${finalAttrs.version}.tar.gz";
--    hash = "sha256-T9vmfF36+JQFY54YWZ9OrneXgHP/pU88eMNoq1S9EvY=";
-+    hash = "sha256-6hgvhMn1LKki5a9PF9/5f/QkQApPL5I5Mxemr2bmqHQ=";
-   };
- 
-   nativeBuildInputs = [
+Aren't these extra commas syntax errors in TOML?
