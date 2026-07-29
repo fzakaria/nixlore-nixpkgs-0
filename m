@@ -1,23 +1,15 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] devd: fix version
-Date: Wed, 29 Jul 2026 11:20:52 +0000
-Message-ID: <546919.rc3673685432@nixpkgs.nixlore.dev>
-In-Reply-To: <546919.rc3673682369@nixpkgs.nixlore.dev>
-References: <546919@nixpkgs.nixlore.dev> <546919.rc3673682369@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 11:21:05 +0000
+Message-ID: <546919.r4807457163@nixpkgs.nixlore.dev>
+In-Reply-To: <546919@nixpkgs.nixlore.dev>
+References: <546919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546919#discussion_r3673685432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546919#pullrequestreview-4807457163
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/devd/package.nix b/pkgs/by-name/de/devd/package.nix
-> @@ -7,7 +7,7 @@
->  
->  buildGoModule {
->    pname = "devd";
-> -  version = "unstable-2020-04-27";
-> +  version = "0.9-unstable-2020-04-26";
-
-in UTC its `2020-04-27T00:09:07Z`
+Changes requested.
