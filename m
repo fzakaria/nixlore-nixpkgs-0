@@ -1,17 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] papra: 26.4.0 -> 26.6.1
-Date: Wed, 29 Jul 2026 09:53:48 +0000
-Message-ID: <546691.r4806615289@nixpkgs.nixlore.dev>
-In-Reply-To: <546691@nixpkgs.nixlore.dev>
-References: <546691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poetry: fix tests broken due to virtualenv update
+Date: Wed, 29 Jul 2026 09:55:22 +0000
+Message-ID: <546940.rc3673028040@nixpkgs.nixlore.dev>
+In-Reply-To: <546940.rc3672405339@nixpkgs.nixlore.dev>
+References: <546940@nixpkgs.nixlore.dev> <546940.rc3672405339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546691#pullrequestreview-4806615289
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546940#discussion_r3673028040
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/po/poetry/unwrapped.nix b/pkgs/by-name/po/poetry/unwrapped.nix
+> @@ -45,6 +46,16 @@ buildPythonPackage rec {
+> [...]
+> +  patches = [
+> +    # since virtualenv update to 21.6.1 the poetry tests do not pass.
+> +    # This should be removed once the upstream PR is merged and released.
+> +    # See : https://github.com/python-poetry/poetry/pull/10997
+> +    (fetchpatch {
+> +      url = "https://github.com/python-poetry/poetry/commit/bffb997db2bc76c232a981b9697cf9b9b8ef5a99.patch";
+> +      hash = "sha256-cY4rQG/Fq+O90jV+plRIjzSxqeA00escLXt8F6ZSoqE=";
+> +    })
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Thanks for this info, I will apply the merged patches so.
