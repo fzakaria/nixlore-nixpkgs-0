@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "git@71rd.net" <git@71rd.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] services.kanidm: fix broken link in description
-Date: Wed, 29 Jul 2026 19:35:12 +0000
-Message-ID: <547182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services.kanidm: fix broken link in description
+Date: Wed, 29 Jul 2026 19:35:13 +0000
+Message-ID: <547182.patch.52aa1def1b36@nixpkgs.nixlore.dev>
+In-Reply-To: <547182@nixpkgs.nixlore.dev>
+References: <547182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547182/commits/52aa1def1b365ea480a81d8c74163ae54ed47921
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #547176.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 71de89537dba3b9f1b7b546a5144ba20e33fb33d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547182
-base-commit: bfbafd7b9702a04656d06c7bf7112982350ef654
+ nixos/modules/services/security/kanidm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+index 2905f5ef0d70..19c72cd87d10 100644
+--- a/nixos/modules/services/security/kanidm.nix
++++ b/nixos/modules/services/security/kanidm.nix
+@@ -325,7 +325,7 @@ in
+               This can be left at `null`, only if your instance has the role `ReadOnlyReplica`.
+               While it is possible to change the domain later on, it requires extra steps!
+               Please consider the warnings and execute the steps described
+-              [in the documentation](https://kanidm.github.io/kanidm/stable/administrivia.html#rename-the-domain).
++              [in the documentation](https://kanidm.github.io/kanidm/stable/domain_rename.html).
+             '';
+             example = "example.org";
+             default = null;
