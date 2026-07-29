@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.dart-code.dart-code: 3.136.1 -> 3.138.0
-Date: Wed, 29 Jul 2026 08:00:21 +0000
-Message-ID: <541241.merged.1785312021@nixpkgs.nixlore.dev>
-In-Reply-To: <541241@nixpkgs.nixlore.dev>
-References: <541241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add predefined modules and configs for Speechd module
+Date: Wed, 29 Jul 2026 19:10:36 +0000
+Message-ID: <541549.closed.1785352236@nixpkgs.nixlore.dev>
+In-Reply-To: <541549@nixpkgs.nixlore.dev>
+References: <541549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541241
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541549
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96f078bee9238c990457993f04e80cc5842199ad.
+Closed without merging.
