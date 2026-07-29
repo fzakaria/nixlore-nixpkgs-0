@@ -1,42 +1,33 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: 0.0.28 -> 0.0.30
-Date: Wed, 29 Jul 2026 04:03:15 +0000
-Message-ID: <546533.c5112786125@nixpkgs.nixlore.dev>
-In-Reply-To: <546533@nixpkgs.nixlore.dev>
-References: <546533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode{,-desktop}: 1.18.4 -> 1.18.9
+Date: Wed, 29 Jul 2026 06:14:21 +0000
+Message-ID: <546440.rc3671500834@nixpkgs.nixlore.dev>
+In-Reply-To: <546440.rc3668166160@nixpkgs.nixlore.dev>
+References: <546440@nixpkgs.nixlore.dev> <546440.rc3668166160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546533#issuecomment-5112786125
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546440#discussion_r3671500834
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+```sh
+ > codesign --verify --strict --verbose=4 result/bin/.opencode-wrapped
+result/bin/.opencode-wrapped: valid on disk
+result/bin/.opencode-wrapped: satisfies its Designated Requirement
 
-Command: `nixpkgs-review pr 546533`
-Commit: [`326c564c0155683d7aa443ffe17f4c71abcce70b`](https://github.com/NixOS/nixpkgs/commit/326c564c0155683d7aa443ffe17f4c71abcce70b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/326c564c0155683d7aa443ffe17f4c71abcce70b..pull/546533/head))
-Merge: [`1d4cc7e501ea78be796600e02e62a7ffc40fed99`](https://github.com/NixOS/nixpkgs/commit/1d4cc7e501ea78be796600e02e62a7ffc40fed99)
+ > codesign --verify --strict --verbose=4 result/bin/opencode
+result/bin/opencode: valid on disk
+result/bin/opencode: satisfies its Designated Requirement
+```
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/30420506822/attempts/1
+my system:
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- t3code
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- t3code
-
----
-### `aarch64-darwin` (sandbox = false)
-:white_check_mark: 1 package built:
-
-- t3code
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.5.0, macOS 26.5.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Lix, like Nix) 2.95.2
