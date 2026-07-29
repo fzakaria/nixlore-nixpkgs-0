@@ -1,23 +1,30 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabularis: 0.9.2 -> 0.17.0
-Date: Wed, 29 Jul 2026 18:13:56 +0000
-Message-ID: <547123.rc3676954205@nixpkgs.nixlore.dev>
-In-Reply-To: <547123.patch.fe00e0239594@nixpkgs.nixlore.dev>
-References: <547123@nixpkgs.nixlore.dev> <547123.patch.fe00e0239594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossplane-cli: 2.4.0 -> 2.4.1
+Date: Wed, 29 Jul 2026 18:15:50 +0000
+Message-ID: <547148.c5121806320@nixpkgs.nixlore.dev>
+In-Reply-To: <547148@nixpkgs.nixlore.dev>
+References: <547148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547123#discussion_r3676954205
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547148#issuecomment-5121806320
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tabularis/package.nix b/pkgs/by-name/ta/tabularis/package.nix
+@LorenzBischof wants to merge this PR.
 
-```suggestion
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: LorenzBischof is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: LorenzBischof is a maintainer of all touched packages on the master branch.
 
-  checkFlags = [
-    "--skip=pool_manager_tests::postgres_tls_connector_tests::test_tls_connector_verify_full"
-  ];
- 
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
