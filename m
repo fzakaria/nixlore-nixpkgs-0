@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 3.0.3 -> 3.1.0
-Date: Wed, 29 Jul 2026 16:30:20 +0000
-Message-ID: <547117.merged.1785342620@nixpkgs.nixlore.dev>
-In-Reply-To: <547117@nixpkgs.nixlore.dev>
-References: <547117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden: 1.37.0 -> 1.37.1
+Date: Wed, 29 Jul 2026 16:31:24 +0000
+Message-ID: <547101.merged.1785342684@nixpkgs.nixlore.dev>
+In-Reply-To: <547101@nixpkgs.nixlore.dev>
+References: <547101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547101
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66afd992d2889528cd41ad40c73311df42c30405.
+Merged into master as 98141bf73e190965ce1509b2a888ab1d30ff1b6c.
