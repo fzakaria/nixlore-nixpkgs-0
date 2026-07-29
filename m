@@ -1,42 +1,95 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnscontrol: 4.43.0 -> 4.44.1
-Date: Wed, 29 Jul 2026 23:23:28 +0000
-Message-ID: <547245.patch.de7ff4ce25df@nixpkgs.nixlore.dev>
-In-Reply-To: <547245@nixpkgs.nixlore.dev>
-References: <547245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.optuna: skip failing tests
+Date: Wed, 29 Jul 2026 23:24:04 +0000
+Message-ID: <547243.c5124402084@nixpkgs.nixlore.dev>
+In-Reply-To: <547243@nixpkgs.nixlore.dev>
+References: <547243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547245/commits/de7ff4ce25df2b1437584acd14fd98c9b7367cff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547243#issuecomment-5124402084
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dn/dnscontrol/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dn/dnscontrol/package.nix b/pkgs/by-name/dn/dnscontrol/package.nix
-index 21ca02b2a62d..96443cc1755b 100644
---- a/pkgs/by-name/dn/dnscontrol/package.nix
-+++ b/pkgs/by-name/dn/dnscontrol/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dnscontrol";
--  version = "4.43.0";
-+  version = "4.44.1";
- 
-   src = fetchFromGitHub {
-     owner = "DNSControl";
-     repo = "dnscontrol";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7t/j6vLeoYHTf7wMIZ1hns1Uo0udEqTu/0K/96C5aPQ=";
-+    hash = "sha256-uilDR4MPc3FO/6i2Gd+sssL+xzVWX4f4yvpnFspKcx0=";
-   };
- 
--  vendorHash = "sha256-NEFfYDLo/UiITlUd7XptBmWesJQexvaXH95gyMpgNqA=";
-+  vendorHash = "sha256-tpkPr6An8CvPFK9/oD0U3TEHc2hRK4vqFN71VZzxpXA=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547243`
+Commit: `5d673155aafbb36b56ea498bfd6f425c204dce6a`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.ax-platform
+- python313Packages.optuna-dashboard
+
+  :white_check_mark: 15 packages built:
+
+- heretic
+- python313Packages.heretic-llm
+- python313Packages.optuna
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-pipeline
+- python313Packages.pymoo
+- python313Packages.whisperx
+- python314Packages.heretic-llm
+- python314Packages.optuna
+- python314Packages.pyannote-audio
+- python314Packages.pyannote-pipeline
+- python314Packages.pymoo
+- python314Packages.whisperx
+- whisper-ctranslate2
+- whisperx
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.ax-platform
+- python313Packages.optuna-dashboard
+
+  :white_check_mark: 15 packages built:
+
+- heretic
+- python313Packages.heretic-llm
+- python313Packages.optuna
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-pipeline
+- python313Packages.pymoo
+- python313Packages.whisperx
+- python314Packages.heretic-llm
+- python314Packages.optuna
+- python314Packages.pyannote-audio
+- python314Packages.pyannote-pipeline
+- python314Packages.pymoo
+- python314Packages.whisperx
+- whisper-ctranslate2
+- whisperx
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 17 packages built:
+
+- heretic
+- python313Packages.heretic-llm
+- python313Packages.optuna
+- python313Packages.optuna-dashboard
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-pipeline
+- python313Packages.pymoo
+- python313Packages.whisperx
+- python314Packages.heretic-llm
+- python314Packages.optuna
+- python314Packages.optuna-dashboard
+- python314Packages.pyannote-audio
+- python314Packages.pyannote-pipeline
+- python314Packages.pymoo
+- python314Packages.whisperx
+- whisper-ctranslate2
+- whisperx
