@@ -1,61 +1,98 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildNpmPackage,fetchNpmDeps: customization/override improvements
-Date: Wed, 29 Jul 2026 17:46:10 +0000
-Message-ID: <547157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildNpmPackage: call fetchNpmDeps using finalAttrs
+Date: Wed, 29 Jul 2026 17:46:11 +0000
+Message-ID: <547157.patch.4920e5204514@nixpkgs.nixlore.dev>
+In-Reply-To: <547157@nixpkgs.nixlore.dev>
+References: <547157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547157/commits/4920e5204514663022bb04094a061b9a1c2df455
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These changes allow overriding npmDeps using the common prevAttrs/finalAttrs pattern.
+fetchNpmDeps args would not be updated when overriding a derivation
+created by buildNpmPackage. By passing args to fetchNpmDeps from
+finalAttrs, instead of just args, we can support use cases that involve
+overriding derivation attributes. This can be used to for example change
+the version of a package using an override.
 
-Example:
-```nix
-html-minifier.overrideAttrs (prevAttrs: {
-  version = "3.5.20";
-  src = prevAttrs.src.override {
-    hash = "sha256-OAykAqBxgr7tbeXXfSH23DALf7Eoh3VjDKNKWGAL3+A=";
-  };
-  npmDeps = prevAttrs.npmDeps.override {
-    hash = "sha256-VWXc/nBXgvSE/DoLHR4XTFQ5kuwWC1m0/cj1CndfPH8=";
-  };
-})
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547157
-base-commit: c568778725eeb318741aa81ee2147e9a7cc4b2ce
+ .../node/build-npm-package/default.nix        | 48 +++++++++----------
+ 1 file changed, 23 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+index 1e316d1be9c6..e7c915ff385b 100644
+--- a/pkgs/build-support/node/build-npm-package/default.nix
++++ b/pkgs/build-support/node/build-npm-package/default.nix
+@@ -13,14 +13,6 @@ lib.extendMkDerivation {
+   extendDrvArgs =
+     finalAttrs:
+     {
+-      name ? "${args.pname}-${args.version}",
+-      src ? null,
+-      srcs ? null,
+-      sourceRoot ? null,
+-      prePatch ? "",
+-      patches ? [ ],
+-      postPatch ? "",
+-      patchFlags ? [ ],
+       nativeBuildInputs ? [ ],
+       buildInputs ? [ ],
+       # The output hash of the dependencies for this project.
+@@ -55,22 +47,6 @@ lib.extendMkDerivation {
+       # Value for npm `--workspace` flag and directory in which the files to be installed are found.
+       npmWorkspace ? null,
+       nodejs ? topLevelArgs.nodejs,
+-      npmDeps ? fetchNpmDeps {
+-        inherit
+-          forceGitDeps
+-          forceEmptyCache
+-          src
+-          srcs
+-          sourceRoot
+-          prePatch
+-          patches
+-          postPatch
+-          patchFlags
+-          ;
+-        name = "${name}-npm-deps";
+-        hash = npmDepsHash;
+-        fetcherVersion = npmDepsFetcherVersion;
+-      },
+       # Custom npmConfigHook
+       npmConfigHook ? null,
+       # Custom npmBuildHook
+@@ -87,7 +63,29 @@ lib.extendMkDerivation {
+       };
+     in
+     {
+-      inherit npmDeps npmBuildScript;
++      inherit npmBuildScript;
++
++      npmDeps =
++        args.npmDeps or (fetchNpmDeps {
++          name = "${finalAttrs.name}-npm-deps";
++
++          src = finalAttrs.src or null;
++          srcs = finalAttrs.srcs or null;
++          sourceRoot = finalAttrs.sourceRoot or null;
++          prePatch = finalAttrs.prePatch or "";
++          patches = finalAttrs.patches or [ ];
++          postPatch = finalAttrs.postPatch or "";
++          patchFlags = finalAttrs.patchFlags or [ ];
++
++          inherit
++            forceGitDeps
++            forceEmptyCache
++            ;
++
++          fetcherVersion = npmDepsFetcherVersion;
++
++          hash = npmDepsHash;
++        });
+ 
+       env = (args.env or { }) // {
+         NIX_NPM_FETCHER_VERSION = npmDepsFetcherVersion;
