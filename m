@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] deno: de-vendor lcms2, zstd, sqlite, libz
-Date: Wed, 29 Jul 2026 16:18:22 +0000
-Message-ID: <545634.c5120539982@nixpkgs.nixlore.dev>
-In-Reply-To: <545634@nixpkgs.nixlore.dev>
-References: <545634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrcx: 2026.05.03 -> 2026.07.18
+Date: Wed, 29 Jul 2026 16:22:50 +0000
+Message-ID: <545736.merged.1785342170@nixpkgs.nixlore.dev>
+In-Reply-To: <545736@nixpkgs.nixlore.dev>
+References: <545736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545634#issuecomment-5120539982
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545736
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, what's the size difference out of interest?
+Merged into master as 35f32a409a1c11e56f0c409caa74ce0018a45308.
