@@ -1,29 +1,22 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] navidromePlugins: refactor to add buildNavidromeRustPlugin; lyrics-plugin: init at 8.1.0
-Date: Wed, 29 Jul 2026 19:29:56 +0000
-Message-ID: <541813.rc3677475786@nixpkgs.nixlore.dev>
-In-Reply-To: <541813.rc3670054840@nixpkgs.nixlore.dev>
-References: <541813@nixpkgs.nixlore.dev> <541813.rc3670054840@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 19:31:05 +0000
+Message-ID: <541813.rc3677484407@nixpkgs.nixlore.dev>
+In-Reply-To: <541813.rc3670060949@nixpkgs.nixlore.dev>
+References: <541813@nixpkgs.nixlore.dev> <541813.rc3670060949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541813#discussion_r3677475786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541813#discussion_r3677484407
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/navidrome/plugins/hooks/install-hook.sh b/pkgs/by-name/na/navidrome/plugins/hooks/install-hook.sh
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  # Go plugins are built using go install which lands in $GOPATH/bin without
-> +  # .wasm extension
-> +  if [ -n "${GOPATH-}" ] && [ -d "${GOPATH-}/bin" ]; then
-> +    find "${GOPATH}/bin/" -type f -exec cp \{\} "$buildDir/plugin.wasm" \;
-> +  else
-> +    find . -type f -name "*.wasm" -exec cp \{\} "$buildDir/plugin.wasm" \;
-> +  fi
+> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+> @@ -163,6 +161,10 @@
+> 
+>  - `fittrackee` 1.0.0 now requires postgres with postgis. The [upgrade guide](https://docs.fittrackee.org/en/upgrading-to-1.0.0.html) has steps to prepare for this upgrade.
+> 
+> +- `navidrome`'s plugin infrastructure has significantly changed. `buildNavidromePlugin` is renamed to `buildNavidromeGoPlugin` to allow for other language types. Plugins must now be sourced from `pkgsCross.wasi32.navidromePlugins.<name>`.
 
-The way I did was having a bash variable you set in the derivation, but you can also just move the wasm file from the lang-specific location to the CWD in the builders. 
-
-You could just delete the branch on `GOPATH` and move/cp the file into the CWD in `preInstall` as well.
+Oh yeah I forgot about that.
