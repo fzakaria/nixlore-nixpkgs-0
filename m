@@ -1,15 +1,16 @@
-From: "emptyynes" <emptyynes@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Krita: not launching
-Date: Mon, 27 Jul 2026 13:30:18 +0000
-Message-ID: <528704.reopened.1785159018@nixpkgs.nixlore.dev>
-In-Reply-To: <528704@nixpkgs.nixlore.dev>
-References: <528704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scx.rustscheds: aarch64-linux is good
+Date: Wed, 29 Jul 2026 07:32:51 +0000
+Message-ID: <528806.c5114543900@nixpkgs.nixlore.dev>
+In-Reply-To: <528806@nixpkgs.nixlore.dev>
+References: <528806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528704
-X-GitHub-Login: emptyynes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528806#issuecomment-5114543900
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Successfully created backport PR for `release-26.05`:
+- #546999
