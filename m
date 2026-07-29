@@ -1,49 +1,59 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "python3Packages.systemd-python: switch to systemdLibs"
-Date: Wed, 29 Jul 2026 05:56:12 +0000
-Message-ID: <546971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "python3Packages.systemd-python: switch to systemdLibs"
+Date: Wed, 29 Jul 2026 05:56:13 +0000
+Message-ID: <546971.patch.7a33dd082ee4@nixpkgs.nixlore.dev>
+In-Reply-To: <546971@nixpkgs.nixlore.dev>
+References: <546971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546971/commits/7a33dd082ee412cf55d1a3bf80e75d088447258a
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #546650
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This reverts commit 5f6876faa1b340550c753e750e7ef03b3cee4996.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546971
-base-commit: 8c9f6280e9fda756a13225ee271f2e4831e05633
+ pkgs/development/python-modules/systemd-python/default.nix | 6 ++++--
+ pkgs/top-level/python-packages.nix                         | 4 +++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/systemd-python/default.nix b/pkgs/development/python-modules/systemd-python/default.nix
+index 157b4682cbda..932b2b512f8a 100644
+--- a/pkgs/development/python-modules/systemd-python/default.nix
++++ b/pkgs/development/python-modules/systemd-python/default.nix
+@@ -3,7 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   libredirect,
+-  systemdLibs,
++  systemd,
+   pkg-config,
+   pytest,
+   python,
+@@ -26,7 +26,9 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ systemdLibs ];
++  # Not systemdLibs: journal reading silently returns no entries against it
++  # (see https://github.com/NixOS/nixpkgs/issues/546650).
++  buildInputs = [ systemd ];
+ 
+   nativeCheckInputs = [
+     libredirect.hook
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 42b200532bc1..784a614066b8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19854,7 +19854,9 @@ self: super: with self; {
+ 
+   systembridgemodels = callPackage ../development/python-modules/systembridgemodels { };
+ 
+-  systemd-python = callPackage ../development/python-modules/systemd-python { };
++  systemd-python = callPackage ../development/python-modules/systemd-python {
++    inherit (pkgs) systemd;
++  };
+ 
+   systemdunitparser = callPackage ../development/python-modules/systemdunitparser { };
+ 
