@@ -1,15 +1,32 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] deno: de-vendor lcms2, zstd, sqlite, libz
-Date: Wed, 29 Jul 2026 16:24:05 +0000
-Message-ID: <545634.merged.1785342245@nixpkgs.nixlore.dev>
-In-Reply-To: <545634@nixpkgs.nixlore.dev>
-References: <545634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: 1.2.0 -> 2.0.0
+Date: Wed, 29 Jul 2026 17:10:52 +0000
+Message-ID: <545940.c5121100431@nixpkgs.nixlore.dev>
+In-Reply-To: <545940@nixpkgs.nixlore.dev>
+References: <545940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545634
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545940#issuecomment-5121100431
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 003362ccc6356a008deebc08c9fae68796cba50e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545940`
+Commit: `8bf62cf4a73fd57e53d0a2c3f1550c7d097ec775`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- himalaya
+- nixpkgs-manual
