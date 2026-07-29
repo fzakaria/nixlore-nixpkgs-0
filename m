@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.beets: 2.13.0 -> 2.13.1
-Date: Wed, 29 Jul 2026 18:44:21 +0000
-Message-ID: <547170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.beets: 2.13.0 -> 2.13.1
+Date: Wed, 29 Jul 2026 18:44:22 +0000
+Message-ID: <547170.patch.b98aef472e32@nixpkgs.nixlore.dev>
+In-Reply-To: <547170@nixpkgs.nixlore.dev>
+References: <547170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547170/commits/b98aef472e326b2f1248e88164766fd835bddd9e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #547094.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/beetbox/beets/compare/v2.13.0...v2.13.1
+(cherry picked from commit 7fd51467b873c295e6068c34f9a152b645bd1bf2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547170
-base-commit: 29e80b5e067bb86c6d0bc1ade29cf8d8c659c968
+ pkgs/development/python-modules/beets/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
+index 2bfb8f04454c..c5d651cfecc1 100644
+--- a/pkgs/development/python-modules/beets/default.nix
++++ b/pkgs/development/python-modules/beets/default.nix
+@@ -114,12 +114,12 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "beets";
+-  version = "2.13.0";
++  version = "2.13.1";
+   src = fetchFromGitHub {
+     owner = "beetbox";
+     repo = "beets";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ezADHmpryyMcQA+ojPQQ74wA/LRfzN+Ygr6CknZhxBg=";
++    hash = "sha256-f25Uv7PRKBFUWah6pvEwwTFjxXKQfmAP2fyTNFJyWB0=";
+   };
+   pyproject = true;
+ 
