@@ -1,17 +1,19 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] syncthing-relay: 2.1.1 -> 2.1.2
-Date: Wed, 29 Jul 2026 22:14:18 +0000
-Message-ID: <547016.r4813338682@nixpkgs.nixlore.dev>
-In-Reply-To: <547016@nixpkgs.nixlore.dev>
-References: <547016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {lixPackageSets.*.,}npb: init at 0-unstable-2026-07-27
+Date: Wed, 29 Jul 2026 22:16:50 +0000
+Message-ID: <546792.c5123925941@nixpkgs.nixlore.dev>
+In-Reply-To: <546792@nixpkgs.nixlore.dev>
+References: <546792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547016#pullrequestreview-4813338682
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546792#issuecomment-5123925941
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> unless hydra doesn't include programs for packages it hasn't built? not sure
 
-Reviewed-by: Nivalux <Nivalux@users.noreply.github.com>
+Yeah this; you can take a look at the PR I linked if you're curious about more details.
+
+It's OK though :)
