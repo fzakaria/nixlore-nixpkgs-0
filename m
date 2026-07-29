@@ -1,27 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: init
-Date: Wed, 29 Jul 2026 07:14:57 +0000
-Message-ID: <540530.rc3671848393@nixpkgs.nixlore.dev>
-In-Reply-To: <540530.rc3641101730@nixpkgs.nixlore.dev>
-References: <540530@nixpkgs.nixlore.dev> <540530.rc3641101730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] javaPackages.compiler.openjdk11: 11.0.32+1 -> 11.0.32+9
+Date: Wed, 29 Jul 2026 08:35:42 +0000
+Message-ID: <540516.merged.1785314142@nixpkgs.nixlore.dev>
+In-Reply-To: <540516@nixpkgs.nixlore.dev>
+References: <540516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540530#discussion_r3671848393
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540516
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/noctalia-greeter.nix b/nixos/modules/programs/noctalia-greeter.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +          inherit user group;
-> +          mode = "0644";
-> +        };
-> +      };
-> +
-> +      services.greetd = {
-> +        enable = mkDefault true;
-> +        settings.default_session.command = mkDefault "${getExe' cfg.package "noctalia-greeter-session"} -- ${cfg.greeter-args}";
-
-Yes.
+Merged into master as 7bdf21e24ad8ca1ab66ff3f06d8e02b0244542eb.
