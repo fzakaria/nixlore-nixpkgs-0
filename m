@@ -1,39 +1,24 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/28] xdg-desktop-portal-cosmic: 1.4.0 -> 1.5.0
-Date: Wed, 29 Jul 2026 16:15:40 +0000
-Message-ID: <547132.patch.b283f0d111b1@nixpkgs.nixlore.dev>
-In-Reply-To: <547132@nixpkgs.nixlore.dev>
-References: <547132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vivaldi: fix rpath to match actual libffmpeg.so location
+Date: Wed, 29 Jul 2026 16:16:19 +0000
+Message-ID: <547133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547132/commits/b283f0d111b11953aeb64725681dff6e03067bbe
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547133
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #542467.
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-index 97159bcb98e9..707e74b82481 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
-@@ -18,14 +18,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xdg-desktop-portal-cosmic";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "xdg-desktop-portal-cosmic";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-8CpDyKq24PL89oky1NnfNa1W0c3A5gzv+sHk27zB5+Y=";
-+    hash = "sha256-Q4m5PVF8vC4Z2+06EYqMcoDoVogcA33OF4IaAlDStzM=";
-   };
- 
-   cargoHash = "sha256-Z5rszmonDnoplysE86ipNDWfh3QFW05sJsNxDbPi5Q8=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547133
+base-commit: f6691b463cd5ad965b8f1ae79a72ae260d5cbe32
