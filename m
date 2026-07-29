@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-notifier: rename from pynotifier
-Date: Wed, 29 Jul 2026 20:13:06 +0000
-Message-ID: <546311.r4812548013@nixpkgs.nixlore.dev>
-In-Reply-To: <546311@nixpkgs.nixlore.dev>
-References: <546311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide: Update upgrade scripts to use pcre2grep instead of pcregrep
+Date: Wed, 29 Jul 2026 20:18:53 +0000
+Message-ID: <546333.r4812588768@nixpkgs.nixlore.dev>
+In-Reply-To: <546333@nixpkgs.nixlore.dev>
+References: <546333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546311#pullrequestreview-4812548013
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546333#pullrequestreview-4812588768
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
