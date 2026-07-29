@@ -1,28 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clementine: allow easy overriding
-Date: Wed, 29 Jul 2026 18:50:39 +0000
-Message-ID: <543717.rc3677203902@nixpkgs.nixlore.dev>
-In-Reply-To: <543717.patch.fc2aa85dc6be@nixpkgs.nixlore.dev>
-References: <543717@nixpkgs.nixlore.dev> <543717.patch.fc2aa85dc6be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] statime: init at 0.4.0
+Date: Wed, 29 Jul 2026 19:03:28 +0000
+Message-ID: <543624.rc3677290845@nixpkgs.nixlore.dev>
+In-Reply-To: <543624.rc3647732803@nixpkgs.nixlore.dev>
+References: <543624@nixpkgs.nixlore.dev> <543624.rc3647732803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543717#discussion_r3677203902
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543624#discussion_r3677290845
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clementine/package.nix b/pkgs/by-name/cl/clementine/package.nix
-> @@ -32,14 +32,13 @@
->    libsepol,
->    orc,
->    alsa-lib,
-> +  withIpod ? false,
+> diff --git a/pkgs/by-name/st/statime/package.nix b/pkgs/by-name/st/statime/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  meta = {
+> +    description = "Implementation of the Precision Time Protocol (PTP) in Rust";
+> +    homepage = "https://github.com/pendulum-project/statime";
+> +    changelog = "https://github.com/pendulum-project/statime/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+> +    license = with lib.licenses; [
+> +      asl20
+> +      mit
+> +    ];
 
-perhaps
-```suggestion
-  withIpod ? config.clementine.ipod or false,
-```
-and so on for backward compat?
-There are downstream users:
-https://github.com/search?type=code&q=-repo%3Anixos%2Fnixpkgs+lang%3Anix+-is%3Afork+config.clementine
+Meh, I thought this was some kind of Nix operator. It's actually `lib.licenses.OR`.
