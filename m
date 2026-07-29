@@ -1,17 +1,15 @@
-From: "Soliprem" <Soliprem@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watt: 1.2.0 -> 1.4.0
-Date: Wed, 29 Jul 2026 00:17:45 +0000
-Message-ID: <546739.r4802930013@nixpkgs.nixlore.dev>
-In-Reply-To: <546739@nixpkgs.nixlore.dev>
-References: <546739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] explo: 1.1.2 -> 1.1.3
+Date: Wed, 29 Jul 2026 00:19:49 +0000
+Message-ID: <546876.c5111222934@nixpkgs.nixlore.dev>
+In-Reply-To: <546876@nixpkgs.nixlore.dev>
+References: <546876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546739#pullrequestreview-4802930013
-X-GitHub-Login: Soliprem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546876#issuecomment-5111222934
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Soliprem <Soliprem@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
