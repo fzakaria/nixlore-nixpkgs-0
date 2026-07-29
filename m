@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocaml-crunch: 4.0.0 -> 4.1.0
-Date: Wed, 29 Jul 2026 14:30:01 +0000
-Message-ID: <547107.patch.47e0997d6611@nixpkgs.nixlore.dev>
-In-Reply-To: <547107@nixpkgs.nixlore.dev>
-References: <547107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.scipy: Fix build failure
+Date: Wed, 29 Jul 2026 14:33:52 +0000
+Message-ID: <547098.c5119190889@nixpkgs.nixlore.dev>
+In-Reply-To: <547098@nixpkgs.nixlore.dev>
+References: <547098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547107/commits/47e0997d661173f973c42d5e9974f559f79fe7f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547098#issuecomment-5119190889
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/crunch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+From what I understand, this test perform random sampling of some random function.
 
-diff --git a/pkgs/development/tools/ocaml/crunch/default.nix b/pkgs/development/tools/ocaml/crunch/default.nix
-index 959a5c0b02f2..0bd150321f0a 100644
---- a/pkgs/development/tools/ocaml/crunch/default.nix
-+++ b/pkgs/development/tools/ocaml/crunch/default.nix
-@@ -10,13 +10,13 @@
- buildDunePackage rec {
- 
-   pname = "crunch";
--  version = "4.0.0";
-+  version = "4.1.0";
- 
-   minimalOCamlVersion = "4.08";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-crunch/releases/download/v${version}/crunch-${version}.tbz";
--    sha256 = "sha256-k5uNESntbGNMsPnMxvbUSqFwPNBc5gkfLuKgFilEuJs=";
-+    sha256 = "sha256-t3ddb7bmCUqMMf2/ISdQHZntjO6sQCcQVd1Sx5o+F+c=";
-   };
- 
-   buildInputs = [ cmdliner ];
+While it is deterministic across build run somehow, it isn't across python version, which lead me to think it may depend on some inner working of the Python RNG, and may thus become an error again next time Python change some internals (or the number of test change, the order of test change, the way the RNG is seeded differ, ot a number of possibilities that should really not be depended upon by a test, even if deterministic in the Nix sense).
+
+That said... I could make a quick fix for master, and then make a second one on staging that is not conditional in case the stars gets unlucky again.
+
+In about 30 minutes.
