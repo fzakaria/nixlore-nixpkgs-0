@@ -1,54 +1,106 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beamPackages.webdriver: remove
-Date: Wed, 29 Jul 2026 12:56:34 +0000
-Message-ID: <547081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beamPackages.webdriver: remove
+Date: Wed, 29 Jul 2026 12:56:35 +0000
+Message-ID: <547081.patch.249b6da60a4f@nixpkgs.nixlore.dev>
+In-Reply-To: <547081@nixpkgs.nixlore.dev>
+References: <547081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547081/commits/249b6da60a4fab68937f6d738ebe1930819dc28e
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-This package is not used in tree and has some outdated patterns. The software itself hasn't been updated since 2015.
-
-While it may or may not be functional as-is, let's drop it rather than modernizing.
-
-Closes #546857
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547081
-base-commit: 29e2d482ae69c2c21f3c7091837f005164daadd8
+ pkgs/development/beam-modules/default.nix     |  6 ++-
+ .../beam-modules/webdriver/default.nix        | 51 -------------------
+ 2 files changed, 5 insertions(+), 52 deletions(-)
+ delete mode 100644 pkgs/development/beam-modules/webdriver/default.nix
+
+diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
+index 4f21710b070d..606a0af877d8 100644
+--- a/pkgs/development/beam-modules/default.nix
++++ b/pkgs/development/beam-modules/default.nix
+@@ -1,4 +1,5 @@
+ {
++  config,
+   lib,
+   pkgs,
+   erlang,
+@@ -88,7 +89,6 @@ let
+       # Non hex packages. Examples how to build Rebar/Mix packages with and
+       # without helper functions buildRebar3 and buildMix.
+       hex = callPackage ./hex { };
+-      webdriver = callPackage ./webdriver { };
+ 
+       inherit (callPackages ./hooks { })
+         beamCopySourceHook
+@@ -99,6 +99,10 @@ let
+         rebar3CompileHook
+         rebarDevendorPatchHook
+         ;
++
++    }
++    // lib.optionalAttrs config.allowAliases {
++      webdriver = throw "'beamPackages.webdriver' has been removed."; # added 2026-07-29
+     };
+ in
+ makeExtensible packages
+diff --git a/pkgs/development/beam-modules/webdriver/default.nix b/pkgs/development/beam-modules/webdriver/default.nix
+deleted file mode 100644
+index f8abc24c14ed..000000000000
+--- a/pkgs/development/beam-modules/webdriver/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  writeText,
+-  erlang,
+-}:
+-
+-let
+-  shell =
+-    drv:
+-    stdenv.mkDerivation {
+-      name = "interactive-shell-${drv.name}";
+-      buildInputs = [ drv ];
+-    };
+-
+-  pkg =
+-    self:
+-    stdenv.mkDerivation {
+-      pname = "webdriver";
+-      version = "0.pre+unstable=2015-02-08";
+-
+-      src = fetchFromGitHub {
+-        owner = "Quviq";
+-        repo = "webdrv";
+-        rev = "7ceaf1f67d834e841ca0133b4bf899a9fa2db6bb";
+-        sha256 = "1pq6pmlr6xb4hv2fvmlrvzd8c70kdcidlgjv4p8n9pwvkif0cb87";
+-      };
+-
+-      setupHook = writeText "setupHook.sh" ''
+-        addToSearchPath ERL_LIBS "$1/lib/erlang/lib/"
+-      '';
+-
+-      buildInputs = [ erlang ];
+-
+-      installFlags = [ "PREFIX=$(out)/lib/erlang/lib" ];
+-
+-      meta = {
+-        description = "WebDriver implementation in Erlang";
+-        license = lib.licenses.mit;
+-        homepage = "https://github.com/Quviq/webdrv";
+-        maintainers = with lib.maintainers; [ ericbmerritt ];
+-      };
+-
+-      passthru = {
+-        env = shell self;
+-      };
+-
+-    };
+-in
+-lib.fix pkg
