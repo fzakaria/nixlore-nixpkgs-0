@@ -1,39 +1,39 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/28] cosmic-reader: 0-unstable-2026-06-06 -> 0-unstable-2026-07-28
-Date: Wed, 29 Jul 2026 16:15:30 +0000
-Message-ID: <547132.patch.bd95ed950f24@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/28] cosmic-screenshot: 1.4.0 -> 1.5.0
+Date: Wed, 29 Jul 2026 16:15:31 +0000
+Message-ID: <547132.patch.2c678ec7a468@nixpkgs.nixlore.dev>
 In-Reply-To: <547132@nixpkgs.nixlore.dev>
 References: <547132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547132/commits/bd95ed950f24fdcec29394881ed45b35b344ab44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547132/commits/2c678ec7a468ec7021c08bf9bf85f8edbb9430fd
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-reader/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-screenshot/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-reader/package.nix b/pkgs/by-name/co/cosmic-reader/package.nix
-index f3aa6f97e8e5..b3b1af727d39 100644
---- a/pkgs/by-name/co/cosmic-reader/package.nix
-+++ b/pkgs/by-name/co/cosmic-reader/package.nix
-@@ -19,13 +19,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-reader";
--  version = "0-unstable-2026-06-06";
-+  version = "0-unstable-2026-07-28";
+diff --git a/pkgs/by-name/co/cosmic-screenshot/package.nix b/pkgs/by-name/co/cosmic-screenshot/package.nix
+index 312704fe90fd..340093e550c8 100644
+--- a/pkgs/by-name/co/cosmic-screenshot/package.nix
++++ b/pkgs/by-name/co/cosmic-screenshot/package.nix
+@@ -11,14 +11,14 @@
  
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-screenshot";
+-  version = "1.4.0";
++  version = "1.5.0";
+ 
+   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-reader";
--    rev = "31485419db10e12c2942029d673836343e4609dd";
--    hash = "sha256-XZ5A7Qi+sxlUel1Fpr9wy8o0MD9mtyqFIwBN4Rf7CcU=";
-+    rev = "481e33f5f1b90679a367bdd9afd74dcc71eee135";
-+    hash = "sha256-ex99zF+RzsYT5mgeL8MRnXp+z1O3/5vnIS2poJJgUVk=";
+     repo = "cosmic-screenshot";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-RYvc/3FoRnNkuYBVfCG75Bmfb8JWW1H4GKXyhq7CxaQ=";
++    hash = "sha256-CXJiDObVAqOn50w4eHekA/YrbLcuvb8WiEh1khMxoTg=";
    };
  
-   cargoHash = "sha256-DPGpGWzAgdpHp3qzksLtLnfqk+DJsaukdT2ekFFiGaM=";
+   cargoHash = "sha256-q0RJST1yeqPBjU5MseNZIrZw+brfDtQLKiw7wyViflE=";
