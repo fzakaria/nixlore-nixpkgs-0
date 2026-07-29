@@ -1,50 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.keras: 3.15.0 -> 3.15.1
-Date: Wed, 29 Jul 2026 21:18:40 +0000
-Message-ID: <547210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.keras: 3.15.0 -> 3.15.1
+Date: Wed, 29 Jul 2026 21:18:41 +0000
+Message-ID: <547210.patch.2bed292047fd@nixpkgs.nixlore.dev>
+In-Reply-To: <547210@nixpkgs.nixlore.dev>
+References: <547210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547210/commits/2bed292047fd2ea50100707c44aae63d7ea13dc8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/keras-team/keras/compare/v3.15.0...v3.15.1
+
 Changelog: https://github.com/keras-team/keras/releases/tag/v3.15.1
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547210
-base-commit: 58bb338785b5e5a6fba9c2bdef426a8883a8fe52
+ pkgs/development/python-modules/keras/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+index cfaa0ac635c7..8d9a76329053 100644
+--- a/pkgs/development/python-modules/keras/default.nix
++++ b/pkgs/development/python-modules/keras/default.nix
+@@ -37,7 +37,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "keras";
+-  version = "3.15.0";
++  version = "3.15.1";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "keras-team";
+     repo = "keras";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EF61E7pwyuv9eKkTaPzJOWfbhK6rwkePIvmaVeriEDM=";
++    hash = "sha256-Q4hs2pejoDambRp+HBqceO10XAqs+CTGO23QC1+kPBA=";
+   };
+ 
+   build-system = [
