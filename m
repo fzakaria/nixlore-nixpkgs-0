@@ -1,59 +1,22 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "gungun974" <gungun974@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: use bundled libffmpeg.so instead of nixpkgs ffmpeg
-Date: Wed, 29 Jul 2026 16:16:20 +0000
-Message-ID: <547133.patch.a0fe6684f181@nixpkgs.nixlore.dev>
-In-Reply-To: <547133@nixpkgs.nixlore.dev>
-References: <547133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 1.17.0 -> 1.18.0
+Date: Wed, 29 Jul 2026 16:17:30 +0000
+Message-ID: <547128.c5120529943@nixpkgs.nixlore.dev>
+In-Reply-To: <547128@nixpkgs.nixlore.dev>
+References: <547128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547133/commits/a0fe6684f1817ab559beec2d1daffa0905501f64
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547128#issuecomment-5120529943
+X-GitHub-Login: gungun974
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS-provided ffmpeg can have symbol mismatches with Vivaldi's
-internal expectations, e.g.:
+But that's another time this nix derivation need to exclude a tests from the test suites because it's introduce a new issues (this time gleam test want to be sure some files are supposed to be ignored from git).
+But last time a PR for 1.17 did land where there was some broken test that mean nobody was able to build the package. For that another extra commit was needed and on the gleam discord (and elsewhere) it was really confusing for a lot of people.
 
-  symbol lookup error: vivaldi-bin: undefined symbol:
-  av_dynamic_hdr_smpte2094_app5_to_t35
+So what I would like to ask right now before anybody merged this PR is why bother with running gleam rust test inside nixpkgs sandbox ? Those tests are definitely not as easy as some basic rust program, depend on tiny fragile thing and last but not least are futile since gleam team do assure before releasing a new version their tagged version do pass all of their quality tests. I think we are just wasting time and CPU to fight some nix flaky test for zero gain. And even just make some mistake.
 
-Remove ffmpeg from buildInputs and fix the rpath so that Vivaldi's
-bundled libffmpeg.so (in opt/vivaldi/) is correctly found by the
-dynamic linker, instead of the system one.
+So what do you think, do you think removing every tests from the derivation and just build and ship the result would be a better thing for today and future version.
 
-Fix: 542284
-(cherry picked from commit 3ab68ce9e32e056c2107887e046128cf7bc480e0)
----
- pkgs/by-name/vi/vivaldi/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
-index 66f5ac76805c..1e1a18fb1ef3 100644
---- a/pkgs/by-name/vi/vivaldi/package.nix
-+++ b/pkgs/by-name/vi/vivaldi/package.nix
-@@ -23,7 +23,6 @@
-   dbus,
-   cups,
-   libexif,
--  ffmpeg,
-   systemd,
-   libva,
-   libGL,
-@@ -131,7 +130,6 @@ stdenv.mkDerivation rec {
-     gtk3
-     gdk-pixbuf
-     libexif
--    ffmpeg
-     systemd
-     libva
-     qt6.qtbase
-@@ -163,7 +161,7 @@ stdenv.mkDerivation rec {
-     + lib.optionalString (stdenv.hostPlatform.is64bit) (
-       ":" + lib.makeSearchPathOutput "lib" "lib64" buildInputs
-     )
--    + ":$out/opt/vivaldi/lib";
-+    + ":$out/opt/vivaldi";
- 
-   buildPhase = ''
-     runHook preBuild
+Also as a remark I would like to say that even [homebrew](https://github.com/Homebrew/homebrew-core/pull/295915) don't care about running gleam cargo test and just try to see the gleam cli can create a new project and run.
