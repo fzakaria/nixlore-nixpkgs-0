@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.patchright: fix build by correcting pyproject.toml
-Date: Wed, 29 Jul 2026 19:12:12 +0000
-Message-ID: <546804.c5122391528@nixpkgs.nixlore.dev>
-In-Reply-To: <546804@nixpkgs.nixlore.dev>
-References: <546804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dicomweb-client: 0.61.0 -> 0.61.1
+Date: Wed, 29 Jul 2026 19:13:44 +0000
+Message-ID: <546862.merged.1785352424@nixpkgs.nixlore.dev>
+In-Reply-To: <546862@nixpkgs.nixlore.dev>
+References: <546862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546804#issuecomment-5122391528
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546862
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This makes no sense. The repo doesn't actually contain the patchright package, does it?
-
-It's published as a package (pypi), loaded like a package (requires.txt), etc.
-
-patchright is only mentioned in crawl4ai (removed dependency, but it's used in the install phase). I move to drop it here and inline it there.
+Merged into master as 85c26968c3de1f54f915beac784db81ff07f1575.
