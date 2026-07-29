@@ -1,19 +1,25 @@
-From: "juliamertz" <juliamertz@users.noreply.github.com>
+From: "Kaukov" <Kaukov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aptakube: 1.13.0 -> 1.18.8 + derivation modernized
-Date: Wed, 29 Jul 2026 08:56:54 +0000
-Message-ID: <546959.r4806044168@nixpkgs.nixlore.dev>
-In-Reply-To: <546959@nixpkgs.nixlore.dev>
-References: <546959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: 1.27.1 -> 1.28.0
+Date: Wed, 29 Jul 2026 08:57:06 +0000
+Message-ID: <547007.c5115386504@nixpkgs.nixlore.dev>
+In-Reply-To: <547007@nixpkgs.nixlore.dev>
+References: <547007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546959#pullrequestreview-4806044168
-X-GitHub-Login: juliamertz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547007#issuecomment-5115386504
+X-GitHub-Login: Kaukov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Upstream 1.28.0 depends on `onnx-src` 1.22.0, you might want to update it as well:
 
-LGTM
-
-Reviewed-by: juliamertz <juliamertz@users.noreply.github.com>
+```nix
+    onnx-src = fetchFromGitHub {
+      name = "onnx-src";
+      owner = "onnx";
+      repo = "onnx";
+      tag = "v1.22.0";
+      hash = "sha256-gc65t/VN3kdvV9tiFoOk6Sw+OZe4Udgm3VcZPP9gzpE=";
+    };
+```
