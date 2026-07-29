@@ -1,27 +1,15 @@
-From: "mansaliacom" <mansaliacom@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pince: 0.4.5 -> 0.10.2
-Date: Wed, 29 Jul 2026 08:37:10 +0000
-Message-ID: <535812.c5115156162@nixpkgs.nixlore.dev>
-In-Reply-To: <535812@nixpkgs.nixlore.dev>
-References: <535812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gitlab: 18.11.7 -> 19.0.4
+Date: Wed, 29 Jul 2026 15:54:13 +0000
+Message-ID: <535595.c5120263587@nixpkgs.nixlore.dev>
+In-Reply-To: <535595@nixpkgs.nixlore.dev>
+References: <535595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535812#issuecomment-5115156162
-X-GitHub-Login: mansaliacom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535595#issuecomment-5120263587
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works great, although it doesn't pick up user's qt platformtheme/style and only uses default iconset.
-Is this how it behaves on other distros?
-
-```
-kefir@desktop ~$ pince
-Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
-Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
-If this causes problems, reconfigure your locale. See the locale(1) manual
-for more information.
-qt.qpa.theme.dbus: Session DBus not running.
-qt.qpa.theme.dbus: Application will not react to setting changes.
- Check your DBus installation.
-```
+I'd backport this differently: Still using the `services.dockerRegistry` module with `database.enabled = lib.mkDefault false`. That should have less potential for breakage and is supported by GitLab (likely until 26.05 is EOL)
