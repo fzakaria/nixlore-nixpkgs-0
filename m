@@ -1,12 +1,12 @@
 From: "prescientmoon" <git@moonythm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] nixos-vars: Set up nix evaluation
-Date: Wed, 29 Jul 2026 18:51:09 +0000
-Message-ID: <547171.patch.a03772f74cec@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] nixos-vars: Attempt to implement the proper logic for evaluating configs from Nix
+Date: Wed, 29 Jul 2026 18:51:10 +0000
+Message-ID: <547171.patch.3c571ea3a6ef@nixpkgs.nixlore.dev>
 In-Reply-To: <547171@nixpkgs.nixlore.dev>
 References: <547171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/a03772f74cec04c188fc091de2444073d07a8f02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/3c571ea3a6effcdeeccefd369963b7b682510aa7
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,50 +14,34 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: prescientmoon <git@moonythm.dev>
 ---
- pkgs/by-name/ni/nixos-vars/example/config.nix |  15 +
- .../by-name/ni/nixos-vars/example/default.nix |  18 ++
- .../by-name/ni/nixos-vars/src/nix/jsonify.nix |  46 +++
- pkgs/by-name/ni/nixos-vars/src/nix/module.nix | 295 ++++++++++++++++++
- 4 files changed, 374 insertions(+)
- create mode 100644 pkgs/by-name/ni/nixos-vars/example/config.nix
- create mode 100644 pkgs/by-name/ni/nixos-vars/example/default.nix
- create mode 100644 pkgs/by-name/ni/nixos-vars/src/nix/jsonify.nix
- create mode 100644 pkgs/by-name/ni/nixos-vars/src/nix/module.nix
+ pkgs/by-name/ni/nixos-vars/example/nixos.nix  | 12 +++
+ pkgs/by-name/ni/nixos-vars/ruff.toml          |  2 +
+ pkgs/by-name/ni/nixos-vars/src/__init__.py    |  0
+ pkgs/by-name/ni/nixos-vars/src/__main__.py    |  4 +
+ pkgs/by-name/ni/nixos-vars/src/args.py        | 14 +++
+ pkgs/by-name/ni/nixos-vars/src/cli.py         | 95 +++++++++++++++++++
+ pkgs/by-name/ni/nixos-vars/src/error.py       |  4 +
+ pkgs/by-name/ni/nixos-vars/src/eval.py        | 52 ++++++++++
+ .../by-name/ni/nixos-vars/src/nix/jsonify.nix | 13 ++-
+ 9 files changed, 195 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ni/nixos-vars/example/nixos.nix
+ create mode 100644 pkgs/by-name/ni/nixos-vars/src/__init__.py
+ create mode 100644 pkgs/by-name/ni/nixos-vars/src/__main__.py
+ create mode 100644 pkgs/by-name/ni/nixos-vars/src/args.py
+ create mode 100644 pkgs/by-name/ni/nixos-vars/src/cli.py
+ create mode 100644 pkgs/by-name/ni/nixos-vars/src/error.py
+ create mode 100644 pkgs/by-name/ni/nixos-vars/src/eval.py
 
-diff --git a/pkgs/by-name/ni/nixos-vars/example/config.nix b/pkgs/by-name/ni/nixos-vars/example/config.nix
+diff --git a/pkgs/by-name/ni/nixos-vars/example/nixos.nix b/pkgs/by-name/ni/nixos-vars/example/nixos.nix
 new file mode 100644
-index 000000000000..e69befdea9a9
+index 000000000000..4a568a6decb5
 --- /dev/null
-+++ b/pkgs/by-name/ni/nixos-vars/example/config.nix
-@@ -0,0 +1,15 @@
-+let
-+  noop = pkgs: pkgs.writeShellScript "noop" "echo 'Unimplemented!'";
-+in
-+{
-+  vars = {
-+    defaultGeneratorBackend = "example";
-+    generatorBackends.example = {
-+      get = noop;
-+      set = noop;
-+      exists = noop;
-+      deploy = noop;
-+      fixup = noop; # This one's optional, but I wanted to make sure that works
-+    };
-+  };
-+}
-diff --git a/pkgs/by-name/ni/nixos-vars/example/default.nix b/pkgs/by-name/ni/nixos-vars/example/default.nix
-new file mode 100644
-index 000000000000..029b08ccbfa0
---- /dev/null
-+++ b/pkgs/by-name/ni/nixos-vars/example/default.nix
-@@ -0,0 +1,18 @@
-+# Can be used to inspect the JSON output of the evaluator.
-+#
-+# Run via:
-+# nix-instantiate --eval --json --strict ./example | jq
++++ b/pkgs/by-name/ni/nixos-vars/example/nixos.nix
+@@ -0,0 +1,12 @@
++# This is here for when I want to attempt to pass a pre-evaluated NixOS config
++# to the CLI.
 +let
 +  sources = import ../npins;
-+  pkgs = import sources.nixpkgs { };
 +  config = import "${sources.nixpkgs}/nixos/lib/eval-config.nix" {
 +    modules = [
 +      ../src/nix/module.nix
@@ -65,360 +49,239 @@ index 000000000000..029b08ccbfa0
 +    ];
 +  };
 +in
-+import ../src/nix/jsonify.nix {
-+  inherit (config) config;
-+  inherit pkgs;
-+}
++config
+diff --git a/pkgs/by-name/ni/nixos-vars/ruff.toml b/pkgs/by-name/ni/nixos-vars/ruff.toml
+index dcc6926d0eca..749f912420c2 100644
+--- a/pkgs/by-name/ni/nixos-vars/ruff.toml
++++ b/pkgs/by-name/ni/nixos-vars/ruff.toml
+@@ -1,2 +1,4 @@
++line-length = 80
++
+ [format]
+ indent-style = "tab"
+diff --git a/pkgs/by-name/ni/nixos-vars/src/__init__.py b/pkgs/by-name/ni/nixos-vars/src/__init__.py
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/by-name/ni/nixos-vars/src/__main__.py b/pkgs/by-name/ni/nixos-vars/src/__main__.py
+new file mode 100644
+index 000000000000..c291ee4be01d
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-vars/src/__main__.py
+@@ -0,0 +1,4 @@
++from .cli import main
++
++if __name__ == "__main__":
++	main()
+diff --git a/pkgs/by-name/ni/nixos-vars/src/args.py b/pkgs/by-name/ni/nixos-vars/src/args.py
+new file mode 100644
+index 000000000000..4830df317d0f
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-vars/src/args.py
+@@ -0,0 +1,14 @@
++from dataclasses import dataclass
++from pathlib import Path
++from typing import Optional
++
++
++@dataclass
++class VarsArgs:
++	file: Optional[Path]
++	flake: Optional[str]
++	nixpkgs: Optional[Path]
++	attr: Optional[str]
++	dry_run: bool
++	yes: bool
++	command: str  # gotta figure out how to type this properly
+diff --git a/pkgs/by-name/ni/nixos-vars/src/cli.py b/pkgs/by-name/ni/nixos-vars/src/cli.py
+new file mode 100644
+index 000000000000..796ecc6fe570
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-vars/src/cli.py
+@@ -0,0 +1,95 @@
++import argparse
++import os
++import sys
++from pathlib import Path
++from typing import Optional
++from .error import VarsError
++from .eval import evaluate_config
++from .args import VarsArgs
++
++
++def main() -> None:
++	parser = argparse.ArgumentParser(description="vars-ng-ng CLI")
++
++	# Global arguments
++	parser.add_argument(
++		"-f",
++		"--file",
++		type=Path,
++		default=None,
++		metavar="<file>",
++		help="Path to config.nix",
++	)
++
++	parser.add_argument(
++		"-F",
++		"--flake",
++		type=str,
++		default=None,
++		metavar="<flake-uri#name>",
++		help="Flake-based alternative to --file",
++	)
++
++	parser.add_argument(
++		"-A",
++		"--attr",
++		type=str,
++		metavar="<attr-path>",
++		help="Gets the attribute at the given path",
++	)
++
++	parser.add_argument(
++		"--nixpkgs",
++		type=str,
++		required="NIX_PATH" not in os.environ,
++		metavar="<path>",
++		help="Path to nixpkgs tree (default: import from NIX_PATH)",
++	)
++
++	parser.add_argument(
++		"--dry-run",
++		action="store_true",
++		help="Print what would be done without executing",
++	)
++
++	parser.add_argument(
++		"-y",
++		"--yes",
++		action="store_true",
++		help="Automatically confirm all backend execution prompts (dangerous)",
++	)
++
++	subparsers = parser.add_subparsers(
++		title="commands", dest="command", required=True
++	)
++
++	subparsers.add_parser("evaluate", help="Evaluate configuration")
++	subparsers.add_parser("generate", help="todo")
++	subparsers.add_parser("regenerate", help="todo")
++	subparsers.add_parser("collect-garbage", help="todo")
++	subparsers.add_parser("deploy", help="todo")
++
++	args = parser.parse_args()
++	args = VarsArgs(**vars(args))
++	print(args)
++
++	try:
++		if args.command == "evaluate":
++			evaluate_config(args)
++		else:
++			raise VarsError(f"Command '{args.command}' is not implemented :(")
++	except VarsError as e:
++		print(str(e), file=sys.stderr)
++		exit(1)
++	# try:
++	# 	if args.command == "generate":
++	# 		handle_generate(args)
++	# 	elif args.command == "regenerate":
++	# 		handle_regenerate(args)
++	# 	elif args.command == "garbage-collect":
++	# 		handle_garbage_collect(args)
++	# 	elif args.command == "evaluate":
++	# 		handle_evaluate(args)
++	# except VarsError as e:
++	# 	print(str(e))
++	# 	exit(1)
+diff --git a/pkgs/by-name/ni/nixos-vars/src/error.py b/pkgs/by-name/ni/nixos-vars/src/error.py
+new file mode 100644
+index 000000000000..0d112df5067a
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-vars/src/error.py
+@@ -0,0 +1,4 @@
++class VarsError(Exception):
++	"""Base exception for vars-ng errors."""
++
++	pass
+diff --git a/pkgs/by-name/ni/nixos-vars/src/eval.py b/pkgs/by-name/ni/nixos-vars/src/eval.py
+new file mode 100644
+index 000000000000..82aff7b582d9
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-vars/src/eval.py
+@@ -0,0 +1,52 @@
++import json
++import subprocess
++from pathlib import Path
++from typing import Optional, Any
++from .error import VarsError
++from .args import VarsArgs
++
++
++def evaluate_config(args: VarsArgs) -> None:
++	if args.file is None and args.flake is None:
++		raise VarsError("Neither --file nor --flake was specified")
++	if args.flake is not None:
++		raise VarsError("Flake support is not yet implemented")
++	jsonify = Path(__file__).parent / "nix" / "jsonify.nix"
++	expr = f"""
++import {jsonify} {{
++	config = (import {args.file}){"" if args.attr is None else f".{args.attr}"};
++	pkgs = import {"<nixpkgs>" if args.nixpkgs is None else args.nixpkgs} {{}};
++}}
++"""
++
++	print(expr)
++
++	try:
++		result = subprocess.run(
++			["nix-instantiate", "--eval", "--json", "--strict", "-E", expr],
++			capture_output=True,
++			text=True,
++			check=True,
++		)
++		data: Any = json.loads(result.stdout)
++		print(data)
++	except subprocess.CalledProcessError as e:
++		raise VarsError(f"Error evaluating nix expression:\n{e.stderr}")
++	pass
++
++
++#
++# 	gen_to_backend: dict[str, str] = {}
++# 	backend_objects: dict[str, Backend] = {}
++# 	for backend_name, backend_config in data.get("backends", {}).items():
++# 		gen_keys = list(backend_config.get("generators", {}).keys())
++# 		for gen in gen_keys:
++# 			gen_to_backend[gen] = backend_name
++# 		backend_config["generators"] = set(gen_keys)
++# 		backend_objects[backend_name] = Backend(backend_name, backend_config)
++#
++# 	return VarsConfig(
++# 		generators=data.get("generators", {}),
++# 		backends=backend_objects,
++# 		gen_to_backend=gen_to_backend,
++# 	)
 diff --git a/pkgs/by-name/ni/nixos-vars/src/nix/jsonify.nix b/pkgs/by-name/ni/nixos-vars/src/nix/jsonify.nix
-new file mode 100644
-index 000000000000..ee6cde2816fd
---- /dev/null
+index ee6cde2816fd..8bdcab9e0b0e 100644
+--- a/pkgs/by-name/ni/nixos-vars/src/nix/jsonify.nix
 +++ b/pkgs/by-name/ni/nixos-vars/src/nix/jsonify.nix
-@@ -0,0 +1,46 @@
-+# Takes an evaluated configuration and prepares it to be consumed by the Python
-+# side.
-+#
-+# The given package set needs to be the one of the current host, not the one of
-+# the target host! (the one of the target host is the one the config has been
-+# built with!)
-+#
-+# Note that this is *not* a NixOS module! This will be evaluated by the vars
-+# CLI.
-+{ config, pkgs }:
-+let
-+  inherit (pkgs) lib;
-+  cfg = config.vars;
-+  evalDeferredPackage = pkg: if pkg == null then null else (pkg pkgs).drvPath;
-+in
-+{
-+  prompts = {
-+    backends = lib.mapAttrs (_: backend: {
-+      run = evalDeferredPackage backend.run;
-+    }) cfg.promptBackends;
-+
-+    prompts = lib.mapAttrs (_: prompt: {
-+      inherit (prompt) description type backend;
-+    }) cfg.prompts;
-+  };
-+
-+  generators = {
-+    backends = lib.mapAttrs (_: backend: {
-+      get = evalDeferredPackage backend.get;
-+      set = evalDeferredPackage backend.set;
-+      exists = evalDeferredPackage backend.exists;
-+      delete = evalDeferredPackage backend.delete;
-+      list = evalDeferredPackage backend.list;
-+      deploy = evalDeferredPackage backend.deploy;
-+      deployLocal = evalDeferredPackage backend.deployLocal;
-+    }) cfg.generatorBackends;
-+
-+    generators = lib.mapAttrs (_: generator: {
-+      inherit (generator) prompts dependencies backend;
-+      script = evalDeferredPackage generator.run;
-+      files = lib.mapAttrs (_: file: {
-+        inherit (file) deploy secret;
-+      }) generator.files;
-+    }) cfg.generators;
-+  };
-+}
-diff --git a/pkgs/by-name/ni/nixos-vars/src/nix/module.nix b/pkgs/by-name/ni/nixos-vars/src/nix/module.nix
-new file mode 100644
-index 000000000000..536e4d9abb6c
---- /dev/null
-+++ b/pkgs/by-name/ni/nixos-vars/src/nix/module.nix
-@@ -0,0 +1,295 @@
-+{ lib, config, ... }:
-+let
-+  safeName = lib.types.strMatching "[a-zA-Z0-9:_\\.-]*";
-+  cfg = config.vars;
-+
-+  delayedPackage =
-+    description:
-+    lib.mkOption {
-+      inherit description;
-+      type = lib.types.functionTo lib.types.package;
-+      example = pkgs: pkgs.writeShellScript "echo 'Hi!'";
-+    };
-+
-+  nullableDelayedPackage =
-+    description:
-+    lib.mkOption {
-+      inherit description;
-+      type = lib.types.nullOr (lib.types.functionTo lib.types.package);
-+      example = pkgs: pkgs.writeShellScript "echo 'Hi!'";
-+      default = null;
-+    };
-+
-+  backendModule = lib.types.submodule (
-+    { name, ... }:
-+    {
-+      options = {
-+        name = lib.mkOption {
-+          description = "The name of the backend.";
-+          type = lib.types.str;
-+          readOnly = true;
-+          default = name;
-+        };
-+
-+        get = delayedPackage ''
-+          Given $1=gen_name and $2=file_name, the script retrieves the
-+          respective secret to $out.
-+        '';
-+
-+        set = delayedPackage ''
-+          Given $1=gen_name and $2=file_name, the script retrieves the
-+          respective secret from $in and stores it in the appropriate location.
-+        '';
-+
-+        exists = delayedPackage ''
-+          Given $1=gen_name and $2=file_name, the script exists with status
-+          code 0 if the secret exists, and with status code 1 otherwise.
-+        '';
-+
-+        delete = nullableDelayedPackage ''
-+          Given $1=gen_name and $2=file_name, the script deletes the respective
-+          secret if it does exist.
-+        '';
-+
-+        list = nullableDelayedPackage ''
-+          A script that lists all files managed by this backend. Should output
-+          space-separated or newline-separated pairs of: generator_name
-+          file_name.
-+        '';
-+
-+        deploy = delayedPackage ''
-+          Given $1=gen_name and $2=file_name, the script deploys the respective
-+          secret to the target machine. Any additional information required by
-+          the deploy script can be provided by the user through environment
-+          variables.
-+        '';
-+
-+        deployLocal = nullableDelayedPackage ''
-+          Given $1=gen_name and $2=file_name, the script deploys the respective
-+          secret to the machine with system root mounted at $3=system_root.
-+          This is useful for fresh installs from environments live live CDs,
-+          where the target system is not yet up and running (even if
-+          nixos-install has successfully completed).
-+        '';
-+
-+        fixup = nullableDelayedPackage ''
-+          This script will be run on every invocation of the CLI's generator
-+          command. Given $1=gen_name and $2=file_name, the script performs any
-+          necessary updates to the secrets' files (e.g. rekeying encrypted
-+          secrets).
-+        '';
-+      };
-+    }
-+  );
-+
-+  fileModule = lib.types.submodule (
-+    { name, ... }:
-+    {
-+      options = {
-+        name = lib.mkOption {
-+          description = "name of the generated file ";
-+          type = safeName;
-+          readOnly = true;
-+          default = name;
-+          defaultText = "Name of the file";
-+        };
-+
-+        deploy = lib.mkOption {
-+          description = ''
-+            Whether the file should be deployed to the target machine. Disable
-+            this if the generated file is only used as an input to other
-+            generators.
-+          '';
-+          type = lib.types.bool;
-+          default = true;
-+        };
-+
-+        secret = lib.mkOption {
-+          description = ''
-+            Whether the file should be treated as a secret. Backends might
-+            treat such files differently (e.g. they might choose not to encrypt
-+            them).
-+          '';
-+          type = lib.types.bool;
-+          default = true;
-+        };
-+      };
-+    }
-+  );
-+
-+  generatorModule = lib.types.submodule (
-+    { name, ... }:
-+    {
-+      options = {
-+        name = lib.mkOption {
-+          description = ''
-+            The name of the generator.
-+            This name will be used to refer to the generator in other generators.
-+          '';
-+          type = safeName;
-+          readOnly = true;
-+          default = name;
-+          defaultText = "Name of the generator";
-+        };
-+
-+        prompts = lib.mkOption {
-+          description = ''
-+            A list of prompts this generator will have at its disposal.
-+          '';
-+          type = lib.types.listOf safeName;
-+          default = [ ];
-+        };
-+
-+        dependencies = lib.mkOption {
-+          description = ''
-+            A list of other generators this generator should be able to read the
-+            output(s) of.
-+          '';
-+          type = lib.types.listOf safeName;
-+          default = [ ];
-+        };
-+
-+        files = lib.mkOption {
-+          description = ''
-+            A set of files to generate. The generator 'script' is expected to
-+            produce exactly these files under $out.
-+          '';
-+          type = lib.types.attrsOf fileModule;
-+          default = { };
-+        };
-+
-+        script = delayedPackage ''
-+          The script to run to generate the files. The script will be run with
-+          the following environment variables:
-+            - $in: The directory containing the output values of all declared
-+              dependencies
-+            - $out: The output directory to put the generated files
-+            - $prompts: The directory containing the prompted values as files
-+          The script should produce the files specified in the 'files' attribute
-+          under $out.
-+        '';
-+
-+        backend = lib.mkOption {
-+          type = safeName;
-+          description = "The backend responsible for handling this secret.";
-+          default = cfg.defaultGeneratorBackend;
-+        };
-+      };
-+    }
-+  );
-+
-+  promptBackendModule = lib.types.submodule (
-+    { name, ... }:
-+    {
-+      options = {
-+        name = lib.mkOption {
-+          description = "The name of the backend.";
-+          type = lib.types.str;
-+          readOnly = true;
-+          default = name;
-+        };
-+
-+        run = delayedPackage ''
-+          Given $1=prompt_type and $2=prompt_text, the script runs the prompt
-+          by the user, then saves respective value to $out.
-+        '';
-+      };
-+    }
-+  );
-+
-+  promptModule = lib.types.submodule (
-+    { name, ... }:
-+    {
-+      name = lib.mkOption {
-+        description = "The name of the backend.";
-+        type = lib.types.str;
-+        readOnly = true;
-+        default = name;
-+      };
-+
-+      description = lib.mkOption {
-+        description = ''
-+          The description of the prompted value
-+        '';
-+        type = lib.types.str;
-+        default = name;
-+        defaultText = "Name of the prompt";
-+        example = "SSH private key";
-+      };
-+
-+      type = lib.mkOption {
-+        description = ''
-+          The input type of the prompt.
-+          The following types are available:
-+            - hidden: A hidden text (e.g. password)
-+            - line: A single line of text
-+            - multiline: A multiline text
-+        '';
-+        type = lib.types.enum [
-+          "hidden"
-+          "line"
-+          "multiline"
+@@ -10,7 +10,18 @@
+ { config, pkgs }:
+ let
+   inherit (pkgs) lib;
+-  cfg = config.vars;
++  cfg =
++    if config._type or null == "configuration" then
++      config.config.vars
++    else
++      # TODO: where can we get the target nixpkgs from????
++      (import <nixpkgs/nixos/lib/eval-config.nix> {
++        modules = [
++          ./module.nix
++          config
 +        ];
-+        default = "line";
-+      };
++      }).config.vars;
 +
-+      backend = lib.mkOption {
-+        type = safeName;
-+        description = "The backend responsible for handling this prompt.";
-+        default = cfg.defaultPromptBackend;
-+      };
-+    }
-+  );
-+in
-+{
-+  options.vars = {
-+    generatorBackends = lib.mkOption {
-+      description = ''
-+        A set of backends that handle storing and retrieving generated files.
-+      '';
-+      default = { };
-+      type = lib.types.attrsOf backendModule;
-+    };
-+
-+    generators = lib.mkOption {
-+      description = ''
-+        A set of generators that can be used to generate files. Generators are
-+        scripts that produce files based on the values of other generators and
-+        user input. Each generator is expected to produce a set of files under
-+        a directory.
-+      '';
-+      default = { };
-+      type = lib.types.attrsOf generatorModule;
-+    };
-+
-+    defaultGeneratorBackend = lib.mkOption {
-+      description = ''
-+        The default backend to use for generators that do not specify one.
-+      '';
-+      type = safeName;
-+    };
-+
-+    promptBackends = lib.mkOption {
-+      description = ''
-+        A set of backends that handle retrieving user inputs.
-+      '';
-+      default = { };
-+      type = lib.types.attrsOf promptBackendModule;
-+    };
-+
-+    prompts = lib.mkOption {
-+      description = ''
-+        TODO
-+      '';
-+      default = { };
-+      type = lib.types.attrsOf promptModule;
-+    };
-+
-+    defaultPromptBackend = lib.mkOption {
-+      description = ''
-+        The default backend to use for prompts that do not specify one.
-+      '';
-+      type = safeName;
-+    };
-+  };
-+}
+   evalDeferredPackage = pkg: if pkg == null then null else (pkg pkgs).drvPath;
+ in
+ {
