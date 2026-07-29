@@ -1,106 +1,77 @@
-From: =?utf-8?q?Gabriel_Ostroluck=C3=BD?= <gabriel.ostrolucky@gmail.com>
+From: "gs8njzxb2h-tech" <gs8njzxb2h-tech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.relay: discover Homebrew dylib paths on Darwin instead of hardcoding them
-Date: Wed, 29 Jul 2026 12:54:47 +0000
-Message-ID: <547079.patch.545b8a85ef59@nixpkgs.nixlore.dev>
-In-Reply-To: <547079@nixpkgs.nixlore.dev>
-References: <547079@nixpkgs.nixlore.dev>
+Subject: FreeBSD 15.1 port: gnulib `posix_spawn_file_actions_addchdir` conflict and bootstrap libc++ incompatibility
+Date: Wed, 29 Jul 2026 12:55:34 +0000
+Message-ID: <547080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547079/commits/545b8a85ef59029fb5bd49b7724cbf005430d382
-X-GitHub-Login: ostrolucky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547080
+X-GitHub-Login: gs8njzxb2h-tech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The install_name_tool remap list hardcoded exact Homebrew paths and
-versions (e.g. hiredis 1.3.0, concurrencykit's opt path) that relay.so
-happened to be linked against upstream. These went stale whenever
-relay or one of its dependencies bumped versions or paths changed,
-leaving relay.so silently referencing missing /opt/homebrew libraries
-and failing to load at runtime on Darwin.
+### Nixpkgs version
 
-Discover the actual references via `otool -L` and remap each by
-matching its basename to the corresponding Nix package, failing loudly
-if an unrecognized library shows up instead of silently no-opping.
+Please select a version.
+
+### Describe the bug
+
+Building any package on FreeBSD 15.1 (Nix 2.32.4, nixpkgs unstable) hits two issues:
+
+1. gnulib `posix_spawn_file_actions_addchdir` conflicting declaration — FreeBSD 15.1 declares this function in `<spawn.h>` but gnulib's configure fails to detect it, causing a `conflicting types` error. Affects `gnum4`, `gettext`, `bison` and any package using gnulib's execute module.
+
+2. Bootstrap libc++ headers incompatible with FreeBSD 15.1 — `/nix/store/*-bootstrapLibs/include/c++/v1/` conflicts with `/usr/include/c++/v1/` giving errors like `unknown type name '_LIBCPP_NODISCARD'`, `use of undeclared identifier 'FP_NAN'`, and `wint_t` conflicts. Affects all C++ packages (nghttp2, cmake, etc.).
+
+### Steps to reproduce
+
+In a FreeBSD 15.1 jail with Nix:
+  nix-shell -p hello --run hello
+
+### Expected behaviour
+
+Packages should build without gnulib header conflicts and without C++ standard library header conflicts.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+- freebsd-version: 15.1-RELEASE-p1
+- nix --version: nix (Nix) 2.32.4
+- uname -a: FreeBSD nix-test 15.1-RELEASE FreeBSD 15.1-RELEASE releng/15.1-n283562-96841ea08dcf GENERIC amd64
+
+For issue #1, per-package workaround: add `ac_cv_func_posix_spawn_file_actions_addchdir=yes` to configureFlags.
+
+### System metadata
+
+- freebsd-version: 15.1-RELEASE-p1
+- nix --version: nix (Nix) 2.32.4
+- uname -a: FreeBSD nix-test 15.1-RELEASE releng/15.1-n283562-96841ea08dcf GENERIC amd64
+
+### Notify maintainers
+
 ---
- .../php-packages/relay/default.nix            | 66 ++++++-------------
- 1 file changed, 21 insertions(+), 45 deletions(-)
 
-diff --git a/pkgs/development/php-packages/relay/default.nix b/pkgs/development/php-packages/relay/default.nix
-index f6f257af3b44..6e4627a67e43 100644
---- a/pkgs/development/php-packages/relay/default.nix
-+++ b/pkgs/development/php-packages/relay/default.nix
-@@ -98,52 +98,28 @@ stdenv.mkDerivation (finalAttrs: {
-   ''
-   + (
-     if stdenv.hostPlatform.isDarwin then
--      let
--        args =
--          lib.concatMapStrings
--            (
--              v:
--              let
--                targetName = if v ? to then v.to else builtins.baseNameOf v.from;
--              in
--              " -change ${v.from} ${lib.strings.makeLibraryPath [ v.pkg ]}/${targetName}"
--            )
--            [
--              {
--                from = "/opt/homebrew/opt/concurrencykit/lib/libck.0.dylib";
--                pkg = libck;
--              }
--              {
--                from = "/opt/homebrew/opt/openssl@3/lib/libssl.3.dylib";
--                pkg = openssl;
--              }
--              {
--                from = "/opt/homebrew/opt/openssl@3/lib/libcrypto.3.dylib";
--                pkg = openssl;
--              }
--              {
--                from = "/opt/homebrew/opt/zstd/lib/libzstd.1.dylib";
--                pkg = zstd;
--              }
--              {
--                from = "/opt/homebrew/opt/lz4/lib/liblz4.1.dylib";
--                pkg = lz4;
--              }
--              {
--                from = "/opt/homebrew/opt/hiredis/lib/libhiredis.1.3.0.dylib";
--                pkg = hiredis;
--                to = "libhiredis.1.1.0.dylib";
--              }
--              {
--                from = "/opt/homebrew/opt/hiredis/lib/libhiredis_ssl.1.3.0.dylib";
--                pkg = hiredis;
--                to = "libhiredis_ssl.dylib.1.1.0";
--              }
--            ];
--      in
--      # fixDarwinDylibNames can't be used here because we need to completely remap .dylibs, not just add absolute paths
-+      # fixDarwinDylibNames can't be used here because we need to completely remap .dylibs, not just add
-+      # absolute paths. Rather than hardcoding the Homebrew paths and versions relay.so happens to be
-+      # linked against (which silently goes stale whenever relay or one of these libraries updates),
-+      # discover the actual references via otool and remap them by matching their basename.
-       ''
--        install_name_tool${args} $out/lib/php/extensions/relay.so
-+        for dylib in $(otool -L $out/lib/php/extensions/relay.so | tail -n +2 | awk '{print $1}' | grep '^/opt/homebrew/'); do
-+          base=$(basename "$dylib")
-+          case "$base" in
-+            libhiredis_ssl.*) dir="${lib.makeLibraryPath [ hiredis ]}" ;;
-+            libhiredis.*) dir="${lib.makeLibraryPath [ hiredis ]}" ;;
-+            libssl.*) dir="${lib.makeLibraryPath [ openssl ]}" ;;
-+            libcrypto.*) dir="${lib.makeLibraryPath [ openssl ]}" ;;
-+            libzstd.*) dir="${lib.makeLibraryPath [ zstd ]}" ;;
-+            liblz4.*) dir="${lib.makeLibraryPath [ lz4 ]}" ;;
-+            libck.*) dir="${lib.makeLibraryPath [ libck ]}" ;;
-+            *)
-+              echo "relay.so references unrecognized Homebrew library $dylib; add a mapping for it" >&2
-+              exit 1
-+              ;;
-+          esac
-+          install_name_tool -change "$dylib" "$dir/$base" $out/lib/php/extensions/relay.so
-+        done
-       ''
-     else
-       ""
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/547080
