@@ -1,51 +1,87 @@
 From: "prescientmoon" <git@moonythm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] nixos-vars: Implement garbage collection
-Date: Wed, 29 Jul 2026 18:51:29 +0000
-Message-ID: <547171.patch.d7a94e0cf5e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] nixos-vars: Add a basic NixOS test
+Date: Wed, 29 Jul 2026 18:51:30 +0000
+Message-ID: <547171.patch.a272c57ad4b2@nixpkgs.nixlore.dev>
 In-Reply-To: <547171@nixpkgs.nixlore.dev>
 References: <547171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/d7a94e0cf5e00148a6de8dd7f0a7255005982f9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/a272c57ad4b2388550beac58cdda813bf7cc0954
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Unfortunately, the test requires disabling the Nix sandbox to run, as
+internet connectivity is currently a prerequisite for running the CLI.
+We'll discuss this in today's meetup.
+
 Signed-off-by: prescientmoon <git@moonythm.dev>
 ---
- pkgs/by-name/ni/nixos-vars/example/config.nix | 21 +++++-
- pkgs/by-name/ni/nixos-vars/nix_vars/cli.py    |  4 +-
- pkgs/by-name/ni/nixos-vars/nix_vars/config.py | 14 ++--
- pkgs/by-name/ni/nixos-vars/nix_vars/exec.py   | 67 +++++++++++++++++--
- pkgs/by-name/ni/nixos-vars/nix_vars/gc.py     | 36 ++++++++++
- .../ni/nixos-vars/nix_vars/generate.py        |  8 ++-
- .../ni/nixos-vars/nix_vars/nix/module.nix     |  2 +-
- 7 files changed, 132 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/by-name/ni/nixos-vars/nix_vars/gc.py
+ pkgs/by-name/ni/nixos-vars/nix_vars/eval.py   |  4 +-
+ .../tests/basic-generators/config/backend.nix | 51 +++++++++++++++++++
+ .../tests/basic-generators/config/config1.nix | 24 +++++++++
+ .../tests/basic-generators/config/config2.nix | 25 +++++++++
+ .../tests/basic-generators/test.nix           | 37 ++++++++++++++
+ 5 files changed, 139 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/backend.nix
+ create mode 100644 pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/config1.nix
+ create mode 100644 pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/config2.nix
+ create mode 100644 pkgs/by-name/ni/nixos-vars/tests/basic-generators/test.nix
 
-diff --git a/pkgs/by-name/ni/nixos-vars/example/config.nix b/pkgs/by-name/ni/nixos-vars/example/config.nix
-index 51934280c8c8..b067cf931613 100644
---- a/pkgs/by-name/ni/nixos-vars/example/config.nix
-+++ b/pkgs/by-name/ni/nixos-vars/example/config.nix
-@@ -15,9 +15,11 @@ in
-     defaultGeneratorBackend = "example";
-     generatorBackends.example = {
-       get = mkBackendScript "get" ''
--        cat ${root}/generators/"$1"/files/"$2" > $out
+diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/eval.py b/pkgs/by-name/ni/nixos-vars/nix_vars/eval.py
+index d135e7013a78..80daf94fc0d1 100644
+--- a/pkgs/by-name/ni/nixos-vars/nix_vars/eval.py
++++ b/pkgs/by-name/ni/nixos-vars/nix_vars/eval.py
+@@ -27,10 +27,10 @@ def evaluate_config_raw(args: VarsArgs) -> Any:
+ 	elif args.file is not None:
+ 		expr = f"""
+ import {jsonify} {{
+-	config = (import ./{args.file}){"" if args.attr is None else f".{args.attr}"};
++	config = (import {args.file.resolve()}){"" if args.attr is None else f".{args.attr}"};
+ }}
+ """
+-		evalCommand = ["--impure", "-E", expr]
++		evalCommand = ["--impure", "--expr", expr]
+ 
+ 	try:
+ 		result = subprocess.run(
+diff --git a/pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/backend.nix b/pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/backend.nix
+new file mode 100644
+index 000000000000..233f31e32df7
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/backend.nix
+@@ -0,0 +1,51 @@
++let
++  noop = pkgs: pkgs.writeShellScript "noop" "echo 'Unimplemented!'";
++  root = "/tmp/vars-demo";
++  mkBackendScript =
++    name: text: pkgs:
++    pkgs.lib.getExe (
++      pkgs.writeShellApplication {
++        inherit name text;
++        runtimeInputs = [ pkgs.coreutils ];
++      }
++    );
++in
++{
++  vars = {
++    defaultGeneratorBackend = "example";
++    generatorBackends.example = {
++      get = mkBackendScript "get" ''
 +        out=''${out:?} # Make shellcheck happy
 +        cat ${root}/generators/"$1"/files/"$2" > "$out"
-       '';
-       set = mkBackendScript "set" ''
++      '';
++      set = mkBackendScript "set" ''
 +        in=''${in:?} # Make shellcheck happy
-         mkdir -p ${root}/generators/"$1"/files/
-         cat "$in" > ${root}/generators/"$1"/files/"$2"
-       '';
-@@ -26,6 +28,23 @@ in
-           exit 42
-         fi
-       '';
-+
++        mkdir -p ${root}/generators/"$1"/files/
++        cat "$in" > ${root}/generators/"$1"/files/"$2"
++      '';
++      exists = mkBackendScript "exists" ''
++        if [[ ! -f ${root}/generators/"$1"/files/"$2" ]]; then
++          exit 42
++        fi
++      '';
 +      delete = mkBackendScript "delete" ''
 +        rm -rf ${root}/generators/"$1"/files/"$2"
 +      '';
@@ -62,279 +98,112 @@ index 51934280c8c8..b067cf931613 100644
 +                      print(f"{generator.name} {file.name}")
 +        '';
 +
-       deploy = noop;
-       fixup = noop; # This one's optional, but I wanted to make sure that works
-     };
-diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/cli.py b/pkgs/by-name/ni/nixos-vars/nix_vars/cli.py
-index 708234bf4fd7..17fc73fb3235 100644
---- a/pkgs/by-name/ni/nixos-vars/nix_vars/cli.py
-+++ b/pkgs/by-name/ni/nixos-vars/nix_vars/cli.py
-@@ -4,6 +4,7 @@ from pathlib import Path
- from .error import VarsError
- from .eval import evaluate_config
- from .generate import generate_vars
-+from .gc import collect_garbage
- from .args import VarsArgs
- 
- 
-@@ -71,7 +72,6 @@ def main() -> None:
- 
- 	args = parser.parse_args()
- 	args = VarsArgs(**vars(args))
--	print(args)
- 
- 	try:
- 		config = evaluate_config(args)
-@@ -79,6 +79,8 @@ def main() -> None:
- 			print(config)
- 		elif args.command == "generate":
- 			generate_vars(args, config)
-+		elif args.command == "collect-garbage":
-+			collect_garbage(args, config)
- 		else:
- 			raise VarsError(f"Command '{args.command}' is not implemented :(")
- 	except VarsError as e:
-diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/config.py b/pkgs/by-name/ni/nixos-vars/nix_vars/config.py
-index ebd5efe1ff47..1bf4a7dcbd97 100644
---- a/pkgs/by-name/ni/nixos-vars/nix_vars/config.py
-+++ b/pkgs/by-name/ni/nixos-vars/nix_vars/config.py
-@@ -55,10 +55,8 @@ class VarsFile:
- 	deploy: bool
- 	secret: bool
- 
--	def from_jsom(json: Any) -> Self:
--		return VarsFile(
--			name=json["name"], deploy=json["deploy"], secret=json["secret"]
--		)
-+	def from_jsom(name: str, json: Any) -> Self:
-+		return VarsFile(name=name, deploy=json["deploy"], secret=json["secret"])
- 
- 
- @dataclass
-@@ -68,7 +66,7 @@ class VarsGenerator:
- 	script: str
- 	dependencies: List[str]
- 	prompts: List[str]
--	files: List[VarsFile]
-+	files: Mapping[str, VarsFile]
- 
- 	def from_jsom(name: str, json: Any) -> Self:
- 		result = VarsGenerator(
-@@ -77,11 +75,11 @@ class VarsGenerator:
- 			script=json["script"],
- 			dependencies=json["dependencies"],
- 			prompts=json["prompts"],
--			files=[],
-+			files={},
- 		)
- 
--		for file in json["files"].values():
--			result.files.append(VarsFile.from_jsom(file))
-+		for k, v in json["files"].items():
-+			result.files[k] = VarsFile.from_jsom(k, v)
- 
- 		return result
- 
-diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/exec.py b/pkgs/by-name/ni/nixos-vars/nix_vars/exec.py
-index df50917b35df..3bd73b75ae11 100644
---- a/pkgs/by-name/ni/nixos-vars/nix_vars/exec.py
-+++ b/pkgs/by-name/ni/nixos-vars/nix_vars/exec.py
-@@ -1,7 +1,7 @@
- import subprocess
- import graphlib
- import functools
--from typing import List
-+from typing import List, Set
- from pathlib import Path
- from .config import VarsConfig, VarsGeneratorBackend, VarsGenerator, VarsFile
- from .error import VarsError
-@@ -19,7 +19,7 @@ def build_binary(path: Path) -> Path:
- 
- 		return result.stdout.strip()
- 	except subprocess.CalledProcessError as e:
--		raise VarsError(f"Error building {path}:\n{e.stderr}")
-+		raise VarsError(f"Error building '{path}':\n{e.stderr}")
- 
- 
- def file_exists(
-@@ -40,7 +40,7 @@ def file_exists(
- 		return True
- 	except subprocess.CalledProcessError as e:
- 		raise VarsError(
--			f"Error running the {backend.name}/exists script for {generator.name}/{file.name} [Exit code: {e.returncode}]:\n{e.stderr}"
-+			f"Error running the '{backend.name}/exists' script for '{generator.name}/{file.name}' [Exit code: {e.returncode}]:\n{e.stderr}"
- 		)
- 
- 
-@@ -59,7 +59,7 @@ def get_secret(
- 		)
- 	except subprocess.CalledProcessError as e:
- 		raise VarsError(
--			f"Error getting secret {generator.name}/{file.name} via the {backend.name} backend:\n{e.stderr}"
-+			f"Error getting secret '{generator.name}/{file.name}' via the '{backend.name}' backend:\n{e.stderr}"
- 		)
- 
- 
-@@ -78,7 +78,62 @@ def set_secret(
- 		)
- 	except subprocess.CalledProcessError as e:
- 		raise VarsError(
--			f"Error setting secret {generator.name}/{file.name} via the {backend.name} backend:\n{e.stderr}"
-+			f"Error setting secret '{generator.name}/{file.name}' via the '{backend.name}' backend:\n{e.stderr}"
-+		)
-+
-+
-+# NOTE: we take strings here instead of proper VarsBackend/VarsFile object since
-+# the secrets to be deleted might no longer exist in the configuration (e.g.
-+# while garbage collecting).
-+def delete_secret(
-+	config: VarsConfig,
-+	backend: VarsGeneratorBackend,
-+	gen_name: str,
-+	file_name: str,
-+):
-+	binary = build_binary(backend.delete)
-+	try:
-+		subprocess.run(
-+			[binary, gen_name, file_name],
-+			capture_output=True,
-+			text=True,
-+			check=True,
-+		)
-+	except subprocess.CalledProcessError as e:
-+		raise VarsError(
-+			f"Error deleting secret '{gen_name}/{file_name}' via the '{backend.name}' backend:\n{e.stderr}"
-+		)
-+
-+
-+def list_secrets(
-+	config: VarsConfig, backend: VarsGeneratorBackend
-+) -> Set[tuple[str, str]]:
-+	binary = build_binary(backend.list)
-+	try:
-+		pairs = set()
-+		result = subprocess.run(
-+			[binary],
-+			capture_output=True,
-+			text=True,
-+			check=True,
-+		)
-+
-+		for line in result.stdout.strip().split("\n"):
-+			if not line:
-+				continue
-+
-+			parts = line.strip().split()
-+			if len(parts) == 2:
-+				pairs.add((parts[0], parts[1]))
-+			else:
-+				raise VarsError(
-+					f"Malformed output for list script in backend '{backend.name}': {line}"
-+				)
-+
-+		return pairs
-+	except subprocess.CalledProcessError as e:
-+		raise VarsError(
-+			f"Error listing secrets for the '{backend.name}' backend:\n{e.stderr}"
- 		)
- 
- 
-@@ -109,7 +164,7 @@ def rebuild_order(config: VarsConfig) -> List[str]:
- 				order.append(item)
- 				break
- 		else:
--			for file in generator.files:
-+			for file in generator.files.values():
- 				backend = config.generatorBackends[generator.backend]
- 				if not file_exists(backend, generator, file):
- 					print(f"- '{item}' (file '{file.name}' is missing)")
-diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/gc.py b/pkgs/by-name/ni/nixos-vars/nix_vars/gc.py
++      deploy = noop;
++      fixup = noop; # This one's optional, but I wanted to make sure that works
++    };
++  };
++}
+diff --git a/pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/config1.nix b/pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/config1.nix
 new file mode 100644
-index 000000000000..7a5ede295014
+index 000000000000..0b866ac00d67
 --- /dev/null
-+++ b/pkgs/by-name/ni/nixos-vars/nix_vars/gc.py
-@@ -0,0 +1,36 @@
-+from .args import VarsArgs
-+from .config import VarsConfig
-+from .exec import list_secrets, delete_secret
++++ b/pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/config1.nix
+@@ -0,0 +1,24 @@
++{
++  imports = [ ./backend.nix ];
++  vars = {
++    generators.example = {
++      files.example = { };
++      script =
++        pkgs:
++        pkgs.writeShellScript "gen-example" ''
++          echo "Hewwo!" > $out/example
++        '';
++    };
 +
++    generators.derived = {
++      dependencies = [ "example" ];
++      files.derived = { };
++      script =
++        pkgs:
++        pkgs.writeShellScript "gen-derived" ''
++          ${pkgs.coreutils}/bin/cat $in/example/example \
++            | ${pkgs.lib.getExe pkgs.cowsay} > $out/derived
++        '';
++    };
++  };
++}
+diff --git a/pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/config2.nix b/pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/config2.nix
+new file mode 100644
+index 000000000000..a04469a33fe1
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/config2.nix
+@@ -0,0 +1,25 @@
++{
++  imports = [ ./backend.nix ];
 +
-+def collect_garbage(args: VarsArgs, config: VarsConfig):
-+	count = 0
-+	for backend in config.generatorBackends.values():
-+		if not backend.list or not backend.delete:
-+			print(
-+				f"Skipping '{backend.name}': missing 'list' or 'delete' script"
-+			)
++  vars = {
++    generators.example = {
++      files.example = { };
++      script =
++        pkgs:
++        pkgs.writeShellScript "gen-example" ''
++          echo "Hewwo!" > $out/example
++        '';
++    };
 +
-+			continue
++    generators.derived = {
++      dependencies = [ "example" ];
++      files.derived2 = { };
++      script =
++        pkgs:
++        pkgs.writeShellScript "gen-derived" ''
++          ${pkgs.coreutils}/bin/cat $in/example/example \
++            | ${pkgs.lib.getExe pkgs.cowsay} > $out/derived2
++        '';
++    };
++  };
++}
+diff --git a/pkgs/by-name/ni/nixos-vars/tests/basic-generators/test.nix b/pkgs/by-name/ni/nixos-vars/tests/basic-generators/test.nix
+new file mode 100644
+index 000000000000..d4862b8cc00e
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-vars/tests/basic-generators/test.nix
+@@ -0,0 +1,37 @@
++let
++  sources = import ../../npins;
++  pkgs = import sources.nixpkgs { };
++  nix-vars = pkgs.python3Packages.callPackage ../../nix-vars.nix { };
++in
 +
-+		secrets = list_secrets(config, backend)
-+		specified = set()
-+		for generator in config.generators.values():
-+			for file in generator.files.values():
-+				specified.add((generator.name, file.name))
++pkgs.testers.runNixOSTest {
++  name = "basic-generators";
 +
-+		unspecified = secrets - specified
-+		if not unspecified:
-+			print(f"Skipping '{backend.name}': nothing to collect")
-+			continue
++  nodes.machine = {
++    nix.nixPath = [ "nixpkgs=${pkgs.path}" ];
++    environment.systemPackages = [ nix-vars ];
++    environment.etc."nixos".source = ./config;
++    nix.settings.experimental-features = [
++      "nix-command"
++      "flakes"
++    ];
++  };
 +
-+		count += 1
-+		print(f"Backend '{backend.name}':")
-+		for gen_name, file_name in sorted(unspecified):
-+			if args.dry_run:
-+				print(f"- Would delete '{gen_name}/{file_name}'")
-+			else:
-+				print(f"- Deleting '{gen_name}/{file_name}'")
-+				delete_secret(file, backend, gen_name, file_name)
++  testScript = ''
++    machine.wait_for_unit("default.target")
++    # We ensure this works even if there's nothing there to garbage collect
++    machine.succeed("nix-vars -f /etc/nixos/config1.nix collect-garbage")
++    machine.succeed("nix-vars -f /etc/nixos/config1.nix generate")
++    t.assertEqual("Hewwo!", machine.succeed("cat /tmp/vars-demo/generators/example/files/example").strip())
++    t.assertIn("< Hewwo! >", machine.succeed("cat /tmp/vars-demo/generators/derived/files/derived"))
 +
-+	print(f"Successfully garbage collected {count} backend(s).")
-diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/generate.py b/pkgs/by-name/ni/nixos-vars/nix_vars/generate.py
-index c7327ec1483e..fda25e565f44 100644
---- a/pkgs/by-name/ni/nixos-vars/nix_vars/generate.py
-+++ b/pkgs/by-name/ni/nixos-vars/nix_vars/generate.py
-@@ -24,14 +24,14 @@ def generate_vars(args: VarsArgs, config: VarsConfig):
- 			generator = config.generators[entry]
- 			binary = build_binary(generator.script)
- 
-+			print(f"Generating '{entry}'")
- 			if args.dry_run:
--				print(f"Generating '{entry}'")
- 				continue
- 
- 			for dep_name in generator.dependencies:
- 				dep = config.generators[dep_name]
- 				os.makedirs(in_dir / dep_name)
--				for file in dep.files:
-+				for file in dep.files.values():
- 					try:
- 						get_secret(
- 							config, dep, file, in_dir / dep_name / file.name
-@@ -52,10 +52,12 @@ def generate_vars(args: VarsArgs, config: VarsConfig):
- 			except subprocess.CalledProcessError as e:
- 				raise VarsError(f"Error generating '{entry}': {e.stderr}")
- 
--			for file in generator.files:
-+			for file in generator.files.values():
- 				try:
- 					set_secret(config, generator, file, out_dir / file.name)
- 				except subprocess.CalledProcessError as e:
- 					raise VarsError(
- 						f"Error setting '{entry}/{file.name}': {e.stderr}"
- 					)
++    machine.succeed("nix-vars -f /etc/nixos/config2.nix collect-garbage")
++    machine.succeed("test ! -f /tmp/vars-demo/generators/derived/files/derived")
 +
-+	print(f"Successfully (re)run {len(order)} generator(s).")
-diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/nix/module.nix b/pkgs/by-name/ni/nixos-vars/nix_vars/nix/module.nix
-index 03cc2f18acda..989c644a7da2 100644
---- a/pkgs/by-name/ni/nixos-vars/nix_vars/nix/module.nix
-+++ b/pkgs/by-name/ni/nixos-vars/nix_vars/nix/module.nix
-@@ -15,7 +15,7 @@ let
-     description:
-     lib.mkOption {
-       inherit description;
--      type = lib.types.nullOr (lib.types.functionTo lib.types.package);
-+      type = lib.types.nullOr (lib.types.functionTo lib.types.pathInStore);
-       example = pkgs: pkgs.writeShellScript "echo 'Hi!'";
-       default = null;
-     };
++    machine.succeed("nix-vars -f /etc/nixos/config2.nix generate")
++    t.assertIn("< Hewwo! >", machine.succeed("cat /tmp/vars-demo/generators/derived/files/derived2"))
++
++    # Should be a no-op
++    machine.succeed("nix-vars -f /etc/nixos/config2.nix collect-garbage")
++  '';
++}
