@@ -1,15 +1,27 @@
-From: "marcelmanz" <marcelmanz@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave, brave-origin: extract shared builder, init at 1.92.144
-Date: Tue, 28 Jul 2026 21:56:21 +0000
-Message-ID: <540488.c5110102848@nixpkgs.nixlore.dev>
-In-Reply-To: <540488@nixpkgs.nixlore.dev>
-References: <540488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: init
+Date: Wed, 29 Jul 2026 07:14:57 +0000
+Message-ID: <540530.rc3671848393@nixpkgs.nixlore.dev>
+In-Reply-To: <540530.rc3641101730@nixpkgs.nixlore.dev>
+References: <540530@nixpkgs.nixlore.dev> <540530.rc3641101730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540488#issuecomment-5110102848
-X-GitHub-Login: marcelmanz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540530#discussion_r3671848393
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created a separate flake repo for the nightly + beta channels in case anyone is interested: https://codeberg.org/marcelmanz/brave-origin-channels
+> diff --git a/nixos/modules/programs/noctalia-greeter.nix b/nixos/modules/programs/noctalia-greeter.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +          inherit user group;
+> +          mode = "0644";
+> +        };
+> +      };
+> +
+> +      services.greetd = {
+> +        enable = mkDefault true;
+> +        settings.default_session.command = mkDefault "${getExe' cfg.package "noctalia-greeter-session"} -- ${cfg.greeter-args}";
+
+Yes.
