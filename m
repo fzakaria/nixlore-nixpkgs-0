@@ -1,28 +1,15 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yet-another-cloudwatch-exporter: init at 0.67.0
-Date: Wed, 29 Jul 2026 20:22:16 +0000
-Message-ID: <547172.rc3677787596@nixpkgs.nixlore.dev>
-In-Reply-To: <547172.patch.dde5a19ff85b@nixpkgs.nixlore.dev>
-References: <547172@nixpkgs.nixlore.dev> <547172.patch.dde5a19ff85b@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 20:22:25 +0000
+Message-ID: <547172.r4812611303@nixpkgs.nixlore.dev>
+In-Reply-To: <547172@nixpkgs.nixlore.dev>
+References: <547172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547172#discussion_r3677787596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547172#pullrequestreview-4812611303
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ye/yet-another-cloudwatch-exporter/package.nix b/pkgs/by-name/ye/yet-another-cloudwatch-exporter/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/prometheus/common/version.Version=${version}"
-> +  ];
-> +
-> +  # Smoke test the built binary.
-
-```suggestion
-```
+Changes requested.
