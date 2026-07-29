@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.geoparquet: fix build
-Date: Wed, 29 Jul 2026 08:48:20 +0000
-Message-ID: <547013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.geoparquet: fix build
+Date: Wed, 29 Jul 2026 08:48:21 +0000
+Message-ID: <547013.patch.86063f75a990@nixpkgs.nixlore.dev>
+In-Reply-To: <547013@nixpkgs.nixlore.dev>
+References: <547013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547013/commits/86063f75a990fcefda009a9cfec070556493b597
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #546662.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fe87195f04063511f0af3cd1076992893ce355e3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547013
-base-commit: a87ddc5b435865323d974c5eaf35263f57894a5c
+ pkgs/development/python-modules/geoparquet/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/geoparquet/default.nix b/pkgs/development/python-modules/geoparquet/default.nix
+index d4b54610c506..a827d8a00bfe 100644
+--- a/pkgs/development/python-modules/geoparquet/default.nix
++++ b/pkgs/development/python-modules/geoparquet/default.nix
+@@ -11,7 +11,7 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage {
++buildPythonPackage rec {
+   pname = "geoparquet";
+   version = "0.7.5";
+   pyproject = true;
+@@ -23,6 +23,11 @@ buildPythonPackage {
+     hash = "sha256-WGZfDQh7Abh83n8jsCGr41IlKKq7QVDlauuWi20llh8=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail 'version="0.0.3"' 'version="${version}"'
++  '';
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
