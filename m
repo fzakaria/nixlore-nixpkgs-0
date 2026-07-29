@@ -1,23 +1,48 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs.pkgs.ghostel: 0.47 -> 0.48
-Date: Wed, 29 Jul 2026 19:00:46 +0000
-Message-ID: <547165.c5122280530@nixpkgs.nixlore.dev>
-In-Reply-To: <547165@nixpkgs.nixlore.dev>
-References: <547165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lmstudio: fix build
+Date: Wed, 29 Jul 2026 19:02:46 +0000
+Message-ID: <547173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547165#issuecomment-5122280530
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547173
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some PRs use `emacsPackages.*` and others `emacs.pkgs.*`.
 
-I think the `emacsPackages.*` top level attr is an alias that exists for the purpose of making emacs packages available[^1] on https://search.nixos.org, but the canonical one is `emacs.pkgs.*`.
+## Things done
 
- @jian-lin, could you shed some light on the distinction, and clarify which one should we use moving forward? I’d rather we all use the same one, for the sake of consistency.
- 
- Thank you in advance.
- 
-[^1]: 9dc126bc2460619d39645c76e59570d31d03b209
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547173
+base-commit: 472ba40295b5b19246268abb62d6ef2a3c0e7d5f
