@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] url-parser: 2.1.19 -> 2.1.20
-Date: Wed, 29 Jul 2026 13:21:15 +0000
-Message-ID: <546945.c5118319220@nixpkgs.nixlore.dev>
-In-Reply-To: <546945@nixpkgs.nixlore.dev>
-References: <546945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diopser: fix version
+Date: Wed, 29 Jul 2026 13:23:20 +0000
+Message-ID: <546922.rc3674650820@nixpkgs.nixlore.dev>
+In-Reply-To: <546922.rc3673717387@nixpkgs.nixlore.dev>
+References: <546922@nixpkgs.nixlore.dev> <546922.rc3673717387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546945#issuecomment-5118319220
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546922#discussion_r3674650820
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR!
+> diff --git a/pkgs/by-name/di/diopser/package.nix b/pkgs/by-name/di/diopser/package.nix
+
+Agreed
