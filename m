@@ -1,127 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.simple-parsing: 0.1.8 -> 0.1.9
-Date: Wed, 29 Jul 2026 23:00:26 +0000
-Message-ID: <547179.c5124248834@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 23:00:41 +0000
+Message-ID: <547179.c5124250581@nixpkgs.nixlore.dev>
 In-Reply-To: <547179@nixpkgs.nixlore.dev>
 References: <547179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547179#issuecomment-5124248834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547179#issuecomment-5124250581
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 547179`
-Commit: `624345a49ec2969d1aa6329358483d8a0ffc13a4`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- python313Packages.torchrl
-
-  :x: 28 packages failed to build:
-
-- python313Packages.ale-py
-- python313Packages.ax-platform
-- python313Packages.bambi
-- python313Packages.botorch
-- python313Packages.clu
-- python313Packages.deepface
-- python313Packages.distrax
-- python313Packages.dm-sonnet
-- python313Packages.flowjax
-- python313Packages.gymnasium
-- python313Packages.lerobot
-- python313Packages.minari
-- python313Packages.mlcroissant
-- python313Packages.numpyro
-- python313Packages.nutpie
-- python313Packages.optuna-dashboard
-- python313Packages.pettingzoo
-- python313Packages.pymc
-- python313Packages.pytensor
-- python313Packages.retinaface
-- python313Packages.rlax
-- python313Packages.shimmy
-- python313Packages.skrl
-- python313Packages.stable-baselines3
-- python313Packages.syne-tune
-- python313Packages.tensorflow-datasets
-- python313Packages.tianshou
-- python313Packages.vmas
-
-  :white_check_mark: 20 packages built:
-
-- frigate
-- python313Packages.array-record
-- python313Packages.brax
-- python313Packages.cleanlab
-- python313Packages.dm-control
-- python313Packages.edward
-- python313Packages.etils
-- python313Packages.evosax
-- python313Packages.flax
-- python313Packages.keras
-- python313Packages.mtcnn
-- python313Packages.mujoco
-- python313Packages.mujoco-mjx
-- python313Packages.orbax-checkpoint
-- python313Packages.orbax-export
-- python313Packages.simple-parsing
-- python313Packages.tensorflow-probability
-- python313Packages.vqgan-jax
-- python313Packages.waymax
-- python314Packages.simple-parsing
-
----
-
-python313Packages.pytensor
-<pre>adding &#x27;pytensor/xtensor/rewriting/reduction.py&#x27;
-adding &#x27;pytensor/xtensor/rewriting/shape.py&#x27;
-adding &#x27;pytensor/xtensor/rewriting/utils.py&#x27;
-adding &#x27;pytensor/xtensor/rewriting/vectorization.py&#x27;
-adding &#x27;pytensor-3.1.3.dist-info/licenses/LICENSE.txt&#x27;
-adding &#x27;pytensor-3.1.3.dist-info/METADATA&#x27;
-adding &#x27;pytensor-3.1.3.dist-info/WHEEL&#x27;
-adding &#x27;pytensor-3.1.3.dist-info/entry_points.txt&#x27;
-adding &#x27;pytensor-3.1.3.dist-info/top_level.txt&#x27;
-adding &#x27;pytensor-3.1.3.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built pytensor-3.1.3-cp313-cp313-linux_x86_64.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-buildPhase completed in 32 seconds
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for pytensor-3.1.3-cp313-cp313-linux_x86_64.whl
-  - numba&lt;=0.65.1,&gt;=0.58 not satisfied by version 0.66.0</pre>
-
-python313Packages.retinaface
-<pre>Traceback (most recent call last):
-  File &quot;/nix/store/hwxyyva16ymysk5i1jwpx307gdlimiqm-python3-3.13.14/lib/python3.13/importlib/metadata/__init__.py&quot;, line 407, in from_name
-    return next(iter(cls.discover(name=name)))
-StopIteration
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File &quot;&lt;string&gt;&quot;, line 1, in &lt;module&gt;
-    from importlib.metadata import version; import sys; print(version(sys.argv[1]))
-                                                              ~~~~~~~^^^^^^^^^^^^^
-  File &quot;/nix/store/hwxyyva16ymysk5i1jwpx307gdlimiqm-python3-3.13.14/lib/python3.13/importlib/metadata/__init__.py&quot;, line 987, in version
-    return distribution(distribution_name).version
-           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/hwxyyva16ymysk5i1jwpx307gdlimiqm-python3-3.13.14/lib/python3.13/importlib/metadata/__init__.py&quot;, line 960, in distribution
-    return Distribution.from_name(distribution_name)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/hwxyyva16ymysk5i1jwpx307gdlimiqm-python3-3.13.14/lib/python3.13/importlib/metadata/__init__.py&quot;, line 409, in from_name
-    raise PackageNotFoundError(name)
-importlib.metadata.PackageNotFoundError: No package metadata was found for retinaface</pre>
+Failures are unrelated.
