@@ -1,15 +1,28 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-ext-applet-mare-player: init at 0.3.0
-Date: Tue, 28 Jul 2026 19:12:33 +0000
-Message-ID: <543142.c5108605169@nixpkgs.nixlore.dev>
-In-Reply-To: <543142@nixpkgs.nixlore.dev>
-References: <543142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacu: 1.6.2 -> 1.7.0, drop sqlalchemy v1.4
+Date: Wed, 29 Jul 2026 17:39:53 +0000
+Message-ID: <543083.c5121435887@nixpkgs.nixlore.dev>
+In-Reply-To: <543083@nixpkgs.nixlore.dev>
+References: <543083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543142#issuecomment-5108605169
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543083#issuecomment-5121435887
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabled the test and updated the package as well
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543083`
+Commit: `1d2211050751ea37a172b259443567887b326109`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pacu
+- pacu.dist
