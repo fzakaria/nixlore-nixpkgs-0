@@ -1,27 +1,17 @@
-From: "ToBinio" <ToBinio@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-features-manager: 0.11.0 -> 0.12.0
-Date: Wed, 29 Jul 2026 05:28:09 +0000
-Message-ID: <545586.c5113611310@nixpkgs.nixlore.dev>
-In-Reply-To: <545586@nixpkgs.nixlore.dev>
-References: <545586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] n8n: 2.28.6 -> 2.31.4
+Date: Wed, 29 Jul 2026 07:12:36 +0000
+Message-ID: <545901.r4805045427@nixpkgs.nixlore.dev>
+In-Reply-To: <545901@nixpkgs.nixlore.dev>
+References: <545901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545586#issuecomment-5113611310
-X-GitHub-Login: ToBinio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545901#pullrequestreview-4805045427
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 545586`
-Commit: `840fc039b40f472dfafe84d1370e9c4eb8d6abd1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-features-manager
+Reviewed-by: wrbbz <wrbbz@users.noreply.github.com>
