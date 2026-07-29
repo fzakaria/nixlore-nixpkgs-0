@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.github.vscode-pull-request-github: 0.138.0 -> 0.158.0
-Date: Wed, 29 Jul 2026 08:12:02 +0000
-Message-ID: <516210.merged.1785312722@nixpkgs.nixlore.dev>
-In-Reply-To: <516210@nixpkgs.nixlore.dev>
-References: <516210@nixpkgs.nixlore.dev>
+Subject: Re: maintainers/maintainer-list.nix: deliberate adversarial content in a high-trust file
+Date: Wed, 29 Jul 2026 09:00:30 +0000
+Message-ID: <516544.c5115423427@nixpkgs.nixlore.dev>
+In-Reply-To: <516544@nixpkgs.nixlore.dev>
+References: <516544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516210
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516544#issuecomment-5115423427
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06eb5ccb46bd2d02c96a596e31c09b8dbfd90129.
+Closing as not planned, as there is no clear path to resolving this, and the whole protest is a bit moot now given that Anthropic no longer halts execution upon encountering the string. As for the s.n.o issue, it's best to file an issue against their repo regarding the width of the page.
