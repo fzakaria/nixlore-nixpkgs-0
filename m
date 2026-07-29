@@ -1,15 +1,19 @@
-From: "DavidArsene" <DavidArsene@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.jcef: keeps reference to openjdk25 in RPATH, increasing closure size by 650 MiB
-Date: Wed, 29 Jul 2026 20:02:35 +0000
-Message-ID: <547183.c5122868991@nixpkgs.nixlore.dev>
-In-Reply-To: <547183@nixpkgs.nixlore.dev>
-References: <547183@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qemu
+Date: Wed, 29 Jul 2026 20:03:35 +0000
+Message-ID: <547163.c5122877163@nixpkgs.nixlore.dev>
+In-Reply-To: <547163@nixpkgs.nixlore.dev>
+References: <547163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547183#issuecomment-5122868991
-X-GitHub-Login: DavidArsene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547163#issuecomment-5122877163
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, maybe a separate bug, but `homePath` is [unconditionally set to `${jetbrains.jdk}/lib/openjdk`](https://github.com/NixOS/nixpkgs/blob/52901aaaa4c43a3efaebd76dc3c9dc109149cf18/pkgs/development/compilers/jetbrains-jdk/default.nix#L43), ignoring `withJcef`. Thus, `jetbrains.jdk-no-jcef.home` still refers to `jetbrains.jdk` (with JCEF)
+the relevant test file `tls-tests.c` [runs when qemu is compiled with `gnuutils`](https://github.com/qemu/qemu/blob/e1705a25aff35635c360bbaba4c2731d019a422a/tests/qtest/meson.build#L378). `tls-tests.c` defines [the helpers](https://github.com/qemu/qemu/blob/e1705a25aff35635c360bbaba4c2731d019a422a/tests/qtest/migration/tls-tests.c#L138) that show in the error within a `#ifdef CONFIG_TASN1` check, but there's [a test](https://github.com/qemu/qemu/blob/e1705a25aff35635c360bbaba4c2731d019a422a/tests/qtest/migration/tls-tests.c#L503) that calls the helper outwith any `CONFIG_TASN1` check, meaning if `gnuutils` is included but `libtasn1` isn't then the build fails.
+
+easiest fix would be to just include `libtasn1` in the minimal nixos package config, which i think is acceptable. this should probably also be fixed upstream but submitting changes to qemu is kind of a pain.
+
+i'll open a pr to add the lib 👍
