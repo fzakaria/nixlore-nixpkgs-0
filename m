@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] deadnix: 1.3.1 -> 1.3.2
-Date: Wed, 29 Jul 2026 22:41:59 +0000
-Message-ID: <547236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] deadnix: add passthru.updateScript
+Date: Wed, 29 Jul 2026 22:42:00 +0000
+Message-ID: <547236.patch.291438cdb6e3@nixpkgs.nixlore.dev>
+In-Reply-To: <547236@nixpkgs.nixlore.dev>
+References: <547236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547236/commits/291438cdb6e38e92c2484308af9f0af1a06b54e1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #546449.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ba6ef6572543671b356b15f2682d9936e4d167b1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547236
-base-commit: a6abe93a895cbf1f25e32ea040f3b2d2b542bf8b
+ pkgs/by-name/de/deadnix/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/de/deadnix/package.nix b/pkgs/by-name/de/deadnix/package.nix
+index b6572fd953e8..caf7a3d9f83a 100644
+--- a/pkgs/by-name/de/deadnix/package.nix
++++ b/pkgs/by-name/de/deadnix/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -17,6 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-IgGuWIsDsiMqscO4B876iTCdrR+nI9bpTQOyxjCtjMk=";
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     description = "Find and remove unused code in .nix source files";
+     homepage = "https://github.com/astro/deadnix";
