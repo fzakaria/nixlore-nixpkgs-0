@@ -1,52 +1,53 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Revert "nixos/systemd: patch to avoid update-utmp failure with audit 4.2"
-Date: Wed, 29 Jul 2026 22:29:16 +0000
-Message-ID: <547227.patch.4f3ddb83536c@nixpkgs.nixlore.dev>
-In-Reply-To: <547227@nixpkgs.nixlore.dev>
-References: <547227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tlp: 1.9.1 -> 1.10.2
+Date: Wed, 29 Jul 2026 22:30:40 +0000
+Message-ID: <547228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547227/commits/4f3ddb83536cb471870f53827da249ba8dd138e1
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547228
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 693e3bc4155787b03d2e36523b43da32b268305c.
----
- nixos/modules/system/boot/systemd.nix | 22 +---------------------
- 1 file changed, 1 insertion(+), 21 deletions(-)
+Diff: https://github.com/linrunner/TLP/compare/1.9.1...1.10.2
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 10dd33eac8c2..acfb213b98e0 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -259,27 +259,7 @@ in
- 
-   options.systemd = {
- 
--    package = mkPackageOption pkgs "systemd" { } // {
--      # audit 4.2 rejects overlong values (max 15 bytes) for the kernel comm.
--      # systemd attempts to send the full 19 bytes of "systemd-update-utmp",
--      # and the systemd-update-utmp service fails to start. this patch shortens
--      # the kernel comm entry to "update-utmp".
--      # TODO: revert on staging when updating to audit 4.2.1
--      # original commit: https://github.com/linux-audit/audit-userspace/commit/d7ea98263ebdb974b383a4057856a5ec339776fc
--      # switch to truncate: https://github.com/linux-audit/audit-userspace/commit/d7ea98263ebdb974b383a4057856a5ec339776fc
--      # systemd pr: https://github.com/systemd/systemd/pull/43144
--      apply =
--        pkg:
--        pkg.overrideAttrs (prevAttrs: {
--          patches = prevAttrs.patches or [ ] ++ [
--            (pkgs.fetchpatch {
--              name = "systemd-update-utmp-shorten-comm.patch";
--              url = "https://github.com/systemd/systemd/commit/b8968c492108506952ab2748c4a44ce32fc9477c.patch";
--              hash = "sha256-d0rMssj1+cDw3+KOk8ecjqIIuBhjDixIH+7MJfC+I+M=";
--            })
--          ];
--        });
--    };
-+    package = mkPackageOption pkgs "systemd" { };
- 
-     enableStrictShellChecks = mkEnableOption "" // {
-       description = ''
+Changelog: https://github.com/linrunner/TLP/releases/tag/1.10.2
+
+Fixes #547184
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547228
+base-commit: 8794901db9f3d93e4fe3bf1d612cc18df9182d27
