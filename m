@@ -1,36 +1,72 @@
 From: "solarfire" <xatra169@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] maintainers: add Xatra1
-Date: Wed, 29 Jul 2026 12:57:04 +0000
-Message-ID: <547082.patch.2500e31a4eae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] kate-discord-rpc: init at 0-unstable-2026-03-17
+Date: Wed, 29 Jul 2026 12:57:05 +0000
+Message-ID: <547082.patch.c9fead457fdf@nixpkgs.nixlore.dev>
 In-Reply-To: <547082@nixpkgs.nixlore.dev>
 References: <547082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547082/commits/2500e31a4eaedff16c96523835f6120c238ae7ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547082/commits/c9fead457fdf7e8b2ee3bed95567e3f309bae185
 X-GitHub-Login: Xatra1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ka/kate-discord-rpc/package.nix | 47 ++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/ka/kate-discord-rpc/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 73ca33664d08..4768060c2a9c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -30851,6 +30851,13 @@
-     github = "xanderio";
-     githubId = 6298052;
-   };
-+  Xatra1 = {
-+    name = "solarfire";
-+    github = "Xatra1";
-+    githubId = 124910045;
-+    email = "xatra169@gmail.com";
-+    keys = [ { fingerprint = "D91D 3C69 66B4 437A 519F  3247 1BA5 8E9D 05F4 AC54"; } ];
+diff --git a/pkgs/by-name/ka/kate-discord-rpc/package.nix b/pkgs/by-name/ka/kate-discord-rpc/package.nix
+new file mode 100644
+index 000000000000..4ea411d1ce2f
+--- /dev/null
++++ b/pkgs/by-name/ka/kate-discord-rpc/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  stdenv,
++  cmake,
++  fetchFromGitHub,
++  kdePackages,
++  qt6,
++  rapidjson,
++  unstableGitUpdater,
++  ...
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "kate-discord-rpc";
++  version = "0-unstable-2026-03-17";
++
++  src = fetchFromGitHub {
++    owner = "leia-uwu";
++    repo = "kate-discord-rpc";
++    rev = "93a14a03887540f819b3b4885fd8c789aee05b19";
++    hash = "sha256-TWMYy6oeFJZ1WTS9tNQLk9RcRBwkvVrZy9kVU2Kr90s=";
++    fetchSubmodules = true;
 +  };
-   xaverdh = {
-     email = "hoe.dom@gmx.de";
-     github = "xaverdh";
++
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [
++    cmake
++    kdePackages.extra-cmake-modules
++    kdePackages.kcoreaddons
++    kdePackages.kconfig
++    kdePackages.ktexteditor
++    kdePackages.kwidgetsaddons
++    kdePackages.qtbase
++    qt6.wrapQtAppsHook
++    rapidjson
++  ];
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Discord Rich Presence plugin for the KDE Plasma text editor Kate";
++    homepage = "https://github.com/leia-uwu/kate-discord-rpc";
++    license = lib.licenses.gpl2;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ Xatra1 ];
++  };
++})
