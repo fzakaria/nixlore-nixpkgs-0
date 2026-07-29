@@ -1,31 +1,40 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvdisaster: fix build
+Subject: [PATCH 1/1] kontainer: 1.5.0 -> 1.5.2
 Date: Wed, 29 Jul 2026 22:30:55 +0000
-Message-ID: <547223.c5124033019@nixpkgs.nixlore.dev>
-In-Reply-To: <547223@nixpkgs.nixlore.dev>
-References: <547223@nixpkgs.nixlore.dev>
+Message-ID: <547230.patch.ffc86d2a938d@nixpkgs.nixlore.dev>
+In-Reply-To: <547230@nixpkgs.nixlore.dev>
+References: <547230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547223#issuecomment-5124033019
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547230/commits/ffc86d2a938da1dee84b77befad10c388f798f20
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
-
-Command: `nixpkgs-review pr 547223`
-Commit: [`2a44e80177c56dee9acb875a451805b1a16316d0`](https://github.com/NixOS/nixpkgs/commit/2a44e80177c56dee9acb875a451805b1a16316d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a44e80177c56dee9acb875a451805b1a16316d0..pull/547223/head))
-Merge: [`0c92085f34a4c29028f9ab1430e6e70baca508dd`](https://github.com/NixOS/nixpkgs/commit/0c92085f34a4c29028f9ab1430e6e70baca508dd)
-
-Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/30495016939/attempts/1
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ko/kontainer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 2 packages built:
-
-- dvdisaster
-- dvdstyler
+diff --git a/pkgs/by-name/ko/kontainer/package.nix b/pkgs/by-name/ko/kontainer/package.nix
+index 9b2e06be22be..12c067b17d9a 100644
+--- a/pkgs/by-name/ko/kontainer/package.nix
++++ b/pkgs/by-name/ko/kontainer/package.nix
+@@ -11,7 +11,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kontainer";
+-  version = "1.5.0";
++  version = "1.5.2";
+ 
+   strictDeps = true;
+ 
+@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "DenysMb";
+     repo = "Kontainer";
+     tag = finalAttrs.version;
+-    hash = "sha256-sifNSnfvjZSDvCqXIOQWtmr3t/SQst20xpTfSr8YZh8=";
++    hash = "sha256-FE3brkJC0kWF0kEi40istzZdzWY6nBXxMVsVHHgSh9U=";
+   };
+ 
+   nativeBuildInputs = [
