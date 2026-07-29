@@ -1,72 +1,56 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] scx.rustscheds: 1.1.1 -> 1.1.2
-Date: Wed, 29 Jul 2026 07:32:25 +0000
-Message-ID: <546998.patch.e0d9dea0fa36@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixosTests.scx: remove cscheds
+Date: Wed, 29 Jul 2026 07:32:26 +0000
+Message-ID: <546998.patch.3f4242c1d80a@nixpkgs.nixlore.dev>
 In-Reply-To: <546998@nixpkgs.nixlore.dev>
 References: <546998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546998/commits/e0d9dea0fa3690e7c1a9f8e7410819a251b8cd0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546998/commits/3f4242c1d80a474b6cc40d9cf2a94f1d7032a84a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dfd5b26b41dfd519ee25d236dd2f61ecd4821f5e)
----
- pkgs/os-specific/linux/scx/scx_rustscheds.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+They are pretty much unmaintained, and only serves as examples, it makes
+little sense to test them.
 
-diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-index 42d8e672d7e0..8b755e422133 100644
---- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-+++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-@@ -11,30 +11,33 @@
-   libseccomp,
-   nix-update-script,
-   nixosTests,
-+  openssl,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "scx_rustscheds";
--  version = "1.1.1";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "sched-ext";
-     repo = "scx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/EE1+mlbCQmeLqhbHM+k1JwrRw1Z1mOZmq/ffR1l4bg=";
-+    hash = "sha256-igrmrfimVOEJnFxMr9ghN6lAHwEBSFLLVrB2MQ72PXI=";
+(cherry picked from commit 9bb5c308eb06d0f5e03d0d055a6fa8cc75d0596a)
+---
+ nixos/tests/scx/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/nixos/tests/scx/default.nix b/nixos/tests/scx/default.nix
+index 6865390737f8..d765159604fb 100644
+--- a/nixos/tests/scx/default.nix
++++ b/nixos/tests/scx/default.nix
+@@ -15,14 +15,11 @@
+       bpfland.configuration.services.scx.scheduler = "scx_bpfland";
+       cosmos.configuration.services.scx.scheduler = "scx_cosmos";
+       flash.configuration.services.scx.scheduler = "scx_flash";
+-      flatcg.configuration.services.scx.scheduler = "scx_flatcg";
+       lavd.configuration.services.scx.scheduler = "scx_lavd";
+-      nest.configuration.services.scx.scheduler = "scx_nest";
+       p2dq.configuration.services.scx.scheduler = "scx_p2dq";
+       rlfifo.configuration.services.scx.scheduler = "scx_rlfifo";
+       rustland.configuration.services.scx.scheduler = "scx_rustland";
+       rusty.configuration.services.scx.scheduler = "scx_rusty";
+-      simple.configuration.services.scx.scheduler = "scx_simple";
+     };
    };
  
--  cargoHash = "sha256-1alU6Hl7wHM69JK1ZRWzhT843ROs0WhkBUuDDweZSvk=";
-+  cargoHash = "sha256-CTEVdvw6aG/fFas2Fk3x9o4Sp2k3lHO/OLwUM8t9UjE=";
+@@ -32,14 +29,11 @@
+       "bpfland",
+       "cosmos",
+       "flash",
+-      "flatcg",
+       "lavd",
+-      "nest",
+       "p2dq",
+       "rlfifo",
+       "rustland",
+       "rusty",
+-      "simple"
+     ]
  
-   nativeBuildInputs = [
-     pkg-config
-     rustPlatform.bindgenHook
-     protobuf
-   ];
-+
-   buildInputs = [
-     elfutils
-     zlib
-     zstd
-     libseccomp
-+    openssl
-   ];
- 
-   env = {
-@@ -84,9 +87,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "scx_bpfland"
-     "scx_cake"
-     "scx_chaos"
-+    "scx_characterize"
-     "scx_cosmos"
-     "scx_flash"
-     "scx_flow"
-+    "scx_forge"
-     "scx_lavd"
-     "scx_layered"
-     "scx_mitosis"
+     def activate_specialisation(name: str):
