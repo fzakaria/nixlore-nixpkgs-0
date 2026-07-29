@@ -1,19 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.61 -> 1.0.73
-Date: Mon, 27 Jul 2026 18:25:15 +0000
-Message-ID: <534884.c5095172261@nixpkgs.nixlore.dev>
-In-Reply-To: <534884@nixpkgs.nixlore.dev>
-References: <534884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgconf-unwrapped: 2.5.1 -> 3.0.4
+Date: Wed, 29 Jul 2026 08:13:19 +0000
+Message-ID: <534925.c5114915183@nixpkgs.nixlore.dev>
+In-Reply-To: <534925@nixpkgs.nixlore.dev>
+References: <534925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534884#issuecomment-5095172261
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534925#issuecomment-5114915183
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @me-and Can you merge this PR? Is it because an old maintainer is assigned that is preventing PR?
-
-I'm not a Nixpkgs committer, and this PR wasn't opened by either a Nixpkgs committer or the auto-update bot @r-ryantm, so it'll need someone with commit privileges to merge it.
-
-There's some more info at https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-merge-pull-requests-yourself and the pages linked from there.
+https://github.com/NixOS/nixpkgs/pull/545802 this is not merged? It's also unclear for me if there's any breaking change or if the versioning scheme simply overflowed to 3.
