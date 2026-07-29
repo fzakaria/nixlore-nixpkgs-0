@@ -1,127 +1,48 @@
 From: "prescientmoon" <git@moonythm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] nixos-vars: clean up example directory a bit further
-Date: Wed, 29 Jul 2026 18:52:00 +0000
-Message-ID: <547171.patch.bea30617fe02@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] nixos-vars: add docs about the vars schema
+Date: Wed, 29 Jul 2026 18:52:01 +0000
+Message-ID: <547171.patch.99b24ae529d8@nixpkgs.nixlore.dev>
 In-Reply-To: <547171@nixpkgs.nixlore.dev>
 References: <547171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/bea30617fe0285c2f1d3d41e970f9425e1304720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/99b24ae529d856f17c2590bafff9b7a7797fc7a7
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/ni/nixos-vars/example/config.json | 31 -------------------
- .../ni/nixos-vars/example/config/default.nix  | 21 ++-----------
- .../by-name/ni/nixos-vars/example/default.nix |  5 ---
- .../ni/nixos-vars/example/flake/flake.nix     |  1 +
- 4 files changed, 3 insertions(+), 55 deletions(-)
- delete mode 100644 pkgs/by-name/ni/nixos-vars/example/config.json
+ pkgs/by-name/ni/nixos-vars/README.md | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/pkgs/by-name/ni/nixos-vars/example/config.json b/pkgs/by-name/ni/nixos-vars/example/config.json
-deleted file mode 100644
-index 4d94b569dbcc..000000000000
---- a/pkgs/by-name/ni/nixos-vars/example/config.json
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{
--	"_type": "vars-configuration",
--	"generatorBackends": {
--		"example": {
--			"delete": null,
--			"deploy": "/nix/store/58h5921qd8w396g8zq8jpimm9l144qq0-noop.drv",
--			"deployLocal": null,
--			"exists": "/nix/store/58h5921qd8w396g8zq8jpimm9l144qq0-noop.drv",
--			"get": "/nix/store/58h5921qd8w396g8zq8jpimm9l144qq0-noop.drv",
--			"list": null,
--			"set": "/nix/store/58h5921qd8w396g8zq8jpimm9l144qq0-noop.drv"
--		}
--	},
--	"generators": {
--		"example": {
--			"backend": "example",
--			"dependencies": [],
--			"files": {
--				"example": {
--					"deploy": true,
--					"name": "example",
--					"secret": true
--				}
--			},
--			"prompts": [],
--			"script": "/nix/store/lp9nw1kw5nqkmc8nlvf1fx0hin3f48kb-gen-example.drv"
--		}
--	},
--	"promptBackends": {},
--	"prompts": {}
--}
-diff --git a/pkgs/by-name/ni/nixos-vars/example/config/default.nix b/pkgs/by-name/ni/nixos-vars/example/config/default.nix
-index b978ee22376f..cd2d00fe4aa6 100644
---- a/pkgs/by-name/ni/nixos-vars/example/config/default.nix
-+++ b/pkgs/by-name/ni/nixos-vars/example/config/default.nix
-@@ -35,23 +35,6 @@
-     };
+diff --git a/pkgs/by-name/ni/nixos-vars/README.md b/pkgs/by-name/ni/nixos-vars/README.md
+index e00fb5697ab4..a698d4bdd8f7 100644
+--- a/pkgs/by-name/ni/nixos-vars/README.md
++++ b/pkgs/by-name/ni/nixos-vars/README.md
+@@ -220,3 +220,25 @@ Backends will commonly need to define custom per-generator or per-file options.
+ ```
  
-     generators.derived = {
--      dependencies = [ "example" ];
--      files.derived.deploy = false;
--      script =
--        pkgs:
--        pkgs.writeScript "gen-derived" ''
--          #!/bin/sh
--          export PATH="${
--            lib.makeBinPath [
--              pkgs.coreutils
--              pkgs.cowsay
--            ]
--          }"
--          cat $in/example/example | cowsay > $out/derived
--        '';
--    };
--
--    generators.derived2 = {
-       backend = "age";
-       dependencies = [ "example" ];
-       files.derived.deploy = true;
-@@ -69,8 +52,8 @@
-         '';
-     };
- 
--    generators.derived3 = {
--      dependencies = [ "derived2" ];
-+    generators.derivedPlain = {
-+      dependencies = [ "derived" ];
-       files.derived.deploy = false;
-       script =
-         pkgs:
-diff --git a/pkgs/by-name/ni/nixos-vars/example/default.nix b/pkgs/by-name/ni/nixos-vars/example/default.nix
-index 68dc425b50c5..aba09c8745dc 100644
---- a/pkgs/by-name/ni/nixos-vars/example/default.nix
-+++ b/pkgs/by-name/ni/nixos-vars/example/default.nix
-@@ -1,12 +1,7 @@
--# Can be used to inspect the JSON output of the evaluator.
--#
--# Run via:
--# nix-instantiate --eval --json --strict ./example | jq
- let
-   pkgs = import ../../../../.. { };
- in
- import ../nix_vars/nix/jsonify.nix {
--  # inherit config;
-   config = import ./config;
-   pkgsTarget = pkgs;
-   pkgsHost = pkgs;
-diff --git a/pkgs/by-name/ni/nixos-vars/example/flake/flake.nix b/pkgs/by-name/ni/nixos-vars/example/flake/flake.nix
-index a3b8cc6de41b..b9460f874049 100644
---- a/pkgs/by-name/ni/nixos-vars/example/flake/flake.nix
-+++ b/pkgs/by-name/ni/nixos-vars/example/flake/flake.nix
-@@ -8,6 +8,7 @@
-       modules = [ ../config.nix ];
-     };
- 
-+    # Example of how one can override the host package set!
-     varsConfigurations.differentArch = import ../../nix_vars/nix/jsonify.nix {
-       config = inputs.self.nixosConfigurations.example;
-       pkgsHost = inputs.nixpkgs.legacyPackages.x86_64-linux;
+ ## The vars schema
++
++Earlier on we observed that the vars CLI can take in NixOS configurations as argument. Of course, this by itself can be read in multiple ways. For example — do the configurations in question need to be evaluated already? If not, where is Nixpkgs taken from?
++
++The CLI does accept pre-evaluated configurations (like one would, for example, expect when using flakes). When given a non-evaluated configuration, the CLI will evaluate it using the Nixpkgs available in the Nix path.
++
++Once the configuration is evaluated, the CLI will extract the data it needs into a Nix attrset that can be directly serialized as JSON (this implies the package set-reliant script functions are evaluated with the host package set as an argument, for example) before being taken in by the Python code.
++
++This is done by calling to the so-called [`jsonify.nix`](./nix_vars/nix/jsonify.nix) function (proper name TBD). If we were to assign a type signature to the aforementioned function, it would look something like this:
++
++```
++jsonify : { config, pkgsTarget ? null, pkgsHost ? null } -> VarsConfiguration
++```
++
++We've already seen what happens if `config` is given to be a (possibly evaluated) NixOS instance. If this function receives a `VarsConfiguration` as the config argument, then the function will simply return the configuration it is given. This means one can side-step the `jsonify.nix` logic and produce a Nix attrset containing the needed data by whichever means they desire (for example, as part of a tool that's totally disconnected from the NixOS module system). The aforementioned function can (and should) also be called when `pkgsHost` needs to be set to a different architecture than `pkgsTarget`.
++
++The actual schema of `VarsConfiguration` is not yet documented anywhere, although that's something that would need to be done before merging this proposal.
++
++One can also sidestep going through Nix-lang altogether by using the `--json` flag to pass a JSON string satisfying the aforementioned schema
++
++## Available backends
++
++We are currently not planning to ship a production-ready backend alongside the CLI. The goal of the interface is to be lean enough such that anyone can write a simple backend meeting their needs in their language of choice. Still, two (currently somewhat scuffed) example backends can be found in [`example/config/`](./example/config)
