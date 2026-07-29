@@ -1,32 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetry: fix tests broken due to virtualenv update
-Date: Wed, 29 Jul 2026 10:48:20 +0000
-Message-ID: <546940.c5116720809@nixpkgs.nixlore.dev>
-In-Reply-To: <546940@nixpkgs.nixlore.dev>
-References: <546940@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.pluralizer - python metadata
+Date: Wed, 29 Jul 2026 10:51:51 +0000
+Message-ID: <547047.c5116757501@nixpkgs.nixlore.dev>
+In-Reply-To: <547047@nixpkgs.nixlore.dev>
+References: <547047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546940#issuecomment-5116720809
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547047#issuecomment-5116757501
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 546940 --pkgs=pkgsCross.aarch64-multiplatform --package poetryPlugins.poetry-plugin-migrate --package poetryPlugins.poetry-plugin-shell --package poetry --package poetryPlugins.poetry-plugin-export --package poetryPlugins.poetry-audit-plugin --package poetryPlugins.poetry-plugin-up`
-Commit: `7dee8896dc185faa066d773ae4e89fd48fd3e3c7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- pkgsCross.aarch64-multiplatform.poetry
-- pkgsCross.aarch64-multiplatform.poetryPlugins.poetry-audit-plugin
-- pkgsCross.aarch64-multiplatform.poetryPlugins.poetry-plugin-export
-- pkgsCross.aarch64-multiplatform.poetryPlugins.poetry-plugin-migrate
-- pkgsCross.aarch64-multiplatform.poetryPlugins.poetry-plugin-shell
-- pkgsCross.aarch64-multiplatform.poetryPlugins.poetry-plugin-up
+https://github.com/weixu365/pluralizer-py/blob/b67cce842c03e6a0fe75eb180821a32f051257de/pyproject.toml#L8
