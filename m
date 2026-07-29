@@ -1,17 +1,32 @@
-From: "justkrysteq" <justkrysteq@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zennotes-desktop: 2.14.0 -> 2.19.0
-Date: Wed, 29 Jul 2026 03:08:58 +0000
-Message-ID: <546829.r4803632508@nixpkgs.nixlore.dev>
-In-Reply-To: <546829@nixpkgs.nixlore.dev>
-References: <546829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.28.3 -> 2.29.0
+Date: Wed, 29 Jul 2026 03:11:52 +0000
+Message-ID: <546694.c5112357502@nixpkgs.nixlore.dev>
+In-Reply-To: <546694@nixpkgs.nixlore.dev>
+References: <546694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546829#pullrequestreview-4803632508
-X-GitHub-Login: justkrysteq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546694#issuecomment-5112357502
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: justkrysteq <justkrysteq@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546694`
+Commit: `7146de4bbc4f45fc39e38477a35dc4760a994769`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresql17Packages.timescaledb
+- postgresql17Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql18Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql18Packages.timescaledb-apache)
