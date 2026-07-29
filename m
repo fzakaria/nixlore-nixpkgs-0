@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] awscli: 1.44.21 -> 1.45.56
-Date: Wed, 29 Jul 2026 23:13:52 +0000
-Message-ID: <547241.closed.1785366832@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 23:13:54 +0000
+Message-ID: <547241.reopened.1785366834@nixpkgs.nixlore.dev>
 In-Reply-To: <547241@nixpkgs.nixlore.dev>
 References: <547241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
