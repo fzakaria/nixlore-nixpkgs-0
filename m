@@ -1,33 +1,27 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: 24.18.0 -> 24.18.1
-Date: Wed, 29 Jul 2026 18:41:30 +0000
-Message-ID: <547168.patch.f9ebb12ba5b0@nixpkgs.nixlore.dev>
-In-Reply-To: <547168@nixpkgs.nixlore.dev>
-References: <547168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.ghostel: 0.47 -> 0.48
+Date: Wed, 29 Jul 2026 18:41:37 +0000
+Message-ID: <547165.c5122087076@nixpkgs.nixlore.dev>
+In-Reply-To: <547165@nixpkgs.nixlore.dev>
+References: <547165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547168/commits/f9ebb12ba5b065834901a50493e5ff462e5d4da8
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547165#issuecomment-5122087076
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index 3388b484ebe8..262990f1826e 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -29,8 +29,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "24.18.0";
--  sha256 = "e94afde24db08e0c564ee7110a2d5aab51ee0059382c9fd8233c54eec47b28f9";
-+  version = "24.18.1";
-+  sha256 = "86d40d594bbdfcf69009a62fdf43cb19ae72b6cb5822d2bdd8349c5a1b2fa628";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547165 --package emacs.pkgs.ghostel`
+Commit: `c7699f75426310612dc8e99770249ae96b9f8641`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- emacs.pkgs.ghostel
