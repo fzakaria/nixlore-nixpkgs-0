@@ -1,17 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bpfilter: init
-Date: Wed, 29 Jul 2026 11:33:26 +0000
-Message-ID: <543303.r4806597964@nixpkgs.nixlore.dev>
-In-Reply-To: <543303@nixpkgs.nixlore.dev>
-References: <543303@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 12:16:20 +0000
+Message-ID: <543303.rc3674096785@nixpkgs.nixlore.dev>
+In-Reply-To: <543303.rc3673201251@nixpkgs.nixlore.dev>
+References: <543303@nixpkgs.nixlore.dev> <543303.rc3673201251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543303#pullrequestreview-4806597964
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543303#discussion_r3674096785
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thank you for the PR!
+> diff --git a/nixos/modules/services/networking/bpfilter.nix b/nixos/modules/services/networking/bpfilter.nix
+> @@ -0,0 +1,472 @@
+> [...]
+> +          !(
+> +            (cfg.translations.nftablesFile != null || cfg.translations.iptablesFile != null)
+> +            && (cfg.ruleset != null || cfg.chains != { })
+> +          );
+> +        message = "You cannot mix compatibility files (nftablesFile/iptablesFile) with native bpfilter configurations (ruleset/chains)!";
+> +      }
+> +      {
+> +        assertion = lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.1";
 
-I'll try to help you pushing this over the merge line. Skimming over my comments again, I realize they might be a bit terse, sorry about that. Feel free to ask through github or matrix if anything is unclear or if you'd like any pointers :)
+https://kernelnewbies.org/Linux_6.1 well
