@@ -1,44 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.simple-parsing: 0.1.8 -> 0.1.9
-Date: Wed, 29 Jul 2026 21:04:48 +0000
-Message-ID: <547179.c5123360493@nixpkgs.nixlore.dev>
-In-Reply-To: <547179@nixpkgs.nixlore.dev>
-References: <547179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] nh-unwrapped: 4.4.1 -> 4.4.2
+Date: Wed, 29 Jul 2026 21:05:26 +0000
+Message-ID: <547207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547179#issuecomment-5123360493
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547207
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #546732.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 547179 --package python313Packages.simple-parsing --package python314Packages.simple-parsing`
-Commit: `624345a49ec2969d1aa6329358483d8a0ffc13a4`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.simple-parsing
-- python314Packages.simple-parsing
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.simple-parsing
-- python314Packages.simple-parsing
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.simple-parsing
-- python314Packages.simple-parsing
+GitHub: https://github.com/NixOS/nixpkgs/pull/547207
+base-commit: 612281d2ac1f88e0e5984e5a66381f883d235f2f
