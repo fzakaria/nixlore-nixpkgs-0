@@ -1,157 +1,127 @@
 From: "prescientmoon" <git@moonythm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] nixos-vars: clean up examples slightly
-Date: Wed, 29 Jul 2026 18:51:59 +0000
-Message-ID: <547171.patch.61da959564ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] nixos-vars: clean up example directory a bit further
+Date: Wed, 29 Jul 2026 18:52:00 +0000
+Message-ID: <547171.patch.bea30617fe02@nixpkgs.nixlore.dev>
 In-Reply-To: <547171@nixpkgs.nixlore.dev>
 References: <547171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/61da959564cec23a923d77c6501a280824e085e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/bea30617fe0285c2f1d3d41e970f9425e1304720
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nixos-vars/example/config/backend-age.nix |  8 ---
- .../example/config/backend-plain.nix          | 58 ++++++++++++-------
- 2 files changed, 38 insertions(+), 28 deletions(-)
+ .../by-name/ni/nixos-vars/example/config.json | 31 -------------------
+ .../ni/nixos-vars/example/config/default.nix  | 21 ++-----------
+ .../by-name/ni/nixos-vars/example/default.nix |  5 ---
+ .../ni/nixos-vars/example/flake/flake.nix     |  1 +
+ 4 files changed, 3 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/by-name/ni/nixos-vars/example/config.json
 
-diff --git a/pkgs/by-name/ni/nixos-vars/example/config/backend-age.nix b/pkgs/by-name/ni/nixos-vars/example/config/backend-age.nix
-index 1dcf7a0a1338..fb3be25a5c20 100644
---- a/pkgs/by-name/ni/nixos-vars/example/config/backend-age.nix
-+++ b/pkgs/by-name/ni/nixos-vars/example/config/backend-age.nix
-@@ -47,14 +47,6 @@ let
-         '';
-       }
-     );
--
--  # unimplemented =
--  #   pkgs:
--  #   pkgs.writeScript "unimplemented" ''
--  #     #!/bin/sh
--  #     echo "Not implemented :(" 1>&2
--  #     exit 1
--  #   '';
- in
- {
-   options.vars.age = {
-diff --git a/pkgs/by-name/ni/nixos-vars/example/config/backend-plain.nix b/pkgs/by-name/ni/nixos-vars/example/config/backend-plain.nix
-index b816d7f381b3..a0c93fb8b8b4 100644
---- a/pkgs/by-name/ni/nixos-vars/example/config/backend-plain.nix
-+++ b/pkgs/by-name/ni/nixos-vars/example/config/backend-plain.nix
-@@ -1,6 +1,7 @@
-+{ lib, config, ... }:
- let
--  rootHost = "/tmp/vars-demo";
--  rootTarget = "/tmp/deployed-vars-demo";
-+  cfg = config.vars.plain;
-+
-   mkScript =
-     name: text: pkgs:
-     pkgs.lib.getExe (
-@@ -11,26 +12,46 @@ let
-     );
- in
- {
--  vars = {
-+  options.vars.plain = {
-+    hostDirectory = lib.mkOption {
-+      type = lib.types.str;
-+      default = "/var/lib/vars-ng-ng-plain/host/${config.networking.hostName}";
-+      description = ''
-+        The directory where the plain backend will store variables on the host
-+        machine.
-+      '';
-+    };
-+
-+    targetDirectory = lib.mkOption {
-+      type = lib.types.str;
-+      default = "/var/lib/vars-ng-ng-plain/target";
-+      description = ''
-+        The directory where the age backend will store variables on the target
-+        machine.
-+      '';
-+    };
-+  };
-+
-+  config.vars = {
-     defaultGeneratorBackend = "plain";
-     generatorBackends.plain = {
-       get = mkScript "get" ''
-         out=''${out:?} # Make shellcheck happy
--        cat ${rootHost}/generators/"$1"/files/"$2" > "$out"
-+        cat ${cfg.hostDirectory}/generators/"$1"/files/"$2" > "$out"
-       '';
-       set = mkScript "set" ''
-         in=''${in:?} # Make shellcheck happy
--        mkdir -p ${rootHost}/generators/"$1"/files/
--        cat "$in" > ${rootHost}/generators/"$1"/files/"$2"
-+        mkdir -p ${cfg.hostDirectory}/generators/"$1"/files/
-+        cat "$in" > ${cfg.hostDirectory}/generators/"$1"/files/"$2"
-       '';
-       exists = mkScript "exists" ''
--        if [[ ! -f ${rootHost}/generators/"$1"/files/"$2" ]]; then
-+        if [[ ! -f ${cfg.hostDirectory}/generators/"$1"/files/"$2" ]]; then
-           exit 42
-         fi
-       '';
- 
-       delete = mkScript "delete" ''
--        rm -rf ${rootHost}/generators/"$1"/files/"$2"
-+        rm -rf ${cfg.hostDirectory}/generators/"$1"/files/"$2"
-       '';
- 
-       # This example showcases that scripts can be written in any language
-@@ -38,34 +59,31 @@ in
-         pkgs:
-         pkgs.writers.writePython3 "list" { } ''
-           from pathlib import Path
--          base = Path("${rootHost}/generators")
-+          base = Path("${cfg.hostDirectory}/generators")
-           if base.exists():
-               for generator in base.iterdir():
-                   for file in (generator / "files").iterdir():
-                       print(f"{generator.name} {file.name}")
-         '';
- 
--      fixup = mkScript "fixup" "";
--
--      deploy = mkScript "deploy" ''
--        echo "Not implemented :(" 1>&2 
--        exit 1
--      '';
--
-       deployLocal = mkScript "deployLocal" ''
-+        # NOTE: this script will not parse the input file list (my bash-fu is
-+        # not strong enough...). It will instead push all the secrets to the
-+        # target machine :p
-+
-         if [[ ! -d "$1" ]]; then
-           echo "System root not found" 1>&2 
-           exit 1
-         fi
- 
--        if [[ -d "${rootHost}/generators" ]]; then
--          for generator in "${rootHost}/generators"/*; do
-+        if [[ -d "${cfg.hostDirectory}/generators" ]]; then
-+          for generator in "${cfg.hostDirectory}/generators"/*; do
-             [[ -d "$generator" ]] || continue
-             files="$generator/files"
-             [[ -d "$files" ]] || continue
-             for file in "$files"/*; do
-               [[ -e "$file" ]] || continue
--              dir="$1/${rootTarget}/$(basename "$generator")"
-+              dir="$1/${cfg.targetDirectory}/$(basename "$generator")"
-               mkdir -p "$dir"
-               cp "$file" "$dir/$(basename "$file")"
-             done
-@@ -76,7 +94,7 @@ in
-       fileModule =
-         { generator, name, ... }:
-         {
--          path = "${rootTarget}/${generator.name}/${name}";
-+          path = "${cfg.targetDirectory}/${generator.name}/${name}";
-         };
+diff --git a/pkgs/by-name/ni/nixos-vars/example/config.json b/pkgs/by-name/ni/nixos-vars/example/config.json
+deleted file mode 100644
+index 4d94b569dbcc..000000000000
+--- a/pkgs/by-name/ni/nixos-vars/example/config.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-	"_type": "vars-configuration",
+-	"generatorBackends": {
+-		"example": {
+-			"delete": null,
+-			"deploy": "/nix/store/58h5921qd8w396g8zq8jpimm9l144qq0-noop.drv",
+-			"deployLocal": null,
+-			"exists": "/nix/store/58h5921qd8w396g8zq8jpimm9l144qq0-noop.drv",
+-			"get": "/nix/store/58h5921qd8w396g8zq8jpimm9l144qq0-noop.drv",
+-			"list": null,
+-			"set": "/nix/store/58h5921qd8w396g8zq8jpimm9l144qq0-noop.drv"
+-		}
+-	},
+-	"generators": {
+-		"example": {
+-			"backend": "example",
+-			"dependencies": [],
+-			"files": {
+-				"example": {
+-					"deploy": true,
+-					"name": "example",
+-					"secret": true
+-				}
+-			},
+-			"prompts": [],
+-			"script": "/nix/store/lp9nw1kw5nqkmc8nlvf1fx0hin3f48kb-gen-example.drv"
+-		}
+-	},
+-	"promptBackends": {},
+-	"prompts": {}
+-}
+diff --git a/pkgs/by-name/ni/nixos-vars/example/config/default.nix b/pkgs/by-name/ni/nixos-vars/example/config/default.nix
+index b978ee22376f..cd2d00fe4aa6 100644
+--- a/pkgs/by-name/ni/nixos-vars/example/config/default.nix
++++ b/pkgs/by-name/ni/nixos-vars/example/config/default.nix
+@@ -35,23 +35,6 @@
      };
-   };
+ 
+     generators.derived = {
+-      dependencies = [ "example" ];
+-      files.derived.deploy = false;
+-      script =
+-        pkgs:
+-        pkgs.writeScript "gen-derived" ''
+-          #!/bin/sh
+-          export PATH="${
+-            lib.makeBinPath [
+-              pkgs.coreutils
+-              pkgs.cowsay
+-            ]
+-          }"
+-          cat $in/example/example | cowsay > $out/derived
+-        '';
+-    };
+-
+-    generators.derived2 = {
+       backend = "age";
+       dependencies = [ "example" ];
+       files.derived.deploy = true;
+@@ -69,8 +52,8 @@
+         '';
+     };
+ 
+-    generators.derived3 = {
+-      dependencies = [ "derived2" ];
++    generators.derivedPlain = {
++      dependencies = [ "derived" ];
+       files.derived.deploy = false;
+       script =
+         pkgs:
+diff --git a/pkgs/by-name/ni/nixos-vars/example/default.nix b/pkgs/by-name/ni/nixos-vars/example/default.nix
+index 68dc425b50c5..aba09c8745dc 100644
+--- a/pkgs/by-name/ni/nixos-vars/example/default.nix
++++ b/pkgs/by-name/ni/nixos-vars/example/default.nix
+@@ -1,12 +1,7 @@
+-# Can be used to inspect the JSON output of the evaluator.
+-#
+-# Run via:
+-# nix-instantiate --eval --json --strict ./example | jq
+ let
+   pkgs = import ../../../../.. { };
+ in
+ import ../nix_vars/nix/jsonify.nix {
+-  # inherit config;
+   config = import ./config;
+   pkgsTarget = pkgs;
+   pkgsHost = pkgs;
+diff --git a/pkgs/by-name/ni/nixos-vars/example/flake/flake.nix b/pkgs/by-name/ni/nixos-vars/example/flake/flake.nix
+index a3b8cc6de41b..b9460f874049 100644
+--- a/pkgs/by-name/ni/nixos-vars/example/flake/flake.nix
++++ b/pkgs/by-name/ni/nixos-vars/example/flake/flake.nix
+@@ -8,6 +8,7 @@
+       modules = [ ../config.nix ];
+     };
+ 
++    # Example of how one can override the host package set!
+     varsConfigurations.differentArch = import ../../nix_vars/nix/jsonify.nix {
+       config = inputs.self.nixosConfigurations.example;
+       pkgsHost = inputs.nixpkgs.legacyPackages.x86_64-linux;
