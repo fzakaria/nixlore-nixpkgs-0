@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yuxuan Shui" <yshuiv7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] scx.rustscheds: aarch64-linux is good
-Date: Wed, 29 Jul 2026 07:32:50 +0000
-Message-ID: <546999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scx.rustscheds: aarch64-linux is good
+Date: Wed, 29 Jul 2026 07:32:51 +0000
+Message-ID: <546999.patch.70d4a02bd96f@nixpkgs.nixlore.dev>
+In-Reply-To: <546999@nixpkgs.nixlore.dev>
+References: <546999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546999/commits/70d4a02bd96f21c3ef940fbd141635136baa0385
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #528806.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9d010c79c3c2ae076eb5cd32e51cd797c201c79c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546999
-base-commit: 94375c6214605f2f14a958e5647a6d327e52c93f
+ pkgs/os-specific/linux/scx/scx_rustscheds.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+index 42d8e672d7e0..809277cd53d1 100644
+--- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
+@@ -114,7 +114,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     changelog = "https://github.com/sched-ext/scx/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl2Only;
+     platforms = lib.platforms.linux;
+-    badPlatforms = [ "aarch64-linux" ];
+     maintainers = with lib.maintainers; [
+       johnrtitor
+       Gliczy
