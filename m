@@ -1,31 +1,30 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockfmt: fix version
-Date: Wed, 29 Jul 2026 02:32:54 +0000
-Message-ID: <546927.patch.e34a8496f971@nixpkgs.nixlore.dev>
-In-Reply-To: <546927@nixpkgs.nixlore.dev>
-References: <546927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lessc: 4.7.0 -> 4.8.1
+Date: Wed, 29 Jul 2026 02:33:18 +0000
+Message-ID: <546902.c5112135155@nixpkgs.nixlore.dev>
+In-Reply-To: <546902@nixpkgs.nixlore.dev>
+References: <546902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546927/commits/e34a8496f971e3d2f07cdcd9ebbd33265c746b50
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546902#issuecomment-5112135155
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dockfmt/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@lelgenio wants to merge this PR.
 
-diff --git a/pkgs/by-name/do/dockfmt/package.nix b/pkgs/by-name/do/dockfmt/package.nix
-index 2e24a7a1d4b7..a98d29e93204 100644
---- a/pkgs/by-name/do/dockfmt/package.nix
-+++ b/pkgs/by-name/do/dockfmt/package.nix
-@@ -6,7 +6,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dockfmt";
--  version = "unstable-2020-09-18";
-+  version = "0.3.3-unstable-2020-09-17";
- 
-   # The latest released version doesn't support reading from stdin.
-   src = fetchFromGitHub {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: lelgenio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lelgenio is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
