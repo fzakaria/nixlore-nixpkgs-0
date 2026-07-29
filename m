@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsflash: 5.2.3 -> 5.2.4
-Date: Wed, 29 Jul 2026 19:27:24 +0000
-Message-ID: <547103.merged.1785353244@nixpkgs.nixlore.dev>
-In-Reply-To: <547103@nixpkgs.nixlore.dev>
-References: <547103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.kanidm: fix broken link in description
+Date: Wed, 29 Jul 2026 19:27:42 +0000
+Message-ID: <547176.r4812177817@nixpkgs.nixlore.dev>
+In-Reply-To: <547176@nixpkgs.nixlore.dev>
+References: <547176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547103
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547176#pullrequestreview-4812177817
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0d06ccc6781ce27204dc0b5b8ae79533f86482c.
+Approved.
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
