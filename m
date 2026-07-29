@@ -1,32 +1,30 @@
-From: "Talles Coelho" <talles.hoc@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] megasync: add tallesCoelho as maintainer
-Date: Wed, 29 Jul 2026 01:32:01 +0000
-Message-ID: <546909.patch.546330e2834c@nixpkgs.nixlore.dev>
-In-Reply-To: <546909@nixpkgs.nixlore.dev>
-References: <546909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knossosnet: 1.3.9 -> 1.3.10
+Date: Wed, 29 Jul 2026 01:35:02 +0000
+Message-ID: <546866.c5111724603@nixpkgs.nixlore.dev>
+In-Reply-To: <546866@nixpkgs.nixlore.dev>
+References: <546866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546909/commits/546330e2834c028a94664e97087c6860d86ef3e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546866#issuecomment-5111724603
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0fe3e26f74e2d959be9d822d3ff9dbab196aed11)
----
- pkgs/by-name/me/megasync/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@cdombroski wants to merge this PR.
 
-diff --git a/pkgs/by-name/me/megasync/package.nix b/pkgs/by-name/me/megasync/package.nix
-index d4cf351b2237..9f761360f255 100644
---- a/pkgs/by-name/me/megasync/package.nix
-+++ b/pkgs/by-name/me/megasync/package.nix
-@@ -152,7 +152,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "i686-linux"
-       "x86_64-linux"
-     ];
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ tallesCoelho ];
-     mainProgram = "megasync";
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: cdombroski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cdombroski is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
