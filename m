@@ -1,47 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frankenphp: 1.12.5 -> 1.12.6
-Date: Wed, 29 Jul 2026 22:36:47 +0000
-Message-ID: <547235.patch.c04f02275221@nixpkgs.nixlore.dev>
-In-Reply-To: <547235@nixpkgs.nixlore.dev>
-References: <547235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomato-c: 0-unstable-2025-11-11 -> 1.2.2
+Date: Wed, 29 Jul 2026 22:36:50 +0000
+Message-ID: <547225.c5124080231@nixpkgs.nixlore.dev>
+In-Reply-To: <547225@nixpkgs.nixlore.dev>
+References: <547225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547235/commits/c04f02275221acfc238dd15191cb58cb7ae4614a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547225#issuecomment-5124080231
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/frankenphp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
-index 307dd9b21398..1ead4464ce98 100644
---- a/pkgs/by-name/fr/frankenphp/package.nix
-+++ b/pkgs/by-name/fr/frankenphp/package.nix
-@@ -30,13 +30,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "frankenphp";
--  version = "1.12.5";
-+  version = "1.12.6";
- 
-   src = fetchFromGitHub {
-     owner = "php";
-     repo = "frankenphp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1f+3w9x6P1euUZr4hC4jOkgEJEbS/MJ11u+chGShCno=";
-+    hash = "sha256-Rj4ClbTP0vqHtCZZNQQHFIVZ/Ep6F7W4MY6CztVV9LQ=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/caddy";
-@@ -44,7 +44,7 @@ buildGoModule (finalAttrs: {
-   # frankenphp requires C code that would be removed with `go mod tidy`
-   # https://github.com/golang/go/issues/26366
-   proxyVendor = true;
--  vendorHash = "sha256-d6ZTi1Ihu011eKVdHMiW9oSdPB4SYpDHMFxH65XLGac=";
-+  vendorHash = "sha256-28CWF9AUweUoCBDWtG10XGACpkslEPrVvkj1VDCrTiM=";
- 
-   buildInputs = [
-     phpUnwrapped
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547225`
+Commit: `bd10013e82014c5be4efcfcb534d0f81782deb25`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tomato-c
