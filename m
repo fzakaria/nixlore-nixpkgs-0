@@ -1,49 +1,52 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gleam: 1.17.0 -> 1.18.0
-Date: Wed, 29 Jul 2026 15:46:44 +0000
-Message-ID: <547128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gleam: 1.17.0 -> 1.18.0
+Date: Wed, 29 Jul 2026 15:46:45 +0000
+Message-ID: <547128.patch.2647fe1c9cea@nixpkgs.nixlore.dev>
+In-Reply-To: <547128@nixpkgs.nixlore.dev>
+References: <547128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547128/commits/2647fe1c9cead38aabd8839841277d4e7fad98ac
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/gleam-lang/gleam/blob/v1.18.0/changelog/v1.18.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547128
-base-commit: 0712debb6452fc2bcdbcad23e7bd4cd08c613fbb
+ pkgs/by-name/gl/gleam/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
+index ec64c958c1c5..4ea57e07b227 100644
+--- a/pkgs/by-name/gl/gleam/package.nix
++++ b/pkgs/by-name/gl/gleam/package.nix
+@@ -17,16 +17,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gleam";
+-  version = "1.17.0";
++  version = "1.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gleam-lang";
+     repo = "gleam";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-lW57+JvinIHWhXuKagDcrfNDOUurIC53TjAxqrHN11I=";
++    hash = "sha256-Qq55vu/urXMKzDwJMvGMA6qIyYeMxhFGV03oijUBVNk=";
+   };
+ 
+-  cargoHash = "sha256-Wbmi/GyoflpDEnFC+1FicxqFJgOa8O2iUHwB7JcDuyU=";
++  cargoHash = "sha256-ZBpnRZo13f2UGbIfOC/S6yzVOoJf+t4ID5b8RleYf0g=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -49,6 +49,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # These tests make network requests
+     "--skip=tests::echo::echo_dict"
+     "--skip=tests::escript_success_with_dependency"
++    # checks files that would be gitignored, but we're not in a git repo
++    "--skip=tests::all_files_have_copyright_notice"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+     # Snapshot tests fail because a warning is shown on stdout
