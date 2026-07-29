@@ -1,15 +1,21 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "xaltsc" <xaltsc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.15.2 -> 12.16.2
-Date: Wed, 29 Jul 2026 07:38:45 +0000
-Message-ID: <543788.c5114594987@nixpkgs.nixlore.dev>
-In-Reply-To: <543788@nixpkgs.nixlore.dev>
-References: <543788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks-desktop: init at 26.07
+Date: Wed, 29 Jul 2026 10:09:01 +0000
+Message-ID: <543940.c5116265359@nixpkgs.nixlore.dev>
+In-Reply-To: <543940@nixpkgs.nixlore.dev>
+References: <543940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543788#issuecomment-5114594987
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543940#issuecomment-5116265359
+X-GitHub-Login: xaltsc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see https://github.com/NixOS/nixpkgs/pull/539905, no need for duplicates.
+I haven't tested with the latest commit yet, but changes are so minimal that I doubt this could have caused a regression.
+
+Maybe the issue is that I (we?) have run `gomuks{,-web}` before this package and everything was already setup so a newer version of `electron` was not required.
+
+I will try to reproduce the bug later today (CEST), but I'm guessing, as you suggest, and contrarily to our primary assumption, that we may need to pin electron to a newer version, contrarily to the choice that was made in the beginning.
+
+Do you have the bug if you override `gomuks-desktop.override { electron = pkgs.electron_42; }` ?
