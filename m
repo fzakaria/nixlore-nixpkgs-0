@@ -1,17 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stract: remove
-Date: Wed, 29 Jul 2026 11:54:38 +0000
-Message-ID: <546570.r4807784814@nixpkgs.nixlore.dev>
-In-Reply-To: <546570@nixpkgs.nixlore.dev>
-References: <546570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.254.0 -> 3.255.0
+Date: Wed, 29 Jul 2026 11:55:27 +0000
+Message-ID: <547045.r4807793012@nixpkgs.nixlore.dev>
+In-Reply-To: <547045@nixpkgs.nixlore.dev>
+References: <547045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546570#pullrequestreview-4807784814
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547045#pullrequestreview-4807793012
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>
