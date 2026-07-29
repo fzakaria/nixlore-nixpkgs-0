@@ -1,40 +1,59 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.py-evm: enable Python 3.14 build
-Date: Wed, 29 Jul 2026 09:28:25 +0000
-Message-ID: <547026.patch.8977d9555104@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.web3: fix Python 3.14 build
+Date: Wed, 29 Jul 2026 09:28:26 +0000
+Message-ID: <547026.patch.821ae66adb32@nixpkgs.nixlore.dev>
 In-Reply-To: <547026@nixpkgs.nixlore.dev>
 References: <547026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547026/commits/8977d95551046feea77bb0ff88869d1bc789823c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547026/commits/821ae66adb32cc7d6965b9edc29fa1b1af06af3d
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py-evm/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/python-modules/web3/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-evm/default.nix b/pkgs/development/python-modules/py-evm/default.nix
-index ea9f490bfb62..a79e143c2262 100644
---- a/pkgs/development/python-modules/py-evm/default.nix
-+++ b/pkgs/development/python-modules/py-evm/default.nix
-@@ -3,7 +3,6 @@
-   fetchFromGitHub,
-   # python module stuff
+diff --git a/pkgs/development/python-modules/web3/default.nix b/pkgs/development/python-modules/web3/default.nix
+index 70221aee96e4..5ce5cd84cc7e 100644
+--- a/pkgs/development/python-modules/web3/default.nix
++++ b/pkgs/development/python-modules/web3/default.nix
+@@ -2,6 +2,7 @@
+   lib,
    buildPythonPackage,
--  pythonAtLeast,
+   fetchFromGitHub,
++  fetchpatch,
+ 
+   # build-system
    setuptools,
-   # dependencies
-   cached-property,
-@@ -30,9 +29,6 @@ buildPythonPackage (finalAttrs: {
-   version = "0.12.1-beta.1";
+@@ -39,16 +40,26 @@
+ 
+ buildPythonPackage rec {
+   pname = "web3";
+-  version = "7.15.0";
++  version = "7.16.0";
    pyproject = true;
  
--  # py-evm project has been archived by upstream; its support should be deprecated from "3.14".
--  disabled = pythonAtLeast "3.14";
--
    src = fetchFromGitHub {
      owner = "ethereum";
-     repo = "py-evm";
+     repo = "web3.py";
+     tag = "v${version}";
+-    hash = "sha256-BStkLH7lCnhVs2Fc3c0EBXzyZtEgI8ywA01OEBYLUeQ=";
++    hash = "sha256-Dgkmmx4gmVJa4P26X1waaQaKc75COC17OSeJz43EZZ0=";
+   };
+ 
++  patches = [
++    # fix Python 3.14, avoid copying itertools.count, which is no longer supported
++    # https://github.com/ethereum/web3.py/pull/3779
++    (fetchpatch {
++      url = "https://github.com/ethereum/web3.py/commit/9923ee46cab6a49af4d7bdb3f922c4f8d9670633.patch";
++      includes = [ "web3/_utils/module_testing/utils.py" ];
++      hash = "sha256-N6v3QVDN0fCEWqs34uZ+B18+WXOPoY+Lyk9rIM+btjk=";
++    })
++  ];
++
+   build-system = [ setuptools ];
+ 
+   pythonRelaxDeps = [
