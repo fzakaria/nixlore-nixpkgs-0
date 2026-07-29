@@ -1,27 +1,27 @@
-From: "Ruddickmg" <Ruddickmg@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.hermes-nvim: init at 0.12.1
-Date: Wed, 29 Jul 2026 17:11:51 +0000
-Message-ID: <546167.rc3676521646@nixpkgs.nixlore.dev>
-In-Reply-To: <546167.rc3674027283@nixpkgs.nixlore.dev>
-References: <546167@nixpkgs.nixlore.dev> <546167.rc3674027283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatcable: 1.1.9 -> 1.2.1
+Date: Wed, 29 Jul 2026 17:21:40 +0000
+Message-ID: <546284.c5121230119@nixpkgs.nixlore.dev>
+In-Reply-To: <546284@nixpkgs.nixlore.dev>
+References: <546284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546167#discussion_r3676521646
-X-GitHub-Login: Ruddickmg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546284#issuecomment-5121230119
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/hermes-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/hermes-nvim/default.nix
-> @@ -0,0 +1,146 @@
-> [...]
-> +
-> +  cargoHash = "sha256-cKMurBrYpCv0F6AvAKycsCFbY1tl35WNgyBwh5T3oao=";
-> +
-> +  cargoBuildFeatures = [ "with-icons" ];
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  buildInputs = [ neovim ];
+## `nixpkgs-review` result
 
-I thought nvim_oxi needed it, but it seems to build without it. removing
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546284`
+Commit: `f4fea847e0b8b234d7c58956f01445e6fadcefc0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- whatcable
