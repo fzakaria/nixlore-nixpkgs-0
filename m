@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: 1.1.1 -> 1.1.2
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.smarthq: 1.2.3 -> 1.2.4
 Date: Wed, 29 Jul 2026 20:04:26 +0000
-Message-ID: <546957.merged.1785355466@nixpkgs.nixlore.dev>
-In-Reply-To: <546957@nixpkgs.nixlore.dev>
-References: <546957@nixpkgs.nixlore.dev>
+Message-ID: <546963.merged.1785355466@nixpkgs.nixlore.dev>
+In-Reply-To: <546963@nixpkgs.nixlore.dev>
+References: <546963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546963
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c6845bed33fa58ee6886ffadf43d15207db3056.
+Merged into master as b8649ac807aaea93349df3b5d29313eb5c14ac91.
