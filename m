@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: Update upgrade scripts to use pcre2grep instead of pcregrep
-Date: Wed, 29 Jul 2026 22:43:31 +0000
-Message-ID: <546333.merged.1785365011@nixpkgs.nixlore.dev>
-In-Reply-To: <546333@nixpkgs.nixlore.dev>
-References: <546333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.28 -> 0.0.30
+Date: Wed, 29 Jul 2026 22:47:06 +0000
+Message-ID: <546533.merged.1785365226@nixpkgs.nixlore.dev>
+In-Reply-To: <546533@nixpkgs.nixlore.dev>
+References: <546533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546333
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546533
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c25f5a3ffc892ca0d80c5af57ade2adf659878d5.
+Merged into master as 04f9072c6dff43924de5d05b749c7255fccca874.
