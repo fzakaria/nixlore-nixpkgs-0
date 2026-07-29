@@ -1,43 +1,41 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] deadnix: 1.3.1 -> 1.3.2
-Date: Wed, 29 Jul 2026 22:42:02 +0000
-Message-ID: <547236.patch.b6ada4fdc2e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] deadnix: add versionCheckHook to installCheckPhase
+Date: Wed, 29 Jul 2026 22:42:03 +0000
+Message-ID: <547236.patch.14530c010e81@nixpkgs.nixlore.dev>
 In-Reply-To: <547236@nixpkgs.nixlore.dev>
 References: <547236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547236/commits/b6ada4fdc2e924fac3375d296c1a195ea02daa6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547236/commits/14530c010e8191e63451ce1b77e1baae307ee53c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bbe312f994170e7ce9e09bf37c08810dcbac89e8)
+(cherry picked from commit ba03635f122c2b189f8b978051eb23e251aceb02)
 ---
- pkgs/by-name/de/deadnix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/de/deadnix/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/de/deadnix/package.nix b/pkgs/by-name/de/deadnix/package.nix
-index f219eda23b08..9b13663dead6 100644
+index 9b13663dead6..b42fed41a47b 100644
 --- a/pkgs/by-name/de/deadnix/package.nix
 +++ b/pkgs/by-name/de/deadnix/package.nix
-@@ -7,16 +7,16 @@
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   rustPlatform,
+   nix-update-script,
++  versionCheckHook,
+ }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "deadnix";
--  version = "1.3.1";
-+  version = "1.3.2";
+@@ -18,6 +19,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "astro";
-     repo = "deadnix";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-WrzIqt28RhoFYhCMu5oY5jAdGh0Gv5uryW/1jTX99aY=";
-+    hash = "sha256-Lx49eqWINMTi3jgacSUHQ0SAU7jWlqaO2ZMrER+Bd/A=";
-   };
+   cargoHash = "sha256-MX4McxCeUQ1stk33BSm/zITHaXqOJUwNMfMVISgfMFA=";
  
--  cargoHash = "sha256-IgGuWIsDsiMqscO4B876iTCdrR+nI9bpTQOyxjCtjMk=";
-+  cargoHash = "sha256-MX4McxCeUQ1stk33BSm/zITHaXqOJUwNMfMVISgfMFA=";
- 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
    passthru = {
      updateScript = nix-update-script { };
+   };
