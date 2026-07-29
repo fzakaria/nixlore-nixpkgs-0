@@ -1,27 +1,21 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resterm: 0.46.4 -> 0.48.1
-Date: Wed, 29 Jul 2026 13:41:22 +0000
-Message-ID: <546470.rc3674802784@nixpkgs.nixlore.dev>
-In-Reply-To: <546470.patch.103602e78c73@nixpkgs.nixlore.dev>
-References: <546470@nixpkgs.nixlore.dev> <546470.patch.103602e78c73@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardopc: fix version, homepage
+Date: Wed, 29 Jul 2026 13:46:29 +0000
+Message-ID: <546478.c5118611942@nixpkgs.nixlore.dev>
+In-Reply-To: <546478@nixpkgs.nixlore.dev>
+References: <546478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546470#discussion_r3674802784
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546478#issuecomment-5118611942
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/resterm/package.nix b/pkgs/by-name/re/resterm/package.nix
-> @@ -27,6 +27,12 @@ buildGoModule (finalAttrs: {
->  
->    subPackages = [ "cmd/resterm" ];
->  
-> +  # Skip tests that require network access or socket binding
-> +  checkFlags = [
-> +    "-skip"
-> +    "^(TestServeMocksStartsAndStopsWithContext|TestServeMocksRequiresTLSPair|TestServeMocksValidatesJournalLimitsAsUsageErrors|TestMockControlCommandsResetClearAndVerify|TestCLIUpdaterCheckDev)$"
+@MiniHarinn 
+>Seems like homepage change isn't included.
 
-Not blocking, but can we rephase it to avoid long lines?
+@Sigmanificient 
+>Homepage is wrong
 
-`concatStringsSep "|" [ "TestServeMocksStartsAndStopsWithContext" ... ]`
+Looks like I edited the commit message without amending the commit itself... sorry!
