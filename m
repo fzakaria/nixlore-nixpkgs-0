@@ -1,19 +1,29 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemon: fix version, add commit date comments
-Date: Wed, 29 Jul 2026 06:44:18 +0000
-Message-ID: <546488.r4804828975@nixpkgs.nixlore.dev>
-In-Reply-To: <546488@nixpkgs.nixlore.dev>
-References: <546488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sweet-nova: fix version, use finalAttrs
+Date: Wed, 29 Jul 2026 06:46:51 +0000
+Message-ID: <546502.rc3671677281@nixpkgs.nixlore.dev>
+In-Reply-To: <546502.patch.fd9c13076180@nixpkgs.nixlore.dev>
+References: <546502@nixpkgs.nixlore.dev> <546502.patch.fd9c13076180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546488#pullrequestreview-4804828975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546502#discussion_r3671677281
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sw/sweet-nova/package.nix b/pkgs/by-name/sw/sweet-nova/package.nix
+> @@ -5,14 +5,14 @@
+> [...]
+> -  version = "unstable-2023-09-30";
+> +  version = "6.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "EliverLara";
+>      repo = "Sweet";
+> -    rev = "6e82150d7c3bb1e30ed9bd64de4d2ddd8e113205";
+> +    rev = "v${finalAttrs.version}";
 
-LGTM
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
