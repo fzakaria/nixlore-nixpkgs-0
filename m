@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.98.9 -> 1.98.10
-Date: Wed, 29 Jul 2026 12:44:56 +0000
-Message-ID: <546894.c5117914825@nixpkgs.nixlore.dev>
-In-Reply-To: <546894@nixpkgs.nixlore.dev>
-References: <546894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockstarter: fix version
+Date: Wed, 29 Jul 2026 12:44:58 +0000
+Message-ID: <546928.merged.1785329098@nixpkgs.nixlore.dev>
+In-Reply-To: <546928@nixpkgs.nixlore.dev>
+References: <546928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546894#issuecomment-5117914825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546928
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #547075
+Merged into master as 484080fb596dcbb250f3be534fd283a639776ca8.
