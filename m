@@ -1,31 +1,86 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] {cutter,rizin}Plugins.sigdb: fix version
-Date: Wed, 29 Jul 2026 00:50:27 +0000
-Message-ID: <546896.patch.a347f31a77fc@nixpkgs.nixlore.dev>
-In-Reply-To: <546896@nixpkgs.nixlore.dev>
-References: <546896@nixpkgs.nixlore.dev>
+Subject: nixos/dms-greeter: crashes on startup
+Date: Wed, 29 Jul 2026 00:51:07 +0000
+Message-ID: <546897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546896/commits/a347f31a77fc083134dfdcf053ec094cbdde13ec
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546897
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rizin/sigdb.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ri/rizin/sigdb.nix b/pkgs/by-name/ri/rizin/sigdb.nix
-index 5bbe6685ca8b..197577bf4d6b 100644
---- a/pkgs/by-name/ri/rizin/sigdb.nix
-+++ b/pkgs/by-name/ri/rizin/sigdb.nix
-@@ -6,7 +6,7 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "rizin-sigdb";
--  version = "unstable-2023-08-23";
-+  version = "0-unstable-2023-08-23";
- 
-   src = fetchFromGitHub {
-     owner = "rizinorg";
+- Unstable (26.11)
+
+### Describe the bug
+
+When `dms-greeter` is enabled, the greeter crashes on startup with the following message:
+
+```
+greetd-pre-start[3187]: cp: '/var/lib/dms-greeter/wallpaper' and 'wallpaper' are the same file
+```
+
+### Steps to reproduce
+
+```nix
+services.displayManager.dms-greeter = {
+  enable = true;
+  compositor.name = "niri";
+};
+```
+
+### Expected behaviour
+
+Greeter should work.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+greetd-pre-start[3187]: cp: '/var/lib/dms-greeter/wallpaper' and 'wallpaper' are the same file
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.40, NixOS, 26.11 (Zokor), 26.11.20260726.624af66`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/aiapnjc6w07cz0jxy8s3j8cg1vfh1k8b-source`
+
+### Notify maintainers
+
+@luckshiba
+@marcusramberg
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/546897
