@@ -1,155 +1,122 @@
 From: "prescientmoon" <git@moonythm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] nixos-vars: Proper error messages for script failure + pick a unique error code for the exists script
-Date: Wed, 29 Jul 2026 18:51:27 +0000
-Message-ID: <547171.patch.5192f1e75cdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] nixos-vars: Support non root store paths for deferred packages
+Date: Wed, 29 Jul 2026 18:51:28 +0000
+Message-ID: <547171.patch.17db18c75983@nixpkgs.nixlore.dev>
 In-Reply-To: <547171@nixpkgs.nixlore.dev>
 References: <547171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/5192f1e75cdf485de634347221c6a8f5b03888d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/17db18c7598323b1f10dc6fa11917409e8b30910
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These work by creating a wrapper script, like discussed last meeting.
+This does add a bit of evaluation overhead (as the output store path
+must be computed at evaluation time for every such script!), althouh we
+make sure not to downgrade the existing cases by checking whether what
+we receive is already a derivation or not (if it is, we can move on).
+
 Signed-off-by: prescientmoon <git@moonythm.dev>
 ---
- pkgs/by-name/ni/nixos-vars/example/config.nix |  2 +-
- pkgs/by-name/ni/nixos-vars/nix_vars/config.py |  6 ++-
- pkgs/by-name/ni/nixos-vars/nix_vars/exec.py   | 50 +++++++++++++------
+ pkgs/by-name/ni/nixos-vars/example/config.nix | 38 ++++++++++---------
+ .../ni/nixos-vars/nix_vars/nix/jsonify.nix    | 17 ++++++++-
  .../ni/nixos-vars/nix_vars/nix/module.nix     |  2 +-
- 4 files changed, 41 insertions(+), 19 deletions(-)
+ 3 files changed, 37 insertions(+), 20 deletions(-)
 
 diff --git a/pkgs/by-name/ni/nixos-vars/example/config.nix b/pkgs/by-name/ni/nixos-vars/example/config.nix
-index 8a9ead94db7d..3421d8e0ec67 100644
+index 3421d8e0ec67..51934280c8c8 100644
 --- a/pkgs/by-name/ni/nixos-vars/example/config.nix
 +++ b/pkgs/by-name/ni/nixos-vars/example/config.nix
-@@ -21,7 +21,7 @@ in
-         pkgs:
-         pkgs.writeShellScript "exists" ''
-           if [[ ! -f ${root}/generators/"$1"/files/"$2" ]]; then
--            exit 1
-+            exit 42
-           fi
-         '';
+@@ -1,29 +1,31 @@
+ let
+   noop = pkgs: pkgs.writeShellScript "noop" "echo 'Unimplemented!'";
+   root = "/tmp/vars-demo";
++  mkBackendScript =
++    name: text: pkgs:
++    pkgs.lib.getExe (
++      pkgs.writeShellApplication {
++        inherit name text;
++        runtimeInputs = [ pkgs.coreutils ];
++      }
++    );
+ in
+ {
+   vars = {
+     defaultGeneratorBackend = "example";
+     generatorBackends.example = {
+-      get =
+-        pkgs:
+-        pkgs.writeShellScript "get" ''
+-          ${pkgs.coreutils}/bin/cat ${root}/generators/"$1"/files/"$2" > $out
+-        '';
+-      set =
+-        pkgs:
+-        pkgs.writeShellScript "set" ''
+-          ${pkgs.coreutils}/bin/mkdir -p ${root}/generators/"$1"/files/
+-          ${pkgs.coreutils}/bin/cat "$in" > ${root}/generators/"$1"/files/"$2"
+-        '';
+-      exists =
+-        pkgs:
+-        pkgs.writeShellScript "exists" ''
+-          if [[ ! -f ${root}/generators/"$1"/files/"$2" ]]; then
+-            exit 42
+-          fi
+-        '';
++      get = mkBackendScript "get" ''
++        cat ${root}/generators/"$1"/files/"$2" > $out
++      '';
++      set = mkBackendScript "set" ''
++        mkdir -p ${root}/generators/"$1"/files/
++        cat "$in" > ${root}/generators/"$1"/files/"$2"
++      '';
++      exists = mkBackendScript "exists" ''
++        if [[ ! -f ${root}/generators/"$1"/files/"$2" ]]; then
++          exit 42
++        fi
++      '';
        deploy = noop;
-diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/config.py b/pkgs/by-name/ni/nixos-vars/nix_vars/config.py
-index 9c5cd6b22e2e..ebd5efe1ff47 100644
---- a/pkgs/by-name/ni/nixos-vars/nix_vars/config.py
-+++ b/pkgs/by-name/ni/nixos-vars/nix_vars/config.py
-@@ -27,6 +27,7 @@ class VarsPrompt:
+       fixup = noop; # This one's optional, but I wanted to make sure that works
+     };
+diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/nix/jsonify.nix b/pkgs/by-name/ni/nixos-vars/nix_vars/nix/jsonify.nix
+index f3de2729c40a..cac2207994a2 100644
+--- a/pkgs/by-name/ni/nixos-vars/nix_vars/nix/jsonify.nix
++++ b/pkgs/by-name/ni/nixos-vars/nix_vars/nix/jsonify.nix
+@@ -39,7 +39,22 @@ let
+         ];
+       }).config.vars;
  
- @dataclass
- class VarsGeneratorBackend:
-+	name: str
- 	get: str
- 	set: str
- 	exists: str
-@@ -35,8 +36,9 @@ class VarsGeneratorBackend:
- 	deploy: str
- 	deployLocal: str
- 
--	def from_jsom(json: Any) -> Self:
-+	def from_jsom(name: str, json: Any) -> Self:
- 		return VarsGeneratorBackend(
-+			name=name,
- 			get=json["get"],
- 			set=json["set"],
- 			exists=json["exists"],
-@@ -105,7 +107,7 @@ class VarsConfig:
- 			result.generators[k] = VarsGenerator.from_jsom(k, v)
- 
- 		for k, v in json["generatorBackends"].items():
--			result.generatorBackends[k] = VarsGeneratorBackend.from_jsom(v)
-+			result.generatorBackends[k] = VarsGeneratorBackend.from_jsom(k, v)
- 
- 		referencedPrompts: Set[str] = set()
- 		referencedGenerators: Set[str] = set()
-diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/exec.py b/pkgs/by-name/ni/nixos-vars/nix_vars/exec.py
-index 039a99f02f76..df50917b35df 100644
---- a/pkgs/by-name/ni/nixos-vars/nix_vars/exec.py
-+++ b/pkgs/by-name/ni/nixos-vars/nix_vars/exec.py
-@@ -31,7 +31,17 @@ def file_exists(
- 		capture_output=True,
- 		text=True,
- 	)
--	return result.returncode == 0
-+
-+	if result.returncode == 42:
-+		return False
-+
-+	try:
-+		result.check_returncode()
-+		return True
-+	except subprocess.CalledProcessError as e:
-+		raise VarsError(
-+			f"Error running the {backend.name}/exists script for {generator.name}/{file.name} [Exit code: {e.returncode}]:\n{e.stderr}"
-+		)
- 
- 
- def get_secret(
-@@ -39,13 +49,18 @@ def get_secret(
- ):
- 	backend = config.generatorBackends[generator.backend]
- 	binary = build_binary(backend.get)
--	subprocess.run(
--		[binary, generator.name, file.name],
--		capture_output=True,
--		text=True,
--		check=True,
--		env={"out": out},
--	)
-+	try:
-+		subprocess.run(
-+			[binary, generator.name, file.name],
-+			capture_output=True,
-+			text=True,
-+			check=True,
-+			env={"out": out},
-+		)
-+	except subprocess.CalledProcessError as e:
-+		raise VarsError(
-+			f"Error getting secret {generator.name}/{file.name} via the {backend.name} backend:\n{e.stderr}"
-+		)
- 
- 
- def set_secret(
-@@ -53,13 +68,18 @@ def set_secret(
- ):
- 	backend = config.generatorBackends[generator.backend]
- 	binary = build_binary(backend.set)
--	subprocess.run(
--		[binary, generator.name, file.name],
--		capture_output=True,
--		text=True,
--		check=True,
--		env={"in": at},
--	)
-+	try:
-+		subprocess.run(
-+			[binary, generator.name, file.name],
-+			capture_output=True,
-+			text=True,
-+			check=True,
-+			env={"in": at},
-+		)
-+	except subprocess.CalledProcessError as e:
-+		raise VarsError(
-+			f"Error setting secret {generator.name}/{file.name} via the {backend.name} backend:\n{e.stderr}"
-+		)
- 
- 
- def execution_order(config: VarsConfig) -> List[str]:
+-  evalDeferredPackage = pkg: if pkg == null then null else (pkg pkgsHost').drvPath;
++  evalDeferredPackage =
++    pkg:
++    if pkg == null then
++      null
++    else
++      let
++        forced = pkg pkgsHost';
++        drv =
++          if forced.type or null == "derivation" then
++            forced
++          else
++            pkgsHost'.writeShellScript "vars-wrapper-script" ''
++              exec ${forced} "$@"
++            '';
++      in
++      drv.drvPath;
+ in
+ # Make this call idempotent
+ if config._type or null == "vars-configuration" then
 diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/nix/module.nix b/pkgs/by-name/ni/nixos-vars/nix_vars/nix/module.nix
-index 44174d274bbe..e843cbb78914 100644
+index e843cbb78914..03cc2f18acda 100644
 --- a/pkgs/by-name/ni/nixos-vars/nix_vars/nix/module.nix
 +++ b/pkgs/by-name/ni/nixos-vars/nix_vars/nix/module.nix
-@@ -43,7 +43,7 @@ let
+@@ -7,7 +7,7 @@ let
+     description:
+     lib.mkOption {
+       inherit description;
+-      type = lib.types.functionTo lib.types.package;
++      type = lib.types.functionTo lib.types.pathInStore;
+       example = pkgs: pkgs.writeShellScript "echo 'Hi!'";
+     };
  
-         exists = delayedPackage ''
-           Given $1=gen_name and $2=file_name, the script exists with status
--          code 0 if the secret exists, and with status code 1 otherwise.
-+          code 0 if the secret exists, and with status code 42 otherwise.
-         '';
- 
-         delete = nullableDelayedPackage ''
