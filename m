@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] treefmt.withConfig: prevent an empty path segment in PATH when `config.runtimeInputs` is empty
-Date: Wed, 29 Jul 2026 19:16:42 +0000
-Message-ID: <547177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treefmt.withConfig: prevent an empty path segment in PATH when `config.runtimeInputs` is empty
+Date: Wed, 29 Jul 2026 19:16:43 +0000
+Message-ID: <547177.patch.9de65f6c121e@nixpkgs.nixlore.dev>
+In-Reply-To: <547177@nixpkgs.nixlore.dev>
+References: <547177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547177/commits/9de65f6c121e9b17c8f21c95e62c1b4f765b8775
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545570.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0b73a970af39521bd9be1465bbe28702de9c6f9c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547177
-base-commit: bfbafd7b9702a04656d06c7bf7112982350ef654
+ pkgs/by-name/tr/treefmt/modules/wrapper.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/tr/treefmt/modules/wrapper.nix b/pkgs/by-name/tr/treefmt/modules/wrapper.nix
+index b394912ce0b1..2d1a7b6d58c9 100644
+--- a/pkgs/by-name/tr/treefmt/modules/wrapper.nix
++++ b/pkgs/by-name/tr/treefmt/modules/wrapper.nix
+@@ -31,10 +31,15 @@
+         wrapper = finalAttrs.finalPackage;
+       };
+     };
+-    postBuild = ''
+-      wrapProgram "$out/bin/treefmt" \
+-        --prefix PATH : "$binPath" \
+-        --add-flags "--config-file $configFile"
+-    '';
++    postBuild =
++      let
++        wrapPrefixPathArgument = lib.optionalString (
++          config.runtimeInputs != [ ]
++        ) "--prefix PATH : \"$binPath\"";
++      in
++      ''
++        wrapProgram "$out/bin/treefmt" \
++          --add-flags "--config-file $configFile " ${wrapPrefixPathArgument}
++      '';
+   });
+ }
