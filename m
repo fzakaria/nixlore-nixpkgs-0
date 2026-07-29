@@ -1,12 +1,12 @@
 From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bpfilter: init
-Date: Wed, 29 Jul 2026 12:27:57 +0000
-Message-ID: <543303.rc3674189531@nixpkgs.nixlore.dev>
-In-Reply-To: <543303.rc3673431083@nixpkgs.nixlore.dev>
-References: <543303@nixpkgs.nixlore.dev> <543303.rc3673431083@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 12:29:27 +0000
+Message-ID: <543303.rc3674201474@nixpkgs.nixlore.dev>
+In-Reply-To: <543303.rc3673499118@nixpkgs.nixlore.dev>
+References: <543303@nixpkgs.nixlore.dev> <543303.rc3673499118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543303#discussion_r3674189531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543303#discussion_r3674201474
 X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/bpfilter.nix b/nixos/modules/services/networking/bpfilter.nix
 > @@ -0,0 +1,472 @@
 > [...]
-> +      description = ''
-> +        Whether to enable bpfilter and use bpfilter based firewall.
-> +        bpfilter is a eBPF program designed to replace both nftables
-> +        and legacy iptables firewall frameworks.
-> +      '';
-> +    };
+> +            "network-pre.target"
+> +            "multi-user.target"
+> +          ];
+> +          reloadIfChanged = true;
 > +
-> +    ruleset = lib.mkOption {
+> +          unitConfig.ConditionPathIsDirectory = "/sys/fs/bpf";
+> +
+> +          startLimitIntervalSec = 30;
 
-yeah, it sounds like something outside of my scope of knowledge...
+iirc bpf loads it's bitecode as bpf program directly in kernel, previous rules are applied no matter state of bpfilter as whole
+*iirc*
