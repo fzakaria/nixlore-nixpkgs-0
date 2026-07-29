@@ -1,49 +1,31 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockfmt: fix version
-Date: Wed, 29 Jul 2026 02:32:53 +0000
-Message-ID: <546927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockfmt: fix version
+Date: Wed, 29 Jul 2026 02:32:54 +0000
+Message-ID: <546927.patch.e34a8496f971@nixpkgs.nixlore.dev>
+In-Reply-To: <546927@nixpkgs.nixlore.dev>
+References: <546927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546927/commits/e34a8496f971e3d2f07cdcd9ebbd33265c746b50
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- (#541820)
-  - [pinned commit](https://github.com/jessfraz/dockfmt/commit/1455059b8bb53ab4723ef41946c43160583a8333) (for date)
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546927
-base-commit: 019e5d2c6611235e3f2cce7ed25156a659bbeb53
+ pkgs/by-name/do/dockfmt/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/do/dockfmt/package.nix b/pkgs/by-name/do/dockfmt/package.nix
+index 2e24a7a1d4b7..a98d29e93204 100644
+--- a/pkgs/by-name/do/dockfmt/package.nix
++++ b/pkgs/by-name/do/dockfmt/package.nix
+@@ -6,7 +6,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "dockfmt";
+-  version = "unstable-2020-09-18";
++  version = "0.3.3-unstable-2020-09-17";
+ 
+   # The latest released version doesn't support reading from stdin.
+   src = fetchFromGitHub {
