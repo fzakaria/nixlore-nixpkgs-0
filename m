@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.aodhclient: 3.10.1 -> 3.11.0, rename from python3Packages.python-aodhclient to match python metadata
-Date: Wed, 29 Jul 2026 19:01:49 +0000
-Message-ID: <546717.rc3677280435@nixpkgs.nixlore.dev>
-In-Reply-To: <546717.patch.67f977d6c079@nixpkgs.nixlore.dev>
-References: <546717@nixpkgs.nixlore.dev> <546717.patch.67f977d6c079@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 19:03:58 +0000
+Message-ID: <546717.rc3677294303@nixpkgs.nixlore.dev>
+In-Reply-To: <546717.rc3677280435@nixpkgs.nixlore.dev>
+References: <546717@nixpkgs.nixlore.dev> <546717.rc3677280435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546717#discussion_r3677280435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546717#discussion_r3677294303
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,5 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "aodhclient";
 > +  version = "3.11.0";
 
-This updates the package and the hash must be updated along with it.
+bruh, I just forgot the very basis of packaging with nix    
+Meanwhile, how, can the package be built with a wrong hash ?
