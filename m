@@ -1,16 +1,15 @@
-From: "gungun974" <gungun974@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gleam: 1.17.0 -> 1.18.0
-Date: Wed, 29 Jul 2026 17:21:01 +0000
-Message-ID: <547128.c5121223273@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 17:22:54 +0000
+Message-ID: <547128.merged.1785345774@nixpkgs.nixlore.dev>
 In-Reply-To: <547128@nixpkgs.nixlore.dev>
 References: <547128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547128#issuecomment-5121223273
-X-GitHub-Login: gungun974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547128
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh and again even if I was not really showing this @adamcstephens 
-Thank you for this PR and the speed you wrote it :heart:
+Merged into master as b7f1730688be682bde9595730b6cfd80af32a7ee.
