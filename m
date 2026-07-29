@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "indium114" <156162907+indium114@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] nh-unwrapped: 4.4.1 -> 4.4.2
-Date: Wed, 29 Jul 2026 21:05:26 +0000
-Message-ID: <547207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nh-unwrapped: 4.4.1 -> 4.4.2
+Date: Wed, 29 Jul 2026 21:05:27 +0000
+Message-ID: <547207.patch.6b7d3b3ac94d@nixpkgs.nixlore.dev>
+In-Reply-To: <547207@nixpkgs.nixlore.dev>
+References: <547207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547207/commits/6b7d3b3ac94dd42cfea4a8cfbfa4762a89d262d0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #546732.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e9ee0fa1663c09e9971096e09871bb6bd4bfd065)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547207
-base-commit: 612281d2ac1f88e0e5984e5a66381f883d235f2f
+ pkgs/by-name/nh/nh-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/nh/nh-unwrapped/package.nix b/pkgs/by-name/nh/nh-unwrapped/package.nix
+index 9248f024bf81..eeefcd363143 100644
+--- a/pkgs/by-name/nh/nh-unwrapped/package.nix
++++ b/pkgs/by-name/nh/nh-unwrapped/package.nix
+@@ -11,12 +11,12 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nh-unwrapped";
+-  version = "4.4.1";
++  version = "4.4.2";
+   src = fetchFromGitHub {
+     owner = "nix-community";
+     repo = "nh";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4B/32NPGtc07kuT/zTeIrQjxCdiLRN8tmQHahwq/R7g=";
++    hash = "sha256-6wwzxJNcArC4i1vH3xJlT9wVUw7vQ+q1u11h3tRu/X4=";
+   };
+ 
+   strictDeps = true;
+@@ -100,7 +100,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       rm $out/bin/xtask
+     '';
+ 
+-  cargoHash = "sha256-pGtYqdAszaHpQ8eoh15S8hB6kO6iqB7O1p+fZUbwxuU=";
++  cargoHash = "sha256-aAIBwCMQONQ+odceLzD675i8Y1KRaukSVvndbdjaf8s=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
