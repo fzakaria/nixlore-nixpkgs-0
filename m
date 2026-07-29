@@ -1,56 +1,48 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.spdx=5Flicenses:_1.4.0_=E2=86=92_1.5.?= =?utf-8?q?0?=
-Date: Wed, 29 Jul 2026 02:27:10 +0000
-Message-ID: <546925.patch.e462a3c24928@nixpkgs.nixlore.dev>
-In-Reply-To: <546925@nixpkgs.nixlore.dev>
-References: <546925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-gc: fix version
+Date: Wed, 29 Jul 2026 02:29:59 +0000
+Message-ID: <546926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546925/commits/e462a3c24928ebdbcee6aa3fdafb5b14552bb6c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546926
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/spdx_licenses/default.nix     | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+## Things done
+- #541820
 
-diff --git a/pkgs/development/ocaml-modules/spdx_licenses/default.nix b/pkgs/development/ocaml-modules/spdx_licenses/default.nix
-index a8b65751c5c3..82bf90aa0c88 100644
---- a/pkgs/development/ocaml-modules/spdx_licenses/default.nix
-+++ b/pkgs/development/ocaml-modules/spdx_licenses/default.nix
-@@ -2,23 +2,26 @@
-   lib,
-   fetchurl,
-   buildDunePackage,
-+  alcotest,
- }:
- 
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "spdx_licenses";
--  version = "1.4.0";
--
--  minimalOCamlVersion = "4.08";
-+  version = "1.5.0";
- 
-   src = fetchurl {
--    url = "https://github.com/kit-ty-kate/spdx_licenses/releases/download/v${version}/spdx_licenses-${version}.tar.gz";
--    hash = "sha256-slXewgDbf1US8kk/NaxOoicnkwdliUOq+SemkjvyUis=";
-+    url = "https://github.com/kit-ty-kate/spdx_licenses/releases/download/v${finalAttrs.version}/spdx_licenses-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-Q+z+B/2yHiiulK/FY75fd4+Lyt5fTcJgZwBWdzgy4EQ=";
-   };
- 
-+  doCheck = true;
-+
-+  checkInputs = [ alcotest ];
-+
-   meta = {
-     homepage = "https://github.com/kit-ty-kate/spdx_licenses";
-     description = "Library providing a strict SPDX License Expression parser";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.vbgl ];
-   };
--}
-+})
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546926
+base-commit: e76552eddbb1fc8f18dfe836a0125a1b2b1cef42
