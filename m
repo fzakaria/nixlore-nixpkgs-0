@@ -1,157 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pydocket: 0.23.0 -> 0.23.1
-Date: Wed, 29 Jul 2026 12:09:33 +0000
-Message-ID: <546934.c5117530687@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 12:09:44 +0000
+Message-ID: <546934.r4807929059@nixpkgs.nixlore.dev>
 In-Reply-To: <546934@nixpkgs.nixlore.dev>
 References: <546934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546934#issuecomment-5117530687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546934#pullrequestreview-4807929059
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 546934`
-Commit: `2a24181c56961c0ec3e2aa0d3ab5503c73acec53`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- ha-mcp
-- mcp-nixos
-- music-assistant
-- oterm
-- pdf-mcp
-- prefect
-- python313Packages.fastmcp
-- python313Packages.prefect
-- python313Packages.pydocket
-- python313Packages.pylitterbot
-- python314Packages.fastmcp
-- python314Packages.prefect
-- python314Packages.pydocket
-- python314Packages.pylitterbot
-- tests.home-assistant-components.litterrobot
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- music-assistant
-- python313Packages.prefect
-
-  :white_check_mark: 13 packages built:
-
-- ha-mcp
-- mcp-nixos
-- oterm
-- pdf-mcp
-- prefect
-- python313Packages.fastmcp
-- python313Packages.pydocket
-- python313Packages.pylitterbot
-- python314Packages.fastmcp
-- python314Packages.prefect
-- python314Packages.pydocket
-- python314Packages.pylitterbot
-- tests.home-assistant-components.litterrobot
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.pylitterbot
-- python314Packages.pylitterbot
-
-  :white_check_mark: 11 packages built:
-
-- ha-mcp
-- mcp-nixos
-- oterm
-- pdf-mcp
-- prefect
-- python313Packages.fastmcp
-- python313Packages.prefect
-- python313Packages.pydocket
-- python314Packages.fastmcp
-- python314Packages.prefect
-- python314Packages.pydocket
-
----
-
-music-assistant
-<pre>  2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e)
-  3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e)
-  see https://github.com/pytorch/ao/issues/2259 for more details
-    beat_this_model.model = torch.ao.quantization.quantize_dynamic(  # type: ignore[no-untyped-call]
-
-tests/providers/smart_fades/test_provider.py::test_digital_silence_yields_finite_spectral_centroid
-  /nix/store/f5pqy2if98a8j7ln15ghkr9mijvpcy72-python3.14-torch-2.12.0/lib/python3.14/site-packages/torch/ao/quantization/quantize.py:570: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10.
-  For migrations of users:
-  1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead
-  2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e)
-  3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e)
-  see https://github.com/pytorch/ao/issues/2259 for more details
-    convert(model, mapping, inplace=True)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-47 snapshots passed.
-=========================== short test summary info ============================
-ERROR tests/providers/smart_fades/test_provider.py::test_digital_silence_yields_finite_spectral_centroid - RuntimeError: failed to initialize QNNPACK
-= 3113 passed, 7 skipped, 6 deselected, 3 warnings, 1 error in 257.58s (0:04:17) =</pre>
-
----
-
-python313Packages.pylitterbot
-<pre>ERROR tests/test_litterrobot5.py::test_litter_robot_5_set_camera_audio - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_litterrobot5.py::test_litter_robot_5_get_activities - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_litterrobot5.py::test_litter_robot_5_set_sleep_mode - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_litterrobot5.py::test_litter_robot_5_reassign_pet_visit - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_litterrobot5.py::test_litter_robot_5_set_night_light_settings - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_setup - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_breeds[breeds0-Sphynx] - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_breeds[breeds1-British Shorthair] - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_breeds[breeds2-Mixed-breed] - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_breeds[breeds3-Mixed-breed] - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_breeds[breeds4-Unknown] - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_breeds[None-Unknown] - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_with_unexpected_values - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_weight_history - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_fetch_pet_by_id - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_refresh - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_refresh_no_data - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_session.py::test_token_refresh - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_session.py::test_not_authorized - PermissionError: [Errno 1] Operation not permitted
-================== 579 passed, 2 warnings, 81 errors in 6.04s ==================</pre>
-
-python314Packages.pylitterbot
-<pre>ERROR tests/test_litterrobot5.py::test_litter_robot_5_set_camera_audio - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_litterrobot5.py::test_litter_robot_5_get_activities - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_litterrobot5.py::test_litter_robot_5_set_sleep_mode - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_litterrobot5.py::test_litter_robot_5_reassign_pet_visit - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_litterrobot5.py::test_litter_robot_5_set_night_light_settings - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_setup - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_breeds[breeds0-Sphynx] - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_breeds[breeds1-British Shorthair] - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_breeds[breeds2-Mixed-breed] - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_breeds[breeds3-Mixed-breed] - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_breeds[breeds4-Unknown] - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_breeds[None-Unknown] - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_with_unexpected_values - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_weight_history - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_fetch_pet_by_id - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_refresh - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_pet.py::test_pet_refresh_no_data - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_session.py::test_token_refresh - PermissionError: [Errno 1] Operation not permitted
-ERROR tests/test_session.py::test_not_authorized - PermissionError: [Errno 1] Operation not permitted
-================== 579 passed, 2 warnings, 81 errors in 6.84s ==================</pre>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
