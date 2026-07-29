@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: use threaded ntl on darwin but patch to appease linker
-Date: Wed, 29 Jul 2026 00:04:27 +0000
-Message-ID: <546056.c5111102100@nixpkgs.nixlore.dev>
-In-Reply-To: <546056@nixpkgs.nixlore.dev>
-References: <546056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ultralytics: fix build
+Date: Wed, 29 Jul 2026 00:06:30 +0000
+Message-ID: <546514.c5111114914@nixpkgs.nixlore.dev>
+In-Reply-To: <546514@nixpkgs.nixlore.dev>
+References: <546514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546056#issuecomment-5111102100
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546514#issuecomment-5111114914
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks again!
+`pythonRelaxDeps` surely does not do the trick. 
+
+https://github.com/NixOS/nixpkgs/blob/bc18d562a3c2f1c9e98efd27b4fa0e58efd6f4a0/doc/languages-frameworks/python.section.md#L1531-L1534
