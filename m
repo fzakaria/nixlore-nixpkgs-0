@@ -1,15 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_firefox-153.0:_Wayland_subsurface_rendering_broken_on_Haswe?= =?utf-8?q?ll_HD_4600_=E2=80=94_empty/minimal_window_with_no_widgets?=
-Date: Wed, 29 Jul 2026 11:53:50 +0000
-Message-ID: <547018.closed.1785326030@nixpkgs.nixlore.dev>
-In-Reply-To: <547018@nixpkgs.nixlore.dev>
-References: <547018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stract: remove
+Date: Wed, 29 Jul 2026 11:54:38 +0000
+Message-ID: <546570.r4807784814@nixpkgs.nixlore.dev>
+In-Reply-To: <546570@nixpkgs.nixlore.dev>
+References: <546570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547018
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546570#pullrequestreview-4807784814
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
