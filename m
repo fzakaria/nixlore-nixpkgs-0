@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: rename derivation; remove rec; add version; reorganize
-Date: Wed, 29 Jul 2026 10:24:01 +0000
-Message-ID: <544574.merged.1785320641@nixpkgs.nixlore.dev>
-In-Reply-To: <544574@nixpkgs.nixlore.dev>
-References: <544574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.20.15 -> 3.0.4
+Date: Wed, 29 Jul 2026 11:41:17 +0000
+Message-ID: <544859.c5117243956@nixpkgs.nixlore.dev>
+In-Reply-To: <544859@nixpkgs.nixlore.dev>
+References: <544859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544574
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544859#issuecomment-5117243956
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e29647c086eea025d4335423ee8c8468193082ed.
+I thought I pushed that to the branch, but I must have only locally committed that.
