@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gungun974" <gungun974@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crossplane-cli: 2.4.0 -> 2.4.1
-Date: Wed, 29 Jul 2026 16:55:45 +0000
-Message-ID: <547148.patch.619ca58e86b0@nixpkgs.nixlore.dev>
-In-Reply-To: <547148@nixpkgs.nixlore.dev>
-References: <547148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 1.17.0 -> 1.18.0
+Date: Wed, 29 Jul 2026 16:56:55 +0000
+Message-ID: <547128.c5120955262@nixpkgs.nixlore.dev>
+In-Reply-To: <547128@nixpkgs.nixlore.dev>
+References: <547128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547148/commits/619ca58e86b010fb61f98d3cf39b0a37b4fd89a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547128#issuecomment-5120955262
+X-GitHub-Login: gungun974
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crossplane-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > But that's another time this nix derivation need to exclude a tests from the test suites because it's introduce a new issues (this time gleam test want to be sure some files are supposed to be ignored from git).
+> 
+> This isn't a purely nix issue, and anybody trying to build gleam without the git repo would experience it. e.g. if you download https://github.com/gleam-lang/gleam/archive/refs/tags/v1.18.0.tar.gz it's not a git repo and would likely fail this same exact test. I considered filing a ticket upstream since it won't just affect nix builds, but I honestly didn't care enough.
 
-diff --git a/pkgs/by-name/cr/crossplane-cli/package.nix b/pkgs/by-name/cr/crossplane-cli/package.nix
-index 9e99538f37ab..4d4ba9f36f12 100644
---- a/pkgs/by-name/cr/crossplane-cli/package.nix
-+++ b/pkgs/by-name/cr/crossplane-cli/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "crossplane-cli";
--  version = "2.4.0";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "crossplane";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-pD91bH+K0nWDXv51mWtNlQVtBLi/zDEjAxAJ6ywd69g=";
-+    hash = "sha256-1YXPkIb3lICit0YFBe/rHPwt6d6uSudcpYuwzmhfsHg=";
-   };
- 
--  vendorHash = "sha256-d7ZgiRF5LVxJoOwqfe0nHyJmakbexGEA7865QXUotP8=";
-+  vendorHash = "sha256-kQUtvkF9/Fk9QBkns1NLU+XJ8mOgIi151laqVlVKdvM=";
- 
-   ldflags = [
-     "-s"
+Sadly this is not the position of the gleam core team https://github.com/gleam-lang/gleam/issues/6066
