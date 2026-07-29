@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namecoind: 31.0 -> 31.1
-Date: Wed, 29 Jul 2026 22:09:32 +0000
-Message-ID: <547211.merged.1785362972@nixpkgs.nixlore.dev>
-In-Reply-To: <547211@nixpkgs.nixlore.dev>
-References: <547211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] nixos/systemd: patch to avoid update-utmp failure with audit 4.2
+Date: Wed, 29 Jul 2026 22:20:17 +0000
+Message-ID: <547195.c5123953343@nixpkgs.nixlore.dev>
+In-Reply-To: <547195@nixpkgs.nixlore.dev>
+References: <547195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547211
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547195#issuecomment-5123953343
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4986de9caf6e932d1d78f66414acc0d1ab803c08.
+I just wrote a nixos test for utmp, and can confirm both this failure and the fix.
