@@ -1,15 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "KiryuuLight" <KiryuuLight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.254.0 -> 3.255.0
-Date: Wed, 29 Jul 2026 12:07:47 +0000
-Message-ID: <547045.c5117510897@nixpkgs.nixlore.dev>
-In-Reply-To: <547045@nixpkgs.nixlore.dev>
-References: <547045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyrsync: 0.1.1 -> 0.2.0
+Date: Wed, 29 Jul 2026 12:08:10 +0000
+Message-ID: <546847.r4807912446@nixpkgs.nixlore.dev>
+In-Reply-To: <546847@nixpkgs.nixlore.dev>
+References: <546847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547045#issuecomment-5117510897
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546847#pullrequestreview-4807912446
+X-GitHub-Login: KiryuuLight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually built on `x86_64-linux`, everything seems fine
+Approved.
+
+Reviewed-by: KiryuuLight <KiryuuLight@users.noreply.github.com>
