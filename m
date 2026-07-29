@@ -1,15 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Rails security issue GHSA-xr9x-r78c-5hrm
-Date: Wed, 29 Jul 2026 19:04:24 +0000
-Message-ID: <547144.c5122316467@nixpkgs.nixlore.dev>
-In-Reply-To: <547144@nixpkgs.nixlore.dev>
-References: <547144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.ghostel: 0.47 -> 0.48
+Date: Wed, 29 Jul 2026 19:04:29 +0000
+Message-ID: <547165.c5122317127@nixpkgs.nixlore.dev>
+In-Reply-To: <547165@nixpkgs.nixlore.dev>
+References: <547165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547144#issuecomment-5122316467
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547165#issuecomment-5122317127
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dawarich: PR https://github.com/NixOS/nixpkgs/pull/546764 was already open and seems to unintentionally fix this issue (by setting `config.active_storage.variant_processor = :disabled`)
+pinging maintainers @rohan-datar for review and test.
+
+At this rate of releases, we should probably invest in some automated testing, or perhaps assume that we are going to lag behind often.
