@@ -1,27 +1,15 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yet-another-cloudwatch-exporter: init at 0.67.0
-Date: Wed, 29 Jul 2026 19:44:46 +0000
-Message-ID: <547172.rc3677577186@nixpkgs.nixlore.dev>
-In-Reply-To: <547172.patch.dde5a19ff85b@nixpkgs.nixlore.dev>
-References: <547172@nixpkgs.nixlore.dev> <547172.patch.dde5a19ff85b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycaption: 2.2.28 -> 2.3.1
+Date: Wed, 29 Jul 2026 19:45:05 +0000
+Message-ID: <547181.merged.1785354305@nixpkgs.nixlore.dev>
+In-Reply-To: <547181@nixpkgs.nixlore.dev>
+References: <547181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547172#discussion_r3677577186
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547181
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ye/yet-another-cloudwatch-exporter/package.nix b/pkgs/by-name/ye/yet-another-cloudwatch-exporter/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +  versionCheckHook,
-> +}:
-> +
-> +buildGoModule rec {
-
-you should use `finalAttrs` here instead of `rec`
+Merged into master as dd46494270306236d16b931b37d5057bff24e284.
