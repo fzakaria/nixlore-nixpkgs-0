@@ -1,50 +1,65 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.lancedb: fix build
-Date: Wed, 29 Jul 2026 14:03:58 +0000
-Message-ID: <547095.patch.e0ad0ac8987c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3Packages.pylance: 8.0.0 -> 9.0.0
+Date: Wed, 29 Jul 2026 14:03:59 +0000
+Message-ID: <547095.patch.1b217f4ff895@nixpkgs.nixlore.dev>
 In-Reply-To: <547095@nixpkgs.nixlore.dev>
 References: <547095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547095/commits/e0ad0ac8987c92b8b39de9706f85e32a8b88516b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547095/commits/1b217f4ff895bc131a9ae7023f1d84913cf8e511
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/llvm/llvm-project/pull/155194
----
- .../python-modules/lancedb/default.nix        | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
+Diff: https://github.com/lancedb/lance/compare/v8.0.0...v9.0.0
 
-diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
-index d06a03ae56ba..b083438c56b1 100644
---- a/pkgs/development/python-modules/lancedb/default.nix
-+++ b/pkgs/development/python-modules/lancedb/default.nix
-@@ -60,6 +60,26 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-rfAhvC6byg134NF21CR5n0A0DL42CLGy7VvHi9aZUrw=";
+Changelog: https://github.com/lancedb/lance/releases/tag/v9.0.0
+---
+ pkgs/development/python-modules/pylance/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
+index aa33339b45e1..5f1d4861de29 100644
+--- a/pkgs/development/python-modules/pylance/default.nix
++++ b/pkgs/development/python-modules/pylance/default.nix
+@@ -35,7 +35,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pylance";
+-  version = "8.0.0";
++  version = "9.0.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "lancedb";
+     repo = "lance";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pxggvF23u3Wfm6YdaHwbDUZDUwtJ4tOaTLViUfGZ0B8=";
++    hash = "sha256-G4BcK/con6a1MOlA9pB3+uI8YULLNg71G8bFLKhUedg=";
    };
  
-+  # `lance-linalg`'s AVX-512 VNNI u8-distance kernels call `_mm512_dpbusd_epi32` /
-+  # `_mm512_dpwssd_epi32`. With the current toolchain, stdarch's signature for these intrinsics
-+  # mismatches LLVM's `llvm.x86.avx512.vpdpbusd.512`, so the crate fails to compile.
-+  # Drop the AVX-512 VNNI dispatch branch: the kernels then become dead code (their module is
-+  # crate-private and otherwise only used from `#[cfg(test)]`, which is not built for
-+  # dependencies), so they are never codegen'd and runtime dispatch falls back to the equivalent
-+  # AVX2 / scalar kernels.
-+  postPatch = ''
-+    lanceDistance="$cargoDepsCopy/source-registry-0/lance-linalg-9.0.0/src/distance"
-+
-+    substituteInPlace "$lanceDistance/dot_u8.rs" \
-+      --replace-fail "return |a, b| unsafe { x86::dot_u8_avx512_vnni(a, b) };" ""
-+
-+    substituteInPlace "$lanceDistance/l2_u8.rs" \
-+      --replace-fail "return |a, b| unsafe { x86::l2_u8_avx512_vnni(a, b) };" ""
-+
-+    substituteInPlace "$lanceDistance/cosine_u8.rs" \
-+      --replace-fail "return |a, b| unsafe { x86::cosine_u8_accum_avx512_vnni(a, b) };" ""
-+  '';
-+
-   build-system = [ rustPlatform.maturinBuildHook ];
+   sourceRoot = "${finalAttrs.src.name}/python";
+@@ -55,7 +55,7 @@ buildPythonPackage (finalAttrs: {
+       src
+       sourceRoot
+       ;
+-    hash = "sha256-VSy1cOshPLAic+1HkTGiavdNRffiEVAlWThNeebJSyg=";
++    hash = "sha256-IzB+kzjAEWQpA0gCyKAXI+5XAJK00AV3alFRgastbPM=";
+   };
  
-   nativeBuildInputs = [
+   # `lance-linalg`'s AVX-512 VNNI u8-distance kernels call `_mm512_dpbusd_epi32` /
+@@ -94,8 +94,10 @@ buildPythonPackage (finalAttrs: {
+     protobuf
+   ];
+ 
+-  pythonRelaxDeps = [ "pyarrow" ];
+-
++  pythonRelaxDeps = [
++    "lance-namespace"
++    "pyarrow"
++  ];
+   dependencies = [
+     lance-namespace
+     numpy
