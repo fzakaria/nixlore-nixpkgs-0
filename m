@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byzanz: fix version, homepage
-Date: Wed, 29 Jul 2026 06:42:58 +0000
-Message-ID: <546483.r4804819504@nixpkgs.nixlore.dev>
-In-Reply-To: <546483@nixpkgs.nixlore.dev>
-References: <546483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemon: fix version, add commit date comments
+Date: Wed, 29 Jul 2026 06:44:18 +0000
+Message-ID: <546488.r4804828975@nixpkgs.nixlore.dev>
+In-Reply-To: <546488@nixpkgs.nixlore.dev>
+References: <546488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546483#pullrequestreview-4804819504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546488#pullrequestreview-4804828975
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Changes look good to me for my tracking scope.
+LGTM
 
 Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
