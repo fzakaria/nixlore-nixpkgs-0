@@ -1,29 +1,29 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python3Packages.cel-python: init at 0.5.0
-Date: Wed, 29 Jul 2026 14:04:01 +0000
-Message-ID: <547095.patch.1aee91f16c12@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python3Packages.crewai-core: init at 1.15.10
+Date: Wed, 29 Jul 2026 14:04:02 +0000
+Message-ID: <547095.patch.0cae2ab83ac9@nixpkgs.nixlore.dev>
 In-Reply-To: <547095@nixpkgs.nixlore.dev>
 References: <547095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547095/commits/1aee91f16c125214123f5df78432eb98bda5b7f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547095/commits/0cae2ab83ac9b8bb0996905db192c4582d105299
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cel-python/default.nix     | 66 +++++++++++++++++++
+ .../python-modules/crewai-core/default.nix    | 92 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/cel-python/default.nix
+ 2 files changed, 94 insertions(+)
+ create mode 100644 pkgs/development/python-modules/crewai-core/default.nix
 
-diff --git a/pkgs/development/python-modules/cel-python/default.nix b/pkgs/development/python-modules/cel-python/default.nix
+diff --git a/pkgs/development/python-modules/crewai-core/default.nix b/pkgs/development/python-modules/crewai-core/default.nix
 new file mode 100644
-index 000000000000..46ce25d69767
+index 000000000000..de9591bca56a
 --- /dev/null
-+++ b/pkgs/development/python-modules/cel-python/default.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/development/python-modules/crewai-core/default.nix
+@@ -0,0 +1,92 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -33,40 +33,65 @@ index 000000000000..46ce25d69767
 +  hatchling,
 +
 +  # dependencies
-+  google-re2,
-+  jmespath,
-+  lark,
-+  pendulum,
-+  pyyaml,
++  appdirs,
++  cryptography,
++  httpx,
++  opentelemetry-api,
++  opentelemetry-exporter-otlp-proto-http,
++  opentelemetry-sdk,
++  packaging,
++  portalocker,
++  pydantic,
++  pyjwt,
++  rich,
++  tomli,
 +
 +  # tests
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "cel-python";
-+  version = "0.5.0";
++  pname = "crewai-core";
++  version = "1.15.10";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "cloud-custodian";
-+    repo = "cel-python";
-+    tag = "v${lib.versions.majorMinor finalAttrs.version}";
-+    hash = "sha256-DPHgHRvzQnBzjl2y9yNWt330xF535dO0iBObuqlr+PI=";
++    owner = "crewAIInc";
++    repo = "crewAI";
++    tag = finalAttrs.version;
++    hash = "sha256-O59F1TqQsTW2TBkuUTiNu4f35UeajRVSVc2HomxHK3Q=";
 +  };
++
++  sourceRoot = "${finalAttrs.src.name}/lib/crewai-core";
 +
 +  build-system = [ hatchling ];
 +
-+  dependencies = [
-+    google-re2
-+    jmespath
-+    lark
-+    pendulum
-+    pyyaml
++  pythonRelaxDeps = [
++    "opentelemetry-api"
++    "opentelemetry-exporter-otlp-proto-http"
++    "opentelemetry-sdk"
++    "portalocker"
++    "pydantic"
++    "tomli"
 +  ];
 +
-+  pythonImportsCheck = [ "celpy" ];
++  dependencies = [
++    appdirs
++    cryptography
++    httpx
++    opentelemetry-api
++    opentelemetry-exporter-otlp-proto-http
++    opentelemetry-sdk
++    packaging
++    portalocker
++    pydantic
++    pyjwt
++    rich
++    tomli
++  ];
++
++  pythonImportsCheck = [ "crewai_core" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
@@ -76,30 +101,31 @@ index 000000000000..46ce25d69767
 +    "tests"
 +  ];
 +
-+  disabledTestPaths = [
-+    # Require cloud-custodian (c7n)
-+    "tests/test_c7n_to_cel.py"
-+    "tests/test_c7nlib.py"
++  pytestFlags = [
++    # Avoid loading the repository-wide conftest.py (needs many optional test deps)
++    "--confcutdir=tests"
++    # Drop addopts from the repository-wide pyproject.toml (xdist, socket, timeout)
++    "--override-ini=addopts="
 +  ];
 +
 +  meta = {
-+    description = "Pure Python implementation of the Common Expression Language";
-+    homepage = "https://github.com/cloud-custodian/cel-python";
-+    changelog = "https://github.com/cloud-custodian/cel-python/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
++    description = "Shared utilities for CrewAI (version, paths, user-data, telemetry, printer)";
++    homepage = "https://github.com/crewAIInc/crewAI/tree/main/lib/crewai-core";
++    changelog = "https://github.com/crewAIInc/crewAI/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df6b03ec5ba0..c0d80e6d9044 100644
+index c0d80e6d9044..d0b5adc2bd59 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2930,6 +2930,8 @@ self: super: with self; {
+@@ -3677,6 +3677,8 @@ self: super: with self; {
  
-   cdxj-indexer = callPackage ../development/python-modules/cdxj-indexer { };
+   crewai = callPackage ../development/python-modules/crewai { };
  
-+  cel-python = callPackage ../development/python-modules/cel-python { };
++  crewai-core = callPackage ../development/python-modules/crewai-core { };
 +
-   celery = callPackage ../development/python-modules/celery { };
+   crispy-bootstrap3 = callPackage ../development/python-modules/crispy-bootstrap3 { };
  
-   celery-batches = callPackage ../development/python-modules/celery-batches { };
+   crispy-bootstrap4 = callPackage ../development/python-modules/crispy-bootstrap4 { };
