@@ -1,15 +1,17 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] culvert: fix version
-Date: Wed, 29 Jul 2026 01:17:34 +0000
-Message-ID: <546895.merged.1785287854@nixpkgs.nixlore.dev>
-In-Reply-To: <546895@nixpkgs.nixlore.dev>
-References: <546895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] openlist: 4.2.3 -> 4.2.4
+Date: Wed, 29 Jul 2026 01:19:39 +0000
+Message-ID: <546901.r4803163854@nixpkgs.nixlore.dev>
+In-Reply-To: <546901@nixpkgs.nixlore.dev>
+References: <546901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546895
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546901#pullrequestreview-4803163854
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b4925b012e5ea4087c41ecbc09c91cb246292b6.
+Approved.
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
