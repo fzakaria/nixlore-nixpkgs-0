@@ -1,51 +1,130 @@
-From: "armin-th" <armin-th@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qgis
-Date: Wed, 29 Jul 2026 08:46:23 +0000
-Message-ID: <545115.c5115257740@nixpkgs.nixlore.dev>
-In-Reply-To: <545115@nixpkgs.nixlore.dev>
-References: <545115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pandas-stubs: pin pytest to 9.0
+Date: Wed, 29 Jul 2026 10:37:38 +0000
+Message-ID: <545267.c5116611620@nixpkgs.nixlore.dev>
+In-Reply-To: <545267@nixpkgs.nixlore.dev>
+References: <545267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545115#issuecomment-5115257740
-X-GitHub-Login: armin-th
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545267#issuecomment-5116611620
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Cannot reproduce on `master` (2026-07-28), the failing check may have been fixed.
+## `nixpkgs-review` result
 
-I can reproduce on master right now, so I think this issue should be open until we close #544955
-```
-$ nix flake update
-warning: updating lock file "/home/bob/repos/nixos-conf/nixos/flake.lock":
-• Updated input 'home-manager':
-    'github:nix-community/home-manager/cbb77679b3d992c8b62f884cd3a84af534a28621?narHash=sha256-kGJTc0oEUQuEwV66lSlMxYtOEtpk9N/HS43k%2BrFAvs8%3D' (2026-07-27)
-  → 'github:nix-community/home-manager/e705714e918c3b11affcdd15db2cbe3a070420a0?narHash=sha256-DScBkW0fOgpGPK2trNoX3ryLTlaC14%2BgglFo/BhGJ4g%3D' (2026-07-29)
-• Updated input 'nixpkgs':
-    'github:NixOS/nixpkgs/d10ce5fd5962dc368e2c4cc8df6c9c645fe8dc68?narHash=sha256-HmKXwBDQEe85O6nwMSdn8QheXqBOyPhcs2TFtXbBf1c%3D' (2026-07-28)
-  → 'github:NixOS/nixpkgs/f59a4ca6c3524a074922c437a4f6a7219285ec76?narHash=sha256-iepoxrQhb6WiBcGzBgcEO6KXwswIuR83zckmuXFWZGU%3D' (2026-07-29)
-```
-when I run `nixos-rebuild switch --sudo`
-```
-Executing pythonMetadataCheckPhase
-Traceback (most recent call last):
-  File "/nix/store/rgnappqqc5vbq60gza5fflyk84sylwl6-python3-3.14.6/lib/python3.14/importlib/metadata/__init__.py", line 407, in from_name
-    return next(iter(cls.discover(name=name)))
-StopIteration
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-During handling of the above exception, another exception occurred:
+Command: `nixpkgs-review pr 545267`
+Commit: `0f00451ae0701aa51d0a9e3c013e11ab3a09b0cb`
 
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-    from importlib.metadata import version; import sys; print(version(sys.argv[1]))
-                                                              ~~~~~~~^^^^^^^^^^^^^
-  File "/nix/store/rgnappqqc5vbq60gza5fflyk84sylwl6-python3-3.14.6/lib/python3.14/importlib/metadata/__init__.py", line 987, in version
-    return distribution(distribution_name).version
-           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/rgnappqqc5vbq60gza5fflyk84sylwl6-python3-3.14.6/lib/python3.14/importlib/metadata/__init__.py", line 960, in distribution
-    return Distribution.from_name(distribution_name)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/rgnappqqc5vbq60gza5fflyk84sylwl6-python3-3.14.6/lib/python3.14/importlib/metadata/__init__.py", line 409, in from_name
-    raise PackageNotFoundError(name)
-importlib.metadata.PackageNotFoundError: No package metadata was found for qscintilla-qt6
-```
+---
+### `x86_64-linux`
+
+  :x: 11 packages failed to build:
+
+- crewai
+- python313Packages.clu
+- python313Packages.crewai
+- python313Packages.dm-sonnet
+- python313Packages.mlcroissant
+- python313Packages.pandantic
+- python313Packages.pandera
+- python313Packages.tensorflow-datasets
+- python314Packages.crewai
+- python314Packages.pandantic
+- python314Packages.pandera
+
+  :white_check_mark: 20 packages built:
+
+- adscan
+- alpaca
+- contact
+- convertx
+- markitdown-mcp
+- meshtastic
+- python313Packages.layoutparser
+- python313Packages.markitdown
+- python313Packages.meshtastic
+- python313Packages.pandas-stubs
+- python313Packages.pdfplumber
+- python313Packages.unstructured-inference
+- python314Packages.layoutparser
+- python314Packages.markitdown
+- python314Packages.meshtastic
+- python314Packages.pandas-stubs
+- python314Packages.pdfplumber
+- python314Packages.unstructured-inference
+- tocpdf
+- unstructured-api
+
+---
+
+Error logs: `x86_64-linux`
+
+python313Packages.pandantic
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built pandantic-1.0.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for pandantic-1.0.0-py3-none-any.whl
+  - pandas&lt;3.0.0,&gt;=2.0.0 not satisfied by version 3.0.4
+  - pandas-stubs&lt;3.0.0.0,&gt;=2.0.3.230814 not satisfied by version 3.0.3.260530</pre>
+
+python313Packages.pandera
+<pre>    if strategy:
+
+tests/strategies/test_strategies.py: 30 warnings
+  /build/source/pandera/strategies/pandas_strategies.py:818: HypothesisWarning: bool(from_dtype(dtype(&#x27;float16&#x27;), allow_nan=False, allow_infinity=False)) is always True, did you mean to draw a value?
+    if strategy:
+
+tests/strategies/test_strategies.py::test_field_element_strategy[data_type21]
+  /build/source/pandera/strategies/pandas_strategies.py:818: HypothesisWarning: bool(builds(timedelta64, integers(min_value=-4_611_686_018_427_387_903, max_value=4_611_686_018_427_387_903), just(&#x27;ns&#x27;))) is always True, did you mean to draw a value?
+    if strategy:
+
+tests/strategies/test_strategies.py: 60 warnings
+  /build/source/pandera/strategies/pandas_strategies.py:818: HypothesisWarning: bool(from_dtype(dtype(&#x27;int64&#x27;), allow_nan=False, allow_infinity=False)) is always True, did you mean to draw a value?
+    if strategy:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/ibis/test_ibis_check.py::test_ibis_custom_check - assert False
+ +  where False = equals(  column1 column2\n0    None    None)
+ +    where equals =   column1 column2\n0     NaN     NaN.equals
+= 1 failed, 4158 passed, 17 skipped, 22 deselected, 29 xfailed, 7070 warnings in 1694.36s (0:28:14) =</pre>
+
+python314Packages.pandera
+<pre>    if strategy:
+
+tests/strategies/test_strategies.py: 30 warnings
+  /build/source/pandera/strategies/pandas_strategies.py:818: HypothesisWarning: bool(from_dtype(dtype(&#x27;float16&#x27;), allow_nan=False, allow_infinity=False)) is always True, did you mean to draw a value?
+    if strategy:
+
+tests/strategies/test_strategies.py::test_field_element_strategy[data_type21]
+  /build/source/pandera/strategies/pandas_strategies.py:818: HypothesisWarning: bool(builds(timedelta64, integers(min_value=-4_611_686_018_427_387_903, max_value=4_611_686_018_427_387_903), just(&#x27;ns&#x27;))) is always True, did you mean to draw a value?
+    if strategy:
+
+tests/strategies/test_strategies.py: 60 warnings
+  /build/source/pandera/strategies/pandas_strategies.py:818: HypothesisWarning: bool(from_dtype(dtype(&#x27;int64&#x27;), allow_nan=False, allow_infinity=False)) is always True, did you mean to draw a value?
+    if strategy:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/ibis/test_ibis_check.py::test_ibis_custom_check - assert False
+ +  where False = equals(  column1 column2\n0    None    None)
+ +    where equals =   column1 column2\n0     NaN     NaN.equals
+= 1 failed, 4158 passed, 17 skipped, 22 deselected, 29 xfailed, 7068 warnings in 1692.28s (0:28:12) =</pre>
