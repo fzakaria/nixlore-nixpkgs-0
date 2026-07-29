@@ -1,65 +1,60 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages.pylance: 8.0.0 -> 9.0.0
-Date: Wed, 29 Jul 2026 14:03:59 +0000
-Message-ID: <547095.patch.1b217f4ff895@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python3Packages.lancedb: 0.32.0 -> 0.36.0
+Date: Wed, 29 Jul 2026 14:04:00 +0000
+Message-ID: <547095.patch.9e5b346ee932@nixpkgs.nixlore.dev>
 In-Reply-To: <547095@nixpkgs.nixlore.dev>
 References: <547095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547095/commits/1b217f4ff895bc131a9ae7023f1d84913cf8e511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547095/commits/9e5b346ee9327df61db0399350c3c35d3bc9feae
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lancedb/lance/compare/v8.0.0...v9.0.0
+Diff: https://github.com/lancedb/lancedb/compare/python-v0.32.0...python-v0.36.0
 
-Changelog: https://github.com/lancedb/lance/releases/tag/v9.0.0
+Changelog: https://github.com/lancedb/lancedb/releases/tag/python-v0.36.0
 ---
- pkgs/development/python-modules/pylance/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/lancedb/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-index aa33339b45e1..5f1d4861de29 100644
---- a/pkgs/development/python-modules/pylance/default.nix
-+++ b/pkgs/development/python-modules/pylance/default.nix
-@@ -35,7 +35,7 @@
+diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
+index b083438c56b1..096766b79646 100644
+--- a/pkgs/development/python-modules/lancedb/default.nix
++++ b/pkgs/development/python-modules/lancedb/default.nix
+@@ -42,7 +42,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pylance";
--  version = "8.0.0";
-+  version = "9.0.0";
+   pname = "lancedb";
+-  version = "0.32.0";
++  version = "0.36.0";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
+@@ -50,14 +50,14 @@ buildPythonPackage (finalAttrs: {
      owner = "lancedb";
-     repo = "lance";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pxggvF23u3Wfm6YdaHwbDUZDUwtJ4tOaTLViUfGZ0B8=";
-+    hash = "sha256-G4BcK/con6a1MOlA9pB3+uI8YULLNg71G8bFLKhUedg=";
+     repo = "lancedb";
+     tag = "python-v${finalAttrs.version}";
+-    hash = "sha256-OIoQCk0YlWpaaau4AiWxarvH4oy1rAjaS9yvs3mIzzo=";
++    hash = "sha256-JOUrLHoVBZs4B8UGYFZIs00kzBnxFFAkTXFIz2bOZ7w=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/python";
-@@ -55,7 +55,7 @@ buildPythonPackage (finalAttrs: {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-VSy1cOshPLAic+1HkTGiavdNRffiEVAlWThNeebJSyg=";
-+    hash = "sha256-IzB+kzjAEWQpA0gCyKAXI+5XAJK00AV3alFRgastbPM=";
+   buildAndTestSubdir = "python";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-rfAhvC6byg134NF21CR5n0A0DL42CLGy7VvHi9aZUrw=";
++    hash = "sha256-KEczUf/e3+Eb53pouOzajp+yVjWctDUNbdVEgQVoCZE=";
    };
  
    # `lance-linalg`'s AVX-512 VNNI u8-distance kernels call `_mm512_dpbusd_epi32` /
-@@ -94,8 +94,10 @@ buildPythonPackage (finalAttrs: {
-     protobuf
-   ];
+@@ -130,7 +130,7 @@ buildPythonPackage (finalAttrs: {
+   disabledTests = [
+     # Requires internet access
+     # RuntimeError: lance error: LanceError(IO): Generic S3 error
+-    "test_bucket_without_dots_passes"
++    "test_bucket_without_dots_is_not_rejected"
  
--  pythonRelaxDeps = [ "pyarrow" ];
--
-+  pythonRelaxDeps = [
-+    "lance-namespace"
-+    "pyarrow"
-+  ];
-   dependencies = [
-     lance-namespace
-     numpy
+     # lance_namespace.errors.UnsupportedOperationError: Not supported: create_empty_table
+     "TestAsyncNamespaceConnection"
