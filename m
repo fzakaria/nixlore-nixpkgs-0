@@ -1,49 +1,725 @@
-From: "Rasmus Enevoldsen" <rasmus@enev.dk>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pandas-stubs: pin pytest to 9.0
-Date: Wed, 29 Jul 2026 10:45:29 +0000
-Message-ID: <547049.patch.0eae600beb22@nixpkgs.nixlore.dev>
-In-Reply-To: <547049@nixpkgs.nixlore.dev>
-References: <547049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.{cached-property,py-evm,web3}: fix Python 3.14 build
+Date: Wed, 29 Jul 2026 10:47:37 +0000
+Message-ID: <547026.c5116713444@nixpkgs.nixlore.dev>
+In-Reply-To: <547026@nixpkgs.nixlore.dev>
+References: <547026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547049/commits/0eae600beb2252c0c01b5aec91741e0669c46621
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547026#issuecomment-5116713444
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0f00451ae0701aa51d0a9e3c013e11ab3a09b0cb)
----
- .../python-modules/pandas-stubs/default.nix          | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pandas-stubs/default.nix b/pkgs/development/python-modules/pandas-stubs/default.nix
-index c4003e943cac..20825643130c 100644
---- a/pkgs/development/python-modules/pandas-stubs/default.nix
-+++ b/pkgs/development/python-modules/pandas-stubs/default.nix
-@@ -12,7 +12,8 @@
-   types-pytz,
- 
-   # tests
--  pytestCheckHook,
-+  # pytestCheckHook,
-+  pytest9_0CheckHook,
-   beautifulsoup4,
-   html5lib,
-   jinja2,
-@@ -32,7 +33,14 @@
-   xarray,
-   xlsxwriter,
- }:
--
-+let
-+  # pytest 9.1 turns non-list/tuple argvalues in @parametrize into
-+  # PytestRemovedIn10Warning, which pandas-stubs' warning filter treats
-+  # as a fatal error during test collection.
-+  # Pin to 9.0 until upstream converts the affected
-+  # generators to lists/tuples
-+  pytestCheckHook = pytest9_0CheckHook;
-+in
- buildPythonPackage rec {
-   pname = "pandas-stubs";
-   version = "2.3.3.260113";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 547026`
+Commit: [`821ae66adb32cc7d6965b9edc29fa1b1af06af3d`](https://github.com/NixOS/nixpkgs/commit/821ae66adb32cc7d6965b9edc29fa1b1af06af3d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/821ae66adb32cc7d6965b9edc29fa1b1af06af3d..pull/547026/head))
+Merge: [`61e917fd7a50623e117ce025439d1097cd73e14e`](https://github.com/NixOS/nixpkgs/commit/61e917fd7a50623e117ce025439d1097cd73e14e)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/30441984190/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/skm1kxyka07y7hp77jlcc9axwarhjb02-python3.14-la-panic-0.5.0 \
+  /nix/store/dpfpghb7gmhaim8bjffsbp3cjdsbgmrd-python3.13-scmrepo-3.6.2-dist \
+  /nix/store/fwpfjzqxmpxjyg8yrm1lf2688dwxm5kg-python3.14-cloudsplaining-0.8.2-dist \
+  /nix/store/mvrb4cwb32hdsbq4pdj6gkkrv5sjjjxb-python3.14-pygit2-1.19.3 \
+  /nix/store/h6klj4x77j3yb337fq60xjjfrgprx5yc-python3.13-gto-1.10.1 \
+  /nix/store/rcabjcyv07ghk3s310r3rpk5hgw8m3aq-gitless-0.9.17 \
+  /nix/store/d35332m5w9y4iyada14kj1z0iglc9yk3-apkg-1.0.0-dist \
+  /nix/store/ih8412vq6948pxff5ypdsdlfw48h3ysh-tartufo-6.0.0 \
+  /nix/store/ixj0sidrb8a67b39cb1ps8l57cgnabmi-python3.14-dvclive-3.49.0-dist \
+  /nix/store/sfayi2pmxqifi1pwjh1dcw8vh4qa2sgr-vm-test-run-testers-lychee-link-check-run \
+  /nix/store/d2962dblwmcwiaapkjyw4n6gjd5g3w3i-python3.14-scmrepo-3.6.2-dist \
+  /nix/store/b3rdamzmzw2qjg6mvrddd345sw1afqik-python3.13-whoosh-reloaded-2.7.5 \
+  /nix/store/r2dz37i4mgnnmv8vzhy5kgnndyz6v4fk-python3.13-eth-keyfile-0.9.1-dist \
+  /nix/store/fp1igi6zdjq1dxrm6p9vhi42q2ha5p4b-python3.13-nvchecker-2.21-dist \
+  /nix/store/330af136ca8m3wycvbh5p1rf05iav77k-python3.13-exchangelib-5.6.0-dist \
+  /nix/store/270z49rnw77q38m3g66m4yg8v43hjm80-python3.13-genanki-0.13.1 \
+  /nix/store/a7vx8ymlx382lvn1ckbiflniiml88f24-python3.13-powerline-2.8.4 \
+  /nix/store/ijhx2mz5g1yh4sz0z290yar9n22yw471-python3.13-eth-account-0.13.7 \
+  /nix/store/v2b0jvk62jsh4mggxi0r3dgcwmyl9bsa-python3.14-slither-analyzer-0.11.5 \
+  /nix/store/hzqy72arbnfjh1v2fsisb0ljsxcl209s-python3.14-notobuilder-0-unstable-2026-02-25-dist \
+  /nix/store/mkgsncj9nv5dbhv247223gjgfp9rxf9z-python3.14-dvclive-3.49.0 \
+  /nix/store/qh0nm335fdgk5a5g5c9i5zagc6by9nwx-python3.13-git-annex-adapter-0.2.2 \
+  /nix/store/7ixym8f4kw7fqi10v6y3rxw32rhdxhjd-python3.14-dvc-hdfs-3.0.0 \
+  /nix/store/xsazs9q6gwjsh45clkhn250xr0kcmljs-python3.13-web3-7.16.0-dist \
+  /nix/store/b09cps3d8z9vshjkwa5fpviszc6p1yn1-python3.13-slither-analyzer-0.11.5 \
+  /nix/store/nicrz5shr1m3av1hxl8f1h9jyn4wksx2-python3.13-py-evm-0.12.1-beta.1-dist \
+  /nix/store/bn5fzdwci29c1gfad8a8d0vci3an0m83-python3.13-gftools-0.9.996-dist \
+  /nix/store/00hsjbr80asfcpl3417469jjm5x0gy79-python3.13-dvc-hdfs-3.0.0-dist \
+  /nix/store/7b1b70s63d8lfskfvnhlwrv5hdv6x30m-python3.13-cloudsplaining-0.8.2-dist \
+  /nix/store/igdv44cj2wip9l0mm6ybwv95k5gavhhk-python3.13-la-panic-0.5.0-dist \
+  /nix/store/15pys5yzd9mracziz2d937j20nivbwp1-python3.14-trezor-0.20.0 \
+  /nix/store/z218ydmag1zsr8wib0dsy7m9ad3n810x-python3.14-powerline-2.8.4 \
+  /nix/store/kbqykzvhvky1hvvgfxsrhb0h4d8h0pza-python3.13-slither-analyzer-0.11.5-dist \
+  /nix/store/nbrfks3ij1sg40fgy913nwshjcladvf5-gitless-0.9.17-dist \
+  /nix/store/3k870igqr9kmrxrh1k54a2z99crhjvdp-python3.14-genanki-0.13.1 \
+  /nix/store/nrgkfb0hhsmvj19xh9xqv0d7xynl8ivz-tartufo-6.0.0-dist \
+  /nix/store/yam811qvbyx7f8mdhgm3kv57zx426pwy-python3.14-py-evm-0.12.1-beta.1-dist \
+  /nix/store/1j3fn6hv3f0jfa53nm68cmk8jlkdm70j-git-annex-metadata-gui-0.2.0-dist \
+  /nix/store/b34ysax1yd5ww5yykcrigqx2y1x9l8jp-python3.13-la-panic-0.5.0 \
+  /nix/store/wz3i2vzx2hm7yc7r116vz200d1rcszx5-python3.13-eth-tester-0.13.0-beta.1 \
+  /nix/store/zl4lnkp7xjyykmybgyyp3ycmcn2kdf75-python3.13-powerline-2.8.4-dist \
+  /nix/store/2drpjhkrfpgfgvclcgd1nvwy5c1g0q5x-python3.14-trezor-0.20.0-dist \
+  /nix/store/vy9dw2vcvlsdpwy6pj5nha70mq2jarpd-trevorspray-2.4.0 \
+  /nix/store/ffl5c6agziz04gn7v0cizdlfy23ry46q-git-annex-metadata-gui-0.2.0 \
+  /nix/store/5y617k7iilzpk840sgdfn73d92ih6rsl-python3.14-dvc-3.67.1-dist \
+  /nix/store/z7wciz7mxka4pw3l41idbn75g9x375g5-python3.14-git-annex-adapter-0.2.2 \
+  /nix/store/c0b22bnz2gm1d21vhlafln172ilp0m0g-nix-playground-1.0.3-dist \
+  /nix/store/rfmajwiwg17badg600sas4znd78a89h5-python3.14-dvc-3.67.1 \
+  /nix/store/4gkp85b8m0jz3bwpg0jq7prsvn4xsd9l-gixy-0.1.21-dist \
+  /nix/store/xkjsga8fr2kwq59dvww8dkwzmxhxwzv2-python3.13-gto-1.10.1-dist \
+  /nix/store/l6wxnax7p6pqpsg88xs95wx9hasvq675-python3.14-whoosh-reloaded-2.7.5-dist \
+  /nix/store/c4xn4fjvaamq7kdlix40jgxl014k8dfb-markdown-anki-decks-1.1.1 \
+  /nix/store/hxk08cg20x8v7dcrv8wibzrhwlz4ir1c-python3.14-cached-property-2.0.1-dist \
+  /nix/store/i7fl3xgsy9p0pzqsfhs6mvma78skh8g3-python3.13-pygit2-1.19.3 \
+  /nix/store/v5c8xzpmhif1zzspvi0cnh3gnq6sp9w8-python3.13-dvc-hdfs-3.0.0 \
+  /nix/store/5vxbiygg2lllq03adk7lpqrbi8zwy4vr-python3.13-dvclive-3.49.0 \
+  /nix/store/mnp1432wlva1lv577mzcy11wv75wz63w-sqlfluff-4.2.2-dist \
+  /nix/store/90wfnczd99yax2x9zizyzbxw8x17vyfb-python3.14-genanki-0.13.1-dist \
+  /nix/store/yqi47zngnl8cjinw1q122jg9dqj50j4q-python3.14-slither-analyzer-0.11.5 \
+  /nix/store/wigcjk4ixi89flfp16pnql7sb5ihqk7i-python3.14-dvc-3.67.1-dist \
+  /nix/store/blmay1znnxvs653hn8k25v21nwg8ypqq-python3.14-nvchecker-2.21 \
+  /nix/store/w2xycmcvzibsza1h3a6qh7380a2nmmmc-python3.13-dvc-3.67.1 \
+  /nix/store/04xpfzjf2hv8xrzsi2k1jjd2qy2nxrv5-python3.14-py-ecc-8.0.0-dist \
+  /nix/store/v1xaga6jw7sk8br5d2sb1k1vzj9kasc6-jetbrains-mono-2.304 \
+  /nix/store/2z5p3j1kgkd68zk6wycixpz89dj6f544-python3.14-cached-property-2.0.1 \
+  /nix/store/0ly7lrnqzf9kgi2kn9mspnh0p4amvkfx-markdown-anki-decks-1.1.1-dist \
+  /nix/store/j0n1kfvzgz4c41cf71q6fzr7xbnlaqrh-python3.14-eth-keyfile-0.9.1 \
+  /nix/store/hbkpdfm5z50xyda9hjy66dfxr2s7q8ys-python3.14-exchangelib-5.6.0-dist \
+  /nix/store/lv5zyljnvgv24w071kr3a14k2aslpwij-python3.14-py-evm-0.12.1-beta.1 \
+  /nix/store/njsk4l674ar796r6kc8kg9vll0xdcrvz-python3.13-eth-keyfile-0.9.1 \
+  /nix/store/v8sw1556llcwjyzdkv2in0amimv4zq1h-python3.14-whoosh-reloaded-2.7.5 \
+  /nix/store/22izj38ilwdxjayccg2n2s21fgi5lz0m-python3.14-dvc-hdfs-3.0.0-dist \
+  /nix/store/fcjh3i6z20a4abjkpj9z1ncrg5y8bfb8-python3.13-notobuilder-0-unstable-2026-02-25-dist \
+  /nix/store/9dbyh8zdpj77v3mlnpmfnjcmkj8ay12h-python3.14-git-annex-adapter-0.2.2-dist \
+  /nix/store/awfw74g0ahfwd4ya7xq2p9p63kg9kjfj-python3.13-cached-property-2.0.1-dist \
+  /nix/store/x92qwkhdvbnf0qva9mapb6iaclzm9fvg-python3.14-la-panic-0.5.0-dist \
+  /nix/store/66n0fz5k8kn4x2clj5j9zdi7dhmknphp-python3.14-py-ecc-8.0.0 \
+  /nix/store/bgbxrgd2s7nrdcmif0a7kqi0d1ql9r0c-python3.14-eth-account-0.13.7 \
+  /nix/store/151k338p9s88hyh827f9xi9cf6xaainj-python3.14-cloudsplaining-0.8.2 \
+  /nix/store/vwkmq72sb4bdkfgvnzqvjshbbcmh6ps0-garmindb-3.8.0 \
+  /nix/store/limxihbklp1jc4xf26al4yj9srndc4c0-python3.13-pygit2-1.19.3-dist \
+  /nix/store/8szqzkpikckxr7vycx25bvf7420kq3dm-python3.13-cloudsplaining-0.8.2 \
+  /nix/store/nv298rx3x36is87nxzx1yphhifzm3ndj-python3.13-eth-account-0.13.7-dist \
+  /nix/store/w2hp4m2r3fwqsg9sblnsbx2n4977x644-patch_manager-0.0.7 \
+  /nix/store/5fbg3y5cjhllngx1yj519fp2k19pyvsm-python3.14-slither-analyzer-0.11.5-dist \
+  /nix/store/44csgl46538sqgapahsxpgr0zxh36s5l-nvfetcher-0.8.0.0 \
+  /nix/store/knycszfahzanhxlv9y6aify2bnjvgh64-python3.14-eth-account-0.13.7-dist \
+  /nix/store/2wcvxx0bnlmda9hry2w390n5vzh7lfv9-python3.14-dvc-3.67.1 \
+  /nix/store/rk2ri0j11f8id4xakg62jdpbnx1ij1pa-python3.13-py-evm-0.12.1-beta.1 \
+  /nix/store/ymis8sy8skvqhlcjzdbirdiiy5vf8927-mercurial-full-7.2.2 \
+  /nix/store/n0py44q62d2nrswj3gw5d1hln2155d4f-gixy-0.1.21 \
+  /nix/store/v0fpja13pp77zbk479dn9jvhl210srb3-python3.14-powerline-2.8.4-dist \
+  /nix/store/cylr75bj5k3basgkik3rc38qz9ki30gc-nvfetcher-0.8.0.0-doc \
+  /nix/store/m868mhib03pbc18xvb1a2g89756vkkwx-nix-playground-1.0.3 \
+  /nix/store/gv1y9d0jy9ab4nc3awbsi7vza3vl9z3y-python3.13-whoosh-reloaded-2.7.5-dist \
+  /nix/store/glcqrq9s3wgkr9i6jkb2snjxl3avgsbl-turtle-0.14 \
+  /nix/store/567387h32h5246vidhpyzkn96x8lbhlh-python3.13-nvchecker-2.21 \
+  /nix/store/83w077gl7qdfzmwafwajbzh74cllnvga-python3.14-web3-7.16.0-dist \
+  /nix/store/yb965ivdmipbc5fpb7nj5221y1xa2z00-python3.14-slither-analyzer-0.11.5-dist \
+  /nix/store/iqws5ib34ylvh3ic4sw7n1f788nzzfa2-python3.14-eth-keyfile-0.9.1-dist \
+  /nix/store/1pmrflpjphyl50kxkw2wijj0kz3hfghg-python3.13-exchangelib-5.6.0 \
+  /nix/store/l1ibrdazl4gw0gh8ygyj5ly38kx58j7m-python3.14-gftools-0.9.996 \
+  /nix/store/44mi0dlipdfz84gwb6gwjh41ldligmcf-python3.14-notobuilder-0-unstable-2026-02-25 \
+  /nix/store/8l1hv0m4phh7gmq1whggs0hyp38mkwig-python3.13-py-ecc-8.0.0-dist \
+  /nix/store/j7g8yk7m7gq7fz36ij0f1sdcinvp8znl-python3.13-git-annex-adapter-0.2.2-dist \
+  /nix/store/7j5cwrrxjxnnv6sbszxb649zqr9za4iy-python3.13-notobuilder-0-unstable-2026-02-25 \
+  /nix/store/2f303wjj3i85012rmc4hjl59ihbb3j10-python3.13-dvclive-3.49.0-dist \
+  /nix/store/hm6b72si1m53yx93abljabbm4nypnq3i-garmindb-3.8.0-dist \
+  /nix/store/33xkmmjk4lijhb092zmh5ic7x4ybiqnl-python3.14-web3-7.16.0 \
+  /nix/store/240p710ks9mqc8mbkpr47agvpk91b263-python3.13-eth-tester-0.13.0-beta.1-dist \
+  /nix/store/8841a5gc3x34lrash6vxax2y394ldygi-python3.13-cached-property-2.0.1 \
+  /nix/store/046w3x14ky8pb3fqgsy13sljcykf136i-python3.14-pygit2-1.19.3-dist \
+  /nix/store/f1zgng1p53kwsyc3zi697j4gi4gb1sy9-python3.13-web3-7.16.0 \
+  /nix/store/3n2aph26xp3gkb6k76fzzk03l8wj9c3f-python3.14-gftools-0.9.996-dist \
+  /nix/store/8yvn0ir6caq1fifgl7ysaaccnm4742p2-python3.14-dvc-3.67.1 \
+  /nix/store/lydgzxrkwixi2rrh9zyapwp9m0387948-python3.14-dvc-3.67.1-dist \
+  /nix/store/h9mylnbbsz0ddl0f5f4wf1bfp5pnqk7p-python3.14-eth-tester-0.13.0-beta.1-dist \
+  /nix/store/15awns6sbsax15dp2ghcgs4mxv7kkhrw-python3.14-nvchecker-2.21-dist \
+  /nix/store/xqsyi4ggnnqym949pbrmcr4bpr9i28dl-python3.14-nvchecker-2.21 \
+  /nix/store/scjd5s12b4qbi7m2ias8s2m8py52242f-sqlfluff-4.2.2 \
+  /nix/store/4l56fplcf62gs989lw81mvl3zg3zxmdr-python3.14-exchangelib-5.6.0 \
+  /nix/store/71xpwbcmzv9x10327almzkdcv92sa0xb-python3.13-genanki-0.13.1-dist \
+  /nix/store/b3gb9yry1kjfm35iq3dkl3x8szrl77m9-python3.14-gto-1.10.1-dist \
+  /nix/store/x5s16j5amfm8ncr33gxl6l59n2qynn0a-nvfetcher-0.8.0.0 \
+  /nix/store/85s4zvcd55dc30kfrh2nbp3gw24hy20a-python3.13-scmrepo-3.6.2 \
+  /nix/store/ca8vhs8c8m08x87w1m2p37d3z0l7dqkr-python3.14-scmrepo-3.6.2 \
+  /nix/store/ksqsm8qgmy9bg23ns9r1nmg84sg2zvp9-python3.14-gto-1.10.1 \
+  /nix/store/idvyav010i40qsv6cpkan89880cdhw1x-python3.14-eth-tester-0.13.0-beta.1 \
+  /nix/store/6l0a55sjcqy12cdsa93yi7bfzqk0jg41-patch_manager-0.0.7-dist \
+  /nix/store/n8lazz9rlqsmjj69b3pcnnhsd727m1sj-turtle-0.14-dist \
+  /nix/store/xx6w0syp478mwl2kqm27pkvlyx98zwyb-python3.13-dvc-3.67.1-dist \
+  /nix/store/aa2j1m8cnzyab4v2pqjwpbngwrc0vlp3-apkg-1.0.0 \
+  /nix/store/xxp4pja50v4j7a9l01jrffvrmq6s9cx2-trevorspray-2.4.0-dist \
+  /nix/store/qbcfzm5z6ii9r1mnpavpsy25syhs8jpi-python3.14-nvchecker-2.21-dist \
+  /nix/store/4kggdvwnpixdfbr5sy0pfgzv1h01j76y-python3.13-gftools-0.9.996 \
+  /nix/store/vsjpc88kb0wp37mjkfvp6qxjs5zplh7g-python3.13-py-ecc-8.0.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/pra8hvfzh5998m5hgqgg3b2jykh3jn53-python3.13-eth-account-0.13.7-dist \
+  /nix/store/sz0cb9nmvyclvr8vpid61jvs9fmh7ns1-python3.13-eth-tester-0.13.0-beta.1 \
+  /nix/store/z42bbvw2iqzakfc2yqji70crvvmp7ixm-python3.14-scmrepo-3.6.2 \
+  /nix/store/3fdimz72njqxy66cmq7whj9rkxvnwj0i-python3.14-notobuilder-0-unstable-2026-02-25-dist \
+  /nix/store/c377426kjdjnrylj3w6rjkgv1ahg3np8-python3.13-powerline-2.8.4 \
+  /nix/store/aryw7fm3zd3kbz5hmh96nh7ya75qn0xn-python3.14-py-evm-0.12.1-beta.1-dist \
+  /nix/store/19zqa863ag50b6h64mg9i5dbyjwmnf9l-python3.14-py-ecc-8.0.0 \
+  /nix/store/wyg8v6bmy2h50c2qmx0lbd8cs9mvlfb8-python3.14-gto-1.10.1-dist \
+  /nix/store/7lny8f01949xsp462rddf675nbcdg5qz-markdown-anki-decks-1.1.1 \
+  /nix/store/1nyg1c4gl8ivmmiwqv1v8ay1akpk2qnd-python3.13-cached-property-2.0.1 \
+  /nix/store/5i3lykb93n07kalwlg0i8cm68v7wh6cq-python3.13-pygit2-1.19.3 \
+  /nix/store/i5n1g4azy9skkyq037aym4vf0qjdqmhy-python3.13-py-ecc-8.0.0-dist \
+  /nix/store/qiv0frrsqcffg50cxpkg1ls62jp40q8k-markdown-anki-decks-1.1.1-dist \
+  /nix/store/ydcf2v0z498a55difycyg8r67fni32wr-apkg-1.0.0-dist \
+  /nix/store/9a3b9vdsr5ml0n2r0njjl5fhfdkg9813-python3.14-la-panic-0.5.0-dist \
+  /nix/store/3swhysj4gkm37xy9xhiiy0555qivg735-python3.14-powerline-2.8.4-dist \
+  /nix/store/mnmviwv101jsbhd1vmpd6wp6z0zix73l-python3.14-dvc-3.67.1 \
+  /nix/store/06fbqyw1kxcx0idbpf767z42a60yrvyy-gitless-0.9.17-dist \
+  /nix/store/zhwwcjrjq7xvjyz9lhw12gblbf1nq4mi-nix-playground-1.0.3 \
+  /nix/store/d97sp1f1fdwb1rfpgrs1h8xacw0xshdk-python3.13-powerline-2.8.4-dist \
+  /nix/store/sjh4d8rmv6ia6vxw4zj8z76gascdfqln-python3.14-trezor-0.20.0 \
+  /nix/store/p9fpwl4ilwk7djsgyacslfgla3bm1f27-nix-playground-1.0.3-dist \
+  /nix/store/rylby8zqsi57absi4z4a4dnm1av1j2k7-python3.13-slither-analyzer-0.11.5 \
+  /nix/store/wdrjap040vfcj0kw4p27vp2m4aq9x9aj-python3.13-dvclive-3.49.0 \
+  /nix/store/vbiqs05rzd3s2vcdfxkjbl85cvd9m5p8-python3.13-eth-keyfile-0.9.1 \
+  /nix/store/1sxpap98gdvw7m97chal8ggz5k9bmz3n-gixy-0.1.21-dist \
+  /nix/store/d64skjkbb4370m3v9cx30p052g3d2hqp-python3.14-exchangelib-5.6.0 \
+  /nix/store/shjnv4qqbayc42vlws34cy7xm9k11nwx-python3.13-cloudsplaining-0.8.2 \
+  /nix/store/c54n97mwrzn1rfw8r15iwba8svny6agn-python3.14-slither-analyzer-0.11.5-dist \
+  /nix/store/3dzsf9wyphdgd6ds639ll3shfw2kw4sl-python3.14-git-annex-adapter-0.2.2 \
+  /nix/store/sa02ds3jf6h3xipl5z4hb1inlfyigp5j-nvfetcher-0.8.0.0 \
+  /nix/store/fdpahwv1c9b5jqw7fjbwqs3bm7ll8cl0-python3.13-dvc-3.67.1-dist \
+  /nix/store/0x7psk5fl6s2dmcq5sqzflqlmmiqad6k-python3.13-scmrepo-3.6.2 \
+  /nix/store/52ajv527msnh462vl6na4ynd8p98mc0a-garmindb-3.8.0-dist \
+  /nix/store/ms21p4h3nw6ch5i1dfb1b9lyp1sd1pn6-python3.13-eth-account-0.13.7 \
+  /nix/store/8d44wm9rd1cvm20hx2p2mvw8ml37ddic-python3.14-web3-7.16.0 \
+  /nix/store/ap9ldnipxr4v232ba9dh6sc0vsvmawl1-python3.13-py-ecc-8.0.0 \
+  /nix/store/lmsqnycd2m2x0q9jqfxy8nxghpi9w2nj-apkg-1.0.0 \
+  /nix/store/n268q1yp9ccf8iq961r00lwb661m9jzz-python3.13-exchangelib-5.6.0 \
+  /nix/store/s5sq2zl784qv7r7rlx2c95194fdjf1sv-python3.14-eth-account-0.13.7 \
+  /nix/store/5zjjr0llw7p3kj1zpv6l3wmxm33bmpbm-python3.13-slither-analyzer-0.11.5-dist \
+  /nix/store/f2s4yjnkiqydpr7yq1inxj1qbx6ynknz-python3.14-web3-7.16.0-dist \
+  /nix/store/z0df1xljbw16i37si7hg6w07q36b4vx6-python3.13-genanki-0.13.1-dist \
+  /nix/store/ajhd65a2mkx14gl80vv6xvy5ghdb9wv9-python3.14-whoosh-reloaded-2.7.5 \
+  /nix/store/mg9h84wsj3hymzap6qzbzar94mf6g8pa-jetbrains-mono-2.304 \
+  /nix/store/nfpp90jpx1485nw3w8c93rrv479cqyfi-python3.13-py-evm-0.12.1-beta.1 \
+  /nix/store/75rf2vzlda9f66f5cgy8qjp3llflzipi-python3.13-nvchecker-2.21 \
+  /nix/store/8jnrmgy53g686m1hzll6c5h6chvg0imz-python3.14-gto-1.10.1 \
+  /nix/store/bz7cl8n5kgahad2rfdxikdqi2m0sgs79-python3.14-eth-keyfile-0.9.1 \
+  /nix/store/yh2gjk0gwixzilkwwrp88s3vk04rp604-tartufo-6.0.0 \
+  /nix/store/hb9s96g7af6szgyvzgkaypng2ny878xb-python3.14-slither-analyzer-0.11.5-dist \
+  /nix/store/8agfayqn0yalf4g8mjbdba47zwfklp5d-python3.13-exchangelib-5.6.0-dist \
+  /nix/store/m8iiinhwvn5qrgjf445y3qc22b0nh9rj-python3.13-web3-7.16.0 \
+  /nix/store/xjh7j4h60d44c1mwy1wyrbycimdp1fbb-python3.14-cached-property-2.0.1-dist \
+  /nix/store/m0dhadmf6firbhh3bbg3h3n139sgiaac-python3.13-notobuilder-0-unstable-2026-02-25 \
+  /nix/store/a9zz38l7vgpwvdab5yf0vp3inf64p0zs-python3.14-py-evm-0.12.1-beta.1 \
+  /nix/store/2dshzb5dignl7ynskw2kx5314maprijm-patch_manager-0.0.7 \
+  /nix/store/1dvfa1bfhcnavhjv00lgy0q4q6hqamwc-python3.13-genanki-0.13.1 \
+  /nix/store/blyhxwyzx6vhc70h28mciwcl41028919-python3.14-cloudsplaining-0.8.2 \
+  /nix/store/k9k7q1gk16bqzqwada1s4fv5s38n7wf7-sqlfluff-4.2.2-dist \
+  /nix/store/7pq1kn3alyv5fp30bipk0jq4j0gvgwza-python3.13-gto-1.10.1-dist \
+  /nix/store/v8vgnwp65fsg1c9fs8anj1nsqrbwszl6-python3.14-genanki-0.13.1 \
+  /nix/store/mv3jz1idi2a8cih36xxcry5kxf3lk8sp-python3.13-dvclive-3.49.0-dist \
+  /nix/store/hfqvj0l3jy4ca5b38zq1q6v23s7ach3g-python3.13-notobuilder-0-unstable-2026-02-25-dist \
+  /nix/store/z4vfdlwh4pf96gr4iyv10c7xn7nr9gjh-python3.14-la-panic-0.5.0 \
+  /nix/store/dfjfzp1hxcmi3580l84di9dhjabpdpzy-python3.13-web3-7.16.0-dist \
+  /nix/store/7jzlc6j0lr02vrksmhjppzhycxdf9qni-python3.13-gto-1.10.1 \
+  /nix/store/bb766pp9j0vx2nzk5xlb7lmv0mqnv5r7-python3.13-git-annex-adapter-0.2.2-dist \
+  /nix/store/awfj6y2ig8b1gz98inslwl7fyh8iicba-python3.14-slither-analyzer-0.11.5 \
+  /nix/store/6afmjwv7kmcvwzbqapniph18qlzw8m4f-python3.14-dvc-3.67.1 \
+  /nix/store/mrb89qh779jv7f880p5iiq676x4sf7zc-python3.14-nvchecker-2.21-dist \
+  /nix/store/y7d1r9r5wrzpylfkl8v7jvmlss56b5ax-python3.14-dvclive-3.49.0-dist \
+  /nix/store/p9fms93mjw378vnn0f4hzxfm1y7xcpfq-turtle-0.14 \
+  /nix/store/d2khjz2z7mrxaq7xkrqp4nha4hn0l9fi-python3.14-nvchecker-2.21 \
+  /nix/store/f1lcg6zc0lfzb1fh3y1d049gh7rmpwfd-sqlfluff-4.2.2 \
+  /nix/store/qpy1kd694wci4dilhyc3m6aahhh96kpd-tartufo-6.0.0-dist \
+  /nix/store/ah7w2qdlgdlrfxdl9i228dna497r6rkw-python3.13-gftools-0.9.996-dist \
+  /nix/store/r0d4p2ynrc1hmkrvx5f3dg9mqj3s0cpn-nvfetcher-0.8.0.0-doc \
+  /nix/store/zgzhvjmz5bfrh4za0qydbqj1m30r17ms-python3.14-notobuilder-0-unstable-2026-02-25 \
+  /nix/store/6dz41bf5yf01fx5j809jsqcwcpkbaqb3-python3.14-dvc-hdfs-3.0.0 \
+  /nix/store/d5miayki3j9r3g0alzv90k4y8cx7gsbw-python3.13-pygit2-1.19.3-dist \
+  /nix/store/zfyl7rl7bb2n486pc2y6vzr7g5cj6f1f-python3.13-la-panic-0.5.0 \
+  /nix/store/17ln5m8031p6br308shcwrbwnbj19l7x-python3.13-git-annex-adapter-0.2.2 \
+  /nix/store/28s475rqvfknxaj0r1jnynr2z8928knk-python3.14-dvc-3.67.1 \
+  /nix/store/w8a95vbp3w74i0i1ynz4z9qdf1rl36k9-python3.13-scmrepo-3.6.2-dist \
+  /nix/store/q80v1j6ngxywikgjbg922m5bnpac1al3-python3.14-exchangelib-5.6.0-dist \
+  /nix/store/iclafcxxjpw42ck51bjkfbphnw71786a-python3.14-powerline-2.8.4 \
+  /nix/store/jdsyprm6gj4fiwbrad4vfv3bl2cvd0ig-git-annex-metadata-gui-0.2.0 \
+  /nix/store/0mdrmiw26sk47yywn76s7llsx8z1cw1n-python3.14-eth-tester-0.13.0-beta.1-dist \
+  /nix/store/j6i0fhgh8lvcpy056qsj4f8iwzz0b49b-python3.13-eth-keyfile-0.9.1-dist \
+  /nix/store/zaj48d4qvx3980bjf0hb8x82nqhcm572-python3.14-cached-property-2.0.1 \
+  /nix/store/w1swrfl992p7gw6slg2b6l6ayzdibr4s-python3.14-nvchecker-2.21-dist \
+  /nix/store/0dflrabi1y9db00x7bmd8b6xp3smqvqx-python3.13-dvc-hdfs-3.0.0-dist \
+  /nix/store/m3bz9nnn2zqw9vpj2hm6k6h74i73266j-python3.14-dvc-hdfs-3.0.0-dist \
+  /nix/store/n05gc5n6dkhdg2wra69a2l57p78lxrd6-python3.14-git-annex-adapter-0.2.2-dist \
+  /nix/store/by9qbk82zirnk2s451pchmaxqfcd4nrz-python3.13-eth-tester-0.13.0-beta.1-dist \
+  /nix/store/78zz19k3ms9vn2b6djyw4jw9a02yva5m-mercurial-full-7.2.2 \
+  /nix/store/hi8h3j7zvs1xbpf0qmz96nv7f89irv3d-gixy-0.1.21 \
+  /nix/store/y7sd5iwiphplgd6254bqjmxr6dc336nq-python3.14-whoosh-reloaded-2.7.5-dist \
+  /nix/store/w1sypf4zm520n26amr87msa7symb2952-python3.14-eth-account-0.13.7-dist \
+  /nix/store/v4zrraa6mrx4h515hlrqa1gy2gqmvizb-trevorspray-2.4.0 \
+  /nix/store/mgjwk3hkkwbqlznfzz56jvaccac66k91-python3.14-pygit2-1.19.3 \
+  /nix/store/z4ad0vhrmiiq26ymxgs6x7jkpp7ykj5n-python3.14-slither-analyzer-0.11.5 \
+  /nix/store/ydrv5my5q45ba2njdzl0yyd5l0yypa0d-python3.14-eth-keyfile-0.9.1-dist \
+  /nix/store/q7qx61b0r1iyzcwmzgpr2n19kcni111b-gitless-0.9.17 \
+  /nix/store/xgy7dcahnq3k5b9x3vqab59imqw6jl14-python3.14-dvc-3.67.1-dist \
+  /nix/store/51p8cv7xq1j3i2gj5c38736rl1l3fqhf-python3.13-cached-property-2.0.1-dist \
+  /nix/store/bgy31j3nj1vchcwry2xhj6jwpcnv87ld-python3.14-dvclive-3.49.0 \
+  /nix/store/wfliq1j612mazhbzwgvhmyrg07c7nzwx-python3.14-py-ecc-8.0.0-dist \
+  /nix/store/wkr97yphxvs6y9aqv14s970k1ib70g0h-python3.14-scmrepo-3.6.2-dist \
+  /nix/store/2dcd5afav3r8zahjsg1riz2gyk0h808b-garmindb-3.8.0 \
+  /nix/store/li91rq6siwn9c0c0mpmjzv0jazjfzw9v-python3.14-gftools-0.9.996 \
+  /nix/store/k7nx9ns637x3iynlxsqv8v0nskj24dsi-python3.13-whoosh-reloaded-2.7.5 \
+  /nix/store/086zby93hx6s1yd47qy443i6yxib7ncs-python3.13-la-panic-0.5.0-dist \
+  /nix/store/zn0ic551ps069mnmlzzzjdwzkjh7wfv8-python3.13-dvc-3.67.1 \
+  /nix/store/dkp2wx9lirvpy8k74dli58jijq5r7ahw-git-annex-metadata-gui-0.2.0-dist \
+  /nix/store/pfdlsvdpvzmiwsffmwv6mvk5jd5m2faz-python3.14-cloudsplaining-0.8.2-dist \
+  /nix/store/388dg9036n2spp0in8lla02gb5jncrh1-python3.13-gftools-0.9.996 \
+  /nix/store/jqs2lkschlfbb8zmqkwkn4gmxwgjxz3c-python3.13-whoosh-reloaded-2.7.5-dist \
+  /nix/store/ii9p1wbl1h8gv1r0dw1hb4ha3cgf21q3-python3.13-nvchecker-2.21-dist \
+  /nix/store/r3m33456wynz5gsf70465s285fwi1r48-python3.14-nvchecker-2.21 \
+  /nix/store/dqb00xcbyna10ji71zzpy6miydbdl068-turtle-0.14-dist \
+  /nix/store/asgqir9jp1dimsxnaz1hipsbdq5l9gnp-python3.14-dvc-3.67.1-dist \
+  /nix/store/1az80y666zlrmiz65w3mvfl8mx7sz48v-python3.14-pygit2-1.19.3-dist \
+  /nix/store/2s6v3w57nxckwqflyd9w3zs6g2gdg5d0-trevorspray-2.4.0-dist \
+  /nix/store/nzilj390dsa5g28wz6xk2gcnb5fkyr8s-patch_manager-0.0.7-dist \
+  /nix/store/5ciy6i154pr7zkmbknby37kagp65ck8z-python3.14-trezor-0.20.0-dist \
+  /nix/store/jhq46wszgrm1jbrc6pbblmj7skq690v7-python3.14-dvc-3.67.1-dist \
+  /nix/store/mvvdcdcclwd1d36xcx462s16nn2x6giw-nvfetcher-0.8.0.0 \
+  /nix/store/4xpq40zcwgg9fs9al2wa1z0h9fl9g05w-python3.14-gftools-0.9.996-dist \
+  /nix/store/kj9dv556q3d14qizzmh8gs2n6igic7mm-python3.13-py-evm-0.12.1-beta.1-dist \
+  /nix/store/bxngx33y6jlg1r5nkgq8dz9dp1ls36wk-python3.14-genanki-0.13.1-dist \
+  /nix/store/h1c02axqi06sqfrs9d70hrdf9y9f5z24-python3.13-dvc-hdfs-3.0.0 \
+  /nix/store/mx6fa80fflip5bchk0bpmsv6w397n2cc-python3.13-cloudsplaining-0.8.2-dist \
+  /nix/store/mypqcxwkg59y9y16yxhiiiyvk150ck2b-python3.14-eth-tester-0.13.0-beta.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/5fahxyjgrvyrj8p6xdn6cc6f80qrik8a-python3.13-powerline-2.8.4-dist \
+  /nix/store/2f8s7ir7n1ibgiivc4zhqdc9rl7iy9rd-python3.13-genanki-0.13.1-dist \
+  /nix/store/malzkxch13nasxan06ai33dfhbrh4j4c-python3.13-slither-analyzer-0.11.5-dist \
+  /nix/store/984a059xdf5sdiyz2jcghcasgh24c3ha-python3.14-whoosh-reloaded-2.7.5-dist \
+  /nix/store/2rpffsslkfgwlbi5l24fs71z5zyrdivq-python3.13-eth-account-0.13.7-dist \
+  /nix/store/fqj32iwf789dcmf5f5jdm5v5vl9h1f5f-python3.14-gftools-0.9.996-dist \
+  /nix/store/mjx2x2prk61yha3hpgh5xw3psa0ajzch-python3.14-eth-keyfile-0.9.1 \
+  /nix/store/4lyk0mbsi64h8a2dxpd6vhxh0hnlp0w0-python3.13-cloudsplaining-0.8.2-dist \
+  /nix/store/m4arrz9ycvdcnlvbz4pq707krvgn291x-python3.14-web3-7.16.0 \
+  /nix/store/xgmakqvrpizrng430wnn71ndr16fakqm-python3.14-whoosh-reloaded-2.7.5 \
+  /nix/store/bs92kimpvcwg70q8k23ylhp0xk8m34zh-python3.14-dvclive-3.49.0 \
+  /nix/store/cp30115rycv0pq47sh5n1zpgls38i097-gixy-0.1.21-dist \
+  /nix/store/1zqpg6g9456hp3knph42v563xvjzbv2p-mercurial-full-7.2.2 \
+  /nix/store/lqlybdwiccdl105jqwdv134h62sx2sh2-python3.13-git-annex-adapter-0.2.2-dist \
+  /nix/store/l0nv8lgnx2vannyr19473z711c4a0hsh-python3.13-gto-1.10.1-dist \
+  /nix/store/yn073j4c4dhsc9l5zjz86wl688d442v9-python3.13-web3-7.16.0-dist \
+  /nix/store/3v4ph5wf42qrqpbsch1hivv14j6mh9va-python3.14-exchangelib-5.6.0-dist \
+  /nix/store/s684qxz6x0xwcmckhzp0b3cpza3afqbp-python3.13-eth-account-0.13.7 \
+  /nix/store/c1c9p7r4j78gfqxmcwh1is00x36x6qxk-gitless-0.9.17 \
+  /nix/store/390d7pjfps4yhkwx1nh21cfdbn5bphg8-python3.14-nvchecker-2.21 \
+  /nix/store/sd5gcr4gh5h20bnya8lbg32h8rn9ifyz-python3.13-pygit2-1.19.3-dist \
+  /nix/store/c1v8yliv9hq1wr06d103np5z7b2013k9-python3.13-dvc-hdfs-3.0.0 \
+  /nix/store/26qvhcapiqi6m4n1vflfshqh44hn9vdb-gitless-0.9.17-dist \
+  /nix/store/0010r9s3kgwxm0a7bzb02pa7skshicch-python3.14-notobuilder-0-unstable-2026-02-25 \
+  /nix/store/air2jz21z6nwyxzip5yf9m1by74qnf48-python3.14-dvc-3.67.1-dist \
+  /nix/store/m0hl1qw36m0qc71bkq5534a147dl7ycw-python3.14-trezor-0.20.0-dist \
+  /nix/store/n3nra54kr9yb5slkm6igzraz4m0nfzpk-python3.14-scmrepo-3.6.2 \
+  /nix/store/9jfiyr0w17j2al1fr390ls6sg931hfz5-tartufo-6.0.0 \
+  /nix/store/hbsa325lvy15gbh4lr0yqnb4614vyjpn-python3.14-nvchecker-2.21-dist \
+  /nix/store/3rz6pfhdn92p1n838brb4gd3dhkywbdg-python3.13-dvc-3.67.1-dist \
+  /nix/store/9c6yvrd2skbn4y63gndc2p7j48sywzkd-python3.14-cached-property-2.0.1 \
+  /nix/store/s1hdn78v9wwa4d6h80nxbdf1w042vf21-gixy-0.1.21 \
+  /nix/store/ykyiy3r8dgw6h5xnz7yskjdvhs8zmal0-python3.14-scmrepo-3.6.2-dist \
+  /nix/store/jnslrywr4ij1n73hgs45j6vyxc44bbbk-garmindb-3.8.0 \
+  /nix/store/l9wkqwsl2cy5qzzmq1i45p3jlyxi903w-sqlfluff-4.2.2 \
+  /nix/store/55qhx70agkvngafiz29fscn8a2zbmck1-python3.14-slither-analyzer-0.11.5-dist \
+  /nix/store/zh8f74wf6gkb3mbxk03cy7lwfvac0314-trevorspray-2.4.0-dist \
+  /nix/store/x6vyccg7jqypnmyl6xkrxaypj9lpy8ca-python3.13-nvchecker-2.21 \
+  /nix/store/gxd9j4lsxd2rpni3h5a1wbjaa3ymnb0b-python3.14-slither-analyzer-0.11.5 \
+  /nix/store/r2kb94bg8vcbwk11xh28903b6h6dv7cy-python3.13-notobuilder-0-unstable-2026-02-25 \
+  /nix/store/kcy5279979cldqzllmrgaz65mrvrbd9i-python3.14-pygit2-1.19.3-dist \
+  /nix/store/9bgmsx5a32snrnj9z6cys9laja5793g4-python3.14-eth-account-0.13.7-dist \
+  /nix/store/h2hzhiwyknmd155ckhxr6x8sdmcji1c7-python3.14-eth-account-0.13.7 \
+  /nix/store/r5prr4lhn0kryclmjpayb3xriiv3gai5-python3.13-eth-tester-0.13.0-beta.1 \
+  /nix/store/qkxb7bjj1ps3ds1zgij1vlf6xvrmlg66-apkg-1.0.0 \
+  /nix/store/g4q2aknajlaaba6hg2x9li7ypbrh0gn7-python3.14-web3-7.16.0-dist \
+  /nix/store/964zgaj6k1a7ka11zx361b7zhxi2ir31-python3.13-dvclive-3.49.0 \
+  /nix/store/l7kp1wsnsbnr1f8l52gi23lv3h1avygp-python3.14-cached-property-2.0.1-dist \
+  /nix/store/gwxkpyh6g90wmi2nva9wxvq4xgmlcs9z-turtle-0.14 \
+  /nix/store/27f9794r0l4c1ylw96s86xm1p4nphz0x-python3.14-eth-tester-0.13.0-beta.1-dist \
+  /nix/store/rxk0q632hmmynpdz8vc2sl30vx30fa3s-python3.13-eth-keyfile-0.9.1 \
+  /nix/store/4wiyvlqww3l2phnip29g1zmhm42z2i2r-python3.14-dvclive-3.49.0-dist \
+  /nix/store/n1s74p4x569gqjxsmq6r7cdal5j8q0qs-python3.13-exchangelib-5.6.0-dist \
+  /nix/store/jwfp30r9lmlv6nbvls45cfx4y4skw323-python3.14-nvchecker-2.21 \
+  /nix/store/fplr5b7iarqjpjmr37wwkqrxmprjjf8p-python3.14-dvc-3.67.1-dist \
+  /nix/store/cqyglqgvy04h9nhx3k5ysa8ngbsn41ib-python3.14-la-panic-0.5.0 \
+  /nix/store/bps0rfinf5gd12nd1av00kdzmbrwhqb2-python3.13-scmrepo-3.6.2 \
+  /nix/store/nx5zhsn3vsqd817s7s75j9siyjqwdcip-python3.14-dvc-hdfs-3.0.0-dist \
+  /nix/store/s5d57zs47cbhy2lz8wyx00khq0j2qyiq-trevorspray-2.4.0 \
+  /nix/store/qkz897d3biwgjfsxkji93bznxs9wlgmi-python3.13-dvc-hdfs-3.0.0-dist \
+  /nix/store/v4vqc2jxhhqhlgwnc2gil9fv5bzc527k-python3.13-cached-property-2.0.1 \
+  /nix/store/chyvhfw1gn8mp1ahb4b2jkqyklxr5vyk-nix-playground-1.0.3 \
+  /nix/store/gyg3q6gk5x0h265lpizfgxfsh7cim8n8-python3.14-powerline-2.8.4-dist \
+  /nix/store/7f3sryhjvxs6djfb6r3j7m3532xi0mlc-python3.13-scmrepo-3.6.2-dist \
+  /nix/store/px6p8dbiqijwv9m67yp7dczrfhha4h1c-python3.14-gftools-0.9.996 \
+  /nix/store/nml73ldnpfyib8wcig6g6dv57shhiyai-python3.13-pygit2-1.19.3 \
+  /nix/store/z27gvga04w9vd1rb24h7izhhs63mnrs9-python3.14-gto-1.10.1-dist \
+  /nix/store/s6p4kwyz5srmv07arwfy01bsp8krr116-python3.13-notobuilder-0-unstable-2026-02-25-dist \
+  /nix/store/bl1fz3xf0g8117wvva597hxa52ql2i2f-python3.13-dvc-3.67.1 \
+  /nix/store/z3y01kf91k49in71xnriyk39h68nnhya-python3.14-genanki-0.13.1 \
+  /nix/store/35iz90cmf1fm0i8ciyq0fsv5w3jqsmwi-python3.13-powerline-2.8.4 \
+  /nix/store/7pn4485a219b3f39596v6babpahsxr0p-python3.14-dvc-hdfs-3.0.0 \
+  /nix/store/rcc36c0brapcf83l1a5dak72p477a6fn-python3.14-slither-analyzer-0.11.5-dist \
+  /nix/store/8rahvmlr7mir3ycsfizn3zj4751g2cy0-tartufo-6.0.0-dist \
+  /nix/store/6sk5raw9zidab2n96050gk6np1r9hghx-python3.14-trezor-0.20.0 \
+  /nix/store/7zb16aycfj6kcmdsdzicahs0c824fcvp-python3.13-cloudsplaining-0.8.2 \
+  /nix/store/4kz7p9gm10h38xyrpn0673hanr8b0scq-nvfetcher-0.8.0.0 \
+  /nix/store/wi0ca5jb0gv3q8bxijr2mb6lv4a77vn0-python3.14-slither-analyzer-0.11.5 \
+  /nix/store/1zs7jql6b0mx2k804pd6kqmiafsas0fk-python3.13-eth-tester-0.13.0-beta.1-dist \
+  /nix/store/7sk6x6ddci9dchbr0lpih7clbgdbbk0z-python3.13-dvclive-3.49.0-dist \
+  /nix/store/9wg37lqvdi692395wwh9p28nn1q09mcg-python3.14-git-annex-adapter-0.2.2 \
+  /nix/store/jkq44kmj3dvc76hszymlnhbfy2bi777b-python3.13-py-evm-0.12.1-beta.1-dist \
+  /nix/store/wn7hwpyg465kfhiw9vks9nrc481k7fy3-patch_manager-0.0.7-dist \
+  /nix/store/8c8la9hy1b7zg4kqdc512kkjfk7pp01y-python3.13-web3-7.16.0 \
+  /nix/store/3cf0b62mv5msbmws9b7qcbwc9752fafi-python3.14-powerline-2.8.4 \
+  /nix/store/ffvaxcvqbzm637b0i8h7yz3syi3kdnxp-python3.14-dvc-3.67.1 \
+  /nix/store/rksiq0r9aqfyn48y6yndrdc6xhyxnrax-python3.14-pygit2-1.19.3 \
+  /nix/store/n4d2mhbjjfaxnh710mvjx7xd209vxq5i-python3.13-cached-property-2.0.1-dist \
+  /nix/store/v95y06s4gvdw2jz5w9z9w148cnhsam7n-python3.14-exchangelib-5.6.0 \
+  /nix/store/vxilclpa4bbiihnhy6dl4gzjpsihld3v-python3.14-nvchecker-2.21-dist \
+  /nix/store/190hig822kpnml28jx54hgqfgmxndk9f-nvfetcher-0.8.0.0 \
+  /nix/store/71l1ncpch2whdv2vcgvkwvb86g22l3k7-markdown-anki-decks-1.1.1 \
+  /nix/store/zzzarazijjs6y60ap6h41yqxwsq57z97-nix-playground-1.0.3-dist \
+  /nix/store/ya5pwca66yr6m86bzackri5z93d93mpc-python3.14-cloudsplaining-0.8.2-dist \
+  /nix/store/nixc9i54b3c4qx05ibi1n3jqxqjrpc6q-python3.13-nvchecker-2.21-dist \
+  /nix/store/ayq6d1kz382pr3267xhrjd3yc7rz16zi-python3.14-eth-keyfile-0.9.1-dist \
+  /nix/store/4xjlhy3dbyxb2kizbjhmshvjf533wdbn-patch_manager-0.0.7 \
+  /nix/store/jw2h4nvsij6cjys6mxflalp0grkdnrdh-python3.14-cloudsplaining-0.8.2 \
+  /nix/store/5binwjjcdcqpsp7cqscbx3hq906q8fiq-python3.13-py-ecc-8.0.0-dist \
+  /nix/store/c393lsbq4139y4bgccl9xnj3qq6y75pm-apkg-1.0.0-dist \
+  /nix/store/qn7wsf2c1krljglf17yyxfalc4r5awnp-python3.13-la-panic-0.5.0-dist \
+  /nix/store/i5cpkr77vh3a4hi1r7r0npk0k5di49cm-python3.13-py-ecc-8.0.0 \
+  /nix/store/hpkp0ranb4m68f7w57v5vbmzd576i72g-python3.14-py-ecc-8.0.0-dist \
+  /nix/store/b2czy0sz1iylyphxp7nfxdfj13hp9nbl-python3.14-la-panic-0.5.0-dist \
+  /nix/store/7a1slvgk2na0ssrgwzm2w6spyrq8jf4r-python3.14-dvc-3.67.1 \
+  /nix/store/nqqkr03f5csjbcz1gm7c7bdagns9rgg0-python3.13-whoosh-reloaded-2.7.5-dist \
+  /nix/store/jbaqval7niqwv42mda1lkx5k0jjpz0p3-python3.14-notobuilder-0-unstable-2026-02-25-dist \
+  /nix/store/aqbnqwys37aa6hb5bsxa06bdhf2p6vri-python3.13-gftools-0.9.996 \
+  /nix/store/03aja6d0vhs6bvwqpxp511af33kq6m1n-python3.14-genanki-0.13.1-dist \
+  /nix/store/4lmrdc90z214hsrvg4mgdwxsrv7f6bh3-python3.14-py-evm-0.12.1-beta.1 \
+  /nix/store/9v7549sj7vbp39dgbyd0p1rqkf129799-turtle-0.14-dist \
+  /nix/store/0kqabs2fr4cljnpgdn8grp642f66ii19-python3.13-la-panic-0.5.0 \
+  /nix/store/hv07awwadvp8xiq7zpfw964ky64lx18q-garmindb-3.8.0-dist \
+  /nix/store/5y3wk52ww2cv7f64brhnidsbwlndnzss-markdown-anki-decks-1.1.1-dist \
+  /nix/store/0j191mv2krlklrqs38i8xza3kxn58lk1-jetbrains-mono-2.304 \
+  /nix/store/d92sdv57w6l3lnfj9cqpnmrcphnm24hw-python3.13-exchangelib-5.6.0 \
+  /nix/store/4cxqk67bh5frykk7cpwm37sz54clpv4f-python3.13-genanki-0.13.1 \
+  /nix/store/mzisvk51nrl6sg041j281ak1s5qq7sik-python3.14-py-evm-0.12.1-beta.1-dist \
+  /nix/store/1lsyh61ipv81pbf222kcdszg1xsxb0nj-python3.13-gftools-0.9.996-dist \
+  /nix/store/921xap93s80wzk04rlr7cl4q8cgqa96l-python3.14-dvc-3.67.1 \
+  /nix/store/9qaw21bxasdilvsccc3yxk76kr8rhsx7-python3.13-git-annex-adapter-0.2.2 \
+  /nix/store/j8b6xci5lq7k9qfn0b6dr8s7pacxy96s-python3.14-git-annex-adapter-0.2.2-dist \
+  /nix/store/c14yrhyzivykwc7z1yx9m32dsavd2pf4-python3.13-gto-1.10.1 \
+  /nix/store/ncpf2501mkci4ij7nshjm5nc7ck4svd7-python3.13-whoosh-reloaded-2.7.5 \
+  /nix/store/9pmcz5zxbnzrhrxdpsk7w9jd9npqw3ps-python3.14-gto-1.10.1 \
+  /nix/store/wkyhjma0whgxc0dcvrncjkjzgzrzxn74-python3.14-py-ecc-8.0.0 \
+  /nix/store/bpw3s02zwf8ih26kay94rdv463c0qvqh-sqlfluff-4.2.2-dist \
+  /nix/store/nr6fgyyg0sy706b3pcy2hv1dj5h8f362-python3.13-py-evm-0.12.1-beta.1 \
+  /nix/store/sp99zj0036mh6dagc926zidj7bb7ci5v-python3.14-eth-tester-0.13.0-beta.1 \
+  /nix/store/s0s4k0i2jiarf249z9gjwnnpxhk4prdb-python3.14-dvc-3.67.1-dist \
+  /nix/store/yy68kas7ilqy5vpm0cy09jbd29gxg5px-python3.13-eth-keyfile-0.9.1-dist \
+  /nix/store/ps1489ws1h159m2vz5736d7r7zax2gax-nvfetcher-0.8.0.0-doc \
+  /nix/store/bw88yiiw6dajzn8p8xm1a0f0j2jz2ibx-python3.13-slither-analyzer-0.11.5
+```
+---
+### `x86_64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- checkov
+:x: 11 packages failed to build:
+
+- echidna
+- python313Packages.datauri
+- python313Packages.gdsfactory
+- python313Packages.kfactory
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python314Packages.datauri
+- python314Packages.mmcv
+- python314Packages.mmengine
+- rimsort
+- strictdoc
+:white_check_mark: 70 packages built:
+
+- apkg
+- dvc
+- dvc-with-remotes
+- garmindb
+- git-annex-metadata-gui
+- gitless
+- gixy
+- haskellPackages.nvfetcher
+- jetbrains-mono
+- markdown-anki-decks
+- mercurialFull
+- nix-playground
+- nvchecker
+- nvfetcher
+- powerline (python314Packages.powerline)
+- python313Packages.cached-property
+- python313Packages.cloudsplaining
+- python313Packages.dvc
+- python313Packages.dvc-hdfs
+- python313Packages.dvclive
+- python313Packages.eth-account
+- python313Packages.eth-keyfile
+- python313Packages.eth-tester
+- python313Packages.exchangelib
+- python313Packages.genanki
+- python313Packages.gftools
+- python313Packages.git-annex-adapter
+- python313Packages.gto
+- python313Packages.la-panic
+- python313Packages.notobuilder
+- python313Packages.nvchecker
+- python313Packages.powerline
+- python313Packages.py-ecc
+- python313Packages.py-evm
+- python313Packages.pygit2
+- python313Packages.scmrepo
+- python313Packages.slither-analyzer
+- python313Packages.web3
+- python313Packages.whoosh-reloaded
+- python314Packages.cached-property
+- python314Packages.cloudsplaining
+- python314Packages.dvc
+- python314Packages.dvc-hdfs
+- python314Packages.dvclive
+- python314Packages.eth-account
+- python314Packages.eth-keyfile
+- python314Packages.eth-tester
+- python314Packages.exchangelib
+- python314Packages.genanki
+- python314Packages.gftools
+- python314Packages.git-annex-adapter
+- python314Packages.gto
+- python314Packages.la-panic
+- python314Packages.notobuilder
+- python314Packages.nvchecker
+- python314Packages.py-ecc
+- python314Packages.py-evm
+- python314Packages.pygit2
+- python314Packages.scmrepo
+- python314Packages.slither-analyzer
+- python314Packages.web3
+- python314Packages.whoosh-reloaded
+- slither-analyzer
+- sqlfluff
+- tartufo
+- tests.testers.lycheeLinkCheck.network
+- trevorspray
+- trezorctl
+- turtle
+- ubootPythonTools.patman
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- checkov
+:x: 11 packages failed to build:
+
+- echidna
+- python313Packages.datauri
+- python313Packages.gdsfactory
+- python313Packages.kfactory
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python314Packages.datauri
+- python314Packages.mmcv
+- python314Packages.mmengine
+- strictdoc
+- tests.testers.lycheeLinkCheck.network
+:white_check_mark: 69 packages built:
+
+- apkg
+- dvc
+- dvc-with-remotes
+- garmindb
+- git-annex-metadata-gui
+- gitless
+- gixy
+- haskellPackages.nvfetcher
+- jetbrains-mono
+- markdown-anki-decks
+- mercurialFull
+- nix-playground
+- nvchecker
+- nvfetcher
+- powerline (python314Packages.powerline)
+- python313Packages.cached-property
+- python313Packages.cloudsplaining
+- python313Packages.dvc
+- python313Packages.dvc-hdfs
+- python313Packages.dvclive
+- python313Packages.eth-account
+- python313Packages.eth-keyfile
+- python313Packages.eth-tester
+- python313Packages.exchangelib
+- python313Packages.genanki
+- python313Packages.gftools
+- python313Packages.git-annex-adapter
+- python313Packages.gto
+- python313Packages.la-panic
+- python313Packages.notobuilder
+- python313Packages.nvchecker
+- python313Packages.powerline
+- python313Packages.py-ecc
+- python313Packages.py-evm
+- python313Packages.pygit2
+- python313Packages.scmrepo
+- python313Packages.slither-analyzer
+- python313Packages.web3
+- python313Packages.whoosh-reloaded
+- python314Packages.cached-property
+- python314Packages.cloudsplaining
+- python314Packages.dvc
+- python314Packages.dvc-hdfs
+- python314Packages.dvclive
+- python314Packages.eth-account
+- python314Packages.eth-keyfile
+- python314Packages.eth-tester
+- python314Packages.exchangelib
+- python314Packages.genanki
+- python314Packages.gftools
+- python314Packages.git-annex-adapter
+- python314Packages.gto
+- python314Packages.la-panic
+- python314Packages.notobuilder
+- python314Packages.nvchecker
+- python314Packages.py-ecc
+- python314Packages.py-evm
+- python314Packages.pygit2
+- python314Packages.scmrepo
+- python314Packages.slither-analyzer
+- python314Packages.web3
+- python314Packages.whoosh-reloaded
+- slither-analyzer
+- sqlfluff
+- tartufo
+- trevorspray
+- trezorctl
+- turtle
+- ubootPythonTools.patman
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:fast_forward: 1 package marked as broken and skipped:
+
+- checkov
+:x: 9 packages failed to build:
+
+- echidna
+- python313Packages.datauri
+- python313Packages.gdsfactory
+- python313Packages.kfactory
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python314Packages.datauri
+- python314Packages.mmcv
+- python314Packages.mmengine
+:white_check_mark: 68 packages built:
+
+- apkg
+- dvc
+- dvc-with-remotes
+- garmindb
+- gitless
+- gixy
+- haskellPackages.nvfetcher
+- jetbrains-mono
+- markdown-anki-decks
+- mercurialFull
+- nix-playground
+- nvchecker
+- nvfetcher
+- powerline (python314Packages.powerline)
+- python313Packages.cached-property
+- python313Packages.cloudsplaining
+- python313Packages.dvc
+- python313Packages.dvc-hdfs
+- python313Packages.dvclive
+- python313Packages.eth-account
+- python313Packages.eth-keyfile
+- python313Packages.eth-tester
+- python313Packages.exchangelib
+- python313Packages.genanki
+- python313Packages.gftools
+- python313Packages.git-annex-adapter
+- python313Packages.gto
+- python313Packages.la-panic
+- python313Packages.notobuilder
+- python313Packages.nvchecker
+- python313Packages.powerline
+- python313Packages.py-ecc
+- python313Packages.py-evm
+- python313Packages.pygit2
+- python313Packages.scmrepo
+- python313Packages.slither-analyzer
+- python313Packages.web3
+- python313Packages.whoosh-reloaded
+- python314Packages.cached-property
+- python314Packages.cloudsplaining
+- python314Packages.dvc
+- python314Packages.dvc-hdfs
+- python314Packages.dvclive
+- python314Packages.eth-account
+- python314Packages.eth-keyfile
+- python314Packages.eth-tester
+- python314Packages.exchangelib
+- python314Packages.genanki
+- python314Packages.gftools
+- python314Packages.git-annex-adapter
+- python314Packages.gto
+- python314Packages.la-panic
+- python314Packages.notobuilder
+- python314Packages.nvchecker
+- python314Packages.py-ecc
+- python314Packages.py-evm
+- python314Packages.pygit2
+- python314Packages.scmrepo
+- python314Packages.slither-analyzer
+- python314Packages.web3
+- python314Packages.whoosh-reloaded
+- slither-analyzer
+- sqlfluff
+- tartufo
+- trevorspray
+- trezorctl
+- turtle
+- ubootPythonTools.patman
