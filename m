@@ -1,17 +1,17 @@
-From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
+From: "DanNixon" <DanNixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harper: 2.6.0 -> 2.7.0; modernize
-Date: Wed, 29 Jul 2026 15:10:39 +0000
-Message-ID: <546850.r4809861794@nixpkgs.nixlore.dev>
-In-Reply-To: <546850@nixpkgs.nixlore.dev>
-References: <546850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adrs: 0.10.0 -> 0.10.1
+Date: Wed, 29 Jul 2026 15:13:56 +0000
+Message-ID: <546951.r4809901135@nixpkgs.nixlore.dev>
+In-Reply-To: <546951@nixpkgs.nixlore.dev>
+References: <546951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546850#pullrequestreview-4809861794
-X-GitHub-Login: MasterEvarior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546951#pullrequestreview-4809901135
+X-GitHub-Login: DanNixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: MasterEvarior <MasterEvarior@users.noreply.github.com>
+Reviewed-by: DanNixon <DanNixon@users.noreply.github.com>
