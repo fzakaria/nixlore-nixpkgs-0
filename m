@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] jackett: 0.24.2237 -> 0.24.2288
-Date: Wed, 29 Jul 2026 10:31:04 +0000
-Message-ID: <547043.c5116539376@nixpkgs.nixlore.dev>
-In-Reply-To: <547043@nixpkgs.nixlore.dev>
-References: <547043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckling-proxy: fix version
+Date: Wed, 29 Jul 2026 10:31:06 +0000
+Message-ID: <546931.merged.1785321066@nixpkgs.nixlore.dev>
+In-Reply-To: <546931@nixpkgs.nixlore.dev>
+References: <546931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547043#issuecomment-5116539376
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546931
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b97158e35b15374f67be27da40bf25b7a216da6a.
