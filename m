@@ -1,23 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgconf-unwrapped: disable auto-updates
-Date: Wed, 29 Jul 2026 08:39:17 +0000
-Message-ID: <545802.c5115177835@nixpkgs.nixlore.dev>
-In-Reply-To: <545802@nixpkgs.nixlore.dev>
-References: <545802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nginxModules: upgrade to derivations
+Date: Wed, 29 Jul 2026 09:07:17 +0000
+Message-ID: <545717.c5115503274@nixpkgs.nixlore.dev>
+In-Reply-To: <545717@nixpkgs.nixlore.dev>
+References: <545717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545802#issuecomment-5115177835
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545717#issuecomment-5115503274
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nit: assuming that we do need two non-deprecated names for this, why not use something (IMHO) simpler like:
-```diff
--  pkgconf-unwrapped = libpkgconf;
-+  pkgconf-unwrapped = libpkgconf // {
-+    passthru = lib.removeAttrs libpkgconf.passthru [ "updateScript" ];
-+  };
-```
+I like this approach very much.
 
-_I somehow forgot to post a similar comment when cancelling my merge._
+Given it's still marked as draft, I guess this isn't ready for review yet?
