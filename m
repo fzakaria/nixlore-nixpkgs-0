@@ -1,15 +1,16 @@
-From: "spotdemo4" <spotdemo4@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvmaf: 3.0.0 -> 3.2.0
-Date: Tue, 28 Jul 2026 14:42:50 +0000
-Message-ID: <506105.c5105626322@nixpkgs.nixlore.dev>
-In-Reply-To: <506105@nixpkgs.nixlore.dev>
-References: <506105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchers: add fetchFromHuggingFace
+Date: Wed, 29 Jul 2026 14:18:10 +0000
+Message-ID: <506303.c5118997789@nixpkgs.nixlore.dev>
+In-Reply-To: <506303@nixpkgs.nixlore.dev>
+References: <506303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506105#issuecomment-5105626322
-X-GitHub-Login: spotdemo4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506303#issuecomment-5118997789
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that using the new v1 models requires `enable_float=true`
+Thank you @Eveeifyeve!
+The plan is indeed to follow up with a Xet backend in a second stage.
