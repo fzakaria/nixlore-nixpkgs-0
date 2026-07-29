@@ -1,15 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ceph
-Date: Wed, 29 Jul 2026 07:03:40 +0000
-Message-ID: <542206.c5114292380@nixpkgs.nixlore.dev>
-In-Reply-To: <542206@nixpkgs.nixlore.dev>
-References: <542206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.betterthantomorrow.calva: 2.0.593 -> 2.0.594
+Date: Wed, 29 Jul 2026 07:55:47 +0000
+Message-ID: <542407.merged.1785311747@nixpkgs.nixlore.dev>
+In-Reply-To: <542407@nixpkgs.nixlore.dev>
+References: <542407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542206#issuecomment-5114292380
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542407
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am busy right now, but I would suggest that just disabling that check might the best thing to do, as it appear to be unused outside ceph itself.
+Merged into master as 2a7252193b57a826032546e3957a0f7ba6196b14.
