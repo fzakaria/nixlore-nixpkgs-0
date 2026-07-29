@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockfmt: fix version
-Date: Wed, 29 Jul 2026 12:43:47 +0000
-Message-ID: <546927.merged.1785329027@nixpkgs.nixlore.dev>
-In-Reply-To: <546927@nixpkgs.nixlore.dev>
-References: <546927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.98.9 -> 1.98.10
+Date: Wed, 29 Jul 2026 12:44:56 +0000
+Message-ID: <546894.c5117914825@nixpkgs.nixlore.dev>
+In-Reply-To: <546894@nixpkgs.nixlore.dev>
+References: <546894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546927
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546894#issuecomment-5117914825
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e82f0b30c298f6e5c0e987bb28c45c1188cc8d9c.
+Successfully created backport PR for `release-26.05`:
+- #547075
