@@ -1,17 +1,17 @@
-From: "SapphoSys" <SapphoSys@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] chiri: 0.8.1 -> 0.9.0
-Date: Wed, 29 Jul 2026 14:15:40 +0000
-Message-ID: <547097.r4809267627@nixpkgs.nixlore.dev>
-In-Reply-To: <547097@nixpkgs.nixlore.dev>
-References: <547097@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_pulumi:_3.253.0_=E2=86=92_3.255.0?=
+Date: Wed, 29 Jul 2026 14:16:37 +0000
+Message-ID: <547072.c5118977864@nixpkgs.nixlore.dev>
+In-Reply-To: <547072@nixpkgs.nixlore.dev>
+References: <547072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547097#pullrequestreview-4809267627
-X-GitHub-Login: SapphoSys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547072#issuecomment-5118977864
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I guess the bot doesn't set `by: package-maintainer` because I'm not in `meta.maintainers` for all the Pulumi SDKs which inherit `src`/`version` and need their `vendorHash` updated.
 
-Reviewed-by: SapphoSys <SapphoSys@users.noreply.github.com>
+@untio11, do you also think it would make sense to register a Pulumi team (see `maintainers/team-list.nix`) and make it the maintainer of those derivations?
