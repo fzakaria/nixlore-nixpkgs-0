@@ -1,15 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-gc: fix version
-Date: Wed, 29 Jul 2026 11:37:56 +0000
-Message-ID: <546926.r4807595878@nixpkgs.nixlore.dev>
-In-Reply-To: <546926@nixpkgs.nixlore.dev>
-References: <546926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: 1.27.1 -> 1.28.0
+Date: Wed, 29 Jul 2026 11:39:48 +0000
+Message-ID: <547007.c5117229492@nixpkgs.nixlore.dev>
+In-Reply-To: <547007@nixpkgs.nixlore.dev>
+References: <547007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546926#pullrequestreview-4807595878
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547007#issuecomment-5117229492
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But nonetheless, imo we should drop this
+> IMO you should keep both. `onnxruntime` is a Microsoft product while `onnx` is the standard/library. However that's just my observation and if you're deep into onnx and know what you're doing, go ahead! 😁
+
+Yes, they are indeed distinct, but as `onnxruntime` depends on `onnx`, it's not unreasonable to bump them together.
