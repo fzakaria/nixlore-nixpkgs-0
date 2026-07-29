@@ -1,26 +1,30 @@
-From: "svin24" <svin24@users.noreply.github.com>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE Plasma pulls a Java dependency by default for blu-rays
-Date: Wed, 29 Jul 2026 18:06:01 +0000
-Message-ID: <547160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 153.0-3 -> 153.0.1-1
+Date: Wed, 29 Jul 2026 18:06:49 +0000
+Message-ID: <547156.c5121718542@nixpkgs.nixlore.dev>
+In-Reply-To: <547156@nixpkgs.nixlore.dev>
+References: <547156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547160
-X-GitHub-Login: svin24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547156#issuecomment-5121718542
+X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When you install a normal KDE Plasma desktop on NixOS, it currently pulls in a minimal Java runtime (~90 MB).
+## `nixpkgs-review` result
 
-This happens because the media playback support includes Blu-ray features, and those features for some reason require Java. Most people in 2026 frankly just don't use Blu-ray discs.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It could probably comfortably become something that's turned off by default or turned into an option.
-
-Image example:
-
-https://github.com/user-attachments/assets/cdb49b2d-26e8-47d0-b6d8-58830decf03c
-
-https://github.com/user-attachments/assets/0e5478d8-6ae7-415d-8ecf-a74f40074366
+Command: `nixpkgs-review pr 547156`
+Commit: `072c1d92dacbc93ae39df150c7ddb29fb6a1bdaa`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/547160
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- librewolf-unwrapped
+
+x86_64-linux
+https://github.com/user-attachments/assets/8be5bc70-9331-407d-8fb2-d68731936716
