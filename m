@@ -1,17 +1,27 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basicswap: 0.14.4 -> 0.17.5
-Date: Wed, 29 Jul 2026 17:35:41 +0000
-Message-ID: <544209.r4811227737@nixpkgs.nixlore.dev>
-In-Reply-To: <544209@nixpkgs.nixlore.dev>
-References: <544209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordbook: 0.4.0 -> 1.0.0
+Date: Wed, 29 Jul 2026 18:17:21 +0000
+Message-ID: <544444.rc3676978247@nixpkgs.nixlore.dev>
+In-Reply-To: <544444.patch.d4aa3b61d14d@nixpkgs.nixlore.dev>
+References: <544444@nixpkgs.nixlore.dev> <544444.patch.d4aa3b61d14d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544209#pullrequestreview-4811227737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544444#discussion_r3676978247
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wo/wordbook/package.nix b/pkgs/by-name/wo/wordbook/package.nix
+> @@ -33,33 +50,54 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+> [...]
+> +
+> +  '';
+>  
+> -  # prevent double wrapping
+> -  dontWrapGApps = true;
+> +  # mesonFlags = [
+> +  #   "-Dinstall_wn_db=false"
+> +  # ];
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+is this comment needed?
