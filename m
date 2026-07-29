@@ -1,12 +1,12 @@
 From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bpfilter: init
-Date: Wed, 29 Jul 2026 12:27:32 +0000
-Message-ID: <543303.rc3674186277@nixpkgs.nixlore.dev>
-In-Reply-To: <543303.rc3673409110@nixpkgs.nixlore.dev>
-References: <543303@nixpkgs.nixlore.dev> <543303.rc3673409110@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 12:27:57 +0000
+Message-ID: <543303.rc3674189531@nixpkgs.nixlore.dev>
+In-Reply-To: <543303.rc3673431083@nixpkgs.nixlore.dev>
+References: <543303@nixpkgs.nixlore.dev> <543303.rc3673431083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543303#discussion_r3674186277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543303#discussion_r3674189531
 X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,472 @@
 > [...]
 > +      description = ''
-> +        The rulest file to be used with bpfilter. Should be in a
-> +        format that could be loaded with
-> +        `bfcli ruleset set --from-file`.
+> +        Whether to enable bpfilter and use bpfilter based firewall.
+> +        bpfilter is a eBPF program designed to replace both nftables
+> +        and legacy iptables firewall frameworks.
 > +      '';
 > +    };
 > +
-> +    rulesetFlush = lib.mkOption {
+> +    ruleset = lib.mkOption {
 
-okie
+yeah, it sounds like something outside of my scope of knowledge...
