@@ -1,50 +1,45 @@
-From: "SED4906" <SED4906@users.noreply.github.com>
+From: "SED4906" <sed4906birdie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xscreensaver: 6.13 -> 6.15
-Date: Wed, 29 Jul 2026 17:28:17 +0000
-Message-ID: <547152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xscreensaver: 6.13 -> 6.15
+Date: Wed, 29 Jul 2026 17:28:18 +0000
+Message-ID: <547152.patch.58863ea42e5b@nixpkgs.nixlore.dev>
+In-Reply-To: <547152@nixpkgs.nixlore.dev>
+References: <547152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547152/commits/58863ea42e5b399a98e1610e43c5128520cf5a3e
 X-GitHub-Login: SED4906
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.jwz.org/xscreensaver/changelog.html
-The change to preConfigure is for `X11: Decrufted PAM, including /etc/pam.d/xscreensaver.`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547152
-base-commit: b634bdf0ec83353ebe23a124ff2075418652313a
+ pkgs/by-name/xs/xscreensaver/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xs/xscreensaver/package.nix b/pkgs/by-name/xs/xscreensaver/package.nix
+index 013ba64959b0..85d73acc5058 100644
+--- a/pkgs/by-name/xs/xscreensaver/package.nix
++++ b/pkgs/by-name/xs/xscreensaver/package.nix
+@@ -35,11 +35,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xscreensaver";
+-  version = "6.13";
++  version = "6.15";
+ 
+   src = fetchurl {
+     url = "https://www.jwz.org/xscreensaver/xscreensaver-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-pzFI3SFifP8udRMcjgwbCV8zTGiyLgnzbTfMJ5YRZ7c=";
++    hash = "sha256-0uaH5WJj+/2Pyh+5zHyTMf1PCWq1fT90glZf4BLDYtM=";
+   };
+ 
+   outputs = [
+@@ -93,6 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # Fix installation paths for GTK resources.
+     sed -e 's%@GTK_DATADIR@%@datadir@% ; s%@PO_DATADIR@%@datadir@%' \
+       -i driver/Makefile.in po/Makefile.in.in
++    # Fix installation path for PAM.
++    sed -e 's%PAM_ROOT	= /etc%PAM_ROOT	= @sysconfdir@%' -i driver/Makefile.in
+   '';
+ 
+   configureFlags = [
