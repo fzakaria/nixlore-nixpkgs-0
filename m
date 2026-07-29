@@ -1,15 +1,22 @@
-From: "SapphoSys" <SapphoSys@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [26.05] chiri: 0.8.1 -> 0.9.2
-Date: Wed, 29 Jul 2026 15:09:01 +0000
-Message-ID: <547104.closed.1785337741@nixpkgs.nixlore.dev>
-In-Reply-To: <547104@nixpkgs.nixlore.dev>
-References: <547104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.scipy: Fix build failure
+Date: Wed, 29 Jul 2026 15:10:14 +0000
+Message-ID: <547098.rc3675577368@nixpkgs.nixlore.dev>
+In-Reply-To: <547098.rc3675180149@nixpkgs.nixlore.dev>
+References: <547098@nixpkgs.nixlore.dev> <547098.rc3675180149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547104
-X-GitHub-Login: SapphoSys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547098#discussion_r3675577368
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+> @@ -104,6 +104,10 @@ buildPythonPackage (finalAttrs: {
+>      # precision issues on at least some x86_64 and aarch64
+>      # see: https://github.com/scipy/scipy/issues/25488
+>      "test_nyquist"
+> +    # occasional failure caused by the non-deterministic (across python version
+
+See the comment: https://github.com/NixOS/nixpkgs/pull/547098#issuecomment-5119190889
