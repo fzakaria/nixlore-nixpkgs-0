@@ -1,30 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] openwebrx: mark as broken
-Date: Wed, 29 Jul 2026 15:22:19 +0000
-Message-ID: <547121.patch.27cc6b48dc98@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] srsran: use lib.cmakeBool for WERROR
+Date: Wed, 29 Jul 2026 15:22:20 +0000
+Message-ID: <547121.patch.cb097223d57e@nixpkgs.nixlore.dev>
 In-Reply-To: <547121@nixpkgs.nixlore.dev>
 References: <547121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547121/commits/27cc6b48dc98bd11a8b77621283ac995c1ae39ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547121/commits/cb097223d57eadb1893c000642aa61e1926327b3
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openwebrx/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/sr/srsran/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/openwebrx/package.nix b/pkgs/by-name/op/openwebrx/package.nix
-index 9f8872f01847..6ceb2dcb78e1 100644
---- a/pkgs/by-name/op/openwebrx/package.nix
-+++ b/pkgs/by-name/op/openwebrx/package.nix
-@@ -134,5 +134,7 @@ python3Packages.buildPythonApplication rec {
-     description = "Simple DSP library and command-line tool for Software Defined Radio";
-     mainProgram = "openwebrx";
-     license = lib.licenses.gpl3Only;
-+    # Hasn't been updated in a long time, and is broken since 2026-07-14
-+    broken = true;
-   };
- }
+diff --git a/pkgs/by-name/sr/srsran/package.nix b/pkgs/by-name/sr/srsran/package.nix
+index 1a9388f38d43..4940a6af54fc 100644
+--- a/pkgs/by-name/sr/srsran/package.nix
++++ b/pkgs/by-name/sr/srsran/package.nix
+@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   cmakeFlags = [
+-    "-DENABLE_WERROR=OFF"
++    (lib.cmakeBool "ENABLE_WERROR" false)
+     (lib.cmakeBool "USE_LTE_RATES" enableLteRates)
+     (lib.cmakeBool "ENABLE_AVX" enableAvx)
+     (lib.cmakeBool "ENABLE_AVX2" enableAvx2)
