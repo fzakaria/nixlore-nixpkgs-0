@@ -1,13 +1,13 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aodhclient: 3.10.1 -> 3.11.0, rename from python3Packages.python-aodhclient to match python metadata
-Date: Wed, 29 Jul 2026 18:46:47 +0000
-Message-ID: <546717.c5122142180@nixpkgs.nixlore.dev>
-In-Reply-To: <546717@nixpkgs.nixlore.dev>
-References: <546717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rerun: 0.34.1 -> 0.35.0
+Date: Wed, 29 Jul 2026 18:53:57 +0000
+Message-ID: <547012.c5122212893@nixpkgs.nixlore.dev>
+In-Reply-To: <547012@nixpkgs.nixlore.dev>
+References: <547012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546717#issuecomment-5122142180
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547012#issuecomment-5122212893
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,24 +16,38 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 546717`
-Commit: `03421c067c2da36e87516c1d38d66590b7d5a75b`
+Command: `nixpkgs-review pr 547012`
+Commit: `74ebe61de7e3944f0ac063664d4ea8cb5f0b6905`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 5 packages built:
 
-- openstackclient-full
-- python313Packages.aodhclient
-- python314Packages.aodhclient
-```
-> openstack alarming capabilities list
+- python313Packages.rerun-notebook
+- python313Packages.rerun-sdk
+- python314Packages.rerun-notebook
+- python314Packages.rerun-sdk
+- rerun
 
-+---------------+----------------------------------------------------------------------------------------------------------------------------------------+
-| Field         | Value                                                                                                                                  |
-+---------------+----------------------------------------------------------------------------------------------------------------------------------------+
-| api           | {'alarms:history:query:complex': True, 'alarms:history:query:simple': True, 'alarms:query:complex': True, 'alarms:query:simple': True} |
-| alarm_storage | {'storage:production_ready': True}                                                                                                     |
-+---------------+----------------------------------------------------------------------------------------------------------------------------------------+
-```
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.rerun-notebook
+- python313Packages.rerun-sdk
+- python314Packages.rerun-notebook
+- python314Packages.rerun-sdk
+- rerun
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.rerun-notebook
+- python313Packages.rerun-sdk
+- python314Packages.rerun-notebook
+- python314Packages.rerun-sdk
+- rerun
