@@ -1,34 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: 1.1.0 -> 1.2.0
-Date: Wed, 29 Jul 2026 18:10:32 +0000
-Message-ID: <546170.c5121755399@nixpkgs.nixlore.dev>
-In-Reply-To: <546170@nixpkgs.nixlore.dev>
-References: <546170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-notifier: rename from pynotifier
+Date: Wed, 29 Jul 2026 18:16:40 +0000
+Message-ID: <546311.rc3676974062@nixpkgs.nixlore.dev>
+In-Reply-To: <546311.patch.f6ce7a4d4e33@nixpkgs.nixlore.dev>
+References: <546311@nixpkgs.nixlore.dev> <546311.patch.f6ce7a4d4e33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546170#issuecomment-5121755399
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546311#discussion_r3676974062
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -498,6 +498,7 @@ mapAliases {
+>    PyMVGLive = throw "'PyMVGLive' has been renamed to/replaced by 'pymvglive'"; # Converted to throw 2025-10-29
+>    pymyq = throw "'pymyq' has been renamed to/replaced by 'python-myq'"; # Converted to throw 2025-10-29
+>    pymystem3 = throw "'pymystem3' has been removed because it is broken and unmaintained"; # Added 2026-04-19
+> +  pynotifier = py-notifier; # Added 2026-07-27
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 546170`
-Commit: `dc4be957075ee6a0e61465291cf36df49c565ff1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mission-center
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mission-center
+shouldn't we `warnAlias`, because it is bound to be removed!
