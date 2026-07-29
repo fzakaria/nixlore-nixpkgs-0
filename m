@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: 0.29.2 -> 0.29.3
-Date: Wed, 29 Jul 2026 22:38:30 +0000
-Message-ID: <547112.r4813483414@nixpkgs.nixlore.dev>
-In-Reply-To: <547112@nixpkgs.nixlore.dev>
-References: <547112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kulala-core: 0.28.2 -> 0.30.0
+Date: Wed, 29 Jul 2026 22:40:27 +0000
+Message-ID: <547224.merged.1785364827@nixpkgs.nixlore.dev>
+In-Reply-To: <547224@nixpkgs.nixlore.dev>
+References: <547224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547112#pullrequestreview-4813483414
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547224
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as ff6e75a5bc9f5a7889c8f6f4617552f228778268.
