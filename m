@@ -1,17 +1,15 @@
-From: "just1602" <just1602@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edit: fix version
-Date: Wed, 29 Jul 2026 23:10:03 +0000
-Message-ID: <547240.r4813663717@nixpkgs.nixlore.dev>
-In-Reply-To: <547240@nixpkgs.nixlore.dev>
-References: <547240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river: 0.4.5 -> 0.4.6; modernize
+Date: Wed, 29 Jul 2026 23:10:05 +0000
+Message-ID: <547238.c5124311581@nixpkgs.nixlore.dev>
+In-Reply-To: <547238@nixpkgs.nixlore.dev>
+References: <547238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547240#pullrequestreview-4813663717
-X-GitHub-Login: just1602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547238#issuecomment-5124311581
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: just1602 <just1602@users.noreply.github.com>
+Could you please take a look at line 78? Is there a way to beautify this? `nixfmt` isn't complaining but I feel like this could be better now that I removed two list items.
