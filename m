@@ -1,51 +1,27 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 0.0.64 -> 0.0.65
-Date: Wed, 29 Jul 2026 20:33:35 +0000
-Message-ID: <547196.patch.dd5dce68bec4@nixpkgs.nixlore.dev>
-In-Reply-To: <547196@nixpkgs.nixlore.dev>
-References: <547196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: fix cuda build
+Date: Wed, 29 Jul 2026 20:34:04 +0000
+Message-ID: <547077.rc3677850897@nixpkgs.nixlore.dev>
+In-Reply-To: <547077.patch.8dd979fe72c8@nixpkgs.nixlore.dev>
+References: <547077@nixpkgs.nixlore.dev> <547077.patch.8dd979fe72c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547196/commits/dd5dce68bec46c6e3b14cf11d0e03fc7b8b5a547
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547077#discussion_r3677850897
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.65
-Diff: https://github.com/astral-sh/ty/compare/0.0.64...0.0.65
----
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+> @@ -131,6 +132,15 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+> [...]
+>      ./remove-MATH_NO_EXCEPT-macro.patch
+> +  ]
+> +  ++ lib.optionals cudaSupport [
+> +    # Drop the orphaned ShardedMoE CUDA contrib op, whose ft_moe backend was removed upstream
+> +    # Fix submitted upstream: https://github.com/microsoft/onnxruntime/pull/31139
+> +    (fetchpatch {
+> +      name = "drop-orphaned-sharded-moe";
+> +      url = "https://github.com/GaetanLepage/onnxruntime/commit/e59fb53dd761638670f0b369003e6c9e08070591.patch";
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 39a8f7263080..48002ef11e0b 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -17,7 +17,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.64";
-+  version = "0.0.65";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-Czk1MpUzWiSNynUtm+hO3NbU+HGLtBWrNnuo1jy4NvA=";
-+    hash = "sha256-+P0mtnz/syeLk7E6GI5OdocjthDtrdMdCc0BrW+C8UQ=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-Jpm6te8+I0Qlq+wA7DIPpIlLoF38pwgChgntKYZY5uc=";
-+  cargoHash = "sha256-dAfb5lDt5v7tuqJGbey1mRrLL+zI7eb8GH1DUAtaaT4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = [ rust-jemalloc-sys ];
+I think it's currently recommended to vendor unmerged patches.
