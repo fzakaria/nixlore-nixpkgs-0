@@ -1,28 +1,37 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq2: make Java classpath deterministic
-Date: Wed, 29 Jul 2026 17:24:35 +0000
-Message-ID: <546683.rc3676614733@nixpkgs.nixlore.dev>
-In-Reply-To: <546683.rc3676337644@nixpkgs.nixlore.dev>
-References: <546683@nixpkgs.nixlore.dev> <546683.rc3676337644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-compute-runtime: fix binary name
+Date: Wed, 29 Jul 2026 17:25:26 +0000
+Message-ID: <546813.c5121272842@nixpkgs.nixlore.dev>
+In-Reply-To: <546813@nixpkgs.nixlore.dev>
+References: <546813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546683#discussion_r3676614733
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546813#issuecomment-5121272842
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bisq2/package.nix b/pkgs/by-name/bi/bisq2/package.nix
-> @@ -151,6 +161,10 @@ stdenv.mkDerivation (finalAttrs: {
->      mkdir -p $out/lib $out/bin
->      cp -r opt/bisq2/lib/app $out/lib
->  
-> +    export classpath=$(ls -1 $out/lib/app/ | grep -v desktop-app-launcher.jar | sort | sed -e 's/^/@out@\/lib\/app\//g' | tr '\n' ':')
+## :white_check_mark: `nixpkgs-review` result
 
-Hmm... I don't see how printf would work.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-The objective is to take a directory containing .jar files and convert it into a colon-separated list, while ignoring desktop-app-launcher.jar since it needs to be handled separately.
+Command: `nixpkgs-review pr 546813`
+Commit: [`40d3ac003bf7d3e44b3f23bb109f59b7aba8874f`](https://github.com/NixOS/nixpkgs/commit/40d3ac003bf7d3e44b3f23bb109f59b7aba8874f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40d3ac003bf7d3e44b3f23bb109f59b7aba8874f..pull/546813/head))
+Merge: [`c20f5dbf8e7d1aa59c4f2e161b6619da6d979e8a`](https://github.com/NixOS/nixpkgs/commit/c20f5dbf8e7d1aa59c4f2e161b6619da6d979e8a)
 
-The .jar files should be listed in the same order regardless of machine, so I'm using `sort` for that. This could lead to breakage, but I expect to notice the issue during package updates, rather than to find out later that it's broken on someone else's machine.
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30461763179/attempts/1
 
-However, perhaps I'm misunderstanding your suggestion. If you don't mind, please elaborate.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- intel-compute-runtime
+- intel-llvm
+- intelLlvmStdenv
+- onedpl
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
