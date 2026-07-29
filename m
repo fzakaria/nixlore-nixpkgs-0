@@ -1,47 +1,50 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kulala-core: 0.28.2 -> 0.30.0
-Date: Wed, 29 Jul 2026 22:29:06 +0000
-Message-ID: <547224.c5124019443@nixpkgs.nixlore.dev>
-In-Reply-To: <547224@nixpkgs.nixlore.dev>
-References: <547224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/tests/utmp: init, audit: 4.2 -> 4.2.1
+Date: Wed, 29 Jul 2026 22:29:13 +0000
+Message-ID: <547227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547224#issuecomment-5124019443
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547227
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Release notes: https://github.com/linux-audit/audit-userspace/releases/tag/v4.2.1
+This is the upstream fix in audit for the hotfix in https://github.com/NixOS/nixpkgs/pull/547195.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 547224`
-Commit: `c1c1e95cf41a62852fe1518bc866c1cfbbeafaac`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- kulala-core
-- kulala-fmt
-- vimPlugins.kulala-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- kulala-core
-- kulala-fmt
-- vimPlugins.kulala-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- kulala-core
-- kulala-fmt
-- vimPlugins.kulala-nvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/547227
+base-commit: ce1aac721e31fcecdc9e0a9364a1d7bedb88167d
