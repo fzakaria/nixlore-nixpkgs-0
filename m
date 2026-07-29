@@ -1,37 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: Rails security issue GHSA-xr9x-r78c-5hrm
-Date: Wed, 29 Jul 2026 16:45:14 +0000
-Message-ID: <547144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 1.17.0 -> 1.18.0
+Date: Wed, 29 Jul 2026 16:46:50 +0000
+Message-ID: <547128.c5120845806@nixpkgs.nixlore.dev>
+In-Reply-To: <547128@nixpkgs.nixlore.dev>
+References: <547128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547144
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547128#issuecomment-5120845806
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/rails/rails/security/advisories/GHSA-xr9x-r78c-5hrm for more details, these packages are only potentially affected if they do not accept untrusted input images, does not use `libvips` for its rails activestorage image processing, or a few other conditions mentioned in the security advisory.
+> But that's another time this nix derivation need to exclude a tests from the test suites because it's introduce a new issues (this time gleam test want to be sure some files are supposed to be ignored from git).
 
-Affected packages:
-- [x] redmine ( @aanderse @felixsinger @megheaiulian )
-  * https://github.com/NixOS/nixpkgs/pull/547850
-  * https://github.com/NixOS/nixpkgs/pull/547857
-- [x] sure ( @74k1 @pjrm )
-  - upstream: https://github.com/we-promise/sure/pull/2849
-  - unstable: https://github.com/NixOS/nixpkgs/pull/547318
-- [x] pghero ( @tie )
-- [x] gitlab ( @NixOS/gitlab )
-- [x] mastodon ( @happy-river @erictapen @Izorkin )
-  - upstream: https://github.com/mastodon/mastodon/pull/39992
-  - unstable: https://github.com/NixOS/nixpkgs/pull/547199
-  - stable: https://github.com/NixOS/nixpkgs/pull/547370
-- [x] dawarich (@diogotcorreia @hesiod )
-  - #546764 
-- [x] docuseal ( @Stunkymonkey )
-  - [x] unstable: #552312
-  - [x] nixos-26.05: #555315
-- [x] zammad ( @Radvendii @NetaliDev @meenzen )
-  - #549169
+This isn't a purely nix issue, and anybody trying to build gleam without the git repo would experience it. e.g. if you download https://github.com/gleam-lang/gleam/archive/refs/tags/v1.18.0.tar.gz it's not a git repo and would likely fail this same exact test. I considered filing a ticket upstream since it won't just affect nix builds, but I honestly didn't care enough.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/547144
+I agree that defaulting to keeping the tests on is preferred. It's common for packages to disable checks that fail for various reasons, just look around nixpkgs to see this, but as long as the bulk of the checks do run without issues I also agree we should leave them. Tests can and do find real issues.
