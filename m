@@ -1,15 +1,23 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trayscale: add macOS application bundle
-Date: Tue, 28 Jul 2026 21:43:50 +0000
-Message-ID: <536595.merged.1785275030@nixpkgs.nixlore.dev>
-In-Reply-To: <536595@nixpkgs.nixlore.dev>
-References: <536595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] picolibc: use stdenvNoLibc + depsBuildBuild; top-level: picolibc as a libc; lib/systems: add picolibc
+Date: Wed, 29 Jul 2026 17:12:00 +0000
+Message-ID: <537028.rc3676522766@nixpkgs.nixlore.dev>
+In-Reply-To: <537028.patch.f990cb5abf24@nixpkgs.nixlore.dev>
+References: <537028@nixpkgs.nixlore.dev> <537028.patch.f990cb5abf24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536595
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537028#discussion_r3676522766
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35bb7fbea2ea3160ae078ff77a04d4ee476e0bb1.
+> diff --git a/pkgs/by-name/pi/picolibc/package.nix b/pkgs/by-name/pi/picolibc/package.nix
+> @@ -92,9 +93,9 @@
+>  let
+
+```suggestion
+let
+    stdenv = stdenvNoLibc;
+```
+was this ever discussed?
