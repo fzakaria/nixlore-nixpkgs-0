@@ -1,44 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-helmPlugins.helm-unittest: 1.1.1 -> 1.1.2
-Date: Wed, 29 Jul 2026 04:31:41 +0000
-Message-ID: <546957.patch.99bfae416763@nixpkgs.nixlore.dev>
-In-Reply-To: <546957@nixpkgs.nixlore.dev>
-References: <546957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] worktrunk: fix build on darwin
+Date: Wed, 29 Jul 2026 04:32:22 +0000
+Message-ID: <546954.c5113192063@nixpkgs.nixlore.dev>
+In-Reply-To: <546954@nixpkgs.nixlore.dev>
+References: <546954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546957/commits/99bfae416763ba65c1b173f3da035990c48b6d71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546954#issuecomment-5113192063
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/helm/plugins/helm-unittest.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-unittest.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-unittest.nix
-index 08d653227f02..38c13aea37f3 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-unittest.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-unittest.nix
-@@ -10,7 +10,7 @@
- }:
- 
- let
--  version = "1.1.1";
-+  version = "1.1.2";
- in
- buildGoModule (finalAttrs: {
-   pname = "helm-unittest";
-@@ -20,10 +20,10 @@ buildGoModule (finalAttrs: {
-     owner = "helm-unittest";
-     repo = "helm-unittest";
-     tag = "v${version}";
--    hash = "sha256-oiTW8F0yo+kN943MI2mR5uEEYbMVxJx4RdEislJ3XSo=";
-+    hash = "sha256-4555mm73Q5YMJ6k7fy86JyCXeSjJ/0fJkFS2o5HQsMA=";
-   };
- 
--  vendorHash = "sha256-4ckjM520MGYb64LbjYURe7AIScm4aGbj81rGKSSYaAo=";
-+  vendorHash = "sha256-JjFhF/vaf39DYtcESV5N/wvjCFb2KrwU8rQXgZUwjrs=";
- 
-   postPatch = ''
-     # Remove the install and upgrade hooks.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 546954`
+Commit: [`24585a5efa186003a8658780d40557a854b55f53`](https://github.com/NixOS/nixpkgs/commit/24585a5efa186003a8658780d40557a854b55f53) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24585a5efa186003a8658780d40557a854b55f53..pull/546954/head))
+Merge: [`47d35414faf5eab6d655cbdc4d212a71b8b5fdf7`](https://github.com/NixOS/nixpkgs/commit/47d35414faf5eab6d655cbdc4d212a71b8b5fdf7)
+
+Logs: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/30421964719/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
