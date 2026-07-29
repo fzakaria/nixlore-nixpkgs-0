@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffyml: 1.7.1 -> 1.8.0
-Date: Wed, 29 Jul 2026 23:17:34 +0000
-Message-ID: <547244.patch.e314e0acf5ed@nixpkgs.nixlore.dev>
-In-Reply-To: <547244@nixpkgs.nixlore.dev>
-References: <547244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river: 0.4.5 -> 0.4.6; modernize
+Date: Wed, 29 Jul 2026 23:19:59 +0000
+Message-ID: <547238.c5124375239@nixpkgs.nixlore.dev>
+In-Reply-To: <547238@nixpkgs.nixlore.dev>
+References: <547238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547244/commits/e314e0acf5ed93fdd3f061acac99ff1c66d93885
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547238#issuecomment-5124375239
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/diffyml/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'd probably just go with the `optionals` case, which makes it clear this is a list and drops the unnecessary empty one.
 
-diff --git a/pkgs/by-name/di/diffyml/package.nix b/pkgs/by-name/di/diffyml/package.nix
-index 5d28a1c06dfe..e97ffa3585fd 100644
---- a/pkgs/by-name/di/diffyml/package.nix
-+++ b/pkgs/by-name/di/diffyml/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "diffyml";
--  version = "1.7.1";
-+  version = "1.8.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,7 +18,7 @@ buildGoModule (finalAttrs: {
-     owner = "szhekpisov";
-     repo = "diffyml";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bfFerbjpwQuTCnGKfqUj3ydf1xBdNoP+qH7UTmtZvTk=";
-+    hash = "sha256-+S1h//n8k2f8pL4KDGq7KkSeQSXjj+JCPclK4jIj9mE=";
-   };
- 
-   vendorHash = "sha256-QE/EwVzMqUO24ZAl0WBibGx6x0kNo1AUTZtfnQvX50k=";
+If formats like so:
+
+```nix
+  zigBuildFlags =
+    lib.optionals withManpages [ "-Dman-pages" ] ++ lib.optionals xwaylandSupport [ "-Dxwayland" ];
+```
+
+If you really want the empty list, you can join the lines on a list with less than two items, and nixfmt will keep them. e.g.
+
+``` nix
+  zigBuildFlags =
+    [ ]
+    ++ lib.optionals withManpages [ "-Dman-pages" ]
+    ++ lib.optionals xwaylandSupport [ "-Dxwayland" ];
+```
