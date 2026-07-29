@@ -1,47 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chhoto-url: 7.4.10 -> 7.5.0
-Date: Wed, 29 Jul 2026 04:07:34 +0000
-Message-ID: <546952.patch.cf738a767950@nixpkgs.nixlore.dev>
-In-Reply-To: <546952@nixpkgs.nixlore.dev>
-References: <546952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poetry: fix tests broken due to virtualenv update
+Date: Wed, 29 Jul 2026 04:10:31 +0000
+Message-ID: <546940.c5112879119@nixpkgs.nixlore.dev>
+In-Reply-To: <546940@nixpkgs.nixlore.dev>
+References: <546940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546952/commits/cf738a767950339bcea6789e5335903c56f58e3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546940#issuecomment-5112879119
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chhoto-url/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ch/chhoto-url/package.nix b/pkgs/by-name/ch/chhoto-url/package.nix
-index a860045cb091..f8b829821716 100644
---- a/pkgs/by-name/ch/chhoto-url/package.nix
-+++ b/pkgs/by-name/ch/chhoto-url/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "chhoto-url";
--  version = "7.4.10";
-+  version = "7.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "SinTan1729";
-     repo = "chhoto-url";
-     tag = finalAttrs.version;
--    hash = "sha256-iZQFH+WoGu91DJT7X8FTs1qktf/SSrh6F9U4/OQWZiI=";
-+    hash = "sha256-lyrTuZxsVui25JIfxDoezNcMTZDKgYOPJ9+VMOfhHjg=";
-     fetchLFS = true;
-   };
- 
-@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail 'rust-version = "1.96"' 'rust-version = "1.95"'
-   '';
- 
--  cargoHash = "sha256-1q5WWNnqDILgDbd9Wztvm0pYDDtaufqOxixwHb4VifY=";
-+  cargoHash = "sha256-y1MIiJ7NAP1F1c0IkrrVn1Wd2K+mrQD1RhqiumcPq1o=";
- 
-   postInstall = ''
-     mkdir -p $out/share/chhoto-url
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 546940`
+Commit: [`ba1837151f3d859349d53c0fb88ded2569d37ebc`](https://github.com/NixOS/nixpkgs/commit/ba1837151f3d859349d53c0fb88ded2569d37ebc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba1837151f3d859349d53c0fb88ded2569d37ebc..pull/546940/head))
+Merge: [`241f1ef0d3fc8f31caa8f4b0656097dd7b66a6f4`](https://github.com/NixOS/nixpkgs/commit/241f1ef0d3fc8f31caa8f4b0656097dd7b66a6f4)
+
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/30419170818/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- poetry
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-migrate
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-up
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- poetry
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-migrate
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-up
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- poetry
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-migrate
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-up
