@@ -1,12 +1,12 @@
 From: "prescientmoon" <git@moonythm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] nixos-vars: Support local deployments
-Date: Wed, 29 Jul 2026 18:51:48 +0000
-Message-ID: <547171.patch.647ed69e7d0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] nixos-vars: Add test for local deployment
+Date: Wed, 29 Jul 2026 18:51:49 +0000
+Message-ID: <547171.patch.a29852b94f7c@nixpkgs.nixlore.dev>
 In-Reply-To: <547171@nixpkgs.nixlore.dev>
 References: <547171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/647ed69e7d0f6a5c84f89f31b88c763a4dc6118b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/a29852b94f7c93c64478c5baf88fce279ba1048c
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,215 +14,161 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: prescientmoon <git@moonythm.dev>
 ---
- pkgs/by-name/ni/nixos-vars/.gitignore         |   1 +
- pkgs/by-name/ni/nixos-vars/example/config.nix |  96 -----------------
- .../ni/nixos-vars/example/config/backend.nix  | 101 ++++++++++++++++++
- .../ni/nixos-vars/example/config/default.nix  |  38 +++++++
- .../by-name/ni/nixos-vars/example/default.nix |   4 +-
- pkgs/by-name/ni/nixos-vars/nix_vars/args.py   |   5 +-
- pkgs/by-name/ni/nixos-vars/nix_vars/cli.py    |   7 ++
- pkgs/by-name/ni/nixos-vars/nix_vars/exec.py   |   7 +-
- .../ni/nixos-vars/nix_vars/nix/module.nix     |  42 ++++++--
- 9 files changed, 193 insertions(+), 108 deletions(-)
- delete mode 100644 pkgs/by-name/ni/nixos-vars/example/config.nix
- create mode 100644 pkgs/by-name/ni/nixos-vars/example/config/backend.nix
- create mode 100644 pkgs/by-name/ni/nixos-vars/example/config/default.nix
+ pkgs/by-name/ni/nixos-vars/default.nix        |  3 +-
+ pkgs/by-name/ni/nixos-vars/nix-vars.nix       | 28 ----------
+ pkgs/by-name/ni/nixos-vars/package.nix        | 28 ++++++++++
+ .../tests/basic-generators/config/backend.nix | 53 +++++++++++++++----
+ .../tests/basic-generators/test.nix           |  9 +++-
+ 5 files changed, 81 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/by-name/ni/nixos-vars/nix-vars.nix
+ create mode 100644 pkgs/by-name/ni/nixos-vars/package.nix
 
-diff --git a/pkgs/by-name/ni/nixos-vars/.gitignore b/pkgs/by-name/ni/nixos-vars/.gitignore
-index 2297870028b4..76260238a4df 100644
---- a/pkgs/by-name/ni/nixos-vars/.gitignore
-+++ b/pkgs/by-name/ni/nixos-vars/.gitignore
-@@ -1,3 +1,4 @@
- .direnv
- result
- __pycache__
-+.nixos-test-history
-diff --git a/pkgs/by-name/ni/nixos-vars/example/config.nix b/pkgs/by-name/ni/nixos-vars/example/config.nix
+diff --git a/pkgs/by-name/ni/nixos-vars/default.nix b/pkgs/by-name/ni/nixos-vars/default.nix
+index 4b97d5b14dd7..230241230215 100644
+--- a/pkgs/by-name/ni/nixos-vars/default.nix
++++ b/pkgs/by-name/ni/nixos-vars/default.nix
+@@ -1,5 +1,6 @@
++# This file is here for development. It will be removed eventually...
+ let
+   sources = import ./npins;
+   pkgs = import sources.nixpkgs { };
+ in
+-pkgs.python314Packages.callPackage ./nix-vars.nix { }
++pkgs.python314Packages.callPackage ./package.nix { }
+diff --git a/pkgs/by-name/ni/nixos-vars/nix-vars.nix b/pkgs/by-name/ni/nixos-vars/nix-vars.nix
 deleted file mode 100644
-index c6722eb7e93c..000000000000
---- a/pkgs/by-name/ni/nixos-vars/example/config.nix
+index 83548f691051..000000000000
+--- a/pkgs/by-name/ni/nixos-vars/nix-vars.nix
 +++ /dev/null
-@@ -1,96 +0,0 @@
--let
--  noop = pkgs: pkgs.writeShellScript "noop" "echo 'Unimplemented!'";
--  root = "/tmp/vars-demo";
--  mkScript =
--    name: text: pkgs:
--    pkgs.lib.getExe (
--      pkgs.writeShellApplication {
--        inherit name text;
--        runtimeInputs = [ pkgs.coreutils ];
--      }
--    );
--in
+@@ -1,28 +0,0 @@
 -{
--  vars = {
--    defaultPromptBackend = "example";
--    promptBackends.example.script = mkScript "prompt" ''
--      out=''${out:?} # Make shellcheck happy
--      if [[ "$1" == "line" ]]; then
--        read -rp "$2: " text
--        echo -n "$text" > "$out"
--      elif [[ "$1" == "hidden" ]]; then
--        read -srp "$2: " text
--        echo ""
--        echo -n "$text" > "$out"
--      elif [[ "$1" == "multiline" ]]; then
--        echo "<$2>" > "$out"
--        $EDITOR "$out"
--      else
--        exit 1
--      fi
--    '';
+-  lib,
+-  buildPythonApplication,
+-  setuptools,
+-  makeWrapper,
+-  bubblewrap,
+-}:
 -
--    defaultGeneratorBackend = "example";
--    generatorBackends.example = {
--      get = mkScript "get" ''
--        out=''${out:?} # Make shellcheck happy
+-buildPythonApplication {
+-  name = "nix-vars";
+-  format = "pyproject";
+-  nativeBuildInputs = [
+-    setuptools
+-    makeWrapper
+-  ];
+-  src = lib.fileset.toSource {
+-    root = ./.;
+-    fileset = lib.fileset.unions [
+-      ./nix_vars
+-      ./pyproject.toml
+-    ];
+-  };
+-
+-  postFixup = ''
+-    wrapProgram $out/bin/nix-vars \
+-      --prefix PATH : ${bubblewrap}/bin
+-  '';
+-}
+diff --git a/pkgs/by-name/ni/nixos-vars/package.nix b/pkgs/by-name/ni/nixos-vars/package.nix
+new file mode 100644
+index 000000000000..83548f691051
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-vars/package.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  buildPythonApplication,
++  setuptools,
++  makeWrapper,
++  bubblewrap,
++}:
++
++buildPythonApplication {
++  name = "nix-vars";
++  format = "pyproject";
++  nativeBuildInputs = [
++    setuptools
++    makeWrapper
++  ];
++  src = lib.fileset.toSource {
++    root = ./.;
++    fileset = lib.fileset.unions [
++      ./nix_vars
++      ./pyproject.toml
++    ];
++  };
++
++  postFixup = ''
++    wrapProgram $out/bin/nix-vars \
++      --prefix PATH : ${bubblewrap}/bin
++  '';
++}
+diff --git a/pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/backend.nix b/pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/backend.nix
+index 6f0af8225244..a582ad0479a4 100644
+--- a/pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/backend.nix
++++ b/pkgs/by-name/ni/nixos-vars/tests/basic-generators/config/backend.nix
+@@ -1,7 +1,8 @@
+ { lib, ... }:
+ let
+   noop = pkgs: pkgs.writeShellScript "noop" "echo 'Unimplemented!'";
+-  root = "/tmp/vars-demo";
++  rootHost = "/tmp/vars-demo";
++  rootTarget = "/tmp/vars-demo"; # Absolute in the context of the target system!
+   mkBackendScript =
+     name: text: pkgs:
+     pkgs.writeScript name ''
+@@ -24,24 +25,24 @@ in
+     generatorBackends.example = {
+       get = mkBackendScript "get" ''
+         out=''${out:?} # Make shellcheck happy
 -        cat ${root}/generators/"$1"/files/"$2" > "$out"
--      '';
--      set = mkScript "set" ''
--        in=''${in:?} # Make shellcheck happy
++        cat ${rootHost}/generators/"$1"/files/"$2" > "$out"
+       '';
+       set = mkBackendScript "set" ''
+         in=''${in:?} # Make shellcheck happy
 -        mkdir -p ${root}/generators/"$1"/files/
 -        cat "$in" > ${root}/generators/"$1"/files/"$2"
--      '';
--      exists = mkScript "exists" ''
--        if [[ ! -f ${root}/generators/"$1"/files/"$2" ]]; then
--          exit 42
--        fi
--      '';
--
--      delete = mkScript "delete" ''
--        rm -rf ${root}/generators/"$1"/files/"$2"
--      '';
--
--      # This example showcases that scripts can be written in any language
--      list =
--        pkgs:
--        pkgs.writers.writePython3 "list" { } ''
--          from pathlib import Path
--          base = Path("${root}/generators")
--          if base.exists():
--              for generator in base.iterdir():
--                  for file in (generator / "files").iterdir():
--                      print(f"{generator.name} {file.name}")
--        '';
--
--      fixup = mkScript "fixup" "";
--
--      deploy = noop;
--    };
--
--    prompts.example.description = "Your name";
--    prompts.example.type = "multiline";
--
--    generators.example = {
--      prompts = [ "example" ];
--      files.example = { };
--      script = mkScript "gen-example" ''
--        # Make shellcheck happy
--        out=''${out:?}         
--        prompts=''${prompts:?}
--        echo "Hewwo $(cat "$prompts/example")!" > "$out/example"
--      '';
--    };
--
--    generators.derived = {
--      dependencies = [ "example" ];
--      files.derived = { };
--      script =
--        pkgs:
--        pkgs.writeShellScript "gen-derived" ''
--          ${pkgs.coreutils}/bin/cat $in/example/example \
--            | ${pkgs.lib.getExe pkgs.cowsay} > $out/derived
--        '';
--    };
--  };
--}
-diff --git a/pkgs/by-name/ni/nixos-vars/example/config/backend.nix b/pkgs/by-name/ni/nixos-vars/example/config/backend.nix
-new file mode 100644
-index 000000000000..20b9028378f8
---- /dev/null
-+++ b/pkgs/by-name/ni/nixos-vars/example/config/backend.nix
-@@ -0,0 +1,101 @@
-+let
-+  rootHost = "/tmp/vars-demo";
-+  rootTarget = "/tmp/deployed-vars-demo";
-+  mkScript =
-+    name: text: pkgs:
-+    pkgs.lib.getExe (
-+      pkgs.writeShellApplication {
-+        inherit name text;
-+        runtimeInputs = [ pkgs.coreutils ];
-+      }
-+    );
-+in
-+{
-+  vars = {
-+    defaultPromptBackend = "example";
-+    promptBackends.example.script = mkScript "prompt" ''
-+      out=''${out:?} # Make shellcheck happy
-+      if [[ "$1" == "line" ]]; then
-+        read -rp "$2: " text
-+        echo -n "$text" > "$out"
-+      elif [[ "$1" == "hidden" ]]; then
-+        read -srp "$2: " text
-+        echo ""
-+        echo -n "$text" > "$out"
-+      elif [[ "$1" == "multiline" ]]; then
-+        echo "<$2>" > "$out"
-+        $EDITOR "$out"
-+      else
-+        exit 1
-+      fi
-+    '';
-+
-+    defaultGeneratorBackend = "example";
-+    generatorBackends.example = {
-+      get = mkScript "get" ''
-+        out=''${out:?} # Make shellcheck happy
-+        cat ${rootHost}/generators/"$1"/files/"$2" > "$out"
-+      '';
-+      set = mkScript "set" ''
-+        in=''${in:?} # Make shellcheck happy
 +        mkdir -p ${rootHost}/generators/"$1"/files/
 +        cat "$in" > ${rootHost}/generators/"$1"/files/"$2"
-+      '';
-+      exists = mkScript "exists" ''
+       '';
+       exists = mkBackendScript "exists" ''
+-        if [[ ! -f ${root}/generators/"$1"/files/"$2" ]]; then
 +        if [[ ! -f ${rootHost}/generators/"$1"/files/"$2" ]]; then
-+          exit 42
-+        fi
-+      '';
-+
-+      delete = mkScript "delete" ''
+           exit 42
+         fi
+       '';
+       delete = mkBackendScript "delete" ''
+-        rm -rf ${root}/generators/"$1"/files/"$2"
 +        rm -rf ${rootHost}/generators/"$1"/files/"$2"
-+      '';
+       '';
+       list = mkBackendScript "list" ''
+-        if [[ -d "${root}/generators" ]]; then
+-          for generator in "${root}/generators"/*; do
++        if [[ -d "${rootHost}/generators" ]]; then
++          for generator in "${rootHost}/generators"/*; do
+             [[ -d "$generator" ]] || continue
+             files="$generator/files"
+             [[ -d "$files" ]] || continue
+@@ -53,8 +54,40 @@ in
+         fi
+       '';
+ 
+-      deploy = noop;
+-      fixup = noop; # This one's optional, but I wanted to make sure that works
++      fixup = noop;
 +
-+      # This example showcases that scripts can be written in any language
-+      list =
-+        pkgs:
-+        pkgs.writers.writePython3 "list" { } ''
-+          from pathlib import Path
-+          base = Path("${rootHost}/generators")
-+          if base.exists():
-+              for generator in base.iterdir():
-+                  for file in (generator / "files").iterdir():
-+                      print(f"{generator.name} {file.name}")
-+        '';
-+
-+      fixup = mkScript "fixup" "";
-+
-+      deploy = mkScript "deploy" ''
++      deploy = mkBackendScript "deploy" ''
 +        echo "Not implemented :(" 1>&2 
 +        exit 1
 +      '';
 +
-+      deployLocal = mkScript "deployLocal" ''
++      deployLocal = mkBackendScript "deployLocal" ''
 +        if [[ ! -d "$1" ]]; then
 +          echo "System root not found" 1>&2 
 +          exit 1
 +        fi
 +
++        rm -rf "$1/${rootTarget}"
 +        if [[ -d "${rootHost}/generators" ]]; then
 +          for generator in "${rootHost}/generators"/*; do
 +            [[ -d "$generator" ]] || continue
@@ -243,214 +189,32 @@ index 000000000000..20b9028378f8
 +        {
 +          path = "${rootTarget}/${generator.name}/${name}";
 +        };
-+    };
-+  };
-+}
-diff --git a/pkgs/by-name/ni/nixos-vars/example/config/default.nix b/pkgs/by-name/ni/nixos-vars/example/config/default.nix
-new file mode 100644
-index 000000000000..eaf52315b62f
---- /dev/null
-+++ b/pkgs/by-name/ni/nixos-vars/example/config/default.nix
-@@ -0,0 +1,38 @@
-+{ lib, ... }:
-+{
-+  imports = [ ./backend.nix ];
-+
-+  vars = {
-+    prompts.example.description = "Your name";
-+    prompts.example.type = "multiline";
-+
-+    generators.example = {
-+      prompts = [ "example" ];
-+      files.example = { };
-+      script =
-+        pkgs:
-+        pkgs.writeScript "gen-example" ''
-+          #!/bin/sh
-+          export PATH="${lib.makeBinPath [ pkgs.coreutils ]}"
-+          echo "Hewwo $(cat "$prompts/example")!" > "$out/example"
-+        '';
-+    };
-+
-+    generators.derived = {
-+      dependencies = [ "example" ];
-+      files.derived = { };
-+      script =
-+        pkgs:
-+        pkgs.writeScript "gen-derived" ''
-+          #!/bin/sh
-+          export PATH="${
-+            lib.makeBinPath [
-+              pkgs.coreutils
-+              pkgs.cowsay
-+            ]
-+          }"
-+          cat $in/example/example | cowsay > $out/derived
-+        '';
-+    };
-+  };
-+}
-diff --git a/pkgs/by-name/ni/nixos-vars/example/default.nix b/pkgs/by-name/ni/nixos-vars/example/default.nix
-index 26657cb436d0..82914672e215 100644
---- a/pkgs/by-name/ni/nixos-vars/example/default.nix
-+++ b/pkgs/by-name/ni/nixos-vars/example/default.nix
-@@ -8,13 +8,13 @@ let
-   config = import "${sources.nixpkgs}/nixos/lib/eval-config.nix" {
-     modules = [
-       ../nix_vars/nix/module.nix
--      ./config.nix
-+      ./config
-     ];
+     };
    };
- in
- import ../nix_vars/nix/jsonify.nix {
-   # inherit config;
--  config = import ./config.nix;
-+  config = import ./config;
-   pkgsTarget = pkgs;
-   pkgsHost = pkgs;
  }
-diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/args.py b/pkgs/by-name/ni/nixos-vars/nix_vars/args.py
-index 54becf6cb1a5..d6068aa39d64 100644
---- a/pkgs/by-name/ni/nixos-vars/nix_vars/args.py
-+++ b/pkgs/by-name/ni/nixos-vars/nix_vars/args.py
-@@ -13,7 +13,8 @@ class VarsArgs:
- 	disable_sandbox: bool
- 	dry_run: bool
- 	yes: bool
--	generators: List[str]
-+	local: Optional[str]  # "deploy" only
-+	generators: List[str]  # "generate" only
- 	command: str  # gotta figure out how to type this properly
- 	verbose: str
+diff --git a/pkgs/by-name/ni/nixos-vars/tests/basic-generators/test.nix b/pkgs/by-name/ni/nixos-vars/tests/basic-generators/test.nix
+index 2e2489e9eaa5..f6bebc4a26a9 100644
+--- a/pkgs/by-name/ni/nixos-vars/tests/basic-generators/test.nix
++++ b/pkgs/by-name/ni/nixos-vars/tests/basic-generators/test.nix
+@@ -1,7 +1,7 @@
+ let
+   sources = import ../../npins;
+   pkgs' = import sources.nixpkgs { };
+-  nix-vars = pkgs: pkgs.python314Packages.callPackage ../../nix-vars.nix { };
++  nix-vars = pkgs: pkgs.python314Packages.callPackage ../../package.nix { };
+ in
  
-@@ -22,6 +23,8 @@ class VarsArgs:
- 		# I wish we had proper sum types...
- 		if "generators" not in d:
- 			d["generators"] = []
-+		if "local" not in d:
-+			d["local"] = None
- 
- 		args = VarsArgs(**d)
- 
-diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/cli.py b/pkgs/by-name/ni/nixos-vars/nix_vars/cli.py
-index 7662cf9506a1..3b354e496ec7 100644
---- a/pkgs/by-name/ni/nixos-vars/nix_vars/cli.py
-+++ b/pkgs/by-name/ni/nixos-vars/nix_vars/cli.py
-@@ -105,6 +105,13 @@ def main() -> None:
- 	common_args(gc_parser)
- 	deploy_parser = subparsers.add_parser("deploy", help="Deploy secrets")
- 	common_args(deploy_parser)
-+	deploy_parser.add_argument(
-+		"-l",
-+		"--local",
-+		type=str,
-+		metavar="<sytem-root>",
-+		help="Deploy to a locally attached filesystem",
-+	)
- 
- 	args = parser.parse_args()
- 	args = VarsArgs.from_dict(vars(args))
-diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/exec.py b/pkgs/by-name/ni/nixos-vars/nix_vars/exec.py
-index 4c6bd4cc76c9..9be919c192d8 100644
---- a/pkgs/by-name/ni/nixos-vars/nix_vars/exec.py
-+++ b/pkgs/by-name/ni/nixos-vars/nix_vars/exec.py
-@@ -187,10 +187,13 @@ def deploy_secrets(
- 	config: VarsConfig,
- 	backend: VarsGeneratorBackend,
- ):
--	binary = build_binary(backend.deploy)
-+	local = args.local is not None and backend.deployLocal is not None
-+	script = backend.deployLocal if local else backend.deploy
+ pkgs'.testers.runNixOSTest {
+@@ -51,5 +51,12 @@ pkgs'.testers.runNixOSTest {
+     t.assertIn("Successfully (re)run 1 generator(s).", machine.succeed("nix-vars generate -f /etc/nixos/config2.nix -g derived"))
+     t.assertIn("Successfully (re)run 2 generator(s).", machine.succeed("nix-vars generate -f /etc/nixos/config2.nix -g example"))
+     t.assertIn("Successfully (re)run 2 generator(s).", machine.succeed("nix-vars generate -f /etc/nixos/config2.nix -g example -g derived"))
 +
-+	binary = build_binary(script)
- 	try:
- 		subprocess.run(
--			[binary],
-+			[binary, args.local] if local else [binary],
- 			capture_output=not args.verbose,
- 			text=True,
- 			check=True,
-diff --git a/pkgs/by-name/ni/nixos-vars/nix_vars/nix/module.nix b/pkgs/by-name/ni/nixos-vars/nix_vars/nix/module.nix
-index 8244a4388a09..e63c384399c0 100644
---- a/pkgs/by-name/ni/nixos-vars/nix_vars/nix/module.nix
-+++ b/pkgs/by-name/ni/nixos-vars/nix_vars/nix/module.nix
-@@ -87,22 +87,39 @@ let
-           environments live live CDs, where the target system is not yet up and
-           running (even if nixos-install has successfully completed).
-         '';
++    machine.succeed("mkdir /tmp/system")
++    machine.succeed("nix-vars deploy -l /tmp/system -f /etc/nixos/config2.nix")
++    t.assertIn("< Hewwo placeholder!! >", machine.succeed("cat /tmp/system/tmp/vars-demo/derived/derived2"))
 +
-+        fileModule = lib.mkOption {
-+          type = lib.types.deferredModule;
-+          internal = true;
-+          default = { };
-+          description = ''
-+            A module to be imported in every
-+            vars.generators.<name>.files.<name> submodule. Used by backends to
-+            define the `path` attribute.
-+          '';
-+        };
-       };
-     }
-   );
- 
--  fileModule = lib.types.submodule (
--    { name, ... }:
-+  fileModule =
-+    { name, backend, ... }:
-     {
-+      imports = [ backend.fileModule ];
-       options = {
-         name = lib.mkOption {
--          description = "name of the generated file ";
-+          description = "name of the generated file";
-           type = safeName;
-           readOnly = true;
-           default = name;
-           defaultText = "Name of the file";
-         };
- 
-+        path = lib.mkOption {
-+          description = "Path to the generated file; usually set by the backend";
-+          type = lib.types.path;
-+        };
-+
-         deploy = lib.mkOption {
-           description = ''
-             Whether the file should be deployed to the target machine. Disable
-@@ -127,11 +144,10 @@ let
-           default = true;
-         };
-       };
--    }
--  );
-+    };
- 
-   generatorModule = lib.types.submodule (
--    { name, ... }:
-+    { name, config, ... }:
-     {
-       options = {
-         name = lib.mkOption {
-@@ -167,8 +183,20 @@ let
-             A set of files to generate. The generator 'script' is expected to
-             produce exactly these files under $out.
-           '';
--          type = lib.types.attrsOf fileModule;
-           default = { };
-+          type = lib.types.attrsOf (
-+            lib.types.submoduleWith {
-+              modules = [ fileModule ];
-+              specialArgs =
-+                let
-+                  backend = cfg.generatorBackends.${config.backend};
-+                in
-+                {
-+                  inherit backend;
-+                  generator = config;
-+                };
-+            }
-+          );
-         };
- 
-         script = delayedPackage ''
++    # We haven't yet implemented this!
++    machine.fail("nix-vars deploy -f /etc/nixos/config2.nix")
+   '';
+ }
