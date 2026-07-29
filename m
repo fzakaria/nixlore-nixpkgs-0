@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clouddrive2: 1.0.12 -> 1.0.13
-Date: Wed, 29 Jul 2026 04:00:04 +0000
-Message-ID: <546950.patch.c0a36d4517fb@nixpkgs.nixlore.dev>
-In-Reply-To: <546950@nixpkgs.nixlore.dev>
-References: <546950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poetry: fix tests broken due to virtualenv update
+Date: Wed, 29 Jul 2026 04:02:00 +0000
+Message-ID: <546940.c5112769814@nixpkgs.nixlore.dev>
+In-Reply-To: <546940@nixpkgs.nixlore.dev>
+References: <546940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546950/commits/c0a36d4517fb0e7ebb12fa04c5b34684a5f5a72b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546940#issuecomment-5112769814
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clouddrive2/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clouddrive2/package.nix b/pkgs/by-name/cl/clouddrive2/package.nix
-index ed36cb82c269..970d9263429a 100644
---- a/pkgs/by-name/cl/clouddrive2/package.nix
-+++ b/pkgs/by-name/cl/clouddrive2/package.nix
-@@ -11,15 +11,15 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clouddrive2";
--  version = "1.0.12";
-+  version = "1.0.13";
- 
-   src = fetchurl {
-     url = "https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v${finalAttrs.version}/clouddrive-2-${os}-${arch}-${finalAttrs.version}.tgz";
-     hash =
-       {
--        x86_64-linux = "sha256-Z1xAFMXlajdAAZGY7R7UJrOSLPzyMLXC6wbJnrOXtsc=";
--        aarch64-linux = "sha256-rgRBFCbH3QS/6Db2urDItj825QDFakknAvoIOWv9r0o=";
--        aarch64-darwin = "sha256-9E9xp4f6mFe+otFaAbetjk5agAH9IXLPkuRa669+AgY=";
-+        x86_64-linux = "sha256-5WFJyFZnAm3k9D8Sf/rbCFKUTqYZyCpsNi9Rp+8UoxQ=";
-+        aarch64-linux = "sha256-DEkWHezR54hQESTWZqHEHZaSlnT5ItlXa05sCiIVlac=";
-+        aarch64-darwin = "sha256-EwWm3CG9eLCM1/D4FaJYe3Ter9zebYLjkktB2nt/wSI=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546940 --pkgs=pkgsCross.aarch64-multiplatform --package poetryPlugins.poetry-plugin-migrate --package poetry --package poetryPlugins.poetry-audit-plugin --package poetryPlugins.poetry-plugin-up --package poetryPlugins.poetry-plugin-shell --package poetryPlugins.poetry-plugin-export`
+Commit: `ba1837151f3d859349d53c0fb88ded2569d37ebc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- pkgsCross.aarch64-multiplatform.poetry
+- pkgsCross.aarch64-multiplatform.poetryPlugins.poetry-audit-plugin
+- pkgsCross.aarch64-multiplatform.poetryPlugins.poetry-plugin-export
+- pkgsCross.aarch64-multiplatform.poetryPlugins.poetry-plugin-migrate
+- pkgsCross.aarch64-multiplatform.poetryPlugins.poetry-plugin-shell
+- pkgsCross.aarch64-multiplatform.poetryPlugins.poetry-plugin-up
