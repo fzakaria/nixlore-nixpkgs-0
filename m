@@ -1,15 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/resolved: filter null values from config
-Date: Wed, 29 Jul 2026 08:05:12 +0000
-Message-ID: <546801.c5114836247@nixpkgs.nixlore.dev>
-In-Reply-To: <546801@nixpkgs.nixlore.dev>
-References: <546801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] foundationdb: support aarch64-darwin
+Date: Wed, 29 Jul 2026 08:05:38 +0000
+Message-ID: <547006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546801#issuecomment-5114836247
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547006
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lgtm. I wish we could encode "absent" as something native in the module system though. This footgun pops up in a lot of other config files as well.
+Bot-based backport to `release-26.05`, triggered by a label in #541795.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547006
+base-commit: a87ddc5b435865323d974c5eaf35263f57894a5c
