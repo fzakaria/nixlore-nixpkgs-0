@@ -1,41 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.64 -> 0.0.65
-Date: Wed, 29 Jul 2026 21:18:58 +0000
-Message-ID: <547196.c5123473976@nixpkgs.nixlore.dev>
-In-Reply-To: <547196@nixpkgs.nixlore.dev>
-References: <547196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simple-parsing: 0.1.8 -> 0.1.9
+Date: Wed, 29 Jul 2026 21:20:55 +0000
+Message-ID: <547179.r4813011116@nixpkgs.nixlore.dev>
+In-Reply-To: <547179@nixpkgs.nixlore.dev>
+References: <547179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547196#issuecomment-5123473976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547179#pullrequestreview-4813011116
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 547196 --package ty`
-Commit: `dd5dce68bec46c6e3b14cf11d0e03fc7b8b5a547`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ty
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ty
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ty
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
