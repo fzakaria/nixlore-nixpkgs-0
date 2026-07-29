@@ -1,49 +1,36 @@
-From: "indium114" <indium114@users.noreply.github.com>
+From: "indium114" <156162907+indium114@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mindustry: add indium114 as maintainer
-Date: Wed, 29 Jul 2026 10:58:53 +0000
-Message-ID: <547051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add indium114
+Date: Wed, 29 Jul 2026 10:58:54 +0000
+Message-ID: <547051.patch.f01d62b69469@nixpkgs.nixlore.dev>
+In-Reply-To: <547051@nixpkgs.nixlore.dev>
+References: <547051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547051/commits/f01d62b694694a2c76687befb147e23faf101f19
 X-GitHub-Login: indium114
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add myself as a maintainer for `mindustry`, as I plan to try and keep the package updated as quickly as possible
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547051
-base-commit: a074fa9a1cc14efea8cc71fb08a71aacdfb91757
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 73ca33664d08..10afcfd68b9b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11951,6 +11951,13 @@
+     githubId = 7685264;
+     name = "Indexyz";
+   };
++  indium114 = {
++    name = "indium114";
++    github = "indium114";
++    githubId = 156162907;
++    matrix = "@indium114:matrix.org";
++    keys = [ { fingerprint = "FEC7 A1E4 0F1A 528B 865C  A0B8 6249 5C16 5883 2CF0"; } ];
++  };
+   ineol = {
+     email = "leo.stefanesco@gmail.com";
+     github = "ineol";
