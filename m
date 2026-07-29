@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: 1.27.1 -> 1.28.0
-Date: Wed, 29 Jul 2026 11:39:48 +0000
-Message-ID: <547007.c5117229492@nixpkgs.nixlore.dev>
-In-Reply-To: <547007@nixpkgs.nixlore.dev>
-References: <547007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kikit: fix for zone duplication
+Date: Wed, 29 Jul 2026 11:40:15 +0000
+Message-ID: <546688.r4807641851@nixpkgs.nixlore.dev>
+In-Reply-To: <546688@nixpkgs.nixlore.dev>
+References: <546688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547007#issuecomment-5117229492
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546688#pullrequestreview-4807641851
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> IMO you should keep both. `onnxruntime` is a Microsoft product while `onnx` is the standard/library. However that's just my observation and if you're deep into onnx and know what you're doing, go ahead! 😁
+Approved.
 
-Yes, they are indeed distinct, but as `onnxruntime` depends on `onnx`, it's not unreasonable to bump them together.
+Reviewed-by: imincik <imincik@users.noreply.github.com>
