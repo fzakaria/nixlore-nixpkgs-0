@@ -1,15 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] treefmt.withConfig: prevent an empty path segment in PATH when `config.runtimeInputs` is empty
-Date: Wed, 29 Jul 2026 19:44:18 +0000
-Message-ID: <547177.merged.1785354258@nixpkgs.nixlore.dev>
-In-Reply-To: <547177@nixpkgs.nixlore.dev>
-References: <547177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yet-another-cloudwatch-exporter: init at 0.67.0
+Date: Wed, 29 Jul 2026 19:44:46 +0000
+Message-ID: <547172.rc3677577186@nixpkgs.nixlore.dev>
+In-Reply-To: <547172.patch.dde5a19ff85b@nixpkgs.nixlore.dev>
+References: <547172@nixpkgs.nixlore.dev> <547172.patch.dde5a19ff85b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547177
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547172#discussion_r3677577186
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 612281d2ac1f88e0e5984e5a66381f883d235f2f.
+> diff --git a/pkgs/by-name/ye/yet-another-cloudwatch-exporter/package.nix b/pkgs/by-name/ye/yet-another-cloudwatch-exporter/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +  versionCheckHook,
+> +}:
+> +
+> +buildGoModule rec {
+
+you should use `finalAttrs` here instead of `rec`
