@@ -1,52 +1,61 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "Crocmagnon" <Crocmagnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ansible-doctor: fix compatibility with dynaconf 3.3
-Date: Wed, 29 Jul 2026 07:17:02 +0000
-Message-ID: <546989.patch.04df0a04f9cd@nixpkgs.nixlore.dev>
-In-Reply-To: <546989@nixpkgs.nixlore.dev>
-References: <546989@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_paperless-ngx_2.20.15_=E2=86=92_3.0.4?=
+Date: Wed, 29 Jul 2026 07:18:13 +0000
+Message-ID: <546990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546989/commits/04df0a04f9cdff96200ea4906f07a4e18e5d404a
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546990
+X-GitHub-Login: Crocmagnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ansible-doctor/package.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/an/ansible-doctor/package.nix b/pkgs/by-name/an/ansible-doctor/package.nix
-index 483f3733b048..be03633471d8 100644
---- a/pkgs/by-name/an/ansible-doctor/package.nix
-+++ b/pkgs/by-name/an/ansible-doctor/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   python3Packages,
-   fetchFromGitHub,
-+  fetchpatch,
-   versionCheckHook,
-   writableTmpDirAsHomeHook,
- }:
-@@ -42,6 +43,21 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   pythonRelaxDeps = true;
- 
-+  # dynaconf >= 3.3 honours fresh_vars: those keys are re-read from the
-+  # loaders on every get(), discarding the default written by the validator.
-+  # Commit 70df7a0add (the dynaconf 3.3.2 bump) dropped fresh_vars; v8.3.3
-+  # predates that commit, so this patch backports the change.
-+  patches = lib.optionals (lib.versionOlder finalAttrs.version "8.3.4") [
-+    (fetchpatch {
-+      url = "https://github.com/thegeeklab/ansible-doctor/commit/70df7a0add.patch";
-+      hash = "sha256-OmTKFFOgB3kaVvEowm+5/K2k/8CxLZPilQ9nmEKtEmw=";
-+      excludes = [
-+        "poetry.lock"
-+        "pyproject.toml"
-+      ];
-+    })
-+  ];
-+
-   doCheck = true;
- 
-   pythonImportsCheck = [ "ansibledoctor" ];
+- Unstable (26.11)
+
+### Package name
+
+paperless-ngx
+
+### Upstream version
+
+3.0.4
+
+### Nixpkgs version
+
+2.20.15
+
+### Changelog
+
+https://github.com/paperless-ngx/paperless-ngx/releases
+
+### Additional context
+
+v3 migration guide: https://docs.paperless-ngx.com/migration-v3/
+
+### Notify maintainers
+
+@leona-ya @SuperSandro2000 @erikarvstedt
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/546990
