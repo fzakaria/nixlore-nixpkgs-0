@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat: 11.0.22 -> 11.0.24
-Date: Sun, 26 Jul 2026 22:13:11 +0000
-Message-ID: <535542.c5085644966@nixpkgs.nixlore.dev>
-In-Reply-To: <535542@nixpkgs.nixlore.dev>
-References: <535542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] provide client packages for all mysql-ish database flavours
+Date: Wed, 29 Jul 2026 09:22:12 +0000
+Message-ID: <535075.c5115685439@nixpkgs.nixlore.dev>
+In-Reply-To: <535075@nixpkgs.nixlore.dev>
+References: <535075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535542#issuecomment-5085644966
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535075#issuecomment-5115685439
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #546095
+rebased after percona-server update conflict.
