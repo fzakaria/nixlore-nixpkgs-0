@@ -1,15 +1,15 @@
-From: "tristan957" <tristan957@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herdr: distribute the SKILL.md file
-Date: Wed, 29 Jul 2026 14:59:45 +0000
-Message-ID: <546881.c5119572959@nixpkgs.nixlore.dev>
-In-Reply-To: <546881@nixpkgs.nixlore.dev>
-References: <546881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: flake repl: resolve flake url with `nix flake metadata`
+Date: Wed, 29 Jul 2026 15:00:41 +0000
+Message-ID: <546840.r4809753883@nixpkgs.nixlore.dev>
+In-Reply-To: <546840@nixpkgs.nixlore.dev>
+References: <546840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546881#issuecomment-5119572959
-X-GitHub-Login: tristan957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546840#pullrequestreview-4809753883
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reviews!
+Just did a minor change to reuse the existing `flake_path` instead of introducing another one (I think this will be easier to debug in case things goes wrong).
