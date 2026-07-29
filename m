@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "qappell" <qappell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utmps: 0.1.3.2 -> 0.1.3.3
-Date: Sat, 11 Jul 2026 18:19:45 +0000
-Message-ID: <518536.closed.1783793985@nixpkgs.nixlore.dev>
-In-Reply-To: <518536@nixpkgs.nixlore.dev>
-References: <518536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] junicode: 2.222 -> 2.226
+Date: Wed, 29 Jul 2026 21:47:59 +0000
+Message-ID: <518553.c5123707011@nixpkgs.nixlore.dev>
+In-Reply-To: <518553@nixpkgs.nixlore.dev>
+References: <518553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518536
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518553#issuecomment-5123707011
+X-GitHub-Login: qappell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi @xworld21! Could you please review and merge this version bump? The other maintainer is inactive.
