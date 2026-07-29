@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.28.3 -> 2.29.0
-Date: Wed, 29 Jul 2026 03:11:52 +0000
-Message-ID: <546694.c5112357502@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 03:12:07 +0000
+Message-ID: <546694.c5112358760@nixpkgs.nixlore.dev>
 In-Reply-To: <546694@nixpkgs.nixlore.dev>
 References: <546694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546694#issuecomment-5112357502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546694#issuecomment-5112358760
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 546694`
 Commit: `7146de4bbc4f45fc39e38477a35dc4760a994769`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 6 packages built:
 
