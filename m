@@ -1,272 +1,236 @@
 From: "prescientmoon" <git@moonythm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] nixos-secrets: use "with lib.types" in the module
-Date: Wed, 29 Jul 2026 18:52:46 +0000
-Message-ID: <547171.patch.c1a5b1db8682@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] nixos-secrets: rename the `!local` flag back to `deploy`
+Date: Wed, 29 Jul 2026 18:52:47 +0000
+Message-ID: <547171.patch.673289b13088@nixpkgs.nixlore.dev>
 In-Reply-To: <547171@nixpkgs.nixlore.dev>
 References: <547171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/c1a5b1db8682bdba784669526605417d1084e9a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/673289b1308898abd83f12520b5f24266b72a7c4
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was told this is better for performance, as each dot acccess would
-otherwise require a lookup.
 ---
- nixos/modules/security/secrets.nix | 69 +++++++++++++++---------------
- 1 file changed, 34 insertions(+), 35 deletions(-)
+ nixos/modules/security/secrets.nix                  |  6 +++---
+ pkgs/by-name/ni/nixos-secrets/README.md             |  2 +-
+ .../nixos-secrets/example/basic-config/default.nix  |  6 ++++--
+ .../nixos-secrets/example/common/backend-plain.nix  |  1 -
+ .../nixos-secrets/example/common/backend-prompt.nix |  1 -
+ .../example/structured-ids/default.nix              | 13 +++++++++----
+ .../ni/nixos-secrets/src/nixos_secrets/config.py    | 10 +++++-----
+ .../ni/nixos-secrets/src/nixos_secrets/deploy.py    |  2 +-
+ .../nixos-secrets/src/nixos_secrets/nix/jsonify.nix |  2 +-
+ 9 files changed, 24 insertions(+), 19 deletions(-)
 
 diff --git a/nixos/modules/security/secrets.nix b/nixos/modules/security/secrets.nix
-index 027193e39c2e..71f67f5d4a68 100644
+index 71f67f5d4a68..f99471a94e16 100644
 --- a/nixos/modules/security/secrets.nix
 +++ b/nixos/modules/security/secrets.nix
-@@ -1,4 +1,5 @@
- { lib, config, ... }:
-+with lib.types;
- let
-   # A name containing only "safe" characters that we allow passing to the
-   # backends.
-@@ -15,7 +16,7 @@ let
-   # not worth it right now.
-   safeName =
-     of:
--    lib.types.addCheck lib.types.str (
-+    addCheck str (
-       s:
-       if lib.strings.match "[a-zA-Z0-9:_\\.-]*" s == null then
-         throw "Name '${toString s}' is not a valid ${of} name. Currently, only alphanumeric characters, dashes, underscores, and dots are allowed."
-@@ -28,7 +29,7 @@ let
-     description:
-     lib.mkOption {
-       inherit description;
--      type = lib.types.functionTo lib.types.pathInStore;
-+      type = functionTo pathInStore;
-       example = pkgs: pkgs.writeShellScript "example" "echo 'Hi!'";
-     };
- 
-@@ -36,18 +37,18 @@ let
-     description:
-     lib.mkOption {
-       inherit description;
--      type = lib.types.nullOr (lib.types.functionTo lib.types.pathInStore);
-+      type = nullOr (functionTo pathInStore);
-       example = pkgs: pkgs.writeShellScript "example" "echo 'Hi!'";
-       default = null;
-     };
- 
--  generatorBackendModule = lib.types.submodule (
-+  generatorBackendModule = submodule (
-     { name, ... }:
-     {
-       options = {
-         name = lib.mkOption {
-           description = "The name of the backend.";
--          type = lib.types.str;
-+          type = str;
-           default = name;
+@@ -145,13 +145,13 @@ let
+           type = path;
          };
  
-@@ -111,7 +112,7 @@ let
-         '';
- 
-         fileModule = lib.mkOption {
--          type = lib.types.deferredModule;
-+          type = deferredModule;
-           internal = true;
-           default = { };
+-        local = lib.mkOption {
++        deploy = lib.mkOption {
            description = ''
-@@ -141,7 +142,7 @@ let
- 
-         path = lib.mkOption {
-           description = "Path to the generated file; usually set by the backend";
--          type = lib.types.path;
-+          type = path;
-         };
- 
-         local = lib.mkOption {
-@@ -149,13 +150,13 @@ let
-             Files with this flag will not be included in the file list passed to
+-            Files with this flag will not be included in the file list passed to
++            Files with this flag will be included in the file list passed to
              the `deploy` script.
            '';
--          type = lib.types.bool;
-+          type = bool;
-           default = false;
+           type = bool;
+-          default = false;
++          default = true;
          };
        };
      };
+diff --git a/pkgs/by-name/ni/nixos-secrets/README.md b/pkgs/by-name/ni/nixos-secrets/README.md
+index 2c553f1c3028..336087c22e6e 100644
+--- a/pkgs/by-name/ni/nixos-secrets/README.md
++++ b/pkgs/by-name/ni/nixos-secrets/README.md
+@@ -224,7 +224,7 @@ Backends might need to perform maintenance work on the secret files on disk. Thi
  
--  generatorModule = lib.types.submodule (
-+  generatorModule = submodule (
-     { name, config, ... }:
-     let
-       backend = cfg.generatorBackends.${config.backend};
-@@ -176,7 +177,7 @@ let
-           description = ''
-             A list of prompts this generator will have at its disposal.
-           '';
--          type = lib.types.listOf lib.types.str;
-+          type = listOf str;
-           default = [ ];
-         };
+ ### Deployment
  
-@@ -185,7 +186,7 @@ let
-             A list of other generators this generator should be able to read the
-             output(s) of.
-           '';
--          type = lib.types.listOf (safeName "generator");
-+          type = listOf (safeName "generator");
-           default = [ ];
-         };
+-Backends can also provide `deploy.local` and `deploy.remote` scripts. Note that each secret file has a `local` flag that is off by default. Users can choose to disable deployment for any of their secrets by setting said flag to `true`. This might be useful (for example) when handling generators that are meant to be used as inputs to other generators, but must not have their outputs deployed right away. A backend can choose to not provide either of the scripts above.
++Backends can also provide `deploy.local` and `deploy.remote` scripts. Note that each secret file has a `deploy` flag that is on by default. Users can choose to disable deployment for any of their secrets by setting said flag to `false`. This might be useful (for example) when handling generators that are meant to be used as inputs to other generators, but must not have their outputs deployed right away. A backend can choose to not provide either of the scripts above.
  
-@@ -195,15 +196,13 @@ let
-             produce exactly these files under $out.
-           '';
-           default = { };
--          type = lib.types.attrsOf (
--            lib.types.submoduleWith {
--              modules = [ fileModule ];
--              specialArgs = {
--                inherit backend;
--                generator = config;
--              };
--            }
--          );
-+          type = attrsOf (submoduleWith {
-+            modules = [ fileModule ];
-+            specialArgs = {
-+              inherit backend;
-+              generator = config;
-+            };
-+          });
-         };
+ The names of the two scripts might give away their intended purpose. The former is meant for deploying the secrets to a system that has its system root mounted to the current machine's filesystem and will therefore receive a path to the system root as its first argument. The latter is meant for deploying to fully remote systems.
  
-         script = deferredPackage ''
-@@ -218,7 +217,7 @@ let
-         '';
+diff --git a/pkgs/by-name/ni/nixos-secrets/example/basic-config/default.nix b/pkgs/by-name/ni/nixos-secrets/example/basic-config/default.nix
+index 23ced641c493..5106a548c27d 100644
+--- a/pkgs/by-name/ni/nixos-secrets/example/basic-config/default.nix
++++ b/pkgs/by-name/ni/nixos-secrets/example/basic-config/default.nix
+@@ -8,6 +8,9 @@
+   ];
  
-         backend = lib.mkOption {
--          type = lib.types.str;
-+          type = str;
-           description = "The backend responsible for handling this secret.";
-           default = cfg.defaultGeneratorBackend;
-         };
-@@ -226,13 +225,13 @@ let
-     }
-   );
+   secrets = {
++    defaultGeneratorBackend = "plain";
++    defaultPromptBackend = "simple";
++
+     age.publicKeys = [
+       "age13ar5t7vvsssmckjhjtngy3p5y0v4k896ecjrxveql9ysu8gxhe9sdar3k3" # Host
+       "age195x33zrqzppjfnj2rjjlq3z8s64r5zlwe6rcywm9zu6agf449pmqdslyat" # Target
+@@ -27,7 +30,7 @@
  
--  promptBackendModule = lib.types.submodule (
-+  promptBackendModule = submodule (
-     { name, ... }:
-     {
-       options = {
-         name = lib.mkOption {
-           description = "The name of the backend.";
--          type = lib.types.str;
-+          type = str;
-           default = name;
-         };
+     generators.example = {
+       prompts = [ "example" ];
+-      files.example.local = true;
++      files.example.deploy = false;
+       script =
+         pkgs:
+         pkgs.writeScript "gen-example" ''
+@@ -57,7 +60,6 @@
  
-@@ -245,19 +244,19 @@ let
-     }
-   );
- 
--  promptModule = lib.types.submodule (
-+  promptModule = submodule (
-     { name, ... }:
-     {
-       options = {
-         name = lib.mkOption {
-           description = "The name generators can use to refer to this prompt.";
--          type = lib.types.str;
-+          type = str;
-           default = name;
-         };
- 
-         label = lib.mkOption {
-           description = "The label to attach to the prompt.";
--          type = lib.types.str;
-+          type = str;
-           default = name;
-         };
- 
-@@ -265,7 +264,7 @@ let
-           description = ''
-             An optional longer description of the prompted value.
-           '';
--          type = lib.types.nullOr lib.types.str;
-+          type = nullOr str;
-           default = null;
-           example = "SSH private key";
-         };
-@@ -278,7 +277,7 @@ let
-               - line: A single line of text
-               - multiline: A multiline text
-           '';
--          type = lib.types.enum [
-+          type = enum [
-             "hidden"
-             "line"
-             "multiline"
-@@ -287,7 +286,7 @@ let
-         };
- 
-         backend = lib.mkOption {
--          type = lib.types.str;
-+          type = str;
-           description = "The backend responsible for handling this prompt.";
-           default = cfg.defaultPromptBackend;
-         };
-@@ -302,7 +301,7 @@ in
-         A set of backends that handle storing and retrieving generated files.
-       '';
-       default = { };
--      type = lib.types.attrsOf generatorBackendModule;
-+      type = attrsOf generatorBackendModule;
-     };
- 
-     generators = lib.mkOption {
-@@ -313,14 +312,14 @@ in
-         input.
-       '';
-       default = { };
--      type = lib.types.attrsOf generatorModule;
-+      type = attrsOf generatorModule;
-     };
- 
-     defaultGeneratorBackend = lib.mkOption {
-       description = ''
-         The default backend to use for generators that do not specify one.
-       '';
--      type = lib.types.str;
-+      type = str;
-     };
- 
-     promptBackends = lib.mkOption {
-@@ -328,7 +327,7 @@ in
-         A set of backends that handle retrieving user inputs.
-       '';
-       default = { };
--      type = lib.types.attrsOf promptBackendModule;
-+      type = attrsOf promptBackendModule;
-     };
- 
-     prompts = lib.mkOption {
-@@ -337,14 +336,14 @@ in
-         generator backends.
-       '';
-       default = { };
--      type = lib.types.attrsOf promptModule;
-+      type = attrsOf promptModule;
-     };
- 
-     defaultPromptBackend = lib.mkOption {
-       description = ''
-         The default backend to use for prompts that do not specify one.
-       '';
--      type = lib.types.str;
-+      type = str;
-     };
+     generators.derivedPlain = {
+       dependencies = [ "derived" ];
+-      files.derived.local = true;
+       script =
+         pkgs:
+         pkgs.writeScript "gen-derived-plain" ''
+diff --git a/pkgs/by-name/ni/nixos-secrets/example/common/backend-plain.nix b/pkgs/by-name/ni/nixos-secrets/example/common/backend-plain.nix
+index 40dd4d81817d..5e335ad3ceb5 100644
+--- a/pkgs/by-name/ni/nixos-secrets/example/common/backend-plain.nix
++++ b/pkgs/by-name/ni/nixos-secrets/example/common/backend-plain.nix
+@@ -33,7 +33,6 @@ in
    };
- }
+ 
+   config.secrets = {
+-    defaultGeneratorBackend = "plain";
+     generatorBackends.plain = {
+       get = mkScript "get" ''
+         out=''${out:?} # Make shellcheck happy
+diff --git a/pkgs/by-name/ni/nixos-secrets/example/common/backend-prompt.nix b/pkgs/by-name/ni/nixos-secrets/example/common/backend-prompt.nix
+index 1f41abac112c..0b8183d653ac 100644
+--- a/pkgs/by-name/ni/nixos-secrets/example/common/backend-prompt.nix
++++ b/pkgs/by-name/ni/nixos-secrets/example/common/backend-prompt.nix
+@@ -10,7 +10,6 @@ let
+ in
+ {
+   secrets = {
+-    defaultPromptBackend = "simple";
+     promptBackends.simple.script = mkScript "prompt" ''
+       out=''${out:?} # Make shellcheck happy
+ 
+diff --git a/pkgs/by-name/ni/nixos-secrets/example/structured-ids/default.nix b/pkgs/by-name/ni/nixos-secrets/example/structured-ids/default.nix
+index f387d14fc26c..6752cbe63f04 100644
+--- a/pkgs/by-name/ni/nixos-secrets/example/structured-ids/default.nix
++++ b/pkgs/by-name/ni/nixos-secrets/example/structured-ids/default.nix
+@@ -17,6 +17,9 @@ in
+   ];
+ 
+   secrets = {
++    defaultGeneratorBackend = "plain";
++    defaultPromptBackend = "simple";
++
+     age.publicKeys = [
+       "age13ar5t7vvsssmckjhjtngy3p5y0v4k896ecjrxveql9ysu8gxhe9sdar3k3" # Host
+       "age195x33zrqzppjfnj2rjjlq3z8s64r5zlwe6rcywm9zu6agf449pmqdslyat" # Target
+@@ -41,7 +44,8 @@ in
+       };
+ 
+       prompts = [ "example" ];
+-      files.example = { };
++      files.example.deploy = false;
++
+       script =
+         pkgs:
+         pkgs.writeScript "gen-example" ''
+@@ -59,15 +63,16 @@ in
+         };
+       in
+       {
++        backend = "age";
++
+         id = {
+           group = "first";
+           name = "derived";
+         };
+ 
+-        backend = "age";
+         dependencies = [ dep ];
+-
+         files.derived = { };
++
+         script =
+           pkgs:
+           pkgs.writeScript "gen-derived" ''
+@@ -96,8 +101,8 @@ in
+         };
+ 
+         dependencies = [ dep ];
+-
+         files.derived = { };
++
+         script =
+           pkgs:
+           pkgs.writeScript "gen-derived-plain" ''
+diff --git a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/config.py b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/config.py
+index 553348bf51e1..a9ee627b869e 100644
+--- a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/config.py
++++ b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/config.py
+@@ -64,7 +64,7 @@ class SecretsGeneratorBackend:
+ @dataclass
+ class SecretsFile:
+     name: str
+-    local: bool
++    deploy: bool
+ 
+     def from_jsom(name: str, json: Any) -> Self:
+         if safe_name_regex.search(name) is None:
+@@ -72,7 +72,7 @@ class SecretsFile:
+                 f"File '{name}' does not have a valid name. Currently, only alphanumeric characters, dashes, underscores, and dots are allowed."
+             )
+ 
+-        return SecretsFile(name=name, local=json["local"])
++        return SecretsFile(name=name, deploy=json["deploy"])
+ 
+ 
+ @dataclass
+@@ -174,7 +174,7 @@ class SecretsConfig:
+     def files_for_backend(
+         self: Self,
+         backend: SecretsGeneratorBackend,
+-        no_local: bool = False,
++        deployed_only: bool = False,
+     ) -> List[tuple[str, str]]:
+         files = []
+         for generator in self.generators.values():
+@@ -182,8 +182,8 @@ class SecretsConfig:
+                 continue
+ 
+             for file in generator.files.values():
+-                # Checks that no_local implies !file.local
+-                if not no_local or no_local and not file.local:
++                # Checks that deployed_only implies file.deploy
++                if not deployed_only or deployed_only and file.deploy:
+                     files.append((generator.name, file.name))
+ 
+         return files
+diff --git a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/deploy.py b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/deploy.py
+index 630ce0d7b778..f4d9c33604d1 100644
+--- a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/deploy.py
++++ b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/deploy.py
+@@ -10,7 +10,7 @@ def deploy(args: SecretsArgs, config: SecretsConfig):
+     print(f"Running deploy scripts for {len(config.generatorBackends)} backends:")
+ 
+     for backend in config.generatorBackends.values():
+-        files = config.files_for_backend(backend, no_local=True)
++        files = config.files_for_backend(backend, deployed_only=True)
+ 
+         if not files:
+             print(f"- Skipping '{backend.name}' (no files to deploy)")
+diff --git a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/nix/jsonify.nix b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/nix/jsonify.nix
+index 8004918441c7..21a0a5907d44 100644
+--- a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/nix/jsonify.nix
++++ b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/nix/jsonify.nix
+@@ -147,7 +147,7 @@ else
+         files = lib.mapAttrs' (_: file: {
+           inherit (file) name;
+           value = {
+-            inherit (file) local;
++            inherit (file) deploy;
+           };
+         }) generator.files;
+       };
