@@ -1,15 +1,15 @@
-From: "tuxy" <tuxy@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2026-07-19 -> 0-unstable-2026-07-27
-Date: Wed, 29 Jul 2026 04:39:16 +0000
-Message-ID: <546958.c5113308995@nixpkgs.nixlore.dev>
-In-Reply-To: <546958@nixpkgs.nixlore.dev>
-References: <546958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.exllamav3: 1.1.0 -> 1.2.1
+Date: Wed, 29 Jul 2026 04:39:17 +0000
+Message-ID: <546812.merged.1785299957@nixpkgs.nixlore.dev>
+In-Reply-To: <546812@nixpkgs.nixlore.dev>
+References: <546812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546958#issuecomment-5113308995
-X-GitHub-Login: tuxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546812
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as a7f9ed0629b798214bea1187a165dbede22de8af.
