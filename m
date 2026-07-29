@@ -1,15 +1,17 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ceph
-Date: Wed, 29 Jul 2026 11:52:13 +0000
-Message-ID: <542206.c5117351136@nixpkgs.nixlore.dev>
-In-Reply-To: <542206@nixpkgs.nixlore.dev>
-References: <542206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine-staging: 11.12 -> 11.14
+Date: Wed, 29 Jul 2026 12:14:24 +0000
+Message-ID: <542170.r4807977781@nixpkgs.nixlore.dev>
+In-Reply-To: <542170@nixpkgs.nixlore.dev>
+References: <542170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542206#issuecomment-5117351136
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542170#pullrequestreview-4807977781
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created an issue about scipy: https://github.com/NixOS/nixpkgs/issues/547063
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
