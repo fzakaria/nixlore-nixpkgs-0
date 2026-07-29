@@ -1,60 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.simple-parsing: 0.1.8 -> 0.1.9
-Date: Wed, 29 Jul 2026 19:23:05 +0000
-Message-ID: <547179.patch.624345a49ec2@nixpkgs.nixlore.dev>
-In-Reply-To: <547179@nixpkgs.nixlore.dev>
-References: <547179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark: 16.6.0 -> 16.8.9
+Date: Wed, 29 Jul 2026 19:23:48 +0000
+Message-ID: <547161.c5122502976@nixpkgs.nixlore.dev>
+In-Reply-To: <547161@nixpkgs.nixlore.dev>
+References: <547161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547179/commits/624345a49ec2969d1aa6329358483d8a0ffc13a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547161#issuecomment-5122502976
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/simple-parsing/default.nix        | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/simple-parsing/default.nix b/pkgs/development/python-modules/simple-parsing/default.nix
-index 115473b31b5c..79057050a5cc 100644
---- a/pkgs/development/python-modules/simple-parsing/default.nix
-+++ b/pkgs/development/python-modules/simple-parsing/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   pythonAtLeast,
-@@ -27,14 +28,15 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "simple-parsing";
--  version = "0.1.8";
-+  version = "0.1.9";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "lebrice";
-     repo = "SimpleParsing";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Nsr+I+BoVxockRGQAjG+ushRQ4CtWgkHrg5aVorSrvw=";
-+    hash = "sha256-tSQgyxJ0INGQkmqRmzVgKwBd/JXr3OTecdNSfc9Nf94=";
-   };
- 
-   build-system = [
-@@ -67,6 +69,12 @@ buildPythonPackage (finalAttrs: {
- 
-   pytestFlags = [ "--benchmark-disable" ];
- 
-+  preCheck =
-+    # Prevents 'Fatal Python error: Aborted' on darwin during checkPhase
-+    lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      export MPLBACKEND="Agg"
-+    '';
-+
-   disabledTests = [
-     # AssertionError
-     # https://github.com/lebrice/SimpleParsing/issues/338
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547161`
+Commit: `24486305643327545ca833fd34e64d4945818ab7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mark
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mark
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- mark
+
+---
+
+mark
+<pre>Building subPackage ./markdown
+Building subPackage ./mermaid
+Building subPackage ./metadata
+Building subPackage ./page
+Building subPackage ./parser
+Building subPackage ./renderer
+Building subPackage ./stdlib
+Building subPackage ./transformer
+Building subPackage ./types
+Building subPackage ./util
+Building subPackage ./vfs
+Running phase: checkPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;checkPhase&quot; }
+panic: open /etc/protocols: operation not permitted
+
+goroutine 1 [running]:
+modernc.org/libc/honnef.co/go/netdb.init.0()
+	/nix/var/nix/builds/nix-17801-1461020979/source/vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go:700 +0x5ac
+FAIL	github.com/kovetskiy/mark/v16	0.446s
+FAIL</pre>
