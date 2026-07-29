@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wtp: init at 2.10.3
-Date: Mon, 27 Jul 2026 23:50:32 +0000
-Message-ID: <539946.c5098146756@nixpkgs.nixlore.dev>
-In-Reply-To: <539946@nixpkgs.nixlore.dev>
-References: <539946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.hashicorp.terraform: 2.39.3 -> 2.40.0
+Date: Wed, 29 Jul 2026 08:00:42 +0000
+Message-ID: <540019.merged.1785312042@nixpkgs.nixlore.dev>
+In-Reply-To: <540019@nixpkgs.nixlore.dev>
+References: <540019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539946#issuecomment-5098146756
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540019
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7309
+Merged into master as 297d57f3a3407e4bdfa1dc02ae10fe37762deca8.
