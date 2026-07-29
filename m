@@ -1,15 +1,15 @@
-From: "ggirol-rc" <ggirol-rc@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6.qtwebengine: don't build with sanitizer on
-Date: Wed, 29 Jul 2026 09:18:45 +0000
-Message-ID: <546987.c5115641699@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 09:20:06 +0000
+Message-ID: <546987.c5115659045@nixpkgs.nixlore.dev>
 In-Reply-To: <546987@nixpkgs.nixlore.dev>
 References: <546987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546987#issuecomment-5115641699
-X-GitHub-Login: ggirol-rc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546987#issuecomment-5115659045
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A colleague has attempted to determine this for about a day and failed. notably without debug symbols it's quite difficult.
+It should be possible to build locally with debug symbols, it's disabled because the debug symbols are massive and exceed Hydra's output limit.
