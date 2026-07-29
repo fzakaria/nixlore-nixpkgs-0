@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lessc: 4.7.0 -> 4.8.1
-Date: Wed, 29 Jul 2026 01:13:56 +0000
-Message-ID: <546902.patch.d4467aa625c2@nixpkgs.nixlore.dev>
-In-Reply-To: <546902@nixpkgs.nixlore.dev>
-References: <546902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] silverbullet: build from source
+Date: Wed, 29 Jul 2026 01:16:31 +0000
+Message-ID: <546903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546902/commits/d4467aa625c20cd4543c2d08753ab4a66cd043fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546903
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lessc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #521289.
 
-diff --git a/pkgs/by-name/le/lessc/package.nix b/pkgs/by-name/le/lessc/package.nix
-index 9fd16beb68a8..ddb0b1585608 100644
---- a/pkgs/by-name/le/lessc/package.nix
-+++ b/pkgs/by-name/le/lessc/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lessc";
--  version = "4.7.0";
-+  version = "4.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "less";
-     repo = "less.js";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-j0RfzD7wfpscbHQJQyypvOF729D5a7uGoEFY7KToS14=";
-+    hash = "sha256-dAp0I4Zwf7kziH6iYg2lrjPAehurDn/emKkC5vSWDLg=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/546903
+base-commit: 550b2854491edb0dde989c14cb092bb5ac28d3e1
