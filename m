@@ -1,43 +1,36 @@
 From: "Chloe A" <chloe@sapphic.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] chiri: 0.9.1 -> 0.9.2
-Date: Wed, 29 Jul 2026 15:13:33 +0000
-Message-ID: <547118.patch.2865ba2c725b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] chiri: migrate pnpm fetcher to version 4
+Date: Wed, 29 Jul 2026 15:13:34 +0000
+Message-ID: <547118.patch.21dd6ba2642c@nixpkgs.nixlore.dev>
 In-Reply-To: <547118@nixpkgs.nixlore.dev>
 References: <547118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547118/commits/2865ba2c725b66ff79956d87d69db4eacbccd055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547118/commits/21dd6ba2642cb02716df412233aab917deb29806
 X-GitHub-Login: SapphoSys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 46a5133dec2422c5b5392e40a32fa6bad2252c12)
+Backport only the Chiri portion of upstream commit 936870572e980ba434821e847f3c50406478c8b9. The upstream commit is treewide; the unrelated package changes are intentionally not included here.
+
+(cherry picked from commit 936870572e980ba434821e847f3c50406478c8b9)
 ---
- pkgs/by-name/ch/chiri/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ch/chiri/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ch/chiri/package.nix b/pkgs/by-name/ch/chiri/package.nix
-index b0ad9f5a174b..86cc50a708bb 100644
+index 86cc50a708bb..ffa912d6876d 100644
 --- a/pkgs/by-name/ch/chiri/package.nix
 +++ b/pkgs/by-name/ch/chiri/package.nix
-@@ -41,16 +41,16 @@ rustPlatform.buildRustPackage (
-   in
-   {
-     pname = "chiri";
--    version = "0.9.1";
-+    version = "0.9.2";
- 
-     src = fetchFromGitHub {
-       owner = "chiriapp";
-       repo = "chiri";
-       tag = "app-v${finalAttrs.version}";
--      hash = "sha256-rkkyp36EIfvD0DXq0Tn+uLS/cBtgGk4x4sVkppTDaLg=";
-+      hash = "sha256-zBv/egEvmsZXklhKtN5fd2DOKH+UWcaGUUkFxz0G+JI=";
-     };
- 
--    cargoHash = "sha256-nSK4oyaW+chFHKrCI80d9785UsqBlX8YAdU26b/aa0s=";
-+    cargoHash = "sha256-69r9ILhSov7A9zdWcPphGMXur/8lYyZYo7qSGPW9IzM=";
- 
+@@ -55,8 +55,8 @@ rustPlatform.buildRustPackage (
      pnpmDeps = fetchPnpmDeps {
        inherit (finalAttrs) pname version src;
+       pnpm = pnpm-patched;
+-      hash = "sha256-dxfoo5Ajjt7zUsdQojXhePHp0K2itpdjequvGqqnZ7k=";
+-      fetcherVersion = 3;
++      hash = "sha256-1S1XR/E611LGivXpIK0kvkvXWPNqDzvFKPT7a1Qu1zg=";
++      fetcherVersion = 4;
+     };
+ 
+     nativeBuildInputs = [
