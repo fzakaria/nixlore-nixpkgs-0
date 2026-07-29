@@ -1,17 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: 0.19.6 -> 0.19.7
-Date: Wed, 29 Jul 2026 19:05:58 +0000
-Message-ID: <546871.r4811984354@nixpkgs.nixlore.dev>
-In-Reply-To: <546871@nixpkgs.nixlore.dev>
-References: <546871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq2: make Java classpath deterministic
+Date: Wed, 29 Jul 2026 19:06:27 +0000
+Message-ID: <546683.rc3677309680@nixpkgs.nixlore.dev>
+In-Reply-To: <546683.rc3676337644@nixpkgs.nixlore.dev>
+References: <546683@nixpkgs.nixlore.dev> <546683.rc3676337644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546871#pullrequestreview-4811984354
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546683#discussion_r3677309680
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bi/bisq2/package.nix b/pkgs/by-name/bi/bisq2/package.nix
+> @@ -151,6 +161,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      mkdir -p $out/lib $out/bin
+>      cp -r opt/bisq2/lib/app $out/lib
+>  
+> +    export classpath=$(ls -1 $out/lib/app/ | grep -v desktop-app-launcher.jar | sort | sed -e 's/^/@out@\/lib\/app\//g' | tr '\n' ':')
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Ah, my mind slipped past the `-v` in the grep
