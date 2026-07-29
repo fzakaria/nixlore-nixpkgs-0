@@ -1,24 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-notifier: rename from pynotifier
-Date: Wed, 29 Jul 2026 19:11:11 +0000
-Message-ID: <546311.rc3677342347@nixpkgs.nixlore.dev>
-In-Reply-To: <546311.rc3676974062@nixpkgs.nixlore.dev>
-References: <546311@nixpkgs.nixlore.dev> <546311.rc3676974062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfrida-core: 17.16.0 -> 17.16.4
+Date: Wed, 29 Jul 2026 19:13:50 +0000
+Message-ID: <546285.c5122407677@nixpkgs.nixlore.dev>
+In-Reply-To: <546285@nixpkgs.nixlore.dev>
+References: <546285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546311#discussion_r3677342347
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546285#issuecomment-5122407677
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -498,6 +498,7 @@ mapAliases {
->    PyMVGLive = throw "'PyMVGLive' has been renamed to/replaced by 'pymvglive'"; # Converted to throw 2025-10-29
->    pymyq = throw "'pymyq' has been renamed to/replaced by 'python-myq'"; # Converted to throw 2025-10-29
->    pymystem3 = throw "'pymystem3' has been removed because it is broken and unmaintained"; # Added 2026-04-19
-> +  pynotifier = py-notifier; # Added 2026-07-27
+@nilathedragon wants to merge this PR.
 
-That was my previous go-to, but apparently aliases in this are converted on a schedule 
- 
-* https://github.com/NixOS/nixpkgs/issues/493853
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nilathedragon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nilathedragon is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
