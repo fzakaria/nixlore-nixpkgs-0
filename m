@@ -1,42 +1,17 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.unidiff: 0.7.5 -> 1.0.0
-Date: Wed, 29 Jul 2026 16:41:00 +0000
-Message-ID: <547143.patch.154b6af46866@nixpkgs.nixlore.dev>
-In-Reply-To: <547143@nixpkgs.nixlore.dev>
-References: <547143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-07-10 -> 0-unstable-2026-07-21
+Date: Wed, 29 Jul 2026 16:44:42 +0000
+Message-ID: <547134.r4810774047@nixpkgs.nixlore.dev>
+In-Reply-To: <547134@nixpkgs.nixlore.dev>
+References: <547134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547143/commits/154b6af468667d7f84b4b465180f68b4cc441c63
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547134#pullrequestreview-4810774047
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/matiasb/python-unidiff/raw/v1.0.0/HISTORY
-https://github.com/matiasb/python-unidiff/releases/tag/v1.0.0
+Approved.
 
-they migrated to pyproject.toml, but no change is needed on our end ^^
----
- pkgs/development/python-modules/unidiff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/unidiff/default.nix b/pkgs/development/python-modules/unidiff/default.nix
-index f3babe48eb5c..f70534eed63f 100644
---- a/pkgs/development/python-modules/unidiff/default.nix
-+++ b/pkgs/development/python-modules/unidiff/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "unidiff";
--  version = "0.7.5";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    sha256 = "2e5f0162052248946b9f0970a40e9e124236bf86c82b70821143a6fc1dea2574";
-+    sha256 = "sha256-Xl1c+rLcmL6Bm3R0erfZ9a+GlTaeyHELk/mrDwrmpEk=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
