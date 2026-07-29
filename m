@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdown-link-check: 3.14.2 -> 3.15.0
-Date: Wed, 29 Jul 2026 20:22:54 +0000
-Message-ID: <547030.merged.1785356574@nixpkgs.nixlore.dev>
-In-Reply-To: <547030@nixpkgs.nixlore.dev>
-References: <547030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mokuro: 0.2.4 -> 0.2.5
+Date: Wed, 29 Jul 2026 20:25:32 +0000
+Message-ID: <547033.merged.1785356732@nixpkgs.nixlore.dev>
+In-Reply-To: <547033@nixpkgs.nixlore.dev>
+References: <547033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547033
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f17f342be39fe38645413e3f87cebd900db3cfa.
+Merged into master as 51212910c91b05cd0c689486d19e0e62907a7290.
