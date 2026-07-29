@@ -1,53 +1,60 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dvdisaster: fix build
-Date: Wed, 29 Jul 2026 22:01:38 +0000
-Message-ID: <547223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dvdisaster: fix build
+Date: Wed, 29 Jul 2026 22:01:39 +0000
+Message-ID: <547223.patch.2a44e80177c5@nixpkgs.nixlore.dev>
+In-Reply-To: <547223@nixpkgs.nixlore.dev>
+References: <547223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547223/commits/2a44e80177c56dee9acb875a451805b1a16316d0
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `util-linux` to `nativeBuildInputs` so `flock`, used by the pl6 regression test suite, is available - tests were failing because of this.
+Add util-linux to nativeBuildInputs so the flock(1) used by the pl6
+regression test suite (regtest/common.bash) is available; without it
+every locked_print emitted "flock: command not found".
 
-Also capped the test suite's `MAX_JOBS` to `4` in `checkPhase`. Upstream defaults it to `nproc`, which piles too many large test images into `$TMP` and exhausts disk, causing spurious test failures.
+Cap the test suite's MAX_JOBS to 4 in checkPhase. Upstream defaults it
+to nproc (16 on Hydra), which piles too many large test images into
+$TMP and exhausts disk, causing spurious rs02/rs03i failures.
 
 Fixes #542317
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 4.8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547223
-base-commit: feefbbb3ef02633f0e8c256aa89b1423db729ae7
+ pkgs/by-name/dv/dvdisaster/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/dv/dvdisaster/package.nix b/pkgs/by-name/dv/dvdisaster/package.nix
+index 55881bdbea47..ce7cc41236e9 100644
+--- a/pkgs/by-name/dv/dvdisaster/package.nix
++++ b/pkgs/by-name/dv/dvdisaster/package.nix
+@@ -5,6 +5,7 @@
+   gettext,
+   pkg-config,
+   which,
++  util-linux,
+   glib,
+   gtk3,
+   wrapGAppsHook3,
+@@ -27,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gettext
+     pkg-config
+     which
++    util-linux
+     wrapGAppsHook3
+   ];
+ 
+@@ -69,7 +71,9 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail /dev/shm "$TMP/log" \
+       --replace-fail /var/tmp "$TMP"
+ 
+-    ./runtests.sh
++    # Cap parallelism: upstream defaults MAX_JOBS to nproc (16 on Hydra),
++    # which piles too many large test images into $TMP and exhausts disk.
++    MAX_JOBS=4 ./runtests.sh
+ 
+     popd
+     runHook postCheck
