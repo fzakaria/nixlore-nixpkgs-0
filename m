@@ -1,32 +1,38 @@
 From: "prescientmoon" <git@moonythm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] nixos-vars: improve phrasing a bit
-Date: Wed, 29 Jul 2026 18:52:14 +0000
-Message-ID: <547171.patch.fea0c563b81f@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] nixos-vars: enlarge the code snippet explaining how to write a generator backend
+Date: Wed, 29 Jul 2026 18:52:15 +0000
+Message-ID: <547171.patch.44abd4e0eb29@nixpkgs.nixlore.dev>
 In-Reply-To: <547171@nixpkgs.nixlore.dev>
 References: <547171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/fea0c563b81f391c20095441af4c3658878bae3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171/commits/44abd4e0eb294dfe7a2e261de1862bd37b03a3c5
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will squash this eventually...
 ---
- nixos/modules/security/vars.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ni/nixos-vars/README.md | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/nixos/modules/security/vars.nix b/nixos/modules/security/vars.nix
-index 55a40208a4f8..358e55a28d8b 100644
---- a/nixos/modules/security/vars.nix
-+++ b/nixos/modules/security/vars.nix
-@@ -298,7 +298,7 @@ in
+diff --git a/pkgs/by-name/ni/nixos-vars/README.md b/pkgs/by-name/ni/nixos-vars/README.md
+index 1c62dc14f9e7..010c1f62e53e 100644
+--- a/pkgs/by-name/ni/nixos-vars/README.md
++++ b/pkgs/by-name/ni/nixos-vars/README.md
+@@ -178,7 +178,15 @@ Generator backends are specified in a similar manner to prompt backends:
  
-     generators = lib.mkOption {
-       description = ''
--        A set of generators that each are expected to produce a set of files
-+        A set of generators that are each expected to produce a set of files
-         under a directory. Generators can produce files using a script,
-         possibly referencing values produced by other generators and user
-         input.
+ ```nix
+ {
++  # For a full example, see the example directory
+   vars.generatorBackends.plain = {
++    get =
++      pkgs:
++      pkgs.writeScript "vars-plain-get" ''
++        #!/bin/sh
++        export PATH="${lib.makeBinPath [ pkgs.coreutils ]}"
++        cat /var/lib/nixos-vars-plain/generators/"$1"/files/"$2" > "$out"
++      '';
+     # ...
+   };
+ }
