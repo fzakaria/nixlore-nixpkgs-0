@@ -1,27 +1,49 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sweet-nova: fix version, use finalAttrs
-Date: Wed, 29 Jul 2026 14:42:19 +0000
-Message-ID: <546502.rc3675337396@nixpkgs.nixlore.dev>
-In-Reply-To: <546502.rc3671733166@nixpkgs.nixlore.dev>
-References: <546502@nixpkgs.nixlore.dev> <546502.rc3671733166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scverse-misc: 0.1.2 -> 0.1.3
+Date: Wed, 29 Jul 2026 15:10:10 +0000
+Message-ID: <546119.c5119730982@nixpkgs.nixlore.dev>
+In-Reply-To: <546119@nixpkgs.nixlore.dev>
+References: <546119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546502#discussion_r3675337396
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546119#issuecomment-5119730982
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/sweet-nova/package.nix b/pkgs/by-name/sw/sweet-nova/package.nix
-> @@ -5,14 +5,14 @@
-> [...]
-> +  version = "6.0";
->  
->    src = fetchFromGitHub {
->      owner = "EliverLara";
->      repo = "Sweet";
-> -    rev = "6e82150d7c3bb1e30ed9bd64de4d2ddd8e113205";
-> +    rev = "v${finalAttrs.version}";
->      hash = "sha256-vy4SO1j4y/cUmbQJNqW1/EPJljEtaRrigYIg4yMKXr4=";
+## `nixpkgs-review` result
 
-I think that when I built this, it was just pulling the cached source from [cache.nixos.org](https://cache.nixos.org).  It actually doesn't build when it pulls v6.0 because the KDE theme (which is what this package is for) exists as its own branch (`nova`) that is actively maintained.  It looks like it diverged  from the master branch a long time ago ([comparison](https://github.com/EliverLara/Sweet/compare/nova...master)).  Actually, it looks like it diverged before the first versioned tag in 2019.  I'm gonna just give it the 0 prefix to solve the version issue, but I'm not sure how this really *should* be treated.  I'll keep `finalAttrs`, though.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546119`
+Commit: `666e5e5da7e8360fb297dc6bdbbeb877eb4a45fe`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.scanpy
+- python314Packages.scanpy
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.scverse-misc
+- python314Packages.scverse-misc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.scverse-misc
+- python314Packages.scverse-misc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.scverse-misc
+- python314Packages.scverse-misc
