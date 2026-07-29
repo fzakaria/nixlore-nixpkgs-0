@@ -1,32 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] himalaya: 1.2.0 -> 2.0.0
-Date: Wed, 29 Jul 2026 17:10:52 +0000
-Message-ID: <545940.c5121100431@nixpkgs.nixlore.dev>
-In-Reply-To: <545940@nixpkgs.nixlore.dev>
-References: <545940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espanso: 2.3.0 -> 2.4.0
+Date: Wed, 29 Jul 2026 17:14:04 +0000
+Message-ID: <545633.merged.1785345244@nixpkgs.nixlore.dev>
+In-Reply-To: <545633@nixpkgs.nixlore.dev>
+References: <545633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545940#issuecomment-5121100431
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545633
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 545940`
-Commit: `8bf62cf4a73fd57e53d0a2c3f1550c7d097ec775`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- himalaya
-- nixpkgs-manual
+Merged into master as 329fcde9257ed46b1e68dda72111f170262c3349.
