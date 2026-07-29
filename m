@@ -1,46 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shopware-cli: 0.16.8 -> 0.16.10
-Date: Wed, 29 Jul 2026 09:27:58 +0000
-Message-ID: <547025.patch.f5c324a2feac@nixpkgs.nixlore.dev>
-In-Reply-To: <547025@nixpkgs.nixlore.dev>
-References: <547025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.{cached-property,py-evm,web3}: fix Python 3.14 build
+Date: Wed, 29 Jul 2026 09:28:23 +0000
+Message-ID: <547026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547025/commits/f5c324a2feac28a160988f6174c6f8b718a72b3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547026
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shopware-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- python3Packages.cached-property: fix Python 3.14 build
+- python3Packages.py-evm: enable Python 3.14 build
+- python3Packages.web3: fix Python 3.14 build
 
-diff --git a/pkgs/by-name/sh/shopware-cli/package.nix b/pkgs/by-name/sh/shopware-cli/package.nix
-index d9bb0f22b468..f359db5685ee 100644
---- a/pkgs/by-name/sh/shopware-cli/package.nix
-+++ b/pkgs/by-name/sh/shopware-cli/package.nix
-@@ -11,12 +11,12 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "shopware-cli";
--  version = "0.16.8";
-+  version = "0.16.10";
-   src = fetchFromGitHub {
-     repo = "shopware-cli";
-     owner = "shopware";
-     tag = finalAttrs.version;
--    hash = "sha256-PSgtcPEe14+fIJZIDAxbUsuezizQwi2pbBg8dDXNhAQ=";
-+    hash = "sha256-CVhzHoEMiR3t62CyMwUiKnTOrJoD0BLST985M86YTIY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
-     dart-sass
-   ];
- 
--  vendorHash = "sha256-e4VDsjRtgL0wca/gZfmAwMW53FKrAXHfnu2zUTgnpc4=";
-+  vendorHash = "sha256-SaNTxH2H+XtsnAvXF+CvVA3N5C+dP26VjJU4rxLO5Bk=";
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd shopware-cli \
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547026
+base-commit: 8006a13b0fb4fb715fe46012651716e1a361d375
