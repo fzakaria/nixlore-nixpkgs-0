@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustdesk-server: 1.1.14 -> 1.1.16
-Date: Wed, 29 Jul 2026 06:17:03 +0000
-Message-ID: <479340.merged.1785305823@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 06:18:09 +0000
+Message-ID: <479340.c5113949112@nixpkgs.nixlore.dev>
 In-Reply-To: <479340@nixpkgs.nixlore.dev>
 References: <479340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479340
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479340#issuecomment-5113949112
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8b853d42d9d5bd43af41804314987bc2c06b0b5.
+Successfully created backport PR for `release-26.05`:
+- #546973
