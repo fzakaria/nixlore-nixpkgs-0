@@ -1,54 +1,54 @@
 From: =?utf-8?q?Marijan_Petri=C4=8Devi=C4=87?= <marijan.petricevic94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.s3transfer: 0.16.0 -> 0.19.2
-Date: Wed, 29 Jul 2026 22:54:10 +0000
-Message-ID: <547241.patch.be90473d1fc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.botocore: 1.42.31 -> 1.43.56
+Date: Wed, 29 Jul 2026 22:54:11 +0000
+Message-ID: <547241.patch.4b2180227895@nixpkgs.nixlore.dev>
 In-Reply-To: <547241@nixpkgs.nixlore.dev>
 References: <547241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547241/commits/be90473d1fc09876cda7c9629b5fadc1d0ff56ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547241/commits/4b21802278956cb6c394c55c1fec37bdcd0357dd
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/s3transfer/default.nix            | 12 ++++++------
+ pkgs/development/python-modules/botocore/default.nix | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/s3transfer/default.nix b/pkgs/development/python-modules/s3transfer/default.nix
-index 37b16612de83..2d3c337bdf1c 100644
---- a/pkgs/development/python-modules/s3transfer/default.nix
-+++ b/pkgs/development/python-modules/s3transfer/default.nix
-@@ -8,16 +8,16 @@
-   setuptools,
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index 706731f2dcf4..df449675e9a3 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -18,16 +18,16 @@
+   pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "s3transfer";
--  version = "0.16.0";
-+  version = "0.19.2";
+   pname = "botocore";
+-  version = "1.42.31"; # N.B: if you change this, change boto3 and awscli to a matching version
++  version = "1.43.56"; # N.B: if you change this, change boto3 and awscli to a matching version
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "boto";
-     repo = "s3transfer";
+     repo = "botocore";
 -    tag = version;
--    hash = "sha256-dpDlsZtLjd6r4kLkIDPG6ZPFFs6/4elYiHk2HDpa9+4=";
+-    hash = "sha256-avuv1uXKMeSr3SL+BI9XW8tDCQM/dlXFn590di3S03k=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-BOK8kfTdxM6CInouXrBsQf4/zgL3l/A+VElh1VJj4mA=";
++    hash = "sha256-Z0KbNZ9Kyl70vyKVLWT46bHaE5e/k0LKDvGQRLf+pXY=";
    };
  
-   build-system = [
-@@ -51,8 +51,8 @@ buildPythonPackage rec {
+   postPatch = ''
+@@ -66,8 +66,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Library for managing Amazon S3 transfers";
-     homepage = "https://github.com/boto/s3transfer";
--    changelog = "https://github.com/boto/s3transfer/blob/${src.tag}/CHANGELOG.rst";
-+    changelog = "https://github.com/boto/s3transfer/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+     description = "Low-level interface to a growing number of Amazon Web Services";
+     homepage = "https://github.com/boto/botocore";
+-    changelog = "https://github.com/boto/botocore/blob/${src.tag}/CHANGELOG.rst";
++    changelog = "https://github.com/boto/botocore/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
      license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ nickcao ];
+     maintainers = with lib.maintainers; [ anthonyroussel ];
    };
 -}
 +})
