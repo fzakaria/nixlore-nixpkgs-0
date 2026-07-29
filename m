@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "xoconoch" <xoconoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cooper-hewitt: fix version
-Date: Wed, 29 Jul 2026 01:36:17 +0000
-Message-ID: <546485.merged.1785288977@nixpkgs.nixlore.dev>
-In-Reply-To: <546485@nixpkgs.nixlore.dev>
-References: <546485@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tailscale 26.05
+Date: Wed, 29 Jul 2026 02:43:24 +0000
+Message-ID: <546129.c5112189187@nixpkgs.nixlore.dev>
+In-Reply-To: <546129@nixpkgs.nixlore.dev>
+References: <546129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546485
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546129#issuecomment-5112189187
+X-GitHub-Login: xoconoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6551eb4f976ad46b15a56c7ca02ae0e7937d910.
+Then maybe it should be a policy to not backport before confirming it actually builds. Not to be too harsh, but isn't that like the whole point of the stable release?
