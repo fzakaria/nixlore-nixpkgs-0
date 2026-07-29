@@ -1,19 +1,15 @@
-From: "alemonmk" <alemonmk@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openapi-generator-cli: 7.22.0 -> 7.24.0
-Date: Wed, 29 Jul 2026 06:39:33 +0000
-Message-ID: <544044.r4804795716@nixpkgs.nixlore.dev>
-In-Reply-To: <544044@nixpkgs.nixlore.dev>
-References: <544044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-bin-unwrapped: 12.15.2 -> 12.16.2
+Date: Wed, 29 Jul 2026 07:38:45 +0000
+Message-ID: <543788.c5114594987@nixpkgs.nixlore.dev>
+In-Reply-To: <543788@nixpkgs.nixlore.dev>
+References: <543788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544044#pullrequestreview-4804795716
-X-GitHub-Login: alemonmk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543788#issuecomment-5114594987
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: alemonmk <alemonmk@users.noreply.github.com>
+Please see https://github.com/NixOS/nixpkgs/pull/539905, no need for duplicates.
