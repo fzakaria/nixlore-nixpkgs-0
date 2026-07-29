@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fstar: fix build of z3-4.8.5 after setuptool update
-Date: Wed, 29 Jul 2026 03:34:10 +0000
-Message-ID: <545244.merged.1785296050@nixpkgs.nixlore.dev>
-In-Reply-To: <545244@nixpkgs.nixlore.dev>
-References: <545244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csharp: write install.Lock into $out
+Date: Wed, 29 Jul 2026 07:49:46 +0000
+Message-ID: <545237.r4805370971@nixpkgs.nixlore.dev>
+In-Reply-To: <545237@nixpkgs.nixlore.dev>
+References: <545237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545244
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545237#pullrequestreview-4805370971
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b5ba0ebf6f640c01a74730c6feb0e25eaf297d5.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
