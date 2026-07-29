@@ -1,42 +1,34 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mender-artifact: init at 4.2.0
-Date: Tue, 28 Jul 2026 17:33:30 +0000
-Message-ID: <482741.rc3667834661@nixpkgs.nixlore.dev>
-In-Reply-To: <482741.rc2814285136@nixpkgs.nixlore.dev>
-References: <482741@nixpkgs.nixlore.dev> <482741.rc2814285136@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 11:31:49 +0000
+Message-ID: <482741.c5117153339@nixpkgs.nixlore.dev>
+In-Reply-To: <482741@nixpkgs.nixlore.dev>
+References: <482741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482741#discussion_r3667834661
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482741#issuecomment-5117153339
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mender-artifact/package.nix b/pkgs/by-name/me/mender-artifact/package.nix
+## `nixpkgs-review` result
 
-If you were talking about the vendorHash = null line, then the answer is it is needed. If you removed, you get this error.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-error:
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
+Command: `nixpkgs-review pr 482741`
+Commit: `3661a37541778307b849941ba6e975bbae41f679`
 
-       … while evaluating derivation 'mender-artifact-4.3.0'
-         whose name attribute is located at /home/sean/personal-repos/nixpkgs-contrib/add-mender-artifact/pkgs/stdenv/generic/make-derivation.nix:536:13
+---
+### `x86_64-linux`
 
-       … while evaluating attribute 'configurePhase' of derivation 'mender-artifact-4.3.0'
-         at /home/sean/personal-repos/nixpkgs-contrib/add-mender-artifact/pkgs/build-support/go/module.nix:245:7:
-          244|
-          245|       configurePhase =
-             |       ^
-          246|         args.configurePhase or (
+  :white_check_mark: 1 package built:
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+- mender-artifact
 
-       error: buildGoModule: vendorHash is missing
+---
+### `aarch64-linux`
 
-```
+  :white_check_mark: 1 package built:
+
+- mender-artifact
