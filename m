@@ -1,17 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kikit: fix for zone duplication
-Date: Wed, 29 Jul 2026 11:40:15 +0000
-Message-ID: <546688.r4807641851@nixpkgs.nixlore.dev>
-In-Reply-To: <546688@nixpkgs.nixlore.dev>
-References: <546688@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_paperless-ngx_2.20.15_=E2=86=92_3.0.4?=
+Date: Wed, 29 Jul 2026 11:40:24 +0000
+Message-ID: <546990.closed.1785325224@nixpkgs.nixlore.dev>
+In-Reply-To: <546990@nixpkgs.nixlore.dev>
+References: <546990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546688#pullrequestreview-4807641851
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546990
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Closed.
