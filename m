@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerdctl: 2.3.4 -> 2.3.5
-Date: Wed, 29 Jul 2026 05:33:15 +0000
-Message-ID: <546968.patch.3bd04e849dfb@nixpkgs.nixlore.dev>
-In-Reply-To: <546968@nixpkgs.nixlore.dev>
-References: <546968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 34.0.10 -> 35.1.0
+Date: Wed, 29 Jul 2026 05:33:46 +0000
+Message-ID: <546815.c5113645427@nixpkgs.nixlore.dev>
+In-Reply-To: <546815@nixpkgs.nixlore.dev>
+References: <546815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546968/commits/3bd04e849dfb34b54dc85713d0a68dd814d1e763
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546815#issuecomment-5113645427
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nerdctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#546815](https://github.com/NixOS/nixpkgs/pull/546815)
 
-diff --git a/pkgs/by-name/ne/nerdctl/package.nix b/pkgs/by-name/ne/nerdctl/package.nix
-index 0d1ef1201caf..027c35db6de4 100644
---- a/pkgs/by-name/ne/nerdctl/package.nix
-+++ b/pkgs/by-name/ne/nerdctl/package.nix
-@@ -14,16 +14,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nerdctl";
--  version = "2.3.4";
-+  version = "2.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = "nerdctl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qg00iJUVCzza6ppd5ut7YLA97YYfwXSw+0O+yNHZUN8=";
-+    hash = "sha256-4t6yyoFnYm5rGNw8SG1nfy5C0+nks/9G8pzhuZ4U0ag=";
-   };
- 
--  vendorHash = "sha256-BmlcW3svWyK55rduTiPOZbIN9bLc+v9yvzlDwrZPniA=";
-+  vendorHash = "sha256-hjqtwOph1grdmR2kHIbBVCxuNxNnUHPH8RJSCXo0rvU=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 546815`
+Commit: [`716d7ca7a30c942314c4257d921392f027ff836f`](https://github.com/NixOS/nixpkgs/commit/716d7ca7a30c942314c4257d921392f027ff836f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/716d7ca7a30c942314c4257d921392f027ff836f..pull/546815/head))
+Merge: [`807398d1e40819feb0bc36b9c7597569d6baec26`](https://github.com/NixOS/nixpkgs/commit/807398d1e40819feb0bc36b9c7597569d6baec26)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/30424280070
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- albert
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- albert
