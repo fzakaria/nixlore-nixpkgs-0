@@ -1,15 +1,25 @@
-From: "Kaukov" <Kaukov@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: 1.27.1 -> 1.28.0
-Date: Wed, 29 Jul 2026 10:04:52 +0000
-Message-ID: <547007.c5116215019@nixpkgs.nixlore.dev>
-In-Reply-To: <547007@nixpkgs.nixlore.dev>
-References: <547007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasher: fix version, license; use hash
+Date: Wed, 29 Jul 2026 10:05:01 +0000
+Message-ID: <546910.rc3673104875@nixpkgs.nixlore.dev>
+In-Reply-To: <546910.patch.92b841734da5@nixpkgs.nixlore.dev>
+References: <546910@nixpkgs.nixlore.dev> <546910.patch.92b841734da5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547007#issuecomment-5116215019
-X-GitHub-Login: Kaukov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546910#discussion_r3673104875
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO you should keep both. `onnxruntime` is a Microsoft product while `onnx` is the standard/library. However that's just my observation and if you're deep into onnx and know what you're doing, go ahead! :grin:
+> diff --git a/pkgs/by-name/da/dasher/package.nix b/pkgs/by-name/da/dasher/package.nix
+> @@ -65,7 +65,7 @@ stdenv.mkDerivation {
+>    meta = {
+>      homepage = "https://www.inference.org.uk/dasher/";
+>      description = "Information-efficient text-entry interface, driven by natural continuous pointing gestures";
+> -    license = lib.licenses.gpl2Only;
+> +    license = lib.licenses.gpl2Plus;
+
+```suggestion
+    license = lib.licenses.gpl2Only;
+```
