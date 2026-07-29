@@ -1,15 +1,45 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.sourcery.sourcery: 1.43.0 -> 1.44.0
-Date: Wed, 29 Jul 2026 07:54:48 +0000
-Message-ID: <546798.merged.1785311688@nixpkgs.nixlore.dev>
-In-Reply-To: <546798@nixpkgs.nixlore.dev>
-References: <546798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.2.37 -> 0.2.45
+Date: Wed, 29 Jul 2026 07:58:25 +0000
+Message-ID: <546994.r4805455756@nixpkgs.nixlore.dev>
+In-Reply-To: <546994@nixpkgs.nixlore.dev>
+References: <546994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546798
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546994#pullrequestreview-4805455756
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7465120aa41dc7245cae0f053f5fee8941e6a24b.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546994`
+Commit: `7039d0e069d01f1d913870fecb13e81384c89599`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
