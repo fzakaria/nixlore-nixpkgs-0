@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.pylance: fix build
-Date: Wed, 29 Jul 2026 14:03:57 +0000
-Message-ID: <547095.patch.1db45c2b80e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.lancedb: fix build
+Date: Wed, 29 Jul 2026 14:03:58 +0000
+Message-ID: <547095.patch.e0ad0ac8987c@nixpkgs.nixlore.dev>
 In-Reply-To: <547095@nixpkgs.nixlore.dev>
 References: <547095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547095/commits/1db45c2b80e94661e4477b430e6ad8cbd490fc22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547095/commits/e0ad0ac8987c92b8b39de9706f85e32a8b88516b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 See https://github.com/llvm/llvm-project/pull/155194
 ---
- .../python-modules/pylance/default.nix        | 20 +++++++++++++++++++
+ .../python-modules/lancedb/default.nix        | 20 +++++++++++++++++++
  1 file changed, 20 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-index 2016c83e9c24..aa33339b45e1 100644
---- a/pkgs/development/python-modules/pylance/default.nix
-+++ b/pkgs/development/python-modules/pylance/default.nix
-@@ -58,6 +58,26 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-VSy1cOshPLAic+1HkTGiavdNRffiEVAlWThNeebJSyg=";
+diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
+index d06a03ae56ba..b083438c56b1 100644
+--- a/pkgs/development/python-modules/lancedb/default.nix
++++ b/pkgs/development/python-modules/lancedb/default.nix
+@@ -60,6 +60,26 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-rfAhvC6byg134NF21CR5n0A0DL42CLGy7VvHi9aZUrw=";
    };
  
 +  # `lance-linalg`'s AVX-512 VNNI u8-distance kernels call `_mm512_dpbusd_epi32` /
@@ -33,7 +33,7 @@ index 2016c83e9c24..aa33339b45e1 100644
 +  # dependencies), so they are never codegen'd and runtime dispatch falls back to the equivalent
 +  # AVX2 / scalar kernels.
 +  postPatch = ''
-+    lanceDistance="../rust/lance-linalg/src/distance"
++    lanceDistance="$cargoDepsCopy/source-registry-0/lance-linalg-9.0.0/src/distance"
 +
 +    substituteInPlace "$lanceDistance/dot_u8.rs" \
 +      --replace-fail "return |a, b| unsafe { x86::dot_u8_avx512_vnni(a, b) };" ""
@@ -45,6 +45,6 @@ index 2016c83e9c24..aa33339b45e1 100644
 +      --replace-fail "return |a, b| unsafe { x86::cosine_u8_accum_avx512_vnni(a, b) };" ""
 +  '';
 +
+   build-system = [ rustPlatform.maturinBuildHook ];
+ 
    nativeBuildInputs = [
-     pkg-config
-     protobuf # for protoc
