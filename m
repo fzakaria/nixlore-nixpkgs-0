@@ -1,70 +1,44 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "ostrolucky" <ostrolucky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_pulumi:_3.253.0_=E2=86=92_3.255.0?=
-Date: Wed, 29 Jul 2026 12:54:41 +0000
-Message-ID: <547072.c5118023330@nixpkgs.nixlore.dev>
-In-Reply-To: <547072@nixpkgs.nixlore.dev>
-References: <547072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpExtensions.relay: fix broken dylib loading on Darwin
+Date: Wed, 29 Jul 2026 12:54:46 +0000
+Message-ID: <547079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547072#issuecomment-5118023330
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547079
+X-GitHub-Login: ostrolucky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Description of changes
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Fixes `phpExtensions.relay` being broken on Darwin: the Darwin `install_name_tool` remap step hardcoded exact Homebrew library paths/versions that `relay.so` happened to be linked against upstream (hiredis 1.3.0, a `concurrencykit`-prefixed libck path, etc.). These had drifted out of sync with the actual binary (relay bumped to 0.30.0, hiredis bumped to 1.4.0), so the remap silently no-opped and the extension failed to `dlopen` at runtime, referencing missing `/opt/homebrew/...` paths instead of the Nix store.
 
-Command: `nixpkgs-review pr 547072`
-Commit: `02177fdecb621cc0ad47056b81ed7bdbe4ddfe5d`
+Reworked the remap to discover the actual `/opt/homebrew/...` references via `otool -L` on the built `relay.so` and remap each by matching its basename to the corresponding Nix package (`hiredis`, `openssl`, `zstd`, `lz4`, `libck`), rather than hardcoding paths and versions. Fails loudly if an unrecognized library shows up instead of silently doing nothing, so this class of bug can't reoccur unnoticed.
 
----
-### `x86_64-linux`
+## Things done
 
-  :x: 1 package failed to build:
-
-- pulumi
-
-  :white_check_mark: 16 packages built:
-
-- pulumiPackages.pulumi-bun
-- pulumiPackages.pulumi-go
-- pulumiPackages.pulumi-nodejs
-- pulumiPackages.pulumi-python
-- python313Packages.pulumi
-- python313Packages.pulumi-aws
-- python314Packages.pulumi
-- python314Packages.pulumi-aws
-- python314Packages.pulumi-aws-native
-- python314Packages.pulumi-azure-native
-- python314Packages.pulumi-command
-- python314Packages.pulumi-hcloud
-- python314Packages.pulumi-kubernetes
-- python314Packages.pulumi-linode
-- python314Packages.pulumi-random
-- python314Packages.pulumiverse-talos
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true` (my `nix.conf` has `sandbox = false`)
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-pulumi
-<pre>            	Error Trace:	/build/pulumi/pkg/cmd/pulumi/templates/project_templates_test.go:308
-            	Error:      	Received unexpected error:
-            	            	cloning templates repo: http transport: Get &quot;https://github.com/pulumi/templates-policy.git/info/refs?service=git-upload-pack&quot;: dial tcp: lookup github.com on [::1]:53: read udp [::1]:43442-&gt;[::1]:53: read: connection refused
-            	Test:       	TestRetrieveStandardTemplate/TemplateKindPolicyPack
---- FAIL: TestRetrieveHttpsTemplate (0.00s)
-    --- FAIL: TestRetrieveHttpsTemplate/TemplateKindPulumiProject (0.00s)
-        project_templates_test.go:351:
-            	Error Trace:	/build/pulumi/pkg/cmd/pulumi/templates/project_templates_test.go:351
-            	Error:      	Received unexpected error:
-            	            	failed to retrieve git folder: failed to get git ref: http transport: Get &quot;https://github.com/pulumi/pulumi.git/info/refs?service=git-upload-pack&quot;: dial tcp: lookup github.com on [::1]:53: read udp [::1]:46834-&gt;[::1]:53: read: connection refused
-            	Test:       	TestRetrieveHttpsTemplate/TemplateKindPulumiProject
-    --- FAIL: TestRetrieveHttpsTemplate/TemplateKindPolicyPack (0.00s)
-        project_templates_test.go:351:
-            	Error Trace:	/build/pulumi/pkg/cmd/pulumi/templates/project_templates_test.go:351
-            	Error:      	Received unexpected error:
-            	            	failed to retrieve git folder: failed to get git ref: http transport: Get &quot;https://github.com/pulumi/pulumi.git/info/refs?service=git-upload-pack&quot;: dial tcp: lookup github.com on [::1]:53: read udp [::1]:57735-&gt;[::1]:53: read: connection refused
-            	Test:       	TestRetrieveHttpsTemplate/TemplateKindPolicyPack
-FAIL
-FAIL	github.com/pulumi/pulumi/pkg/v3/cmd/pulumi/templates	0.162s
-FAIL</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/547079
+base-commit: 75f1a83ba1267f0ba673903e86acb42d52afc5be
