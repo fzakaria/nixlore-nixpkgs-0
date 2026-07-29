@@ -1,85 +1,39 @@
 From: =?utf-8?q?Marijan_Petri=C4=8Devi=C4=87?= <marijan.petricevic94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.aiobotocore: 3.1.1 -> 3.9.0
-Date: Wed, 29 Jul 2026 22:54:14 +0000
-Message-ID: <547241.patch.b68bf5940e6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.moto: 5.2.2 -> 5.2.3
+Date: Wed, 29 Jul 2026 22:54:15 +0000
+Message-ID: <547241.patch.76cfb593a5bf@nixpkgs.nixlore.dev>
 In-Reply-To: <547241@nixpkgs.nixlore.dev>
 References: <547241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547241/commits/b68bf5940e6bc9a02881944468a4e69c120bc693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547241/commits/76cfb593a5bffa291cbc299c78cfcce480b1ed8e
 X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiobotocore/default.nix    | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/moto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
-index dc1d07992c2e..3dc18e819d26 100644
---- a/pkgs/development/python-modules/aiobotocore/default.nix
-+++ b/pkgs/development/python-modules/aiobotocore/default.nix
-@@ -2,6 +2,8 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  hatch-fancy-pypi-readme,
-+  hatchling,
-   aiohttp,
-   aioitertools,
-   botocore,
-@@ -18,20 +20,25 @@
-   awscli,
-   boto3,
-   httpx,
--  setuptools,
-+  docker,
-+  packaging,
-   pytestCheckHook,
-+  pytest-mock,
-+  tiny-proxy,
-+  trio,
-+  trustme,
- }:
+diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
+index 734f846a2c2f..95bb27d70f7e 100644
+--- a/pkgs/development/python-modules/moto/default.nix
++++ b/pkgs/development/python-modules/moto/default.nix
+@@ -37,14 +37,14 @@
  
  buildPythonPackage rec {
-   pname = "aiobotocore";
--  version = "3.1.1";
-+  version = "3.9.0";
+   pname = "moto";
+-  version = "5.2.2";
++  version = "5.2.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "aiobotocore";
+     owner = "getmoto";
+     repo = "moto";
      tag = version;
--    hash = "sha256-/Yf2rt/5FH1WiD2VV2hEksM1XleEl4YRBqGQI4GVa8Q=";
-+    hash = "sha256-hF/xJGjDu6435hnusIc4L45tDmA1E2G/Yk3PCyXAxjM=";
+-    hash = "sha256-edMV/EDSVxbQfTjl81y4aM490qtt5NnHSFOvO5o015I=";
++    hash = "sha256-7wE44MYdRf9p3/ac2qOPpLaS0bkpoh84R+rdJp5oycU=";
    };
  
-   # Relax version constraints: aiobotocore works with newer botocore versions
-@@ -39,7 +46,8 @@ buildPythonPackage rec {
-   pythonRelaxDeps = [ "botocore" ];
- 
    build-system = [
--    setuptools
-+    hatch-fancy-pypi-readme
-+    hatchling
-   ];
- 
-   dependencies = [
-@@ -62,8 +70,14 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     anyio
-     dill
-+    docker
-     moto
-+    packaging
-+    pytest-mock
-     time-machine
-+    tiny-proxy
-+    trio
-+    trustme
-     werkzeug
-     pytestCheckHook
-   ]
