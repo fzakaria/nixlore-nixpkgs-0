@@ -1,52 +1,59 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] xen: patch with XSA-508
-Date: Tue, 28 Jul 2026 23:56:16 +0000
-Message-ID: <546882.patch.7b006ad4f8f1@nixpkgs.nixlore.dev>
-In-Reply-To: <546882@nixpkgs.nixlore.dev>
-References: <546882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: add `doc` output
+Date: Wed, 29 Jul 2026 00:01:50 +0000
+Message-ID: <546883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546882/commits/7b006ad4f8f1ddf1bb014f93b8870d75e6c69f23
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546883
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-                    Xen Security Advisory XSA-508
+Before this PR:
+- `buildLibsOnly = true`: no docs
+- `buildLibsOnly = false; withDocumentation = true`: docs in `out`
+- `buildLibsOnly = false; withDocumentation = false`: docs installed into `out`, then removed
 
-            pygrub is only supported in de-privileged mode
+After this PR:
+- `buildLibsOnly = true`: no docs
+- `buildLibsOnly = false`: docs in `doc`
 
-XSA-443 and XSA-497 addressed specific issues in specific file system
-drivers (libfsimage) used by pygrub.  Further issues were reported, and
-yet more are to be expected. XSA-443 introduced a means to run pygrub
-de-privileged.  Only this mode of operation is security supported from
-now on.
+cc:
+- https://github.com/NixOS/nixpkgs/issues/515268
 
-A guest using pygrub can escalate its privilege to that of the domain
-construction tools (i.e., normally, to control of the host).
+## Things done
 
-https://xenbits.xen.org/xsa/advisory-508.html
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
-(cherry picked from commit 1489c9a1d5370a0d7fe4d204e44e40c2a8c5c304)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/xe/xen/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index f7111fa0ecb7..8fe896762437 100644
---- a/pkgs/by-name/xe/xen/package.nix
-+++ b/pkgs/by-name/xe/xen/package.nix
-@@ -414,6 +414,12 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-3d5h0evLsFzTAyEDYstvPFcqYLirIZxMWPSY5L868ng=";
-     })
- 
-+    # XSA #508
-+    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa508.patch";
-+      hash = "sha256-KhNGfEsVxlxFbnlO+yeeIj8Eo75NE9QOPmg0xlt8U6U=";
-+    })
-+
-     # patch `libxl` to search for `qemu-system-i386` properly. (Before 4.21)
-     (fetchpatch {
-       url = "https://github.com/xen-project/xen/commit/f6281291704aa356489f4bd927cc7348a920bd01.diff?full_index=1";
+GitHub: https://github.com/NixOS/nixpkgs/pull/546883
+base-commit: 9e38ebbb4c6a739a1cc5725a97de9e7b0de58c67
