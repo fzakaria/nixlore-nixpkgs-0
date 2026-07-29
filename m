@@ -1,41 +1,17 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-rush: init at 5.178.0
-Date: Wed, 29 Jul 2026 18:33:48 +0000
-Message-ID: <547154.c5121993892@nixpkgs.nixlore.dev>
-In-Reply-To: <547154@nixpkgs.nixlore.dev>
-References: <547154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] python3Packages.beets: 2.12.0 -> 2.13.0
+Date: Wed, 29 Jul 2026 18:34:55 +0000
+Message-ID: <547162.r4811731468@nixpkgs.nixlore.dev>
+In-Reply-To: <547162@nixpkgs.nixlore.dev>
+References: <547162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547154#issuecomment-5121993892
-X-GitHub-Login: nilathedragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547162#pullrequestreview-4811731468
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 547154`
-Commit: `d08b2c1d9c00bcbc35073c065012346ff4a432e7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- microsoft-rush
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- microsoft-rush
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- microsoft-rush
+Reviewed-by: staticdev <staticdev@users.noreply.github.com>
