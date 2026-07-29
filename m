@@ -1,21 +1,47 @@
-From: "aoli-al" <aoli-al@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.jcef: keeps reference to openjdk25 in RPATH, increasing closure size by 650 MiB
-Date: Wed, 29 Jul 2026 22:25:06 +0000
-Message-ID: <547183.c5123990176@nixpkgs.nixlore.dev>
-In-Reply-To: <547183@nixpkgs.nixlore.dev>
-References: <547183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metasploit: 6.4.144 -> 6.4.146
+Date: Wed, 29 Jul 2026 22:26:35 +0000
+Message-ID: <547226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547183#issuecomment-5123990176
-X-GitHub-Login: aoli-al
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547226
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JBR pulls JDK because JCEF is currently linked against it. 
+## Things done
 
-https://github.com/NixOS/nixpkgs/blob/52901aaaa4c43a3efaebd76dc3c9dc109149cf18/pkgs/development/compilers/jetbrains-jdk/jcef.nix#L104
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-One thing we can do is to strip this out after build. 
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Yes, `homePath` seems broken for no-jcef builds. I may have some cycles to fix it this weekend.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547226
+base-commit: 8794901db9f3d93e4fe3bf1d612cc18df9182d27
