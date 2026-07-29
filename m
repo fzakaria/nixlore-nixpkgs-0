@@ -1,42 +1,29 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: Add withQemu parameter
-Date: Wed, 29 Jul 2026 20:01:53 +0000
-Message-ID: <547188.c5122863406@nixpkgs.nixlore.dev>
-In-Reply-To: <547188@nixpkgs.nixlore.dev>
-References: <547188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaffer: init at 1.6.21.1
+Date: Wed, 29 Jul 2026 20:02:25 +0000
+Message-ID: <547180.rc3677683755@nixpkgs.nixlore.dev>
+In-Reply-To: <547180.patch.131993664029@nixpkgs.nixlore.dev>
+References: <547180@nixpkgs.nixlore.dev> <547180.patch.131993664029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547188#issuecomment-5122863406
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547180#discussion_r3677683755
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ga/gaffer/package.nix b/pkgs/by-name/ga/gaffer/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "gaffer";
+> +  version = "1.6.21.1";
+> +  src = fetchzip {
+> +    url = "https://github.com/GafferHQ/gaffer/releases/download/${finalAttrs.version}/gaffer-${finalAttrs.version}-linux-gcc11.tar.gz";
+> +    hash = "sha256-5F/LTCwRm/zzJfpn21cN6aYl56MJkWGDmVSdMRP99Ec=";
+> +  };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+you probably want `__structuredAttrs = true;` and `strictDeps = true;` below here
 
-Command: `nixpkgs-review pr 547188`
-Commit: [`2c6622c110164ba04c2698f567a8bb22373e664d`](https://github.com/NixOS/nixpkgs/commit/2c6622c110164ba04c2698f567a8bb22373e664d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c6622c110164ba04c2698f567a8bb22373e664d..pull/547188/head))
-Merge: [`8cedc60927c63e41bd39a250d363f3e4df7147e2`](https://github.com/NixOS/nixpkgs/commit/8cedc60927c63e41bd39a250d363f3e4df7147e2)
-
-Triggered by @afh (16507)
-Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/30486380752/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- talosctl
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- talosctl
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 1 package built:
-
-- talosctl
+this is causing nixpkgs-vet to fail
