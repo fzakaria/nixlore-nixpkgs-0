@@ -1,34 +1,24 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] srsran: pin standard version to c++17
-Date: Wed, 29 Jul 2026 15:22:21 +0000
-Message-ID: <547121.patch.8df090e0c047@nixpkgs.nixlore.dev>
-In-Reply-To: <547121@nixpkgs.nixlore.dev>
-References: <547121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] redis: 8.8.0 -> 8.8.1
+Date: Wed, 29 Jul 2026 15:24:48 +0000
+Message-ID: <547122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547121/commits/8df090e0c0478ffaa7fe72eeade10b3e222d8c99
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547122
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the headers from UHD 4.10 require features introduced in C++17, and
-srsRAN does not build with C++20 and above.
----
- pkgs/by-name/sr/srsran/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #546132.
 
-diff --git a/pkgs/by-name/sr/srsran/package.nix b/pkgs/by-name/sr/srsran/package.nix
-index 4940a6af54fc..f6e24eee669a 100644
---- a/pkgs/by-name/sr/srsran/package.nix
-+++ b/pkgs/by-name/sr/srsran/package.nix
-@@ -69,6 +69,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [
-     (lib.cmakeBool "ENABLE_WERROR" false)
-+    # The headers provided by UHD 4.10 use features introduced in C++17, and
-+    # srsRAN does not build with higher standard versions such as C++20.
-+    (lib.cmakeFeature "CMAKE_CXX_STANDARD" "17")
-     (lib.cmakeBool "USE_LTE_RATES" enableLteRates)
-     (lib.cmakeBool "ENABLE_AVX" enableAvx)
-     (lib.cmakeBool "ENABLE_AVX2" enableAvx2)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547122
+base-commit: f6691b463cd5ad965b8f1ae79a72ae260d5cbe32
