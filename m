@@ -1,15 +1,48 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclip: 3.2.3 -> 3.2.4
-Date: Wed, 29 Jul 2026 19:14:45 +0000
-Message-ID: <545144.merged.1785352485@nixpkgs.nixlore.dev>
-In-Reply-To: <545144@nixpkgs.nixlore.dev>
-References: <545144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages: various fixes
+Date: Wed, 29 Jul 2026 21:04:37 +0000
+Message-ID: <545322.c5123359075@nixpkgs.nixlore.dev>
+In-Reply-To: <545322@nixpkgs.nixlore.dev>
+References: <545322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545144
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545322#issuecomment-5123359075
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a9d333680ccd194f78993a87e402b35a9c0810b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545322`
+Commit: `8f2eeaf7185a3e88fbbfba7a037596a9f8605d9a`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- python313Packages.torchrl
+
+  :white_check_mark: 18 packages built:
+
+- python313Packages.ale-py
+- python313Packages.anndata
+- python313Packages.array-api-compat
+- python313Packages.gymnasium
+- python313Packages.lerobot
+- python313Packages.minari
+- python313Packages.pettingzoo
+- python313Packages.scanpy
+- python313Packages.scikit-bio
+- python313Packages.shimmy
+- python313Packages.skrl
+- python313Packages.stable-baselines3
+- python313Packages.tianshou
+- python313Packages.vmas
+- python314Packages.anndata
+- python314Packages.array-api-compat
+- python314Packages.scanpy
+- python314Packages.scikit-bio
