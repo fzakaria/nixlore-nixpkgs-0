@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] publii: 0.47.3 -> 0.47.9
-Date: Sat, 11 Jul 2026 22:55:28 +0000
-Message-ID: <475071.c4949060132@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 23:38:30 +0000
+Message-ID: <475071.c5124500672@nixpkgs.nixlore.dev>
 In-Reply-To: <475071@nixpkgs.nixlore.dev>
 References: <475071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475071#issuecomment-4949060132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475071#issuecomment-5124500672
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for publii is: Static Site CMS with GUI to build privacy-focuse
 
 meta.homepage for publii is: https://getpublii.com
 
-meta.changelog for publii is: https://github.com/getpublii/publii/releases/tag/v0.47.7
+meta.changelog for publii is: https://github.com/getpublii/publii/releases/tag/v0.47.9
 
 ###### Updates performed
 - Version update
@@ -33,8 +33,8 @@ meta.changelog for publii is: https://github.com/getpublii/publii/releases/tag/v
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.47.7 with grep in /nix/store/c56wi7p0fwxpzhfqin9nkjvpzlc21jdg-publii-0.47.7
-- found 0.47.7 in filename of file in /nix/store/c56wi7p0fwxpzhfqin9nkjvpzlc21jdg-publii-0.47.7
+- found 0.47.9 with grep in /nix/store/n40sayzh0ahnh3cc1wklpfscw2r27mvb-publii-0.47.9
+- found 0.47.9 in filename of file in /nix/store/n40sayzh0ahnh3cc1wklpfscw2r27mvb-publii-0.47.9
 
 ---
 
@@ -53,7 +53,7 @@ publii
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/c56wi7p0fwxpzhfqin9nkjvpzlc21jdg-publii-0.47.7 \
+nix-store -r /nix/store/n40sayzh0ahnh3cc1wklpfscw2r27mvb-publii-0.47.9 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A publii https://github.com/r-ryantm/nixpkgs/archive/3db5d285600a6c1d640569a3143009580c9b4ba0.tar.gz
+nix-build -A publii https://github.com/r-ryantm/nixpkgs/archive/2b7306db3e61f9e435e9b46bd653b035b2d6797e.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/3db5d285600a6c1d640569a3143009580c9b4ba0#publii
+nix build github:r-ryantm/nixpkgs/2b7306db3e61f9e435e9b46bd653b035b2d6797e#publii
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/c56wi7p0fwxpzhfqin9nkjvpzlc21jdg-publii-0.47.7
-ls -la /nix/store/c56wi7p0fwxpzhfqin9nkjvpzlc21jdg-publii-0.47.7/bin
+ls -la /nix/store/n40sayzh0ahnh3cc1wklpfscw2r27mvb-publii-0.47.9
+ls -la /nix/store/n40sayzh0ahnh3cc1wklpfscw2r27mvb-publii-0.47.9/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `3db5d285600a6c1d640569a3143009580c9b4ba0`
+Commit: `2b7306db3e61f9e435e9b46bd653b035b2d6797e`
 
 ---
 ### `x86_64-linux`
