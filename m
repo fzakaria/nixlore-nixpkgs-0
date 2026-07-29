@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alemonmk" <alemonmk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: 34.0.10 -> 35.1.0
-Date: Wed, 29 Jul 2026 05:09:17 +0000
-Message-ID: <546815.c5113493280@nixpkgs.nixlore.dev>
-In-Reply-To: <546815@nixpkgs.nixlore.dev>
-References: <546815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] warpgate: 0.23.4 -> 0.26.1
+Date: Wed, 29 Jul 2026 05:13:14 +0000
+Message-ID: <546949.c5113518474@nixpkgs.nixlore.dev>
+In-Reply-To: <546949@nixpkgs.nixlore.dev>
+References: <546949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546815#issuecomment-5113493280
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546949#issuecomment-5113518474
+X-GitHub-Login: alemonmk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/changelog-with-variables/79212/5
+Thanks, I have my changeset for 0.27.0 waiting for their release though. You mind waiting a bit longer and rebase on my 0.27.0 PR?
