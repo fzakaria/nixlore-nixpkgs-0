@@ -1,12 +1,12 @@
 From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bpfilter: init
-Date: Wed, 29 Jul 2026 12:22:12 +0000
-Message-ID: <543303.rc3674145453@nixpkgs.nixlore.dev>
-In-Reply-To: <543303.rc3673553044@nixpkgs.nixlore.dev>
-References: <543303@nixpkgs.nixlore.dev> <543303.rc3673553044@nixpkgs.nixlore.dev>
+Date: Wed, 29 Jul 2026 12:24:14 +0000
+Message-ID: <543303.rc3674160496@nixpkgs.nixlore.dev>
+In-Reply-To: <543303.rc3673574097@nixpkgs.nixlore.dev>
+References: <543303@nixpkgs.nixlore.dev> <543303.rc3673574097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543303#discussion_r3674145453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543303#discussion_r3674160496
 X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/bpfilter.nix b/nixos/modules/services/networking/bpfilter.nix
 > @@ -0,0 +1,472 @@
 > [...]
-> +        wantedBy = [ "multi-user.target" ];
-> +
-> +        CapabilityBoundingSet = [ "CAP_NET_ADMIN" ];
-> +        AmbientCapabilities = [ "CAP_NET_ADMIN" ];
-> +
-> +        NoNewPrivileges = true;
-> +        ProtectSystem = "full";
-> +        ProtectHome = "read-only";
+> +      {
+> +        assertion = !config.networking.nftables.enable;
+> +        message = "To use `networking.bpfilter`, you must explicitly set `networking.nftables.enable = false;` to prevent eBPF hook conflicts.";
+> +      }
+> +      {
+> +        assertion = !(cfg.ruleset != null && cfg.chains != { });
+> +        message = "You cannot configure both `networking.bpfilter.ruleset` and `networking.bpfilter.chains` at the same time!";
+> +      }
 
-ugh, bc my hardening is complicated 
-i prefer that i'll clean up restriction i caused by covering holes, rather than face long-term security risks bc i haven't considered that translation worker might have holes
+i'm afraid it's better left like this, bc in my test passing raw data could not provide enough isolation, and it's a firewall we are speaking about
+maybe it's on my end :D
