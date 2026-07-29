@@ -1,15 +1,15 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systems: rename extant wasi targets to wasip1
-Date: Wed, 29 Jul 2026 07:17:46 +0000
-Message-ID: <537429.c5114411361@nixpkgs.nixlore.dev>
-In-Reply-To: <537429@nixpkgs.nixlore.dev>
-References: <537429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 7.3.53 -> 7.4.16
+Date: Wed, 29 Jul 2026 08:07:15 +0000
+Message-ID: <537441.merged.1785312435@nixpkgs.nixlore.dev>
+In-Reply-To: <537441@nixpkgs.nixlore.dev>
+References: <537441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537429#issuecomment-5114411361
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537441
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, there's no eval warning?
+Merged into master as 88ee6a985e588810f3d97bf57654a13414233d41.
