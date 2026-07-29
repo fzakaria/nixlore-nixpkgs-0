@@ -1,62 +1,55 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsflash: 5.2.3 -> 5.2.4
-Date: Wed, 29 Jul 2026 14:49:11 +0000
-Message-ID: <547103.c5119392065@nixpkgs.nixlore.dev>
-In-Reply-To: <547103@nixpkgs.nixlore.dev>
-References: <547103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-desktop: expose OpenGL driver path to thumbnail sandbox
+Date: Wed, 29 Jul 2026 14:50:34 +0000
+Message-ID: <547115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547103#issuecomment-5119392065
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547115
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+When trying to setup f3d for 3d model thumbnails in GNOME, I noticed that it would segfault. I also saw someone else report this issue in #486336
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+After reading that issue and some debugging/messing around it turns out that this only happens when f3d is running in the thumbnail sandbox and exposing the opengl driver files fixes the issue.
 
-Command: `nixpkgs-review pr 547103`
-Commit: [`bb4d3f06ac26c9e13be14dce4c55162738f1e18e`](https://github.com/NixOS/nixpkgs/commit/bb4d3f06ac26c9e13be14dce4c55162738f1e18e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bb4d3f06ac26c9e13be14dce4c55162738f1e18e..pull/547103/head))
-Merge: [`67dfa57f8cb7a5c48aec1dd1dd4a6de4921a25ed`](https://github.com/NixOS/nixpkgs/commit/67dfa57f8cb7a5c48aec1dd1dd4a6de4921a25ed)
+Just to be clear: I am not an expert on what f3d does internally or whether this bind is problematic for security reasons. It does resolve the issue though.
 
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/30461069204/attempts/1
+I tested this by running a package override on my system with this change and it fixed my f3d thumbnails.
 
-Download packages from cache:
+## Things done
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/ph9yxmxxmzvv259mhbcbln38rydd5ihl-newsflash-5.2.4
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/z08fcriln4mm7cn27665nvipfdzl4556-newsflash-5.2.4
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 
-- newsflash
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- newsflash
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/547115
+base-commit: 3f115f0e7153af4e9aa25f959d48f74ddb807109
