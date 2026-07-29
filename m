@@ -1,26 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disk_indicator: fix version, license
-Date: Wed, 29 Jul 2026 12:57:20 +0000
-Message-ID: <546923.rc3674429108@nixpkgs.nixlore.dev>
-In-Reply-To: <546923.patch.96539b04e122@nixpkgs.nixlore.dev>
-References: <546923@nixpkgs.nixlore.dev> <546923.patch.96539b04e122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwchem: 7.2.3 -> 7.3.1
+Date: Wed, 29 Jul 2026 12:58:12 +0000
+Message-ID: <546593.c5118061203@nixpkgs.nixlore.dev>
+In-Reply-To: <546593@nixpkgs.nixlore.dev>
+References: <546593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546923#discussion_r3674429108
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546593#issuecomment-5118061203
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/disk_indicator/package.nix b/pkgs/by-name/di/disk_indicator/package.nix
-> @@ -7,7 +7,7 @@
->  
->  stdenv.mkDerivation {
->    pname = "disk-indicator";
-> -  version = "unstable-2018-12-18";
-> +  version = "0.2.1-unstable-2018-12-18";
+> The GA toolkit should be v5.9.2 according to the release notes. 
 
-```suggestion
-  __structuredAttrs = true;
-  strictDeps = true;
-```
+It is :)
