@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "tuxy" <tuxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moor: 2.15.1 -> 2.15.2
-Date: Wed, 29 Jul 2026 04:36:46 +0000
-Message-ID: <546953.merged.1785299806@nixpkgs.nixlore.dev>
-In-Reply-To: <546953@nixpkgs.nixlore.dev>
-References: <546953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2026-07-19 -> 0-unstable-2026-07-27
+Date: Wed, 29 Jul 2026 04:39:16 +0000
+Message-ID: <546958.c5113308995@nixpkgs.nixlore.dev>
+In-Reply-To: <546958@nixpkgs.nixlore.dev>
+References: <546958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546953
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546958#issuecomment-5113308995
+X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29a1ee171a2180011047f852b29a4cdde4b35255.
+@NixOS/nixpkgs-merge-bot merge
