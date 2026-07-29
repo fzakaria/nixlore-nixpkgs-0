@@ -1,33 +1,17 @@
-From: "K900" <me@0upti.me>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/paperless: download more RAM
-Date: Wed, 29 Jul 2026 09:59:26 +0000
-Message-ID: <547039.patch.3e412102a182@nixpkgs.nixlore.dev>
-In-Reply-To: <547039@nixpkgs.nixlore.dev>
-References: <547039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nix-output-monitor: 2.1.8 -> 2.2.0
+Date: Wed, 29 Jul 2026 10:00:41 +0000
+Message-ID: <546867.c5116164085@nixpkgs.nixlore.dev>
+In-Reply-To: <546867@nixpkgs.nixlore.dev>
+References: <546867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547039/commits/3e412102a182f34205f41f9238d583a82f52aac9
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546867#issuecomment-5116164085
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to OOM fairly consistently on aarch64, and every other time or so on x86_64.
----
- nixos/tests/paperless.nix | 3 +++
- 1 file changed, 3 insertions(+)
+/remind me of this in 2 weeks when there was no outrage on the unstable release
 
-diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
-index 3f215febda7c..fe260b7e5f80 100644
---- a/nixos/tests/paperless.nix
-+++ b/nixos/tests/paperless.nix
-@@ -35,6 +35,9 @@
-                 };
-               };
-             };
-+
-+            # OOMs randomly otherwise. ✨️AI✨️ or something idk.
-+            virtualisation.memorySize = 2048;
-           };
-         postgres = {
-           imports = [ self.simple ];
+Edit: huh apparently no bot installed. 😂
