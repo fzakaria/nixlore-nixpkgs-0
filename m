@@ -1,106 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flatcc: 0.6.1 -> 0.6.3
-Date: Wed, 29 Jul 2026 11:50:49 +0000
-Message-ID: <547064.patch.ff60334bb977@nixpkgs.nixlore.dev>
-In-Reply-To: <547064@nixpkgs.nixlore.dev>
-References: <547064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pluralizer: fix version in pyproject.toml
+Date: Wed, 29 Jul 2026 11:50:51 +0000
+Message-ID: <547065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547064/commits/ff60334bb97774030f0108f5bae71c2e6a2b29a1
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547065
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dvidelabs/flatcc/compare/v0.6.1...v0.6.3
+Closes #547047
 
-Changelog: https://github.com/dvidelabs/flatcc/blob/v0.6.3/CHANGELOG.md
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fl/flatcc/package.nix | 58 ++----------------------------
- 1 file changed, 3 insertions(+), 55 deletions(-)
-
-diff --git a/pkgs/by-name/fl/flatcc/package.nix b/pkgs/by-name/fl/flatcc/package.nix
-index 62d30133edb2..e32eca7c4102 100644
---- a/pkgs/by-name/fl/flatcc/package.nix
-+++ b/pkgs/by-name/fl/flatcc/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   versionCheckHook,
-   nix-update-script,
-@@ -10,69 +9,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flatcc";
--  version = "0.6.1";
-+  version = "0.6.3";
- 
-+  __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchFromGitHub {
-     owner = "dvidelabs";
-     repo = "flatcc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0/IZ7eX6b4PTnlSSdoOH0FsORGK9hrLr1zlr/IHsJFQ=";
-+    hash = "sha256-kDZ05r/k15peBLGG2jzyeKwrdTn3+1PWrrDUmC3SV50=";
-   };
- 
--  patches = [
--    # Fix builds on clang15. Remove post-0.6.1.
--    (fetchpatch {
--      name = "clang15fixes.patch";
--      url = "https://github.com/dvidelabs/flatcc/commit/5885e50f88248bc7ed398880c887ab23db89f05a.patch";
--      hash = "sha256-z2HSxNXerDFKtMGu6/vnzGRlqfz476bFMjg4DVfbObQ";
--    })
--    # Bump cmake to 2.8.12, required fox 3.16 patch
--    (fetchpatch {
--      name = "bump-cmake-version.patch";
--      url = "https://github.com/dvidelabs/flatcc/commit/5f07eda43caabd81a2bfa2857af0e3f26dc6d4ee.patch?full_index=1";
--      hash = "sha256-eRlkQw+YGRgCUjrlYB3I8w+/cPuJhgEfNUW/+TZhHlI=";
--    })
--    # Bump min. CMake to 3.16 and fix custom build rules
--    (fetchpatch {
--      name = "fix-cmake-version.patch";
--      url = "https://github.com/dvidelabs/flatcc/commit/385c27b23236dff7ad4fa35c59fd4f9143dcaae6.patch?full_index=1";
--      hash = "sha256-ORDby2LRRQdFrNc1owHKxo0TfMIxISj5SuD5oqvDFFo=";
--      excludes = [
--        "README.md"
--        "CHANGELOG.md"
--        "test/doublevec_test/CMakeLists.txt"
--        "test/monster_test_cpp/CMakeLists.txt"
--      ];
--    })
--  ]
--  ++ lib.optionals stdenv.cc.isClang [
--    # Fix clang compilation
--    # https://github.com/dvidelabs/flatcc/pull/273
--    (fetchpatch {
--      name = "fix-c23-fallthrough.patch";
--      url = "https://github.com/dvidelabs/flatcc/commit/7c199e3b191a6f714694035f1eba40112e71675c.patch";
--      hash = "sha256-kGupiMVa2r+hsQnknatRK+EfscNjJD0T75NY1ELkJ5U=";
--    })
--
--    # Fix implicit int conversion on negation for int8/int16
--    # https://github.com/dvidelabs/flatcc/commit/5df663837c93eb7516890c27574dcc4b042890cb
--    (fetchpatch {
--      name = "fix-pprintint-implicit-int-conversion.patch";
--      url = "https://github.com/dvidelabs/flatcc/commit/5df663837c93eb7516890c27574dcc4b042890cb.patch";
--      hash = "sha256-pntpatUDkZbj5pEViA8jDvXP+9KNdfhUDQCUd598Lxg=";
--      excludes = [ "CHANGELOG.md" ];
--    })
--  ];
--
--  postPatch = ''
--    substituteInPlace include/flatcc/portable/grisu3_print.h \
--      --replace-fail \
--        'static char hexdigits[16] = "0123456789ABCDEF";' \
--        "static char hexdigits[16] = {'0','1','2','3','4','5','6','7','8','9','A','B','C','D','E','F'};"
--  '';
--
-   nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/547065
+base-commit: 7dbb379d395b1209f3641fa310cc2f907d64de42
