@@ -1,17 +1,15 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-wayland-hotkeys: 1.1.0 -> 1.1.1
-Date: Wed, 29 Jul 2026 12:36:54 +0000
-Message-ID: <543297.r4808199343@nixpkgs.nixlore.dev>
-In-Reply-To: <543297@nixpkgs.nixlore.dev>
-References: <543297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Piper-tts 1.4.2->1.6.0 and add libpiper
+Date: Wed, 29 Jul 2026 15:26:03 +0000
+Message-ID: <543342.closed.1785338763@nixpkgs.nixlore.dev>
+In-Reply-To: <543342@nixpkgs.nixlore.dev>
+References: <543342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543297#pullrequestreview-4808199343
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543342
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Closed without merging.
