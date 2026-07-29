@@ -1,19 +1,15 @@
-From: "neobrain" <neobrain@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] moonshine: 0.13.5 -> 0.15.0
-Date: Wed, 29 Jul 2026 08:30:37 +0000
-Message-ID: <546531.c5115086560@nixpkgs.nixlore.dev>
-In-Reply-To: <546531@nixpkgs.nixlore.dev>
-References: <546531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pyscf: 2.13.1 -> 2.14.0
+Date: Wed, 29 Jul 2026 09:08:45 +0000
+Message-ID: <546291.merged.1785316125@nixpkgs.nixlore.dev>
+In-Reply-To: <546291@nixpkgs.nixlore.dev>
+References: <546291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546531#issuecomment-5115086560
-X-GitHub-Login: neobrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546291
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I didn't notice the context of the original review.
-
-My personal opinion is that maintainers should at minimum test package binaries before submitting updates, which hasn't happened here. Adding new maintainers just so PRs land a day earlier doesn't seem very effective (especially if it comes at the cost of not testing anything).
-
-As you mention I don't think there are strictly documented requirements for becoming a maintainer, but since I'm not yet familiar with the soft conventions around nixpkgs maintainership I'll defer to my intuition there. My review doesn't block things though, so if other people are happy to add you to the list I don't mind.
+Merged into master as adac20fd3a5407fdef237b5f32b63ce59b28edd4.
