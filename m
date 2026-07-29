@@ -1,39 +1,55 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "June Stepp" <git@junestepp.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ankiAddons.ajt-card-management: 25.10.14.0 -> 26.2.21.0
-Date: Wed, 29 Jul 2026 16:52:54 +0000
-Message-ID: <547147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ankiAddons.ajt-card-management: 25.10.14.0 -> 26.2.21.0
+Date: Wed, 29 Jul 2026 16:52:55 +0000
+Message-ID: <547147.patch.a4f172781ef0@nixpkgs.nixlore.dev>
+In-Reply-To: <547147@nixpkgs.nixlore.dev>
+References: <547147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547147/commits/a4f172781ef0dd9d27b963efccf1512ce11c06d8
 X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547147
-base-commit: 1d6cf0a11499aa0a3aad164e877b40b650ebc1a2
+ .../addons/ajt-card-management/default.nix    | 26 ++++++-------------
+ 1 file changed, 8 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/an/anki/addons/ajt-card-management/default.nix b/pkgs/by-name/an/anki/addons/ajt-card-management/default.nix
+index 5b585b54ad75..8f6030b05695 100644
+--- a/pkgs/by-name/an/anki/addons/ajt-card-management/default.nix
++++ b/pkgs/by-name/an/anki/addons/ajt-card-management/default.nix
+@@ -6,24 +6,14 @@
+ 
+ anki-utils.buildAnkiAddon (finalAttrs: {
+   pname = "ajt-card-management";
+-  version = "25.10.14.0";
+-  src =
+-    (fetchFromGitHub {
+-      owner = "Ajatt-Tools";
+-      repo = "learn-now-button";
+-      rev = "v${finalAttrs.version}";
+-      hash = "sha256-ebGMrEfDV9ZWtrV2AjiaNd7WMeNBHlaOBE2xL1x0nWs=";
+-      fetchSubmodules = true;
+-    })
+-    # HACK: remove when https://github.com/Ajatt-Tools/learn-now-button/pull/9 is released
+-    .overrideAttrs
+-      (oldAttrs: {
+-        env = oldAttrs.env or { } // {
+-          GIT_CONFIG_COUNT = 1;
+-          GIT_CONFIG_KEY_0 = "url.https://github.com/.insteadOf";
+-          GIT_CONFIG_VALUE_0 = "git@github.com:";
+-        };
+-      });
++  version = "26.2.21.0";
++  src = fetchFromGitHub {
++    owner = "Ajatt-Tools";
++    repo = "learn-now-button";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-9PLEEE9M+4LQX5xI7R/xORvykq9qf0k+Eo2UG71e1iM=";
++    fetchSubmodules = true;
++  };
+   sourceRoot = "${finalAttrs.src.name}/card_management";
+   meta = {
+     description = "Reset, Learn, and Grade cards from the card browser";
