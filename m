@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Talles Coelho" <talles.hoc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] megasync: add tallesCoelho as maintainer
-Date: Wed, 29 Jul 2026 01:31:59 +0000
-Message-ID: <546909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add tallesCoelho
+Date: Wed, 29 Jul 2026 01:32:00 +0000
+Message-ID: <546909.patch.c7a19fc67cbb@nixpkgs.nixlore.dev>
+In-Reply-To: <546909@nixpkgs.nixlore.dev>
+References: <546909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546909/commits/c7a19fc67cbbe608239f5dfbad56d23aae0c3732
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545702.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7b093a6f3abe58ba190839e5ca4dc15d50e5dbbf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/546909
-base-commit: 550b2854491edb0dde989c14cb092bb5ac28d3e1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0a37795104cc..865b0d6464f1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27019,6 +27019,12 @@
+     githubId = 51232929;
+     name = "Taito Horiuchi";
+   };
++  tallesCoelho = {
++    email = "talles.hoc@gmail.com";
++    github = "tallesCoelho";
++    githubId = 7442204;
++    name = "Talles Coelho";
++  };
+   talyz = {
+     email = "kim.lindberger@gmail.com";
+     matrix = "@talyz:matrix.org";
