@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mender-artifact: 4.3.0 -> 4.4.1
-Date: Wed, 29 Jul 2026 14:07:12 +0000
-Message-ID: <547096.patch.999febe7f6c0@nixpkgs.nixlore.dev>
-In-Reply-To: <547096@nixpkgs.nixlore.dev>
-References: <547096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] chiri: 0.8.1 -> 0.9.0
+Date: Wed, 29 Jul 2026 14:07:57 +0000
+Message-ID: <547097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547096/commits/999febe7f6c0ec2cf0a94e03422a2d899bca54eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547097
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mender-artifact/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #528885.
 
-diff --git a/pkgs/by-name/me/mender-artifact/package.nix b/pkgs/by-name/me/mender-artifact/package.nix
-index 23808acd7db2..f2bc365dd60e 100644
---- a/pkgs/by-name/me/mender-artifact/package.nix
-+++ b/pkgs/by-name/me/mender-artifact/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mender-artifact";
--  version = "4.3.0";
-+  version = "4.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "mendersoftware";
-     repo = "mender-artifact";
-     tag = finalAttrs.version;
--    hash = "sha256-J1aOX3CSxkTnGnMGOa7bdhM/pPh5JIRxWkgr8bGRQFY=";
-+    hash = "sha256-N2Q8jGuwqcawqypUu1ZZOZgbR8fT1PCwErk0CMFcllc=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547097
+base-commit: c3889063d9259f0e3675810058bbdd3fbf870ff0
