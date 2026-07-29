@@ -1,15 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] azimuth: 1.0.3 -> 1.0.4; enabled for darwin
-Date: Mon, 27 Jul 2026 07:03:54 +0000
-Message-ID: <527242.c5088280492@nixpkgs.nixlore.dev>
-In-Reply-To: <527242@nixpkgs.nixlore.dev>
-References: <527242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mba6x_bl: mark broken for kernel >= 6.1
+Date: Wed, 29 Jul 2026 19:04:11 +0000
+Message-ID: <527256.merged.1785351851@nixpkgs.nixlore.dev>
+In-Reply-To: <527256@nixpkgs.nixlore.dev>
+References: <527256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527242#issuecomment-5088280492
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527256
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcin-serwin Hey! The original commit actually had some of your SDL2 work, so I figured you would be interested here?
+Merged into master as b5dffb633ba3576d36f0027113ab59b3c70fd1e9.
