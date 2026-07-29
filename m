@@ -1,13 +1,13 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-desktop: expose OpenGL driver path to thumbnail sandbox
-Date: Wed, 29 Jul 2026 22:58:48 +0000
-Message-ID: <547115.c5124237019@nixpkgs.nixlore.dev>
-In-Reply-To: <547115@nixpkgs.nixlore.dev>
-References: <547115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simple-parsing: 0.1.8 -> 0.1.9
+Date: Wed, 29 Jul 2026 23:00:26 +0000
+Message-ID: <547179.c5124248834@nixpkgs.nixlore.dev>
+In-Reply-To: <547179@nixpkgs.nixlore.dev>
+References: <547179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547115#issuecomment-5124237019
-X-GitHub-Login: nilathedragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547179#issuecomment-5124248834
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,134 +16,112 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 547115`
-Commit: `ceeda24713827547ba4d252b8475fd3143127c26`
+Command: `nixpkgs-review pr 547179`
+Commit: `624345a49ec2969d1aa6329358483d8a0ffc13a4`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
   :fast_forward: 1 package marked as broken and skipped:
 
-- chatty
+- python313Packages.torchrl
 
-  :x: 1 package failed to build:
+  :x: 28 packages failed to build:
 
-- hqplayer-desktop
+- python313Packages.ale-py
+- python313Packages.ax-platform
+- python313Packages.bambi
+- python313Packages.botorch
+- python313Packages.clu
+- python313Packages.deepface
+- python313Packages.distrax
+- python313Packages.dm-sonnet
+- python313Packages.flowjax
+- python313Packages.gymnasium
+- python313Packages.lerobot
+- python313Packages.minari
+- python313Packages.mlcroissant
+- python313Packages.numpyro
+- python313Packages.nutpie
+- python313Packages.optuna-dashboard
+- python313Packages.pettingzoo
+- python313Packages.pymc
+- python313Packages.pytensor
+- python313Packages.retinaface
+- python313Packages.rlax
+- python313Packages.shimmy
+- python313Packages.skrl
+- python313Packages.stable-baselines3
+- python313Packages.syne-tune
+- python313Packages.tensorflow-datasets
+- python313Packages.tianshou
+- python313Packages.vmas
 
-  :white_check_mark: 115 packages built:
+  :white_check_mark: 20 packages built:
 
-- adapta-gtk-theme
-- almanah
-- ayatana-indicator-session
-- budgie-analogue-clock-applet
-- budgie-control-center
-- budgie-desktop
-- budgie-desktop-with-plugins
-- budgie-gsettings-overrides
-- budgie-session
-- budgie-systemmonitor-applet
-- budgie-user-indicator-redux
-- cheese
-- cinnamon-gsettings-overrides
-- code-nautilus
-- collision
-- denemo
-- e-imzo-manager
-- eiciel
-- eog
-- eos-installer
-- epiphany
-- evince
-- evolution
-- evolution-ews
-- evolutionWithPlugins
-- file-roller
-- gnome-applets
-- gnome-browser-connector
-- gnome-characters
-- gnome-clocks
-- gnome-control-center
-- gnome-desktop
-- gnome-disk-utility
-- gnome-flashback
-- gnome-initial-setup
-- gnome-panel
-- gnome-panel-with-modules
-- gnome-session
-- gnome-settings-daemon
-- gnome-settings-daemon48 (pantheon.gnome-settings-daemon)
-- gnome-shell
-- gnome-software
-- gnome-terminal
-- gnome-tweaks
-- gnome.nixos-gsettings-overrides
-- gnomeExtensions.desktop-icons-ng-ding
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gtk4-desktop-icons-ng-ding
-- libhandy_0
-- lightdm-mobile-greeter
-- lomiri.lomiri
-- lomiri.lomiri-session
-- lomiri.lomiri-system-settings
-- lomiri.lomiri-system-settings-unwrapped
-- marble-shell-theme
-- matrix-gtk-theme
-- mojave-gtk-theme
-- mutter
-- mutter48 (pantheon.mutter)
-- nautilus
-- nautilus-open-any-terminal
-- nautilus-open-in-blackbox
-- nautilus-python
-- nemo-fileroller
-- nemo-with-extensions
-- pantheon-tweaks
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-monitor
-- pantheon.elementary-onboarding
-- pantheon.elementary-session-settings
-- pantheon.elementary-settings-daemon
-- pantheon.elementary-shortcut-overlay
-- pantheon.epiphany
-- pantheon.file-roller-contract
-- pantheon.gala
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-sound
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
-- papers
-- phoc
-- phosh
-- phosh-mobile-settings
-- squeekboard
-- stevia
-- streamcontroller
-- sushi
-- themechanger
-- thumbdrives
-- tokyonight-gtk-theme
-- totem
-- vimix-gtk-themes
-- wingpanel-indicator-namarupa
-- xdg-desktop-portal-gnome
-- xdg-desktop-portal-gtk
-- xdg-desktop-portal-phosh
+- frigate
+- python313Packages.array-record
+- python313Packages.brax
+- python313Packages.cleanlab
+- python313Packages.dm-control
+- python313Packages.edward
+- python313Packages.etils
+- python313Packages.evosax
+- python313Packages.flax
+- python313Packages.keras
+- python313Packages.mtcnn
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-export
+- python313Packages.simple-parsing
+- python313Packages.tensorflow-probability
+- python313Packages.vqgan-jax
+- python313Packages.waymax
+- python314Packages.simple-parsing
+
+---
+
+python313Packages.pytensor
+<pre>adding &#x27;pytensor/xtensor/rewriting/reduction.py&#x27;
+adding &#x27;pytensor/xtensor/rewriting/shape.py&#x27;
+adding &#x27;pytensor/xtensor/rewriting/utils.py&#x27;
+adding &#x27;pytensor/xtensor/rewriting/vectorization.py&#x27;
+adding &#x27;pytensor-3.1.3.dist-info/licenses/LICENSE.txt&#x27;
+adding &#x27;pytensor-3.1.3.dist-info/METADATA&#x27;
+adding &#x27;pytensor-3.1.3.dist-info/WHEEL&#x27;
+adding &#x27;pytensor-3.1.3.dist-info/entry_points.txt&#x27;
+adding &#x27;pytensor-3.1.3.dist-info/top_level.txt&#x27;
+adding &#x27;pytensor-3.1.3.dist-info/RECORD&#x27;
+removing build/bdist.linux-x86_64/wheel
+Successfully built pytensor-3.1.3-cp313-cp313-linux_x86_64.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+buildPhase completed in 32 seconds
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for pytensor-3.1.3-cp313-cp313-linux_x86_64.whl
+  - numba&lt;=0.65.1,&gt;=0.58 not satisfied by version 0.66.0</pre>
+
+python313Packages.retinaface
+<pre>Traceback (most recent call last):
+  File &quot;/nix/store/hwxyyva16ymysk5i1jwpx307gdlimiqm-python3-3.13.14/lib/python3.13/importlib/metadata/__init__.py&quot;, line 407, in from_name
+    return next(iter(cls.discover(name=name)))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File &quot;&lt;string&gt;&quot;, line 1, in &lt;module&gt;
+    from importlib.metadata import version; import sys; print(version(sys.argv[1]))
+                                                              ~~~~~~~^^^^^^^^^^^^^
+  File &quot;/nix/store/hwxyyva16ymysk5i1jwpx307gdlimiqm-python3-3.13.14/lib/python3.13/importlib/metadata/__init__.py&quot;, line 987, in version
+    return distribution(distribution_name).version
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/hwxyyva16ymysk5i1jwpx307gdlimiqm-python3-3.13.14/lib/python3.13/importlib/metadata/__init__.py&quot;, line 960, in distribution
+    return Distribution.from_name(distribution_name)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/hwxyyva16ymysk5i1jwpx307gdlimiqm-python3-3.13.14/lib/python3.13/importlib/metadata/__init__.py&quot;, line 409, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for retinaface</pre>
