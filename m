@@ -1,19 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/music-assistant: do not loose --config default flag when supplying custom flags via extraOptions
-Date: Tue, 28 Jul 2026 19:16:53 +0000
-Message-ID: <541175.r4801027421@nixpkgs.nixlore.dev>
-In-Reply-To: <541175@nixpkgs.nixlore.dev>
-References: <541175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.dart-code.dart-code: 3.136.1 -> 3.138.0
+Date: Wed, 29 Jul 2026 08:00:21 +0000
+Message-ID: <541241.merged.1785312021@nixpkgs.nixlore.dev>
+In-Reply-To: <541241@nixpkgs.nixlore.dev>
+References: <541241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541175#pullrequestreview-4801027421
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541241
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What you are suggesting is a different interpretation of the option but with worse documentation (implicit behavior). It does not remove the ambiguity.
-
-Would you mind trying to argue for your change? Because I am not convinced yet.
-
-If you are trying to make this clearer and point users to `options.services.music-assistant.extraOptions.default`, you could update the example (and description) to use (or mention) `options.services.music-assistant.extraOptions.default` instead.
+Merged into master as 96f078bee9238c990457993f04e80cc5842199ad.
