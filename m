@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wox: 2.2.0 -> 2.3.0
-Date: Thu, 30 Jul 2026 09:30:25 +0000
-Message-ID: <541522.c5129074173@nixpkgs.nixlore.dev>
-In-Reply-To: <541522@nixpkgs.nixlore.dev>
-References: <541522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-cuda-nn: fix build
+Date: Thu, 30 Jul 2026 09:33:06 +0000
+Message-ID: <541375.merged.1785403986@nixpkgs.nixlore.dev>
+In-Reply-To: <541375@nixpkgs.nixlore.dev>
+References: <541375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541522#issuecomment-5129074173
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541375
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 835b95980828dfc7e2322e424476f6f7151e4b54.
