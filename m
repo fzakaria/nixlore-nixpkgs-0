@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ratson" <ratson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 4.10.0 -> 4.11.0
-Date: Thu, 30 Jul 2026 09:05:52 +0000
-Message-ID: <543841.c5128781046@nixpkgs.nixlore.dev>
-In-Reply-To: <543841@nixpkgs.nixlore.dev>
-References: <543841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] various: partially apply prefix/suffix/infix checks
+Date: Thu, 30 Jul 2026 14:14:34 +0000
+Message-ID: <543869.c5131949305@nixpkgs.nixlore.dev>
+In-Reply-To: <543869@nixpkgs.nixlore.dev>
+References: <543869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543841#issuecomment-5128781046
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543869#issuecomment-5131949305
+X-GitHub-Login: ratson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #547358
+@llakala Should `replaceHyphens = lib.strings.replaceStrings [ "-" ] "_";` be `replaceHyphens = lib.strings.replaceStrings [ "-" ] [ "_" ];`?
+
+Ref: https://github.com/NixOS/nixpkgs/pull/543869/changes#diff-41581652306b2b5b6b49b16cdfc5b9c2af42ee707e39c0cea002781e3b48ba25R85
