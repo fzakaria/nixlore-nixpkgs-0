@@ -1,21 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openspec: 1.4.1 -> 1.7.0
-Date: Thu, 30 Jul 2026 17:29:10 +0000
-Message-ID: <545699.c5134148978@nixpkgs.nixlore.dev>
-In-Reply-To: <545699@nixpkgs.nixlore.dev>
-References: <545699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdl: modernize
+Date: Thu, 30 Jul 2026 17:30:32 +0000
+Message-ID: <546054.rc3684882363@nixpkgs.nixlore.dev>
+In-Reply-To: <546054.patch.862cf2c919fb@nixpkgs.nixlore.dev>
+References: <546054@nixpkgs.nixlore.dev> <546054.patch.862cf2c919fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545699#issuecomment-5134148978
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546054#discussion_r3684882363
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks like v1.7.0 just came out https://github.com/Fission-AI/OpenSpec/releases#release-v1.7.0
-> 
-> it also doesn't look like @kalbasit is that active on here since there's another PR bumping it to 1.6 from 3 weeks ago that's not merged in
+> diff --git a/pkgs/by-name/qd/qdl/package.nix b/pkgs/by-name/qd/qdl/package.nix
+> @@ -10,13 +10,17 @@
+> [...]
+>  }:
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "qdl";
+>    version = "2.7.1";
+>  
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
 
-@ALameLlama thank you. Updated to 1.7.0 (and had to downgrade pnpm one step to match upstream). Also added myself as a maintainer.
-
-@kalbasit is normally quite responsive, and has been quiet on `ncps` for about a month. Hopefully he's enjoying some time off.
+can you pleas explain what dose those attributes do?
