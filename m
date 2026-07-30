@@ -1,70 +1,33 @@
-From: "tea" <tea@teatwig.net>
+From: "mr-bo-jangles" <mr-bo-jangles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-ext-applet-minimon: 1.1.0 -> 1.2.0
-Date: Thu, 30 Jul 2026 19:52:40 +0000
-Message-ID: <547513.patch.6551e2f69bd7@nixpkgs.nixlore.dev>
-In-Reply-To: <547513@nixpkgs.nixlore.dev>
-References: <547513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] suwayomi-server: 2.1.1867 -> 2.3.2243
+Date: Thu, 30 Jul 2026 19:54:46 +0000
+Message-ID: <547514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547513/commits/6551e2f69bd7557a1bacb914a799f5ae9906f3ce
-X-GitHub-Login: teatwig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547514
+X-GitHub-Login: mr-bo-jangles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/co/cosmic-ext-applet-minimon/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/co/cosmic-ext-applet-minimon/package.nix b/pkgs/by-name/co/cosmic-ext-applet-minimon/package.nix
-index ea389adcca86..14bc7565794f 100644
---- a/pkgs/by-name/co/cosmic-ext-applet-minimon/package.nix
-+++ b/pkgs/by-name/co/cosmic-ext-applet-minimon/package.nix
-@@ -5,24 +5,26 @@
-   fetchFromGitHub,
-   just,
-   libcosmicAppHook,
-+  autoAddDriverRunpath,
-   nix-update-script,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-ext-applet-minimon";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "cosmic-utils";
-     repo = "minimon-applet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7DAP4Cmg0xIPTiAKwCIxHBEhTdPPX1KywZqTaoRIRhk=";
-+    hash = "sha256-0ZLyjcn+h/IUXEMbTvbyKI7Qt5YRNBxUXV/7OHRsHLU=";
-   };
- 
--  cargoHash = "sha256-vj5PzOXpTRXGXgxIz0Q2BmGbsWInuxA4aYlhM77ZTMM=";
-+  cargoHash = "sha256-MF5XK9U1Dj5IdC8Pd6W+8GPWvEhusO+MacMutEnaymk=";
- 
-   nativeBuildInputs = [
-     just
-     libcosmicAppHook
-+    autoAddDriverRunpath # for GPU monitoring
-   ];
- 
-   dontUseJustBuild = true;
-@@ -34,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     (placeholder "out")
-     "--set"
-     "bin-src"
--    "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-applet-minimon"
-+    "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-ext-applet-minimon"
-   ];
- 
-   passthru.updateScript = nix-update-script { };
-@@ -44,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "COSMIC applet for displaying CPU/Memory/Network/Disk/GPU usage in the Panel or Dock";
-     homepage = "https://github.com/cosmic-utils/minimon-applet";
-     license = lib.licenses.gpl3Only;
--    mainProgram = "cosmic-applet-minimon";
-+    mainProgram = "cosmic-ext-applet-minimon";
-     maintainers = with lib.maintainers; [ HeitorAugustoLN ];
-     platforms = lib.platforms.linux;
-   };
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested package build via local overlay
+- [x] Runtime-tested with `services.suwayomi-server` on NixOS
+
+Changelog: https://github.com/Suwayomi/Suwayomi-Server/releases/tag/v2.3.2243
+
+## Runtime notes
+
+Suwayomi 2.3.x switched WebView handling to JCEF/CEF, so this includes runtime fixes in addition to the version/hash bump:
+
+- provide a patched JCEF/CEF runtime from nixpkgs' `jetbrains.jdk-21` via `passthru.kcefRuntime`
+- symlink that runtime into `Tachidesk/bin/kcef` so Suwayomi does not download an unpatched runtime into the state dir
+- run under `xvfb-run -a` for headless systemd services because CEF requires X11
+- set Java's tmpdir under the service data directory and create the WebUI serve temp directory to avoid `/tmp/Tachidesk` ownership/collision issues
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547514
+base-commit: 3f9c8ef5a396fa8310ba690131c4384f9c0954eb
