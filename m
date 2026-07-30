@@ -1,15 +1,27 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 4.11.0 -> 4.13.0
-Date: Thu, 30 Jul 2026 08:35:56 +0000
-Message-ID: <547192.merged.1785400556@nixpkgs.nixlore.dev>
-In-Reply-To: <547192@nixpkgs.nixlore.dev>
-References: <547192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashunit: update 0.40.0 -> 0.44.0
+Date: Thu, 30 Jul 2026 08:37:36 +0000
+Message-ID: <547099.c5128526141@nixpkgs.nixlore.dev>
+In-Reply-To: <547099@nixpkgs.nixlore.dev>
+References: <547099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547192
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547099#issuecomment-5128526141
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9906d29e2d65565e6ad26ba5ba9954855e76f9e3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547099`
+Commit: `f3e101e05151c9f671c12914e69692823aa532da`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bashunit
