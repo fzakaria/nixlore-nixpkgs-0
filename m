@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] stalwart_0_16: update server and webui, simplify spam-filter package
-Date: Thu, 30 Jul 2026 13:37:42 +0000
-Message-ID: <546624.rc3683128285@nixpkgs.nixlore.dev>
-In-Reply-To: <546624.patch.0cdf113f3812@nixpkgs.nixlore.dev>
-References: <546624@nixpkgs.nixlore.dev> <546624.patch.0cdf113f3812@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2026 14:00:22 +0000
+Message-ID: <546624.rc3683304643@nixpkgs.nixlore.dev>
+In-Reply-To: <546624.rc3683128285@nixpkgs.nixlore.dev>
+References: <546624@nixpkgs.nixlore.dev> <546624.rc3683128285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546624#discussion_r3683128285
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546624#discussion_r3683304643
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  __structuredAttrs = true;
 
-Was this set to true by default? If not, we should keep it.
+My bad, I removed it by accident. I've fixed it now.
