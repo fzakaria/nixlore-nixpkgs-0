@@ -1,42 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "whyshouldibother" <whyshouldibother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.tencentcloud-sdk-python: 3.1.143 -> 3.1.146
-Date: Thu, 30 Jul 2026 16:17:55 +0000
-Message-ID: <547445.patch.2ae102cc6708@nixpkgs.nixlore.dev>
-In-Reply-To: <547445@nixpkgs.nixlore.dev>
-References: <547445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Speakoflow: init at 1.0.2
+Date: Thu, 30 Jul 2026 16:21:32 +0000
+Message-ID: <547446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547445/commits/2ae102cc6708a31e1ab89450cdb78da7699ef81b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547446
+X-GitHub-Login: whyshouldibother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.143...3.1.146
+## Things done
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.146/CHANGELOG.md
+- Built on platform(s)
+  - [x] x86_64-linux
+- Tested execution of the binary
+  - [x] speakoflow
+
+## Description
+
+Adds SpeakoFlow 1.0.2, a free, open-source, local-first voice-to-text desktop application with offline speech recognition, AI-assisted writing, speech cleanup, translation, and a system-wide voice assistant.
+
+The package wraps the upstream AppImage and installs the desktop file and application icons.
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 8a3aaad89e6b..8cc3e28f229e 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tencentcloud-sdk-python";
--  version = "3.1.143";
-+  version = "3.1.146";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = finalAttrs.version;
--    hash = "sha256-NusELh6T1eYIEBtd08pwjJZ5w2grF8T1wwlqLZ+zFXw=";
-+    hash = "sha256-bPtW7oz2haE2PUukLpACMqhi8Y23QGmYqn7Is81hfLk=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/547446
+base-commit: 13bbb58a4d920b48eb808937b89962738d7fdbe2
