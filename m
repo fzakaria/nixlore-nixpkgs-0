@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: move to `pkgs/by-name`
-Date: Thu, 30 Jul 2026 22:23:09 +0000
-Message-ID: <545999.merged.1785450189@nixpkgs.nixlore.dev>
-In-Reply-To: <545999@nixpkgs.nixlore.dev>
-References: <545999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonargparse: 4.49.0 -> 4.50.0
+Date: Thu, 30 Jul 2026 22:27:39 +0000
+Message-ID: <545743.merged.1785450459@nixpkgs.nixlore.dev>
+In-Reply-To: <545743@nixpkgs.nixlore.dev>
+References: <545743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545999
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545743
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8ac64531c22da99b76af7c260910d81fc7bf8a57.
+Merged into master as 94c3281640dd11600f3a99c620ddf1f6cec77b90.
