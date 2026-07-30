@@ -1,30 +1,15 @@
-From: "staticdev" <staticdev-support@proton.me>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add staticdev to nextcloud team
-Date: Thu, 30 Jul 2026 06:41:36 +0000
-Message-ID: <547320.patch.6706b3d5aa57@nixpkgs.nixlore.dev>
-In-Reply-To: <547320@nixpkgs.nixlore.dev>
-References: <547320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sure: 0.7.1 -> 0.7.2 && patch CVE-2026-66066
+Date: Thu, 30 Jul 2026 06:43:46 +0000
+Message-ID: <547318.c5127543084@nixpkgs.nixlore.dev>
+In-Reply-To: <547318@nixpkgs.nixlore.dev>
+References: <547318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547320/commits/6706b3d5aa57c3a0afadd50c5a6b2f4ffa0dfe72
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547318#issuecomment-5127543084
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 07718e27e453..80f14bce7313 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -550,6 +550,7 @@ with lib.maintainers;
-       dotlambda
-       ma27
-       provokateurin
-+      staticdev
-     ];
-     scope = "Maintain Nextcloud, its tests and the integration of applications.";
-     shortName = "Nextcloud";
+question/suggestion: I'm expecting a `sure v0.7.3` release in the coming days. The current _patch_ is probably not too urgent since the nixos module PR is still open too: https://github.com/NixOS/nixpkgs/pull/532586. Would it make sense to wait for `0.7.3` which fixes the CVE?
