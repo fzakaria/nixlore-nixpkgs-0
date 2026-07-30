@@ -1,57 +1,66 @@
-From: "jalaziz" <jalaziz@users.noreply.github.com>
+From: "Jameel Al-Aziz" <jameel@bastion.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go-mockery: 3.5.5 -> 3.7.2
-Date: Thu, 30 Jul 2026 05:27:12 +0000
-Message-ID: <547305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opencloud: don't regenerate mocks at build time
+Date: Thu, 30 Jul 2026 05:27:13 +0000
+Message-ID: <547305.patch.a5f5d354f9ac@nixpkgs.nixlore.dev>
+In-Reply-To: <547305@nixpkgs.nixlore.dev>
+References: <547305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547305/commits/a5f5d354f9ac39936dcad40f9e9f6c4c9d757ff6
 X-GitHub-Login: jalaziz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Auto-update mockery from 3.5.5 to 3.72 using [nixpkgs-update](https://github.com/nix-community/nixpkgs-update).
+All 37 mockery-generated files are committed upstream, so regenerating them
+during the build is redundant. Make $(MOCKERY) a no-op and drop the go-mockery
+dependency, matching the existing handling of the protobuf bindings.
 
-Changelog: https://github.com/vektra/mockery/releases
+Besides removing a build dependency, this stops opencloud from rebuilding on
+every go-mockery bump and decouples it from mockery's codegen behaviour. The
+latter matters here: mockery 3.6.0 fixed its auto-generated code detection,
+which makes it skip the protobuf service interfaces requested by
+protogen/.mockery.yaml, so building against mockery >= 3.6 otherwise fails
+with "interface not found in source".
 
-This is intended to supersede #461036.
+Note that upstream pins mockery v3.4.0 in .bingo/mockery.mod, but bingo
+resolves that by fetching over the network, so nixpkgs cannot use it and has
+been substituting its own go-mockery instead.
 
-Note that in #461036, a blocking issue was opencloud failing to build. This PR removes the mockery dependency from opencloud as the mocks are already committed upstream and don't need to be regeneraed.
+https://github.com/vektra/mockery/releases/tag/v3.6.0
 
-AI Disclaimer: While nixpkgs-update did generate the update, I used Claude to help identify a fix for the opencloud blocker.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547305
-base-commit: 69f6c0a1c50efa3b85e13ce3ac08a018af0e613b
+ pkgs/by-name/op/opencloud/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
+index 6f9b665171fd..65e505dd3880 100644
+--- a/pkgs/by-name/op/opencloud/package.nix
++++ b/pkgs/by-name/op/opencloud/package.nix
+@@ -6,7 +6,6 @@
+   ncurses,
+   gettext,
+   pigeon,
+-  go-mockery,
+   protoc-go-inject-tag,
+   libxcrypt,
+   vips,
+@@ -20,7 +19,8 @@ let
+   bingoBinsMakefile = builtins.concatStringsSep "\n" (
+     lib.mapAttrsToList (n: v: "${n} := ${v}\n\\$(${n}):") {
+       GO_XGETTEXT = "xgettext";
+-      MOCKERY = "mockery";
++      # no need to generate mocks, as they are in-repo already
++      MOCKERY = "true";
+       PIGEON = "pigeon";
+       PROTOC_GO_INJECT_TAG = "protoc-go-inject-tag";
+     }
+@@ -76,7 +76,6 @@ buildGoModule (finalAttrs: {
+     ncurses
+     gettext
+     pigeon
+-    go-mockery
+     protoc-go-inject-tag
+     pkg-config
+   ];
