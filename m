@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scx.rustscheds: 1.1.1 -> 1.1.2
-Date: Wed, 29 Jul 2026 07:32:25 +0000
-Message-ID: <538359.c5114540379@nixpkgs.nixlore.dev>
-In-Reply-To: <538359@nixpkgs.nixlore.dev>
-References: <538359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20260601_a -> 20260701_a
+Date: Thu, 30 Jul 2026 11:53:42 +0000
+Message-ID: <538164.c5130482657@nixpkgs.nixlore.dev>
+In-Reply-To: <538164@nixpkgs.nixlore.dev>
+References: <538164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538359#issuecomment-5114540379
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538164#issuecomment-5130482657
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #546998
+There is a pending PR (#545943) for gtk3 support. Let's wait for this PR To be merged before updating the package.
