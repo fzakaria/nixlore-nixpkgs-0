@@ -1,39 +1,49 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 325 -> 326
-Date: Thu, 30 Jul 2026 21:52:46 +0000
-Message-ID: <547562.patch.b1a219e58fae@nixpkgs.nixlore.dev>
-In-Reply-To: <547562@nixpkgs.nixlore.dev>
-References: <547562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.16.0 -> 0.16.1
+Date: Thu, 30 Jul 2026 21:58:04 +0000
+Message-ID: <547563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547562/commits/b1a219e58faeda005dfc5443f59ddd3c49478092
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547563
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://diffoscope.org/news/diffoscope-326-released/
-Diff: https://salsa.debian.org/reproducible-builds/diffoscope/-/compare/325...326
----
- pkgs/by-name/di/diffoscope/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.16.1
+Diff: https://github.com/astral-sh/ruff/compare/0.16.0...0.16.1
 
-diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index adb3db2a24bb..07d162eb907f 100644
---- a/pkgs/by-name/di/diffoscope/package.nix
-+++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -112,12 +112,12 @@ in
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "325";
-+  version = "326";
-   pyproject = true;
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-z8mdVWYo/UHfNIQy/XSDYSMAytIwXk/R3FRm4IsikIc=";
-+    hash = "sha256-Km0CvLx8BQ44Nwzxd9kHVFgVOnWPc+vly3ThcENGMOQ=";
-   };
- 
-   outputs = [
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547563
+base-commit: 2c5767b91aac35c2419bcf40343730975170c78b
