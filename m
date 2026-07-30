@@ -1,48 +1,65 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] emacs: eval emacsPackages in CI without building them on hydra
-Date: Thu, 30 Jul 2026 01:54:37 +0000
-Message-ID: <547277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] emacs: eval emacsPackages in CI without building them on hydra
+Date: Thu, 30 Jul 2026 01:54:38 +0000
+Message-ID: <547277.patch.17a328e6637f@nixpkgs.nixlore.dev>
+In-Reply-To: <547277@nixpkgs.nixlore.dev>
+References: <547277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547277/commits/17a328e6637fbaa7e76a33228b4167c6b24962bf
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Previously, to avoid building emacsPackages on hydra while making them
+available for search[1], we chose to only eval them for search.  As a
+result, they were not evaluated in CI, which caused a few issues such
+as meta.maintainers of them not being requested for review by CI.  In
+addition, running nixpkgs-review against Emacs lisp package PR needs
+special care, such as passing --additional-package flag.  Even with
+that, nixpkgs-review cannot build reverse dependencies.
 
-## Things done
+This patch uses an alternative way by setting their
+meta.hydraPlatforms to [ ].  Now, we have full nixpkgs-review support.
+(Hopefully, we also get better CI support.)
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+[1]: such as https://search.nixos.org
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547277
-base-commit: 7ed7ab3541c86a5c36a4d3c28e56e85c3529800b
+ pkgs/applications/editors/emacs/build-support/generic.nix | 3 +++
+ pkgs/top-level/all-packages.nix                           | 8 +++-----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/build-support/generic.nix b/pkgs/applications/editors/emacs/build-support/generic.nix
+index d0124876c6b2..91937b5d11c2 100644
+--- a/pkgs/applications/editors/emacs/build-support/generic.nix
++++ b/pkgs/applications/editors/emacs/build-support/generic.nix
+@@ -69,6 +69,9 @@ lib.extendMkDerivation {
+       meta = {
+         broken = false;
+         platforms = emacs.meta.platforms;
++        # Do not build on hydra to avoid going through staging cycles.
++        # In the future, we may consider selectively building a few of them on hydra.
++        hydraPlatforms = [ ];
+       }
+       // optionalAttrs ((args.src.meta.homepage or "") != "") {
+         homepage = args.src.meta.homepage;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index da8b0621563c..ba8267ecbbb3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8553,11 +8553,9 @@ with pkgs;
+       pkgs' = pkgs; # default pkgs used for bootstrapping the emacs package set
+     };
+ 
+-  # We want emacsPackages to be visible in search but not be build on hydra
+-  emacsPackages = recurseIntoAttrsWith {
+-    hydra = false;
+-    eval = false;
+-  } emacs.pkgs;
++  # We want emacsPackages to be visible in search.
++  # They are not built on hydra because we set their meta.hydraPlatforms to [ ].
++  emacsPackages = recurseIntoAttrs emacs.pkgs;
+ 
+   espeak = espeak-ng;
+ 
