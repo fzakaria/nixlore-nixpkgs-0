@@ -1,37 +1,61 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] forgejo: 16.0.1 -> 16.0.2
-Date: Thu, 30 Jul 2026 21:04:09 +0000
-Message-ID: <547533.patch.b0b33cff8f36@nixpkgs.nixlore.dev>
-In-Reply-To: <547533@nixpkgs.nixlore.dev>
-References: <547533@nixpkgs.nixlore.dev>
+Subject: OliveTin: StartActionAndWait Endpoints Bypass `logs` Permission and Return Action Output
+Date: Thu, 30 Jul 2026 21:04:37 +0000
+Message-ID: <547534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547533/commits/b0b33cff8f366f9d72acbe9abb7275a4115c0a8b
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547534
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/forgejo/forgejo/releases/tag/v16.0.2
-https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/16.0.2.md
----
- pkgs/by-name/fo/forgejo/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2309)
 
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index 3fb1a5e7275b..2339fe77bf9e 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
-@@ -1,8 +1,8 @@
- import ./generic.nix {
--  version = "16.0.1";
--  hash = "sha256-fMAOmYh21nMyd9b8e6cXlh7ArJtIys3N6sbTJNV1oyw=";
--  npmDepsHash = "sha256-UhivpUqNJvc3zHxdRVAWT9x68jG1KnQa8yS4KkL2W5g=";
--  vendorHash = "sha256-elbuQxUtbuDTJV686ZqiFgxWlIYrWDZ4fUet2QY/sJ8=";
-+  version = "16.0.2";
-+  hash = "sha256-cJWX77ROA9I1Y6/IEoGhm6wc2ScgKkMclpEyd4lHqew=";
-+  npmDepsHash = "sha256-SS9Yb4fEY9C+ddk2Omf4+v1w6Ff2ArJZd1p5XGRN2EU=";
-+  vendorHash = "sha256-iLzYUo+oTSiJbqp7NygfaUxZxeXYuQm1/9oTk5+n0dk=";
-   lts = false;
-   nixUpdateExtraArgs = [
-     "--override-filename"
+## [CVE-2026-67439](https://nvd.nist.gov/vuln/detail/CVE-2026-67439)
+
+**4.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
+
+**OliveTin: StartActionAndWait Endpoints Bypass `logs` Permission and Return Action Output**
+OliveTin gives safe and simple access to predefined shell commands from a web interface. Prior to 3000.17.0, the service/internal/api/api.go StartActionAndWait and StartActionByGetAndWait endpoints return full LogEntry output after execution without enforcing the logs permission, allowing a user with exec permission but logs:false to read action output. This issue is fixed in version 3000.17.0.
+
+### References
+
+- [https://github.com/OliveTin/OliveTin/security/advisories/GHSA-jm28-2wcr-qf3h](https://github.com/OliveTin/OliveTin/security/advisories/GHSA-jm28-2wcr-qf3h) (`x_refsource_CONFIRM`)
+- [https://github.com/OliveTin/OliveTin/commit/e421780c9885aa5024d2f47b4ed4898f2f18eb90](https://github.com/OliveTin/OliveTin/commit/e421780c9885aa5024d2f47b4ed4898f2f18eb90) (`x_refsource_MISC`)
+- [https://github.com/OliveTin/OliveTin/releases/tag/3000.17.0](https://github.com/OliveTin/OliveTin/releases/tag/3000.17.0) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `olivetin` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+olivetin+in%3Atitle+-%3E+in%3Atitle))
+  - 2025.11.25@nixos-26.05
+  - 2025.11.25@nixos-unstable
+- `olivetin-3k` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+olivetin-3k+in%3Atitle+-%3E+in%3Atitle))
+  - 3000.15.0@nixos-26.05
+  - 3000.15.0@nixos-unstable
+Affected package maintainers: cc @Defelo
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/547534
