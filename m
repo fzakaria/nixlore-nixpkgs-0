@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programs/zoxide: ensure shell init is always added last
-Date: Thu, 30 Jul 2026 11:46:18 +0000
-Message-ID: <547322.c5130418348@nixpkgs.nixlore.dev>
-In-Reply-To: <547322@nixpkgs.nixlore.dev>
-References: <547322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bitcoin: 31.0 -> 31.1
+Date: Thu, 30 Jul 2026 11:48:06 +0000
+Message-ID: <547376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547322#issuecomment-5130418348
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547376
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have 3 programs that want to be last in the shell initialization. This probably doesn't make it worse but I would love that it would just not matter at all.
+Bot-based backport to `release-26.05`, triggered by a label in #539651.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547376
+base-commit: 33ef080f7cb170e6eee0c4b224c0e1ef5dacc822
