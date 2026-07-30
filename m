@@ -1,42 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nats-server: 2.14.3 -> 2.14.4
-Date: Thu, 30 Jul 2026 17:35:30 +0000
-Message-ID: <547467.patch.51d6cb46a15a@nixpkgs.nixlore.dev>
-In-Reply-To: <547467@nixpkgs.nixlore.dev>
-References: <547467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 0-unstable-2025-11-13 -> 0-unstable-2026-06-27
+Date: Thu, 30 Jul 2026 17:38:09 +0000
+Message-ID: <547424.r4821619693@nixpkgs.nixlore.dev>
+In-Reply-To: <547424@nixpkgs.nixlore.dev>
+References: <547424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547467/commits/51d6cb46a15af4c95f38afdf44bde5a28db9df18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547424#pullrequestreview-4821619693
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nats-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/na/nats-server/package.nix b/pkgs/by-name/na/nats-server/package.nix
-index c35933178c98..31a5d4c09ad4 100644
---- a/pkgs/by-name/na/nats-server/package.nix
-+++ b/pkgs/by-name/na/nats-server/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nats-server";
--  version = "2.14.3";
-+  version = "2.14.4";
- 
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = "nats-server";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-139eSr6ECC1vThHbdnDPg8wJS0FJuwDKpm4BupRdjSk=";
-+    hash = "sha256-Jbw+R1na8tjTLyKJC/KDPhA1G1jgNxMhC+xD38IWH2k=";
-   };
- 
--  vendorHash = "sha256-F7XKN/MMX8FOiRY8gugrKU2j+RQE/vY3eTV7ORVRc2U=";
-+  vendorHash = "sha256-Lmbacb85+hTe4QoeO72aPOytZQiMQCymOelmGwh0/2E=";
- 
-   doCheck = false;
- 
+https://github.com/jian-lin/niriga
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547424 --additional-package emacs.pkgs.lsp-bridge`
+Commit: `6c26c265ab728683164b8db73af34e6331db5cad`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- emacs.pkgs.lsp-bridge
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547424 --additional-package emacs.pkgs.lsp-bridge`
+Commit: `6c26c265ab728683164b8db73af34e6331db5cad`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- emacs.pkgs.lsp-bridge
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547424 --additional-package emacs.pkgs.lsp-bridge`
+Commit: `6c26c265ab728683164b8db73af34e6331db5cad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- emacs.pkgs.lsp-bridge
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
