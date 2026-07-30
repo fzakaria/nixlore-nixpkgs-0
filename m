@@ -1,49 +1,93 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] martian-mono: use installFonts, build from source
-Date: Thu, 30 Jul 2026 07:34:25 +0000
-Message-ID: <547332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] martian-mono: use installFonts, build from source
+Date: Thu, 30 Jul 2026 07:34:26 +0000
+Message-ID: <547332.patch.f3ece457ace3@nixpkgs.nixlore.dev>
+In-Reply-To: <547332@nixpkgs.nixlore.dev>
+References: <547332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547332/commits/f3ece457ace3a6e199343abdfec90a50350ba11c
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547332
-base-commit: 6fa61c09354cbccad472e0a416f99ef84c9aeeb7
+ pkgs/by-name/ma/martian-mono/package.nix | 49 +++++++++++++++---------
+ 1 file changed, 31 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/ma/martian-mono/package.nix b/pkgs/by-name/ma/martian-mono/package.nix
+index 8b24e598a0a8..b94c0eae041a 100644
+--- a/pkgs/by-name/ma/martian-mono/package.nix
++++ b/pkgs/by-name/ma/martian-mono/package.nix
+@@ -1,39 +1,52 @@
+ {
+   lib,
+   stdenvNoCC,
+-  fetchzip,
++  fetchFromGitHub,
++  installFonts,
++  python3Packages,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "martian-mono";
+   version = "1.1.0";
+ 
+-  src = fetchzip {
+-    url = "https://github.com/evilmartians/mono/releases/download/v${version}/martian-mono-${version}-otf.zip";
+-    sha256 = "sha256-W6ewNtFDS1O1fwoAe27tIgNZn7AAKo965dWkZYzsg+o=";
+-    stripRoot = false;
+-  };
++  outputs = [
++    "out"
++    "webfont"
++  ];
+ 
+-  dontPatch = true;
+-  dontConfigure = true;
+-  dontBuild = true;
+-  doCheck = false;
+-  dontFixup = true;
++  src = fetchFromGitHub {
++    owner = "evilmartians";
++    repo = "mono";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-qm1Ljz344BTesQXIjKwuE4XwXwskZQlNkCgaVyst54o=";
++  };
+ 
+-  installPhase = ''
+-    runHook preInstall
++  env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
+ 
+-    install -Dm644 -t $out/share/fonts/opentype/ *.otf
++  nativeBuildInputs = [
++    python3Packages.gftools
++    python3Packages.fontmake
++    installFonts
++  ];
+ 
+-    runHook postInstall
++  buildPhase = ''
++    runHook preBuild
++    # clean out the prebuilt files
++    rm -r fonts
++    gftools builder sources/config.yaml
++    runHook postBuild
+   '';
+ 
++  dontUseNinjaBuild = true;
++  dontUseNinjaInstall = true;
++
+   meta = {
+     description = "Free and open-source monospaced font from Evil Martians";
+     homepage = "https://github.com/evilmartians/mono";
+-    changelog = "https://github.com/evilmartians/mono/raw/v${version}/Changelog.md";
++    changelog = "https://github.com/evilmartians/mono/raw/${finalAttrs.src.tag}/Changelog.md";
+     license = lib.licenses.ofl;
+     maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
