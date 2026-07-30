@@ -1,28 +1,33 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eepers: fix build on non-linux platforms
-Date: Thu, 30 Jul 2026 22:42:51 +0000
-Message-ID: <547393.rc3686758622@nixpkgs.nixlore.dev>
-In-Reply-To: <547393.rc3686373388@nixpkgs.nixlore.dev>
-References: <547393@nixpkgs.nixlore.dev> <547393.rc3686373388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-continuwuity: 26.7.1 -> 26.7.2
+Date: Thu, 30 Jul 2026 22:52:08 +0000
+Message-ID: <547486.r4823888969@nixpkgs.nixlore.dev>
+In-Reply-To: <547486@nixpkgs.nixlore.dev>
+References: <547486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547393#discussion_r3686758622
-X-GitHub-Login: zinzilulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547486#pullrequestreview-4823888969
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ee/eepers/package.nix b/pkgs/by-name/ee/eepers/package.nix
-> @@ -74,7 +74,10 @@ stdenv.mkDerivation (finalAttrs: {
->      homepage = "https://github.com/tsoding/eepers";
->      changelog = "https://github.com/tsoding/eepers/blob/${finalAttrs.src.rev}/CHANGELOG.txt";
->      license = lib.licenses.mit;
-> -    maintainers = with lib.maintainers; [ GaetanLepage ];
-> +    maintainers = with lib.maintainers; [
-> +      GaetanLepage
-> +      zinzilulo
-> +    ];
+Approved.
 
-Hi, that is now split into a separate commit.
+## `nixpkgs-review` result
 
-> This needs to be in its own commit too: `eepers: add zinzilulo to maintainers`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547486 --additional-package matrix-continuwuity.tests`
+Commit: `be742101ac9ac42a2de6f974b2dc4fa532635acb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- matrix-continuwuity
+- matrix-continuwuity.tests.matrix-continuwuity
+- matrix-continuwuity.tests.version
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
