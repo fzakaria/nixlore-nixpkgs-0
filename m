@@ -1,15 +1,27 @@
-From: "acrobertson" <acrobertson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_container_0.12.3_=E2=86=92_1.0.0?=
-Date: Tue, 28 Jul 2026 23:29:08 +0000
-Message-ID: <534370.closed.1785281348@nixpkgs.nixlore.dev>
-In-Reply-To: <534370@nixpkgs.nixlore.dev>
-References: <534370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrocket: 23.09 -> 24.12
+Date: Thu, 30 Jul 2026 21:31:40 +0000
+Message-ID: <534150.rc3686377728@nixpkgs.nixlore.dev>
+In-Reply-To: <534150.rc3650408503@nixpkgs.nixlore.dev>
+References: <534150@nixpkgs.nixlore.dev> <534150.rc3650408503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534370
-X-GitHub-Login: acrobertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534150#discussion_r3686377728
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/op/openrocket/package.nix b/pkgs/by-name/op/openrocket/package.nix
+> @@ -2,58 +2,65 @@
+> [...]
+>  
+> -    makeWrapper ${jdk}/bin/java $out/bin/openrocket \
+> -        --add-flags "-jar $out/share/openrocket/OpenRocket.jar"
+> +    makeWrapper ${lib.getExe jdk17} $out/bin/openrocket \
+> +        --add-flags "-jar $out/share/openrocket/OpenRocket-${finalAttrs.version}.jar"
+>  
+>      runHook postInstall
+>    '';
+
+Just do it in this PR, no issue for us
