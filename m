@@ -1,39 +1,42 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildOpenSCADPackage: init
-Date: Thu, 30 Jul 2026 17:37:04 +0000
-Message-ID: <536489.rc3684930177@nixpkgs.nixlore.dev>
-In-Reply-To: <536489.rc3511222798@nixpkgs.nixlore.dev>
-References: <536489@nixpkgs.nixlore.dev> <536489.rc3511222798@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2026 20:10:15 +0000
+Message-ID: <536489.c5135768053@nixpkgs.nixlore.dev>
+In-Reply-To: <536489@nixpkgs.nixlore.dev>
+References: <536489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#discussion_r3684930177
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#issuecomment-5135768053
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/openscad-packages.nix b/pkgs/top-level/openscad-packages.nix
-> @@ -0,0 +1,13 @@
-> [...]
-> +}:
-> +
-> +lib.makeScope newScope (
-> +  self:
-> +  lib.recurseIntoAttrs {
-> +    inherit openscad buildOpenSCADPackage;
-> +  }
-> +)
+## :x: `nixpkgs-review` result
 
-> I clearly need a lesson or two on creating new package sets, do you know of a resource where I could learn more so I'm not bothering you with these mistakes? (other than reading source code)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-Unfortunately, the correct way to define a package set in Nixpkgs -- in terms of overridability and cross-compatibility -- does not exist yet.
-`lib.makeScopeWithSplicing'` currently relies on global `pkgs` (specifically, the top-level splice overlay) to provide `otherSplices`, which is not overridable with `overrideScope`.
-Some people attempted to address this issue with core infra refactoring (like my draft PR #544225), and some people propose that we drop splicing as a whole and explore cleaner alternatives.
+Command: `nixpkgs-review pr 536489`
+Commit: [`72d21cb65901694af321309459e36e2cbb1586ae`](https://github.com/NixOS/nixpkgs/commit/72d21cb65901694af321309459e36e2cbb1586ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/72d21cb65901694af321309459e36e2cbb1586ae..pull/536489/head))
+Merge: [`610e8ac5b57354f396ce2f292c021398fd5dac61`](https://github.com/NixOS/nixpkgs/commit/610e8ac5b57354f396ce2f292c021398fd5dac61)
 
-Nevertheless, as cross-building is currently not a concern for `openscadPackages`, understanding the concept and implementation of fixed-points, extensions, and scopes should be sufficient.
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/30572857551/attempts/2
 
-Try to read these function and their documentation, and experiment with the examples in `nix repl`:
-- Fixed-points and extensions:
-  - `lib.fix`, `lib.extends` and `lib.makeExtensible` in `lib/fixed-points.nix`
-- Scopes:
-  - `lib.callPackageWith` and `lib.makeScope` in `lib/customisation.nix`
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- tests.openscad.withPackages-glob-test
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tests.openscad.withPackages-glob-test
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- tests.openscad.withPackages-glob-test
