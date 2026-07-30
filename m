@@ -1,79 +1,48 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcom-diag: init at unstable-2026-04-18
-Date: Thu, 30 Jul 2026 13:11:04 +0000
-Message-ID: <547398.patch.5e73665472f6@nixpkgs.nixlore.dev>
-In-Reply-To: <547398@nixpkgs.nixlore.dev>
-References: <547398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipx: fix pytest 9 collection error in test_inject.py
+Date: Thu, 30 Jul 2026 13:14:00 +0000
+Message-ID: <547388.c5131281912@nixpkgs.nixlore.dev>
+In-Reply-To: <547388@nixpkgs.nixlore.dev>
+References: <547388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547398/commits/5e73665472f670cffdec89027b844a54611a2e6a
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547388#issuecomment-5131281912
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qc/qcom-diag/package.nix | 54 +++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/qc/qcom-diag/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qc/qcom-diag/package.nix b/pkgs/by-name/qc/qcom-diag/package.nix
-new file mode 100644
-index 000000000000..862f722b4530
---- /dev/null
-+++ b/pkgs/by-name/qc/qcom-diag/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  qrtr,
-+  systemdLibs,
-+  lib,
-+  fetchpatch,
-+}:
-+stdenv.mkDerivation {
-+  pname = "qcom-diag";
-+  version = "unstable-2026-04-18";
-+
-+  src = fetchFromGitHub {
-+    owner = "linux-msm";
-+    repo = "diag";
-+    rev = "23c12c167e93215853af4e59c021551767f6fec8";
-+    hash = "sha256-rDtXNYwXzd29iTv6ZXobX7WfTRruT6jGT7TQUIgiZPY=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  patches = [
-+    # https://github.com/linux-msm/diag/pull/25
-+    (fetchpatch {
-+      name = "ssid-null-deref.patch";
-+      url = "https://github.com/linux-msm/diag/commit/809dcac76b534f5908437bc096e3712be4cf26a8.patch";
-+      hash = "sha256-NCiUlwP5/SJ1Zp17+nADccSysAof5MfqEe1MRTuNB/c=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    qrtr
-+    systemdLibs
-+  ];
-+
-+  installFlags = [
-+    "prefix=/"
-+    "DESTDIR=$(out)"
-+  ];
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [ matthewcroughan ];
-+    description = "Routing of diagnostics related messages between host and various Qualcomm subsystems";
-+    homepage = "https://github.com/linux-msm/diag";
-+    license = lib.licenses.bsd3;
-+    platforms = [
-+      "aarch64-linux"
-+    ];
-+  };
-+}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 547388`
+Commit: [`6002cab53d19aa474398c81ff97ff77fd3213274`](https://github.com/NixOS/nixpkgs/commit/6002cab53d19aa474398c81ff97ff77fd3213274) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6002cab53d19aa474398c81ff97ff77fd3213274..pull/547388/head))
+Merge: [`9367243582b2afe0ed16d04f8bef259f1be7feb4`](https://github.com/NixOS/nixpkgs/commit/9367243582b2afe0ed16d04f8bef259f1be7feb4)
+
+Triggered by @airone01 (21955960)
+Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/30544168122/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- pipx
+- python313Packages.pipx
+- python314Packages.pipx
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- pipx
+- python313Packages.pipx
+- python314Packages.pipx
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
+
+- pipx
+- python313Packages.pipx
+- python314Packages.pipx
