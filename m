@@ -1,15 +1,17 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_logseq_0.10.15_=E2=86=92_2.0.1?=
-Date: Thu, 30 Jul 2026 12:34:27 +0000
-Message-ID: <544203.c5130862458@nixpkgs.nixlore.dev>
-In-Reply-To: <544203@nixpkgs.nixlore.dev>
-References: <544203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fceumm: 0-unstable-2026-07-06 -> 0-unstable-2026-07-28
+Date: Thu, 30 Jul 2026 12:37:59 +0000
+Message-ID: <544114.r4818784541@nixpkgs.nixlore.dev>
+In-Reply-To: <544114@nixpkgs.nixlore.dev>
+References: <544114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544203#issuecomment-5130862458
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544114#pullrequestreview-4818784541
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wip for logseq-og v1.0.0 https://github.com/NixOS/nixpkgs/pull/547381
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
