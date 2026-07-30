@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wapiti: 3.3.0 -> 3.3.1
-Date: Thu, 30 Jul 2026 16:42:53 +0000
-Message-ID: <547418.r4821153474@nixpkgs.nixlore.dev>
-In-Reply-To: <547418@nixpkgs.nixlore.dev>
-References: <547418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.led-ble: 1.1.11 -> 1.1.12
+Date: Thu, 30 Jul 2026 16:47:24 +0000
+Message-ID: <547340.merged.1785430044@nixpkgs.nixlore.dev>
+In-Reply-To: <547340@nixpkgs.nixlore.dev>
+References: <547340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547418#pullrequestreview-4821153474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547340
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 3d19c28b3fb662aba0db8aa93f48ad669355788e.
