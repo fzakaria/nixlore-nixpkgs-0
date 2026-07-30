@@ -1,30 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloakPlugins.keycloak-home-idp-discovery: 26.2.1 -> 26.2.2
-Date: Thu, 30 Jul 2026 03:42:48 +0000
-Message-ID: <547281.c5126156521@nixpkgs.nixlore.dev>
-In-Reply-To: <547281@nixpkgs.nixlore.dev>
-References: <547281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.ghostel: 0.47 -> 0.48
+Date: Thu, 30 Jul 2026 03:45:25 +0000
+Message-ID: <547165.c5126171082@nixpkgs.nixlore.dev>
+In-Reply-To: <547165@nixpkgs.nixlore.dev>
+References: <547165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547281#issuecomment-5126156521
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547165#issuecomment-5126171082
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ap-1 wants to merge this PR.
+> > but the canonical one is emacs.pkgs.*
+> 
+> No. I also do not think `emacs.pkgs.foo` is the canonical form, but it is much better than `emacsPackages.foo`, so I use it. Almost always, when I say `emacs.pkgs.foo`, I actually mean `emacs.pkgs.foo`, `emacs-pgtk.pkgs.foo`, `emacs-nox.pkgs.foo` and more.
+> 
+> > I’d rather we all use the same one, for the sake of consistency.
+> 
+> I do not tell PR authors to change from `emacsPackages.foo` to `emacs.pkgs.foo` because 1) it is a bit of nitpicking which can harm their PR experience and 2) I do not have enough energy to do that😅.
+>
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ap-1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ap-1 is a maintainer of all touched packages on the master branch.
+Sometimes I find Nixpkgs overwhelming, that’s why I’m always trying ways to simplify my mental model of it. Not just for me, but also thinking of prospective newcomers, who might feel perplexed when facing this complexity and variability. That’s my motivation. Not trying to be dogmatic, just trying to find a simpler way. But from what you are explaining, it is not clear-cut which one that might be.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Thanks for the enlightening, @jian-lin.
