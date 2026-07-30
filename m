@@ -1,27 +1,21 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pumpkin: init at 0-unstable-2026-07-25; nixos/pumpkin: init module
-Date: Thu, 30 Jul 2026 04:00:34 +0000
-Message-ID: <545183.rc3679855502@nixpkgs.nixlore.dev>
-In-Reply-To: <545183@nixpkgs.nixlore.dev>
-References: <545183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] tailscale: 1.98.8 -> 1.98.9
+Date: Thu, 30 Jul 2026 07:02:14 +0000
+Message-ID: <545463.c5127689910@nixpkgs.nixlore.dev>
+In-Reply-To: <545463@nixpkgs.nixlore.dev>
+References: <545463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545183#discussion_r3679855502
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545463#issuecomment-5127689910
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/pumpkin-mc.nix b/nixos/modules/services/games/pumpkin-mc.nix
-> @@ -0,0 +1,1078 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  # Whether the imported/freeform settings attempt to set a secret in plaintext.
-> +  hasSecret = path: settings: (lib.attrByPath path null settings) != null;
-> +
-> +  existingSettings =
-> +    if cfg.settingsFile != null then builtins.fromTOML (builtins.readFile cfg.settingsFile) else { };
+@pyrox0 Could you explain a bit what happened here?
 
-This is IFD, and I don't think works in pure-mode (?), because it is impure.
+It *looks* like you might have self-merged your own PR in less then a day and without neither building it locally nor waiting for ofborg, who should have caught this - unless i am mistaken. Could you comment on whether my impression is correct, and if so how we could avoid such a situation in the future? 
+
+I thought we would have enough guardrails in place by now that such trivially failing package builds wouldn't hit stable :( 
+
+(EDIT: I fully understand that security-updates are often time-sensitive, and I appreciate the effort to keep tailscale up to date for stable users as well! My primary motivation is to find out how we could improve here as a project, either through technical checks and/or social policy)
