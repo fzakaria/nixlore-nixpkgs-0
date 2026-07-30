@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloakPlugins.keycloak-magic-link: 0.74 -> 0.75
-Date: Thu, 30 Jul 2026 18:29:33 +0000
-Message-ID: <547391.c5134763652@nixpkgs.nixlore.dev>
-In-Reply-To: <547391@nixpkgs.nixlore.dev>
-References: <547391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloakPlugins.keycloak-orgs: 0.168 -> 0.172
+Date: Thu, 30 Jul 2026 18:29:35 +0000
+Message-ID: <547392.c5134764032@nixpkgs.nixlore.dev>
+In-Reply-To: <547392@nixpkgs.nixlore.dev>
+References: <547392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547391#issuecomment-5134763652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547392#issuecomment-5134764032
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
