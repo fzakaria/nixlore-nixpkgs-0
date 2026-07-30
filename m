@@ -1,15 +1,15 @@
-From: "CodeF53" <CodeF53@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readium: init at 0.10.1
-Date: Thu, 30 Jul 2026 19:12:06 +0000
-Message-ID: <546525.c5135185939@nixpkgs.nixlore.dev>
-In-Reply-To: <546525@nixpkgs.nixlore.dev>
-References: <546525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.concurrent-ruby: 1.3.5 -> 1.3.8
+Date: Thu, 30 Jul 2026 19:20:54 +0000
+Message-ID: <546197.merged.1785439254@nixpkgs.nixlore.dev>
+In-Reply-To: <546197@nixpkgs.nixlore.dev>
+References: <546197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546525#issuecomment-5135185939
-X-GitHub-Login: CodeF53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546197
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why it doesnt build on arm macos, I don't have hardware to tinker and figure out
+Merged into master as 585a313b44cd8193fe8a49b2a19f5948df4f9222.
