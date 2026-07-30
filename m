@@ -1,42 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repath-studio: 0.4.16 -> 0.4.18
-Date: Thu, 30 Jul 2026 03:39:11 +0000
-Message-ID: <547252.c5126135043@nixpkgs.nixlore.dev>
-In-Reply-To: <547252@nixpkgs.nixlore.dev>
-References: <547252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloakPlugins.keycloak-home-idp-discovery: 26.2.1 -> 26.2.2
+Date: Thu, 30 Jul 2026 03:42:48 +0000
+Message-ID: <547281.c5126156521@nixpkgs.nixlore.dev>
+In-Reply-To: <547281@nixpkgs.nixlore.dev>
+References: <547281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547252#issuecomment-5126135043
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547281#issuecomment-5126156521
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@ap-1 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ap-1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ap-1 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 547252 -a repath-studio.tests`
-Commit: [`c9797b4c58dea15ebd2a63e794166c89738402f5`](https://github.com/NixOS/nixpkgs/commit/c9797b4c58dea15ebd2a63e794166c89738402f5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9797b4c58dea15ebd2a63e794166c89738402f5..pull/547252/head))
-Merge: [`c688ab7704b6db54bca5f052d7cdeee47e6dd5b8`](https://github.com/NixOS/nixpkgs/commit/c688ab7704b6db54bca5f052d7cdeee47e6dd5b8)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30510245298/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- repath-studio
-- repath-studio.tests.repath-studio
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- repath-studio.tests.repath-studio
-
-  :white_check_mark: 1 package built:
-
-- repath-studio
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
