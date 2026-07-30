@@ -1,30 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eldios" <eldios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbear: 2026.93 -> 2026.94
-Date: Thu, 30 Jul 2026 19:03:04 +0000
-Message-ID: <547485.c5135098057@nixpkgs.nixlore.dev>
-In-Reply-To: <547485@nixpkgs.nixlore.dev>
-References: <547485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ratspeak: init at 1.0.25
+Date: Thu, 30 Jul 2026 19:06:09 +0000
+Message-ID: <547494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547485#issuecomment-5135098057
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547494
+X-GitHub-Login: eldios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@debtquity wants to merge this PR.
+Adds [Ratspeak](https://github.com/ratspeak/Ratspeak), a Tauri-based desktop client for E2EE messaging over [Reticulum](https://github.com/ratspeak/rsReticulum): messaging, file sharing, experimental voice calls, LoRa/RNode support.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: debtquity is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: debtquity is a maintainer of all touched packages on the master branch.
+The app resolves its protocol crates by relative path from sibling checkouts (`rsReticulum`, `rsLXMF`, `rsLXST`, `lrgp-rs`), and upstream does not tag the siblings on every app release. The derivation therefore pins the app to the `v1.0.25` release tag and each sibling to the revision current at the tag's date; the bundled `update.sh` bumps all five pins together.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Related packages already in nixpkgs from the same upstream org: `rs-reticulum` and `rs-lxmf`. cc @drupol in case you want to take a look, since you maintain those.
+
+Notes for review:
+
+- `versionCheckHook` is not applicable: the binary initializes GTK before argument parsing, so `--version` aborts headless.
+- The check phase runs but the Tauri crate ships no tests; the real test suites live in the sibling workspaces.
+- Disclosure per the automation/AI policy: the packaging was developed with LLM assistance (Claude Code, Claude Fable 5). I reviewed, built and tested everything, and I run the packaged app daily on NixOS.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547494
+base-commit: 5f750eeb19a57ca2807079518af29be6d0ab514f
