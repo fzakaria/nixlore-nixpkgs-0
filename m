@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diff-so-fancy: 1.4.10 -> 1.4.12
-Date: Thu, 30 Jul 2026 21:18:14 +0000
-Message-ID: <547545.patch.4d5604b09b8d@nixpkgs.nixlore.dev>
-In-Reply-To: <547545@nixpkgs.nixlore.dev>
-References: <547545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-native: 0.15.4 -> 0.16.0
+Date: Thu, 30 Jul 2026 21:18:22 +0000
+Message-ID: <547325.c5136368249@nixpkgs.nixlore.dev>
+In-Reply-To: <547325@nixpkgs.nixlore.dev>
+References: <547325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547545/commits/4d5604b09b8dd9a5d3808974936b5997b9e58808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547325#issuecomment-5136368249
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f16be38dbb239bd342088fd1e7833a98ba512514)
----
- pkgs/by-name/di/diff-so-fancy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@daniel-fahey wants to merge this PR.
 
-diff --git a/pkgs/by-name/di/diff-so-fancy/package.nix b/pkgs/by-name/di/diff-so-fancy/package.nix
-index 9dce1d9e2438..1d10152ecdc3 100644
---- a/pkgs/by-name/di/diff-so-fancy/package.nix
-+++ b/pkgs/by-name/di/diff-so-fancy/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "diff-so-fancy";
--  version = "1.4.10";
-+  version = "1.4.12";
- 
-   src = fetchFromGitHub {
-     owner = "so-fancy";
-     repo = "diff-so-fancy";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-mEVRwkfVK/qmOeU37hSxmO2t0z0TY4MWOjkt6hICQQ4=";
-+    sha256 = "sha256-5laSG8UWsCXAK+Woiz1Opy3VViboCI7J2AsqoDiuq7k=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: daniel-fahey is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: daniel-fahey is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
