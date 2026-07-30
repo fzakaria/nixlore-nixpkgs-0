@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "uaiqop" <uaiqop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: poetry
-Date: Thu, 30 Jul 2026 01:37:52 +0000
-Message-ID: <544083.closed.1785375472@nixpkgs.nixlore.dev>
-In-Reply-To: <544083@nixpkgs.nixlore.dev>
-References: <544083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordbook: 0.4.0 -> 1.0.0
+Date: Thu, 30 Jul 2026 08:54:56 +0000
+Message-ID: <544444.rc3681344361@nixpkgs.nixlore.dev>
+In-Reply-To: <544444.rc3676978247@nixpkgs.nixlore.dev>
+References: <544444@nixpkgs.nixlore.dev> <544444.rc3676978247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544083
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544444#discussion_r3681344361
+X-GitHub-Login: uaiqop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/wo/wordbook/package.nix b/pkgs/by-name/wo/wordbook/package.nix
+> @@ -33,33 +50,54 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+> [...]
+> +
+> +  '';
+>  
+> -  # prevent double wrapping
+> -  dontWrapGApps = true;
+> +  # mesonFlags = [
+> +  #   "-Dinstall_wn_db=false"
+> +  # ];
+
+Removed.Thanks for pointing that out.
