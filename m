@@ -1,15 +1,32 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Olle-Mineur" <Olle-Mineur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_throne_1.1.2_=E2=86=92_1.2.2?=
-Date: Thu, 30 Jul 2026 12:13:52 +0000
-Message-ID: <547372.c5130669059@nixpkgs.nixlore.dev>
-In-Reply-To: <547372@nixpkgs.nixlore.dev>
-References: <547372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_8, bazel_9: pass proxyImpureEnvVars to the fetch FODs
+Date: Thu, 30 Jul 2026 12:14:49 +0000
+Message-ID: <547374.c5130678080@nixpkgs.nixlore.dev>
+In-Reply-To: <547374@nixpkgs.nixlore.dev>
+References: <547374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547372#issuecomment-5130669059
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547374#issuecomment-5130678080
+X-GitHub-Login: Olle-Mineur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated https://github.com/NixOS/nixpkgs/pull/529124 with a bump to 1.2.2
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package bazel_9.tests.rust --package bazel_8.tests.java --package bazel_8.tests.rust --package bazel_9.tests.cpp --package bazel_9.tests.java --package bazel_8.tests.cpp`
+Commit: `494a4859190d95c5dd78cfd285298c7cf3441b7c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- bazel_8.tests.cpp
+- bazel_8.tests.java
+- bazel_8.tests.rust
+- bazel_9.tests.cpp
+- bazel_9.tests.java
+- bazel_9.tests.rust
