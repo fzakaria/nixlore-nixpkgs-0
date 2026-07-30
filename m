@@ -1,15 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 3.4.2 -> 3.4.3
-Date: Thu, 30 Jul 2026 09:35:20 +0000
-Message-ID: <547262.c5129130957@nixpkgs.nixlore.dev>
-In-Reply-To: <547262@nixpkgs.nixlore.dev>
-References: <547262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] COSMIC stable 1.5.0
+Date: Thu, 30 Jul 2026 09:37:23 +0000
+Message-ID: <547132.merged.1785404243@nixpkgs.nixlore.dev>
+In-Reply-To: <547132@nixpkgs.nixlore.dev>
+References: <547132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547262#issuecomment-5129130957
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547132
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as d58ce3a0975af047743b7a8d823a0ba7d409f165.
