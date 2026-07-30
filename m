@@ -1,30 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctx7: 0.5.5 -> 0.5.7
-Date: Thu, 30 Jul 2026 21:49:47 +0000
-Message-ID: <547554.c5136623387@nixpkgs.nixlore.dev>
-In-Reply-To: <547554@nixpkgs.nixlore.dev>
-References: <547554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 16.0.1 -> 16.0.2, forgejo-lts: 15.0.5 -> 15.0.6
+Date: Thu, 30 Jul 2026 21:51:13 +0000
+Message-ID: <547533.c5136634558@nixpkgs.nixlore.dev>
+In-Reply-To: <547533@nixpkgs.nixlore.dev>
+References: <547533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547554#issuecomment-5136623387
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547533#issuecomment-5136634558
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 547533 --additional-package forgejo-lts.tests --additional-package forgejo.tests`
+Commit: `b0b33cff8f366f9d72acbe9abb7275a4115c0a8b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- forgejo
+- forgejo-lts
+- forgejo-lts.tests.mysql
+- forgejo-lts.tests.postgres
+- forgejo-lts.tests.sqlite3
+- forgejo.tests.mysql
+- forgejo.tests.postgres
+- forgejo.tests.sqlite3
