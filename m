@@ -1,22 +1,17 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stalwart_0_16: update server and webui, simplify spam-filter package
-Date: Thu, 30 Jul 2026 14:00:22 +0000
-Message-ID: <546624.rc3683304643@nixpkgs.nixlore.dev>
-In-Reply-To: <546624.rc3683128285@nixpkgs.nixlore.dev>
-References: <546624@nixpkgs.nixlore.dev> <546624.rc3683128285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydub: don't warn on calls to ffmpeg
+Date: Thu, 30 Jul 2026 14:04:19 +0000
+Message-ID: <546854.r4819593743@nixpkgs.nixlore.dev>
+In-Reply-To: <546854@nixpkgs.nixlore.dev>
+References: <546854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546624#discussion_r3683304643
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546854#pullrequestreview-4819593743
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart_0_16/spam-filter.nix b/pkgs/by-name/st/stalwart_0_16/spam-filter.nix
-> @@ -43,19 +18,18 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-mADA62eOHV7cJf4khkLh/OX0eQHRUus6nlGkieGFsKA=";
->    };
->  
-> -  __structuredAttrs = true;
+Approved.
 
-My bad, I removed it by accident. I've fixed it now.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
