@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deluge: use standard-pkg-resources
-Date: Thu, 30 Jul 2026 23:34:04 +0000
-Message-ID: <546761.rc3686965370@nixpkgs.nixlore.dev>
-In-Reply-To: <546761.rc3686815169@nixpkgs.nixlore.dev>
-References: <546761@nixpkgs.nixlore.dev> <546761.rc3686815169@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zeal:_0.8.1_=E2=86=92_0.9.1?=
+Date: Thu, 30 Jul 2026 23:37:11 +0000
+Message-ID: <546816.c5137377478@nixpkgs.nixlore.dev>
+In-Reply-To: <546816@nixpkgs.nixlore.dev>
+References: <546816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546761#discussion_r3686965370
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546816#issuecomment-5137377478
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/standard-pkg-resources/default.nix b/pkgs/development/python-modules/standard-pkg-resources/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +  ];
-> +
-> +  nativeCheckInputs = [
-> +    build
-> +    jaraco-envs
-> +    jaraco-path
-> +    jaraco-test
-> +    coverage
-
-You can remove that line from pyproject.toml in postPatch.
+Darwin failure is from qtwebengine
