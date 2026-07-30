@@ -1,27 +1,30 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashunit: update 0.40.0 -> 0.44.0
-Date: Thu, 30 Jul 2026 07:32:59 +0000
-Message-ID: <547099.c5127964875@nixpkgs.nixlore.dev>
-In-Reply-To: <547099@nixpkgs.nixlore.dev>
-References: <547099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kontainer: 1.5.0 -> 1.5.2
+Date: Thu, 30 Jul 2026 07:45:28 +0000
+Message-ID: <547230.c5128063733@nixpkgs.nixlore.dev>
+In-Reply-To: <547230@nixpkgs.nixlore.dev>
+References: <547230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547099#issuecomment-5127964875
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547230#issuecomment-5128063733
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@griffi-gh wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: griffi-gh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: griffi-gh is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 547099`
-Commit: `3190a52b649fd8b44cd889b4ef4d2e1d428bdc9e`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bashunit
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
