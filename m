@@ -1,27 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gitlab: 18.11.7 -> 19.0.4
-Date: Wed, 29 Jul 2026 16:08:45 +0000
-Message-ID: <535595.rc3676070430@nixpkgs.nixlore.dev>
-In-Reply-To: <535595.rc3665270742@nixpkgs.nixlore.dev>
-References: <535595@nixpkgs.nixlore.dev> <535595.rc3665270742@nixpkgs.nixlore.dev>
+Subject: Re: glycin in flatpak apps fails to launch, all SVG rendering broken, "Loader process exited early with status '1'Command"
+Date: Thu, 30 Jul 2026 02:09:46 +0000
+Message-ID: <535787.c5125543924@nixpkgs.nixlore.dev>
+In-Reply-To: <535787@nixpkgs.nixlore.dev>
+References: <535787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535595#discussion_r3676070430
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535787#issuecomment-5125543924
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab/default.nix b/nixos/modules/services/misc/gitlab/default.nix
-> @@ -576,73 +576,6 @@ in
-> [...]
-> -          defaultText = literalExpression "config.${opt.registry.enable}";
-> -          description = "If GitLab container registry should be enabled by default for projects.";
-> -        };
-> -        issuer = mkOption {
-> -          type = types.str;
-> -          default = "gitlab-issuer";
-> -          description = "GitLab container registry issuer.";
-> -        };
-
-Also added one for `.serviceName`.
+Resolved by https://github.com/NixOS/nixpkgs/pull/546087, now in nixos-unstable.
