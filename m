@@ -1,50 +1,24 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.75.1 -> 0.76.0
-Date: Thu, 30 Jul 2026 07:30:43 +0000
-Message-ID: <547330.patch.28fc61251e7a@nixpkgs.nixlore.dev>
-In-Reply-To: <547330@nixpkgs.nixlore.dev>
-References: <547330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ledger-live-desktop: 4.10.0 -> 4.11.0
+Date: Thu, 30 Jul 2026 07:31:29 +0000
+Message-ID: <547331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547330/commits/28fc61251e7a44a2575a4a3a0fa480fc117ccb5c
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547331
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/netbirdio/netbird/compare/v0.75.1...v0.76.0
+Bot-based backport to `release-26.05`, triggered by a label in #543841.
 
-Changelog: https://github.com/netbirdio/netbird/releases/tag/v0.76.0
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ne/netbird/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-index 32eda7f56b32..a5655cd8e5b9 100644
---- a/pkgs/by-name/ne/netbird/package.nix
-+++ b/pkgs/by-name/ne/netbird/package.nix
-@@ -73,13 +73,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "netbird-${componentName}";
--  version = "0.75.1";
-+  version = "0.76.0";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QRCP/P0wDD0y3p+WqUHRhj2mtrEPgwSK6dVD2zKNBlo=";
-+    hash = "sha256-gICLAHmsn5Ylrm4tGaOQNr9ieuaSf3jt2KLDFrd08c0=";
-   };
- 
-   overrideModAttrs = final: prev: {
-@@ -132,6 +132,8 @@ buildGoModule (finalAttrs: {
- 
-   subPackages = [ component.module ];
- 
-+  tags = [ "production" ];
-+
-   ldflags = [
-     "-s"
-     "-w"
+GitHub: https://github.com/NixOS/nixpkgs/pull/547331
+base-commit: a149e86beca472c9df07f0fb8a527b9a5db1a5b0
