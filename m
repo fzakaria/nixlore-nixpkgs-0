@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rohan-datar" <rohan-datar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kn: 1.22.1 -> 1.23.0
-Date: Thu, 30 Jul 2026 00:45:41 +0000
-Message-ID: <547263.patch.d2b09ba691ef@nixpkgs.nixlore.dev>
-In-Reply-To: <547263@nixpkgs.nixlore.dev>
-References: <547263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.ghostel: 0.47 -> 0.48
+Date: Thu, 30 Jul 2026 00:46:12 +0000
+Message-ID: <547165.c5124982163@nixpkgs.nixlore.dev>
+In-Reply-To: <547165@nixpkgs.nixlore.dev>
+References: <547165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547263/commits/d2b09ba691efd478e013b1eca418b506fbc47db9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547165#issuecomment-5124982163
+X-GitHub-Login: rohan-datar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kn/kn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kn/kn/package.nix b/pkgs/by-name/kn/kn/package.nix
-index 53a76a274d9d..7a0c955cf25b 100644
---- a/pkgs/by-name/kn/kn/package.nix
-+++ b/pkgs/by-name/kn/kn/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kn";
--  version = "1.22.1";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "knative";
-     repo = "client";
-     tag = "knative-v${finalAttrs.version}";
--    hash = "sha256-/mQvYYMwOvrwrIt8xo3j5qXXmfwDFJByaj1quHc5ebk=";
-+    hash = "sha256-Q0v+wFDSo/A7uvu3k7pqTCFowj8ujbgMLih/UUZTMvw=";
-   };
- 
--  vendorHash = "sha256-1CTzRMlMsF4AZHYZMq0klmNpfmk4/O6ToitHyA9eEg0=";
-+  vendorHash = "sha256-eWEr0hIRcd6P8d0FqK2KgvJAY+na0gGccaEPNzmocoo=";
- 
-   env.GOWORK = "off";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547165 --package emacs.pkgs.ghostel`
+Commit: `c7699f75426310612dc8e99770249ae96b9f8641`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- emacs.pkgs.ghostel
