@@ -1,51 +1,54 @@
-From: "fliiiix" <fliiiix@users.noreply.github.com>
+From: "Lio Lunesu" <lio.lunesu@defang.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pike: 8.0.2042 -> 9.0.16 (and drop pcre)
-Date: Thu, 30 Jul 2026 09:37:49 +0000
-Message-ID: <547363@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/amazon-image: retry fetch-ec2-metadata on failure
+Date: Thu, 30 Jul 2026 09:37:50 +0000
+Message-ID: <547362.patch.39673e4229ef@nixpkgs.nixlore.dev>
+In-Reply-To: <547362@nixpkgs.nixlore.dev>
+References: <547362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547363
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547362/commits/39673e4229ef198caa955589ceebe704e9c6963b
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+The fetcher now exits non-zero when IMDS is unreachable or rejects the
+token it issued, but exiting is only half the story: the instance still
+boots without its user data. IMDS being slow or briefly unauthenticated
+at first boot is exactly the transient case worth retrying, so restart
+the unit on failure.
 
-Upgrade to the latest tag 9.0.16 which allows the migration to pcre2.
+RestartSec=10 with StartLimitIntervalSec=300 and StartLimitBurst=5 gives
+five attempts spread over five minutes. Bounding it matters: a run takes
+upwards of ten seconds, so under the default ten-second start limit
+window the rate limit would never trip and an instance with no metadata
+service at all would restart forever instead of settling into a visible
+failure.
 
-For: https://github.com/NixOS/nixpkgs/issues/356387
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5)
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Sxoeoon2SQcbxnaG9tExNY
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547363
-base-commit: bb2b73d16f7f695ea6579fda6be906e2bf81c1fb
+ nixos/modules/virtualisation/amazon-image.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
+index a66687e3b36e..4a21b4814b04 100644
+--- a/nixos/modules/virtualisation/amazon-image.nix
++++ b/nixos/modules/virtualisation/amazon-image.nix
+@@ -108,6 +108,15 @@ in
+       script = builtins.readFile ./ec2-metadata-fetcher.sh;
+       serviceConfig.Type = "oneshot";
+       serviceConfig.StandardOutput = "journal+console";
++      # The fetcher now exits non-zero when IMDS is unreachable or rejects our
++      # token. That is frequently transient at first boot, and an instance that
++      # loses this race never gets its user data, so retry a bounded number of
++      # times before giving up and staying failed.
++      serviceConfig.RemainAfterExit = true;
++      serviceConfig.Restart = "on-failure";
++      serviceConfig.RestartSec = 10;
++      startLimitIntervalSec = 300;
++      startLimitBurst = 5;
+     };
+ 
+     # Amazon-issued AMIs include the SSM Agent by default, so we do the same.
