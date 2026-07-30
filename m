@@ -1,31 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdl: modernize
-Date: Thu, 30 Jul 2026 17:36:07 +0000
-Message-ID: <546054.rc3684924417@nixpkgs.nixlore.dev>
-In-Reply-To: <546054.rc3684882363@nixpkgs.nixlore.dev>
-References: <546054@nixpkgs.nixlore.dev> <546054.rc3684882363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openspec: 1.4.1 -> 1.7.0
+Date: Thu, 30 Jul 2026 17:39:29 +0000
+Message-ID: <545699.c5134251604@nixpkgs.nixlore.dev>
+In-Reply-To: <545699@nixpkgs.nixlore.dev>
+References: <545699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546054#discussion_r3684924417
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545699#issuecomment-5134251604
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qd/qdl/package.nix b/pkgs/by-name/qd/qdl/package.nix
-> @@ -10,13 +10,17 @@
-> [...]
->  }:
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "qdl";
->    version = "2.7.1";
->  
-> +  __structuredAttrs = true;
-> +  strictDeps = true;
+## `nixpkgs-review` result
 
-strictDeps enforces separation of build time vs run time dependencies (nativeBuildInputs vs buildInputs)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Structured attrs changes the way that environment variables are passed to stdenv from nix. 
+Command: `nixpkgs-review pr 545699 --checkout commit`
+Commit: `165dbccf926f9fca81763c0ac3609e81427986db`
 
-Both are required in all new packages and are enforced by CI. This just modernizes your package to meet these standards.
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- openspec
