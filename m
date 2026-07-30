@@ -1,48 +1,34 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] sing-box: 1.13.14 -> 1.13.15
-Date: Thu, 30 Jul 2026 20:54:06 +0000
-Message-ID: <547521.c5136165250@nixpkgs.nixlore.dev>
-In-Reply-To: <547521@nixpkgs.nixlore.dev>
-References: <547521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxyman: 3.11.0 -> 3.16.1
+Date: Thu, 30 Jul 2026 20:56:46 +0000
+Message-ID: <547421.c5136187739@nixpkgs.nixlore.dev>
+In-Reply-To: <547421@nixpkgs.nixlore.dev>
+References: <547421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547521#issuecomment-5136165250
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547421#issuecomment-5136187739
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-Command: `nixpkgs-review pr 547521`
-Commit: [`e72ef3b3e0a9c4d39ffd8ccae15a2622ccf8a57d`](https://github.com/NixOS/nixpkgs/commit/e72ef3b3e0a9c4d39ffd8ccae15a2622ccf8a57d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e72ef3b3e0a9c4d39ffd8ccae15a2622ccf8a57d..pull/547521/head))
-Merge: [`cc467e21ce491a2260c73b9f2e7b0d0bf1ca366a`](https://github.com/NixOS/nixpkgs/commit/cc467e21ce491a2260c73b9f2e7b0d0bf1ca366a)
+Command: `nixpkgs-review pr 547421`
+Commit: [`99373fe373680ab0bd64328ce8b9f64114927746`](https://github.com/NixOS/nixpkgs/commit/99373fe373680ab0bd64328ce8b9f64114927746) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99373fe373680ab0bd64328ce8b9f64114927746..pull/547421/head))
+Merge: [`cf5ac27d3d60eaa0145dffe8f3cd15b34a38619d`](https://github.com/NixOS/nixpkgs/commit/cf5ac27d3d60eaa0145dffe8f3cd15b34a38619d)
 
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/30580298989/attempts/1
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/30581190618/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- sing-box
+  :white_check_mark: 1 package built:
+
+- proxyman
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- sing-box
+:white_check_mark: *No rebuilds*
