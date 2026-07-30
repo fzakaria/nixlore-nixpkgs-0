@@ -1,29 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.led-ble: 1.1.11 -> 1.1.12
-Date: Thu, 30 Jul 2026 16:39:58 +0000
-Message-ID: <547340.c5133665823@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2026 16:40:39 +0000
+Message-ID: <547340.r4821135737@nixpkgs.nixlore.dev>
 In-Reply-To: <547340@nixpkgs.nixlore.dev>
 References: <547340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547340#issuecomment-5133665823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547340#pullrequestreview-4821135737
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 547340`
-Commit: `6d6708d9955fd646e86b4dbc700dad023f443b0b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.led-ble
-- python314Packages.led-ble
-- tests.home-assistant-components.led_ble
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
