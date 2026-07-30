@@ -1,41 +1,37 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] grub2_efi: apply patch for gcc 16
-Date: Thu, 30 Jul 2026 22:39:31 +0000
-Message-ID: <547573.patch.5cc1bf97155c@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] toml11: make maybe-uninitialized non-fatal for gcc 16
+Date: Thu, 30 Jul 2026 22:39:32 +0000
+Message-ID: <547573.patch.4a2acc3c769c@nixpkgs.nixlore.dev>
 In-Reply-To: <547573@nixpkgs.nixlore.dev>
 References: <547573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547573/commits/5cc1bf97155c9ff2cf6534473966b5755a273d9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547573/commits/4a2acc3c769c7a0c92e5d1a3661b0883abea73c0
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcc 16 gains stricter analysis of whether attributes are ignored,
-leading to build failures when built with -Werror. we could silence the
-error, but this was fixed in a trivial commit upstream that is obviously
-correct, so we pull it in:
-https://cgit.git.savannah.gnu.org/cgit/grub.git/commit/?id=9922ed133c2c754ec9f37198da2b3e3e8a4fd5ff
+GCC 16 flags various calls here as if they're uninitialized, but they
+appear (to me as a non-C++ expert) to be false positives. Accordingly,
+we make those non-fatal. This fixes the build on GCC 16.
 ---
- pkgs/by-name/gr/grub2/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/to/toml11/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
-index 0fba3264c7c8..0c8a57992686 100644
---- a/pkgs/by-name/gr/grub2/package.nix
-+++ b/pkgs/by-name/gr/grub2/package.nix
-@@ -583,6 +583,13 @@ stdenv.mkDerivation rec {
-       url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=ac1512b872af8567b408518a7efa01607a0219ae";
-       hash = "sha256-deyp6Yatlgv86bYMt7WcWhKg8J6StDPUEy4UPHqJYIc=";
-     })
-+    # Required to build grub2_efi with GCC 16, or fails with "error: 'regparm'
-+    # attribute ignored [-Werror=attributes]"
-+    (fetchpatch {
-+      name = "gcc16_make_regparm_attribute_more_conditional.patch";
-+      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=9922ed133c2c754ec9f37198da2b3e3e8a4fd5ff";
-+      hash = "sha256-V2vffDxL/qQ14YN5scc3CFPBFBWvkh57dc5/hWd/6F4=";
-+    })
+diff --git a/pkgs/by-name/to/toml11/package.nix b/pkgs/by-name/to/toml11/package.nix
+index dd5924edd489..74b4ec4f1d4e 100644
+--- a/pkgs/by-name/to/toml11/package.nix
++++ b/pkgs/by-name/to/toml11/package.nix
+@@ -37,6 +37,11 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
    ];
- 
-   postPatch =
+   cmakeFlags = [
++    # GCC 16 warns that various uses of `fmt` in value.hpp are used
++    # uninitialized. This may be a true failure, but it does not seem like a
++    # major concern, so we silence it for now.
++    # https://github.com/ToruNiina/toml11/issues/313
++    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-error=maybe-uninitialized")
+     (lib.cmakeBool "TOML11_BUILD_TOML_TESTS" finalAttrs.finalPackage.doCheck)
+   ];
+   checkInputs = [
