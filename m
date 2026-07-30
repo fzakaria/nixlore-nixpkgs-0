@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rio-tiler: 9.4.0 -> 9.4.2
-Date: Thu, 30 Jul 2026 14:25:53 +0000
-Message-ID: <544839.c5132083932@nixpkgs.nixlore.dev>
-In-Reply-To: <544839@nixpkgs.nixlore.dev>
-References: <544839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.{qscintilla,pyqt6-qscintilla}: update attribute name and pname to match python metadata
+Date: Thu, 30 Jul 2026 14:33:16 +0000
+Message-ID: <544955.rc3683569654@nixpkgs.nixlore.dev>
+In-Reply-To: <544955.patch.9b1877f8949d@nixpkgs.nixlore.dev>
+References: <544955@nixpkgs.nixlore.dev> <544955.patch.9b1877f8949d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544839#issuecomment-5132083932
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544955#discussion_r3683569654
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@autra wants to merge this PR.
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -586,6 +574,8 @@ mapAliases {
+>    qiskit-ignis = throw "qiskit-ignis has been removed, since it was deprecated upstream"; # added 2025-09-13
+>    qiskit-terra = throw "qiskit-terra has been removed, since it was deprecated upstream."; # added 2025-09-13
+>    qnap-qsw = throw "'qnap-qsw' has been replaced by 'aioqsw'"; # added 2025-12-17
+> +  qscintilla-qt5 = throw "'qscintilla-qt5' has been renamed to/replaced by 'qscintilla'"; # added 2026-07-24
+> +  qscintilla-qt6 = throw "'qscintilla-qt6' has been renamed to/replaced by 'pyqt6-qscintilla'"; # added 2026-07-24
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: autra is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+dont throw for name change, use a regular alias!
+```suggestion
+  qscintilla-qt5 = qscintilla; # added 2026-07-24
+  qscintilla-qt6 = pyqt6-qscintilla; # added 2026-07-24
+```
