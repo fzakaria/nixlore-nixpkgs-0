@@ -1,42 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.iamdata: 0.1.202607291 -> 0.1.202607301
-Date: Thu, 30 Jul 2026 16:17:16 +0000
-Message-ID: <547444.patch.599ca4425ffb@nixpkgs.nixlore.dev>
-In-Reply-To: <547444@nixpkgs.nixlore.dev>
-References: <547444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-media-driver: 26.1.6 -> 26.2.4
+Date: Thu, 30 Jul 2026 16:17:22 +0000
+Message-ID: <547417.c5133431037@nixpkgs.nixlore.dev>
+In-Reply-To: <547417@nixpkgs.nixlore.dev>
+References: <547417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547444/commits/599ca4425ffbe4086d37d7311468d8284772a0c8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547417#issuecomment-5133431037
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202607291...v0.1.202607301
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202607301
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 547417`
+Commit: [`89aedb2b5565dfeb33ad8c26df572a5d15293ac0`](https://github.com/NixOS/nixpkgs/commit/89aedb2b5565dfeb33ad8c26df572a5d15293ac0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89aedb2b5565dfeb33ad8c26df572a5d15293ac0..pull/547417/head))
+Merge: [`b826408f5db35394555b85c8d2abc24486edaf07`](https://github.com/NixOS/nixpkgs/commit/b826408f5db35394555b85c8d2abc24486edaf07)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30556415619/attempts/1
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 80272a918fb9..00e924d73860 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202607291";
-+  version = "0.1.202607301";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0XFHpjmozeIL788JBeb1wzJMYA+GQ0cjSfa1Y5Cqqmk=";
-+    hash = "sha256-lEDf8Su+wWwS1PG3zrU26aL4rtXtFE7itxTd7aLqP+0=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+  :white_check_mark: 3 packages built:
+
+- driversi686Linux.intel-media-driver
+- immersed
+- intel-media-driver
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
