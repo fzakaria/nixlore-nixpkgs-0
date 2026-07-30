@@ -1,48 +1,35 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enblend-enfuse: fix version, clean up
-Date: Thu, 30 Jul 2026 00:35:24 +0000
-Message-ID: <547260.patch.00bd694555cd@nixpkgs.nixlore.dev>
-In-Reply-To: <547260@nixpkgs.nixlore.dev>
-References: <547260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.ghostel: 0.47 -> 0.48
+Date: Thu, 30 Jul 2026 00:37:22 +0000
+Message-ID: <547165.c5124905075@nixpkgs.nixlore.dev>
+In-Reply-To: <547165@nixpkgs.nixlore.dev>
+References: <547165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547260/commits/00bd694555cdb0a674f277051345b24a4c025dab
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547165#issuecomment-5124905075
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/enblend-enfuse/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Why not request _all_ maintainers for review?
 
-diff --git a/pkgs/by-name/en/enblend-enfuse/package.nix b/pkgs/by-name/en/enblend-enfuse/package.nix
-index 4991a48059cc..33996aabba69 100644
---- a/pkgs/by-name/en/enblend-enfuse/package.nix
-+++ b/pkgs/by-name/en/enblend-enfuse/package.nix
-@@ -22,12 +22,15 @@
- 
- stdenv.mkDerivation {
-   pname = "enblend-enfuse";
--  version = "unstable-2022-03-06";
-+  version = "4.3-unstable-2022-03-06";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
- 
-   src = fetchhg {
-     url = "http://hg.code.sf.net/p/enblend/code";
-     rev = "0f423c72e51872698fe2985ca3bd453961ffe4e0";
--    sha256 = "sha256-0gCUSdg3HR3YeIbOByEBCZh2zGlYur6DeCOzUM53fdc=";
-+    hash = "sha256-0gCUSdg3HR3YeIbOByEBCZh2zGlYur6DeCOzUM53fdc=";
-   };
- 
-   buildInputs = [
-@@ -60,6 +63,6 @@ stdenv.mkDerivation {
-     homepage = "https://enblend.sourceforge.net/";
-     description = "Blends away the seams in a panoramic image mosaic using a multiresolution spline";
-     license = lib.licenses.gpl2Plus;
--    platforms = with lib.platforms; linux;
-+    platforms = lib.platforms.linux;
-   };
- }
+---
+
+
+
+> I think the `emacsPackages.*` top level attr is an alias that exists for the purpose of making emacs packages available[1](#user-content-fn-1-0505ac02924afb6e9b92a040466801c5) on https://search.nixos.org,
+
+Yes.  Other than that, I cannot think of a use case where `emacsPackages` should be used.  It is a bit of unfortunate that we have to use `emacsPackages` to make them available on search due to limitation of nix.  `emacsPackages` is very likely to be used incorrectly by users.
+
+BTW, the footnote is not quite correct.  A few more `git blame` will give a more correct result.
+
+BTW, not only on https://search.nixos.org, but also commands like `nix-env -qaP` or something similar.
+
+> but the canonical one is emacs.pkgs.*
+
+No.  I also do not think `emacs.pkgs.foo` is the canonical form, but it is much better than `emacsPackages.foo`, so I use it.  Almost always, when I say `emacs.pkgs.foo`, I actually mean `emacs.pkgs.foo`, `emacs-pgtk.pkgs.foo`, `emacs-nox.pkgs.foo` and more.
+
+> I’d rather we all use the same one, for the sake of consistency.
+
+I do not tell PR authors to change from `emacsPackages.foo` to `emacs.pkgs.foo` because 1) it is a bit of nitpicking which can harm their PR experience and 2) I do not have enough energy to do that😅.
