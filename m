@@ -1,29 +1,27 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pystalk: init at 0.9.1
-Date: Thu, 30 Jul 2026 21:43:37 +0000
-Message-ID: <547337.rc3686442584@nixpkgs.nixlore.dev>
-In-Reply-To: <547337.patch.cecdabff092b@nixpkgs.nixlore.dev>
-References: <547337@nixpkgs.nixlore.dev> <547337.patch.cecdabff092b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ratspeak: init at 1.0.25
+Date: Thu, 30 Jul 2026 21:44:01 +0000
+Message-ID: <547494.rc3686444765@nixpkgs.nixlore.dev>
+In-Reply-To: <547494.patch.7490ec4ea4e2@nixpkgs.nixlore.dev>
+References: <547494@nixpkgs.nixlore.dev> <547494.patch.7490ec4ea4e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547337#discussion_r3686442584
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547494#discussion_r3686444765
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pystalk/default.nix b/pkgs/development/python-modules/pystalk/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/by-name/ra/ratspeak/package.nix b/pkgs/by-name/ra/ratspeak/package.nix
+> @@ -0,0 +1,118 @@
 > [...]
-> +buildPythonPackage rec {
-> +  pname = "pystalk";
-> +  version = "0.8.1";
-> +  pyproject = true;
+> +}:
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "NUCCllxw4egR4OLUDv+c8D1ie67YnB8RjqZ2bXzepYE=";
+> +let
+> +  # Ratspeak resolves its protocol crates by relative path from sibling
+> +  # checkouts (../rsReticulum and friends). Upstream does not tag the
+> +  # siblings together with every app release, so each one is pinned to the
+> +  # revision current at the v1.0.25 release date.
+> +  rsReticulum = fetchFromGitHub {
 
-```suggestion
-    hash = "sha256-NUCCllxw4egR4OLUDv+c8D1ie67YnB8RjqZ2bXzepYE=";
-```
+Why repackaging something already in nixpkgs ?
