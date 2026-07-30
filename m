@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] diff-so-fancy: 1.4.10 -> 1.4.12
-Date: Thu, 30 Jul 2026 21:18:13 +0000
-Message-ID: <547545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diff-so-fancy: 1.4.10 -> 1.4.12
+Date: Thu, 30 Jul 2026 21:18:14 +0000
+Message-ID: <547545.patch.4d5604b09b8d@nixpkgs.nixlore.dev>
+In-Reply-To: <547545@nixpkgs.nixlore.dev>
+References: <547545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547545/commits/4d5604b09b8dd9a5d3808974936b5997b9e58808
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #543138.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f16be38dbb239bd342088fd1e7833a98ba512514)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547545
-base-commit: 0f40e059881e63d0addff242c565a0ecd4f42fa7
+ pkgs/by-name/di/diff-so-fancy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/di/diff-so-fancy/package.nix b/pkgs/by-name/di/diff-so-fancy/package.nix
+index 9dce1d9e2438..1d10152ecdc3 100644
+--- a/pkgs/by-name/di/diff-so-fancy/package.nix
++++ b/pkgs/by-name/di/diff-so-fancy/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "diff-so-fancy";
+-  version = "1.4.10";
++  version = "1.4.12";
+ 
+   src = fetchFromGitHub {
+     owner = "so-fancy";
+     repo = "diff-so-fancy";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-mEVRwkfVK/qmOeU37hSxmO2t0z0TY4MWOjkt6hICQQ4=";
++    sha256 = "sha256-5laSG8UWsCXAK+Woiz1Opy3VViboCI7J2AsqoDiuq7k=";
+   };
+ 
+   nativeBuildInputs = [
