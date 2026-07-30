@@ -1,27 +1,28 @@
-From: "pyle" <pyle@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plugp100: 5.1.5 -> 6.0.0.dev2
-Date: Thu, 30 Jul 2026 10:26:55 +0000
-Message-ID: <545576.rc3681937267@nixpkgs.nixlore.dev>
-In-Reply-To: <545576.rc3652404131@nixpkgs.nixlore.dev>
-References: <545576@nixpkgs.nixlore.dev> <545576.rc3652404131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: build with gtk3, fix homepage
+Date: Thu, 30 Jul 2026 11:23:23 +0000
+Message-ID: <545943.rc3682262544@nixpkgs.nixlore.dev>
+In-Reply-To: <545943.patch.61d2f3cad5db@nixpkgs.nixlore.dev>
+References: <545943@nixpkgs.nixlore.dev> <545943.patch.61d2f3cad5db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545576#discussion_r3681937267
-X-GitHub-Login: pyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545943#discussion_r3682262544
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/plugp100/default.nix b/pkgs/development/python-modules/plugp100/default.nix
-> @@ -17,24 +18,28 @@
-> [...]
-> +  pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "petretiandrea";
->      repo = "plugp100";
-> -    tag = finalAttrs.version;
-> -    sha256 = "sha256-bPjgyScHxiUke/M5S6BOw7df7wbNuSy5ouVIK5guWxw=";
-> +    tag = lib.replaceStrings [ "dev" ] [ "-dev." ] finalAttrs.version;
+> diff --git a/pkgs/by-name/gi/gildas/package.nix b/pkgs/by-name/gi/gildas/package.nix
+> @@ -2,7 +2,7 @@
+>    lib,
+>    stdenv,
+>    fetchurl,
+> -  gtk2-x11,
+> +  gtk3,
 
-cheers!
+This should fix the compilation on Darwin:
+```suggestion
+  gtk3,
+  gtk3-x11,
+  gtk3' ? (if stdenv.hostPlatform.isDarwin then gtk3-x11 else gtk3),
+```
