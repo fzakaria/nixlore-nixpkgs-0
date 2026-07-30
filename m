@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] papra: 26.4.0 -> 26.6.1
-Date: Thu, 30 Jul 2026 11:49:53 +0000
-Message-ID: <546691.c5130449166@nixpkgs.nixlore.dev>
-In-Reply-To: <546691@nixpkgs.nixlore.dev>
-References: <546691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.earn-e-p1: 0.1.0 -> 0.2.0
+Date: Thu, 30 Jul 2026 11:50:16 +0000
+Message-ID: <547029.merged.1785412216@nixpkgs.nixlore.dev>
+In-Reply-To: <547029@nixpkgs.nixlore.dev>
+References: <547029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546691#issuecomment-5130449166
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547029
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the approval @gepbird. Is there anything else we need to do to get the PR merged or is it only a matter of waiting for some automation to pick it up?
-
-I usually wait a few days for at least one other package maintainer to approve (especially PRs targetting stable), no blockers on my part.
-
-Let's go ahead with this :)
+Merged into master as 519dd328681e45e7b5dc571277783073e5087f43.
