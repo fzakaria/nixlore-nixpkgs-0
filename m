@@ -1,15 +1,15 @@
-From: "michaelvanstraten" <michaelvanstraten@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qBittorrent: add configFile option
-Date: Thu, 30 Jul 2026 20:02:38 +0000
-Message-ID: <545150.c5135698343@nixpkgs.nixlore.dev>
-In-Reply-To: <545150@nixpkgs.nixlore.dev>
-References: <545150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eslint: 10.7.0 -> 10.8.0
+Date: Thu, 30 Jul 2026 21:44:00 +0000
+Message-ID: <545472.merged.1785447840@nixpkgs.nixlore.dev>
+In-Reply-To: <545472@nixpkgs.nixlore.dev>
+References: <545472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545150#issuecomment-5135698343
-X-GitHub-Login: michaelvanstraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545472
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, @undefined-landmark I applied your patch and added a test.
+Merged into master as 7756e9c935599701e3eb6a2da0ad4ec746d393b5.
