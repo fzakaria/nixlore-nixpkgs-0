@@ -1,39 +1,53 @@
-From: "deepmehta11" <deepmehta11@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iravoice: init at 0.7.2
-Date: Thu, 30 Jul 2026 01:12:22 +0000
-Message-ID: <547269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.broadcom_sta: 6.30.223.271-59 -> 6.30.223.271-63
+Date: Thu, 30 Jul 2026 01:12:23 +0000
+Message-ID: <547268.patch.23b49afbbeaa@nixpkgs.nixlore.dev>
+In-Reply-To: <547268@nixpkgs.nixlore.dev>
+References: <547268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547269
-X-GitHub-Login: deepmehta11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547268/commits/23b49afbbeaa699dbab67939faffabcd3322f5ae
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Adds IraVoice 0.7.2, a proprietary Apple-silicon macOS dictation app, as an `aarch64-darwin` package.
-
-The package fetches the stable signed and notarized DMG, extracts the unchanged `IraVoice.app`, and installs it under `$out/Applications`. It disables fixups to preserve the Developer ID signature. The package is intentionally marked `unfree`, not `unfreeRedistributable`, because the publisher permits mirroring the original DMG but does not grant redistribution rights for a repackaged derivation output.
-
-I am submitting this as the product's maintainer representative. The public distribution permission and product terms are documented at:
-
-- https://iravoice.com/pad/iravoice.xml
-- https://iravoice.com/terms
-
-## Verification
-
-- `nixfmt-rfc-style` completed successfully on both changed files.
-- `nix-build lib/tests/maintainers.nix --no-out-link` returned `checked-maintainers-success`.
-- Evaluation for `aarch64-darwin` produced an `iravoice-0.7.2.drv` with the expected unfree license, platform, and maintainer.
-- Nix source prefetch returned `sha256-ZOT+T6mix1NgUwbe8O9uts0bbRL1MMk77MGvPcKSNN0=`.
-- The downloaded DMG has SHA-256 `64e4fe4fa9a2c753605306def0ef6eb6cd1b6d12f530c93becc1af3dc29234dd`.
-- Copying the app bundle with `cp -R` preserved its signature; `codesign --verify --deep --strict` passed and Gatekeeper reported `Notarized Developer ID`.
-
-## Remaining validation
-
-A full Nix build was not available locally because there was no `aarch64-darwin` Nix builder. This is a draft so Darwin CI or a reviewer with a Darwin builder can provide that final proof before the PR is marked ready.
-
+This fixes the build of linuxPackages_latest.broadcom_sta.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547269
-base-commit: f04ce9f8673f203e3a8c24935553ea6d0d6f2335
+ pkgs/os-specific/linux/broadcom-sta/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
+index c2d8b0cfacb6..86b0bc3a00e9 100644
+--- a/pkgs/os-specific/linux/broadcom-sta/default.nix
++++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
+@@ -11,7 +11,7 @@ let
+   # Patchset release number from rpmfusion, to more easily differentiate
+   # versions and updates. See `wl-kmod.spec` file:
+   # https://github.com/rpmfusion/wl-kmod/blob/master/wl-kmod.spec#L19
+-  release = "59";
++  release = "63";
+   hashes = {
+     i686-linux = "sha256-T4twspOsjMXHDlca1dGHjQ8p0TOkb+eGmGjZwZtQWM0=";
+     x86_64-linux = "sha256-X3l3TVvuyPdja1nA+wegMQju8eP9MkVjiyCFjHFBRL4=";
+@@ -24,8 +24,8 @@ let
+   rpmFusionPatches = fetchFromGitHub {
+     owner = "rpmfusion";
+     repo = "wl-kmod";
+-    rev = "7786b3a3e54962124d24b4b61a6472bb0c4bbd94";
+-    hash = "sha256-yEMsFaGBVs/rtDZLG8j8ZW1CV9SDtt00avoWxkJdLAU=";
++    rev = "5156986093f0f12ed04fe913b0a2f9e996c24274";
++    hash = "sha256-bH4d2VVhtwFS7xNfCsKhErx3pj2euJTncMvOBy8Fj9E=";
+   };
+   patchset = [
+     "wl-kmod-001_wext_workaround.patch"
+@@ -63,6 +63,9 @@ let
+     "wl-kmod-033_disable_objtool_add_warning_unmaintained.patch"
+     "wl-kmod-034_kernel_6.15_adaptation_replace_del_timer_with_timer_delete.patch"
+     "wl-kmod-035_kernel_6.17_adaptation_fix_functions_prototypes.patch"
++    "wl-kmod-036_kernel_7.1_adaptation_replace_net_device_struct_with_wireless_dev_struct.patch"
++    "wl-kmod-037_kernel_6.13_remove_flush_scheduled_work.patch"
++    "wl-kmod-038_kernel_7.2_adaptation_remove_strncpy_function.patch"
+   ];
+ in
+ stdenv.mkDerivation (finalAttrs: {
