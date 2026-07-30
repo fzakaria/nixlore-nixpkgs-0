@@ -1,24 +1,15 @@
-From: "DerTimonius" <DerTimonius@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabularis: 0.9.2 -> 0.17.0
-Date: Thu, 30 Jul 2026 17:28:44 +0000
-Message-ID: <547123.rc3684870094@nixpkgs.nixlore.dev>
-In-Reply-To: <547123.rc3684223764@nixpkgs.nixlore.dev>
-References: <547123@nixpkgs.nixlore.dev> <547123.rc3684223764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.ghostel: 0.47 -> 0.48
+Date: Thu, 30 Jul 2026 17:35:07 +0000
+Message-ID: <547165.merged.1785432907@nixpkgs.nixlore.dev>
+In-Reply-To: <547165@nixpkgs.nixlore.dev>
+References: <547165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547123#discussion_r3684870094
-X-GitHub-Login: DerTimonius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547165
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tabularis/package.nix b/pkgs/by-name/ta/tabularis/package.nix
-> @@ -19,33 +19,35 @@ let
->  in
->  rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "tabularis";
-> -  version = "0.9.12";
-> +  version = "0.17.0";
-> +  __structedAttrs = true;
-
-typing is hard 🥲
+Merged into master as cfd0c7a7f356d1a3f374f893066543a8a6c58f2f.
