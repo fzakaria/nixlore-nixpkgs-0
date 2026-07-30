@@ -1,19 +1,18 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomuks-{web,desktop}: synchronize updating gomuks-desktop with gomuks-web
-Date: Thu, 30 Jul 2026 02:04:53 +0000
-Message-ID: <547270.r4814577193@nixpkgs.nixlore.dev>
-In-Reply-To: <547270@nixpkgs.nixlore.dev>
-References: <547270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emscriptenPackages.xmlmirror: fix version, update fetcher
+Date: Thu, 30 Jul 2026 02:05:34 +0000
+Message-ID: <547253.c5125513784@nixpkgs.nixlore.dev>
+In-Reply-To: <547253@nixpkgs.nixlore.dev>
+References: <547253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547270#pullrequestreview-4814577193
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547253#issuecomment-5125513784
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@willcohen 
+>LGTM — I’m not seeing any changes to the license, though.
 
-seems about right to me (as the second added maintainer `logn`), would be good to hear from someone who actually knows r-ryantm :D
-
-Reviewed-by: thetayloredman <thetayloredman@users.noreply.github.com>
+A mistake on my part.
