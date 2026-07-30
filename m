@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-vandelay: 1.0.6 -> 1.0.7
-Date: Thu, 30 Jul 2026 06:27:12 +0000
-Message-ID: <547317.patch.e27ba69cee2b@nixpkgs.nixlore.dev>
-In-Reply-To: <547317@nixpkgs.nixlore.dev>
-References: <547317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sure: 0.7.1 -> 0.7.2 && patch CVE-2026-66066
+Date: Thu, 30 Jul 2026 06:29:57 +0000
+Message-ID: <547318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547317/commits/e27ba69cee2b9eea42261bcb4415edf5916ce0d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547318
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart-vandelay/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+First time patching for a security advisory. Following mastodon's patch methodology.
 
-diff --git a/pkgs/by-name/st/stalwart-vandelay/package.nix b/pkgs/by-name/st/stalwart-vandelay/package.nix
-index 5b00794ce326..941299f6f2b2 100644
---- a/pkgs/by-name/st/stalwart-vandelay/package.nix
-+++ b/pkgs/by-name/st/stalwart-vandelay/package.nix
-@@ -8,14 +8,14 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vandelay";
--  version = "1.0.6";
-+  version = "1.0.7";
-   src = fetchFromGitHub {
-     owner = "stalwartlabs";
-     repo = "vandelay";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Eg4kQncwCHpFzCZBp2OK4yUsBsYXwf1pQ+USHwmU9Ro=";
-+    hash = "sha256-hjGUoF/EPeKBjdUic5svKVlNiHSfvkH4SgMzRLVQQDc=";
-   };
--  cargoHash = "sha256-+v0xgVliX/sDDDMCzWMVDnBDoJK9a2xaIkMJwEIO6ks=";
-+  cargoHash = "sha256-BEN0l+7LKA873VLg4bdPKGgg6acgq9985yHhcZuK1qM=";
-   __structuredAttrs = true;
-   __darwinAllowLocalNetworking = true;
-   # called `Result::unwrap()` on an `Err` value: Tls("rustls platform verifier: unexpected error: No CA certificates were loaded from the system")
+Uses the patch from https://github.com/we-promise/sure/pull/2849
+
+I also updated `sure` to `0.7.2` while I was at it and fixed a runtime error we found in https://github.com/NixOS/nixpkgs/pull/532586 by adding `.sure-version` to the result.
+
+Should `sure` update to `0.7.3` in the coming days while this PR remains unmerged, I will update this PR accordingly and remove the patch.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547318
+base-commit: 38225e394d6332f77ba809996c81f5e31d59ee24
