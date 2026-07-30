@@ -1,49 +1,27 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "zinzilulo" <zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.free-proxy: remove pip-chill dep
-Date: Thu, 30 Jul 2026 12:56:23 +0000
-Message-ID: <547394.patch.ace496d15072@nixpkgs.nixlore.dev>
-In-Reply-To: <547394@nixpkgs.nixlore.dev>
-References: <547394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] eepers: fix build on non-linux platforms
+Date: Thu, 30 Jul 2026 12:57:26 +0000
+Message-ID: <547393.c5131101439@nixpkgs.nixlore.dev>
+In-Reply-To: <547393@nixpkgs.nixlore.dev>
+References: <547393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547394/commits/ace496d1507235d33090739585057f8bd793a16b
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547393#issuecomment-5131101439
+X-GitHub-Login: zinzilulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is never imported anywhere in the repository.
+## `nixpkgs-review` result
 
-I think the maintainer added a dev dependency to their requirements.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547393`
+Commit: `ec0d5170ba4e3bb8f7b06ec9f9f56e0b6b16bf70`
+
 ---
- pkgs/development/python-modules/free-proxy/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/development/python-modules/free-proxy/default.nix b/pkgs/development/python-modules/free-proxy/default.nix
-index e25df4a09a65..801128e340a6 100644
---- a/pkgs/development/python-modules/free-proxy/default.nix
-+++ b/pkgs/development/python-modules/free-proxy/default.nix
-@@ -3,7 +3,6 @@
-   fetchFromGitHub,
-   buildPythonPackage,
-   setuptools,
--  pip-chill,
-   lxml,
-   requests,
- }:
-@@ -23,11 +22,14 @@ buildPythonPackage rec {
-   build-system = [ setuptools ];
- 
-   dependencies = [
--    pip-chill
-     lxml
-     requests
-   ];
- 
-+  pythonRemoveDeps = [
-+    "pip-chill"
-+  ];
-+
-   meta = {
-     description = "Free proxy scraper written in python";
-     homepage = "https://github.com/jundymek/free-proxy";
+  :white_check_mark: 1 package built:
+
+- eepers
