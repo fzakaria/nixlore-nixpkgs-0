@@ -1,58 +1,46 @@
-From: "figsoda" <figsoda@pm.me>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] nixos/nspawn-container: fix build
-Date: Thu, 30 Jul 2026 22:40:02 +0000
-Message-ID: <547573.patch.503d46170d6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] bcachefs-tools: Fetch patch to fix compile-time assertion failure on big-endian
+Date: Thu, 30 Jul 2026 22:40:03 +0000
+Message-ID: <547573.patch.ccdca65d82a0@nixpkgs.nixlore.dev>
 In-Reply-To: <547573@nixpkgs.nixlore.dev>
 References: <547573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547573/commits/503d46170d6fa1e9dd510c5cc339323055e05e50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547573/commits/ccdca65d82a0120bba72a5512eb1dbe069f73c7e
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../run-nspawn/src/run_nspawn/__init__.py         | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-index 9d5d73433e66..7c439b729358 100644
---- a/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-+++ b/nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py
-@@ -158,7 +158,7 @@ def mk_veth(
- def run(
-     container_name: str,
-     root_dir_str: str,
--    shared_dir_str: typing.Optional[str],
-+    shared_dir_str: str | None,
-     interfaces: dict,
-     nspawn_options: list[str],
-     init: str,
-@@ -193,13 +193,6 @@ def run(
-                 )
-             )
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index 887fe38cecdf..0c7bd211bd33 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   pkg-config,
+   libuuid,
+   libsodium,
+@@ -45,6 +46,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-F1+FeAlYSqOxeWJI8vHShpXrOZqYXjNGvty/s6f6u8w=";
+   };
  
--        def print_pid() -> None:
--            print(
--                f"systemd-nspawn's PID is {os.getpid()}",
--                # Need to flush stdout before systemd-nspawn gets exec-ed.
--                flush=True,
--            )
--
-         shared_dir = Path(shared_dir_str) if shared_dir_str else None
- 
-         cp = subprocess.Popen(
-@@ -216,7 +209,11 @@ def run(
-                 init,
-                 *cmdline,
-             ],
--            preexec_fn=print_pid,
-+        )
-+        print(
-+            f"systemd-nspawn's PID is {cp.pid}",
-+            # Need to flush stdout before systemd-nspawn gets exec-ed.
-+            flush=True,
-         )
- 
-         try:
++  patches = [
++    # Fix compile-time assertion failure on big-endian
++    (fetchpatch {
++      name = "0001-bcachefs-tools-debug-copy-packed-bkey-fields-before-asserting.patch";
++      url = "https://evilpiepirate.org/git/bcachefs-tools.git/patch/?id=79f119c4cd6900ab9ea27b0aa671f68300d9d38e";
++      hash = "sha256-ACrpad93wrZOXhc73otnXBNQvyoDeZSfgtwze5nKaUE=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace Makefile \
+       --replace-fail "target/release/bcachefs" "target/${stdenv.hostPlatform.rust.rustcTargetSpec}/release/bcachefs"
