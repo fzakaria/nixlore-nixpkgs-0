@@ -1,27 +1,15 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwebapp: bump cxx version used for darwin
-Date: Thu, 30 Jul 2026 20:37:51 +0000
-Message-ID: <547524.c5136019956@nixpkgs.nixlore.dev>
-In-Reply-To: <547524@nixpkgs.nixlore.dev>
-References: <547524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.49.0 -> 1.50.0
+Date: Thu, 30 Jul 2026 20:38:29 +0000
+Message-ID: <547385.merged.1785443909@nixpkgs.nixlore.dev>
+In-Reply-To: <547385@nixpkgs.nixlore.dev>
+References: <547385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547524#issuecomment-5136019956
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547385
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `4714ea6b49a9779f601ea681c769e225a8c740ad`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- qtwebapp
+Merged into master as 6df26df6ae026626ee6a9ef41e9327edb3bd596f.
