@@ -1,46 +1,30 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-continuwuity: 26.7.1 -> 26.7.2
-Date: Thu, 30 Jul 2026 18:28:43 +0000
-Message-ID: <547486.patch.be742101ac9a@nixpkgs.nixlore.dev>
-In-Reply-To: <547486@nixpkgs.nixlore.dev>
-References: <547486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloakPlugins.keycloak-magic-link: 0.74 -> 0.75
+Date: Thu, 30 Jul 2026 18:29:33 +0000
+Message-ID: <547391.c5134763652@nixpkgs.nixlore.dev>
+In-Reply-To: <547391@nixpkgs.nixlore.dev>
+References: <547391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547486/commits/be742101ac9ac42a2de6f974b2dc4fa532635acb
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547391#issuecomment-5134763652
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://forgejo.ellis.link/continuwuation/continuwuity/releases/tag/v26.7.2
-Changelog: https://forgejo.ellis.link/continuwuation/continuwuity/src/commit/3f69334f9af2b09ae2ad786e16ccf7a5d4a5924f/CHANGELOG.md
-Diff: https://forgejo.ellis.link/continuwuation/continuwuity/compare/v26.7.1...v26.7.2
----
- pkgs/by-name/ma/matrix-continuwuity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@ap-1 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-index d869968dff47..dd60553b4b25 100644
---- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
-+++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-@@ -17,17 +17,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-continuwuity";
--  version = "26.7.1";
-+  version = "26.7.2";
- 
-   src = fetchFromGitea {
-     domain = "forgejo.ellis.link";
-     owner = "continuwuation";
-     repo = "continuwuity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gdTj7y1fwTG0CNWeK/0An6WM8YEeiw7TOuTjh1Zbe50=";
-+    hash = "sha256-uE38tYYgze2q4hgW1mzk5CLTD3ezAwCnj+RQOmZtCdw=";
-   };
- 
--  cargoHash = "sha256-nhL4GRmw49n+UlHUKHcEJPoT/BNm+6eatqz/m+zjahg=";
-+  cargoHash = "sha256-DZsRr0Xt/7HnlNCZfXK4dUILK/uEOnSD+r26OxvycD0=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ap-1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ap-1 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
