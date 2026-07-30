@@ -1,51 +1,74 @@
-From: "jbcrail" <jbcrail@users.noreply.github.com>
+From: "Joseph Crail" <jbcrail@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pystalk: init at 0.9.1
-Date: Thu, 30 Jul 2026 07:43:10 +0000
-Message-ID: <547337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pystalk: init at 0.8.1
+Date: Thu, 30 Jul 2026 07:43:11 +0000
+Message-ID: <547337.patch.d875e9c8e8d2@nixpkgs.nixlore.dev>
+In-Reply-To: <547337@nixpkgs.nixlore.dev>
+References: <547337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547337/commits/d875e9c8e8d2b67b4285ca0f4f3222165d85fb65
 X-GitHub-Login: jbcrail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a new package, pystalk 0.9.1, which is a simple Python beanstalkd client.
-
-The pystalk homepage is https://github.com/EasyPost/pystalk.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547337
-base-commit: 396e6226eab2fd092b1690abcd33ea522fde16dc
+ .../python-modules/pystalk/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pystalk/default.nix
+
+diff --git a/pkgs/development/python-modules/pystalk/default.nix b/pkgs/development/python-modules/pystalk/default.nix
+new file mode 100644
+index 000000000000..386aaa6cee9b
+--- /dev/null
++++ b/pkgs/development/python-modules/pystalk/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  attrs,
++  buildPythonPackage,
++  fetchPypi,
++  pyyaml,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pystalk";
++  version = "0.8.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "NUCCllxw4egR4OLUDv+c8D1ie67YnB8RjqZ2bXzepYE=";
++  };
++
++  build-system = [ setuptools ];
++
++  doCheck = false; # no tests
++
++  dependencies = [
++    attrs
++    pyyaml
++  ];
++
++  meta = {
++    description = "Simple Python Beanstalkd client";
++    homepage = "https://github.com/easypost/pystalk";
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ jbcrail ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5752ba8a10eb..28d0fa86b33e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15939,6 +15939,8 @@ self: super: with self; {
+ 
+   pystache = callPackage ../development/python-modules/pystache { };
+ 
++  pystalk = callPackage ../development/python-modules/pystalk { };
++
+   pystardict = callPackage ../development/python-modules/pystardict { };
+ 
+   pystatgrab = callPackage ../development/python-modules/pystatgrab { };
