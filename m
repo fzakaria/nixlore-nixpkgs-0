@@ -1,17 +1,23 @@
-From: "Orbion-J" <Orbion-J@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlivePackages.minted: Cannot build LaTeX pdf
-Date: Thu, 30 Jul 2026 11:03:11 +0000
-Message-ID: <542483.c5129989851@nixpkgs.nixlore.dev>
-In-Reply-To: <542483@nixpkgs.nixlore.dev>
-References: <542483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vvenc: fix pkg-config paths
+Date: Thu, 30 Jul 2026 11:25:36 +0000
+Message-ID: <542209.rc3682274822@nixpkgs.nixlore.dev>
+In-Reply-To: <542209.patch.e047165213f0@nixpkgs.nixlore.dev>
+References: <542209@nixpkgs.nixlore.dev> <542209.patch.e047165213f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542483#issuecomment-5129989851
-X-GitHub-Login: Orbion-J
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542209#discussion_r3682274822
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This seems related to [gpoore/minted#463](https://github.com/gpoore/minted/issues/463). I will close this when latexminted will switch to v0.7.0 or v0.7.1.
+> diff --git a/pkgs/by-name/vv/vvenc/package.nix b/pkgs/by-name/vv/vvenc/package.nix
+> @@ -44,6 +44,16 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace pkgconfig/libvvenc.pc.in \
 
-the latexminted package is at version 0.7.1 now but minted won't use it and will stick with the one shipped with it
+Can you please try to upstream this?
