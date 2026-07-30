@@ -1,15 +1,21 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/solaar: init
-Date: Tue, 28 Jul 2026 21:25:16 +0000
-Message-ID: <497516.r4801909706@nixpkgs.nixlore.dev>
-In-Reply-To: <497516@nixpkgs.nixlore.dev>
-References: <497516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetro-tui: init at 3.2.2
+Date: Thu, 30 Jul 2026 07:23:59 +0000
+Message-ID: <497257.c5127887680@nixpkgs.nixlore.dev>
+In-Reply-To: <497257@nixpkgs.nixlore.dev>
+References: <497257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497516#pullrequestreview-4801909706
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497257#issuecomment-5127887680
+X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+force-pushed: message-only amend to add the `Assisted-by:` trailer required by the [Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy). the commits here predate that policy landing on master (#514587, merged 2026-05-18), so they only carried a `Co-Authored-By` line, which the policy explicitly says does not satisfy the requirement.
+
+no code changed - the tree is byte-identical, only commit messages differ. doing this across my open PRs after the note on #511328.
+
+---
+
+disclosure per the same policy: this comment was drafted with Claude Code (claude-opus-5).
