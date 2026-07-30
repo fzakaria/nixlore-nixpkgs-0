@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readium: init at 0.10.1
-Date: Thu, 30 Jul 2026 00:51:19 +0000
-Message-ID: <546525.c5125016162@nixpkgs.nixlore.dev>
-In-Reply-To: <546525@nixpkgs.nixlore.dev>
-References: <546525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-cdk-cli: 2.1131.0 -> 2.1133.0
+Date: Thu, 30 Jul 2026 00:57:30 +0000
+Message-ID: <546109.c5125060649@nixpkgs.nixlore.dev>
+In-Reply-To: <546109@nixpkgs.nixlore.dev>
+References: <546109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546525#issuecomment-5125016162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546109#issuecomment-5125060649
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 ## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-Command: `nixpkgs-review pr 546525`
-Commit: [`a9eae38340a94408e9f1577e4867bdf4eba78633`](https://github.com/NixOS/nixpkgs/commit/a9eae38340a94408e9f1577e4867bdf4eba78633) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9eae38340a94408e9f1577e4867bdf4eba78633..pull/546525/head))
-Merge: [`f5d457478547ccd947d614a8238c1bfdf373584a`](https://github.com/NixOS/nixpkgs/commit/f5d457478547ccd947d614a8238c1bfdf373584a)
+Command: `nixpkgs-review pr 546109`
+Commit: [`b9b87a66c3f5c0901ee5843bc590763f3bbab680`](https://github.com/NixOS/nixpkgs/commit/b9b87a66c3f5c0901ee5843bc590763f3bbab680) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9b87a66c3f5c0901ee5843bc590763f3bbab680..pull/546109/head))
+Merge: [`a080b671f84f5925b9724d439f18ab101c0284fb`](https://github.com/NixOS/nixpkgs/commit/a080b671f84f5925b9724d439f18ab101c0284fb)
 
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/30503634297/attempts/1
+Triggered by @jeafleohj (26931381)
+Logs: https://github.com/jeafleohj/nixpkgs-review-gha/actions/runs/30504014542/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- readium
+- aws-cdk-cli
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- readium
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- aws-cdk-cli
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 :x: 1 package failed to build:
 
-- readium
+- aws-cdk-cli
