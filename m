@@ -1,41 +1,29 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gbenchmark: constrain `-Wno-error=c2y-extensions` to `clang
-Date: Thu, 30 Jul 2026 16:39:25 +0000
-Message-ID: <547452.patch.6877b48880a0@nixpkgs.nixlore.dev>
-In-Reply-To: <547452@nixpkgs.nixlore.dev>
-References: <547452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.led-ble: 1.1.11 -> 1.1.12
+Date: Thu, 30 Jul 2026 16:39:58 +0000
+Message-ID: <547340.c5133665823@nixpkgs.nixlore.dev>
+In-Reply-To: <547340@nixpkgs.nixlore.dev>
+References: <547340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547452/commits/6877b48880a0791553908e90c6e2824023595b15
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547340#issuecomment-5133665823
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `gbencmark` will fail the build on upcoming `gcc-17`
-as:
+## `nixpkgs-review` result
 
-    cc1plus: error: ‘-Wno-error=c2y-extensions’: no option ‘-Wc2y-extensions’; did you mean ‘-Wc++20-extensions’?
-    ninja: build stopped: subcommand failed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-This happens because `gcc` never suported `-Wc2y-extensions` and `gcc-17`
-not fails on unrecognized `-W` flags.
+Command: `nixpkgs-review pr 547340`
+Commit: `6d6708d9955fd646e86b4dbc700dad023f443b0b`
+
 ---
- pkgs/by-name/gb/gbenchmark/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/gb/gbenchmark/package.nix b/pkgs/by-name/gb/gbenchmark/package.nix
-index 0c9e020871ed..fffc36fdfbbf 100644
---- a/pkgs/by-name/gb/gbenchmark/package.nix
-+++ b/pkgs/by-name/gb/gbenchmark/package.nix
-@@ -53,9 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # This might be a problem with our Clang, as it does not reproduce
-     # with Xcode, but we just work around it by silencing the warning.
-     NIX_CFLAGS_COMPILE = lib.join " " (
--      [
--        "-Wno-error=c2y-extensions"
--      ]
-+      lib.optional stdenv.cc.isClang "-Wno-error=c2y-extensions"
-       ++ lib.optional stdenv.cc.isClang "-Wno-c++17-attribute-extensions"
-     );
-   }
+  :white_check_mark: 3 packages built:
+
+- python313Packages.led-ble
+- python314Packages.led-ble
+- tests.home-assistant-components.led_ble
