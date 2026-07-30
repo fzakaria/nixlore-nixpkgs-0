@@ -1,27 +1,15 @@
-From: "eldios" <eldios@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ratspeak: init at 1.0.25
-Date: Thu, 30 Jul 2026 22:00:21 +0000
-Message-ID: <547494.rc3686538962@nixpkgs.nixlore.dev>
-In-Reply-To: <547494.rc3686452797@nixpkgs.nixlore.dev>
-References: <547494@nixpkgs.nixlore.dev> <547494.rc3686452797@nixpkgs.nixlore.dev>
+Subject: Re: Pydantic AI AG-UI Adapter: A dangling client-submitted tool call can execute when a trailing message is dropped during `sanitize_messages`
+Date: Thu, 30 Jul 2026 22:02:38 +0000
+Message-ID: <547550.c5136723096@nixpkgs.nixlore.dev>
+In-Reply-To: <547550@nixpkgs.nixlore.dev>
+References: <547550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547494#discussion_r3686538962
-X-GitHub-Login: eldios
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547550#issuecomment-5136723096
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/ratspeak/package.nix b/pkgs/by-name/ra/ratspeak/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +  # revision current at the v1.0.25 release date.
-> +  rsReticulum = fetchFromGitHub {
-> +    owner = "ratspeak";
-> +    repo = "rsReticulum";
-> +    rev = "17e6107aa8fb9a5b0c2cac2f4fe4b68655593bd8";
-> +    hash = "sha256-0HjeGZ57eiz9z9akc+ESdZLAN+/uR9LyNaMLgYiTPO8=";
-> +  };
-> +  rsLXMF = fetchFromGitHub {
-
-same as above
+Master is already on 2.14.1.
