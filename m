@@ -1,27 +1,22 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxyman: 3.11.0 -> 3.16.1
-Date: Thu, 30 Jul 2026 14:39:25 +0000
-Message-ID: <547421.c5132241254@nixpkgs.nixlore.dev>
-In-Reply-To: <547421@nixpkgs.nixlore.dev>
-References: <547421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pywidevine: init at 1.9.0
+Date: Thu, 30 Jul 2026 14:39:46 +0000
+Message-ID: <547411.rc3683621429@nixpkgs.nixlore.dev>
+In-Reply-To: <547411.patch.9c3b10882e67@nixpkgs.nixlore.dev>
+References: <547411@nixpkgs.nixlore.dev> <547411.patch.9c3b10882e67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547421#issuecomment-5132241254
-X-GitHub-Login: nilathedragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547411#discussion_r3683621429
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -17119,6 +17121,8 @@ self: super: with self; {
+>  
+>    pywfa = callPackage ../development/python-modules/pywfa { };
+>  
+> +  pywidevine = callPackage ../development/python-modules/pywidevine { };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 547421`
-Commit: `99373fe373680ab0bd64328ce8b9f64114927746`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- proxyman
+`pywidevine` upstream declares protobuf ^6.33 (<7). In nixpkgs the default `python3Packages.protobuf` is `protobuf7`, so using `pythonRelaxDeps` here masks a real major-version mismatch. Prefer explicitly using `protobuf6` for this package to match upstream constraints and avoid accidental runtime breakage when protobuf 7 changes APIs.
