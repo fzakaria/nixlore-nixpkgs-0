@@ -1,32 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/19] python3Packages.pydantic-graph: 1.107.0 -> 1.107.1
-Date: Thu, 30 Jul 2026 21:37:34 +0000
-Message-ID: <547558.patch.035ba66bbf60@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/19] python3Packages.pydantic-ai-slim: 1.107.0 -> 1.107.1
+Date: Thu, 30 Jul 2026 21:37:35 +0000
+Message-ID: <547558.patch.b99daae83a5c@nixpkgs.nixlore.dev>
 In-Reply-To: <547558@nixpkgs.nixlore.dev>
 References: <547558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547558/commits/035ba66bbf6002271d0a3885400b03c0c62561d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547558/commits/b99daae83a5cfa6a51aedae5bacacf561695392e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic-ai/compare/v1.107.0...v1.107.1
+https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-jpr8-2v3g-wgf9
 
-Not-cherry-picked-because: master went for 2.0.0.
+Fixes: CVE-2026-65975
+Closes: #547550
+Not-cherry-picked-because: master went for 2.0.0
 ---
- pkgs/development/python-modules/pydantic-graph/default.nix | 4 ++--
+ pkgs/development/python-modules/pydantic-ai-slim/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-graph/default.nix b/pkgs/development/python-modules/pydantic-graph/default.nix
-index f06f28fb636f..fac62b64b90c 100644
---- a/pkgs/development/python-modules/pydantic-graph/default.nix
-+++ b/pkgs/development/python-modules/pydantic-graph/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
+index b628379a6623..fc22d18321a1 100644
+--- a/pkgs/development/python-modules/pydantic-ai-slim/default.nix
++++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
+@@ -20,14 +20,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pydantic-graph";
+   pname = "pydantic-ai-slim";
 -  version = "1.107.0";
 +  version = "1.107.1";
    pyproject = true;
@@ -39,4 +41,4 @@ index f06f28fb636f..fac62b64b90c 100644
 +    hash = "sha256-jXYcGywwiC+SYpecrcjROtzNduToj2iM6OUBClnwUfo=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/pydantic_graph";
+   sourceRoot = "${finalAttrs.src.name}/pydantic_ai_slim";
