@@ -1,15 +1,15 @@
-From: "gaykitty" <gaykitty@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty-img: 1.1.0 -> 1.1.1
-Date: Tue, 28 Jul 2026 02:03:24 +0000
-Message-ID: <514505.c5099070257@nixpkgs.nixlore.dev>
-In-Reply-To: <514505@nixpkgs.nixlore.dev>
-References: <514505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obscura: init at 0.1.10
+Date: Thu, 30 Jul 2026 08:46:51 +0000
+Message-ID: <514273.merged.1785401211@nixpkgs.nixlore.dev>
+In-Reply-To: <514273@nixpkgs.nixlore.dev>
+References: <514273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514505#issuecomment-5099070257
-X-GitHub-Login: gaykitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514273
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed fix for merge conflict.
+Merged into master as 03e26bdc202508e21bfdf8df572cc3de5b5497cb.
