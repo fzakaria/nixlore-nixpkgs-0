@@ -1,51 +1,53 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.rlax: 0.1.8 -> 0.1.9
-Date: Thu, 30 Jul 2026 12:23:52 +0000
-Message-ID: <547383.patch.bcb743026129@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.flax: 0.12.7 -> 0.12.8
+Date: Thu, 30 Jul 2026 12:23:53 +0000
+Message-ID: <547383.patch.6cfb8fb44845@nixpkgs.nixlore.dev>
 In-Reply-To: <547383@nixpkgs.nixlore.dev>
 References: <547383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547383/commits/bcb743026129c0d321d415c2f8253dd25149035f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547383/commits/6cfb8fb448457a691dfce30a57a1ad1b6026eda2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google-deepmind/rlax/compare/v0.1.8...v0.1.9
+Diff: https://github.com/google/flax/compare/v0.12.7...v0.12.8
 
-Changelog: https://github.com/google-deepmind/rlax/releases/tag/v0.1.9
+Changelog: https://github.com/google/flax/releases/tag/v0.12.8
 ---
- pkgs/development/python-modules/rlax/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/flax/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rlax/default.nix b/pkgs/development/python-modules/rlax/default.nix
-index 45f634ca431f..a1c9fe332fe7 100644
---- a/pkgs/development/python-modules/rlax/default.nix
-+++ b/pkgs/development/python-modules/rlax/default.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
+index 9f653e05715b..51fdcbf27b9e 100644
+--- a/pkgs/development/python-modules/flax/default.nix
++++ b/pkgs/development/python-modules/flax/default.nix
+@@ -35,7 +35,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "rlax";
--  version = "0.1.8";
-+  version = "0.1.9";
+   pname = "flax";
+-  version = "0.12.7";
++  version = "0.12.8";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -32,15 +32,9 @@ buildPythonPackage (finalAttrs: {
-     owner = "google-deepmind";
-     repo = "rlax";
+@@ -43,17 +43,9 @@ buildPythonPackage (finalAttrs: {
+     owner = "google";
+     repo = "flax";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-E/zYFd5bfx58FfA3uR7hzRAIs844QzJA8TZTwmwDByk=";
-+    hash = "sha256-CDHoRY6QcgedudojID4Cxw7RWb/LCT5FvZ1dOVDWGMA=";
+-    hash = "sha256-a78KiTsCCARWZvbxz9QKdUKnjkDJGXcPVVJu5rU4m/U=";
++    hash = "sha256-0I5RwA1ORlWtSawOZhgsZMBQSOusyxD0WnIoPgZdxZw=";
    };
  
--  # TypeError: clip() got an unexpected keyword argument 'a_min'
+-  # DeprecationWarning: `with mesh:` context manager has been deprecated. Please use `with jax.set_mesh(mesh):` instead.
 -  postPatch = ''
--    substituteInPlace rlax/_src/mpo_ops.py \
--      --replace-fail "a_min=" "min="
+-    substituteInPlace tests/nnx/transforms_test.py \
+-      --replace-fail \
+-        "with mesh:" \
+-        "with jax.set_mesh(mesh):"
 -  '';
 -
    build-system = [
-     flit-core
-   ];
+     setuptools
+     setuptools-scm
