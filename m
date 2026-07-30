@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio{,-for-platform}: use gtk3 for GTK LaF
-Date: Thu, 30 Jul 2026 16:34:44 +0000
-Message-ID: <547403.merged.1785429284@nixpkgs.nixlore.dev>
-In-Reply-To: <547403@nixpkgs.nixlore.dev>
-References: <547403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] collada-dom: 2.5.3 -> 2.5.4, clean, doCheck, fix for gcc16
+Date: Thu, 30 Jul 2026 16:35:25 +0000
+Message-ID: <547434.c5133615213@nixpkgs.nixlore.dev>
+In-Reply-To: <547434@nixpkgs.nixlore.dev>
+References: <547434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547403
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547434#issuecomment-5133615213
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3fe35a1176021552ffe346ebf9f505229a069eb.
+portmod on current master: `portmod-rust>   error: the configured Python interpreter version (3.14) is newer than PyO3's maximum supported version (3.13)`, fixed in #546576
