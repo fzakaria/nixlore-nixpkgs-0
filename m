@@ -1,15 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Merge coq-modules and rocq-modules derivations
-Date: Thu, 30 Jul 2026 11:43:48 +0000
-Message-ID: <541797.c5130396290@nixpkgs.nixlore.dev>
-In-Reply-To: <541797@nixpkgs.nixlore.dev>
-References: <541797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] navidromePlugins: refactor to add buildNavidromeRustPlugin; lyrics-plugin: init at 8.1.0
+Date: Thu, 30 Jul 2026 14:05:19 +0000
+Message-ID: <541813.c5131845095@nixpkgs.nixlore.dev>
+In-Reply-To: <541813@nixpkgs.nixlore.dev>
+References: <541813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541797#issuecomment-5130396290
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541813#issuecomment-5131845095
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/492 (the pull_request_target failures are to be ignored (old action files))
+Wow.. A long history, I am checking.
