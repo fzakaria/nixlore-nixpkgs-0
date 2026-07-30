@@ -1,17 +1,15 @@
-From: "ALameLlama" <ALameLlama@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openspec: 1.4.1 -> 1.7.0
-Date: Wed, 29 Jul 2026 22:54:18 +0000
-Message-ID: <545699.c5124207044@nixpkgs.nixlore.dev>
-In-Reply-To: <545699@nixpkgs.nixlore.dev>
-References: <545699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmbd: 0.14.1 -> 0.15.0
+Date: Thu, 30 Jul 2026 01:09:26 +0000
+Message-ID: <546018.merged.1785373766@nixpkgs.nixlore.dev>
+In-Reply-To: <546018@nixpkgs.nixlore.dev>
+References: <546018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545699#issuecomment-5124207044
-X-GitHub-Login: ALameLlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546018
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like v1.7.0 just came out https://github.com/Fission-AI/OpenSpec/releases#release-v1.7.0
-
-it also doesn't look like @kalbasit is that active on here since there's another PR bumping it to 1.6 from 3 weeks ago that's not merged in
+Merged into master as f04ce9f8673f203e3a8c24935553ea6d0d6f2335.
