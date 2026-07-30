@@ -1,15 +1,17 @@
-From: "Kisel13" <Kisel13@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: filter-repo options
-Date: Tue, 28 Jul 2026 09:47:14 +0000
-Message-ID: <506051.closed.1785232034@nixpkgs.nixlore.dev>
-In-Reply-To: <506051@nixpkgs.nixlore.dev>
-References: <506051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.psptool: init at 3.7
+Date: Thu, 30 Jul 2026 08:49:11 +0000
+Message-ID: <505730.c5128628282@nixpkgs.nixlore.dev>
+In-Reply-To: <505730@nixpkgs.nixlore.dev>
+References: <505730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506051
-X-GitHub-Login: Kisel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505730#issuecomment-5128628282
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7316
