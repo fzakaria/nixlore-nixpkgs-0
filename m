@@ -1,17 +1,15 @@
-From: "ad030" <ad030@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zennotes-desktop: 2.14.0 -> 2.19.0
-Date: Thu, 30 Jul 2026 04:56:47 +0000
-Message-ID: <546829.r4815452641@nixpkgs.nixlore.dev>
-In-Reply-To: <546829@nixpkgs.nixlore.dev>
-References: <546829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc13: fix build with linux 7.1 headers
+Date: Thu, 30 Jul 2026 05:35:12 +0000
+Message-ID: <546868.merged.1785389712@nixpkgs.nixlore.dev>
+In-Reply-To: <546868@nixpkgs.nixlore.dev>
+References: <546868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546829#pullrequestreview-4815452641
-X-GitHub-Login: ad030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546868
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ad030 <ad030@users.noreply.github.com>
+Merged into staging-next as f6dc4cf8bb2c738d92813f7ae76afdea81bfe24a.
