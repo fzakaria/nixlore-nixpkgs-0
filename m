@@ -1,17 +1,27 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] gamdl: init at 3.8.4
-Date: Thu, 30 Jul 2026 09:43:49 +0000
-Message-ID: <432872.c5129213386@nixpkgs.nixlore.dev>
-In-Reply-To: <432872@nixpkgs.nixlore.dev>
-References: <432872@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2026 12:26:03 +0000
+Message-ID: <432872.rc3682621001@nixpkgs.nixlore.dev>
+In-Reply-To: <432872.patch.9c63d3e05291@nixpkgs.nixlore.dev>
+References: <432872@nixpkgs.nixlore.dev> <432872.patch.9c63d3e05291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#issuecomment-5129213386
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432872#discussion_r3682621001
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that the `pywidevine` derivation is also required by `music-assistant` for the `apple_music` provider ( see https://github.com/NixOS/nixpkgs/blob/nixos-26.05/pkgs/by-name/mu/music-assistant/providers.nix#L16-L17 )
+> diff --git a/pkgs/by-name/ga/gamdl/package.nix b/pkgs/by-name/ga/gamdl/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +      ;
+> +    hash = "sha256-qUpS+FxPxGt+692epTQLXjN1BsD2Wi0XK6lHnwArpu8=";
+> +  };
+> +
+> +  nativeBuildInputs = with rustPlatform; [
+> +    cargoSetupHook
+> +    maturinBuildHook
+> +  ];
 
-Perhaps the `pywidevine` derivation ought to be merged in on its own so as to satisfy the requirements of different derivations too? In either case, it may well be needed by other derivations too, although I have yet to stumble unto any others.
+For pyproject-based Python packages using maturin, nixpkgs typically puts `cargoSetupHook`/`maturinBuildHook` in `build-system` (not `nativeBuildInputs`) so they are applied in the expected order with the default pyproject hooks (see e.g. `pkgs/development/python-modules/ast-serialize/default.nix:25-29`). Moving these hooks to `build-system` helps avoid surprising hook ordering and aligns with existing patterns.
