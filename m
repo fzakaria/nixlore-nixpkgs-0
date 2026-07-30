@@ -1,15 +1,21 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdl: modernize
-Date: Thu, 30 Jul 2026 17:25:10 +0000
-Message-ID: <546054.c5134111208@nixpkgs.nixlore.dev>
-In-Reply-To: <546054@nixpkgs.nixlore.dev>
-References: <546054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openspec: 1.4.1 -> 1.7.0
+Date: Thu, 30 Jul 2026 17:29:10 +0000
+Message-ID: <545699.c5134148978@nixpkgs.nixlore.dev>
+In-Reply-To: <545699@nixpkgs.nixlore.dev>
+References: <545699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546054#issuecomment-5134111208
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545699#issuecomment-5134148978
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's an extra test/sanity check that the binary can actually run and reports the expected version. I've seen binaries in Nixpkgs before that segfault when ran, and this is an easy check against that
+> looks like v1.7.0 just came out https://github.com/Fission-AI/OpenSpec/releases#release-v1.7.0
+> 
+> it also doesn't look like @kalbasit is that active on here since there's another PR bumping it to 1.6 from 3 weeks ago that's not merged in
+
+@ALameLlama thank you. Updated to 1.7.0 (and had to downgrade pnpm one step to match upstream). Also added myself as a maintainer.
+
+@kalbasit is normally quite responsive, and has been quiet on `ncps` for about a month. Hopefully he's enjoying some time off.
