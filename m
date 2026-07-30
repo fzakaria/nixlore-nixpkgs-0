@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] formats.yaml_1_1: use remarshal v2
-Date: Thu, 30 Jul 2026 18:55:32 +0000
-Message-ID: <547212.rc3685442396@nixpkgs.nixlore.dev>
-In-Reply-To: <547212.rc3684960970@nixpkgs.nixlore.dev>
-References: <547212@nixpkgs.nixlore.dev> <547212.rc3684960970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gkrellm: drop
+Date: Thu, 30 Jul 2026 19:27:06 +0000
+Message-ID: <547283.r4822509584@nixpkgs.nixlore.dev>
+In-Reply-To: <547283@nixpkgs.nixlore.dev>
+References: <547283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547212#discussion_r3685442396
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547283#pullrequestreview-4822509584
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/dashy-ui/package.nix b/pkgs/by-name/da/dashy-ui/package.nix
-> @@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
->    # Config validation needs to happen after yarnConfigHook, since it's what sets the yarn offline cache
->    preBuild = lib.optional (settings != { }) ''
->      echo "Writing settings override..."
-> -    json2yaml '${builtins.toFile "conf.json" (builtins.toJSON settings)}' user-data/conf.yml
-> +    remarshal --from json --to yaml-1.1 '${builtins.toFile "conf.json" (builtins.toJSON settings)}' user-data/conf.yml
+Approved.
 
-The NixOS test fails with
-
-> AssertionError: unexpected reply from Dashy, expected: '%YAML 1.1
-
-if I use `--to yaml-1.2`.
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
