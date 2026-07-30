@@ -1,17 +1,16 @@
-From: "telometto" <telometto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] immich: 2.7.5 -> 3.0.1
-Date: Thu, 30 Jul 2026 10:20:44 +0000
-Message-ID: <539560.c5129572816@nixpkgs.nixlore.dev>
-In-Reply-To: <539560@nixpkgs.nixlore.dev>
-References: <539560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 31.0 -> 31.1
+Date: Thu, 30 Jul 2026 11:48:08 +0000
+Message-ID: <539651.c5130433827@nixpkgs.nixlore.dev>
+In-Reply-To: <539651@nixpkgs.nixlore.dev>
+References: <539651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539560#issuecomment-5129572816
-X-GitHub-Login: telometto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539651#issuecomment-5130433827
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the meantime, Immich has progressed to version 3.1.0 - maybe this should be updated to reflect the latest version?
-
-Also, is there a way to speed up the process of getting this merged? I'd be more than happy to help.
+Successfully created backport PR for `release-26.05`:
+- #547376
