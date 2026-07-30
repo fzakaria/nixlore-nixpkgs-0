@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obscura: init at 0.1.10
-Date: Thu, 30 Jul 2026 08:46:51 +0000
-Message-ID: <514273.merged.1785401211@nixpkgs.nixlore.dev>
-In-Reply-To: <514273@nixpkgs.nixlore.dev>
-References: <514273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty-img: 1.1.0 -> 1.1.1
+Date: Thu, 30 Jul 2026 16:06:14 +0000
+Message-ID: <514505.c5133316818@nixpkgs.nixlore.dev>
+In-Reply-To: <514505@nixpkgs.nixlore.dev>
+References: <514505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514273
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514505#issuecomment-5133316818
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03e26bdc202508e21bfdf8df572cc3de5b5497cb.
+verified the change from https://sr.ht/~zethra/kitty-img/ to https://codeberg.org/sashanoraa/kitty-img
