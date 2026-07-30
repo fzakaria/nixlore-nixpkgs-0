@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmt: 6.6.0 -> 6.7.0
-Date: Thu, 30 Jul 2026 01:30:36 +0000
-Message-ID: <547271.patch.6ca21d078a01@nixpkgs.nixlore.dev>
-In-Reply-To: <547271@nixpkgs.nixlore.dev>
-References: <547271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.broadcom_sta: 6.30.223.271-59 -> 6.30.223.271-63
+Date: Thu, 30 Jul 2026 01:30:42 +0000
+Message-ID: <547268.c5125288392@nixpkgs.nixlore.dev>
+In-Reply-To: <547268@nixpkgs.nixlore.dev>
+References: <547268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547271/commits/6ca21d078a01bd05d5177af3036aa528b29d84eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547268#issuecomment-5125288392
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gm/gmt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gm/gmt/package.nix b/pkgs/by-name/gm/gmt/package.nix
-index 547b97466567..cad1182aa964 100644
---- a/pkgs/by-name/gm/gmt/package.nix
-+++ b/pkgs/by-name/gm/gmt/package.nix
-@@ -18,13 +18,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gmt";
--  version = "6.6.0";
-+  version = "6.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "GenericMappingTools";
-     repo = "gmt";
-     tag = finalAttrs.version;
--    hash = "sha256-ODJwnjZjWpR5Dg0gNimtrOCCgseJ8INfKEBKP7/bYIc=";
-+    hash = "sha256-uGPzMcE0bPJFqH+u9aOz5zhv/UYGnk4oyQ468msfIyE=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547268`
+Commit: `23b49afbbeaa699dbab67939faffabcd3322f5ae`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- linuxKernel.packages.linux_5_10.broadcom_sta
+- linuxKernel.packages.linux_5_15.broadcom_sta
+- linuxKernel.packages.linux_6_1.broadcom_sta
+- linuxKernel.packages.linux_6_12.broadcom_sta
+- linuxPackages.broadcom_sta (linuxKernel.packages.linux_6_18.broadcom_sta)
+- linuxKernel.packages.linux_6_6.broadcom_sta
+- linuxPackages_latest.broadcom_sta (linuxKernel.packages.linux_7_1.broadcom_sta)
+- linuxPackages_xanmod.broadcom_sta (linuxKernel.packages.linux_xanmod.broadcom_sta)
+- linuxPackages_xanmod_latest.broadcom_sta (linuxKernel.packages.linux_xanmod_latest.broadcom_sta, linuxPackages_xanmod_stable.broadcom_sta)
+- linuxPackages_zen.broadcom_sta (linuxKernel.packages.linux_zen.broadcom_sta)
