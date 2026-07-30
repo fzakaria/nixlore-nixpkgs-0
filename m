@@ -1,15 +1,17 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weaver: 0.25.0 -> 0.25.1
-Date: Thu, 30 Jul 2026 13:35:33 +0000
-Message-ID: <547248.c5131516040@nixpkgs.nixlore.dev>
-In-Reply-To: <547248@nixpkgs.nixlore.dev>
-References: <547248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: add desktop icons, minor improvements
+Date: Thu, 30 Jul 2026 13:40:58 +0000
+Message-ID: <547206.r4819364537@nixpkgs.nixlore.dev>
+In-Reply-To: <547206@nixpkgs.nixlore.dev>
+References: <547206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547248#issuecomment-5131516040
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547206#pullrequestreview-4819364537
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: airone01 <airone01@users.noreply.github.com>
