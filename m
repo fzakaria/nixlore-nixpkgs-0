@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-tenants: fix version in pyproject.toml
-Date: Thu, 30 Jul 2026 19:47:44 +0000
-Message-ID: <547500.r4822663226@nixpkgs.nixlore.dev>
-In-Reply-To: <547500@nixpkgs.nixlore.dev>
-References: <547500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paratest: 7.23.0 -> 7.23.1
+Date: Thu, 30 Jul 2026 19:49:17 +0000
+Message-ID: <547379.merged.1785440957@nixpkgs.nixlore.dev>
+In-Reply-To: <547379@nixpkgs.nixlore.dev>
+References: <547379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547500#pullrequestreview-4822663226
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as 6c9f9369c86eb5b4361fc699a02a3d2701440fe8.
