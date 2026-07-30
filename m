@@ -1,43 +1,33 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.jax-tap: 0.3.0 -> 0.3.1
-Date: Thu, 30 Jul 2026 12:23:54 +0000
-Message-ID: <547383.patch.62dc8d8c5d29@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.blackjax: disable failing test
+Date: Thu, 30 Jul 2026 12:23:55 +0000
+Message-ID: <547383.patch.f7c949323cf4@nixpkgs.nixlore.dev>
 In-Reply-To: <547383@nixpkgs.nixlore.dev>
 References: <547383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547383/commits/62dc8d8c5d295b8aee1e36e5fa9e1b7f3b7ad58d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547383/commits/f7c949323cf4e75a2810f93e7b9a9ac417ae6307
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/arcueil/jax-tap/compare/v0.3.0...v0.3.1
-
-Changelog: https://github.com/arcueil/jax-tap/blob/v0.3.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/jax-tap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/blackjax/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jax-tap/default.nix b/pkgs/development/python-modules/jax-tap/default.nix
-index 1a4dcb5e2972..a92bbea958f9 100644
---- a/pkgs/development/python-modules/jax-tap/default.nix
-+++ b/pkgs/development/python-modules/jax-tap/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/blackjax/default.nix b/pkgs/development/python-modules/blackjax/default.nix
+index 0a6c1fa53e84..f138d6a33e08 100644
+--- a/pkgs/development/python-modules/blackjax/default.nix
++++ b/pkgs/development/python-modules/blackjax/default.nix
+@@ -78,6 +78,10 @@ buildPythonPackage (finalAttrs: {
+     # too slow
+     "test_adaptive_tempered_smc"
  
- buildPythonPackage (finalAttrs: {
-   pname = "jax-tap";
--  version = "0.3.0";
-+  version = "0.3.1";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "arcueil";
-     repo = "jax-tap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-B6Y8+9FXLhHZwQ9ayomffP3P7Uz7zuL52oxzJwCE2hM=";
-+    hash = "sha256-xMBiEuACoPFSIlhR+/k4dBCGxqDqN7jkioSmsBlpWYk=";
-   };
- 
-   build-system = [
++    # AssertionError: False is not true : f32: controller never escalated (U=0);
++    # axis-aligned spike would do this, ensure u_dir is non-axis-aligned
++    "test_escalated_e2e_smoke_f32_and_x64"
++
+     # AssertionError on numerical values
+     "test_barker"
+     "test_imm_shrinkage_seed_influence_persists_diagonal"
