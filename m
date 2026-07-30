@@ -1,17 +1,15 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlivePackages.minted: Cannot build LaTeX pdf
-Date: Thu, 30 Jul 2026 17:51:46 +0000
-Message-ID: <542483.c5134367754@nixpkgs.nixlore.dev>
-In-Reply-To: <542483@nixpkgs.nixlore.dev>
-References: <542483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stats: refactor build to data-driven Nix functions
+Date: Thu, 30 Jul 2026 19:43:31 +0000
+Message-ID: <542371.c5135502936@nixpkgs.nixlore.dev>
+In-Reply-To: <542371@nixpkgs.nixlore.dev>
+References: <542371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542483#issuecomment-5134367754
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542371#issuecomment-5135502936
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Orbion-J This is an overlay that you have to use so you can use `texlive` with `minted`. Depending on your setup, you have to add this overlay at a different place in your NixOS configuration.
-
-https://nixos.org/manual/nixpkgs/unstable/#chap-overlays
+@emilytrau, can you take a look at this when you get a chance?
