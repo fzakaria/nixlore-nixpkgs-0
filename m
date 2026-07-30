@@ -1,43 +1,15 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-red: 5.0.1 -> 5.0.2
-Date: Thu, 30 Jul 2026 13:03:13 +0000
-Message-ID: <547396.patch.786718981089@nixpkgs.nixlore.dev>
-In-Reply-To: <547396@nixpkgs.nixlore.dev>
-References: <547396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 150.0.7871.186 -> 151.0.7922.71
+Date: Thu, 30 Jul 2026 13:06:41 +0000
+Message-ID: <547390.merged.1785416801@nixpkgs.nixlore.dev>
+In-Reply-To: <547390@nixpkgs.nixlore.dev>
+References: <547390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547396/commits/78671898108956c9cc640976819a4390c83fb3fe
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547390
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/node-red/node-red/blob/5.0.2/CHANGELOG.md
----
- pkgs/by-name/no/node-red/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/no/node-red/package.nix b/pkgs/by-name/no/node-red/package.nix
-index 8d18811ae6c6..e7298b41e598 100644
---- a/pkgs/by-name/no/node-red/package.nix
-+++ b/pkgs/by-name/no/node-red/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage rec {
-   pname = "node-red";
--  version = "5.0.1";
-+  version = "5.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "node-red";
-     repo = "node-red";
-     tag = version;
--    hash = "sha256-OVIlooa1JlkSfX1VC5J9GFxrMGsEmDFZ9BTOXUAClNQ=";
-+    hash = "sha256-NpIihU6AFirSIrhIkOfgx6DNafWxYx0SGPoLRnJeaxs=";
-   };
- 
--  npmDepsHash = "sha256-3dsnxLSa5Rz+AjL+c2olyXYyALupgjJp58puagZ4NHg=";
-+  npmDepsHash = "sha256-5NrULJLeq6gj9XB0bVHp95ZtaUqEuCbI2LZsRLUMFG4=";
- 
-   postPatch =
-     let
+Merged into release-26.05 as 32a17f425992624a9f36419e82cada946dab4068.
