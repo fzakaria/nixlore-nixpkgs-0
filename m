@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 150.0.7871.186 -> 151.0.7922.71
-Date: Thu, 30 Jul 2026 12:07:17 +0000
-Message-ID: <547231.c5130608511@nixpkgs.nixlore.dev>
-In-Reply-To: <547231@nixpkgs.nixlore.dev>
-References: <547231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tail-tray: 0.2.33 -> 0.2.34
+Date: Thu, 30 Jul 2026 12:13:03 +0000
+Message-ID: <547178.merged.1785413583@nixpkgs.nixlore.dev>
+In-Reply-To: <547178@nixpkgs.nixlore.dev>
+References: <547178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547231#issuecomment-5130608511
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547178
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7a0f03edcb67b88ece1f05a3f09fb34194bea69b.
