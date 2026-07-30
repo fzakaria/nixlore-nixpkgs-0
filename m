@@ -1,63 +1,49 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-*: avoid the legacy download URLs under secure.nic.cz
-Date: Thu, 30 Jul 2026 03:30:51 +0000
-Message-ID: <547292.patch.3ec0ea71682a@nixpkgs.nixlore.dev>
-In-Reply-To: <547292@nixpkgs.nixlore.dev>
-References: <547292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: avoid rebuilding virtualbox when adding extension pack
+Date: Thu, 30 Jul 2026 03:49:16 +0000
+Message-ID: <547293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547292/commits/3ec0ea71682a8107ad9dd50af091eda8caf2e65f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547293
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They've been HTTP 301 for quite a long time now.
-These aliases still work, but let's not rely on that anymore.
+Supersedes #488807.
+Closes #458017.
+## Things done
 
-(cherry picked from commit 12ae389b1c12c690255d1be80270f8be5ff66bfb)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/kn/knot-dns/package.nix        | 2 +-
- pkgs/by-name/kn/knot-resolver_5/package.nix | 2 +-
- pkgs/by-name/kn/knot-resolver_6/package.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/kn/knot-dns/package.nix b/pkgs/by-name/kn/knot-dns/package.nix
-index c3c7743e0aa2..221f97d8de89 100644
---- a/pkgs/by-name/kn/knot-dns/package.nix
-+++ b/pkgs/by-name/kn/knot-dns/package.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "3.5.6";
- 
-   src = fetchurl {
--    url = "https://secure.nic.cz/files/knot-dns/knot-${finalAttrs.version}.tar.xz";
-+    url = "https://knot-dns.nic.cz/release/knot-${finalAttrs.version}.tar.xz";
-     sha256 = "8e2dde44c97f8a63ec5e6c11db26099acd5341286af5b6be900b62ccade68898";
-   };
- 
-diff --git a/pkgs/by-name/kn/knot-resolver_5/package.nix b/pkgs/by-name/kn/knot-resolver_5/package.nix
-index af61e7ac71cd..753c82d14208 100644
---- a/pkgs/by-name/kn/knot-resolver_5/package.nix
-+++ b/pkgs/by-name/kn/knot-resolver_5/package.nix
-@@ -38,7 +38,7 @@ let
-     version = "5.7.7";
- 
-     src = fetchurl {
--      url = "https://secure.nic.cz/files/knot-resolver/knot-resolver-${finalAttrs.version}.tar.xz";
-+      url = "https://knot-resolver.nic.cz/release/knot-resolver-${finalAttrs.version}.tar.xz";
-       sha256 = "481d2a6eb8690023895d389601e56fffbaeba3cc18cc1de5a5f177df9d0f9530";
-     };
- 
-diff --git a/pkgs/by-name/kn/knot-resolver_6/package.nix b/pkgs/by-name/kn/knot-resolver_6/package.nix
-index 715d78394d0d..a80b3046b955 100644
---- a/pkgs/by-name/kn/knot-resolver_6/package.nix
-+++ b/pkgs/by-name/kn/knot-resolver_6/package.nix
-@@ -39,7 +39,7 @@ let
-     version = "6.4.1";
- 
-     src = fetchurl {
--      url = "https://secure.nic.cz/files/knot-resolver/knot-resolver-${finalAttrs.version}.tar.xz";
-+      url = "https://knot-resolver.nic.cz/release/knot-resolver-${finalAttrs.version}.tar.xz";
-       hash = "sha256-GqTClyHAm86amfPVZXIjEQNj1ms1ytSYm5Wyr9qTeag=";
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/547293
+base-commit: ba889d5db7c07eaf5cb8f37835d447d935c51b21
