@@ -1,53 +1,103 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Deep Mehta" <mehtag118@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.broadcom_sta: 6.30.223.271-59 -> 6.30.223.271-63
+Subject: [PATCH 1/2] iravoice: init at 0.7.2
 Date: Thu, 30 Jul 2026 01:12:23 +0000
-Message-ID: <547268.patch.23b49afbbeaa@nixpkgs.nixlore.dev>
-In-Reply-To: <547268@nixpkgs.nixlore.dev>
-References: <547268@nixpkgs.nixlore.dev>
+Message-ID: <547269.patch.fcd92ae357cb@nixpkgs.nixlore.dev>
+In-Reply-To: <547269@nixpkgs.nixlore.dev>
+References: <547269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547268/commits/23b49afbbeaa699dbab67939faffabcd3322f5ae
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547269/commits/fcd92ae357cbecd4be6b99230ac079e12d4f8713
+X-GitHub-Login: deepmehta11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build of linuxPackages_latest.broadcom_sta.
----
- pkgs/os-specific/linux/broadcom-sta/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Make the signed Apple-silicon app installable through Nixpkgs while preserving its upstream notarized DMG and restrictive redistribution terms.
 
-diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
-index c2d8b0cfacb6..86b0bc3a00e9 100644
---- a/pkgs/os-specific/linux/broadcom-sta/default.nix
-+++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
-@@ -11,7 +11,7 @@ let
-   # Patchset release number from rpmfusion, to more easily differentiate
-   # versions and updates. See `wl-kmod.spec` file:
-   # https://github.com/rpmfusion/wl-kmod/blob/master/wl-kmod.spec#L19
--  release = "59";
-+  release = "63";
-   hashes = {
-     i686-linux = "sha256-T4twspOsjMXHDlca1dGHjQ8p0TOkb+eGmGjZwZtQWM0=";
-     x86_64-linux = "sha256-X3l3TVvuyPdja1nA+wegMQju8eP9MkVjiyCFjHFBRL4=";
-@@ -24,8 +24,8 @@ let
-   rpmFusionPatches = fetchFromGitHub {
-     owner = "rpmfusion";
-     repo = "wl-kmod";
--    rev = "7786b3a3e54962124d24b4b61a6472bb0c4bbd94";
--    hash = "sha256-yEMsFaGBVs/rtDZLG8j8ZW1CV9SDtt00avoWxkJdLAU=";
-+    rev = "5156986093f0f12ed04fe913b0a2f9e996c24274";
-+    hash = "sha256-bH4d2VVhtwFS7xNfCsKhErx3pj2euJTncMvOBy8Fj9E=";
+Constraint: The package is unfree and aarch64-darwin only; the derivation output must not be treated as redistributable.
+
+Rejected: Mark unfreeRedistributable | IraVoice permits mirroring the original DMG but not redistribution of a repackaged derivation output
+
+Confidence: high
+
+Scope-risk: narrow
+
+Directive: Preserve the upstream DMG and application signature; do not apply binary patches or fixups.
+
+Tested: nixfmt-rfc-style; maintainer schema; aarch64-darwin evaluation; Nix source prefetch; copied app codesign and Gatekeeper verification.
+
+Not-tested: Full Nix build requires an aarch64-darwin builder.
+---
+ maintainers/maintainer-list.nix      |  6 ++++
+ pkgs/by-name/ir/iravoice/package.nix | 45 ++++++++++++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/ir/iravoice/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d58b413717d4..c876ac07f904 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12050,6 +12050,12 @@
+     githubId = 31273774;
+     name = "Inigo Querejeta-Azurmendi";
    };
-   patchset = [
-     "wl-kmod-001_wext_workaround.patch"
-@@ -63,6 +63,9 @@ let
-     "wl-kmod-033_disable_objtool_add_warning_unmaintained.patch"
-     "wl-kmod-034_kernel_6.15_adaptation_replace_del_timer_with_timer_delete.patch"
-     "wl-kmod-035_kernel_6.17_adaptation_fix_functions_prototypes.patch"
-+    "wl-kmod-036_kernel_7.1_adaptation_replace_net_device_struct_with_wireless_dev_struct.patch"
-+    "wl-kmod-037_kernel_6.13_remove_flush_scheduled_work.patch"
-+    "wl-kmod-038_kernel_7.2_adaptation_remove_strncpy_function.patch"
-   ];
- in
- stdenv.mkDerivation (finalAttrs: {
++  iravoiceFounder = {
++    email = "hello@iravoice.com";
++    github = "deepmehta11";
++    githubId = 83613089;
++    name = "IraVoice Founder";
++  };
+   irenes = {
+     name = "Irene Knapp";
+     email = "ireneista@gmail.com";
+diff --git a/pkgs/by-name/ir/iravoice/package.nix b/pkgs/by-name/ir/iravoice/package.nix
+new file mode 100644
+index 000000000000..265eb25122c4
+--- /dev/null
++++ b/pkgs/by-name/ir/iravoice/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  undmg,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "iravoice";
++  version = "0.7.2";
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchurl {
++    url = "https://iravoice.com/downloads/IraVoice-${finalAttrs.version}.dmg";
++    hash = "sha256-ZOT+T6mix1NgUwbe8O9uts0bbRL1MMk77MGvPcKSNN0=";
++  };
++
++  dontPatch = true;
++  dontConfigure = true;
++  dontBuild = true;
++  dontFixup = true;
++
++  nativeBuildInputs = [ undmg ];
++
++  sourceRoot = ".";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/Applications"
++    cp -R IraVoice.app "$out/Applications/"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Private on-device dictation app for Apple-silicon Macs";
++    homepage = "https://iravoice.com/";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ iravoiceFounder ];
++    platforms = [ "aarch64-darwin" ];
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++  };
++})
