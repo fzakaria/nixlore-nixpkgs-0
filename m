@@ -1,41 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astal.source: 0-unstable-2026-07-19 -> 0-unstable-2026-09-23
-Date: Thu, 30 Jul 2026 14:10:00 +0000
-Message-ID: <547415.patch.2b9733d40162@nixpkgs.nixlore.dev>
-In-Reply-To: <547415@nixpkgs.nixlore.dev>
-References: <547415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sing-box: 1.13.14 -> 1.13.15
+Date: Thu, 30 Jul 2026 14:11:49 +0000
+Message-ID: <547416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547415/commits/2b9733d40162240eff1cb5abc1b0dd53178e00b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547416
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/astal/source.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/libraries/astal/source.nix b/pkgs/development/libraries/astal/source.nix
-index 77f440b8bb2a..88c325035b0d 100644
---- a/pkgs/development/libraries/astal/source.nix
-+++ b/pkgs/development/libraries/astal/source.nix
-@@ -7,15 +7,15 @@ let
-   originalDrv = fetchFromGitHub {
-     owner = "Aylur";
-     repo = "astal";
--    rev = "fd94e333c8bd45557291c805f1df79d5f787d590";
--    hash = "sha256-flVUft590tsDX9z97O4DzVFg6zvOOmGeYhPeDdaP1DI=";
-+    rev = "cbcd9f49dd6b9638dc5623b56cc6e1e0a60b593e";
-+    hash = "sha256-u8CMQ5ODv9Q+mHgx1QDgSDeMANprWTfZ+owxXNhu8Pc=";
-   };
- in
- originalDrv.overrideAttrs (
-   final: prev: {
-     name = "${final.pname}-${final.version}"; # fetchFromGitHub already defines name
-     pname = "astal-source";
--    version = "0-unstable-2026-07-19";
-+    version = "0-unstable-2026-09-23";
- 
-     meta = prev.meta // {
-       description = "Building blocks for creating custom desktop shells (source)";
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547416
+base-commit: a246d877420e0d43fdef955ae65efe4072f8775a
