@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mr-bo-jangles" <mr-bo-jangles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbear: 2026.93 -> 2026.94
-Date: Thu, 30 Jul 2026 19:11:24 +0000
-Message-ID: <547485.merged.1785438684@nixpkgs.nixlore.dev>
-In-Reply-To: <547485@nixpkgs.nixlore.dev>
-References: <547485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] suwayomi-server: 2.1.1867 -> 2.3.2243
+Date: Thu, 30 Jul 2026 19:13:27 +0000
+Message-ID: <547497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547485
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547497
+X-GitHub-Login: mr-bo-jangles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c548a6b618218459a40fbdab8d3cb0be9a36d04a.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested package build via local overlay
+- [x] Verified version update
+
+Changelog: https://github.com/Suwayomi/Suwayomi-Server/releases/tag/v2.3.2243
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547497
+base-commit: c548a6b618218459a40fbdab8d3cb0be9a36d04a
