@@ -1,47 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-postgres-extra: fix version in psqlextra/_version.py
-Date: Thu, 30 Jul 2026 19:21:42 +0000
-Message-ID: <547501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-postgres-extra: fix version in psqlextra/_version.py
+Date: Thu, 30 Jul 2026 19:21:43 +0000
+Message-ID: <547501.patch.2495de235239@nixpkgs.nixlore.dev>
+In-Reply-To: <547501@nixpkgs.nixlore.dev>
+References: <547501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547501/commits/2495de235239a24251bfa89e0ddb5cd676082fb6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547501
-base-commit: 585a313b44cd8193fe8a49b2a19f5948df4f9222
+ .../python-modules/django-postgres-extra/default.nix          | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/django-postgres-extra/default.nix b/pkgs/development/python-modules/django-postgres-extra/default.nix
+index 9a4538d4d444..f0cf350ff370 100644
+--- a/pkgs/development/python-modules/django-postgres-extra/default.nix
++++ b/pkgs/development/python-modules/django-postgres-extra/default.nix
+@@ -27,6 +27,10 @@ buildPythonPackage rec {
+     hash = "sha256-/2qoXZ2f3un2cgJFAGMnQWBraJ7urkb0kHtcKKJsh6w=";
+   };
+ 
++  postPatch = ''
++    echo '__version__ = "${version}"' > psqlextra/_version.py
++  '';
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
