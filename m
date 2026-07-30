@@ -1,13 +1,13 @@
-From: "Olle-Mineur" <Olle-Mineur@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_8, bazel_9: pass proxyImpureEnvVars to the fetch FODs
-Date: Thu, 30 Jul 2026 12:14:49 +0000
-Message-ID: <547374.c5130678080@nixpkgs.nixlore.dev>
-In-Reply-To: <547374@nixpkgs.nixlore.dev>
-References: <547374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/immich: do not create postgresql-setup if not using local db
+Date: Thu, 30 Jul 2026 12:15:43 +0000
+Message-ID: <547371.r4818621255@nixpkgs.nixlore.dev>
+In-Reply-To: <547371@nixpkgs.nixlore.dev>
+References: <547371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547374#issuecomment-5130678080
-X-GitHub-Login: Olle-Mineur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547371#pullrequestreview-4818621255
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review --package bazel_9.tests.rust --package bazel_8.tests.java --package bazel_8.tests.rust --package bazel_9.tests.cpp --package bazel_9.tests.java --package bazel_8.tests.cpp`
-Commit: `494a4859190d95c5dd78cfd285298c7cf3441b7c`
+Command: `nixpkgs-review pr 547371 --additional-package immich.tests`
+Commit: `ab11b3576bde78a4200f499562297aa912df2ff2`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :fast_forward: 2 packages blacklisted:
 
-- bazel_8.tests.cpp
-- bazel_8.tests.java
-- bazel_8.tests.rust
-- bazel_9.tests.cpp
-- bazel_9.tests.java
-- bazel_9.tests.rust
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- immich.tests.immich
+- immich.tests.immich-vectorchord-reindex
