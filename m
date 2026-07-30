@@ -1,15 +1,18 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-wayland-hotkeys: 1.1.0 -> 1.1.1
-Date: Wed, 29 Jul 2026 22:43:31 +0000
-Message-ID: <543297.merged.1785365011@nixpkgs.nixlore.dev>
-In-Reply-To: <543297@nixpkgs.nixlore.dev>
-References: <543297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nushell: mv plugins under by-name/, add nushell.withPlugins via makeBinaryWrapper, add nixos nushell module
+Date: Thu, 30 Jul 2026 10:23:24 +0000
+Message-ID: <543446.c5129595855@nixpkgs.nixlore.dev>
+In-Reply-To: <543446@nixpkgs.nixlore.dev>
+References: <543446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543297
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543446#issuecomment-5129595855
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef9f96a263d69e15fcd2942b5b3af408b602d125.
+Are we ok with the compromisd of leaving things like this for now ?
+
+Asking because this has rebass conflicts.
+I would be in favor of merging this as is and we can continue debating a better solution after. This is already a good improvement over the currenr state of things.
