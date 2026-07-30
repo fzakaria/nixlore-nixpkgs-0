@@ -1,24 +1,21 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "SConaway" <SConaway@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: can't compile from source when sandboxed on aarch64-darwin (Tahoe)
-Date: Sun, 26 Jul 2026 20:23:01 +0000
-Message-ID: <520441.c5085239665@nixpkgs.nixlore.dev>
-In-Reply-To: <520441@nixpkgs.nixlore.dev>
-References: <520441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: fix darwin build
+Date: Thu, 30 Jul 2026 05:21:42 +0000
+Message-ID: <520445.c5126932958@nixpkgs.nixlore.dev>
+In-Reply-To: <520445@nixpkgs.nixlore.dev>
+References: <520445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520441#issuecomment-5085239665
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520445#issuecomment-5126932958
+X-GitHub-Login: SConaway
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like setting the default value of `smime-CA-file` to `(car (gnutls-trustfiles))` (which actually checks the files in question) is responsible.
+While testing this PR stacked with #515997 to get a fully clean `qt6.qtwebengine` build on Darwin (for `jellyfin-desktop`), I hit one more failure: xcbuild's `xcrun` doesn't implement the real (proprietary) Metal shader compiler, so QtWebEngine's Metal toolchain check always fails at configure time. The build step that actually invokes it (ANGLE's internal shader precompilation) is already disabled elsewhere in `postPatch`, so it's safe to just report the toolchain as present and let configure proceed.
 
-Although we can't assume the user has `/etc/static/ssl/certs/ca-certificates.crt` installed (which is the case for nix-darwin users), we should be able to assume `/etc/ssl/cert.pem` will always be present on macOS, so maybe this fix could work:
-```
-postPatch = prev.postPatch + ''
-  substituteInPlace lisp/gnus/smime.el --replace-fail '(car (gnutls-trustfiles))' '"/etc/ssl/cert.pem"'
-'';
-```
+I've filed that as a separate fix here: #547302
 
-Thoughts?
+With all three of these stacked, `qt6.qtwebengine` and its reverse dependencies build successfully on aarch64-darwin — ran `nixpkgs-review` with no new failures beyond pre-existing, unrelated ones (details in #547302).
+
+Just wanted to chime in and say that your fix is still needed based on `master` from yesterday.
