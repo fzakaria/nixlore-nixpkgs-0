@@ -1,58 +1,51 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "jbcrail" <jbcrail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pandera: 0.30.1 -> 0.32.1
-Date: Thu, 30 Jul 2026 07:42:01 +0000
-Message-ID: <547336.patch.71a9885b06dd@nixpkgs.nixlore.dev>
-In-Reply-To: <547336@nixpkgs.nixlore.dev>
-References: <547336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pystalk: init at 0.9.1
+Date: Thu, 30 Jul 2026 07:43:10 +0000
+Message-ID: <547337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547336/commits/71a9885b06dde1d4b4ecd0d1060714233d3132b1
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547337
+X-GitHub-Login: jbcrail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pandera/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+I added a new package, pystalk 0.9.1, which is a simple Python beanstalkd client.
 
-diff --git a/pkgs/development/python-modules/pandera/default.nix b/pkgs/development/python-modules/pandera/default.nix
-index 94d0c990ca52..9f6b965c3734 100644
---- a/pkgs/development/python-modules/pandera/default.nix
-+++ b/pkgs/development/python-modules/pandera/default.nix
-@@ -17,6 +17,9 @@
-   typing-extensions,
-   typing-inspect,
- 
-+  narwhals,
-+  xarray,
-+
-   # optional-dependencies
-   black,
-   dask,
-@@ -44,14 +47,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pandera";
--  version = "0.30.1";
-+  version = "0.32.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "unionai-oss";
-     repo = "pandera";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JmD8p0Syt/Tgf9LiMWeug1dSPp4cyd7BtBfo6yi08xg=";
-+    hash = "sha256-6xLrLPFjU3BMw/G8T4O48S8Ntx8EN29OQvSv2pCjIJg=";
-   };
- 
-   build-system = [
-@@ -65,6 +68,8 @@ buildPythonPackage (finalAttrs: {
-     typeguard
-     typing-extensions
-     typing-inspect
-+    narwhals
-+    xarray
-   ];
- 
-   optional-dependencies =
+The pystalk homepage is https://github.com/EasyPost/pystalk.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547337
+base-commit: 396e6226eab2fd092b1690abcd33ea522fde16dc
