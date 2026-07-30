@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] fetchYarnDeps: set impureEnvVars
-Date: Thu, 30 Jul 2026 21:12:35 +0000
-Message-ID: <547541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchYarnDeps: set impureEnvVars
+Date: Thu, 30 Jul 2026 21:12:36 +0000
+Message-ID: <547541.patch.419f473848c0@nixpkgs.nixlore.dev>
+In-Reply-To: <547541@nixpkgs.nixlore.dev>
+References: <547541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547541/commits/419f473848c01ae307906b4deb637186ba8e8961
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #547137.
+Similar fix as https://github.com/NixOS/nixpkgs/pull/379841, but for
+FODs using fetchYarnDeps.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b3ee76e2a1cf378a3497e0e16ee5e9dc3ac3acdc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547541
-base-commit: 0f40e059881e63d0addff242c565a0ecd4f42fa7
+ pkgs/build-support/node/fetch-yarn-deps/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+index 9bce7d2f628d..0e258fbf5530 100644
+--- a/pkgs/build-support/node/fetch-yarn-deps/default.nix
++++ b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+@@ -137,6 +137,8 @@ in
+               cacert
+             ];
+ 
++            impureEnvVars = lib.fetchers.proxyImpureEnvVars;
++
+             env = {
+               GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+               NODE_EXTRA_CA_CERTS = "${cacert}/etc/ssl/certs/ca-bundle.crt";
