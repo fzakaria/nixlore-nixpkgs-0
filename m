@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiohue: 4.8.1 -> 4.9.0
-Date: Thu, 30 Jul 2026 21:47:02 +0000
-Message-ID: <547561.patch.e51e6dd695d8@nixpkgs.nixlore.dev>
-In-Reply-To: <547561@nixpkgs.nixlore.dev>
-References: <547561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.exa-py: 2.16.1 -> 2.16.2
+Date: Thu, 30 Jul 2026 21:49:59 +0000
+Message-ID: <547560.c5136624783@nixpkgs.nixlore.dev>
+In-Reply-To: <547560@nixpkgs.nixlore.dev>
+References: <547560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547561/commits/e51e6dd695d80aeae5f17e3c4643ad09df345075
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547560#issuecomment-5136624783
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiohue/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
-index 98d6e5a885c6..911d0d182b78 100644
---- a/pkgs/development/python-modules/aiohue/default.nix
-+++ b/pkgs/development/python-modules/aiohue/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiohue";
--  version = "4.8.1";
-+  version = "4.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "aiohue";
-     tag = finalAttrs.version;
--    hash = "sha256-Ex1ofLnpoO2oVQ3bc0Fy1kaSd1JGoL8DmnOgFRwz3D8=";
-+    hash = "sha256-AZQzt/JoCvGtz4AR7afI4k1BFrYjmq5Vp+NFbxzED9c=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547560`
+Commit: `62b4ac5f987ff7278f93797e781190a307f6150e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.exa-py
+- python314Packages.exa-py
