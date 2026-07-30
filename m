@@ -1,15 +1,17 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: 364 -> 365
-Date: Thu, 30 Jul 2026 17:08:23 +0000
-Message-ID: <547448.c5133938768@nixpkgs.nixlore.dev>
-In-Reply-To: <547448@nixpkgs.nixlore.dev>
-References: <547448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.99 -> 3.16.102
+Date: Thu, 30 Jul 2026 17:14:30 +0000
+Message-ID: <547456.r4821425104@nixpkgs.nixlore.dev>
+In-Reply-To: <547456@nixpkgs.nixlore.dev>
+References: <547456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547448#issuecomment-5133938768
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547456#pullrequestreview-4821425104
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: Frontear <Frontear@users.noreply.github.com>
