@@ -1,15 +1,22 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "3top1a" <3top1a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libcamera: 0.7.0 -> 0.7.2
-Date: Wed, 29 Jul 2026 14:44:47 +0000
-Message-ID: <530557.c5119328381@nixpkgs.nixlore.dev>
-In-Reply-To: <530557@nixpkgs.nixlore.dev>
-References: <530557@nixpkgs.nixlore.dev>
+Subject: Re: blender: crashes when using GPU rendering with HIP
+Date: Thu, 30 Jul 2026 18:05:05 +0000
+Message-ID: <530702.c5134505944@nixpkgs.nixlore.dev>
+In-Reply-To: <530702@nixpkgs.nixlore.dev>
+References: <530702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530557#issuecomment-5119328381
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530702#issuecomment-5134505944
+X-GitHub-Login: 3top1a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I'm adhering to the "one commit for each logical unit" commit guidelines. The separate commits shows which changes are needed for each minor bump. Got any more suggestions?
+Tried it again, now I can open settings, but when I switch to HIP it aborts before it can write a crash dump.
+
+```bash
+$ blender --factory-startup
+ERROR: something wrong with flag 'flagfile' in file '/build/source/src/gflags.cc'.  One possibility: file '/build/source/src/gflags.cc' is being linked both statically and dynamically into this executable.
+blender: ../src/dispatch_common.c:885: epoxy_get_proc_address: Assertion `0 && "Couldn't find current GLX or EGL context.\n"' failed.
+Aborted                    (core dumped) blender --factory-startup
+```
