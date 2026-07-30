@@ -1,15 +1,27 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyclone: unstable-2023-09-12->0.9.3
-Date: Thu, 30 Jul 2026 23:42:08 +0000
-Message-ID: <546899.merged.1785454928@nixpkgs.nixlore.dev>
-In-Reply-To: <546899@nixpkgs.nixlore.dev>
-References: <546899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deluge: use standard-pkg-resources
+Date: Thu, 30 Jul 2026 23:59:32 +0000
+Message-ID: <546761.rc3687070363@nixpkgs.nixlore.dev>
+In-Reply-To: <546761.patch.e809914026b3@nixpkgs.nixlore.dev>
+References: <546761@nixpkgs.nixlore.dev> <546761.patch.e809914026b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546899
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546761#discussion_r3687070363
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1559d3daa3ecc813a650b79375ea61b6741b8746.
+> diff --git a/pkgs/development/python-modules/standard-pkg-resources/default.nix b/pkgs/development/python-modules/standard-pkg-resources/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    build
+> +    jaraco-envs
+> +    jaraco-path
+> +    jaraco-test
+> +    pytest-cov-stub
+
+You're sure the tests fail without this?
