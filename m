@@ -1,44 +1,27 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shiki: init at 0.8.2
-Date: Thu, 30 Jul 2026 02:00:26 +0000
-Message-ID: <546353.c5125476413@nixpkgs.nixlore.dev>
-In-Reply-To: <546353@nixpkgs.nixlore.dev>
-References: <546353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asmc-linux: 2.36.25 -> 2.39.07
+Date: Thu, 30 Jul 2026 02:08:52 +0000
+Message-ID: <546180.rc3679404343@nixpkgs.nixlore.dev>
+In-Reply-To: <546180.rc3674779413@nixpkgs.nixlore.dev>
+References: <546180@nixpkgs.nixlore.dev> <546180.rc3674779413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546353#issuecomment-5125476413
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546180#discussion_r3679404343
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/as/asmc-linux/package.nix b/pkgs/by-name/as/asmc-linux/package.nix
+> @@ -2,15 +2,16 @@
+> [...]
+> -  version = "2.36.25";
+> +  version = "2.39.07";
+>    src = fetchFromGitHub {
+>      owner = "nidud";
+>      repo = "asmc_linux";
+> -    rev = "4ee70bde4439bdd9c772d08527dba6d50f2e5a88";
+> -    hash = "sha256-/yJC1OQGRgy9T/U2VB0MohSsD1ImLnHYM/8Y8fIWhVE=";
+> +    rev = "v${finalAttrs.version}";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
-
-Command: `nixpkgs-review pr 546353`
-Commit: [`2c91e2244c90560e52ba01b8cc6b57547e85f907`](https://github.com/NixOS/nixpkgs/commit/2c91e2244c90560e52ba01b8cc6b57547e85f907) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c91e2244c90560e52ba01b8cc6b57547e85f907..pull/546353/head))
-Merge: [`16af6458c0dced14aab1f92d7de37aa69bdea853`](https://github.com/NixOS/nixpkgs/commit/16af6458c0dced14aab1f92d7de37aa69bdea853)
-
-Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/30506676674/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shiki
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shiki
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- shiki
+Thanks for the code suggestion! Did not know about the `tag` attribute for fetching github repos. Applied the change
