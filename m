@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ledger-live-desktop: 4.10.0 -> 4.11.0
-Date: Thu, 30 Jul 2026 09:05:50 +0000
-Message-ID: <547358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ledger-live-desktop: 4.10.0 -> 4.11.0
+Date: Thu, 30 Jul 2026 09:05:51 +0000
+Message-ID: <547358.patch.857e8938e208@nixpkgs.nixlore.dev>
+In-Reply-To: <547358@nixpkgs.nixlore.dev>
+References: <547358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547358/commits/857e8938e2084bd986bc91d01bb0c650522e3b58
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #543841.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 622fc85180f17c3ffb9574e8c104f67c9bfae89a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547358
-base-commit: 0e2e6bcf5c2ad4ad657c153049c29967f10d48a4
+ pkgs/by-name/le/ledger-live-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/le/ledger-live-desktop/package.nix b/pkgs/by-name/le/ledger-live-desktop/package.nix
+index 90d9826a1584..0ea559d58ac9 100644
+--- a/pkgs/by-name/le/ledger-live-desktop/package.nix
++++ b/pkgs/by-name/le/ledger-live-desktop/package.nix
+@@ -8,11 +8,11 @@
+ 
+ let
+   pname = "ledger-live-desktop";
+-  version = "4.10.0";
++  version = "4.11.0";
+ 
+   src = fetchurl {
+     url = "https://download.live.ledger.com/${pname}-${version}-linux-x86_64.AppImage";
+-    hash = "sha256-Wxgv40Gg7FpUNOClO63h5grybZIptw2U9KuQV6F0Lcg=";
++    hash = "sha256-XjJBywTscKNNVLTvcVfJPNfKPBBcKoeeSSmDSqz8ePk=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
