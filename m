@@ -1,84 +1,51 @@
-From: =?utf-8?b?0JTQuNC80LAg0Kgu?= <dima.o.sh@proton.me>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcaselector: add desktop entry and icon
-Date: Thu, 30 Jul 2026 18:18:14 +0000
-Message-ID: <547481.patch.5c0a359b3b57@nixpkgs.nixlore.dev>
-In-Reply-To: <547481@nixpkgs.nixlore.dev>
-References: <547481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ejabberd: 26.04 -> 26.07
+Date: Thu, 30 Jul 2026 18:19:05 +0000
+Message-ID: <547482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547481/commits/5c0a359b3b57fe9959cffc0068e5a912304f7661
-X-GitHub-Login: sh-dima
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547482
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcaselector/package.nix | 30 +++++++++++++++++++++++--
- 1 file changed, 28 insertions(+), 2 deletions(-)
+Changelog: https://github.com/processone/ejabberd/releases/tag/26.07
 
-diff --git a/pkgs/by-name/mc/mcaselector/package.nix b/pkgs/by-name/mc/mcaselector/package.nix
-index 12fe6b32bbfb..81ca0abfa0f9 100644
---- a/pkgs/by-name/mc/mcaselector/package.nix
-+++ b/pkgs/by-name/mc/mcaselector/package.nix
-@@ -3,17 +3,26 @@
-   stdenvNoCC,
-   fetchurl,
-   makeWrapper,
-+  makeDesktopItem,
-+  copyDesktopItems,
-   wrapGAppsHook3,
-   jre,
- }:
- let
-+  version = "2.8";
-+
-   jre' = jre.override {
-     enableJavaFX = true;
-   };
-+
-+  icon = fetchurl {
-+    url = "https://github.com/Querz/mcaselector/raw/${version}/installer/linux/icon.png";
-+    hash = "sha256-nUHTxFHKhp//AL3/B43iXPmp/gcCQPgrEqGAV23U/Vs=";
-+  };
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "mcaselector";
--  version = "2.8";
-+  inherit version;
- 
-   src = fetchurl {
-     url = "https://github.com/Querz/mcaselector/releases/download/${finalAttrs.version}/mcaselector-${finalAttrs.version}.jar";
-@@ -27,6 +36,22 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     jre'
-     makeWrapper
-     wrapGAppsHook3
-+    copyDesktopItems
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "mcaselector";
-+      desktopName = "MCA Selector";
-+      comment = "Select, edit, and export chunks of your Minecraft world";
-+      exec = "mcaselector";
-+      icon = "mcaselector";
-+      categories = [
-+        "Game"
-+        "Java"
-+      ];
-+      startupWMClass = "net.querz.mcaselector.ui.Window";
-+    })
-   ];
- 
-   dontWrapGApps = true;
-@@ -34,8 +59,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out/{bin,lib/mcaselector}
-+    mkdir -p $out/{bin,lib/mcaselector,share/icons/hicolor/512x512/apps}
-     cp $src $out/lib/mcaselector/mcaselector.jar
-+    cp ${icon} $out/share/icons/hicolor/512x512/apps/mcaselector.png
- 
-     runHook postInstall
-   '';
+No real breaking changes, and includes security fixes, so marking for backport.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547482
+base-commit: de357df1792ab8956b11085ea664d0935be9d9fc
