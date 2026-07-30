@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pretix: 2026.6.1 -> 2026.7.0
-Date: Thu, 30 Jul 2026 23:25:02 +0000
-Message-ID: <547559.merged.1785453902@nixpkgs.nixlore.dev>
-In-Reply-To: <547559@nixpkgs.nixlore.dev>
-References: <547559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] forgejo: 16.0.1 -> 16.0.2, forgejo-lts: 15.0.5 -> 15.0.6
+Date: Thu, 30 Jul 2026 23:26:33 +0000
+Message-ID: <547569.merged.1785453993@nixpkgs.nixlore.dev>
+In-Reply-To: <547569@nixpkgs.nixlore.dev>
+References: <547569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547559
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547569
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b878fb5a356ecc335276d11b853bd015763fce4.
+Merged into release-26.05 as c2d36c874f048a17f82185d52ea4701e4896245c.
