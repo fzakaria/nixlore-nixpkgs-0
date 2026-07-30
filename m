@@ -1,12 +1,12 @@
 From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] colibri2: init at 0.6
-Date: Thu, 30 Jul 2026 08:48:10 +0000
-Message-ID: <535648.rc3681304620@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2026 08:59:23 +0000
+Message-ID: <535648.rc3681380623@nixpkgs.nixlore.dev>
 In-Reply-To: <535648.rc3681222125@nixpkgs.nixlore.dev>
 References: <535648@nixpkgs.nixlore.dev> <535648.rc3681222125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535648#discussion_r3681304620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535648#discussion_r3681380623
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +        ocaml-flint = callPackage ../development/ocaml-modules/flint { };
 
-ocaml-flint depends on flint (the C library). How do I refer to flint the C library inside the package definition of ocaml-flint, if they have the same name?
+Ok, figured it out
