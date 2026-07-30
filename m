@@ -1,19 +1,17 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vaultwarden: Add dataDir options
-Date: Wed, 29 Jul 2026 20:04:37 +0000
-Message-ID: <529250.c5122885643@nixpkgs.nixlore.dev>
-In-Reply-To: <529250@nixpkgs.nixlore.dev>
-References: <529250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] throne: 1.1.2 -> 1.2.2
+Date: Thu, 30 Jul 2026 11:48:31 +0000
+Message-ID: <529124.c5130437257@nixpkgs.nixlore.dev>
+In-Reply-To: <529124@nixpkgs.nixlore.dev>
+References: <529124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529250#issuecomment-5122885643
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529124#issuecomment-5130437257
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I need to agree with mweinelt. I merged the other PR as that is a lot simpler and going to close this one.
+Have you guys been using 1.1.6 without issue? If yes, please tell me, because this PR was stuck because nobody left confirmation.
 
-Which MR ? This https://github.com/NixOS/nixpkgs/pull/518425 ?
-
-So now, it's possible to mount dataDir on another directory instead of "/var/lib" subfolder ?
+I will begin working on updating to 1.2.x
