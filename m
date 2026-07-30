@@ -1,27 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] colibri2: init at 0.6
-Date: Thu, 30 Jul 2026 08:34:19 +0000
-Message-ID: <535648.rc3681224056@nixpkgs.nixlore.dev>
-In-Reply-To: <535648.patch.2ed2f3cd6c38@nixpkgs.nixlore.dev>
-References: <535648@nixpkgs.nixlore.dev> <535648.patch.2ed2f3cd6c38@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2026 08:48:10 +0000
+Message-ID: <535648.rc3681304620@nixpkgs.nixlore.dev>
+In-Reply-To: <535648.rc3681222125@nixpkgs.nixlore.dev>
+References: <535648@nixpkgs.nixlore.dev> <535648.rc3681222125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535648#discussion_r3681224056
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535648#discussion_r3681304620
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/trace/default.nix b/pkgs/development/ocaml-modules/trace/default.nix
-> @@ -1,25 +1,30 @@
-> [...]
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -1494,6 +1494,8 @@ let
 >  
-> -  minimalOCamlVersion = "4.07";
-> +  __structuredAttrs = true;
+>          ocaml_expat = callPackage ../development/ocaml-modules/expat { };
 >  
-> -  src = fetchurl {
-> -    url = "https://github.com/c-cube/ocaml-trace/releases/download/v${version}/trace-${version}.tbz";
-> -    hash = "sha256-l0NvWPGBd1WR+b50WXEYfptuCUjda8MlZ/o5YngRNIg=";
-> +  minimalOCamlVersion = "4.08";
+> +        ocaml-flint = callPackage ../development/ocaml-modules/flint { };
 
-This redundant line can be removed.
+ocaml-flint depends on flint (the C library). How do I refer to flint the C library inside the package definition of ocaml-flint, if they have the same name?
