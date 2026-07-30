@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postman: 11.94.0 -> 12.20.1
-Date: Thu, 30 Jul 2026 15:51:14 +0000
-Message-ID: <541536.merged.1785426674@nixpkgs.nixlore.dev>
-In-Reply-To: <541536@nixpkgs.nixlore.dev>
-References: <541536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frame-media-converter: init at 0.31.1
+Date: Thu, 30 Jul 2026 17:22:58 +0000
+Message-ID: <541119.rc3684833667@nixpkgs.nixlore.dev>
+In-Reply-To: <541119.rc3683271446@nixpkgs.nixlore.dev>
+References: <541119@nixpkgs.nixlore.dev> <541119.rc3683271446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541536
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541119#discussion_r3684833667
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d553a17850c370e19d39b5d48989765ddd0caa7d.
+> diff --git a/pkgs/by-name/fr/frame-media-converter/package.nix b/pkgs/by-name/fr/frame-media-converter/package.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +    changelog = "https://github.com/66HEX/frame/blob/${finalAttrs.version}/CHANGELOG.md";
+> +    license = lib.licenses.gpl3Plus;
+> +    mainProgram = "frame";
+> +    maintainers = [ lib.maintainers._66HEX ];
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +    ];
+
+You are right, nice catch
