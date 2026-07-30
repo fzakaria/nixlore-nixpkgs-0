@@ -1,61 +1,51 @@
-From: "Peter Bynum" <pkpbynum@gmail.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] nixos-test-driver: Drop temporary directory in copy_from_machine
-Date: Thu, 30 Jul 2026 22:39:44 +0000
-Message-ID: <547573.patch.50ec0c0d9b1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] ty: 0.0.61 -> 0.0.63
+Date: Thu, 30 Jul 2026 22:39:45 +0000
+Message-ID: <547573.patch.9fcb0693b8a6@nixpkgs.nixlore.dev>
 In-Reply-To: <547573@nixpkgs.nixlore.dev>
 References: <547573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547573/commits/50ec0c0d9b1bd9c54521f7fb274a1437cc8baa49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547573/commits/9fcb0693b8a6069464cf0bf91b508cd70be6645e
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.63
+Diff: https://github.com/astral-sh/ty/compare/0.0.61...0.0.63
 ---
- .../src/test_driver/machine/__init__.py       | 29 +++++++++----------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+ pkgs/by-name/ty/ty/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index d1f519c803b9..f47d5ce7f7af 100644
---- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -660,25 +660,22 @@ class BaseMachine(ABC):
-     def copy_from_machine(self, source: str, target_dir: str = "") -> None:
-         """Copy a file from the machine (specified by an in-machine source path) to a path
-         relative to `$out`. The file is copied via the `shared_dir` shared among
--        all the machines (using a temporary directory).
-+        all the machines.
-         """
-         # Compute the source, target, and intermediate shared file names
-         vm_src = Path(source)
--        with tempfile.TemporaryDirectory(dir=self.shared_dir) as shared_td:
--            shared_temp = Path(shared_td)
--            vm_shared_temp = Path("/tmp/shared") / shared_temp.name
--            vm_intermediate = vm_shared_temp / vm_src.name
--            intermediate = shared_temp / vm_src.name
--            # Copy the file to the shared directory inside machines
--            self.succeed(make_command(["mkdir", "-p", vm_shared_temp]))
--            self.succeed(make_command(["cp", "-r", vm_src, vm_intermediate]))
--            abs_target = self.out_dir / target_dir / vm_src.name
--            abs_target.parent.mkdir(exist_ok=True, parents=True)
--            # Copy the file from the shared directory outside machines
--            if intermediate.is_dir():
--                shutil.copytree(intermediate, abs_target)
--            else:
--                shutil.copy(intermediate, abs_target)
-+        vm_intermediate = Path("/tmp/shared") / target_dir / vm_src.name
-+        intermediate = self.shared_dir / target_dir / vm_src.name
-+        # Copy the file to the shared directory inside machines
-+        self.succeed(make_command(["mkdir", "-p", vm_intermediate.parent]))
-+        self.succeed(make_command(["cp", "-r", vm_src, vm_intermediate]))
-+        abs_target = self.out_dir / target_dir / vm_src.name
-+        abs_target.parent.mkdir(exist_ok=True, parents=True)
-+        # Copy the file from the shared directory outside machines
-+        if intermediate.is_dir():
-+            shutil.copytree(intermediate, abs_target)
-+        else:
-+            shutil.copy(intermediate, abs_target)
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index 8e76a8c23f7b..b5081a0bf240 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -17,7 +17,7 @@
  
-     @warnings.deprecated("Use copy_from_machine() instead")
-     def copy_from_vm(self, source: str, target_dir: str = "") -> None:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ty";
+-  version = "0.0.61";
++  version = "0.0.63";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "ty";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-wmNYWfIdgNErP8rw7J43IsEyCg8YuQiaPHd34yzH92M=";
++    hash = "sha256-Y4wTDSLjzjxgYCwrHwnf/2hDfwamgialmWre6ql6jI8=";
+   };
+ 
+   # For Darwin platforms, remove the integration test for file notifications,
+@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoBuildFlags = [ "--package=ty" ];
+ 
+-  cargoHash = "sha256-9hF5JxwCaARBwKaaNhfOzVL2CAp8EOrJ8nPIFLlkN9g=";
++  cargoHash = "sha256-dW6GPbGoQ9Roo0GJA6zmFTZG+Fv36o7dKC5mvqaCJsc=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = [ rust-jemalloc-sys ];
