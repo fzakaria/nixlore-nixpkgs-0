@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pydantic AI AG-UI Adapter: A dangling client-submitted tool call can execute when a trailing message is dropped during `sanitize_messages`
-Date: Thu, 30 Jul 2026 22:12:17 +0000
-Message-ID: <547550.closed.1785449537@nixpkgs.nixlore.dev>
-In-Reply-To: <547550@nixpkgs.nixlore.dev>
-References: <547550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic: 0.21.1 -> 0.22.0
+Date: Thu, 30 Jul 2026 22:14:21 +0000
+Message-ID: <547295.c5136814794@nixpkgs.nixlore.dev>
+In-Reply-To: <547295@nixpkgs.nixlore.dev>
+References: <547295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547550
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547295#issuecomment-5136814794
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+So looking at the official guidelines, im not sure if it is or not.
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases
+
+It mentions breaking changes, but nothing about the software itself works differently now, its still just "start up and use" and all the functionalities are the same. 
+The package itself doesnt work differently either, it still just is a program called "supersonic" when running it and all that has changed is the package name, which is an alias to the unified one now. 
+
+Feels like a grey area in a way. Unless someone with authority chimes in, i think we just open the backport PR with a label, make a comment about our uncertainties regarding this, and then someone with authority decides.
