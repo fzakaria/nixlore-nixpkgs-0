@@ -1,15 +1,19 @@
-From: "jayadeep-km-sonarsource" <jayadeep-km-sonarsource@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarqube-cli: 1.3.0.3493 -> 1.4.0.3748
-Date: Thu, 30 Jul 2026 05:05:00 +0000
-Message-ID: <547187.c5126791962@nixpkgs.nixlore.dev>
-In-Reply-To: <547187@nixpkgs.nixlore.dev>
-References: <547187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.broadcom_sta: 6.30.223.271-59 -> 6.30.223.271-63
+Date: Thu, 30 Jul 2026 05:12:55 +0000
+Message-ID: <547268.r4815539159@nixpkgs.nixlore.dev>
+In-Reply-To: <547268@nixpkgs.nixlore.dev>
+References: <547268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547187#issuecomment-5126791962
-X-GitHub-Login: jayadeep-km-sonarsource
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547268#pullrequestreview-4815539159
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Tested, works, LGTM! Thanks!
+
+Reviewed-by: nullcubee <nullcubee@users.noreply.github.com>
