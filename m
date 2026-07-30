@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkit: 0.31.2 -> 0.32.0
-Date: Thu, 30 Jul 2026 11:23:30 +0000
-Message-ID: <547216.c5130207654@nixpkgs.nixlore.dev>
-In-Reply-To: <547216@nixpkgs.nixlore.dev>
-References: <547216@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_pulumi:_3.253.0_=E2=86=92_3.255.0?=
+Date: Thu, 30 Jul 2026 11:25:14 +0000
+Message-ID: <547072.c5130224964@nixpkgs.nixlore.dev>
+In-Reply-To: <547072@nixpkgs.nixlore.dev>
+References: <547072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547216#issuecomment-5130207654
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547072#issuecomment-5130224964
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester wants to merge this PR.
+> why only use the maintainer team for these specific plugins instead of all of them?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vdemeester is a maintainer of all touched packages on the master branch.
+Because those are the ones which are shipped as part of upstream Pulumi, and use the same `src` and `version` attributes, so they can only be updated together.  Since they are tightly-coupled with the `pulumi` drv, they'd benefit from common maintainership.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+To be clear, I'm not necessarily opposed to widening the team's scope, but I figured it's easier to start with a minimal core of derivations, and see over time which other drvs could benefit from team maintainership.
+
+> You mentioned something about `by: package-maintainer`, but why is that desirable?
+
+In short, that's a tag which is automatically set on PRs which only (directly) change drvs which are maintained by the PR's author.  Having a team should ensure the automation can consistently flag this, so:
+- nixpkgs committers may be more inclined to review and/or merge a PR which has been authored by the drv maintainer, especially if said committer isn't a subject-matter expert; (e.g. someone who isn't an expert on the Pulumi packaging specifically)
+- you [can merge][merge-bot] the automated update bot's PR (@r-ryantm) for your own drvs, without needing to be a nixpkgs committer.
+
+[merge-bot]: https://github.com/NixOS/nixpkgs-merge-bot
