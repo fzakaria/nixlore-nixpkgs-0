@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] repath-studio: fix update script
-Date: Thu, 30 Jul 2026 08:16:45 +0000
-Message-ID: <547350.patch.87deac41f781@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] repath-studio: add python to runtime closure
+Date: Thu, 30 Jul 2026 08:16:46 +0000
+Message-ID: <547350.patch.ab074c3a3283@nixpkgs.nixlore.dev>
 In-Reply-To: <547350@nixpkgs.nixlore.dev>
 References: <547350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547350/commits/87deac41f7810d56d2e65327d73d65e0fd40e98d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547350/commits/ab074c3a328353c971a6c7685570b0e3db516b0d
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/re/repath-studio/pin-clojure.patch | 2 --
- pkgs/by-name/re/repath-studio/update.sh         | 2 +-
- 2 files changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/re/repath-studio/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/re/repath-studio/pin-clojure.patch b/pkgs/by-name/re/repath-studio/pin-clojure.patch
-index 60cbc4435336..a5a160ab472f 100644
---- a/pkgs/by-name/re/repath-studio/pin-clojure.patch
-+++ b/pkgs/by-name/re/repath-studio/pin-clojure.patch
-@@ -1,5 +1,3 @@
--diff --git a/deps.edn b/deps.edn
--index 44a1116..d9944dd 100644
- --- a/deps.edn
- +++ b/deps.edn
- @@ -1,5 +1,6 @@
-diff --git a/pkgs/by-name/re/repath-studio/update.sh b/pkgs/by-name/re/repath-studio/update.sh
-index b0f2ef820ce4..b339fd9a6f72 100755
---- a/pkgs/by-name/re/repath-studio/update.sh
-+++ b/pkgs/by-name/re/repath-studio/update.sh
-@@ -57,7 +57,7 @@ cp deps.edn b/deps.edn
+diff --git a/pkgs/by-name/re/repath-studio/package.nix b/pkgs/by-name/re/repath-studio/package.nix
+index 262f81652484..5f62e0f037b1 100644
+--- a/pkgs/by-name/re/repath-studio/package.nix
++++ b/pkgs/by-name/re/repath-studio/package.nix
+@@ -12,6 +12,7 @@
+   clojure,
+   git,
+   vips,
++  python3,
  
- # insert clojure dep at start of :deps map
- sed -i "0,/:deps {/s|:deps {|:deps {org.clojure/clojure {:mvn/version \"$clj_version\"}\n        |" b/deps.edn
--git --no-pager diff --no-index --no-prefix a/deps.edn b/deps.edn >"$PATCH_CLJ_FILE" || true
-+diff -u --label=a/deps.edn --label=b/deps.edn a/deps.edn b/deps.edn >"$PATCH_CLJ_FILE" || true
+   writeShellScriptBin,
+   copyDesktopItems,
+@@ -67,6 +68,10 @@ buildNpmPackage (finalAttrs: {
+   postPatch = ''
+     substituteInPlace shadow-cljs.edn \
+       --replace-fail ":shadow-git-inject/version" '"v${finalAttrs.version}"'
++
++    substituteInPlace src/renderer/shell/impl/python.cljs \
++      --replace-fail '"/pyodide/pyodide.js"' '"pyodide/pyodide.js"' \
++      --replace-fail '(js/loadPyodide)' '(js/loadPyodide #js {:indexURL "pyodide/"})'
+   '';
  
- rm -rf a b
+   buildPhase = ''
+@@ -90,6 +95,7 @@ buildNpmPackage (finalAttrs: {
+     runHook postBuild
+   '';
  
++  # NOTE: use "--set-default ELECTRON_ENABLE_LOGGING 1" to debug
+   installPhase = ''
+     runHook preInstall
+ 
+@@ -99,7 +105,8 @@ buildNpmPackage (finalAttrs: {
+         ''
+           mkdir -p $out/Applications
+           cp -r "dist/mac"*"/Repath Studio.app" "$out/Applications"
+-          makeWrapper "$out/Applications/Repath Studio.app/Contents/MacOS/Repath Studio" "$out/bin/repath-studio"
++          makeWrapper "$out/Applications/Repath Studio.app/Contents/MacOS/Repath Studio" "$out/bin/repath-studio" \
++            --prefix PATH : ${lib.makeBinPath [ python3 ]} \
+         ''
+       else
+         # bash
+@@ -112,6 +119,7 @@ buildNpmPackage (finalAttrs: {
+             --add-flags "$out/share/repath-studio/app.asar" \
+             --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+             --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
++            --prefix PATH : ${lib.makeBinPath [ python3 ]} \
+             --inherit-argv0
+         ''
+     }
