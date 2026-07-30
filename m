@@ -1,13 +1,13 @@
-From: "Darks1de42" <Darks1de42@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Autorecon: init at 0-unstable-2025-11-16
-Date: Thu, 30 Jul 2026 07:58:29 +0000
-Message-ID: <525356.rc3681002073@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2026 10:55:26 +0000
+Message-ID: <525356.rc3682104446@nixpkgs.nixlore.dev>
 In-Reply-To: <525356.rc3679694531@nixpkgs.nixlore.dev>
 References: <525356@nixpkgs.nixlore.dev> <525356.rc3679694531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525356#discussion_r3681002073
-X-GitHub-Login: Darks1de42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525356#discussion_r3682104446
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +
 > +python3Packages.buildPythonPackage (finalAttrs: {
 
-Are you sure about the path? I found only the following in the official nixos [wiki](https://nixos.org/manual/nixpkgs/stable/#contributing-guidelines):
+That one is for libraries. I'm no expert on this package, so I can't say for sure if it's application only or if it is a library (or both). There are some relevant docs here:
 
-> Python libraries are called from python-packages.nix and packaged with [buildPythonPackage](https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-function). The expression of a library should be in pkgs/development/python-modules/<name>/default.nix.
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-function-buildpythonpackage-function
+
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonapplication-function-buildpythonapplication-function
+
+Assuming this is only a application, leaving this in `pkgs/by-name` and using `buildPythonApplication` is all good
