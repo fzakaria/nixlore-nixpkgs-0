@@ -1,15 +1,17 @@
-From: "GwendalBeaumont" <GwendalBeaumont@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlivePackages.minted: Cannot build LaTeX pdf
-Date: Thu, 30 Jul 2026 13:16:37 +0000
-Message-ID: <542483.c5131312427@nixpkgs.nixlore.dev>
-In-Reply-To: <542483@nixpkgs.nixlore.dev>
-References: <542483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-exploit-suggester: fix pname
+Date: Thu, 30 Jul 2026 13:49:57 +0000
+Message-ID: <542232.r4819446227@nixpkgs.nixlore.dev>
+In-Reply-To: <542232@nixpkgs.nixlore.dev>
+References: <542232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542483#issuecomment-5131312427
-X-GitHub-Login: GwendalBeaumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542232#pullrequestreview-4819446227
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will try to follow the UPGRADING.md file in `pkgs/tools/typesetting/tex/texlive` when I have some free time.
+Approved.
+
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
