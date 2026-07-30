@@ -1,15 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "ngkz" <ngkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.citra: 0-unstable-2025-08-17 -> 0-unstable-2026-07-21
-Date: Thu, 30 Jul 2026 23:36:31 +0000
-Message-ID: <541944.merged.1785454591@nixpkgs.nixlore.dev>
-In-Reply-To: <541944@nixpkgs.nixlore.dev>
-References: <541944@nixpkgs.nixlore.dev>
+Subject: Re: mutter: downstream patch breaks mutter, crash when locking screen
+Date: Thu, 30 Jul 2026 23:38:30 +0000
+Message-ID: <541689.c5137388010@nixpkgs.nixlore.dev>
+In-Reply-To: <541689@nixpkgs.nixlore.dev>
+References: <541689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541944
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541689#issuecomment-5137388010
+X-GitHub-Login: ngkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34822f46d3474dd449c5e42c68dcbf5fd77a4426.
+@thunze I upgraded mutter to 50.3 and tried locking the screen a few times, but so far it hasn't crashed.
