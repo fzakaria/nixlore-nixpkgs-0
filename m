@@ -1,58 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.redis: 8.0.1 -> 8.1.0
-Date: Thu, 30 Jul 2026 23:57:37 +0000
-Message-ID: <547590.patch.6f9e207dc9c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.fakeredis: 2.36.2 -> 2.37.0
+Date: Thu, 30 Jul 2026 23:57:38 +0000
+Message-ID: <547590.patch.1df6920fa92f@nixpkgs.nixlore.dev>
 In-Reply-To: <547590@nixpkgs.nixlore.dev>
 References: <547590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547590/commits/6f9e207dc9c5bf3e7e69c2d109256ea8efb5ca4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547590/commits/1df6920fa92f9c6097cc626e0e1ffa48f78ab9d5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/redis/redis-py/compare/v8.0.1...v8.1.0
+Diff: https://github.com/cunla/fakeredis-py/compare/v2.36.2...v2.37.0
 
-Changelog: https://github.com/redis/redis-py/releases/tag/v8.1.0
+Changelog: https://github.com/cunla/fakeredis-py/releases/tag/v2.37.0
 ---
- pkgs/development/python-modules/redis/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/fakeredis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/redis/default.nix b/pkgs/development/python-modules/redis/default.nix
-index 2e92150b8f9e..a8e419108252 100644
---- a/pkgs/development/python-modules/redis/default.nix
-+++ b/pkgs/development/python-modules/redis/default.nix
-@@ -33,6 +33,7 @@
-   xxhash,
- 
-   # tests
-+  aiohttp,
-   numpy,
-   pytest-asyncio,
-   pytestCheckHook,
-@@ -41,14 +42,14 @@
+diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
+index f48eecb2ae52..f29f01d2d577 100644
+--- a/pkgs/development/python-modules/fakeredis/default.nix
++++ b/pkgs/development/python-modules/fakeredis/default.nix
+@@ -20,14 +20,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "redis";
--  version = "8.0.1";
-+  version = "8.1.0";
+   pname = "fakeredis";
+-  version = "2.36.2";
++  version = "2.37.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "redis";
-     repo = "redis-py";
+     owner = "cunla";
+     repo = "fakeredis-py";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-41i4oZmbWi87KBSaAAaZe2gPlCpgw6kEPne1IA3PHQM=";
-+    hash = "sha256-qKrJaI4IaqTzdeaxx7Q7vEvE6qmmtkrRKefkrhCy4Q4=";
+-    hash = "sha256-vOQBezPsgcjSUigCiW7Q+VueUTtQm3Y7hhB0mTstwKM=";
++    hash = "sha256-5J7MJGKaiN/360xH89W58rOVVlhWxY9+P7X54wBGaKA=";
    };
  
    build-system = [ hatchling ];
-@@ -85,6 +86,7 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   nativeCheckInputs = [
-+    aiohttp
-     numpy
-     pytest-asyncio
-     pytestCheckHook
