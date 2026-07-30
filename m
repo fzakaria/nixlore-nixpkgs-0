@@ -1,30 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bdim404" <bdim404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldap-manager: 1.4.1 -> 1.5.1
-Date: Thu, 30 Jul 2026 14:26:25 +0000
-Message-ID: <547400.c5132090217@nixpkgs.nixlore.dev>
-In-Reply-To: <547400@nixpkgs.nixlore.dev>
-References: <547400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pymp4: init at 1.4.0
+Date: Thu, 30 Jul 2026 14:27:21 +0000
+Message-ID: <547409.c5132101133@nixpkgs.nixlore.dev>
+In-Reply-To: <547409@nixpkgs.nixlore.dev>
+References: <547409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547400#issuecomment-5132090217
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547409#issuecomment-5132101133
+X-GitHub-Login: bdim404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liberodark wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: liberodark is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: liberodark is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 547409`
+Commit: [`4502feb827bcbafd0836e9cb19c54feb19b07e51`](https://github.com/NixOS/nixpkgs/commit/4502feb827bcbafd0836e9cb19c54feb19b07e51) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4502feb827bcbafd0836e9cb19c54feb19b07e51..pull/547409/head))
+Merge: [`df5ce3bbc2395a043a29c3a3541e24e8095512d8`](https://github.com/NixOS/nixpkgs/commit/df5ce3bbc2395a043a29c3a3541e24e8095512d8)
+
+Logs: https://github.com/bdim404/nixpkgs-review-gha/actions/runs/30550988141
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pymp4
+- python313Packages.pymp4.dist
+- python314Packages.pymp4
+- python314Packages.pymp4.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pymp4
+- python313Packages.pymp4.dist
+- python314Packages.pymp4
+- python314Packages.pymp4.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pymp4
+- python313Packages.pymp4.dist
+- python314Packages.pymp4
+- python314Packages.pymp4.dist
