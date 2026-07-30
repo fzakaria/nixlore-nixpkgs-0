@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cuda-pathfinder: 1.5.6 -> 1.6.0
-Date: Thu, 30 Jul 2026 12:13:03 +0000
-Message-ID: <545527.merged.1785413583@nixpkgs.nixlore.dev>
-In-Reply-To: <545527@nixpkgs.nixlore.dev>
-References: <545527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: add support for chromium native messaging
+Date: Thu, 30 Jul 2026 12:33:52 +0000
+Message-ID: <545196.c5130856853@nixpkgs.nixlore.dev>
+In-Reply-To: <545196@nixpkgs.nixlore.dev>
+References: <545196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545527
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545196#issuecomment-5130856853
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5150e2cee46ba99ca32bead2fec5f2484b2271ff.
+I really wish we wouldn't have to make patches for every browser in existence.
