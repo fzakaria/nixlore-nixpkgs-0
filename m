@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-katex: 0.9.4 -> 0.10.0
-Date: Thu, 30 Jul 2026 10:35:02 +0000
-Message-ID: <547193.c5129710750@nixpkgs.nixlore.dev>
-In-Reply-To: <547193@nixpkgs.nixlore.dev>
-References: <547193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tally: 1.0.75 -> 1.0.76
+Date: Thu, 30 Jul 2026 10:35:04 +0000
+Message-ID: <547218.c5129711350@nixpkgs.nixlore.dev>
+In-Reply-To: <547218@nixpkgs.nixlore.dev>
+References: <547218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547193#issuecomment-5129710750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547218#issuecomment-5129711350
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
