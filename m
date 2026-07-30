@@ -1,50 +1,51 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "Antoine Cotten" <hello@acotten.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gh-stack: 0.0.4 -> 0.1.0
-Date: Thu, 30 Jul 2026 07:53:51 +0000
-Message-ID: <547342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gh-stack: 0.0.4 -> 0.1.0
+Date: Thu, 30 Jul 2026 07:53:52 +0000
+Message-ID: <547342.patch.7b2df5816fa0@nixpkgs.nixlore.dev>
+In-Reply-To: <547342@nixpkgs.nixlore.dev>
+References: <547342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547342/commits/7b2df5816fa0665ab19403e38b2b47be94293ee1
 X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would also like to offer my help maintaining this package (second commit).
-The update bot has apparently [missed quite a few releases](https://github.com/github/gh-stack/tags) due to the missing test dependency on `git` (ref. https://github.com/github/gh-stack/commit/7413e8889d6d5266deaa4993601a6e6db353954c).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547342
-base-commit: a246d877420e0d43fdef955ae65efe4072f8775a
+ pkgs/by-name/gh/gh-stack/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gh/gh-stack/package.nix b/pkgs/by-name/gh/gh-stack/package.nix
+index 15cced95ab26..2689ab44b85d 100644
+--- a/pkgs/by-name/gh/gh-stack/package.nix
++++ b/pkgs/by-name/gh/gh-stack/package.nix
+@@ -4,11 +4,12 @@
+   buildGoModule,
+   versionCheckHook,
+   nix-update-script,
++  gitMinimal,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gh-stack";
+-  version = "0.0.4";
++  version = "0.1.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -16,10 +17,12 @@ buildGoModule (finalAttrs: {
+     owner = "github";
+     repo = "gh-stack";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-sC8QQ4H2WsEVf4FjaWlPvMlVlVc3J6IVmdlqNbJ3M6I=";
++    hash = "sha256-48JkOeqbvHlCZ2u3LnwJymw55xMQWLTPJLDbV44clGI=";
+   };
+ 
+-  vendorHash = "sha256-JnuqORtdW+xz8pAGAFXdjRey8jCEj+miJiyfY7gzRSU=";
++  vendorHash = "sha256-0Xtr/MOpX4u5GnbRdNxKPA0GpSzi8PIbVc9MmP05De4=";
++
++  nativeCheckInputs = [ gitMinimal ];
+ 
+   ldflags = [
+     "-s"
