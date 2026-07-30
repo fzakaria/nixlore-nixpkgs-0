@@ -1,77 +1,21 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] COSMIC stable 1.5.0
-Date: Thu, 30 Jul 2026 09:10:22 +0000
-Message-ID: <547132.c5128822916@nixpkgs.nixlore.dev>
-In-Reply-To: <547132@nixpkgs.nixlore.dev>
-References: <547132@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.scipy
+Date: Thu, 30 Jul 2026 09:10:39 +0000
+Message-ID: <547063.c5128825710@nixpkgs.nixlore.dev>
+In-Reply-To: <547063@nixpkgs.nixlore.dev>
+References: <547063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547132#issuecomment-5128822916
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547063#issuecomment-5128825710
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Is this a duplicate of [#533557](https://github.com/NixOS/nixpkgs/issues/533557)?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I don't think so, that issue refers to different tests that fail, and on different build platform and Scipy version.
 
-Command: `nixpkgs-review pr 547132 --extra-nixpkgs-config '{ allowBroken = true; allowUnfree = true; }' --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic-autologin-noxwayland`
-Commit: `b283f0d111b11953aeb64725681dff6e03067bbe`
+> Does [#533691](https://github.com/NixOS/nixpkgs/pull/533691) change anything about the build failure?
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 tests built:
-
-- nixosTests.cosmic
-- nixosTests.cosmic-autologin
-- nixosTests.cosmic-autologin-noxwayland
-- nixosTests.cosmic-noxwayland
-
-  :white_check_mark: 44 packages built:
-
-- cosmic-app-library
-- cosmic-applets
-- cosmic-bg
-- cosmic-comp
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-ext-applet-caffeine
-- cosmic-ext-applet-external-monitor-brightness
-- cosmic-ext-applet-minimon
-- cosmic-ext-applet-privacy-indicator
-- cosmic-ext-applet-sysinfo
-- cosmic-ext-applet-weather
-- cosmic-ext-calculator
-- cosmic-ext-tweaks
-- cosmic-files
-- cosmic-greeter
-- cosmic-icons
-- cosmic-idle
-- cosmic-initial-setup
-- cosmic-launcher
-- cosmic-monitor
-- cosmic-notifications
-- cosmic-osd
-- cosmic-panel
-- cosmic-player
-- cosmic-randr
-- cosmic-reader
-- cosmic-screenshot
-- cosmic-session
-- cosmic-settings
-- cosmic-settings-daemon
-- cosmic-sound-theme
-- cosmic-store
-- cosmic-term
-- cosmic-wallpapers
-- cosmic-workspaces-epoch
-- examine
-- forecast
-- libcosmicAppHook
-- miro
-- oboete
-- quick-webapps
-- tasks
-- xdg-desktop-portal-cosmic
+This PR has reached branch master, and indeed now I notice that this issue refers to Nixpkgs at `26.11.20260525.f9d8b65` which is f9d8b65950353691ab56561e7c73d2e1063d810b , and at that commit scipy is at 1.17.1 . However, I just checked on current master - 579fa02c47371f348efda0af20b62be9e76bed7a and `python312Packages.scipy` test suite fails too with the exact same failure as reported here. Let's continue with https://github.com/NixOS/nixpkgs/pull/547098 .
