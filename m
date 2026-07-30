@@ -1,39 +1,42 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plus42: add raw2txt and txt2raw to output
-Date: Thu, 30 Jul 2026 03:01:08 +0000
-Message-ID: <547289.patch.df1ce02860d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] free42, plus42: add raw2txt and txt2raw bins to output
+Date: Thu, 30 Jul 2026 03:08:52 +0000
+Message-ID: <547289.c5125926509@nixpkgs.nixlore.dev>
 In-Reply-To: <547289@nixpkgs.nixlore.dev>
 References: <547289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547289/commits/df1ce02860d7ecdf4ea14b71a5f9a894f2459c2a
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547289#issuecomment-5125926509
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plus42/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pl/plus42/package.nix b/pkgs/by-name/pl/plus42/package.nix
-index 38503d07f6f8..5e3cd044260b 100644
---- a/pkgs/by-name/pl/plus42/package.nix
-+++ b/pkgs/by-name/pl/plus42/package.nix
-@@ -69,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-     make --jobs=$NIX_BUILD_CORES -C gtk AUDIO_ALSA=1
-     make -C gtk clean
-     make --jobs=$NIX_BUILD_CORES -C gtk AUDIO_ALSA=1 BCD_MATH=1
-+    make --jobs=$NIX_BUILD_CORES -C gtk raw2txt txt2raw
- 
-     runHook postBuild
-   '';
-@@ -82,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
-                         $out/share/icons/hicolor/48x48/apps \
-                         $out/share/icons/hicolor/128x128/apps
- 
--    install -m755 gtk/plus42dec gtk/plus42bin $out/bin
-+    install -m755 gtk/plus42dec gtk/plus42bin gtk/raw2txt gtk/txt2raw $out/bin
-     install -m644 README $out/share/doc/plus42/README
- 
-     install -m644 gtk/icon-48x48.png $out/share/icons/hicolor/48x48/apps/plus42.png
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 547289`
+Commit: [`df1ce02860d7ecdf4ea14b71a5f9a894f2459c2a`](https://github.com/NixOS/nixpkgs/commit/df1ce02860d7ecdf4ea14b71a5f9a894f2459c2a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df1ce02860d7ecdf4ea14b71a5f9a894f2459c2a..pull/547289/head))
+Merge: [`37e4a4d17ad7f31028da2ac60644cf4c548c0b3f`](https://github.com/NixOS/nixpkgs/commit/37e4a4d17ad7f31028da2ac60644cf4c548c0b3f)
+
+Triggered by @magicquark (198001825)
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/30510045904/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- free42
+- plus42
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- free42
+- plus42
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
