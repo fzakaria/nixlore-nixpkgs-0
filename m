@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noti: 3.8.0 -> 3.9.0
-Date: Thu, 30 Jul 2026 12:35:04 +0000
-Message-ID: <547387.patch.999e86c47fb3@nixpkgs.nixlore.dev>
-In-Reply-To: <547387@nixpkgs.nixlore.dev>
-References: <547387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipx: fix pytest 9 collection error in test_inject.py
+Date: Thu, 30 Jul 2026 12:36:43 +0000
+Message-ID: <547388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547387/commits/999e86c47fb393389026db423257f40b07153f68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547388
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/noti/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes #522307
+The bug is the likeliest accidental on pipx's side. There is an extra `,` character off at three instances of the `test_inject.py` file.
+I believe older Pytest versions silently ignored the trailing empty string when splitting by comma, but Pytest 9 strictly enforces parameter counts and broke.
 
-diff --git a/pkgs/by-name/no/noti/package.nix b/pkgs/by-name/no/noti/package.nix
-index 264e5e34fbfe..58cb0be80f9c 100644
---- a/pkgs/by-name/no/noti/package.nix
-+++ b/pkgs/by-name/no/noti/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "noti";
--  version = "3.8.0";
-+  version = "3.9.0";
- 
-   src = fetchFromCodeberg {
-     owner = "roble";
-     repo = "noti";
-     tag = finalAttrs.version;
--    hash = "sha256-FwOS4ifMiODIzKVQufLhkDYOcmXz9dAfWw+hM3rXT/Y=";
-+    hash = "sha256-gC4vahFfphw2rogd98b5HdCSbB/QdCvC9JcEqhOVFUs=";
-   };
- 
-   vendorHash = null;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547388
+base-commit: f82f20cac5ded5d32f892d813dc0f5241862d36d
