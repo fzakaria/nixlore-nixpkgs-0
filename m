@@ -1,15 +1,15 @@
-From: "tristan957" <tristan957@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herdr: use $pname variable in postInstall script
-Date: Thu, 30 Jul 2026 20:42:37 +0000
-Message-ID: <547525.c5136062289@nixpkgs.nixlore.dev>
-In-Reply-To: <547525@nixpkgs.nixlore.dev>
-References: <547525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpoller: 3.3.3 -> 3.3.4
+Date: Thu, 30 Jul 2026 20:43:03 +0000
+Message-ID: <547334.merged.1785444183@nixpkgs.nixlore.dev>
+In-Reply-To: <547334@nixpkgs.nixlore.dev>
+References: <547334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547525#issuecomment-5136062289
-X-GitHub-Login: tristan957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547334
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't realize `$pname` was available initially.
+Merged into master as a18651a3e19b31e87770e6a448d6a6be347288ce.
