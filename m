@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] userborn: 1.0.0 -> 1.0.1
-Date: Thu, 30 Jul 2026 22:19:55 +0000
-Message-ID: <547490.merged.1785449995@nixpkgs.nixlore.dev>
-In-Reply-To: <547490@nixpkgs.nixlore.dev>
-References: <547490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.48.1 -> 0.48.2
+Date: Thu, 30 Jul 2026 22:30:22 +0000
+Message-ID: <547413.r4823764768@nixpkgs.nixlore.dev>
+In-Reply-To: <547413@nixpkgs.nixlore.dev>
+References: <547413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547490
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547413#pullrequestreview-4823764768
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb0af19815f149d36de7cca30e37d3443f3afe53.
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
