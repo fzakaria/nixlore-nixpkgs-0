@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bincopy: enable tests
-Date: Thu, 30 Jul 2026 23:08:15 +0000
-Message-ID: <543371.merged.1785452895@nixpkgs.nixlore.dev>
-In-Reply-To: <543371@nixpkgs.nixlore.dev>
-References: <543371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.clarabel: enable tests
+Date: Thu, 30 Jul 2026 23:08:24 +0000
+Message-ID: <543381.rc3686864881@nixpkgs.nixlore.dev>
+In-Reply-To: <543381.rc3686811896@nixpkgs.nixlore.dev>
+References: <543381@nixpkgs.nixlore.dev> <543381.rc3686811896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543371
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543381#discussion_r3686864881
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 396e6226eab2fd092b1690abcd33ea522fde16dc.
+> diff --git a/pkgs/development/python-modules/clarabel/default.nix b/pkgs/development/python-modules/clarabel/default.nix
+> @@ -8,21 +8,22 @@
+> [...]
+>  
+> -buildPythonPackage rec {
+> +buildPythonPackage (finalAttrs: {
+>    pname = "clarabel";
+>    version = "0.11.1";
+>    pyproject = true;
+>  
+>    src = fetchPypi {
+
+no Cargo.lock :(
