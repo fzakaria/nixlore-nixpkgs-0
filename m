@@ -1,51 +1,82 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gtk_engines,paper-gtk-theme: drop
-Date: Thu, 30 Jul 2026 00:55:39 +0000
-Message-ID: <547265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] paper-gtk-theme: drop
+Date: Thu, 30 Jul 2026 00:55:40 +0000
+Message-ID: <547265.patch.f544c0a28a24@nixpkgs.nixlore.dev>
+In-Reply-To: <547265@nixpkgs.nixlore.dev>
+References: <547265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547265/commits/f544c0a28a24a7f8780c30e8cc136ef64e74bac7
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for paper-gtk-theme, the source we have (https://github.com/snwh/paper-gtk-theme) no longer exists, and its closest related package from the author seems to be https://github.com/snwh/paper-icon-theme, which was archived in February 2022.
-
-gtk-engines depended on the deprecated GTK2 engine, which is being removed from Nixpkgs (#410814). it also had no in-tree dependents other than the now-removed paper-gtk-theme and was archived upstream (https://gitlab.gnome.org/Archive/gtk-engines/-/commits/master) with its last commit in April 2016.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+the source we have (https://github.com/snwh/paper-gtk-theme) no longer
+exists, and its closest related dependent from the author seems to be
+https://github.com/snwh/paper-icon-theme, which was archived in February
+2022.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547265
-base-commit: 6e90d09d59dde7442b03cde4a2682b415f78848c
+ pkgs/by-name/pa/paper-gtk-theme/package.nix | 40 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ 2 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/by-name/pa/paper-gtk-theme/package.nix
+
+diff --git a/pkgs/by-name/pa/paper-gtk-theme/package.nix b/pkgs/by-name/pa/paper-gtk-theme/package.nix
+deleted file mode 100644
+index 137aa5243d5d..000000000000
+--- a/pkgs/by-name/pa/paper-gtk-theme/package.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  autoreconfHook,
+-  gtk_engines,
+-}:
+-
+-stdenv.mkDerivation {
+-  version = "2016-08-16";
+-  pname = "paper-gtk-theme";
+-
+-  src = fetchFromGitHub {
+-    owner = "snwh";
+-    repo = "paper-gtk-theme";
+-    rev = "f75724fd76fd2e5681a367cca246a51f845320c3";
+-    sha256 = "0dqllzjk9ggnbh8vvy2c81p3wq6cj73r30hk7gqhrn8i91w8p896";
+-  };
+-
+-  nativeBuildInputs = [ autoreconfHook ];
+-
+-  buildInputs = [ gtk_engines ];
+-
+-  postPatch = ''
+-    substituteInPlace Makefile.am --replace '$(DESTDIR)'/usr $out
+-  '';
+-
+-  preferLocalBuild = true;
+-
+-  meta = {
+-    description = "Modern desktop theme suite featuring a mostly flat with a minimal use of shadows for depth";
+-    homepage = "https://snwh.org/paper";
+-    license = lib.licenses.gpl3;
+-    platforms = lib.platforms.linux;
+-    maintainers = [
+-      lib.maintainers.simonvandel
+-      lib.maintainers.romildo
+-    ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index fdf28bca49b5..9f8f310aff26 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1850,6 +1850,7 @@ mapAliases {
+   pal = throw "pal has been removed, as it was broken"; # Added 2025-08-25
+   pam_pgsql = pam-pgsql; # Added 2025-12-16
+   pangolin = throw "pangolin has been removed due to lack of maintenance"; # Added 2025-11-17
++  paper-gtk-theme = throw "'paper-gtk-theme' has been removed because its source is no longer available"; # Added 2026-07-30
+   paper-plane = throw "'paper-plane' has been removed as it is unmaintained upstream and depends on vulnerable tdlib version."; # Added 2026-02-26
+   paperless-ng = throw "'paperless-ng' has been renamed to/replaced by 'paperless-ngx'"; # Converted to throw 2025-10-27
+   parcellite = throw "'parcellite' was remove due to lack of maintenance and relying on gtk2"; # Added 2025-10-03
