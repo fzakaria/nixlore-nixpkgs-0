@@ -1,50 +1,49 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "zinzilulo" <214774502+zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] eepers: fix build on non-linux platforms
-Date: Thu, 30 Jul 2026 12:51:04 +0000
-Message-ID: <547393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] eepers: fix build on non-linux platforms
+Date: Thu, 30 Jul 2026 12:51:05 +0000
+Message-ID: <547393.patch.330e37ffc838@nixpkgs.nixlore.dev>
+In-Reply-To: <547393@nixpkgs.nixlore.dev>
+References: <547393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547393/commits/330e37ffc838b2ce5c4fe9e548f8acf21a5fc026
 X-GitHub-Login: zinzilulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changes:
-  - [x] Change the Linux-specific binary name
-  - [x] Gates the patchelf behind `stdenv.isLinux` since the added Wayland/ALSA dependencies are Linux-only
-  - [x] Adds the additional maintainer entry
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547393
-base-commit: 78ff05dd944c0273753e3a36530c06b0a8cb9c5f
+ pkgs/by-name/ee/eepers/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ee/eepers/package.nix b/pkgs/by-name/ee/eepers/package.nix
+index 78d4bcb413a0..8cd76c1f7bfc 100644
+--- a/pkgs/by-name/ee/eepers/package.nix
++++ b/pkgs/by-name/ee/eepers/package.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+       -Wall \
+       -Wextra \
+       -gnat2012 \
+-      -o eepers-linux eepers.adb \
++      -o eepers eepers.adb \
+       -bargs \
+       -largs -lraylib -lm \
+       -pthread
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
+ 
+-  postFixup = ''
++  postFixup = lib.optionalString stdenv.isLinux ''
+     patchelf $out/bin/eepers \
+       --add-needed libwayland-client.so \
+       --add-needed libwayland-cursor.so \
+@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preInstall
+ 
+     mkdir -p $out/bin
+-    cp ./eepers-linux $out/bin/eepers
++    cp ./eepers $out/bin/eepers
+ 
+     cp -r ./assets $out/
+ 
