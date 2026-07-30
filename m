@@ -1,27 +1,15 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashunit: update 0.40.0 -> 0.44.0
-Date: Thu, 30 Jul 2026 08:33:58 +0000
-Message-ID: <547099.rc3681222175@nixpkgs.nixlore.dev>
-In-Reply-To: <547099.rc3681117954@nixpkgs.nixlore.dev>
-References: <547099@nixpkgs.nixlore.dev> <547099.rc3681117954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 4.11.0 -> 4.13.0
+Date: Thu, 30 Jul 2026 08:35:56 +0000
+Message-ID: <547192.merged.1785400556@nixpkgs.nixlore.dev>
+In-Reply-To: <547192@nixpkgs.nixlore.dev>
+References: <547192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547099#discussion_r3681222175
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547192
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bashunit/package.nix b/pkgs/by-name/ba/bashunit/package.nix
-> @@ -82,9 +77,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
->      writableTmpDirAsHomeHook
->    ];
-> +
->    doInstallCheck = true;
-> +
->    versionCheckKeepEnvironment = [
->      "HOME"
-> +    "PATH"
-
-@drupol Otherwise the `versionCheckHook` fails on darwin as the wrapper seems to need the PATH env to execute `bashunit --version`.
+Merged into master as 9906d29e2d65565e6ad26ba5ba9954855e76f9e3.
