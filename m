@@ -1,110 +1,49 @@
-From: "Josh" <mr-bo-jangles@users.noreply.github.com>
+From: "Username404-59" <Username404-59@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suwayomi-server: 2.1.1867 -> 2.3.2243
-Date: Thu, 30 Jul 2026 19:13:28 +0000
-Message-ID: <547497.patch.979f1722289a@nixpkgs.nixlore.dev>
-In-Reply-To: <547497@nixpkgs.nixlore.dev>
-References: <547497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprlandPlugins.hyprglass: init at 1.1.0
+Date: Thu, 30 Jul 2026 19:15:28 +0000
+Message-ID: <547498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547497/commits/979f1722289ae2ccf51ceec1888584cd157d7878
-X-GitHub-Login: mr-bo-jangles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547498
+X-GitHub-Login: Username404-59
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/suwayomi-server/package.nix | 62 ++++++++++++++++++++-
- 1 file changed, 60 insertions(+), 2 deletions(-)
+Adds hyprglass plugin for hyprland which adds liquid glass effects in transparent windows
 
-diff --git a/pkgs/by-name/su/suwayomi-server/package.nix b/pkgs/by-name/su/suwayomi-server/package.nix
-index 777933a88149..738f80ee8f10 100644
---- a/pkgs/by-name/su/suwayomi-server/package.nix
-+++ b/pkgs/by-name/su/suwayomi-server/package.nix
-@@ -4,20 +4,77 @@
-   fetchurl,
-   makeWrapper,
-   jdk21_headless,
-+  alsa-lib,
-+  at-spi2-atk,
-+  at-spi2-core,
-+  cairo,
-+  cups,
-+  dbus,
-+  expat,
-+  fontconfig,
-+  freetype,
-+  glib,
-+  gtk3,
-+  libdrm,
-+  libgbm,
-+  libxkbcommon,
-+  nspr,
-+  nss,
-+  pango,
-+  libx11,
-+  libxscrnsaver,
-+  libxcomposite,
-+  libxdamage,
-+  libxext,
-+  libxfixes,
-+  libxrandr,
-+  libxcb,
-+  libxshmfence,
-+  libxtst,
-   nixosTests,
- }:
- 
- let
-   jdk = jdk21_headless;
-+
-+  cefRuntimeLibs = lib.makeLibraryPath [
-+    alsa-lib
-+    at-spi2-atk
-+    at-spi2-core
-+    cairo
-+    cups
-+    dbus
-+    expat
-+    fontconfig
-+    freetype
-+    glib
-+    gtk3
-+    libdrm
-+    libgbm
-+    libxkbcommon
-+    nspr
-+    nss
-+    pango
-+    libx11
-+    libxscrnsaver
-+    libxcomposite
-+    libxdamage
-+    libxext
-+    libxfixes
-+    libxrandr
-+    libxcb
-+    libxshmfence
-+    libxtst
-+  ];
- in
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "suwayomi-server";
--  version = "2.1.1867";
-+  version = "2.3.2243";
- 
-   src = fetchurl {
-     url = "https://github.com/Suwayomi/Suwayomi-Server/releases/download/v${finalAttrs.version}/Suwayomi-Server-v${finalAttrs.version}.jar";
--    hash = "sha256-UeMHwlgeThoAKZGrPjp3UDyLB0xCaVmHqYSnOC0Kxa8=";
-+    hash = "sha256-ghFBsy4XDUoC08vf7Vd+2PB70iOD/19BMuu1rkDpjdU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -30,6 +87,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook preBuild
- 
-     makeWrapper ${jdk}/bin/java $out/bin/tachidesk-server \
-+      --prefix LD_LIBRARY_PATH : ${cefRuntimeLibs} \
-       --add-flags "-Dsuwayomi.tachidesk.config.server.initialOpenInBrowserEnabled=false -jar $src"
- 
-     runHook postBuild
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547498
+base-commit: 5ca6a0e6b5708e680a04112a6f09cd1edd1e1230
