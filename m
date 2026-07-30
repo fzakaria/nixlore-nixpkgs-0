@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stalwart_0_16: update server and webui, simplify spam-filter package
-Date: Thu, 30 Jul 2026 10:24:33 +0000
-Message-ID: <546624.c5129606341@nixpkgs.nixlore.dev>
-In-Reply-To: <546624@nixpkgs.nixlore.dev>
-References: <546624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.licomp-oslc-handbook: fix darwin build
+Date: Thu, 30 Jul 2026 10:41:05 +0000
+Message-ID: <546728.r4817913517@nixpkgs.nixlore.dev>
+In-Reply-To: <546728@nixpkgs.nixlore.dev>
+References: <546728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546624#issuecomment-5129606341
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546728#pullrequestreview-4817913517
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we get a nixpkgs review, this looks good.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
