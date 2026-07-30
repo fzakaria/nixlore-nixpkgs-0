@@ -1,13 +1,13 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] andcli: 2.7.0 -> 2.8.0
-Date: Thu, 30 Jul 2026 21:43:07 +0000
-Message-ID: <547557.c5136569441@nixpkgs.nixlore.dev>
-In-Reply-To: <547557@nixpkgs.nixlore.dev>
-References: <547557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] [Backport release-26.05] python3Packages.pydantic-ai-slim: 0.102.0 -> 0.107.1
+Date: Thu, 30 Jul 2026 21:44:53 +0000
+Message-ID: <547558.c5136584269@nixpkgs.nixlore.dev>
+In-Reply-To: <547558@nixpkgs.nixlore.dev>
+References: <547558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547557#issuecomment-5136569441
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547558#issuecomment-5136584269
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 547557`
-Commit: `9f7a7416cef4432cab2c2887e985b02571f22b28`
+Command: `nixpkgs-review pr 547558`
+Commit: `b99daae83a5cfa6a51aedae5bacacf561695392e`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 11 packages built:
 
-- andcli
+- lasuite-docs
+- python313Packages.genai-prices
+- python313Packages.httpcore2
+- python313Packages.httpx2
+- python313Packages.pydantic-ai-slim
+- python313Packages.pydantic-graph
+- python314Packages.genai-prices
+- python314Packages.httpcore2
+- python314Packages.httpx2
+- python314Packages.pydantic-ai-slim
+- python314Packages.pydantic-graph
