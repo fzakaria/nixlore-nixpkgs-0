@@ -1,17 +1,33 @@
-From: "kit-ty-kate" <kit-ty-kate@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: 2.5.1 -> 2.5.2
-Date: Wed, 29 Jul 2026 22:35:55 +0000
-Message-ID: <540000.rc3678483166@nixpkgs.nixlore.dev>
-In-Reply-To: <540000.rc3597710206@nixpkgs.nixlore.dev>
-References: <540000@nixpkgs.nixlore.dev> <540000.rc3597710206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Handle the other optional attributes
+Date: Thu, 30 Jul 2026 00:58:11 +0000
+Message-ID: <539606.rc3679105635@nixpkgs.nixlore.dev>
+In-Reply-To: <539606.patch.0e49ad90f4ac@nixpkgs.nixlore.dev>
+References: <539606@nixpkgs.nixlore.dev> <539606.patch.0e49ad90f4ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540000#discussion_r3678483166
-X-GitHub-Login: kit-ty-kate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539606#discussion_r3679105635
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
+> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+> @@ -34,11 +33,12 @@ let
+>    osReleaseContents =
+>      let
+>        isNixos = cfg.distroId == "nixos";
+> +      optionalAttr = b: s: if b then s else null;
 
-does the `maintainers` field mean "upstream" or "packager"? If it's the latter i'm not sure i'd be a good fit. I'm not a nix user and i'm only sending PRs here out of concern for our users (plus version bumps are usually pretty easy in most package repository)
+Nit: I think something like this is a bit more self-documenting:
+
+
+```suggestion
+      optionalAttr = cond: name: if cond then name else null;
+```
+
+Or
+
+```suggestion
+      optionalAttr = cond: attr: if cond then attr else null;
+```
