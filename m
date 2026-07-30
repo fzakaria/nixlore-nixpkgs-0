@@ -1,159 +1,238 @@
 From: "MithicSpirit" <rpc01234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nvim-treesitter/update.py: source from nvim-treesitter
-Date: Thu, 30 Jul 2026 00:30:02 +0000
-Message-ID: <547258.patch.50cca7b830be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nvim-treesitter/update.py: source from derivation
+Date: Thu, 30 Jul 2026 00:30:03 +0000
+Message-ID: <547258.patch.b0d904be601a@nixpkgs.nixlore.dev>
 In-Reply-To: <547258@nixpkgs.nixlore.dev>
 References: <547258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547258/commits/50cca7b830be093f332bf7a84d9946f613e257ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547258/commits/b0d904be601aabb580a62c3cb01b7fd3aff01069
 X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nurr hasn't always updated at the time nvim-treesitter updates, so it's
-better to get the data straight from the source to ensure it is correct.
-
-This uses lua itself to evaluate nvim-treesitter's lockfile and convert
-it to a json.
+By sourcing directly from the nvim-treesitter derivation, it is ensured
+that the data is exactly in-step with the current version of
+nvim-treesitter in nixpkgs.
 ---
- .../plugins/utils/nvim-treesitter/tojson.lua  |  3 ++
- .../utils/nvim-treesitter/update-shell.nix    |  6 +++
- .../plugins/utils/nvim-treesitter/update.py   | 47 +++++++++----------
- 3 files changed, 31 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/tojson.lua
+ .../plugins/utils/nvim-treesitter/tojson.lua  |  3 -
+ .../utils/nvim-treesitter/update-shell.nix    |  8 +--
+ .../plugins/utils/nvim-treesitter/update.py   | 66 +++++++------------
+ .../editors/vim/plugins/utils/update.py       |  9 ++-
+ .../editors/vim/plugins/utils/updater.nix     |  6 +-
+ 5 files changed, 40 insertions(+), 52 deletions(-)
+ delete mode 100644 pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/tojson.lua
 
 diff --git a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/tojson.lua b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/tojson.lua
-new file mode 100644
-index 000000000000..78730fe8711a
---- /dev/null
-+++ b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/tojson.lua
-@@ -0,0 +1,3 @@
-+local data = loadfile()()
-+local json = require"json".encode(data)
-+io.write(json)
+deleted file mode 100644
+index 78730fe8711a..000000000000
+--- a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/tojson.lua
++++ /dev/null
+@@ -1,3 +0,0 @@
+-local data = loadfile()()
+-local json = require"json".encode(data)
+-io.write(json)
 diff --git a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update-shell.nix b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update-shell.nix
-index d811a1b35c35..c9349396ca32 100644
+index c9349396ca32..ae4fbbf28fee 100644
 --- a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update-shell.nix
 +++ b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update-shell.nix
-@@ -10,11 +10,17 @@ let
-       requests
-     ]
-   );
-+  luaWithPackages = luajit.withPackages (
-+    ps: with ps; [
-+      json
-+    ]
-+  );
- in
+@@ -5,11 +5,6 @@
+ with pkgs;
  
+ let
+-  pythonWithPackages = python3.withPackages (
+-    ps: with ps; [
+-      requests
+-    ]
+-  );
+   luaWithPackages = luajit.withPackages (
+     ps: with ps; [
+       json
+@@ -20,7 +15,8 @@ in
  mkShell {
    packages = [
      nurl
-     pythonWithPackages
-+    luaWithPackages
+-    pythonWithPackages
++    python3
+     luaWithPackages
    ];
++  env.NVIM_TREESITTER = vimPlugins.nvim-treesitter;
  }
 diff --git a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py
-index ce1ff9bdef87..7596d6ce8a26 100755
+index 7596d6ce8a26..b4ca90cd4af0 100755
 --- a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py
 +++ b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py
-@@ -12,8 +12,8 @@ import requests
+@@ -8,14 +8,10 @@ import subprocess
+ from concurrent.futures import ThreadPoolExecutor
+ from pathlib import Path
  
+-import requests
+-
  log = logging.getLogger("vim-updater")
  
--NURR_JSON_URL = (
--    "https://raw.githubusercontent.com/lumen-oss/nurr/main/tree-sitter-parsers.json"
-+NVIM_TREESITTER_PARSERS_URL = (
-+    "https://raw.githubusercontent.com/nvim-treesitter/nvim-treesitter/refs/heads/main/lua/nvim-treesitter/parsers.lua"
- )
- NVIM_TREESITTER_QUERIES_URL = "https://api.github.com/repos/nvim-treesitter/nvim-treesitter/contents/runtime/queries"
+-NVIM_TREESITTER_PARSERS_URL = (
+-    "https://raw.githubusercontent.com/nvim-treesitter/nvim-treesitter/refs/heads/main/lua/nvim-treesitter/parsers.lua"
+-)
+-NVIM_TREESITTER_QUERIES_URL = "https://api.github.com/repos/nvim-treesitter/nvim-treesitter/contents/runtime/queries"
++NVIM_TREESITTER_PARSERS_PATH = "lua/nvim-treesitter/parsers.lua"
++NVIM_TREESITTER_QUERIES_PATH = "runtime/queries"
  
-@@ -95,9 +95,9 @@ def generate_query(lang: str, parser_info: dict | None, queries_set: set[str]):
+ 
+ def generate_grammar(lang, parser_info, parsers_map):
+@@ -95,25 +91,20 @@ def generate_query(lang: str, parser_info: dict | None, queries_set: set[str]):
      return generated
  
  
--def fetch_nurr_parsers():
--    """Fetch the parser information from nurr repository"""
--    log.info("Fetching parser data from %s", NURR_JSON_URL)
-+def fetch_pinned_parsers():
-+    """Fetch the parser information from the nvim-treesitter repository"""
-+    log.info("Fetching parser data from %s", NVIM_TREESITTER_PARSERS_URL)
+-def fetch_pinned_parsers():
+-    """Fetch the parser information from the nvim-treesitter repository"""
+-    log.info("Fetching parser data from %s", NVIM_TREESITTER_PARSERS_URL)
+-
+-    headers = {}
+-    github_token = os.environ.get("GITHUB_TOKEN")
+-    if github_token:
+-        log.info("Using GITHUB_TOKEN for authentication")
+-        headers["Authorization"] = f"token {github_token}"
+-    else:
+-        log.warning("No GITHUB_TOKEN found. GitHub API requests may be rate-limited.")
++def fetch_pinned_parsers(plugin_path):
++    """Fetch the parser information from vimPlugins.nvim-treesitter"""
++    parsers_path = plugin_path / NVIM_TREESITTER_PARSERS_PATH
++    log.info("Obtaining parser data from %s", parsers_path)
  
-     headers = {}
-     github_token = os.environ.get("GITHUB_TOKEN")
-@@ -107,18 +107,18 @@ def fetch_nurr_parsers():
-     else:
-         log.warning("No GITHUB_TOKEN found. GitHub API requests may be rate-limited.")
+-    response = requests.get(NVIM_TREESITTER_PARSERS_URL, headers=headers, timeout=30)
+-    response.raise_for_status()
+-    lua_path = Path(__file__).parent / "tojson.lua"
++    lua_script = f"""\
++local data = dofile"{parsers_path}"
++local json = require"json".encode(data)
++io.write(json)
++"""
+     lua_output = subprocess.check_output(
+-        ["luajit", lua_path],
++        ["luajit", "-"],
+         text=True,
+-        input=response.text,
++        input=lua_script,
+     )
+     data = json.loads(lua_output)
  
--    response = requests.get(NURR_JSON_URL, headers=headers, timeout=30)
-+    response = requests.get(NVIM_TREESITTER_PARSERS_URL, headers=headers, timeout=30)
-     response.raise_for_status()
+@@ -121,21 +112,13 @@ def fetch_pinned_parsers():
+     return data
+ 
+ 
+-def fetch_available_queries():
+-    """Fetch list of languages that have queries in nvim-treesitter repo"""
+-    log.info("Fetching available queries from %s", NVIM_TREESITTER_QUERIES_URL)
+-
+-    headers = {}
+-    github_token = os.environ.get("GITHUB_TOKEN")
+-    if github_token:
+-        headers["Authorization"] = f"token {github_token}"
+-
+-    response = requests.get(NVIM_TREESITTER_QUERIES_URL, headers=headers, timeout=30)
+-    response.raise_for_status()
 -    data = response.json()
-+    lua_path = Path(__file__).parent / "tojson.lua"
-+    lua_output = subprocess.check_output(
-+        ["luajit", lua_path],
-+        text=True,
-+        input=response.text,
-+    )
-+    data = json.loads(lua_output)
++def fetch_available_queries(plugin_path):
++    """Fetch list of languages that have queries in vimPlugins.nvim-treesitter"""
++    queries_path = plugin_path / NVIM_TREESITTER_QUERIES_PATH
++    log.info("Obtaining available queries from %s", queries_path)
  
--    try:
--        parsers = data["parsers"]
--    except KeyError:
--        raise ValueError(
--            "Unexpected response from NURR:\n" + json.dumps(data, indent=2)
--        )
--    log.info(f"Successfully fetched {len(parsers)} parsers")
--    return parsers
-+    log.info(f"Successfully fetched {len(data)} parsers")
-+    return data
- 
- 
- def fetch_available_queries():
-@@ -140,21 +140,18 @@ def fetch_available_queries():
+-    # We assume items with type="dir" in the queries/ folder are language names
+-    languages = sorted([item["name"] for item in data if item["type"] == "dir"])
++    # We assume directories in the queries/ folder are named after languages
++    languages = sorted([p.name for p in queries_path.iterdir() if p.is_dir()])
+     log.info(f"Found {len(languages)} languages with queries")
      return languages
  
- 
--def process_parser_info(parser_info, parsers_map):
-+def process_parser_info(parser, parsers):
-     """Process a single parser info entry and generate grammar for it"""
--    return generate_grammar(parser_info["lang"], parser_info, parsers_map)
-+    return generate_grammar(parser, parsers[parser], parsers)
+@@ -145,13 +128,13 @@ def process_parser_info(parser, parsers):
+     return generate_grammar(parser, parsers[parser], parsers)
  
  
- def update_grammars():
--    """Update grammar definitions using nurr's parser information"""
--    parsers_info = fetch_nurr_parsers()
-+    """Update grammar definitions using nvim-treesitter's pinned parsers"""
-+    parsers = fetch_pinned_parsers()
-     queries_list = fetch_available_queries()
+-def update_grammars():
++def update_grammars(plugin_path):
+     """Update grammar definitions using nvim-treesitter's pinned parsers"""
+-    parsers = fetch_pinned_parsers()
+-    queries_list = fetch_available_queries()
++    parsers = fetch_pinned_parsers(plugin_path)
++    queries_list = fetch_available_queries(plugin_path)
  
--    # Create a mapping of lang -> parser_info for quick lookup
--    parsers_map = {p["lang"]: p for p in parsers_info}
--
      generated_file = """# generated by pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py
--# Using parser data from https://github.com/nvim-neorocks/nurr/blob/main/tree-sitter-parsers.json
-+# Using parser data from https://github.com/nvim-treesitter/nvim-treesitter/blob/main/lua/nvim-treesitter/parsers.lua
+-# Using parser data from https://github.com/nvim-treesitter/nvim-treesitter/blob/main/lua/nvim-treesitter/parsers.lua
++# Using parser data from ${vimPlugins.nvim-treesitter}/lua/nvim-treesitter/parsers.lua
  
  {
    buildGrammar,
-@@ -174,7 +171,7 @@ def update_grammars():
-     # Process parsers in parallel for better performance
-     with ThreadPoolExecutor(max_workers=5) as executor:
-         for generated in executor.map(
--            lambda p: process_parser_info(p, parsers_map), parsers_info
-+            lambda p: process_parser_info(p, parsers), sorted(parsers.keys())
-         ):
-             generated_file += generated
+@@ -195,7 +178,8 @@ def update_grammars():
+ if __name__ == "__main__":
+     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
  
-@@ -188,7 +185,7 @@ def update_grammars():
+-    generated = update_grammars()
++    plugin_path = Path(os.environ["NVIM_TREESITTER"])
++    generated = update_grammars(plugin_path)
+     output_path = Path(__file__).parent.parent.parent / "nvim-treesitter/generated.nix"
+     log.info("Writing output to %s", output_path)
+     with open(output_path, "w") as f:
+diff --git a/pkgs/applications/editors/vim/plugins/utils/update.py b/pkgs/applications/editors/vim/plugins/utils/update.py
+index 741b90f19b10..45031fbb89d8 100755
+--- a/pkgs/applications/editors/vim/plugins/utils/update.py
++++ b/pkgs/applications/editors/vim/plugins/utils/update.py
+@@ -24,6 +24,7 @@ import logging
+ import os
+ import textwrap
+ from pathlib import Path
++import subprocess
+ from typing import List, Tuple
  
-     # Process queries - include parser info if available for requires field
-     for lang in queries_list:
--        parser_info = parsers_map.get(lang)
-+        parser_info = parsers.get(lang)
-         generated_file += generate_query(lang, parser_info, queries_set)
+ log = logging.getLogger("vim-updater")
+@@ -160,7 +161,13 @@ class VimEditor(nixpkgs_plugin_update.Editor):
+         # TODO this should probably be skipped when running outside a nixpkgs checkout
+         if self.nvim_treesitter_updated:
+             print("updating nvim-treesitter grammars")
+-            generated = treesitter.update_grammars()
++            nvim_treesitter_path = subprocess.check_output(
++                ["nix-build", "-A", "vimPlugins.nvim-treesitter", "--no-out-link"],
++                text=True,
++                cwd=args.nixpkgs,
++            ).strip()
++
++            generated = treesitter.update_grammars(Path(nvim_treesitter_path))
+             treesitter_generated_nix_path = os.path.join(
+                 NIXPKGS_NVIMTREESITTER_FOLDER, "generated.nix"
+             )
+diff --git a/pkgs/applications/editors/vim/plugins/utils/updater.nix b/pkgs/applications/editors/vim/plugins/utils/updater.nix
+index 0c77e7ce745c..6f895a9f7655 100644
+--- a/pkgs/applications/editors/vim/plugins/utils/updater.nix
++++ b/pkgs/applications/editors/vim/plugins/utils/updater.nix
+@@ -6,11 +6,15 @@
+   nix-prefetch-github,
+   nix-prefetch-git,
+   nurl,
++  luajit,
+   python3Packages,
  
-     generated_file += "  };\n}\n"
+   # optional
+   neovim-unwrapped,
+ }:
++let
++  luaWithPackages = luajit.withPackages (ps: [ ps.json ]);
++in
+ buildPythonApplication {
+   pname = "vim-plugins-updater";
+   version = "0.1";
+@@ -23,7 +27,6 @@ buildPythonApplication {
+   ];
+ 
+   pythonPath = [
+-    python3Packages.requests
+     python3Packages.nixpkgs-plugin-update
+   ];
+ 
+@@ -42,6 +45,7 @@ buildPythonApplication {
+         nix-prefetch-git
+         neovim-unwrapped
+         nurl
++        luaWithPackages
+       ]
+     }" --prefix PYTHONPATH : "${lib.sources.sourceByGlobs ./. [ "**/*.py" ]}" )
+     wrapPythonPrograms
