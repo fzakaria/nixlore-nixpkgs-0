@@ -1,25 +1,24 @@
 From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyprquickframe: init at 1.1.0
-Date: Thu, 30 Jul 2026 07:56:28 +0000
-Message-ID: <499296.c5128157437@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2026 17:29:51 +0000
+Message-ID: <499296.c5134156138@nixpkgs.nixlore.dev>
 In-Reply-To: <499296@nixpkgs.nixlore.dev>
 References: <499296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499296#issuecomment-5128157437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499296#issuecomment-5134156138
 X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-force-pushed: rebased onto latest master, bumped to the current upstream release, and squashed to a single `init` commit.
+Force-pushed a lint fix. `Lint / nixpkgs-vet` was failing on two rules that apply to new packages:
 
-- **1.0.0 -> 1.1.0** ([upstream release](https://github.com/Ronin-CK/HyprQuickFrame/releases/tag/v1.1.0), 2026-05-10)
-- squashed the init + treefmt + add-maintainer + bump commits into one `hyprquickframe: init at 1.1.0`, since this is an init PR and the intermediate history isn't meaningful for a package that doesn't exist on master yet
-- every commit now carries the `Assisted-by:` trailer required by the [Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)
+- [NPV-164](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-164) - `strictDeps` unset
+- [NPV-166](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-166) - `__structuredAttrs` unset
 
-Rebuilt locally with `nix-build -A hyprquickframe` on x86_64-linux. Note `nixpkgs-review` was not re-run for the new version.
+Both are now set and `nixpkgs-vet` passes. Rebuilt afterwards rather than just re-evaluating, since `__structuredAttrs` changes how list attributes reach the builder - no fallout here, the Qt wrapping still works.
 
 ---
 
-disclosure per the same policy: this comment was drafted with Claude Code (claude-opus-5).
+disclosure per the [Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy): this comment was drafted with Claude Code (claude-opus-5).
