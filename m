@@ -1,58 +1,64 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] lsof: modernize
-Date: Thu, 30 Jul 2026 23:36:27 +0000
-Message-ID: <547587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] lsof: finalAttrs
+Date: Thu, 30 Jul 2026 23:36:28 +0000
+Message-ID: <547587.patch.752b2312da04@nixpkgs.nixlore.dev>
+In-Reply-To: <547587@nixpkgs.nixlore.dev>
+References: <547587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547587/commits/752b2312da042b9a3a0bf62cac8337c6c1e67b2d
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Better reviewed per-commit (also see commit messages).
-
-cc:
-- https://github.com/NixOS/nixpkgs/issues/515268
-- https://github.com/NixOS/nixpkgs/issues/205690
-- https://github.com/NixOS/nixpkgs/issues/178468
-
-___
-
-enableParallelBuilding speedup was 8s -> 2s on my hardware. Did not include that into the commit message because it's too hardware-specific.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+does not change derivation
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547587
-base-commit: 663ca8c379c192a79c55acace16a19b53755c25b
+ pkgs/by-name/ls/lsof/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ls/lsof/package.nix b/pkgs/by-name/ls/lsof/package.nix
+index b753264c7669..e9f1450ffd81 100644
+--- a/pkgs/by-name/ls/lsof/package.nix
++++ b/pkgs/by-name/ls/lsof/package.nix
+@@ -15,14 +15,14 @@ let
+   dialect = lib.last (lib.splitString "-" stdenv.hostPlatform.system);
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "lsof";
+   version = "4.99.7";
+ 
+   src = fetchFromGitHub {
+     owner = "lsof-org";
+     repo = "lsof";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-o95osjMQvpOVx2b0lCXVp61x2GHQV+HW1iaamVhevng=";
+   };
+ 
+@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
+     # Fix references from man page https://github.com/lsof-org/lsof/issues/66
+     substituteInPlace Lsof.8 \
+       --replace ".so ./00DIALECTS" "" \
+-      --replace ".so ./version" ".ds VN ${version}"
++      --replace ".so ./version" ".ds VN ${finalAttrs.version}"
+     mkdir -p $out/bin $out/man/man8
+     cp Lsof.8 $out/man/man8/lsof.8
+     cp lsof $out/bin
+@@ -80,7 +80,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     homepage = "https://github.com/lsof-org/lsof";
+-    changelog = "https://github.com/lsof-org/lsof/releases/tag/${src.tag}";
++    changelog = "https://github.com/lsof-org/lsof/releases/tag/${finalAttrs.src.tag}";
+     description = "Tool to list open files";
+     mainProgram = "lsof";
+     longDescription = ''
+@@ -92,4 +92,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
