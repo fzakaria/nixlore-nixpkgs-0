@@ -1,19 +1,27 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flatpak-builder-tools: init at 0-unstable-2026-06-09
-Date: Thu, 30 Jul 2026 16:44:45 +0000
-Message-ID: <544735.c5133712087@nixpkgs.nixlore.dev>
-In-Reply-To: <544735@nixpkgs.nixlore.dev>
-References: <544735@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2026 17:20:18 +0000
+Message-ID: <544735.rc3684817127@nixpkgs.nixlore.dev>
+In-Reply-To: <544735.rc3683138213@nixpkgs.nixlore.dev>
+References: <544735@nixpkgs.nixlore.dev> <544735.rc3683138213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544735#issuecomment-5133712087
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544735#discussion_r3684817127
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ideally, I'd like to see testimony from someone (e.g. you) building and using the package "in practice" before merging. In the meantime, here's some minor feedback:
+> diff --git a/pkgs/by-name/fl/flatpak-builder-tools/package.nix b/pkgs/by-name/fl/flatpak-builder-tools/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    (callPackage ./flatpak-json2yaml.nix { inherit src version; })
+> +    (callPackage ./flatpak-node-generator.nix { inherit src version; })
+> +    (callPackage ./flatpak-pip-generator.nix { inherit src version; })
+> +    (callPackage ./flatpak-poetry-generator.nix { inherit src version; })
+> +  ]
+> +  ++ lib.optionals withoutPython [
+> +    (callPackage ./flatpak-deno-generator.nix { inherit src version; })
+> +  ];
 
-I was contributing to this project: https://github.com/ChrisDKN/Amethyst-Mod-Manager. In the flatpak directory, you can see I generated both the `pip` and `cargo` packages as [pypi-dependencies.yaml](https://github.com/ChrisDKN/Amethyst-Mod-Manager/blob/main/flatpak/pypi-dependencies.yaml) and [cargo-sources.json](https://github.com/ChrisDKN/Amethyst-Mod-Manager/blob/main/flatpak/cargo-sources.json) respectively.
-
-I have quickly tested if each of the binaries were able to run (would quickly fail if they didn't import, but `pip` does have some extra runtime imports). Would be nice to have a way to verify the binaries do run without failing, but none of these are versioned.
+I still don't follow how python gets "enabled" when not using deno (I think that warrants some explanation)? E.g., does the build detect deno and fallback to python if its not available?
