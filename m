@@ -1,57 +1,15 @@
-From: "leiserfg" <leiserfg@gmail.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty: 0.48.1 -> 0.48.2
-Date: Thu, 30 Jul 2026 14:01:53 +0000
-Message-ID: <547413.patch.774a69f5381c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.48.1 -> 0.48.2
+Date: Thu, 30 Jul 2026 14:03:21 +0000
+Message-ID: <547413.c5131823474@nixpkgs.nixlore.dev>
 In-Reply-To: <547413@nixpkgs.nixlore.dev>
 References: <547413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547413/commits/774a69f5381cfaa4109b5777590acf9d4f8f4ea2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547413#issuecomment-5131823474
 X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kitty/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
-index 734d598a594f..74978c0f6060 100644
---- a/pkgs/by-name/ki/kitty/package.nix
-+++ b/pkgs/by-name/ki/kitty/package.nix
-@@ -51,21 +51,21 @@
- with python3Packages;
- buildPythonApplication rec {
-   pname = "kitty";
--  version = "0.48.1";
-+  version = "0.48.2";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     tag = "v${version}";
--    hash = "sha256-h4dE99FET26iTgEFrmeXcFDw6DLl8dQjGep0NJ7jMzk=";
-+    hash = "sha256-qNgVPpvMm8Y/nbBjVvWVuZ954ZXIuWmXhldP3w8MBhU=";
-   };
- 
-   goModules =
-     (buildGo126Module {
-       pname = "kitty-go-modules";
-       inherit src version;
--      vendorHash = "sha256-nxPca7xDgxQd8vXbGKGuKXmB5vu0d3me//m8AULJZ6o=";
-+      vendorHash = "sha256-BZudfNfREwNrgalaimC5Lp+UIdFS+jHFLl9mEXcHYMI=";
-     }).goModules;
- 
-   buildInputs = [
-@@ -248,6 +248,9 @@ buildPythonApplication rec {
-     + ''
-       # These depend on files that are not available in the sandbox
-       rm tools/utils/machine_id/api_test.go
-+
-+      # These depend on cgroups and other resources that don't work as the tests expect in the sandbox
-+      rm kitty_tests/child.py
-     '';
- 
-   checkPhase = ''
+Closes https://github.com/NixOS/nixpkgs/issues/547290
