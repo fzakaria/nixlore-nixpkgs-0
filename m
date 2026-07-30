@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mr-bo-jangles" <mr-bo-jangles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-tenants: fix version in pyproject.toml
-Date: Thu, 30 Jul 2026 19:55:46 +0000
-Message-ID: <547500.merged.1785441346@nixpkgs.nixlore.dev>
-In-Reply-To: <547500@nixpkgs.nixlore.dev>
-References: <547500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suwayomi-server: 2.1.1867 -> 2.3.2243
+Date: Thu, 30 Jul 2026 19:57:02 +0000
+Message-ID: <547514.c5135644695@nixpkgs.nixlore.dev>
+In-Reply-To: <547514@nixpkgs.nixlore.dev>
+References: <547514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547500
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547514#issuecomment-5135644695
+X-GitHub-Login: mr-bo-jangles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29276a230f9aadd7952a87c52cde902d84131a3e.
+FAO: @RatCornu
