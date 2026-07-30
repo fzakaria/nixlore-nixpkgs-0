@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.thewatchman: disable timing sensitive test
-Date: Thu, 30 Jul 2026 15:19:49 +0000
-Message-ID: <545584.merged.1785424789@nixpkgs.nixlore.dev>
-In-Reply-To: <545584@nixpkgs.nixlore.dev>
-References: <545584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] harper-desktop: init at 2.7.0
+Date: Thu, 30 Jul 2026 15:41:31 +0000
+Message-ID: <545822.c5133027302@nixpkgs.nixlore.dev>
+In-Reply-To: <545822@nixpkgs.nixlore.dev>
+References: <545822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545584
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545822#issuecomment-5133027302
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7c2c9604e5d10524a2d83e0f38d1f478239bbb0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545822`
+Commit: `3616048583461d39985ce52f0c044f3c6623c56a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- harper-desktop
