@@ -1,80 +1,44 @@
-From: "BrockoliniMorgan" <brockjamesmorgan@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.trame-components: init at version 2.5.0
-Date: Thu, 30 Jul 2026 11:53:03 +0000
-Message-ID: <547377.patch.47982f0f08e4@nixpkgs.nixlore.dev>
-In-Reply-To: <547377@nixpkgs.nixlore.dev>
-References: <547377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] repath-studio: 0.4.16 -> 0.4.18
+Date: Thu, 30 Jul 2026 11:55:49 +0000
+Message-ID: <547350.c5130502371@nixpkgs.nixlore.dev>
+In-Reply-To: <547350@nixpkgs.nixlore.dev>
+References: <547350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547377/commits/47982f0f08e42a45042f839c384732248c37646f
-X-GitHub-Login: BrockoliniMorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547350#issuecomment-5130502371
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../trame-components/default.nix              | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/trame-components/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/trame-components/default.nix b/pkgs/development/python-modules/trame-components/default.nix
-new file mode 100644
-index 000000000000..eb996c13bafa
---- /dev/null
-+++ b/pkgs/development/python-modules/trame-components/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  setuptools,
-+  trame-client,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  name = "trame-components";
-+  version = "2.5.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Kitware";
-+    repo = "trame-components";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Qn3HMVEXPp0H7nqtIbHopT10ZYXf/zB0y++gX+MykOo=";
-+  };
-+
-+  pyproject = true;
-+  build-system = [
-+    setuptools
-+  ];
-+  propagatedBuildInputs = [
-+    trame-client
-+  ];
-+
-+  pythonImportsCheck = [
-+    "trame_components.module"
-+    "trame_components.widgets"
-+  ];
-+
-+  meta = {
-+    description = "Core widgets for trame";
-+    homepage = "https://github.com/kitware/trame-components";
-+    maintainers = with lib.maintainers; [ BrockoliniMorgan ];
-+    license = lib.licenses.asl20;
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9f921fe76ddb..1f40549cf267 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20589,6 +20589,8 @@ self: super: with self; {
- 
-   trame-common = callPackage ../development/python-modules/trame-common { };
- 
-+  trame-components = callPackage ../development/python-modules/trame-components { };
-+
-   trame-server = callPackage ../development/python-modules/trame-server { };
- 
-   trame-vtk = callPackage ../development/python-modules/trame-vtk { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 547350`
+Commit: [`ab074c3a328353c971a6c7685570b0e3db516b0d`](https://github.com/NixOS/nixpkgs/commit/ab074c3a328353c971a6c7685570b0e3db516b0d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab074c3a328353c971a6c7685570b0e3db516b0d..pull/547350/head))
+Merge: [`2a40211c4f75c6c357107d788e53f86e4b7cdac4`](https://github.com/NixOS/nixpkgs/commit/2a40211c4f75c6c357107d788e53f86e4b7cdac4)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30539795690/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- repath-studio
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- repath-studio
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- repath-studio
