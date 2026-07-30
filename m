@@ -1,15 +1,19 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mullvad-vpn: platforms say aarch64-darwin is supported but source shows only *-linux platforms are supported
-Date: Mon, 27 Jul 2026 15:09:59 +0000
-Message-ID: <474877.closed.1785164999@nixpkgs.nixlore.dev>
-In-Reply-To: <474877@nixpkgs.nixlore.dev>
-References: <474877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] btop: Security wrapper add cap perfmon+ep
+Date: Thu, 30 Jul 2026 05:29:53 +0000
+Message-ID: <474935.rc3680235241@nixpkgs.nixlore.dev>
+In-Reply-To: <474935.patch.5397fa992814@nixpkgs.nixlore.dev>
+References: <474935@nixpkgs.nixlore.dev> <474935.patch.5397fa992814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474877
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474935#discussion_r3680235241
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/programs/btop.nix b/nixos/modules/programs/btop.nix
+> @@ -0,0 +1,32 @@
+> +{
+
+Please remember to add to `nixos/modules/module-list.nix`
