@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deluge: use standard-pkg-resources
-Date: Thu, 30 Jul 2026 22:12:22 +0000
-Message-ID: <546761.rc3686598532@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2026 22:12:58 +0000
+Message-ID: <546761.rc3686601226@nixpkgs.nixlore.dev>
 In-Reply-To: <546761.patch.e809914026b3@nixpkgs.nixlore.dev>
 References: <546761@nixpkgs.nixlore.dev> <546761.patch.e809914026b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546761#discussion_r3686598532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546761#discussion_r3686601226
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/standard-pkg-resources/default.nix b/pkgs/development/python-modules/standard-pkg-resources/default.nix
 > @@ -0,0 +1,67 @@
 > [...]
-> +  pytest-xdist,
-> +  pytestCheckHook,
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "standard-pkg-resources";
-> +  version = "1.0.0";
-> +  pyproject = true;
-> +  src = fetchFromGitHub {
+> +    platformdirs
+> +  ];
+> +  nativeCheckInputs = [
+> +    build
+> +    jaraco-envs
+> +    jaraco-path
+> +    jaraco-test
+> +    pytest-cov
 
-```suggestion
-  pyproject = true;
-
-  src = fetchFromGitHub {
-```
+Are these all needed? Definitely don't use `pytest-cov`. There's `pytest-cov-stub`.
