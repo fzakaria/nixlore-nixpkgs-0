@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-azuretools.vscode-bicep: 0.43.8 -> 0.45.15
-Date: Wed, 29 Jul 2026 08:07:15 +0000
-Message-ID: <531852.merged.1785312435@nixpkgs.nixlore.dev>
-In-Reply-To: <531852@nixpkgs.nixlore.dev>
-References: <531852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch-unwrapped: migrate from fastfetch.minimal
+Date: Thu, 30 Jul 2026 12:54:15 +0000
+Message-ID: <531869.c5131069823@nixpkgs.nixlore.dev>
+In-Reply-To: <531869@nixpkgs.nixlore.dev>
+References: <531869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531852
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531869#issuecomment-5131069823
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81f4ec8477b0f4d3018f0e9e27d63e961fe33e1e.
+How the hell is this acceptable?
+I already complained about efl in fastfetch in https://github.com/NixOS/nixpkgs/pull/519824#issuecomment-4668798279 due to gtk2 and closure size.
+With this PR, `enlightenmentSupport = false` does not actually remove the dependency on efl at all anymore.
