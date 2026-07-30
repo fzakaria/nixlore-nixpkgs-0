@@ -1,15 +1,17 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kontainer: 1.5.0 -> 1.5.2
-Date: Thu, 30 Jul 2026 07:02:10 +0000
-Message-ID: <547230.c5127689109@nixpkgs.nixlore.dev>
-In-Reply-To: <547230@nixpkgs.nixlore.dev>
-References: <547230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankenphp: 1.12.5 -> 1.12.6
+Date: Thu, 30 Jul 2026 07:04:07 +0000
+Message-ID: <547235.r4816201054@nixpkgs.nixlore.dev>
+In-Reply-To: <547235@nixpkgs.nixlore.dev>
+References: <547235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547230#issuecomment-5127689109
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547235#pullrequestreview-4816201054
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
