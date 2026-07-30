@@ -1,13 +1,13 @@
-From: "sakuumomo" <sakuumomo@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tetrd: 1.3.1-1 -> 1.3.2; redesign service and add test
-Date: Thu, 30 Jul 2026 13:12:55 +0000
-Message-ID: <545701.c5131269890@nixpkgs.nixlore.dev>
-In-Reply-To: <545701@nixpkgs.nixlore.dev>
-References: <545701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plugp100: 5.1.5 -> 6.0.0.dev2
+Date: Thu, 30 Jul 2026 14:00:13 +0000
+Message-ID: <545576.c5131786890@nixpkgs.nixlore.dev>
+In-Reply-To: <545576@nixpkgs.nixlore.dev>
+References: <545576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545701#issuecomment-5131269890
-X-GitHub-Login: sakuumomo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545576#issuecomment-5131786890
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 545701`
-Commit: `3c59f046803b50e1a14a2b58163282b8a4634054`
+Command: `nixpkgs-review pr 545576`
+Commit: `04f6dc9792a5ab97501433d43688ed56d0fe6b53`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 2 packages built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- tetrd
+- python313Packages.plugp100
+- python313Packages.plugp100.dist
