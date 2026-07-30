@@ -1,21 +1,19 @@
-From: "sophronesis" <sophronesis@users.noreply.github.com>
+From: "jungfred" <jungfred@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland-preview-share-picker: init at 0.2.1
-Date: Thu, 30 Jul 2026 07:23:53 +0000
-Message-ID: <518025.c5127886602@nixpkgs.nixlore.dev>
-In-Reply-To: <518025@nixpkgs.nixlore.dev>
-References: <518025@nixpkgs.nixlore.dev>
+Subject: Re: qt6.qttools: Crash notification after user login
+Date: Thu, 30 Jul 2026 10:48:28 +0000
+Message-ID: <517705.c5129859548@nixpkgs.nixlore.dev>
+In-Reply-To: <517705@nixpkgs.nixlore.dev>
+References: <517705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518025#issuecomment-5127886602
-X-GitHub-Login: sophronesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517705#issuecomment-5129859548
+X-GitHub-Login: jungfred
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-force-pushed: message-only amend to add the `Assisted-by:` trailer required by the [Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy). the commits here predate that policy landing on master (#514587, merged 2026-05-18), so they only carried a `Co-Authored-By` line, which the policy explicitly says does not satisfy the requirement.
+Since updating to KDE Plasma 6.7.3 on unstable channel i have never encountered this crash notification again on my machine.
+I'm not using any workarounds.
+I guess we can close this issue from my side.
 
-no code changed - the tree is byte-identical, only commit messages differ. doing this across my open PRs after the note on #511328.
-
----
-
-disclosure per the same policy: this comment was drafted with Claude Code (claude-opus-5).
+@zierf You seem to be more involved with this bug. Did it get fixed for you too?
