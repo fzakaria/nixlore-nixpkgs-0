@@ -1,13 +1,13 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] colibri2: init at 0.6
-Date: Thu, 30 Jul 2026 08:59:23 +0000
-Message-ID: <535648.rc3681380623@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2026 09:07:43 +0000
+Message-ID: <535648.rc3681429151@nixpkgs.nixlore.dev>
 In-Reply-To: <535648.rc3681222125@nixpkgs.nixlore.dev>
 References: <535648@nixpkgs.nixlore.dev> <535648.rc3681222125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535648#discussion_r3681380623
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535648#discussion_r3681429151
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +        ocaml-flint = callPackage ../development/ocaml-modules/flint { };
 
-Ok, figured it out
+Well done!
