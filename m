@@ -1,48 +1,33 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] ruff: 0.16.0 -> 0.16.1
-Date: Thu, 30 Jul 2026 22:40:52 +0000
-Message-ID: <547573.patch.5e4be6ae9905@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] linux_6_18: 6.18.40 -> 6.18.41
+Date: Thu, 30 Jul 2026 22:40:53 +0000
+Message-ID: <547573.patch.8d75fd2828f1@nixpkgs.nixlore.dev>
 In-Reply-To: <547573@nixpkgs.nixlore.dev>
 References: <547573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547573/commits/5e4be6ae9905cd7885f0ba98c58f6892d4567dd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547573/commits/8d75fd2828f18d4f7c854c579aeecd6887750b3b
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.16.1
-Diff: https://github.com/astral-sh/ruff/compare/0.16.0...0.16.1
 ---
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index f1fde0a9a966..56bd5f9b3071 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -16,7 +16,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruff";
--  version = "0.16.0";
-+  version = "0.16.1";
- 
-   __structuredAttrs = true;
- 
-@@ -24,12 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = finalAttrs.version;
--    hash = "sha256-H9ZcqMzPiu2ACyzlYNStKHAX71u9FCTEYwpKqwJcg/E=";
-+    hash = "sha256-77h1f8LV9ZTYqs5SymLij6CXe3TzrXEMcCPASOHj/UU=";
-   };
- 
-   cargoBuildFlags = [ "--package=ruff" ];
- 
--  cargoHash = "sha256-T3bWSLScIXgXXoGaogTF1N+jG0yFhAqxbZxQE12mkR8=";
-+  cargoHash = "sha256-fgcl0JhGkzbXD+ajDdIwnIUHEuKj3XwDH81JkDEqntc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 5d9aaeea6438..a48c6b44f62e 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -30,8 +30,8 @@
+         "lts": true
+     },
+     "6.18": {
+-        "version": "6.18.40",
+-        "hash": "sha256:0cd42fb4390x73jdzbhacm9g9s0ji58whxhik2ndmr1rr0ggq4ip",
++        "version": "6.18.41",
++        "hash": "sha256:1skk2aimvhhymsvs15p83v2mwnlwbmghh82x79isia6lz3q75z0p",
+         "lts": true
+     },
+     "7.1": {
