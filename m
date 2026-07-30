@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coq-lsp: include `pet-server` and wrap all binaries
-Date: Thu, 30 Jul 2026 23:07:16 +0000
-Message-ID: <542897.merged.1785452836@nixpkgs.nixlore.dev>
-In-Reply-To: <542897@nixpkgs.nixlore.dev>
-References: <542897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocq-mcp: init at 0.3.1-unstable-2026-07-21; python3Packages.pytanque: init at 0.2.2
+Date: Thu, 30 Jul 2026 23:20:24 +0000
+Message-ID: <542647.c5137264636@nixpkgs.nixlore.dev>
+In-Reply-To: <542647@nixpkgs.nixlore.dev>
+References: <542647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542897
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542647#issuecomment-5137264636
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 589d73145961d0a8d3443b913205881ba719158d.
+#542897's merged @remix7531
