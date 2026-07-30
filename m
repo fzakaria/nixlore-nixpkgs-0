@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itgmaniaPackages.itg3encore: 0-unstable-2026-07-18 -> 0-unstable-2026-07-26
-Date: Thu, 30 Jul 2026 04:47:31 +0000
-Message-ID: <546790.c5126621683@nixpkgs.nixlore.dev>
-In-Reply-To: <546790@nixpkgs.nixlore.dev>
-References: <546790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itgmaniaPackages.digital-dance: 1.1.4-unstable-2026-06-30 -> 1.1.5-unstable-2026-07-28
+Date: Thu, 30 Jul 2026 04:47:32 +0000
+Message-ID: <546794.c5126621970@nixpkgs.nixlore.dev>
+In-Reply-To: <546794@nixpkgs.nixlore.dev>
+References: <546794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546790#issuecomment-5126621683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546794#issuecomment-5126621970
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
