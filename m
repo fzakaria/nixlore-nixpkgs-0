@@ -1,12 +1,12 @@
 From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-oscilloscope: init at 0.1.0-unstable-2026-04-07
-Date: Thu, 30 Jul 2026 07:23:54 +0000
-Message-ID: <507228.c5127886747@nixpkgs.nixlore.dev>
-In-Reply-To: <507228@nixpkgs.nixlore.dev>
-References: <507228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccmeter: init at 2.0.0
+Date: Thu, 30 Jul 2026 07:23:56 +0000
+Message-ID: <507227.c5127886914@nixpkgs.nixlore.dev>
+In-Reply-To: <507227@nixpkgs.nixlore.dev>
+References: <507227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507228#issuecomment-5127886747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507227#issuecomment-5127886914
 X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
