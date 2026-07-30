@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Eschguy" <Eschguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yascreen: 2.13 -> 2.14
-Date: Thu, 30 Jul 2026 13:32:13 +0000
-Message-ID: <547404.patch.ba8b42f34b3a@nixpkgs.nixlore.dev>
-In-Reply-To: <547404@nixpkgs.nixlore.dev>
-References: <547404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.11.0 -> 2.12.0
+Date: Thu, 30 Jul 2026 13:33:50 +0000
+Message-ID: <547401.c5131497480@nixpkgs.nixlore.dev>
+In-Reply-To: <547401@nixpkgs.nixlore.dev>
+References: <547401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547404/commits/ba8b42f34b3a1adcdea2161820f9d94df0245426
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547401#issuecomment-5131497480
+X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yascreen/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yascreen/package.nix b/pkgs/by-name/ya/yascreen/package.nix
-index 5fd3b9af187f..9b3c6d334390 100644
---- a/pkgs/by-name/ya/yascreen/package.nix
-+++ b/pkgs/by-name/ya/yascreen/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yascreen";
--  version = "2.13";
-+  version = "2.14";
- 
-   src = fetchFromGitHub {
-     owner = "bbonev";
-     repo = "yascreen";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-641H0uR2rR9vVe7WF2bSzFs+6HXlPHWgD0jKH9MofqU=";
-+    hash = "sha256-kDb5G5Nwpj0yVt2+4y9QDbgR6XzDzNFWsOW8QIJBDzg=";
-   };
- 
-   nativeBuildInputs = [ go-md2man ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547401`
+Commit: `f9c6d447c80962a19953c8d5ccf7a293c587affb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pocket-id
