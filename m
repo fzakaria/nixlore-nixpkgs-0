@@ -1,15 +1,27 @@
-From: "an1nf" <an1nf@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deluge: use standard-pkg-resources
-Date: Thu, 30 Jul 2026 03:27:10 +0000
-Message-ID: <546761.c5126043540@nixpkgs.nixlore.dev>
-In-Reply-To: <546761@nixpkgs.nixlore.dev>
-References: <546761@nixpkgs.nixlore.dev>
+Date: Thu, 30 Jul 2026 03:43:13 +0000
+Message-ID: <546761.rc3679785992@nixpkgs.nixlore.dev>
+In-Reply-To: <546761.patch.e809914026b3@nixpkgs.nixlore.dev>
+References: <546761@nixpkgs.nixlore.dev> <546761.patch.e809914026b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546761#issuecomment-5126043540
-X-GitHub-Login: an1nf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546761#discussion_r3679785992
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`standard-pkg-resources` (https://pypi.org/project/standard-pkg-resources/) is an independent `pkg_resources` redistribution maintained by the Python Packaging Authority itself. Added it as its own package and use it alongside the regular, unmodified `setuptools`: no pin, no override, no duplicate-package conflict.
+> diff --git a/pkgs/development/python-modules/standard-pkg-resources/default.nix b/pkgs/development/python-modules/standard-pkg-resources/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  pname = "standard-pkg-resources";
+> +  version = "1.0.0";
+> +  format = "wheel";
+> +
+> +  src = fetchPypi {
+> +    pname = "standard_pkg_resources";
+> +    inherit version;
+> +    format = "wheel";
+
+Build from source please.
