@@ -1,27 +1,15 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eepers: fix build on non-linux platforms
-Date: Thu, 30 Jul 2026 12:57:26 +0000
-Message-ID: <547393.c5131101439@nixpkgs.nixlore.dev>
-In-Reply-To: <547393@nixpkgs.nixlore.dev>
-References: <547393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mastodon: patch CVE-2026-66066/GHSA-xr9x-r78c-5hrm in activesupport gem
+Date: Thu, 30 Jul 2026 12:58:46 +0000
+Message-ID: <547370.merged.1785416326@nixpkgs.nixlore.dev>
+In-Reply-To: <547370@nixpkgs.nixlore.dev>
+References: <547370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547393#issuecomment-5131101439
-X-GitHub-Login: zinzilulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547370
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 547393`
-Commit: `ec0d5170ba4e3bb8f7b06ec9f9f56e0b6b16bf70`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- eepers
+Merged into release-26.05 as 4e1ce3ad1f32ef7b37323f882de01e6d4f22fcbf.
