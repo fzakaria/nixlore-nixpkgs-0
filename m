@@ -1,15 +1,21 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] swagger-codegen3: 3.0.75 -> 3.0.81, use buildMavenPackage
-Date: Sun, 26 Jul 2026 10:06:37 +0000
-Message-ID: <499376.merged.1785060397@nixpkgs.nixlore.dev>
-In-Reply-To: <499376@nixpkgs.nixlore.dev>
-References: <499376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprquickframe: init at 1.1.0
+Date: Thu, 30 Jul 2026 07:23:58 +0000
+Message-ID: <499296.c5127887356@nixpkgs.nixlore.dev>
+In-Reply-To: <499296@nixpkgs.nixlore.dev>
+References: <499296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499376
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499296#issuecomment-5127887356
+X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d80423be9f04a164ed01bf57fde93e74a6148d94.
+force-pushed: message-only amend to add the `Assisted-by:` trailer required by the [Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy). the commits here predate that policy landing on master (#514587, merged 2026-05-18), so they only carried a `Co-Authored-By` line, which the policy explicitly says does not satisfy the requirement.
+
+no code changed - the tree is byte-identical, only commit messages differ. doing this across my open PRs after the note on #511328.
+
+---
+
+disclosure per the same policy: this comment was drafted with Claude Code (claude-opus-5).
