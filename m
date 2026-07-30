@@ -1,51 +1,48 @@
 From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] ty: 0.0.61 -> 0.0.63
-Date: Thu, 30 Jul 2026 22:39:45 +0000
-Message-ID: <547573.patch.9fcb0693b8a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] ruff: 0.15.22 -> 0.16.0
+Date: Thu, 30 Jul 2026 22:39:46 +0000
+Message-ID: <547573.patch.9eb9dda0213c@nixpkgs.nixlore.dev>
 In-Reply-To: <547573@nixpkgs.nixlore.dev>
 References: <547573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547573/commits/9fcb0693b8a6069464cf0bf91b508cd70be6645e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547573/commits/9eb9dda0213c35f21330953a1df6c3ba0eab6965
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.63
-Diff: https://github.com/astral-sh/ty/compare/0.0.61...0.0.63
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.16.0
+Diff: https://github.com/astral-sh/ruff/compare/0.15.22...0.16.0
 ---
- pkgs/by-name/ty/ty/package.nix | 6 +++---
+ pkgs/by-name/ru/ruff/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 8e76a8c23f7b..b5081a0bf240 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index 866f615d0339..f1fde0a9a966 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -16,7 +16,7 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.61";
-+  version = "0.0.63";
+   pname = "ruff";
+-  version = "0.15.22";
++  version = "0.16.0";
+ 
    __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
+@@ -24,12 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "astral-sh";
+     repo = "ruff";
      tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-wmNYWfIdgNErP8rw7J43IsEyCg8YuQiaPHd34yzH92M=";
-+    hash = "sha256-Y4wTDSLjzjxgYCwrHwnf/2hDfwamgialmWre6ql6jI8=";
+-    hash = "sha256-pa42J3M5iwSjfnuatqOOR9DEqzyVtdBbMk6JIRbu12Q=";
++    hash = "sha256-H9ZcqMzPiu2ACyzlYNStKHAX71u9FCTEYwpKqwJcg/E=";
    };
  
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoBuildFlags = [ "--package=ruff" ];
  
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-9hF5JxwCaARBwKaaNhfOzVL2CAp8EOrJ8nPIFLlkN9g=";
-+  cargoHash = "sha256-dW6GPbGoQ9Roo0GJA6zmFTZG+Fv36o7dKC5mvqaCJsc=";
+-  cargoHash = "sha256-jDm0pIrq09ETU+djMLsKSFZJzRx0lKSUx6kjJ4hAkvE=";
++  cargoHash = "sha256-T3bWSLScIXgXXoGaogTF1N+jG0yFhAqxbZxQE12mkR8=";
  
    nativeBuildInputs = [ installShellFiles ];
-   buildInputs = [ rust-jemalloc-sys ];
+ 
