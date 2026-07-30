@@ -1,27 +1,24 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.48.1 -> 0.48.2
-Date: Thu, 30 Jul 2026 19:22:15 +0000
-Message-ID: <547413.c5135290629@nixpkgs.nixlore.dev>
-In-Reply-To: <547413@nixpkgs.nixlore.dev>
-References: <547413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rubyPackages.concurrent-ruby: 1.3.5 -> 1.3.8
+Date: Thu, 30 Jul 2026 19:22:36 +0000
+Message-ID: <547502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547413#issuecomment-5135290629
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547502
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #546197.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 547413`
-Commit: `774a69f5381cfaa4109b5777590acf9d4f8f4ea2`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kitty
+GitHub: https://github.com/NixOS/nixpkgs/pull/547502
+base-commit: 4a33ef9041676e15599cf688304f73a47de94b1c
