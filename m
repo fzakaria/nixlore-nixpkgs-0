@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] imagemagick: 7.1.2-28 -> 7.1.2-29
-Date: Thu, 30 Jul 2026 01:44:00 +0000
-Message-ID: <547275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: 7.1.2-28 -> 7.1.2-29
+Date: Thu, 30 Jul 2026 01:44:01 +0000
+Message-ID: <547275.patch.994517d55a6d@nixpkgs.nixlore.dev>
+In-Reply-To: <547275@nixpkgs.nixlore.dev>
+References: <547275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547275/commits/994517d55a6d1ebf5cd94ab79a224f31940f7dc4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #546397.
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-28...7.1.2-29
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/ImageMagick/Website/blob/main/docs/changelog/index.md
+(cherry picked from commit faf17b1ac0e1b5592dabdacb333201f252688b14)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547275
-base-commit: 4e903a26606ea0d08304ff3a62ae01f66c3d6d09
+ pkgs/by-name/im/imagemagick/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
+index 20f5b0681ba1..c455dc7332e0 100644
+--- a/pkgs/by-name/im/imagemagick/package.nix
++++ b/pkgs/by-name/im/imagemagick/package.nix
+@@ -88,13 +88,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+-  version = "7.1.2-28";
++  version = "7.1.2-29";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     tag = finalAttrs.version;
+-    hash = "sha256-CO1FZJy3rAoyw8WSmXIzmTIjC3iHJc5JxmSNCVZ3TPo=";
++    hash = "sha256-gVp6eAXLl11KhtcpZ4hPeurCRHtRhhrAggJi7PatQ+M=";
+   };
+ 
+   outputs = [
