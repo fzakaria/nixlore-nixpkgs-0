@@ -1,121 +1,50 @@
-From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-copilot-app: init at 1.1.2
-Date: Thu, 30 Jul 2026 14:22:09 +0000
-Message-ID: <547419.patch.756f616a2561@nixpkgs.nixlore.dev>
-In-Reply-To: <547419@nixpkgs.nixlore.dev>
-References: <547419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.13.14 -> 1.13.15
+Date: Thu, 30 Jul 2026 14:23:03 +0000
+Message-ID: <547416.c5132048928@nixpkgs.nixlore.dev>
+In-Reply-To: <547416@nixpkgs.nixlore.dev>
+References: <547416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547419/commits/756f616a25611f34a284e7d279fb36850c440a5d
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547416#issuecomment-5132048928
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
----
- .../by-name/gi/github-copilot-app/package.nix | 95 +++++++++++++++++++
- 1 file changed, 95 insertions(+)
- create mode 100644 pkgs/by-name/gi/github-copilot-app/package.nix
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/github-copilot-app/package.nix b/pkgs/by-name/gi/github-copilot-app/package.nix
-new file mode 100644
-index 000000000000..d6441ba98f1d
---- /dev/null
-+++ b/pkgs/by-name/gi/github-copilot-app/package.nix
-@@ -0,0 +1,95 @@
-+{
-+  appimageTools,
-+  fetchurl,
-+  lib,
-+  nix-update-script,
-+  stdenv,
-+  stdenvNoCC,
-+}:
-+
-+let
-+  pname = "github-copilot-app";
-+  version = "1.1.2";
-+
-+  sources = {
-+    aarch64-darwin = {
-+      url = "https://github.com/github/app/releases/download/v${version}/GitHub-Copilot-darwin-arm64.tar.gz";
-+      hash = "sha256-HLCeQbeTO0rF7ZaqZhEv9hcyrqPhnBpgNFbXjGpo68g=";
-+    };
-+    aarch64-linux = {
-+      url = "https://github.com/github/app/releases/download/v${version}/GitHub-Copilot-linux-arm64.AppImage";
-+      hash = "sha256-6oQmtMcoUL8uhEhvoc14in8xKYS7IB6V8guDZ/vGC8c=";
-+    };
-+    x86_64-linux = {
-+      url = "https://github.com/github/app/releases/download/v${version}/GitHub-Copilot-linux-x64.AppImage";
-+      hash = "sha256-EKBbXoMGKaUJPA0s39XuxAtrl1CzjctDXHaofDXsiMo=";
-+    };
-+  };
-+
-+  src = fetchurl (
-+    sources.${stdenv.hostPlatform.system}
-+      or (throw "github-copilot-app: Unsupported system ${stdenv.hostPlatform.system} system detected.")
-+  );
-+
-+  linux = appimageTools.wrapType2 {
-+    inherit
-+      meta
-+      pname
-+      src
-+      version
-+      ;
-+
-+    extraInstallCommands =
-+      let
-+        contents = appimageTools.extractType2 { inherit pname src version; };
-+      in
-+      ''
-+        install -Dm444 "${contents}/usr/share/applications/GitHub Copilot.desktop" $out/share/applications/github-copilot-app.desktop
-+        substituteInPlace $out/share/applications/github-copilot-app.desktop \
-+          --replace-fail "Exec=github %u" "Exec=github-copilot-app %u" \
-+          --replace-fail "Icon=github" "Icon=github-copilot-app"
-+
-+        for icon in ${contents}/usr/share/icons/hicolor/*/apps/github.png; do
-+          install -Dm444 "$icon" "$out/share/icons/hicolor/$(basename "$(dirname "$(dirname "$icon")")")/apps/github-copilot-app.png"
-+        done
-+      '';
-+
-+    passthru.updateScript = nix-update-script { };
-+  };
-+
-+  darwin = stdenvNoCC.mkDerivation {
-+    inherit
-+      meta
-+      pname
-+      src
-+      version
-+      ;
-+
-+    sourceRoot = "GitHub Copilot.app";
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p "$out/Applications/GitHub Copilot.app" "$out/bin"
-+      cp -R Contents "$out/Applications/GitHub Copilot.app/"
-+      ln -s "$out/Applications/GitHub Copilot.app/Contents/MacOS/github" \
-+        "$out/bin/github-copilot-app"
-+
-+      runHook postInstall
-+    '';
-+
-+    passthru.updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Agent-native desktop experience for GitHub Copilot.";
-+    homepage = "https://github.com/features/ai/github-app";
-+    changelog = "https://github.com/github/app/releases/tag/v${version}";
-+    license = lib.licenses.unfree;
-+    mainProgram = "github-copilot-app";
-+    maintainers = with lib.maintainers; [ sheeeng ];
-+    platforms = builtins.attrNames sources;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+in
-+if stdenv.hostPlatform.isLinux then linux else darwin
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 547416 -p sing-box -p sing-box.tests`
+Commit: [`1d50816913d79ec7aa2e2b1ad19aea357e1bae0a`](https://github.com/NixOS/nixpkgs/commit/1d50816913d79ec7aa2e2b1ad19aea357e1bae0a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1d50816913d79ec7aa2e2b1ad19aea357e1bae0a..pull/547416/head))
+Merge: [`70c36f25c1d13d2ba2153c7d2558d84ac1871403`](https://github.com/NixOS/nixpkgs/commit/70c36f25c1d13d2ba2153c7d2558d84ac1871403)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/30550648732/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- sing-box
+- sing-box.tests.sing-box
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- sing-box.tests.sing-box
+:white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- sing-box
