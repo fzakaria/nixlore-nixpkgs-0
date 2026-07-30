@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetry: fix tests broken due to virtualenv update
-Date: Thu, 30 Jul 2026 01:37:50 +0000
-Message-ID: <546940.merged.1785375470@nixpkgs.nixlore.dev>
-In-Reply-To: <546940@nixpkgs.nixlore.dev>
-References: <546940@nixpkgs.nixlore.dev>
+Subject: Re: nixos/dms-greeter: crashes on startup
+Date: Thu, 30 Jul 2026 01:38:15 +0000
+Message-ID: <546897.c5125337265@nixpkgs.nixlore.dev>
+In-Reply-To: <546897@nixpkgs.nixlore.dev>
+References: <546897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546940
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546897#issuecomment-5125337265
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38c070aba48fa2574e8c1a5d0b40f8b0a8bd7b67.
+> Ah, thanks I had to set `configHome` for the module to work. Maybe that can be added as an assertion so that users don't forget?
+
+It wasn't supposed to be necessary, although _wanted_ since it copies your customization over, it is a bug to crash if it's not set.
