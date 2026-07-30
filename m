@@ -1,17 +1,18 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luvus: init at 0.11.0
-Date: Thu, 30 Jul 2026 20:06:47 +0000
-Message-ID: <546545.r4822671124@nixpkgs.nixlore.dev>
-In-Reply-To: <546545@nixpkgs.nixlore.dev>
-References: <546545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.stringzilla: 4.6.2 -> 5.0.3
+Date: Thu, 30 Jul 2026 20:34:52 +0000
+Message-ID: <546414.c5135992568@nixpkgs.nixlore.dev>
+In-Reply-To: <546414@nixpkgs.nixlore.dev>
+References: <546414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546545#pullrequestreview-4822671124
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546414#issuecomment-5135992568
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Can we devendor forkunion now?
 
-welcome to nixpkgs!
+I have no idea. Since we're not specifying `fetchSubmodules = true` the vendored version is also not being used right now.
+I don't feel like packaging forkunion just to try this.
