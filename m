@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.divyanshuagrawal.competitive-programming-helper: 2026.7.1784455023 -> 2026.7.1784984280
-Date: Thu, 30 Jul 2026 20:35:04 +0000
-Message-ID: <547326.r4823022779@nixpkgs.nixlore.dev>
-In-Reply-To: <547326@nixpkgs.nixlore.dev>
-References: <547326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpoller: 3.3.3 -> 3.3.4
+Date: Thu, 30 Jul 2026 20:37:09 +0000
+Message-ID: <547334.r4823037545@nixpkgs.nixlore.dev>
+In-Reply-To: <547334@nixpkgs.nixlore.dev>
+References: <547334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547326#pullrequestreview-4823022779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547334#pullrequestreview-4823037545
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
