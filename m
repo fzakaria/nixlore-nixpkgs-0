@@ -1,46 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] goshs: 2.1.3 -> 2.1.4
-Date: Fri, 31 Jul 2026 18:22:45 +0000
-Message-ID: <547861.patch.a397b48592f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] goshs: fix CVE-2026-66063 and CVE-2026-66064
+Date: Fri, 31 Jul 2026 18:22:46 +0000
+Message-ID: <547861.patch.d5cebb7d79e6@nixpkgs.nixlore.dev>
 In-Reply-To: <547861@nixpkgs.nixlore.dev>
 References: <547861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547861/commits/a397b48592f94bee3529e4605f42c81162ed4c73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547861/commits/d5cebb7d79e6dfff99b1d8b860cba9165b77fa9e
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://redirect.github.com/patrickhener/goshs/compare/v2.1.3...v2.1.4
+Backport the upstream fixes for authorization bypasses caused by trailing slashes and multipart upload path traversal.
 
-Changelog: https://redirect.github.com/patrickhener/goshs/releases/tag/refs/tags/v2.1.4
-(cherry picked from commit 108e22238724b73f95b5512754a8c8b12d9ed049)
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+(cherry picked from commit e55b1ddf6b4b685949a6fc83fa08823ef28523c9)
 ---
- pkgs/by-name/go/goshs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/go/goshs/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/by-name/go/goshs/package.nix b/pkgs/by-name/go/goshs/package.nix
-index 6b458c181f32..91afbd817644 100644
+index 91afbd817644..83bddf313789 100644
 --- a/pkgs/by-name/go/goshs/package.nix
 +++ b/pkgs/by-name/go/goshs/package.nix
-@@ -8,16 +8,16 @@
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildGoModule,
+   fetchFromGitHub,
++  fetchpatch2,
+   versionCheckHook,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "goshs";
--  version = "2.1.3";
-+  version = "2.1.4";
+@@ -19,6 +20,15 @@ buildGoModule (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "patrickhener";
-     repo = "goshs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bAYnwOg7CHZOKHl8pCC2IDdCkUGsw0A3e47gSuGwuig=";
-+    hash = "sha256-8xSYdLO+2AB044sV3JJw0RXB0RuLQ7eIzWvwgoJdp5k=";
-   };
+   vendorHash = "sha256-yKNJHs6A7Du9NvGOpwaDmABz6SBMPVzJNoQb7W32IfA=";
  
--  vendorHash = "sha256-CAl4yYAM/GQaLbUUNjgMN6A3Vqw4D+kpG9G2WXw6mRU=";
-+  vendorHash = "sha256-yKNJHs6A7Du9NvGOpwaDmABz6SBMPVzJNoQb7W32IfA=";
- 
++  patches = [
++    # Remove when updating to 2.1.5 or later.
++    (fetchpatch2 {
++      name = "CVE-2026-66063+CVE-2026-66064.patch";
++      url = "https://github.com/goshs-labs/goshs/commit/f3ef599e409151d1380866e47de8b1afb0bb54fa.patch?full_index=1";
++      hash = "sha256-fIKeqWKraaLcocp7aaWE58ffkA1/2NVwR7KMmJfXL5g=";
++    })
++  ];
++
    ldflags = [ "-s" ];
  
+   nativeInstallCheckInputs = [ versionCheckHook ];
