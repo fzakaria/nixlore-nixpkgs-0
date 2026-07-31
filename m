@@ -1,164 +1,63 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mmtisobmff: init at 1.0.4
-Date: Fri, 31 Jul 2026 14:33:02 +0000
-Message-ID: <547782.patch.c92f29ee3107@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] mpeghdec: init at 4.0.1
+Date: Fri, 31 Jul 2026 14:33:03 +0000
+Message-ID: <547782.patch.416daa9b53ee@nixpkgs.nixlore.dev>
 In-Reply-To: <547782@nixpkgs.nixlore.dev>
 References: <547782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547782/commits/c92f29ee31070f31759a21f73bbf407d75bc41cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547782/commits/416daa9b53ee8e6c86230f7de5fda3f9b34dc373
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mm/mmtisobmff/demo.patch        | 109 +++++++++++++++++++
- pkgs/by-name/mm/mmtisobmff/install-doc.patch |  33 ++++++
- pkgs/by-name/mm/mmtisobmff/package.nix       | 100 +++++++++++++++++
- pkgs/by-name/mm/mmtisobmff/pkg-config.patch  |  23 ++++
- 4 files changed, 265 insertions(+)
- create mode 100644 pkgs/by-name/mm/mmtisobmff/demo.patch
- create mode 100644 pkgs/by-name/mm/mmtisobmff/install-doc.patch
- create mode 100644 pkgs/by-name/mm/mmtisobmff/package.nix
- create mode 100644 pkgs/by-name/mm/mmtisobmff/pkg-config.patch
+ pkgs/by-name/mp/mpeghdec/install-bin.patch |  18 ++++
+ pkgs/by-name/mp/mpeghdec/install-doc.patch |  23 +++++
+ pkgs/by-name/mp/mpeghdec/package.nix       | 103 +++++++++++++++++++++
+ pkgs/by-name/mp/mpeghdec/pkg-config.patch  |  13 +++
+ 4 files changed, 157 insertions(+)
+ create mode 100644 pkgs/by-name/mp/mpeghdec/install-bin.patch
+ create mode 100644 pkgs/by-name/mp/mpeghdec/install-doc.patch
+ create mode 100644 pkgs/by-name/mp/mpeghdec/package.nix
+ create mode 100644 pkgs/by-name/mp/mpeghdec/pkg-config.patch
 
-diff --git a/pkgs/by-name/mm/mmtisobmff/demo.patch b/pkgs/by-name/mm/mmtisobmff/demo.patch
+diff --git a/pkgs/by-name/mp/mpeghdec/install-bin.patch b/pkgs/by-name/mp/mpeghdec/install-bin.patch
 new file mode 100644
-index 000000000000..e31ed904f857
+index 000000000000..a76585e4122c
 --- /dev/null
-+++ b/pkgs/by-name/mm/mmtisobmff/demo.patch
-@@ -0,0 +1,109 @@
-+From 226e5da303449d034957621573eecaa1c9fca267 Mon Sep 17 00:00:00 2001
-+From: jopejoe1 <jopejoe1@missing.ninja>
-+Date: Fri, 31 Jul 2026 10:57:47 +0200
-+Subject: [PATCH] install demo bins
-+
-+---
-+ demo/CMakeLists.txt | 12 ++++++++++++
-+ 1 file changed, 12 insertions(+)
-+
++++ b/pkgs/by-name/mp/mpeghdec/install-bin.patch
+@@ -0,0 +1,18 @@
 +diff --git a/demo/CMakeLists.txt b/demo/CMakeLists.txt
-+index 38ab146..8e6632f 100644
++index 5af09d86ae..971eee7774 100755
 +--- a/demo/CMakeLists.txt
 ++++ b/demo/CMakeLists.txt
-+@@ -16,6 +16,7 @@ add_executable(printMP4 print_mp4_boxes.cpp)
-+ target_link_libraries(printMP4 mmtisobmff)
-+ target_compile_features(printMP4 PUBLIC cxx_std_11)
-+ set_target_properties(printMP4 PROPERTIES CXX_EXTENSIONS OFF)
-++install(TARGETS printMP4 RUNTIME)
-+ 
-+ if (EMSCRIPTEN)
-+   target_link_options(printMP4 PUBLIC ${emscriptenLinkOptions})
-+@@ -27,6 +28,7 @@ add_executable(simpleFileReader simple_file_reader.cpp)
-+ target_link_libraries(simpleFileReader mmtisobmff)
-+ target_compile_features(simpleFileReader PUBLIC cxx_std_11)
-+ set_target_properties(simpleFileReader PROPERTIES CXX_EXTENSIONS OFF)
-++install(TARGETS simpleFileReader RUNTIME)
-+ 
-+ if (EMSCRIPTEN)
-+   target_link_options(simpleFileReader PUBLIC ${emscriptenLinkOptions})
-+@@ -38,6 +40,7 @@ add_executable(advancedFileReader advanced_file_reader.cpp)
-+ target_link_libraries(advancedFileReader mmtisobmff)
-+ target_compile_features(advancedFileReader PUBLIC cxx_std_11)
-+ set_target_properties(advancedFileReader PROPERTIES CXX_EXTENSIONS OFF)
-++install(TARGETS advancedFileReader RUNTIME)
-+ 
-+ if (EMSCRIPTEN)
-+   target_link_options(advancedFileReader PUBLIC ${emscriptenLinkOptions})
-+@@ -49,6 +52,7 @@ add_executable(simpleFileReader_c simple_file_reader_c.c)
-+ target_link_libraries(simpleFileReader_c mmtisobmff_c)
-+ target_compile_features(simpleFileReader_c PUBLIC cxx_std_11)
-+ set_target_properties(simpleFileReader_c PROPERTIES CXX_EXTENSIONS OFF)
-++install(TARGETS simpleFileReader_c RUNTIME)
-+ 
-+ if (EMSCRIPTEN)
-+   target_link_options(simpleFileReader_c PUBLIC ${emscriptenLinkOptions})
-+@@ -60,6 +64,7 @@ add_executable(simpleMemoryReader_c simple_memory_reader_c.c)
-+ target_link_libraries(simpleMemoryReader_c mmtisobmff_c)
-+ target_compile_features(simpleMemoryReader_c PUBLIC cxx_std_11)
-+ set_target_properties(simpleMemoryReader_c PROPERTIES CXX_EXTENSIONS OFF)
-++install(TARGETS simpleMemoryReader_c RUNTIME)
-+ 
-+ if (EMSCRIPTEN)
-+   target_link_options(simpleMemoryReader_c PUBLIC ${emscriptenLinkOptions})
-+@@ -71,6 +76,7 @@ add_executable(seekingAndTimestampsApiDemo seeking_and_timestamps_api_demo.cpp)
-+ target_link_libraries(seekingAndTimestampsApiDemo mmtisobmff)
-+ target_compile_features(seekingAndTimestampsApiDemo PUBLIC cxx_std_11)
-+ set_target_properties(seekingAndTimestampsApiDemo PROPERTIES CXX_EXTENSIONS OFF)
-++install(TARGETS seekingAndTimestampsApiDemo RUNTIME)
-+ 
-+ if (EMSCRIPTEN)
-+   target_link_options(seekingAndTimestampsApiDemo PUBLIC ${emscriptenLinkOptions})
-+@@ -82,6 +88,7 @@ add_executable(mp4Defragment mp4_defragment.cpp)
-+ target_link_libraries(mp4Defragment mmtisobmff)
-+ target_compile_features(mp4Defragment PUBLIC cxx_std_11)
-+ set_target_properties(mp4Defragment PROPERTIES CXX_EXTENSIONS OFF)
-++install(TARGETS mp4Defragment RUNTIME)
-+ 
-+ if (EMSCRIPTEN)
-+   target_link_options(mp4Defragment PUBLIC ${emscriptenLinkOptions})
-+@@ -93,6 +100,7 @@ add_executable( mp4SamplesDiff mp4_samples_diff.cpp )
-+ target_link_libraries( mp4SamplesDiff mmtisobmff )
-+ target_compile_features(mp4SamplesDiff PUBLIC cxx_std_11)
-+ set_target_properties(mp4SamplesDiff PROPERTIES CXX_EXTENSIONS OFF)
-++install(TARGETS mp4SamplesDiff RUNTIME)
-+ 
-+ if (EMSCRIPTEN)
-+   target_link_options(mp4SamplesDiff PUBLIC ${emscriptenLinkOptions})
-+@@ -104,6 +112,7 @@ add_executable(mp4Combine mp4_combine.cpp)
-+ target_link_libraries(mp4Combine mmtisobmff)
-+ target_compile_features(mp4Combine PUBLIC cxx_std_11)
-+ set_target_properties(mp4Combine PROPERTIES CXX_EXTENSIONS OFF)
-++install(TARGETS mp4Combine RUNTIME)
-+ 
-+ if (EMSCRIPTEN)
-+   target_link_options(mp4Combine PUBLIC ${emscriptenLinkOptions})
-+@@ -115,6 +124,7 @@ add_executable(mp4Fragment mp4_fragment.cpp)
-+ target_link_libraries(mp4Fragment mmtisobmff)
-+ target_compile_features(mp4Fragment PUBLIC cxx_std_11)
-+ set_target_properties(mp4Fragment PROPERTIES CXX_EXTENSIONS OFF)
-++install(TARGETS mp4Fragment RUNTIME)
-+ 
-+ if (EMSCRIPTEN)
-+   target_link_options(mp4Fragment PUBLIC ${emscriptenLinkOptions})
-+@@ -126,6 +136,7 @@ add_executable(mp4Segment mp4_segment.cpp)
-+ target_link_libraries(mp4Segment mmtisobmff)
-+ target_compile_features(mp4Segment PUBLIC cxx_std_11)
-+ set_target_properties(mp4Segment PROPERTIES CXX_EXTENSIONS OFF)
-++install(TARGETS mp4Segment RUNTIME)
-+ 
-+ if (EMSCRIPTEN)
-+   target_link_options(mp4Segment PUBLIC ${emscriptenLinkOptions})
-+@@ -137,6 +148,7 @@ add_executable(simpleFileWriter simple_file_writer.cpp)
-+ target_link_libraries(simpleFileWriter mmtisobmff)
-+ target_compile_features(simpleFileWriter PUBLIC cxx_std_11)
-+ set_target_properties(simpleFileWriter PROPERTIES CXX_EXTENSIONS OFF)
-++install(TARGETS simpleFileWriter RUNTIME)
-+ 
-+ if (EMSCRIPTEN)
-+   target_link_options(simpleFileWriter PUBLIC ${emscriptenLinkOptions})
-diff --git a/pkgs/by-name/mm/mmtisobmff/install-doc.patch b/pkgs/by-name/mm/mmtisobmff/install-doc.patch
++@@ -20,6 +20,7 @@
++       "mpeghUiManager/mpeghUiManagerProcessor.h"
++     )
++   endif()
+++  install(TARGETS mpeghDecoder RUNTIME)
++ endif()
++
++ if(${mpeghdec_BUILD_UIMANAGER})
++@@ -30,4 +31,5 @@
++     "mpeghUiManager/mpeghUiManagerProcessor.h"
++   )
++   target_link_libraries(mpeghUiManager mpeghdec mmtisobmff ilo)
+++  install(TARGETS mpeghUiManager RUNTIME)
++ endif()
+diff --git a/pkgs/by-name/mp/mpeghdec/install-doc.patch b/pkgs/by-name/mp/mpeghdec/install-doc.patch
 new file mode 100644
-index 000000000000..db41310dee60
+index 000000000000..75401aec4760
 --- /dev/null
-+++ b/pkgs/by-name/mm/mmtisobmff/install-doc.patch
-@@ -0,0 +1,33 @@
-+From 6b8302213d37c84a7d4d036c733f68116d738189 Mon Sep 17 00:00:00 2001
-+From: jopejoe1 <jopejoe1@missing.ninja>
-+Date: Fri, 31 Jul 2026 09:39:27 +0200
-+Subject: [PATCH] Install documentation
-+
-+This makes it so that documentation can be easly installed by distors
-+---
-+ doc/CMakeLists.txt | 12 ++++++++++++
-+ 1 file changed, 12 insertions(+)
-+
++++ b/pkgs/by-name/mp/mpeghdec/install-doc.patch
+@@ -0,0 +1,23 @@
 +diff --git a/doc/CMakeLists.txt b/doc/CMakeLists.txt
-+index e6c43a5277..880e6bc728 100644
++index eb60d2dc69..69d937b55f 100644
 +--- a/doc/CMakeLists.txt
 ++++ b/doc/CMakeLists.txt
-+@@ -38,6 +38,18 @@
++@@ -41,6 +41,18 @@
 +     VERBATIM
 +     DEPENDS ${PROJECT_NAME}_doc
 +   )
@@ -177,51 +76,53 @@ index 000000000000..db41310dee60
 + else()
 +   message("Doxygen need to be installed to generate the doxygen documentation")
 + endif()
-diff --git a/pkgs/by-name/mm/mmtisobmff/package.nix b/pkgs/by-name/mm/mmtisobmff/package.nix
+diff --git a/pkgs/by-name/mp/mpeghdec/package.nix b/pkgs/by-name/mp/mpeghdec/package.nix
 new file mode 100644
-index 000000000000..87da2831758a
+index 000000000000..97e87d464459
 --- /dev/null
-+++ b/pkgs/by-name/mm/mmtisobmff/package.nix
-@@ -0,0 +1,100 @@
++++ b/pkgs/by-name/mp/mpeghdec/package.nix
+@@ -0,0 +1,103 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  cmake,
 +  testers,
 +  gitUpdater,
-+  doxygen,
++  cmake,
 +  pkg-config,
-+  texliveBasic,
++  doxygen,
 +  writableTmpDirAsHomeHook,
++  texliveBasic,
 +  ilo,
++  mmtisobmff,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "mmtisobmff";
-+  version = "1.0.4";
++  pname = "mpeghdec";
++  version = "4.0.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "Fraunhofer-IIS";
-+    repo = "mmtisobmff";
++    repo = "mpeghdec";
 +    tag = "r${finalAttrs.version}";
-+    hash = "sha256-2W5H4GfJu2tOOWp8x1z1DJe5yJ3htc0o8nIeEdwiMd4=";
++    hash = "sha256-P+xPaigy9YkXCyk9iIMdJzkXVipUHM68cLr4nepb2yc=";
 +  };
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  patches = [
-+    # https://github.com/Fraunhofer-IIS/mmtisobmff/pull/4
++    # https://github.com/Fraunhofer-IIS/mpeghdec/pull/19
 +    ./pkg-config.patch
-+    # https://github.com/Fraunhofer-IIS/mmtisobmff/pull/5
++    # https://github.com/Fraunhofer-IIS/mpeghdec/pull/20
 +    ./install-doc.patch
-+    # https://github.com/Fraunhofer-IIS/mmtisobmff/pull/6
-+    ./demo.patch
++    # https://github.com/Fraunhofer-IIS/mpeghdec/pull/21
++    ./install-bin.patch
 +  ];
 +
 +  buildInputs = [
 +    ilo
++    mmtisobmff
 +  ];
 +
 +  nativeBuildInputs = [
@@ -258,9 +159,10 @@ index 000000000000..87da2831758a
 +  ];
 +
 +  cmakeFlags = [
-+    (lib.cmakeBool "mmtisobmff_BUILD_BINARIES" true)
-+    (lib.cmakeBool "mmtisobmff_BUILD_DOC" true)
++    (lib.cmakeBool "mpeghdec_BUILD_BINARIES" true)
++    (lib.cmakeBool "mpeghdec_BUILD_DOC" true)
 +    (lib.cmakeBool "USE_PKGCONFIG_DEPS" true)
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
 +  ];
 +
 +  outputs = [
@@ -276,39 +178,29 @@ index 000000000000..87da2831758a
 +  };
 +
 +  meta = {
-+    description = "ISOBMFF reader and writer library with MPEG-H 3D Audio support";
-+    homepage = "https://github.com/Fraunhofer-IIS/mmtisobmff";
++    description = "C/C++ implementation of the MPEG-H Audio standard as defined in ISO/IEC 23008-3:2022";
++    homepage = "https://github.com/Fraunhofer-IIS/mpeghdec";
 +    license = lib.licenses.fraunhofer-fdk;
 +    maintainers = [ lib.maintainers.jopejoe1 ];
-+    pkgConfigModules = [ "mmtisobmff" ];
++    pkgConfigModules = [ "mpeghdec" ];
 +  };
 +})
-diff --git a/pkgs/by-name/mm/mmtisobmff/pkg-config.patch b/pkgs/by-name/mm/mmtisobmff/pkg-config.patch
+diff --git a/pkgs/by-name/mp/mpeghdec/pkg-config.patch b/pkgs/by-name/mp/mpeghdec/pkg-config.patch
 new file mode 100644
-index 000000000000..69aaf2ab596f
+index 000000000000..ae1130d6c82a
 --- /dev/null
-+++ b/pkgs/by-name/mm/mmtisobmff/pkg-config.patch
-@@ -0,0 +1,23 @@
-+From c4faec1c717fb9d2edd2c967c180c3a3f6b4c268 Mon Sep 17 00:00:00 2001
-+From: jopejoe1 <jopejoe1@missing.ninja>
-+Date: Fri, 31 Jul 2026 10:34:31 +0200
-+Subject: [PATCH] fix pkgconfig generation when install dirs are absolute paths
-+
-+This makes the .pc files work correctly on destibutions like NixOS and GUIX
-+---
-+ mmtisobmff.pc.in | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/mmtisobmff.pc.in b/mmtisobmff.pc.in
-+index 752c038..4c0f4ee 100644
-+--- a/mmtisobmff.pc.in
-++++ b/mmtisobmff.pc.in
++++ b/pkgs/by-name/mp/mpeghdec/pkg-config.patch
+@@ -0,0 +1,13 @@
++diff --git a/mpeghdec.pc.in b/mpeghdec.pc.in
++index 752c038bfd..4c0f4ee0fb 100644
++--- a/mpeghdec.pc.in
+++++ b/mpeghdec.pc.in
 +@@ -1,6 +1,6 @@
 + prefix=@CMAKE_INSTALL_PREFIX@
 +-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
 +-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
 ++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
 ++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
-+ 
++
 + Name: @PROJECT_NAME@
 + Description: @PROJECT_DESCRIPTION@
