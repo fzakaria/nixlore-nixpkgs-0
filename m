@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-devedition-unwrapped: 153.0b13 -> 154.0b4
-Date: Fri, 31 Jul 2026 15:36:46 +0000
-Message-ID: <547805.patch.3aff43f23ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <547805@nixpkgs.nixlore.dev>
-References: <547805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.trampoline: migrate to pyproject
+Date: Fri, 31 Jul 2026 15:36:49 +0000
+Message-ID: <547798.c5144662991@nixpkgs.nixlore.dev>
+In-Reply-To: <547798@nixpkgs.nixlore.dev>
+References: <547798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547805/commits/3aff43f23ca3b47130c6b6dc4139ae1f028c7d7f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547798#issuecomment-5144662991
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 336f08a733320c36277ccaceb2a19a8dbcec3314)
----
- .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-index 23e821f4494e..1955de70d183 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-@@ -10,13 +10,13 @@
- buildMozillaMach rec {
-   pname = "firefox-devedition";
-   binaryName = "firefox-devedition";
--  version = "153.0b13";
-+  version = "154.0b4";
-   applicationName = "Firefox Developer Edition";
-   requireSigning = false;
-   branding = "browser/branding/aurora";
-   src = fetchurl {
-     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "ee1a699ab3f390031e7eb85b6cc394d3431cc2e2960e97cabc393cc4edad1bd1a2ba62e7d834e2ae52fa7fcf3a08c6194c1801ba7e62fa3ceb98ee08ac27981d";
-+    sha512 = "1dae1edf7b97891224d186f469e31cfa0d2c4fbbdfd6d03f74c03b4421902739fee8d359c66b3c2c431318a4212b0e6221456a233fd6a141c96122f3c6e62bea";
-   };
- 
-   # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 547798`
+Commit: [`1e5da5635bb2cf9c32a2828f02416370d1957afd`](https://github.com/NixOS/nixpkgs/commit/1e5da5635bb2cf9c32a2828f02416370d1957afd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e5da5635bb2cf9c32a2828f02416370d1957afd..pull/547798/head))
+Merge: [`811f3033a0130b3dcbeea6ff35c875d7e9e64249`](https://github.com/NixOS/nixpkgs/commit/811f3033a0130b3dcbeea6ff35c875d7e9e64249)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/30642899922/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.k-diffusion
+- python313Packages.torchsde
+- python313Packages.trampoline
+- python314Packages.k-diffusion
+- python314Packages.torchsde
+- python314Packages.trampoline
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.k-diffusion
+- python313Packages.torchsde
+- python313Packages.trampoline
+- python314Packages.k-diffusion
+- python314Packages.torchsde
+- python314Packages.trampoline
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.k-diffusion
+- python313Packages.torchsde
+- python313Packages.trampoline
+- python314Packages.k-diffusion
+- python314Packages.torchsde
+- python314Packages.trampoline
