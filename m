@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 7.0.5.3034 -> 7.1.0.3715
-Date: Mon, 27 Jul 2026 20:57:02 +0000
-Message-ID: <535954.c5096739524@nixpkgs.nixlore.dev>
-In-Reply-To: <535954@nixpkgs.nixlore.dev>
-References: <535954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bind: 9.20.24 -> 9.20.26, fix tests, enable structuredAttrs, adopt
+Date: Fri, 31 Jul 2026 04:30:30 +0000
+Message-ID: <536032.c5139277988@nixpkgs.nixlore.dev>
+In-Reply-To: <536032@nixpkgs.nixlore.dev>
+References: <536032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535954#issuecomment-5096739524
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536032#issuecomment-5139277988
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #546432
+Looks like the tests are failing on loongarch64-linux: https://hydra.nix4loong.cn/job/nixpkgs/staging-next/bind
+
+Could you add `!isLoongArch64` to `doCheck`? I can open a PR if necessary.
