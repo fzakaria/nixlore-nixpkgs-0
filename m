@@ -1,37 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: 1.12.5.1654 -> 1.12.5.1664
-Date: Fri, 31 Jul 2026 14:33:24 +0000
-Message-ID: <547783.patch.59337efb367b@nixpkgs.nixlore.dev>
-In-Reply-To: <547783@nixpkgs.nixlore.dev>
-References: <547783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gtts-token: migrate to pyproject
+Date: Fri, 31 Jul 2026 14:33:44 +0000
+Message-ID: <547770.c5144018113@nixpkgs.nixlore.dev>
+In-Reply-To: <547770@nixpkgs.nixlore.dev>
+References: <547770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547783/commits/59337efb367b8fbbadbff8a89ac7a9798343690c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547770#issuecomment-5144018113
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clojure/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clojure/package.nix b/pkgs/by-name/cl/clojure/package.nix
-index 5e6ee69fd55c..15540c124036 100644
---- a/pkgs/by-name/cl/clojure/package.nix
-+++ b/pkgs/by-name/cl/clojure/package.nix
-@@ -15,12 +15,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clojure";
--  version = "1.12.5.1654";
-+  version = "1.12.5.1664";
- 
-   src = fetchurl {
-     # https://github.com/clojure/brew-install/releases
-     url = "https://github.com/clojure/brew-install/releases/download/${finalAttrs.version}/clojure-tools-${finalAttrs.version}.tar.gz";
--    hash = "sha256-3IbMVrw3L87we9h/RGk+60thz19ENHiDh4Nk0Dtfs0I=";
-+    hash = "sha256-d91oaJSAdK3Mk+g6eW+OjxWhqSvLG5AC1xX9IhDkdvM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 547770`
+Commit: [`9ce95861997fcc437a0d1b061813a3931fc37619`](https://github.com/NixOS/nixpkgs/commit/9ce95861997fcc437a0d1b061813a3931fc37619) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ce95861997fcc437a0d1b061813a3931fc37619..pull/547770/head))
+Merge: [`dee481004f794b397780c5f83c5b89762662a18f`](https://github.com/NixOS/nixpkgs/commit/dee481004f794b397780c5f83c5b89762662a18f)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/30637904004/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- dialect
+- gnome-frog
+- mnemosyne
+- newelle
+- python313Packages.gtts
+- python313Packages.gtts-token
+- python314Packages.gtts
+- python314Packages.gtts-token
+- tests.home-assistant-components.google_translate
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- dialect
+- gnome-frog
+- mnemosyne
+- newelle
+- python313Packages.gtts
+- python313Packages.gtts-token
+- python314Packages.gtts
+- python314Packages.gtts-token
+- tests.home-assistant-components.google_translate
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- mnemosyne
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.gtts
+- python313Packages.gtts-token
+- python314Packages.gtts
+- python314Packages.gtts-token
