@@ -1,77 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlflow: 3.14.0 -> 3.15.0
-Date: Fri, 31 Jul 2026 11:29:50 +0000
-Message-ID: <547715.c5142375394@nixpkgs.nixlore.dev>
-In-Reply-To: <547715@nixpkgs.nixlore.dev>
-References: <547715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folia-major: 0.6.1 -> 0.6.8
+Date: Fri, 31 Jul 2026 11:32:21 +0000
+Message-ID: <547585.c5142394348@nixpkgs.nixlore.dev>
+In-Reply-To: <547585@nixpkgs.nixlore.dev>
+References: <547585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547715#issuecomment-5142375394
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547585#issuecomment-5142394348
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@chillcicada wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 547715`
-Commit: `548acede9f4664fafa91dc58cb757c260163577d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- mlflow-server
-- python313Packages.mlflow
-- python313Packages.mlflow-skinny
-- python313Packages.mlflow-tracing
-- python313Packages.mmcv
-- python313Packages.mmengine
-- python313Packages.sagemaker-mlflow
-- python314Packages.mlflow
-- python314Packages.mlflow-skinny
-- python314Packages.mlflow-tracing
-- python314Packages.mmcv
-- python314Packages.mmengine
-- python314Packages.sagemaker-mlflow
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- mlflow-server
-- python313Packages.mlflow
-- python313Packages.mlflow-skinny
-- python313Packages.mlflow-tracing
-- python313Packages.mmcv
-- python313Packages.mmengine
-- python313Packages.sagemaker-mlflow
-- python314Packages.mlflow
-- python314Packages.mlflow-skinny
-- python314Packages.mlflow-tracing
-- python314Packages.mmcv
-- python314Packages.mmengine
-- python314Packages.sagemaker-mlflow
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 13 packages built:
-
-- mlflow-server
-- python313Packages.mlflow
-- python313Packages.mlflow-skinny
-- python313Packages.mlflow-tracing
-- python313Packages.mmcv
-- python313Packages.mmengine
-- python313Packages.sagemaker-mlflow
-- python314Packages.mlflow
-- python314Packages.mlflow-skinny
-- python314Packages.mlflow-tracing
-- python314Packages.mmcv
-- python314Packages.mmengine
-- python314Packages.sagemaker-mlflow
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
