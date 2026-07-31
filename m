@@ -1,42 +1,23 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "stephsi" <stephsi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zabbix-cli: 3.6.3 -> 3.7.0
-Date: Fri, 31 Jul 2026 14:05:18 +0000
-Message-ID: <538939.c5143747376@nixpkgs.nixlore.dev>
-In-Reply-To: <538939@nixpkgs.nixlore.dev>
-References: <538939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vorta: 0.11.0 -> 0.11.5
+Date: Fri, 31 Jul 2026 14:27:33 +0000
+Message-ID: <538979.c5143957101@nixpkgs.nixlore.dev>
+In-Reply-To: <538979@nixpkgs.nixlore.dev>
+References: <538979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538939#issuecomment-5143747376
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538979#issuecomment-5143957101
+X-GitHub-Login: stephsi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Can someone have a look at this PR and merge it?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+@Br1ght0ne @K900 @GaetanLepage 
 
-Command: `nixpkgs-review pr 538939`
-Commit: [`64c843263c1b9bb338b7b7a1b9808ea9ed9a183d`](https://github.com/NixOS/nixpkgs/commit/64c843263c1b9bb338b7b7a1b9808ea9ed9a183d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64c843263c1b9bb338b7b7a1b9808ea9ed9a183d..pull/538939/head))
-Merge: [`75d0dc58c67c4e26dfd7cf0ce7c67ec9f31da269`](https://github.com/NixOS/nixpkgs/commit/75d0dc58c67c4e26dfd7cf0ce7c67ec9f31da269)
+The pull request is already open for a really long time. I also tried to contact the current maintainer @Ma27 per email, but have not gotten any response yet.
 
-Triggered by @anthonyroussel (220084)
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/30636687813/attempts/1
+Furthermore, I would like to create a backport. It would be nice if someone could open an automatic backport PR by adding the relevant label so I could test it without having to manually open it.
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- zabbix-cli
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- zabbix-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- zabbix-cli
+Thanks a lot already in advance.
