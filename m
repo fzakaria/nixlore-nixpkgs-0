@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sanne" <Sanne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] breitbandmessung: 3.11.0 -> 3.12.0
-Date: Fri, 31 Jul 2026 07:53:56 +0000
-Message-ID: <547668.patch.13633612c7fb@nixpkgs.nixlore.dev>
-In-Reply-To: <547668@nixpkgs.nixlore.dev>
-References: <547668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-spawn: 0.2.15 -> 0.2.18
+Date: Fri, 31 Jul 2026 07:55:07 +0000
+Message-ID: <547576.c5140646139@nixpkgs.nixlore.dev>
+In-Reply-To: <547576@nixpkgs.nixlore.dev>
+References: <547576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547668/commits/13633612c7fbe164ae1e791ddd12a7e25d446b23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547576#issuecomment-5140646139
+X-GitHub-Login: Sanne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/breitbandmessung/sources.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Hi @thunze , thanks understood.
+I'm trying to release this with an automated workflow - not sure how to do this in in a safe way.
 
-diff --git a/pkgs/by-name/br/breitbandmessung/sources.nix b/pkgs/by-name/br/breitbandmessung/sources.nix
-index 48d21c728e1a..ce7b303d73ee 100644
---- a/pkgs/by-name/br/breitbandmessung/sources.nix
-+++ b/pkgs/by-name/br/breitbandmessung/sources.nix
-@@ -1,11 +1,11 @@
- {
--  version = "3.11.0";
-+  version = "3.12.0";
-   x86_64-linux = {
--    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.11.0-linux.deb";
--    sha256 = "sha256-kNuR+zcKEdZ9p0HEajmFQ3TIUz1z2Ao098QNCK6x5lg=";
-+    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.12.0-linux.deb";
-+    sha256 = "sha256-3wQVUNTjFgoFBpy0Gl1r/FEdgqRrdjM3SFqPpl6z6O4=";
-   };
-   aarch64-darwin = {
--    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.11.0-mac.dmg";
--    sha256 = "sha256-pKI4Kg4ngXYzyZnzmlijIxmzoCKshdQao1v9JWaAV50=";
-+    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.12.0-mac.dmg";
-+    sha256 = "sha256-QuJaNTyBAVQb3SCHNjnhd5klxTrH/9/J56Mxl6l/sKs=";
-   };
- }
+I'd prefer to avoid using a "classic" personal token of my own account as that has a very wide security scope, and the github options to constrain scopes are only applicable to one own's respositories - so I can't use one of those to send a PR here.
+
+I had chosen to use the account of my "bot" assistant precisely because its permissions are much more restrictive - precisly to improve security of workflows. I also believe it better reflects the nature of flagging this process as an automated workflow, for sake of transparency.
+
+I'll try to figure out an alternative; if you have existing guidelines or suggestions they'd be welcome as I feel stuck.
