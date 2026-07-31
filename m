@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mullvad: use rust-jemalloc-sys to fix 16k pagesize
-Date: Fri, 31 Jul 2026 00:49:19 +0000
-Message-ID: <547511.rc3687269171@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2026 00:51:35 +0000
+Message-ID: <547511.rc3687278993@nixpkgs.nixlore.dev>
 In-Reply-To: <547511.rc3686851166@nixpkgs.nixlore.dev>
 References: <547511@nixpkgs.nixlore.dev> <547511.rc3686851166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547511#discussion_r3687269171
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547511#discussion_r3687278993
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rust-jemalloc-sys
 > +  ]
 
-See https://github.com/NixOS/nixpkgs/pull/547489#issuecomment-5135050169 for the rationale.
+I read that, but it doesn't answer my question. If this only affects ARM, why is this also being added to x86 builds?
