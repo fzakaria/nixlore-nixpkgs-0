@@ -1,75 +1,84 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] python3Packages.cpace: init at 0.1.0
-Date: Fri, 31 Jul 2026 10:02:27 +0000
-Message-ID: <547702.patch.5291a465587b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] python3Packages.soco: use finalAttrs, add optional-dependencies
+Date: Fri, 31 Jul 2026 10:02:28 +0000
+Message-ID: <547702.patch.5e88fe6e88ee@nixpkgs.nixlore.dev>
 In-Reply-To: <547702@nixpkgs.nixlore.dev>
 References: <547702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547702/commits/5291a465587b9ab5fdf0eee5edfc45d72cd93b2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547702/commits/5e88fe6e88eea08e1349657d2fa4cc50419dc297
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cpace/default.nix          | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/cpace/default.nix
+ .../python-modules/soco/default.nix            | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cpace/default.nix b/pkgs/development/python-modules/cpace/default.nix
-new file mode 100644
-index 000000000000..10892a70ea0a
---- /dev/null
-+++ b/pkgs/development/python-modules/cpace/default.nix
-@@ -0,0 +1,36 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  cryptography,
-+  fetchFromGitHub,
-+  hatchling,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "cpace";
-+  version = "0.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "arturpragacz";
-+    repo = "cpace-py";
-+    tag = version;
-+    hash = "sha256-KHN5bKSk/BoblxLd3HLukq20+M+XgyzV0oST1mQtzTg=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [ cryptography ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "cpace" ];
-+
-+  meta = {
-+    description = "CPace balanced PAKE protocol implementation";
-+    homepage = "https://github.com/arturpragacz/cpace-py";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ SuperSandro2000 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c72531d6284a..48239f47d243 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3709,6 +3709,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/soco/default.nix b/pkgs/development/python-modules/soco/default.nix
+index 136781bba804..9a79fa651032 100644
+--- a/pkgs/development/python-modules/soco/default.nix
++++ b/pkgs/development/python-modules/soco/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  aiohttp,
+   appdirs,
+   buildPythonPackage,
+   fetchFromGitHub,
+@@ -7,6 +8,7 @@
+   ifaddr,
+   lxml,
+   mock,
++  pytest-asyncio,
+   pytestCheckHook,
+   requests,
+   requests-mock,
+@@ -14,7 +16,7 @@
+   xmltodict,
+ }:
  
-   coveralls = callPackage ../development/python-modules/coveralls { };
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "soco";
+   version = "0.31.2";
+   pyproject = true;
+@@ -22,7 +24,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "SoCo";
+     repo = "SoCo";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-TCnKzAOrpQxh8JaBkoPs2e81xUS/iQ8D/Qtt3WU9J1k=";
+   };
  
-+  cpace = callPackage ../development/python-modules/cpace { };
+@@ -36,20 +38,24 @@ buildPythonPackage rec {
+     xmltodict
+   ];
+ 
++  optional-dependencies.events_asyncio = [ aiohttp ];
 +
-   cpe = callPackage ../development/python-modules/cpe { };
+   nativeCheckInputs = [
+-    pytestCheckHook
+     graphviz
+     mock
++    pytest-asyncio
++    pytestCheckHook
+     requests-mock
+-  ];
++  ]
++  ++ finalAttrs.passthru.optional-dependencies.events_asyncio;
  
-   cpe-search = callPackage ../development/python-modules/cpe-search { };
+   pythonImportsCheck = [ "soco" ];
+ 
+   meta = {
+     description = "CLI and library to control Sonos speakers";
+     homepage = "http://python-soco.com/";
+-    changelog = "https://github.com/SoCo/SoCo/releases/tag/${src.tag}";
++    changelog = "https://github.com/SoCo/SoCo/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ lovesegfault ];
+   };
+-}
++})
