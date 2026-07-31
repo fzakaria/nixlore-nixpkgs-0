@@ -1,34 +1,15 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux_5_10: 5.10.261 -> 5.10.262
-Date: Fri, 31 Jul 2026 09:58:57 +0000
-Message-ID: <547701.patch.c5098ddc77fd@nixpkgs.nixlore.dev>
-In-Reply-To: <547701@nixpkgs.nixlore.dev>
-References: <547701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gh: 2.96.0 -> 2.97.0
+Date: Fri, 31 Jul 2026 10:00:52 +0000
+Message-ID: <547699.merged.1785492052@nixpkgs.nixlore.dev>
+In-Reply-To: <547699@nixpkgs.nixlore.dev>
+References: <547699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547701/commits/c5098ddc77fd72b564a8c4b801402ec012d25073
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547699
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 357e545218d0950ee03a3c2767ef32d9cb1ead99)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 0081fb63c360..39ae3efec3ce 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.261",
--        "hash": "sha256:1i6pzaib30r1nmyxsrhqmfsdxy1jvvlmzc9f8lxzv9a00q8a3751",
-+        "version": "5.10.262",
-+        "hash": "sha256:10xlfmblynqcba5ab4h75p7pzqcbm34cbhrx19pkircpkf5dmrzs",
-         "lts": true
-     },
-     "6.6": {
+Merged into release-26.05 as 1b81a2529e7201638ec3a57826ca756db23470b0.
