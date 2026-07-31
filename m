@@ -1,27 +1,17 @@
-From: "teatwig" <teatwig@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-monitor: enable GPU monitoring
-Date: Fri, 31 Jul 2026 08:50:52 +0000
-Message-ID: <547684.c5141092550@nixpkgs.nixlore.dev>
-In-Reply-To: <547684@nixpkgs.nixlore.dev>
-References: <547684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos-build-vms: set pname and version"
+Date: Fri, 31 Jul 2026 08:54:39 +0000
+Message-ID: <547687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547684#issuecomment-5141092550
-X-GitHub-Login: teatwig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547687
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 547684`
-Commit: `d0995d75555efd115cbf539a1107129742050b56`
+Reverts NixOS/nixpkgs#541955
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-monitor
+GitHub: https://github.com/NixOS/nixpkgs/pull/547687
+base-commit: b2a4aa149b4b3f0fb48695017714e1b7c48f324b
