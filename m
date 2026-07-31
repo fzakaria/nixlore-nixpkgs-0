@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rattler-build: 0.70.0 -> 0.72.0
-Date: Fri, 31 Jul 2026 15:35:29 +0000
-Message-ID: <547787.c5144651009@nixpkgs.nixlore.dev>
-In-Reply-To: <547787@nixpkgs.nixlore.dev>
-References: <547787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-spawn: 0.2.15 -> 0.2.18
+Date: Fri, 31 Jul 2026 15:36:07 +0000
+Message-ID: <547576.c5144656780@nixpkgs.nixlore.dev>
+In-Reply-To: <547576@nixpkgs.nixlore.dev>
+References: <547576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547787#issuecomment-5144651009
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547576#issuecomment-5144656780
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xiaoxiangmoe wants to merge this PR.
+> It last run 4 days ago. How often does it run? Is it possible to nudge it?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Two runs for the same package are usually ~1 week apart, maybe a bit longer. AFAIK it's not possible to manually trigger it.
