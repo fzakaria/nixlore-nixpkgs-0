@@ -1,30 +1,24 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmoto: fix build on darwin
-Date: Fri, 31 Jul 2026 11:38:05 +0000
-Message-ID: <547722.patch.6b1c1c1f33fc@nixpkgs.nixlore.dev>
-In-Reply-To: <547722@nixpkgs.nixlore.dev>
-References: <547722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hmcl: 3.16.2 -> 3.16.3
+Date: Fri, 31 Jul 2026 11:39:16 +0000
+Message-ID: <547723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547722/commits/6b1c1c1f33fca134ec4961bdd8408acb05a04c2d
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547723
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xm/xmoto/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #547696.
 
-diff --git a/pkgs/by-name/xm/xmoto/package.nix b/pkgs/by-name/xm/xmoto/package.nix
-index c09df22d00fa..05f4b59b70e9 100644
---- a/pkgs/by-name/xm/xmoto/package.nix
-+++ b/pkgs/by-name/xm/xmoto/package.nix
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
-     cmake
-     gettext
-     makeWrapper
-+    pkg-config
-   ];
- 
-   buildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547723
+base-commit: 5b4f72e1705a63aace42900610c4db82cb4af0ec
