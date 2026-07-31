@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.clarabel: enable tests
-Date: Fri, 31 Jul 2026 07:20:27 +0000
-Message-ID: <543381.rc3688755120@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2026 07:30:01 +0000
+Message-ID: <543381.rc3688800378@nixpkgs.nixlore.dev>
 In-Reply-To: <543381.rc3686809870@nixpkgs.nixlore.dev>
 References: <543381@nixpkgs.nixlore.dev> <543381.rc3686809870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543381#discussion_r3688755120
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543381#discussion_r3688800378
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    changelog = "https://github.com/oxfordcontrol/Clarabel.rs/releases/tag/v${version}/CHANGELOG.md";
 > +    changelog = "https://github.com/oxfordcontrol/Clarabel.rs/releases/tag/v${finalAttrs.version}/CHANGELOG.md";
 
-`src.tag` on PyPi? 😅
+I'm dumb sorry
