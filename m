@@ -1,17 +1,25 @@
-From: "Mershl" <Mershl@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yaru-theme: revert removal and remove gtk-engine-murrine dependency
-Date: Fri, 31 Jul 2026 16:55:12 +0000
-Message-ID: <547796.c5145396247@nixpkgs.nixlore.dev>
-In-Reply-To: <547796@nixpkgs.nixlore.dev>
-References: <547796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noctalia-greeter: 1.0.0 -> 1.1.0
+Date: Fri, 31 Jul 2026 16:57:11 +0000
+Message-ID: <547713.rc3692054861@nixpkgs.nixlore.dev>
+In-Reply-To: <547713.patch.22244cc6e9f3@nixpkgs.nixlore.dev>
+References: <547713@nixpkgs.nixlore.dev> <547713.patch.22244cc6e9f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547796#issuecomment-5145396247
-X-GitHub-Login: Mershl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547713#discussion_r3692054861
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually according to [#547751 (review)](https://github.com/NixOS/nixpkgs/pull/547751#pullrequestreview-4830463148) adding yourself as a maintainer is a blocker for these reintroduction PRs. The commit that adds yourself to the `maintainer-list.nix` should be separate from the one that touches yaru-theme if you weren't already aware.
+> diff --git a/pkgs/by-name/no/noctalia-greeter/package.nix b/pkgs/by-name/no/noctalia-greeter/package.nix
+> @@ -8,34 +8,50 @@
+>    pkg-config,
+>    wayland-scanner,
+>  
+> +  bashNonInteractive,
 
-Thanks for the info. Done.
+```suggestion
+  runtimeShell,
+```
+Per a conversation on matrix, use `runtimeShell` instead, as it's more idiomatic and prevents pulling an additional bash(since `runtimeShell` is already included as part of the build dependencies implicitly included by `stdenv.mkDerivation`
