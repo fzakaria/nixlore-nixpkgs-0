@@ -1,17 +1,31 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/neo4j: add ssl.policies.<name>.enable
-Date: Sat, 25 Jul 2026 18:11:14 +0000
-Message-ID: <451958.c5079759090@nixpkgs.nixlore.dev>
-In-Reply-To: <451958@nixpkgs.nixlore.dev>
-References: <451958@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2026 18:57:13 +0000
+Message-ID: <451958.rc3692722286@nixpkgs.nixlore.dev>
+In-Reply-To: <451958.patch.17234a81c728@nixpkgs.nixlore.dev>
+References: <451958@nixpkgs.nixlore.dev> <451958.patch.17234a81c728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451958#issuecomment-5079759090
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451958#discussion_r3692722286
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I become the maintainer of this module, I would certainly make other changes to it, since this is surely not the only feature that was out of date or not implemented at all (for example, plugin management).
+> diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+> @@ -467,6 +468,8 @@ in
+>              }:
+>              {
+>                options = {
+> +                enable = lib.mkEnableOption "this policy";
 
-*PS: I know that becoming a maintainer on nixpkgs involves a great deal of responsibility, and that’s why it takes time, but I’ve been using Neo4j on a daily basis for over a year for my PhD thesis and my research, and I’ve completed numerous Neo4j training courses, so I’m really well versed in it. I can send you my CV/LinkedIn profile and my conference papers that use Neo4j.*
+I believe this is a breaking change, as it will disable everyone's policies. Maybe you could make it opt-out instead of opt-in?
+
+
+```suggestion
+                enable = lib.mkEnableOption "this policy" // {
+                  default = true;
+                };
+```
+
+EDIT: I should've probably read the comments above more closely, I assume that's what was being talked about. If this used to work and silently broke due to a Neo4j update requiring all rules to explicitly set the `enable` option, and it's been that way for a year, it might be fine. However, i still think opt-out would be better module UX.
