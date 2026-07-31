@@ -1,102 +1,72 @@
-From: "Jonathan Stucklen" <stuckj@gmail.com>
+From: "brw" <brw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos-update-notifier: init at 0.9.2
-Date: Fri, 31 Jul 2026 05:07:58 +0000
-Message-ID: <547638.patch.9d679babecae@nixpkgs.nixlore.dev>
-In-Reply-To: <547638@nixpkgs.nixlore.dev>
-References: <547638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vivaldi-ffmpeg-codecs: 123075 -> 0-unstable-2026-05-18 and adapt update script to new versioning scheme
+Date: Fri, 31 Jul 2026 05:11:23 +0000
+Message-ID: <547639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547638/commits/9d679babecaea8b0674c99e3e271c30500b6d84a
-X-GitHub-Login: stuckj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547639
+X-GitHub-Login: brw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-System-tray update notifier for flake-based NixOS, in the spirit of Ubuntu's
-update-notifier: periodic background checks, a desktop notification when updates
-are available, and an apply that goes through polkit rather than silent sudo.
+Apologies for breaking the arm builds in #540805. I thought that pulling the URLs and hashes from Vivaldi's /opt/vivaldi/update-ffmpeg script would be enough but I didn't expect the arm one to actually be behind and thus missing the same ffmpeg version.
 
-The check downloads nothing. It evaluates the flake against a candidate lock via
-`nix eval --reference-lock-file` and compares derivation closures, so nothing is
-realised just to find out whether an update exists.
+However, I also see that the version was reverted to the one before upstream switched to using dates for their versions in #544617. As far as I know this is incorrect, and 123075 is actually a much older build. See https://forum.snapcraft.io/t/using-chromium-ffmpeg-in-third-party-browser-snaps/6545/90 @sarahec
 
-https://github.com/stuckj/nixos-update-notifier
+I also realized that using the date alone did not follow the [versioning guidelines](https://github.com/NixOS/nixpkgs/blob/f25248298845468b9ead9b285365abe4c157757b/pkgs/README.md#versioning), but I'm not sure what it should be in the case of a versioning scheme change like this. I've opted for `0-unstable-2026-05-18` to follow the "incompatible versioning or tagging scheme" directive, but that also means this could be seen as a package downgrade by tooling. Would `123075-unstable-2026-05-18` and only updating the date part in the future be more appropriate so that this change isn't seen as a downgrade? Or maybe something else entirely?
 
-Assisted-by: Claude Code (claude-opus-5)
+Furthermore vivaldi-ffmpeg-codecs/chromium-codecs-ffmpeg-extra is now actually using a newer snap than the one specified in Vivaldi's update-ffmpeg script. Excerpt from the script in the 8.1.4087.61 deb:
+```bash
+  amd64|x86_64)
+    <...>
+    FFMPEG_URL_SNAP=https://api.snapcraft.io/api/v1/snaps/download/XXzVIXswXKHqlUATPqGCj2w2l7BxosS8_117.snap
+    <...>
+    ;;
+  arm64|aarch64)
+    <...>
+    FFMPEG_URL_SNAP=https://api.snapcraft.io/api/v1/snaps/download/XXzVIXswXKHqlUATPqGCj2w2l7BxosS8_116.snap
+    <...>
+    ;;
+```
+No idea if this will realistically ever actually pose an issue, but maybe it's better to align these somehow? Should Vivaldi maybe use its own update-ffmpeg script during its build instead of depending on vivaldi-ffmpeg-codecs/chromium-codecs-ffmpg-extra?
+
+I'm also not sure why the folder/package name is different from the pname. Should it be fully renamed to chromium-codecs-ffmpeg-extra or similar (upstream is just called "chromium-ffmpeg")? Given that other packages depend on it as well it would make sense. It has little to do with Vivaldi at this point.
+
+For now updating it is probably the most important thing to do as it's already breaking again for people https://github.com/NixOS/nixpkgs/issues/542284#issuecomment-5136693006.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../ni/nixos-update-notifier/package.nix      | 66 +++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/ni/nixos-update-notifier/package.nix
-
-diff --git a/pkgs/by-name/ni/nixos-update-notifier/package.nix b/pkgs/by-name/ni/nixos-update-notifier/package.nix
-new file mode 100644
-index 000000000000..55f3bc248478
---- /dev/null
-+++ b/pkgs/by-name/ni/nixos-update-notifier/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  glib,
-+  gtk4,
-+  gsettings-desktop-schemas,
-+  coreutils,
-+  makeBinaryWrapper,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nixos-update-notifier";
-+  version = "0.9.2";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "stuckj";
-+    repo = "nixos-update-notifier";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Mj+y1fu9TohFLqNY6K1U0cB0uQULObZwXFfhBPqFpr4=";
-+  };
-+
-+  cargoHash = "sha256-bwmg0mv8MhdPfwz5MJNbO9/Eiy/EK+RiNgBJe8YyY8s=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook4
-+    makeBinaryWrapper
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk4
-+    gsettings-desktop-schemas
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  postInstall = ''
-+    install -Dm644 $src/share/applications/nixos-update-notifier.desktop \
-+      $out/share/applications/nixos-update-notifier.desktop
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/nixos-update-notifier-gtk \
-+      "''${gappsWrapperArgs[@]}"
-+
-+    wrapProgram $out/bin/nixos-update-notifier \
-+      --suffix PATH : ${lib.makeBinPath [ coreutils ]}
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "System-tray update notifier for flake-based NixOS systems";
-+    homepage = "https://github.com/stuckj/nixos-update-notifier";
-+    license = lib.licenses.mit;
-+    mainProgram = "nixos-update-notifier";
-+    maintainers = with lib.maintainers; [ stuckj ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/547639
+base-commit: 78ee0abaa454bc057b6e5623b188b9f4b87be24a
