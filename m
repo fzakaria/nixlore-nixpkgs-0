@@ -1,15 +1,16 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [26.05] radicle-httpd: 0.26.0 -> 0.27.0; radicle-explorer: 0-unstable-2026-07-16 -> 0-unstable-2026-07-29
-Date: Fri, 31 Jul 2026 20:15:41 +0000
-Message-ID: <547854.merged.1785528941@nixpkgs.nixlore.dev>
-In-Reply-To: <547854@nixpkgs.nixlore.dev>
-References: <547854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] papis: fix build failure with upstream patches
+Date: Fri, 31 Jul 2026 20:16:03 +0000
+Message-ID: <547844.c5147073585@nixpkgs.nixlore.dev>
+In-Reply-To: <547844@nixpkgs.nixlore.dev>
+References: <547844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547854
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547844#issuecomment-5147073585
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 96008630cbf47e6174f50af567cd8fba90a1055a.
+that's a pretty elaborate PR. Would you like to mark yourself as a maintainer ?
+I've stopped using papis (though I would like to keep it in nixpkgs as I like the spirit of this software) and I wonder about remoiving myself from the maintainer list (you could still ping me to get things merged).
