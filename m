@@ -1,30 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.daft: remove derdennisop to maintainers
-Date: Fri, 31 Jul 2026 23:42:02 +0000
-Message-ID: <547932.patch.a44c1aa1384e@nixpkgs.nixlore.dev>
-In-Reply-To: <547932@nixpkgs.nixlore.dev>
-References: <547932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] php85: 8.5.8 -> 8.5.9
+Date: Fri, 31 Jul 2026 23:43:21 +0000
+Message-ID: <547922.merged.1785541401@nixpkgs.nixlore.dev>
+In-Reply-To: <547922@nixpkgs.nixlore.dev>
+References: <547922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547932/commits/a44c1aa1384e34157077b7f69edf1bc81ac4a117
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547922
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/daft/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/daft/default.nix b/pkgs/development/python-modules/daft/default.nix
-index f099335f75c5..c8d0ceae2321 100644
---- a/pkgs/development/python-modules/daft/default.nix
-+++ b/pkgs/development/python-modules/daft/default.nix
-@@ -374,7 +374,6 @@ buildPythonPackage (finalAttrs: {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       GaetanLepage
--      derdennisop
-     ];
-     mainProgram = "daft";
-     platforms = lib.platforms.unix;
+Merged into release-26.05 as d08455725c2a6db3543d51aa66b7f5e3bb1838da.
