@@ -1,30 +1,48 @@
-From: "Stzx" <silence.m@hotmail.com>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fluent-gtk-theme: add maintainer stzx
-Date: Fri, 31 Jul 2026 13:05:59 +0000
-Message-ID: <547751.patch.f8d6e9226057@nixpkgs.nixlore.dev>
-In-Reply-To: <547751@nixpkgs.nixlore.dev>
-References: <547751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nvidia-nsight-{compute, systems}: init at {2026.2.1.6, 2026.3.1.157-3804839}
+Date: Fri, 31 Jul 2026 13:10:18 +0000
+Message-ID: <547752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547751/commits/f8d6e92260573ea87c24c17eeb3030c2adaa1848
-X-GitHub-Login: Stzx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547752
+X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluent-gtk-theme/package.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/fl/fluent-gtk-theme/package.nix b/pkgs/by-name/fl/fluent-gtk-theme/package.nix
-index 2e76fe206f32..291ff8b304b3 100644
---- a/pkgs/by-name/fl/fluent-gtk-theme/package.nix
-+++ b/pkgs/by-name/fl/fluent-gtk-theme/package.nix
-@@ -105,6 +105,7 @@ lib.checkListOfEnum "${pname}: theme variants"
-       maintainers = with lib.maintainers; [
-         luftmensch-luftmensch
-         romildo
-+        stzx
-       ];
-     };
-   })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547752
+base-commit: dba22625f117ca6260546ff691ed5ba1e538b2f9
