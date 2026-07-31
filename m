@@ -1,15 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ahk_x11: pin crystal version to crystal_1_19
-Date: Fri, 31 Jul 2026 20:37:47 +0000
-Message-ID: <547580.c5147242611@nixpkgs.nixlore.dev>
-In-Reply-To: <547580@nixpkgs.nixlore.dev>
-References: <547580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github: Bump actions/checkout from 6.0.3 to 7.0.1
+Date: Fri, 31 Jul 2026 20:37:49 +0000
+Message-ID: <547719.r4832025889@nixpkgs.nixlore.dev>
+In-Reply-To: <547719@nixpkgs.nixlore.dev>
+References: <547719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547580#issuecomment-5147242611
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547719#pullrequestreview-4832025889
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squash commits.
+Changes requested.
+
+Per that PR
