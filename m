@@ -1,34 +1,50 @@
-From: "Karl Beecken" <karl@beecken.berlin>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] valhalla: add karlbeecken to maintainers
-Date: Fri, 31 Jul 2026 11:22:28 +0000
-Message-ID: <547718.patch.b5d66a98db3d@nixpkgs.nixlore.dev>
-In-Reply-To: <547718@nixpkgs.nixlore.dev>
-References: <547718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.matscipy: fix build
+Date: Fri, 31 Jul 2026 11:22:56 +0000
+Message-ID: <547712.c5142321949@nixpkgs.nixlore.dev>
+In-Reply-To: <547712@nixpkgs.nixlore.dev>
+References: <547712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547718/commits/b5d66a98db3de26e1774b03a0c5a380bb8b6d300
-X-GitHub-Login: karlbeecken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547712#issuecomment-5142321949
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/valhalla/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/valhalla/package.nix b/pkgs/by-name/va/valhalla/package.nix
-index c413808d84d5..227c31b5b12d 100644
---- a/pkgs/by-name/va/valhalla/package.nix
-+++ b/pkgs/by-name/va/valhalla/package.nix
-@@ -98,7 +98,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Open Source Routing Engine for OpenStreetMap";
-     homepage = "https://valhalla.readthedocs.io/";
-     license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.Thra11 ];
-+    maintainers = with lib.maintainers; [
-+      Thra11
-+      karlbeecken
-+    ];
-     pkgConfigModules = [ "libvalhalla" ];
-     platforms = lib.platforms.unix;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547712`
+Commit: `278438ff649b0976f8d06c5a15720fd024b4b9f8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mace-torch
+- python313Packages.matscipy
+- python314Packages.mace-torch
+- python314Packages.matscipy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mace-torch
+- python313Packages.matscipy
+- python314Packages.mace-torch
+- python314Packages.matscipy
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mace-torch
+- python313Packages.matscipy
+- python314Packages.mace-torch
+- python314Packages.matscipy
