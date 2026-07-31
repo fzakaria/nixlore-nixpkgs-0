@@ -1,17 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "blob5" <blob5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pocket-id: 2.11.0 -> 2.12.0
-Date: Fri, 31 Jul 2026 19:55:21 +0000
-Message-ID: <547868.r4831770087@nixpkgs.nixlore.dev>
-In-Reply-To: <547868@nixpkgs.nixlore.dev>
-References: <547868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotatui: 0.40.2 -> 0.40.3
+Date: Fri, 31 Jul 2026 19:57:00 +0000
+Message-ID: <547872.c5146927934@nixpkgs.nixlore.dev>
+In-Reply-To: <547872@nixpkgs.nixlore.dev>
+References: <547872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547868#pullrequestreview-4831770087
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547872#issuecomment-5146927934
+X-GitHub-Login: blob5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I noticed the bot hadn’t updated spotatui for several days, even though version 0.40.3 was released.  So I figured I’d contribute the update manually.
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+I’m happy to close this if it's better to wait.
