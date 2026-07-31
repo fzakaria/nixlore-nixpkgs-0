@@ -1,49 +1,54 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosmic-wallpapers: use compound license system
-Date: Fri, 31 Jul 2026 16:32:03 +0000
-Message-ID: <547819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosmic-wallpapers: use compound license system
+Date: Fri, 31 Jul 2026 16:32:04 +0000
+Message-ID: <547819.patch.06a4125bce8c@nixpkgs.nixlore.dev>
+In-Reply-To: <547819@nixpkgs.nixlore.dev>
+References: <547819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547819/commits/06a4125bce8ca2b61681e22c9b56610a1163c4fd
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates cosmic-wallpapers to use the new compound license system. Yes, it's that simple apparently.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547819
-base-commit: 88b97a4204fc259e9f13d1b708374af2bbf8d202
+ pkgs/by-name/co/cosmic-wallpapers/package.nix | 24 ++++++++++---------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/co/cosmic-wallpapers/package.nix b/pkgs/by-name/co/cosmic-wallpapers/package.nix
+index ce5623ea2b27..e7ddf7330560 100644
+--- a/pkgs/by-name/co/cosmic-wallpapers/package.nix
++++ b/pkgs/by-name/co/cosmic-wallpapers/package.nix
+@@ -34,18 +34,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Wallpapers for the COSMIC Desktop Environment";
+     homepage = "https://system76.com/cosmic";
+-    license = with lib.licenses; [
+-      # A_stormy_stellar_nursery_esa_379309.jpg: https://www.esa.int/ESA_Multimedia/Images/2017/06/A_stormy_stellar_nursery
+-      # webb-inspired-wallpaper-system76.jpg
+-      cc-by-40
++    license =
++      with lib.licenses;
++      AND [
++        # A_stormy_stellar_nursery_esa_379309.jpg: https://www.esa.int/ESA_Multimedia/Images/2017/06/A_stormy_stellar_nursery
++        # webb-inspired-wallpaper-system76.jpg
++        cc-by-40
+ 
+-      # otherworldly_earth_nasa_ISS064-E-29444.jpg: https://earthobservatory.nasa.gov/image-use-policy
+-      # phytoplankton_bloom_nasa_oli2_20240121.jpg: https://earthobservatory.nasa.gov/image-use-policy
+-      # orion_nebula_nasa_heic0601a.jpg: https://hubblesite.org/copyright
+-      # tarantula_nebula_nasa_PIA23646.jpg: https://webbtelescope.org/copyright
+-      # round_moons_nasa.jpg: https://www.planetary.org/space-images/the-solar-systems-round-moons
+-      publicDomain
+-    ];
++        # otherworldly_earth_nasa_ISS064-E-29444.jpg: https://earthobservatory.nasa.gov/image-use-policy
++        # phytoplankton_bloom_nasa_oli2_20240121.jpg: https://earthobservatory.nasa.gov/image-use-policy
++        # orion_nebula_nasa_heic0601a.jpg: https://hubblesite.org/copyright
++        # tarantula_nebula_nasa_PIA23646.jpg: https://webbtelescope.org/copyright
++        # round_moons_nasa.jpg: https://www.planetary.org/space-images/the-solar-systems-round-moons
++        publicDomain
++      ];
+     teams = [ lib.teams.cosmic ];
+     platforms = lib.platforms.unix;
+   };
