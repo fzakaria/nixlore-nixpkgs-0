@@ -1,15 +1,15 @@
-From: "daneov" <daneov@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.kenjutu: init at 0.2.4
-Date: Fri, 31 Jul 2026 09:45:22 +0000
-Message-ID: <547493.c5141555988@nixpkgs.nixlore.dev>
-In-Reply-To: <547493@nixpkgs.nixlore.dev>
-References: <547493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages: various updates and fixes
+Date: Fri, 31 Jul 2026 10:09:19 +0000
+Message-ID: <547383.merged.1785492559@nixpkgs.nixlore.dev>
+In-Reply-To: <547383@nixpkgs.nixlore.dev>
+References: <547383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547493#issuecomment-5141555988
-X-GitHub-Login: daneov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547383
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Renaming to `kenjutu-kjn`, that's probably more clear.
+Merged into master as 6eab56a823dd5d37f6faed59056962f7b33dcadb.
