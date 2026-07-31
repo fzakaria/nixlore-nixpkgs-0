@@ -1,15 +1,17 @@
-From: "Fijxu" <Fijxu@users.noreply.github.com>
+From: "straight-shoota" <straight-shoota@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] crystal_1_20: init at 1.20.3
-Date: Thu, 30 Jul 2026 23:29:15 +0000
-Message-ID: <512881.c5137322396@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2026 15:44:38 +0000
+Message-ID: <512881.r4830019676@nixpkgs.nixlore.dev>
 In-Reply-To: <512881@nixpkgs.nixlore.dev>
 References: <512881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512881#issuecomment-5137322396
-X-GitHub-Login: Fijxu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512881#pullrequestreview-4830019676
+X-GitHub-Login: straight-shoota
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg @straight-shoota Please take a look at this PR again and the other PRs that fix the build/test issues, ty ^^
+Approved.
+
+Reviewed-by: straight-shoota <straight-shoota@users.noreply.github.com>
