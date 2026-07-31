@@ -1,22 +1,44 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pnpm_12: init at 12.3.4
-Date: Fri, 31 Jul 2026 15:51:20 +0000
-Message-ID: <547612.c5144801379@nixpkgs.nixlore.dev>
-In-Reply-To: <547612@nixpkgs.nixlore.dev>
-References: <547612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-agent-acp: 0.60.0 -> 0.64.0
+Date: Fri, 31 Jul 2026 15:58:31 +0000
+Message-ID: <547681.c5144865246@nixpkgs.nixlore.dev>
+In-Reply-To: <547681@nixpkgs.nixlore.dev>
+References: <547681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547612#issuecomment-5144801379
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547681#issuecomment-5144865246
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I attempted to switch immich over to pnpm 12 (the stores are supposed to be compatible), and ultimately I wasn't able to yet:
+## :white_check_mark: `nixpkgs-review` result
 
-- I had to add nodejs-slim to the path of `fetch-pnpm-deps`, as pnpm 12 no longer "bundles" node; I kept the same passthru pattern, but I'm open to suggestions
-- The new CLI was breaking because of empty `HTTP{,S}_PROXY` env variables. I added a quick fix for testing, but opened an issue upstream: https://github.com/pnpm/pnpm/issues/13533
-- The hash has changed due to the SQL file again; it appears to be related to whitespace changes, probably due to how rust writes to the sqlite db? Not sure if we care, given it's a major version bump anyway
-- I couldn't get `pnpmConfigHook` to run yet, it's failing due to missing CA certs (even though it's using `--offline`, so I might need to file another issue upstream). I'll keep investigating; **EDIT:** Seems related to https://github.com/seanmonstar/reqwest/issues/2988 **EDIT 2:** Opened https://github.com/pnpm/pnpm/issues/13588
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-PS: keeping the fixup commits so that it's easier to see the changes
+Command: `nixpkgs-review pr 547681`
+Commit: [`e732b0cc9e2a1fc762615eca2e3fcf08bd183fa1`](https://github.com/NixOS/nixpkgs/commit/e732b0cc9e2a1fc762615eca2e3fcf08bd183fa1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e732b0cc9e2a1fc762615eca2e3fcf08bd183fa1..pull/547681/head))
+Merge: [`fcde6af0dfd686f1f03513dab68a6d21a67112a3`](https://github.com/NixOS/nixpkgs/commit/fcde6af0dfd686f1f03513dab68a6d21a67112a3)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/30644897091/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
