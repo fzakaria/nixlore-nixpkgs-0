@@ -1,52 +1,50 @@
 From: "tincotema" <tincotema@tincotema.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.quango: init at 3.3.8
-Date: Fri, 31 Jul 2026 06:34:47 +0000
-Message-ID: <547650.patch.671ec350af06@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.pluto: init at 3.4.5
+Date: Fri, 31 Jul 2026 06:34:48 +0000
+Message-ID: <547650.patch.5e0f62d512fc@nixpkgs.nixlore.dev>
 In-Reply-To: <547650@nixpkgs.nixlore.dev>
 References: <547650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547650/commits/671ec350af06776948b0e6abe8c9522a34896d21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547650/commits/5e0f62d512fc23834d7181764016ad9c0048d38f
 X-GitHub-Login: tincotema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/quango/default.nix         | 76 +++++++++++++++++++
+ .../python-modules/pluto/default.nix          | 69 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/development/python-modules/quango/default.nix
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pluto/default.nix
 
-diff --git a/pkgs/development/python-modules/quango/default.nix b/pkgs/development/python-modules/quango/default.nix
+diff --git a/pkgs/development/python-modules/pluto/default.nix b/pkgs/development/python-modules/pluto/default.nix
 new file mode 100644
-index 000000000000..eb64439d8821
+index 000000000000..f65d645017c6
 --- /dev/null
-+++ b/pkgs/development/python-modules/quango/default.nix
-@@ -0,0 +1,76 @@
++++ b/pkgs/development/python-modules/pluto/default.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchgit,
 +  setuptools,
 +  setuptools-scm,
-+  numpy,
 +  pyqt5,
 +  qt5,
-+  psutil,
++  zapf,
 +  pytango,
-+  qtconsole,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "quango";
-+  version = "3.3.8";
++  pname = "pluto";
++  version = "3.4.5";
 +  pyproject = true;
 +
 +  src = fetchgit {
-+    url = "https://forge.frm2.tum.de/review/frm2/tango/apps/quango";
++    url = "https://forge.frm2.tum.de/review/mlz/pils/pluto";
 +    rev = "v${finalAttrs.version}";
-+    hash = "sha256-0txeDVX8ohtZFoIm/5rAmdCz3JyNFIXr0X3E/1GN0G4=";
++    hash = "sha256-+H9ubjLpepCVF/rgSTuZfm1pjWjHUvYBc9mKHgL3I1Y=";
 +  };
 +
 +  build-system = [
@@ -63,6 +61,9 @@ index 000000000000..eb64439d8821
 +  # explicitly instead of also needing `leaveDotGit`/deepClone = true.
 +  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
 +
++  # wraps $out/bin/pluto with QT_PLUGIN_PATH etc. so it can find the
++  # "wayland"/"xcb" platform plugins at runtime - without this you get
++  # `qt.qpa.plugin: Could not find the Qt platform plugin` and a crash.
 +  nativeBuildInputs = [
 +    qt5.wrapQtAppsHook
 +  ];
@@ -72,44 +73,36 @@ index 000000000000..eb64439d8821
 +  # https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/qt.section.md
 +  dontWrapQtApps = true;
 +  preFixup = ''
-+    wrapQtApp "$out/bin/quango"
-+    wrapQtApp "$out/bin/quango-mlzgui"
++    wrapQtApp "$out/bin/pluto"
 +  '';
 +
 +  dependencies = [
-+    numpy
-+    pyqt5
-+    psutil
 +    pytango
++    zapf
++    pyqt5
 +  ];
 +
-+  passthru.optional-dependencies = {
-+    console = [
-+      qtconsole
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "quango" ];
++  pythonImportsCheck = [ "pluto" ];
 +
 +  meta = {
-+    description = "Nice generic user interface for Tango devices";
-+    homepage = "https://forge.frm2.tum.de/review/plugins/gitiles/frm2/tango/apps/quango";
++    description = "PLC debug tool";
++    homepage = "https://forge.frm2.tum.de/review/plugins/gitiles/mlz/pils/pluto";
 +    license = lib.licenses.gpl2Plus;
 +    platforms = lib.platforms.linux;
-+    mainProgram = "quango";
++    mainProgram = "pluto";
 +    maintainers = with lib.maintainers; [ tincotema ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 120d7476f589..90ff2336f4ac 100644
+index 90ff2336f4ac..1d64eb064be3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17297,6 +17297,8 @@ self: super: with self; {
+@@ -13397,6 +13397,8 @@ self: super: with self; {
  
-   quandl = callPackage ../development/python-modules/quandl { };
+   pluthon = callPackage ../development/python-modules/pluthon { };
  
-+  quango = callPackage ../development/python-modules/quango { };
++  pluto = callPackage ../development/python-modules/pluto { };
 +
-   quantile-forest = callPackage ../development/python-modules/quantile-forest { };
+   plux = callPackage ../development/python-modules/plux { };
  
-   quantile-python = callPackage ../development/python-modules/quantile-python { };
+   ply = callPackage ../development/python-modules/ply { };
