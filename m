@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport staging-nixos-26.05] kernel updates for 2026-07-30
-Date: Fri, 31 Jul 2026 09:58:51 +0000
-Message-ID: <547701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] linux_6_18: 6.18.40 -> 6.18.41
+Date: Fri, 31 Jul 2026 09:58:52 +0000
+Message-ID: <547701.patch.f6115a574e1d@nixpkgs.nixlore.dev>
+In-Reply-To: <547701@nixpkgs.nixlore.dev>
+References: <547701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547701/commits/f6115a574e1d554ee9e822c816c8267db18462fb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.05`, triggered by a label in #547572.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8d75fd2828f18d4f7c854c579aeecd6887750b3b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547701
-base-commit: f7c8189eeadc9106f31d4441a95f320ed2990f87
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 5d9aaeea6438..a48c6b44f62e 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -30,8 +30,8 @@
+         "lts": true
+     },
+     "6.18": {
+-        "version": "6.18.40",
+-        "hash": "sha256:0cd42fb4390x73jdzbhacm9g9s0ji58whxhik2ndmr1rr0ggq4ip",
++        "version": "6.18.41",
++        "hash": "sha256:1skk2aimvhhymsvs15p83v2mwnlwbmghh82x79isia6lz3q75z0p",
+         "lts": true
+     },
+     "7.1": {
