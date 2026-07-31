@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "encode42" <me@encode42.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] modrinth-app: fix build
-Date: Fri, 31 Jul 2026 08:36:34 +0000
-Message-ID: <547683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modrinth-app: fix build
+Date: Fri, 31 Jul 2026 08:36:35 +0000
+Message-ID: <547683.patch.04b8fc059f37@nixpkgs.nixlore.dev>
+In-Reply-To: <547683@nixpkgs.nixlore.dev>
+References: <547683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547683/commits/04b8fc059f37373773f7c23051d0995412f3696e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #542808.
+Run `wrapGApp` on executable rather than `wrapGAppsHook` to prevent future build failures due to hook changes
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 183da9734f3091bc8284cef5bd32a46b5b70627c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547683
-base-commit: b16b8d2f281da5f7d511902994427af6d7254366
+ pkgs/by-name/mo/modrinth-app/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/mo/modrinth-app/package.nix b/pkgs/by-name/mo/modrinth-app/package.nix
+index 7772da261cd1..101823c808b9 100644
+--- a/pkgs/by-name/mo/modrinth-app/package.nix
++++ b/pkgs/by-name/mo/modrinth-app/package.nix
+@@ -91,7 +91,7 @@ symlinkJoin {
+ 
+     glibPostInstallHook
+     gappsWrapperArgsHook
+-    wrapGAppsHook
++    wrapGApp "$out/bin/ModrinthApp"
+   '';
+ 
+   meta = {
