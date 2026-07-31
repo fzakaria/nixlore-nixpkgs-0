@@ -1,177 +1,110 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "karlbeecken" <karlbeecken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: goaccess: security issues < 1.11
-Date: Fri, 31 Jul 2026 12:02:07 +0000
-Message-ID: <547728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prime-server: 0.7.0 -> 0.13.1
+Date: Fri, 31 Jul 2026 12:02:37 +0000
+Message-ID: <547724.c5142649646@nixpkgs.nixlore.dev>
+In-Reply-To: <547724@nixpkgs.nixlore.dev>
+References: <547724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547728
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547724#issuecomment-5142649646
+X-GitHub-Login: karlbeecken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2322)
+## `nixpkgs-review` result
 
-## [CVE-2026-55777](https://nvd.nist.gov/vuln/detail/CVE-2026-55777)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+Command: `nixpkgs-review pr 547724`
+Commit: [`328ba4cd6b61c7b67552a9821d7cbdd0cd52e9be`](https://github.com/NixOS/nixpkgs/commit/328ba4cd6b61c7b67552a9821d7cbdd0cd52e9be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/328ba4cd6b61c7b67552a9821d7cbdd0cd52e9be..pull/547724/head))
+Merge: [`6841781b91e02fdd634e845c211a4a4ebf8972b0`](https://github.com/NixOS/nixpkgs/commit/6841781b91e02fdd634e845c211a4a4ebf8972b0)
 
-**GoAccess: Out-of-bounds heap read in parse_ios() via crafted User-Agent leads to remote crash/DoS**
-GoAccess is a real-time web log analyzer and interactive viewer that runs in a terminal in *nix systems or through the browser. Prior to 1.11, the parse_ios() function uses an attacker-controlled keyword-to-OS offset as both the source offset and copy length for memmove, allowing a crafted User-Agent in a processed access log to read up to approximately 4 KB beyond the heap allocation and conditionally crash GoAccess. This issue is fixed in version 1.11.
-
-### References
-
-- [https://github.com/allinurl/goaccess/security/advisories/GHSA-5phr-qpgf-hgrg](https://github.com/allinurl/goaccess/security/advisories/GHSA-5phr-qpgf-hgrg) (`x_refsource_CONFIRM`)
-- [https://github.com/allinurl/goaccess/commit/ba813ed97d998dbdcb8d87e178799a4bb2da9e81](https://github.com/allinurl/goaccess/commit/ba813ed97d998dbdcb8d87e178799a4bb2da9e81) (`x_refsource_MISC`)
-
-### Affected packages
-
-- `goaccess` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+goaccess+in%3Atitle+-%3E+in%3Atitle))
-  - 1.10.2@nixos-26.05
-  - 1.10.2@nixos-unstable
-Affected package maintainers: cc @ederoyd46
-
-## [CVE-2026-54715](https://nvd.nist.gov/vuln/detail/CVE-2026-54715)
-
-**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-**GoAccess: Heap Out-of-Bounds Write in parse_browser()**
-GoAccess is a real-time web log analyzer and interactive viewer that runs in a terminal in *nix systems or through the browser. In version 1.10.2, parse_browser assumes the matched browser token begins with Opera and moves a trailing version substring to match plus five, allowing a crafted User-Agent in a processed access log to write one to four attacker-influenced bytes beyond the heap allocation and corrupt or crash GoAccess. This issue is fixed in version 1.11.
-
-### References
-
-- [https://github.com/allinurl/goaccess/security/advisories/GHSA-qcx5-vh2x-35fr](https://github.com/allinurl/goaccess/security/advisories/GHSA-qcx5-vh2x-35fr) (`x_refsource_CONFIRM`)
-- [https://github.com/allinurl/goaccess/commit/81f90d9dafd6956c188dea9f944d24946d3d3351](https://github.com/allinurl/goaccess/commit/81f90d9dafd6956c188dea9f944d24946d3d3351) (`x_refsource_MISC`)
-
-### Affected packages
-
-- `goaccess` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+goaccess+in%3Atitle+-%3E+in%3Atitle))
-  - 1.10.2@nixos-26.05
-  - 1.10.2@nixos-unstable
-Affected package maintainers: cc @ederoyd46
-
-## [CVE-2026-55768](https://nvd.nist.gov/vuln/detail/CVE-2026-55768)
-
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-**GoAccess WebSocket Server: Signed 32 bit truncation of the 64 bit frame length causes a remote pre-authentication denial of service**
-GoAccess is a real-time web log analyzer and interactive viewer that runs in a terminal in *nix systems or through the browser. Prior to version 1.11, the built-in WebSocket server narrows a 64-bit extended frame length into the signed 32-bit WSFrame.payloadlen field before enforcing the maximum frame size, allowing an unauthenticated remote client to bypass the guard and force an approximately 18-exabyte allocation request that terminates the process. This issue is fixed in version 1.11.
-
-### References
-
-- [https://github.com/allinurl/goaccess/security/advisories/GHSA-5gm5-pvh2-wg46](https://github.com/allinurl/goaccess/security/advisories/GHSA-5gm5-pvh2-wg46) (`x_refsource_CONFIRM`)
-- [https://github.com/allinurl/goaccess/commit/ea74b87254d0adc675c087ff49bddd2d60dc01d5](https://github.com/allinurl/goaccess/commit/ea74b87254d0adc675c087ff49bddd2d60dc01d5) (`x_refsource_MISC`)
-
-### Affected packages
-
-- `goaccess` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+goaccess+in%3Atitle+-%3E+in%3Atitle))
-  - 1.10.2@nixos-26.05
-  - 1.10.2@nixos-unstable
-Affected package maintainers: cc @ederoyd46
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+Logs: https://github.com/karlbeecken/nixpkgs-review-gha/actions/runs/30628108314
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/547728
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- osmscout-server
+
+  :white_check_mark: 2 packages built:
+
+- prime-server
+- valhalla
+
+---
+
+Error logs: `x86_64-linux`
+
+osmscout-server
+<pre>g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/gy3dvr2v9xn5b3inpi8c98aaq97s1di0-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/a81sdj01syyiwmlhjc25227kx6sbp3dx-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtGui -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/gmjap7779bi62jq6gfnbc6qmhg3kzvps-libglvnd-1.7.0-dev/include -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_mapmanager.o moc_mapmanager.cpp
+g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/gy3dvr2v9xn5b3inpi8c98aaq97s1di0-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/a81sdj01syyiwmlhjc25227kx6sbp3dx-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtGui -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/gmjap7779bi62jq6gfnbc6qmhg3kzvps-libglvnd-1.7.0-dev/include -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_modulechecker.o moc_modulechecker.cpp
+g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/gy3dvr2v9xn5b3inpi8c98aaq97s1di0-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/a81sdj01syyiwmlhjc25227kx6sbp3dx-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtGui -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/gmjap7779bi62jq6gfnbc6qmhg3kzvps-libglvnd-1.7.0-dev/include -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_servercontroller.o moc_servercontroller.cpp
+g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/gy3dvr2v9xn5b3inpi8c98aaq97s1di0-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/a81sdj01syyiwmlhjc25227kx6sbp3dx-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtGui -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/gmjap7779bi62jq6gfnbc6qmhg3kzvps-libglvnd-1.7.0-dev/include -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_serverdbusroot.o moc_serverdbusroot.cpp
+g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/gy3dvr2v9xn5b3inpi8c98aaq97s1di0-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/a81sdj01syyiwmlhjc25227kx6sbp3dx-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtGui -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/gmjap7779bi62jq6gfnbc6qmhg3kzvps-libglvnd-1.7.0-dev/include -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_systemdservice.o moc_systemdservice.cpp
+g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/gy3dvr2v9xn5b3inpi8c98aaq97s1di0-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/a81sdj01syyiwmlhjc25227kx6sbp3dx-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtGui -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/gmjap7779bi62jq6gfnbc6qmhg3kzvps-libglvnd-1.7.0-dev/include -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_trackdbusservice.o moc_trackdbusservice.cpp
+g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/gy3dvr2v9xn5b3inpi8c98aaq97s1di0-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/a81sdj01syyiwmlhjc25227kx6sbp3dx-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtGui -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/l1z78552shymk17vh7ni5yvg3pzl83k6-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/gmjap7779bi62jq6gfnbc6qmhg3kzvps-libglvnd-1.7.0-dev/include -I/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_filemodel.o moc_filemodel.cpp
+In file included from src/fileselector/filemodel.h:36,
+                 from moc_filemodel.cpp:10:
+src/fileselector/statfileinfo.h: In member function &#x27;QDateTime StatFileInfo::created() const&#x27;:
+src/fileselector/statfileinfo.h:101:58: warning: &#x27;QDateTime QFileInfo::created() const&#x27; is deprecated: Use either birthTime() or metadataChangeTime() [8;;https://gcc.gnu.org/onlinedocs/gcc-15.3.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
+  101 |     QDateTime created() const { return m_fileInfo.created(); }
+      |                                        ~~~~~~~~~~~~~~~~~~^~
+In file included from /nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtCore/QFileInfo:1,
+                 from src/fileselector/statfileinfo.h:36:
+/nix/store/2y08f2qdxw3543fif33jknklhs1npak0-qtbase-5.15.19-dev/include/QtCore/qfileinfo.h:139:15: note: declared here
+  139 |     QDateTime created() const;
+      |               ^~~~~~~
+g++ -Wl,-O1 -Wl,-rpath,/nix/store/ylphsycxdcn94da3fknhwhd5syz9dzfa-qtbase-5.15.19/lib -Wl,-rpath-link,/nix/store/jm2g2gk4845h54g52yyhac5lqq99z9pk-qtquickcontrols2-5.15.19/lib -Wl,-rpath-link,/nix/store/r0qadwn22f1jwlc2i4p14k7kq36n0nfg-qtdeclarative-5.15.19/lib -Wl,-rpath-link,/nix/store/ylphsycxdcn94da3fknhwhd5syz9dzfa-qtbase-5.15.19/lib -o osmscout-server-gui src/geomaster.o src/infohub.o src/logger.o src/main.o src/appsettings.o src/mapmanager.o src/modulechecker.o src/servercontroller.o src/serverdbusroot.o src/systemdservice.o src/trackdbusservice.o src/fileselector/filemodel.o src/fileselector/statfileinfo.o qrc_qml_main.o qrc_icons.o qrc_qml_qtcontrols.o qrc_qmake_qmake_qm_files.o moc_appsettings.o moc_geomaster.o moc_infohub.o moc_logger.o moc_mapmanager.o moc_modulechecker.o moc_servercontroller.o moc_serverdbusroot.o moc_systemdservice.o moc_trackdbusservice.o moc_filemodel.o   -L/nix/store/v8x5c24y4zgxv5xmwhz5lz26ir816c31-libglvnd-1.7.0/lib /nix/store/jm2g2gk4845h54g52yyhac5lqq99z9pk-qtquickcontrols2-5.15.19/lib/libQt5QuickControls2.so /nix/store/r0qadwn22f1jwlc2i4p14k7kq36n0nfg-qtdeclarative-5.15.19/lib/libQt5Quick.so /nix/store/ylphsycxdcn94da3fknhwhd5syz9dzfa-qtbase-5.15.19/lib/libQt5Widgets.so /nix/store/ylphsycxdcn94da3fknhwhd5syz9dzfa-qtbase-5.15.19/lib/libQt5Gui.so /nix/store/r0qadwn22f1jwlc2i4p14k7kq36n0nfg-qtdeclarative-5.15.19/lib/libQt5QmlModels.so /nix/store/r0qadwn22f1jwlc2i4p14k7kq36n0nfg-qtdeclarative-5.15.19/lib/libQt5Qml.so /nix/store/ylphsycxdcn94da3fknhwhd5syz9dzfa-qtbase-5.15.19/lib/libQt5Network.so /nix/store/ylphsycxdcn94da3fknhwhd5syz9dzfa-qtbase-5.15.19/lib/libQt5DBus.so /nix/store/ylphsycxdcn94da3fknhwhd5syz9dzfa-qtbase-5.15.19/lib/libQt5Core.so -lGL -pthread
+make[1]: Leaving directory &#x27;/build/source/gui&#x27;</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- osmscout-server
+
+  :white_check_mark: 2 packages built:
+
+- prime-server
+- valhalla
+
+---
+
+Error logs: `aarch64-linux`
+
+osmscout-server
+<pre>g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/4dvndj6bpf0bzpix5x4fvxya30gqpry8-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/pp4abryakjy9m16py1vsi2bmmcahajdn-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtGui -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/xs2qn8yll5nbhaz84nj7sbahghr2m4ch-libglvnd-1.7.0-dev/include -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_mapmanager.o moc_mapmanager.cpp
+g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/4dvndj6bpf0bzpix5x4fvxya30gqpry8-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/pp4abryakjy9m16py1vsi2bmmcahajdn-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtGui -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/xs2qn8yll5nbhaz84nj7sbahghr2m4ch-libglvnd-1.7.0-dev/include -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_modulechecker.o moc_modulechecker.cpp
+g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/4dvndj6bpf0bzpix5x4fvxya30gqpry8-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/pp4abryakjy9m16py1vsi2bmmcahajdn-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtGui -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/xs2qn8yll5nbhaz84nj7sbahghr2m4ch-libglvnd-1.7.0-dev/include -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_servercontroller.o moc_servercontroller.cpp
+g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/4dvndj6bpf0bzpix5x4fvxya30gqpry8-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/pp4abryakjy9m16py1vsi2bmmcahajdn-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtGui -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/xs2qn8yll5nbhaz84nj7sbahghr2m4ch-libglvnd-1.7.0-dev/include -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_serverdbusroot.o moc_serverdbusroot.cpp
+g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/4dvndj6bpf0bzpix5x4fvxya30gqpry8-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/pp4abryakjy9m16py1vsi2bmmcahajdn-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtGui -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/xs2qn8yll5nbhaz84nj7sbahghr2m4ch-libglvnd-1.7.0-dev/include -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_systemdservice.o moc_systemdservice.cpp
+g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/4dvndj6bpf0bzpix5x4fvxya30gqpry8-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/pp4abryakjy9m16py1vsi2bmmcahajdn-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtGui -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/xs2qn8yll5nbhaz84nj7sbahghr2m4ch-libglvnd-1.7.0-dev/include -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_trackdbusservice.o moc_trackdbusservice.cpp
+g++ -c -pipe -O2 -Wall -Wextra -D_REENTRANT -fPIC -DSERVER_EXE=\&quot;/nix/store/4dvndj6bpf0bzpix5x4fvxya30gqpry8-osmscout-server-3.1.5/bin/osmscout-server\&quot; -DIS_QTCONTROLS_QT -DQT_DEPRECATED_WARNINGS -DQT_NO_WARNING_OUTPUT -DQT_NO_DEBUG_OUTPUT -DAPP_NAME=\&quot;osmscout-server\&quot; -DAPP_VERSION=\&quot;3.1.0\&quot; -DTRANSLATION_FOLDER=\&quot;:/i18n\&quot; -DQT_NO_DEBUG -DQT_QUICKCONTROLS2_LIB -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QMLMODELS_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_DBUS_LIB -DQT_CORE_LIB -I. -Isrc/fileselector -I/nix/store/pp4abryakjy9m16py1vsi2bmmcahajdn-qtquickcontrols2-5.15.19-dev/include/QtQuickControls2 -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQuick -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtWidgets -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtGui -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQmlModels -I/nix/store/04xqdyz6r24bg9r3x0ja2zc9j9rd93mc-qtdeclarative-5.15.19-dev/include/QtQml -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtNetwork -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtDBus -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtCore -I. -I/nix/store/xs2qn8yll5nbhaz84nj7sbahghr2m4ch-libglvnd-1.7.0-dev/include -I/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/mkspecs/linux-g++ -o moc_filemodel.o moc_filemodel.cpp
+In file included from src/fileselector/filemodel.h:36,
+                 from moc_filemodel.cpp:10:
+src/fileselector/statfileinfo.h: In member function &#x27;QDateTime StatFileInfo::created() const&#x27;:
+src/fileselector/statfileinfo.h:101:58: warning: &#x27;QDateTime QFileInfo::created() const&#x27; is deprecated: Use either birthTime() or metadataChangeTime() [8;;https://gcc.gnu.org/onlinedocs/gcc-15.3.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
+  101 |     QDateTime created() const { return m_fileInfo.created(); }
+      |                                        ~~~~~~~~~~~~~~~~~~^~
+In file included from /nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtCore/QFileInfo:1,
+                 from src/fileselector/statfileinfo.h:36:
+/nix/store/64ng561c3gpz56nf3k5bzi52vqrlbdjc-qtbase-5.15.19-dev/include/QtCore/qfileinfo.h:139:15: note: declared here
+  139 |     QDateTime created() const;
+      |               ^~~~~~~
+g++ -Wl,-O1 -Wl,-rpath,/nix/store/0bhli54incyfknrzcahvsmvrsy7hpjmy-qtbase-5.15.19/lib -Wl,-rpath-link,/nix/store/xqnh8dsn773l7hbazfrj9xqv3hjm1zmq-qtquickcontrols2-5.15.19/lib -Wl,-rpath-link,/nix/store/r1g8cb5nv7gsr79axma60i9axmrmybqk-qtdeclarative-5.15.19/lib -Wl,-rpath-link,/nix/store/0bhli54incyfknrzcahvsmvrsy7hpjmy-qtbase-5.15.19/lib -o osmscout-server-gui src/geomaster.o src/infohub.o src/logger.o src/main.o src/appsettings.o src/mapmanager.o src/modulechecker.o src/servercontroller.o src/serverdbusroot.o src/systemdservice.o src/trackdbusservice.o src/fileselector/filemodel.o src/fileselector/statfileinfo.o qrc_qml_main.o qrc_icons.o qrc_qml_qtcontrols.o qrc_qmake_qmake_qm_files.o moc_appsettings.o moc_geomaster.o moc_infohub.o moc_logger.o moc_mapmanager.o moc_modulechecker.o moc_servercontroller.o moc_serverdbusroot.o moc_systemdservice.o moc_trackdbusservice.o moc_filemodel.o   -L/nix/store/fp8vln3ar6gskhjbzbj7mcigb5y1y6z1-libglvnd-1.7.0/lib /nix/store/xqnh8dsn773l7hbazfrj9xqv3hjm1zmq-qtquickcontrols2-5.15.19/lib/libQt5QuickControls2.so /nix/store/r1g8cb5nv7gsr79axma60i9axmrmybqk-qtdeclarative-5.15.19/lib/libQt5Quick.so /nix/store/0bhli54incyfknrzcahvsmvrsy7hpjmy-qtbase-5.15.19/lib/libQt5Widgets.so /nix/store/0bhli54incyfknrzcahvsmvrsy7hpjmy-qtbase-5.15.19/lib/libQt5Gui.so /nix/store/r1g8cb5nv7gsr79axma60i9axmrmybqk-qtdeclarative-5.15.19/lib/libQt5QmlModels.so /nix/store/r1g8cb5nv7gsr79axma60i9axmrmybqk-qtdeclarative-5.15.19/lib/libQt5Qml.so /nix/store/0bhli54incyfknrzcahvsmvrsy7hpjmy-qtbase-5.15.19/lib/libQt5Network.so /nix/store/0bhli54incyfknrzcahvsmvrsy7hpjmy-qtbase-5.15.19/lib/libQt5DBus.so /nix/store/0bhli54incyfknrzcahvsmvrsy7hpjmy-qtbase-5.15.19/lib/libQt5Core.so -lGL -pthread
+make[1]: Leaving directory &#x27;/build/source/gui&#x27;</pre>
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- prime-server
