@@ -1,29 +1,15 @@
-From: "daneov" <daneov@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.kenjutu: init at 0.2.4
-Date: Fri, 31 Jul 2026 20:56:58 +0000
-Message-ID: <547493.rc3693317652@nixpkgs.nixlore.dev>
-In-Reply-To: <547493.rc3690421486@nixpkgs.nixlore.dev>
-References: <547493@nixpkgs.nixlore.dev> <547493.rc3690421486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 150.0.4078.83 -> 150.0.4078.105
+Date: Fri, 31 Jul 2026 20:57:07 +0000
+Message-ID: <547449.c5147393066@nixpkgs.nixlore.dev>
+In-Reply-To: <547449@nixpkgs.nixlore.dev>
+References: <547449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547493#discussion_r3693317652
-X-GitHub-Login: daneov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547449#issuecomment-5147393066
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/kenjutu-kjn/package.nix b/pkgs/by-name/ke/kenjutu-kjn/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +rustPlatform.buildRustPackage {
-> +  pname = "kenjutu-kjn";
-> +  version = "0.2.4";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Yuki-bun";
-> +    repo = "kenjutu";
-> +    rev = "797c7a8f220d3202f7b94100a4e89721b3b2bf01";
-
-Thanks, but I would prefer to keep the rev :)
-
-Can we consider this a preference, and go with this, or is it considered a blocker for this PR?
+@Daholli Until the ` msedgedriver` issue is solved only you and @ulrikstrid can merge it unfortunately.
