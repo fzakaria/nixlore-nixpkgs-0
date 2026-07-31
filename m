@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] music-assistant: 2.9.9 -> 2.9.10
-Date: Fri, 31 Jul 2026 16:39:46 +0000
-Message-ID: <547439.merged.1785515986@nixpkgs.nixlore.dev>
-In-Reply-To: <547439@nixpkgs.nixlore.dev>
-References: <547439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab-tui: init at 0.8.4
+Date: Fri, 31 Jul 2026 16:57:38 +0000
+Message-ID: <547515.c5145417972@nixpkgs.nixlore.dev>
+In-Reply-To: <547515@nixpkgs.nixlore.dev>
+References: <547515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547439
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547515#issuecomment-5145417972
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1892c7772c113a3bfeb663313b7b54611b22c24.
+Version [0.8.1](https://github.com/rcieri/glab-tui/releases/tag/v0.8.1) was released recently, mind updating this PR, @tomasriveral?
