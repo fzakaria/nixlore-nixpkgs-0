@@ -1,42 +1,51 @@
-From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hydra: Add zstd to hydra-server's PATH
-Date: Fri, 31 Jul 2026 14:41:11 +0000
-Message-ID: <547786.patch.a057770de161@nixpkgs.nixlore.dev>
-In-Reply-To: <547786@nixpkgs.nixlore.dev>
-References: <547786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tinyrecord: migrate to pyproject
+Date: Fri, 31 Jul 2026 14:43:09 +0000
+Message-ID: <547778.c5144115278@nixpkgs.nixlore.dev>
+In-Reply-To: <547778@nixpkgs.nixlore.dev>
+References: <547778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547786/commits/a057770de161b621cc4cb558504f193baaf7346b
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547778#issuecomment-5144115278
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, if compress_build_logs_compression is set to zstd we're
-getting:
+## :white_check_mark: `nixpkgs-review` result
 
-```
-hydra-server[3594125]: sh: line 1: zstd: command not found
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-every time someone tries to fetch log file compressed with zstd.
+Command: `nixpkgs-review pr 547778`
+Commit: [`d74c85afc565e0c996dc316f0a6bd8c81ede58d2`](https://github.com/NixOS/nixpkgs/commit/d74c85afc565e0c996dc316f0a6bd8c81ede58d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d74c85afc565e0c996dc316f0a6bd8c81ede58d2..pull/547778/head))
+Merge: [`1a1d357ed8dcb6532dd08cee1315ae1c50afe01a`](https://github.com/NixOS/nixpkgs/commit/1a1d357ed8dcb6532dd08cee1315ae1c50afe01a)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/30638215731/attempts/1
+
 ---
- .../services/continuous-integration/hydra/default.nix        | 5 +++++
- 1 file changed, 5 insertions(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
-index 65df56ef39f1..76624d4bea7b 100644
---- a/nixos/modules/services/continuous-integration/hydra/default.nix
-+++ b/nixos/modules/services/continuous-integration/hydra/default.nix
-@@ -398,6 +398,11 @@ in
-       wantedBy = [ "multi-user.target" ];
-       requires = [ "hydra-init.service" ];
-       after = [ "hydra-init.service" ];
-+      path = [
-+        # these are used to serve logs if they are compressed with zstd or bzip2
-+        pkgs.zstd
-+        pkgs.bzip2
-+      ];
-       environment = serverEnv // {
-         HYDRA_DBI = "${serverEnv.HYDRA_DBI};application_name=hydra-server";
-       };
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tinyrecord
+- python314Packages.tinyrecord
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tinyrecord
+- python314Packages.tinyrecord
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tinyrecord
+- python314Packages.tinyrecord
