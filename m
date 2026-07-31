@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Mershl" <Mershl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-wallpapers: use compound license system
-Date: Fri, 31 Jul 2026 16:39:41 +0000
-Message-ID: <547819.c5145246444@nixpkgs.nixlore.dev>
-In-Reply-To: <547819@nixpkgs.nixlore.dev>
-References: <547819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yaru-theme: revert removal and remove gtk-engine-murrine dependency
+Date: Fri, 31 Jul 2026 16:40:07 +0000
+Message-ID: <547796.c5145250531@nixpkgs.nixlore.dev>
+In-Reply-To: <547796@nixpkgs.nixlore.dev>
+References: <547796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547819#issuecomment-5145246444
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547796#issuecomment-5145250531
+X-GitHub-Login: Mershl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, it *was* a 4 character addition until I was reminded by CI to run nixfmt
-
-Still trivial though
+Thanks @Pandapip1. I'll be looking into your review feedback with a separate PR. Let's keep this one focused on the revert and the gtk2 removal.
