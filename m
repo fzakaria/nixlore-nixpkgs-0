@@ -1,23 +1,17 @@
-From: "paveg" <paveg@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aqua: init at 2.62.2
-Date: Fri, 31 Jul 2026 01:22:22 +0000
-Message-ID: <546548.c5138092481@nixpkgs.nixlore.dev>
-In-Reply-To: <546548@nixpkgs.nixlore.dev>
-References: <546548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onetbb: fix musl build
+Date: Fri, 31 Jul 2026 01:24:17 +0000
+Message-ID: <546113.r4824625179@nixpkgs.nixlore.dev>
+In-Reply-To: <546113@nixpkgs.nixlore.dev>
+References: <546113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546548#issuecomment-5138092481
-X-GitHub-Login: paveg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546113#pullrequestreview-4824625179
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ap-1 
+Approved.
 
-Thanks for the review! Applied all suggestions:
-- Updated to 2.62.2
-- Dropped the custom `postCheck` — the default check phase scoped to `cmd/aqua` by `subPackages` avoids the network-dependent test entirely, and keeps `-vet=off` (the vet breakage was indeed unintentional)
-- Removed the redundant `versionCheckProgram`
-- Switched `platforms` to `lib.platforms.unix`
-
-Rebuilt and verified on aarch64-darwin (version check + shell completions).
+Reviewed-by: silvanshade <silvanshade@users.noreply.github.com>
