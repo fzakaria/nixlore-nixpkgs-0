@@ -1,19 +1,17 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "attoknot" <attoknot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: trilium-desktop (nixos-26.05)
-Date: Fri, 31 Jul 2026 22:30:29 +0000
-Message-ID: <546491.c5148007783@nixpkgs.nixlore.dev>
-In-Reply-To: <546491@nixpkgs.nixlore.dev>
-References: <546491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workrave: 1.10.54 -> 1.11.1
+Date: Fri, 31 Jul 2026 23:29:06 +0000
+Message-ID: <546163.c5148311667@nixpkgs.nixlore.dev>
+In-Reply-To: <546163@nixpkgs.nixlore.dev>
+References: <546163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546491#issuecomment-5148007783
-X-GitHub-Login: Zocker1999NET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546163#issuecomment-5148311667
+X-GitHub-Login: attoknot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While that technically fulfils the definition of "stable", it's also useless in practice.
+Hi. Sorry, I missed the original context somehow. I was going to be busy for the next 2 weeks, but I want to eventually use this app so I will get back to it after that. 
 
-One could in theory overwrite that warning by allowing the unsafe package ;). But I agree, just updating it on stable ignoring the breaking changes seems also better to me.
-
-But I want to remark that when the `trilium-desktop` package gets backported, maybe also the `trilium-server` package should be backported as well? As I think some users of nixpkgs will have the assumption that when server & client are both running NixOS stable, then both their versions are at least sync compatible. And this is not the case with v0.102.2 & v0.104.0.
+@eyJhb if you want to get it sooner, could you make a new PR (feel free to ignore my commits)?
