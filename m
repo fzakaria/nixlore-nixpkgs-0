@@ -1,15 +1,17 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocq-mcp: init at 0.3.1-unstable-2026-07-21; python3Packages.pytanque: init at 0.2.2
-Date: Thu, 30 Jul 2026 23:20:24 +0000
-Message-ID: <542647.c5137264636@nixpkgs.nixlore.dev>
-In-Reply-To: <542647@nixpkgs.nixlore.dev>
-References: <542647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app: fix build
+Date: Fri, 31 Jul 2026 05:32:48 +0000
+Message-ID: <542808.r4825732699@nixpkgs.nixlore.dev>
+In-Reply-To: <542808@nixpkgs.nixlore.dev>
+References: <542808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542647#issuecomment-5137264636
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542808#pullrequestreview-4825732699
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#542897's merged @remix7531
+Approved.
+
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
