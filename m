@@ -1,13 +1,13 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/firefox: make variant librewolf
-Date: Thu, 30 Jul 2026 21:54:02 +0000
-Message-ID: <467398.rc3686505452@nixpkgs.nixlore.dev>
-In-Reply-To: <467398.patch.f0463bb00886@nixpkgs.nixlore.dev>
-References: <467398@nixpkgs.nixlore.dev> <467398.patch.f0463bb00886@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2026 18:24:33 +0000
+Message-ID: <467398.rc3692524965@nixpkgs.nixlore.dev>
+In-Reply-To: <467398.rc3686505452@nixpkgs.nixlore.dev>
+References: <467398@nixpkgs.nixlore.dev> <467398.rc3686505452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467398#discussion_r3686505452
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467398#discussion_r3692524965
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta.maintainers = with lib.maintainers; [
 > +    danth
 
-As of c27a1c00a6a4698f168cc06c749f2091a3b5f77e I am no longer a maintainer for this.
+Sorry missed this one in a previous rebase, fixed.
