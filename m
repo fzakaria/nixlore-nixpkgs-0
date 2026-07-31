@@ -1,33 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "nixos-enter: set pname and version"
-Date: Fri, 31 Jul 2026 08:43:25 +0000
-Message-ID: <547685.patch.02679254d1a1@nixpkgs.nixlore.dev>
-In-Reply-To: <547685@nixpkgs.nixlore.dev>
-References: <547685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libcap_ng: fix passthru.tests.python
+Date: Fri, 31 Jul 2026 08:45:00 +0000
+Message-ID: <547656.merged.1785487500@nixpkgs.nixlore.dev>
+In-Reply-To: <547656@nixpkgs.nixlore.dev>
+References: <547656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547685/commits/02679254d1a1d2d5d663d32e6aca58457c80471a
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547656
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 27ffce9d573933f2931e7061e6e2cea00ca1797d.
----
- pkgs/by-name/ni/nixos-enter/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nixos-enter/package.nix b/pkgs/by-name/ni/nixos-enter/package.nix
-index 44dd978d4fd8..4839b3a34053 100644
---- a/pkgs/by-name/ni/nixos-enter/package.nix
-+++ b/pkgs/by-name/ni/nixos-enter/package.nix
-@@ -6,8 +6,7 @@
-   util-linuxMinimal,
- }:
- replaceVarsWith {
--  pname = "nixos-enter";
--  version = lib.trivial.release;
-+  name = "nixos-enter";
-   src = ./nixos-enter.sh;
- 
-   replacements = {
+Merged into staging-next as 563329b2aa0866976f7d782b074b0e31c14e3645.
