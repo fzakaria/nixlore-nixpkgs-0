@@ -1,43 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.dm-control: 1.0.43 -> 1.0.44
-Date: Fri, 31 Jul 2026 20:09:17 +0000
-Message-ID: <547885.patch.0529d56f015c@nixpkgs.nixlore.dev>
-In-Reply-To: <547885@nixpkgs.nixlore.dev>
-References: <547885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neonmodem: 1.0.7 -> 1.1.0
+Date: Fri, 31 Jul 2026 20:09:43 +0000
+Message-ID: <547886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547885/commits/0529d56f015c0a8a1d0da8d252921b1c04872d2b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547886
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google-deepmind/dm_control/compare/1.0.43...1.0.44
+Upstream release: https://github.com/mrusme/neonmodem/releases/tag/v1.1.0
 
-Changelog: https://github.com/google-deepmind/dm_control/releases/tag/1.0.44
+I have also added a warning to the nix file because the license of this project might change with the next release:
+https://github.com/mrusme/neonmodem/commit/b3b5ff28171bfbd51e4fd485bd8193c8f3d8a838
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/dm-control/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dm-control/default.nix b/pkgs/development/python-modules/dm-control/default.nix
-index 04f99e7767d1..514952d03fa6 100644
---- a/pkgs/development/python-modules/dm-control/default.nix
-+++ b/pkgs/development/python-modules/dm-control/default.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "dm-control";
--  version = "1.0.43";
-+  version = "1.0.44";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -37,7 +37,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "google-deepmind";
-     repo = "dm_control";
-     tag = finalAttrs.version;
--    hash = "sha256-6c67sOcKsygtjdn3NOjfK0K3IsZIOZHDMXr5qMp+W5A=";
-+    hash = "sha256-GluuDE7wATLXqoPfGJ5AmoszwQAduQd4pBjhXo9Xof0=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/547886
+base-commit: 81c6893a2db0d9c06637a6abdeb7fc1cdff7a39a
