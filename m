@@ -1,45 +1,54 @@
-From: "Jonathan A. Sternberg" <jonathan.sternberg@docker.com>
+From: "octvs" <octvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: add extraCliPlugins to package definition
-Date: Fri, 31 Jul 2026 17:32:53 +0000
-Message-ID: <547843.patch.082ec54623e9@nixpkgs.nixlore.dev>
-In-Reply-To: <547843@nixpkgs.nixlore.dev>
-References: <547843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] papis: fix build failure with upstream patches
+Date: Fri, 31 Jul 2026 17:33:15 +0000
+Message-ID: <547844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547843/commits/082ec54623e9351eeb7f066d5a82292f24525aac
-X-GitHub-Login: jsternberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547844
+X-GitHub-Login: octvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds an `extraCliPlugins` option to the package definition to include
-additional arbitrary docker plugins. This allows injecting plugins that
-aren't included by default in the package definition to be usable by the
-CLI without changing the full package definition which allows overrides
-to include extra packages that aren't included in nixpkgs.
----
- pkgs/applications/virtualization/docker/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Pull three upstream commits that ultimately removes `isbnlib` dependency which fails the build.
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 7da9fdfbf704..8a2d5e2970cc 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -38,6 +38,7 @@ let
-       docker-compose,
-       docker-sbom,
-       docker-init,
-+      extraCliPlugins ? [ ],
-       iptables,
-       nftables,
-       e2fsprogs,
-@@ -261,7 +262,8 @@ let
-         lib.optionals buildxSupport [ docker-buildx ]
-         ++ lib.optionals composeSupport [ docker-compose ]
-         ++ lib.optionals sbomSupport [ docker-sbom ]
--        ++ lib.optionals initSupport [ docker-init ];
-+        ++ lib.optionals initSupport [ docker-init ]
-+        ++ extraCliPlugins;
- 
-       dockerCliPluginsDirs = lib.strings.concatStringsSep ":" (
-         map (p: "${p}/libexec/docker/cli-plugins") plugins
+Bumps arxiv dependency. This was initially a separate PR but after reaching out to the dev, a new version was released, so  the workaround on that PR is not necessary, a simple version bump woulld fix arxiv build.
+
+Resolves #547839.
+Resolves #547831.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] ~Package update: when the change is major or breaking.~
+- NixOS Release Notes
+  - [x] ~Module addition: when adding a new NixOS module.~
+  - [x] ~Module update: when the change is significant.~
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547844
+base-commit: d0d399b2fdfd29d369f659618b516b2e11ef7809
