@@ -1,76 +1,65 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] shadps4-qtlauncher: 0-unstable-2026-06-07 -> 0-unstable-2026-08-08
-Date: Fri, 31 Jul 2026 10:06:17 +0000
-Message-ID: <547705.patch.ed0318621d83@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] shadps4{,-qtlauncher}: modernize
+Date: Fri, 31 Jul 2026 10:06:18 +0000
+Message-ID: <547705.patch.f03b66c61ad0@nixpkgs.nixlore.dev>
 In-Reply-To: <547705@nixpkgs.nixlore.dev>
 References: <547705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547705/commits/ed0318621d83b0b5a5d43dc74bb1c32d90e33688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547705/commits/f03b66c61ad0801cf6ac55241b2ab1e9bc90afc8
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/sh/shadps4-qtlauncher/package.nix | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ pkgs/by-name/sh/shadps4-qtlauncher/package.nix | 4 +++-
+ pkgs/by-name/sh/shadps4/package.nix            | 7 ++++++-
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sh/shadps4-qtlauncher/package.nix b/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
-index 943d5c60e7ea..751034e4b70b 100644
+index 751034e4b70b..ffce5fba7fb1 100644
 --- a/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
 +++ b/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
-@@ -10,26 +10,26 @@
-   fmt,
-   sdl3,
-   toml11,
-+  zarchive,
-+  zstd,
+@@ -99,13 +99,15 @@ clangStdenv.mkDerivation (finalAttrs: {
  
-   shadps4,
- }:
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "shadps4-qtlauncher";
--  version = "0-unstable-2026-06-07";
-+  version = "0-unstable-2026-08-08";
+   meta = {
+     inherit (shadps4.meta)
++      homepage
++      downloadPage
++      donationPage
+       platforms
+       license
+       maintainers
+       ;
  
-   src = fetchFromGitHub {
-     owner = "shadps4-emu";
-     repo = "shadps4-qtlauncher";
--    rev = "eadffe744d6f2bb7b21aedeef2cc0f66cdffd6ed";
--    hash = "sha256-tlCP8Cu3UVoclaQ0cIVr89q7wwgkzFVwhMSqpVB6FnM=";
-+    rev = "a12b988ef35d98f2222a614c05498b27fef87121";
-+    hash = "sha256-ux9iXNV5QiBCyLCyDYTN1WtO+DyMlXrr+8xWX/4TmD4=";
+     description = shadps4.meta.description + " (Qt UI)";
+-    homepage = "https://github.com/shadps4-emu/shadps4-qtlauncher";
+     mainProgram = "shadPS4QtLauncher";
+   };
+ })
+diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
+index 4a3df8dc495b..4111f4b3ca71 100644
+--- a/pkgs/by-name/sh/shadps4/package.nix
++++ b/pkgs/by-name/sh/shadps4/package.nix
+@@ -102,6 +102,9 @@ clangStdenv.mkDerivation (finalAttrs: {
+     '';
+   };
  
-     postCheckout = ''
--      cd "$out"
-+      git -C "$out" rev-parse --short=8 HEAD > $out/COMMIT
-+      date -u -d "@$(git -C "$out" log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
- 
--      git rev-parse --short=8 HEAD > $out/COMMIT
--      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
--
--      git -C externals submodule update --init --recursive \
-+      git -C "$out/externals" submodule update --init --recursive \
-         volk \
-         json \
-         openal-soft \
-@@ -64,6 +64,9 @@ clangStdenv.mkDerivation (finalAttrs: {
-       --replace-fail "@shadps4-qt@" "$out"
-   '';
- 
-+  # System Zstd is not linked by default
-+  env.NIX_LDFLAGS = "-lzstd";
++  strictDeps = true;
++  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -74,6 +77,8 @@ clangStdenv.mkDerivation (finalAttrs: {
-     fmt
-     sdl3
-     toml11
-+    zarchive
-+    zstd
-     qt6.qtbase
-     qt6.qttools
-     qt6.qtmultimedia
+   patches = [
+     # https://github.com/shadps4-emu/shadPS4/pull/4786
+     (fetchpatch2 {
+@@ -219,7 +222,9 @@ clangStdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Early in development PS4 emulator";
+-    homepage = "https://github.com/shadps4-emu/shadPS4";
++    homepage = "https://shadps4.net";
++    downloadPage = "https://shadps4.net/downloads";
++    donationPage = "https://ko-fi.com/shadps4";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [
+       ryand56
