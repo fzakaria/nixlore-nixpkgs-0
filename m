@@ -1,84 +1,98 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] python3Packages.soco: use finalAttrs, add optional-dependencies
-Date: Fri, 31 Jul 2026 10:02:28 +0000
-Message-ID: <547702.patch.5e88fe6e88ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] python3Packages.yappi: 1.7.3 -> 1.7.7
+Date: Fri, 31 Jul 2026 10:02:29 +0000
+Message-ID: <547702.patch.3f72780c6303@nixpkgs.nixlore.dev>
 In-Reply-To: <547702@nixpkgs.nixlore.dev>
 References: <547702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547702/commits/5e88fe6e88eea08e1349657d2fa4cc50419dc297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547702/commits/3f72780c63033f677def1232a2466b56d1d14ad8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/soco/default.nix            | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ .../python-modules/yappi/default.nix          | 25 ++++++++-----------
+ .../python-modules/yappi/tests.patch          | 14 -----------
+ 2 files changed, 11 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/yappi/tests.patch
 
-diff --git a/pkgs/development/python-modules/soco/default.nix b/pkgs/development/python-modules/soco/default.nix
-index 136781bba804..9a79fa651032 100644
---- a/pkgs/development/python-modules/soco/default.nix
-+++ b/pkgs/development/python-modules/soco/default.nix
-@@ -1,5 +1,6 @@
- {
+diff --git a/pkgs/development/python-modules/yappi/default.nix b/pkgs/development/python-modules/yappi/default.nix
+index 19fd8a2aac01..d99637785d3f 100644
+--- a/pkgs/development/python-modules/yappi/default.nix
++++ b/pkgs/development/python-modules/yappi/default.nix
+@@ -2,33 +2,29 @@
    lib,
-+  aiohttp,
-   appdirs,
    buildPythonPackage,
    fetchFromGitHub,
-@@ -7,6 +8,7 @@
-   ifaddr,
-   lxml,
-   mock,
-+  pytest-asyncio,
-   pytestCheckHook,
-   requests,
-   requests-mock,
-@@ -14,7 +16,7 @@
-   xmltodict,
+-  gevent,
+-  python,
++  pytestCheckHook,
+   setuptools,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "soco";
-   version = "0.31.2";
+   pname = "yappi";
+-  version = "1.7.3";
++  version = "1.7.7";
    pyproject = true;
-@@ -22,7 +24,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "SoCo";
-     repo = "SoCo";
--    tag = "v${version}";
+     owner = "sumerc";
+     repo = "yappi";
+-    tag = version;
+-    hash = "sha256-YbWPx5Wf1s1UCCiDCInw66VnZ005LfON81MN3phT+fU=";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-TCnKzAOrpQxh8JaBkoPs2e81xUS/iQ8D/Qtt3WU9J1k=";
++    hash = "sha256-sY5USlhJiopKdnobsL47bcfzKY6bB3TpdmIhfjnKuis=";
    };
  
-@@ -36,20 +38,24 @@ buildPythonPackage rec {
-     xmltodict
-   ];
+-  patches = [ ./tests.patch ];
+-
+   build-system = [ setuptools ];
  
-+  optional-dependencies.events_asyncio = [ aiohttp ];
-+
-   nativeCheckInputs = [
--    pytestCheckHook
-     graphviz
-     mock
-+    pytest-asyncio
-+    pytestCheckHook
-     requests-mock
--  ];
-+  ]
-+  ++ finalAttrs.passthru.optional-dependencies.events_asyncio;
+-  nativeCheckInputs = [ gevent ];
++  nativeCheckInputs = [ pytestCheckHook ];
  
-   pythonImportsCheck = [ "soco" ];
+-  checkPhase = ''
+-    runHook preCheck
+-    ${python.interpreter} run_tests.py
+-    runHook postCheck
++  preCheck = ''
++    export PYTHONPATH=$PYTHONPATH:$PWD/tests
++    export PATH=$PATH:$out/bin
+   '';
  
+   pythonImportsCheck = [ "yappi" ];
+@@ -36,8 +32,9 @@ buildPythonPackage rec {
    meta = {
-     description = "CLI and library to control Sonos speakers";
-     homepage = "http://python-soco.com/";
--    changelog = "https://github.com/SoCo/SoCo/releases/tag/${src.tag}";
-+    changelog = "https://github.com/SoCo/SoCo/releases/tag/${finalAttrs.src.tag}";
+     description = "Python profiler that supports multithreading and measuring CPU time";
+     mainProgram = "yappi";
++    changelog = "https://github.com/sumerc/yappi/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://github.com/sumerc/yappi";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ lovesegfault ];
+     maintainers = [ ];
    };
 -}
 +})
+diff --git a/pkgs/development/python-modules/yappi/tests.patch b/pkgs/development/python-modules/yappi/tests.patch
+deleted file mode 100644
+index 96419e01a26e..000000000000
+--- a/pkgs/development/python-modules/yappi/tests.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+---- a/tests/test_functionality.py
+-+++ b/tests/test_functionality.py
+-@@ -262,1 +262,2 @@ class BasicUsage(utils.YappiUnitTestCase):
+-+    @unittest.skip('wall-clock-time-sensitive')
+-     def test_get_clock(self):
+-@@ -363,2 +363,3 @@ class BasicUsage(utils.YappiUnitTestCase):
+-     @unittest.skipIf(os.name == "nt", "do not run on Windows")
+-+    @unittest.skip('broken-path')
+-     def test_run_as_script(self):
+---- a/tests/test_hooks.py
+-+++ b/tests/test_hooks.py
+-@@ -127,1 +127,2 @@ class ContextIdCallbackTest(utils.YappiUnitTestCase):
+-+    @unittest.skip('wall-clock-time-sensitive')
+-     def test_pause_resume(self):
