@@ -1,17 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giflib: patch CVE-2026-23868 and CVE-2026-26740
-Date: Fri, 31 Jul 2026 22:05:29 +0000
-Message-ID: <547909.r4832519965@nixpkgs.nixlore.dev>
-In-Reply-To: <547909@nixpkgs.nixlore.dev>
-References: <547909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.signxml: 4.5.1 -> 5.1.0; fixes for pyhanko, python-pskc
+Date: Fri, 31 Jul 2026 22:05:50 +0000
+Message-ID: <547907.c5147864296@nixpkgs.nixlore.dev>
+In-Reply-To: <547907@nixpkgs.nixlore.dev>
+References: <547907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547909#pullrequestreview-4832519965
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547907#issuecomment-5147864296
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `release-26.05`, but this PR causes 22158 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-26.05`).
+gam and sasview are broken independently of the updates in this PR
+
+Replaces #535728
