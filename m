@@ -1,51 +1,43 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "Holiu618" <165534185+Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lfk: 0.14.19 -> 0.15.16
-Date: Fri, 31 Jul 2026 17:25:53 +0000
-Message-ID: <547838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lfk: 0.14.19 -> 0.15.16
+Date: Fri, 31 Jul 2026 17:25:54 +0000
+Message-ID: <547838.patch.f7a7943b4156@nixpkgs.nixlore.dev>
+In-Reply-To: <547838@nixpkgs.nixlore.dev>
+References: <547838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547838/commits/f7a7943b41569ac13bed427f2e4855d735f7447d
 X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lfk: 0.14.19 -> 0.15.16
-Diff: https://github.com/janosmiko/lfk/compare/v0.14.19...v0.15.16
-Changelog: https://github.com/janosmiko/lfk/releases/tag/v0.15.16
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547838
-base-commit: 914077e9cc12b94b2887adeaaea10bde82d1d738
+ pkgs/by-name/lf/lfk/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/lf/lfk/package.nix b/pkgs/by-name/lf/lfk/package.nix
+index f3de7966005c..21fbe4b788c4 100644
+--- a/pkgs/by-name/lf/lfk/package.nix
++++ b/pkgs/by-name/lf/lfk/package.nix
+@@ -6,17 +6,17 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "lfk";
+-  version = "0.14.19";
++  version = "0.15.16";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "janosmiko";
+     repo = "lfk";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-57bAYTU6/Fv7jbKK+RAbITECl4hYQzS2kkn7bytnW+Y=";
++    hash = "sha256-h0j/QjjikV8lHoPC8woiZZZHfP/0ctsFU7kc2GBZUnk=";
+   };
+ 
+-  vendorHash = "sha256-WYx/eMArAsiyfEvrBZmTfK2ABxX2X1VQEtDCxC+UyP8=";
++  vendorHash = "sha256-AsjzKYlodNv9TsWGSh34OjD/jgepx4YpGS59W9iwlSs=";
+ 
+   ldflags = [ "-s" ];
+ 
