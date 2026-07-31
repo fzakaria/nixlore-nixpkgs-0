@@ -1,213 +1,113 @@
-From: "Dennis Bogers" <dennis@bogers.xyz>
+From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] romm: init at 5.1.0
-Date: Fri, 31 Jul 2026 01:10:31 +0000
-Message-ID: <547607.patch.556a5f13abc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] rahasher: init at 1.8.3
+Date: Fri, 31 Jul 2026 01:10:32 +0000
+Message-ID: <547607.patch.182fe7c059e2@nixpkgs.nixlore.dev>
 In-Reply-To: <547607@nixpkgs.nixlore.dev>
 References: <547607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547607/commits/556a5f13abc3e7bafa9d287ebf8b15b2b73b5112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547607/commits/182fe7c059e273e9cb62ecb5e59bd2e951d30749
 X-GitHub-Login: DenzoNL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-fable-5)
 Co-authored-by: j-k <dev@j-k.io>
 ---
- pkgs/by-name/ro/romm/package.nix | 186 +++++++++++++++++++++++++++++++
- 1 file changed, 186 insertions(+)
- create mode 100644 pkgs/by-name/ro/romm/package.nix
+ pkgs/by-name/ra/rahasher/package.nix | 87 ++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+ create mode 100644 pkgs/by-name/ra/rahasher/package.nix
 
-diff --git a/pkgs/by-name/ro/romm/package.nix b/pkgs/by-name/ro/romm/package.nix
+diff --git a/pkgs/by-name/ra/rahasher/package.nix b/pkgs/by-name/ra/rahasher/package.nix
 new file mode 100644
-index 000000000000..a280d7d4cf33
+index 000000000000..e3c0bffa13b2
 --- /dev/null
-+++ b/pkgs/by-name/ro/romm/package.nix
-@@ -0,0 +1,186 @@
++++ b/pkgs/by-name/ra/rahasher/package.nix
+@@ -0,0 +1,87 @@
 +{
 +  lib,
-+  stdenvNoCC,
++  stdenv,
 +  fetchFromGitHub,
-+  buildNpmPackage,
-+  makeWrapper,
 +  nix-update-script,
-+  p7zip,
-+  python3,
-+  runtimeShell,
 +}:
 +
-+stdenvNoCC.mkDerivation (
-+  finalAttrs:
-+  let
-+    inherit (finalAttrs.passthru) frontend pythonEnv;
-+  in
-+  {
-+    pname = "romm";
-+    version = "5.1.0";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rahasher";
++  version = "1.8.3";
 +
-+    src = fetchFromGitHub {
-+      owner = "rommapp";
-+      repo = "romm";
-+      tag = finalAttrs.version;
-+      hash = "sha256-oFJ0R4m3bH2qQ18uTDm749la4oBMBj17Y5lF/eE/6tU=";
-+    };
++  src = fetchFromGitHub {
++    owner = "LeXofLeviafan";
++    repo = "RAHasher";
++    rev = finalAttrs.version;
++    fetchSubmodules = true;
++    hash = "sha256-PitP2MUNwkcCwNJTet3D+A4/RTWp7Xl5Fpc63o5KRFc=";
++  };
 +
-+    __structuredAttrs = true;
-+    strictDeps = true;
++  # The upstream Makefile derives src/RA_BuildVer.h from `.git/HEAD` by
++  # shelling out to `git describe` etc. (src/RAInterface/MakeBuildVer.sh).
++  # fetchFromGitHub doesn't keep a .git directory, so that rule can never
++  # fire in the sandbox. Drop the rule and drop in a static header instead;
++  # RAHasher only ever prints this version string, it doesn't use it for
++  # anything functional.
++  postPatch = ''
++    sed -i '/^src\/RA_BuildVer\.h: \.git\/HEAD/,+1d' Makefile.RAHasher
 +
-+    nativeBuildInputs = [ makeWrapper ];
++    # The vendored zlib-1.3.1 (pulled in via the libchdr submodule for CHD
++    # support) calls read/write/close in gzread.c/gzwrite.c without
++    # including <unistd.h>, relying on old-style implicit declarations.
++    # GCC 14 made -Wimplicit-function-declaration an error by default
++    # (independent of -std), so demote it back to a warning explicitly.
++    sed -i 's/^CFLAGS=-Wall \$(INCLUDES)/CFLAGS=-Wall -Wno-error=implicit-function-declaration $(INCLUDES)/' Makefile.common
 +
-+    dontConfigure = true;
-+    dontBuild = true;
++    cat > src/RA_BuildVer.h <<EOF
++    #define RA_LIBRETRO_VERSION "${finalAttrs.version}.0"
++    #define RA_LIBRETRO_VERSION_SHORT "${finalAttrs.version}"
++    #define RA_LIBRETRO_VERSION_MAJOR ${lib.versions.major finalAttrs.version}
++    #define RA_LIBRETRO_VERSION_MINOR ${lib.versions.minor finalAttrs.version}
++    #define RA_LIBRETRO_VERSION_PATCH ${lib.versions.patch finalAttrs.version}
++    #define RA_LIBRETRO_VERSION_REVISION 0
++    #define RA_LIBRETRO_VERSION_PRODUCT "${finalAttrs.version}"
++    #define RA_LIBRETRO_VERSION_FULL "${finalAttrs.version}"
++    #define RA_LIBRETRO_VERSION_COMMIT_HASH ""
++    #define RA_LIBRETRO_VERSION_COMMIT_HASH_SHORT ""
++    EOF
++  '';
 +
-+    installPhase = ''
-+      runHook preInstall
++  strictDeps = true;
++  __structuredAttrs = true;
 +
-+      mkdir -p $out/share/romm
-+      cp -r backend $out/share/romm/backend
-+      ln -s ${frontend} $out/share/romm/frontend
-+      # njs handler for the internal /decode endpoint of upstream's nginx setup
-+      cp docker/nginx/js/decode.js $out/share/romm/decode.js
++  makeFlags = [
++    "-f"
++    "Makefile.RAHasher"
++    "HAVE_CHD=1"
++  ];
 +
-+      wrap() {
-+        makeWrapper "$1" "$out/bin/$2" \
-+          --chdir $out/share/romm/backend \
-+          --set PYTHONPATH $out/share/romm/backend \
-+          --prefix PATH : ${lib.makeBinPath [ p7zip ]} \
-+          "''${@:3}"
-+      }
++  enableParallelBuilding = true;
 +
-+      wrap ${pythonEnv}/bin/alembic romm-migrate --add-flags "upgrade head"
++  # No `make install` target upstream; ARCH auto-detection in
++  # Makefile.common puts the binary in ./bin (x86) or ./bin64 (x64/arm64).
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 bin*/RAHasher $out/bin/RAHasher
++    runHook postInstall
++  '';
 +
-+      wrap ${pythonEnv}/bin/python romm-startup --add-flags "startup.py"
++  passthru.updateScript = nix-update-script { };
 +
-+      # forwarded-allow-ips is left to gunicorn's FORWARDED_ALLOW_IPS handling
-+      # (default 127.0.0.1) rather than upstream's container-only "*".
-+      wrap ${pythonEnv}/bin/gunicorn romm --add-flags "main:app" \
-+        --set-default ROMM_HOST 127.0.0.1 \
-+        --set-default ROMM_PORT 8080 \
-+        --run 'export GUNICORN_CMD_ARGS="--bind=''${ROMM_HOST}:''${ROMM_PORT} --worker-class uvicorn_worker.UvicornWorker --workers ''${WEB_SERVER_CONCURRENCY:-''${WEB_CONCURRENCY:-2}} --timeout ''${WEB_SERVER_TIMEOUT:-300} ''${GUNICORN_CMD_ARGS:-}"'
-+
-+      wrap ${pythonEnv}/bin/rq romm-worker \
-+        --add-flags "worker --path $out/share/romm/backend --worker-class handler.rq_worker.RomMWorker high default low"
-+
-+      wrap ${pythonEnv}/bin/rqscheduler romm-scheduler \
-+        --add-flags "--path $out/share/romm/backend"
-+
-+      cat > $out/bin/romm-watcher <<EOF
-+      #!${runtimeShell}
-+      export PYTHONPATH="$out/share/romm/backend"
-+      export PATH="${lib.makeBinPath [ p7zip ]}:\$PATH"
-+      cd "$out/share/romm/backend"
-+      exec ${pythonEnv}/bin/watchfiles --target-type command \
-+        "${pythonEnv}/bin/python watcher.py" "\''${1:-\''${ROMM_BASE_PATH:-/var/lib/romm}/library}"
-+      EOF
-+      chmod +x $out/bin/romm-watcher
-+
-+      runHook postInstall
++  meta = {
++    description = "CLI utility for verifying ROM checksums with hashing methods used by RetroAchievements";
++    longDescription = ''
++      RAHasher computes ROM/disc checksums using the same hashing methods as
++      RetroAchievements (via the bundled rcheevos library), so you can look
++      up or verify RetroAchievements-compatible hashes for your ROM
++      collection from the command line. It's a CLI-friendly derivative of
++      RALibretro's built-in hasher, and supports CHD disc images.
 +    '';
-+
-+    passthru = {
-+      # Upstream is a uv workspace application (`package = false`), so the
-+      # backend is not pip-installable; it runs from source with its
-+      # dependencies on PYTHONPATH.
-+      pythonEnv = python3.withPackages (
-+        ps: with ps; [
-+          aiohttp
-+          alembic
-+          anyio
-+          asyncssh
-+          authlib
-+          bcrypt
-+          colorama
-+          cryptography
-+          defusedxml
-+          email-validator
-+          fastapi
-+          fastapi-pagination
-+          gunicorn
-+          httpx
-+          itsdangerous
-+          jinja2
-+          joserfc
-+          mariadb
-+          mutagen
-+          mysql-connector-python
-+          opentelemetry-distro
-+          opentelemetry-exporter-otlp
-+          opentelemetry-instrumentation-aiohttp-client
-+          opentelemetry-instrumentation-fastapi
-+          opentelemetry-instrumentation-httpx
-+          opentelemetry-instrumentation-redis
-+          opentelemetry-instrumentation-sqlalchemy
-+          passlib
-+          pillow
-+          psycopg
-+          pydantic
-+          pydash
-+          python-dotenv
-+          python-magic
-+          python-multipart
-+          python-socketio
-+          pyyaml
-+          redis
-+          rq
-+          rq-scheduler
-+          sentry-sdk
-+          sqlalchemy
-+          starlette
-+          streaming-form-data
-+          strsimpy
-+          ua-parser
-+          unidecode
-+          uvicorn
-+          uvicorn-worker
-+          watchfiles
-+          yarl
-+          zipfile-inflate64
-+          zstandard
-+        ]
-+      );
-+
-+      frontend = buildNpmPackage {
-+        pname = "romm-frontend";
-+        inherit (finalAttrs) version;
-+        src = "${finalAttrs.src}/frontend";
-+
-+        npmDepsHash = "sha256-rNi0x8vbPkLEiDlf94SPTg4aKguSzVHR5zBouLJulKo=";
-+        npmFlags = [ "--ignore-scripts" ];
-+        makeCacheWritable = true;
-+
-+        installPhase = ''
-+          runHook preInstall
-+          cp -r dist $out
-+          # merge static assets into the web root, as upstream's image does
-+          chmod u+w $out/assets
-+          cp -r assets/. $out/assets/
-+          runHook postInstall
-+        '';
-+      };
-+
-+      updateScript = nix-update-script {
-+        extraArgs = [
-+          "--subpackage"
-+          "frontend"
-+        ];
-+      };
-+    };
-+
-+    meta = {
-+      description = "Self-hosted ROM manager and player";
-+      homepage = "https://romm.app/";
-+      changelog = "https://github.com/rommapp/romm/releases/tag/${finalAttrs.version}";
-+      license = lib.licenses.agpl3Only;
-+      maintainers = with lib.maintainers; [
-+        denzonl
-+        jk
-+      ];
-+      mainProgram = "romm";
-+      platforms = lib.platforms.linux;
-+    };
-+  }
-+)
++    homepage = "https://github.com/LeXofLeviafan/RAHasher";
++    changelog = "https://github.com/LeXofLeviafan/RAHasher/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    mainProgram = "RAHasher";
++    maintainers = with lib.maintainers; [ gaelj ];
++  };
++})
