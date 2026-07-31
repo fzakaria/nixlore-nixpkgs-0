@@ -1,32 +1,61 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "blackxored" <blackxored@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] explain: `__structuredAttrs`, `strictDeps`
-Date: Fri, 31 Jul 2026 01:28:17 +0000
-Message-ID: <547609.patch.0792ae2146d8@nixpkgs.nixlore.dev>
-In-Reply-To: <547609@nixpkgs.nixlore.dev>
-References: <547609@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_signal-desktop_8.15.0_=E2=86=92_8.18.0+_(darwin?= =?utf-8?q?,_stable)?=
+Date: Fri, 31 Jul 2026 01:47:36 +0000
+Message-ID: <547610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547609/commits/0792ae2146d813337454e4106f6ec40e9cc97010
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547610
+X-GitHub-Login: blackxored
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not change the output (modulo path).
----
- pkgs/by-name/ex/explain/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ex/explain/package.nix b/pkgs/by-name/ex/explain/package.nix
-index 4e432011d31b..c6bf67701f24 100644
---- a/pkgs/by-name/ex/explain/package.nix
-+++ b/pkgs/by-name/ex/explain/package.nix
-@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-KIY7ZezMdJNOI3ysQTZMs8GALDbJ4jGO0EF0YP7oP4A=";
-   };
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-   enableParallelBuilding = true;
- 
-   patches =
+- Stable (26.05)
+
+### Package name
+
+signal-desktop
+
+### Upstream version
+
+8.21.0
+
+### Nixpkgs version
+
+8.18.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+For some reason, nixpkgs-26.05-darwin is stuck with signal 8.15.0 which is not an usable version.
+
+### Notify maintainers
+
+@eclairevoyant @iamanaws @marcin-serwin @teutat3s
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/547610
