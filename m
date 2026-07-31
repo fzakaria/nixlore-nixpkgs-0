@@ -1,39 +1,51 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] banjorecomp: 1.0.1 -> 1.0.2
-Date: Fri, 31 Jul 2026 22:39:51 +0000
-Message-ID: <547917.patch.d10c5164c0ae@nixpkgs.nixlore.dev>
-In-Reply-To: <547917@nixpkgs.nixlore.dev>
-References: <547917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libfaketime: fix Darwin build
+Date: Fri, 31 Jul 2026 22:40:17 +0000
+Message-ID: <547918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547917/commits/d10c5164c0ae88007754ffeecd02a531ceb8f691
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547918
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/BanjoRecomp/BanjoRecomp/releases/tag/v1.0.2
----
- pkgs/by-name/ba/banjorecomp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This patch does not apply against v0.9.10.
 
-diff --git a/pkgs/by-name/ba/banjorecomp/package.nix b/pkgs/by-name/ba/banjorecomp/package.nix
-index 113cfd35151d..398a5df3a2bc 100644
---- a/pkgs/by-name/ba/banjorecomp/package.nix
-+++ b/pkgs/by-name/ba/banjorecomp/package.nix
-@@ -42,13 +42,13 @@ in
- 
- llvmPackages_21.stdenv.mkDerivation (finalAttrs: {
-   pname = "banjorecomp";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "BanjoRecomp";
-     repo = "BanjoRecomp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QIiSjwA0iyoGTaeKANah6WhTUwPGXv1qR26kTdg7OqU=";
-+    hash = "sha256-GGV3L60Z0ivkWOoJnqK2Hx5q1EVUsbE2D5jHPAW3Cy0=";
-     fetchSubmodules = true;
-   };
- 
+Introduced by #537420
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547918
+base-commit: bd1fdfe39e8653887abacf46fcf24e0dedc58b82
