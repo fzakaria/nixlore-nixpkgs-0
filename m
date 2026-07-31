@@ -1,15 +1,27 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] age-plugin-se: 0.1.4 -> 0.2.1
-Date: Fri, 31 Jul 2026 03:51:48 +0000
-Message-ID: <539100.c5139056389@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2026 03:55:50 +0000
+Message-ID: <539100.c5139079740@nixpkgs.nixlore.dev>
 In-Reply-To: <539100@nixpkgs.nixlore.dev>
 References: <539100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539100#issuecomment-5139056389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539100#issuecomment-5139079740
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing-wise: I can confirm that the new version works for me on my Macbook Air.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539100`
+Commit: `20a6a40ba84ce59b727bfe22dafa2a94235ba461`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- age-plugin-se
