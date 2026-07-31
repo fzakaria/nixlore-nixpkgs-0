@@ -1,44 +1,45 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] radicle-explorer: 0-unstable-2026-07-21 -> 0-unstable-2026-07-29
-Date: Fri, 31 Jul 2026 18:01:47 +0000
-Message-ID: <547854.patch.e3c3cfd5d7e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] radicle-httpd: 0.26.0 -> 0.27.0
+Date: Fri, 31 Jul 2026 18:01:48 +0000
+Message-ID: <547854.patch.b0bca2ecfaef@nixpkgs.nixlore.dev>
 In-Reply-To: <547854@nixpkgs.nixlore.dev>
 References: <547854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547854/commits/e3c3cfd5d7e9ddaa4435d092075ca814a2fc5b84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547854/commits/b0bca2ecfaef460697653f844f42828ce5ed2fe9
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5c331d4f4c6454a0dd5e9ef66378c7c41b465bbb)
+(cherry picked from commit 4887b0d99ee65f6729717cf03763ca2cec2c781f)
 ---
- pkgs/by-name/ra/radicle-explorer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ra/radicle-httpd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
-index 9406aa1f6d03..b142b8e46858 100644
---- a/pkgs/by-name/ra/radicle-explorer/package.nix
-+++ b/pkgs/by-name/ra/radicle-explorer/package.nix
-@@ -23,16 +23,16 @@ in
+diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
+index 4fd611d19616..a99d688469b9 100644
+--- a/pkgs/by-name/ra/radicle-httpd/package.nix
++++ b/pkgs/by-name/ra/radicle-httpd/package.nix
+@@ -15,7 +15,7 @@
  
- buildNpmPackage (finalAttrs: {
-   pname = "radicle-explorer";
--  version = "0-unstable-2026-07-21";
-+  version = "0-unstable-2026-07-29";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-httpd";
+-  version = "0.26.0";
++  version = "0.27.0";
  
-   src = fetchFromRadicle {
-     seed = "seed.radicle.dev";
-     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
--    rev = "2afde78941226a6d791f8a7392713864457ec772";
--    hash = "sha256-fEfr2jt1NY7rFt2/BO61ukRYEpyH4ATsuheAz8MdKpY=";
-+    rev = "427cece9850944d30f0d49ccd016f98dacd77d75";
-+    hash = "sha256-FC78GCaC8IcBtXDRotYcaw040cggGWnrI2lgnWLwU68=";
+   env.RADICLE_VERSION = finalAttrs.version;
+ 
+@@ -29,10 +29,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       "/Cargo.toml"
+       "/Cargo.lock"
+     ];
+-    hash = "sha256-zSU8B5IwOEUS9d4Y/UWJ6eD0p3zvp0nWVgJmZ/kVB1Q=";
++    hash = "sha256-OJrHV5WdFNzoYrOkqpN1ctrJDB3JTJhH54q/C6IV9ZU=";
    };
  
--  npmDepsHash = "sha256-74r7cyggbuva9XpW++HdAHHFqEBJ6BgNuJJUR+8HE4c=";
-+  npmDepsHash = "sha256-L/JOhI7KVXNDGHzk8RVNNcd8hHL+I7YKVg8sZyRSBtA=";
+-  cargoHash = "sha256-rdW+WLkQ4UEn6hRZfgJhJkJWb7A26MayXVnVwAlLAG8=";
++  cargoHash = "sha256-FjYhw27pAX9Tilgm/Tg18Vkv4/K5kEFJAbhv1mDY0rg=";
  
-   postPatch = ''
-     patchShebangs --build ./scripts
+   nativeBuildInputs = [
+     asciidoctor
