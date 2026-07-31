@@ -1,33 +1,25 @@
-From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
+From: "stackcoder" <stackcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
-Date: Wed, 29 Jul 2026 12:31:32 +0000
-Message-ID: <524420.c5117773067@nixpkgs.nixlore.dev>
-In-Reply-To: <524420@nixpkgs.nixlore.dev>
-References: <524420@nixpkgs.nixlore.dev>
+Subject: Re: nixos/swapDevices: randomEncryption swap times out at boot with SYSTEMD_READY=0
+Date: Fri, 31 Jul 2026 20:46:54 +0000
+Message-ID: <524389.c5147317670@nixpkgs.nixlore.dev>
+In-Reply-To: <524389@nixpkgs.nixlore.dev>
+References: <524389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#issuecomment-5117773067
-X-GitHub-Login: oskardotglobal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524389#issuecomment-5147317670
+X-GitHub-Login: stackcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Atemu Unfortunately the current fix still fails when using a swap file together with random encryption. The `isDevice` check might be not enough.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 524420`
-Commit: `a5df7c3aa634f3ff4e6fcb8301e7c481d2313338`
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- pelican-panel
-- pelican-wings
+```
+Jul 31 22:56:30 nixos systemd[1]: dev-mapper-var\x2dlib\x2dswapfile.device: Job dev-mapper-var\x2dlib\x2dswapfile.device/start timed out.
+Jul 31 22:56:30 nixos systemd[1]: Timed out waiting for device /dev/mapper/var-lib-swapfile.
+Jul 31 22:56:30 nixos systemd[1]: Dependency failed for /dev/mapper/var-lib-swapfile.
+Jul 31 22:56:30 nixos systemd[1]: Dependency failed for Swaps.
+Jul 31 22:56:30 nixos systemd[1]: swap.target: Job swap.target/start failed with result 'dependency'.
+Jul 31 22:56:30 nixos systemd[1]: dev-mapper-var\x2dlib\x2dswapfile.swap: Job dev-mapper-var\x2dlib\x2dswapfile.swap/start failed with result 'dependency'.
+Jul 31 22:56:30 nixos systemd[1]: dev-mapper-var\x2dlib\x2dswapfile.device: Job dev-mapper-var\x2dlib\x2dswapfile.device/start failed with result 'timeout'.
+```
