@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "remix7531" <remix7531@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app: fix build
-Date: Fri, 31 Jul 2026 08:36:36 +0000
-Message-ID: <542808.c5140979164@nixpkgs.nixlore.dev>
-In-Reply-To: <542808@nixpkgs.nixlore.dev>
-References: <542808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocq-mcp: init at 0.3.1-unstable-2026-07-21; python3Packages.pytanque: init at 0.2.2
+Date: Fri, 31 Jul 2026 12:27:55 +0000
+Message-ID: <542647.c5142854266@nixpkgs.nixlore.dev>
+In-Reply-To: <542647@nixpkgs.nixlore.dev>
+References: <542647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542808#issuecomment-5140979164
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542647#issuecomment-5142854266
+X-GitHub-Login: remix7531
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #547683
+rebased
