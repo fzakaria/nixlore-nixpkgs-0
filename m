@@ -1,27 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: migrate to meta.problems
-Date: Fri, 31 Jul 2026 09:33:07 +0000
-Message-ID: <533181.rc3689464146@nixpkgs.nixlore.dev>
-In-Reply-To: <533181.patch.10841d384bac@nixpkgs.nixlore.dev>
-References: <533181@nixpkgs.nixlore.dev> <533181.patch.10841d384bac@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vscode-extensions.ms-python.vscode-python-envs.src
+Date: Fri, 31 Jul 2026 22:16:29 +0000
+Message-ID: <533228.c5147927049@nixpkgs.nixlore.dev>
+In-Reply-To: <533228@nixpkgs.nixlore.dev>
+References: <533228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533181#discussion_r3689464146
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533228#issuecomment-5147927049
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/cudnn.nix b/pkgs/development/cuda-modules/packages/cudnn.nix
-> @@ -114,6 +60,64 @@ buildRedist (
-> [...]
-> +          cudnnAtLeast85 = cudnnAtLeast88 || cudnnAtLeast "8.5";
-> +
-> +          allCCNewerThan75 = lib.all (lib.flip lib.versionAtLeast "7.5") cudaCapabilities;
-> +          allCCNewerThan50 = allCCNewerThan75 || lib.all (lib.flip lib.versionAtLeast "5.0") cudaCapabilities;
-> +          allCCNewerThan35 = allCCNewerThan50 || lib.all (lib.flip lib.versionAtLeast "3.5") cudaCapabilities;
-> +        in
-> +        # https://docs.nvidia.com/deeplearning/cudnn/archives/cudnn-850/support-matrix/index.html#cudnn-cuda-hardware-versions
-> +        lib.optionalAttrs (cudnnAtLeast85 && !allCCNewerThan35) {
+Hey, I'm the maintainer of this package, thanks for reporting. I can actually reproduce this issue by running: `nix-build -A vscode-extensions.ms-python.vscode-python-envs.src --check --keep-failed` (`--check` being required for me to make Nix re-build, i.e. re-download, otherwise it would just return the path to the version which is already cached in my local nix store). And I also get the same hash as you:
 
-I've been working on #545234 and I'm wondering how we can combine the efforts such that this get easier on your / the consumer side. IMO we should support a list of unsupported reasons where each carriers a condition value that is used for the gating so you don't have to do this verbose `lib.optionalAttrs` dance for every condition. Any thoughts?
+```
+checking outputs of '/nix/store/phi3c556swxdlibkgs0qzf7p4l89g043-ms-python-vscode-python-envs.vsix.drv'...
+structuredAttrs is enabled
+
+trying https://ms-python.gallery.vsassets.io/_apis/public/gallery/publisher/ms-python/extension/vscode-python-envs/1.33.2026051501/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+100 12.05M 100 12.05M   0      0  1.64M      0   00:07   00:07          1.78M
+note: keeping build directory "/nix/var/nix/builds/nix-2639985-2507473633/build"
+error: hash mismatch in fixed-output derivation '/nix/store/phi3c556swxdlibkgs0qzf7p4l89g043-ms-python-vscode-python-envs.vsix.drv':
+         specified: sha256-V5anlwzLt0V08HsO6TCBIUPD3VPhyohg7YnSc/1++GE=
+            got:    sha256-V1JTjJo2dMfkZKxg0unQTCY2IxVEQ61Q6HuvrnBXkOM=
+```
+
+Seems to me that Microsoft replaced the VSIX being distributed, maybe because now a VSIX for another target architecture is distributed now when not mentioning a specific target architecture.
+
+Nonetheless this should be fixed by #527062, where the extension is updated and the correct architecture-dependent VSIX will be downloaded for Linux & Darwin x64 & arm64.
