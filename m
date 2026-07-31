@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab-tui: init at 0.8.4
-Date: Fri, 31 Jul 2026 16:57:38 +0000
-Message-ID: <547515.c5145417972@nixpkgs.nixlore.dev>
-In-Reply-To: <547515@nixpkgs.nixlore.dev>
-References: <547515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-esr-bin-unwrapped: 140.12.1esr -> 153.0.1esr
+Date: Fri, 31 Jul 2026 16:58:24 +0000
+Message-ID: <547453.merged.1785517104@nixpkgs.nixlore.dev>
+In-Reply-To: <547453@nixpkgs.nixlore.dev>
+References: <547453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547515#issuecomment-5145417972
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547453
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version [0.8.1](https://github.com/rcieri/glab-tui/releases/tag/v0.8.1) was released recently, mind updating this PR, @tomasriveral?
+Merged into master as 0f111e6fdecbd5b2eb21de77afb1e2fb0e7e69f9.
