@@ -1,21 +1,15 @@
-From: "SConaway" <SConaway@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtwebengine: fix darwin build
-Date: Thu, 30 Jul 2026 05:21:42 +0000
-Message-ID: <520445.c5126932958@nixpkgs.nixlore.dev>
-In-Reply-To: <520445@nixpkgs.nixlore.dev>
-References: <520445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] annot: init at 0.19.0
+Date: Fri, 31 Jul 2026 14:04:31 +0000
+Message-ID: <520338.c5143738512@nixpkgs.nixlore.dev>
+In-Reply-To: <520338@nixpkgs.nixlore.dev>
+References: <520338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520445#issuecomment-5126932958
-X-GitHub-Login: SConaway
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520338#issuecomment-5143738512
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While testing this PR stacked with #515997 to get a fully clean `qt6.qtwebengine` build on Darwin (for `jellyfin-desktop`), I hit one more failure: xcbuild's `xcrun` doesn't implement the real (proprietary) Metal shader compiler, so QtWebEngine's Metal toolchain check always fails at configure time. The build step that actually invokes it (ANGLE's internal shader precompilation) is already disabled elsewhere in `postPatch`, so it's safe to just report the toolchain as present and let configure proceed.
-
-I've filed that as a separate fix here: #547302
-
-With all three of these stacked, `qt6.qtwebengine` and its reverse dependencies build successfully on aarch64-darwin — ran `nixpkgs-review` with no new failures beyond pre-existing, unrelated ones (details in #547302).
-
-Just wanted to chime in and say that your fix is still needed based on `master` from yesterday.
+I would still like this to be packaged in nixpkgs and would support that getting merged. Would you reconsider adding it here?
