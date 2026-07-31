@@ -1,47 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] context7-mcp: 3.2.4 -> 3.2.5
-Date: Fri, 31 Jul 2026 15:38:00 +0000
-Message-ID: <547807.patch.dfd5f86ddd92@nixpkgs.nixlore.dev>
-In-Reply-To: <547807@nixpkgs.nixlore.dev>
-References: <547807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dioxus-cli: 0.7.9 -> 0.7.10
+Date: Fri, 31 Jul 2026 15:38:43 +0000
+Message-ID: <547793.c5144681946@nixpkgs.nixlore.dev>
+In-Reply-To: <547793@nixpkgs.nixlore.dev>
+References: <547793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547807/commits/dfd5f86ddd92c6cc5f1b749cf485d87c646540ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547793#issuecomment-5144681946
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/context7-mcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/context7-mcp/package.nix b/pkgs/by-name/co/context7-mcp/package.nix
-index de7b52ea5a8e..3f048ce4adf1 100644
---- a/pkgs/by-name/co/context7-mcp/package.nix
-+++ b/pkgs/by-name/co/context7-mcp/package.nix
-@@ -18,13 +18,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "context7-mcp";
--  version = "3.2.4";
-+  version = "3.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "upstash";
-     repo = "context7";
-     tag = "${tag-prefix}@${finalAttrs.version}";
--    hash = "sha256-Ea281W/CT/TfFNFMKV7xQzXnMo/25mCAB/Gs9ofyUU4=";
-+    hash = "sha256-BqssEX4AcqOJJRe4H0ChbpCJE2Zw1TsOdL7sqc8kv2s=";
-   };
- 
-   nativeBuildInputs = [
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-F1A0y4uZczVqzce0FfugCaU5Y2qqMZQXy7T6oqlgkbA=";
-+    hash = "sha256-yFppXHv3sBcS8YYERYLTuRPw2jmhi1G+taiPVH1Vix4=";
-   };
- 
-   buildPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547793`
+Commit: `7ed6b9d5d439bea8ecf1bdea4f133ae957d446d0`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dioxus-cli
+- kopuz
