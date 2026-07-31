@@ -1,58 +1,27 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: add cairo support
-Date: Fri, 31 Jul 2026 17:42:20 +0000
-Message-ID: <547846.patch.274a0a236163@nixpkgs.nixlore.dev>
-In-Reply-To: <547846@nixpkgs.nixlore.dev>
-References: <547846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 29.37.0 -> 30.4.0
+Date: Fri, 31 Jul 2026 17:43:46 +0000
+Message-ID: <547845.c5145836119@nixpkgs.nixlore.dev>
+In-Reply-To: <547845@nixpkgs.nixlore.dev>
+References: <547845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547846/commits/274a0a236163014722fc0f2b647d6f61b9ecfdac
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547845#issuecomment-5145836119
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/generic.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index db956cc3f614..451df09be0e3 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -54,6 +54,7 @@
-   withBs2b ? withFullDeps, # bs2b DSP library
-   withBzlib ? withHeadlessDeps,
-   withCaca ? withFullDeps, # Textual display (ASCII art)
-+  withCairo ? withFullDeps && lib.versionAtLeast version "8.1", # drawing via vgs
-   withCdio ? withFullDeps && withGPL, # Audio CD grabbing
-   withCelt ? withFullDeps, # CELT decoder
-   withChromaprint ? withFullDeps, # Audio fingerprinting
-@@ -251,6 +252,7 @@
-   aribb24,
-   avisynthplus,
-   bzip2,
-+  cairo,
-   celt,
-   chromaprint,
-   codec2,
-@@ -609,6 +611,11 @@ stdenv.mkDerivation (
-       (enableFeature withBs2b "libbs2b")
-       (enableFeature withBzlib "bzlib")
-       (enableFeature withCaca "libcaca")
-+    ]
-+    ++ optionals (versionAtLeast version "8.1") [
-+      (enableFeature withCairo "cairo")
-+    ]
-+    ++ [
-       (enableFeature withCdio "libcdio")
-       (enableFeature withCelt "libcelt")
-       (enableFeature withChromaprint "chromaprint")
-@@ -855,6 +862,7 @@ stdenv.mkDerivation (
-       ++ optionals withBs2b [ libbs2b ]
-       ++ optionals withBzlib [ bzip2 ]
-       ++ optionals withCaca [ libcaca ]
-+      ++ optionals withCairo [ cairo ]
-       ++ optionals withCdio [
-         libcdio
-         libcdio-paranoia
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547845`
+Commit: `ca4b74c104bbcba9416c334e4d92f265034a9bad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oh-my-posh
