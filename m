@@ -1,42 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helmfile: 1.7.1 -> 1.7.2
-Date: Fri, 31 Jul 2026 21:30:00 +0000
-Message-ID: <547902.patch.e5d00430c6a6@nixpkgs.nixlore.dev>
-In-Reply-To: <547902@nixpkgs.nixlore.dev>
-References: <547902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mujoco: 3.10.0 -> 3.11.0
+Date: Fri, 31 Jul 2026 21:31:25 +0000
+Message-ID: <547885.c5147643779@nixpkgs.nixlore.dev>
+In-Reply-To: <547885@nixpkgs.nixlore.dev>
+References: <547885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547902/commits/e5d00430c6a6ada16a19249caeb92ced937dc4ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547885#issuecomment-5147643779
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/helmfile/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/he/helmfile/package.nix b/pkgs/by-name/he/helmfile/package.nix
-index 58ac8ea7137f..4684f886c89e 100644
---- a/pkgs/by-name/he/helmfile/package.nix
-+++ b/pkgs/by-name/he/helmfile/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "helmfile";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "helmfile";
-     repo = "helmfile";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-RfhOc/iraWHdccKE5rp7WR5s9HhLOmxtSe1SZXy2UMI=";
-+    hash = "sha256-B9peVIqI2DveyWzVo+oXtsW8WLq7COk/2RrUjf2XX0w=";
-   };
- 
--  vendorHash = "sha256-Q+G4G27hwT+zravktjk+mU0VC3OlS9zqXwclwACG9B0=";
-+  vendorHash = "sha256-LBp+UASFNctJ0iclgNk3OlIumifG5jV6sllExwCvp1g=";
- 
-   proxyVendor = true; # darwin/linux hash mismatch
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547885`
+Commit: `0529d56f015c0a8a1d0da8d252921b1c04872d2b`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- python313Packages.torchrl
+
+  :white_check_mark: 15 packages built:
+
+- mujoco
+- python313Packages.ale-py
+- python313Packages.brax
+- python313Packages.dm-control
+- python313Packages.gymnasium
+- python313Packages.lerobot
+- python313Packages.minari
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.pettingzoo
+- python313Packages.shimmy
+- python313Packages.skrl
+- python313Packages.stable-baselines3
+- python313Packages.tianshou
+- python313Packages.vmas
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- python313Packages.torchrl
+
+  :white_check_mark: 15 packages built:
+
+- mujoco
+- python313Packages.ale-py
+- python313Packages.brax
+- python313Packages.dm-control
+- python313Packages.gymnasium
+- python313Packages.lerobot
+- python313Packages.minari
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.pettingzoo
+- python313Packages.shimmy
+- python313Packages.skrl
+- python313Packages.stable-baselines3
+- python313Packages.tianshou
+- python313Packages.vmas
