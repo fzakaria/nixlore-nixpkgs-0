@@ -1,27 +1,24 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "hideyosh1" <hideyosh1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-se: 0.1.4 -> 0.2.1
-Date: Fri, 31 Jul 2026 04:22:26 +0000
-Message-ID: <539100.c5139234543@nixpkgs.nixlore.dev>
-In-Reply-To: <539100@nixpkgs.nixlore.dev>
-References: <539100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.impatience: add hideyosh1 to maintainers
+Date: Fri, 31 Jul 2026 20:23:57 +0000
+Message-ID: <539465.rc3693161966@nixpkgs.nixlore.dev>
+In-Reply-To: <539465.rc3677194796@nixpkgs.nixlore.dev>
+References: <539465@nixpkgs.nixlore.dev> <539465.rc3677194796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539100#issuecomment-5139234543
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539465#discussion_r3693161966
+X-GitHub-Login: hideyosh1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -11179,6 +11179,13 @@
+>      github = "hibiday";
+>      githubId = 137286929;
+>    };
+> +  hideyosh1 = {
+> +    email = "penelope.zhong@proton.me";
+> +    keys = [ { fingerprint = "01E9 0D3E 815F 84CA 1003  E7D7 2F75 2D18 C2C1 7AF8"; } ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 539100 --include-pr 542332`
-Commit: `20a6a40ba84ce59b727bfe22dafa2a94235ba461`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- age-plugin-se
+should be keys.openpgp.org ?
