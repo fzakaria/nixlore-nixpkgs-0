@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.07.12.04 -> 26.07.27.01
-Date: Fri, 31 Jul 2026 05:32:16 +0000
-Message-ID: <547599.merged.1785475936@nixpkgs.nixlore.dev>
-In-Reply-To: <547599@nixpkgs.nixlore.dev>
-References: <547599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-update-notifier: init at 0.9.2
+Date: Fri, 31 Jul 2026 05:38:20 +0000
+Message-ID: <547638.rc3688289507@nixpkgs.nixlore.dev>
+In-Reply-To: <547638.patch.b1cf32646fd6@nixpkgs.nixlore.dev>
+References: <547638@nixpkgs.nixlore.dev> <547638.patch.b1cf32646fd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547599
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547638#discussion_r3688289507
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78ee0abaa454bc057b6e5623b188b9f4b87be24a.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+
+Change to this file should be made in a separate commit.
