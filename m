@@ -1,34 +1,16 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] linux_6_12: 6.12.97 -> 6.12.100
-Date: Fri, 31 Jul 2026 09:58:53 +0000
-Message-ID: <547701.patch.d59a7523bb44@nixpkgs.nixlore.dev>
-In-Reply-To: <547701@nixpkgs.nixlore.dev>
-References: <547701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kernel updates for 2026-07-30
+Date: Fri, 31 Jul 2026 09:58:54 +0000
+Message-ID: <547572.c5141665015@nixpkgs.nixlore.dev>
+In-Reply-To: <547572@nixpkgs.nixlore.dev>
+References: <547572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547701/commits/d59a7523bb44c32e60d35e4b4de262cc6d01f510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547572#issuecomment-5141665015
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 324efc5a8b33115f89dc8d3f699275fa56bd6206)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index a48c6b44f62e..433e8b828639 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
-         "lts": true
-     },
-     "6.12": {
--        "version": "6.12.97",
--        "hash": "sha256:0vswyjh91x52ay99mqrdfhwnvd6nnzv4hpncywk908njpfixzgbc",
-+        "version": "6.12.100",
-+        "hash": "sha256:147fvkpsa9n5gv207xyb6if0vmahmvpvrb2bfy32wj866i9p7yb7",
-         "lts": true
-     },
-     "6.18": {
+Successfully created backport PR for `staging-nixos-26.05`:
+- #547701
