@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quickemu: use architecture-specific UEFI firmware
-Date: Fri, 31 Jul 2026 02:43:06 +0000
-Message-ID: <543321.c5138641439@nixpkgs.nixlore.dev>
-In-Reply-To: <543321@nixpkgs.nixlore.dev>
-References: <543321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.clarabel: enable tests
+Date: Fri, 31 Jul 2026 07:07:11 +0000
+Message-ID: <543381.rc3688687387@nixpkgs.nixlore.dev>
+In-Reply-To: <543381.rc3686809870@nixpkgs.nixlore.dev>
+References: <543381@nixpkgs.nixlore.dev> <543381.rc3686809870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543321#issuecomment-5138641439
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543381#discussion_r3688687387
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/clarabel/default.nix b/pkgs/development/python-modules/clarabel/default.nix
+> @@ -41,21 +42,20 @@ buildPythonPackage rec {
+> [...]
+> -    runHook postCheck
+>    '';
+>  
+>    passthru.updateScript = nix-update-script { };
+>  
+>    meta = {
+> -    changelog = "https://github.com/oxfordcontrol/Clarabel.rs/releases/tag/v${version}/CHANGELOG.md";
+> +    changelog = "https://github.com/oxfordcontrol/Clarabel.rs/releases/tag/v${finalAttrs.version}/CHANGELOG.md";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7320
+What about this one?
