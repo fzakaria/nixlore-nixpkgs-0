@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] colloid-gtk-theme: revert removal and remove GTK2
-Date: Fri, 31 Jul 2026 18:32:57 +0000
-Message-ID: <547790.merged.1785522777@nixpkgs.nixlore.dev>
-In-Reply-To: <547790@nixpkgs.nixlore.dev>
-References: <547790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shelfmark: 1.3.4 -> 1.3.5
+Date: Fri, 31 Jul 2026 18:33:49 +0000
+Message-ID: <547859.c5146255556@nixpkgs.nixlore.dev>
+In-Reply-To: <547859@nixpkgs.nixlore.dev>
+References: <547859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547790
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547859#issuecomment-5146255556
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac9b0bfa073e2aa4495fe76495e2eca8de09b2cd.
+whoops, looks good
