@@ -1,17 +1,15 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "skiinganchor" <skiinganchor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bleachbit: 6.0.0 -> 6.0.2
-Date: Fri, 31 Jul 2026 14:22:59 +0000
-Message-ID: <547384.c5143914229@nixpkgs.nixlore.dev>
-In-Reply-To: <547384@nixpkgs.nixlore.dev>
-References: <547384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stirling-pdf: 2.10.1 -> 2.14.2
+Date: Fri, 31 Jul 2026 14:57:06 +0000
+Message-ID: <547458.c5144258188@nixpkgs.nixlore.dev>
+In-Reply-To: <547458@nixpkgs.nixlore.dev>
+References: <547458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547384#issuecomment-5143914229
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547458#issuecomment-5144258188
+X-GitHub-Login: skiinganchor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @DaVinci42 I got curious, how this was configured to have automatically created PRs? Is there some PR you made for it or some docs reference?
-
-@skiinganchor I found this link https://nix-community.github.io/nixpkgs-update/r-ryantm/
+@TomaSajt I believe this PR here should be backported. I was going to create a PR now and saw here. Version 2.10.1 does not run stable, I currently have random errors on PDF uploads/edits.
