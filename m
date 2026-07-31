@@ -1,28 +1,27 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "daneov" <daneov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stirling-pdf: 2.10.1 -> 2.14.2
-Date: Fri, 31 Jul 2026 08:40:18 +0000
-Message-ID: <547458.c5141008341@nixpkgs.nixlore.dev>
-In-Reply-To: <547458@nixpkgs.nixlore.dev>
-References: <547458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.kenjutu: init at 0.2.4
+Date: Fri, 31 Jul 2026 08:53:48 +0000
+Message-ID: <547493.rc3689247971@nixpkgs.nixlore.dev>
+In-Reply-To: <547493.rc3687210986@nixpkgs.nixlore.dev>
+References: <547493@nixpkgs.nixlore.dev> <547493.rc3687210986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547458#issuecomment-5141008341
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547493#discussion_r3689247971
+X-GitHub-Login: daneov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ke/kenjutu-kjn/package.nix b/pkgs/by-name/ke/kenjutu-kjn/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +in
+> +rustPlatform.buildRustPackage {
+> +  pname = "kenjutu-bin";
+> +  version = cargoToml.workspace.package.version;
+> +  inherit src;
+> +  cargoHash = "sha256-EQw7yRlz6lxwB4f1d0bNdHga1lmOJponfkK+2oqr1SA=";
+> +
+> +  # A requirement to execute the tests, as this tool uses  as a dependency by default
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 547458`
-Commit: `3089407463b41cc4d8d0fc7b72a178b453f55fa7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- stirling-pdf
-- stirling-pdf-desktop
+Thanks!
