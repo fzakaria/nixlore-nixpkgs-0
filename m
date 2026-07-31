@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah-unwrapped: 1.44.1 -> 1.45.0
-Date: Fri, 31 Jul 2026 07:35:48 +0000
-Message-ID: <547592.c5140501661@nixpkgs.nixlore.dev>
-In-Reply-To: <547592@nixpkgs.nixlore.dev>
-References: <547592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skopeo: 1.23.0 -> 1.24.0
+Date: Fri, 31 Jul 2026 07:35:49 +0000
+Message-ID: <547608.c5140501815@nixpkgs.nixlore.dev>
+In-Reply-To: <547608@nixpkgs.nixlore.dev>
+References: <547608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547592#issuecomment-5140501661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547608#issuecomment-5140501815
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
