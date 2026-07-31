@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LordMZTE" <LordMZTE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.146 -> 3.1.147
-Date: Fri, 31 Jul 2026 19:51:14 +0000
-Message-ID: <547876.c5146874990@nixpkgs.nixlore.dev>
-In-Reply-To: <547876@nixpkgs.nixlore.dev>
-References: <547876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotatui: 0.40.2 -> 0.40.3
+Date: Fri, 31 Jul 2026 19:54:38 +0000
+Message-ID: <547872.c5146904764@nixpkgs.nixlore.dev>
+In-Reply-To: <547872@nixpkgs.nixlore.dev>
+References: <547872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547876#issuecomment-5146874990
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547872#issuecomment-5146904764
+X-GitHub-Login: LordMZTE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 547876`
-Commit: `6b930ca5e07a7ddac0276026c7e8caf5d79bddab`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.tencentcloud-sdk-python
-- python314Packages.tencentcloud-sdk-python
+Any reason we didn't just wait for the bot to auto-update this package?
