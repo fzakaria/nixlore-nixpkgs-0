@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos-container: set pname and version"
-Date: Fri, 31 Jul 2026 06:49:48 +0000
-Message-ID: <547649.merged.1785480588@nixpkgs.nixlore.dev>
-In-Reply-To: <547649@nixpkgs.nixlore.dev>
-References: <547649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah-unwrapped: 1.44.1 -> 1.45.0
+Date: Fri, 31 Jul 2026 06:50:01 +0000
+Message-ID: <547592.r4826131524@nixpkgs.nixlore.dev>
+In-Reply-To: <547592@nixpkgs.nixlore.dev>
+References: <547592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547649
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547592#pullrequestreview-4826131524
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 3f50310a736e4e954194338709c3ad75c50acc20.
+Approved.
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
