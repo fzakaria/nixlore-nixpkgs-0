@@ -1,49 +1,36 @@
-From: "bubylou" <bubylou@users.noreply.github.com>
+From: "Nicholas Malcolm" <bubylou@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_vintagestory:_1.22.5_=E2=86=92_1.22.6?=
-Date: Fri, 31 Jul 2026 16:04:54 +0000
-Message-ID: <547815@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_vintagestory:_1.22.5_=E2=86=92_1.22.6?=
+Date: Fri, 31 Jul 2026 16:04:55 +0000
+Message-ID: <547815.patch.13f693e65bc8@nixpkgs.nixlore.dev>
+In-Reply-To: <547815@nixpkgs.nixlore.dev>
+References: <547815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547815/commits/13f693e65bc8de342c2679a16be76cf5a3b6da13
 X-GitHub-Login: bubylou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://www.vintagestory.at/blog.html/news/v1226-server-safety-patch-2-r448/)
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547815
-base-commit: fb91e96274ed8adc1fb187d586ea9c097b8268e7
+ pkgs/by-name/vi/vintagestory/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
+index 8aff7773f6f1..a4d9d31c98c9 100644
+--- a/pkgs/by-name/vi/vintagestory/package.nix
++++ b/pkgs/by-name/vi/vintagestory/package.nix
+@@ -27,11 +27,11 @@ assert waylandSupport -> libxkbcommon != null;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vintagestory";
+-  version = "1.22.5";
++  version = "1.22.6";
+ 
+   src = fetchurl {
+     url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${finalAttrs.version}.tar.gz";
+-    hash = "sha256-ozpjsnqJKFdzKeJuOSuurYN8UEvLrBw17quGZeMN8PY=";
++    hash = "sha256-xJPyaYklEq2BeUX9+7hNPI6WC6ibcQDS+sKeqKYSh3A=";
+   };
+ 
+   __structuredAttrs = true;
