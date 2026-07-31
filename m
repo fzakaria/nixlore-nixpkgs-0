@@ -1,15 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devin-cli: 3000.2.17 -> 3000.3.22
-Date: Fri, 31 Jul 2026 18:30:04 +0000
-Message-ID: <547862.c5146223928@nixpkgs.nixlore.dev>
-In-Reply-To: <547862@nixpkgs.nixlore.dev>
-References: <547862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shelfmark: 1.3.4 -> 1.3.5
+Date: Fri, 31 Jul 2026 18:32:29 +0000
+Message-ID: <547859.c5146243429@nixpkgs.nixlore.dev>
+In-Reply-To: <547859@nixpkgs.nixlore.dev>
+References: <547859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547862#issuecomment-5146223928
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547859#issuecomment-5146243429
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547859`
+Commit: `9bf6aadfffcf687321a535edd937295647eb2a51`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shelfmark
