@@ -1,22 +1,15 @@
-From: "Fijxu" <Fijxu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ahk_x11: pin crystal version to crystal_1_19
-Date: Fri, 31 Jul 2026 20:36:19 +0000
-Message-ID: <547580.rc3693220348@nixpkgs.nixlore.dev>
-In-Reply-To: <547580.rc3688211701@nixpkgs.nixlore.dev>
-References: <547580@nixpkgs.nixlore.dev> <547580.rc3688211701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlflow: 3.14.0 -> 3.15.0
+Date: Fri, 31 Jul 2026 20:36:35 +0000
+Message-ID: <547715.merged.1785530195@nixpkgs.nixlore.dev>
+In-Reply-To: <547715@nixpkgs.nixlore.dev>
+References: <547715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547580#discussion_r3693220348
-X-GitHub-Login: Fijxu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547715
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ah/ahk_x11/package.nix b/pkgs/by-name/ah/ahk_x11/package.nix
-> @@ -24,6 +24,7 @@
->  let
->    pname = "ahk_x11";
->    version = "1.0.7";
-> +  crystal = crystal_1_19;
-
-@UlyssesZh Done ;)
+Merged into master as 1c212adb0e3087ab0559254b49f72b5f7b7ec597.
