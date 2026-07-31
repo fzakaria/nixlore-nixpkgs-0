@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] xmp: 4.3.0 -> 4.3.1
-Date: Fri, 31 Jul 2026 01:01:18 +0000
-Message-ID: <547606.patch.552c38cf75f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] xmp: add meta.changelog
+Date: Fri, 31 Jul 2026 01:01:19 +0000
+Message-ID: <547606.patch.565807799d11@nixpkgs.nixlore.dev>
 In-Reply-To: <547606@nixpkgs.nixlore.dev>
 References: <547606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547606/commits/552c38cf75f6328a2db99b3e3a18e28a07a85e00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547606/commits/565807799d11c78b6c2b967d3ff5dd5cfd3ea831
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xm/xmp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xm/xmp/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/xm/xmp/package.nix b/pkgs/by-name/xm/xmp/package.nix
-index 967bf1989869..3e67aa908baa 100644
+index 3e67aa908baa..ed3afd8de515 100644
 --- a/pkgs/by-name/xm/xmp/package.nix
 +++ b/pkgs/by-name/xm/xmp/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xmp";
--  version = "4.3.0";
-+  version = "4.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "libxmp";
-     repo = "xmp-cli";
-     rev = "${pname}-${version}";
--    hash = "sha256-bHepVTkh7Gu8ea/WW5bY7zTiqYWpENlsPqsMV+4WVT4=";
-+    hash = "sha256-vy1e/d70c2sMOBEPfAdaPrUQ77BQDJkUNwE9BCFIXeg=";
-   };
- 
-   nativeBuildInputs = [
+@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Extended module player";
+     homepage = "https://xmp.sourceforge.net/";
++    changelog = "https://github.com/libxmp/xmp-cli/blob/${src.rev}/Changelog";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.unix;
+     mainProgram = "xmp";
