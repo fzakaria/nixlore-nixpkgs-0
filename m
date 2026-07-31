@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eww: 0.6.0-unstable-2026-07-05 -> 0.6.0-unstable-2026-07-17
-Date: Fri, 31 Jul 2026 09:05:14 +0000
-Message-ID: <547690.patch.12b75ed49c5e@nixpkgs.nixlore.dev>
-In-Reply-To: <547690@nixpkgs.nixlore.dev>
-References: <547690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos-build-vms: set pname and version"
+Date: Fri, 31 Jul 2026 09:09:00 +0000
+Message-ID: <547687.merged.1785488940@nixpkgs.nixlore.dev>
+In-Reply-To: <547687@nixpkgs.nixlore.dev>
+References: <547687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547690/commits/12b75ed49c5ea827aa6d1bb722d855bc1ad0333b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547687
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ew/eww/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
-index 3b60609fb638..6c618177c6f3 100644
---- a/pkgs/by-name/ew/eww/package.nix
-+++ b/pkgs/by-name/ew/eww/package.nix
-@@ -15,13 +15,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "eww";
--  version = "0.6.0-unstable-2026-07-05";
-+  version = "0.6.0-unstable-2026-07-17";
- 
-   src = fetchFromGitHub {
-     owner = "elkowar";
-     repo = "eww";
--    rev = "4ded06345553e4c2bcf8179fc7438e53c5e54d89";
--    hash = "sha256-fnI8XgBowMxs/j9FGf+pQI2U8YjN8pTRqkVmFm8PBHE=";
-+    rev = "48f5aa8b379adf29da0b0bb9ca04164f65d8bdaa";
-+    hash = "sha256-qctOkZtSvJPx3Gv/BaZE6oZ6qSl7/VGWuUkIVfp3IOw=";
-   };
- 
-   cargoHash = "sha256-Kf99eojqXvdbZ3eRS8GBgyLYNpZKJGIJtsOsvhhSVDk=";
+Merged into staging-nixos as 151fa4958b4bc7c355883ec6b74a4581bc5b19b1.
