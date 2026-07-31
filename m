@@ -1,12 +1,12 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] colloid-gtk-theme: revert removal and remove GTK2
-Date: Fri, 31 Jul 2026 16:34:51 +0000
-Message-ID: <547790.r4830393803@nixpkgs.nixlore.dev>
-In-Reply-To: <547790@nixpkgs.nixlore.dev>
-References: <547790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yaru-theme: revert removal and remove gtk-engine-murrine dependency
+Date: Fri, 31 Jul 2026 16:35:12 +0000
+Message-ID: <547796.r4830396468@nixpkgs.nixlore.dev>
+In-Reply-To: <547796@nixpkgs.nixlore.dev>
+References: <547796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547790#pullrequestreview-4830393803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547796#pullrequestreview-4830396468
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
