@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi-ffmpeg-codecs: drop sarahec as maintainer
-Date: Fri, 31 Jul 2026 07:08:17 +0000
-Message-ID: <547653.r4826245022@nixpkgs.nixlore.dev>
-In-Reply-To: <547653@nixpkgs.nixlore.dev>
-References: <547653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skopeo: 1.23.0 -> 1.24.0
+Date: Fri, 31 Jul 2026 07:11:38 +0000
+Message-ID: <547608.r4826264882@nixpkgs.nixlore.dev>
+In-Reply-To: <547608@nixpkgs.nixlore.dev>
+References: <547608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547653#pullrequestreview-4826245022
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547608#pullrequestreview-4826264882
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
