@@ -1,34 +1,49 @@
-From: "Jeremy Fleischman" <me@jfly.fyi>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbcl: drop unused hash for version 2.4.10
-Date: Fri, 31 Jul 2026 17:53:42 +0000
-Message-ID: <547849.patch.32c5219625f7@nixpkgs.nixlore.dev>
-In-Reply-To: <547849@nixpkgs.nixlore.dev>
-References: <547849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redmine: Update rails to 8.1.3.1
+Date: Fri, 31 Jul 2026 17:54:14 +0000
+Message-ID: <547850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547849/commits/32c5219625f77d932f294a456aba12cf7f85ec59
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547850
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`stumpwm` stopped using this in
-346f25967b4ec3c4799371466f832785b8297525. We removed `sbcl_2_4_10` from
-`pkgs/top-level/all-packages.nix`, but forgot to remove this orphaned hash.
----
- pkgs/development/compilers/sbcl/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Fixes CVE-2026-66066.
 
-diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
-index 3289dd72f3ab..2af4de8074ab 100644
---- a/pkgs/development/compilers/sbcl/default.nix
-+++ b/pkgs/development/compilers/sbcl/default.nix
-@@ -28,8 +28,6 @@ let
-   versionMap = {
-     # Necessary for Nyxt
-     "2.4.6".sha256 = "sha256-pImQeELa4JoXJtYphb96VmcKrqLz7KH7cCO8pnw/MJE=";
--    # Necessary for stumpwm
--    "2.4.10".sha256 = "sha256-zus5a2nSkT7uBIQcKva+ylw0LOFGTD/j5FPy3hDF4vg=";
-     # By unofficial and very loose convention we keep the latest version of
-     # SBCL, and the previous one in case someone quickly needs to roll back.
-     "2.6.5".sha256 = "sha256-kex19kclLtbmrq6bGhP0fHxs/ZtoSI3Gnxpv6lrMtEA=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547850
+base-commit: 7e402353a0da675f513252149d3be9d05271d0bd
