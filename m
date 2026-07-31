@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.96.0 -> 2.97.0
-Date: Fri, 31 Jul 2026 09:50:17 +0000
-Message-ID: <547663.c5141593136@nixpkgs.nixlore.dev>
-In-Reply-To: <547663@nixpkgs.nixlore.dev>
-References: <547663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kernel updates for 2026-07-30
+Date: Fri, 31 Jul 2026 09:50:56 +0000
+Message-ID: <547572.r4827407209@nixpkgs.nixlore.dev>
+In-Reply-To: <547572@nixpkgs.nixlore.dev>
+References: <547572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547663#issuecomment-5141593136
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547572#pullrequestreview-4827407209
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #547699
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
