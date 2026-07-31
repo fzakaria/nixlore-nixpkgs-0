@@ -1,15 +1,15 @@
-From: "datbtw" <datbtw@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx5-with-addons fails to bundle lib/fcitx5/*.so from single-output addon packages (e.g. fcitx5-lotus)
-Date: Fri, 31 Jul 2026 01:24:16 +0000
-Message-ID: <546972.closed.1785461056@nixpkgs.nixlore.dev>
-In-Reply-To: <546972@nixpkgs.nixlore.dev>
-References: <546972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stalwart_0_16: update server and webui, simplify spam-filter package
+Date: Fri, 31 Jul 2026 01:27:23 +0000
+Message-ID: <546624.merged.1785461243@nixpkgs.nixlore.dev>
+In-Reply-To: <546624@nixpkgs.nixlore.dev>
+References: <546624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546972
-X-GitHub-Login: datbtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546624
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as b2c0db3e11f3b19f8ab9982bad0359093436be07.
