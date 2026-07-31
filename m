@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-hass-agent: 14.14.1 -> 14.15.0
-Date: Fri, 31 Jul 2026 07:12:53 +0000
-Message-ID: <547657.patch.11c0c89693eb@nixpkgs.nixlore.dev>
-In-Reply-To: <547657@nixpkgs.nixlore.dev>
-References: <547657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah-unwrapped: 1.44.1 -> 1.45.0
+Date: Fri, 31 Jul 2026 07:13:22 +0000
+Message-ID: <547592.r4826274231@nixpkgs.nixlore.dev>
+In-Reply-To: <547592@nixpkgs.nixlore.dev>
+References: <547592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547657/commits/11c0c89693eba12fbac8e4fddb3ae4a6328fdaa3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547592#pullrequestreview-4826274231
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-hass-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/go-hass-agent/package.nix b/pkgs/by-name/go/go-hass-agent/package.nix
-index e72c7b6b8270..f39e27906e2b 100644
---- a/pkgs/by-name/go/go-hass-agent/package.nix
-+++ b/pkgs/by-name/go/go-hass-agent/package.nix
-@@ -9,16 +9,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "go-hass-agent";
--  version = "14.14.1";
-+  version = "14.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "joshuar";
-     repo = "go-hass-agent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-s5kzxzyfNGK57MtusjEjcm0Gn75Wu8vfwJEIaVz7m20=";
-+    hash = "sha256-5x9SNfqzUltN0bXQJ/6iMbW2TBbX2OF2MuZOzC1Wjn4=";
-   };
- 
--  vendorHash = "sha256-ZiLYnEcugciobjAchzJZNQrE3G11ehf3vi6cIMxZiTQ=";
-+  vendorHash = "sha256-8aEpjky5v6RlKOevphK0oetUpMvGJ5OhnRekFr3nhoE=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
