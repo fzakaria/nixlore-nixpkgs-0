@@ -1,61 +1,15 @@
-From: "blackxored" <blackxored@users.noreply.github.com>
+From: "voidlily" <voidlily@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_signal-desktop_8.15.0_=E2=86=92_8.18.0+_(darwin?= =?utf-8?q?,_stable)?=
-Date: Fri, 31 Jul 2026 01:47:36 +0000
-Message-ID: <547610@nixpkgs.nixlore.dev>
+Subject: Re: firefox: graphical corruption on unstable
+Date: Fri, 31 Jul 2026 02:00:41 +0000
+Message-ID: <547568.c5138381064@nixpkgs.nixlore.dev>
+In-Reply-To: <547568@nixpkgs.nixlore.dev>
+References: <547568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547610
-X-GitHub-Login: blackxored
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547568#issuecomment-5138381064
+X-GitHub-Login: voidlily
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (26.05)
-
-### Package name
-
-signal-desktop
-
-### Upstream version
-
-8.21.0
-
-### Nixpkgs version
-
-8.18.0
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-For some reason, nixpkgs-26.05-darwin is stuck with signal 8.15.0 which is not an usable version.
-
-### Notify maintainers
-
-@eclairevoyant @iamanaws @marcin-serwin @teutat3s
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/547610
+I wouldn't have even thought to check that, I had enabled that setting years ago when I remember it being required for hardware video decoding. Reset `gfx.webrender.compositor` and `gfx.webrender.compositor.force-enabled` to the default values (false in my case) and the issue seems to have resolved itself. Looking to be an upstream issue after all.
