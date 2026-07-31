@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sage: sage-tests take too long to run (24+ hrs) on aarch64-darwin
-Date: Fri, 31 Jul 2026 11:49:27 +0000
-Message-ID: <545650.c5142549109@nixpkgs.nixlore.dev>
-In-Reply-To: <545650@nixpkgs.nixlore.dev>
-References: <545650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socalabs-sn76489: 1.1.5 -> 1.1.7
+Date: Fri, 31 Jul 2026 13:38:45 +0000
+Message-ID: <545838.c5143486976@nixpkgs.nixlore.dev>
+In-Reply-To: <545838@nixpkgs.nixlore.dev>
+References: <545838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545650#issuecomment-5142549109
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545838#issuecomment-5143486976
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Feyorsh Sorry to ping you again, but did you end up having to debug Singular docbuilding failures when you fixed Sage on Darwin? If so, would you have any tips? I've done it on x86_64-linux, but I don't have a Mac.
+@NixOS/nixpkgs-merge-bot merge
