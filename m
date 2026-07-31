@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: fix evaluation error
-Date: Fri, 31 Jul 2026 03:08:07 +0000
-Message-ID: <547420.merged.1785467287@nixpkgs.nixlore.dev>
-In-Reply-To: <547420@nixpkgs.nixlore.dev>
-References: <547420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2026-07-20 -> 0-unstable-2026-07-29
+Date: Fri, 31 Jul 2026 03:18:29 +0000
+Message-ID: <547520.merged.1785467909@nixpkgs.nixlore.dev>
+In-Reply-To: <547520@nixpkgs.nixlore.dev>
+References: <547520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547420
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547520
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44216224061a71806f29d79d221f184431a7760e.
+Merged into master as 62e6753aa7db08e2ed00153a59dcb14ce2f879fc.
