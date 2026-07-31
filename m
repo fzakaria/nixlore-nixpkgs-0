@@ -1,43 +1,24 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-red: 5.0.2 -> 5.0.4
-Date: Fri, 31 Jul 2026 03:21:23 +0000
-Message-ID: <547620.patch.e88973b303a7@nixpkgs.nixlore.dev>
-In-Reply-To: <547620@nixpkgs.nixlore.dev>
-References: <547620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ejabberd: 26.04 -> 26.07
+Date: Fri, 31 Jul 2026 03:26:13 +0000
+Message-ID: <547621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547620/commits/e88973b303a74654eae3160253cc70e280087a5a
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/node-red/node-red/blob/5.0.4/CHANGELOG.md
----
- pkgs/by-name/no/node-red/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #547482.
 
-diff --git a/pkgs/by-name/no/node-red/package.nix b/pkgs/by-name/no/node-red/package.nix
-index e7298b41e598..4691d09697c9 100644
---- a/pkgs/by-name/no/node-red/package.nix
-+++ b/pkgs/by-name/no/node-red/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage rec {
-   pname = "node-red";
--  version = "5.0.2";
-+  version = "5.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "node-red";
-     repo = "node-red";
-     tag = version;
--    hash = "sha256-NpIihU6AFirSIrhIkOfgx6DNafWxYx0SGPoLRnJeaxs=";
-+    hash = "sha256-pFjo5Cm7PCVswqTRlQEQKVXzPq3Of7PItBJkUU2iiAs=";
-   };
- 
--  npmDepsHash = "sha256-5NrULJLeq6gj9XB0bVHp95ZtaUqEuCbI2LZsRLUMFG4=";
-+  npmDepsHash = "sha256-ETppuZGzAZ4w9WFY3ppmBNNXv22+ScFmHEqU89NKXqI=";
- 
-   postPatch =
-     let
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547621
+base-commit: 0cf1b4f2c3ebd28764715903b078119e2ab4bc1c
