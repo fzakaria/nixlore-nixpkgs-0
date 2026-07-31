@@ -1,53 +1,51 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.temperusb: migrate to pyproject
-Date: Fri, 31 Jul 2026 14:30:29 +0000
-Message-ID: <547772.c5143985740@nixpkgs.nixlore.dev>
-In-Reply-To: <547772@nixpkgs.nixlore.dev>
-References: <547772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ffmpeg: add optional support for mpeg-h decoding
+Date: Fri, 31 Jul 2026 14:33:00 +0000
+Message-ID: <547782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547772#issuecomment-5143985740
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547782
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Can be tested with this [file](https://github.com/Fraunhofer-IIS/mpegh-test-content/raw/refs/heads/main/TRI_Fileset_17_514H_D1_D2_D3_O1_24bit1080p50.mp4?download=) and the following command:
+```bash
+ffplay -ch_layout stereo ./TRI_Fileset_17_514H_D1_D2_D3_O1_24bit1080p50.mp4
+```
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 547772`
-Commit: [`40d5028867a928087a2aff6269e48c9de16c6ba7`](https://github.com/NixOS/nixpkgs/commit/40d5028867a928087a2aff6269e48c9de16c6ba7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40d5028867a928087a2aff6269e48c9de16c6ba7..pull/547772/head))
-Merge: [`88e1c5d9eb874b0ad1fea1548a035d2c175f75be`](https://github.com/NixOS/nixpkgs/commit/88e1c5d9eb874b0ad1fea1548a035d2c175f75be)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/30638004265/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.temperusb
-- python314Packages.temperusb
-- tests.home-assistant-components.temper
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.temperusb
-- python314Packages.temperusb
-- tests.home-assistant-components.temper
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.temperusb
-- python314Packages.temperusb
+GitHub: https://github.com/NixOS/nixpkgs/pull/547782
+base-commit: 457ecb6aed7f7def3c565f3d8cff2c0540469733
