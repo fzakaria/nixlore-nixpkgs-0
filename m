@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.{qscintilla,pyqt6-qscintilla}: update attribute name and pname to match python metadata
-Date: Fri, 31 Jul 2026 08:23:24 +0000
-Message-ID: <544955.r4826744615@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2026 08:25:29 +0000
+Message-ID: <544955.c5140883205@nixpkgs.nixlore.dev>
 In-Reply-To: <544955@nixpkgs.nixlore.dev>
 References: <544955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544955#pullrequestreview-4826744615
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544955#issuecomment-5140883205
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Great thanks for all reviews of this PR.
