@@ -1,48 +1,49 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.three-merge: migrate to pyproject
-Date: Fri, 31 Jul 2026 14:20:24 +0000
-Message-ID: <547776.patch.cdb28fe5f46e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.three-merge: modernize
+Date: Fri, 31 Jul 2026 14:20:25 +0000
+Message-ID: <547776.patch.5c1c2a4250d7@nixpkgs.nixlore.dev>
 In-Reply-To: <547776@nixpkgs.nixlore.dev>
 References: <547776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547776/commits/cdb28fe5f46ef0b7147de0477f9f52f161cb7508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547776/commits/5c1c2a4250d76734e12c671745910613daa95b14
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/three-merge/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/three-merge/default.nix            | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/three-merge/default.nix b/pkgs/development/python-modules/three-merge/default.nix
-index c4df05cf3d58..49e87ae61b87 100644
+index 49e87ae61b87..c6279b9d9226 100644
 --- a/pkgs/development/python-modules/three-merge/default.nix
 +++ b/pkgs/development/python-modules/three-merge/default.nix
-@@ -2,20 +2,23 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
+@@ -6,14 +6,17 @@
    diff-match-patch,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "three-merge";
    version = "0.1.1";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit pname version;
-     sha256 = "0w6rv7rv1zm901wbjkmm6d3vkwyf3csja9p37bb60mar8khszxk0";
+-    inherit pname version;
+-    sha256 = "0w6rv7rv1zm901wbjkmm6d3vkwyf3csja9p37bb60mar8khszxk0";
++    pname = "three-merge";
++    inherit (finalAttrs) version;
++    hash = "sha256-YPav4URZVWDWOuMmJTUbzvO5RzO1Trl4AKn+sPPZ2XA=";
    };
  
--  propagatedBuildInputs = [ diff-match-patch ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ diff-match-patch ];
- 
-   pythonImportsCheck = [ "three_merge" ];
- 
+   build-system = [ setuptools ];
+@@ -28,4 +31,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
