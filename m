@@ -1,172 +1,110 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "patsoffice" <patsoffice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sentence-transformers: 5.4.1 -> 5.6.1
-Date: Fri, 31 Jul 2026 23:07:25 +0000
-Message-ID: <544940.c5148206862@nixpkgs.nixlore.dev>
-In-Reply-To: <544940@nixpkgs.nixlore.dev>
-References: <544940@nixpkgs.nixlore.dev>
+Subject: Re: freeCAD: Crash on launch
+Date: Fri, 31 Jul 2026 23:15:12 +0000
+Message-ID: <544607.c5148244093@nixpkgs.nixlore.dev>
+In-Reply-To: <544607@nixpkgs.nixlore.dev>
+References: <544607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544940#issuecomment-5148206862
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544607#issuecomment-5148244093
+X-GitHub-Login: patsoffice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Claude just helped me root-cause this (and I'm pretty sure I hit this with 1.0 on a Mac but my memory is a bit hazy here).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The expat crash reported in this thread isn't a Python 3.14 bug (it's **`coin3d` exporting a vendored copy of expat 2.2.10 that interposes on the real expat 2.8.2**). Python 3.14 only exposes it. The fix is one line in `coin3d` and pinning `python313` is treating the symptom.
 
-Command: `nixpkgs-review pr 544940`
-Commit: `9bee9265dea67c6b6f762183044b1b70b5ab191a`
+### Root cause
 
----
-### `x86_64-linux`
+Coin bundles expat 2.2.10 under `src/xml/expat` and exports all of its `XML_*` symbols from `libCoin.so`:
+```
+$ nm -D --defined-only libCoin.so.80 | grep -c ' T XML_'
+66
+$ strings -a libCoin.so.80 | grep '^expat_2'
+expat_2.2.10
+$ nm -D --defined-only libexpat.so.1 | grep -c ' T XML_'      # real expat 2.8.2
+72
+```
+Coin's 2.2.10 copy has `XML_ParserCreate_MM` and `XML_SetHashSalt`, but **not** `XML_SetHashSalt16Bytes` (that symbol is new in expat 2.8.0).
 
-  :x: 6 packages failed to build:
+`libCoin` appears earlier in FreeCAD's breadth-first link map (`freecad` > `libFreeCADGui` > `libCoin`) than the real `libexpat` does, since the latter only arrives indirectly via `libQt6Gui` > `libfontconfig` > `libexpat`. So Coin wins every `XML_*` lookup it defines and expat 2.8.2 only gets consulted for the symbols Coin lacks.
 
-- python313Packages.crawl4ai
-- python313Packages.daft
-- python314Packages.crawl4ai
-- python314Packages.daft
-- vectorcode
-- vimPlugins.vectorcode-nvim
+CPython 3.14's `_elementtree` was built against expat >= 2.8 and calls both, via the `pyexpat` capsule:
+```
+# _elementtree_XMLParser___init__
+call *0x40(%rax)     > XML_ParserCreate_MM        > binds to Coin's 2.2.10
+...
+mov  0x61cf(%rip),%rsi          # &_Py_HashSecret
+call *0xd8(%rcx)     > XML_SetHashSalt16Bytes     > not in Coin, falls through to 2.8.2
+```
+So a parser allocated with 2.2.10's smaller `XML_ParserStruct` is handed to 2.8.2 code, which reads field `+0x3a8` past the end of the allocation:
+```
+000000000000a330 <XML_SetHashSalt16Bytes>:
+    a330:  test   %rdi,%rdi
+    a333:  je     a3d0                     # parser NULL check — passes
+    a339:  test   %rsi,%rsi
+    a33c:  je     a3d0                     # salt NULL check — passes
+    a350:  mov    %rdi,%rax
+    a353:  mov    0x3a8(%rdi),%rdi         # <-- SIGSEGV (XML_SetHashSalt16Bytes+0x23)
+```
+That matches the reported trace exactly. Frame #0 in libc is just the signal trampoline; the real fault is frame #1.
 
-  :white_check_mark: 16 packages built:
+This also explains why pinning `python313` works: 3.13's `_elementtree` calls the *old* `XML_SetHashSalt`, which Coin's 2.2.10 copy **does** export (so both calls land in Coin consistently and nothing straddles two ABIs). It's a genuine workaround it hides the symbol collision rather than removing it.
 
-- aider-chat-full
-- aider-chat-with-help
-- open-webui
-- paperless-ngx
-- python313Packages.langchain-huggingface
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llm-sentence-transformers
-- python313Packages.manifest-ml
-- python313Packages.sentence-transformers
-- python313Packages.txtai
-- python314Packages.langchain-huggingface
-- python314Packages.llama-index-embeddings-huggingface
-- python314Packages.llm-sentence-transformers
-- python314Packages.manifest-ml
-- python314Packages.sentence-transformers
-- python314Packages.txtai
+And it explains @RJGhugo's "open the Draft workbench > crash": `Mod/Draft/draftutils/params.py` uses ElementTree. Any ElementTree use is affected (Draft params, `importSVG`, CAM, FEM, and the Addon Manager's metadata parsing at startup).
 
----
-### `aarch64-linux`
+### Minimal reproducer (no FreeCAD involved)
 
-  :x: 4 packages failed to build:
+`LD_PRELOAD`ing `libCoin` reproduces its position in FreeCAD's link map:
+```console
+$ python3.14 -c 'import xml.etree.ElementTree as ET; ET.fromstring("<a/>")'
+# exit 0
 
-- python313Packages.crawl4ai
-- python313Packages.daft
-- python314Packages.crawl4ai
-- python314Packages.daft
+$ LD_PRELOAD=.../coin-4.0.10/lib/libCoin.so.80 \
+  python3.14 -c 'import xml.etree.ElementTree as ET; ET.fromstring("<a/>")'
+# exit 139 (SIGSEGV)
 
-  :white_check_mark: 16 packages built:
+$ LD_PRELOAD=.../expat-2.8.2/lib/libexpat.so.1:.../coin-4.0.10/lib/libCoin.so.80 \
+  python3.14 -c 'import xml.etree.ElementTree as ET; ET.fromstring("<a/>")'
+# exit 0
+```
+### Fix
 
-- aider-chat-full
-- aider-chat-with-help
-- open-webui
-- paperless-ngx
-- python313Packages.langchain-huggingface
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llm-sentence-transformers
-- python313Packages.manifest-ml
-- python313Packages.sentence-transformers
-- python313Packages.txtai
-- python314Packages.langchain-huggingface
-- python314Packages.llama-index-embeddings-huggingface
-- python314Packages.llm-sentence-transformers
-- python314Packages.manifest-ml
-- python314Packages.sentence-transformers
-- python314Packages.txtai
+Coin has an upstream CMake option for exactly this, `USE_EXTERNAL_EXPAT` (default `OFF`). `src/xml/CMakeLists.txt` gates the vendored tree behind it:
+```cmake
+if(NOT EXPAT_FOUND)
+  add_subdirectory(expat)
+endif()
+```
+So in `pkgs/by-name/co/coin3d/package.nix`:
+```nix
+  buildInputs = [
+    boost
+    libGL
+    libGLU
+    expat
+  ] ++ lib.optional stdenv.hostPlatform.isLinux libx11;
 
----
+  cmakeFlags = [ "-DUSE_EXTERNAL_EXPAT=ON" ];
+```
+Verified locally (builds clean with no patching) and:
 
-python313Packages.daft
-<pre>warning: `daft-scan` (lib) generated 1 warning
-   Compiling daft-shuffles v0.7.14 (/build/source/src/daft-shuffles)
-warning: `daft-logical-plan` (lib) generated 1 warning
-   Compiling daft-local-execution v0.7.14 (/build/source/src/daft-local-execution)
-   Compiling daft v0.7.14 (/build/source)
-    Finished `release` profile [optimized] target(s) in 19m 43s
-🚉 Overriding platform tag from _PYTHON_HOST_PLATFORM environment variable as linux_x86_64.
-📦 Built wheel for abi3 Python ≥ 3.10 to /build/source/dist/daft-0.7.14-cp310-abi3-linux_x86_64.whl
-/build/source/dist /build/source
-Unpacking to: unpacked/daft-0.7.14...OK
-Repacking wheel as ./daft-0.7.14-cp310-abi3-linux_x86_64.whl...OK
-/build/source
-Finished maturinBuildHook
-buildPhase completed in 20 minutes 35 seconds
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for daft-0.7.14-cp310-abi3-linux_x86_64.whl
-  - pyarrow&lt;24.0.0,&gt;=8.0.0 not satisfied by version 24.0.0
-  - tqdm&lt;4.68.0 not satisfied by version 4.68.4</pre>
+| | before | after |
+|---|---|---|
+| exported `XML_*` symbols | 66 | **0** |
+| expat linkage | vendored 2.2.10 (static) | `libexpat.so.1` → 2.8.2 |
+| reproducer above | exit 139 | exit 0 |
 
-python314Packages.daft
-<pre>   Compiling daft-distributed v0.7.14 (/build/source/src/daft-distributed)
-   Compiling daft-shuffles v0.7.14 (/build/source/src/daft-shuffles)
-warning: `daft-logical-plan` (lib) generated 1 warning
-   Compiling daft-local-execution v0.7.14 (/build/source/src/daft-local-execution)
-   Compiling daft v0.7.14 (/build/source)
-    Finished `release` profile [optimized] target(s) in 19m 41s
-🚉 Overriding platform tag from _PYTHON_HOST_PLATFORM environment variable as linux_x86_64.
-📦 Built wheel for abi3 Python ≥ 3.10 to /build/source/dist/daft-0.7.14-cp310-abi3-linux_x86_64.whl
-/build/source/dist /build/source
-Unpacking to: unpacked/daft-0.7.14...OK
-Repacking wheel as ./daft-0.7.14-cp310-abi3-linux_x86_64.whl...OK
-/build/source
-Finished maturinBuildHook
-buildPhase completed in 20 minutes 28 seconds
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for daft-0.7.14-cp310-abi3-linux_x86_64.whl
-  - pyarrow&lt;24.0.0,&gt;=8.0.0 not satisfied by version 24.0.0
-  - tqdm&lt;4.68.0 not satisfied by version 4.68.4</pre>
+I also confirmed that across all 245 shared objects loaded into the crashing FreeCAD process, `libCoin.so.80` and `libexpat.so.1` are the **only** two that export `XML_*` symbols (so removing Coin's copy leaves exactly one expat in the process and nothing left to interpose).
 
----
+Rebuild impact is small: `coin3d`'s reverse deps are `freecad`, `pivy`, `soqt`, `soxt`, `visp`, and `geant4`.
 
-python313Packages.daft
-<pre>   Compiling daft-local-execution v0.7.14 (/build/source/src/daft-local-execution)
-   Compiling daft-sql v0.7.14 (/build/source/src/daft-sql)
-warning: `daft-context` (lib) generated 3 warnings
-warning: `daft-logical-plan` (lib) generated 1 warning
-warning: `daft-scan` (lib) generated 1 warning
-   Compiling daft v0.7.14 (/build/source)
-    Finished `release` profile [optimized] target(s) in 8m 07s
-🚉 Overriding platform tag from _PYTHON_HOST_PLATFORM environment variable as linux_aarch64.
-📦 Built wheel for abi3 Python ≥ 3.10 to /build/source/dist/daft-0.7.14-cp310-abi3-linux_aarch64.whl
-/build/source/dist /build/source
-Unpacking to: unpacked/daft-0.7.14...OK
-Repacking wheel as ./daft-0.7.14-cp310-abi3-linux_aarch64.whl...OK
-/build/source
-Finished maturinBuildHook
-buildPhase completed in 8 minutes 23 seconds
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for daft-0.7.14-cp310-abi3-linux_aarch64.whl
-  - pyarrow&lt;24.0.0,&gt;=8.0.0 not satisfied by version 24.0.0
-  - tqdm&lt;4.68.0 not satisfied by version 4.68.4</pre>
+As an immediate workaround on the current build, without rebuilding anything:
+```console
+$ LD_PRELOAD=/nix/store/...-expat-2.8.2/lib/libexpat.so.1 freecad
+```
+That starts cleanly through Addon Manager metadata parsing. (My FreeCAD rebuild against the fixed Coin is still running -- almost an hour so far -- so the end-to-end confirmation above is at the symbol and reproducer level plus this `LD_PRELOAD` run of the current build.)
 
-python314Packages.daft
-<pre>   Compiling daft-sql v0.7.14 (/build/source/src/daft-sql)
-   Compiling daft-local-execution v0.7.14 (/build/source/src/daft-local-execution)
-   Compiling daft-distributed v0.7.14 (/build/source/src/daft-distributed)
-warning: `daft-scan` (lib) generated 1 warning
-warning: `daft-logical-plan` (lib) generated 1 warning
-   Compiling daft v0.7.14 (/build/source)
-    Finished `release` profile [optimized] target(s) in 8m 01s
-🚉 Overriding platform tag from _PYTHON_HOST_PLATFORM environment variable as linux_aarch64.
-📦 Built wheel for abi3 Python ≥ 3.10 to /build/source/dist/daft-0.7.14-cp310-abi3-linux_aarch64.whl
-/build/source/dist /build/source
-Unpacking to: unpacked/daft-0.7.14...OK
-Repacking wheel as ./daft-0.7.14-cp310-abi3-linux_aarch64.whl...OK
-/build/source
-Finished maturinBuildHook
-buildPhase completed in 8 minutes 18 seconds
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for daft-0.7.14-cp310-abi3-linux_aarch64.whl
-  - pyarrow&lt;24.0.0,&gt;=8.0.0 not satisfied by version 24.0.0
-  - tqdm&lt;4.68.0 not satisfied by version 4.68.4</pre>
+Happy to open the `coin3d` PR if no one else wants to.
