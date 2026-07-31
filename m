@@ -1,49 +1,46 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-bootstrap3: 26.1 -> 26.2
-Date: Fri, 31 Jul 2026 11:09:50 +0000
-Message-ID: <547716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-bootstrap3: 26.1 -> 26.2
+Date: Fri, 31 Jul 2026 11:09:51 +0000
+Message-ID: <547716.patch.3efb1e228984@nixpkgs.nixlore.dev>
+In-Reply-To: <547716@nixpkgs.nixlore.dev>
+References: <547716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547716/commits/3efb1e2289844e4f65e44d8c4cab576347d1399f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/zostera/django-bootstrap3/blob/v26.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547716
-base-commit: fe9080b268e06e9e4ff1af87d5c1a376401221ce
+ .../python-modules/django-bootstrap3/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-bootstrap3/default.nix b/pkgs/development/python-modules/django-bootstrap3/default.nix
+index de8f72449231..a8c853dbe55b 100644
+--- a/pkgs/development/python-modules/django-bootstrap3/default.nix
++++ b/pkgs/development/python-modules/django-bootstrap3/default.nix
+@@ -16,19 +16,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-bootstrap3";
+-  version = "26.1";
++  version = "26.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zostera";
+     repo = "django-bootstrap3";
+     tag = "v${version}";
+-    hash = "sha256-DpdgwG+4We/r3NZ50no/SurEtL1BkB3P0nMv8KRj+GY=";
++    hash = "sha256-vK7JDIR3Ts0xRj5qZwEDmjJRJuHMnb/SDhlm/FpCcvc=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "uv_build>=0.9.6,<0.10.0" uv_build
++      --replace-fail "uv_build>=0.9.6,<0.13.0" uv_build
+   '';
+ 
+   build-system = [ uv-build ];
