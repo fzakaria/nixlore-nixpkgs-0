@@ -1,42 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] goshs: 2.0.9 -> 2.1.0
-Date: Fri, 31 Jul 2026 18:22:41 +0000
-Message-ID: <547861.patch.93331ab340e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] goshs: 2.1.0 -> 2.1.1
+Date: Fri, 31 Jul 2026 18:22:42 +0000
+Message-ID: <547861.patch.f34b06ab3f19@nixpkgs.nixlore.dev>
 In-Reply-To: <547861@nixpkgs.nixlore.dev>
 References: <547861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547861/commits/93331ab340e1f6b9483578e88d842219d581216b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547861/commits/f34b06ab3f195f3d74f6ac224c342c8aa6f1fdaf
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://redirect.github.com/patrickhener/goshs/compare/v2.0.9...v2.1.0
-
-Changelog: https://redirect.github.com/patrickhener/goshs/releases/tag/refs/tags/v2.1.0
-(cherry picked from commit 3a28c1d827928a064b7f976cf96ba3203aba05d1)
+(cherry picked from commit f6178d0e76b08cb51683b879013b63ed7d5222d1)
 ---
- pkgs/by-name/go/goshs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/go/goshs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/go/goshs/package.nix b/pkgs/by-name/go/goshs/package.nix
-index a08f48cb856c..08816a6aacbd 100644
+index 08816a6aacbd..c7c3a79c9e48 100644
 --- a/pkgs/by-name/go/goshs/package.nix
 +++ b/pkgs/by-name/go/goshs/package.nix
-@@ -8,13 +8,13 @@
+@@ -8,16 +8,16 @@
  
  buildGoModule (finalAttrs: {
    pname = "goshs";
--  version = "2.0.9";
-+  version = "2.1.0";
+-  version = "2.1.0";
++  version = "2.1.1";
  
    src = fetchFromGitHub {
      owner = "patrickhener";
      repo = "goshs";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-NAq3fBjhiGIP9zA/s6wYaQ0nDju6hZu/g2RPIIEO41g=";
-+    hash = "sha256-pS/Dx3C2c8Rpr2ugcxrElFice6Eildt28zdIfrL/5yk=";
+-    hash = "sha256-pS/Dx3C2c8Rpr2ugcxrElFice6Eildt28zdIfrL/5yk=";
++    hash = "sha256-BbkAt+pL3M/LBugaUgIV26ziUsMnWe+fOHKpmddE2Ng=";
    };
  
-   vendorHash = "sha256-nVg+ALvvZYG+9JFiNGaT/EQO8IdZK3EO8UQoAp29KNQ=";
+-  vendorHash = "sha256-nVg+ALvvZYG+9JFiNGaT/EQO8IdZK3EO8UQoAp29KNQ=";
++  vendorHash = "sha256-CAl4yYAM/GQaLbUUNjgMN6A3Vqw4D+kpG9G2WXw6mRU=";
+ 
+   ldflags = [ "-s" ];
+ 
