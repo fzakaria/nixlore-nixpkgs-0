@@ -1,49 +1,39 @@
-From: "enjeck" <enjeck@users.noreply.github.com>
+From: "Enjeck C." <patrathewhiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: add xfce4-dev-tools hook example
-Date: Fri, 31 Jul 2026 17:44:52 +0000
-Message-ID: <547847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: add xfce4-dev-tools hook example
+Date: Fri, 31 Jul 2026 17:44:53 +0000
+Message-ID: <547847.patch.b0b4fa364a2d@nixpkgs.nixlore.dev>
+In-Reply-To: <547847@nixpkgs.nixlore.dev>
+References: <547847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547847/commits/b0b4fa364a2d1241d1f16438229b6ea78d5faa47
 X-GitHub-Login: enjeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add xfce4-dev-tools hook example
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547847
-base-commit: 54008daa33edc53112fe97496a348e570020d287
+ doc/hooks/xfce4-dev-tools.section.md | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/doc/hooks/xfce4-dev-tools.section.md b/doc/hooks/xfce4-dev-tools.section.md
+index a18295f4db67..465317480351 100644
+--- a/doc/hooks/xfce4-dev-tools.section.md
++++ b/doc/hooks/xfce4-dev-tools.section.md
+@@ -1,5 +1,14 @@
+ # `xfce4-dev-tools` {#xfce4-dev-tools}
+ 
+-This setup hook attempts to run `xdt-autogen` in `xdtAutogenPhase`, which is part of `preConfigurePhases`.
++This setup hook adds an `xdtAutogenPhase` that runs `xdt-autogen` before configure.
+ 
+-[]{#dontUseXdtAutogenPhase} This behavior can be disabled by setting `dontUseXdtAutogenPhase` to `true`.
++Use this hook for Xfce packages that need `xdt-autogen` before configure.
++Add `xfce4-dev-tools` to `nativeBuildInputs` to enable the phase.
++
++```nix
++{
++  nativeBuildInputs = [ xfce4-dev-tools ];
++}
++```
++
++[]{#dontUseXdtAutogenPhase} Disable this behavior by setting `dontUseXdtAutogenPhase` to `true`.
