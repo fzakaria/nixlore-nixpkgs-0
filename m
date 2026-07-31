@@ -1,17 +1,15 @@
-From: "flemzord" <flemzord@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moon: 2.3.2 -> 2.4.5
-Date: Wed, 29 Jul 2026 12:21:26 +0000
-Message-ID: <492984.r4808048863@nixpkgs.nixlore.dev>
-In-Reply-To: <492984@nixpkgs.nixlore.dev>
-References: <492984@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nixosTests.installer.fullDiskEncryption
+Date: Fri, 31 Jul 2026 11:05:51 +0000
+Message-ID: <492611.c5142187621@nixpkgs.nixlore.dev>
+In-Reply-To: <492611@nixpkgs.nixlore.dev>
+References: <492611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492984#pullrequestreview-4808048863
-X-GitHub-Login: flemzord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/492611#issuecomment-5142187621
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: flemzord <flemzord@users.noreply.github.com>
+Seems to have now been fixed: https://hydra.nixos.org/build/339149452
