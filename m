@@ -1,33 +1,15 @@
-From: "Tahlon Brahic" <tbrahic@selecttechservices.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tvatprism: add tahlonbrahic as maintainer
-Date: Fri, 31 Jul 2026 17:59:17 +0000
-Message-ID: <547853.patch.6c1b8e04d4e6@nixpkgs.nixlore.dev>
-In-Reply-To: <547853@nixpkgs.nixlore.dev>
-References: <547853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-httpd: 0.26.0 -> 0.27.0
+Date: Fri, 31 Jul 2026 18:00:28 +0000
+Message-ID: <547762.merged.1785520828@nixpkgs.nixlore.dev>
+In-Reply-To: <547762@nixpkgs.nixlore.dev>
+References: <547762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547853/commits/6c1b8e04d4e68db30ba01bc9684c0d3f7c643079
-X-GitHub-Login: tahlonbrahic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547762
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vatprism/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/va/vatprism/package.nix b/pkgs/by-name/va/vatprism/package.nix
-index 774f8707aeb8..6a136cb13839 100644
---- a/pkgs/by-name/va/vatprism/package.nix
-+++ b/pkgs/by-name/va/vatprism/package.nix
-@@ -114,6 +114,9 @@ maven.buildMavenPackage rec {
-     mainProgram = "vatprism";
-     license = lib.licenses.agpl3Plus;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ thepuzzlemaker ];
-+    maintainers = with lib.maintainers; [
-+      thepuzzlemaker
-+      tahlonbrahic
-+    ];
-   };
- }
+Merged into master as ea7275a74e4211f638f9849d8e35f7ac5b89dabe.
