@@ -1,104 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mlflow: 3.14.0 -> 3.15.0
-Date: Fri, 31 Jul 2026 11:08:04 +0000
-Message-ID: <547715.patch.548acede9f46@nixpkgs.nixlore.dev>
-In-Reply-To: <547715@nixpkgs.nixlore.dev>
-References: <547715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django-bootstrap3: 26.1 -> 26.2
+Date: Fri, 31 Jul 2026 11:09:50 +0000
+Message-ID: <547716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547715/commits/548acede9f4664fafa91dc58cb757c260163577d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547716
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mlflow/mlflow/blob/v3.15.0/CHANGELOG.md
----
- .../python-modules/mlflow-skinny/default.nix          | 11 +++++++++--
- .../python-modules/mlflow-tracing/default.nix         | 11 +++++++++--
- pkgs/development/python-modules/mlflow/default.nix    |  9 ++++-----
- 3 files changed, 22 insertions(+), 9 deletions(-)
+https://github.com/zostera/django-bootstrap3/blob/v26.2/CHANGELOG.md
 
-diff --git a/pkgs/development/python-modules/mlflow-skinny/default.nix b/pkgs/development/python-modules/mlflow-skinny/default.nix
-index 1dd062ab67ac..d419e6d19347 100644
---- a/pkgs/development/python-modules/mlflow-skinny/default.nix
-+++ b/pkgs/development/python-modules/mlflow-skinny/default.nix
-@@ -39,10 +39,17 @@ buildPythonPackage (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "mlflow";
-     repo = "mlflow";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-e11ZncpvThb1Nt6OH+O6Do74N3dphxBiK/HIeLQMxAw=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GVa/O2nT0vJS6NG00NMGpyX+3Z+bbOarNe0ZZqCQrH8=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail \
-+        "setuptools<=82.0.1" \
-+        "setuptools"
-+  '';
-+
-   sourceRoot = "${finalAttrs.src.name}/libs/skinny";
- 
-   build-system = [ setuptools ];
-diff --git a/pkgs/development/python-modules/mlflow-tracing/default.nix b/pkgs/development/python-modules/mlflow-tracing/default.nix
-index f819fae05c66..d61bce302f3c 100644
---- a/pkgs/development/python-modules/mlflow-tracing/default.nix
-+++ b/pkgs/development/python-modules/mlflow-tracing/default.nix
-@@ -26,10 +26,17 @@ buildPythonPackage (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "mlflow";
-     repo = "mlflow";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-e11ZncpvThb1Nt6OH+O6Do74N3dphxBiK/HIeLQMxAw=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GVa/O2nT0vJS6NG00NMGpyX+3Z+bbOarNe0ZZqCQrH8=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail \
-+        "setuptools<=82.0.1" \
-+        "setuptools"
-+  '';
-+
-   sourceRoot = "${finalAttrs.src.name}/libs/tracing";
- 
-   build-system = [ setuptools ];
-diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
-index 8f204d225b39..b22f1c4589cf 100644
---- a/pkgs/development/python-modules/mlflow/default.nix
-+++ b/pkgs/development/python-modules/mlflow/default.nix
-@@ -27,7 +27,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mlflow";
--  version = "3.14.0";
-+  version = "3.15.0";
-   format = "wheel";
-   __structuredAttrs = true;
- 
-@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
-     format = "wheel";
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-2/d/fNtbXA7Fm0ZxxhcwsbkUtN/3ookuJnpUfLVFT1Y=";
-+    hash = "sha256-OuVMf5GmuYrpNgqu2psx63kwVxwmkEkae1UMhPeVpwk=";
-   };
- 
-   # Nix-wrapped python populates sys.path via NIX_PYTHONPATH/site hooks,
-@@ -50,10 +50,9 @@ buildPythonPackage (finalAttrs: {
-     patch -p1 -d "$out/lib/python"*/site-packages < ${./subprocess-pythonpath.patch}
-   '';
- 
--  # 3.14.0 dependency check fails with pandas >= 3.0. But the code changes required are minimal
--  # (strings are now `str` instead of `numpy.object`.)
-   pythonRelaxDeps = [
--    "cryptography"
-+    # 3.14.0 dependency check fails with pandas >= 3.0. But the code changes required are minimal
-+    # (strings are now `str` instead of `numpy.object`.)
-     "pandas"
-   ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547716
+base-commit: fe9080b268e06e9e4ff1af87d5c1a376401221ce
