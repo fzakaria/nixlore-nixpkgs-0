@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LordMZTE" <LordMZTE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vesktop: 1.6.5-unstable-2026-07-16 -> 1.6.5
-Date: Fri, 31 Jul 2026 21:19:34 +0000
-Message-ID: <547901.patch.daaec694642e@nixpkgs.nixlore.dev>
-In-Reply-To: <547901@nixpkgs.nixlore.dev>
-References: <547901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotatui: 0.40.2 -> 0.40.3
+Date: Fri, 31 Jul 2026 21:26:28 +0000
+Message-ID: <547872.c5147610575@nixpkgs.nixlore.dev>
+In-Reply-To: <547872@nixpkgs.nixlore.dev>
+References: <547872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547901/commits/daaec694642e3efa78636e44cb349141662ea04e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547872#issuecomment-5147610575
+X-GitHub-Login: LordMZTE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vesktop/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index 0dc2336cf4c1..4dceb7eb7be2 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -30,7 +30,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vesktop";
--  version = "1.6.5-unstable-2026-07-16";
-+  version = "1.6.5";
- 
-   src = fetchFromGitHub {
-     owner = "Vencord";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547872`
+Commit: `408da2a87f956975dfef0c293950e1ca16415574`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spotatui
