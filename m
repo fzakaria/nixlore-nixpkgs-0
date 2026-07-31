@@ -1,42 +1,18 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/roundcube: nginx config for max attachment size
-Date: Fri, 31 Jul 2026 23:23:37 +0000
-Message-ID: <547929.patch.993aaee78b39@nixpkgs.nixlore.dev>
-In-Reply-To: <547929@nixpkgs.nixlore.dev>
-References: <547929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: 8.2.32 -> 8.2.33, 8.3.32 -> 8.3.33, 8.4.23 -> 8.4.24
+Date: Fri, 31 Jul 2026 23:24:38 +0000
+Message-ID: <547927.r4832806836@nixpkgs.nixlore.dev>
+In-Reply-To: <547927@nixpkgs.nixlore.dev>
+References: <547927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547929/commits/993aaee78b390a9301c1b033f7fd2d0a4735be49
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547927#pullrequestreview-4832806836
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #506235
-
-Not sure if I mistested this in #51304 or something changed
-in the mean time. Moving it to `location./` is not sufficient.
-
-(cherry picked from commit e312d3c53cf35eab1beae33a374b41562dcf2d85)
----
- nixos/modules/services/mail/roundcube.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-index 2f3a977ce923..6a1712af58da 100644
---- a/nixos/modules/services/mail/roundcube.nix
-+++ b/nixos/modules/services/mail/roundcube.nix
-@@ -199,10 +199,11 @@ in
-               fastcgi_param PATH_INFO $fastcgi_path_info;
-               fastcgi_split_path_info ^(.+\.php)(/.+)$;
-               include ${config.services.nginx.package}/conf/fastcgi.conf;
--
--              client_max_body_size ${toString cfg.maxAttachmentSize};
-             '';
-           };
-+          extraConfig = ''
-+            client_max_body_size ${toString cfg.maxAttachmentSize};
-+          '';
-         };
-       };
-     };
+The PR's base branch is set to `master`, and this PR causes 567 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
