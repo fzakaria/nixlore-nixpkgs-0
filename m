@@ -1,21 +1,19 @@
 From: "daneov" <daneov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.kenjutu: init at 0.2.4
-Date: Fri, 31 Jul 2026 09:15:46 +0000
-Message-ID: <547493.c5141298557@nixpkgs.nixlore.dev>
-In-Reply-To: <547493@nixpkgs.nixlore.dev>
-References: <547493@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2026 09:16:39 +0000
+Message-ID: <547493.rc3689370096@nixpkgs.nixlore.dev>
+In-Reply-To: <547493.rc3687215787@nixpkgs.nixlore.dev>
+References: <547493@nixpkgs.nixlore.dev> <547493.rc3687215787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547493#issuecomment-5141298557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547493#discussion_r3689370096
 X-GitHub-Login: daneov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please, make sure you follow the AI/automation policy mentioned in the PR template.
+> diff --git a/pkgs/by-name/ke/kenjutu-kjn/package.nix b/pkgs/by-name/ke/kenjutu-kjn/package.nix
 
-Thanks, I missed that document.
+Think that is now done. Not entirely sure, given it includes both a binary and an nvim package, but they are related so maybe this is good enough?
 
-> Anyways, this seems to be your first contribution, so welcome!
-
-It is, thanks for the feedback!
+Resolving this conversation, but feel free to reopen it if you think otherwise.
