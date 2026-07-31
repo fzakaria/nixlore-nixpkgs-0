@@ -1,12 +1,12 @@
 From: "Dennis Bogers" <dennis@bogers.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.zipfile-inflate64: init at 0.2
-Date: Fri, 31 Jul 2026 01:10:29 +0000
-Message-ID: <547607.patch.02442d1bcf48@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.rq-scheduler: init at 0.14.0
+Date: Fri, 31 Jul 2026 01:10:30 +0000
+Message-ID: <547607.patch.e0b44fe83859@nixpkgs.nixlore.dev>
 In-Reply-To: <547607@nixpkgs.nixlore.dev>
 References: <547607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547607/commits/02442d1bcf48fa985377070754b960c040594ef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547607/commits/e0b44fe838594b1b71f6c7b1d583107f0e057745
 X-GitHub-Login: DenzoNL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,73 +14,73 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-fable-5)
 ---
- .../zipfile-inflate64/default.nix             | 46 +++++++++++++++++++
+ .../python-modules/rq-scheduler/default.nix   | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/zipfile-inflate64/default.nix
+ create mode 100644 pkgs/development/python-modules/rq-scheduler/default.nix
 
-diff --git a/pkgs/development/python-modules/zipfile-inflate64/default.nix b/pkgs/development/python-modules/zipfile-inflate64/default.nix
+diff --git a/pkgs/development/python-modules/rq-scheduler/default.nix b/pkgs/development/python-modules/rq-scheduler/default.nix
 new file mode 100644
-index 000000000000..226bb91d26d0
+index 000000000000..a9aa22175fb8
 --- /dev/null
-+++ b/pkgs/development/python-modules/zipfile-inflate64/default.nix
++++ b/pkgs/development/python-modules/rq-scheduler/default.nix
 @@ -0,0 +1,46 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromCodeberg,
++  fetchPypi,
 +  setuptools,
-+  setuptools-scm,
-+  inflate64,
-+  pytestCheckHook,
++  freezegun,
++  parse-crontab,
++  python-dateutil,
++  rq,
 +  nix-update-script,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "zipfile-inflate64";
-+  version = "0.2";
++  pname = "rq-scheduler";
++  version = "0.14.0";
 +  pyproject = true;
 +
-+  src = fetchFromCodeberg {
-+    owner = "miurahr";
-+    repo = "zipfile-inflate64";
-+    tag = "v${finalAttrs.version}";
-+    # test fixtures are stored in git-lfs
-+    fetchLFS = true;
-+    hash = "sha256-Q1nRi3Kcmy8seE+DpxkCGHtYSz7Hw1dQSZKxv1eltYg=";
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-LVoUoashf4aTGE66of4Dg47cvHC092VychwLMwWM0CM=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
++  build-system = [ setuptools ];
++
++  dependencies = [
++    freezegun
++    parse-crontab
++    python-dateutil
++    rq
 +  ];
 +
-+  dependencies = [ inflate64 ];
++  # tests require a running Redis server
++  doCheck = false;
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "zipfile_inflate64" ];
++  pythonImportsCheck = [ "rq_scheduler" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Extract Enhanced Deflate ZIP archives with Python's zipfile API";
-+    homepage = "https://codeberg.org/miurahr/zipfile-inflate64";
-+    changelog = "https://zipfile-inflate64.readthedocs.io/en/latest/changelog.html";
-+    license = lib.licenses.gpl3Plus;
++    description = "Job scheduling capabilities for RQ (Redis Queue)";
++    homepage = "https://github.com/rq/rq-scheduler";
++    changelog = "https://github.com/rq/rq-scheduler/releases/tag/v${lib.versions.majorMinor finalAttrs.version}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ denzonl ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a1600b788f09..5680fd458124 100644
+index 5680fd458124..00294dc61d67 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -22643,6 +22643,8 @@ self: super: with self; {
+@@ -17971,6 +17971,8 @@ self: super: with self; {
  
-   zinvolt = callPackage ../development/python-modules/zinvolt { };
+   rq = callPackage ../development/python-modules/rq { };
  
-+  zipfile-inflate64 = callPackage ../development/python-modules/zipfile-inflate64 { };
++  rq-scheduler = callPackage ../development/python-modules/rq-scheduler { };
 +
-   zipfile2 = callPackage ../development/python-modules/zipfile2 { };
+   rrdtool = callPackage ../development/python-modules/rrdtool { };
  
-   zipp = callPackage ../development/python-modules/zipp { };
+   rsa = callPackage ../development/python-modules/rsa { };
