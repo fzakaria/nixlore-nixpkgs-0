@@ -1,63 +1,48 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.three-merge: migrate to pyproject
-Date: Fri, 31 Jul 2026 14:38:52 +0000
-Message-ID: <547776.c5144069132@nixpkgs.nixlore.dev>
-In-Reply-To: <547776@nixpkgs.nixlore.dev>
-References: <547776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hydra: Add zstd and bzip2 to hydra-server's PATH
+Date: Fri, 31 Jul 2026 14:41:10 +0000
+Message-ID: <547786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547776#issuecomment-5144069132
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547786
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Without this, if compress_build_logs_compression is set to zstd we're getting:
+```
+hydra-server[3594125]: sh: line 1: zstd: command not found
+```
+every time someone tries to fetch log file compressed with zstd.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+## Things done
 
-Command: `nixpkgs-review pr 547776`
-Commit: [`af31abf706b38ecded7852f0e5374bd7449056f5`](https://github.com/NixOS/nixpkgs/commit/af31abf706b38ecded7852f0e5374bd7449056f5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/af31abf706b38ecded7852f0e5374bd7449056f5..pull/547776/head))
-Merge: [`6fc9e9fb530907f0859455248a3bf5c059d43382`](https://github.com/NixOS/nixpkgs/commit/6fc9e9fb530907f0859455248a3bf5c059d43382)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/30638179037/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :x: 3 packages failed to build:
-
-- python313Packages.spyder
-- python314Packages.spyder
-- spyder
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.three-merge
-- python314Packages.three-merge
-
----
-### `aarch64-linux`
-
-  :x: 3 packages failed to build:
-
-- python313Packages.spyder
-- python314Packages.spyder
-- spyder
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.three-merge
-- python314Packages.three-merge
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.three-merge
-- python314Packages.three-merge
+GitHub: https://github.com/NixOS/nixpkgs/pull/547786
+base-commit: 06066074cf7a360b238287a5838397532d18f196
