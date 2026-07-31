@@ -1,81 +1,86 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] fizz: 2026.01.19.00 -> 2026.07.27.00
-Date: Fri, 31 Jul 2026 20:51:01 +0000
-Message-ID: <547897.patch.26c4f676795c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] mvfst: 2026.01.19.00 -> 2026.07.27.00
+Date: Fri, 31 Jul 2026 20:51:02 +0000
+Message-ID: <547897.patch.e8ca289a6cdb@nixpkgs.nixlore.dev>
 In-Reply-To: <547897@nixpkgs.nixlore.dev>
 References: <547897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547897/commits/26c4f676795ce0ade74e3d977953922ebbdcb5be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547897/commits/e8ca289a6cdbc3dd113016354f690803f56b866c
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebookincubator/fizz/compare/v2026.01.19.00...v2026.07.27.00
-
-Changelog: https://github.com/facebookincubator/fizz/releases/tag/v2026.07.27.00
+Diff: https://github.com/facebook/mvfst/compare/v2026.01.19.00...v2026.07.27.00
 ---
- pkgs/by-name/fi/fizz/glog-0.7.patch | 30 -----------------------------
- pkgs/by-name/fi/fizz/package.nix    |  8 ++------
- 2 files changed, 2 insertions(+), 36 deletions(-)
- delete mode 100644 pkgs/by-name/fi/fizz/glog-0.7.patch
+ pkgs/by-name/mv/mvfst/glog-0.7.patch | 26 --------------------------
+ pkgs/by-name/mv/mvfst/package.nix    | 11 ++++-------
+ 2 files changed, 4 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/by-name/mv/mvfst/glog-0.7.patch
 
-diff --git a/pkgs/by-name/fi/fizz/glog-0.7.patch b/pkgs/by-name/fi/fizz/glog-0.7.patch
+diff --git a/pkgs/by-name/mv/mvfst/glog-0.7.patch b/pkgs/by-name/mv/mvfst/glog-0.7.patch
 deleted file mode 100644
-index 263cce53baa9..000000000000
---- a/pkgs/by-name/fi/fizz/glog-0.7.patch
+index 0f72a615b98e..000000000000
+--- a/pkgs/by-name/mv/mvfst/glog-0.7.patch
 +++ /dev/null
-@@ -1,30 +0,0 @@
--diff --git a/fizz/CMakeLists.txt b/fizz/CMakeLists.txt
--index c60177c2b9..425326c529 100644
----- a/fizz/CMakeLists.txt
--+++ b/fizz/CMakeLists.txt
--@@ -50,7 +50,7 @@
-- find_package(fmt CONFIG REQUIRED)
-- 
-- find_package(OpenSSL REQUIRED)
+@@ -1,26 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index a878c7c473..c76c989f91 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -52,7 +52,7 @@
+- find_package(fmt REQUIRED)
+- find_package(folly REQUIRED)
+- find_package(Fizz REQUIRED)
 --find_package(Glog REQUIRED)
 -+find_package(Glog CONFIG REQUIRED)
-- find_package(Threads REQUIRED)
-- find_package(Zstd REQUIRED)
-- if (UNIX AND NOT APPLE)
--@@ -198,7 +198,6 @@
--     ${sodium_INCLUDE_DIR}
--     ${ZSTD_INCLUDE_DIR}
--   PRIVATE
---    ${GLOG_INCLUDE_DIRS}
--     ${FIZZ_INCLUDE_DIRECTORIES}
-- )
+- find_package(Threads)
 - 
--@@ -212,7 +211,7 @@
--     ZLIB::ZLIB
--     ${ZSTD_LIBRARY}
--   PRIVATE
---    ${GLOG_LIBRARIES}
+- SET(GFLAG_DEPENDENCIES "")
+-diff --git a/cmake/QuicTest.cmake b/cmake/QuicTest.cmake
+-index e7d9f0c0c3..5f4525189c 100644
+---- a/cmake/QuicTest.cmake
+-+++ b/cmake/QuicTest.cmake
+-@@ -50,7 +50,7 @@
+-   target_link_libraries(${QUIC_TEST_TARGET} PUBLIC
+-     "${QUIC_TEST_DEPENDS}"
+-     ${LIBGMOCK_LIBRARIES}
+--    ${GLOG_LIBRARY}
 -+    glog::glog
--     ${GFLAGS_LIBRARIES}
--     ${FIZZ_LINK_LIBRARIES}
--     ${CMAKE_DL_LIBS}
-diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
-index d17c43fc9714..cdd5366909aa 100644
---- a/pkgs/by-name/fi/fizz/package.nix
-+++ b/pkgs/by-name/fi/fizz/package.nix
-@@ -26,7 +26,7 @@
+-   )
+- 
+-   # Per https://github.com/facebook/mvfst/pull/9, disable some warnings
+diff --git a/pkgs/by-name/mv/mvfst/package.nix b/pkgs/by-name/mv/mvfst/package.nix
+index faf37a234d90..ceea48d8cbba 100644
+--- a/pkgs/by-name/mv/mvfst/package.nix
++++ b/pkgs/by-name/mv/mvfst/package.nix
+@@ -10,6 +10,7 @@
+   folly,
+   gflags,
+   glog,
++  openssl,
+ 
+   fizz,
+ 
+@@ -22,10 +23,9 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "fizz";
+   pname = "mvfst";
 -  version = "2026.01.19.00";
 +  version = "2026.07.27.00";
  
    outputs = [
-     "bin"
-@@ -38,13 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebookincubator";
-     repo = "fizz";
+-    "bin"
+     "out"
+     "dev"
+   ];
+@@ -34,13 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "facebook";
+     repo = "mvfst";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-fO0lKi8MJe0+RX8Y5shkO0C7NVAFOsXyx+OyoHeMy4c=";
-+    hash = "sha256-zOTBC6G7mIVN/s56aUXEqs2FG2z/33jG/W5GUq4GwO0=";
+-    hash = "sha256-K4rskeF66EHchsBj8wIP3BYBa7SvQ1ohnOV0HPu+y80=";
++    hash = "sha256-H5T039YtYWP01UFtg7Y/7uGt9jhYEa7Q7j/9JhhSDfw=";
    };
  
 -  patches = [
@@ -85,3 +90,11 @@ index d17c43fc9714..cdd5366909aa 100644
    nativeBuildInputs = [
      cmake
      ninja
+@@ -50,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     folly
+     gflags
+     glog
++    openssl
+   ];
+ 
+   propagatedBuildInputs = [
