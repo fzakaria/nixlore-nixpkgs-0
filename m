@@ -1,27 +1,27 @@
-From: "daneov" <daneov@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.kenjutu: init at 0.2.4
-Date: Fri, 31 Jul 2026 21:15:33 +0000
-Message-ID: <547493.rc3693410856@nixpkgs.nixlore.dev>
-In-Reply-To: <547493.rc3692520628@nixpkgs.nixlore.dev>
-References: <547493@nixpkgs.nixlore.dev> <547493.rc3692520628@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2026 21:22:25 +0000
+Message-ID: <547493.rc3693441896@nixpkgs.nixlore.dev>
+In-Reply-To: <547493.rc3690421486@nixpkgs.nixlore.dev>
+References: <547493@nixpkgs.nixlore.dev> <547493.rc3690421486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547493#discussion_r3693410856
-X-GitHub-Login: daneov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547493#discussion_r3693441896
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ke/kenjutu-kjn/package.nix b/pkgs/by-name/ke/kenjutu-kjn/package.nix
-> @@ -0,0 +1,53 @@
+> @@ -0,0 +1,46 @@
 > [...]
-> +  makeBinaryWrapper,
-> +  openssl,
-> +  rustPlatform,
-> +  versionCheckHook,
-> +  writableTmpDirAsHomeHook,
-> +}:
-> +
 > +rustPlatform.buildRustPackage {
+> +  pname = "kenjutu-kjn";
+> +  version = "0.2.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Yuki-bun";
+> +    repo = "kenjutu";
+> +    rev = "797c7a8f220d3202f7b94100a4e89721b3b2bf01";
 
-For the sake of making this go smooth and reducing review cycles: would you add this even if it is _not_ used?
+If upstream releases proper tags we should definitely used them. It's what is done in every single nixpkgs derivation. Let's not differ for the sake of it if you don't mind :)
