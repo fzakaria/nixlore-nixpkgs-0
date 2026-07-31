@@ -1,25 +1,34 @@
-From: "KennethHoff" <KennethHoff@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellium-desktop: init at 0-unstable-2026-07-23
-Date: Fri, 31 Jul 2026 13:57:37 +0000
-Message-ID: <546102.c5143668968@nixpkgs.nixlore.dev>
-In-Reply-To: <546102@nixpkgs.nixlore.dev>
-References: <546102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halloy: 2026.7.2 -> 2026.8
+Date: Fri, 31 Jul 2026 14:04:22 +0000
+Message-ID: <546359.c5143736617@nixpkgs.nixlore.dev>
+In-Reply-To: <546359@nixpkgs.nixlore.dev>
+References: <546359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546102#issuecomment-5143668968
-X-GitHub-Login: KennethHoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546359#issuecomment-5143736617
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this still the case? I do not get redirected if i visit [jellyfin/jellyfin-desktop](https://github.com/jellyfin/jellyfin-desktop?rgh-link-date=2026-07-31T13%3A49%3A22Z).
+## `nixpkgs-review` result
 
-This must've changed again in the last few days then, as when I wrote the comment – and for a few days afterwards, as I checked a few times – it absolutely did.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-You can see here, on the Wayback Machine:
+Command: `nixpkgs-review pr 546359`
+Commit: `2b69f6aeae024b6f48dc3f92fb57b35a92160745`
 
-https://web.archive.org/web/20260717114527/https://github.com/jellyfin/jellyfin-desktop
+---
+### `x86_64-linux`
 
-was HEADed on https://github.com/andrewrabert/jellium-desktop/commit/8d7ba662f32bcb38c3fa312ca20c86ac26fb5df1 at that time.
+  :white_check_mark: 1 package built:
 
-I'm guessing they did it alongside [this comment](https://github.com/jellyfin/jellyfin-desktop/commit/f980475a8880fd8401eacb5d8f5b9ffaaf21d8b0)
+- halloy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- halloy
