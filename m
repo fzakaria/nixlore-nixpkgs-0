@@ -1,86 +1,213 @@
 From: "Dennis Bogers" <dennis@bogers.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.rq-scheduler: init at 0.14.0
-Date: Fri, 31 Jul 2026 01:10:30 +0000
-Message-ID: <547607.patch.e0b44fe83859@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] romm: init at 5.1.0
+Date: Fri, 31 Jul 2026 01:10:31 +0000
+Message-ID: <547607.patch.556a5f13abc3@nixpkgs.nixlore.dev>
 In-Reply-To: <547607@nixpkgs.nixlore.dev>
 References: <547607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547607/commits/e0b44fe838594b1b71f6c7b1d583107f0e057745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547607/commits/556a5f13abc3e7bafa9d287ebf8b15b2b73b5112
 X-GitHub-Login: DenzoNL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-fable-5)
+Co-authored-by: j-k <dev@j-k.io>
 ---
- .../python-modules/rq-scheduler/default.nix   | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/rq-scheduler/default.nix
+ pkgs/by-name/ro/romm/package.nix | 186 +++++++++++++++++++++++++++++++
+ 1 file changed, 186 insertions(+)
+ create mode 100644 pkgs/by-name/ro/romm/package.nix
 
-diff --git a/pkgs/development/python-modules/rq-scheduler/default.nix b/pkgs/development/python-modules/rq-scheduler/default.nix
+diff --git a/pkgs/by-name/ro/romm/package.nix b/pkgs/by-name/ro/romm/package.nix
 new file mode 100644
-index 000000000000..a9aa22175fb8
+index 000000000000..a280d7d4cf33
 --- /dev/null
-+++ b/pkgs/development/python-modules/rq-scheduler/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/ro/romm/package.nix
+@@ -0,0 +1,186 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  freezegun,
-+  parse-crontab,
-+  python-dateutil,
-+  rq,
++  stdenvNoCC,
++  fetchFromGitHub,
++  buildNpmPackage,
++  makeWrapper,
 +  nix-update-script,
++  p7zip,
++  python3,
++  runtimeShell,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "rq-scheduler";
-+  version = "0.14.0";
-+  pyproject = true;
++stdenvNoCC.mkDerivation (
++  finalAttrs:
++  let
++    inherit (finalAttrs.passthru) frontend pythonEnv;
++  in
++  {
++    pname = "romm";
++    version = "5.1.0";
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-LVoUoashf4aTGE66of4Dg47cvHC092VychwLMwWM0CM=";
-+  };
++    src = fetchFromGitHub {
++      owner = "rommapp";
++      repo = "romm";
++      tag = finalAttrs.version;
++      hash = "sha256-oFJ0R4m3bH2qQ18uTDm749la4oBMBj17Y5lF/eE/6tU=";
++    };
 +
-+  build-system = [ setuptools ];
++    __structuredAttrs = true;
++    strictDeps = true;
 +
-+  dependencies = [
-+    freezegun
-+    parse-crontab
-+    python-dateutil
-+    rq
-+  ];
++    nativeBuildInputs = [ makeWrapper ];
 +
-+  # tests require a running Redis server
-+  doCheck = false;
++    dontConfigure = true;
++    dontBuild = true;
 +
-+  pythonImportsCheck = [ "rq_scheduler" ];
++    installPhase = ''
++      runHook preInstall
 +
-+  passthru.updateScript = nix-update-script { };
++      mkdir -p $out/share/romm
++      cp -r backend $out/share/romm/backend
++      ln -s ${frontend} $out/share/romm/frontend
++      # njs handler for the internal /decode endpoint of upstream's nginx setup
++      cp docker/nginx/js/decode.js $out/share/romm/decode.js
 +
-+  meta = {
-+    description = "Job scheduling capabilities for RQ (Redis Queue)";
-+    homepage = "https://github.com/rq/rq-scheduler";
-+    changelog = "https://github.com/rq/rq-scheduler/releases/tag/v${lib.versions.majorMinor finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ denzonl ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5680fd458124..00294dc61d67 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17971,6 +17971,8 @@ self: super: with self; {
- 
-   rq = callPackage ../development/python-modules/rq { };
- 
-+  rq-scheduler = callPackage ../development/python-modules/rq-scheduler { };
++      wrap() {
++        makeWrapper "$1" "$out/bin/$2" \
++          --chdir $out/share/romm/backend \
++          --set PYTHONPATH $out/share/romm/backend \
++          --prefix PATH : ${lib.makeBinPath [ p7zip ]} \
++          "''${@:3}"
++      }
 +
-   rrdtool = callPackage ../development/python-modules/rrdtool { };
- 
-   rsa = callPackage ../development/python-modules/rsa { };
++      wrap ${pythonEnv}/bin/alembic romm-migrate --add-flags "upgrade head"
++
++      wrap ${pythonEnv}/bin/python romm-startup --add-flags "startup.py"
++
++      # forwarded-allow-ips is left to gunicorn's FORWARDED_ALLOW_IPS handling
++      # (default 127.0.0.1) rather than upstream's container-only "*".
++      wrap ${pythonEnv}/bin/gunicorn romm --add-flags "main:app" \
++        --set-default ROMM_HOST 127.0.0.1 \
++        --set-default ROMM_PORT 8080 \
++        --run 'export GUNICORN_CMD_ARGS="--bind=''${ROMM_HOST}:''${ROMM_PORT} --worker-class uvicorn_worker.UvicornWorker --workers ''${WEB_SERVER_CONCURRENCY:-''${WEB_CONCURRENCY:-2}} --timeout ''${WEB_SERVER_TIMEOUT:-300} ''${GUNICORN_CMD_ARGS:-}"'
++
++      wrap ${pythonEnv}/bin/rq romm-worker \
++        --add-flags "worker --path $out/share/romm/backend --worker-class handler.rq_worker.RomMWorker high default low"
++
++      wrap ${pythonEnv}/bin/rqscheduler romm-scheduler \
++        --add-flags "--path $out/share/romm/backend"
++
++      cat > $out/bin/romm-watcher <<EOF
++      #!${runtimeShell}
++      export PYTHONPATH="$out/share/romm/backend"
++      export PATH="${lib.makeBinPath [ p7zip ]}:\$PATH"
++      cd "$out/share/romm/backend"
++      exec ${pythonEnv}/bin/watchfiles --target-type command \
++        "${pythonEnv}/bin/python watcher.py" "\''${1:-\''${ROMM_BASE_PATH:-/var/lib/romm}/library}"
++      EOF
++      chmod +x $out/bin/romm-watcher
++
++      runHook postInstall
++    '';
++
++    passthru = {
++      # Upstream is a uv workspace application (`package = false`), so the
++      # backend is not pip-installable; it runs from source with its
++      # dependencies on PYTHONPATH.
++      pythonEnv = python3.withPackages (
++        ps: with ps; [
++          aiohttp
++          alembic
++          anyio
++          asyncssh
++          authlib
++          bcrypt
++          colorama
++          cryptography
++          defusedxml
++          email-validator
++          fastapi
++          fastapi-pagination
++          gunicorn
++          httpx
++          itsdangerous
++          jinja2
++          joserfc
++          mariadb
++          mutagen
++          mysql-connector-python
++          opentelemetry-distro
++          opentelemetry-exporter-otlp
++          opentelemetry-instrumentation-aiohttp-client
++          opentelemetry-instrumentation-fastapi
++          opentelemetry-instrumentation-httpx
++          opentelemetry-instrumentation-redis
++          opentelemetry-instrumentation-sqlalchemy
++          passlib
++          pillow
++          psycopg
++          pydantic
++          pydash
++          python-dotenv
++          python-magic
++          python-multipart
++          python-socketio
++          pyyaml
++          redis
++          rq
++          rq-scheduler
++          sentry-sdk
++          sqlalchemy
++          starlette
++          streaming-form-data
++          strsimpy
++          ua-parser
++          unidecode
++          uvicorn
++          uvicorn-worker
++          watchfiles
++          yarl
++          zipfile-inflate64
++          zstandard
++        ]
++      );
++
++      frontend = buildNpmPackage {
++        pname = "romm-frontend";
++        inherit (finalAttrs) version;
++        src = "${finalAttrs.src}/frontend";
++
++        npmDepsHash = "sha256-rNi0x8vbPkLEiDlf94SPTg4aKguSzVHR5zBouLJulKo=";
++        npmFlags = [ "--ignore-scripts" ];
++        makeCacheWritable = true;
++
++        installPhase = ''
++          runHook preInstall
++          cp -r dist $out
++          # merge static assets into the web root, as upstream's image does
++          chmod u+w $out/assets
++          cp -r assets/. $out/assets/
++          runHook postInstall
++        '';
++      };
++
++      updateScript = nix-update-script {
++        extraArgs = [
++          "--subpackage"
++          "frontend"
++        ];
++      };
++    };
++
++    meta = {
++      description = "Self-hosted ROM manager and player";
++      homepage = "https://romm.app/";
++      changelog = "https://github.com/rommapp/romm/releases/tag/${finalAttrs.version}";
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [
++        denzonl
++        jk
++      ];
++      mainProgram = "romm";
++      platforms = lib.platforms.linux;
++    };
++  }
++)
