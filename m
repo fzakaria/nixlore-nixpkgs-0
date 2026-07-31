@@ -1,15 +1,15 @@
-From: "torstenboettjer" <torstenboettjer@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rescile-ce: init at 0.1.185
-Date: Thu, 30 Jul 2026 17:03:14 +0000
-Message-ID: <539662.c5133889726@nixpkgs.nixlore.dev>
-In-Reply-To: <539662@nixpkgs.nixlore.dev>
-References: <539662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] balena-cli: fix docker compose support, balena-compose-parser: init at 0.2.6
+Date: Fri, 31 Jul 2026 09:11:28 +0000
+Message-ID: <540010.c5141263184@nixpkgs.nixlore.dev>
+In-Reply-To: <540010@nixpkgs.nixlore.dev>
+References: <540010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539662#issuecomment-5133889726
-X-GitHub-Login: torstenboettjer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540010#issuecomment-5141263184
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems something is still missing? Can somebody give me a hind, please?
+Thanks! Merged to master now 🙂
