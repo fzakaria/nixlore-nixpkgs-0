@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{greetd, ly}: substack login in PAM
-Date: Tue, 28 Jul 2026 20:33:51 +0000
-Message-ID: <526154.c5109378187@nixpkgs.nixlore.dev>
-In-Reply-To: <526154@nixpkgs.nixlore.dev>
-References: <526154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: move gtest from nativeCheckInputs to checkInputs
+Date: Fri, 31 Jul 2026 04:52:02 +0000
+Message-ID: <526174.c5139397171@nixpkgs.nixlore.dev>
+In-Reply-To: <526174@nixpkgs.nixlore.dev>
+References: <526174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526154#issuecomment-5109378187
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526174#issuecomment-5139397171
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/fprintauth-in-greetd-suddenly-enabled-even-after-disabling-it-in-my-config/79211/3
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526174`
+Commit: `8bc4924d16fabd98758a9a0032c026654aa6f17b`
