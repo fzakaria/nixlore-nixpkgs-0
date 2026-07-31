@@ -1,12 +1,12 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueprint-compiler: set strictDeps
-Date: Fri, 31 Jul 2026 04:58:26 +0000
-Message-ID: <526175.c5139431186@nixpkgs.nixlore.dev>
-In-Reply-To: <526175@nixpkgs.nixlore.dev>
-References: <526175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-shell: patch to use host gjs, set strictDeps
+Date: Fri, 31 Jul 2026 05:03:25 +0000
+Message-ID: <526179.c5139458383@nixpkgs.nixlore.dev>
+In-Reply-To: <526179@nixpkgs.nixlore.dev>
+References: <526179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526175#issuecomment-5139431186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526179#issuecomment-5139458383
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,228 +16,31 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 526175`
-Commit: `f2da850dfd89d85495a3261a58245902ca5468ae`
+Command: `nixpkgs-review pr 526179`
+Commit: `6220e645d5dd2dfabdb1e79be5eef7592a24a135`
 
 ---
 ### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+  :fast_forward: 5 packages marked as broken and skipped:
 
-- alpaca
-- cobang
-- devtoolbox
-- jogger
-- recordbox
-- rewaita
+- adapta-gtk-theme
+- matrix-gtk-theme
+- mojave-gtk-theme
+- tokyonight-gtk-theme
+- vimix-gtk-themes
 
-  :white_check_mark: 162 packages built:
+  :white_check_mark: 12 packages built:
 
-- addwater
-- adw-bluetooth
-- adwsteamgtk
-- ags
-- amberol
-- aurea
-- bazaar
-- biblioteca
-- binary
-- blanket
-- blueprint-compiler
-- bottles
-- bottles-unwrapped
-- cartero
-- cartridges
-- cassette
-- cavalier
-- chance
-- chcase
-- cine
-- cinnamon-gsettings-overrides
-- clapgrep
-- code-nautilus
-- collision
-- commit
-- concessio
-- confy
-- constrict
-- crosswords
-- curtail
-- daikhan
-- decibels
-- deja-dup
-- denaro
-- design
-- dialect
-- diebahn
-- dippi
-- door-knocker
-- dosage-tracker
-- dropbox-cli
-- drum-machine
-- dynamic-wallpaper
-- eartag
-- eiciel
-- elastic
-- eloquent
-- embellish
-- epiphany
-- escambo
-- exercise-timer
-- eyedropper
-- field-monitor
-- file-roller
-- flare-signal
-- flowtime
-- folio
-- footage
-- forge-sparks
-- fractal
-- fretboard
-- gdm-settings
-- geopard
-- ghostty
-- giara
-- gnome-calculator
-- gnome-calendar
-- gnome-contacts
-- gnome-control-center
-- gnome-extension-manager
-- gnome-feeds
-- gnome-frog
-- gnome-graphs
-- gnome-maps
-- gnome-solanum
-- gnome-sudoku
-- gnome-terminal
-- gnomeExtensions.desktop-icons-ng-ding
-- gnomeExtensions.gtk4-desktop-icons-ng-ding
-- gradia
-- halftone
-- health
-- high-tide
-- highscore
-- highscore-unwrapped
-- hydrapaper
-- iconic
-- identity
-- ignition
-- impression
-- insync-nautilus
-- junction
-- karere
-- keypunch
-- komikku
-- konbucase
-- learn6502
-- lenspect
-- letterpress
-- lock
-- memorado
-- mendingwall
-- mission-center
-- morphosis
-- multiplex
-- musicus
-- nautilus
-- nautilus-open-any-terminal
-- nautilus-open-in-blackbox
-- nautilus-python
-- nemo-fileroller
-- nemo-with-extensions
-- newsflash
-- nocturne
-- notify-client
-- nucleus
-- nxdumpclient
-- overskride
-- packet
-- pantheon.epiphany
-- pantheon.file-roller-contract
-- papers
-- parabolic
-- passes
+- gnome-browser-connector
+- gnome-session
+- gnome-shell
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- marble-shell-theme
+- pantheon.elementary-session-settings
 - phosh
 - phosh-mobile-settings
-- pinit
-- pipeline
-- pods
-- pomodoro-gtk
-- pwvucontrol
-- quadrapassel
-- raider
-- reco
-- refine
-- saldo
-- serigy
-- showtime
-- slobdict
-- speedtest
-- spot
-- stamp
-- stockpile
-- swaynotificationcenter
-- swaysettings
-- switcheroo
-- tagger
-- tangram
-- televido
-- textpieces
 - themechanger
-- ticketbooth
-- turnon
-- typewriter
-- upscaler
-- valuta
-- video-trimmer
-- warehouse
-- wayfarer
-- webfont-bundler
-- whatip
-- wildcard
-
----
-
-jogger
-<pre>     |  ^^^^^^^^
-hint: Use [class@AlertDialog].
-
-warning: Adw.PreferencesWindow is deprecated
-at ../data/ui/voice_announcements.blp line 4 column 32:
-   4 |template $VoiceAnnouncements : Adw.PreferencesWindow {
-     |                               ^^^^^^^^^^^^^^^^^^^^^
-hint: Use [class@PreferencesDialog].
-
-warning: Adw.PreferencesWindow is deprecated
-at ../data/ui/voice_announcement_triggers.blp line 16 column 39:
-  16 |template $VoiceAnnouncementTriggers : Adw.PreferencesWindow {
-     |                                      ^^^^^^^^^^^^^^^^^^^^^
-hint: Use [class@PreferencesDialog].
-
-[17/18] Generating data/jogger_gresource with a custom command
-xml-stripblanks preprocessing requested, but XMLLINT is not set, and xmllint is not in PATH
-FAILED: [code=101] src/jogger
-/nix/store/mp8s10fwm685azvvv1qq7zyf7iajjlj8-coreutils-9.11/bin/env CARGO_HOME=/build/source/build/cargo-home /nix/store/l7v00m55rb130bhql2kr74pq8sdpl41c-cargo-1.97.0/bin/cargo build --manifest-path /build/source/Cargo.toml --target-dir /build/source/build/src --release &amp;&amp; cp src/release/jogger src/jogger
-ninja: build stopped: subcommand failed.</pre>
-
-recordbox
-<pre>
-warning: type `LyricsSaveDestination` is more private than the item `edit_dialog::LyricEditDialog::ask_for_save_options::{anon_assoc#0}`
-   --&gt; src/lyrics/edit_dialog.rs:131:45
-    |
-131 |     async fn ask_for_save_options(&amp;self) -&gt; Option&lt;LyricsSaveDestination&gt; {
-    |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ opaque type `edit_dialog::LyricEditDialog::ask_for_save_options::{anon_assoc#0}` is reachable at visibility `pub(in crate::lyrics)`
-    |
-note: but type `LyricsSaveDestination` is only usable at visibility `pub(self)`
-   --&gt; src/lyrics/edit_dialog.rs:10:1
-    |
- 10 | enum LyricsSaveDestination {
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
-    = note: `#[warn(private_bounds)]` on by default
-
-For more information about this error, try `rustc --explain E0446`.
-warning: `recordbox` (bin &quot;recordbox&quot;) generated 1 warning
-error: could not compile `recordbox` (bin &quot;recordbox&quot;) due to 1 previous error; 1 warning emitted
-FAILED: [code=101] src/recordbox
-/nix/store/mp8s10fwm685azvvv1qq7zyf7iajjlj8-coreutils-9.11/bin/env CARGO_HOME=/build/source/build/cargo-home /nix/store/l7v00m55rb130bhql2kr74pq8sdpl41c-cargo-1.97.0/bin/cargo build --manifest-path /build/source/Cargo.toml --target-dir /build/source/build/src --release &amp;&amp; cp src/release/recordbox src/recordbox
-ninja: build stopped: subcommand failed.</pre>
