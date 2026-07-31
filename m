@@ -1,15 +1,22 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: remove ffmpeg-headless from frontend propagatedBuildInputs
-Date: Fri, 31 Jul 2026 03:05:05 +0000
-Message-ID: <546853.c5138788471@nixpkgs.nixlore.dev>
-In-Reply-To: <546853@nixpkgs.nixlore.dev>
-References: <546853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphify: 0.4.23 -> 0.9.28
+Date: Fri, 31 Jul 2026 03:20:10 +0000
+Message-ID: <546600.r4825205160@nixpkgs.nixlore.dev>
+In-Reply-To: <546600@nixpkgs.nixlore.dev>
+References: <546600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546853#issuecomment-5138788471
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546600#pullrequestreview-4825205160
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The PR's base branch is set to `master`, but 470 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 1559d3daa3ecc813a650b79375ea61b6741b8746 db3430ca2003bd40bfa86703fba1897d79977ce5
+  git push --force-with-lease
+  ```
