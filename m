@@ -1,34 +1,37 @@
-From: "Weathercold" <weathercold.scr@proton.me>
+From: "idkdontaskm3" <idkdontaskm3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sillytavern: fix config path
-Date: Fri, 31 Jul 2026 00:18:03 +0000
-Message-ID: <547596.patch.dff39689c1f0@nixpkgs.nixlore.dev>
-In-Reply-To: <547596@nixpkgs.nixlore.dev>
-References: <547596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] impactor: init at 2.6.0
+Date: Fri, 31 Jul 2026 00:29:08 +0000
+Message-ID: <547597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547596/commits/dff39689c1f0009342ddf2231d452abdd8eca4d3
-X-GitHub-Login: Weathercold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547597
+X-GitHub-Login: idkdontaskm3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The config path changed in a recent version
----
- nixos/modules/services/web-apps/sillytavern.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Summary
+Add impactor: iOS sideloading tool by claration.
 
-diff --git a/nixos/modules/services/web-apps/sillytavern.nix b/nixos/modules/services/web-apps/sillytavern.nix
-index 4108a6eb3ae8..06be0bf8b9d3 100644
---- a/nixos/modules/services/web-apps/sillytavern.nix
-+++ b/nixos/modules/services/web-apps/sillytavern.nix
-@@ -39,8 +39,8 @@ in
- 
-       configFile = lib.mkOption {
-         type = lib.types.path;
--        default = "${cfg.package}/lib/node_modules/sillytavern/config.yaml";
--        defaultText = lib.literalExpression "\${cfg.package}/lib/node_modules/sillytavern/config.yaml";
-+        default = "${cfg.package}/lib/node_modules/sillytavern/default/config.yaml";
-+        defaultText = lib.literalExpression "\${cfg.package}/lib/node_modules/sillytavern/default/config.yaml";
-         description = ''
-           Path to the SillyTavern configuration file.
-         '';
+https://github.com/claration/Impactor
+
+## Things done
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Testing notes
+- [ ] Ran `nixpkgs-review`
+- [X] Tested basic functionality of binary
+- Nixpkgs Release Notes
+  - [ ] Package update
+- NixOS Release Notes
+  - [ ] Module addition
+  - [ ] Module update
+- [X] Fits code conventions
+- [X] Follows automation/AI policy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547597
+base-commit: be81e5781191e2e8d042d4043f3baad7c2707274
