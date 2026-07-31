@@ -1,15 +1,15 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oniux: 0.10.0 -> 0.12.0
-Date: Fri, 31 Jul 2026 08:45:55 +0000
-Message-ID: <525531.c5141054812@nixpkgs.nixlore.dev>
-In-Reply-To: <525531@nixpkgs.nixlore.dev>
-References: <525531@nixpkgs.nixlore.dev>
+Subject: Re: balena-cli: has empty `@balena/compose-parser/bin/`, breaking `balena push`
+Date: Fri, 31 Jul 2026 09:36:32 +0000
+Message-ID: <525202.c5141486089@nixpkgs.nixlore.dev>
+In-Reply-To: <525202@nixpkgs.nixlore.dev>
+References: <525202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525531#issuecomment-5141054812
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525202#issuecomment-5141486089
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream maintainer here. @tnias plan sounds good to me.
+Should be fixed by #540010.
