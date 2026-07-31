@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "teatwig" <teatwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "nixos-install: set pname and version"
-Date: Fri, 31 Jul 2026 08:50:04 +0000
-Message-ID: <547685.c5141086291@nixpkgs.nixlore.dev>
-In-Reply-To: <547685@nixpkgs.nixlore.dev>
-References: <547685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-monitor: enable GPU monitoring
+Date: Fri, 31 Jul 2026 08:50:52 +0000
+Message-ID: <547684.c5141092550@nixpkgs.nixlore.dev>
+In-Reply-To: <547684@nixpkgs.nixlore.dev>
+References: <547684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547685#issuecomment-5141086291
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547684#issuecomment-5141092550
+X-GitHub-Login: teatwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes `nixosTests.installer.simple` at least.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547684`
+Commit: `d0995d75555efd115cbf539a1107129742050b56`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosmic-monitor
