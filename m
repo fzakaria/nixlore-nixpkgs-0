@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zapret2: 1.0.3 -> 1.0.4
-Date: Fri, 31 Jul 2026 09:45:45 +0000
-Message-ID: <547698.patch.2c8dc84da3cb@nixpkgs.nixlore.dev>
-In-Reply-To: <547698@nixpkgs.nixlore.dev>
-References: <547698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixieditor: 2.1.1.5->2.1.2.2
+Date: Fri, 31 Jul 2026 09:47:41 +0000
+Message-ID: <547665.c5141573875@nixpkgs.nixlore.dev>
+In-Reply-To: <547665@nixpkgs.nixlore.dev>
+References: <547665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547698/commits/2c8dc84da3cb33968412638cc70e1dfd75dd0b5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547665#issuecomment-5141573875
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zapret2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+That's the problem, we switch the csproj depending on the platform, but always generate the deps.json in linux. So the only way of fixing it I can think of, is to have two deps files and also switch them, and generate both twice. But honestly, I don't think the amount of work is worthy. 
 
-diff --git a/pkgs/by-name/za/zapret2/package.nix b/pkgs/by-name/za/zapret2/package.nix
-index 312ffb992f0f..35334aa7b656 100644
---- a/pkgs/by-name/za/zapret2/package.nix
-+++ b/pkgs/by-name/za/zapret2/package.nix
-@@ -20,7 +20,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zapret2";
--  version = "1.0.3";
-+  version = "1.0.4";
- 
-   outputs = [
-     "out"
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "bol-van";
-     repo = "zapret2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yX/xdTq8Vk6ToQ17Zbl+2yU7+WIX5y6ksWxHfBd8ky0=";
-+    hash = "sha256-C3TOpbqt805N/aiHO/G9VocwGjOGvxobi/Sfi7ZX38k=";
-     leaveDotGit = true;
-     postFetch = ''
-       cd "$out"
+I already tried with using both csproj at the same time, that didn't work.
