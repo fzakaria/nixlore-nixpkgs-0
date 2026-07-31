@@ -1,44 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bubylou" <bubylou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] civicrm: 6.16.1 -> 6.16.2
-Date: Fri, 31 Jul 2026 16:03:44 +0000
-Message-ID: <547814.patch.b3dddddd68de@nixpkgs.nixlore.dev>
-In-Reply-To: <547814@nixpkgs.nixlore.dev>
-References: <547814@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_vintagestory:_1.22.5_=E2=86=92_1.22.6?=
+Date: Fri, 31 Jul 2026 16:04:54 +0000
+Message-ID: <547815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547814/commits/b3dddddd68de25ba409f1abdc549fa4c672cf8fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547815
+X-GitHub-Login: bubylou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/civicrm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[Changelog](https://www.vintagestory.at/blog.html/news/v1226-server-safety-patch-2-r448/)
 
-diff --git a/pkgs/by-name/ci/civicrm/package.nix b/pkgs/by-name/ci/civicrm/package.nix
-index b2e80c642a92..0d2fbef7b174 100644
---- a/pkgs/by-name/ci/civicrm/package.nix
-+++ b/pkgs/by-name/ci/civicrm/package.nix
-@@ -5,7 +5,7 @@
- }:
- php.buildComposerProject2 (finalAttrs: {
-   pname = "civicrm-core";
--  version = "6.16.1";
-+  version = "6.16.2";
-   __structuredAttrs = true;
-   strictDeps = true;
-   dontUnpack = false;
-@@ -14,10 +14,10 @@ php.buildComposerProject2 (finalAttrs: {
-     owner = "civicrm";
-     repo = "civicrm-core";
-     tag = finalAttrs.version;
--    hash = "sha256-T56hljO656dwXccSlJjGzdHlYfqMUe3Mqzr/xSF/fHE=";
-+    hash = "sha256-aIjQ0d/JseuHQKrph5dD8juUnZa/Krh9L6vN4GUqncE=";
-   };
- 
--  vendorHash = "sha256-PTDBSTm7C4ygF/YqV1pnHrjzfJ/Kqud1ICq1ObaledQ=";
-+  vendorHash = "sha256-cuePs/kZx+cpCvG8r9eDmccyEFfL7G9zfD5tpzD5CJE=";
- 
-   installPhase = ''
-     runHook preInstall
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547815
+base-commit: fb91e96274ed8adc1fb187d586ea9c097b8268e7
