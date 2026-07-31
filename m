@@ -1,15 +1,22 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mycli: failing to build on mac
-Date: Fri, 31 Jul 2026 11:51:40 +0000
-Message-ID: <478104.closed.1785498700@nixpkgs.nixlore.dev>
-In-Reply-To: <478104@nixpkgs.nixlore.dev>
-References: <478104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xyce: support aarch64-linux, aarch64-darwin
+Date: Fri, 31 Jul 2026 12:29:50 +0000
+Message-ID: <478061.c5142869609@nixpkgs.nixlore.dev>
+In-Reply-To: <478061@nixpkgs.nixlore.dev>
+References: <478061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478104
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478061#issuecomment-5142869609
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`nixpkgs-review` fails with:
+```bash
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/478061
+--------- Report for 'x86_64-linux' ---------
+1 package failed to build:
+xyce-parallel
+```
