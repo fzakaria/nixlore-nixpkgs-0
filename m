@@ -1,19 +1,19 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "lilioid" <lilioid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (Part 3) various: replace `systemd.services.<name>.{script,preStart}` with `ExecStart{,Pre}`
-Date: Fri, 31 Jul 2026 08:17:34 +0000
-Message-ID: <481639.r4826703540@nixpkgs.nixlore.dev>
-In-Reply-To: <481639@nixpkgs.nixlore.dev>
-References: <481639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (Part 2) various: replace `systemd.services.<name>.{script,preStart}` with `ExecStart{,Pre}`
+Date: Fri, 31 Jul 2026 11:01:54 +0000
+Message-ID: <481638.r4827890440@nixpkgs.nixlore.dev>
+In-Reply-To: <481638@nixpkgs.nixlore.dev>
+References: <481638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481639#pullrequestreview-4826703540
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481638#pullrequestreview-4827890440
+X-GitHub-Login: lilioid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-wakapi seems good
+`nm-file-secret-agent.nix` looks good
 
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Reviewed-by: lilioid <lilioid@users.noreply.github.com>
