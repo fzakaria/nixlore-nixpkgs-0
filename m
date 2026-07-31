@@ -1,15 +1,15 @@
-From: "galderz" <galderz@users.noreply.github.com>
+From: "daneov" <daneov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus-spawn: 0.2.15 -> 0.2.17
-Date: Fri, 31 Jul 2026 09:29:27 +0000
-Message-ID: <547309.closed.1785490167@nixpkgs.nixlore.dev>
-In-Reply-To: <547309@nixpkgs.nixlore.dev>
-References: <547309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.kenjutu: init at 0.2.4
+Date: Fri, 31 Jul 2026 09:45:22 +0000
+Message-ID: <547493.c5141555988@nixpkgs.nixlore.dev>
+In-Reply-To: <547493@nixpkgs.nixlore.dev>
+References: <547493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547309
-X-GitHub-Login: galderz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547493#issuecomment-5141555988
+X-GitHub-Login: daneov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Renaming to `kenjutu-kjn`, that's probably more clear.
