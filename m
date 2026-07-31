@@ -1,54 +1,59 @@
-From: "octvs" <octvs@users.noreply.github.com>
+From: "octvs" <octvs@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] papis: fix build failure with upstream patches
-Date: Fri, 31 Jul 2026 17:33:15 +0000
-Message-ID: <547844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.arxiv: 3.0.0 -> 4.0.1
+Date: Fri, 31 Jul 2026 17:33:16 +0000
+Message-ID: <547844.patch.af6bc7431109@nixpkgs.nixlore.dev>
+In-Reply-To: <547844@nixpkgs.nixlore.dev>
+References: <547844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547844/commits/af6bc74311099a4d1b6d5536c69d2699b029a11f
 X-GitHub-Login: octvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pull three upstream commits that ultimately removes `isbnlib` dependency which fails the build.
-
-Bumps arxiv dependency. This was initially a separate PR but after reaching out to the dev, a new version was released, so  the workaround on that PR is not necessary, a simple version bump woulld fix arxiv build.
-
-Resolves #547839.
-Resolves #547831.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] ~Package update: when the change is major or breaking.~
-- NixOS Release Notes
-  - [x] ~Module addition: when adding a new NixOS module.~
-  - [x] ~Module update: when the change is significant.~
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Drop `feedparser` dependency in favour of `lxml` following upstream
+changes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547844
-base-commit: d0d399b2fdfd29d369f659618b516b2e11ef7809
+ pkgs/development/python-modules/arxiv/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/arxiv/default.nix b/pkgs/development/python-modules/arxiv/default.nix
+index e76c832ac707..9bafe81fe146 100644
+--- a/pkgs/development/python-modules/arxiv/default.nix
++++ b/pkgs/development/python-modules/arxiv/default.nix
+@@ -8,7 +8,7 @@
+   hatch-vcs,
+ 
+   # dependencies
+-  feedparser,
++  lxml,
+   requests,
+ 
+   # tests
+@@ -17,14 +17,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "arxiv";
+-  version = "3.0.0";
++  version = "4.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "lukasschwab";
+     repo = "arxiv.py";
+     tag = version;
+-    hash = "sha256-o2Vqkr5Tlx7Iv1NEWDSU8X6hvlGUslIl4oHiRQNGdqI=";
++    hash = "sha256-nZhi0dPEiv6VLpacvcGvZhvvDkLalrs4IJvMVzb5MJI=";
+   };
+ 
+   build-system = [
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    feedparser
++    lxml
+     requests
+   ];
+ 
