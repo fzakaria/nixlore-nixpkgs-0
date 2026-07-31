@@ -1,34 +1,145 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] incus: 7.2.0 -> 7.3.0
-Date: Fri, 31 Jul 2026 03:56:25 +0000
-Message-ID: <547628.patch.1f821ff29fad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] incus-lts: apply security fixes
+Date: Fri, 31 Jul 2026 03:56:26 +0000
+Message-ID: <547628.patch.3238a54419f5@nixpkgs.nixlore.dev>
 In-Reply-To: <547628@nixpkgs.nixlore.dev>
 References: <547628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547628/commits/1f821ff29fad24ad7bb374def8448db798b38c47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547628/commits/3238a54419f54c26c345d7590b35525a886cba23
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lxc/incus/releases/tag/v7.3.0
----
- pkgs/by-name/in/incus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+sourced from:
+- https://github.com/zabbly/incus/commit/5bd4e8cb8e202995ca0653d7705c3f651282938d
+- https://github.com/zabbly/incus/commit/8834ea357ab4f0fd546077fa7630bd75762a485d
 
-diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
-index 8493e9b65d56..74bcaf2fdc54 100644
---- a/pkgs/by-name/in/incus/package.nix
-+++ b/pkgs/by-name/in/incus/package.nix
-@@ -1,7 +1,7 @@
- import ./generic.nix {
--  hash = "sha256-GVCC0nV5Ghd9BroVC4ysqiTIQ3AtXIJ+EG6VbJVQBB4=";
--  version = "7.2.0";
--  vendorHash = "sha256-0lBMQXQEf+oYlvyoFV2VTpJbY+reavCJZQkzt9UbnaI=";
-+  hash = "sha256-5XOpT+MnLcPrINHD9VAjDtXSeYAqIsejuOsOpQLMfwc=";
-+  version = "7.3.0";
-+  vendorHash = "sha256-FZ9oVHrZNE/h1w/qWNTdN9/zfn9r6S3ox0W2YKf6hgI=";
-   patches = fetchpatch2: [ ];
+advisories:
+- https://github.com/lxc/incus/security/advisories/GHSA-67qw-68v3-36h6
+- https://github.com/lxc/incus/security/advisories/GHSA-26gp-p5fw-3r2h
+- https://github.com/lxc/incus/security/advisories/GHSA-7fj9-65v4-rp7h
+- https://github.com/lxc/incus/security/advisories/GHSA-p2v3-6wvc-cv3p
+- https://github.com/lxc/incus/security/advisories/GHSA-fmjx-5j3g-997p
+- https://github.com/lxc/incus/security/advisories/GHSA-6rqx-22hc-qm36
+- https://github.com/lxc/incus/security/advisories/GHSA-mq9x-prm8-3vpw
+- https://github.com/lxc/incus/security/advisories/GHSA-4qxq-p5hm-3q3p
+- https://github.com/lxc/incus/security/advisories/GHSA-m3j6-p3v3-qmjv
+- https://github.com/lxc/incus/security/advisories/GHSA-6v6x-387m-rj4w
+---
+ pkgs/by-name/in/incus/lts.nix | 101 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+
+diff --git a/pkgs/by-name/in/incus/lts.nix b/pkgs/by-name/in/incus/lts.nix
+index 07d2b749ca21..dbfeb2cec332 100644
+--- a/pkgs/by-name/in/incus/lts.nix
++++ b/pkgs/by-name/in/incus/lts.nix
+@@ -2,6 +2,107 @@ import ./generic.nix {
+   hash = "sha256-Ivj0vWKuhgb4VvyxcuB+CXsJ02zwo65rqxD5/cLUmSk=";
+   version = "7.0.1";
+   vendorHash = "sha256-F3LhWVjckU0ypgOppHztjR6hDB6enHxoDmRWcSDfwQE=";
++  patches = fetchpatch2: [
++    # incusd/storage: Strip unsafe symlinks in externally-supplied instance data
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/136444d9b65d17a55519f1a86809f030d58c9c79.patch?full_index=1";
++      hash = "sha256-mNgcLPq6liRBqLRHwMd3cgolESXx3nzYFPsqqhXtPXQ=";
++    })
++    # incusd/storage/s3: Reject symlinks in bucket backups
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/4dc6e1f7935ac13bcff98f6aa213e02815d0dcc8.patch?full_index=1";
++      hash = "sha256-t5dM7BGGD8H/PfgDoRgP/0jIB38sK0ez0uYGjb+I9f8=";
++    })
++    # incusd/storage: Allow expected symlinks in instance metadata
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/001bd0657f9ea6d73368118a01c5248080f2bbef.patch?full_index=1";
++      hash = "sha256-daCtygGZN1C7LIN2FGsajnUjMt/JeefrfxTC/8IhddY=";
++    })
++    # incusd/project: Restrict volume creation options in restricted projects
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/dbc1e36173f8cac74ef276a88ba1e0bc9964002c.patch?full_index=1";
++      hash = "sha256-1fOHnNUMdIlzHZRFuAfflRT7ZlZBMlpvAhfCVUDiwls=";
++    })
++    # internal/instance: Prevent line breaks in NVIDIA config values
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/4f847ad5ab34716efb723e3f46e3d72e472035de.patch?full_index=1";
++      hash = "sha256-O/1RoRPTzq5WxnApTE+2KeIVsDT2CSz8yX4/rqRr83Y=";
++    })
++    # incusd/storage: Confine backup.yaml write to instance root
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/7135f0183d9dc0661d2e3eb36779bc2273545266.patch?full_index=1";
++      hash = "sha256-K/c03Qlomig8uQz/Sj/eIRNvVZweq7PNJra6ehY1u+M=";
++    })
++    # incusd/instance: Confine metadata.yaml access to instance root
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/1bb869273c69cd5d17558a021028c5dee45d82d4.patch?full_index=1";
++      hash = "sha256-ckKR8u02s7tQm9bq9sAYC5w0HfZVSZc6q54j0lNoHOA=";
++    })
++    # incusd/instance/qemu: Confine template access to instance root
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/181ae5c746c718767e8ca6f3edbe3df4a6fc9fbe.patch?full_index=1";
++      hash = "sha256-ccAAdn7KKc5y0ZanL78+GBWrQy5y2a/hUX8U1gYTZaQ=";
++    })
++    # incusd/images: Validate image fingerprint for all protocols
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/3d7246efe5ec4dba476f95ec163eb4a165717863.patch?full_index=1";
++      hash = "sha256-2J9T12qFRWaX1l7pyXXucPMN3VRmUoNKoCiQfFFvieI=";
++    })
++    # incusd/storage: Validate volume name on ISO and backup import
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/c7cf33d46a83fd39b59843f0bd406a2c88d2e899.patch?full_index=1";
++      hash = "sha256-/cgRwmWNtl2PAgqpYH3BEv6+ZrF7rH8s+yn84+ICYHU=";
++    })
++    # incusd/instances: Validate instance name on backup import
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/0d21c84dbff03e1a676a94ecbfaafca8b48695ba.patch?full_index=1";
++      hash = "sha256-5CcxJgqBssaXcV1GviI297DgygEeJp5ZKUtDmotS3nw=";
++    })
++    # incusd/instances: Re-check restrictions after copy config merge
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/9bc9f9ba5ab61fd5e6c9fa0f5e2440d4ce8495e5.patch?full_index=1";
++      hash = "sha256-raNNgdbIw5SzJSfIVaOEy0A7A0B98HogAIRGaX7V/Sk=";
++    })
++    # incusd/instance: Enforce project restrictions on migration overrides
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/57c415871256445efa758086e6ef8111464b1c26.patch?full_index=1";
++      hash = "sha256-3UJZzY0SgTUJwjeYUFDjzxL/xU5TeYY4ky649BGqy/w=";
++    })
++    # incusd: Expand network address set project for authorization
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/f86f08bfcd36aae7e8f29e83e71e6767ddb3e077.patch?full_index=1";
++      hash = "sha256-epqnu2AayZsn/9im7VQJcCfoShRL3/BcUNXIDjJI9kk=";
++    })
++    # incusd/instance: Fix NVIDIA require.cuda and require.driver handling
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/038fd13e82c107ed40cad7697eabe45f3395a0cf.patch?full_index=1";
++      hash = "sha256-OrArP0PJbBnGd0qVjlTxADTtdhWGLueJqM0Jt1J+1UI=";
++    })
++    # incusd/instance: Confine exec-output access to its directory
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/1e09276c318107c21091b9811643ef13e8692824.patch?full_index=1";
++      hash = "sha256-5Y/fVAQBwVkOGclVIeYAF2+OJGeJsaldkBIkzqhz6eM=";
++    })
++    # incusd: Fail closed on unknown authorization project expansion
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/8cdc50343707525e01178b04f11350340b67eaa1.patch?full_index=1";
++      hash = "sha256-VGODoJ/cPO+icGUMTgsmaSdudzPHShQDq2Lmp9Hndv0=";
++    })
++    # incusd/instance/qemu: Use os.Root for template output
++    (fetchpatch2 {
++      url = "https://github.com/lxc/incus/commit/a89084e2de1548513d349c5305f509ed80d43240.patch?full_index=1";
++      hash = "sha256-+zcaHORD+DK9r8dsqTxSm8Khjr/hQBPw9st3K2qD/XA=";
++    })
++    (fetchpatch2 {
++      url = "https://raw.githubusercontent.com/zabbly/incus/8834ea357ab4f0fd546077fa7630bd75762a485d/patches/incus-0001-incusd-instance-Confine-OCI-network-writes-to-instan.patch?full_index=1";
++      hash = "sha256-/2kY2Us4hV7PemwgBzluF29MHEtM+dITDKsPb+/B3KE=";
++    })
++    (fetchpatch2 {
++      url = "https://raw.githubusercontent.com/zabbly/incus/8834ea357ab4f0fd546077fa7630bd75762a485d/patches/incus-0002-incusd-project-Enforce-isolated-restriction-when-idm.patch?full_index=1";
++      hash = "sha256-KIrSDgD4AI5F72YySAlPosBEQTZEfSQmkrSn3VUVtLs=";
++    })
++
++  ];
+   lts = true;
    nixUpdateExtraArgs = [
-     "--override-filename=pkgs/by-name/in/incus/package.nix"
+     "--version-regex=^v(7\\.0\\.[0-9]+)$"
