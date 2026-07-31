@@ -1,55 +1,55 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] minimal-bootstrap.coreutils-{musl,static}: 9.10 -> 9.11
-Date: Fri, 31 Jul 2026 19:50:31 +0000
-Message-ID: <547879.patch.d5deacb2261e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] minimal-bootstrap.findutils{,-static}: 4.10.0 -> 4.11.0
+Date: Fri, 31 Jul 2026 19:50:32 +0000
+Message-ID: <547879.patch.9d91a0b8d875@nixpkgs.nixlore.dev>
 In-Reply-To: <547879@nixpkgs.nixlore.dev>
 References: <547879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547879/commits/d5deacb2261ee1c05ce06e941b61b3b149ab542b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547879/commits/9d91a0b8d87581bd053ec16f68e8eb70f91c78df
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/minimal-bootstrap/coreutils/musl.nix   | 4 ++--
- pkgs/os-specific/linux/minimal-bootstrap/coreutils/static.nix | 4 ++--
+ .../os-specific/linux/minimal-bootstrap/findutils/default.nix | 4 ++--
+ pkgs/os-specific/linux/minimal-bootstrap/findutils/static.nix | 4 ++--
  2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/musl.nix b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/musl.nix
-index 1eb87b40cdae..e0ece9d12347 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/musl.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/musl.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/findutils/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/findutils/default.nix
+index 96531fbbe67d..1025f6b246c0 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/findutils/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/findutils/default.nix
+@@ -14,11 +14,11 @@
+ }:
  let
-   inherit (import ./common.nix { inherit lib; }) meta;
-   pname = "bootstrap-coreutils-musl";
--  version = "9.10";
-+  version = "9.11";
+   pname = "findutils";
+-  version = "4.10.0";
++  version = "4.11.0";
  
    src = fetchurl {
-     url = "mirror://gnu/coreutils/coreutils-${version}.tar.gz";
--    hash = "sha256-4L3h+2hQlEf8cjzyUX6KjH+kZ2mRm7dJDtNQoukjhWI=";
-+    hash = "sha256-IDO4owScBr/0mp486nK99Gg7zQy+uXUhHdVtuvi3Nq4=";
+     url = "mirror://gnu/findutils/findutils-${version}.tar.xz";
+-    hash = "sha256-E4fgtn/yR9Kr3pmPkN+/cMFJE5Glnd/suK5ph4nwpPU=";
++    hash = "sha256-v9GcsGzHHzNS1WfpAoTYzawCrIl3S76t8LUzsMEUMv0=";
    };
- 
-   configureFlags = [
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/static.nix
-index 6c92f12bf58b..934510e9d8ac 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/coreutils/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/coreutils/static.nix
-@@ -19,11 +19,11 @@
+ in
+ bash.runCommand "${pname}-${version}"
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/findutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/findutils/static.nix
+index b183888ce033..23075374a189 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/findutils/static.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/findutils/static.nix
+@@ -17,11 +17,11 @@
+ }:
  let
-   inherit (import ./common.nix { inherit lib; }) meta;
-   pname = "coreutils-static";
--  version = "9.10";
-+  version = "9.11";
+   pname = "findutils-static";
+-  version = "4.10.0";
++  version = "4.11.0";
  
    src = fetchurl {
-     url = "mirror://gnu/coreutils/coreutils-${version}.tar.gz";
--    hash = "sha256-4L3h+2hQlEf8cjzyUX6KjH+kZ2mRm7dJDtNQoukjhWI=";
-+    hash = "sha256-IDO4owScBr/0mp486nK99Gg7zQy+uXUhHdVtuvi3Nq4=";
+     url = "mirror://gnu/findutils/findutils-${version}.tar.xz";
+-    hash = "sha256-E4fgtn/yR9Kr3pmPkN+/cMFJE5Glnd/suK5ph4nwpPU=";
++    hash = "sha256-v9GcsGzHHzNS1WfpAoTYzawCrIl3S76t8LUzsMEUMv0=";
    };
- 
-   configureFlags = [
+ in
+ bash.runCommand "${pname}-${version}"
