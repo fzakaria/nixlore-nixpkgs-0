@@ -1,17 +1,15 @@
-From: "i-love-lean" <i-love-lean@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lean4: 4.30.0 -> 4.33.0
-Date: Fri, 31 Jul 2026 18:09:44 +0000
-Message-ID: <545312.r4831066606@nixpkgs.nixlore.dev>
-In-Reply-To: <545312@nixpkgs.nixlore.dev>
-References: <545312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycrdt: 0.14.1 -> 0.14.2
+Date: Fri, 31 Jul 2026 20:41:47 +0000
+Message-ID: <545254.merged.1785530507@nixpkgs.nixlore.dev>
+In-Reply-To: <545254@nixpkgs.nixlore.dev>
+References: <545254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545312#pullrequestreview-4831066606
-X-GitHub-Login: i-love-lean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545254
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: i-love-lean <i-love-lean@users.noreply.github.com>
+Merged into master as 9d287eb576386d7c5c90dd753237191b42fe69c7.
