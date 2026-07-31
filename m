@@ -1,53 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "moeleak" <moeleak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: aerogramme
-Date: Fri, 31 Jul 2026 15:09:23 +0000
-Message-ID: <547792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: use merged CUDA toolkit root
+Date: Fri, 31 Jul 2026 15:09:44 +0000
+Message-ID: <547689.c5144391520@nixpkgs.nixlore.dev>
+In-Reply-To: <547689@nixpkgs.nixlore.dev>
+References: <547689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547792
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547689#issuecomment-5144391520
+X-GitHub-Login: moeleak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> Are you sure this is needed? Master branch builds just fine for me with CUDA.
 
-- Unstable
-
-### Steps to reproduce
-
-1. `nix-build -A aerogramme`
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/338636531
-
-### Relevant log output
-
-See log output in Hydra build job above.
-
-### Additional context
-
--
-
-### System metadata
-
--
-
-### Notify maintainers
-
--
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a duplicate of an existing issue.
-- [x] I assert that I have read the NixOS Code of Conduct and agree to abide by it.
-- [x] I assert that I have read the automation/AI policy and that this issue report complies with it.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/547792
+Yes. It fails for me
