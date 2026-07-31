@@ -1,49 +1,53 @@
-From: "Eschguy" <Eschguy@users.noreply.github.com>
+From: "Austin Eschweiler" <austin.eschweiler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pocket-id: 2.11.0 -> 2.12.0
-Date: Fri, 31 Jul 2026 18:54:10 +0000
-Message-ID: <547868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pocket-id: 2.11.0 -> 2.12.0
+Date: Fri, 31 Jul 2026 18:54:11 +0000
+Message-ID: <547868.patch.6ef6a0303d1f@nixpkgs.nixlore.dev>
+In-Reply-To: <547868@nixpkgs.nixlore.dev>
+References: <547868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547868/commits/6ef6a0303d1f9fb0f7c8894793affcc0bb7e8a1d
 X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pocket-id/pocket-id/compare/v2.11.0...v2.12.0
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [X] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547868
-base-commit: 62656f171baa5ff5a30a9819a6155033c5aa8f4e
+ pkgs/by-name/po/pocket-id/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
+index 8168c2ed9549..f277b4114f8d 100644
+--- a/pkgs/by-name/po/pocket-id/package.nix
++++ b/pkgs/by-name/po/pocket-id/package.nix
+@@ -14,18 +14,18 @@
+ }:
+ buildGo127Module (finalAttrs: {
+   pname = "pocket-id";
+-  version = "2.11.0";
++  version = "2.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pocket-id";
+     repo = "pocket-id";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-keib2ebju6hKlH1XJQRBmXwxBsUnVZOIs+djvYkXYqU=";
++    hash = "sha256-n9yqZs8RlgJk+NByRJ7a+HRY4YkQNNH7xY02BSy/RhE=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/backend";
+ 
+-  vendorHash = "sha256-/5lXAnb2FHeGBgrpU4Jpt2KX+sgGyYH61odppTaulbs=";
++  vendorHash = "sha256-BGIF9ZhPAJrUvX1cahe3EyWM3QLIfkkZaChaBign7io=";
+ 
+   env.CGO_ENABLED = 0;
+   ldflags = [
+@@ -67,7 +67,7 @@ buildGo127Module (finalAttrs: {
+       inherit (finalAttrs) pname version src;
+       pnpm = pnpm_10;
+       fetcherVersion = 4;
+-      hash = "sha256-aJq5yLeeHY7zlOgSr1bOJCL8e1HBwCmoL7nTD2a06tg=";
++      hash = "sha256-iXWR3idBiafZXCrt1M7UCJQJsA+IL2AU6pRJI7MdY1E=";
+     };
+ 
+     env.BUILD_OUTPUT_PATH = "dist";
