@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "xeals" <xeals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libcap_ng: support building python bindings
-Date: Fri, 31 Jul 2026 06:51:04 +0000
-Message-ID: <546283.c5140166026@nixpkgs.nixlore.dev>
-In-Reply-To: <546283@nixpkgs.nixlore.dev>
-References: <546283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gersemi: 0.23.2 -> 0.28.0
+Date: Fri, 31 Jul 2026 08:52:31 +0000
+Message-ID: <546340.r4826931846@nixpkgs.nixlore.dev>
+In-Reply-To: <546340@nixpkgs.nixlore.dev>
+References: <546340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546283#issuecomment-5140166026
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546340#pullrequestreview-4826931846
+X-GitHub-Login: xeals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-proposed fix in https://github.com/NixOS/nixpkgs/pull/547656
+Approved.
+
+Reviewed-by: xeals <xeals@users.noreply.github.com>
