@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycrdt: 0.14.1 -> 0.14.2
-Date: Fri, 31 Jul 2026 20:41:47 +0000
-Message-ID: <545254.merged.1785530507@nixpkgs.nixlore.dev>
-In-Reply-To: <545254@nixpkgs.nixlore.dev>
-References: <545254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli: wrap in an FHS environment to fix the embedded bun
+Date: Fri, 31 Jul 2026 20:44:00 +0000
+Message-ID: <545426.r4832068589@nixpkgs.nixlore.dev>
+In-Reply-To: <545426@nixpkgs.nixlore.dev>
+References: <545426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545254
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545426#pullrequestreview-4832068589
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d287eb576386d7c5c90dd753237191b42fe69c7.
+Approved.
+
+works for me
+
+Reviewed-by: jamesward <jamesward@users.noreply.github.com>
