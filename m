@@ -1,19 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "CodeF53" <CodeF53@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: trilium-desktop (nixos-26.05)
-Date: Fri, 31 Jul 2026 16:17:39 +0000
-Message-ID: <546491.c5145048011@nixpkgs.nixlore.dev>
-In-Reply-To: <546491@nixpkgs.nixlore.dev>
-References: <546491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readium: init at 0.10.1
+Date: Fri, 31 Jul 2026 18:00:45 +0000
+Message-ID: <546525.c5145980323@nixpkgs.nixlore.dev>
+In-Reply-To: <546525@nixpkgs.nixlore.dev>
+References: <546525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546491#issuecomment-5145048011
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546525#issuecomment-5145980323
+X-GitHub-Login: CodeF53
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Updating to a newer Trilium version is not really possible since there are breaking changes.
+@coolcuber I applied the suggestion from @9hp71n:matrix.org, ~~could you rerun the test for aarch64-darwin?~~ it works on all platforms now!
 
-I don't see a point in keeping a version of Trilium around that does not even eval. While that technically fulfils the definition of "stable", it's also useless in practice.
-
-I say just backport the breaking changes. Stable with working trilium-desktop that may be breaking for some users is strictly better than stable where it practically does not exist; thereby breaking *all* users.
+It also says you requested changes, but when I click to see them, none show up?
