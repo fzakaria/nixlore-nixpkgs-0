@@ -1,49 +1,30 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goshs: fix CVE-2026-66063 and CVE-2026-66064
-Date: Fri, 31 Jul 2026 07:33:45 +0000
-Message-ID: <547661.patch.e55b1ddf6b4b@nixpkgs.nixlore.dev>
-In-Reply-To: <547661@nixpkgs.nixlore.dev>
-References: <547661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah-unwrapped: 1.44.1 -> 1.45.0
+Date: Fri, 31 Jul 2026 07:35:48 +0000
+Message-ID: <547592.c5140501661@nixpkgs.nixlore.dev>
+In-Reply-To: <547592@nixpkgs.nixlore.dev>
+References: <547592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547661/commits/e55b1ddf6b4b685949a6fc83fa08823ef28523c9
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547592#issuecomment-5140501661
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport the upstream fixes for authorization bypasses caused by trailing slashes and multipart upload path traversal.
+@vdemeester wants to merge this PR.
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
----
- pkgs/by-name/go/goshs/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vdemeester is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/go/goshs/package.nix b/pkgs/by-name/go/goshs/package.nix
-index 34448c0dcbbc..15c2ca9a5243 100644
---- a/pkgs/by-name/go/goshs/package.nix
-+++ b/pkgs/by-name/go/goshs/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-+  fetchpatch2,
-   versionCheckHook,
- }:
- 
-@@ -19,6 +20,15 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-yKNJHs6A7Du9NvGOpwaDmABz6SBMPVzJNoQb7W32IfA=";
- 
-+  patches = [
-+    # Remove when updating to 2.1.5 or later.
-+    (fetchpatch2 {
-+      name = "CVE-2026-66063+CVE-2026-66064.patch";
-+      url = "https://github.com/goshs-labs/goshs/commit/f3ef599e409151d1380866e47de8b1afb0bb54fa.patch?full_index=1";
-+      hash = "sha256-fIKeqWKraaLcocp7aaWE58ffkA1/2NVwR7KMmJfXL5g=";
-+    })
-+  ];
-+
-   ldflags = [ "-s" ];
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
