@@ -1,31 +1,23 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rocq-core_9_3: init at 9.3+rc1
-Date: Fri, 31 Jul 2026 07:56:43 +0000
-Message-ID: <544800.rc3688936337@nixpkgs.nixlore.dev>
-In-Reply-To: <544800.patch.24e6aa6736a5@nixpkgs.nixlore.dev>
-References: <544800@nixpkgs.nixlore.dev> <544800.patch.24e6aa6736a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.{qscintilla,pyqt6-qscintilla}: update attribute name and pname to match python metadata
+Date: Fri, 31 Jul 2026 08:10:50 +0000
+Message-ID: <544955.rc3689009168@nixpkgs.nixlore.dev>
+In-Reply-To: <544955.rc3683569654@nixpkgs.nixlore.dev>
+References: <544955@nixpkgs.nixlore.dev> <544955.rc3683569654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544800#discussion_r3688936337
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544955#discussion_r3689009168
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/aac-tactics/default.nix b/pkgs/development/coq-modules/aac-tactics/default.nix
-> @@ -33,72 +33,27 @@ mkCoqDerivation {
-> [...]
-> -      }
-> +      (case (range "9.0" "9.2") "9.0.0")
-> +      (case "8.20" "8.20.0")
-> +      (case "8.19" "8.19.1")
-> +      (case "8.18" "8.18.0")
-> +      (case "8.17" "8.17.0")
-> +      (case "8.16" "8.16.0")
-> +      (case "8.15" "8.15.0")
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -586,6 +574,8 @@ mapAliases {
+>    qiskit-ignis = throw "qiskit-ignis has been removed, since it was deprecated upstream"; # added 2025-09-13
+>    qiskit-terra = throw "qiskit-terra has been removed, since it was deprecated upstream."; # added 2025-09-13
+>    qnap-qsw = throw "'qnap-qsw' has been replaced by 'aioqsw'"; # added 2025-12-17
+> +  qscintilla-qt5 = throw "'qscintilla-qt5' has been renamed to/replaced by 'qscintilla'"; # added 2026-07-24
+> +  qscintilla-qt6 = throw "'qscintilla-qt6' has been renamed to/replaced by 'pyqt6-qscintilla'"; # added 2026-07-24
 
-@trofi Thanks for noticing the issue! I think the actual fix would rather be this one, to keep using the version that was defined in the code before the change.
-
-```suggestion
-      (case "8.15" "8.15.1")
-```
+`throw` replaced with `warnAlias` in 9b1877f8949d01b0f719665fef86b7dce5aef2a9 .
