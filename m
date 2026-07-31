@@ -1,65 +1,17 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] shadps4{,-qtlauncher}: modernize
-Date: Fri, 31 Jul 2026 10:06:18 +0000
-Message-ID: <547705.patch.f03b66c61ad0@nixpkgs.nixlore.dev>
-In-Reply-To: <547705@nixpkgs.nixlore.dev>
-References: <547705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] music-assistant: 2.9.13 -> 2.10.3
+Date: Fri, 31 Jul 2026 10:07:11 +0000
+Message-ID: <547702.r4827530422@nixpkgs.nixlore.dev>
+In-Reply-To: <547702@nixpkgs.nixlore.dev>
+References: <547702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547705/commits/f03b66c61ad0801cf6ac55241b2ab1e9bc90afc8
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547702#pullrequestreview-4827530422
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shadps4-qtlauncher/package.nix | 4 +++-
- pkgs/by-name/sh/shadps4/package.nix            | 7 ++++++-
- 2 files changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sh/shadps4-qtlauncher/package.nix b/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
-index 751034e4b70b..ffce5fba7fb1 100644
---- a/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
-+++ b/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
-@@ -99,13 +99,15 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     inherit (shadps4.meta)
-+      homepage
-+      downloadPage
-+      donationPage
-       platforms
-       license
-       maintainers
-       ;
- 
-     description = shadps4.meta.description + " (Qt UI)";
--    homepage = "https://github.com/shadps4-emu/shadps4-qtlauncher";
-     mainProgram = "shadPS4QtLauncher";
-   };
- })
-diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
-index 4a3df8dc495b..4111f4b3ca71 100644
---- a/pkgs/by-name/sh/shadps4/package.nix
-+++ b/pkgs/by-name/sh/shadps4/package.nix
-@@ -102,6 +102,9 @@ clangStdenv.mkDerivation (finalAttrs: {
-     '';
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   patches = [
-     # https://github.com/shadps4-emu/shadPS4/pull/4786
-     (fetchpatch2 {
-@@ -219,7 +222,9 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Early in development PS4 emulator";
--    homepage = "https://github.com/shadps4-emu/shadPS4";
-+    homepage = "https://shadps4.net";
-+    downloadPage = "https://shadps4.net/downloads";
-+    donationPage = "https://ko-fi.com/shadps4";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [
-       ryand56
+The PR's base branch is set to `master`, but this PR causes 1403 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
