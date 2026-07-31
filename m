@@ -1,175 +1,76 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] shadps4: 0.16.0 -> 0.17.0
-Date: Fri, 31 Jul 2026 10:06:16 +0000
-Message-ID: <547705.patch.3d43da3db6ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] shadps4-qtlauncher: 0-unstable-2026-06-07 -> 0-unstable-2026-08-08
+Date: Fri, 31 Jul 2026 10:06:17 +0000
+Message-ID: <547705.patch.ed0318621d83@nixpkgs.nixlore.dev>
 In-Reply-To: <547705@nixpkgs.nixlore.dev>
 References: <547705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547705/commits/3d43da3db6ce0e201e886765b3d52dfae5c0d608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547705/commits/ed0318621d83b0b5a5d43dc74bb1c32d90e33688
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.17.0
-Diff: https://github.com/shadps4-emu/shadPS4/compare/v.0.16.0...v.0.17.0
 ---
- pkgs/by-name/sh/shadps4/package.nix | 64 ++++++++++++++++++++++-------
- 1 file changed, 50 insertions(+), 14 deletions(-)
+ .../by-name/sh/shadps4-qtlauncher/package.nix | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
-index 250bcf430d9a..4a3df8dc495b 100644
---- a/pkgs/by-name/sh/shadps4/package.nix
-+++ b/pkgs/by-name/sh/shadps4/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   clangStdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   makeWrapper,
- 
-   nixosTests,
-@@ -12,7 +13,9 @@
-   cryptopp,
-   ffmpeg,
+diff --git a/pkgs/by-name/sh/shadps4-qtlauncher/package.nix b/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
+index 943d5c60e7ea..751034e4b70b 100644
+--- a/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
++++ b/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
+@@ -10,26 +10,26 @@
    fmt,
-+  freetype,
-   half,
-+  httplib,
-   jack2,
-   libdecor,
-   libpng,
-@@ -21,6 +24,7 @@
-   libusb1,
-   magic-enum,
-   minimp3,
-+  miniupnpc,
-   miniz,
-   nlohmann_json,
-   libgbm,
-@@ -49,27 +53,37 @@
-   vulkan-memory-allocator,
-   xbyak,
-   xxhash,
+   sdl3,
+   toml11,
 +  zarchive,
 +  zstd,
-   zlib,
-   nix-update-script,
-+
-+  withRpc ? true,
- }:
  
-+let
-+  abseilCppSrc = fetchFromGitHub {
-+    owner = "abseil";
-+    repo = "abseil-cpp";
-+    tag = "20250512.1";
-+    hash = "sha256-eB7OqTO9Vwts9nYQ/Mdq0Ds4T1KgmmpYdzU09VPWOhk=";
-+  };
-+in
+   shadps4,
+ }:
  clangStdenv.mkDerivation (finalAttrs: {
-   pname = "shadps4";
--  version = "0.16.0";
-+  version = "0.17.0";
+   pname = "shadps4-qtlauncher";
+-  version = "0-unstable-2026-06-07";
++  version = "0-unstable-2026-08-08";
  
    src = fetchFromGitHub {
      owner = "shadps4-emu";
-     repo = "shadPS4";
-     tag = "v.${finalAttrs.version}";
--    hash = "sha256-SavSUHtnJeRi2mzIyUhLfLk37Y/PSuI3bbbqWA7qVbg=";
-+    hash = "sha256-Z3UwxK+0D3RXKTM0ybYG4U42bInjF05KlMXzxN4UcNg=";
+     repo = "shadps4-qtlauncher";
+-    rev = "eadffe744d6f2bb7b21aedeef2cc0f66cdffd6ed";
+-    hash = "sha256-tlCP8Cu3UVoclaQ0cIVr89q7wwgkzFVwhMSqpVB6FnM=";
++    rev = "a12b988ef35d98f2222a614c05498b27fef87121";
++    hash = "sha256-ux9iXNV5QiBCyLCyDYTN1WtO+DyMlXrr+8xWX/4TmD4=";
  
      postCheckout = ''
 -      cd "$out"
--
--      git rev-parse --short=8 HEAD > $out/COMMIT
--      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
 +      git -C "$out" rev-parse --short=8 HEAD > $out/COMMIT
 +      date -u -d "@$(git -C "$out" log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
  
+-      git rev-parse --short=8 HEAD > $out/COMMIT
+-      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
+-
 -      git -C externals submodule update --init --recursive \
 +      git -C "$out/externals" submodule update --init --recursive \
-         glslang \
-         zydis \
-         sirit \
-@@ -83,10 +97,20 @@ clangStdenv.mkDerivation (finalAttrs: {
-         aacdec/fdk-aac \
-         spdlog \
-         libressl \
--        ImGuiFileDialog
-+        ImGuiFileDialog \
-+        protobuf
-     '';
-   };
- 
-+  patches = [
-+    # https://github.com/shadps4-emu/shadPS4/pull/4786
-+    (fetchpatch2 {
-+      name = "use-system-zarchive.patch";
-+      url = "https://github.com/shadps4-emu/shadPS4/commit/71c48b43570ac8df545d3d96261b0ec7fa37c808.patch?full_index=1";
-+      hash = "sha256-MQiw+DGi/85nTSAVrNw2GmwhbBD7/Xy3lCIDMg1HxxU=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace src/common/scm_rev.cpp.in \
-       --replace-fail @APP_VERSION@ ${finalAttrs.version} \
-@@ -96,6 +120,15 @@ clangStdenv.mkDerivation (finalAttrs: {
-       --replace-fail @BUILD_DATE@ $(cat SOURCE_DATE_EPOCH)
+         volk \
+         json \
+         openal-soft \
+@@ -64,6 +64,9 @@ clangStdenv.mkDerivation (finalAttrs: {
+       --replace-fail "@shadps4-qt@" "$out"
    '';
  
 +  # System Zstd is not linked by default
 +  env.NIX_LDFLAGS = "-lzstd";
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    makeWrapper
-+  ];
-+
-   buildInputs = [
-     alsa-lib
-     boost
-@@ -103,7 +136,9 @@ clangStdenv.mkDerivation (finalAttrs: {
-     cryptopp
-     ffmpeg
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -74,6 +77,8 @@ clangStdenv.mkDerivation (finalAttrs: {
      fmt
-+    freetype
-     half
-+    httplib
-     jack2
-     libdecor
-     libpng
-@@ -120,6 +155,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     libxtst
-     magic-enum
-     minimp3
-+    miniupnpc
-     miniz
-     libgbm
-     nlohmann_json
-@@ -139,17 +175,17 @@ clangStdenv.mkDerivation (finalAttrs: {
-     vulkan-memory-allocator
-     xbyak
-     xxhash
+     sdl3
+     toml11
 +    zarchive
 +    zstd
-     zlib
-   ];
- 
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    makeWrapper
--  ];
--
-   cmakeFlags = [
-+    (lib.cmakeBool "ENABLE_DISCORD_RPC" withRpc)
-+    (lib.cmakeBool "ENABLE_TESTS" false)
-     (lib.cmakeBool "ENABLE_UPDATER" false)
-+    (lib.cmakeBool "ENABLE_SYSTEM_LIBRARIES" true)
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ABSL" "${abseilCppSrc}")
-   ];
- 
-   # Still in development, help with debugging
+     qt6.qtbase
+     qt6.qttools
+     qt6.qtmultimedia
