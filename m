@@ -1,27 +1,15 @@
-From: "yasunori0418" <yasunori0418@users.noreply.github.com>
+From: "alemonmk" <alemonmk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sara: init at 0.12.1
-Date: Fri, 31 Jul 2026 15:30:11 +0000
-Message-ID: <546763.c5144601589@nixpkgs.nixlore.dev>
-In-Reply-To: <546763@nixpkgs.nixlore.dev>
-References: <546763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] warpgate: 0.23.4 -> 0.26.1
+Date: Fri, 31 Jul 2026 16:20:23 +0000
+Message-ID: <546949.c5145073348@nixpkgs.nixlore.dev>
+In-Reply-To: <546949@nixpkgs.nixlore.dev>
+References: <546949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546763#issuecomment-5144601589
-X-GitHub-Login: yasunori0418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546949#issuecomment-5145073348
+X-GitHub-Login: alemonmk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 546763`
-Commit: `563205cf4341be91e16a195cdbcb848c40b8282c`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- sara
+@booxter I don't think so, please proceed :)
