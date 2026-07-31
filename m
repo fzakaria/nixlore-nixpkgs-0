@@ -1,17 +1,17 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.frida-python: 17.15.3 -> 17.16.4
-Date: Fri, 31 Jul 2026 08:04:36 +0000
-Message-ID: <541050.r4826609220@nixpkgs.nixlore.dev>
-In-Reply-To: <541050@nixpkgs.nixlore.dev>
-References: <541050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snouty: add work-around to hardcoded Debian cross toolchain name
+Date: Fri, 31 Jul 2026 08:35:20 +0000
+Message-ID: <540824.c5140968813@nixpkgs.nixlore.dev>
+In-Reply-To: <540824@nixpkgs.nixlore.dev>
+References: <540824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541050#pullrequestreview-4826609220
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540824#issuecomment-5140968813
+X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Some important security updates for podman in nix are blocked on this.
 
-Reviewed-by: eyJhb <eyJhb@users.noreply.github.com>
+Are you sure? None of the dependencies in the only open PR updating podman (#536860) seems to pull in snouty. Moreover, snouty doesn't have any dependents either.
