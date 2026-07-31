@@ -1,17 +1,143 @@
-From: "xeals" <xeals@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gersemi: 0.23.2 -> 0.28.0
-Date: Fri, 31 Jul 2026 08:52:31 +0000
-Message-ID: <546340.r4826931846@nixpkgs.nixlore.dev>
-In-Reply-To: <546340@nixpkgs.nixlore.dev>
-References: <546340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workrave: 1.10.54 -> 1.11.1
+Date: Fri, 31 Jul 2026 08:52:52 +0000
+Message-ID: <546163.c5141108167@nixpkgs.nixlore.dev>
+In-Reply-To: <546163@nixpkgs.nixlore.dev>
+References: <546163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546340#pullrequestreview-4826931846
-X-GitHub-Login: xeals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546163#issuecomment-5141108167
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I can confirm just using what @jjramsey did [here](https://github.com/jjramsey/workrave-prerelease-nix-flake), and changing the version works just fine. I've made some minor changes to how the version is used, and added finalAttrs. Can you update this PR?
 
-Reviewed-by: xeals <xeals@users.noreply.github.com>
+```nix
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  wrapGAppsHook3,
+  cmake,
+  gettext,
+  intltool,
+  libtool,
+  pkg-config,
+  libICE,
+  libSM,
+  libXScrnSaver,
+  libXtst,
+  gobject-introspection,
+  glib,
+  glibmm,
+  gtkmm3,
+  gtk4,
+  atk,
+  pango,
+  pangomm,
+  cairo,
+  cairomm,
+  dbus,
+  dbus-glib,
+  gst_all_1,
+  libsigcxx,
+  boost,
+  python3Packages,
+  wayland,
+  wayland-scanner,
+  libayatana-appindicator,
+  fmt,
+  spdlog,
+}:
+
+stdenv.mkDerivation (finalAttrs: {
+  pname = "workrave";
+  version = "1.11.1";
+
+  src = fetchFromGitHub {
+    repo = "workrave";
+    owner = "rcaelers";
+    rev = ("v" + (lib.replaceString "." "_" finalAttrs.version));
+    sha256 = "sha256-NfGgcJyTKokcAIffO7YrW3Zs8AHFJGyRaXOvw+n5KZk=";
+  };
+
+  nativeBuildInputs = [
+    cmake
+    gettext
+    intltool
+    libtool
+    pkg-config
+    wrapGAppsHook3
+    python3Packages.jinja2
+    gobject-introspection
+    wayland-scanner
+    spdlog
+  ];
+
+  buildInputs = [
+    libICE
+    libSM
+    libXScrnSaver
+    libXtst
+    glib
+    glibmm
+    gtkmm3
+    gtk4
+    atk
+    pango
+    pangomm
+    cairo
+    cairomm
+    dbus
+    dbus-glib
+    gst_all_1.gstreamer
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    libsigcxx
+    boost
+    wayland
+    libayatana-appindicator
+    fmt
+  ];
+
+  cmakeFlags = [
+    "-DWITH_GNOME45=ON"
+    "-DHAVE_WAYLAND:BOOL=TRUE"
+    "-DLOCALINSTALL:BOOL=TRUE"
+    "-DGSETTINGS_COMPILE:BOOL=ON"
+  ];
+
+  patches = [ ./fix-workrave-paths.patch ];
+
+  postPatch = ''
+    substituteInPlace ui/applets/gnome-shell-45/src/extension.js \
+       ui/applets/gnome-shell-45/src/prelude_window.js \
+       --subst-var-by workrave_typelib_path "$out/lib/girepository-1.0"
+
+    substituteInPlace libs/config/src/GSettingsConfigurator.cc \
+       ui/applets/common/src/control.c \
+       ui/applets/common/src/timerbox.c \
+       ui/applets/indicator/src/indicator-workrave.c \
+       --subst-var-by workrave_schema_path ${glib.makeSchemaPath "$out" "${finalAttrs.pname}-${finalAttrs.version}"}
+  '';
+
+  enableParallelBuilding = true;
+
+  meta = with lib; {
+    description = "Program to help prevent Repetitive Strain Injury";
+    mainProgram = "workrave";
+    longDescription = ''
+      Workrave is a program that assists in the recovery and prevention of
+      Repetitive Strain Injury (RSI). The program frequently alerts you to
+      take micro-pauses, rest breaks and restricts you to your daily limit.
+    '';
+    homepage = "http://www.workrave.org/";
+    downloadPage = "https://github.com/rcaelers/workrave/releases";
+    license = licenses.gpl3;
+    maintainers = with maintainers; [ prikhi ];
+    platforms = platforms.linux;
+  };
+})
+```
