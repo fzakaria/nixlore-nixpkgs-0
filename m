@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_easycrypt:_2026.06_=E2=86=92_2026.07?=
-Date: Fri, 31 Jul 2026 05:24:59 +0000
-Message-ID: <545249.c5139585019@nixpkgs.nixlore.dev>
-In-Reply-To: <545249@nixpkgs.nixlore.dev>
-References: <545249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filen-cli-rs: init at 0.2.7
+Date: Fri, 31 Jul 2026 06:00:30 +0000
+Message-ID: <545467.c5139821901@nixpkgs.nixlore.dev>
+In-Reply-To: <545467@nixpkgs.nixlore.dev>
+References: <545467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545249#issuecomment-5139585019
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545467#issuecomment-5139821901
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #547642
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7321
