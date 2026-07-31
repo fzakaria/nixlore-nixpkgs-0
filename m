@@ -1,33 +1,15 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
+From: "galderz" <galderz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] colloid-gtk-theme: add myself as maintainer
-Date: Fri, 31 Jul 2026 14:59:52 +0000
-Message-ID: <547790.patch.725cdc8bb4a2@nixpkgs.nixlore.dev>
-In-Reply-To: <547790@nixpkgs.nixlore.dev>
-References: <547790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-spawn: 0.2.15 -> 0.2.18
+Date: Fri, 31 Jul 2026 15:00:01 +0000
+Message-ID: <547576.c5144287000@nixpkgs.nixlore.dev>
+In-Reply-To: <547576@nixpkgs.nixlore.dev>
+References: <547576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547790/commits/725cdc8bb4a22476904fa0666b2fdc24bb16067b
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547576#issuecomment-5144287000
+X-GitHub-Login: galderz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/colloid-gtk-theme/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/co/colloid-gtk-theme/package.nix b/pkgs/by-name/co/colloid-gtk-theme/package.nix
-index 02eb548b8cb5..7439299b2e6a 100644
---- a/pkgs/by-name/co/colloid-gtk-theme/package.nix
-+++ b/pkgs/by-name/co/colloid-gtk-theme/package.nix
-@@ -95,6 +95,9 @@ lib.checkListOfEnum "colloid-gtk-theme: theme variants"
-       homepage = "https://github.com/vinceliuice/Colloid-gtk-theme";
-       license = lib.licenses.gpl3Only;
-       platforms = lib.platforms.unix;
--      maintainers = [ lib.maintainers.romildo ];
-+      maintainers = [
-+        lib.maintainers.chvp
-+        lib.maintainers.romildo
-+      ];
-     };
-   })
+Btw, [the issue the bot had 4 days ago](https://nixpkgs-update-logs.nix-community.org/incus-spawn/2026-07-27.log) was fixed in my https://github.com/NixOS/nixpkgs/pull/547309 PR and also in this PR which replaces https://github.com/NixOS/nixpkgs/pull/547309.
