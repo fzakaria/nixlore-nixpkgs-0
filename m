@@ -1,28 +1,25 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions.impatience: add hideyosh1 to maintainers
-Date: Wed, 29 Jul 2026 18:49:11 +0000
-Message-ID: <539465.rc3677194796@nixpkgs.nixlore.dev>
-In-Reply-To: <539465.patch.d4405d55defa@nixpkgs.nixlore.dev>
-References: <539465@nixpkgs.nixlore.dev> <539465.patch.d4405d55defa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-se: 0.1.4 -> 0.2.1
+Date: Fri, 31 Jul 2026 03:29:20 +0000
+Message-ID: <539100.rc3687858710@nixpkgs.nixlore.dev>
+In-Reply-To: <539100.patch.9518dc43b437@nixpkgs.nixlore.dev>
+References: <539100@nixpkgs.nixlore.dev> <539100.patch.9518dc43b437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539465#discussion_r3677194796
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539100#discussion_r3687858710
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -11179,6 +11179,13 @@
->      github = "hibiday";
->      githubId = 137286929;
->    };
-> +  hideyosh1 = {
-> +    email = "penelope.zhong@proton.me";
-> +    keys = [ { fingerprint = "01E9 0D3E 815F 84CA 1003  E7D7 2F75 2D18 C2C1 7AF8"; } ];
+> diff --git a/pkgs/by-name/ag/age-plugin-se/package.nix b/pkgs/by-name/ag/age-plugin-se/package.nix
+> @@ -36,16 +36,25 @@ stdenv.mkDerivation (finalAttrs: {
+>        swift-crypto = fetchFromGitHub {
+>          owner = "apple";
+>          repo = "swift-crypto";
+> -        # FIXME: Update to a newer version once https://github.com/NixOS/nixpkgs/issues/343210 is fixed
+> -        # This is the last version to support swift tools 5.8 which is newest version supported by nixpkgs:
+> +        # FIXME: Update to a newer version once https://github.com/NixOS/nixpkgs/issues/343210 is fixed.
+> +        # This version still supports the Swift tools level usable with nixpkgs Swift:
 
-What key server can I fetch your public key from?
-
-[`maintainers/README.md`](https://github.com/NixOS/nixpkgs/blob/00d4d9bc4d406965d1e0081300dd8c854fd4ba11/maintainers/README.md#individual-maintainer-list) requires me to verify that the maintainers commit was signed with that key.
-
-Also, please update the PR title.
+the comment and the link are contradictory. Perhaps you wanted to link to a patch that adds the legacy make target? Honestly though, with your patch bumping the version without Swift 6 and proving that upstream supports 5.x, I don't think this comment should exist at all. So you can probably drop it altogether.
