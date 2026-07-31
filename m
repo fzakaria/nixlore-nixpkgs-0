@@ -1,15 +1,17 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sbcl 2.4.6
-Date: Fri, 31 Jul 2026 09:28:04 +0000
-Message-ID: <544703.c5141409041@nixpkgs.nixlore.dev>
-In-Reply-To: <544703@nixpkgs.nixlore.dev>
-References: <544703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-test-driver: Drop temporary directory in copy_from_machine
+Date: Fri, 31 Jul 2026 09:44:19 +0000
+Message-ID: <544864.r4827354183@nixpkgs.nixlore.dev>
+In-Reply-To: <544864@nixpkgs.nixlore.dev>
+References: <544864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544703#issuecomment-5141409041
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544864#pullrequestreview-4827354183
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've put together a minimal repro of the ZFS hang here: https://github.com/jfly/2026-07-31-zfs-deadlock/blob/main/mmap_snake.py, and reported it to OpenZFS here: https://github.com/openzfs/zfs/issues/18135#issuecomment-5141375047.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
