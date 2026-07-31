@@ -1,17 +1,17 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dioxus-cli: 0.7.9 -> 0.7.10
-Date: Fri, 31 Jul 2026 15:38:47 +0000
-Message-ID: <547793.r4829973849@nixpkgs.nixlore.dev>
-In-Reply-To: <547793@nixpkgs.nixlore.dev>
-References: <547793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterleaks: 1.6.1 -> 1.7.2
+Date: Fri, 31 Jul 2026 15:39:33 +0000
+Message-ID: <547803.r4829980635@nixpkgs.nixlore.dev>
+In-Reply-To: <547803@nixpkgs.nixlore.dev>
+References: <547803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547793#pullrequestreview-4829973849
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547803#pullrequestreview-4829980635
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: CathalMullan <CathalMullan@users.noreply.github.com>
+Reviewed-by: kachick <kachick@users.noreply.github.com>
