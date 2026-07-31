@@ -1,18 +1,17 @@
-From: "stuckj" <stuckj@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-update-notifier: init at 0.9.2
-Date: Fri, 31 Jul 2026 05:14:22 +0000
-Message-ID: <547638.c5139522966@nixpkgs.nixlore.dev>
-In-Reply-To: <547638@nixpkgs.nixlore.dev>
-References: <547638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.07.12.04 -> 26.07.27.01
+Date: Fri, 31 Jul 2026 05:15:24 +0000
+Message-ID: <547599.r4825654632@nixpkgs.nixlore.dev>
+In-Reply-To: <547599@nixpkgs.nixlore.dev>
+References: <547599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547638#issuecomment-5139522966
-X-GitHub-Login: stuckj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547599#pullrequestreview-4825654632
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 547638` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-  
-  1 package built:
-  - nixos-update-notifier
+Approved.
+
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
