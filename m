@@ -1,17 +1,17 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `$out/skills` vs `$out/share/$pname/skills`
-Date: Fri, 31 Jul 2026 15:53:07 +0000
-Message-ID: <547426.c5144817382@nixpkgs.nixlore.dev>
-In-Reply-To: <547426@nixpkgs.nixlore.dev>
-References: <547426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryen: add updateScript
+Date: Fri, 31 Jul 2026 15:54:43 +0000
+Message-ID: <547378.r4830096205@nixpkgs.nixlore.dev>
+In-Reply-To: <547378@nixpkgs.nixlore.dev>
+References: <547378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547426#issuecomment-5144817382
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547378#pullrequestreview-4830096205
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the beginning I just put it anywhere, but having a more consistent system would be better ofc.
-While practical, the `$out/skills` directory is a bit ugly since it doesn't follow the typical file tree. So either we place it in a separate output, as suggested by @SandaruKasa or we put it in `$out/share/$pname/skills`.
-Personally, I prefer the latter since it keeps things simple, and if we are using the skill of the package, we are usually also installing the package itself for its binary or library.
+Changes requested.
+
+nix-update won't touch the second pinned fetch: testsuite mirrors binaryen's test/spec/testsuite submodule, and its correct value is the submodule pointer at the new tag, not the testsuite repo's HEAD. Fine for 131 (the pointer matches our pin at both version_130 and version_131), but upstream has moved it before, and a bot bump would keep the stale pin. Is there a reasonable way for the updateScript to also check the pin?
