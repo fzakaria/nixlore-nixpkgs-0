@@ -1,15 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Fijxu" <Fijxu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgrest: 14.15 -> 14.16
-Date: Fri, 31 Jul 2026 20:34:15 +0000
-Message-ID: <547710.merged.1785530055@nixpkgs.nixlore.dev>
-In-Reply-To: <547710@nixpkgs.nixlore.dev>
-References: <547710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ahk_x11: pin crystal version to crystal_1_19
+Date: Fri, 31 Jul 2026 20:36:19 +0000
+Message-ID: <547580.rc3693220348@nixpkgs.nixlore.dev>
+In-Reply-To: <547580.rc3688211701@nixpkgs.nixlore.dev>
+References: <547580@nixpkgs.nixlore.dev> <547580.rc3688211701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547710
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547580#discussion_r3693220348
+X-GitHub-Login: Fijxu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91ba5dc5e4edb9c2247fafe14134f56a7069b163.
+> diff --git a/pkgs/by-name/ah/ahk_x11/package.nix b/pkgs/by-name/ah/ahk_x11/package.nix
+> @@ -24,6 +24,7 @@
+>  let
+>    pname = "ahk_x11";
+>    version = "1.0.7";
+> +  crystal = crystal_1_19;
+
+@UlyssesZh Done ;)
