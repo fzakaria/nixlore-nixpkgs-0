@@ -1,19 +1,25 @@
-From: "Orbion-J" <Orbion-J@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlivePackages.minted: Cannot build LaTeX pdf
-Date: Fri, 31 Jul 2026 08:34:18 +0000
-Message-ID: <542483.c5140960738@nixpkgs.nixlore.dev>
-In-Reply-To: <542483@nixpkgs.nixlore.dev>
-References: <542483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: use timedelta for timeouts and durations
+Date: Fri, 31 Jul 2026 09:56:05 +0000
+Message-ID: <542374.rc3689600322@nixpkgs.nixlore.dev>
+In-Reply-To: <542374.patch.d9befc64842c@nixpkgs.nixlore.dev>
+References: <542374@nixpkgs.nixlore.dev> <542374.patch.d9befc64842c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542483#issuecomment-5140960738
-X-GitHub-Login: Orbion-J
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542374#discussion_r3689600322
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@Orbion-J](https://github.com/Orbion-J) This is an overlay that you have to use so you can use `texlive` with `minted`. Depending on your setup, you have to add this overlay at a different place in your NixOS configuration.
-> 
-> https://nixos.org/manual/nixpkgs/unstable/#chap-overlays
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+> @@ -99,24 +101,27 @@ def make_command(args: list) -> str:
+>      return " ".join(map(shlex.quote, (map(str, args))))
+>  
+>  
+> -def retry(fn: Callable, timeout_seconds: int = 900) -> None:
+> +def retry(fn: Callable, timeout: Duration = dt.timedelta(minutes=15)) -> None:
 
-I didn't know such things existed, thanks for the tip and the explanation. Now minted works properly !
+Strictly speaking this is a breaking change since we don't accept `timeout_seconds` anymore, no?
+
+One cheap way to solve this for now is to accept that argument as well, throw if both timeout & timeout_seconds are not None and raise a deprecation warning if `timeout_seconds` is not None.
