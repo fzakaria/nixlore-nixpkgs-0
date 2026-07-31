@@ -1,21 +1,34 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impactor: init at 2.6.0
-Date: Fri, 31 Jul 2026 07:44:38 +0000
-Message-ID: <547597.r4826466813@nixpkgs.nixlore.dev>
-In-Reply-To: <547597@nixpkgs.nixlore.dev>
-References: <547597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goshs: fix CVE-2026-66063 and CVE-2026-66064
+Date: Fri, 31 Jul 2026 07:45:28 +0000
+Message-ID: <547661.c5140574905@nixpkgs.nixlore.dev>
+In-Reply-To: <547661@nixpkgs.nixlore.dev>
+References: <547661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547597#pullrequestreview-4826466813
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547661#issuecomment-5140574905
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The PR should have exactly 2 commits 
-- `maintainers: add idkdontaskm3` with the changes to `maintainer-list.nix`
-- `impactor: init ar 2.6.0` with the new package
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Please squash and rename the commits
+Command: `nixpkgs-review pr 547661`
+Commit: `e55b1ddf6b4b685949a6fc83fa08823ef28523c9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goshs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goshs
