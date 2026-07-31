@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gcc: 15 -> 16
-Date: Fri, 31 Jul 2026 07:35:40 +0000
-Message-ID: <537781.c5140500681@nixpkgs.nixlore.dev>
-In-Reply-To: <537781@nixpkgs.nixlore.dev>
-References: <537781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/stage: abort lazily in internallyDisallowedAttrPathsOverlay
+Date: Fri, 31 Jul 2026 13:22:29 +0000
+Message-ID: <537799.c5143319418@nixpkgs.nixlore.dev>
+In-Reply-To: <537799@nixpkgs.nixlore.dev>
+References: <537799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537781#issuecomment-5140500681
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537799#issuecomment-5143319418
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This is only failing on `staging`right?
-> 
-> Not even `staging`, it only fails with GCC 16 and we haven't merged this PR yet. There's a [`wip-gcc-16` branch in Nixpkgs](https://github.com/nixos/nixpkgs/tree/wip-gcc-16) with a bunch of the fixes for GCC 16 and it fails there, which is what those Hydra logs are from (https://hydra.nixos.org/job/nixpkgs/gcc-16/onnxruntime.x86_64-linux) (I've also run it locally several times and it fails reliably). I think we're hoping to ship this in one of the next couple staging-next cycles, but that's liable to change depending on the state of things. I'm just looking at onnxruntime in particular since it blocks Firefox, which is rather important (and a channel blocker for when this _eventually_ should make it's way to nixpkgs-unstable).
-
-Oh I see. Let's see if the latest version helps with that: https://github.com/NixOS/nixpkgs/pull/547208
+Friendly bump; would be great to get some eyeballs on the revised approach!
