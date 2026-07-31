@@ -1,15 +1,19 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] collada-dom: 2.5.3 -> 2.5.4, clean, doCheck, fix for gcc16
-Date: Thu, 30 Jul 2026 23:17:53 +0000
-Message-ID: <547434.merged.1785453473@nixpkgs.nixlore.dev>
-In-Reply-To: <547434@nixpkgs.nixlore.dev>
-References: <547434@nixpkgs.nixlore.dev>
+Subject: Re: `$out/skills` vs `$out/share/$pname/skills`
+Date: Fri, 31 Jul 2026 00:07:52 +0000
+Message-ID: <547426.c5137568879@nixpkgs.nixlore.dev>
+In-Reply-To: <547426@nixpkgs.nixlore.dev>
+References: <547426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547434
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547426#issuecomment-5137568879
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07672ce6ccf144c035b7b911d062d232492c4cca.
+I'm completely unfamiliar with this stuff, but maybe `$some_path/skills/$pname`?
+
+Also: what about a separate output for skills? Would that even make sense?
+
+Another thing of note: `hunk` uses `/share` but provides a symlink from `/skills`. So I guess `nu_scripts` is the only one to not have `/skills` in the root.
