@@ -1,102 +1,70 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python314Packages.yoyo-migrations
-Date: Fri, 31 Jul 2026 20:48:38 +0000
-Message-ID: <547896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] folly,fizz,mvfst,wangle,fbthrift,fb303,edencommon,watchman: 2026.01.19.00 -> 2026.07.27.00
+Date: Fri, 31 Jul 2026 20:50:59 +0000
+Message-ID: <547897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547896
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547897
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+i *think* we did this update right, and diffs are in the commit messages.
 
-- Unstable (26.11)
+original description detailing an outstanding problem that mszabo-wikia gave us a solution for below
+we're not done figuring this out and mostly opening this to ask for help (sorry).
 
-### Steps to reproduce
-
-Install a package that depends on python314Packages.yoyo-migrations or python313Packages.yoyo-migrations
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/339777390
-
-### Relevant log output
-```console
-Running phase: pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: yoyo
-Traceback (most recent call last):
-  File [35m"<string>"[0m, line [35m1[0m, in [35m<module>[0m
-    import sys; import importlib; [31mlist[0m[1;31m(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))[0m
-                                  [31m~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-  File [35m"<string>"[0m, line [35m1[0m, in [35m<lambda>[0m
-    import sys; import importlib; list(map(lambda mod: [31mimportlib.import_module[0m[1;31m(mod)[0m, sys.argv[1:]))
-                                                       [31m~~~~~~~~~~~~~~~~~~~~~~~[0m[1;31m^^^^^[0m
-  File [35m"/nix/store/gxzhl7aaiid7zp3y47jqqiq7zg5mqpwp-python3-3.14.6/lib/python3.14/importlib/__init__.py"[0m, line [35m88[0m, in [35mimport_module[0m
-    return [31m_bootstrap._gcd_import[0m[1;31m(name[level:], package, level)[0m
-           [31m~~~~~~~~~~~~~~~~~~~~~~[0m[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
-  File [35m"<frozen importlib._bootstrap>"[0m, line [35m1406[0m, in [35m_gcd_import[0m
-  File [35m"<frozen importlib._bootstrap>"[0m, line [35m1371[0m, in [35m_find_and_load[0m
-  File [35m"<frozen importlib._bootstrap>"[0m, line [35m1342[0m, in [35m_find_and_load_unlocked[0m
-  File [35m"<frozen importlib._bootstrap>"[0m, line [35m938[0m, in [35m_load_unlocked[0m
-  File [35m"<frozen importlib._bootstrap_external>"[0m, line [35m759[0m, in [35mexec_module[0m
-  File [35m"<frozen importlib._bootstrap>"[0m, line [35m491[0m, in [35m_call_with_frames_removed[0m
-  File [35m"/nix/store/vj55cbf3r7cc9vjla1jjgn59gs08dv5i-python3.14-yoyo-migrations-8.2.0/lib/python3.14/site-packages/yoyo/__init__.py"[0m, line [35m27[0m, in [35m<module>[0m
-    from yoyo.connections import get_backend
-  File [35m"/nix/store/vj55cbf3r7cc9vjla1jjgn59gs08dv5i-python3.14-yoyo-migrations-8.2.0/lib/python3.14/site-packages/yoyo/connections.py"[0m, line [35m23[0m, in [35m<module>[0m
-    from yoyo.backends import get_backend_class
-  File [35m"/nix/store/vj55cbf3r7cc9vjla1jjgn59gs08dv5i-python3.14-yoyo-migrations-8.2.0/lib/python3.14/site-packages/yoyo/backends/__init__.py"[0m, line [35m1[0m, in [35m<module>[0m
-    from yoyo.backends.base import DatabaseBackend
-  File [35m"/nix/store/vj55cbf3r7cc9vjla1jjgn59gs08dv5i-python3.14-yoyo-migrations-8.2.0/lib/python3.14/site-packages/yoyo/backends/base.py"[0m, line [35m32[0m, in [35m<module>[0m
-    from yoyo import internalmigrations
-  File [35m"/nix/store/vj55cbf3r7cc9vjla1jjgn59gs08dv5i-python3.14-yoyo-migrations-8.2.0/lib/python3.14/site-packages/yoyo/internalmigrations/__init__.py"[0m, line [35m8[0m, in [35m<module>[0m
-    from . import v2
-  File [35m"/nix/store/vj55cbf3r7cc9vjla1jjgn59gs08dv5i-python3.14-yoyo-migrations-8.2.0/lib/python3.14/site-packages/yoyo/internalmigrations/v2.py"[0m, line [35m7[0m, in [35m<module>[0m
-    from yoyo.migrations import get_migration_hash
-  File [35m"/nix/store/vj55cbf3r7cc9vjla1jjgn59gs08dv5i-python3.14-yoyo-migrations-8.2.0/lib/python3.14/site-packages/yoyo/migrations.py"[0m, line [35m34[0m, in [35m<module>[0m
-    import pkg_resources
-[1;35mModuleNotFoundError[0m: [35mNo module named 'pkg_resources'[0m
+current status: everything builds fine on x86_64-linux and seems to work. on aarch64-linux specifically, building `fbthrift` currently fails with
 ```
-### Additional context
+[239/622] Building CXX object thrift/lib/cpp2/CMakeFiles/thriftmetadata.dir/dynamic/TypeSystemTraits.cpp.o
+FAILED: [code=1] thrift/lib/cpp2/CMakeFiles/thriftmetadata.dir/dynamic/TypeSystemTraits.cpp.o
+/nix/store/hy2xqdbh7mw1w1yhqggfb3s1dmf89h10-gcc-wrapper-15.3.0/bin/g++ -DBOOST_ATOMIC_DYN_LINK -DBOOST_ATOMIC_NO_LIB -DBOOST_CONTEXT_DYN_LINK -DBOOST_CONTEXT_NO_LIB -DBOOST_FILESYSTEM_DYN_LINK -DBOOST_FILESYSTEM_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK -DBOOST_PROGRAM_OPTIONS_NO_LIB -DBOOST_REGEX_DYN_LINK -DBOOST_REGEX_NO_LIB -DFMT_SHARED -DGFLAGS_IS_A_DLL=0 -DGLOG_USE_GLOG_EXPORT -DTHRIFT_HAVE_LIBSNAPPY=0 -Dthriftmetadata_EXPORTS -I/build/source/. -I/build/source/build -isystem /nix/store/dg6pgq3k8j2rj4j004h3rqks3kd3bay5-fast-float-8.2.10/include -isystem /nix/store/rh9samgza9bhdsz27g2n6afag5ch2vdg-libevent-2.1.13-dev/include -isystem /nix/store/gc8kg459z9kjzx4yg96q7vkvm4wlm4b8-xz-5.8.3-dev/include -isystem /nix/store/5ky8ppq46nrzqx5fkn6ickajvzllss3y-lz4-1.10.0-dev/include -isystem /nix/store/symmwwcz269glcxpzmlss970immizkz6-libiberty-15.3.0-dev/include/libiberty -isystem /nix/store/m4qhnwkm1n2l7hkjzr9p9i1z5f7nb6a5-libunwind-1.8.3-dev/include -O3 -DNDEBUG -std=c++20 -fPIC -fcoroutines -MD -MT thrift/lib/cpp2/CMakeFiles/thriftmetadata.dir/dynamic/TypeSystemTraits.cpp.o -MF thrift/lib/cpp2/CMakeFiles/thriftmetadata.dir/dynamic/TypeSystemTraits.cpp.o.d -o thrift/lib/cpp2/CMakeFiles/thriftmetadata.dir/dynamic/TypeSystemTraits.cpp.o -c /build/source/thrift/lib/cpp2/dynamic/TypeSystemTraits.cpp
+In file included from /build/source/./thrift/lib/cpp2/type/Any.h:26,
+                 from /build/source/thrift/lib/cpp2/dynamic/TypeSystemTraits.cpp:18:
+/build/source/build/thrift/lib/thrift/gen-cpp2/any_rep_types.h:12:10: fatal error: thrift/lib/thrift/gen-cpp2/type_types.h: No such file or directory
+   12 | #include "thrift/lib/thrift/gen-cpp2/type_types.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+```
+we are struggling to trace what could possibly be platform specific here and causing this to fail, and putting it here in the hopes that someone else has marginally more of a clue. (our best guess right now is that it might be a situation with an undeclared dependency that happens to be generated in the right order on our x86_64-linux system with more parallelism than the small raspberry pi building for aarch64-linux.)
 
-_No response_
+tested with some basic usage of `watchman` on the command line, subscribing to, querying events for, and triggering commands on changes to a directory. not sure how to meaningfully test the other packages here beyond their own test suites.
 
-### System metadata
+also: we offer our sincerest condolences to the folks with the unfortunate responsibility of maintaining these packages. it seems like hell, especially on darwin. (though [this comment from emily](https://github.com/NixOS/nixpkgs/blob/a5edba404407ac11be2edcc44699d93f5a6de4a1/pkgs/by-name/fb/fbthrift/package.nix#L116-L122) did give us a good laugh :3)
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.36, NixOS, 26.11 (Zokor), 26.11.20260626.e73de5b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - nixpkgs: `/nix/store/kfs4nfy1705ksbn0gv15ls921cc90h2z-source`
+## Things done
 
-### Notify maintainers
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-@prusnak
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/547896
+GitHub: https://github.com/NixOS/nixpkgs/pull/547897
+base-commit: ec155e4b28476a6feac1c2bc3bceffb5b4d21f7e
