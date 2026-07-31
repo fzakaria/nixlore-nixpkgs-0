@@ -1,15 +1,26 @@
-From: "karaolidis" <karaolidis@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidianPlugins & obsidianThemes: init
-Date: Thu, 30 Jul 2026 20:34:02 +0000
-Message-ID: <512118.closed.1785443642@nixpkgs.nixlore.dev>
-In-Reply-To: <512118@nixpkgs.nixlore.dev>
-References: <512118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {hister,nixos/hister,nixosTests.hister}: init at 0.17.0
+Date: Fri, 31 Jul 2026 20:44:53 +0000
+Message-ID: <512162.rc3693261372@nixpkgs.nixlore.dev>
+In-Reply-To: <512162.rc3610845471@nixpkgs.nixlore.dev>
+References: <512162@nixpkgs.nixlore.dev> <512162.rc3610845471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512118
-X-GitHub-Login: karaolidis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512162#discussion_r3693261372
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/hi/hister/package.nix b/pkgs/by-name/hi/hister/package.nix
+> @@ -0,0 +1,103 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +  nodejs_22,
+> +  sqlite,
+> +  yt-dlp,
+
+Done
