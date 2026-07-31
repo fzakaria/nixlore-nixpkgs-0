@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djlint: 1.36.4 -> 1.43.1
-Date: Fri, 31 Jul 2026 23:01:12 +0000
-Message-ID: <547866.merged.1785538872@nixpkgs.nixlore.dev>
-In-Reply-To: <547866@nixpkgs.nixlore.dev>
-References: <547866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php85: 8.5.8 -> 8.5.9
+Date: Fri, 31 Jul 2026 23:03:44 +0000
+Message-ID: <547834.c5148187394@nixpkgs.nixlore.dev>
+In-Reply-To: <547834@nixpkgs.nixlore.dev>
+References: <547834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547866
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547834#issuecomment-5148187394
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3956d4cbe94a2d4fffa51bd646941252d8c62243.
+Thanks! I figured you did, so I just wanted to mention just in case :)
