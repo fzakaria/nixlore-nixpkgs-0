@@ -1,51 +1,30 @@
-From: "Holiu618" <165534185+Holiu618@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-posh: 29.37.0 -> 30.4.0
-Date: Fri, 31 Jul 2026 17:38:32 +0000
-Message-ID: <547845.patch.831e82d3ce48@nixpkgs.nixlore.dev>
-In-Reply-To: <547845@nixpkgs.nixlore.dev>
-References: <547845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] breitbandmessung: 3.11.0 -> 3.12.0
+Date: Fri, 31 Jul 2026 17:42:02 +0000
+Message-ID: <547668.c5145821806@nixpkgs.nixlore.dev>
+In-Reply-To: <547668@nixpkgs.nixlore.dev>
+References: <547668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547845/commits/831e82d3ce4882c487376405d90b017bc1eadb22
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547668#issuecomment-5145821806
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oh/oh-my-posh/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@B4dM4n wants to merge this PR.
 
-diff --git a/pkgs/by-name/oh/oh-my-posh/package.nix b/pkgs/by-name/oh/oh-my-posh/package.nix
-index 7c03f3629c2d..5d776a7132e7 100644
---- a/pkgs/by-name/oh/oh-my-posh/package.nix
-+++ b/pkgs/by-name/oh/oh-my-posh/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "oh-my-posh";
--  version = "29.37.0";
-+  version = "30.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "jandedobbeleer";
-     repo = "oh-my-posh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ydUheYGG/7G1om/h7HGxA4uFW4/KYy0E/9OONT+P+os=";
-+    hash = "sha256-pEprhxE8qqCT001DXC/OQmfSHX2mSw4oHpe5/C2cxhg=";
-   };
- 
--  vendorHash = "sha256-2BlJ6un86mqPAH9DsugZV96bnHN8fByypaqYsrTwaPk=";
-+  vendorHash = "sha256-7LLRPE0aYI+hG0AOL7PARzwDpHto56c68ddQDapGKSM=";
- 
-   sourceRoot = "${finalAttrs.src.name}/src";
- 
-@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
- 
-   postPatch = ''
-     # these tests requires internet access
--    rm cli/image/image_test.go config/migrate_glyphs_test.go cli/upgrade/notice_test.go segments/upgrade_test.go
-+    rm config/migrate_glyphs_test.go cli/upgrade/notice_test.go segments/upgrade_test.go
-   '';
- 
-   postInstall = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: B4dM4n is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: B4dM4n is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
