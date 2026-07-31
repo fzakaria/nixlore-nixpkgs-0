@@ -1,36 +1,28 @@
-From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] minimal-bootstrap.python: 3.14.4 -> 3.14.6
-Date: Fri, 31 Jul 2026 19:50:37 +0000
-Message-ID: <547879.patch.1f15a58e9671@nixpkgs.nixlore.dev>
-In-Reply-To: <547879@nixpkgs.nixlore.dev>
-References: <547879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.146 -> 3.1.147
+Date: Fri, 31 Jul 2026 19:51:14 +0000
+Message-ID: <547876.c5146874990@nixpkgs.nixlore.dev>
+In-Reply-To: <547876@nixpkgs.nixlore.dev>
+References: <547876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547879/commits/1f15a58e9671545ad638c0ce21ab36009a3638a6
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547876#issuecomment-5146874990
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/minimal-bootstrap/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
-index ff04626a6336..0b870ca6d3d1 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/python/default.nix
-@@ -19,11 +19,11 @@
- }:
- let
-   pname = "python";
--  version = "3.14.4";
-+  version = "3.14.6";
- 
-   src = fetchurl {
-     url = "https://www.python.org/ftp/python/${version}/Python-${version}.tar.xz";
--    hash = "sha256-2SPFEwPjjiSRNvwb3zVo1W7LAyFO/e9IUWF209f6rvg=";
-+    hash = "sha256-FDsd3e+uw70uIeO4ObNKK3+5hCJyiDxXZCDWBenzDGM=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547876`
+Commit: `6b930ca5e07a7ddac0276026c7e8caf5d79bddab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python
