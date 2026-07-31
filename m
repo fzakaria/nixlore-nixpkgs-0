@@ -1,142 +1,45 @@
 From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Revert "colloid-gtk-theme: remove"
-Date: Fri, 31 Jul 2026 14:59:50 +0000
-Message-ID: <547790.patch.026f3be16b1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] colloid-gtk-theme: remove gtk-2
+Date: Fri, 31 Jul 2026 14:59:51 +0000
+Message-ID: <547790.patch.6a2ec38afa8c@nixpkgs.nixlore.dev>
 In-Reply-To: <547790@nixpkgs.nixlore.dev>
 References: <547790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547790/commits/026f3be16b1e43aa6b34ede82efff853a2ff0cd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547790/commits/6a2ec38afa8c8c532ae034d026f0806663a9c2b5
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 30cfe3e11977b6b2e040d9aacf910419a06f1f7b.
 ---
- pkgs/by-name/co/colloid-gtk-theme/package.nix | 103 ++++++++++++++++++
- pkgs/top-level/aliases.nix                    |   1 -
- 2 files changed, 103 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/co/colloid-gtk-theme/package.nix
+ pkgs/by-name/co/colloid-gtk-theme/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/co/colloid-gtk-theme/package.nix b/pkgs/by-name/co/colloid-gtk-theme/package.nix
-new file mode 100644
-index 000000000000..79d6bd2c1687
---- /dev/null
+index 79d6bd2c1687..02eb548b8cb5 100644
+--- a/pkgs/by-name/co/colloid-gtk-theme/package.nix
 +++ b/pkgs/by-name/co/colloid-gtk-theme/package.nix
-@@ -0,0 +1,103 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  gtk-engine-murrine,
-+  jdupes,
-+  sassc,
-+  themeVariants ? [ ], # default: blue
-+  colorVariants ? [ ], # default: all
-+  sizeVariants ? [ ], # default: standard
-+  tweaks ? [ ],
-+}:
+@@ -2,7 +2,6 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
+-  gtk-engine-murrine,
+   jdupes,
+   sassc,
+   themeVariants ? [ ], # default: blue
+@@ -70,12 +69,10 @@ lib.checkListOfEnum "colloid-gtk-theme: theme variants"
+       sassc
+     ];
+ 
+-    propagatedUserEnvPkgs = [
+-      gtk-engine-murrine
+-    ];
+-
+     postPatch = ''
+       patchShebangs install.sh
 +
-+let
-+  pname = "colloid-gtk-theme";
-+
-+in
-+lib.checkListOfEnum "colloid-gtk-theme: theme variants"
-+  [
-+    "default"
-+    "purple"
-+    "pink"
-+    "red"
-+    "orange"
-+    "yellow"
-+    "green"
-+    "teal"
-+    "grey"
-+    "all"
-+  ]
-+  themeVariants
-+  lib.checkListOfEnum
-+  "colloid-gtk-theme: color variants"
-+  [ "standard" "light" "dark" ]
-+  colorVariants
-+  lib.checkListOfEnum
-+  "colloid-gtk-theme: size variants"
-+  [ "standard" "compact" ]
-+  sizeVariants
-+  lib.checkListOfEnum
-+  "colloid-gtk-theme: tweaks"
-+  [
-+    "nord"
-+    "dracula"
-+    "gruvbox"
-+    "everforest"
-+    "catppuccin"
-+    "all"
-+    "black"
-+    "rimless"
-+    "normal"
-+    "float"
-+  ]
-+  tweaks
-+
-+  stdenvNoCC.mkDerivation
-+  (finalAttrs: {
-+    inherit pname;
-+    version = "2025-07-31";
-+
-+    src = fetchFromGitHub {
-+      owner = "vinceliuice";
-+      repo = "colloid-gtk-theme";
-+      tag = finalAttrs.version;
-+      hash = "sha256-0pXbeeBAkk6v2DBWfUYhWWdyrQhgr/JfDbhyS33maMM=";
-+    };
-+
-+    nativeBuildInputs = [
-+      jdupes
-+      sassc
-+    ];
-+
-+    propagatedUserEnvPkgs = [
-+      gtk-engine-murrine
-+    ];
-+
-+    postPatch = ''
-+      patchShebangs install.sh
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      name= HOME="$TMPDIR" ./install.sh \
-+        ${lib.optionalString (themeVariants != [ ]) "--theme " + toString themeVariants} \
-+        ${lib.optionalString (colorVariants != [ ]) "--color " + toString colorVariants} \
-+        ${lib.optionalString (sizeVariants != [ ]) "--size " + toString sizeVariants} \
-+        ${lib.optionalString (tweaks != [ ]) "--tweaks " + toString tweaks} \
-+        --dest $out/share/themes
-+
-+      jdupes --quiet --link-soft --recurse $out/share
-+
-+      runHook postInstall
-+    '';
-+
-+    meta = {
-+      description = "Modern and clean Gtk theme";
-+      homepage = "https://github.com/vinceliuice/Colloid-gtk-theme";
-+      license = lib.licenses.gpl3Only;
-+      platforms = lib.platforms.unix;
-+      maintainers = [ lib.maintainers.romildo ];
-+    };
-+  })
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8136fbc74b0d..fbf39bc797ba 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -576,7 +576,6 @@ mapAliases {
-   code-browser-qt = throw "'code-browser-qt' has been removed, as it was broken since 22.11"; # Added 2025-08-22
-   CoinMP = throw "'CoinMP' has been renamed to/replaced by 'coinmp'"; # Converted to throw 2025-10-27
-   collada2gltf = throw "collada2gltf has been removed from Nixpkgs, as it has been unmaintained upstream for 5 years and does not build with supported GCC versions"; # Addd 2025-08-08
--  colloid-gtk-theme = throw "'colloid-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-   colloid-kde = throw "'colloid-kde' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
-   colorstorm = throw "'colorstorm' has been removed because it was unmaintained in nixpkgs and upstream was rewritten."; # Added 2025-06-15
-   commonsBcel = warnAlias "'commonsBcel' has been renamed to 'commons-bcel'" commons-bcel; # Added 2026-02-08
++      sed -i '/"$THEME_DIR\/gtk-2.0/d' install.sh
+     '';
+ 
+     installPhase = ''
