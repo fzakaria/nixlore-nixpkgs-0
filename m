@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.albumentationsx: disable telemetry by default
-Date: Fri, 31 Jul 2026 10:45:52 +0000
-Message-ID: <546159.rc3689879326@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2026 10:47:02 +0000
+Message-ID: <546159.rc3689884939@nixpkgs.nixlore.dev>
 In-Reply-To: <546159.patch.19b9ea6e7c53@nixpkgs.nixlore.dev>
 References: <546159@nixpkgs.nixlore.dev> <546159.patch.19b9ea6e7c53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546159#discussion_r3689879326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546159#discussion_r3689884939
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,9 +18,11 @@ Content-Transfer-Encoding: 8bit
 >    };
 >  
 > +  patches = [ ./disable-telemetry-by-default.patch ];
-> +
-> +  postPatch = ''
-> +    rm tests/test_telemetry.py # fails due to disablement patch
-> +  '';
 
-Use `disabledTestPaths` for this.
+Replace with `postPatch`:
+```
+substituteInPlace albumentations/core/analytics/settings.py \
+  --replace-fail \
+    '"telemetry": True,' \
+    '"telemetry": False,'
+```
