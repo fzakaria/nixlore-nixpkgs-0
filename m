@@ -1,31 +1,23 @@
-From: "daneov" <daneov@users.noreply.github.com>
+From: "sshine" <sshine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.kenjutu: init at 0.2.4
-Date: Fri, 31 Jul 2026 20:54:29 +0000
-Message-ID: <547493.rc3693306961@nixpkgs.nixlore.dev>
-In-Reply-To: <547493.rc3690424534@nixpkgs.nixlore.dev>
-References: <547493@nixpkgs.nixlore.dev> <547493.rc3690424534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hk: 1.51.0 -> 1.53.0
+Date: Fri, 31 Jul 2026 20:55:06 +0000
+Message-ID: <547440.r4832133410@nixpkgs.nixlore.dev>
+In-Reply-To: <547440@nixpkgs.nixlore.dev>
+References: <547440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547493#discussion_r3693306961
-X-GitHub-Login: daneov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547440#pullrequestreview-4832133410
+X-GitHub-Login: sshine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/kenjutu-kjn/package.nix b/pkgs/by-name/ke/kenjutu-kjn/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/kjn --prefix PATH : ${lib.makeBinPath [ jujutsu ]}
-> +  '';
-> +
-> +  meta = {
-> +    description = "Track your code review progress hunk-by-hunk through history rewrites for jj users";
-> +    homepage = "https://github.com/Yuki-bun/kenjutu";
+Approved.
 
-Thanks for the explanation @mrcjkb , and snippet @SandaruKasa, that makes it clear! 
+Great! Two questions:
+- [v1.54.0 just released 20 hours ago](https://github.com/jdx/hk/releases/tag/v1.54.0), why not bump to that?
+- #546621 was supposed to activate r-ryantm; am I just being impatient? [nixpkgs-update-logs for hk](https://nixpkgs-update-logs.nix-community.org/hk/) don't mention any failure yet.
 
-@mrcjkb I responded to the tag matter in the other comment thread, for the sake of not having that everywhere.
+We can merge to v1.53.0 and use v1.54.0 to test the auto-updater.
 
-https://github.com/NixOS/nixpkgs/pull/547493#discussion_r3693317652
+Reviewed-by: sshine <sshine@users.noreply.github.com>
