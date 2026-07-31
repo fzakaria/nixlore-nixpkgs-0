@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Remove most usages of `allowSubstitutes = false` and `preferLocalBuild = true` from the tree
-Date: Fri, 31 Jul 2026 04:47:04 +0000
-Message-ID: <458878.c5139369857@nixpkgs.nixlore.dev>
-In-Reply-To: <458878@nixpkgs.nixlore.dev>
-References: <458878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flat-remix-icon-theme: 20240201 -> 20250709
+Date: Fri, 31 Jul 2026 15:36:39 +0000
+Message-ID: <458674.c5144661496@nixpkgs.nixlore.dev>
+In-Reply-To: <458674@nixpkgs.nixlore.dev>
+References: <458674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458878#issuecomment-5139369857
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458674#issuecomment-5144661496
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nodejs-not-pulled-from-cache-nixos-org/79248/13
+https://github.com/NixOS/nixpkgs/pull/544660
