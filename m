@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-httpd: 0.26.0 -> 0.27.0
-Date: Fri, 31 Jul 2026 13:41:30 +0000
-Message-ID: <547762.patch.4887b0d99ee6@nixpkgs.nixlore.dev>
-In-Reply-To: <547762@nixpkgs.nixlore.dev>
-References: <547762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harmonoid: 0.3.22 -> 0.3.32
+Date: Fri, 31 Jul 2026 13:42:36 +0000
+Message-ID: <547664.r4828986928@nixpkgs.nixlore.dev>
+In-Reply-To: <547664@nixpkgs.nixlore.dev>
+References: <547664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547762/commits/4887b0d99ee65f6729717cf03763ca2cec2c781f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547664#pullrequestreview-4828986928
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/radicle-httpd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
-index 4fd611d19616..a99d688469b9 100644
---- a/pkgs/by-name/ra/radicle-httpd/package.nix
-+++ b/pkgs/by-name/ra/radicle-httpd/package.nix
-@@ -15,7 +15,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "radicle-httpd";
--  version = "0.26.0";
-+  version = "0.27.0";
- 
-   env.RADICLE_VERSION = finalAttrs.version;
- 
-@@ -29,10 +29,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       "/Cargo.toml"
-       "/Cargo.lock"
-     ];
--    hash = "sha256-zSU8B5IwOEUS9d4Y/UWJ6eD0p3zvp0nWVgJmZ/kVB1Q=";
-+    hash = "sha256-OJrHV5WdFNzoYrOkqpN1ctrJDB3JTJhH54q/C6IV9ZU=";
-   };
- 
--  cargoHash = "sha256-rdW+WLkQ4UEn6hRZfgJhJkJWb7A26MayXVnVwAlLAG8=";
-+  cargoHash = "sha256-FjYhw27pAX9Tilgm/Tg18Vkv4/K5kEFJAbhv1mDY0rg=";
- 
-   nativeBuildInputs = [
-     asciidoctor
+Reviewed-by: hexadecimalDinosaur <hexadecimalDinosaur@users.noreply.github.com>
