@@ -1,12 +1,12 @@
 From: "Dennis Bogers" <dennis@bogers.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.strsimpy: init at 0.2.1
-Date: Fri, 31 Jul 2026 01:10:28 +0000
-Message-ID: <547607.patch.568ea2997a5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.zipfile-inflate64: init at 0.2
+Date: Fri, 31 Jul 2026 01:10:29 +0000
+Message-ID: <547607.patch.02442d1bcf48@nixpkgs.nixlore.dev>
 In-Reply-To: <547607@nixpkgs.nixlore.dev>
 References: <547607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547607/commits/568ea2997a5ae873eda8164cb2029a1e7477bf10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547607/commits/02442d1bcf48fa985377070754b960c040594ef9
 X-GitHub-Login: DenzoNL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,64 +14,73 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-fable-5)
 ---
- .../python-modules/strsimpy/default.nix       | 37 +++++++++++++++++++
+ .../zipfile-inflate64/default.nix             | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/strsimpy/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zipfile-inflate64/default.nix
 
-diff --git a/pkgs/development/python-modules/strsimpy/default.nix b/pkgs/development/python-modules/strsimpy/default.nix
+diff --git a/pkgs/development/python-modules/zipfile-inflate64/default.nix b/pkgs/development/python-modules/zipfile-inflate64/default.nix
 new file mode 100644
-index 000000000000..2e4f06ccb44e
+index 000000000000..226bb91d26d0
 --- /dev/null
-+++ b/pkgs/development/python-modules/strsimpy/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/zipfile-inflate64/default.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromCodeberg,
 +  setuptools,
++  setuptools-scm,
++  inflate64,
 +  pytestCheckHook,
 +  nix-update-script,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "strsimpy";
-+  version = "0.2.1";
++  pname = "zipfile-inflate64";
++  version = "0.2";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-CELrV/evhsiCpZobyHIewlgKJn5WP9BQPO0pcgQDcsk=";
++  src = fetchFromCodeberg {
++    owner = "miurahr";
++    repo = "zipfile-inflate64";
++    tag = "v${finalAttrs.version}";
++    # test fixtures are stored in git-lfs
++    fetchLFS = true;
++    hash = "sha256-Q1nRi3Kcmy8seE+DpxkCGHtYSz7Hw1dQSZKxv1eltYg=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [ inflate64 ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  # uses unittest assertion aliases removed in python 3.12
-+  disabledTests = [ "testSIFT4" ];
-+
-+  pythonImportsCheck = [ "strsimpy" ];
++  pythonImportsCheck = [ "zipfile_inflate64" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "String similarity and distance measures library";
-+    homepage = "https://github.com/luozhouyang/python-string-similarity";
-+    license = lib.licenses.mit;
++    description = "Extract Enhanced Deflate ZIP archives with Python's zipfile API";
++    homepage = "https://codeberg.org/miurahr/zipfile-inflate64";
++    changelog = "https://zipfile-inflate64.readthedocs.io/en/latest/changelog.html";
++    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ denzonl ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 987757f1a8cd..a1600b788f09 100644
+index a1600b788f09..5680fd458124 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19677,6 +19677,8 @@ self: super: with self; {
+@@ -22643,6 +22643,8 @@ self: super: with self; {
  
-   strpdatetime = callPackage ../development/python-modules/strpdatetime { };
+   zinvolt = callPackage ../development/python-modules/zinvolt { };
  
-+  strsimpy = callPackage ../development/python-modules/strsimpy { };
++  zipfile-inflate64 = callPackage ../development/python-modules/zipfile-inflate64 { };
 +
-   structlog = callPackage ../development/python-modules/structlog { };
+   zipfile2 = callPackage ../development/python-modules/zipfile2 { };
  
-   stubserver = callPackage ../development/python-modules/stubserver { };
+   zipp = callPackage ../development/python-modules/zipp { };
