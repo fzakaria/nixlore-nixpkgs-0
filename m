@@ -1,17 +1,74 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tine: init at 0.6.2
-Date: Fri, 31 Jul 2026 00:35:34 +0000
-Message-ID: <544077.r4824381296@nixpkgs.nixlore.dev>
-In-Reply-To: <544077@nixpkgs.nixlore.dev>
-References: <544077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] plakar-plugin-gcs: init at 1.1.0
+Date: Fri, 31 Jul 2026 07:28:50 +0000
+Message-ID: <544227.c5140449938@nixpkgs.nixlore.dev>
+In-Reply-To: <544227@nixpkgs.nixlore.dev>
+References: <544227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544077#pullrequestreview-4824381296
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544227#issuecomment-5140449938
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The build isn't succeeding anymore- see the logs in the comment mentioned for details.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 544227`
+Commit: `67b215ee81d569e861bba16198aac0aa6a1cb9e9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- plakar-plugin-etcd
+- plakar-plugin-ftp
+- plakar-plugin-gcs
+- plakar-plugin-imap
+- plakar-plugin-k8s
+- plakar-plugin-nfs
+- plakar-plugin-proxmox
+- plakar-plugin-rclone
+- plakar-plugin-s3
+- plakar-plugin-sftp
+- plakar-plugin-smb
+- plakar-plugin-sqlite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- plakar-plugin-etcd
+- plakar-plugin-ftp
+- plakar-plugin-gcs
+- plakar-plugin-imap
+- plakar-plugin-k8s
+- plakar-plugin-nfs
+- plakar-plugin-proxmox
+- plakar-plugin-rclone
+- plakar-plugin-s3
+- plakar-plugin-sftp
+- plakar-plugin-smb
+- plakar-plugin-sqlite
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- plakar-plugin-etcd
+- plakar-plugin-ftp
+- plakar-plugin-gcs
+- plakar-plugin-imap
+- plakar-plugin-k8s
+- plakar-plugin-nfs
+- plakar-plugin-proxmox
+- plakar-plugin-rclone
+- plakar-plugin-s3
+- plakar-plugin-sftp
+- plakar-plugin-smb
+- plakar-plugin-sqlite
