@@ -1,43 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pikepdf: 10.10.0 -> 10.11.0
-Date: Fri, 31 Jul 2026 16:46:49 +0000
-Message-ID: <547824.patch.0fe60f516eef@nixpkgs.nixlore.dev>
-In-Reply-To: <547824@nixpkgs.nixlore.dev>
-References: <547824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noctalia-greeter: 1.0.0 -> 1.1.0
+Date: Fri, 31 Jul 2026 16:47:26 +0000
+Message-ID: <547713.c5145318390@nixpkgs.nixlore.dev>
+In-Reply-To: <547713@nixpkgs.nixlore.dev>
+References: <547713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547824/commits/0fe60f516eeff4a37bbad1c9a329f5c71c7551dc
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547713#issuecomment-5145318390
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pikepdf/pikepdf/compare/v10.10.0...v10.11.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/pikepdf/pikepdf/blob/v10.11.0/docs/releasenotes/version10.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547713`
+Commit: `22244cc6e9f3f8e747d38f5c94561eb5fd04cd79`
+
 ---
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 0dad049fcd08..ffc6c395c104 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pikepdf";
--  version = "10.10.0";
-+  version = "10.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-ZNynqKNmUO8wGoT3Ml2sS2kOGJD37JRaHzBV9igvoHw=";
-+    hash = "sha256-elTmEUSq+ujzyihTYq67HAYFt8gS55HzybU4BNW7psk=";
-   };
- 
-   patches = [
+  :white_check_mark: 1 package built:
+
+- noctalia-greeter
