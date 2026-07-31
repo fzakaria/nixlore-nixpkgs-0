@@ -1,17 +1,27 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/*: Fix some pkgs.systemd references
-Date: Fri, 31 Jul 2026 12:06:47 +0000
-Message-ID: <547726.c5142681249@nixpkgs.nixlore.dev>
-In-Reply-To: <547726@nixpkgs.nixlore.dev>
-References: <547726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gurk-rs: 0.9.3 -> 0.10.1
+Date: Fri, 31 Jul 2026 12:10:00 +0000
+Message-ID: <547686.c5142707313@nixpkgs.nixlore.dev>
+In-Reply-To: <547686@nixpkgs.nixlore.dev>
+References: <547686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547726#issuecomment-5142681249
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547686#issuecomment-5142707313
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc (clevis) @JulienMalka, @camillemndn, (homebridge) @fmoda3, (duckdns) @notthebee, 
+## `nixpkgs-review` result
 
-Would appreciate taking a look to see if your modules are broken by overriding `config.systemd.package` and/or `config.boot.initrd.systemd.package`. We're doing this temporarily in upstream NixOS to work around a libaudit bug. See #547195.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547686`
+Commit: `56f920ecfe90484bb1013361cbe34e24d396736a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gurk-rs
