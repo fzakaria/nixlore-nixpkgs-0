@@ -1,33 +1,27 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "yasunori0418" <yasunori0418@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aodhclient: 3.10.1 -> 3.11.0, rename from python3Packages.python-aodhclient to match python metadata
-Date: Fri, 31 Jul 2026 13:12:22 +0000
-Message-ID: <546717.r4828751420@nixpkgs.nixlore.dev>
-In-Reply-To: <546717@nixpkgs.nixlore.dev>
-References: <546717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sara: init at 0.12.1
+Date: Fri, 31 Jul 2026 15:05:21 +0000
+Message-ID: <546763.c5144342921@nixpkgs.nixlore.dev>
+In-Reply-To: <546763@nixpkgs.nixlore.dev>
+References: <546763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546717#pullrequestreview-4828751420
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546763#issuecomment-5144342921
+X-GitHub-Login: yasunori0418
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 546717`
-Commit: `70667199bba2be7261181ac6a856252e17ec2c14`
+Command: `nixpkgs-review pr 546763`
+Commit: `563205cf4341be91e16a195cdbcb848c40b8282c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- openstackclient-full
-- python313Packages.aodhclient
-- python314Packages.aodhclient
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+- sara
