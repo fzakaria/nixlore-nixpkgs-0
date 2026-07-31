@@ -1,16 +1,15 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Set pname and version for all packages exposed in `packages.json`
-Date: Fri, 24 Jul 2026 08:51:39 +0000
-Message-ID: <485742.c5067994216@nixpkgs.nixlore.dev>
-In-Reply-To: <485742@nixpkgs.nixlore.dev>
-References: <485742@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: auto-multiple-choice (darwin)
+Date: Fri, 31 Jul 2026 11:45:15 +0000
+Message-ID: <485946.c5142515178@nixpkgs.nixlore.dev>
+In-Reply-To: <485946@nixpkgs.nixlore.dev>
+References: <485946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-5067994216
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485946#issuecomment-5142515178
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could retroarch, retroarch-free, and retroarch-full be marked as done per https://github.com/NixOS/nixpkgs/pull/520388
-(and mark this comment as resolved.)
+#502797 fixed `libcupsfilters` build on Darwin, thus `auto-multiple-choice` builds correctly.
