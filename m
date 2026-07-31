@@ -1,34 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-monitor: enable GPU monitoring
-Date: Fri, 31 Jul 2026 22:16:59 +0000
-Message-ID: <547684.c5147930045@nixpkgs.nixlore.dev>
-In-Reply-To: <547684@nixpkgs.nixlore.dev>
-References: <547684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] warpgate: 0.23.4 -> 0.26.1
+Date: Fri, 31 Jul 2026 22:18:00 +0000
+Message-ID: <547912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547684#issuecomment-5147930045
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547912
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #546949.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 547684`
-Commit: `d0995d75555efd115cbf539a1107129742050b56`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-monitor
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cosmic-monitor
+GitHub: https://github.com/NixOS/nixpkgs/pull/547912
+base-commit: dc0518dd7d6bcc5183b66f2d0acb218afe7e2b94
