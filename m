@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goss: 0.4.9 -> 0.4.10
-Date: Fri, 31 Jul 2026 06:28:15 +0000
-Message-ID: <547648.patch.23f3cee192ae@nixpkgs.nixlore.dev>
-In-Reply-To: <547648@nixpkgs.nixlore.dev>
-References: <547648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otpauth: 0.6.0 -> 0.6.1
+Date: Fri, 31 Jul 2026 06:29:08 +0000
+Message-ID: <547616.c5140019674@nixpkgs.nixlore.dev>
+In-Reply-To: <547616@nixpkgs.nixlore.dev>
+References: <547616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547648/commits/23f3cee192aedcffe35e3513df0191f5e0f97108
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547616#issuecomment-5140019674
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goss/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@ereslibre wants to merge this PR.
 
-diff --git a/pkgs/by-name/go/goss/package.nix b/pkgs/by-name/go/goss/package.nix
-index 5264b17d8603..5f4cbd5496b0 100644
---- a/pkgs/by-name/go/goss/package.nix
-+++ b/pkgs/by-name/go/goss/package.nix
-@@ -15,16 +15,16 @@
- 
- buildGoModule rec {
-   pname = "goss";
--  version = "0.4.9";
-+  version = "0.4.10";
- 
-   src = fetchFromGitHub {
-     owner = "goss-org";
-     repo = "goss";
-     tag = "v${version}";
--    hash = "sha256-GdkLasokpWegjK4kZzAskp1NGwcuMjrjjau75cEo8kg=";
-+    hash = "sha256-4DCPPeTL2x6mMpcP/cdyQWpqehGWkk7MWM7P93WzwCA=";
-   };
- 
--  vendorHash = "sha256-Rf6Xt54y1BN2o90rDW0WvEm4H5pPfsZ786MXFjsAFaM=";
-+  vendorHash = "sha256-NlOS5APp9R45QpYKwP673pmN7CR+Ufz8LxWyMkrVeq0=";
- 
-   env.CGO_ENABLED = 0;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ereslibre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ereslibre is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
