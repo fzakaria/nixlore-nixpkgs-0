@@ -1,44 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] olympus-unwrapped: 26.07.12.04 -> 26.07.27.01
-Date: Fri, 31 Jul 2026 00:32:21 +0000
-Message-ID: <547599.patch.712f4b849bd3@nixpkgs.nixlore.dev>
-In-Reply-To: <547599@nixpkgs.nixlore.dev>
-References: <547599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] photoprism: 260601-a7d098548 -> 260728-bbde8f452
+Date: Fri, 31 Jul 2026 00:33:06 +0000
+Message-ID: <547600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547599/commits/712f4b849bd3a602925120f2b09eb2cf000795e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547600
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/olympus-unwrapped/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://github.com/photoprism/photoprism/releases/tag/260728-bbde8f452
 
-diff --git a/pkgs/by-name/ol/olympus-unwrapped/package.nix b/pkgs/by-name/ol/olympus-unwrapped/package.nix
-index 85ad6c72d8a1..ccb94c9e391c 100644
---- a/pkgs/by-name/ol/olympus-unwrapped/package.nix
-+++ b/pkgs/by-name/ol/olympus-unwrapped/package.nix
-@@ -22,9 +22,9 @@ let
- 
-   phome = "$out/lib/olympus";
-   # The following variables are to be updated by the update script.
--  version = "26.07.12.04";
--  buildId = "5707"; # IMPORTANT: This line is matched with regex in update.sh.
--  rev = "e2fb5adc8c1b122b44f0d5aab84ef2d5d609812a";
-+  version = "26.07.27.01";
-+  buildId = "5729"; # IMPORTANT: This line is matched with regex in update.sh.
-+  rev = "27b8912f014cebb985a9216efef82f1cfe0eb016";
- in
- buildDotnetModule {
-   pname = "olympus-unwrapped";
-@@ -37,7 +37,7 @@ buildDotnetModule {
-     owner = "EverestAPI";
-     repo = "Olympus";
-     fetchSubmodules = true; # Required. See upstream's README.
--    hash = "sha256-0ChH9lm1RZU8MdNF12fZneAXHpKwr7j/0m42eBoqw0E=";
-+    hash = "sha256-XLP0OOI+qb10pZ135BBVw9MI4s7fFIEmXJVgKbxW6oA=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547600
+base-commit: 1559d3daa3ecc813a650b79375ea61b6741b8746
