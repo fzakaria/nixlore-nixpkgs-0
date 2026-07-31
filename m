@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] warpgate: 0.23.4 -> 0.26.1
-Date: Fri, 31 Jul 2026 22:18:00 +0000
-Message-ID: <547912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] warpgate: add updateScript
+Date: Fri, 31 Jul 2026 22:18:01 +0000
+Message-ID: <547912.patch.5db6978ee28c@nixpkgs.nixlore.dev>
+In-Reply-To: <547912@nixpkgs.nixlore.dev>
+References: <547912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547912/commits/5db6978ee28c1c5696fef0a1a3f45ec2b8a28a6b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #546949.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9bd53b9b2cfa61d641af07671053c1ade78de4f8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547912
-base-commit: dc0518dd7d6bcc5183b66f2d0acb218afe7e2b94
+ pkgs/by-name/wa/warpgate/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wa/warpgate/package.nix b/pkgs/by-name/wa/warpgate/package.nix
+index d16ef319149d..a6d9608cdd83 100644
+--- a/pkgs/by-name/wa/warpgate/package.nix
++++ b/pkgs/by-name/wa/warpgate/package.nix
+@@ -7,6 +7,7 @@
+   buildNpmPackage,
+   openapi-generator-cli,
+   nixosTests,
++  nix-update-script,
+ }:
+ rustPlatform.buildRustPackage (
+   finalAttrs:
+@@ -67,8 +68,14 @@ rustPlatform.buildRustPackage (
+     # skip check, project included tests require python stuff and docker
+     doCheck = false;
+ 
+-    passthru.tests = {
+-      inherit (nixosTests) warpgate;
++    passthru = {
++      inherit warpgate-web;
++      tests = {
++        inherit (nixosTests) warpgate;
++      };
++      updateScript = nix-update-script {
++        extraArgs = [ "--subpackage=warpgate-web" ];
++      };
+     };
+ 
+     meta = {
