@@ -1,49 +1,140 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bombono: remove
-Date: Fri, 31 Jul 2026 10:03:26 +0000
-Message-ID: <547703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bombono: remove
+Date: Fri, 31 Jul 2026 10:03:27 +0000
+Message-ID: <547703.patch.1198b95e25f9@nixpkgs.nixlore.dev>
+In-Reply-To: <547703@nixpkgs.nixlore.dev>
+References: <547703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547703/commits/1198b95e25f900204a537547ea2eae5c653e86d5
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Rationale: #410814
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547703
-base-commit: 3539693f2beba8fdb46c69f31ebac6c4d79e1187
+ pkgs/by-name/bo/bombono/package.nix | 101 ----------------------------
+ pkgs/top-level/aliases.nix          |   1 +
+ 2 files changed, 1 insertion(+), 101 deletions(-)
+ delete mode 100644 pkgs/by-name/bo/bombono/package.nix
+
+diff --git a/pkgs/by-name/bo/bombono/package.nix b/pkgs/by-name/bo/bombono/package.nix
+deleted file mode 100644
+index 4f2213c4d577..000000000000
+--- a/pkgs/by-name/bo/bombono/package.nix
++++ /dev/null
+@@ -1,101 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  pkg-config,
+-  fetchpatch,
+-  fetchpatch2,
+-  scons,
+-  boost183,
+-  dvdauthor,
+-  dvdplusrwtools,
+-  enca,
+-  cdrkit,
+-  ffmpeg_6,
+-  gettext,
+-  gtk2,
+-  gtkmm2,
+-  libdvdread,
+-  libxmlxx,
+-  mjpegtools,
+-  wrapGAppsHook3,
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "bombono";
+-  version = "1.2.4-unstable-2022-02-06";
+-
+-  src = fetchFromGitHub {
+-    owner = "bombono-dvd";
+-    repo = "bombono-dvd";
+-    rev = "8680f5803314e4bcfbdae44f555c47ad345dae72";
+-    hash = "sha256-8AxXIvShH4HwlPZWAszku33rts13HiNoRsHiLYdZAHA=";
+-  };
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "bombono-dvd-1.2.4-scons3.patch";
+-      url = "https://svnweb.mageia.org/packages/cauldron/bombono-dvd/current/SOURCES/bombono-dvd-1.2.4-scons-python3.patch?revision=1447925&view=co&pathrev=1484457";
+-      sha256 = "sha256-5OKBWrRZvHem2MTdAObfdw76ig3Z4ZdDFtq4CJoJISA=";
+-    })
+-
+-    # Fix compilation errors having ffmpeg 2:5.1
+-    # https://github.com/bombono-dvd/bombono-dvd/pull/28
+-    (fetchpatch2 {
+-      url = "https://github.com/bombono-dvd/bombono-dvd/commit/9f2cde1ddc22705bf58264739685086755b2138b.patch?full_index=1";
+-      hash = "sha256-ks6c04HEYF4nPfSOjzG+dUt9v7ZmNBb0XH6byPYqX5I=";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace src/mbase/SConscript \
+-      --replace-fail "lib_mbase_env['CPPDEFINES']" "list(lib_mbase_env['CPPDEFINES'])"
+-    # adapt to recent C standards
+-    substituteInPlace Autoconfig --replace-fail "void (*signal ()) ();" "void (*signal(int,  void (*)(int)))(int);"
+-  '';
+-
+-  nativeBuildInputs = [
+-    wrapGAppsHook3
+-    scons
+-    pkg-config
+-    gettext
+-  ];
+-
+-  buildInputs = [
+-    boost183
+-    dvdauthor
+-    dvdplusrwtools
+-    enca
+-    ffmpeg_6
+-    gtk2
+-    gtkmm2
+-    libdvdread
+-    libxmlxx
+-    mjpegtools
+-  ];
+-
+-  prefixKey = "PREFIX=";
+-
+-  enableParallelBuilding = true;
+-
+-  postInstall = ''
+-    # fix iso authoring
+-    install -Dt  $out/share/bombono/resources/scons_authoring tools/scripts/SConsTwin.py
+-
+-    wrapProgram $out/bin/bombono-dvd --prefix PATH : ${
+-      lib.makeBinPath [
+-        ffmpeg_6
+-        dvdauthor
+-        cdrkit
+-      ]
+-    }
+-  '';
+-
+-  meta = {
+-    description = "DVD authoring program for personal computers";
+-    homepage = "https://www.bombono.org/";
+-    license = lib.licenses.gpl2Only;
+-    maintainers = with lib.maintainers; [ symphorien ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ff1955159be6..7fe346b934bf 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -418,6 +418,7 @@ mapAliases {
+   bmap-tools = throw "'bmap-tools' has been renamed to/replaced by 'bmaptool'"; # Converted to throw 2025-10-27
+   bob = throw "'bob' has been removed as it is unmaintained upstream and has vulnerable dependencies."; # Added 2025-12-29
+   bodyclose = throw "'bodyclose' has been removed because it was broken for an entire release cycle."; # Added 2026-05-31
++  bombono = throw "'bombono' has been removed as it is abandoned upstream and depends on deprecated gtk2"; # Added 2026-07-31
+   boost177 = throw "Boost 1.77 has been removed as it is obsolete and no longer used by anything in Nixpkgs"; # Added 2026-04-20
+   bosun = throw "bosun has been removed as upstream stopped maintenance"; # Added 2026-07-16
+   botamusique = throw "botamusique has been removed as upstream stopped maintenance"; # Added 2026-06-28
