@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/roundcube: nginx config for max attachment size
-Date: Fri, 31 Jul 2026 23:23:36 +0000
-Message-ID: <547929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/roundcube: nginx config for max attachment size
+Date: Fri, 31 Jul 2026 23:23:37 +0000
+Message-ID: <547929.patch.993aaee78b39@nixpkgs.nixlore.dev>
+In-Reply-To: <547929@nixpkgs.nixlore.dev>
+References: <547929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547929/commits/993aaee78b390a9301c1b033f7fd2d0a4735be49
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545577.
+Fixes #506235
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Not sure if I mistested this in #51304 or something changed
+in the mean time. Moving it to `location./` is not sufficient.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e312d3c53cf35eab1beae33a374b41562dcf2d85)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547929
-base-commit: 6ab511d8abb6b8efbc40427e1cb598fc234aa91f
+ nixos/modules/services/mail/roundcube.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+index 2f3a977ce923..6a1712af58da 100644
+--- a/nixos/modules/services/mail/roundcube.nix
++++ b/nixos/modules/services/mail/roundcube.nix
+@@ -199,10 +199,11 @@ in
+               fastcgi_param PATH_INFO $fastcgi_path_info;
+               fastcgi_split_path_info ^(.+\.php)(/.+)$;
+               include ${config.services.nginx.package}/conf/fastcgi.conf;
+-
+-              client_max_body_size ${toString cfg.maxAttachmentSize};
+             '';
+           };
++          extraConfig = ''
++            client_max_body_size ${toString cfg.maxAttachmentSize};
++          '';
+         };
+       };
+     };
