@@ -1,17 +1,15 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.groestlcoin-hash: migrate to pyproject
-Date: Fri, 31 Jul 2026 15:03:32 +0000
-Message-ID: <547768.r4829683016@nixpkgs.nixlore.dev>
-In-Reply-To: <547768@nixpkgs.nixlore.dev>
-References: <547768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.text-unidecode: migrate to pyproject
+Date: Fri, 31 Jul 2026 15:06:14 +0000
+Message-ID: <547773.closed.1785510374@nixpkgs.nixlore.dev>
+In-Reply-To: <547773@nixpkgs.nixlore.dev>
+References: <547773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547768#pullrequestreview-4829683016
-X-GitHub-Login: gruve-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547773
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gruve-p <gruve-p@users.noreply.github.com>
+Closed without merging.
