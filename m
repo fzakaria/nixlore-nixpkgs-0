@@ -2,26 +2,18 @@ From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] noctalia-greeter: 1.0.0 -> 1.1.0
 Date: Fri, 31 Jul 2026 16:47:26 +0000
-Message-ID: <547713.c5145318390@nixpkgs.nixlore.dev>
+Message-ID: <547713.r4830493368@nixpkgs.nixlore.dev>
 In-Reply-To: <547713@nixpkgs.nixlore.dev>
 References: <547713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547713#issuecomment-5145318390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547713#pullrequestreview-4830493368
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 547713`
-Commit: `22244cc6e9f3f8e747d38f5c94561eb5fd04cd79`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- noctalia-greeter
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
