@@ -1,17 +1,34 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnghttp2: 1.69.0 -> 1.70.0
-Date: Fri, 31 Jul 2026 23:06:03 +0000
-Message-ID: <547111.c5148199682@nixpkgs.nixlore.dev>
-In-Reply-To: <547111@nixpkgs.nixlore.dev>
-References: <547111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jupyterlab-git: 0.52.0 -> 0.54.0
+Date: Fri, 31 Jul 2026 23:56:59 +0000
+Message-ID: <547220.c5148437923@nixpkgs.nixlore.dev>
+In-Reply-To: <547220@nixpkgs.nixlore.dev>
+References: <547220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547111#issuecomment-5148199682
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547220#issuecomment-5148437923
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2026-58055 is claimed to be fixed by https://github.com/nghttp2/nghttp2/commit/ab28105c4a0197da24f8bfc414bc116055249e1e, which is first seen in 1.70.0.
+## `nixpkgs-review` result
 
-Though conspicuously absent from the release notes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547220`
+Commit: `817cd8bf46140c2e66af67552f1c10016c779c7f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.jupyterlab-git
+- python313Packages.jupyterlab-git-core
+- python313Packages.jupyterlab-git-core.dist
+- python313Packages.jupyterlab-git.dist
+- python314Packages.jupyterlab-git
+- python314Packages.jupyterlab-git-core
+- python314Packages.jupyterlab-git-core.dist
+- python314Packages.jupyterlab-git.dist
