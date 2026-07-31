@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 150.0.7871.186-1 -> 151.0.7922.71-1
-Date: Fri, 31 Jul 2026 12:38:01 +0000
-Message-ID: <547736.merged.1785501481@nixpkgs.nixlore.dev>
-In-Reply-To: <547736@nixpkgs.nixlore.dev>
-References: <547736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.30 -> 0.0.31
+Date: Fri, 31 Jul 2026 12:38:30 +0000
+Message-ID: <547678.r4828523691@nixpkgs.nixlore.dev>
+In-Reply-To: <547678@nixpkgs.nixlore.dev>
+References: <547678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547736
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547678#pullrequestreview-4828523691
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcc4fa5eca398eb8c5e13727a2ee79d222b74b88.
+Approved.
+
+Looks reasonable
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
