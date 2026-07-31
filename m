@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.clarabel: enable tests
-Date: Fri, 31 Jul 2026 07:30:01 +0000
-Message-ID: <543381.rc3688800378@nixpkgs.nixlore.dev>
-In-Reply-To: <543381.rc3686809870@nixpkgs.nixlore.dev>
-References: <543381@nixpkgs.nixlore.dev> <543381.rc3686809870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nushell: mv plugins under by-name/, add nushell.withPlugins via makeBinaryWrapper, add nixos nushell module
+Date: Fri, 31 Jul 2026 07:59:56 +0000
+Message-ID: <543446.merged.1785484796@nixpkgs.nixlore.dev>
+In-Reply-To: <543446@nixpkgs.nixlore.dev>
+References: <543446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543381#discussion_r3688800378
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543446
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/clarabel/default.nix b/pkgs/development/python-modules/clarabel/default.nix
-> @@ -41,21 +42,20 @@ buildPythonPackage rec {
-> [...]
-> -    runHook postCheck
->    '';
->  
->    passthru.updateScript = nix-update-script { };
->  
->    meta = {
-> -    changelog = "https://github.com/oxfordcontrol/Clarabel.rs/releases/tag/v${version}/CHANGELOG.md";
-> +    changelog = "https://github.com/oxfordcontrol/Clarabel.rs/releases/tag/v${finalAttrs.version}/CHANGELOG.md";
-
-I'm dumb sorry
+Merged into master as 876ebdb9791ea9e09144d556b4d48a1807a15ceb.
