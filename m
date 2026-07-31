@@ -1,30 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunk: 0.17.3 -> 0.17.7
-Date: Fri, 31 Jul 2026 09:36:21 +0000
-Message-ID: <547675.c5141484747@nixpkgs.nixlore.dev>
-In-Reply-To: <547675@nixpkgs.nixlore.dev>
-References: <547675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixieditor: 2.1.1.5->2.1.2.2
+Date: Fri, 31 Jul 2026 09:40:47 +0000
+Message-ID: <547665.rc3689512750@nixpkgs.nixlore.dev>
+In-Reply-To: <547665.patch.a849f8cc82d1@nixpkgs.nixlore.dev>
+References: <547665@nixpkgs.nixlore.dev> <547665.patch.a849f8cc82d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547675#issuecomment-5141484747
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547665#discussion_r3689512750
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kaynetik wants to merge this PR.
+> diff --git a/pkgs/by-name/pi/pixieditor/package.nix b/pkgs/by-name/pi/pixieditor/package.nix
+> @@ -182,7 +182,7 @@ buildDotnetModule (finalAttrs: {
+>      platforms = [
+>        "x86_64-linux"
+>        "aarch64-linux"
+> -      "aarch64-darwin"
+> +      # "aarch64-darwin"    # Temporary disable until the missing DeviceId.Mac missing dependecy get's solved
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kaynetik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kaynetik is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+mark as broken instead
