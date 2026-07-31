@@ -1,45 +1,81 @@
-From: "WitteShadovv" <WitteShadovv@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] portmaster: init at 2.2.1; nixos/portmaster: init
-Date: Fri, 31 Jul 2026 17:59:44 +0000
-Message-ID: <442904.c5145971532@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2026 19:33:37 +0000
+Message-ID: <442904.c5146738564@nixpkgs.nixlore.dev>
 In-Reply-To: <442904@nixpkgs.nixlore.dev>
 References: <442904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442904#issuecomment-5145971532
-X-GitHub-Login: WitteShadovv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442904#issuecomment-5146738564
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for all the feedback, and sorry this took me a while. I rebased the branch and updated Portmaster to v2.2.1. I also reworked quite a lot of the package and module.
+unfortunately I'm still getting the same error:
 
-The new release of portmaster does this now which I think is great for us: 
-
-> App profiles not migrating correctly when application fingerprints change - https://github.com/safing/portmaster/pull/2181 / https://github.com/safing/portmaster/issues/1997
-
-
-The package now:
-
-- builds the Go core, Angular UI and Tauri desktop application separately from source
-- uses the new upstream `--bin-dir` option, so the old `/usr/lib/portmaster` workaround is no longer necessary
-- keeps software updates disabled because the binaries are managed by Nix, while intelligence updates remain enabled
-- includes an update script for the core, UI and desktop subpackages
-
-For the module, I tried to address the review feedback:
-
-- `stateDir` is now configurable
-- package-derived fingerprints use stable regular expressions without the store hash or package version
-- the generated regular expressions match both normal binaries and wrapped binaries such as `.foobar-wrapped`
-- `packageMatch` can be customized for unusual layouts, while `extraFingerprints` can add additional matches
-- fingerprints now support `env` and `tag` types with their required keys
-- failed profile imports now include the affected profile name and Portmaster's response instead of only showing a cryptic curl error
-- package executables are referenced through `getExe`/`getExe'`
-- the settings option links to the available upstream configuration definitions
-- the service uses the read-only package directory through `--bin-dir` and keeps mutable data under `stateDir`
-
-I tested the package build, UI build, Go checks, update script evaluation, NixOS module test and NixOS manual. I also tested it on my own NixOS installation: the core service, declarative settings and profiles, and the desktop GUI are working.
-
-One note for anyone who tested an older revision of this PR: the old module stored its database under `/var/lib/portmaster/runtime/databases`, while the new module uses `/var/lib/portmaster/databases`. Existing testers may need to copy that directory while the service is stopped. This only affects older, unmerged revisions of the PR.
-
-There probably are still things I missed, so another look would be appreciated :) I haven't had a lot of time to test it myself so you may run into problems. I also tried to add comments/documentation/tests if I did something wrong there let me know.
+log
+```
+portmaster-ui> npm warn Unknown env config "nodedir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+portmaster-ui> npm warn Unknown env config "platform". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+portmaster-ui> npm warn Unknown env config "arch". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+portmaster-ui> npm error code 1
+portmaster-ui> npm error path /build/source/desktop/angular/node_modules/nice-napi
+portmaster-ui> npm error command failed
+portmaster-ui> npm error command sh -c node-gyp-build
+portmaster-ui> npm error gyp info it worked if it ends with ok
+portmaster-ui> npm error gyp info using node-gyp@9.4.1
+portmaster-ui> npm error gyp info using node@24.18.0 | linux | arm64
+portmaster-ui> npm error (node:1751) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+portmaster-ui> npm error (Use `node --trace-deprecation ...` to show where the warning was created)
+portmaster-ui> npm error gyp info find Python using Python version 3.14.6 found at "/nix/store/ymm5c1kb7p2r6331bgcdxijayqhcbvqy-python3-3.14.6/bin/python3"
+portmaster-ui> npm error gyp info spawn /nix/store/ymm5c1kb7p2r6331bgcdxijayqhcbvqy-python3-3.14.6/bin/python3
+portmaster-ui> npm error gyp info spawn args [
+portmaster-ui> npm error gyp info spawn args   '/build/source/desktop/angular/node_modules/node-gyp/gyp/gyp_main.py',
+portmaster-ui> npm error gyp info spawn args   'binding.gyp',
+portmaster-ui> npm error gyp info spawn args   '-f',
+portmaster-ui> npm error gyp info spawn args   'make',
+portmaster-ui> npm error gyp info spawn args   '-I',
+portmaster-ui> npm error gyp info spawn args   '/build/source/desktop/angular/node_modules/nice-napi/build/config.gypi',
+portmaster-ui> npm error gyp info spawn args   '-I',
+portmaster-ui> npm error gyp info spawn args   '/build/source/desktop/angular/node_modules/node-gyp/addon.gypi',
+portmaster-ui> npm error gyp info spawn args   '-I',
+portmaster-ui> npm error gyp info spawn args   '/nix/store/fr7hq5y6cs4svy9vpv5bpv1j88prj92m-nodejs-24.18.0-source/include/node/common.gypi',
+portmaster-ui> npm error gyp info spawn args   '-Dlibrary=shared_library',
+portmaster-ui> npm error gyp info spawn args   '-Dvisibility=default',
+portmaster-ui> npm error gyp info spawn args   '-Dnode_root_dir=/nix/store/fr7hq5y6cs4svy9vpv5bpv1j88prj92m-nodejs-24.18.0-source',
+portmaster-ui> npm error gyp info spawn args   '-Dnode_gyp_dir=/build/source/desktop/angular/node_modules/node-gyp',
+portmaster-ui> npm error gyp info spawn args   '-Dnode_lib_file=/nix/store/fr7hq5y6cs4svy9vpv5bpv1j88prj92m-nodejs-24.18.0-source/$(Configuration)/node.lib',
+portmaster-ui> npm error gyp info spawn args   '-Dmodule_root_dir=/build/source/desktop/angular/node_modules/nice-napi',
+portmaster-ui> npm error gyp info spawn args   '-Dnode_engine=v8',
+portmaster-ui> npm error gyp info spawn args   '--depth=.',
+portmaster-ui> npm error gyp info spawn args   '--no-parallel',
+portmaster-ui> npm error gyp info spawn args   '--generator-output',
+portmaster-ui> npm error gyp info spawn args   'build',
+portmaster-ui> npm error gyp info spawn args   '-Goutput_dir=.'
+portmaster-ui> npm error gyp info spawn args ]
+portmaster-ui> npm error Traceback (most recent call last):
+portmaster-ui> npm error   File "/build/source/desktop/angular/node_modules/node-gyp/gyp/gyp_main.py", line 42, in <module>
+portmaster-ui> npm error     import gyp  # noqa: E402
+portmaster-ui> npm error     ^^^^^^^^^^
+portmaster-ui> npm error   File "/build/source/desktop/angular/node_modules/node-gyp/gyp/pylib/gyp/__init__.py", line 9, in <module>
+portmaster-ui> npm error     import gyp.input
+portmaster-ui> npm error   File "/build/source/desktop/angular/node_modules/node-gyp/gyp/pylib/gyp/input.py", line 19, in <module>
+portmaster-ui> npm error     from distutils.version import StrictVersion
+portmaster-ui> npm error ModuleNotFoundError: No module named 'distutils'
+portmaster-ui> npm error gyp ERR! configure error 
+portmaster-ui> npm error gyp ERR! stack Error: `gyp` failed with exit code: 1
+portmaster-ui> npm error gyp ERR! stack     at ChildProcess.onCpExit (/build/source/desktop/angular/node_modules/node-gyp/lib/configure.js:325:16)
+portmaster-ui> npm error gyp ERR! stack     at ChildProcess.emit (node:events:509:28)
+portmaster-ui> npm error gyp ERR! stack     at ChildProcess._handle.onexit (node:internal/child_process:295:12)
+portmaster-ui> npm error gyp ERR! System Linux 7.1.5
+portmaster-ui> npm error gyp ERR! command "/nix/store/yi2d9d54ky0bkgy89gc723ycga2f42qk-nodejs-slim-24.18.0/bin/node" "/build/source/desktop/angular/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
+portmaster-ui> npm error gyp ERR! cwd /build/source/desktop/angular/node_modules/nice-napi
+portmaster-ui> npm error gyp ERR! node -v v24.18.0
+portmaster-ui> npm error gyp ERR! node-gyp -v v9.4.1
+portmaster-ui> npm error gyp ERR! not ok
+portmaster-ui> npm error Log files were not written due to an error writing to the directory: /nix/store/mqh9admlj7b6bkqiqw7wxg2lv7ib2azj-portmaster-ui-2.2.1-npm-deps/_logs
+portmaster-ui> npm error You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
+error: builder for '/nix/store/100sx54c2is54ckh940d1q26l9ar89wn-portmaster-ui-2.2.1.drv' failed with exit code 1;
+```
+aside from that I would close my previous review comments because those have been resolved but I can't for some reason :3
