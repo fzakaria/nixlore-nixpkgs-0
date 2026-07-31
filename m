@@ -1,27 +1,17 @@
-From: "yasunori0418" <yasunori0418@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sara: init at 0.12.1
-Date: Fri, 31 Jul 2026 15:05:21 +0000
-Message-ID: <546763.c5144342921@nixpkgs.nixlore.dev>
-In-Reply-To: <546763@nixpkgs.nixlore.dev>
-References: <546763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.14.15 -> 1.15.0
+Date: Fri, 31 Jul 2026 15:06:37 +0000
+Message-ID: <546611.r4829704649@nixpkgs.nixlore.dev>
+In-Reply-To: <546611@nixpkgs.nixlore.dev>
+References: <546611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546763#issuecomment-5144342921
-X-GitHub-Login: yasunori0418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546611#pullrequestreview-4829704649
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 546763`
-Commit: `563205cf4341be91e16a195cdbcb848c40b8282c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sara
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
