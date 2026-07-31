@@ -1,23 +1,29 @@
-From: "sshine" <sshine@users.noreply.github.com>
+From: "daneov" <daneov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hk: 1.51.0 -> 1.53.0
-Date: Fri, 31 Jul 2026 20:55:06 +0000
-Message-ID: <547440.r4832133410@nixpkgs.nixlore.dev>
-In-Reply-To: <547440@nixpkgs.nixlore.dev>
-References: <547440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.kenjutu: init at 0.2.4
+Date: Fri, 31 Jul 2026 20:56:58 +0000
+Message-ID: <547493.rc3693317652@nixpkgs.nixlore.dev>
+In-Reply-To: <547493.rc3690421486@nixpkgs.nixlore.dev>
+References: <547493@nixpkgs.nixlore.dev> <547493.rc3690421486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547440#pullrequestreview-4832133410
-X-GitHub-Login: sshine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547493#discussion_r3693317652
+X-GitHub-Login: daneov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ke/kenjutu-kjn/package.nix b/pkgs/by-name/ke/kenjutu-kjn/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +rustPlatform.buildRustPackage {
+> +  pname = "kenjutu-kjn";
+> +  version = "0.2.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Yuki-bun";
+> +    repo = "kenjutu";
+> +    rev = "797c7a8f220d3202f7b94100a4e89721b3b2bf01";
 
-Great! Two questions:
-- [v1.54.0 just released 20 hours ago](https://github.com/jdx/hk/releases/tag/v1.54.0), why not bump to that?
-- #546621 was supposed to activate r-ryantm; am I just being impatient? [nixpkgs-update-logs for hk](https://nixpkgs-update-logs.nix-community.org/hk/) don't mention any failure yet.
+Thanks, but I would prefer to keep the rev :)
 
-We can merge to v1.53.0 and use v1.54.0 to test the auto-updater.
-
-Reviewed-by: sshine <sshine@users.noreply.github.com>
+Can we consider this a preference, and go with this, or is it considered a blocker for this PR?
