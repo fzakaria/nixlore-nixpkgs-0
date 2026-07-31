@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.dosbox-pure: 0-unstable-2026-07-15 -> 0-unstable-2026-07-29
-Date: Fri, 31 Jul 2026 09:36:11 +0000
-Message-ID: <547697.patch.7b2f856eaf8e@nixpkgs.nixlore.dev>
-In-Reply-To: <547697@nixpkgs.nixlore.dev>
-References: <547697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunk: 0.17.3 -> 0.17.7
+Date: Fri, 31 Jul 2026 09:36:21 +0000
+Message-ID: <547675.c5141484747@nixpkgs.nixlore.dev>
+In-Reply-To: <547675@nixpkgs.nixlore.dev>
+References: <547675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547697/commits/7b2f856eaf8ed789093a4fa8252786d938fa1ad9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547675#issuecomment-5141484747
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/dosbox-pure.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@kaynetik wants to merge this PR.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix b/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix
-index fe101fa4f1f3..7822a4f70829 100644
---- a/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix
-+++ b/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "dosbox-pure";
--  version = "0-unstable-2026-07-15";
-+  version = "0-unstable-2026-07-29";
- 
-   src = fetchFromGitHub {
-     owner = "schellingb";
-     repo = "dosbox-pure";
--    rev = "a4a0bab7f8931433588f2fcad9045c85b277373d";
--    hash = "sha256-sniDrr5kSU/OnoE08WXNmTTstfI6cHyq4I7xjtrM+7c=";
-+    rev = "7f6e8fb7385fa446d1444d671063268520bf9b54";
-+    hash = "sha256-w1LSyDvUPo5Owa0JCtXkEmdlqIzrk1pnpuwOlncMYJc=";
-   };
- 
-   hardeningDisable = [ "format" ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kaynetik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kaynetik is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
