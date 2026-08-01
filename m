@@ -1,64 +1,31 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/bazarr: harden systemd service
-Date: Sat, 01 Aug 2026 01:03:01 +0000
-Message-ID: <547944.patch.8fa7cef2559e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/doc: mention bazarr systemd hardening in 26.11 release notes
+Date: Sat, 01 Aug 2026 01:03:02 +0000
+Message-ID: <547944.patch.5588cca6fcfb@nixpkgs.nixlore.dev>
 In-Reply-To: <547944@nixpkgs.nixlore.dev>
 References: <547944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547944/commits/8fa7cef2559ec46008e7b1bd4f00d5837818bf51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547944/commits/5588cca6fcfbbfe0da5f921e1ee5400f3d8d98ac
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/bazarr.nix | 35 ++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+ nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/misc/bazarr.nix b/nixos/modules/services/misc/bazarr.nix
-index f6064efcc965..34a2ff1fe160 100644
---- a/nixos/modules/services/misc/bazarr.nix
-+++ b/nixos/modules/services/misc/bazarr.nix
-@@ -193,6 +193,41 @@ in
-         KillSignal = "SIGINT";
-         SuccessExitStatus = "0 156";
-         LoadCredential = credentials;
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 7427d7232f42..e855f9077971 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -270,6 +270,8 @@
+   `services.bazarr.listenPort` is now `services.bazarr.settings.general.port`; existing configurations continue working via `mkRenamedOptionModule`.
+   [`services.bazarr.settings.analytics.enabled`](#opt-services.bazarr.settings.analytics.enabled) defaults to `false` on NixOS to opt users out of upstream's enabled-by-default telemetry.
+ 
++- The [bazarr](#opt-services.bazarr.enable) systemd service has been security hardened. If you are storing/accessing data in `/home`, you will need to adjust the `ProtectHome` option.
 +
-+        # Hardening
-+        CapabilityBoundingSet = "";
-+        LockPersonality = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateIPC = true;
-+        PrivateTmp = "disconnected";
-+        PrivateUsers = true;
-+        ProcSubset = "pid";
-+        ProtectClock = true;
-+        ProtectControlGroups = "strict";
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "full";
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallErrorNumber = "EPERM";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged"
-+          "~@resources"
-+        ];
-       };
-       unitConfig.RequiresMountsFor = [ cfg.dataDir ];
-     };
+ - `security.polkit.enablePkexecWrapper` has been introduced, making the `pkexec` setuid wrapper opt-in.
+ 
+ - `services.pghero` has been removed because the `pghero` package was unmaintained and thus dropped from Nixpkgs.
