@@ -1,44 +1,38 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] libssh2: patch CVE-2026-58050 and CVE-2026-58051
-Date: Sat, 01 Aug 2026 11:11:01 +0000
-Message-ID: <548043.patch.572bf8abb5d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] srt: 1.5.5 -> 1.5.6
+Date: Sat, 01 Aug 2026 11:11:02 +0000
+Message-ID: <548043.patch.b2aab90a9cfc@nixpkgs.nixlore.dev>
 In-Reply-To: <548043@nixpkgs.nixlore.dev>
 References: <548043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/572bf8abb5d7a93705ecdf2834f0bd7d675c7e95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/b2aab90a9cfcb16849ed41b5a5f8a2f8e220d194
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-patch source: https://github.com/libssh2/libssh2/issues/1925#issuecomment-4938515829
-
-Fixes: CVE-2026-58050, CVE-2026-58051
 ---
- pkgs/by-name/li/libssh2/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/sr/srt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libssh2/package.nix b/pkgs/by-name/li/libssh2/package.nix
-index 7a48067d111d..cbe3942ae80e 100644
---- a/pkgs/by-name/li/libssh2/package.nix
-+++ b/pkgs/by-name/li/libssh2/package.nix
-@@ -51,6 +51,18 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://salsa.debian.org/debian/libssh2/-/raw/1d4906e6ebe85a9da2931ba33677ead96a61f07f/debian/patches/libssh-unconst-backport.patch";
-       hash = "sha256-jc01Fb70GbaD9+RYeSjRaLFBtKLiMPTMuXas21aC0Ag=";
-     })
-+
-+    # https://github.com/libssh2/libssh2/issues/1925#issuecomment-4938515829
-+    (fetchurl {
-+      name = "CVE-2026-58050.patch";
-+      url = "https://raw.githubusercontent.com/JuliaPackaging/Yggdrasil/9404aa5dd96c945a790c425a5f49af19ed2a93b0/L/LibSSH2/LibSSH2%401.11/bundled/patches/CVE-2026-58050-3449752.patch";
-+      hash = "sha256-BZ1ewZgrroev2gkJwdoHCMFJK4wiRmA/Y4tzwaQqBd8=";
-+    })
-+    (fetchurl {
-+      name = "CVE-2026-58051.patch";
-+      url = "https://github.com/JuliaPackaging/Yggdrasil/raw/9404aa5dd96c945a790c425a5f49af19ed2a93b0/L/LibSSH2/LibSSH2%401.11/bundled/patches/CVE-2026-58051-a9758da.patch";
-+      hash = "sha256-fduXIH02uwzqWV2RDidZmaDBy51V8yuC4XKlGYacjxg=";
-+    })
-   ];
+diff --git a/pkgs/by-name/sr/srt/package.nix b/pkgs/by-name/sr/srt/package.nix
+index d02efdc3d4e6..6dc2f322e407 100644
+--- a/pkgs/by-name/sr/srt/package.nix
++++ b/pkgs/by-name/sr/srt/package.nix
+@@ -9,13 +9,13 @@
  
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "srt";
+-  version = "1.5.5";
++  version = "1.5.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Haivision";
+     repo = "srt";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-hOkLlmtF9dKqXZTjAeBntkkg5WsmsZN6DKhyakoIF1k=";
++    sha256 = "sha256-fdgj6URuMaem+ZVy7D8Hnf2Ev1HindevdvX0xyxCL4M=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
