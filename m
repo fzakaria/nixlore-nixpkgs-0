@@ -1,42 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.garminconnect: 0.3.6 -> 0.3.8
-Date: Sat, 01 Aug 2026 21:05:10 +0000
-Message-ID: <548212.patch.6c763c8d060c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] garmin-grafana: add pyprojectVersionPatchHook
+Date: Sat, 01 Aug 2026 21:05:11 +0000
+Message-ID: <548212.patch.a6b663885c78@nixpkgs.nixlore.dev>
 In-Reply-To: <548212@nixpkgs.nixlore.dev>
 References: <548212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548212/commits/6c763c8d060c07381af513204f6e021a08a24705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548212/commits/a6b663885c7883299516293db5a62e752054f0cb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cyberjunky/python-garminconnect/compare/0.3.6...0.3.8
-
-Changelog: https://github.com/cyberjunky/python-garminconnect/releases/tag/0.3.8
 ---
- pkgs/development/python-modules/garminconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ga/garmin-grafana/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/garminconnect/default.nix b/pkgs/development/python-modules/garminconnect/default.nix
-index 583c62f989bf..1ad659ebceda 100644
---- a/pkgs/development/python-modules/garminconnect/default.nix
-+++ b/pkgs/development/python-modules/garminconnect/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "garminconnect";
--  version = "0.3.6";
-+  version = "0.3.8";
+diff --git a/pkgs/by-name/ga/garmin-grafana/package.nix b/pkgs/by-name/ga/garmin-grafana/package.nix
+index 376c8584fd3c..f838cd51c626 100644
+--- a/pkgs/by-name/ga/garmin-grafana/package.nix
++++ b/pkgs/by-name/ga/garmin-grafana/package.nix
+@@ -1,12 +1,12 @@
+ {
++  lib,
+   fetchFromGitHub,
+   python3Packages,
+-  lib,
+ }:
++
+ python3Packages.buildPythonPackage rec {
+   pname = "garmin-grafana";
+   version = "0.5.0";
+-
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "cyberjunky";
-     repo = "python-garminconnect";
-     tag = finalAttrs.version;
--    hash = "sha256-2nhBLaITFZPzk6fWnS6VAllPxkFofTIU8M+2yLvQMdA=";
-+    hash = "sha256-IdxecBvJW22G1pasmUdeU4mN2Ru0Y8GGZIorSzEkKAU=";
+@@ -16,9 +16,9 @@ python3Packages.buildPythonPackage rec {
+     hash = "sha256-NrT4erpdWwqFBUumQdd5GqpmhIayszzkPd8fUgDRwXY=";
    };
  
-   pythonRelaxDeps = [ "garth" ];
+-  build-system = with python3Packages; [
+-    setuptools
+-  ];
++  build-system = with python3Packages; [ setuptools ];
++
++  nativeBuildInputs = with python3Packages; [ pyprojectVersionPatchHook ];
+ 
+   dependencies = with python3Packages; [
+     fitparse
