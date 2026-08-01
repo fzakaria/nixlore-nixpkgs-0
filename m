@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.xcode: add 26.6
-Date: Sat, 01 Aug 2026 18:11:27 +0000
-Message-ID: <540617.merged.1785607887@nixpkgs.nixlore.dev>
-In-Reply-To: <540617@nixpkgs.nixlore.dev>
-References: <540617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stax: 0.37.0 -> 0.74.0
+Date: Sat, 01 Aug 2026 22:41:38 +0000
+Message-ID: <540790.merged.1785624098@nixpkgs.nixlore.dev>
+In-Reply-To: <540790@nixpkgs.nixlore.dev>
+References: <540790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540617
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540790
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 414e6d44f8ba6e6014a1d129659b4b43d1c4540f.
+Merged into master as ca68f7050e7c5bd36c486a1098fb2d3065485549.
