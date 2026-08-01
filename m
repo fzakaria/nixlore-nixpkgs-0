@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cyclonedx-python: 7.3.0 -> 7.3.1
-Date: Sat, 01 Aug 2026 21:05:29 +0000
-Message-ID: <548214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cyclonedx-python: 7.3.0 -> 7.3.1
+Date: Sat, 01 Aug 2026 21:05:30 +0000
+Message-ID: <548214.patch.75c5ccabd20c@nixpkgs.nixlore.dev>
+In-Reply-To: <548214@nixpkgs.nixlore.dev>
+References: <548214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548214/commits/75c5ccabd20c0194e167e4f75a0edb0ecf6709f4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/CycloneDX/cyclonedx-python/compare/v7.3.0...v7.3.1
 
 Changelog: https://github.com/CycloneDX/cyclonedx-python/releases/tag/v7.3.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548214
-base-commit: 7ecb18fdc13e5c36b2db3fd19ebe149d1d8b9e76
+ pkgs/by-name/cy/cyclonedx-python/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cy/cyclonedx-python/package.nix b/pkgs/by-name/cy/cyclonedx-python/package.nix
+index 8fb0e1c42da5..965f93d71d2a 100644
+--- a/pkgs/by-name/cy/cyclonedx-python/package.nix
++++ b/pkgs/by-name/cy/cyclonedx-python/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "cyclonedx-python";
+-  version = "7.3.0";
++  version = "7.3.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "CycloneDX";
+     repo = "cyclonedx-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mBOkSgHGKc77zhcMmdsrlZLXsK2t00VFiGW5eSN2lxc=";
++    hash = "sha256-BBnWnxhi7vDfzdFdimncy8u3djW2K3TooYxNBnAkEf8=";
+   };
+ 
+   build-system = with python3Packages; [ poetry-core ];
