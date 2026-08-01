@@ -1,18 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] papis: fix build failure with upstream patches
-Date: Sat, 01 Aug 2026 17:13:51 +0000
-Message-ID: <547844.c5152495887@nixpkgs.nixlore.dev>
-In-Reply-To: <547844@nixpkgs.nixlore.dev>
-References: <547844@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_cryptomator_1.19.2_=E2=86=92_1.19.3?=
+Date: Sat, 01 Aug 2026 17:16:34 +0000
+Message-ID: <547949.c5152506158@nixpkgs.nixlore.dev>
+In-Reply-To: <547949@nixpkgs.nixlore.dev>
+References: <547949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547844#issuecomment-5152495887
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547949#issuecomment-5152506158
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool ! 
-1. I would squash the 3 papis commit together to simplify git history
-2. you can add yourself as maintainer in this PR, make it its own commit
-3. if you dont mind please remove me from maintainers. There are 2 of you and you can still ping me for merge when needed.
+Hi, I made an update PR where I tested the basics of the package on 1.19.3: https://github.com/NixOS/nixpkgs/pull/548135
+
+I think it will take a few days or weeks until this reaches stable, as a new zulu version needs to get accepted or another implementation of the cryptomator update, and there's also a small CI issue blocking zulu.
