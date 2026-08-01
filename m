@@ -1,64 +1,47 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.checksumdir: cleanup
-Date: Sat, 01 Aug 2026 12:33:58 +0000
-Message-ID: <548074.patch.972f5c17d36d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.checksumdir: fix build
+Date: Sat, 01 Aug 2026 12:33:59 +0000
+Message-ID: <548074.patch.a6a23415f007@nixpkgs.nixlore.dev>
 In-Reply-To: <548074@nixpkgs.nixlore.dev>
 References: <548074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548074/commits/972f5c17d36da7c0b82ad30d989474d2bae9275d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548074/commits/a6a23415f0078e3ba2d70148522fc04153a834dc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/checksumdir/default.nix        | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ .../development/python-modules/checksumdir/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/checksumdir/default.nix b/pkgs/development/python-modules/checksumdir/default.nix
-index ff3e3b9ffe5d..4cb5989871d2 100644
+index 4cb5989871d2..2d58e12fdf4d 100644
 --- a/pkgs/development/python-modules/checksumdir/default.nix
 +++ b/pkgs/development/python-modules/checksumdir/default.nix
-@@ -2,22 +2,27 @@
-   lib,
-   buildPythonPackage,
+@@ -4,7 +4,7 @@
    fetchFromGitHub,
-+
-+  # build-system
-   setuptools,
+ 
+   # build-system
+-  setuptools,
++  poetry-core,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "checksumdir";
-   version = "1.3.0";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "to-mc";
-     repo = "checksumdir";
--    tag = version;
-+    tag = finalAttrs.version;
+ buildPythonPackage (finalAttrs: {
+@@ -20,8 +20,14 @@ buildPythonPackage (finalAttrs: {
      hash = "sha256-rOHRJAK+Or8bwAtzpbINdnEjK3WQcU+4sEZI91tMvAk=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [
-+    setuptools
-+  ];
++  # Upstream's pyproject.toml has no [build-system] table (PEP 517), so a source build falls back
++  # to setuptools and loses the version.
++  postPatch = ''
++    printf '\n[build-system]\nrequires = ["poetry-core"]\nbuild-backend = "poetry.core.masonry.api"\n' >> pyproject.toml
++  '';
++
+   build-system = [
+-    setuptools
++    poetry-core
+   ];
  
    doCheck = false; # Package does not contain tests
-   pythonImportsCheck = [ "checksumdir" ];
-@@ -25,7 +30,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Simple package to compute a single deterministic hash of the file contents of a directory";
-     homepage = "https://github.com/to-mc/checksumdir";
-+    changelog = "https://github.com/to-mc/checksumdir/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-+    mainProgram = "checksumdir";
-   };
--}
-+})
