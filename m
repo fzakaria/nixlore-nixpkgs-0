@@ -1,44 +1,51 @@
-From: "Duncan Dean" <git@dunxen.dev>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librevna: fix missing launcher and taskbar icons
-Date: Sat, 01 Aug 2026 13:20:26 +0000
-Message-ID: <548088.patch.a4794fc468c0@nixpkgs.nixlore.dev>
-In-Reply-To: <548088@nixpkgs.nixlore.dev>
-References: <548088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emacs: move propagatedUserEnvPkgs from externalSrc to fix-rtags
+Date: Sat, 01 Aug 2026 13:20:56 +0000
+Message-ID: <548089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548088/commits/a4794fc468c0aefb0caf1fa1df1a5fdae08a55c5
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548089
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librevna/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+It is weird to modify propagatedUserEnvPkgs in externalSrc.
 
-diff --git a/pkgs/by-name/li/librevna/package.nix b/pkgs/by-name/li/librevna/package.nix
-index ff4074a56285..f63b3903ac2e 100644
---- a/pkgs/by-name/li/librevna/package.nix
-+++ b/pkgs/by-name/li/librevna/package.nix
-@@ -26,7 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace resources/librevna.desktop \
--      --replace-fail Exec=/opt/LibreVNA-GUI Exec=$out/bin/LibreVNA-GUI
-+      --replace-fail Exec=/opt/LibreVNA-GUI Exec=$out/bin/LibreVNA-GUI \
-+      --replace-fail Icon=librevna.png Icon=librevna
-+
-+    substituteInPlace main.cpp \
-+      --replace-fail 'QCoreApplication::setApplicationName("LibreVNA-GUI");' \
-+        'QCoreApplication::setApplicationName("LibreVNA-GUI"); QGuiApplication::setDesktopFileName("librevna");'
-   '';
- 
-   nativeBuildInputs = [
-@@ -64,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-         install -Dm755 LibreVNA-GUI -t $out/bin
-         install -Dm644 ../51-vna.rules -t $out/etc/udev/rules.d
-         install -Dm644 resources/librevna.desktop -t $out/share/applications
-+        install -Dm644 resources/librevna.png $out/share/icons/hicolor/256x256/apps/librevna.png
-         install -Dm644 resources/librevna.png -t $out/share/pixmaps
- 
-         runHook postInstall
+The only changed package  is emacs.pkgs.evil-ghostel, which is intended.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548089
+base-commit: e568f3b19d54b08f48bfae9b12b3e124d1a28002
