@@ -1,19 +1,30 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gram: 3.0.1 -> 3.2.0
-Date: Sat, 01 Aug 2026 19:11:33 +0000
-Message-ID: <548077.r4835513555@nixpkgs.nixlore.dev>
-In-Reply-To: <548077@nixpkgs.nixlore.dev>
-References: <548077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] secp256k1-jdk: 0.3 -> 0.3.1
+Date: Sat, 01 Aug 2026 19:12:30 +0000
+Message-ID: <548120.c5152981274@nixpkgs.nixlore.dev>
+In-Reply-To: <548120@nixpkgs.nixlore.dev>
+References: <548120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548077#pullrequestreview-4835513555
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548120#issuecomment-5152981274
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@msgilligan wants to merge this PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: msgilligan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: msgilligan is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
