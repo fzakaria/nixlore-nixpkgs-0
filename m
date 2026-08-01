@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] cel-go: 0.28.1 -> 0.29.2
-Date: Sat, 01 Aug 2026 14:48:15 +0000
-Message-ID: <548096.c5151925766@nixpkgs.nixlore.dev>
-In-Reply-To: <548096@nixpkgs.nixlore.dev>
-References: <548096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] garnet: 1.1.10 -> 2.1.0
+Date: Sat, 01 Aug 2026 14:48:16 +0000
+Message-ID: <548100.c5151925830@nixpkgs.nixlore.dev>
+In-Reply-To: <548100@nixpkgs.nixlore.dev>
+References: <548100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548096#issuecomment-5151925766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548100#issuecomment-5151925830
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
