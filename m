@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] python3Packages.jupyterlab-git: fix CVE-2026-54527 and CVE-2026-54528
-Date: Sat, 01 Aug 2026 17:50:37 +0000
-Message-ID: <547982.merged.1785606637@nixpkgs.nixlore.dev>
-In-Reply-To: <547982@nixpkgs.nixlore.dev>
-References: <547982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.cuelangorg.vscode-cue: 0.0.19 -> 0.0.21
+Date: Sat, 01 Aug 2026 18:01:39 +0000
+Message-ID: <548026.merged.1785607299@nixpkgs.nixlore.dev>
+In-Reply-To: <548026@nixpkgs.nixlore.dev>
+References: <548026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547982
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548026
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9f6090dc2fba89c3f762370bb8d43ee63c6eca66.
+Merged into master as 58cf92ddbdfde9dd116033d3c5fd3c817ad80795.
