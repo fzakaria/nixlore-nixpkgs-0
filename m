@@ -1,53 +1,63 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] Revert "python3Packages.pyobjc-framework-Cocoa: work around `ld64` hardening issue"
-Date: Sat, 01 Aug 2026 11:11:15 +0000
-Message-ID: <548043.patch.4e2d29b83e12@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] Revert "pango: fix build on darwin"
+Date: Sat, 01 Aug 2026 11:11:16 +0000
+Message-ID: <548043.patch.5b28e90f97ef@nixpkgs.nixlore.dev>
 In-Reply-To: <548043@nixpkgs.nixlore.dev>
 References: <548043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/4e2d29b83e12867c1501fa1d7dff0542ee6fdb60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/5b28e90f97ef01e14859bef4e3d8fa07534ea522
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 13f5d58519e3052a97c71d8d1d63a700eb133cb4.
+This reverts commit e00f711fb217048d938c5583a59d100b4c1d6b44.
 ---
- .../python-modules/pyobjc-framework-Cocoa/default.nix    | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/by-name/pa/pango/package.nix | 19 ++-----------------
+ 1 file changed, 2 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-Cocoa/default.nix b/pkgs/development/python-modules/pyobjc-framework-Cocoa/default.nix
-index 31fec380115c..f6af5aca2f54 100644
---- a/pkgs/development/python-modules/pyobjc-framework-Cocoa/default.nix
-+++ b/pkgs/development/python-modules/pyobjc-framework-Cocoa/default.nix
-@@ -5,9 +5,6 @@
-   lib,
-   pyobjc-core,
-   setuptools,
+diff --git a/pkgs/by-name/pa/pango/package.nix b/pkgs/by-name/pa/pango/package.nix
+index 90028c86166a..ccb3082f70f6 100644
+--- a/pkgs/by-name/pa/pango/package.nix
++++ b/pkgs/by-name/pa/pango/package.nix
+@@ -25,8 +25,6 @@
+   buildPackages,
+   gobject-introspection,
+   testers,
 -  # TODO: Clean up on `staging`.
--  stdenv,
 -  llvmPackages,
  }:
  
- buildPythonPackage rec {
-@@ -28,10 +25,6 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     darwin.DarwinTools # sw_vers
+ stdenv.mkDerivation (finalAttrs: {
+@@ -60,10 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals withIntrospection [
+     gi-docgen
+     gobject-introspection
 -  ]
 -  # TODO: Clean up on `staging`.
 -  ++ lib.optionals stdenv.hostPlatform.isDarwin [
 -    llvmPackages.lld
    ];
  
-   # See https://github.com/ronaldoussoren/pyobjc/pull/641. Unfortunately, we
-@@ -50,8 +43,6 @@ buildPythonPackage rec {
-     "-I${darwin.libffi.dev}/include"
-     "-Wno-error=unused-command-line-argument"
+   buildInputs = [
+@@ -89,17 +83,8 @@ stdenv.mkDerivation (finalAttrs: {
    ];
--  # TODO: Clean up on `staging`.
--  env.NIX_CFLAGS_LINK = "-fuse-ld=lld";
  
-   pythonImportsCheck = [
-     "Cocoa"
+   # Fontconfig error: Cannot load default config file
+-  env = {
+-    FONTCONFIG_FILE = makeFontsConf {
+-      fontDirectories = [ freefont_ttf ];
+-    };
+-  }
+-  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    # workaround for ld64 hardening issue
+-    #
+-    # TODO: Clean up on `staging`
+-    CC_LD = "lld";
+-    OBJC_LD = "lld";
++  env.FONTCONFIG_FILE = makeFontsConf {
++    fontDirectories = [ freefont_ttf ];
+   };
+ 
+   # Run-time dependency gi-docgen found: NO (tried pkgconfig and cmake)
