@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.yandex-cloud_yandex: 0.218.0 -> 0.220.0
-Date: Sat, 01 Aug 2026 08:28:16 +0000
-Message-ID: <548000.merged.1785572896@nixpkgs.nixlore.dev>
-In-Reply-To: <548000@nixpkgs.nixlore.dev>
-References: <548000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talhelper: 3.1.14 -> 3.1.15
+Date: Sat, 01 Aug 2026 08:28:57 +0000
+Message-ID: <547813.c5150622259@nixpkgs.nixlore.dev>
+In-Reply-To: <547813@nixpkgs.nixlore.dev>
+References: <547813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548000
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547813#issuecomment-5150622259
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c542caf9db657811beab6c684647a98247ab9fc1.
+@NixOS/nixpkgs-merge-bot merge
