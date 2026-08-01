@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code: 0.6.100 -> 0.6.162
-Date: Thu, 23 Jul 2026 08:37:10 +0000
-Message-ID: <529552.c5056206723@nixpkgs.nixlore.dev>
+Date: Sat, 01 Aug 2026 09:36:53 +0000
+Message-ID: <529552.c5150857204@nixpkgs.nixlore.dev>
 In-Reply-To: <529552@nixpkgs.nixlore.dev>
 References: <529552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529552#issuecomment-5056206723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529552#issuecomment-5150857204
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for code is: Fast, effective, mind-blowing, coding CLI
 
 meta.homepage for code is: https://github.com/just-every/code
 
-meta.changelog for code is: https://github.com/just-every/code/releases/tag/v0.6.150
+meta.changelog for code is: https://github.com/just-every/code/releases/tag/v0.6.162
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for code is: https://github.com/just-every/code/releases/tag/v0.6
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.6.150 with grep in /nix/store/iyjvxripazpbyzqs5w9p22j7scaliki5-code-0.6.150
-- found 0.6.150 in filename of file in /nix/store/iyjvxripazpbyzqs5w9p22j7scaliki5-code-0.6.150
+- found 0.6.162 with grep in /nix/store/391kcn74lh5axlq27waq1ys2jm2nyy5v-code-0.6.162
+- found 0.6.162 in filename of file in /nix/store/391kcn74lh5axlq27waq1ys2jm2nyy5v-code-0.6.162
 
 ---
 
@@ -53,7 +53,7 @@ code
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/iyjvxripazpbyzqs5w9p22j7scaliki5-code-0.6.150 \
+nix-store -r /nix/store/391kcn74lh5axlq27waq1ys2jm2nyy5v-code-0.6.162 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A code https://github.com/r-ryantm/nixpkgs/archive/9f1a5802f2865bb913232f9f0403e10541b74eea.tar.gz
+nix-build -A code https://github.com/r-ryantm/nixpkgs/archive/98e01881ea5e6af53cc2b41c9b6d2235800140e0.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/9f1a5802f2865bb913232f9f0403e10541b74eea#code
+nix build github:r-ryantm/nixpkgs/98e01881ea5e6af53cc2b41c9b6d2235800140e0#code
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/iyjvxripazpbyzqs5w9p22j7scaliki5-code-0.6.150
-ls -la /nix/store/iyjvxripazpbyzqs5w9p22j7scaliki5-code-0.6.150/bin
+ls -la /nix/store/391kcn74lh5axlq27waq1ys2jm2nyy5v-code-0.6.162
+ls -la /nix/store/391kcn74lh5axlq27waq1ys2jm2nyy5v-code-0.6.162/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `9f1a5802f2865bb913232f9f0403e10541b74eea`
+Commit: `98e01881ea5e6af53cc2b41c9b6d2235800140e0`
 
 ---
 ### `x86_64-linux`
