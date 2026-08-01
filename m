@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_glab:_1.108.0_=E2=86=92_1.111.0?=
-Date: Sat, 01 Aug 2026 19:58:52 +0000
-Message-ID: <547830.merged.1785614332@nixpkgs.nixlore.dev>
-In-Reply-To: <547830@nixpkgs.nixlore.dev>
-References: <547830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.texttable: migrate to pyproject
+Date: Sat, 01 Aug 2026 20:02:26 +0000
+Message-ID: <547775.merged.1785614546@nixpkgs.nixlore.dev>
+In-Reply-To: <547775@nixpkgs.nixlore.dev>
+References: <547775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547830
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547775
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d52342a184a6b8fc4072d22a8d6ae65ff7434101.
+Merged into master as 3b49684903d5e0b26b89ca47fc010b63291545e4.
