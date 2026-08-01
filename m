@@ -1,51 +1,42 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rs-lxmf: 1.0.1 -> 1.1.0
-Date: Sat, 01 Aug 2026 20:51:45 +0000
-Message-ID: <548203.patch.c57ca822a543@nixpkgs.nixlore.dev>
-In-Reply-To: <548203@nixpkgs.nixlore.dev>
-References: <548203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocsinventory-agent: 2.10.4 -> 2.10.5
+Date: Sat, 01 Aug 2026 20:51:50 +0000
+Message-ID: <548198.c5153383442@nixpkgs.nixlore.dev>
+In-Reply-To: <548198@nixpkgs.nixlore.dev>
+References: <548198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548203/commits/c57ca822a5438b4aca969399d0ede5f7423235f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548198#issuecomment-5153383442
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ratspeak/rsLXMF/compare/v1.0.1...v1.1.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/ratspeak/rsLXMF/releases/tag/v1.1.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 548198`
+Commit: [`04ff1147619056d515301b6be4ce8fba35dd40cd`](https://github.com/NixOS/nixpkgs/commit/04ff1147619056d515301b6be4ce8fba35dd40cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/04ff1147619056d515301b6be4ce8fba35dd40cd..pull/548198/head))
+Merge: [`c1ed1bcb28a55b62022cc21edec2788ff70de338`](https://github.com/NixOS/nixpkgs/commit/c1ed1bcb28a55b62022cc21edec2788ff70de338)
+
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/30717754595/attempts/1
+
 ---
- pkgs/by-name/rs/rs-lxmf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/rs/rs-lxmf/package.nix b/pkgs/by-name/rs/rs-lxmf/package.nix
-index a7da96f88d3e..8bd7b5fc55d0 100644
---- a/pkgs/by-name/rs/rs-lxmf/package.nix
-+++ b/pkgs/by-name/rs/rs-lxmf/package.nix
-@@ -9,14 +9,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rs-lxmf";
--  version = "1.0.1";
-+  version = "1.1.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "ratspeak";
-     repo = "rsLXMF";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VxtuDM34EnDya/OPA9H+ihrAdueczqjXsjQZMYenDIE=";
-+    hash = "sha256-NxCLMFPQwNp1Igm1It+71jkyBCBHh6TQmTKMAjYi82k=";
-   };
- 
-   postPatch = ''
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     done
-   '';
- 
--  cargoHash = "sha256-qMDqCH2oCZDJ8TQTDtgxooL1Ltn4khVyXr186NfWtKY=";
-+  cargoHash = "sha256-ayEH6+Y0tkA38S0nVCqHhPoIOl+ZsO/AtbVbn13ZpUM=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+- ocsinventory-agent
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ocsinventory-agent
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- ocsinventory-agent
