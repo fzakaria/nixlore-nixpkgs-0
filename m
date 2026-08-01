@@ -1,15 +1,21 @@
-From: "sorooris" <sorooris@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civicrm: 6.16.1 -> 6.16.2
-Date: Sat, 01 Aug 2026 09:29:03 +0000
-Message-ID: <547814.c5150832235@nixpkgs.nixlore.dev>
-In-Reply-To: <547814@nixpkgs.nixlore.dev>
-References: <547814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.ghostel: further ease overrideAttrs of local bumps
+Date: Sat, 01 Aug 2026 09:33:18 +0000
+Message-ID: <547999.r4834400806@nixpkgs.nixlore.dev>
+In-Reply-To: <547999@nixpkgs.nixlore.dev>
+References: <547999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547814#issuecomment-5150832235
-X-GitHub-Login: sorooris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547999#pullrequestreview-4834400806
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+LGTM.
+
+This refactor has taught me a lot, thanks!
+
+Reviewed-by: panchoh <panchoh@users.noreply.github.com>
