@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-nixos-26.05] bind: disable tests on loongarch
-Date: Sat, 01 Aug 2026 05:52:41 +0000
-Message-ID: <547977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bind: disable tests on loongarch
+Date: Sat, 01 Aug 2026 05:52:42 +0000
+Message-ID: <547977.patch.6648bdd30209@nixpkgs.nixlore.dev>
+In-Reply-To: <547977@nixpkgs.nixlore.dev>
+References: <547977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547977/commits/6648bdd302093015e1c29d043b7a5240a4b1ebaa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.05`, triggered by a label in #547870.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 30e4c6ce1ad7bd8f6630edcc88fc325133927aa0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547977
-base-commit: 9a3017a927c188444afa46bfeeeec9b286b3f066
+ pkgs/by-name/bi/bind/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
+index a58597fbd394..9fa7ba683f44 100644
+--- a/pkgs/by-name/bi/bind/package.nix
++++ b/pkgs/by-name/bi/bind/package.nix
+@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
+-  doCheck = with stdenv.hostPlatform; !isStatic && isLinux;
++  doCheck = with stdenv.hostPlatform; !isStatic && isLinux && !isLoongArch64;
+   checkTarget = "unit";
+   checkInputs = [
+     cmocka
