@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.azure-mgmt-privatedns: 1.2.0 -> 2.0.0
-Date: Sat, 01 Aug 2026 09:03:21 +0000
-Message-ID: <548015.patch.60a3f8ab661c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.azure-mgmt-privatedns: migrate to finalAttrs
+Date: Sat, 01 Aug 2026 09:03:22 +0000
+Message-ID: <548015.patch.ac4937aaf741@nixpkgs.nixlore.dev>
 In-Reply-To: <548015@nixpkgs.nixlore.dev>
 References: <548015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548015/commits/60a3f8ab661caa15b574776094b2728d6f6f0fd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548015/commits/ac4937aaf7418cbdd3a7231451b8581cff50c61b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-privatedns/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/azure-mgmt-privatedns/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-privatedns/default.nix b/pkgs/development/python-modules/azure-mgmt-privatedns/default.nix
-index 019e6b32241e..e87a11d68cc7 100644
+index e87a11d68cc7..e45f8e95f134 100644
 --- a/pkgs/development/python-modules/azure-mgmt-privatedns/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-privatedns/default.nix
-@@ -11,13 +11,13 @@
+@@ -9,14 +9,14 @@
+   typing-extensions,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "azure-mgmt-privatedns";
--  version = "1.2.0";
-+  version = "2.0.0";
+   version = "2.0.0";
    pyproject = true;
  
    src = fetchPypi {
      pname = "azure_mgmt_privatedns";
-     inherit version;
--    hash = "sha256-NCMYcvAblPYZXY7lQo4XRpJS7QTqCCjVIyXr578KEgs=";
-+    hash = "sha256-4GTSIhFTgkk8dr4QluTYMA6zGp70XBmKoZGZM8uQoSQ=";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-4GTSIhFTgkk8dr4QluTYMA6zGp70XBmKoZGZM8uQoSQ=";
    };
  
-   build-system = [ setuptools ];
+@@ -40,8 +40,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Microsoft Azure DNS Private Zones Client Library for Python";
+     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/network/azure-mgmt-privatedns";
+-    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-privatedns_${version}/sdk/network/azure-mgmt-privatedns/CHANGELOG.md";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-privatedns_${finalAttrs.version}/sdk/network/azure-mgmt-privatedns/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
