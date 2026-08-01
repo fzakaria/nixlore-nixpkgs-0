@@ -1,32 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] freescout: fix passthru.tests
-Date: Sat, 01 Aug 2026 22:19:59 +0000
-Message-ID: <548244.patch.1f0df078bc29@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] freescout: 1.8.230 -> 1.8.232
+Date: Sat, 01 Aug 2026 22:20:00 +0000
+Message-ID: <548244.patch.fb6d49e15e3c@nixpkgs.nixlore.dev>
 In-Reply-To: <548244@nixpkgs.nixlore.dev>
 References: <548244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548244/commits/1f0df078bc29bc2d405b60105641c8ec671abc1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548244/commits/fb6d49e15e3ce6d36f4f7a942ef5a6a53dca6b44
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This must be an attrset, not a list.
+https://github.com/freescout-help-desk/freescout/releases/tag/1.8.231
+https://github.com/freescout-help-desk/freescout/releases/tag/1.8.232
+
+Fixes: CVE-2026-59882, CVE-2026-45294, CVE-2026-45294
 ---
- pkgs/by-name/fr/freescout/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/fr/freescout/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/fr/freescout/package.nix b/pkgs/by-name/fr/freescout/package.nix
-index 24442006c851..330273012aee 100644
+index 330273012aee..b3fc3c7abb0f 100644
 --- a/pkgs/by-name/fr/freescout/package.nix
 +++ b/pkgs/by-name/fr/freescout/package.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
+@@ -7,13 +7,13 @@
+ stdenv.mkDerivation (finalAttrs: {
+   preferLocalBuild = true;
+   pname = "freescout";
+-  version = "1.8.230";
++  version = "1.8.232";
  
--  passthru.tests = lib.attrValues nixosTests.freescout;
-+  passthru.tests = nixosTests.freescout;
+   src = fetchFromGitHub {
+     owner = "freescout-help-desk";
+     repo = "freescout";
+     tag = finalAttrs.version;
+-    hash = "sha256-QAMZj1tUSaErLTJR8IfzatNw5G8lznA4mNa+a4Bd5rQ=";
++    hash = "sha256-dqUKfj9Y/CoU4hC8rq7XejVswaEOiZtFG6rsSGgljfY=";
+   };
  
-   # Because freescout is searching for some folders only relative to it's own source location, we need to have the symlinks to the actual locations in here
-   dontCheckForBrokenSymlinks = true;
+   patches = [
