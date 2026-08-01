@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sg3_utils: 1.48 -> 1.49
-Date: Sat, 01 Aug 2026 20:08:17 +0000
-Message-ID: <547516.merged.1785614897@nixpkgs.nixlore.dev>
-In-Reply-To: <547516@nixpkgs.nixlore.dev>
-References: <547516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic: 0.21.1 -> 0.22.0
+Date: Sat, 01 Aug 2026 20:11:46 +0000
+Message-ID: <547295.c5153218467@nixpkgs.nixlore.dev>
+In-Reply-To: <547295@nixpkgs.nixlore.dev>
+References: <547295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547516
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547295#issuecomment-5153218467
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6977f75de9a7deec7ac87ddfa516e6005bfbb53.
+we can try getting attention first another way. If nothing comes of that for a day or two, we can think of other methods i think.
