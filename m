@@ -1,30 +1,31 @@
-From: "LordMZTE" <LordMZTE@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] magnetic-catppuccin-gtk: bring back package at 1.0.1
-Date: Sat, 01 Aug 2026 19:49:44 +0000
-Message-ID: <547916.rc3696490810@nixpkgs.nixlore.dev>
-In-Reply-To: <547916.patch.f443c19ffe48@nixpkgs.nixlore.dev>
-References: <547916@nixpkgs.nixlore.dev> <547916.patch.f443c19ffe48@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_glab:_1.108.0_=E2=86=92_1.111.0?=
+Date: Sat, 01 Aug 2026 19:50:45 +0000
+Message-ID: <547830.r4835602860@nixpkgs.nixlore.dev>
+In-Reply-To: <547830@nixpkgs.nixlore.dev>
+References: <547830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547916#discussion_r3696490810
-X-GitHub-Login: LordMZTE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547830#pullrequestreview-4835602860
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magnetic-catppuccin-gtk/package.nix b/pkgs/by-name/ma/magnetic-catppuccin-gtk/package.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +    installPhase = ''
-> +      runHook preInstall
-> +
-> +      mkdir -p $out/share/themes
-> +
-> +      BATCH_MODE=true ./themes/install.sh \
-> +        --name ${pname} \
-> +        ${toString (map (x: "--theme " + x) accent)} \
+Approved.
 
-This has been renamed to `--accent`:
-```
--a, --accent VARIANT    Specify theme accent variant(s) [default|blue|flamingo|green|grey|lavender|maroon|mauve|peach|pink|red|rosewater|sapphire|sky|teal|yellow|all] (Default: accent)
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547830`
+Commit: `bc07a72e7f1b760ce925576b818748dc23ce762a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glab
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
