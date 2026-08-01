@@ -1,65 +1,30 @@
-From: "Biswapriyo Nath" <nathbappai@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-tools: 36.0.1 -> 37.0.0
-Date: Sat, 01 Aug 2026 09:46:05 +0000
-Message-ID: <548024.patch.a084cb6191d8@nixpkgs.nixlore.dev>
-In-Reply-To: <548024@nixpkgs.nixlore.dev>
-References: <548024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {jujutsu,zoxide,starship}: add `nushell` completions
+Date: Sat, 01 Aug 2026 09:46:13 +0000
+Message-ID: <547941.c5150888039@nixpkgs.nixlore.dev>
+In-Reply-To: <547941@nixpkgs.nixlore.dev>
+References: <547941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548024/commits/a084cb6191d82e2dd8d2160c04fbc33df7c05cdf
-X-GitHub-Login: Biswa96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547941#issuecomment-5150888039
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove golang dependency which was removed in upstream.
-It was used for testing in boringssl.
----
- pkgs/tools/misc/android-tools/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
-index f5678be64de7..79de08b8d917 100644
---- a/pkgs/tools/misc/android-tools/default.nix
-+++ b/pkgs/tools/misc/android-tools/default.nix
-@@ -6,7 +6,6 @@
-   ninja,
-   pkg-config,
-   perl,
--  go,
-   python3,
-   protobuf,
-   zlib,
-@@ -25,11 +24,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "android-tools";
--  version = "36.0.1";
-+  version = "37.0.0";
- 
-   src = fetchurl {
-     url = "https://github.com/nmeum/android-tools/releases/download/${version}/android-tools-${version}.tar.xz";
--    hash = "sha256-OOioS3OUgBQd4INr9tWBszOax9U9D3zowESjNoyML48=";
-+    hash = "sha256-JyXQn4kqOjjlNEKfR6Mh9Y7PajFpyqQskV+yy31Gvg4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,7 +36,6 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
-     perl
--    go
-   ];
-   buildInputs = [
-     protobuf
-@@ -52,10 +50,6 @@ stdenv.mkDerivation rec {
-   ];
-   propagatedBuildInputs = [ pythonEnv ];
- 
--  preConfigure = ''
--    export GOCACHE=$TMPDIR/go-cache
--  '';
--
-   meta = {
-     description = "Android SDK platform tools";
-     longDescription = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
