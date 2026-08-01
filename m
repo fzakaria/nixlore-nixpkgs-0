@@ -1,38 +1,22 @@
-From: "Holiu618" <165534185+Holiu618@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerva: 1.53.1 -> 1.57.0
-Date: Sat, 01 Aug 2026 09:54:50 +0000
-Message-ID: <548029.patch.1af7e2fcc097@nixpkgs.nixlore.dev>
-In-Reply-To: <548029@nixpkgs.nixlore.dev>
-References: <548029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.markdown: loosen lua dependency to allow 5.4
+Date: Sat, 01 Aug 2026 09:58:25 +0000
+Message-ID: <547964.r4834433060@nixpkgs.nixlore.dev>
+In-Reply-To: <547964@nixpkgs.nixlore.dev>
+References: <547964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548029/commits/1af7e2fcc0973a85b6cd1649d1464e5f459bde7f
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547964#pullrequestreview-4834433060
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nerva/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The markdown package hasn't been updated in 11 years.
+And apparently [it's broken for Lua versions above 5.2](https://github.com/mpeterv/markdown/issues/5).
+Perhaps it's best if we drop it in favour of a more actively maintained package (like [cmark](https://luarocks.org/modules/jgm/cmark))?
 
-diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
-index 489ae58ae5fb..c41516426b85 100644
---- a/pkgs/by-name/ne/nerva/package.nix
-+++ b/pkgs/by-name/ne/nerva/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nerva";
--  version = "1.53.1";
-+  version = "1.57.0";
- 
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "nerva";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nWK1D95mJINngjntsRRXzwUq72fZVCOxC9AB18J+6Jo=";
-+    hash = "sha256-6E0HrSrZUmT02utEZxosTB4ReKvUJPl7SySGGUXAI3E=";
-   };
- 
-   vendorHash = "sha256-Z0MSD+1/1VzrJ+pz5x0JvxrCxtJe59ckaTqHK/+TVN8=";
+@adamcstephens you mentioned in #547965 that it depends on this PR. How so? I can't see how pinnacle depends on `luaPackages.markdown` and I can't find any Lua packages apart from ldoc and std-normalize that depend on it.
+
+Of course I'm fine with merging this if doing so unblocks something.
+But perhaps we should add a comment that the package is unmaintained in case someone runs into runtime issues.
