@@ -1,89 +1,51 @@
-From: "Andrew Kvalheim" <andrew@kvalhe.im>
+From: "t0yv0" <t0yv0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.busylight-for-humans: 0.48.0 -> 1.0.1
-Date: Sat, 01 Aug 2026 20:11:55 +0000
-Message-ID: <548189.patch.98e7cc5ca724@nixpkgs.nixlore.dev>
-In-Reply-To: <548189@nixpkgs.nixlore.dev>
-References: <548189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sage: patch for doctest numeric tolerance
+Date: Sat, 01 Aug 2026 20:12:05 +0000
+Message-ID: <548190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548189/commits/98e7cc5ca7242e1d274be1dd9b17613d0e8e48d5
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548190
+X-GitHub-Login: t0yv0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves incompatibility with fastapi ≥0.137:
+Adopt upstream proposed tolerance relaxation patch to fix test on darwin:
 
-   FAILED tests/test_api_structure.py::TestAPIStructure::test_route_counts - AssertionError: assert 4 > 40
+sagemath/sage#42612
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../busylight-for-humans/default.nix            | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/busylight-for-humans/default.nix b/pkgs/development/python-modules/busylight-for-humans/default.nix
-index 9950b2edc9ad..8d2ed0b0f191 100644
---- a/pkgs/development/python-modules/busylight-for-humans/default.nix
-+++ b/pkgs/development/python-modules/busylight-for-humans/default.nix
-@@ -5,7 +5,6 @@
-   busylight-core,
-   fastapi,
-   fetchFromGitHub,
--  hatchling,
-   hidapi,
-   httpx,
-   loguru,
-@@ -14,26 +13,27 @@
-   pytestCheckHook,
-   typer,
-   udevCheckHook,
-+  uv-build,
-   uvicorn,
-   webcolors,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "busylight-for-humans";
--  version = "0.48.0";
-+  version = "1.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "JnyJny";
-     repo = "busylight";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-5sQXW55P/iWhDWY6bGzN8IrWCJyrSvu2ObtIOolo2X0=";
-+    tag = "busylight-cli/v${finalAttrs.version}";
-+    hash = "sha256-h+YPrcf32SgzdQDYCeQlh4enzsXfsHr470W3tiFBO7g=";
-+    rootDir = "packages/busylight";
-   };
- 
--  build-system = [ hatchling ];
-+  build-system = [ uv-build ];
- 
-   dependencies = [
--    bitvector-for-humans
-     busylight-core
-     hidapi
-     loguru
-@@ -53,13 +53,10 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [
-     httpx
-     pytestCheckHook
--    pytest-mock
-     udevCheckHook
-   ]
-   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
- 
--  disabledTestPaths = [ "tests/test_pydantic_models.py" ];
--
-   pythonImportsCheck = [ "busylight" ];
- 
-   postInstall = ''
-@@ -70,7 +67,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Control USB connected presence lights from multiple vendors via the command-line or web API";
-     homepage = "https://github.com/JnyJny/busylight";
--    changelog = "https://github.com/JnyJny/busylight/releases/tag/${finalAttrs.src.tag}";
-+    changelog = "https://github.com/JnyJny/busylight/blob/${finalAttrs.src.tag}/${finalAttrs.src.rootDir}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       das_j
+GitHub: https://github.com/NixOS/nixpkgs/pull/548190
+base-commit: 7ecb18fdc13e5c36b2db3fd19ebe149d1d8b9e76
