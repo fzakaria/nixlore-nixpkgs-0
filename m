@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-pkcs11: 0.9.3 -> 0.9.4
-Date: Thu, 30 Jul 2026 19:22:38 +0000
-Message-ID: <509720.merged.1785439358@nixpkgs.nixlore.dev>
-In-Reply-To: <509720@nixpkgs.nixlore.dev>
-References: <509720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] oracle-instantclient: 21.10.0.0.0 -> 23.26.3.0.0, add update script
+Date: Sat, 01 Aug 2026 15:13:47 +0000
+Message-ID: <509869.r4834910156@nixpkgs.nixlore.dev>
+In-Reply-To: <509869@nixpkgs.nixlore.dev>
+References: <509869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509720
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509869#pullrequestreview-4834910156
+X-GitHub-Login: dylanmtaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c8c30f8f000e250a22308c58b828b4e8c6f3f771.
+Approved.
+
+Reviewed-by: dylanmtaylor <dylanmtaylor@users.noreply.github.com>
