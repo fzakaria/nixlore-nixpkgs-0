@@ -1,15 +1,19 @@
-From: "mansaliacom" <mansaliacom@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradient-blue-theme: init at 48.6
-Date: Sat, 01 Aug 2026 03:29:07 +0000
-Message-ID: <543433.c5149588848@nixpkgs.nixlore.dev>
-In-Reply-To: <543433@nixpkgs.nixlore.dev>
-References: <543433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gjs: 1.88.0 -> 1.88.1
+Date: Sat, 01 Aug 2026 11:15:52 +0000
+Message-ID: <543309.r4834548847@nixpkgs.nixlore.dev>
+In-Reply-To: <543309@nixpkgs.nixlore.dev>
+References: <543309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543433#issuecomment-5149588848
-X-GitHub-Login: mansaliacom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543309#pullrequestreview-4834548847
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so I'll drop the dependency on gtk2. Gtk3/4 variants of the theme work fine without it
+Approved.
+
+LGTM
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
