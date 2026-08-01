@@ -1,26 +1,51 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: patch for doctest numeric tolerance
-Date: Sat, 01 Aug 2026 20:37:45 +0000
-Message-ID: <548190.rc3696580523@nixpkgs.nixlore.dev>
-In-Reply-To: <548190.patch.e7b0f88c94ef@nixpkgs.nixlore.dev>
-References: <548190@nixpkgs.nixlore.dev> <548190.patch.e7b0f88c94ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] leviculum: 0.7.0 -> 0.8.0
+Date: Sat, 01 Aug 2026 20:38:35 +0000
+Message-ID: <548196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548190#discussion_r3696580523
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548196
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
-> @@ -100,6 +100,13 @@ stdenv.mkDerivation rec {
->        url = "https://github.com/sagemath/sage/commit/24c9605a770b2419cd401bf6c8780bb4be923244.patch?full_index=1";
->        hash = "sha256-68w2HWLR6mb13BWi5Fb6SfPAqPbdJrns0l5T6SoMqNI=";
->      })
-> +
-> +    # SVD reconstruction differs by one machine epsilon on Darwin arm64.
+Diff: https://codeberg.org/Lew_Palm/leviculum/compare/v0.7.0...v0.8.0
 
-```suggestion
-    # https://github.com/sagemath/sage/pull/42612
-```
-so people can easily find the upstream PR (also, I think one machine epsilon would be a bit smaller than 1e-15).
+Changelog: https://codeberg.org/Lew_Palm/leviculum/releases/tag/v0.8.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548196
+base-commit: cfc82fe725c224e1dc940b3a0a08985822525cf3
