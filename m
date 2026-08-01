@@ -1,34 +1,28 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gerrit: Set ProtectSystem to strict
-Date: Sat, 01 Aug 2026 21:54:42 +0000
-Message-ID: <548234.patch.bd9f9eb651de@nixpkgs.nixlore.dev>
-In-Reply-To: <548234@nixpkgs.nixlore.dev>
-References: <548234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vale: 3.15.2 -> 3.17.0
+Date: Sat, 01 Aug 2026 21:56:56 +0000
+Message-ID: <548197.c5153629327@nixpkgs.nixlore.dev>
+In-Reply-To: <548197@nixpkgs.nixlore.dev>
+References: <548197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548234/commits/bd9f9eb651de5322b2bcb608f979a15e9e862dc1
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548197#issuecomment-5153629327
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#ProtectSystem=
+## `nixpkgs-review` result
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548197`
+Commit: `36f3ea4f02b059a1897c7667aef8d83daac54440`
+
 ---
- nixos/modules/services/web-apps/gerrit.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/web-apps/gerrit.nix b/nixos/modules/services/web-apps/gerrit.nix
-index 92464bb49a75..8295eb03bfc7 100644
---- a/nixos/modules/services/web-apps/gerrit.nix
-+++ b/nixos/modules/services/web-apps/gerrit.nix
-@@ -246,7 +246,7 @@ in
-         ProtectKernelModules = true;
-         ProtectKernelTunables = true;
-         ProtectProc = "invisible";
--        ProtectSystem = "full";
-+        ProtectSystem = "strict";
-         RestrictAddressFamilies = [
-           "AF_UNIX"
-           "AF_INET"
+  :white_check_mark: 2 packages built:
+
+- vale
+- vale-ls
