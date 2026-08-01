@@ -1,77 +1,53 @@
-From: "Angel J" <78835633+Iamanaws@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sq: 0.50.0 -> 0.54.1
-Date: Sat, 01 Aug 2026 00:55:54 +0000
-Message-ID: <547942.patch.c69fb72baec1@nixpkgs.nixlore.dev>
-In-Reply-To: <547942@nixpkgs.nixlore.dev>
-References: <547942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.trimesh: 4.12.2 -> 5.0.0
+Date: Sat, 01 Aug 2026 00:57:41 +0000
+Message-ID: <547943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547942/commits/c69fb72baec19b6da1733b6f6d99328862434de4
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547943
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sq/package.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+Changelog: https://github.com/mikedh/trimesh/releases/tag/5.0.0
 
-diff --git a/pkgs/by-name/sq/sq/package.nix b/pkgs/by-name/sq/sq/package.nix
-index 43b26854c5db..11c77c798247 100644
---- a/pkgs/by-name/sq/sq/package.nix
-+++ b/pkgs/by-name/sq/sq/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sq";
--  version = "0.50.0";
-+  version = "0.54.1";
- 
-   src = fetchFromGitHub {
-     owner = "neilotoole";
-     repo = "sq";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-K9bqV9iJADP3yHSay6ZUv+ohakbD5sIEDJusTGSoqec=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-k5BoJGEgLE2GZYOjK5DvI0uRo2++X76SpdTo1Nzyc90=";
-   };
- 
--  vendorHash = "sha256-w08vGn2AxdZVQU/E/RPBipqFOuujnAjpvSluw/a8zjY=";
-+  vendorHash = "sha256-XrgM+qe9BWRsbsBUydy6IAjbqHgKHL0TLy55KhS8lx0=";
- 
-   proxyVendor = true;
- 
-@@ -30,15 +30,15 @@ buildGoModule (finalAttrs: {
- 
-   ldflags = [
-     "-s"
--    "-w"
-     "-X=github.com/neilotoole/sq/cli/buildinfo.Version=v${finalAttrs.version}"
-+    "-X=github.com/neilotoole/sq/cli/buildinfo.Commit=${finalAttrs.src.rev}"
-+    "-X=github.com/neilotoole/sq/cli/buildinfo.Timestamp=1970-01-01T00:00:00Z"
-   ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd sq \
--      --bash <($out/bin/sq completion bash) \
--      --fish <($out/bin/sq completion fish) \
--      --zsh <($out/bin/sq completion zsh)
-+    for sh in bash fish zsh; do
-+      installShellCompletion --cmd sq --$sh <($out/bin/sq completion $sh)
-+    done
-   '';
- 
-   passthru.tests = {
-@@ -50,10 +50,10 @@ buildGoModule (finalAttrs: {
- 
-   meta = {
-     description = "Swiss army knife for data";
--    mainProgram = "sq";
-     homepage = "https://sq.io/";
-+    changelog = "https://github.com/neilotoole/sq/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.mit;
--    platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ iamanaws ];
-+    mainProgram = "sq";
-   };
- })
+Diff: https://github.com/mikedh/trimesh/compare/4.12.2...5.0.0
+
+They dropped support for python 3.8 and 3.9
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547943
+base-commit: f8e81fc7eb063db454f563cdd596fb96a5ad1497
