@@ -1,121 +1,61 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.trimesh: 4.12.2 -> 5.0.0
-Date: Sat, 01 Aug 2026 01:50:05 +0000
-Message-ID: <547943.c5148935043@nixpkgs.nixlore.dev>
-In-Reply-To: <547943@nixpkgs.nixlore.dev>
-References: <547943@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_cryptomator_1.19.2_=E2=86=92_1.19.3?=
+Date: Sat, 01 Aug 2026 01:55:01 +0000
+Message-ID: <547949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547943#issuecomment-5148935043
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547949
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Stable (26.05)
 
-Command: `nixpkgs-review pr 547943 --extra-nixpkgs-config '{  }'`
-Commit: `5a6b8df5d22b40b850fe2cdf8dc84e948e092f41`
+### Package name
 
----
-### `x86_64-linux`
+cryptomator
 
-  :x: 10 packages failed to build:
+### Upstream version
 
-- python313Packages.crawl4ai
-- python313Packages.crawl4ai.dist
-- python313Packages.gdsfactory
-- python313Packages.gdsfactory.dist
-- python313Packages.viser
-- python313Packages.viser.dist
-- python314Packages.crawl4ai
-- python314Packages.crawl4ai.dist
-- python314Packages.viser
-- python314Packages.viser.dist
+1.19.3
 
-  :white_check_mark: 34 packages built:
+### Nixpkgs version
 
-- bambuddy
-- inkscape-extensions.inkstitch
-- python313Packages.alphashape
-- python313Packages.alphashape.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.emmiai-noether
-- python313Packages.emmiai-noether.dist
-- python313Packages.fslpy
-- python313Packages.fslpy.dist
-- python313Packages.manifold3d
-- python313Packages.manifold3d.dist
-- python313Packages.mujoco-mjx
-- python313Packages.mujoco-mjx.dist
-- python313Packages.pyrender
-- python313Packages.pyrender.dist
-- python313Packages.trimesh
-- python313Packages.trimesh.dist
-- python313Packages.yourdfpy
-- python313Packages.yourdfpy.dist
-- python314Packages.alphashape
-- python314Packages.alphashape.dist
-- python314Packages.emmiai-noether
-- python314Packages.emmiai-noether.dist
-- python314Packages.fslpy
-- python314Packages.fslpy.dist
-- python314Packages.manifold3d
-- python314Packages.manifold3d.dist
-- python314Packages.pyrender
-- python314Packages.pyrender.dist
-- python314Packages.trimesh
-- python314Packages.trimesh.dist
-- python314Packages.yourdfpy
-- python314Packages.yourdfpy.dist
+1.19.2
+
+### Changelog
+
+https://github.com/cryptomator/cryptomator/releases/tag/1.19.3
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@bachp @gepbird
 
 ---
 
-Error logs: `x86_64-linux`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-python313Packages.viser
-<pre>[compress-html] index.html: 5876.4 KiB -&gt; 2820.4 KiB
-computing gzip size...
-build/index.html  2,888.09 kB │ gzip: 2,186.14 kB
-✓ built in 12.76s
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built viser-1.0.30-py3-none-any.whl
-Finished creating a wheel...
-~/source/dist ~/source
-Unpacking to: unpacked/viser-1.0.30...OK
-Repacking wheel as ./viser-1.0.30-py3-none-any.whl...OK
-~/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for viser-1.0.30-py3-none-any.whl
-  - trimesh&lt;5.0.0,&gt;=3.21.7 not satisfied by version 5.0.0</pre>
 
-python314Packages.viser
-<pre>[compress-html] index.html: 5876.4 KiB -&gt; 2820.4 KiB
-computing gzip size...
-build/index.html  2,888.09 kB │ gzip: 2,186.14 kB
-✓ built in 12.69s
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built viser-1.0.30-py3-none-any.whl
-Finished creating a wheel...
-~/source/dist ~/source
-Unpacking to: unpacked/viser-1.0.30...OK
-Repacking wheel as ./viser-1.0.30-py3-none-any.whl...OK
-~/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for viser-1.0.30-py3-none-any.whl
-  - trimesh&lt;5.0.0,&gt;=3.21.7 not satisfied by version 5.0.0</pre>
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/547949
