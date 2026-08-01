@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Benjamin Levy" <7348004+io12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mbedtls: fix cross build
-Date: Sat, 01 Aug 2026 22:46:32 +0000
-Message-ID: <548252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mbedtls: fix cross build
+Date: Sat, 01 Aug 2026 22:46:33 +0000
+Message-ID: <548252.patch.52c120aeca32@nixpkgs.nixlore.dev>
+In-Reply-To: <548252@nixpkgs.nixlore.dev>
+References: <548252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548252/commits/52c120aeca3277e79aa6cf76599a3715a460f002
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #542539.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4f116ee1e497d1b2f09195a75739ac974a66d8e6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548252
-base-commit: 013224f8f27228dc691a5732b3e6a4cb5e1bb927
+ pkgs/by-name/mb/mbedtls/generic.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/mb/mbedtls/generic.nix b/pkgs/by-name/mb/mbedtls/generic.nix
+index fb3e445249a6..b74fe03e288e 100644
+--- a/pkgs/by-name/mb/mbedtls/generic.nix
++++ b/pkgs/by-name/mb/mbedtls/generic.nix
+@@ -5,6 +5,7 @@
+   hash,
+   patches ? [ ],
+   fetchFromGitHub,
++  buildPackages,
+ 
+   cmake,
+   ninja,
+@@ -87,6 +88,10 @@ stdenv.mkDerivation rec {
+     "-DCMAKE_C_FLAGS=-fzero-init-padding-bits=unions"
+   ];
+ 
++  env = lib.optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) {
++    HOSTCC = lib.getExe buildPackages.stdenv.cc;
++  };
++
+   doCheck = true;
+ 
+   # Parallel checking causes test failures
