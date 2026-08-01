@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] buf: 1.71.0 -> 1.72.0
-Date: Sat, 01 Aug 2026 13:16:37 +0000
-Message-ID: <548086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buf: 1.71.0 -> 1.72.0
+Date: Sat, 01 Aug 2026 13:16:38 +0000
+Message-ID: <548086.patch.3d5f8ad4b016@nixpkgs.nixlore.dev>
+In-Reply-To: <548086@nixpkgs.nixlore.dev>
+References: <548086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548086/commits/3d5f8ad4b016654c4c16e31243bb2e3de8c8ed8e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #543104.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5c2b25cd4642ef7eb22750d3fdfa07485daea867)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548086
-base-commit: c3843c8e403518b550ab3d69fb5a7ab0b391746d
+ pkgs/by-name/bu/buf/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bu/buf/package.nix b/pkgs/by-name/bu/buf/package.nix
+index 7a67796b2288..54f93cb93ed0 100644
+--- a/pkgs/by-name/bu/buf/package.nix
++++ b/pkgs/by-name/bu/buf/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "buf";
+-  version = "1.71.0";
++  version = "1.72.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bufbuild";
+     repo = "buf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GrGtJzZoyyEoIyqc8iItH7/LhXNEuTKbDl+gdB/5bHw=";
++    hash = "sha256-cnCwaa9vzoaqUmrFWqmHPiO/7UjeIburisIiLJZUpl4=";
+   };
+ 
+-  vendorHash = "sha256-8FJtJ/mHldia6t5yIPUfCvOlsKJSzT/vVcF+WxRO1Mo=";
++  vendorHash = "sha256-8LTi/+ODA8Tyd5mp5OeTDECjp6+bmNFFHxxCi6RtzTs=";
+ 
+   patches = [
+     # Skip a test that requires networking to be available to work.
