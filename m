@@ -1,27 +1,15 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrocket: 23.09 -> 24.12
-Date: Sat, 01 Aug 2026 02:05:00 +0000
-Message-ID: <534150.rc3694321937@nixpkgs.nixlore.dev>
-In-Reply-To: <534150.rc3650408503@nixpkgs.nixlore.dev>
-References: <534150@nixpkgs.nixlore.dev> <534150.rc3650408503@nixpkgs.nixlore.dev>
+Subject: Re: rubyPackages.net-imap: security issues < 0.5.15
+Date: Sat, 01 Aug 2026 13:14:31 +0000
+Message-ID: <534487.closed.1785590071@nixpkgs.nixlore.dev>
+In-Reply-To: <534487@nixpkgs.nixlore.dev>
+References: <534487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534150#discussion_r3694321937
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534487
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openrocket/package.nix b/pkgs/by-name/op/openrocket/package.nix
-> @@ -2,58 +2,65 @@
-> [...]
->  
-> -    makeWrapper ${jdk}/bin/java $out/bin/openrocket \
-> -        --add-flags "-jar $out/share/openrocket/OpenRocket.jar"
-> +    makeWrapper ${lib.getExe jdk17} $out/bin/openrocket \
-> +        --add-flags "-jar $out/share/openrocket/OpenRocket-${finalAttrs.version}.jar"
->  
->      runHook postInstall
->    '';
-
-Done, marked as broken on darwin.
+Closed.
