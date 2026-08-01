@@ -1,17 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inspec: 7.0.95 -> 7.1.7
-Date: Sat, 01 Aug 2026 22:05:19 +0000
-Message-ID: <547530.c5153660145@nixpkgs.nixlore.dev>
+Date: Sat, 01 Aug 2026 22:05:45 +0000
+Message-ID: <547530.c5153661821@nixpkgs.nixlore.dev>
 In-Reply-To: <547530@nixpkgs.nixlore.dev>
 References: <547530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547530#issuecomment-5153660145
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547530#issuecomment-5153661821
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is no policy _against_ llms, but we do ask for disclosure and require that the human is involved and understands the change. The PR template was also missing, which is a big red flag for drive-by LLM PRs with no human in the loop, hence my question.
+## `nixpkgs-review` result
 
-Thanks for the fixups! :+1:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547530`
+Commit: `5908741656943ea1ab6f7ce9b1e63fe1c545a6fd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- inspec
