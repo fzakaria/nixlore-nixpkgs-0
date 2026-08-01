@@ -1,15 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trafilatura: 2.1.0 -> 2.2.0
-Date: Sat, 01 Aug 2026 10:54:20 +0000
-Message-ID: <547935.merged.1785581660@nixpkgs.nixlore.dev>
-In-Reply-To: <547935@nixpkgs.nixlore.dev>
-References: <547935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pure-magic-rs: 0.3.3 -> 0.4.3
+Date: Sat, 01 Aug 2026 10:54:26 +0000
+Message-ID: <547939.rc3695467738@nixpkgs.nixlore.dev>
+In-Reply-To: <547939.patch.ac1af7ea79ed@nixpkgs.nixlore.dev>
+References: <547939@nixpkgs.nixlore.dev> <547939.patch.ac1af7ea79ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547935
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547939#discussion_r3695467738
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b56c0a3cca1af54990cf3d8729776ab35100e41.
+> diff --git a/pkgs/development/python-modules/pure-magic-rs/default.nix b/pkgs/development/python-modules/pure-magic-rs/default.nix
+> @@ -39,6 +42,5 @@ buildPythonPackage (finalAttrs: {
+>      homepage = "https://github.com/qjerome/magic-rs";
+>      license = lib.licenses.gpl3Only;
+>      maintainers = with lib.maintainers; [ fab ];
+> -    mainProgram = "pure-magic-rs";
+
+why remove ?
