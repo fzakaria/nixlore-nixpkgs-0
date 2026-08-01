@@ -1,50 +1,52 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mlx: skip flaky test on darwin
-Date: Sat, 01 Aug 2026 04:49:58 +0000
-Message-ID: <547973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mlx: skip flaky test on darwin
+Date: Sat, 01 Aug 2026 04:49:59 +0000
+Message-ID: <547973.patch.6f699c28af53@nixpkgs.nixlore.dev>
+In-Reply-To: <547973@nixpkgs.nixlore.dev>
+References: <547973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547973/commits/6f699c28af531efe2b29a3f7efc31cee6a0205a7
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test fails on M1 only, but some Hydra builders are M1. If/when Apple fixes
-the Accelerate bug, we may re-enable the test.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547973
-base-commit: f94d7021572dbff2b7cfb099643dc247a80e855b
+ .../python-modules/mlx/default.nix            | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mlx/default.nix b/pkgs/development/python-modules/mlx/default.nix
+index 4db98899b12d..ef725c83ade8 100644
+--- a/pkgs/development/python-modules/mlx/default.nix
++++ b/pkgs/development/python-modules/mlx/default.nix
+@@ -113,14 +113,21 @@ buildPythonPackage (finalAttrs: {
+     "python/tests/"
+   ];
+ 
+-  disabledTests = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
+-    # Segmentation fault
+-    "test_lapack"
+-    "test_multivariate_normal"
+-    "test_orthogonal"
+-    "test_vmap_inverse"
+-    "test_vmap_svd"
+-  ];
++  disabledTests =
++    lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
++      # Segmentation fault
++      "test_lapack"
++      "test_multivariate_normal"
++      "test_orthogonal"
++      "test_vmap_inverse"
++      "test_vmap_svd"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # M1 Accelerate bug, to be fixed in macOS:
++      # https://github.com/ml-explore/mlx/issues/3200
++      # https://github.com/ml-explore/mlx/pull/3563#issuecomment-4784288696
++      "test_gather_qmm_sorted"
++    ];
+ 
+   disabledTestPaths = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
+     # Segmentation fault
