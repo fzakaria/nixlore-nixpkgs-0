@@ -1,45 +1,39 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] andcli: 2.7.0 -> 2.8.0
-Date: Sat, 01 Aug 2026 19:45:32 +0000
-Message-ID: <548180.patch.4d144d71b42c@nixpkgs.nixlore.dev>
-In-Reply-To: <548180@nixpkgs.nixlore.dev>
-References: <548180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] goupile: 3.12.5 -> 3.12.6
+Date: Sat, 01 Aug 2026 19:46:37 +0000
+Message-ID: <548170.c5153118630@nixpkgs.nixlore.dev>
+In-Reply-To: <548170@nixpkgs.nixlore.dev>
+References: <548170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548180/commits/4d144d71b42c982e6da7f8863d9affa9fa0aab0f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548170#issuecomment-5153118630
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9f7a7416cef4432cab2c2887e985b02571f22b28)
----
- pkgs/by-name/an/andcli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/andcli/package.nix b/pkgs/by-name/an/andcli/package.nix
-index f06566d534fc..0616393fd526 100644
---- a/pkgs/by-name/an/andcli/package.nix
-+++ b/pkgs/by-name/an/andcli/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "andcli";
--  version = "2.7.0";
-+  version = "2.8.0";
- 
-   __structuredAttrs = true;
- 
-@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
-     owner = "tjblackheart";
-     repo = "andcli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-l+ZpAm+yHCKPalGib4OlIaGFsDHc3IFFlOvB1kXWZG0=";
-+    hash = "sha256-yFYO223RbQ7qOw9dPXgMMTQpA+BzQ+xlT+CfWcQMeqk=";
-   };
- 
--  vendorHash = "sha256-S2JRkVy1iLGBqoOWukTQm80fVJ2YMNHTLfUUA2530GE=";
-+  vendorHash = "sha256-aFOwfloqFPPMgCufwmDgfM9lDinkFvu4i+BiVUo+Iwk=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 548170 -a goupile.passthru.tests`
+Commit: [`3ba922f94a47df5003aaf1351d41426b2e029f61`](https://github.com/NixOS/nixpkgs/commit/3ba922f94a47df5003aaf1351d41426b2e029f61) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ba922f94a47df5003aaf1351d41426b2e029f61..pull/548170/head))
+Merge: [`226e40691ff19a36bb8c84e8cb827096d39c8b31`](https://github.com/NixOS/nixpkgs/commit/226e40691ff19a36bb8c84e8cb827096d39c8b31)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30715020560/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- goupile
+- goupile.passthru.tests.goupile
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- goupile
+- goupile.passthru.tests.goupile
