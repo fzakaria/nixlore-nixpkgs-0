@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.databricks-sdk: 0.121.0 -> 0.122.0
-Date: Fri, 31 Jul 2026 23:37:42 +0000
-Message-ID: <545649.merged.1785541062@nixpkgs.nixlore.dev>
-In-Reply-To: <545649@nixpkgs.nixlore.dev>
-References: <545649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openexr: init at 3.4.13
+Date: Sat, 01 Aug 2026 00:43:39 +0000
+Message-ID: <546021.c5148660425@nixpkgs.nixlore.dev>
+In-Reply-To: <546021@nixpkgs.nixlore.dev>
+References: <546021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545649
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546021#issuecomment-5148660425
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eb501fdcecae9c4f558c5d56e119328910a85e1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7326
