@@ -1,38 +1,24 @@
-From: "yaaaarn" <git@yarncat.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: update yarn
-Date: Sat, 01 Aug 2026 13:22:09 +0000
-Message-ID: <548091.patch.a472846c1f74@nixpkgs.nixlore.dev>
-In-Reply-To: <548091@nixpkgs.nixlore.dev>
-References: <548091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tinyauth: 5.1.2 -> 5.1.3
+Date: Sat, 01 Aug 2026 13:29:49 +0000
+Message-ID: <548092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548091/commits/a472846c1f749120abdc04b5dcac5c14c6510c19
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548092
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e5c0b9217a4a52e70e2b200703e60bbe2ac776a4)
----
- maintainers/maintainer-list.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #547971.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6719f814fbd5..e46561539d29 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -30314,9 +30314,13 @@
-   };
-   yarn = {
-     name = "yarncat";
-+    email = "nix@yarncat.moe";
-     github = "yaaaarn";
-     githubId = 30006414;
--    email = "nix@yarncat.moe";
-+    matrix = "@y:mx.yarncat.moe";
-+    keys = [
-+      { fingerprint = "6611 1CEA 8D78 A13E C6D6 FD13 7900 447A E348 FF4D"; }
-+    ];
-   };
-   yarny = {
-     github = "Yarny0";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548092
+base-commit: c3843c8e403518b550ab3d69fb5a7ab0b391746d
