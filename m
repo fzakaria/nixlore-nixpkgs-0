@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpnote: 1.26.7 -> 1.27.0
-Date: Sat, 01 Aug 2026 22:04:07 +0000
-Message-ID: <548236.patch.db3bf894acb6@nixpkgs.nixlore.dev>
-In-Reply-To: <548236@nixpkgs.nixlore.dev>
-References: <548236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/OWNERS: add whole qt-kde team as owner
+Date: Sat, 01 Aug 2026 22:04:35 +0000
+Message-ID: <548237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548236/commits/db3bf894acb6b72c755fa4a49d8efba309c462f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548237
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tp/tpnote/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The change in #305356 set only people with commit access as codeowners for qt-kde related packages due to GItHubs requirement of needing to have write access for it to work. Since we are using a custom system in nixpkgs now, this is no longer the case and we can safely set the whole team as codeowners again.
+This effectively reverts b1f432c350b4ab50921f0a009e494734e0bc38f6.
 
-diff --git a/pkgs/by-name/tp/tpnote/package.nix b/pkgs/by-name/tp/tpnote/package.nix
-index de53dd9b68b3..16c95a8b4f3c 100644
---- a/pkgs/by-name/tp/tpnote/package.nix
-+++ b/pkgs/by-name/tp/tpnote/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tpnote";
--  version = "1.26.7";
-+  version = "1.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "getreu";
-     repo = "tp-note";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dg6IFozGnvCOHbqZ9p0Eu7CPAv7W1Yf+MqAAFxghBEg=";
-+    hash = "sha256-nef0Gk54UCCT8g/q1Xog+JU26vrBA3MBBSz1sXRDIFE=";
-   };
- 
--  cargoHash = "sha256-Lu4NBYxplYk5Y3IbfiCv61whW9Dk6fIScZUIB5yBdCk=";
-+  cargoHash = "sha256-dv3Y7MP9xWoruY7nO6E4d2eE/zz9yMiRegW+QJ7Lqf4=";
- 
-   nativeBuildInputs = [
-     cmake
+
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548237
+base-commit: 743e73dac5a3bb82a0dcd051b52b90621f2062a7
