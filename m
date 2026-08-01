@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: follow some GitHub redirects for fetchFromGitHub
-Date: Sat, 01 Aug 2026 19:40:23 +0000
-Message-ID: <548162.merged.1785613223@nixpkgs.nixlore.dev>
-In-Reply-To: <548162@nixpkgs.nixlore.dev>
-References: <548162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] goupile: 3.12.5 -> 3.12.6
+Date: Sat, 01 Aug 2026 19:44:26 +0000
+Message-ID: <548170.c5153109862@nixpkgs.nixlore.dev>
+In-Reply-To: <548170@nixpkgs.nixlore.dev>
+References: <548170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548162
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548170#issuecomment-5153109862
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63819399b93f59a44463d14e773d11a4748ac6af.
+@NixOS/nixpkgs-merge-bot merge
