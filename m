@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gn: enable strictDeps and __structuredAttrs
-Date: Sat, 01 Aug 2026 20:46:04 +0000
-Message-ID: <548014.c5153352071@nixpkgs.nixlore.dev>
-In-Reply-To: <548014@nixpkgs.nixlore.dev>
-References: <548014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasmtime: 47.0.2 -> 47.0.3, wasmtime_36: 36.0.12 -> 36.0.13
+Date: Sat, 01 Aug 2026 21:07:36 +0000
+Message-ID: <547820.merged.1785618456@nixpkgs.nixlore.dev>
+In-Reply-To: <547820@nixpkgs.nixlore.dev>
+References: <547820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548014#issuecomment-5153352071
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547820
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #548200
+Merged into master as 53015e095d732680b4b26bcf834d5c09f52d3051.
