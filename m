@@ -1,37 +1,30 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] spidermonkey_140: 140.11.0 -> 140.13.0
-Date: Sat, 01 Aug 2026 11:11:26 +0000
-Message-ID: <548043.patch.bdd41cf25ff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] libssh2: remove SuperSandro2000 as maintainer
+Date: Sat, 01 Aug 2026 11:11:27 +0000
+Message-ID: <548043.patch.19c05bc5b549@nixpkgs.nixlore.dev>
 In-Reply-To: <548043@nixpkgs.nixlore.dev>
 References: <548043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/bdd41cf25ff46202d27f60e979c6311c70e47067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/19c05bc5b549b436bd25fcd136d3af9d0bc964dc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla-firefox/firefox/commits/FIREFOX_140_13_0esr_RELEASE/js/src/build
-https://github.com/mozilla-firefox/firefox/commits/FIREFOX_140_13_0esr_RELEASE/build
-
-Security advisories:
-- 140.12.0: https://www.mozilla.org/en-US/security/advisories/mfsa2026-58/
-- 140.13.0: https://www.mozilla.org/en-US/security/advisories/mfsa2026-70/
-
-Fixes: CVE-2026-12315, CVE-2026-15718, CVE-2026-16355, CVE-2026-16363, CVE-2026-16368, CVE-2026-16369
+https://github.com/NixOS/nixpkgs/pull/543937#pullrequestreview-4745170669
 ---
- pkgs/development/interpreters/spidermonkey/140.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libssh2/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/spidermonkey/140.nix b/pkgs/development/interpreters/spidermonkey/140.nix
-index 49908ebc35ef..b42f3db4901a 100644
---- a/pkgs/development/interpreters/spidermonkey/140.nix
-+++ b/pkgs/development/interpreters/spidermonkey/140.nix
-@@ -1,4 +1,4 @@
- import ./common.nix {
--  version = "140.11.0";
--  hash = "sha512-0GrbPvTeEyTj1hhy1w3jGrCKwBPzOQNUm+0oxuvMW03ulLs2OIKCwZNdd9GlZAefOtvwjWu4AoSomcuz2GEwDA==";
-+  version = "140.13.0";
-+  hash = "sha512-k3pBA9ccXh5L8FGCFyn26nC1wY1ESTCkh2lcwj10cSoBNARySPasAjBeAb7LcFQmpVudiXOfAqAe2gHs9bwn8Q==";
- }
+diff --git a/pkgs/by-name/li/libssh2/package.nix b/pkgs/by-name/li/libssh2/package.nix
+index cbe3942ae80e..4237f6d421fa 100644
+--- a/pkgs/by-name/li/libssh2/package.nix
++++ b/pkgs/by-name/li/libssh2/package.nix
+@@ -95,6 +95,5 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.libssh2.org";
+     platforms = lib.platforms.all;
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ SuperSandro2000 ];
+   };
+ })
