@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] editorconfig-checker: 3.8.0 -> 3.11.1
-Date: Sat, 01 Aug 2026 03:34:10 +0000
-Message-ID: <547952.c5149605414@nixpkgs.nixlore.dev>
-In-Reply-To: <547952@nixpkgs.nixlore.dev>
-References: <547952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.74.1 -> 0.74.2
+Date: Sat, 01 Aug 2026 03:38:57 +0000
+Message-ID: <547956.merged.1785555537@nixpkgs.nixlore.dev>
+In-Reply-To: <547956@nixpkgs.nixlore.dev>
+References: <547956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547952#issuecomment-5149605414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547956
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/editorconfig-checker/editorconfig-checker/releases/tag/v3.9.0 is currently pre-release
+Merged into master as 976ae8f187a85d734c099ce265ea0e7a2dbf1f01.
