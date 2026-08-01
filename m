@@ -1,41 +1,17 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.meson-python: rm outdated preCheck
-Date: Sat, 01 Aug 2026 19:30:30 +0000
-Message-ID: <548176.patch.d3ef7cf1b070@nixpkgs.nixlore.dev>
-In-Reply-To: <548176@nixpkgs.nixlore.dev>
-References: <548176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: 2.4.5 -> 2.5.0
+Date: Sat, 01 Aug 2026 19:31:22 +0000
+Message-ID: <548149.r4835562121@nixpkgs.nixlore.dev>
+In-Reply-To: <548149@nixpkgs.nixlore.dev>
+References: <548149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548176/commits/d3ef7cf1b070cc195cc842abf86eae3ea4929b7c
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548149#pullrequestreview-4835562121
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/meson-python/default.nix          | 12 ------------
- 1 file changed, 12 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/meson-python/default.nix b/pkgs/development/python-modules/meson-python/default.nix
-index 4ed430f34689..b618b5a5856a 100644
---- a/pkgs/development/python-modules/meson-python/default.nix
-+++ b/pkgs/development/python-modules/meson-python/default.nix
-@@ -51,18 +51,6 @@ buildPythonPackage rec {
- 
-   dontUseCmakeConfigure = true;
- 
--  # meson-python respectes MACOSX_DEPLOYMENT_TARGET, but compares it with the
--  # actual platform version during tests, which mismatches.
--  # https://github.com/mesonbuild/meson-python/issues/760
--  # FIXME: drop in 0.19.0
--  preCheck =
--    if stdenv.hostPlatform.isDarwin then
--      ''
--        unset MACOSX_DEPLOYMENT_TARGET
--      ''
--    else
--      null;
--
-   setupHooks = [ ./add-build-flags.sh ];
- 
-   meta = {
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
