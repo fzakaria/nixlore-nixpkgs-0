@@ -1,63 +1,49 @@
-From: "Lin Jian" <me@linj.tech>
+From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacs: move propagatedUserEnvPkgs from externalSrc to fix-rtags
-Date: Sat, 01 Aug 2026 13:20:58 +0000
-Message-ID: <548089.patch.d4e46396b652@nixpkgs.nixlore.dev>
-In-Reply-To: <548089@nixpkgs.nixlore.dev>
-References: <548089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluent-gtk-theme: improve readability
+Date: Sat, 01 Aug 2026 13:22:06 +0000
+Message-ID: <548090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548089/commits/d4e46396b65223371de73b4149bd4b59a4671fca
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548090
+X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is weird to modify propagatedUserEnvPkgs in externalSrc.
+Improve the readability of the check code mentioned in [#547751](https://github.com/NixOS/nixpkgs/pull/547751#discussion_r3691805154).
 
-The only changed package of this patch is emacs.pkgs.evil-ghostel,
-which is intended.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../emacs/elisp-packages/lib-override-helper.nix    | 13 +++++++++----
- .../editors/emacs/elisp-packages/melpa-packages.nix |  3 +++
- 2 files changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/lib-override-helper.nix b/pkgs/applications/editors/emacs/elisp-packages/lib-override-helper.nix
-index 91a20bd3647e..e0cab0021f1f 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/lib-override-helper.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/lib-override-helper.nix
-@@ -32,12 +32,17 @@ rec {
- 
-   externalSrc =
-     pkg: epkg:
--    pkg.overrideAttrs (previousAttrs: {
-+    pkg.overrideAttrs {
-       inherit (epkg) src version;
--      propagatedUserEnvPkgs = previousAttrs.propagatedUserEnvPkgs or [ ] ++ [ epkg ];
--    });
-+    };
- 
--  fix-rtags = pkg: dontConfigure (externalSrc pkg pkgs.rtags);
-+  fix-rtags =
-+    pkg:
-+    dontConfigure (
-+      (externalSrc pkg pkgs.rtags).overrideAttrs (previousAttrs: {
-+        propagatedUserEnvPkgs = previousAttrs.propagatedUserEnvPkgs or [ ] ++ [ pkgs.rtags ];
-+      })
-+    );
- 
-   fixRequireHelmCore =
-     pkg:
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index fba5ecc72f8d..a51a2827c775 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -289,6 +289,9 @@ let
-           # Build same version as Haskell package
-           hindent = (externalSrc super.hindent pkgs.haskellPackages.hindent).overrideAttrs (attrs: {
-             packageRequires = [ self.haskell-mode ];
-+            propagatedUserEnvPkgs = attrs.propagatedUserEnvPkgs or [ ] ++ [
-+              pkgs.haskellPackages.hindent
-+            ];
-           });
- 
-           hotfuzz = super.hotfuzz.overrideAttrs (old: {
+GitHub: https://github.com/NixOS/nixpkgs/pull/548090
+base-commit: e568f3b19d54b08f48bfae9b12b3e124d1a28002
