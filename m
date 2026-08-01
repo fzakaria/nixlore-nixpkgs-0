@@ -1,43 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buf: 1.71.0 -> 1.72.0
-Date: Sat, 01 Aug 2026 13:16:38 +0000
-Message-ID: <548086.patch.3d5f8ad4b016@nixpkgs.nixlore.dev>
-In-Reply-To: <548086@nixpkgs.nixlore.dev>
-References: <548086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microscheme: 0.9.3 -> 0.9.4
+Date: Sat, 01 Aug 2026 13:17:22 +0000
+Message-ID: <548087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548086/commits/3d5f8ad4b016654c4c16e31243bb2e3de8c8ed8e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548087
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5c2b25cd4642ef7eb22750d3fdfa07485daea867)
----
- pkgs/by-name/bu/buf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+bumps microscheme 0.9.3 -> 0.9.4.
 
-diff --git a/pkgs/by-name/bu/buf/package.nix b/pkgs/by-name/bu/buf/package.nix
-index 7a67796b2288..54f93cb93ed0 100644
---- a/pkgs/by-name/bu/buf/package.nix
-+++ b/pkgs/by-name/bu/buf/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "buf";
--  version = "1.71.0";
-+  version = "1.72.0";
- 
-   src = fetchFromGitHub {
-     owner = "bufbuild";
-     repo = "buf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GrGtJzZoyyEoIyqc8iItH7/LhXNEuTKbDl+gdB/5bHw=";
-+    hash = "sha256-cnCwaa9vzoaqUmrFWqmHPiO/7UjeIburisIiLJZUpl4=";
-   };
- 
--  vendorHash = "sha256-8FJtJ/mHldia6t5yIPUfCvOlsKJSzT/vVcF+WxRO1Mo=";
-+  vendorHash = "sha256-8LTi/+ODA8Tyd5mp5OeTDECjp6+bmNFFHxxCi6RtzTs=";
- 
-   patches = [
-     # Skip a test that requires networking to be available to work.
+also tidied the derivation while bumping:
+- `tag` + `hash` instead of the deprecated `rev` + `sha256`
+- `--replace-fail` instead of the deprecated `--replace`
+- the 0.9.4 makefile has the default `all` target run cppcheck and clang-format (upstream dev lint) and compiles with `-Werror`. `-Werror` breaks on current gcc (maybe-uninitialized in scoper.c) and cppcheck isnt something that should gate the build, so i drop `-Werror` and build only the `build` target, which skips the lint. binary builds fine and reports 0.9.4.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests]
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test].
+- [ ] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548087
+base-commit: df2e2d59f7361fb29168b90177a0396cad6c8413
