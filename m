@@ -1,15 +1,28 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-26.05] pocket-id: 2.9.0 -> 2.12.0
-Date: Sat, 01 Aug 2026 20:49:06 +0000
-Message-ID: <541751.c5153370034@nixpkgs.nixlore.dev>
-In-Reply-To: <541751@nixpkgs.nixlore.dev>
-References: <541751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pico-sdk: 2.2.0 -> 2.3.0
+Date: Sat, 01 Aug 2026 21:09:27 +0000
+Message-ID: <542034.c5153450498@nixpkgs.nixlore.dev>
+In-Reply-To: <542034@nixpkgs.nixlore.dev>
+References: <542034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541751#issuecomment-5153370034
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542034#issuecomment-5153450498
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on https://github.com/NixOS/nixpkgs/pull/539542
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542034`
+Commit: `e1521ee42f94ab76e07d381e43ab7b0293b2d6ae`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pico-sdk
+- picotool
