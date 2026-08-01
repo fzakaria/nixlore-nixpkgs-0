@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SEIAROTg" <SEIAROTg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.texttable: migrate to pyproject
-Date: Sat, 01 Aug 2026 20:02:26 +0000
-Message-ID: <547775.merged.1785614546@nixpkgs.nixlore.dev>
-In-Reply-To: <547775@nixpkgs.nixlore.dev>
-References: <547775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [26.05] goshs: 2.0.8 -> 2.1.5, fix security issues
+Date: Sat, 01 Aug 2026 20:07:10 +0000
+Message-ID: <547861.r4835634047@nixpkgs.nixlore.dev>
+In-Reply-To: <547861@nixpkgs.nixlore.dev>
+References: <547861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547775
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547861#pullrequestreview-4835634047
+X-GitHub-Login: SEIAROTg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b49684903d5e0b26b89ca47fc010b63291545e4.
+Approved.
+
+Reviewed-by: SEIAROTg <SEIAROTg@users.noreply.github.com>
