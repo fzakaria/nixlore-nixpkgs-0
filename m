@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-backup: 0.64.2 -> 0.65.0
-Date: Sat, 01 Aug 2026 18:45:55 +0000
-Message-ID: <548164.patch.289e7b4d3734@nixpkgs.nixlore.dev>
-In-Reply-To: <548164@nixpkgs.nixlore.dev>
-References: <548164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.18.9 -> 1.18.11
+Date: Sat, 01 Aug 2026 18:46:19 +0000
+Message-ID: <548151.c5152869713@nixpkgs.nixlore.dev>
+In-Reply-To: <548151@nixpkgs.nixlore.dev>
+References: <548151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548164/commits/289e7b4d373438bd2e69e6f0d9f187c8807c06f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548151#issuecomment-5152869713
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-backup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/github-backup/package.nix b/pkgs/by-name/gi/github-backup/package.nix
-index 85bc5b59da9e..1d6edef9ce1f 100644
---- a/pkgs/by-name/gi/github-backup/package.nix
-+++ b/pkgs/by-name/gi/github-backup/package.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "github-backup";
--  version = "0.64.2";
-+  version = "0.65.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "josegonzalez";
-     repo = "python-github-backup";
-     tag = finalAttrs.version;
--    hash = "sha256-IO16n+Lx5igICbc0T6Nuir+I/nVBO6qlx+ILVWpYamo=";
-+    hash = "sha256-0dcD0fCbjc5O434ApjKDGSpTHMbUQy61/vfQZOcXeJY=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 548151`
+Commit: [`9d590febde3a5eae8a2fbb70a45f5391bde62214`](https://github.com/NixOS/nixpkgs/commit/9d590febde3a5eae8a2fbb70a45f5391bde62214) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d590febde3a5eae8a2fbb70a45f5391bde62214..pull/548151/head))
+Merge: [`c8abf9aa05f5db054a8d135a0c1d878b046ef1f4`](https://github.com/NixOS/nixpkgs/commit/c8abf9aa05f5db054a8d135a0c1d878b046ef1f4)
+
+Triggered by @maxbrunet (32458727)
+Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/30712972323/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
