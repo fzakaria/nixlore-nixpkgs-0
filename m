@@ -1,53 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "korrat" <korrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3Packages.mypy-boto3-*: updates
-Date: Sat, 01 Aug 2026 22:13:31 +0000
-Message-ID: <548239.c5153689093@nixpkgs.nixlore.dev>
-In-Reply-To: <548239@nixpkgs.nixlore.dev>
-References: <548239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paperless: Make admin password fully optional
+Date: Sat, 01 Aug 2026 22:13:58 +0000
+Message-ID: <548241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548239#issuecomment-5153689093
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548241
+X-GitHub-Login: korrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Previously, a variable test in a unit script made the paperless service fail if the `passwordFile` option was not configured. With this change, the variable test supplies a default value, so that the option is truly optional.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Fixes #545905.
 
-Command: `nixpkgs-review pr 548239`
-Commit: `25b6ff7efe7e2fe5f2678db2072a73faeb2bd4e8`
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 27 packages built:
-
-- aws-sam-cli
-- python313Packages.boto3-stubs
-- python313Packages.mypy-boto3-amp
-- python313Packages.mypy-boto3-cloudformation
-- python313Packages.mypy-boto3-iam
-- python313Packages.mypy-boto3-kafka
-- python313Packages.mypy-boto3-lambda
-- python313Packages.mypy-boto3-logs
-- python313Packages.mypy-boto3-marketplace-catalog
-- python313Packages.mypy-boto3-network-firewall
-- python313Packages.mypy-boto3-outposts
-- python313Packages.mypy-boto3-quicksight
-- python313Packages.mypy-boto3-rds
-- python313Packages.mypy-boto3-sagemaker
-- python314Packages.boto3-stubs
-- python314Packages.mypy-boto3-amp
-- python314Packages.mypy-boto3-cloudformation
-- python314Packages.mypy-boto3-iam
-- python314Packages.mypy-boto3-kafka
-- python314Packages.mypy-boto3-lambda
-- python314Packages.mypy-boto3-logs
-- python314Packages.mypy-boto3-marketplace-catalog
-- python314Packages.mypy-boto3-network-firewall
-- python314Packages.mypy-boto3-outposts
-- python314Packages.mypy-boto3-quicksight
-- python314Packages.mypy-boto3-rds
-- python314Packages.mypy-boto3-sagemaker
+GitHub: https://github.com/NixOS/nixpkgs/pull/548241
+base-commit: 1f42b6adcd88152d75cb475d016aeb4620e9f618
