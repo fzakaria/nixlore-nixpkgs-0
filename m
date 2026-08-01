@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serverspec: 2.42.2 -> 2.43.0
-Date: Sat, 01 Aug 2026 22:07:58 +0000
-Message-ID: <547531.c5153670028@nixpkgs.nixlore.dev>
-In-Reply-To: <547531@nixpkgs.nixlore.dev>
-References: <547531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meraki: 3.0.1 -> 4.3.1
+Date: Sat, 01 Aug 2026 22:09:19 +0000
+Message-ID: <547528.c5153674670@nixpkgs.nixlore.dev>
+In-Reply-To: <547528@nixpkgs.nixlore.dev>
+References: <547528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547531#issuecomment-5153670028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547528#issuecomment-5153674670
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 547531`
-Commit: `900d82632238f27a4277d8aab42090914dddf82e`
+Command: `nixpkgs-review pr 547528`
+Commit: `75663eb8e451df351e20eaa803ba710cd805e04b`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 6 packages built:
 
-- serverspec
+- meraki-cli
+- meraki-cli.dist
+- python313Packages.meraki
+- python313Packages.meraki.dist
+- python314Packages.meraki
+- python314Packages.meraki.dist
