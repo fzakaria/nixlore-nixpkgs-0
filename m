@@ -1,27 +1,58 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pure-magic-rs: 0.3.3 -> 0.4.3
-Date: Sat, 01 Aug 2026 11:03:26 +0000
-Message-ID: <547939.rc3695481257@nixpkgs.nixlore.dev>
-In-Reply-To: <547939.rc3695467738@nixpkgs.nixlore.dev>
-References: <547939@nixpkgs.nixlore.dev> <547939.rc3695467738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-telegram: 0.19.0 -> 1.0.0
+Date: Sat, 01 Aug 2026 11:03:29 +0000
+Message-ID: <548030.c5151141569@nixpkgs.nixlore.dev>
+In-Reply-To: <548030@nixpkgs.nixlore.dev>
+References: <548030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547939#discussion_r3695481257
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548030#issuecomment-5151141569
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pure-magic-rs/default.nix b/pkgs/development/python-modules/pure-magic-rs/default.nix
-> @@ -39,6 +42,5 @@ buildPythonPackage (finalAttrs: {
->      homepage = "https://github.com/qjerome/magic-rs";
->      license = lib.licenses.gpl3Only;
->      maintainers = with lib.maintainers; [ fab ];
-> -    mainProgram = "pure-magic-rs";
+## :x: `nixpkgs-review` result
 
-Turns out there is no binary shipped by this package:
-``` 
-❯ ls -l /nix/store/mc5g93wba19gbncgck1v1yb2zm3glh8z-python3.14-pure-magic-rs-0.4.3
-dr-xr-xr-x - root  1 Jan  1970 lib
-dr-xr-xr-x - root  1 Jan  1970 nix-support
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 548030`
+Commit: [`713756a51676f4d39556e90a02555143c4614bea`](https://github.com/NixOS/nixpkgs/commit/713756a51676f4d39556e90a02555143c4614bea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/713756a51676f4d39556e90a02555143c4614bea..pull/548030/head))
+Merge: [`e80d51f633e9819caeede2b0c5081dd697458dd6`](https://github.com/NixOS/nixpkgs/commit/e80d51f633e9819caeede2b0c5081dd697458dd6)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/30696812790/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- tg
+:white_check_mark: 2 packages built:
+
+- python313Packages.python-telegram
+- python314Packages.python-telegram
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- tg
+:white_check_mark: 2 packages built:
+
+- python313Packages.python-telegram
+- python314Packages.python-telegram
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- tg
+:white_check_mark: 2 packages built:
+
+- python313Packages.python-telegram
+- python314Packages.python-telegram
