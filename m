@@ -1,83 +1,50 @@
-From: "Stzx" <silence.m@hotmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluent-gtk-theme: improve readability
+Subject: [PATCH 0/2] [Backport release-26.05] maintainers: add yarn
 Date: Sat, 01 Aug 2026 13:22:07 +0000
-Message-ID: <548090.patch.9ee6d0cfd18b@nixpkgs.nixlore.dev>
-In-Reply-To: <548090@nixpkgs.nixlore.dev>
-References: <548090@nixpkgs.nixlore.dev>
+Message-ID: <548091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548090/commits/9ee6d0cfd18b6ead153bdfa06002673ca35d216a
-X-GitHub-Login: Stzx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548091
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluent-gtk-theme/package.nix | 36 +++++++++-----------
- 1 file changed, 16 insertions(+), 20 deletions(-)
+- **maintainers: add yarn** (#526870 or #523977)
+- **maintainers: update yarn** (#548073)
 
-diff --git a/pkgs/by-name/fl/fluent-gtk-theme/package.nix b/pkgs/by-name/fl/fluent-gtk-theme/package.nix
-index 291ff8b304b3..80eeceb24c3c 100644
---- a/pkgs/by-name/fl/fluent-gtk-theme/package.nix
-+++ b/pkgs/by-name/fl/fluent-gtk-theme/package.nix
-@@ -13,9 +13,8 @@
- 
- let
-   pname = "fluent-gtk-theme";
--in
--lib.checkListOfEnum "${pname}: theme variants"
--  [
-+
-+  checkThemes = lib.checkListOfEnum "${pname}: theme variants" [
-     "default"
-     "purple"
-     "pink"
-@@ -26,34 +25,31 @@ lib.checkListOfEnum "${pname}: theme variants"
-     "teal"
-     "grey"
-     "all"
--  ]
--  themeVariants
--  lib.checkListOfEnum
--  "${pname}: color variants"
--  [
-+  ] themeVariants;
-+
-+  checkColors = lib.checkListOfEnum "${pname}: color variants" [
-     "standard"
-     "light"
-     "dark"
--  ]
--  colorVariants
--  lib.checkListOfEnum
--  "${pname}: size variants"
--  [
-+  ] colorVariants;
-+
-+  checkSizes = lib.checkListOfEnum "${pname}: size variants" [
-     "standard"
-     "compact"
--  ]
--  sizeVariants
--  lib.checkListOfEnum
--  "${pname}: tweaks"
--  [
-+  ] sizeVariants;
-+
-+  checkTweaks = lib.checkListOfEnum "${pname}: tweaks" [
-     "solid"
-     "float"
-     "round"
-     "blur"
-     "noborder"
-     "square"
--  ]
--  tweaks
-+  ] tweaks;
-+
-+  checkAll = checkThemes checkColors checkSizes checkTweaks;
-+in
-+checkAll
- 
-   stdenvNoCC.mkDerivation
-   (finalAttrs: {
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548091
+base-commit: c3843c8e403518b550ab3d69fb5a7ab0b391746d
