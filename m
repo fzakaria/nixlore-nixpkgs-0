@@ -1,15 +1,24 @@
-From: "ETCaton" <ETCaton@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poppler: 26.06.0 -> 26.09.0
-Date: Sat, 01 Aug 2026 22:48:13 +0000
-Message-ID: <548228.c5153820934@nixpkgs.nixlore.dev>
-In-Reply-To: <548228@nixpkgs.nixlore.dev>
-References: <548228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] supersonic: 0.21.1 -> 0.22.0
+Date: Sat, 01 Aug 2026 22:53:18 +0000
+Message-ID: <548253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548228#issuecomment-5153820934
-X-GitHub-Login: ETCaton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548253
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd suggest copying over the GTK3 at-test-time fix from #546126
+Bot-based backport to `release-26.05`, triggered by a label in #547295.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548253
+base-commit: 013224f8f27228dc691a5732b3e6a4cb5e1bb927
