@@ -1,58 +1,24 @@
-From: "Wim de With" <wf@dewith.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.azure-mgmt-automation: 1.0.1 -> 2.0.0
-Date: Sat, 01 Aug 2026 14:56:12 +0000
-Message-ID: <548105.patch.0f7e6d742083@nixpkgs.nixlore.dev>
-In-Reply-To: <548105@nixpkgs.nixlore.dev>
-References: <548105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sqlpage: 0.44.1 -> 0.45.0
+Date: Sat, 01 Aug 2026 14:56:42 +0000
+Message-ID: <548106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548105/commits/0f7e6d742083684b4bd22b856c7b0788c839e3ed
-X-GitHub-Login: wfdewith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548106
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-mgmt-automation/default.nix               | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #544363.
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-automation/default.nix b/pkgs/development/python-modules/azure-mgmt-automation/default.nix
-index e69405790457..6f06e570fcb4 100644
---- a/pkgs/development/python-modules/azure-mgmt-automation/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-automation/default.nix
-@@ -4,27 +4,30 @@
-   fetchPypi,
-   setuptools,
-   msrest,
--  azure-common,
-+  azure-core,
-   azure-mgmt-core,
-+  isodate,
-+  typing-extensions,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "azure-mgmt-automation";
--  version = "1.0.1";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "azure_mgmt_automation";
-     inherit (finalAttrs) version;
--    hash = "sha256-A/NYbg/gllws7cp5plM4CHKuYnwm6lNlpVuqTq1aeO8=";
-+    hash = "sha256-nRVIwul58bj8PtUXc/yEo0BkVSAzU+f3v19A5YEQmRY=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   dependencies = [
--    msrest
--    azure-common
-+    azure-core
-     azure-mgmt-core
-+    isodate
-+    typing-extensions
-   ];
- 
-   # has no tests
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548106
+base-commit: 64c55752ca265afad74dc353a2499dae0e597d17
