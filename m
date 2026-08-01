@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] coin3d: unvendor expat
-Date: Sat, 01 Aug 2026 11:41:07 +0000
-Message-ID: <548047.merged.1785584467@nixpkgs.nixlore.dev>
-In-Reply-To: <548047@nixpkgs.nixlore.dev>
-References: <548047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 3.13.10 -> 3.14.7
+Date: Sat, 01 Aug 2026 11:41:12 +0000
+Message-ID: <548051.merged.1785584472@nixpkgs.nixlore.dev>
+In-Reply-To: <548051@nixpkgs.nixlore.dev>
+References: <548051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548047
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 81915b0fdfe3a98967ca5549f000a5a196c2cb92.
+Merged into master as 52873270f6c74cf7e424dcd05032356bcbf0540f.
