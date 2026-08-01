@@ -1,15 +1,17 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gurk-rs: modernize; add faukah to maintainers
-Date: Sat, 01 Aug 2026 07:02:24 +0000
-Message-ID: <544007.c5150308411@nixpkgs.nixlore.dev>
-In-Reply-To: <544007@nixpkgs.nixlore.dev>
-References: <544007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] llvmPackages_22: 22.1.5 -> 22.1.8
+Date: Sat, 01 Aug 2026 08:11:13 +0000
+Message-ID: <543670.c5150562226@nixpkgs.nixlore.dev>
+In-Reply-To: <543670@nixpkgs.nixlore.dev>
+References: <543670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544007#issuecomment-5150308411
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543670#issuecomment-5150562226
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should be all good now ❤️
+> patch differs from master
+
+I don't understand what you mean, but let's not block on that. Patch-level bump sounds OK to me.
