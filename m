@@ -1,49 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bbot: 2.8.0 -> 3.0.1
-Date: Sat, 01 Aug 2026 22:08:32 +0000
-Message-ID: <548240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.radixtarget: 3.0.0 -> 4.2.0
+Date: Sat, 01 Aug 2026 22:08:33 +0000
+Message-ID: <548240.patch.22e25ef5068f@nixpkgs.nixlore.dev>
+In-Reply-To: <548240@nixpkgs.nixlore.dev>
+References: <548240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548240/commits/22e25ef5068fbd689a57174e982b522ba542dc65
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/blacklanternsecurity/bbot/releases/tag/3.0.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548240
-base-commit: e1b897d2b1989189edeb56b5cbc5893a5ef79f81
+ .../python-modules/radixtarget/default.nix    | 46 ++++++++++++-------
+ 1 file changed, 30 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/radixtarget/default.nix b/pkgs/development/python-modules/radixtarget/default.nix
+index 5ade2268a5ef..9611acbd5de1 100644
+--- a/pkgs/development/python-modules/radixtarget/default.nix
++++ b/pkgs/development/python-modules/radixtarget/default.nix
+@@ -1,37 +1,51 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  cargo,
++  fetchPypi,
++  nix-update-script,
+   poetry-core,
+-  poetry-dynamic-versioning,
++  rustc,
++  rustPlatform,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "radixtarget";
+-  version = "3.0.0";
++  version = "4.2.0";
+   pyproject = true;
+ 
+-  src = fetchFromGitHub {
+-    owner = "blacklanternsecurity";
+-    repo = "radixtarget";
+-    rev = "v${version}";
+-    hash = "sha256-C7QmiAc8SO7ddfseoGDYkmrkLoxmAGww9MPhBX94ucg=";
++  __structuredAttrs = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-xroXgy7e7XXWPOYFMnt5ou2bJKSl6unBsUGa29v6+Dk=";
++  };
++
++  postUnpack = ''
++    rm -f "$sourceRoot/dist/"*.whl
++  '';
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-opo/P7oHKcKFWjXuXIhjUoz60IQ0iqlUtqptOJXWrk4=";
+   };
+ 
+   build-system = [
++    cargo
+     poetry-core
+-    poetry-dynamic-versioning
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++    rustc
+   ];
+ 
+-  # Module has no tests
+-  doCheck = false;
+-
+   pythonImportsCheck = [ "radixtarget" ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+-    description = "Radix implementation designed for lookups of IP addresses/networks and DNS hostnames";
+-    homepage = "https://github.com/blacklanternsecurity/radixtarget";
++    description = "Fast radix tree for IP addresses and DNS names";
++    homepage = "https://pypi.org/project/radixtarget";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
