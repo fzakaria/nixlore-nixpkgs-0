@@ -1,51 +1,40 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinnacle: pin to libdisplay-info_0_3 to fix build
-Date: Sat, 01 Aug 2026 04:21:22 +0000
-Message-ID: <547965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinnacle: pin to libdisplay-info_0_3 to fix build
+Date: Sat, 01 Aug 2026 04:21:23 +0000
+Message-ID: <547965.patch.7a8fc7326993@nixpkgs.nixlore.dev>
+In-Reply-To: <547965@nixpkgs.nixlore.dev>
+References: <547965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547965/commits/7a8fc7326993c60374799b9e57bac88110d31278
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/339318632
-
-Also needs https://github.com/NixOS/nixpkgs/pull/547964
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547965
-base-commit: 976ae8f187a85d734c099ce265ea0e7a2dbf1f01
+ pkgs/by-name/pi/pinnacle/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pinnacle/package.nix b/pkgs/by-name/pi/pinnacle/package.nix
+index 3e42a9c08ed8..4326a230f9bc 100644
+--- a/pkgs/by-name/pi/pinnacle/package.nix
++++ b/pkgs/by-name/pi/pinnacle/package.nix
+@@ -13,7 +13,7 @@
+   mesa,
+   xwayland,
+   libinput,
+-  libdisplay-info,
++  libdisplay-info_0_3,
+   git,
+   libgbm,
+   rustc,
+@@ -96,7 +96,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     libinput
+     mesa
+     xwayland
+-    libdisplay-info
++    libdisplay-info_0_3
+     libgbm
+     lua5_4
+ 
