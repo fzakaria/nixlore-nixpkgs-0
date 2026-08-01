@@ -1,53 +1,55 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] Revert "gst_all_1.gst-plugins-bad: work around `ld64` hardening issue"
-Date: Sat, 01 Aug 2026 11:11:19 +0000
-Message-ID: <548043.patch.16477632da77@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] Revert "qt5.qtmultimedia: work around `ld64` hardening issue"
+Date: Sat, 01 Aug 2026 11:11:20 +0000
+Message-ID: <548043.patch.c11900eff6cd@nixpkgs.nixlore.dev>
 In-Reply-To: <548043@nixpkgs.nixlore.dev>
 References: <548043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/16477632da77c1bb7469dbeb24298c7420d9bb2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/c11900eff6cde8c37c971bab012a648896a4f28b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 9315b841a7c7ee27b2be453a641ee79b76eddf5c.
+This reverts commit dd698b325b7eb0a8e68fe84d8c2b37da6848db74.
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ .../libraries/qt-5/modules/qtmultimedia.nix          | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 743c769e2047..463e73d32190 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -112,8 +112,6 @@
-   guiSupport ? false,
-   gst-plugins-bad,
-   apple-sdk_gstreamer,
+diff --git a/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
+index b26a201bb38f..f10ef301ebef 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
+@@ -9,8 +9,6 @@
+   gst_all_1,
+   libpulseaudio,
+   wayland,
 -  # TODO: Clean up on `staging`.
 -  llvmPackages,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -158,10 +156,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals (gst-plugins-base.waylandEnabled && stdenv.hostPlatform.isLinux) [
-     wayland-scanner
+ qtModule {
+@@ -19,13 +17,7 @@ qtModule {
+     qtbase
+     qtdeclarative
+   ];
+-  nativeBuildInputs = [
+-    pkg-config
 -  ]
 -  # TODO: Clean up on `staging`.
 -  ++ lib.optionals stdenv.hostPlatform.isDarwin [
 -    llvmPackages.lld
-   ];
- 
-   buildInputs = [
-@@ -414,9 +408,6 @@ stdenv.mkDerivation (finalAttrs: {
-   # that trip up clang with format security enabled.
-   hardeningDisable = [ "format" ];
- 
--  # TODO: Clean up on `staging`.
--  env.NIX_CFLAGS_LINK = "-fuse-ld=lld";
--
-   doCheck = false; # fails 20 out of 58 tests, expensive
- 
-   preFixup = ''
+-  ];
++  nativeBuildInputs = [ pkg-config ];
+   buildInputs =
+     with gst_all_1;
+     [
+@@ -46,7 +38,5 @@ qtModule {
+   qmakeFlags = [ "GST_VERSION=1.0" ];
+   env = lib.optionalAttrs (stdenv.hostPlatform.isDarwin) {
+     NIX_LDFLAGS = "-lobjc";
+-    # TODO: Clean up on `staging`.
+-    NIX_CFLAGS_LINK = "-fuse-ld=lld";
+   };
+ }
