@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.paho-mqtt: backport fix for flaky tests
-Date: Sat, 01 Aug 2026 05:53:21 +0000
-Message-ID: <545193.c5150070071@nixpkgs.nixlore.dev>
-In-Reply-To: <545193@nixpkgs.nixlore.dev>
-References: <545193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2026.05.25 -> 2026.07.24
+Date: Sat, 01 Aug 2026 10:00:03 +0000
+Message-ID: <545230.c5150932668@nixpkgs.nixlore.dev>
+In-Reply-To: <545230@nixpkgs.nixlore.dev>
+References: <545230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545193#issuecomment-5150070071
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545230#issuecomment-5150932668
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be tough for people not experienced with this 🤷🏽   I'm really looking forward to this package not flaking anymore.
+@NixOS/nixpkgs-merge-bot merge
