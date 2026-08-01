@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openrocket: 23.09 -> 24.12
-Date: Thu, 30 Jul 2026 21:31:40 +0000
-Message-ID: <534150.rc3686377728@nixpkgs.nixlore.dev>
+Date: Sat, 01 Aug 2026 02:05:00 +0000
+Message-ID: <534150.rc3694321937@nixpkgs.nixlore.dev>
 In-Reply-To: <534150.rc3650408503@nixpkgs.nixlore.dev>
 References: <534150@nixpkgs.nixlore.dev> <534150.rc3650408503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534150#discussion_r3686377728
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534150#discussion_r3694321937
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      runHook postInstall
 >    '';
 
-Just do it in this PR, no issue for us
+Done, marked as broken on darwin.
