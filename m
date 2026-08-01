@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goupile: 3.12.5 -> 3.12.6
-Date: Sat, 01 Aug 2026 17:00:47 +0000
-Message-ID: <548133.patch.c5e63e23845a@nixpkgs.nixlore.dev>
-In-Reply-To: <548133@nixpkgs.nixlore.dev>
-References: <548133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu26: init at 26.32.13
+Date: Sat, 01 Aug 2026 17:07:04 +0000
+Message-ID: <548123.c5152470112@nixpkgs.nixlore.dev>
+In-Reply-To: <548123@nixpkgs.nixlore.dev>
+References: <548123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548133/commits/c5e63e23845a1ffd16e0bcc425f1bd2d21305b0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548123#issuecomment-5152470112
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goupile/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+CI is telling me to enable structuredAttrs and strictDeps for the new `zulu26` attribute, which I did (e.g. `nix eval -f . zulu26.__structuredAttrs` returns `true`), but weirdly the path it suggests is all-package.nix.
 
-diff --git a/pkgs/by-name/go/goupile/package.nix b/pkgs/by-name/go/goupile/package.nix
-index ac7af04aad39..d497c20148ea 100644
---- a/pkgs/by-name/go/goupile/package.nix
-+++ b/pkgs/by-name/go/goupile/package.nix
-@@ -27,14 +27,14 @@ let
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "goupile";
--  version = "3.12.5";
-+  version = "3.12.6";
- 
-   # https://github.com/Koromix/rygel/tags
-   src = fetchFromGitHub {
-     owner = "Koromix";
-     repo = "rygel";
-     tag = "goupile/${finalAttrs.version}";
--    hash = "sha256-REgop8kMiB9j64hMsDmyuYidsKgMtKVYf/lwRbuf5Ho=";
-+    hash = "sha256-vwHcvvGWqdixMnE5FmhM2RtQl3OL0EIxoHjkDf8czj4=";
-   };
- 
-   nativeBuildInputs = [
+CI run: https://github.com/NixOS/nixpkgs/actions/runs/30709250891/job/91393718761?pr=548123
+
+cc @NixOS/nixpkgs-vet
+
+Edit: this was on the commit 5b795730b4e6b7637116e2ecdaca3ffa2259918b (previous commit in this PR, force pushed away)
