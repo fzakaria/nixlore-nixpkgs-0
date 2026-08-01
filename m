@@ -1,37 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lookyloo-models: 0.2.9 -> 0.3.0, python3Packages.playwrightcapture: 1.40.2 -> 1.40.3
-Date: Sat, 01 Aug 2026 21:27:39 +0000
-Message-ID: <548220.c5153519579@nixpkgs.nixlore.dev>
-In-Reply-To: <548220@nixpkgs.nixlore.dev>
-References: <548220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mumble: 1.5.901 -> 1.5.915
+Date: Sat, 01 Aug 2026 21:28:11 +0000
+Message-ID: <548204.c5153521918@nixpkgs.nixlore.dev>
+In-Reply-To: <548204@nixpkgs.nixlore.dev>
+References: <548204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548220#issuecomment-5153519579
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548204#issuecomment-5153521918
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@felixsinger wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Command: `nixpkgs-review pr 548220`
-Commit: `c5a0c210929df9cae2c2c9dff4f01e2be4fcbaec`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- lacus
-- python313Packages.lacuscore
-- python313Packages.lookyloo-models
-- python313Packages.playwrightcapture
-- python313Packages.pylacus
-- python313Packages.pylookyloo
-- python314Packages.lacuscore
-- python314Packages.lookyloo-models
-- python314Packages.playwrightcapture
-- python314Packages.pylacus
-- python314Packages.pylookyloo
+:x: Pull Request could not be merged (#305350)
