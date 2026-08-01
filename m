@@ -1,27 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deploy-rs: 0-unstable-2026-02-02 -> 0-unstable-2026-07-31
-Date: Sat, 01 Aug 2026 05:42:45 +0000
-Message-ID: <547959.rc3694730500@nixpkgs.nixlore.dev>
-In-Reply-To: <547959.patch.f8cf1b316622@nixpkgs.nixlore.dev>
-References: <547959@nixpkgs.nixlore.dev> <547959.patch.f8cf1b316622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.paho-mqtt: backport fix for flaky tests
+Date: Sat, 01 Aug 2026 05:43:32 +0000
+Message-ID: <547975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547959#discussion_r3694730500
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547975
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deploy-rs/package.nix b/pkgs/by-name/de/deploy-rs/package.nix
-> @@ -2,20 +2,23 @@
-> [...]
-> +    rev = "b974715a27b49fadbf3bf6d85e26bcb3109daa6d";
-> +    hash = "sha256-anlq3YQDCsNrkNlu3HTg4dEIpRugwnyAVUxoPcBmA/U=";
->    };
->  
-> -  cargoHash = "sha256-9O93YTEz+e2oxenE0gwxsbz55clbKo9+37yVOqz7ErE=";
-> +  cargoHash = "sha256-ONGMdmkKGPJ+6KF2hkZQBefkug/C5ZEqPidKR6OkCbU=";
-> +
-> +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+Bot-based backport to `release-26.05`, triggered by a label in #545193.
 
-Due to how upstream organizes the repo, one disadvantage of adding an updateScript is that it is possible to update to a new `rev` with no change to the rust code.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547975
+base-commit: ceda0b8ed596540aa2f31a895ed869cb7a667b90
