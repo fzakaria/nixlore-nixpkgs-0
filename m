@@ -1,67 +1,27 @@
-From: "dniku" <spinner_eardrum721@simplelogin.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mitmproxy: drop unused msgpack dependency
-Date: Sat, 01 Aug 2026 08:38:03 +0000
-Message-ID: <548007.patch.9db255681117@nixpkgs.nixlore.dev>
-In-Reply-To: <548007@nixpkgs.nixlore.dev>
-References: <548007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.ghostel: further ease overrideAttrs of local bumps
+Date: Sat, 01 Aug 2026 08:38:52 +0000
+Message-ID: <547999.rc3695244420@nixpkgs.nixlore.dev>
+In-Reply-To: <547999.patch.6bc461fa522f@nixpkgs.nixlore.dev>
+References: <547999@nixpkgs.nixlore.dev> <547999.patch.6bc461fa522f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548007/commits/9db255681117954d41923c8c1f45d1ff9c38582a
-X-GitHub-Login: dniku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547999#discussion_r3695244420
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MsgPack rendering has been provided by mitmproxy-rs since mitmproxy 12, so the Python msgpack dependency is unused. Declare msgpack directly in mitmproxy2swagger, which still requires it.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
+> @@ -68,7 +70,8 @@ melpaBuild (finalAttrs: {
+>    };
+>  
+>    # this can be put into mkModule, but we put it here to ease user overrideAttrs
+> -  zigDeps = zig.fetchDeps {
+> +  inherit zig;
 
-https://github.com/mitmproxy/mitmproxy/pull/8319
+I guess it's better to move `zig = zig_0_16` from `let` to here
 
-Assisted-by: OpenAI Codex (gpt-5.6-sol-xhigh)
----
- pkgs/by-name/mi/mitmproxy2swagger/package.nix         | 1 +
- pkgs/development/python-modules/mitmproxy/default.nix | 6 ++++--
- 2 files changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mi/mitmproxy2swagger/package.nix b/pkgs/by-name/mi/mitmproxy2swagger/package.nix
-index db60db153b05..dfde3544f1e9 100644
---- a/pkgs/by-name/mi/mitmproxy2swagger/package.nix
-+++ b/pkgs/by-name/mi/mitmproxy2swagger/package.nix
-@@ -26,6 +26,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-   dependencies = with python3.pkgs; [
-     json-stream
-     mitmproxy
-+    msgpack
-     ruamel-yaml
-   ];
- 
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index 26a965bb66c3..52ce74308c43 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -17,7 +17,6 @@
-   kaitaistruct,
-   ldap3,
-   mitmproxy-rs,
--  msgpack,
-   nixosTests,
-   publicsuffix2,
-   pyopenssl,
-@@ -53,6 +52,10 @@ buildPythonPackage rec {
-   # pins many dependencies way to strict
-   pythonRelaxDeps = true;
- 
-+  # msgpack is unused and was removed upstream:
-+  # https://github.com/mitmproxy/mitmproxy/pull/8319
-+  pythonRemoveDeps = [ "msgpack" ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -70,7 +73,6 @@ buildPythonPackage rec {
-     kaitaistruct
-     ldap3
-     mitmproxy-rs
--    msgpack
-     publicsuffix2
-     pyopenssl
-     pyparsing
+```suggestion
+  zig = zig_0_16;
+```
