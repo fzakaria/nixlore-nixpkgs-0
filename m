@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freeCAD: Crash on launch
-Date: Sat, 01 Aug 2026 11:24:31 +0000
-Message-ID: <544607.closed.1785583471@nixpkgs.nixlore.dev>
-In-Reply-To: <544607@nixpkgs.nixlore.dev>
-References: <544607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier-plugin-tailwindcss: init at 0.8.1
+Date: Sat, 01 Aug 2026 12:39:59 +0000
+Message-ID: <544562.r4834665827@nixpkgs.nixlore.dev>
+In-Reply-To: <544562@nixpkgs.nixlore.dev>
+References: <544562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544607
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544562#pullrequestreview-4834665827
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
