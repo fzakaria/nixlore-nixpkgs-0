@@ -1,10 +1,12 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.trimesh: 4.12.2 -> 5.0.0
-Date: Sat, 01 Aug 2026 00:57:41 +0000
-Message-ID: <547943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.trimesh: 4.12.2 -> 5.0.0
+Date: Sat, 01 Aug 2026 00:57:42 +0000
+Message-ID: <547943.patch.5a6b8df5d22b@nixpkgs.nixlore.dev>
+In-Reply-To: <547943@nixpkgs.nixlore.dev>
+References: <547943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547943/commits/5a6b8df5d22b40b850fe2cdf8dc84e948e092f41
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,28 @@ Content-Transfer-Encoding: 8bit
 Changelog: https://github.com/mikedh/trimesh/releases/tag/5.0.0
 
 Diff: https://github.com/mikedh/trimesh/compare/4.12.2...5.0.0
-
-They dropped support for python 3.8 and 3.9
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547943
-base-commit: f8e81fc7eb063db454f563cdd596fb96a5ad1497
+ pkgs/development/python-modules/trimesh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
+index 0b78697632bf..1506ceb92edc 100644
+--- a/pkgs/development/python-modules/trimesh/default.nix
++++ b/pkgs/development/python-modules/trimesh/default.nix
+@@ -27,14 +27,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "trimesh";
+-  version = "4.12.2";
++  version = "5.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mikedh";
+     repo = "trimesh";
+     tag = finalAttrs.version;
+-    hash = "sha256-Zef/BCheJWJNkK+ligeAMmuI3EX4uGfcNNbEJ9BNngY=";
++    hash = "sha256-jKEfsIr/aiXi4PCSLVnQKhGCjlASNc2E3C6H1oevKjQ=";
+   };
+ 
+   build-system = [ setuptools ];
