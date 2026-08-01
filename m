@@ -1,39 +1,42 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.matplotlib: 3.11.0 -> 3.11.1
-Date: Sat, 01 Aug 2026 11:10:36 +0000
-Message-ID: <548043.patch.d3ea2a3180da@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.multipart: 1.3.1 -> 2.0.0
+Date: Sat, 01 Aug 2026 11:10:37 +0000
+Message-ID: <548043.patch.be8bc646d442@nixpkgs.nixlore.dev>
 In-Reply-To: <548043@nixpkgs.nixlore.dev>
 References: <548043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/d3ea2a3180dab2b836565a2136cf3c0788ca80ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/be8bc646d4426b513e034388760ab826ac81aef7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/matplotlib/matplotlib/releases/tag/v3.11.1
+Diff: https://github.com/defnull/multipart/compare/v1.3.1...v2.0.0
+
+Changelog: https://github.com/defnull/multipart/blob/v2.0.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/matplotlib/default.nix | 4 ++--
+ pkgs/development/python-modules/multipart/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index ab1d363fc6ab..eb6e218d354c 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -69,13 +69,13 @@ let
- in
+diff --git a/pkgs/development/python-modules/multipart/default.nix b/pkgs/development/python-modules/multipart/default.nix
+index 1d02c7d6a0c3..6d94dca60bcc 100644
+--- a/pkgs/development/python-modules/multipart/default.nix
++++ b/pkgs/development/python-modules/multipart/default.nix
+@@ -8,14 +8,14 @@
  
- buildPythonPackage (finalAttrs: {
--  version = "3.11.0";
-+  version = "3.11.1";
-   pname = "matplotlib";
+ buildPythonPackage rec {
+   pname = "multipart";
+-  version = "1.3.1";
++  version = "2.0.0";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-aMDHvgGzDcyjY4k09/WR33NAEjXL2/DRqxxx59t/i1c=";
-+    hash = "sha256-aWR9tXRpQceT1uRFpM00kyP/uH2cyVjCrYSmWbSDLTA=";
+   src = fetchFromGitHub {
+     owner = "defnull";
+     repo = "multipart";
+     tag = "v${version}";
+-    hash = "sha256-kLiOK6ovW3ki1CONXVQZCJw/U3K1AoR6rrmJUstwZOw=";
++    hash = "sha256-1/G8qUnY7i5OvxkTSebC2pae9lzzfvnozJSVVylqB7w=";
    };
  
-   env.XDG_RUNTIME_DIR = "/tmp";
+   build-system = [ flit-core ];
