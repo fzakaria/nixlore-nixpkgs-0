@@ -1,19 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl_2_4_6: skip `elf-sans-immobile.test.sh` to avoid ZFS hang
-Date: Sat, 01 Aug 2026 14:32:39 +0000
-Message-ID: <548013.r4834836793@nixpkgs.nixlore.dev>
-In-Reply-To: <548013@nixpkgs.nixlore.dev>
-References: <548013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-tools: 36.0.1 -> 37.0.0
+Date: Sat, 01 Aug 2026 14:37:49 +0000
+Message-ID: <547983.c5151886980@nixpkgs.nixlore.dev>
+In-Reply-To: <547983@nixpkgs.nixlore.dev>
+References: <547983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548013#pullrequestreview-4834836793
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547983#issuecomment-5151886980
+X-GitHub-Login: Stzx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice find thank you
-
-Reviewed-by: hraban <hraban@users.noreply.github.com>
+Replaced by #548024
