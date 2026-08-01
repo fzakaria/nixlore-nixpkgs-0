@@ -1,57 +1,49 @@
-From: "Mudb0y" <Mudb0y@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MATE desktop and nixosTests.mate fail to evaluate: mate-themes was removed but the module still installs it
-Date: Sat, 01 Aug 2026 16:38:00 +0000
-Message-ID: <548127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave, brave-origin: 1.92.144 -> 1.93.129
+Date: Sat, 01 Aug 2026 16:38:30 +0000
+Message-ID: <548128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548127
-X-GitHub-Login: Mudb0y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548128
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Changelog: https://community.brave.app/t/release-channel-1-93-129/656295
 
-`gtk-engine-murrine: drop with all themes` (#544598, merged 2026-07-29) removed `mate-themes` along with every other reverse dependency of `gtk-engine-murrine`, replacing it with a `throw` in `pkgs/top-level/aliases.nix`.
+## Things done
 
-The NixOS MATE module was not updated: [`nixos/modules/services/x11/desktop-managers/mate.nix#L89`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/desktop-managers/mate.nix#L89) still lists `mate-themes` in the packages it adds to `environment.systemPackages`.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-As a result, any configuration with `services.xserver.desktopManager.mate.enable = true` now aborts during evaluation, and so does `nixosTests.mate`. This is already in the `nixos-unstable` channel (`26.11.20260730.1559d3d`).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-```
-nix-build '<nixpkgs>' -A nixosTests.mate
-```
-or any system configuration that enables the MATE desktop manager.
-
-### Actual result
-```
-… while evaluating the option `nodes.machine.environment.systemPackages':
-
-… while evaluating definitions from `nixos/modules/services/x11/desktop-managers/mate.nix':
-
-error: 'mate-themes' has been removed because it depended on 'gtk-engine-murrine',
-which was removed because it was unmaintained upstream and depended on GTK 2.
-```
-### Expected result
-
-The MATE desktop manager, and the MATE VM test, evaluate and build.
-
-### Possible fixes
-
-Either drop the `mate-themes` line from the module, or restore the package. `mate-themes` does not actually need murrine to build: the dependency was only listed in `propagatedUserEnvPkgs`, i.e. a runtime hint for GTK2 applications. `gtk_engines`, which was in `buildInputs`, has also been removed and is likewise unnecessary.
-
-I have been running the 3.22.26 derivation locally with both inputs deleted and nothing else changed. It builds and installs all twenty themes, the Marco/Metacity decorations and the ContrastHigh icon theme; only the GTK2 half of the theme set loses its engine. This mirrors the approach already taken for other themes in #547796, #547751, #547790 and #547916.
-
-Restoring the package is the option that preserves the high-contrast themes (`ContrastHigh`, `HighContrast`, `HighContrastInverse`), which matter for accessibility, and it is also what the MATE control centre expects to find.
-
-### Notify maintainers
-
-@bobby285271 @romildo (MATE team), @LordGrimmauld @dramforever (#544598)
-
-### Metadata
-
-nixpkgs revision 1559d3daa3ecc813a650b79375ea61b6741b8746 (nixos-unstable, 26.11.20260730), x86_64-linux.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/548127
+GitHub: https://github.com/NixOS/nixpkgs/pull/548128
+base-commit: e2c800b55670798b33e85366b3c7e43d72c631d4
