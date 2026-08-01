@@ -1,18 +1,15 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] deno: de-vendor lcms2, zstd, sqlite, libz
-Date: Sat, 01 Aug 2026 16:36:51 +0000
-Message-ID: <545634.c5152352265@nixpkgs.nixlore.dev>
-In-Reply-To: <545634@nixpkgs.nixlore.dev>
-References: <545634@nixpkgs.nixlore.dev>
+Subject: Re: sage: sage-tests take too long to run (24+ hrs) on aarch64-darwin
+Date: Sat, 01 Aug 2026 18:09:00 +0000
+Message-ID: <545650.c5152719174@nixpkgs.nixlore.dev>
+In-Reply-To: <545650@nixpkgs.nixlore.dev>
+References: <545650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545634#issuecomment-5152352265
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545650#issuecomment-5152719174
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nice, what's the size difference out of interest?
-
-In total, this PR reduces the size by slightly more than 2 MB. Just the libz library clocks in at maybe 100 KB or so. (all on x86_64-linux)
-https://hydra.nixos.org/job/nixpkgs/unstable/deno.x86_64-linux
+@t0yv0 For the matrix_double_dense.pyx test, I'd just relax the tolerance to `1e-14`, to match tolerances in nearby tests. If that works, can you submit an upstream PR, perhaps referencing sagemath/sage#37043? For multi_polynomial_singular.pyx, I've submitted an upstream PR and imported the change into Nixpkgs in #548147.
