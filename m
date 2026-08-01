@@ -1,15 +1,15 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wavelog: init module
-Date: Sat, 01 Aug 2026 23:32:13 +0000
-Message-ID: <548232.c5153996646@nixpkgs.nixlore.dev>
-In-Reply-To: <548232@nixpkgs.nixlore.dev>
-References: <548232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlc: 2.1.0 -> 2.1.1
+Date: Sat, 01 Aug 2026 23:33:17 +0000
+Message-ID: <548222.merged.1785627197@nixpkgs.nixlore.dev>
+In-Reply-To: <548222@nixpkgs.nixlore.dev>
+References: <548222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548232#issuecomment-5153996646
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548222
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change the PR title to that of the first commit pls.
+Merged into master as a382425139f341852f2bf24c3a9d7e67b22ab8a9.
