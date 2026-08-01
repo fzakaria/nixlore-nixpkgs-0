@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-llvm: unstable-2025-11-14 -> 7.0.0
-Date: Sat, 01 Aug 2026 18:23:25 +0000
-Message-ID: <546860.c5152775344@nixpkgs.nixlore.dev>
-In-Reply-To: <546860@nixpkgs.nixlore.dev>
-References: <546860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tym: 3.5.2 -> 3.6.0
+Date: Sat, 01 Aug 2026 18:23:36 +0000
+Message-ID: <546601.merged.1785608616@nixpkgs.nixlore.dev>
+In-Reply-To: <546601@nixpkgs.nixlore.dev>
+References: <546601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546860#issuecomment-5152775344
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546601
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would it make sense to add these additional pkgsCuda and pkgsRocm packages to `intel-llvm.passthru.tests`?
+Merged into master as 3432d4d959ef0c65f8d61575d32e6b07415eaf7e.
