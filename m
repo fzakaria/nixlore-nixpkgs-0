@@ -1,29 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.opensprinkler: 1.5.5 -> 1.5.6
-Date: Sat, 01 Aug 2026 19:11:59 +0000
-Message-ID: <545122.c5152979455@nixpkgs.nixlore.dev>
-In-Reply-To: <545122@nixpkgs.nixlore.dev>
-References: <545122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: add transitive dependencies to check environment
+Date: Sat, 01 Aug 2026 20:12:08 +0000
+Message-ID: <545516.rc3696534013@nixpkgs.nixlore.dev>
+In-Reply-To: <545516.patch.54167f253c3a@nixpkgs.nixlore.dev>
+References: <545516@nixpkgs.nixlore.dev> <545516.patch.54167f253c3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545122#issuecomment-5152979455
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545516#discussion_r3696534013
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jfly wants to merge this PR.
+> diff --git a/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix b/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
+> @@ -523,7 +524,11 @@ rec {
+> [...]
+>        let
+>          getRequiredLuaModules = attrs: attrs.requiredLuaModules or attrs.passthru.requiredLuaModules or [ ];
+> -        modules = getRequiredLuaModules finalAttrs;
+> +        checkDependencies = lib.unique (
+> +          findDependenciesRecursively ((finalAttrs.dependencies or [ ]) ++ (finalAttrs.checkInputs or [ ]))
+> +        );
+> +        vimPackageInfo = neovimUtils.makeVimPackageInfo checkDependencies;
+> +        modules = lib.unique (getRequiredLuaModules finalAttrs ++ vimPackageInfo.luaDependencies);
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jfly is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+You should be able to retreive `modules` from `vimPackageInfo.vimPackage`. 
+Not sure what's the best but maybe best way to run the tests is for neovim to load this `vimPackage`.
