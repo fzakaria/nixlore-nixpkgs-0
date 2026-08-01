@@ -1,51 +1,37 @@
-From: "t0yv0" <t0yv0@users.noreply.github.com>
+From: "Anton Tayanovskyy" <anton.tayanovskyy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sage: patch for doctest numeric tolerance
-Date: Sat, 01 Aug 2026 20:12:05 +0000
-Message-ID: <548190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sage: patch for doctest numeric tolerance
+Date: Sat, 01 Aug 2026 20:12:06 +0000
+Message-ID: <548190.patch.e7b0f88c94ef@nixpkgs.nixlore.dev>
+In-Reply-To: <548190@nixpkgs.nixlore.dev>
+References: <548190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548190/commits/e7b0f88c94ef6b89b78d4ea95dd4a659ec689f03
 X-GitHub-Login: t0yv0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adopt upstream proposed tolerance relaxation patch to fix test on darwin:
-
-sagemath/sage#42612
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Mauricio Collares <mauricio@collares.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548190
-base-commit: 7ecb18fdc13e5c36b2db3fd19ebe149d1d8b9e76
+ pkgs/by-name/sa/sage/sage-src.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
+index f976e9e4c3c8..6acfd64676d1 100644
+--- a/pkgs/by-name/sa/sage/sage-src.nix
++++ b/pkgs/by-name/sa/sage/sage-src.nix
+@@ -100,6 +100,13 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/sagemath/sage/commit/24c9605a770b2419cd401bf6c8780bb4be923244.patch?full_index=1";
+       hash = "sha256-68w2HWLR6mb13BWi5Fb6SfPAqPbdJrns0l5T6SoMqNI=";
+     })
++
++    # https://github.com/sagemath/sage/pull/42612
++    (fetchpatch2 {
++      name = "relax-svd-doctest-tolerance.patch";
++      url = "https://github.com/sagemath/sage/commit/8f7b7299c985f74179555b2c7a0dad8a741bf879.patch?full_index=1";
++      hash = "sha256-9o0t5n3oWt/NmQTRlDsad5g8g7FhSYpAV62BMvY+w2Q=";
++    })
+   ];
+ 
+   # Patches needed because of package updates. We could just pin the versions of
