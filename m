@@ -1,677 +1,135 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dask: 2026.7.0 -> 2026.7.1
-Date: Sat, 01 Aug 2026 22:38:01 +0000
-Message-ID: <548208.c5153782531@nixpkgs.nixlore.dev>
-In-Reply-To: <548208@nixpkgs.nixlore.dev>
-References: <548208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: follow some GitHub redirects for fetchFromGitHub
+Date: Sat, 01 Aug 2026 22:41:15 +0000
+Message-ID: <548250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548208#issuecomment-5153782531
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548250
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This PR updates some `fetchFromGitHub` calls and corresponding `github.com/<owner>/<repo>` links in the same location to point directly to canonical repositories instead of redirecting URLs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This doesn't update all `fetchFromGitHub` redirects since that would produce a diff too large for maintainers to review.
 
-Command: `nixpkgs-review pr 548208`
-Commit: `72d5101ce9b013b9505fb3ed42736e566dd7aa24`
+**Motivation:**
+This avoids silent failures if upstream redirects ever change or disappear, and improves reliability and reproducibility of fetches.
 
----
-### `x86_64-linux`
+**How:**
+Changes were generated using [this script](https://git.kybe.xyz/2kybe3/nixpkgs-github-redirect).
 
-  :fast_forward: 3 packages marked as broken and skipped:
+**How to verify:**
+You can verify that all modified package sources still build using the following script with a `changed.txt` file containing the changed package list.
 
-- checkov
-- python313Packages.torchrl
-- tartube
+  Verify script
+```bash
+#!/usr/bin/env bash
 
-  :x: 118 packages failed to build:
+out="result.txt"
+: > "$out"
 
-- babeldoc
-- btcli
-- crewai
-- das
-- deeptools
-- fittrackee
-- molbar
-- napari
-- ome_zarr
-- owocr
-- python313Packages.ax-platform
-- python313Packages.baselines
-- python313Packages.bittensor-cli
-- python313Packages.bqplot
-- python313Packages.clu
-- python313Packages.coiled
-- python313Packages.crawl4ai
-- python313Packages.crewai
-- python313Packages.daft
-- python313Packages.dask-glm
-- python313Packages.dask-ml
-- python313Packages.datashader
-- python313Packages.dm-sonnet
-- python313Packages.dscribe
-- python313Packages.experiment-utilities
-- python313Packages.gdsfactory
-- python313Packages.great-tables
-- python313Packages.halide
-- python313Packages.holoviews
-- python313Packages.hvplot
-- python313Packages.imagecorruptions
-- python313Packages.intake
-- python313Packages.iplotx
-- python313Packages.ipydatagrid
-- python313Packages.labelbox
-- python313Packages.lifelines
-- python313Packages.linearmodels
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.mlcroissant
-- python313Packages.molbar
-- python313Packages.nbsmoke
-- python313Packages.niaarm
-- python313Packages.niworkflows
-- python313Packages.ome-zarr
-- python313Packages.ome-zarr-models
-- python313Packages.optuna-dashboard
-- python313Packages.pandantic
-- python313Packages.pandera
-- python313Packages.pvextractor
-- python313Packages.pydantic-zarr
-- python313Packages.pyinterp
-- python313Packages.qcodes
-- python313Packages.qcodes-contrib-drivers
-- python313Packages.rendercanvas
-- python313Packages.sasmodels
-- python313Packages.spectral-cube
-- python313Packages.sphinx-gallery
-- python313Packages.spyder
-- python313Packages.streamz
-- python313Packages.stytra
-- python313Packages.sunpy
-- python313Packages.templateflow
-- python313Packages.tensorflow-datasets
-- python313Packages.tsfresh
-- python313Packages.vega
-- python313Packages.vegafusion
-- python314Packages.bittensor-cli
-- python314Packages.bqplot
-- python314Packages.coiled
-- python314Packages.crawl4ai
-- python314Packages.crewai
-- python314Packages.daft
-- python314Packages.dask-glm
-- python314Packages.dask-ml
-- python314Packages.datashader
-- python314Packages.dscribe
-- python314Packages.experiment-utilities
-- python314Packages.great-tables
-- python314Packages.holoviews
-- python314Packages.hvplot
-- python314Packages.imagecorruptions
-- python314Packages.intake
-- python314Packages.iplotx
-- python314Packages.ipydatagrid
-- python314Packages.labelbox
-- python314Packages.lifelines
-- python314Packages.linearmodels
-- python314Packages.llama-index-node-parser-docling
-- python314Packages.mmcv
-- python314Packages.mmengine
-- python314Packages.molbar
-- python314Packages.nbsmoke
-- python314Packages.niaarm
-- python314Packages.niworkflows
-- python314Packages.ome-zarr
-- python314Packages.ome-zarr-models
-- python314Packages.pandantic
-- python314Packages.pandera
-- python314Packages.pvextractor
-- python314Packages.pydantic-zarr
-- python314Packages.pyinterp
-- python314Packages.qcodes
-- python314Packages.qcodes-contrib-drivers
-- python314Packages.rendercanvas
-- python314Packages.sasmodels
-- python314Packages.spectral-cube
-- python314Packages.sphinx-gallery
-- python314Packages.spyder
-- python314Packages.stytra
-- python314Packages.sunpy
-- python314Packages.templateflow
-- python314Packages.tsfresh
-- python314Packages.vega
-- rimsort
-- sasview
-- sphinx-gallery
-- spyder
-- strictdoc
+while read -r pkg; do
+    echo "=== $pkg ==="
 
-  :white_check_mark: 521 packages built:
+    output=$(nix build "./nixpkgs#$pkg.src" -L -v --rebuild --no-link --print-out-paths)
+    status=$?
 
-- adscan
-- aider-chat-full
-- aider-chat-with-browser
-- aider-chat-with-help
-- alpaca
-- apkleaks
-- backgroundremover
-- cai
-- contact
-- convertx
-- copyparty
-- copyparty-full-buggy
-- copyparty-most
-- cve-bin-tool
-- datalab
-- deface
-- easyocr
-- eliot-tree
-- flatten-references-graph
-- heretic
-- hp2p
-- hydrus
-- immich-machine-learning
-- jadx
-- libretranslate
-- mapproxy
-- marimo
-- markitdown
-- markitdown-mcp
-- meshtastic
-- mlflow-server
-- multiqc
-- newelle
-- openmotor
-- overturemaps
-- paperless-ngx
-- prowler
-- py3dtiles
-- pyspread
-- python313Packages.albumentationsx
-- python313Packages.ale-py
-- python313Packages.alphashape
-- python313Packages.altair
-- python313Packages.amd-quark
-- python313Packages.anndata
-- python313Packages.aplpy
-- python313Packages.argos-translate-files
-- python313Packages.argostranslate
-- python313Packages.array-api-compat
-- python313Packages.arviz
-- python313Packages.arviz-base
-- python313Packages.arviz-plots
-- python313Packages.async-geotiff
-- python313Packages.backtesting
-- python313Packages.bambi
-- python313Packages.basemap
-- python313Packages.bokeh
-- python313Packages.bqscales
-- python313Packages.brax
-- python313Packages.bsuite
-- python313Packages.bumps
-- python313Packages.cartopy
-- python313Packages.casa-formats-io
-- python313Packages.catboost
-- python313Packages.cf-xarray
-- python313Packages.cltk
-- python313Packages.cmdstanpy
-- python313Packages.codecarbon
-- python313Packages.color-matcher
-- python313Packages.cometx
-- python313Packages.compressai
-- python313Packages.corner
-- python313Packages.crate
-- python313Packages.cyclebane
-- python313Packages.dash
-- python313Packages.dash-bootstrap-components
-- python313Packages.dash-bootstrap-templates
-- python313Packages.dask
-- python313Packages.dask-gateway
-- python313Packages.dask-image
-- python313Packages.dask-jobqueue
-- python313Packages.dask-mpi
-- python313Packages.datalab-platform
-- python313Packages.distributed
-- python313Packages.dremel3dpy
-- python313Packages.easyocr
-- python313Packages.eliot
-- python313Packages.energyflow
-- python313Packages.env-canada
-- python313Packages.explorerscript
-- python313Packages.extra-streamlit-components
-- python313Packages.fast-array-utils
-- python313Packages.fastai
-- python313Packages.fastmri
-- python313Packages.fireworks-ai
-- python313Packages.folium
-- python313Packages.formulaic
-- python313Packages.geoarrow-pyarrow
-- python313Packages.geoarrow-rust-core
-- python313Packages.geoarrow-rust-io
-- python313Packages.geodatasets
-- python313Packages.geopandas
-- python313Packages.geoparquet
-- python313Packages.glymur
-- python313Packages.gradio
-- python313Packages.gym
-- python313Packages.gymnasium
-- python313Packages.handout
-- python313Packages.heretic-llm
-- python313Packages.igraph
-- python313Packages.imageio
-- python313Packages.inequality
-- python313Packages.insightface
-- python313Packages.intake-parquet
-- python313Packages.ipydatawidgets
-- python313Packages.itables
-- python313Packages.k-diffusion
-- python313Packages.kmapper
-- python313Packages.kokoro
-- python313Packages.langchain-fireworks
-- python313Packages.layoutparser
-- python313Packages.leidenalg
-- python313Packages.lerobot
-- python313Packages.libpysal
-- python313Packages.libretranslate
-- python313Packages.lida
-- python313Packages.lime
-- python313Packages.livelossplot
-- python313Packages.llama-cloud
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-core
-- python313Packages.llama-index-embeddings-google-genai
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-ollama
-- python313Packages.llama-index-embeddings-openai
-- python313Packages.llama-index-embeddings-openai-like
-- python313Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neptune
-- python313Packages.llama-index-legacy
-- python313Packages.llama-index-llms-ollama
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-readers-database
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-json
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-twitter
-- python313Packages.llama-index-readers-txtai
-- python313Packages.llama-index-readers-weather
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-faiss
-- python313Packages.llama-index-vector-stores-google
-- python313Packages.llama-index-vector-stores-milvus
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-qdrant
-- python313Packages.mapclassify
-- python313Packages.marimo
-- python313Packages.markitdown
-- python313Packages.meshtastic
-- python313Packages.minari
-- python313Packages.mlflow
-- python313Packages.mmcv
-- python313Packages.mmengine
-- python313Packages.momepy
-- python313Packages.morecantile
-- python313Packages.moviepy
-- python313Packages.msticpy
-- python313Packages.multiscale-spatial-image
-- python313Packages.mung
-- python313Packages.muscima
-- python313Packages.napari
-- python313Packages.napari-svg
-- python313Packages.narwhals
-- python313Packages.neurokit2
-- python313Packages.ngff-zarr
-- python313Packages.nutpie
-- python313Packages.odc-geo
-- python313Packages.odc-loader
-- python313Packages.odc-stac
-- python313Packages.omrdatasettools
-- python313Packages.open-clip-torch
-- python313Packages.opensfm
-- python313Packages.optuna
-- python313Packages.osmnx
-- python313Packages.osmpythontools
-- python313Packages.paddleocr
-- python313Packages.pandas-flavor
-- python313Packages.pandas-stubs
-- python313Packages.panel
-- python313Packages.pdfplumber
-- python313Packages.pettingzoo
-- python313Packages.pims
-- python313Packages.pingouin
-- python313Packages.pint-xarray
-- python313Packages.plopp
-- python313Packages.plotly
-- python313Packages.plotnine
-- python313Packages.plotpy
-- python313Packages.prophet
-- python313Packages.psd-tools
-- python313Packages.py3dtiles
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-pipeline
-- python313Packages.pybids
-- python313Packages.pygmt
-- python313Packages.pymc
-- python313Packages.pymoo
-- python313Packages.pyproj
-- python313Packages.pyreadstat
-- python313Packages.pyrender
-- python313Packages.pythreejs
-- python313Packages.pytorch-bench
-- python313Packages.rawpy
-- python313Packages.reflex
-- python313Packages.rembg
-- python313Packages.reproject
-- python313Packages.rio-tiler
-- python313Packages.rioxarray
-- python313Packages.sagemaker-mlflow
-- python313Packages.scanpy
-- python313Packages.scikit-bio
-- python313Packages.scikit-image
-- python313Packages.scikit-tda
-- python313Packages.sciline
-- python313Packages.scipp
-- python313Packages.scippneutron
-- python313Packages.scippnexus
-- python313Packages.shimmy
-- python313Packages.shiny
-- python313Packages.sigima
-- python313Packages.skops
-- python313Packages.skrl
-- python313Packages.skytemple-dtef
-- python313Packages.skytemple-files
-- python313Packages.skytemple-ssb-debugger
-- python313Packages.slicedimage
-- python313Packages.smolagents
-- python313Packages.spacy
-- python313Packages.spacy-curated-transformers
-- python313Packages.spacy-loggers
-- python313Packages.spacy-lookups-data
-- python313Packages.spacy-transformers
-- python313Packages.sparse
-- python313Packages.spatial-image
-- python313Packages.spyder-kernels
-- python313Packages.st-pages
-- python313Packages.stable-baselines3
-- python313Packages.streamlit
-- python313Packages.streamlit-avatar
-- python313Packages.streamlit-card
-- python313Packages.streamlit-echarts
-- python313Packages.streamlit-folium
-- python313Packages.streamlit-kpi-card
-- python313Packages.streamlit-notify
-- python313Packages.stumpy
-- python313Packages.swcgeom
-- python313Packages.swifter
-- python313Packages.synergy
-- python313Packages.tcia-utils
-- python313Packages.textacy
-- python313Packages.textnets
-- python313Packages.tianshou
-- python313Packages.tifffile
-- python313Packages.traittypes
-- python313Packages.translatehtml
-- python313Packages.txtai
-- python313Packages.unstructured-inference
-- python313Packages.viser
-- python313Packages.vmas
-- python313Packages.wandb
-- python313Packages.webdataset
-- python313Packages.whisperx
-- python313Packages.wktutils
-- python313Packages.xarray
-- python313Packages.xarray-dataclass
-- python313Packages.xarray-dataclasses
-- python313Packages.xarray-einstats
-- python313Packages.xclim
-- python314Packages.albumentationsx
-- python314Packages.alphashape
-- python314Packages.altair
-- python314Packages.amd-quark
-- python314Packages.anndata
-- python314Packages.aplpy
-- python314Packages.argos-translate-files
-- python314Packages.argostranslate
-- python314Packages.array-api-compat
-- python314Packages.arviz
-- python314Packages.arviz-base
-- python314Packages.arviz-plots
-- python314Packages.async-geotiff
-- python314Packages.backtesting
-- python314Packages.basemap
-- python314Packages.bokeh
-- python314Packages.bqscales
-- python314Packages.bsuite
-- python314Packages.bumps
-- python314Packages.cartopy
-- python314Packages.casa-formats-io
-- python314Packages.catboost
-- python314Packages.cf-xarray
-- python314Packages.cltk
-- python314Packages.cmdstanpy
-- python314Packages.codecarbon
-- python314Packages.color-matcher
-- python314Packages.cometx
-- python314Packages.compressai
-- python314Packages.corner
-- python314Packages.crate
-- python314Packages.cyclebane
-- python314Packages.dash
-- python314Packages.dash-bootstrap-components
-- python314Packages.dash-bootstrap-templates
-- python314Packages.dask
-- python314Packages.dask-gateway
-- python314Packages.dask-image
-- python314Packages.dask-jobqueue
-- python314Packages.dask-mpi
-- python314Packages.datalab-platform
-- python314Packages.distributed
-- python314Packages.dremel3dpy
-- python314Packages.easyocr
-- python314Packages.eliot
-- python314Packages.env-canada
-- python314Packages.explorerscript
-- python314Packages.extra-streamlit-components
-- python314Packages.fast-array-utils
-- python314Packages.fastai
-- python314Packages.fastmri
-- python314Packages.fireworks-ai
-- python314Packages.folium
-- python314Packages.formulaic
-- python314Packages.geoarrow-pyarrow
-- python314Packages.geoarrow-rust-core
-- python314Packages.geoarrow-rust-io
-- python314Packages.geodatasets
-- python314Packages.geopandas
-- python314Packages.geoparquet
-- python314Packages.glymur
-- python314Packages.gradio
-- python314Packages.gym
-- python314Packages.halide
-- python314Packages.handout
-- python314Packages.heretic-llm
-- python314Packages.igraph
-- python314Packages.imageio
-- python314Packages.inequality
-- python314Packages.insightface
-- python314Packages.intake-parquet
-- python314Packages.ipydatawidgets
-- python314Packages.itables
-- python314Packages.k-diffusion
-- python314Packages.kmapper
-- python314Packages.kokoro
-- python314Packages.langchain-fireworks
-- python314Packages.layoutparser
-- python314Packages.leidenalg
-- python314Packages.libpysal
-- python314Packages.libretranslate
-- python314Packages.lida
-- python314Packages.lime
-- python314Packages.livelossplot
-- python314Packages.llama-index
-- python314Packages.llama-index-cli
-- python314Packages.llama-index-core
-- python314Packages.llama-index-embeddings-google-genai
-- python314Packages.llama-index-embeddings-huggingface
-- python314Packages.llama-index-embeddings-ollama
-- python314Packages.llama-index-embeddings-openai
-- python314Packages.llama-index-embeddings-openai-like
-- python314Packages.llama-index-graph-stores-neo4j
-- python314Packages.llama-index-graph-stores-neptune
-- python314Packages.llama-index-legacy
-- python314Packages.llama-index-llms-ollama
-- python314Packages.llama-index-llms-openai
-- python314Packages.llama-index-llms-openai-like
-- python314Packages.llama-index-readers-database
-- python314Packages.llama-index-readers-file
-- python314Packages.llama-index-readers-json
-- python314Packages.llama-index-readers-s3
-- python314Packages.llama-index-readers-twitter
-- python314Packages.llama-index-readers-txtai
-- python314Packages.llama-index-readers-weather
-- python314Packages.llama-index-vector-stores-chroma
-- python314Packages.llama-index-vector-stores-faiss
-- python314Packages.llama-index-vector-stores-google
-- python314Packages.llama-index-vector-stores-milvus
-- python314Packages.llama-index-vector-stores-postgres
-- python314Packages.llama-index-vector-stores-qdrant
-- python314Packages.mapclassify
-- python314Packages.marimo
-- python314Packages.markitdown
-- python314Packages.meshtastic
-- python314Packages.mlflow
-- python314Packages.momepy
-- python314Packages.morecantile
-- python314Packages.moviepy
-- python314Packages.msticpy
-- python314Packages.multiscale-spatial-image
-- python314Packages.mung
-- python314Packages.muscima
-- python314Packages.napari
-- python314Packages.napari-svg
-- python314Packages.narwhals
-- python314Packages.neurokit2
-- python314Packages.ngff-zarr
-- python314Packages.odc-geo
-- python314Packages.odc-loader
-- python314Packages.odc-stac
-- python314Packages.omrdatasettools
-- python314Packages.open-clip-torch
-- python314Packages.opensfm
-- python314Packages.optuna
-- python314Packages.osmnx
-- python314Packages.osmpythontools
-- python314Packages.pandas-flavor
-- python314Packages.pandas-stubs
-- python314Packages.panel
-- python314Packages.pdfplumber
-- python314Packages.pims
-- python314Packages.pingouin
-- python314Packages.pint-xarray
-- python314Packages.plopp
-- python314Packages.plotly
-- python314Packages.plotnine
-- python314Packages.plotpy
-- python314Packages.prophet
-- python314Packages.psd-tools
-- python314Packages.py3dtiles
-- python314Packages.pyannote-audio
-- python314Packages.pyannote-pipeline
-- python314Packages.pybids
-- python314Packages.pygmt
-- python314Packages.pymoo
-- python314Packages.pyproj
-- python314Packages.pyreadstat
-- python314Packages.pyrender
-- python314Packages.pythreejs
-- python314Packages.pytorch-bench
-- python314Packages.rawpy
-- python314Packages.reflex
-- python314Packages.rembg
-- python314Packages.reproject
-- python314Packages.rio-tiler
-- python314Packages.rioxarray
-- python314Packages.sagemaker-mlflow
-- python314Packages.scanpy
-- python314Packages.scikit-bio
-- python314Packages.scikit-image
-- python314Packages.scikit-tda
-- python314Packages.sciline
-- python314Packages.scipp
-- python314Packages.scippneutron
-- python314Packages.scippnexus
-- python314Packages.shiny
-- python314Packages.sigima
-- python314Packages.skops
-- python314Packages.skytemple-dtef
-- python314Packages.skytemple-files
-- python314Packages.skytemple-ssb-debugger
-- python314Packages.slicedimage
-- python314Packages.smolagents
-- python314Packages.spacy
-- python314Packages.spacy-curated-transformers
-- python314Packages.spacy-loggers
-- python314Packages.spacy-lookups-data
-- python314Packages.spacy-transformers
-- python314Packages.sparse
-- python314Packages.spatial-image
-- python314Packages.spyder-kernels
-- python314Packages.st-pages
-- python314Packages.streamlit
-- python314Packages.streamlit-avatar
-- python314Packages.streamlit-card
-- python314Packages.streamlit-echarts
-- python314Packages.streamlit-folium
-- python314Packages.streamlit-kpi-card
-- python314Packages.streamlit-notify
-- python314Packages.streamz
-- python314Packages.stumpy
-- python314Packages.swcgeom
-- python314Packages.swifter
-- python314Packages.synergy
-- python314Packages.tcia-utils
-- python314Packages.textacy
-- python314Packages.textnets
-- python314Packages.tifffile
-- python314Packages.traittypes
-- python314Packages.translatehtml
-- python314Packages.txtai
-- python314Packages.unstructured-inference
-- python314Packages.vegafusion
-- python314Packages.viser
-- python314Packages.wandb
-- python314Packages.webdataset
-- python314Packages.whisperx
-- python314Packages.wktutils
-- python314Packages.xarray
-- python314Packages.xarray-dataclass
-- python314Packages.xarray-dataclasses
-- python314Packages.xarray-einstats
-- python314Packages.xclim
-- quark-engine
-- rclip
-- rembg
-- serenityos-emoji-font
-- skytemple
-- sptk
-- streamcontroller
-- streamlit
-- supercell-wx
-- tartube-yt-dlp
-- tests.home-assistant-components.dremel_3d_printer
-- tests.home-assistant-components.environment_canada
-- theharvester
-- tocpdf
-- unstructured-api
-- waypaper
-- whisper-ctranslate2
-- whisperx
+    if [ $status -eq 0 ]; then
+        echo "$pkg: success | $output" | tee -a "$out"
+    else
+        echo "$pkg: failed" | tee -a "$out"
+    fi
+done < ./changed.txt
+```
+  Changed Packages
+```
+trimal
+trunk-recorder
+tuner
+tvm
+tyson
+uesave
+ultimate-doom-builder
+ultralist
+unpackerr
+update-resolv-conf
+utpm
+vale
+vale-ls
+uwufetch
+vapoursynth-mvtools
+vapoursynth-eedi3
+variant-lite
+vendir
+velero
+vipsdisp
+vmaware
+wagyu
+wamr
+vtm
+wamrc
+wasynth
+wayvr
+wazero
+waydroid-helper
+wealthfolio
+wlinhibit
+wlcs
+wluma
+wprecon
+wrap
+world-serpant-search
+wyoming-faster-whisper
+x4
+wyoming-piper
+xcbuild
+xdelta
+xits-math
+xmcp
+xkb-switch
+xscast
+yaml-schema-router
+yek
+youki
+z64decompress
+yubikey-touch-detector
+zincsearch
+zsh-powerlevel9k
+```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-WARNING: Some logs were not included in this report: there were too many.
+GitHub: https://github.com/NixOS/nixpkgs/pull/548250
+base-commit: 350f39e9e5af4b4ed6eda48556b154b8db5d04f3
