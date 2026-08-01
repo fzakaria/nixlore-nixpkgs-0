@@ -1,89 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.asndb: init at 1.1.0
-Date: Sat, 01 Aug 2026 22:08:35 +0000
-Message-ID: <548240.patch.07be72210da7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] bbot: 2.8.0 -> 3.0.1
+Date: Sat, 01 Aug 2026 22:08:36 +0000
+Message-ID: <548240.patch.ed16686a5476@nixpkgs.nixlore.dev>
 In-Reply-To: <548240@nixpkgs.nixlore.dev>
 References: <548240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548240/commits/07be72210da77889d7b7c8e66df6fff40d81cc30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548240/commits/ed16686a54763ac2651478894366a3b5e92fce30
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library for looking up ASNs by IP or AS number
-
-https://pypi.org/project/asndb
+Changelog: https://github.com/blacklanternsecurity/bbot/releases/tag/3.0.1
 ---
- .../python-modules/asndb/default.nix          | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/asndb/default.nix
+ pkgs/by-name/bb/bbot/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asndb/default.nix b/pkgs/development/python-modules/asndb/default.nix
-new file mode 100644
-index 000000000000..5058b59362a6
---- /dev/null
-+++ b/pkgs/development/python-modules/asndb/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  blasthttp,
-+  buildPythonPackage,
-+  cachetools,
-+  fetchPypi,
-+  nix-update-script,
-+  radixtarget,
-+  setuptools,
-+  typer,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "asndb";
-+  version = "1.1.0";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-Q1qXQepm1ouBfJwQVHKfiMPV66lLlsqZGxWa1Asj0Mo=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
+diff --git a/pkgs/by-name/bb/bbot/package.nix b/pkgs/by-name/bb/bbot/package.nix
+index 86132aedd05e..ad1247308885 100644
+--- a/pkgs/by-name/bb/bbot/package.nix
++++ b/pkgs/by-name/bb/bbot/package.nix
+@@ -6,12 +6,12 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "bbot";
+-  version = "2.8.6";
++  version = "3.0.1";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-u8F995BD1l6nPWYckMIYSgErSO3fBcU2IyBFU1WZjF8=";
++    hash = "sha256-2PmJFDvD1bFFO6AINU60P4yW7RGhcyFyZ6S9h42XqB4=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -27,15 +27,15 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     "cloudcheck"
+   ];
+ 
+-  build-system = with python3.pkgs; [
+-    poetry-core
+-    poetry-dynamic-versioning
+-  ];
++  build-system = with python3.pkgs; [ hatchling ];
+ 
+   dependencies = with python3.pkgs; [
+     ansible-core
+     ansible-runner
++    asndb
+     beautifulsoup4
++    blastdns
 +    blasthttp
-+    cachetools
-+    radixtarget
-+    typer
-+  ];
-+
-+  # Tests require network access
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "asndb" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Library for looking up ASNs by IP or AS number";
-+    homepage = "https://pypi.org/project/asndb";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4be55798cb7b..9aff07bb77d4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1399,6 +1399,8 @@ self: super: with self; {
+     cachetools
+     cloudcheck
+     deepdiff
+@@ -47,6 +47,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     mmh3
+     omegaconf
+     orjson
++    pip
+     psutil
+     puremagic
+     pycryptodome
+@@ -67,6 +68,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     yara-python
+     starlette
+     tornado
++    zstandard
+   ];
  
-   asn1tools = callPackage ../development/python-modules/asn1tools { };
+   # Project has no tests
+@@ -74,7 +76,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
  
-+  asndb = callPackage ../development/python-modules/asndb { };
-+
-   aspectlib = callPackage ../development/python-modules/aspectlib { };
- 
-   aspell-python-py3 = callPackage ../development/python-modules/aspell-python-py3 { };
+   meta = {
+     description = "OSINT automation for hackers";
+-    homepage = "https://pypi.org/project/bbot/";
++    homepage = "https://github.com/blacklanternsecurity/bbot";
++    changelog = "https://github.com/blacklanternsecurity/bbot/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [
+       fab
