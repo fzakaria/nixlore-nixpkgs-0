@@ -1,54 +1,31 @@
 From: "Antoine Cotten" <hello@acotten.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] tuigreet: 0.9.1 -> 0.11.0, switch to GitHub org
-Date: Sat, 01 Aug 2026 18:44:28 +0000
-Message-ID: <548163.patch.48c022362061@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] tuigreet: enable __structuredAttrs
+Date: Sat, 01 Aug 2026 18:44:29 +0000
+Message-ID: <548163.patch.7041f844e23e@nixpkgs.nixlore.dev>
 In-Reply-To: <548163@nixpkgs.nixlore.dev>
 References: <548163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548163/commits/48c022362061a36cc3b5672df5f197a268ca6bda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548163/commits/7041f844e23e4664b4b0218d02f6e93934c06a85
 X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tu/tuigreet/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/tu/tuigreet/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/tu/tuigreet/package.nix b/pkgs/by-name/tu/tuigreet/package.nix
-index c87161a5f337..d7205525edd9 100644
+index d7205525edd9..23345ce3b1b2 100644
 --- a/pkgs/by-name/tu/tuigreet/package.nix
 +++ b/pkgs/by-name/tu/tuigreet/package.nix
-@@ -8,16 +8,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
+@@ -10,6 +10,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
    pname = "tuigreet";
--  version = "0.9.1";
-+  version = "0.11.0";
+   version = "0.11.0";
  
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
--    owner = "apognu";
-+    owner = "tuigreet";
+     owner = "tuigreet";
      repo = "tuigreet";
-     tag = finalAttrs.version;
--    hash = "sha256-e0YtpakEaaWdgu+bMr2VFoUc6+SUMFk4hYtSyk5aApY=";
-+    hash = "sha256-4DB4Pl2UwIeab/MJaX3VfVNMsPWE6Q513z1NDdxvG3o=";
-   };
- 
--  cargoHash = "sha256-w6ZOqpwogKoN4oqqI1gFqY8xAnfvhEBVaL8/6JXpKXs=";
-+  cargoHash = "sha256-5Q4E8nnmQ109gcfxxctn/rne5N4Qvz2Pft6o7as2fSc=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -33,8 +33,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   meta = {
-     description = "Graphical console greeter for greetd";
--    homepage = "https://github.com/apognu/tuigreet";
--    changelog = "https://github.com/apognu/tuigreet/releases/tag/${finalAttrs.version}";
-+    homepage = "https://github.com/tuigreet/tuigreet";
-+    changelog = "https://github.com/tuigreet/tuigreet/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [
-       NotAShelf
