@@ -1,49 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.meraki: migrate to finalAttrs
-Date: Sat, 01 Aug 2026 21:04:48 +0000
-Message-ID: <548210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.meraki: migrate to finalAttrs
+Date: Sat, 01 Aug 2026 21:04:49 +0000
+Message-ID: <548210.patch.e18bf92ca417@nixpkgs.nixlore.dev>
+In-Reply-To: <548210@nixpkgs.nixlore.dev>
+References: <548210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548210/commits/e18bf92ca417c42d0c99046b13d8267f5c975aee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/meraki/dashboard-api-python/releases/tag/4.3.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548210
-base-commit: 9d1b13854f70055eb6dabe945d54637a4f53db25
+ pkgs/development/python-modules/meraki/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/meraki/default.nix b/pkgs/development/python-modules/meraki/default.nix
+index cf8a227db3d5..f64fc03e4b19 100644
+--- a/pkgs/development/python-modules/meraki/default.nix
++++ b/pkgs/development/python-modules/meraki/default.nix
+@@ -6,7 +6,7 @@
+   httpx,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "meraki";
+   version = "4.5.0";
+   pyproject = true;
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "meraki";
+     repo = "dashboard-api-python";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-SYILd5epeB/V/fa+yxZvT49eHapZnqxcTW1s8gH3fAY=";
+   };
+ 
+@@ -30,8 +30,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Cisco Meraki cloud-managed platform dashboard API python library";
+     homepage = "https://github.com/meraki/dashboard-api-python";
+-    changelog = "https://github.com/meraki/dashboard-api-python/releases/tag/${src.tag}";
++    changelog = "https://github.com/meraki/dashboard-api-python/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dylanmtaylor ];
+   };
+-}
++})
