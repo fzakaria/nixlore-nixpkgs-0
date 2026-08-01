@@ -1,19 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: 0.21.1 -> 0.22.0
-Date: Sat, 01 Aug 2026 20:22:16 +0000
-Message-ID: <547295.c5153255607@nixpkgs.nixlore.dev>
-In-Reply-To: <547295@nixpkgs.nixlore.dev>
-References: <547295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headlamp: 0.43.0 -> 0.44.0
+Date: Sat, 01 Aug 2026 20:22:19 +0000
+Message-ID: <547527.c5153255749@nixpkgs.nixlore.dev>
+In-Reply-To: <547527@nixpkgs.nixlore.dev>
+References: <547527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547295#issuecomment-5153255607
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547527#issuecomment-5153255749
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What constitutes a breaking change or not is in practice largely left to the maintainers to interpret, and for leaf packages the stakes are generally not that high. 
+## `nixpkgs-review` result
 
-Personally i agree with the principle of least surprise on stable: additions are fine, but changes and removals that force me to adapt my setup can be annoying and are preferably not backported. (security fixes trumps this IMO)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If you were to backport this bump and alias `supersonic-wayland` to `supersonic`, then there is that slight chance that someone relies on `"${pkgs.supersonic-wayland}/bin/supersonic-wayland"` instead of correctly using `lib.getExe supersonic-wayland`. Whether you consider this a _breaking change_ or not is up to you the maintainers.
+Command: `nixpkgs-review pr 547527`
+Commit: `ecd1ff9d0b69eacb424f0fc8545adef4bc1a257a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- headlamp
+- headlamp-frontend
+- headlamp-server
