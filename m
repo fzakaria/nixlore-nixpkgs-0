@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "quentinmit" <quentinmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oniux: 0.10.0 -> 0.12.0
-Date: Fri, 31 Jul 2026 17:47:18 +0000
-Message-ID: <525531.merged.1785520038@nixpkgs.nixlore.dev>
-In-Reply-To: <525531@nixpkgs.nixlore.dev>
-References: <525531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: v260.2 -> v261
+Date: Sat, 01 Aug 2026 19:09:01 +0000
+Message-ID: <525195.c5152968688@nixpkgs.nixlore.dev>
+In-Reply-To: <525195@nixpkgs.nixlore.dev>
+References: <525195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525531
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525195#issuecomment-5152968688
+X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a56b427ebfea64b1e54ccdb7f2fd326bbf2f1fd.
+Will systemd 261 (or 261.1) be backported to 26.05? systemd 260 is missing https://github.com/systemd/systemd/pull/41824, which breaks `systemd-ssh-proxy`.
