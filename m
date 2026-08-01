@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udiskie: 2.6.2 -> 2.7.0
-Date: Sat, 01 Aug 2026 13:54:43 +0000
-Message-ID: <547865.merged.1785592483@nixpkgs.nixlore.dev>
-In-Reply-To: <547865@nixpkgs.nixlore.dev>
-References: <547865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] modrinth-app: fix build
+Date: Sat, 01 Aug 2026 13:57:09 +0000
+Message-ID: <547683.c5151735547@nixpkgs.nixlore.dev>
+In-Reply-To: <547683@nixpkgs.nixlore.dev>
+References: <547683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547865
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547683#issuecomment-5151735547
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99c8e1715ddeff5572f56c1c64d207e168dfdefd.
+Not really required for `26.05` as it isn't broken there.
