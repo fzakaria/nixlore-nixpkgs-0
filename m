@@ -1,49 +1,68 @@
-From: "erichelgeson" <erichelgeson@users.noreply.github.com>
+From: "Eric Helgeson" <erichelgeson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pico-sdk,pioasm,picotool: add nulleric as maintainer
-Date: Sat, 01 Aug 2026 21:33:44 +0000
-Message-ID: <548226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pico-sdk,pioasm,picotool: add nulleric as maintainer
+Date: Sat, 01 Aug 2026 21:33:45 +0000
+Message-ID: <548226.patch.69a219a32640@nixpkgs.nixlore.dev>
+In-Reply-To: <548226@nixpkgs.nixlore.dev>
+References: <548226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548226/commits/69a219a32640f57b39ebcbf36e553b9547b3cdc9
 X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding myself as a maintainer of the pico-sdk and related tools. I'm an active user of these on a NixOS system for years now and would like to help keep them up to date and working well for embedded users. I recently updated all three packages and ensured pass-through updates will work in the future.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548226
-base-commit: 26b41c40d465c664a83d7657d883ad41afd34432
+ pkgs/by-name/pi/pico-sdk/package.nix | 5 ++++-
+ pkgs/by-name/pi/picotool/package.nix | 5 ++++-
+ pkgs/by-name/pi/pioasm/package.nix   | 5 ++++-
+ 3 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pico-sdk/package.nix b/pkgs/by-name/pi/pico-sdk/package.nix
+index 7f6b66a1460b..cfefabda222f 100644
+--- a/pkgs/by-name/pi/pico-sdk/package.nix
++++ b/pkgs/by-name/pi/pico-sdk/package.nix
+@@ -66,7 +66,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/raspberrypi/pico-sdk";
+     changelog = "https://github.com/raspberrypi/pico-sdk/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ muscaln ];
++    maintainers = with lib.maintainers; [
++      muscaln
++      nulleric
++    ];
+     platforms = lib.platforms.unix;
+   };
+ })
+diff --git a/pkgs/by-name/pi/picotool/package.nix b/pkgs/by-name/pi/picotool/package.nix
+index 589aa49b0c86..3fb26d4a3f04 100644
+--- a/pkgs/by-name/pi/picotool/package.nix
++++ b/pkgs/by-name/pi/picotool/package.nix
+@@ -62,7 +62,10 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/raspberrypi/picotool/releases/tag/${finalAttrs.version}";
+     mainProgram = "picotool";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ muscaln ];
++    maintainers = with lib.maintainers; [
++      muscaln
++      nulleric
++    ];
+     platforms = lib.platforms.unix;
+   };
+ })
+diff --git a/pkgs/by-name/pi/pioasm/package.nix b/pkgs/by-name/pi/pioasm/package.nix
+index 33145e8e08ae..67cce5b2cf21 100644
+--- a/pkgs/by-name/pi/pioasm/package.nix
++++ b/pkgs/by-name/pi/pioasm/package.nix
+@@ -36,7 +36,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/raspberrypi/pico-sdk";
+     changelog = "https://github.com/raspberrypi/pico-sdk/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ emilytrau ];
++    maintainers = with lib.maintainers; [
++      emilytrau
++      nulleric
++    ];
+     platforms = lib.platforms.unix;
+     mainProgram = "pioasm";
+   };
