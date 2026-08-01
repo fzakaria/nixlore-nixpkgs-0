@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] modrinth-app: fix build
-Date: Sat, 01 Aug 2026 13:57:09 +0000
-Message-ID: <547683.c5151735547@nixpkgs.nixlore.dev>
-In-Reply-To: <547683@nixpkgs.nixlore.dev>
-References: <547683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterleaks: add sshine as maintainer
+Date: Sat, 01 Aug 2026 13:57:19 +0000
+Message-ID: <547899.merged.1785592639@nixpkgs.nixlore.dev>
+In-Reply-To: <547899@nixpkgs.nixlore.dev>
+References: <547899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547683#issuecomment-5151735547
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547899
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really required for `26.05` as it isn't broken there.
+Merged into master as dbde6e655c6f9f765813f8b65cc7742b556579b8.
