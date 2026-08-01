@@ -1,27 +1,15 @@
-From: "implr" <implr@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ltfs: init at 2.4.8.4-10522
-Date: Thu, 30 Jul 2026 08:40:32 +0000
-Message-ID: <509379.rc3681260327@nixpkgs.nixlore.dev>
-In-Reply-To: <509379.rc3666597881@nixpkgs.nixlore.dev>
-References: <509379@nixpkgs.nixlore.dev> <509379.rc3666597881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.unite: 84 -> 85
+Date: Sat, 01 Aug 2026 10:31:40 +0000
+Message-ID: <509270.c5151035629@nixpkgs.nixlore.dev>
+In-Reply-To: <509270@nixpkgs.nixlore.dev>
+References: <509270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509379#discussion_r3681260327
-X-GitHub-Login: implr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509270#issuecomment-5151035629
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lt/ltfs/package.nix b/pkgs/by-name/lt/ltfs/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  env.NIX_CFLAGS_COMPILE = "-Wno-declaration-after-statement";
-> +
-> +  meta = {
-> +    description = "Reference implementation of the open-source tape filesystem standard ltfs";
-> +    homepage = "https://github.com/LinearTapeFileSystem/ltfs";
-> +    license = lib.licenses.bsd3;
-> +    platforms = lib.platforms.linux;
-
-Ah, OK then. Let's leave this like that for now, if I have some spare time later maybe I'll check freebsd.
+Handled in https://github.com/NixOS/nixpkgs/pull/543561
