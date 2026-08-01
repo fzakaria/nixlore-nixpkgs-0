@@ -1,45 +1,51 @@
-From: "Benjamin Lemouzy" <blemouzy.ml@gmail.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcompare: 5.2.0.31950 -> 5.2.4.32425
-Date: Sat, 01 Aug 2026 12:52:34 +0000
-Message-ID: <548081.patch.29dd162c187b@nixpkgs.nixlore.dev>
-In-Reply-To: <548081@nixpkgs.nixlore.dev>
-References: <548081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lcalc: fix build
+Date: Sat, 01 Aug 2026 12:55:11 +0000
+Message-ID: <548082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548081/commits/29dd162c187bf5e24c329ce84a04a9b2be7b6288
-X-GitHub-Login: blemouzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548082
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bc/bcompare/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Lcalc upstream is shipping a file from libtool 2.5.2 in order to patch it. [The patch](https://lists.gnu.org/archive/html/libtool/2026-02/msg00002.html) is included in libtool 2.6.1, so we can just ignore the corresponding file (it currently breaks the build due to a version mismatch). Upstream [knows about this](https://gitlab.com/sagemath/lcalc/-/commit/0f83383d94eb680b65eca211332b9bbee80feccf#note_3226299138), but I'm not sure they care about building from the git repo.
 
-diff --git a/pkgs/by-name/bc/bcompare/package.nix b/pkgs/by-name/bc/bcompare/package.nix
-index 906a9d87def9..5ead16ad0a95 100644
---- a/pkgs/by-name/bc/bcompare/package.nix
-+++ b/pkgs/by-name/bc/bcompare/package.nix
-@@ -15,19 +15,19 @@
- 
- let
-   pname = "bcompare";
--  version = "5.2.0.31950";
-+  version = "5.2.4.32425";
- 
-   throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://www.scootersoftware.com/files/bcompare-${version}_amd64.deb";
--      sha256 = "sha256-CCSRNGWIYVKAoQVVJ8McDUtc45nK0S4CdamcT5uVlQM=";
-+      sha256 = "sha256-gXmz7ZgTLPNzqckzKV7r+B8V0oS10/GQNTM0/0EYs3s=";
-     };
- 
-     aarch64-darwin = fetchurl {
-       url = "https://www.scootersoftware.com/files/BCompareOSX-${version}.zip";
--      sha256 = "sha256-R+G2Zlr074i2W4GaEDweK0c0q8tnzjs6M0N106WVAlg=";
-+      sha256 = "sha256-CzAARAKDBSORI/zCELEdA8VRdWXHq+sMHGPkr3wV+G8=";
-     };
-   };
- 
+Noticed by @vcunat in https://github.com/NixOS/nixpkgs/pull/546304#issuecomment-5150093742. Thanks for the report!
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548082
+base-commit: c0584ec4f2ba5b04896204e03aa3108474b7d728
