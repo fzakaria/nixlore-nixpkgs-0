@@ -1,17 +1,27 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] zensical: 0.0.43 -> 0.0.51
-Date: Sat, 01 Aug 2026 01:55:33 +0000
-Message-ID: <546393.c5148955762@nixpkgs.nixlore.dev>
-In-Reply-To: <546393@nixpkgs.nixlore.dev>
-References: <546393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readium: init at 0.10.1
+Date: Sat, 01 Aug 2026 02:04:13 +0000
+Message-ID: <546525.rc3694319688@nixpkgs.nixlore.dev>
+In-Reply-To: <546525.rc3694280235@nixpkgs.nixlore.dev>
+References: <546525@nixpkgs.nixlore.dev> <546525.rc3694280235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546393#issuecomment-5148955762
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546525#discussion_r3694319688
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason for backporting these changes is to bring the updated zensical version (with bug fixes and improvements) to the stable branch. The python library version bump is required for the latest zensical version. This is also described in the PR description. 
+> diff --git a/pkgs/by-name/re/readium/package.nix b/pkgs/by-name/re/readium/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    owner = "readium";
+> +    repo = "cli";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-D7Qpf+6qMdXWQ35zdIBZTVpT6zJEK7TVpjpLDPg+/n0=";
+> +  };
+> +  vendorHash = "sha256-Jph5NafR7PSrH2ub+85Cd/QxHPi6UyvyDJdlfsJrQNw=";
+> +
+> +  postPatch = ''
 
-Would you mind elaborating on what part of this doesn't fit the documented criteria?
+Also, you could use `versionCheckHook` to confirm this works.
