@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] srt: 1.5.5 -> 1.5.6
-Date: Sat, 01 Aug 2026 11:11:02 +0000
-Message-ID: <548043.patch.b2aab90a9cfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.aiohttp: 3.14.1 -> 3.14.2
+Date: Sat, 01 Aug 2026 11:11:03 +0000
+Message-ID: <548043.patch.fb6f0040bafd@nixpkgs.nixlore.dev>
 In-Reply-To: <548043@nixpkgs.nixlore.dev>
 References: <548043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/b2aab90a9cfcb16849ed41b5a5f8a2f8e220d194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/fb6f0040bafdb77272a8b0ab329664c3c0abc5e3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/aio-libs/aiohttp/compare/v3.14.1...v3.14.2
+
+Changelog: https://docs.aiohttp.org/en/v3.14.2/changes.html
 ---
- pkgs/by-name/sr/srt/package.nix | 4 ++--
+ pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sr/srt/package.nix b/pkgs/by-name/sr/srt/package.nix
-index d02efdc3d4e6..6dc2f322e407 100644
---- a/pkgs/by-name/sr/srt/package.nix
-+++ b/pkgs/by-name/sr/srt/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 4ba9d761e447..d06eff93da90 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -48,14 +48,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "srt";
--  version = "1.5.5";
-+  version = "1.5.6";
+ buildPythonPackage (finalAttrs: {
+   pname = "aiohttp";
+-  version = "3.14.1";
++  version = "3.14.2";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Haivision";
-     repo = "srt";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-hOkLlmtF9dKqXZTjAeBntkkg5WsmsZN6DKhyakoIF1k=";
-+    sha256 = "sha256-fdgj6URuMaem+ZVy7D8Hnf2Ev1HindevdvX0xyxCL4M=";
+     owner = "aio-libs";
+     repo = "aiohttp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OJSLv/NfVrKESZqNr51FJUzLRz7wLMRdGoNjKC5EhlI=";
++    hash = "sha256-gpAYbANSlUZoB0lATEP2N288GxlF8/GzD7bEW1AkHZw=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   postPatch = ''
