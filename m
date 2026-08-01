@@ -1,33 +1,39 @@
 From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/syncthing-relay: Support private relays
-Date: Sat, 01 Aug 2026 13:38:09 +0000
-Message-ID: <541149.rc3695713343@nixpkgs.nixlore.dev>
-In-Reply-To: <541149.rc3666977730@nixpkgs.nixlore.dev>
-References: <541149@nixpkgs.nixlore.dev> <541149.rc3666977730@nixpkgs.nixlore.dev>
+Date: Sat, 01 Aug 2026 13:41:20 +0000
+Message-ID: <541149.r4834754341@nixpkgs.nixlore.dev>
+In-Reply-To: <541149@nixpkgs.nixlore.dev>
+References: <541149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541149#discussion_r3695713343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541149#pullrequestreview-4834754341
 X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing-relay.nix b/nixos/modules/services/networking/syncthing-relay.nix
-> @@ -48,20 +60,26 @@ in
+Approved.
+
+> > I would prefer for someone with more Nixpkgs review experience to approve or reject the [`maintainers` enforcement](https://github.com/NixOS/nixpkgs/pull/541149#discussion_r3666927453). I have not tested this PR.
+>
+> You have marked your review as _Requires changes_, that means it will override any approval given by any other reviewer.
+>
 > [...]
-> +      type = types.nullOr types.port;
->        default = 22070;
->        description = ''
->          Port to listen on for serving the relay status API. This port should be
->          added to `networking.firewall.allowedTCPPorts`.
-> +
-> +        Set `statusPort` and `statusListenAddress` to `null` to disable the
-> +        status API.
+>
+> When giving reviews, you can batch them in such a way that you write your comments you think should be blocking, then submit the review as _Request changes_. Then, if you have remarks on things that shouldn't be blocking, you can write a few more comments, and then submit those as _Comment_.
+>
+> [...]
+>
+> Right now, until you mark your _Request changes_ comments as resolved, you will continue to show up as blocking the PR.
 
-> Before making the change I searched for `"{option}"` in the Nixpkgs repository and found an example of a module referring to a "local" option, [kdeconnect](https://github.com/NixOS/nixpkgs/blob/63f0192dda2d7886919057e1c2ff8b613de838e9/nixos/modules/programs/kdeconnect.nix#L14). You can check the rendered in [NixOS Search](https://search.nixos.org/options?channel=26.05&query=programs.kdeconnect.enable&type=options#show=option%253Aprograms.kdeconnect.enable).
+I was expecting new reviews to overrule previous ones. Sadly, GitHub keeps the
+"Request changes" state despite the more recent "Comment" state... Sorry for the
+confusion.
 
-The current state should be fine then.
+> I think you brought up a good point with the question of maintainers. I would also like further clarification on the syncthing-relay NixOS module maintainers. Right now no one is set as the maintainer of the module. Should the package mantainers also be set as the maintainers of the module?
+>
+> But since none of us are authorities on the subject and are just remarks on stuff we'd like more clarification on, I'd keep it as a separate comment that doesn't block the PR.
 
-> As an aside, let me know if there's a way to generate the HTML pages/documentation locally. I assume there has to be, but I must be using the wrong keywords when searching.
+LGTM.
 
-I remember using the Nixpkgs documentation implementation as reference at some point, but I forgot where it is and how to run it locally.
+Reviewed-by: trueNAHO <trueNAHO@users.noreply.github.com>
