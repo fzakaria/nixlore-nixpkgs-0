@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.homematicip: 2.13.2 -> 2.13.4
-Date: Sat, 01 Aug 2026 20:19:10 +0000
-Message-ID: <548179.r4835655674@nixpkgs.nixlore.dev>
-In-Reply-To: <548179@nixpkgs.nixlore.dev>
-References: <548179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/meilisearch: fix dumpless upgrade config field name
+Date: Sat, 01 Aug 2026 20:20:51 +0000
+Message-ID: <548169.merged.1785615651@nixpkgs.nixlore.dev>
+In-Reply-To: <548169@nixpkgs.nixlore.dev>
+References: <548169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548179#pullrequestreview-4835655674
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548169
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as deff4d7a6f4986efbdb599a7a6d170aa86a3110b.
