@@ -1,17 +1,17 @@
-From: "elliottslaughter" <elliottslaughter@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terra: 1.2.0 -> 1.2.1, llvmPackages_18 -> llvmPackages_22
-Date: Sat, 01 Aug 2026 16:52:30 +0000
-Message-ID: <546690.r4835164515@nixpkgs.nixlore.dev>
-In-Reply-To: <546690@nixpkgs.nixlore.dev>
-References: <546690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] publicsuffix-list: 0-unstable-2026-06-24 -> 0-unstable-2026-07-25
+Date: Sat, 01 Aug 2026 17:24:48 +0000
+Message-ID: <546580.r4835229508@nixpkgs.nixlore.dev>
+In-Reply-To: <546580@nixpkgs.nixlore.dev>
+References: <546580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546690#pullrequestreview-4835164515
-X-GitHub-Login: elliottslaughter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546580#pullrequestreview-4835229508
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: elliottslaughter <elliottslaughter@users.noreply.github.com>
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
