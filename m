@@ -1,40 +1,19 @@
-From: "Confused-Engineer" <Confused-Engineer@users.noreply.github.com>
+From: "fraggerfox" <fraggerfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apps2samsung: init at 2.8.2
-Date: Sat, 01 Aug 2026 00:43:52 +0000
-Message-ID: <520288.c5148661376@nixpkgs.nixlore.dev>
-In-Reply-To: <520288@nixpkgs.nixlore.dev>
-References: <520288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] annot: init at 0.19.0
+Date: Sat, 01 Aug 2026 10:43:24 +0000
+Message-ID: <520338.c5151074626@nixpkgs.nixlore.dev>
+In-Reply-To: <520338@nixpkgs.nixlore.dev>
+References: <520338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520288#issuecomment-5148661376
-X-GitHub-Login: Confused-Engineer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520338#issuecomment-5151074626
+X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-================================================================================
-PR #520288: apps2samsung: init at 2.7.1
-================================================================================
-Author: Confused-Engineer
-Branch: Confused-Engineer:init-jellyfin2samsung -> NixOS:master
-State: open
+> I would still like this to be packaged in nixpkgs and would support that getting merged. Would you reconsider adding it here?
 
-Description:
-----------------------------------------
-Adds [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung), which side-loads applications onto Samsung devices running Tizen OS — Jellyfin, Moonlight, Moonfin, Litefin, the community package catalogue and arbitrary `.wgt` files. It handles device discovery and Samsung developer certificate provisioning, so Tizen Studio or manual sideloading is not needed.
+@dwt : I would love to do this too, but I was told to move it to the `llm-agents` repository
 
-This PR previously proposed the same application under its old name, `jellyfin2samsung`. Upstream has since renamed the project to Apps2Samsung and the attribute follows; the package has also been rewritten rather than just renamed, so it is easier to review as a fresh diff than as an incremental one.
-
-## Packaging notes
-
-Upstream publishes a self-contained .NET single-file build, so this is a binary repackage (`sourceProvenance = [ binaryNativeCode ]`).
-
-**`buildFHSEnv` rather than `autoPatchelfHook`.** At runtime the application downloads the Tizen `sdb` binary from upstream's release assets and executes it. That bin
-
-... (truncated)
-----------------------------------------
-
-Files changed (2 files):
-  - maintainers/maintainer-list.nix
-  - pkgs/by-name/ap/apps2samsung/package.nix
-================================================================================
+@Lassulus : I do you mind if I restore this branch and update the package to the latest version?
