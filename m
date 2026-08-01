@@ -1,25 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipx: fix tests on Darwin
-Date: Sat, 01 Aug 2026 17:51:56 +0000
-Message-ID: <548144.rc3696227744@nixpkgs.nixlore.dev>
-In-Reply-To: <548144.patch.f6627ccab6f0@nixpkgs.nixlore.dev>
-References: <548144@nixpkgs.nixlore.dev> <548144.patch.f6627ccab6f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sage: work around gap/flint intermittent failures
+Date: Sat, 01 Aug 2026 18:01:48 +0000
+Message-ID: <548147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548144#discussion_r3696227744
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548147
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
-> @@ -131,6 +131,11 @@ buildPythonPackage (finalAttrs: {
->      "test_shared_libs_create_preserves_pip_args"
->    ];
->  
-> +  # Keep long Darwin sandbox paths from wrapping literal test output.
-> +  preCheck = ''
+Imports two patches from sagemath/sage#41954 and sagemath/sage#42611, fixing one intermittent GAP-related test failure and one almost-permafail resulting from the FLINT 3.6 upgrade (https://github.com/NixOS/nixpkgs/pull/538506#issuecomment-5085550287).
 
-```suggestion
-  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548147
+base-commit: 58cf92ddbdfde9dd116033d3c5fd3c817ad80795
