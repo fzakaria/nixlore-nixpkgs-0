@@ -1,21 +1,17 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ark: init wrapper
-Date: Wed, 29 Jul 2026 21:11:09 +0000
-Message-ID: <471079.r4812947075@nixpkgs.nixlore.dev>
-In-Reply-To: <471079@nixpkgs.nixlore.dev>
-References: <471079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xen: 4.20.4 -> 4.22.0
+Date: Sat, 01 Aug 2026 12:49:18 +0000
+Message-ID: <471250.c5151493017@nixpkgs.nixlore.dev>
+In-Reply-To: <471250@nixpkgs.nixlore.dev>
+References: <471250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471079#pullrequestreview-4812947075
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471250#issuecomment-5151493017
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Mercifully 4.22 is a minor-ish release, so no major changes were needed. They also rebased all of the XSAs so no work is needed on that end.
 
-This looks good to me and seems to work fine.
-
-[There's a comment here](https://github.com/NixOS/nixpkgs/blob/0cfaf6be452abc059d891c7083f094eb1ade5f0b/pkgs/applications/editors/jupyter-kernels/r-ark/default.nix#L4) that indicates how to override jupyter to use the ark kernel, but it's unclear to me how to add R packages easily and there's no equivalent way to do something like: `nix shell --impure --expr 'with import <nixpkgs> {}; python3.withPackages(ps: with ps; [ requests jupyter ])'` for ark. So, I think adding a wrapper would make sense here.
-
-Reviewed-by: detroyejr <detroyejr@users.noreply.github.com>
+Needs #548079
