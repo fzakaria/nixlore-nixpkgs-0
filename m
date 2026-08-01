@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.otcextensions: 0.34.3 -> 0.34.4
-Date: Fri, 31 Jul 2026 20:39:53 +0000
-Message-ID: <543094.merged.1785530393@nixpkgs.nixlore.dev>
-In-Reply-To: <543094@nixpkgs.nixlore.dev>
-References: <543094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdk-pixbuf: 2.44.6 -> 2.44.7
+Date: Sat, 01 Aug 2026 11:15:36 +0000
+Message-ID: <543060.r4834548516@nixpkgs.nixlore.dev>
+In-Reply-To: <543060@nixpkgs.nixlore.dev>
+References: <543060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543094
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543060#pullrequestreview-4834548516
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed54192b6d676fa0240f8ca2245132da2360fc4d.
+Approved.
+
+LGTM, also confirmed the patch is now in the release.
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
