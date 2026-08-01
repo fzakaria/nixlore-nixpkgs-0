@@ -1,53 +1,82 @@
-From: "aoli-al" <aoli-al@users.noreply.github.com>
+From: "aoli-al" <aoli.al@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.jdk: Remove JDK from rpath reference and fix homePath for jdk-no-jcef
-Date: Sat, 01 Aug 2026 19:20:34 +0000
-Message-ID: <548171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.jdk: Remove JDK from rpath reference and fix homePath for jdk-no-jcef
+Date: Sat, 01 Aug 2026 19:20:35 +0000
+Message-ID: <548171.patch.9389058cfa2c@nixpkgs.nixlore.dev>
+In-Reply-To: <548171@nixpkgs.nixlore.dev>
+References: <548171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548171/commits/9389058cfa2c92d14ebc588fa4d8342807fa5a0d
 X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes: #547183
-
-I tested this patch together with #546636. Since idea bundles jcef itself I'm not sure jetbrains.jdk is needed anymore.
-
-Also confirm that `nix why-depends --precise -f . jetbrains.jdk openjdk25` returns nothing.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548171
-base-commit: c20029e4857b37cd9092a6249cf80bc12f7101d2
+ pkgs/development/compilers/jetbrains-jdk/21.nix      |  1 -
+ pkgs/development/compilers/jetbrains-jdk/common.nix  | 11 ++++-------
+ pkgs/development/compilers/jetbrains-jdk/default.nix |  1 -
+ 3 files changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/compilers/jetbrains-jdk/21.nix b/pkgs/development/compilers/jetbrains-jdk/21.nix
+index 821202d6da21..55a2b5ee4d19 100644
+--- a/pkgs/development/compilers/jetbrains-jdk/21.nix
++++ b/pkgs/development/compilers/jetbrains-jdk/21.nix
+@@ -21,6 +21,5 @@ callPackage ./common.nix
+     # run `git log -1 --pretty=%ct` in jdk repo for new value on update
+     sourceDateEpoch = 1765114563;
+     srcHash = "sha256-Qmffu7p6frBoH2Zh+EiqvEoMNNBE79qfkgLSC3+XuI0=";
+-    homePath = "${jetbrains.jdk-21}/lib/openjdk";
+     jcefPackage = jetbrains.jcef-21;
+   }
+diff --git a/pkgs/development/compilers/jetbrains-jdk/common.nix b/pkgs/development/compilers/jetbrains-jdk/common.nix
+index 4a685776d46a..5c384711c3e6 100644
+--- a/pkgs/development/compilers/jetbrains-jdk/common.nix
++++ b/pkgs/development/compilers/jetbrains-jdk/common.nix
+@@ -35,7 +35,6 @@
+   build,
+   sourceDateEpoch,
+   srcHash,
+-  homePath,
+   jcefPackage ? null,
+   extraBuildPhase ? "",
+   vendorVersionString ? null,
+@@ -182,13 +181,15 @@ jdk.overrideAttrs (oldAttrs: {
+       if [ "$output" = debug ]; then continue; fi
+       LIBDIRS="$(find $(eval echo \$$output) -name \*.so\* -exec dirname {} \+ | sort -u | tr '\n' ':'):$LIBDIRS"
+     done
+-    # Add the local library paths to remove dependencies on the bootstrap
++    # Add the local library paths and drop rpath entries pointing at the
++    # boot JDK
+     for output in ${lib.concatStringsSep " " oldAttrs.outputs}; do
+       if [ "$output" = debug ]; then continue; fi
+       OUTPUTDIR=$(eval echo \$$output)
+       BINLIBS=$(find $OUTPUTDIR/bin/ -type f; find $OUTPUTDIR -name \*.so\*)
+       echo "$BINLIBS" | while read i; do
+-        patchelf --set-rpath "$LIBDIRS:$(patchelf --print-rpath "$i")" "$i" || true
++        OLD_RPATH="$(patchelf --print-rpath "$i" 2>/dev/null | tr ':' '\n' | grep -v "^${jdk}" | tr '\n' ':')" || true
++        patchelf --set-rpath "$LIBDIRS:''${OLD_RPATH%:}" "$i" || true
+       done
+     done
+   '';
+@@ -229,8 +230,4 @@ jdk.overrideAttrs (oldAttrs: {
+ 
+     broken = stdenv.hostPlatform.isDarwin;
+   };
+-
+-  passthru = oldAttrs.passthru // {
+-    home = homePath;
+-  };
+ })
+diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+index 0bd358489aa9..3ac13b17a69e 100644
+--- a/pkgs/development/compilers/jetbrains-jdk/default.nix
++++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
+@@ -40,7 +40,6 @@ callPackage ./common.nix
+     # run `git log -1 --pretty=%ct` in jdk repo for new value on update
+     sourceDateEpoch = 1780959777;
+     srcHash = "sha256-N+7D++Cxu0RGWChEWW8gtNz7E2I8qM2AFbXv4luAXto=";
+-    homePath = "${jetbrains.jdk}/lib/openjdk";
+     jcefPackage = jetbrains.jcef;
+     extraBuildPhase = ''
+       cp -r ${gtk-protocols.out} gtk-shell.xml
