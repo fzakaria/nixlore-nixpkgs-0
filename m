@@ -1,18 +1,21 @@
-From: "acuteaangle" <acuteaangle@users.noreply.github.com>
+From: "marienz" <marienz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neonmodem: 1.0.7 -> 1.1.0
-Date: Sat, 01 Aug 2026 08:41:56 +0000
-Message-ID: <547886.c5150665636@nixpkgs.nixlore.dev>
-In-Reply-To: <547886@nixpkgs.nixlore.dev>
-References: <547886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.ghostel: further ease overrideAttrs of local bumps
+Date: Sat, 01 Aug 2026 08:43:18 +0000
+Message-ID: <547999.rc3695256197@nixpkgs.nixlore.dev>
+In-Reply-To: <547999.rc3695239495@nixpkgs.nixlore.dev>
+References: <547999@nixpkgs.nixlore.dev> <547999.rc3695239495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547886#issuecomment-5150665636
-X-GitHub-Login: acuteaangle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547999#discussion_r3695256197
+X-GitHub-Login: marienz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@haansn08 
-If you use neonmodem, I encourage you to consider adding yourself to the maintainer list, assuming you both have the time and are interested.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
+> @@ -68,7 +70,8 @@ melpaBuild (finalAttrs: {
+>    };
+>  
+>    # this can be put into mkModule, but we put it here to ease user overrideAttrs
 
-It’s been a while since I’ve personally used neonmodem, and it would be ideal for someone who is actively using the program to be involved in updating and PR review.
+Done.
