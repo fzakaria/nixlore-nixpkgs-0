@@ -1,17 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.grequests: migrate to pyproject
-Date: Sat, 01 Aug 2026 16:28:36 +0000
-Message-ID: <547764.r4835103019@nixpkgs.nixlore.dev>
-In-Reply-To: <547764@nixpkgs.nixlore.dev>
-References: <547764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-forgit: 26.07.0 -> 26.08.0
+Date: Sat, 01 Aug 2026 16:28:59 +0000
+Message-ID: <547962.r4835103868@nixpkgs.nixlore.dev>
+In-Reply-To: <547962@nixpkgs.nixlore.dev>
+References: <547962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547764#pullrequestreview-4835103019
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547962#pullrequestreview-4835103868
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: deejayem <deejayem@users.noreply.github.com>
