@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtb: 6.7.1-unstable-2026-05-16 -> 6.7.1-unstable-2026-07-13
-Date: Fri, 31 Jul 2026 23:02:42 +0000
-Message-ID: <537667.merged.1785538962@nixpkgs.nixlore.dev>
-In-Reply-To: <537667@nixpkgs.nixlore.dev>
-References: <537667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bendsql: init at 0.34.2
+Date: Sat, 01 Aug 2026 12:40:42 +0000
+Message-ID: <537762.r4834666770@nixpkgs.nixlore.dev>
+In-Reply-To: <537762@nixpkgs.nixlore.dev>
+References: <537762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537667
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537762#pullrequestreview-4834666770
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb8cad38c4769a4a51b4b49e88ae19004069d8de.
+Approved.
+
+Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
