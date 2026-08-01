@@ -1,19 +1,15 @@
-From: "Renna42" <Renna42@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] truehdd: 0.4.0 -> 0.5.1
-Date: Sat, 01 Aug 2026 12:25:08 +0000
-Message-ID: <548025.r4834646646@nixpkgs.nixlore.dev>
-In-Reply-To: <548025@nixpkgs.nixlore.dev>
-References: <548025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singular: re-enable docs builds on darwin
+Date: Sat, 01 Aug 2026 12:26:59 +0000
+Message-ID: <547966.merged.1785587219@nixpkgs.nixlore.dev>
+In-Reply-To: <547966@nixpkgs.nixlore.dev>
+References: <547966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548025#pullrequestreview-4834646646
-X-GitHub-Login: Renna42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547966
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Renna42 <Renna42@users.noreply.github.com>
+Merged into master as cdfa65cedc9ea94b8b71d532201f1b1f38d2b6b3.
