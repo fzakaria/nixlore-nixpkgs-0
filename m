@@ -1,19 +1,20 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 25.09.4 -> 26.08, fix build
-Date: Sat, 01 Aug 2026 13:28:52 +0000
-Message-ID: <545869.r4834736341@nixpkgs.nixlore.dev>
-In-Reply-To: <545869@nixpkgs.nixlore.dev>
-References: <545869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.15.11 -> 0.17.3
+Date: Sat, 01 Aug 2026 13:48:12 +0000
+Message-ID: <545626.c5151699199@nixpkgs.nixlore.dev>
+In-Reply-To: <545626@nixpkgs.nixlore.dev>
+References: <545626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545869#pullrequestreview-4834736341
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545626#issuecomment-5151699199
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+changelog: https://github.com/modrinth/code/releases/tag/v0.16.1
+diff: https://github.com/modrinth/code/compare/v0.15.11...v0.16.1
 
-Works beautifully.
+Changes LGTM. `modrinth-app` builds fine with the changes rebased onto the latest `master`.
 
-Reviewed-by: haansn08 <haansn08@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
