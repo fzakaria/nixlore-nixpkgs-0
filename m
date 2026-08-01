@@ -1,27 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readium: init at 0.10.1
-Date: Sat, 01 Aug 2026 02:04:13 +0000
-Message-ID: <546525.rc3694319688@nixpkgs.nixlore.dev>
-In-Reply-To: <546525.rc3694280235@nixpkgs.nixlore.dev>
-References: <546525@nixpkgs.nixlore.dev> <546525.rc3694280235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport staging-nixos-26.05] bind: 9.20.23 -> 9.20.26, fix tests, enable structuredAttrs, adopt
+Date: Sat, 01 Aug 2026 05:44:08 +0000
+Message-ID: <546392.merged.1785563048@nixpkgs.nixlore.dev>
+In-Reply-To: <546392@nixpkgs.nixlore.dev>
+References: <546392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546525#discussion_r3694319688
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546392
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/readium/package.nix b/pkgs/by-name/re/readium/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    owner = "readium";
-> +    repo = "cli";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-D7Qpf+6qMdXWQ35zdIBZTVpT6zJEK7TVpjpLDPg+/n0=";
-> +  };
-> +  vendorHash = "sha256-Jph5NafR7PSrH2ub+85Cd/QxHPi6UyvyDJdlfsJrQNw=";
-> +
-> +  postPatch = ''
-
-Also, you could use `versionCheckHook` to confirm this works.
+Merged into staging-nixos-26.05 as 9a3017a927c188444afa46bfeeeec9b286b3f066.
