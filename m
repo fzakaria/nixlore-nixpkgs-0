@@ -1,42 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python3Packages.aiohttp: 3.14.1 -> 3.14.2
-Date: Sat, 01 Aug 2026 11:11:03 +0000
-Message-ID: <548043.patch.fb6f0040bafd@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] netpbm: 11.15.1 -> 11.15.3
+Date: Sat, 01 Aug 2026 11:11:04 +0000
+Message-ID: <548043.patch.ca13224dfbe8@nixpkgs.nixlore.dev>
 In-Reply-To: <548043@nixpkgs.nixlore.dev>
 References: <548043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/fb6f0040bafdb77272a8b0ab329664c3c0abc5e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/ca13224dfbe825588a167658fecab2524be513d8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/aiohttp/compare/v3.14.1...v3.14.2
-
-Changelog: https://docs.aiohttp.org/en/v3.14.2/changes.html
 ---
- pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/netpbm/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index 4ba9d761e447..d06eff93da90 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -48,14 +48,14 @@
+diff --git a/pkgs/by-name/ne/netpbm/package.nix b/pkgs/by-name/ne/netpbm/package.nix
+index 4d338fb84d4c..99e5e3b373ed 100644
+--- a/pkgs/by-name/ne/netpbm/package.nix
++++ b/pkgs/by-name/ne/netpbm/package.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Determine version and revision from:
+   # https://sourceforge.net/p/netpbm/code/HEAD/log/?path=/advanced
+   pname = "netpbm";
+-  version = "11.15.1";
++  version = "11.15.3";
  
- buildPythonPackage (finalAttrs: {
-   pname = "aiohttp";
--  version = "3.14.1";
-+  version = "3.14.2";
-   pyproject = true;
+   outputs = [
+     "bin"
+@@ -31,8 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "aiohttp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OJSLv/NfVrKESZqNr51FJUzLRz7wLMRdGoNjKC5EhlI=";
-+    hash = "sha256-gpAYbANSlUZoB0lATEP2N288GxlF8/GzD7bEW1AkHZw=";
+   src = fetchsvn {
+     url = "https://svn.code.sf.net/p/netpbm/code/advanced";
+-    rev = "5227";
+-    sha256 = "sha256-Lr02cu7OAPv+wjKjPkA0wyZ0VvurUuCf5IJXjmCAE0I=";
++    rev = "5264";
++    sha256 = "sha256-5G2OitW25ZNsdBcVkKfLpFJWjTm9VcB3ca0QllOSugI=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
