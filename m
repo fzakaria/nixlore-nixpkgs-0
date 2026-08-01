@@ -1,13 +1,13 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] installIconsHook: init
-Date: Sat, 01 Aug 2026 04:18:12 +0000
-Message-ID: <527753.rc3694592146@nixpkgs.nixlore.dev>
-In-Reply-To: <527753.patch.0d78c137dccc@nixpkgs.nixlore.dev>
-References: <527753@nixpkgs.nixlore.dev> <527753.patch.0d78c137dccc@nixpkgs.nixlore.dev>
+Date: Sat, 01 Aug 2026 05:48:13 +0000
+Message-ID: <527753.rc3694739483@nixpkgs.nixlore.dev>
+In-Reply-To: <527753.rc3694592146@nixpkgs.nixlore.dev>
+References: <527753@nixpkgs.nixlore.dev> <527753.rc3694592146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527753#discussion_r3694592146
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527753#discussion_r3694739483
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  local -ra RASTER_SIZES=(
 > +    "8x8"
 
-I dont think this size is in Freedesktop standard.
-
-```suggestion
-```
+I don't want to bikeshed the exact icons sizes any longer, as far as I know there is no Standard List of Icon Sizes anywhere.
