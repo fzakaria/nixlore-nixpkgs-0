@@ -1,30 +1,30 @@
 From: "Vinicius Deolindo" <git@vini.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] jujutsu: add `nushell` completions
-Date: Sat, 01 Aug 2026 00:44:55 +0000
-Message-ID: <547941.patch.9b344f1e9488@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] starship: add `nushell` completions
+Date: Sat, 01 Aug 2026 00:44:56 +0000
+Message-ID: <547941.patch.81f9bba8b09f@nixpkgs.nixlore.dev>
 In-Reply-To: <547941@nixpkgs.nixlore.dev>
 References: <547941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547941/commits/9b344f1e9488e3f5c0d5f535c0a1e84009df4422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547941/commits/81f9bba8b09f66044be8a5c05612e237636b1766
 X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ju/jujutsu/package.nix | 1 +
+ pkgs/by-name/st/starship/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ju/jujutsu/package.nix b/pkgs/by-name/ju/jujutsu/package.nix
-index c8da060e028f..6fcc3e67be88 100644
---- a/pkgs/by-name/ju/jujutsu/package.nix
-+++ b/pkgs/by-name/ju/jujutsu/package.nix
-@@ -69,6 +69,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       installShellCompletion --cmd jj \
-         --bash <(COMPLETE=bash ${jj}) \
-         --fish <(COMPLETE=fish ${jj}) \
-+        --nushell <(${jj} util completion nushell) \
-         --zsh <(COMPLETE=zsh ${jj})
-     '';
- 
+diff --git a/pkgs/by-name/st/starship/package.nix b/pkgs/by-name/st/starship/package.nix
+index 877f887a9569..d24d03b9a61d 100644
+--- a/pkgs/by-name/st/starship/package.nix
++++ b/pkgs/by-name/st/starship/package.nix
+@@ -43,6 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       installShellCompletion --cmd starship \
+         --bash <(${emulator} $out/bin/starship completions bash) \
+         --fish <(${emulator} $out/bin/starship completions fish) \
++        --nushell <(${emulator} $out/bin/starship completions nushell) \
+         --zsh <(${emulator} $out/bin/starship completions zsh)
+     ''
+   );
