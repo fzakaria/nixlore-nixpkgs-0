@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] gn: enable strictDeps and __structuredAttrs
-Date: Sat, 01 Aug 2026 20:46:02 +0000
-Message-ID: <548200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gn: enable strictDeps and __structuredAttrs
+Date: Sat, 01 Aug 2026 20:46:03 +0000
+Message-ID: <548200.patch.e6d03305e955@nixpkgs.nixlore.dev>
+In-Reply-To: <548200@nixpkgs.nixlore.dev>
+References: <548200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548200/commits/e6d03305e955968d9ccba419cbd654371911d859
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #548014.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+(cherry picked from commit f048aa98ac4b8aa747f7e4fe3bd87c3e13af4fda)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548200
-base-commit: 8101296a21d27f44b7d92428a872643a0c7b5753
+ pkgs/by-name/gn/gn/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/gn/gn/package.nix b/pkgs/by-name/gn/gn/package.nix
+index 66f02fcc542a..27ad2436fb53 100644
+--- a/pkgs/by-name/gn/gn/package.nix
++++ b/pkgs/by-name/gn/gn/package.nix
+@@ -36,6 +36,9 @@ stdenv.mkDerivation {
+     '';
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     ninja
+     python3
