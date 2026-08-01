@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poppler: 26.06.0 -> 26.09.0
-Date: Sat, 01 Aug 2026 21:41:40 +0000
-Message-ID: <548228.reopened.1785620500@nixpkgs.nixlore.dev>
-In-Reply-To: <548228@nixpkgs.nixlore.dev>
-References: <548228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple64-netplay-server: 2025.03.1 -> 1.0.39, renamed to gopher64-netplay-server
+Date: Sat, 01 Aug 2026 21:43:17 +0000
+Message-ID: <548174.r4835842234@nixpkgs.nixlore.dev>
+In-Reply-To: <548174@nixpkgs.nixlore.dev>
+References: <548174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548228
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548174#pullrequestreview-4835842234
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+LGTM
+
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
