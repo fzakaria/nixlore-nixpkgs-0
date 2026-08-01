@@ -1,42 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocsinventory-agent: 2.10.4 -> 2.10.5
-Date: Sat, 01 Aug 2026 20:51:50 +0000
-Message-ID: <548198.c5153383442@nixpkgs.nixlore.dev>
-In-Reply-To: <548198@nixpkgs.nixlore.dev>
-References: <548198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mumble: 1.5.901 -> 1.5.915
+Date: Sat, 01 Aug 2026 20:52:53 +0000
+Message-ID: <548204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548198#issuecomment-5153383442
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548204
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #546245.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 548198`
-Commit: [`04ff1147619056d515301b6be4ce8fba35dd40cd`](https://github.com/NixOS/nixpkgs/commit/04ff1147619056d515301b6be4ce8fba35dd40cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/04ff1147619056d515301b6be4ce8fba35dd40cd..pull/548198/head))
-Merge: [`c1ed1bcb28a55b62022cc21edec2788ff70de338`](https://github.com/NixOS/nixpkgs/commit/c1ed1bcb28a55b62022cc21edec2788ff70de338)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @anthonyroussel (220084)
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/30717754595/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- ocsinventory-agent
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ocsinventory-agent
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- ocsinventory-agent
+GitHub: https://github.com/NixOS/nixpkgs/pull/548204
+base-commit: 013224f8f27228dc691a5732b3e6a4cb5e1bb927
