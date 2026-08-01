@@ -1,51 +1,30 @@
-From: "KangaZero" <samuelyongw@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zvm: 0.8.22 -> 0.8.27
-Date: Sat, 01 Aug 2026 14:16:18 +0000
-Message-ID: <548098.patch.907cf345942e@nixpkgs.nixlore.dev>
-In-Reply-To: <548098@nixpkgs.nixlore.dev>
-References: <548098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] etcd_3_5: 3.5.32 -> 3.5.33
+Date: Sat, 01 Aug 2026 14:17:22 +0000
+Message-ID: <548094.c5151810349@nixpkgs.nixlore.dev>
+In-Reply-To: <548094@nixpkgs.nixlore.dev>
+References: <548094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548098/commits/907cf345942efa5d237a902aff9aa24bf93e7a84
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548094#issuecomment-5151810349
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Variable `meta.VERSION` that outputs the version to binary is lagging
-behind at `v0.8.25` instead of `v0.8.27` (this has since been corrected
-on `master` in  https://github.com/tristanisham/zvm/commit/4bac2bd7e9dcd9b9d56e9dd2add59f9f9313f675)
-postPatch added to satisfy `versionCheckHook`
----
- pkgs/by-name/zv/zvm/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+@dtomvan wants to merge this PR.
 
-diff --git a/pkgs/by-name/zv/zvm/package.nix b/pkgs/by-name/zv/zvm/package.nix
-index 61b2e5ef32cc..0b6b5d84e00e 100644
---- a/pkgs/by-name/zv/zvm/package.nix
-+++ b/pkgs/by-name/zv/zvm/package.nix
-@@ -8,17 +8,22 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "zvm";
--  version = "0.8.22";
-+  version = "0.8.27";
- 
-   src = fetchFromGitHub {
-     owner = "tristanisham";
-     repo = "zvm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uKn4ysaNuvWpV4fhrpm7pdS61pQJTYr6WfIhBzTfNT8=";
-+    hash = "sha256-NDkvTghdqabfzzXSyxYHZj67u+upY0WfLOAO5DWAZ3s=";
-   };
- 
-   vendorHash = "sha256-kJrCUxzbpyxEUF9UQeAI28tWKA+T7zT1DBI1wf3pjjM=";
- 
-+  postPatch = ''
-+    substituteInPlace cli/meta/version.go \
-+      --replace-fail 'VERSION = "v0.8.25"' 'VERSION = "v${finalAttrs.version}"'
-+  '';
-+
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dtomvan is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
