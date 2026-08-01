@@ -1,17 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goupile: 3.12.5 -> 3.12.6
-Date: Sat, 01 Aug 2026 18:58:53 +0000
-Message-ID: <548133.c5152928625@nixpkgs.nixlore.dev>
-In-Reply-To: <548133@nixpkgs.nixlore.dev>
-References: <548133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microscheme: 0.9.3 -> 0.9.4
+Date: Sat, 01 Aug 2026 18:59:07 +0000
+Message-ID: <548087.c5152929443@nixpkgs.nixlore.dev>
+In-Reply-To: <548087@nixpkgs.nixlore.dev>
+References: <548087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548133#issuecomment-5152928625
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548087#issuecomment-5152929443
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos test fixed in https://github.com/NixOS/nixpkgs/pull/548160.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548087`
+Commit: `a93ccd86427c1cc28d7c668ed246032903bf1f6e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- microscheme
