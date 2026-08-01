@@ -1,23 +1,36 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipx: fix tests on Darwin
+Subject: [PATCH 1/1] qemu: 11.0.2 -> 11.0.3
 Date: Sat, 01 Aug 2026 18:25:15 +0000
-Message-ID: <548144.rc3696306008@nixpkgs.nixlore.dev>
-In-Reply-To: <548144.rc3696227744@nixpkgs.nixlore.dev>
-References: <548144@nixpkgs.nixlore.dev> <548144.rc3696227744@nixpkgs.nixlore.dev>
+Message-ID: <548155.patch.f5eadaa557e1@nixpkgs.nixlore.dev>
+In-Reply-To: <548155@nixpkgs.nixlore.dev>
+References: <548155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548144#discussion_r3696306008
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548155/commits/f5eadaa557e155abf6f66727a6d0f2c2d65044ef
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
-> @@ -131,6 +131,11 @@ buildPythonPackage (finalAttrs: {
->      "test_shared_libs_create_preserves_pip_args"
->    ];
->  
-> +  # Keep long Darwin sandbox paths from wrapping literal test output.
-> +  preCheck = ''
+---
+ pkgs/by-name/qe/qemu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Thanks for the suggestion!
+diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
+index 77fbe5ede54a..07d48b46c34c 100644
+--- a/pkgs/by-name/qe/qemu/package.nix
++++ b/pkgs/by-name/qe/qemu/package.nix
+@@ -143,11 +143,11 @@ stdenv.mkDerivation (finalAttrs: {
+     + lib.optionalString nixosTestRunner "-for-vm-tests"
+     + lib.optionalString toolsOnly "-utils"
+     + lib.optionalString userOnly "-user";
+-  version = "11.0.2";
++  version = "11.0.3";
+ 
+   src = fetchurl {
+     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-N0X26oji6H/g3IOLKx1OCncL9I4BodWhhoQqH/92zPU=";
++    hash = "sha256-2l/P/DJ2KCBWi4KO1DCnKIZNNNULbS8wNYWXdgy7BSM=";
+   };
+ 
+   depsBuildBuild = [
