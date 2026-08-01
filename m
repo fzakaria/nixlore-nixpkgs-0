@@ -1,53 +1,68 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.05] gssdp_1_6: 1.6.4 -> 1.6.6, gupnp_1_6: 1.6.9 -> 1.6.10
-Date: Sat, 01 Aug 2026 13:05:50 +0000
-Message-ID: <548085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gssdp_1_6: 1.6.4 -> 1.6.5, gupnp_1_6: 1.6.9 -> 1.6.10
+Date: Sat, 01 Aug 2026 13:05:51 +0000
+Message-ID: <548085.patch.01d6368f098b@nixpkgs.nixlore.dev>
+In-Reply-To: <548085@nixpkgs.nixlore.dev>
+References: <548085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548085/commits/01d6368f098bd2240b1765fad6ef78ed14277791
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport as part of the GNOME 50.3 update which includes gssdp_1_6 to 1.6.6
+Changes:
+- https://gitlab.gnome.org/GNOME/gssdp/-/blob/gssdp-1.6.5/NEWS?ref_type=tags
+- https://gitlab.gnome.org/GNOME/gupnp/-/blob/gupnp-1.6.10/NEWS?ref_type=tags
 
-Backports:
-- #525344
-- #536262
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit bec5224047e5eea5ec52f7ef11c9d7c391f78cb2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548085
-base-commit: 8101296a21d27f44b7d92428a872643a0c7b5753
+ pkgs/by-name/gs/gssdp_1_6/package.nix | 4 ++--
+ pkgs/by-name/gu/gupnp_1_6/package.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/gs/gssdp_1_6/package.nix b/pkgs/by-name/gs/gssdp_1_6/package.nix
+index b4d8daba12c1..a25d7c8f1547 100644
+--- a/pkgs/by-name/gs/gssdp_1_6/package.nix
++++ b/pkgs/by-name/gs/gssdp_1_6/package.nix
+@@ -17,7 +17,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gssdp";
+-  version = "1.6.4";
++  version = "1.6.5";
+ 
+   outputs = [
+     "out"
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gssdp/${lib.versions.majorMinor finalAttrs.version}/gssdp-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-/5f9+39WHT5oE7T2ohRSWefC7/Q8wOY/P9Ax0LYmYDI=";
++    hash = "sha256-NP2CTDbvn1dVlNVXJyhBLduMUi9ga2yRPvi1qACq/E4=";
+   };
+ 
+   depsBuildBuild = [
+diff --git a/pkgs/by-name/gu/gupnp_1_6/package.nix b/pkgs/by-name/gu/gupnp_1_6/package.nix
+index f9c9c50a629c..357eff882818 100644
+--- a/pkgs/by-name/gu/gupnp_1_6/package.nix
++++ b/pkgs/by-name/gu/gupnp_1_6/package.nix
+@@ -17,7 +17,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gupnp";
+-  version = "1.6.9";
++  version = "1.6.10";
+ 
+   outputs = [
+     "out"
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor finalAttrs.version}/gupnp-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Lttu42E1WOYvU4c1NoruJxUbfgnU4uLFFgaDPagBhps=";
++    hash = "sha256-oe4Ht7Emc8Mtf8c8oVilDBpNxpqzW2XpTSTTish1NF4=";
+   };
+ 
+   depsBuildBuild = [
