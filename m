@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshamble: 0.3.9 -> 0.3.10
-Date: Sat, 01 Aug 2026 11:35:08 +0000
-Message-ID: <548054.patch.8da973827ef6@nixpkgs.nixlore.dev>
-In-Reply-To: <548054@nixpkgs.nixlore.dev>
-References: <548054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 3.13.10 -> 3.14.7
+Date: Sat, 01 Aug 2026 11:35:55 +0000
+Message-ID: <548051.c5151246315@nixpkgs.nixlore.dev>
+In-Reply-To: <548051@nixpkgs.nixlore.dev>
+References: <548051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548054/commits/8da973827ef660b407ffffb229639fd02d876ee6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548051#issuecomment-5151246315
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/sshamble/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@qweered wants to merge this PR.
 
-diff --git a/pkgs/by-name/ss/sshamble/package.nix b/pkgs/by-name/ss/sshamble/package.nix
-index b42a2989fa20..9f89911ab9b3 100644
---- a/pkgs/by-name/ss/sshamble/package.nix
-+++ b/pkgs/by-name/ss/sshamble/package.nix
-@@ -9,16 +9,16 @@ buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "sshamble";
--  version = "0.3.9";
-+  version = "0.3.10";
- 
-   src = fetchFromGitHub {
-     owner = "runZeroInc";
-     repo = "sshamble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-304OXnCBBPyK7txmnvrkOCu4cfTSSiTpZZh6vOUSufc=";
-+    hash = "sha256-ptZePWmFIqBftD+QVy9zPatRThxEOCZwk59eVNDFMn0=";
-   };
- 
--  vendorHash = "sha256-uVef5OvCYCZvVfWMh0JTYIN5cokqslvQvYoWHHxtd5g=";
-+  vendorHash = "sha256-plPV8JZHq2i4Lp1BI5vakOxr9VQJc8MIq8gm3hVTndw=";
- 
-   # Disabled because tests rely on network requests
-   disabledTests = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: qweered is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qweered is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
