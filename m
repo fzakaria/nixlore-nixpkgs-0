@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-enhance: 0.6.1 -> 0.7.0
-Date: Sat, 01 Aug 2026 15:41:53 +0000
-Message-ID: <548115.patch.acfd68005db1@nixpkgs.nixlore.dev>
-In-Reply-To: <548115@nixpkgs.nixlore.dev>
-References: <548115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] buf: 1.71.0 -> 1.72.0
+Date: Sat, 01 Aug 2026 15:46:36 +0000
+Message-ID: <548086.c5152152311@nixpkgs.nixlore.dev>
+In-Reply-To: <548086@nixpkgs.nixlore.dev>
+References: <548086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548115/commits/acfd68005db1e3a67ef758140a4d61f88e2fc7e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548086#issuecomment-5152152311
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-enhance/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/by-name/gh/gh-enhance/package.nix b/pkgs/by-name/gh/gh-enhance/package.nix
-index 6863d5fa82b8..2650cbc8dc2b 100644
---- a/pkgs/by-name/gh/gh-enhance/package.nix
-+++ b/pkgs/by-name/gh/gh-enhance/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "gh-enhance";
--  version = "0.6.1";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "dlvhdr";
-     repo = "gh-enhance";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-sfTAhrZZPUOAyltlblDIgd/pKMSdugXQqCZ0fBqMcQM=";
-+    hash = "sha256-jNOrBmB7hf/Poa8PqlU48DFk2FOzRJseLllmrflQR2M=";
-   };
- 
-   vendorHash = "sha256-us25CXQC3cd3BTa+wOYArbBiMtwkgpfeCQoD3S7+3rU=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
