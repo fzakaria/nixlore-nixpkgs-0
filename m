@@ -1,17 +1,15 @@
-From: "dunxen" <dunxen@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librevna: fix missing launcher and taskbar icons
-Date: Sat, 01 Aug 2026 15:09:54 +0000
-Message-ID: <548088.c5152008087@nixpkgs.nixlore.dev>
-In-Reply-To: <548088@nixpkgs.nixlore.dev>
-References: <548088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] maintainers: add yarn
+Date: Sat, 01 Aug 2026 15:10:40 +0000
+Message-ID: <548091.c5152010952@nixpkgs.nixlore.dev>
+In-Reply-To: <548091@nixpkgs.nixlore.dev>
+References: <548091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548088#issuecomment-5152008087
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548091#issuecomment-5152010952
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks reasonable to me, but I don't have desktop environment that would use this installed .png
-
-I use COSMIC DE and it uses it. I would appreciate if someone who has another environment could check for any possible regression 🙏
+Is there a reason to backport new maintainers?
