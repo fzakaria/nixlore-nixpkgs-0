@@ -1,49 +1,42 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [release-26.05] signal-desktop: use newer gn and 8.18.0 -> 8.21.0
-Date: Sat, 01 Aug 2026 08:40:33 +0000
-Message-ID: <548010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gn_0-unstable-2026-05-27: init at 0-unstable-2026-05-27
+Date: Sat, 01 Aug 2026 08:40:34 +0000
+Message-ID: <548010.patch.fa48379b2d96@nixpkgs.nixlore.dev>
+In-Reply-To: <548010@nixpkgs.nixlore.dev>
+References: <548010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548010/commits/fa48379b2d9655495e3951950cc6819e2b9904ff
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/547821
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: This is the default version on master
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548010
-base-commit: a47f6c5f833d65046b6963c7e39d10c43c427f97
+ pkgs/top-level/all-packages.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e96792778a8..e6af3ea3b481 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5066,6 +5066,17 @@ with pkgs;
+ 
+   ansible-builder = with python3Packages; toPythonApplication ansible-builder;
+ 
++  gn_0-unstable-2026-05-27 =
++    (gn.override {
++      version = "0-unstable-2026-05-27";
++      rev = "3357c4f51b1a9e676378c695dd9c7e9911c35ee6";
++      hash = "sha256-/1A+DkzAQj2zGPe/A/G0Z3VrYJXUxq4Hd/+d/o5p3G8=";
++    }).overrideAttrs
++      {
++        strictDeps = true;
++        __structuredAttrs = true;
++      };
++
+   ### DEVELOPMENT / TOOLS / LANGUAGE-SERVERS
+ 
+   inherit (callPackages ../development/tools/language-servers/nixd { }) nixf nixt nixd;
