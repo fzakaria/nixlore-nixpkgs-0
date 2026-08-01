@@ -1,59 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.shtab: 1.8.0 -> 1.9.2
-Date: Sat, 01 Aug 2026 20:58:07 +0000
-Message-ID: <548206.patch.e094ca39fc1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos-rebuild-ng: add fish shell completions
+Date: Sat, 01 Aug 2026 20:58:08 +0000
+Message-ID: <548206.patch.29b1413af9f8@nixpkgs.nixlore.dev>
 In-Reply-To: <548206@nixpkgs.nixlore.dev>
 References: <548206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548206/commits/e094ca39fc1e34f0d44035e33afadeb7ff86d6bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548206/commits/29b1413af9f814839f89f19cbe623ec7024f15de
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tqdm/shtab/releases/tag/v1.8.1
-https://github.com/tqdm/shtab/releases/tag/v1.8.2
-https://github.com/tqdm/shtab/releases/tag/v1.9.0
-https://github.com/tqdm/shtab/releases/tag/v1.9.1
-https://github.com/tqdm/shtab/releases/tag/v1.9.2
 ---
- pkgs/development/python-modules/shtab/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/ni/nixos-rebuild-ng/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/shtab/default.nix b/pkgs/development/python-modules/shtab/default.nix
-index d239d5d40837..605f1b5d8138 100644
---- a/pkgs/development/python-modules/shtab/default.nix
-+++ b/pkgs/development/python-modules/shtab/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+index 8112f3d867f8..6abad34892bb 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+@@ -55,6 +55,7 @@ python3Packages.buildPythonApplication rec {
  
- buildPythonPackage (finalAttrs: {
-   pname = "shtab";
--  version = "1.8.0";
-+  version = "1.9.2";
-   pyproject = true;
+     installShellCompletion --cmd ${executable} \
+       --bash <(shtab --shell bash nixos_rebuild.get_main_parser) \
++      --fish <(shtab --shell fish nixos_rebuild.get_main_parser) \
+       --zsh <(shtab --shell zsh nixos_rebuild.get_main_parser)
+   '';
  
-   src = fetchFromGitHub {
--    owner = "iterative";
-+    owner = "tqdm";
-     repo = "shtab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VK3+JLb9Lh+YHixMa1Hjm5bYJ9vSmMPIkN6c3DeHDo8=";
-+    hash = "sha256-+9M0IfiD5CJcg4AHqCfq1UON/E63etwzvx7Gc82H0PE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,10 +37,10 @@ buildPythonPackage (finalAttrs: {
-   pythonImportsCheck = [ "shtab" ];
- 
-   meta = {
--    description = "Module for shell tab completion of Python CLI applications";
-+    description = "Automagic shell tab completion for Python CLI applications";
-     mainProgram = "shtab";
--    homepage = "https://docs.iterative.ai/shtab/";
--    changelog = "https://github.com/iterative/shtab/releases/tag/${finalAttrs.src.tag}";
-+    homepage = "https://tqdm.github.io/shtab/";
-+    changelog = "https://github.com/tqdm/shtab/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
