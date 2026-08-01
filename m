@@ -1,49 +1,51 @@
-From: "shaunren" <shaunren@users.noreply.github.com>
+From: "Shaun Ren" <shaun@sren.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinyauth: 5.1.2 -> 5.1.3
-Date: Sat, 01 Aug 2026 04:47:15 +0000
-Message-ID: <547971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinyauth: 5.1.2 -> 5.1.3
+Date: Sat, 01 Aug 2026 04:47:16 +0000
+Message-ID: <547971.patch.a8d30d27d4fe@nixpkgs.nixlore.dev>
+In-Reply-To: <547971@nixpkgs.nixlore.dev>
+References: <547971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547971/commits/a8d30d27d4fec28159d103098e0cdd82bca8d3db
 X-GitHub-Login: shaunren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tinyauthapp/tinyauth/releases/tag/v5.1.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547971
-base-commit: f94d7021572dbff2b7cfb099643dc247a80e855b
+ pkgs/by-name/ti/tinyauth/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tinyauth/package.nix b/pkgs/by-name/ti/tinyauth/package.nix
+index bf4157ff0072..c642d52c1891 100644
+--- a/pkgs/by-name/ti/tinyauth/package.nix
++++ b/pkgs/by-name/ti/tinyauth/package.nix
+@@ -14,16 +14,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "tinyauth";
+-  version = "5.1.2";
++  version = "5.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "tinyauthapp";
+     repo = "tinyauth";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-L19CTiEMqyc8f0IyLFzCBnRruZfzGbCeDtvgsWzKVjI=";
++    hash = "sha256-bxGKSGmVt8lv3/yDd1HG+/MJ90cZmvUOm++As9Nai3A=";
+   };
+ 
+-  vendorHash = "sha256-qugLh2PGdKF63/3flVHLAwbvbSJh/lpvDpcNQqz1HZM=";
++  vendorHash = "sha256-iuRLcspVUBgs7cA+k5jCWb/XddaKA7c2Ffke8ByD4No=";
+ 
+   subPackages = [ "cmd/tinyauth" ];
+ 
+@@ -55,7 +55,7 @@ buildGoModule (finalAttrs: {
+       sourceRoot = "${finalAttrs.src.name}/frontend";
+       pnpm = pnpm_11;
+       fetcherVersion = 4;
+-      hash = "sha256-f42uvVccZ6/sMIpVLycqEXW08R5jkaE5V15CItSbN9o=";
++      hash = "sha256-tgF+jG+QU7dLWaEs/yB1PyXylJ+fmCPYt33nLOJcRW0=";
+     };
+ 
+     pnpmRoot = "frontend";
