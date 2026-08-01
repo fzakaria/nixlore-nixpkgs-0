@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vorta: 0.11.0 -> 0.11.5
-Date: Fri, 31 Jul 2026 16:36:12 +0000
-Message-ID: <538979.merged.1785515772@nixpkgs.nixlore.dev>
-In-Reply-To: <538979@nixpkgs.nixlore.dev>
-References: <538979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.wrappers: Fix loop condition to include last_cap
+Date: Sat, 01 Aug 2026 14:54:01 +0000
+Message-ID: <538872.r4834874569@nixpkgs.nixlore.dev>
+In-Reply-To: <538872@nixpkgs.nixlore.dev>
+References: <538872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538979
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538872#pullrequestreview-4834874569
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88b97a4204fc259e9f13d1b708374af2bbf8d202.
+Approved.
+
+Reviewed-by: edef1c <edef1c@users.noreply.github.com>
