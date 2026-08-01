@@ -1,63 +1,15 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] thrift: fix cross build
-Date: Sat, 01 Aug 2026 11:10:53 +0000
-Message-ID: <548043.patch.5cf2644c4f84@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] Merge staging-next into staging
+Date: Sat, 01 Aug 2026 11:10:54 +0000
+Message-ID: <548043.patch.5f6ddcdf15a6@nixpkgs.nixlore.dev>
 In-Reply-To: <548043@nixpkgs.nixlore.dev>
 References: <548043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/5cf2644c4f842a634750bf2c2b49c74ab2e8f5f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/5f6ddcdf15a6ab552b985fc4613383e338e52538
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thrift/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/th/thrift/package.nix b/pkgs/by-name/th/thrift/package.nix
-index a15e63e7a8c5..f8b400534acd 100644
---- a/pkgs/by-name/th/thrift/package.nix
-+++ b/pkgs/by-name/th/thrift/package.nix
-@@ -12,6 +12,7 @@
-   bison,
-   flex,
-   ctestCheckHook,
-+  buildPackages,
-   static ? stdenv.hostPlatform.isStatic,
- }:
- 
-@@ -26,6 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-gGAO+D0A/hEoHMm6OvRBc1Mks9y52kfd0q/Sg96pdW4=";
-   };
- 
-+  postPatch = lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
-+    # Compiling the tests doesn't work for cross builds.
-+    substituteInPlace lib/py/CMakeLists.txt \
-+      --replace-fail 'COMMAND ''${THRIFT_COMPILER} --gen py test/test_thrift_file/TestServer.thrift' ""
-+  '';
-+
-   # Workaround to make the Python wrapper not drop this package:
-   # pythonFull.buildEnv.override { extraLibs = [ thrift ]; }
-   pythonPath = [ ];
-@@ -35,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     flex
-     pkg-config
--    (python3.withPackages (
-+    (buildPackages.python3.withPackages (
-       ps:
-       with ps;
-       [
-@@ -74,7 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # FIXME: Fails to link in static mode with undefined reference to
-     # `boost::unit_test::unit_test_main(bool (*)(), int, char**)'
--    (lib.cmakeBool "BUILD_TESTING" (!static))
-+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
-+    # Building tutorials requires running thrift.
-+    (lib.cmakeBool "BUILD_TUTORIALS" (stdenv.buildPlatform.canExecute stdenv.hostPlatform))
-   ];
- 
-   disabledTests = [
+[nixlore: commit 5f6ddcdf15a6ab552b985fc4613383e338e52538 is a merge and has no patch of its own.]
