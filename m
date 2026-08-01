@@ -1,25 +1,33 @@
-From: "teatwig" <teatwig@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-monitor: enable GPU monitoring
-Date: Fri, 31 Jul 2026 23:58:44 +0000
-Message-ID: <547684.rc3694003776@nixpkgs.nixlore.dev>
-In-Reply-To: <547684.rc3693689250@nixpkgs.nixlore.dev>
-References: <547684@nixpkgs.nixlore.dev> <547684.rc3693689250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] banjorecomp: 1.0.1 -> 1.0.2
+Date: Sat, 01 Aug 2026 00:01:31 +0000
+Message-ID: <547917.r4832914961@nixpkgs.nixlore.dev>
+In-Reply-To: <547917@nixpkgs.nixlore.dev>
+References: <547917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547684#discussion_r3694003776
-X-GitHub-Login: teatwig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547917#pullrequestreview-4832914961
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-monitor/package.nix b/pkgs/by-name/co/cosmic-monitor/package.nix
-> @@ -30,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      just
->      libcosmicAppHook
->      rustPlatform.bindgenHook
-> +    autoAddDriverRunpath # for GPU monitoring
+Approved.
 
-That was also my conclusion when investigation how to solve this. 
-Most packages with `cudaSupport` also add some nvidia specific package, which is not required here. 
+https://github.com/user-attachments/assets/64b072af-4709-4f7c-b1ff-5d3abd754989
 
-So while this is only required for nvidia GPUs (I assume?), the solution itself is more of a "this application reads GPU stats, so we should add the driver."
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547917`
+Commit: `d10c5164c0ae88007754ffeecd02a531ceb8f691`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- banjorecomp
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
