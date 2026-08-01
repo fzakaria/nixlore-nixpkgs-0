@@ -1,53 +1,135 @@
-From: "nirvdrum" <nirvdrum@users.noreply.github.com>
+From: "Kevin Menard" <kevin@nirvdrum.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastmail-desktop: 1.4.0 -> 1.5.1
-Date: Sat, 01 Aug 2026 04:57:55 +0000
-Message-ID: <547974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastmail-desktop: 1.4.0 -> 1.5.1
+Date: Sat, 01 Aug 2026 04:57:56 +0000
+Message-ID: <547974.patch.e67713a95151@nixpkgs.nixlore.dev>
+In-Reply-To: <547974@nixpkgs.nixlore.dev>
+References: <547974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547974/commits/e67713a95151f326a2f876f16c996fb6cd4ba1c6
 X-GitHub-Login: nirvdrum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fastmail unpublished the 1.4.0 release, so the previous download URLs now return 404 and the package could no longer be built. The update script was run against the current latest metadata, which points to 1.5.1 for all three platforms, and the new hashes were verified against freshly downloaded files (sha512 byte-exact match for all three).
+Fastmail unpublished the 1.4.0 release, so the previous download URLs now
+return 404 and the package could no longer be built.  The update script was
+run against the current latest metadata, which points to 1.5.1 for all three
+platforms, and the new hashes were verified against freshly downloaded files.
 
-The 1.5.1 AppImages no longer bundle the musl variants of sharp, so the `preFixup` hook that removed them is no longer needed. The bundled libvips-cpp is also no longer safe to rewrite with `patchelf`: its `_init` routine lives at file offset `0x25c`, in the region `patchelf` overwrites when it relocates the string table, and the rewritten library segfaults on load. Since the bundled sharp libraries are self-contained and their remaining dependencies are already loaded by Electron, the `autoPatchelfHook` has been removed entirely.
+The 1.5.1 AppImages no longer bundle the musl variants of sharp, so the
+preFixup hook that removed them is no longer needed.  The bundled
+libvips-cpp is also no longer safe to rewrite with patchelf: its _init
+routine lives at file offset 0x25c, in the region patchelf overwrites when it
+relocates the string table, and the rewritten library segfaults on load.
+Since the bundled sharp libraries are self-contained and their remaining
+dependencies are already loaded by electron, the autoPatchelfHook has been
+removed entirely.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux (AppImage structure and sha512 verified; cross-building not practical)
-  - [ ] aarch64-darwin (zip sha512 and layout verified; building requires macOS)
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. (Leaf package; built directly with `nix build` instead.)
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. (Launched `bin/fastmail` under Xvfb; the main process started, sharp loaded, and the app stayed alive until the timeout killed it.)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking. (Minor bump, not breaking.)
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-Automation disclosure: this change was prepared with AI assistance (opencode-zen / deepseek-v4-flash-free) and is disclosed in the commit via an `Assisted-by:` trailer. The result was verified by building the package with `nix build` and launching the resulting binary under Xvfb, as described above, and reviewed before submission.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: opencode-zen <noreply@opencode.ai>
+Assisted-by: opencode-zen/deepseek-v4-flash-free
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547974
-base-commit: f94d7021572dbff2b7cfb099643dc247a80e855b
+ pkgs/by-name/fa/fastmail-desktop/linux.nix   | 29 +++++---------------
+ pkgs/by-name/fa/fastmail-desktop/sources.nix | 20 +++++++-------
+ 2 files changed, 17 insertions(+), 32 deletions(-)
+
+diff --git a/pkgs/by-name/fa/fastmail-desktop/linux.nix b/pkgs/by-name/fa/fastmail-desktop/linux.nix
+index b973981b57f1..7f152c1c2868 100644
+--- a/pkgs/by-name/fa/fastmail-desktop/linux.nix
++++ b/pkgs/by-name/fa/fastmail-desktop/linux.nix
+@@ -7,11 +7,8 @@
+   stdenvNoCC,
+   appimageTools,
+   asar,
+-  autoPatchelfHook,
+   makeWrapper,
+   electron,
+-  libgcc,
+-  vips,
+ }:
+ let
+   appimageContents = appimageTools.extract { inherit pname version src; };
+@@ -26,14 +23,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     asar
+-    autoPatchelfHook
+     makeWrapper
+   ];
+ 
+-  buildInputs = [
+-    libgcc
+-    vips
+-  ];
++  # The bundled sharp libraries are self-contained: they find each other
++  # through $ORIGIN-relative runpaths, and their remaining dependencies
++  # (libstdc++, libgcc_s, and glibc) are already loaded by electron.  Running
++  # autoPatchelfHook on them would corrupt libvips-cpp, whose _init routine
++  # lives at file offset 0x25c, inside the region patchelf rewrites when it
++  # relocates the string table.  The rewritten library segfaults on load.
++  dontAutoPatchelf = true;
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -65,20 +64,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  # remove musl-libc dependencies before the autoPatchelfHook
+-  preFixup =
+-    let
+-      suffix =
+-        {
+-          aarch64-linux = "arm64";
+-          x86_64-linux = "x64";
+-        }
+-        .${stdenvNoCC.targetPlatform.system};
+-    in
+-    ''
+-      rm -r "$out/opt/fastmail/app.asar.unpacked/node_modules/@img/"{sharp-linuxmusl-${suffix},sharp-libvips-linuxmusl-${suffix}}
+-    '';
+-
+   meta = meta // {
+     mainProgram = "fastmail";
+   };
+diff --git a/pkgs/by-name/fa/fastmail-desktop/sources.nix b/pkgs/by-name/fa/fastmail-desktop/sources.nix
+index 380636526ff8..6ed6ac122e3b 100644
+--- a/pkgs/by-name/fa/fastmail-desktop/sources.nix
++++ b/pkgs/by-name/fa/fastmail-desktop/sources.nix
+@@ -1,26 +1,26 @@
+ # Generated by ./update.sh - do not update manually!
+-# Last updated: 2026-07-11
++# Last updated: 2026-08-01
+ { fetchurl, fetchzip }:
+ {
+   aarch64-darwin = {
+-    version = "1.4.0";
++    version = "1.5.1";
+     src = fetchurl {
+-      url = "https://dl.fastmailcdn.com/desktop/production/mac/arm64/Fastmail-1.4.0-arm64-mac.zip";
+-      hash = "sha512-QyZZu6pwFJ0SkVye0/OtvNTligl6qKsYbpJfdPeHojPj+OqVyV8bavz15Lest+v7ALJhACZ3x+2kBiWa0ZCSow==";
++      url = "https://dl.fastmailcdn.com/desktop/production/mac/arm64/Fastmail-1.5.1-arm64-mac.zip";
++      hash = "sha512-z1RHyAatg5a7zAwgqaBZAmDN+rKgqyoFTO78EEIaeBKNHFje86duBi3H6SbAzF7wjL3Q1yHG/yvXtB3V1oQSww==";
+     };
+   };
+   aarch64-linux = {
+-    version = "1.4.0";
++    version = "1.5.1";
+     src = fetchurl {
+-      url = "https://dl.fastmailcdn.com/desktop/production/linux/arm64/com.fastmail.Fastmail-1.4.0-arm64.AppImage";
+-      hash = "sha512-sw55AwedyijKTXWAAAaSi6sgGMGK0uF4nPtQRacp9VG5EwlC+0wedyO4ax2cWxhsVUSXnk9ngN4mkraSd07vag==";
++      url = "https://dl.fastmailcdn.com/desktop/production/linux/arm64/com.fastmail.Fastmail-1.5.1-arm64.AppImage";
++      hash = "sha512-IXJSHLK2toQ7ngnfpo37BzMtk5RSJ2z4vZWCfC1jnMh9SjetxpuJMoGt/p9eDeMWJWLehpQAvBNmEwLVRT7rCA==";
+     };
+   };
+   x86_64-linux = {
+-    version = "1.4.0";
++    version = "1.5.1";
+     src = fetchurl {
+-      url = "https://dl.fastmailcdn.com/desktop/production/linux/x64/com.fastmail.Fastmail-1.4.0.AppImage";
+-      hash = "sha512-0hNTRFNAnnLPq19isnaoVlXNl6za4Z5o6yh9ovU564JBMyAjsDNHk8h+2zArSSpydaUky6tIgAUsOhhWrIRtcg==";
++      url = "https://dl.fastmailcdn.com/desktop/production/linux/x64/com.fastmail.Fastmail-1.5.1.AppImage";
++      hash = "sha512-8ULXlSCeT/MlO0qmcwKHgmaSiZvz7dAWGLiWqoOorSkWsNZ+9dRu2PhZmBkdU3k0R2cWJsA6xA4UViZtOScP0Q==";
+     };
+   };
+ }
