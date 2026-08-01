@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] s2n-tls: 1.7.2 -> 1.7.6
-Date: Sat, 01 Aug 2026 08:21:21 +0000
-Message-ID: <545763.merged.1785572481@nixpkgs.nixlore.dev>
-In-Reply-To: <545763@nixpkgs.nixlore.dev>
-References: <545763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdl: modernize
+Date: Sat, 01 Aug 2026 08:48:02 +0000
+Message-ID: <546054.r4834333234@nixpkgs.nixlore.dev>
+In-Reply-To: <546054@nixpkgs.nixlore.dev>
+References: <546054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545763
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546054#pullrequestreview-4834333234
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 199d68ddc3f14336a80debe8d260d97742c13008.
+Approved.
+
+LGTM, thanks!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546054`
+Commit: `862cf2c919fb4597914cafbe15265defb8857852`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qdl
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
