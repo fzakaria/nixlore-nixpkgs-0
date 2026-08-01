@@ -1,47 +1,27 @@
-From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yosys: add slang support
-Date: Sat, 01 Aug 2026 15:20:59 +0000
-Message-ID: <548109.patch.f160542b8d45@nixpkgs.nixlore.dev>
-In-Reply-To: <548109@nixpkgs.nixlore.dev>
-References: <548109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.checksumdir: cleanup, fix
+Date: Sat, 01 Aug 2026 15:22:00 +0000
+Message-ID: <548074.rc3695898267@nixpkgs.nixlore.dev>
+In-Reply-To: <548074.patch.8c173b31ddd2@nixpkgs.nixlore.dev>
+References: <548074@nixpkgs.nixlore.dev> <548074.patch.8c173b31ddd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548109/commits/f160542b8d4574d5962a8af2232add2e536a05ac
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548074#discussion_r3695898267
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yo/yosys/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/checksumdir/default.nix b/pkgs/development/python-modules/checksumdir/default.nix
+> @@ -2,30 +2,50 @@
+> [...]
+>    };
+>  
+> -  nativeBuildInputs = [ setuptools ];
+> +  # Upstream's pyproject.toml has no [build-system] table (PEP 517), so a source build falls back
+> +  # to setuptools and loses the version.
+> +  postPatch = ''
+> +    printf '\n[build-system]\nrequires = ["poetry-core"]\nbuild-backend = "poetry.core.masonry.api"\n' >> pyproject.toml
+> +  '';
 
-diff --git a/pkgs/by-name/yo/yosys/package.nix b/pkgs/by-name/yo/yosys/package.nix
-index 042b9b49d5f4..ba16eb81928d 100644
---- a/pkgs/by-name/yo/yosys/package.nix
-+++ b/pkgs/by-name/yo/yosys/package.nix
-@@ -16,6 +16,7 @@
-   libffi,
-   readline,
-   tcl,
-+  sv-lang,
-   zlib,
- 
-   # tests
-@@ -112,6 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libffi
-     readline
-     tcl
-+    sv-lang
-     zlib
-   ]
-   ++ lib.optionals enablePython [
-@@ -121,8 +123,6 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     (lib.cmakeBool "YOSYS_SKIP_ABC_SUBMODULE_CHECK" true)
-     (lib.cmakeFeature "YOSYS_CHECKOUT_INFO" "v${finalAttrs.version}")
--    # slang is not packaged yet.
--    (lib.cmakeBool "YOSYS_WITHOUT_SLANG" true)
-     (lib.cmakeBool "YOSYS_WITH_PYTHON" enablePython)
-   ]
-   ++ lib.optionals enablePython [
+I think `cat ${./missing-block.toml} >> pyproject.toml` might be marginally cleaner.
