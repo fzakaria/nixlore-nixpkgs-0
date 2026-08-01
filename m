@@ -1,20 +1,27 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phira{,-unwrapped,-free}: 0.7.1 -> 0.8.0; add update script
-Date: Sat, 01 Aug 2026 19:56:39 +0000
-Message-ID: <542998.rc3696504826@nixpkgs.nixlore.dev>
-In-Reply-To: <542998.rc3696497091@nixpkgs.nixlore.dev>
-References: <542998@nixpkgs.nixlore.dev> <542998.rc3696497091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak-builder: fix building with svg icons
+Date: Sat, 01 Aug 2026 19:57:11 +0000
+Message-ID: <542648.c5153159855@nixpkgs.nixlore.dev>
+In-Reply-To: <542648@nixpkgs.nixlore.dev>
+References: <542648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542998#discussion_r3696504826
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542648#issuecomment-5153159855
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/phira-unwrapped/update.sh b/pkgs/by-name/ph/phira-unwrapped/update.sh
-> @@ -0,0 +1,16 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -p nix-update -i bash
+## `nixpkgs-review` result
 
-I don't usually see update scripts in nixpkgs include every single used software in the nix-shell shebang. If we do that, maybe we should also add `--pure`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 542648`
+Commit: `449b91edfb1d63815dd825f356a94cb3dc446817`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- flatpak-builder
