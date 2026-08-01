@@ -1,30 +1,15 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] folo: 0.11.0 -> 0.12.0; folo: add jsdom runtime dep
-Date: Sat, 01 Aug 2026 14:52:28 +0000
-Message-ID: <548101.c5151941127@nixpkgs.nixlore.dev>
-In-Reply-To: <548101@nixpkgs.nixlore.dev>
-References: <548101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cel-go: 0.28.1 -> 0.29.2
+Date: Sat, 01 Aug 2026 14:53:21 +0000
+Message-ID: <548096.merged.1785596001@nixpkgs.nixlore.dev>
+In-Reply-To: <548096@nixpkgs.nixlore.dev>
+References: <548096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548101#issuecomment-5151941127
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548096
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
-
-Command: `nixpkgs-review pr 548101`
-Commit: [`beb44000ca2886493a563498b0fcc345ae5ec329`](https://github.com/NixOS/nixpkgs/commit/beb44000ca2886493a563498b0fcc345ae5ec329) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/beb44000ca2886493a563498b0fcc345ae5ec329..pull/548101/head))
-Merge: [`eed088fa84d179058963eccd10c90f01ad63f1d2`](https://github.com/NixOS/nixpkgs/commit/eed088fa84d179058963eccd10c90f01ad63f1d2)
-
-Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/30704334858/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- folo
+Merged into release-26.05 as 50fc322445d199624610dfd7885898ee3070b106.
