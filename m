@@ -1,27 +1,24 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 1.2.4 -> 1.2.5
-Date: Sat, 01 Aug 2026 20:39:25 +0000
-Message-ID: <547691.c5153317924@nixpkgs.nixlore.dev>
-In-Reply-To: <547691@nixpkgs.nixlore.dev>
-References: <547691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modular-services: only emit ExecReload when there is a reload command
+Date: Sat, 01 Aug 2026 20:40:09 +0000
+Message-ID: <548052.r4835694197@nixpkgs.nixlore.dev>
+In-Reply-To: <548052@nixpkgs.nixlore.dev>
+References: <548052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547691#issuecomment-5153317924
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548052#pullrequestreview-4835694197
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Commit message 1
+> modular-services: fix comment on mainExecReload
 
-Command: `nixpkgs-review pr 547691`
-Commit: `753febea6fe6e03922c285c8c345024d04af9321`
+This edited a description, not a comment.
 
----
-### `x86_64-linux`
+> not for `mainExecReload`
 
-  :white_check_mark: 1 package built:
-
-- tombi
+Does systemd not support multiple reload commands? What's the cause here?
