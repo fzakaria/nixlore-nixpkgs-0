@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libfaketime: fix Darwin build
-Date: Sat, 01 Aug 2026 00:49:59 +0000
-Message-ID: <547918.c5148689714@nixpkgs.nixlore.dev>
+Date: Sat, 01 Aug 2026 00:50:35 +0000
+Message-ID: <547918.c5148692275@nixpkgs.nixlore.dev>
 In-Reply-To: <547918@nixpkgs.nixlore.dev>
 References: <547918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547918#issuecomment-5148689714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547918#issuecomment-5148692275
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,10 +20,10 @@ Command: `nixpkgs-review pr 547918`
 Commit: [`ca9aa001239d9fbee25214eb42aeeec4bcf6c7b5`](https://github.com/NixOS/nixpkgs/commit/ca9aa001239d9fbee25214eb42aeeec4bcf6c7b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca9aa001239d9fbee25214eb42aeeec4bcf6c7b5..pull/547918/head))
 Merge: [`6b47de2405421ac3401c89d49de30666058aadfb`](https://github.com/NixOS/nixpkgs/commit/6b47de2405421ac3401c89d49de30666058aadfb)
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/30672263119/attempts/1
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/30672485103/attempts/1
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin` (sandbox = false)
 
   :fast_forward: 1 package blacklisted:
 
