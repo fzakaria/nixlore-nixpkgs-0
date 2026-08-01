@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jax-tap: 0.3.0 -> 0.3.1
-Date: Sat, 01 Aug 2026 21:34:09 +0000
-Message-ID: <544435.closed.1785620049@nixpkgs.nixlore.dev>
-In-Reply-To: <544435@nixpkgs.nixlore.dev>
-References: <544435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gokrazy: 0-unstable-2026-01-09 -> 0-unstable-2026-07-23
+Date: Sat, 01 Aug 2026 23:15:56 +0000
+Message-ID: <544525.merged.1785626156@nixpkgs.nixlore.dev>
+In-Reply-To: <544525@nixpkgs.nixlore.dev>
+References: <544525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544435
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544525
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as feae2ace0a771ced0dd194d3ae7850b4977279e0.
