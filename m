@@ -1,19 +1,30 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "LordMZTE" <LordMZTE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: 0.0.30 -> 0.0.31
-Date: Sat, 01 Aug 2026 19:46:46 +0000
-Message-ID: <547678.r4835592550@nixpkgs.nixlore.dev>
-In-Reply-To: <547678@nixpkgs.nixlore.dev>
-References: <547678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] magnetic-catppuccin-gtk: bring back package at 1.0.1
+Date: Sat, 01 Aug 2026 19:48:11 +0000
+Message-ID: <547916.rc3696487248@nixpkgs.nixlore.dev>
+In-Reply-To: <547916.patch.f443c19ffe48@nixpkgs.nixlore.dev>
+References: <547916@nixpkgs.nixlore.dev> <547916.patch.f443c19ffe48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547678#pullrequestreview-4835592550
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547916#discussion_r3696487248
+X-GitHub-Login: LordMZTE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/magnetic-catppuccin-gtk/package.nix b/pkgs/by-name/ma/magnetic-catppuccin-gtk/package.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +      runHook preInstall
+> +
+> +      mkdir -p $out/share/themes
+> +
+> +      BATCH_MODE=true ./themes/install.sh \
+> +        --name ${pname} \
+> +        ${toString (map (x: "--theme " + x) accent)} \
+> +        ${lib.optionalString (shade != null) ("--color " + shade)} \
 
-Not a maintainer but diff LGTM!
-
-Reviewed-by: limwa <limwa@users.noreply.github.com>
+This option seems to now be called `--mode`:
+```
+-m, --mode VARIANT      Specify theme mode variant(s) [light|dark] (Default: All variants)
+```
