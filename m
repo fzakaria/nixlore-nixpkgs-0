@@ -1,48 +1,35 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.groq: 1.5.0 -> 1.6.0
-Date: Sat, 01 Aug 2026 18:20:58 +0000
-Message-ID: <548017.c5152765892@nixpkgs.nixlore.dev>
-In-Reply-To: <548017@nixpkgs.nixlore.dev>
-References: <548017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] redmine: Update rails to 7.2.3.2
+Date: Sat, 01 Aug 2026 18:40:30 +0000
+Message-ID: <547857.r4835402913@nixpkgs.nixlore.dev>
+In-Reply-To: <547857@nixpkgs.nixlore.dev>
+References: <547857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548017#issuecomment-5152765892
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547857#pullrequestreview-4835402913
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 548017 --checkout commit`
-Commit: `5d70fe483b4e28b396a083c89895a076d156b26a`
+Command: `nixpkgs-review pr 547857 --additional-package redmine.tests`
+Commit: `b17bb7d10488acdd296d3871816e759d88d54104`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 3 packages failed to build:
+  :white_check_mark: 5 packages built:
 
-- lacus
-- python313Packages.lacuscore
-- python314Packages.lacuscore
+- redmine
+- redmine.tests.redmine.mysql
+- redmine.tests.redmine.pgsql
+- redmine.tests.redmine.restart
+- redmine.tests.redmine.sqlite3
 
-  :white_check_mark: 16 packages built:
-
-- markitdown
-- markitdown-mcp
-- python313Packages.groq
-- python313Packages.langchain-groq
-- python313Packages.llm-groq
-- python313Packages.markitdown
-- python313Packages.pypasser
-- python313Packages.speechrecognition
-- python313Packages.tami4edgeapi
-- python314Packages.groq
-- python314Packages.langchain-groq
-- python314Packages.llm-groq
-- python314Packages.markitdown
-- python314Packages.pypasser
-- python314Packages.speechrecognition
-- python314Packages.tami4edgeapi
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
