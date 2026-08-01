@@ -1,83 +1,49 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-compass: 1.49.10 -> 1.49.12
-Date: Sat, 01 Aug 2026 04:23:53 +0000
-Message-ID: <547967.patch.1fbeed304854@nixpkgs.nixlore.dev>
-In-Reply-To: <547967@nixpkgs.nixlore.dev>
-References: <547967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pinnacle: mark aarch64-linux as a bad platform
+Date: Sat, 01 Aug 2026 04:29:38 +0000
+Message-ID: <547968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547967/commits/1fbeed304854cd1d04928ff40a698fce3052fa08
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547968
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongodb-compass/package.nix | 25 ++++++++++++---------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+It seems this has never built on hydra
 
-diff --git a/pkgs/by-name/mo/mongodb-compass/package.nix b/pkgs/by-name/mo/mongodb-compass/package.nix
-index a1789c333cfc..cb0ef2d742cb 100644
---- a/pkgs/by-name/mo/mongodb-compass/package.nix
-+++ b/pkgs/by-name/mo/mongodb-compass/package.nix
-@@ -52,7 +52,7 @@
- 
- let
-   pname = "mongodb-compass";
--  version = "1.49.10";
-+  version = "1.49.12";
- 
-   selectSystem =
-     attrs:
-@@ -66,8 +66,8 @@ let
-       }
-     }";
-     hash = selectSystem {
--      x86_64-linux = "sha256-faD8sIbnho5urBWE0btcmD7tXT8eQCNyJYzpIyI+bA4=";
--      aarch64-darwin = "sha256-HGOJPYC4+CgLQQ3BNUTNZUln5oqPkC8ewHft99LCZQ8=";
-+      x86_64-linux = "sha256-syuoNZ2MmPHgTi55HioqkYQzS1LsbzcgdWoFeM+z2Rg=";
-+      aarch64-darwin = "sha256-BY5EUWJdPg4OJ7+ehCb/H8dIAoJVYlJnNcSPp0r/XfA=";
-     };
-   };
- 
-@@ -119,13 +119,16 @@ in
- stdenv.mkDerivation (finalAttrs: {
-   inherit pname version src;
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
--    dpkg
--    wrapGAppsHook3
--    patchelf
--  ];
-+  __structuredAttrs = true;
-+  strictDeps = true;
- 
--  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ unzip ];
-+  nativeBuildInputs =
-+    lib.optionals stdenv.hostPlatform.isLinux [
-+      dpkg
-+      wrapGAppsHook3
-+      patchelf
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ unzip ];
- 
-   dontUnpack = stdenv.hostPlatform.isLinux;
-   dontFixup = stdenv.hostPlatform.isDarwin;
-@@ -156,7 +159,8 @@ stdenv.mkDerivation (finalAttrs: {
-       patchelf --set-rpath ${rpath}:$out/lib/mongodb-compass "$file" || true
-     done
- 
--    wrapGAppsHook $out/bin/mongodb-compass
-+    gappsWrapperArgsHook
-+    wrapGApp "$out/bin/mongodb-compass"
-   '';
- 
-   installPhase = ''
-@@ -185,6 +189,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "GUI for MongoDB";
-     homepage = "https://github.com/mongodb-js/compass";
-+    changelog = "https://github.com/mongodb-js/compass/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.sspl;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     mainProgram = "mongodb-compass";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/547968
+base-commit: 976ae8f187a85d734c099ce265ea0e7a2dbf1f01
