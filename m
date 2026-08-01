@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: use buildFHSEnv to fix krisp
-Date: Sat, 01 Aug 2026 03:28:59 +0000
-Message-ID: <544831.c5149588362@nixpkgs.nixlore.dev>
-In-Reply-To: <544831@nixpkgs.nixlore.dev>
-References: <544831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.15.22 -> 0.16.0
+Date: Sat, 01 Aug 2026 06:04:05 +0000
+Message-ID: <545026.c5150104942@nixpkgs.nixlore.dev>
+In-Reply-To: <545026@nixpkgs.nixlore.dev>
+References: <545026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544831#issuecomment-5149588362
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545026#issuecomment-5150104942
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> my remaining disagreement is about making FHS the default immediately
-
-But it fixes https://github.com/NixOS/nixpkgs/issues/195512 which is probably a much more common use case than `overrideAttrs`.
+FYI, this update broke `python3Packages.datamodel-code-generator` (and several hundred jobs depending on it transitively).
+https://hydra.nixos.org/build/340027568/nixlog/1
+Maintainers: @Tochiaha
