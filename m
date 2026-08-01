@@ -1,45 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixosTests.freescout: fix string splitting in artisan call
-Date: Sat, 01 Aug 2026 22:20:01 +0000
-Message-ID: <548244.patch.7a73234dc9a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixosTests.freescout.integration: run in nspawn
+Date: Sat, 01 Aug 2026 22:20:02 +0000
+Message-ID: <548244.patch.64027c4fdbc2@nixpkgs.nixlore.dev>
 In-Reply-To: <548244@nixpkgs.nixlore.dev>
 References: <548244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548244/commits/7a73234dc9a5b60d9509ddc2ee3a7db09d83ab6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548244/commits/64027c4fdbc29b5edbe20b622fd8f97ad7340da9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/freescout/integration.nix | 2 +-
- nixos/tests/freescout/upgrade.nix     | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/freescout/integration.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/tests/freescout/integration.nix b/nixos/tests/freescout/integration.nix
-index 57d28f032c3a..bc29d95badc0 100644
+index bc29d95badc0..c3226f8488a9 100644
 --- a/nixos/tests/freescout/integration.nix
 +++ b/nixos/tests/freescout/integration.nix
-@@ -151,7 +151,7 @@ in
-       machine.wait_for_unit("freescout-setup")
+@@ -26,7 +26,6 @@ let
+       ...
+     }:
+     {
+-      virtualisation.memorySize = 1024;
+       environment.systemPackages = with pkgs; [
+         curl
+         sendInitial
+@@ -99,7 +98,7 @@ let
+       };
+     };
  
-       with subtest("Login works"):
--        machine.succeed("/var/lib/freescout/artisan freescout:create-user --role=admin --firstName=Xenia --lastName=TheFox --email xenia@${freescoutDomain} --no-interaction --password=foo | grep 'User created with id'")
-+        machine.succeed("/var/lib/freescout/artisan -- freescout:create-user --role=admin --firstName=Xenia --lastName=TheFox --email xenia@${freescoutDomain} --no-interaction --password=foo | grep 'User created with id'")
-         token=machine.succeed("curl -fsSL --cookie-jar cjar 'http://${freescoutDomain}/login' | grep -Po '(?<= name=\"_token\" value=\")(\\w+)(?=\")'").strip()
-         data=f"email=xenia%40${freescoutDomain}&password=foo&_token={token}&remember=on"
-         machine.succeed(f"curl -sSfX POST --cookie-jar cjar --cookie cjar --data-raw '{data}' 'http://${freescoutDomain}/login' | grep 'Redirecting to'")
-diff --git a/nixos/tests/freescout/upgrade.nix b/nixos/tests/freescout/upgrade.nix
-index 397788710bf1..0cfb9f703b8a 100644
---- a/nixos/tests/freescout/upgrade.nix
-+++ b/nixos/tests/freescout/upgrade.nix
-@@ -73,7 +73,7 @@ in
+-  mkNode =
++  mkContainer =
+     dbType:
+     { config, pkgs, ... }:
+     {
+@@ -118,14 +117,14 @@ in
+     e1mo
+   ];
  
-       with subtest("Create user and log in"):
-         # Create uesr
--        machine.succeed("/var/lib/freescout/artisan freescout:create-user --role=admin --firstName=Xenia --lastName=TheFox --email xenia@${freescoutDomain} --no-interaction --password=foo | grep 'User created with id'")
-+        machine.succeed("/var/lib/freescout/artisan -- freescout:create-user --role=admin --firstName=Xenia --lastName=TheFox --email xenia@${freescoutDomain} --no-interaction --password=foo | grep 'User created with id'")
-         # Obtain CSRF token
-         token=machine.succeed("curl -fsSL --cookie-jar cjar 'http://${freescoutDomain}/login' | grep -Po '(?<= name=\"_token\" value=\")(\w+)(?=\")'").strip()
-         # Actually log in
+-  nodes = {
++  containers = {
+     # This may lead to duplicate tests, but ensures that
+     # it's always tested on the current default version
+     # even if the tests are not updated
+-    freescout_pgsql = mkNode "pgsql";
++    freescout-pgsql = mkContainer "pgsql";
+ 
+     # Same as the freescout_pgsql_default node
+-    freescout_mysql = mkNode "mysql";
++    freescout-mysql = mkContainer "mysql";
+   };
+ 
+   testScript = ''
