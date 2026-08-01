@@ -1,17 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Fri, 31 Jul 2026 18:15:07 +0000
-Message-ID: <534657.c5146101066@nixpkgs.nixlore.dev>
-In-Reply-To: <534657@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oven-media-engine: 0.17.1-> 0.20.5
+Date: Sat, 01 Aug 2026 15:30:16 +0000
+Message-ID: <534977.r4834954271@nixpkgs.nixlore.dev>
+In-Reply-To: <534977@nixpkgs.nixlore.dev>
+References: <534977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-5146101066
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534977#pullrequestreview-4834954271
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry that LLMs have affected you in a such a negative way. 
+Approved.
 
-I certainly don't endorse that and I hope you can take a break.
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>
