@@ -1,12 +1,12 @@
 From: "aware70" <aware70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] supercell-wx: 0.5.3 -> 0.6.1
-Date: Sat, 01 Aug 2026 16:22:15 +0000
-Message-ID: <543607.rc3696035689@nixpkgs.nixlore.dev>
+Date: Sat, 01 Aug 2026 16:54:13 +0000
+Message-ID: <543607.rc3696112489@nixpkgs.nixlore.dev>
 In-Reply-To: <543607.rc3651132798@nixpkgs.nixlore.dev>
 References: <543607@nixpkgs.nixlore.dev> <543607.rc3651132798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543607#discussion_r3696035689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543607#discussion_r3696112489
 X-GitHub-Login: aware70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > --
 > ++    releaseDate  = datetime.date.today().strftime("%Y-%m-%d")
 
-I think that should be fine.
+I suppose you might also `set(SCWX_RELEASE_DATE <whatever>)` in upstream `CMakeLists.txt` or in a `release.cmake` file that could be passed to a `-C` flag (and that might be easier to update with a release script). That would allow upstream to tie that date to a commit/tag in the source.
