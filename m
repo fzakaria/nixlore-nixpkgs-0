@@ -1,34 +1,36 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinnacle: mark aarch64-linux as a bad platform
-Date: Sat, 01 Aug 2026 04:29:39 +0000
-Message-ID: <547968.patch.e2ba942b07be@nixpkgs.nixlore.dev>
-In-Reply-To: <547968@nixpkgs.nixlore.dev>
-References: <547968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.49.10 -> 1.49.12
+Date: Sat, 01 Aug 2026 04:29:48 +0000
+Message-ID: <547967.c5149797880@nixpkgs.nixlore.dev>
+In-Reply-To: <547967@nixpkgs.nixlore.dev>
+References: <547967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547968/commits/e2ba942b07be026b89d3247844e3c7cc310f97a0
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547967#issuecomment-5149797880
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems this has never built on hydra
----
- pkgs/by-name/pi/pinnacle/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/pinnacle/package.nix b/pkgs/by-name/pi/pinnacle/package.nix
-index 3e42a9c08ed8..4db3f5bae924 100644
---- a/pkgs/by-name/pi/pinnacle/package.nix
-+++ b/pkgs/by-name/pi/pinnacle/package.nix
-@@ -44,6 +44,10 @@ let
-     license = lib.licenses.gpl3;
-     mainProgram = "pinnacle";
-     platforms = lib.platforms.linux;
-+    badPlatforms = [
-+      # tests fail https://hydra.nixos.org/build/337493260
-+      "aarch64-linux"
-+    ];
-     maintainers = with lib.maintainers; [ cassandracomar ];
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 547967`
+Commit: [`1fbeed304854cd1d04928ff40a698fce3052fa08`](https://github.com/NixOS/nixpkgs/commit/1fbeed304854cd1d04928ff40a698fce3052fa08) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1fbeed304854cd1d04928ff40a698fce3052fa08..pull/547967/head))
+Merge: [`2c6e3dd85db9c417a31445e336275646aeca491c`](https://github.com/NixOS/nixpkgs/commit/2c6e3dd85db9c417a31445e336275646aeca491c)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/30683868175/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- mongodb-compass
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mongodb-compass
