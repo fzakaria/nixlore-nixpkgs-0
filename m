@@ -1,19 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: 26.6.25 -> 26.7.30
-Date: Sat, 01 Aug 2026 10:31:43 +0000
-Message-ID: <547473.r4834475717@nixpkgs.nixlore.dev>
-In-Reply-To: <547473@nixpkgs.nixlore.dev>
-References: <547473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hk: 1.51.0 -> 1.53.0
+Date: Sat, 01 Aug 2026 10:32:56 +0000
+Message-ID: <547440.merged.1785580376@nixpkgs.nixlore.dev>
+In-Reply-To: <547440@nixpkgs.nixlore.dev>
+References: <547440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547473#pullrequestreview-4834475717
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547440
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: woffs <woffs@users.noreply.github.com>
+Merged into master as a5ddc155483b3e179e4a088343be423a1bb1aa95.
