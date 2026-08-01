@@ -1,30 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinyauth: 5.1.2 -> 5.1.3
-Date: Sat, 01 Aug 2026 13:23:11 +0000
-Message-ID: <547971.c5151610320@nixpkgs.nixlore.dev>
+Date: Sat, 01 Aug 2026 13:28:55 +0000
+Message-ID: <547971.merged.1785590935@nixpkgs.nixlore.dev>
 In-Reply-To: <547971@nixpkgs.nixlore.dev>
 References: <547971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547971#issuecomment-5151610320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547971
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#547971](https://github.com/NixOS/nixpkgs/pull/547971)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`4776b90`](https://github.com/Defelo/nixpkgs-review-gha/commit/4776b90b26d4ceeaf6feab56ea16d925bf43a1a6))
-
-Command: `nixpkgs-review pr 547971`
-Commit: [`a8d30d27d4fec28159d103098e0cdd82bca8d3db`](https://github.com/NixOS/nixpkgs/commit/a8d30d27d4fec28159d103098e0cdd82bca8d3db) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8d30d27d4fec28159d103098e0cdd82bca8d3db..pull/547971/head))
-Merge: [`4421cc5955e9befd18d8b1d79fb5160e72f6ffc2`](https://github.com/NixOS/nixpkgs/commit/4421cc5955e9befd18d8b1d79fb5160e72f6ffc2)
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/30701235061/attempts/1
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tinyauth
+Merged into master as df2e2d59f7361fb29168b90177a0396cad6c8413.
