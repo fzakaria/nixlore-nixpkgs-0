@@ -1,85 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.mplhep: 0.4.1 -> 1.3.2
-Date: Sat, 01 Aug 2026 11:28:29 +0000
-Message-ID: <548048.patch.f65dd0cf71ce@nixpkgs.nixlore.dev>
-In-Reply-To: <548048@nixpkgs.nixlore.dev>
-References: <548048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] nixos/*: Fix some pkgs.systemd references
+Date: Sat, 01 Aug 2026 11:28:44 +0000
+Message-ID: <548049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548048/commits/f65dd0cf71ced41f57058b3bd132b3121babe70d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548049
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-hep/mplhep/compare/v0.4.1...v1.3.2
+Bot-based backport to `release-26.05`, triggered by a label in #547726.
 
-Changelog: https://github.com/scikit-hep/mplhep/releases/tag/v1.3.2
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../python-modules/mplhep/default.nix           | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mplhep/default.nix b/pkgs/development/python-modules/mplhep/default.nix
-index 7cd262c620b0..f46e121118af 100644
---- a/pkgs/development/python-modules/mplhep/default.nix
-+++ b/pkgs/development/python-modules/mplhep/default.nix
-@@ -11,11 +11,11 @@
-   matplotlib,
-   mplhep-data,
-   numpy,
--  packaging,
-   uhi,
- 
-   # tests
-   hist,
-+  pytest-benchmark,
-   pytest-mock,
-   pytest-mpl,
-   pytestCheckHook,
-@@ -23,16 +23,17 @@
-   uproot,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "mplhep";
--  version = "0.4.1";
-+  version = "1.3.2";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "mplhep";
--    tag = "v${version}";
--    hash = "sha256-Sx/VR573Vhxfv043mVdMpu/v6Ukv/JrVXBlpbILqGsI=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-EqHAj23PylGS+VTSMK2B80TXXj8CYTyWfkDqmFTMhGo=";
-   };
- 
-   build-system = [
-@@ -44,12 +45,12 @@ buildPythonPackage rec {
-     matplotlib
-     mplhep-data
-     numpy
--    packaging
-     uhi
-   ];
- 
-   nativeCheckInputs = [
-     hist
-+    pytest-benchmark
-     pytest-mock
-     pytest-mpl
-     pytestCheckHook
-@@ -67,8 +68,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Extended histogram plots on top of matplotlib and HEP compatible styling similar to current collaboration requirements (ROOT)";
-     homepage = "https://github.com/scikit-hep/mplhep";
--    changelog = "https://github.com/scikit-hep/mplhep/releases/tag/${src.tag}";
-+    changelog = "https://github.com/scikit-hep/mplhep/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ veprbl ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/548049
+base-commit: 6f22588356f8bd42aeb0f9eecb169e9917fa9340
