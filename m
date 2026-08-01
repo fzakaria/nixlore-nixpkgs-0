@@ -1,15 +1,44 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] Merge staging-next into staging
-Date: Sat, 01 Aug 2026 11:11:00 +0000
-Message-ID: <548043.patch.5029ec8c4b77@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] libssh2: patch CVE-2026-58050 and CVE-2026-58051
+Date: Sat, 01 Aug 2026 11:11:01 +0000
+Message-ID: <548043.patch.572bf8abb5d7@nixpkgs.nixlore.dev>
 In-Reply-To: <548043@nixpkgs.nixlore.dev>
 References: <548043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/5029ec8c4b775a559825522e8e282547a735566e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/572bf8abb5d7a93705ecdf2834f0bd7d675c7e95
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5029ec8c4b775a559825522e8e282547a735566e is a merge and has no patch of its own.]
+patch source: https://github.com/libssh2/libssh2/issues/1925#issuecomment-4938515829
+
+Fixes: CVE-2026-58050, CVE-2026-58051
+---
+ pkgs/by-name/li/libssh2/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/by-name/li/libssh2/package.nix b/pkgs/by-name/li/libssh2/package.nix
+index 7a48067d111d..cbe3942ae80e 100644
+--- a/pkgs/by-name/li/libssh2/package.nix
++++ b/pkgs/by-name/li/libssh2/package.nix
+@@ -51,6 +51,18 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://salsa.debian.org/debian/libssh2/-/raw/1d4906e6ebe85a9da2931ba33677ead96a61f07f/debian/patches/libssh-unconst-backport.patch";
+       hash = "sha256-jc01Fb70GbaD9+RYeSjRaLFBtKLiMPTMuXas21aC0Ag=";
+     })
++
++    # https://github.com/libssh2/libssh2/issues/1925#issuecomment-4938515829
++    (fetchurl {
++      name = "CVE-2026-58050.patch";
++      url = "https://raw.githubusercontent.com/JuliaPackaging/Yggdrasil/9404aa5dd96c945a790c425a5f49af19ed2a93b0/L/LibSSH2/LibSSH2%401.11/bundled/patches/CVE-2026-58050-3449752.patch";
++      hash = "sha256-BZ1ewZgrroev2gkJwdoHCMFJK4wiRmA/Y4tzwaQqBd8=";
++    })
++    (fetchurl {
++      name = "CVE-2026-58051.patch";
++      url = "https://github.com/JuliaPackaging/Yggdrasil/raw/9404aa5dd96c945a790c425a5f49af19ed2a93b0/L/LibSSH2/LibSSH2%401.11/bundled/patches/CVE-2026-58051-a9758da.patch";
++      hash = "sha256-fduXIH02uwzqWV2RDidZmaDBy51V8yuC4XKlGYacjxg=";
++    })
+   ];
+ 
+   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
