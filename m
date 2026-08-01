@@ -1,49 +1,41 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.goupile: fix build
-Date: Sat, 01 Aug 2026 18:32:00 +0000
-Message-ID: <548160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.goupile: fix build
+Date: Sat, 01 Aug 2026 18:32:01 +0000
+Message-ID: <548160.patch.46962808a644@nixpkgs.nixlore.dev>
+In-Reply-To: <548160@nixpkgs.nixlore.dev>
+References: <548160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548160/commits/46962808a644ece8afd88a546da5559e18fe03df
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started breaking due to a change in nixos driver copy_from_machine impl. 50ec0c0d9b1bd9c54521f7fb274a1437cc8baa49
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548160
-base-commit: d76bb7985695005746220279b0079b06ae69e330
+ nixos/tests/web-apps/goupile/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/nixos/tests/web-apps/goupile/default.nix b/nixos/tests/web-apps/goupile/default.nix
+index f38606830871..2af97b659a92 100644
+--- a/nixos/tests/web-apps/goupile/default.nix
++++ b/nixos/tests/web-apps/goupile/default.nix
+@@ -100,7 +100,6 @@ in
+     in
+     # py
+     ''
+-      import os
+       start_all()
+ 
+       machine.wait_for_unit("goupile.service")
+@@ -113,8 +112,7 @@ in
+       try:
+           machine.succeed("run-goupile-test")
+       finally:
+-          out_dir = os.environ.get("out", os.getcwd())
+-          machine.copy_from_machine("/tmp/videos", out_dir)
++          machine.copy_from_machine("/tmp/videos")
+     '';
+ 
+   # Debug interactively with:
