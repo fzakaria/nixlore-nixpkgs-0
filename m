@@ -1,44 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matterjs-server: 1.3.1 -> 1.3.3
-Date: Sat, 01 Aug 2026 18:32:20 +0000
-Message-ID: <548161.patch.069d8e8eed6e@nixpkgs.nixlore.dev>
-In-Reply-To: <548161@nixpkgs.nixlore.dev>
-References: <548161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.goupile: fix build
+Date: Sat, 01 Aug 2026 18:37:15 +0000
+Message-ID: <548160.c5152830629@nixpkgs.nixlore.dev>
+In-Reply-To: <548160@nixpkgs.nixlore.dev>
+References: <548160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548161/commits/069d8e8eed6e176c14cc476a0de6534d34db31e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548160#issuecomment-5152830629
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matterjs-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/matterjs-server/package.nix b/pkgs/by-name/ma/matterjs-server/package.nix
-index 6095c3894b97..7f18313c9d94 100644
---- a/pkgs/by-name/ma/matterjs-server/package.nix
-+++ b/pkgs/by-name/ma/matterjs-server/package.nix
-@@ -12,7 +12,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "matterjs-server";
--  version = "1.3.1";
-+  version = "1.3.3";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -20,10 +20,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "matter-js";
-     repo = "matterjs-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HY1VEjqQ2C6Ym9PB2/g7M7TeAgOFsVYMX6jvpZLPgOI=";
-+    hash = "sha256-s30pdP/ci/ft3V01sDrs57niZO3yPJ16qexprKICJZM=";
-   };
- 
--  npmDepsHash = "sha256-I/iY2YdsgvdLMkLRzML5VttmmDNUr/U38l+Wp8bu2B8=";
-+  npmDepsHash = "sha256-eKLRkyT3oKn5lJzRe5Mr/rYdSTnxipbpZ3EisBkD6l4=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 548160 -a goupile.passthru.tests`
+Commit: [`46962808a644ece8afd88a546da5559e18fe03df`](https://github.com/NixOS/nixpkgs/commit/46962808a644ece8afd88a546da5559e18fe03df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46962808a644ece8afd88a546da5559e18fe03df..pull/548160/head))
+Merge: [`87c5b33e20d8dcb32443286d000aeecd119dbabd`](https://github.com/NixOS/nixpkgs/commit/87c5b33e20d8dcb32443286d000aeecd119dbabd)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30712752873/attempts/1
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
