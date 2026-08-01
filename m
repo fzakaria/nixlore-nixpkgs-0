@@ -1,35 +1,30 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/murmur: Harden /proc visibility by setting `ProcSubset` to `pid`
-Date: Sat, 01 Aug 2026 06:11:34 +0000
-Message-ID: <547980.patch.040223da85e3@nixpkgs.nixlore.dev>
-In-Reply-To: <547980@nixpkgs.nixlore.dev>
-References: <547980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 2.2.2 -> 2.2.3
+Date: Sat, 01 Aug 2026 06:17:26 +0000
+Message-ID: <547841.c5150152370@nixpkgs.nixlore.dev>
+In-Reply-To: <547841@nixpkgs.nixlore.dev>
+References: <547841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547980/commits/040223da85e39f18225430eaee54feddaf419138
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547841#issuecomment-5150152370
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#ProcSubset=
+@MiniHarinn wants to merge this PR.
 
-Tested that the Mumble server still works and clients can connect to it.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the master branch.
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
----
- nixos/modules/services/networking/murmur.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
-index 8f72e3c52b84..65c6725d8f50 100644
---- a/nixos/modules/services/networking/murmur.nix
-+++ b/nixos/modules/services/networking/murmur.nix
-@@ -386,6 +386,7 @@ in
-         PrivateMounts = true;
-         PrivateTmp = true;
-         PrivateUsers = true;
-+        ProcSubset = "pid";
-         ProtectClock = true;
-         ProtectControlGroups = "strict";
-         ProtectHome = true;
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
