@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "snoweuph" <snoweuph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] komikku: 50.10.0 -> 50.11.0
-Date: Sat, 01 Aug 2026 19:12:37 +0000
-Message-ID: <548156.c5152981649@nixpkgs.nixlore.dev>
-In-Reply-To: <548156@nixpkgs.nixlore.dev>
-References: <548156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sable-desktop: init at 1.21
+Date: Sat, 01 Aug 2026 19:14:52 +0000
+Message-ID: <548099.rc3696414065@nixpkgs.nixlore.dev>
+In-Reply-To: <548099.patch.e51deffaafab@nixpkgs.nixlore.dev>
+References: <548099@nixpkgs.nixlore.dev> <548099.patch.e51deffaafab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548156#issuecomment-5152981649
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548099#discussion_r3696414065
+X-GitHub-Login: snoweuph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gliczy wants to merge this PR.
+> diff --git a/pkgs/by-name/sa/sable-desktop/package.nix b/pkgs/by-name/sa/sable-desktop/package.nix
+> @@ -0,0 +1,153 @@
+> [...]
+> +      tag = null;
+> +      hash = "sha256-laWNK7e3xFjW42smGyFJYrayg7AyRIz8WOhk4Ft/41I=";
+> +    };
+> +    pnpmDeps = oldAttrs.pnpmDeps.overrideAttrs {
+> +      outputHash = "sha256-RUyjP9tJ9BrF23IvbvDujXFDn6be0ddxV5b4etMJDeg=";
+> +    };
+> +    env = oldAttrs.env // {
+> +      TAURI_ENV_PLATFORM = "linux";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Gliczy is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+this prolly would need to be dynamicly set depending on the system.
