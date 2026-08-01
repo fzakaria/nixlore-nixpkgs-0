@@ -1,19 +1,24 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome: don't restart gnome-session-monitor.service on switch
-Date: Sat, 01 Aug 2026 11:12:22 +0000
-Message-ID: <536457.r4834544639@nixpkgs.nixlore.dev>
-In-Reply-To: <536457@nixpkgs.nixlore.dev>
-References: <536457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gssdp_1_6: 1.6.5 -> 1.6.6
+Date: Sat, 01 Aug 2026 13:00:21 +0000
+Message-ID: <536262.c5151529418@nixpkgs.nixlore.dev>
+In-Reply-To: <536262@nixpkgs.nixlore.dev>
+References: <536262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536457#pullrequestreview-4834544639
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536262#issuecomment-5151529418
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
 
-LGTM, verified this works, using the same approach as thunze.
-
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-26.05
+git worktree add -d .worktree/backport-536262-to-staging-26.05 origin/staging-26.05
+cd .worktree/backport-536262-to-staging-26.05
+git switch --create backport-536262-to-staging-26.05
+git cherry-pick -x ba13cc996e3c61073ea06af735938589fade71c5
+```
