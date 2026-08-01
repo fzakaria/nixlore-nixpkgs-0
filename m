@@ -1,52 +1,47 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] folo: 0.11.0 -> 0.12.0; folo: add jsdom runtime dep
-Date: Sat, 01 Aug 2026 14:42:08 +0000
-Message-ID: <548101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] folo: 0.11.0 -> 0.12.0
+Date: Sat, 01 Aug 2026 14:42:09 +0000
+Message-ID: <548101.patch.d9ac8c451fbd@nixpkgs.nixlore.dev>
+In-Reply-To: <548101@nixpkgs.nixlore.dev>
+References: <548101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548101/commits/d9ac8c451fbdbb47a4436d885148963b55aef0b8
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #548046
-Changelog: https://github.com/RSSNext/Folo/releases/tag/desktop%2Fv1.12.0
-
-## Things done
-
-Bump the package and add jsdom as a root production dependency. Upstream's Forge packaging copies jsdom into the application, but the nixpkgs build bypasses Forge and prunes it.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548101
-base-commit: 69a8543bc7f52ae802f5493d9615809ef9d13974
+ pkgs/by-name/fo/folo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fo/folo/package.nix b/pkgs/by-name/fo/folo/package.nix
+index fe78ae1d2487..f0198a38898d 100644
+--- a/pkgs/by-name/fo/folo/package.nix
++++ b/pkgs/by-name/fo/folo/package.nix
+@@ -15,13 +15,13 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "folo";
+ 
+-  version = "1.11.0";
++  version = "1.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "RSSNext";
+     repo = "Folo";
+     tag = "desktop/v${finalAttrs.version}";
+-    hash = "sha256-kJ5FX6whBPTPJoWBmgaMeDSJAF7pGl5WkGmDzQSKLpo=";
++    hash = "sha256-Nq0EKH9Em5U+iNoWG/aZP2eiDYcJOGQGScZIlbrQvTw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     pnpm = pnpm_11;
+     fetcherVersion = 4;
+-    hash = "sha256-W8vzjbBBK3wvr6abIniW5oRpSJU45Gua6EjBTTA326I=";
++    hash = "sha256-HnDXcofw8xUM2W0hoFbjYbCV269XixVA/4hFjoGEVLA=";
+   };
+ 
+   __structuredAttrs = true;
