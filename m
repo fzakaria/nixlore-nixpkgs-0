@@ -1,53 +1,39 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deploy-rs: 0-unstable-2026-02-02 -> 0-unstable-2026-07-31
-Date: Sat, 01 Aug 2026 04:00:30 +0000
-Message-ID: <547959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deploy-rs: add passthru.updateScript
+Date: Sat, 01 Aug 2026 04:00:31 +0000
+Message-ID: <547959.patch.70af2e01d4d8@nixpkgs.nixlore.dev>
+In-Reply-To: <547959@nixpkgs.nixlore.dev>
+References: <547959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547959/commits/70af2e01d4d889ba39a8add0ceacc1c81cf68682
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- also added an updateScript
-- checked upstream diff, looks good
-- did not test the updated deploy-rs binary
-
-diff: https://github.com/serokell/deploy-rs/compare/77c906c0ba56aabdbc72041bf9111b565cdd6171...b974715a27b49fadbf3bf6d85e26bcb3109daa6d
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547959
-base-commit: 976ae8f187a85d734c099ce265ea0e7a2dbf1f01
+ pkgs/by-name/de/deploy-rs/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/de/deploy-rs/package.nix b/pkgs/by-name/de/deploy-rs/package.nix
+index 8350d36f8650..2d72b105f287 100644
+--- a/pkgs/by-name/de/deploy-rs/package.nix
++++ b/pkgs/by-name/de/deploy-rs/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage {
+@@ -17,6 +18,8 @@ rustPlatform.buildRustPackage {
+ 
+   cargoHash = "sha256-9O93YTEz+e2oxenE0gwxsbz55clbKo9+37yVOqz7ErE=";
+ 
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
+   meta = {
+     description = "Multi-profile Nix-flake deploy tool";
+     homepage = "https://github.com/serokell/deploy-rs";
