@@ -1,195 +1,98 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/paperless: `Group` references missing attribute when `cfg.user` is set
-Date: Sat, 01 Aug 2026 01:34:32 +0000
-Message-ID: <547947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nodejs, buildNpmPackage, importNpmLock: fix Git dependencies and npm flags with structured attributes
+Date: Sat, 01 Aug 2026 01:36:04 +0000
+Message-ID: <547948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547947
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547948
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Problem
 
-- Unstable (26.11)
+With `__structuredAttrs = true` (#205690):
 
-### Describe the bug
+1. A Git dependency that npm has to prepare (for example, one with a build or install script) fails in `npmConfigHook`:
+   ```
+   npm error command bash -c source $stdenv/setup; patchShebangs node_modules
+   npm error bash: line 1: /setup: No such file or directory
+   npm error bash: line 1: patchShebangs: command not found
+   ```
+   Found while packaging `eez-studio` (#493671), which is currently blocked on this.
 
-As of #544859, my system configuration fails to evaluate due to the introduction of the `paperless-secret-key` service. The `Group` attribute is set as follows:
- ```nix
-systemd.services.paperless-secret-key.serviceConfig.Group = config.users.users.${cfg.user}.group;
-````
+2. Only the first element of `npmFlags`, `npmInstallFlags`, `npmRebuildFlags`, `npmBuildFlags`, `npmPackFlags` and `npmPruneFlags` reaches npm, and none reach the nested npm that prepares Git dependencies.
 
-In my system, however, the attribute set `users.users.${cfg.user}` does not exist, since the paperless service is running as a POSIX user via Kanidm, an external PAM module. Furthermore, creating the attribute set manually and setting `users.users.${cfg.user}.enable = false` fails, since the username is longer than 31 characters. Manually overriding the `Group` attribute also fails, since the config in the module is still evaluated, failing one of these assertions.
-This seems to be a logic bug, since the `User` property is only set if `cfg.user == defaultUser` - but `Group` always references `users.users.${cfg.user}` regardless.
+   importNpmLock's `npmConfigHook` has the same bug. Even callers that never opted in are affected there, because `importNpmLock.buildNodeModules` enables structured attributes by default.
 
-### Steps to reproduce
+## Cause
 
-services.paperless = {
-  enable = true;
-  user = "AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA";
-};
+With structured attributes, derivation attributes are shell variables instead of environment variables and lists are Bash arrays.
 
-### Expected behaviour
+1. `node-npm-build-npm-package-logic.patch` makes npm prepare Git dependencies with shell commands, one of which runs a nested npm. Those commands read `stdenv`, `forceGitDeps` and the npm flags from the environment, but structured attributes don't export them.
+2. The hooks expand `$npmFlags`, which for an array is its first element.
 
-Module does not cause assertions to fail
+## Fix
 
-### Screenshots
+1. `npmConfigHook` exports `stdenv` and `forceGitDeps`, as it already does `prefetchNpmDeps`.
+2. All hooks build their argument lists with stdenv's `concatTo`, which handles both strings and arrays.
+3. The nested npm runs in a separate process that sees only environment variables, and an environment variable can't hold a list. So `npmConfigHook` exports the flag lists `@Q`-quoted in `NIX_NPM_FLAGS`, `NIX_NPM_INSTALL_FLAGS` and `NIX_NPM_REBUILD_FLAGS`, and the patch `eval`s them back into arrays.
 
-_No response_
+Side effects of 3:
+- Even without structured attributes, the nested npm now also gets `npm*FlagsArray` flags set as shell arrays in hook code. Shell arrays can't be exported, so these never reached it before.
+- `code-server` and `openvscode-server` enable the patch by setting `NIX_NODEJS_BUILDNPMPACKAGE` themselves, without `npmConfigHook`. Before, their nested npm read `npmFlags`, `npmInstallFlags` and `npmRebuildFlags` from the environment. Now it reads the new variables, which are unset for them, so it gets no flags. Neither package sets any of these attributes, so nothing changes for them.
 
-### Relevant log output
+## Testing
 
-```console
-┏━ 1 Errors:
-┃ error:
-┃        … while calling the 'head' builtin
-┃          at «github:NixOS/nixpkgs/1559d3daa3ecc813a650b79375ea61b6741b8746?narHash=sha256-LQy14TZp77TwbQf40gg1V3jo8FwJG0jGDkAH%2BzRHqg8%3D»/lib/attrsets.nix:1719:13:
-┃          1718|           if length values == 1 || pred here (elemAt values 1) (head values) then
-┃          1719|             head values
-┃              |             ^
-┃          1720|           else
-┃
-┃        … while evaluating the attribute 'value'
-┃          at «github:NixOS/nixpkgs/1559d3daa3ecc813a650b79375ea61b6741b8746?narHash=sha256-LQy14TZp77TwbQf40gg1V3jo8FwJG0jGDkAH%2BzRHqg8%3D»/lib/modules.nix:1149:7:
-┃          1148|     // {
-┃          1149|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
-┃              |       ^
-┃          1150|       inherit (res.defsFinal') highestPrio;
-┃
-┃        … while evaluating the option `system.build.toplevel':
-┃
-┃        … while evaluating definitions from `/nix/store/lj0fr41wwbrx2mwq2378jg8qrns7b93d-source/nixos/modules/system/activation/top-level.nix':
-┃
-┃        … while evaluating the option `users.users.AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA.name':
-┃
-┃        (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-┃
-┃        error: evaluation aborted with the following error message: 'Username 'AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA' is longer than 31 characters which is not allowed!'
-┣━━━
-┗━ ∑ ⚠ Exited with 1 errors reported by nix at 13:18:41 after 6s
-Error:
-   0: Failed to build configuration
-   1: Command exited with status ExitStatus(Exited(1))
+The commits were cherry-picked on nixos-unstable (2786a2a72088) to use the binary cache. The touched files are identical on staging. Only nodejs 24.22.2 was built.
 
+In-tree packages affected by the PR:
+- `knockoutcitylauncher` (structured attributes, optional Git dependency `register-scheme` with an install script): without the PR, npm drops `register-scheme` as a failed optional dependency. With it, the dependency is prepared and installed. Checked up to `npmConfigHook`, because the nodejs change makes its Electron build from source.
+- `css-variables-language-server` (structured attributes, two-element `npmInstallFlags`): builds, and `npm ci` now also gets the second flag, `--include-workspace-root=false`.
+- `ghui` (structured attributes, two-element `npmFlags`): builds, with both flags reaching npm.
 
-┏━ 1 Errors:
-┃ error:
-┃        … while calling the 'head' builtin
-┃          at «github:NixOS/nixpkgs/1559d3daa3ecc813a650b79375ea61b6741b8746?narHash=sha256-LQy14TZp77TwbQf40gg1V3jo8FwJG0jGDkAH%2BzRHqg8%3D»/lib/attrsets.nix:1719:13:
-┃          1718|           if length values == 1 || pred here (elemAt values 1) (head values) then
-┃          1719|             head values
-┃              |             ^
-┃          1720|           else
-┃
-┃        … while evaluating the attribute 'value'
-┃          at «github:NixOS/nixpkgs/1559d3daa3ecc813a650b79375ea61b6741b8746?narHash=sha256-LQy14TZp77TwbQf40gg1V3jo8FwJG0jGDkAH%2BzRHqg8%3D»/lib/modules.nix:1149:7:
-┃          1148|     // {
-┃          1149|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
-┃              |       ^
-┃          1150|       inherit (res.defsFinal') highestPrio;
-┃
-┃        … while evaluating the option `system.build.toplevel':
-┃
-┃        … while evaluating definitions from `/nix/store/lj0fr41wwbrx2mwq2378jg8qrns7b93d-source/nixos/modules/system/activation/top-level.nix':
-┃
-┃        … while evaluating the option `users.users.AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA.group':
-┃
-┃        (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-┃
-┃        error: evaluation aborted with the following error message: 'Group name 'AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA' is longer than 31 characters which is not allowed!'
-┣━━━
-┗━ ∑ ⚠ Exited with 1 errors reported by nix at 13:04:26 after 6s
-Error:
-   0: Failed to build configuration
-   1: Command exited with status ExitStatus(Exited(1))
+`eez-studio` (#493671, with prebuilt Electron 43) fails at the base with the error above and builds at commits 3 and 4.
 
+Each commit was also checked with a minimal package, built with and without structured attributes, before and after it:
 
+1. Git dependency with a build script: the structured build fails before with `/setup: No such file or directory` and builds after.
+2. `buildNpmPackage` with two-element `npmFlags`, `npmBuildFlags` and `npmInstallFlags`: before, the structured build passes only the first element of each. After, it passes both, and an element containing a space stays one argument. Builds without structured attributes behave as before.
+3. `importNpmLock` with two-element `npmInstallFlags`: same result as 2.
+4. Git dependency with two-element `npmRebuildFlags`: before, the structured build's nested npm gets none of them. After, it gets both. Builds without structured attributes behave as before.
 
+## Things done
 
-┏━ 1 Errors:
-┃ error:
-┃        … while calling the 'head' builtin
-┃          at «github:NixOS/nixpkgs/1559d3daa3ecc813a650b79375ea61b6741b8746?narHash=sha256-LQy14TZp77TwbQf40gg1V3jo8FwJG0jGDkAH%2BzRHqg8%3D»/lib/attrsets.nix:1719:13:
-┃          1718|           if length values == 1 || pred here (elemAt values 1) (head values) then
-┃          1719|             head values
-┃              |             ^
-┃          1720|           else
-┃
-┃        … while evaluating the attribute 'value'
-┃          at «github:NixOS/nixpkgs/1559d3daa3ecc813a650b79375ea61b6741b8746?narHash=sha256-LQy14TZp77TwbQf40gg1V3jo8FwJG0jGDkAH%2BzRHqg8%3D»/lib/modules.nix:1149:7:
-┃          1148|     // {
-┃          1149|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
-┃              |       ^
-┃          1150|       inherit (res.defsFinal') highestPrio;
-┃
-┃        … while evaluating the option `system.build.toplevel':
-┃
-┃        … while evaluating definitions from `/nix/store/lj0fr41wwbrx2mwq2378jg8qrns7b93d-source/nixos/modules/system/activation/top-level.nix':
-┃
-┃        … while evaluating the option `warnings':
-┃
-┃        … while evaluating definitions from `/nix/store/lj0fr41wwbrx2mwq2378jg8qrns7b93d-source/nixos/modules/system/boot/systemd.nix':
-┃
-┃        … while evaluating the option `systemd.services.paperless-secret-key.serviceConfig':
-┃
-┃        … while evaluating definitions from `/nix/store/lj0fr41wwbrx2mwq2378jg8qrns7b93d-source/nixos/modules/services/misc/paperless.nix':
-┃
-┃        (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-┃
-┃        error: attribute 'AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA' missing
-┃        at «github:NixOS/nixpkgs/1559d3daa3ecc813a650b79375ea61b6741b8746?narHash=sha256-LQy14TZp77TwbQf40gg1V3jo8FwJG0jGDkAH%2BzRHqg8%3D»/nixos/modules/services/misc/paperless.…
-┃           512|             User = cfg.user;
-┃           513|             Group = config.users.users.${cfg.user}.group;
-┃              |                     ^
-┃           514|             UMask = "0077";
-┣━━━
-┗━ ∑ ⚠ Exited with 1 errors reported by nix at 13:01:07 after 24s
-Error:
-   0: Failed to build configuration
-   1: Command exited with status ExitStatus(Exited(1))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Location:
-   crates/nh-core/src/command.rs:879
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Additional context
-
-I have several services running as users which were not created via `users.users`, but in Kanidm, which is managed imperatively and works via a PAM module. For security, I use the UUID of the user, which happens to be longer than 31 characters. 
-
-### System metadata
-
-### Current system generation info (could not switch, nixpkgs version incorrect)  
- - system: `"x86_64-linux"`
- - host os: `Linux 7.0.14, NixOS, 26.11 (Zokor), 26.11.20260629.b5aa0fb`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - nixpkgs: `/nix/store/w8w3fia26p35xays42lixahnzigsl8dv-source`
-
-### Notify maintainers
-
-@leona-ya @SuperSandro2000 @Atemu @erikarvstedt @ctheune
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/547947
+GitHub: https://github.com/NixOS/nixpkgs/pull/547948
+base-commit: df563b600c5b2170eca9fbf008f970cf8e0fd615
