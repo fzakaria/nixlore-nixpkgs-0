@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lookyloo-models: 0.2.9 -> 0.3.0, python3Packages.playwrightcapture: 1.40.2 -> 1.40.3
-Date: Sat, 01 Aug 2026 22:16:31 +0000
-Message-ID: <548220.merged.1785622591@nixpkgs.nixlore.dev>
-In-Reply-To: <548220@nixpkgs.nixlore.dev>
-References: <548220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plugwise: 1.14.1 -> 1.14.3
+Date: Sat, 01 Aug 2026 22:17:26 +0000
+Message-ID: <548219.merged.1785622646@nixpkgs.nixlore.dev>
+In-Reply-To: <548219@nixpkgs.nixlore.dev>
+References: <548219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548219
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38ee2fe911ba81374646e91e4e211089ad0c8a98.
+Merged into master as 11c458424360d4836dd01a2527bff68300861a66.
