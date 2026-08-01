@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "anglesideangle" <anglesideangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scap-security-guide: 0.1.79 -> 0.1.81
-Date: Sat, 01 Aug 2026 22:05:54 +0000
-Message-ID: <544670.merged.1785621954@nixpkgs.nixlore.dev>
-In-Reply-To: <544670@nixpkgs.nixlore.dev>
-References: <544670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.15.22 -> 0.16.0
+Date: Sat, 01 Aug 2026 22:35:07 +0000
+Message-ID: <545026.c5153770808@nixpkgs.nixlore.dev>
+In-Reply-To: <545026@nixpkgs.nixlore.dev>
+References: <545026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544670
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545026#issuecomment-5153770808
+X-GitHub-Login: anglesideangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 978e4ce22f3c0cfeafd93291b23f9836bd8a9fce.
+I believe this also broke the `config.system.build.image` output for the nixos repart module
