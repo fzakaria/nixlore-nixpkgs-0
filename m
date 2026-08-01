@@ -1,63 +1,60 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] maintainers/scripts/kde: use more precise metadata file
-Date: Sat, 01 Aug 2026 21:02:17 +0000
-Message-ID: <548209.patch.80ecdd9feaf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] kdePackages.kirigami-app-components: init at 1.0.2
+Date: Sat, 01 Aug 2026 21:02:18 +0000
+Message-ID: <548209.patch.316f07dcbf90@nixpkgs.nixlore.dev>
 In-Reply-To: <548209@nixpkgs.nixlore.dev>
 References: <548209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548209/commits/80ecdd9feaf33387da5fe221d8caf92633da0fe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548209/commits/316f07dcbf903bc2872c8c0e9a14454195fef398
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/kde/utils.py | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/kde/default.nix                          |  1 +
+ .../misc/kirigami-app-components/default.nix  | 22 +++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/kde/misc/kirigami-app-components/default.nix
 
-diff --git a/maintainers/scripts/kde/utils.py b/maintainers/scripts/kde/utils.py
-index 14ca61df3554..bbe11f0284be 100644
---- a/maintainers/scripts/kde/utils.py
-+++ b/maintainers/scripts/kde/utils.py
-@@ -91,13 +91,13 @@ class KDERepoMetadata:
-         return {p.name: p for p in self.projects}
- 
-     @functools.cached_property
--    def projects_by_path(self):
--        return {p.project_path: p for p in self.projects}
-+    def projects_by_repo(self):
-+        return {p.repo_path: p for p in self.projects}
- 
-     def try_lookup_package(self, path):
-         if path in IGNORE:
-             return None
--        project = self.projects_by_path.get(path)
-+        project = self.projects_by_repo.get(path)
-         if project is None and path not in WARNED:
-             WARNED.add(path)
-             print(f"Warning: unknown project {path}")
-@@ -109,7 +109,7 @@ class KDERepoMetadata:
-             Project.from_yaml(metadata_file)
-             for metadata_file in repo_metadata.glob("projects-invent/**/metadata.yaml")
-         ] + [
--            Project(id, None, project_path, None)
-+            Project(id, None, project_path, project_path)
-             for project_path, id in THIRD_PARTY.items()
-         ]
- 
-@@ -125,11 +125,11 @@ class KDERepoMetadata:
-         dep_graph = collections.defaultdict(set)
- 
-         if unstable:
--            spec_name = "dependency-data-kf6-qt6"
-+            spec_name = "kde-dependencies-latest-kf6"
-         else:
--            spec_name = "dependency-data-stable-kf6-qt6"
-+            spec_name = "kde-dependencies-stable-kf6"
- 
--        spec_path = repo_metadata / "dependencies" / spec_name
-+        spec_path = repo_metadata / "kde-dependencies" / spec_name
-         for line in spec_path.open():
-             line = line.strip()
-             if line.startswith("#"):
+diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
+index cc293c15cca2..3db9b92ebdfc 100644
+--- a/pkgs/kde/default.nix
++++ b/pkgs/kde/default.nix
+@@ -74,6 +74,7 @@ let
+         kdevelop-pg-qt = self.callPackage ./misc/kdevelop-pg-qt { };
+         kdsoap-ws-discovery-client = self.callPackage ./misc/kdsoap-ws-discovery-client { };
+         kirigami-addons = self.callPackage ./misc/kirigami-addons { };
++        kirigami-app-components = self.callPackage ./misc/kirigami-app-components { };
+         kio-extras-kf5 = self.callPackage ./misc/kio-extras-kf5 { };
+         kio-fuse = self.callPackage ./misc/kio-fuse { };
+         kio-s3 = self.callPackage ./misc/kio-s3 { };
+diff --git a/pkgs/kde/misc/kirigami-app-components/default.nix b/pkgs/kde/misc/kirigami-app-components/default.nix
+new file mode 100644
+index 000000000000..6b64d4082d9d
+--- /dev/null
++++ b/pkgs/kde/misc/kirigami-app-components/default.nix
+@@ -0,0 +1,22 @@
++{
++  lib,
++  mkKdeDerivation,
++  fetchurl,
++}:
++mkKdeDerivation rec {
++  pname = "kirigami-app-components";
++  version = "1.0.2";
++
++  src = fetchurl {
++    url = "mirror://kde/stable/kirigami-app-components/kirigami-app-components-${version}.tar.xz";
++    hash = "sha256-a/2eCjpLfRdQXww8DDlWKBZZc7b0zx5Keh8zQoc7RNA=";
++  };
++
++  meta.license = with lib.licenses; [
++    bsd3
++    cc0
++    fsfap
++    lgpl2Plus
++    lgpl21Plus
++  ];
++}
