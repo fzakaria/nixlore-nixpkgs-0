@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-nixos-26.05] nano: 9.1 -> 9.2
-Date: Sat, 01 Aug 2026 15:15:50 +0000
-Message-ID: <548108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nano: 9.1 -> 9.2
+Date: Sat, 01 Aug 2026 15:15:51 +0000
+Message-ID: <548108.patch.7e20c9ec2ee8@nixpkgs.nixlore.dev>
+In-Reply-To: <548108@nixpkgs.nixlore.dev>
+References: <548108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548108/commits/7e20c9ec2ee8f8f40d94e7b36c1925ae3590cbfd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.05`, triggered by a label in #548069.
+Changelog:
+- Nano refuses to start when standard output is not a terminal.
+- Options --newbuffer and 'set newbuffer' were added as better
+  synonyms of --multibuffer and 'set multibuffer'.
+- Legacy keystroke pairs ^W^T and ^/^T are recognized again.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+(cherry picked from commit 23a0a2fc2d6d35882422f9d5b5236e32434ab192)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548108
-base-commit: 5c7a0153d3b0f28bff6a0189cf978b79b36be75b
+ pkgs/by-name/na/nano/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
+index 2e68584027ee..69c06cece607 100644
+--- a/pkgs/by-name/na/nano/package.nix
++++ b/pkgs/by-name/na/nano/package.nix
+@@ -31,11 +31,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "nano";
+-  version = "9.1";
++  version = "9.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/nano/nano-${version}.tar.xz";
+-    hash = "sha256-X0d2QnTLdTI0nOCqIOwQ8ejoUabp+j62aBLEPRltsEI=";
++    hash = "sha256-Bey5kke3guils6Je1BAd0DSwI2kC90SbyXlbcXZC9+k=";
+   };
+ 
+   nativeBuildInputs = [ texinfo ] ++ lib.optional enableNls gettext;
