@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gssdp_1_6: 1.6.5 -> 1.6.6
-Date: Sat, 01 Aug 2026 13:00:21 +0000
-Message-ID: <536262.c5151529418@nixpkgs.nixlore.dev>
-In-Reply-To: <536262@nixpkgs.nixlore.dev>
-References: <536262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solaar: 1.1.19 -> 1.1.20
+Date: Sat, 01 Aug 2026 21:24:59 +0000
+Message-ID: <536409.merged.1785619499@nixpkgs.nixlore.dev>
+In-Reply-To: <536409@nixpkgs.nixlore.dev>
+References: <536409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536262#issuecomment-5151529418
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536409
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.05
-git worktree add -d .worktree/backport-536262-to-staging-26.05 origin/staging-26.05
-cd .worktree/backport-536262-to-staging-26.05
-git switch --create backport-536262-to-staging-26.05
-git cherry-pick -x ba13cc996e3c61073ea06af735938589fade71c5
-```
+Merged into master as 2690a37c783d3cb0ab01c99739991f2f355f4b2e.
