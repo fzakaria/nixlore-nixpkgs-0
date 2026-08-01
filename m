@@ -1,19 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terraform-ls: 0.38.7 -> 0.39.0
-Date: Sat, 01 Aug 2026 21:35:18 +0000
-Message-ID: <537803.r4835828059@nixpkgs.nixlore.dev>
+Date: Sat, 01 Aug 2026 21:36:06 +0000
+Message-ID: <537803.r4835829244@nixpkgs.nixlore.dev>
 In-Reply-To: <537803@nixpkgs.nixlore.dev>
 References: <537803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537803#pullrequestreview-4835828059
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537803#pullrequestreview-4835829244
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically on behalf of @maxbrunet (32458727) following the successful run of `nixpkgs-review` ([Logs](https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/30719296328/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Reviewed-by: maxbrunet <maxbrunet@users.noreply.github.com>
