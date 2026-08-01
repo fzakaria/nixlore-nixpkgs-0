@@ -1,19 +1,30 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {vscode-extensions.Google.gemini-cli-vscode-ide-companion,gemini-cli,gemini-cli-bin}: add warning
-Date: Sat, 01 Aug 2026 12:40:44 +0000
-Message-ID: <522364.c5151463944@nixpkgs.nixlore.dev>
-In-Reply-To: <522364@nixpkgs.nixlore.dev>
-References: <522364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crossplane: migrate to pyproject
+Date: Sat, 01 Aug 2026 20:57:46 +0000
+Message-ID: <522354.rc3696619620@nixpkgs.nixlore.dev>
+In-Reply-To: <522354.patch.3d4036773fb2@nixpkgs.nixlore.dev>
+References: <522354@nixpkgs.nixlore.dev> <522354.patch.3d4036773fb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522364#issuecomment-5151463944
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522354#discussion_r3696619620
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Something like: "Unpaid tier and Google One users: Gemini CLI will be replaced by Antigravity CLI "
-> 
-> (see https://geminicli.com/)
+> diff --git a/pkgs/development/python-modules/crossplane/default.nix b/pkgs/development/python-modules/crossplane/default.nix
+> @@ -3,20 +3,23 @@
+> [...]
+>  }:
+>  
+> -buildPythonPackage rec {
+> +buildPythonPackage (finalAttrs: {
+>    pname = "crossplane";
+>    version = "0.5.8";
+> -  format = "setuptools";
+> +  pyproject = true;
 
-I like this one, the CI doesn't break anymore, as far as I can see the only package depending on gemini-cli is its vscode extension `gemini-cli-vscode-ide-companion`. BTW you might also want to add the same warning to the `gemini-cli-bin` package.
+```suggestion
+  pyproject = true;
+  __structuredAttrs = true;
+```
