@@ -1,63 +1,63 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] Revert "pango: fix build on darwin"
-Date: Sat, 01 Aug 2026 11:11:16 +0000
-Message-ID: <548043.patch.5b28e90f97ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] Revert "tk: fix build on darwin"
+Date: Sat, 01 Aug 2026 11:11:17 +0000
+Message-ID: <548043.patch.9da838c81aba@nixpkgs.nixlore.dev>
 In-Reply-To: <548043@nixpkgs.nixlore.dev>
 References: <548043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/5b28e90f97ef01e14859bef4e3d8fa07534ea522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548043/commits/9da838c81aba8fb132f07223d1274be6aaca28aa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e00f711fb217048d938c5583a59d100b4c1d6b44.
+This reverts commit 80748a6ce4444826c0fa3deb3c23aab7d88563eb.
 ---
- pkgs/by-name/pa/pango/package.nix | 19 ++-----------------
- 1 file changed, 2 insertions(+), 17 deletions(-)
+ pkgs/development/libraries/tk/generic.nix | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/pa/pango/package.nix b/pkgs/by-name/pa/pango/package.nix
-index 90028c86166a..ccb3082f70f6 100644
---- a/pkgs/by-name/pa/pango/package.nix
-+++ b/pkgs/by-name/pa/pango/package.nix
-@@ -25,8 +25,6 @@
-   buildPackages,
-   gobject-introspection,
-   testers,
+diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
+index 7088a60468cc..65270be3e345 100644
+--- a/pkgs/development/libraries/tk/generic.nix
++++ b/pkgs/development/libraries/tk/generic.nix
+@@ -9,8 +9,6 @@
+   zlib,
+   patches ? [ ],
+   enableAqua ? stdenv.hostPlatform.isDarwin,
 -  # TODO: Clean up on `staging`.
 -  llvmPackages,
+   ...
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -60,10 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals withIntrospection [
-     gi-docgen
-     gobject-introspection
+@@ -76,10 +74,6 @@ tcl.mkTclDerivation {
+   ++ lib.optionals (lib.versionAtLeast tcl.version "9.0") [
+     # Only used to detect the presence of zlib. Could be replaced with a stub.
+     zip
 -  ]
 -  # TODO: Clean up on `staging`.
 -  ++ lib.optionals stdenv.hostPlatform.isDarwin [
 -    llvmPackages.lld
    ];
+   buildInputs = lib.optionals (lib.versionAtLeast tcl.version "9.0") [
+     zlib
+@@ -95,16 +89,9 @@ tcl.mkTclDerivation {
  
-   buildInputs = [
-@@ -89,17 +83,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+   inherit tcl;
  
-   # Fontconfig error: Cannot load default config file
--  env = {
--    FONTCONFIG_FILE = makeFontsConf {
--      fontDirectories = [ freefont_ttf ];
+-  env =
+-    lib.optionalAttrs (lib.versionOlder tcl.version "8.6") {
+-      NIX_CFLAGS_COMPILE = "-std=gnu17";
+-    }
+-    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-      # workaround for ld64 hardening issue
+-      #
+-      # TODO: Clean up on `staging`
+-      NIX_CFLAGS_COMPILE = "-fuse-ld=lld";
 -    };
--  }
--  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--    # workaround for ld64 hardening issue
--    #
--    # TODO: Clean up on `staging`
--    CC_LD = "lld";
--    OBJC_LD = "lld";
-+  env.FONTCONFIG_FILE = makeFontsConf {
-+    fontDirectories = [ freefont_ttf ];
-   };
++  env = lib.optionalAttrs (lib.versionOlder tcl.version "8.6") {
++    NIX_CFLAGS_COMPILE = "-std=gnu17";
++  };
  
-   # Run-time dependency gi-docgen found: NO (tried pkgconfig and cmake)
+   passthru = rec {
+     inherit (tcl) release version;
