@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MATE desktop and nixosTests.mate fail to evaluate: mate-themes was removed but the module still installs it
-Date: Sat, 01 Aug 2026 16:54:13 +0000
-Message-ID: <548127.c5152421095@nixpkgs.nixlore.dev>
-In-Reply-To: <548127@nixpkgs.nixlore.dev>
-References: <548127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu26: init at 26.32.13
+Date: Sat, 01 Aug 2026 16:56:35 +0000
+Message-ID: <548123.c5152430103@nixpkgs.nixlore.dev>
+In-Reply-To: <548123@nixpkgs.nixlore.dev>
+References: <548123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548127#issuecomment-5152421095
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548123#issuecomment-5152430103
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-feel free to send a PR containing a revert of that package drop and removal of the problematic murrine dependency, analogous to the other similar PRs. Bonus points for picking up maintenance of it, so people who actually care about it get notified next time something is wrong with it.
+Rebuild counts are high, let's not do that in this PR.
