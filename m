@@ -1,17 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinyproxy: fix CVE-2026-54387, CVE-2026-54388 and CVE-2026-55202
-Date: Sat, 01 Aug 2026 11:40:12 +0000
-Message-ID: <547647.r4834576928@nixpkgs.nixlore.dev>
-In-Reply-To: <547647@nixpkgs.nixlore.dev>
-References: <547647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] coin3d: unvendor expat
+Date: Sat, 01 Aug 2026 11:41:07 +0000
+Message-ID: <548047.merged.1785584467@nixpkgs.nixlore.dev>
+In-Reply-To: <548047@nixpkgs.nixlore.dev>
+References: <548047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547647#pullrequestreview-4834576928
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548047
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Can we use `fetchpatch` instead of `fetchpath2` (`fetchpatch2` has some shortcomings for this usage)?
+Merged into release-26.05 as 81915b0fdfe3a98967ca5549f000a5a196c2cb92.
