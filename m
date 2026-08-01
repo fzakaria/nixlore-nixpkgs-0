@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: 36.0.1 -> 37.0.0
-Date: Sat, 01 Aug 2026 14:44:43 +0000
-Message-ID: <548024.merged.1785595483@nixpkgs.nixlore.dev>
-In-Reply-To: <548024@nixpkgs.nixlore.dev>
-References: <548024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.three-merge: migrate to pyproject
+Date: Sat, 01 Aug 2026 14:45:25 +0000
+Message-ID: <547776.r4834857854@nixpkgs.nixlore.dev>
+In-Reply-To: <547776@nixpkgs.nixlore.dev>
+References: <547776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548024
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547776#pullrequestreview-4834857854
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7843eb15531f431ebf9ff565aad48fc1a48de4e.
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
