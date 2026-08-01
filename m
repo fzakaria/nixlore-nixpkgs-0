@@ -1,84 +1,51 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cryptomator: 1.19.2 -> 1.19.6
-Date: Sat, 01 Aug 2026 17:12:48 +0000
-Message-ID: <548135.patch.5cf09cbb22f3@nixpkgs.nixlore.dev>
-In-Reply-To: <548135@nixpkgs.nixlore.dev>
-References: <548135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netpeek: 0.3.0 -> 0.3.1
+Date: Sat, 01 Aug 2026 17:15:30 +0000
+Message-ID: <548136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548135/commits/5cf09cbb22f339d93e8d2d2262f3e87feeb33bed
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548136
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/cryptomator/downgrade-fuse.patch | 13 -------------
- pkgs/by-name/cr/cryptomator/package.nix          | 15 +++++----------
- 2 files changed, 5 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/by-name/cr/cryptomator/downgrade-fuse.patch
+Update netpeek to v0.3.1
+[Changelog](https://github.com/ZingyTomato/NetPeek/releases/tag/v0.3.1)
+Diff:[https://github.com/ZingyTomato/NetPeek/compare/v0.3.0...v0.3.1](https://github.com/ZingyTomato/NetPeek/compare/v0.3.0...v0.3.1)
 
-diff --git a/pkgs/by-name/cr/cryptomator/downgrade-fuse.patch b/pkgs/by-name/cr/cryptomator/downgrade-fuse.patch
-deleted file mode 100644
-index 8daeee0a30f6..000000000000
---- a/pkgs/by-name/cr/cryptomator/downgrade-fuse.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/pom.xml b/pom.xml
--index fdaf9b328..2dbc69fb8 100644
----- a/pom.xml
--+++ b/pom.xml
--@@ -39,7 +39,7 @@
-- 		<cryptomator.integrations.win.version>1.6.0</cryptomator.integrations.win.version>
-- 		<cryptomator.integrations.mac.version>1.5.0</cryptomator.integrations.mac.version>
-- 		<cryptomator.integrations.linux.version>1.7.0</cryptomator.integrations.linux.version>
---		<cryptomator.fuse.version>6.0.1</cryptomator.fuse.version>
--+		<cryptomator.fuse.version>5.1.0</cryptomator.fuse.version>
-- 		<cryptomator.webdav.version>3.0.1</cryptomator.webdav.version>
-- 		<cryptomator.webdav-servlet.version>1.2.12</cryptomator.webdav-servlet.version>
-- 
-diff --git a/pkgs/by-name/cr/cryptomator/package.nix b/pkgs/by-name/cr/cryptomator/package.nix
-index 7f3ce7f5b1f4..a280c9d6a1ae 100644
---- a/pkgs/by-name/cr/cryptomator/package.nix
-+++ b/pkgs/by-name/cr/cryptomator/package.nix
-@@ -3,7 +3,7 @@
-   fetchFromGitHub,
-   fuse3,
-   glib,
--  zulu25,
-+  zulu27,
-   lib,
-   libayatana-appindicator,
-   makeShellWrapper,
-@@ -14,27 +14,22 @@
- }:
- 
- let
--  jdk = zulu25.override { enableJavaFX = true; };
-+  jdk = zulu27.override { enableJavaFX = true; };
- in
- maven.buildMavenPackage rec {
-   pname = "cryptomator";
--  version = "1.19.2";
-+  version = "1.19.6";
- 
-   src = fetchFromGitHub {
-     owner = "cryptomator";
-     repo = "cryptomator";
-     tag = version;
--    hash = "sha256-9JWZaTsL2sfnGQAZI56T2iQnTNhERsFNFFCeLMB7WC0=";
-+    hash = "sha256-g9DWxQYyfZ9Tk44jIrbFh0ee4/CXUEFVC+1AZr66QSo=";
-   };
- 
--  patches = [
--    # fix for "java.lang.IllegalStateException: No fuse library found at expected path"
--    ./downgrade-fuse.patch
--  ];
--
-   mvnJdk = jdk;
-   mvnParameters = "-Dmaven.test.skip=true -Plinux";
--  mvnHash = "sha256-CXFVs+QWi8ivZaEhJLGywzomcbsV+TviVxVWvvLR5Z4=";
-+  mvnHash = "sha256-Q+ZAQnIMcp5RAIhQqJGnFLluoe5B3RZbT4YLIuzqOe8=";
-   mvnFetchExtraArgs.env = {
-     inherit (env) SOURCE_DATE_EPOCH;
-   };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548136
+base-commit: e0f76278c93348e77562758a8578cc5eab4867c5
