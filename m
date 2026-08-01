@@ -1,31 +1,24 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dwm: add maintainer gepbird
-Date: Sat, 01 Aug 2026 09:35:39 +0000
-Message-ID: <548021.patch.a4d7d24ec56f@nixpkgs.nixlore.dev>
-In-Reply-To: <548021@nixpkgs.nixlore.dev>
-References: <548021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] talhelper: 3.1.14 -> 3.1.15
+Date: Sat, 01 Aug 2026 09:39:17 +0000
+Message-ID: <548022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548021/commits/a4d7d24ec56f993680524efdf8b8ece37141712e
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548022
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dw/dwm/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #547813.
 
-diff --git a/pkgs/by-name/dw/dwm/package.nix b/pkgs/by-name/dw/dwm/package.nix
-index 92b0dfc05b1c..c5200a40e016 100644
---- a/pkgs/by-name/dw/dwm/package.nix
-+++ b/pkgs/by-name/dw/dwm/package.nix
-@@ -74,5 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.mit;
-     platforms = lib.platforms.all;
-     mainProgram = "dwm";
-+    maintainers = with lib.maintainers; [
-+      gepbird
-+    ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548022
+base-commit: a47f6c5f833d65046b6963c7e39d10c43c427f97
