@@ -1,52 +1,46 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coin3d: unvendor expat
-Date: Sat, 01 Aug 2026 11:14:24 +0000
-Message-ID: <548045.patch.e1060cde30ae@nixpkgs.nixlore.dev>
-In-Reply-To: <548045@nixpkgs.nixlore.dev>
-References: <548045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.pycharm: 2026.2 -> 2026.2.0.1
+Date: Sat, 01 Aug 2026 11:14:56 +0000
+Message-ID: <548006.c5151179618@nixpkgs.nixlore.dev>
+In-Reply-To: <548006@nixpkgs.nixlore.dev>
+References: <548006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548045/commits/e1060cde30ae73d0ce2f3aedcd1c2e6ace6486a6
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548006#issuecomment-5151179618
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #544607
+## :white_check_mark: `nixpkgs-review` result
 
-Using the ancient vendored `expat` 2.2.10 from 2020-10-03 is a security
-nightmare. It also recently started exploding due to symbol collisions
-with the significantly newer expat used in python3, crashing FreeCAD.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-Co-authored-by: Patrick Lawrence <patrick.lawrence@gmail.com>
+Command: `nixpkgs-review pr 548006`
+Commit: [`19c7019c1cf51b306513d8955cb29b28b73c99e5`](https://github.com/NixOS/nixpkgs/commit/19c7019c1cf51b306513d8955cb29b28b73c99e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/19c7019c1cf51b306513d8955cb29b28b73c99e5..pull/548006/head))
+Merge: [`1c205c3a6694eb95f784c0bf5e6c461364ba29bd`](https://github.com/NixOS/nixpkgs/commit/1c205c3a6694eb95f784c0bf5e6c461364ba29bd)
+
+Triggered by @theCapypara (3512122)
+Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/30697178695/attempts/1
+
 ---
- pkgs/by-name/co/coin3d/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/co/coin3d/package.nix b/pkgs/by-name/co/coin3d/package.nix
-index c5faea3690d1..e6631df9b49d 100644
---- a/pkgs/by-name/co/coin3d/package.nix
-+++ b/pkgs/by-name/co/coin3d/package.nix
-@@ -7,6 +7,7 @@
-   libGL,
-   libGLU,
-   libx11,
-+  expat,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -26,9 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
-     boost
-     libGL
-     libGLU
-+    expat
-   ]
-   ++ lib.optional stdenv.hostPlatform.isLinux libx11;
- 
-+  cmakeFlags = [
-+    (lib.cmakeBool "USE_EXTERNAL_EXPAT" true)
-+  ];
-+
-   meta = {
-     homepage = "https://github.com/coin3d/coin";
-     description = "High-level, retained-mode toolkit for effective 3D graphics development";
+- jetbrains.pycharm
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- jetbrains.pycharm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- jetbrains.pycharm
