@@ -1,38 +1,50 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ocsinventory-agent: add missing `which` runtime dependency
-Date: Sat, 01 Aug 2026 20:43:50 +0000
-Message-ID: <548198.patch.fb4749c9af3a@nixpkgs.nixlore.dev>
-In-Reply-To: <548198@nixpkgs.nixlore.dev>
-References: <548198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nixpkgs-plugin-update: fix ruff checks
+Date: Sat, 01 Aug 2026 20:44:01 +0000
+Message-ID: <548195.c5153340445@nixpkgs.nixlore.dev>
+In-Reply-To: <548195@nixpkgs.nixlore.dev>
+References: <548195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548198/commits/fb4749c9af3a3791a3294372c159d935927cece2
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548195#issuecomment-5153340445
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/ocsinventory-agent/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/oc/ocsinventory-agent/package.nix b/pkgs/by-name/oc/ocsinventory-agent/package.nix
-index db0ce27c9e37..a6550d81e112 100644
---- a/pkgs/by-name/oc/ocsinventory-agent/package.nix
-+++ b/pkgs/by-name/oc/ocsinventory-agent/package.nix
-@@ -18,6 +18,7 @@
-   usbutils,
-   util-linux,
-   versionCheckHook,
-+  which,
- }:
- 
- perlPackages.buildPerlPackage rec {
-@@ -75,6 +76,7 @@ perlPackages.buildPerlPackage rec {
-         ipmitool # ipmitool
-         nmap # nmap
-         pciutils # lspci
-+        which # which
-       ]
-       ++ lib.optionals stdenv.hostPlatform.isLinux [
-         dmidecode # dmidecode
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548195`
+Commit: `100ac15c493d24724ed41d2a5b0dd45912e2997a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- luarocks-packages-updater
+- python313Packages.nixpkgs-plugin-update
+- python314Packages.nixpkgs-plugin-update
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- luarocks-packages-updater
+- python313Packages.nixpkgs-plugin-update
+- python314Packages.nixpkgs-plugin-update
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- luarocks-packages-updater
+- python313Packages.nixpkgs-plugin-update
+- python314Packages.nixpkgs-plugin-update
+- vimPluginsUpdater
