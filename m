@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] man-db: test installed binaries
-Date: Sat, 01 Aug 2026 04:14:18 +0000
-Message-ID: <547963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] man-db: test installed binaries
+Date: Sat, 01 Aug 2026 04:14:19 +0000
+Message-ID: <547963.patch.ee56b1a3dd16@nixpkgs.nixlore.dev>
+In-Reply-To: <547963@nixpkgs.nixlore.dev>
+References: <547963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547963/commits/ee56b1a3dd16913747eb7dc4ba1ceeb6303b3c93
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,12 +21,14 @@ These tests were previously disabled for darwin in staging-25.11:
 done in 25.11, which is why the failures are back.) The current failure
 only reports exit status 139, but that patch documented apparently
 similar failures with:
+
 ```
 XprotectService: [com.apple.xprotect:xprotect] File
 $buildDir/$name/src/.libs/mandb failed on loadCmd
 $out/lib/man-db/libmandb-$version.dylib (loadCmd resolved to: (path not
 found), bundleURL: (null))
 ```
+
 The path does not exist because `check` target runs before installPhase.
 
 There is some evidence that libtool has issues with recent Darwin
@@ -45,38 +49,40 @@ Note: an older Apple technote documents the same `failed on loadCmd`
 diagnostic but in different context (app bundles):
 https://developer.apple.com/library/archive/technotes/tn2206/_index.html
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex gpt-5.6-sol xhigh
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/547963
-base-commit: 9e1bab76308f04795388a2c1f8abedfbb98618ab
+ pkgs/by-name/ma/man-db/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ma/man-db/package.nix b/pkgs/by-name/ma/man-db/package.nix
+index 0277e5e7e043..b4de65034ab0 100644
+--- a/pkgs/by-name/ma/man-db/package.nix
++++ b/pkgs/by-name/ma/man-db/package.nix
+@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+     groff
+     libiconv'
+   ]; # (Yes, 'groff' is both native and build input)
+-  nativeCheckInputs = [ libiconv' ]; # for 'iconv' binary; make very sure it matches buildinput libiconv
++  nativeInstallCheckInputs = [ libiconv' ]; # for 'iconv' binary; make very sure it matches buildinput libiconv
+ 
+   patches = [
+     ./systemwide-man-db-conf.patch
+@@ -128,9 +128,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  doCheck =
+-    !stdenv.hostPlatform.isMusl # iconv binary
+-  ;
++  # XProtect may reject uninstalled libtool binaries on Darwin, so we run tests
++  # from $out. Linux doesn't *have* to do it, but it makes sense to test
++  # installed binaries anyway.
++  doInstallCheck = !stdenv.hostPlatform.isMusl; # no iconv binary
++  installCheckTarget = "check";
++  installCheckFlags = [ "MAN_TEST_INSTALLED=1" ];
++  preInstallCheck = ''
++    export PATH="$out/bin:$PATH"
++  '';
+ 
+   passthru = {
+     tests = {
