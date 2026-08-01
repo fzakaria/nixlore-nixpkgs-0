@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] sqlpage: 0.44.1 -> 0.45.0
-Date: Sat, 01 Aug 2026 14:56:42 +0000
-Message-ID: <548106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlpage: 0.44.1 -> 0.45.0
+Date: Sat, 01 Aug 2026 14:56:43 +0000
+Message-ID: <548106.patch.27eae25e11bc@nixpkgs.nixlore.dev>
+In-Reply-To: <548106@nixpkgs.nixlore.dev>
+References: <548106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548106/commits/27eae25e11bc1b80350acf5cd0f4fafaca0d1fe5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #544363.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2fb4956daccfbcf0c25307cdb78f245762f22e6c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548106
-base-commit: 64c55752ca265afad74dc353a2499dae0e597d17
+ pkgs/by-name/sq/sqlpage/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sq/sqlpage/package.nix b/pkgs/by-name/sq/sqlpage/package.nix
+index 24b4016197ee..7561403f309d 100644
+--- a/pkgs/by-name/sq/sqlpage/package.nix
++++ b/pkgs/by-name/sq/sqlpage/package.nix
+@@ -42,13 +42,13 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sqlpage";
+-  version = "0.44.1";
++  version = "0.45.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sqlpage";
+     repo = "SQLpage";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QpengTtKBLJga/LXcN3oPuXDru1zr9Ti/Qpb0tfiEYc=";
++    hash = "sha256-vHTzF9CK5BjV9iPvwVsj1jNElaBGsAim3Ia2WcSzDMM=";
+   };
+ 
+   postPatch = ''
+@@ -76,7 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail "copy_url_to_opened_file(&client, sprite_url, &mut sprite_content).await;" "sprite_content = std::fs::read(sprite_url).unwrap();"
+   '';
+ 
+-  cargoHash = "sha256-w4GfkC+sAJRQgo9GEYm4buv+Q8id84wgRSV1WczZUBI=";
++  cargoHash = "sha256-ZT1le+YtArIebctgIZFUPk3AKPCDug8R2+dJjZiw028=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
