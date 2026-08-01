@@ -1,19 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-aws: 1.6.3 -> 1.6.4
-Date: Sat, 01 Aug 2026 18:50:10 +0000
-Message-ID: <547986.r4835442226@nixpkgs.nixlore.dev>
-In-Reply-To: <547986@nixpkgs.nixlore.dev>
-References: <547986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jenkins: Harden /proc visibility by setting `ProcSubset` to `pid`
+Date: Sat, 01 Aug 2026 19:04:18 +0000
+Message-ID: <547990.r4835497136@nixpkgs.nixlore.dev>
+In-Reply-To: <547990@nixpkgs.nixlore.dev>
+References: <547990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547986#pullrequestreview-4835442226
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547990#pullrequestreview-4835497136
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
