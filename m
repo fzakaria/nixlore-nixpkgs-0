@@ -1,35 +1,30 @@
-From: "wrvsrx" <wrvsrx@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sillytavern: remove wrvsrx from maintainers
-Date: Sat, 01 Aug 2026 14:46:47 +0000
-Message-ID: <548102.patch.df08405b1a3d@nixpkgs.nixlore.dev>
-In-Reply-To: <548102@nixpkgs.nixlore.dev>
-References: <548102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cel-go: 0.28.1 -> 0.29.2
+Date: Sat, 01 Aug 2026 14:48:15 +0000
+Message-ID: <548096.c5151925766@nixpkgs.nixlore.dev>
+In-Reply-To: <548096@nixpkgs.nixlore.dev>
+References: <548096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548102/commits/df08405b1a3db2729e1690afee702c54bf64ed59
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548096#issuecomment-5151925766
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I no longer use this module and am stepping down as a maintainer.
----
- nixos/modules/services/web-apps/sillytavern.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+@Hythera wants to merge this PR.
 
-diff --git a/nixos/modules/services/web-apps/sillytavern.nix b/nixos/modules/services/web-apps/sillytavern.nix
-index 4108a6eb3ae8..c60380445b89 100644
---- a/nixos/modules/services/web-apps/sillytavern.nix
-+++ b/nixos/modules/services/web-apps/sillytavern.nix
-@@ -11,10 +11,7 @@ let
-   defaultGroup = "sillytavern";
- in
- {
--  meta.maintainers = [
--    lib.maintainers.wrvsrx
--    lib.maintainers.A1ca7raz
--  ];
-+  meta.maintainers = [ lib.maintainers.A1ca7raz ];
- 
-   options = {
-     services.sillytavern = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
