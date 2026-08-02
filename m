@@ -1,48 +1,56 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyramid-jinja2: fix build
-Date: Sun, 02 Aug 2026 11:51:20 +0000
-Message-ID: <548396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyramid-jinja2: fix build
+Date: Sun, 02 Aug 2026 11:51:21 +0000
+Message-ID: <548396.patch.748f708e7a68@nixpkgs.nixlore.dev>
+In-Reply-To: <548396@nixpkgs.nixlore.dev>
+References: <548396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548396/commits/748f708e7a68875ae7f390d543a42e512a090dbb
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix https://hydra.nixos.org/build/340341535
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548396
-base-commit: cfd66c762a5085adc0d2dd895f5274697881ba1d
+ .../python-modules/pyramid-jinja2/default.nix       | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyramid-jinja2/default.nix b/pkgs/development/python-modules/pyramid-jinja2/default.nix
+index 519d9399e33f..710e7d6cb3c2 100644
+--- a/pkgs/development/python-modules/pyramid-jinja2/default.nix
++++ b/pkgs/development/python-modules/pyramid-jinja2/default.nix
+@@ -9,20 +9,23 @@
+   pytest-cov-stub,
+   zope-deprecation,
+   pyramid,
++  setuptools_80,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pyramid-jinja2";
+   version = "2.10.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "pyramid_jinja2";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-jFCMs1wTX5UUnKI2EQ+ciHU0NXV0DRbFy3OlDvHCFnc=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools_80 ];
++
++  dependencies = [
+     markupsafe
+     jinja2
+     pyramid
+@@ -50,4 +53,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd0;
+     maintainers = [ ];
+   };
+-}
++})
