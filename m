@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jamesbrink" <jamesbrink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: goshs: security issues < 2.1.5
-Date: Sun, 02 Aug 2026 21:10:59 +0000
-Message-ID: <547003.closed.1785705059@nixpkgs.nixlore.dev>
-In-Reply-To: <547003@nixpkgs.nixlore.dev>
-References: <547003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nxv: 0.6.0 -> 0.6.1
+Date: Sun, 02 Aug 2026 22:27:08 +0000
+Message-ID: <546738.closed.1785709628@nixpkgs.nixlore.dev>
+In-Reply-To: <546738@nixpkgs.nixlore.dev>
+References: <546738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547003
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546738
+X-GitHub-Login: jamesbrink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
