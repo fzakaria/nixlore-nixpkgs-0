@@ -1,15 +1,19 @@
-From: "LordMZTE" <LordMZTE@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] magnetic-catppuccin-gtk: bring back package at 1.0.1
-Date: Sun, 02 Aug 2026 13:04:31 +0000
-Message-ID: <547916.c5158071810@nixpkgs.nixlore.dev>
-In-Reply-To: <547916@nixpkgs.nixlore.dev>
-References: <547916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deploy-rs: 0-unstable-2026-02-02 -> 0-unstable-2026-07-31
+Date: Sun, 02 Aug 2026 13:23:31 +0000
+Message-ID: <547959.r4838589623@nixpkgs.nixlore.dev>
+In-Reply-To: <547959@nixpkgs.nixlore.dev>
+References: <547959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547916#issuecomment-5158071810
-X-GitHub-Login: LordMZTE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547959#pullrequestreview-4838589623
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is that?  This GTk theme isn't official (in fact, the official Catppuccin GTK theme has been discontinued for a long time because it was too much of a maintenance burden).  I think it has a good place in nixpkgs.
+Approved.
+
+Diff looks good, binary works as expected.
+
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
