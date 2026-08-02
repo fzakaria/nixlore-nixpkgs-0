@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] necesse-server: 1.2.0-23522718 -> 1.3.1-24494674
-Date: Sun, 02 Aug 2026 16:03:51 +0000
-Message-ID: <548456.merged.1785686631@nixpkgs.nixlore.dev>
-In-Reply-To: <548456@nixpkgs.nixlore.dev>
-References: <548456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: remove hallucinated npmDepsFetcherVersion 3
+Date: Sun, 02 Aug 2026 16:04:32 +0000
+Message-ID: <548225.merged.1785686672@nixpkgs.nixlore.dev>
+In-Reply-To: <548225@nixpkgs.nixlore.dev>
+References: <548225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548456
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548225
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7784807c5d29d9f6c214addc19b4c7bb15c4b5f3.
+Merged into master as 9dfe6d2bb712bfaba6385eea6547ecd61777415c.
