@@ -1,48 +1,48 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pygrok: migrate to pyproject
-Date: Sun, 02 Aug 2026 21:59:45 +0000
-Message-ID: <548593.patch.2569e12f6ecf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pygrok: use finalAttrs
+Date: Sun, 02 Aug 2026 21:59:46 +0000
+Message-ID: <548593.patch.86baa5da03d8@nixpkgs.nixlore.dev>
 In-Reply-To: <548593@nixpkgs.nixlore.dev>
 References: <548593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548593/commits/2569e12f6ecf59734b05da6b964f687162b091be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548593/commits/86baa5da03d83af3c3bc02af3fdd82e5903409c4
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygrok/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pygrok/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pygrok/default.nix b/pkgs/development/python-modules/pygrok/default.nix
-index 13e2428c3f35..3509ee7ed655 100644
+index 3509ee7ed655..9216e5f27278 100644
 --- a/pkgs/development/python-modules/pygrok/default.nix
 +++ b/pkgs/development/python-modules/pygrok/default.nix
-@@ -4,12 +4,13 @@
-   fetchFromGitHub,
-   regex,
-   pytest,
-+  setuptools,
+@@ -7,7 +7,7 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pygrok";
    version = "1.0.0";
--  format = "setuptools";
-+  pyproject = true;
- 
+   pyproject = true;
+@@ -15,8 +15,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "garyelephant";
-@@ -18,7 +19,9 @@ buildPythonPackage rec {
-     sha256 = "07487rcmv74srnchh60jp0vg46g086qmpkaj8gxqhp9rj47r1s4m";
+     repo = "pygrok";
+-    rev = "v${version}";
+-    sha256 = "07487rcmv74srnchh60jp0vg46g086qmpkaj8gxqhp9rj47r1s4m";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-leiQD5E5XYj7Q1LNW7FB4BnyNrgSGAiZzZqcXVk+iBw=";
    };
  
--  propagatedBuildInputs = [ regex ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ regex ];
- 
-   nativeCheckInputs = [ pytest ];
-   checkPhase = ''
+   build-system = [ setuptools ];
+@@ -35,4 +35,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     platforms = lib.platforms.unix;
+   };
+-}
++})
