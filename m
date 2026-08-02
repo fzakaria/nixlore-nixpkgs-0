@@ -1,17 +1,17 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/forgejo: regenerate authorized_principals on startup
-Date: Sun, 02 Aug 2026 18:30:21 +0000
-Message-ID: <547487.r4839268975@nixpkgs.nixlore.dev>
-In-Reply-To: <547487@nixpkgs.nixlore.dev>
-References: <547487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] search-vulns: 1.2.3 -> 1.2.4
+Date: Sun, 02 Aug 2026 19:01:31 +0000
+Message-ID: <547496.r4839492598@nixpkgs.nixlore.dev>
+In-Reply-To: <547496@nixpkgs.nixlore.dev>
+References: <547496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547487#pullrequestreview-4839268975
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547496#pullrequestreview-4839492598
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-since you mentioned you wrote the comments by hand, i've left comments explaining how they can be improved, because I agree with @NyCodeGHG in that they're overly verbose
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
