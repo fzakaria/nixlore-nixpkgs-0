@@ -1,23 +1,29 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obscura: fix --version reporting 0.1.0 instead of the packaged release
-Date: Sun, 02 Aug 2026 18:04:19 +0000
-Message-ID: <547852.r4839383753@nixpkgs.nixlore.dev>
-In-Reply-To: <547852@nixpkgs.nixlore.dev>
-References: <547852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 29.37.0 -> 30.4.0
+Date: Sun, 02 Aug 2026 18:06:23 +0000
+Message-ID: <547845.c5159660910@nixpkgs.nixlore.dev>
+In-Reply-To: <547845@nixpkgs.nixlore.dev>
+References: <547845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547852#pullrequestreview-4839383753
-X-GitHub-Login: Zocker1999NET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547845#issuecomment-5159660910
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Updated to 30.3.0
 
-Can confirm that the fix works.
+## `nixpkgs-review` result
 
-I suggest to optionally add `versionCheckHook` to have an in-build verification of the version being correctly reported.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(I'm sadly only a package maintainer myself, but I think you can use the merge bot for merging your PR, see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-merge-pull-requests-yourself)
+Command: `nixpkgs-review pr 547845`
+Commit: `1bfb22d86680e59f8931c2a858e2789fa8b2fc43`
 
-Reviewed-by: Zocker1999NET <Zocker1999NET@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oh-my-posh
