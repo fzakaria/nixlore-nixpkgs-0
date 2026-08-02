@@ -1,41 +1,61 @@
-From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] dioxus-cli: 0.7.9 -> 0.7.10
-Date: Sun, 02 Aug 2026 22:05:29 +0000
-Message-ID: <548595.patch.7ed6b9d5d439@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] olivetin-3k: 3000.17.3 -> 3000.18.1
+Date: Sun, 02 Aug 2026 22:05:30 +0000
+Message-ID: <548595.patch.7dd0835d801a@nixpkgs.nixlore.dev>
 In-Reply-To: <548595@nixpkgs.nixlore.dev>
 References: <548595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/7ed6b9d5d439bea8ecf1bdea4f133ae957d446d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/7dd0835d801a13ce3881bb7727ab30193cc4300c
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/dioxus-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ol/olivetin/3k.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/di/dioxus-cli/package.nix b/pkgs/by-name/di/dioxus-cli/package.nix
-index ce34b458922b..746f686683a2 100644
---- a/pkgs/by-name/di/dioxus-cli/package.nix
-+++ b/pkgs/by-name/di/dioxus-cli/package.nix
-@@ -17,15 +17,15 @@
+diff --git a/pkgs/by-name/ol/olivetin/3k.nix b/pkgs/by-name/ol/olivetin/3k.nix
+index 67812e8ddc6c..008be82216ca 100644
+--- a/pkgs/by-name/ol/olivetin/3k.nix
++++ b/pkgs/by-name/ol/olivetin/3k.nix
+@@ -16,18 +16,18 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dioxus-cli";
--  version = "0.7.9";
-+  version = "0.7.10";
+ buildGoModule (finalAttrs: {
+   pname = "olivetin";
+-  version = "3000.17.3";
++  version = "3000.18.1";
  
-   src = fetchCrate {
-     pname = "dioxus-cli";
-     version = finalAttrs.version;
--    hash = "sha256-tLMtUlohSJt3okdJh+ARweQNGmzj/vYiNl8iZhDbSAc=";
-+    hash = "sha256-kPzo5zRSVs46SjiDRKpKxca8kPcWUgqc/LMKQsk0sC8=";
+   src = fetchFromGitHub {
+     owner = "OliveTin";
+     repo = "OliveTin";
+     tag = finalAttrs.version;
+-    hash = "sha256-fC+J1ejRDQDe3LfCNuZrt52mvXUxw8eMScCk1wsuQCo=";
++    hash = "sha256-74G/klFYD2dXBnTI6Pe1qArM3ZGFralsmGZJ2HlNN24=";
    };
  
--  cargoHash = "sha256-h5wkxHP8ehZLHqcUsro08/dpqSPnPuBbZuUGG8i4nBc=";
-+  cargoHash = "sha256-cvBVIkIqBjXFifYNpL2DqZpQcBaX/59Xw0ZJKUvUcIs=";
-   buildFeatures = [
-     "no-downloads"
-   ]
+   modRoot = "service";
+ 
+-  vendorHash = "sha256-33tP6bZgwOTAXBgxfdbq1Dn73uVJE5dYR1drlxBe7eo=";
++  vendorHash = "sha256-QslY0UIdr0EXYxYfWe7URfEYroLEZ+Dm26Q4hpLxkJI=";
+ 
+   subPackages = [ "." ];
+ 
+@@ -75,14 +75,14 @@ buildGoModule (finalAttrs: {
+     '';
+ 
+     outputHashMode = "recursive";
+-    outputHash = "sha256-+Afw5Q+3u24+eDk6yxN3WiyKmLtodaq9uk/mAKAz/G4=";
++    outputHash = "sha256-+U6WTWVVZI5QBAquhpNwbJQDp5GlDNL9T0xYEssF0TM=";
+   };
+ 
+   webui = buildNpmPackage {
+     pname = "olivetin-webui";
+     inherit (finalAttrs) version src;
+ 
+-    npmDepsHash = "sha256-c76uc+t/hRZKRGeOnqbjAK7KbaWncBkovtjMm7pgGUs=";
++    npmDepsHash = "sha256-uXbUAREi9jyKqLwrA5bNDpnJ41QUbwYrk9PJDhTqV7U=";
+ 
+     sourceRoot = "${finalAttrs.src.name}/frontend";
+ 
