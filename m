@@ -1,53 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnused: enable structuredAttrs, use finalAttrs, hash
-Date: Sun, 02 Aug 2026 21:16:52 +0000
-Message-ID: <548571.patch.8e1d4e81b470@nixpkgs.nixlore.dev>
-In-Reply-To: <548571@nixpkgs.nixlore.dev>
-References: <548571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gawk: enable structuredAttrs, use finalAttrs
+Date: Sun, 02 Aug 2026 21:17:10 +0000
+Message-ID: <548572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548571/commits/8e1d4e81b470df70bf12a775082d3ba20ca6666f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548572
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/gnused/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Tested on top of master as part of https://github.com/NixOS/nixpkgs/compare/master...SFrijters:nixpkgs:lowlevel-structuredattrs with
 
-diff --git a/pkgs/tools/text/gnused/default.nix b/pkgs/tools/text/gnused/default.nix
-index a1e793e6eba5..ba45205c1359 100644
---- a/pkgs/tools/text/gnused/default.nix
-+++ b/pkgs/tools/text/gnused/default.nix
-@@ -6,13 +6,13 @@
-   perl,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gnused";
-   version = "4.10";
- 
-   src = fetchurl {
--    url = "mirror://gnu/sed/sed-${version}.tar.xz";
--    sha256 = "sha256-uOchgrLslqNXTimYxHt6qmTMIM4ADY6awxPMB87PKMc=";
-+    url = "mirror://gnu/sed/sed-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-uOchgrLslqNXTimYxHt6qmTMIM4ADY6awxPMB87PKMc=";
-   };
- 
-   outputs = [
-@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   strictDeps = true;
-+  __structuredAttrs = true;
- 
-   preConfigure = "patchShebangs ./build-aux/help2man";
- 
-@@ -53,4 +54,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ mic92 ];
-     mainProgram = "sed";
-   };
--}
-+})
+`nixpkgs-review rev lowlevel-structuredattrs --package pkgsi686Linux.tests.stdenv --package gccgo --package pkgsi686Linux.gccgo --package tests.stdenv --package pkgsMusl.tests.stdenv`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548572
+base-commit: 22e2bd08e17fc36258e5aebdad4d6de48f1c0eee
