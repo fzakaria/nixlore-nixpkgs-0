@@ -1,26 +1,20 @@
-From: "marienz" <marienz@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ntfs3g: unable to mount with kernel ntfs driver
-Date: Sun, 02 Aug 2026 11:00:00 +0000
-Message-ID: <534620.c5157360476@nixpkgs.nixlore.dev>
-In-Reply-To: <534620@nixpkgs.nixlore.dev>
-References: <534620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2026.3 -> 1.2026.6, build from source
+Date: Sun, 02 Aug 2026 16:25:52 +0000
+Message-ID: <534611.rc3699704144@nixpkgs.nixlore.dev>
+In-Reply-To: <534611.patch.6aa7ffd9fc8c@nixpkgs.nixlore.dev>
+References: <534611@nixpkgs.nixlore.dev> <534611.patch.6aa7ffd9fc8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534620#issuecomment-5157360476
-X-GitHub-Login: marienz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534611#discussion_r3699704144
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of `boot.supportedFilesystems = lib.mkForce [ ... ]`, `boot.supportedFilesystems.ntfs = lib.mkForce false;` also seems to work.
+> diff --git a/pkgs/by-name/pl/plantuml/package.nix b/pkgs/by-name/pl/plantuml/package.nix
 
-The migration path seems a little messy... If I understand correctly (see https://lwn.net/Articles/1055062/), the following ntfs filesystem implementations exist:
+Why remove tests.version? Although the version info is now getting injected at build time (so shouldn't drift), I think this is still valuable:
 
-- The `ntfs` module from kernel <7.1. This module had not been well-maintained, probably should not be used.
-- The `ntfs-3g` FUSE module (works, but slower).
-- The `ntfs3` kernel module. This was supposed to eventually replace the `ntfs` module when introduced in 2021, but more recently there were concerns about its level of maintenance as well.
-- The new `ntfs` module introduced in Linux 7.1.
-
-The problem is that just removing `mount.ntfs` would result in users with a kernel < 7.1 getting the old "ntfs" kernel module. That does seem like the right solution longer-term, as anyone who wants to use the FUSE module can still do so by specifying the filesystem type as "ntfs-3g"...
-
-Something along the lines of "split that symlink out to a separate package, only installed by default on <7.1 kernels" could work, but not sure how practical that is to implement...
+* It gets to run the program as a small smoke test.
+* If the interface to the build time version info injection changes, it'll get caught.
