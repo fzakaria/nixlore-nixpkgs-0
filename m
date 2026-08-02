@@ -1,49 +1,57 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "KangaZero" <samuelyongw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dracula-theme: reinstate at 4.0.0-unstable
-Date: Sun, 02 Aug 2026 10:09:24 +0000
-Message-ID: <548380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdbook-graphviz: 0.2.1 -> 0.3.1
+Date: Sun, 02 Aug 2026 10:09:25 +0000
+Message-ID: <548379.patch.868233521429@nixpkgs.nixlore.dev>
+In-Reply-To: <548379@nixpkgs.nixlore.dev>
+References: <548379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548380
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548379/commits/868233521429efeaa22edcdb602b417a7928db5d
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reinstates the dracula-theme package which was removed for dependency on `gtk-murrine-engine`. After removing this dependency it seems to work fine locally though I'm not really an expert on how gtk works so I could be missing something.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548380
-base-commit: 09ea391e3d24c44b36a0e5af58d90acb571e9350
+ pkgs/by-name/md/mdbook-graphviz/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/md/mdbook-graphviz/package.nix b/pkgs/by-name/md/mdbook-graphviz/package.nix
+index 1ec792bf1020..8a4efdbd6021 100644
+--- a/pkgs/by-name/md/mdbook-graphviz/package.nix
++++ b/pkgs/by-name/md/mdbook-graphviz/package.nix
+@@ -3,24 +3,30 @@
+   fetchFromGitHub,
+   rustPlatform,
+   graphviz,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mdbook-graphviz";
+-  version = "0.2.1";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dylanowen";
+     repo = "mdbook-graphviz";
+     # Upstream has rewritten tags before:
+     # https://github.com/dylanowen/mdbook-graphviz/issues/180
+-    rev = "6e368ad745934fb9e10f224cfc0dc15d4f6fa114";
+-    hash = "sha256-f02SOyU5REm+uP4/vB/1yG9M0Vg8ShF2hj5NKuh0jLU=";
++    rev = "36abbdff3d1f67128d81ff86336fe31619663abe";
++    hash = "sha256-uqNgP1rRgP6NecReqpinsg7u01gNDpIxX2qag8IyklY=";
+   };
+ 
+-  cargoHash = "sha256-A1pFifxshWynwA88iLTMOm21NKCH8fHl5nFiV4wEG8A=";
++  cargoHash = "sha256-OBCECv9ZN9xjkOestZbjCXNAA/hAl2u0AtfqxA+cV78=";
+ 
+   nativeCheckInputs = [ graphviz ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Preprocessor for mdbook, rendering Graphviz graphs to HTML at build time";
