@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.hass-client: 1.2.3 -> 1.3.0
-Date: Sun, 02 Aug 2026 03:18:34 +0000
-Message-ID: <548305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.hass-client: 1.2.3 -> 1.3.0
+Date: Sun, 02 Aug 2026 03:18:35 +0000
+Message-ID: <548305.patch.cff8685603eb@nixpkgs.nixlore.dev>
+In-Reply-To: <548305@nixpkgs.nixlore.dev>
+References: <548305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548305/commits/cff8685603ebec65c2b4f55fd2c315fdb56260fb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,50 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/music-assistant/python-hass-client/compare/1.2.3...1.3.0
 
 Changelog: https://github.com/music-assistant/python-hass-client/releases/tag/1.3.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548305
-base-commit: 0b9e82138431f31772b103d3957994fb254dd5e8
+ .../python-modules/hass-client/default.nix         | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hass-client/default.nix b/pkgs/development/python-modules/hass-client/default.nix
+index ba0fdc3aec80..9ec2b892b8ec 100644
+--- a/pkgs/development/python-modules/hass-client/default.nix
++++ b/pkgs/development/python-modules/hass-client/default.nix
+@@ -7,19 +7,22 @@
+   fetchFromGitHub,
+   lib,
+   orjson,
++  pytest-asyncio,
++  pytest-cov-stub,
++  pytestCheckHook,
+   setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "hass-client";
+-  version = "1.2.3";
++  version = "1.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "music-assistant";
+     repo = "python-hass-client";
+     tag = version;
+-    hash = "sha256-uCVwxa/KTiOmaexmdeynL2LSqBhDu8Zfre+Nh9Oauiw=";
++    hash = "sha256-mrS3kuG/6ZE02B0Ua10AAAsgVBrEDRJxNfmIHT+EHWw=";
+   };
+ 
+   postPatch = ''
+@@ -48,8 +51,11 @@ buildPythonPackage rec {
+     "hass_client"
+   ];
+ 
+-  # upstream has no tests
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-cov-stub
++    pytestCheckHook
++  ];
+ 
+   meta = {
+     changelog = "https://github.com/music-assistant/python-hass-client/releases/tag/${version}";
