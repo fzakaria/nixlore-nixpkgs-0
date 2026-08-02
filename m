@@ -1,19 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vim-classic: init at 8.3.0
-Date: Sat, 01 Aug 2026 23:20:01 +0000
-Message-ID: <530282.rc3696902121@nixpkgs.nixlore.dev>
-In-Reply-To: <530282.rc3655808573@nixpkgs.nixlore.dev>
-References: <530282@nixpkgs.nixlore.dev> <530282.rc3655808573@nixpkgs.nixlore.dev>
+Date: Sun, 02 Aug 2026 09:28:23 +0000
+Message-ID: <530282.c5156855872@nixpkgs.nixlore.dev>
+In-Reply-To: <530282@nixpkgs.nixlore.dev>
+References: <530282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530282#discussion_r3696902121
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530282#issuecomment-5156855872
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vim-classic/vimrc b/pkgs/by-name/vi/vim-classic/vimrc
-> @@ -0,0 +1,40 @@
-> +" Inspired from the Arch Linux global vimrc - setting only a few sane defaults.
+Also, I ported this myself in my own infra repo: https://codeberg.org/cve/lambda/src/branch/main/pkgs/vim-classic/default.nix
 
-Indeed, please make the change @corps-fini
+Not to say that my implementation is better, but I think if we are able to create a package for that in just a single source file with 30 lines, then maybe this PR should wind down its scope?
+Also, please feel free to take over my own port of this if you happen to like it.
