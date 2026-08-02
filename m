@@ -1,12 +1,12 @@
 From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gyroflow: add aarch64-darwin support; fix build; gyroflow-bin: drop
-Date: Sun, 02 Aug 2026 16:01:09 +0000
-Message-ID: <548433.c5159064341@nixpkgs.nixlore.dev>
+Date: Sun, 02 Aug 2026 16:01:11 +0000
+Message-ID: <548433.c5159064572@nixpkgs.nixlore.dev>
 In-Reply-To: <548433@nixpkgs.nixlore.dev>
 References: <548433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548433#issuecomment-5159064341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548433#issuecomment-5159064572
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
