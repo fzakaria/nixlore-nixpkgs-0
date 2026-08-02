@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.32.4 -> 0.32.5
-Date: Sun, 02 Aug 2026 08:10:49 +0000
-Message-ID: <548154.merged.1785658249@nixpkgs.nixlore.dev>
-In-Reply-To: <548154@nixpkgs.nixlore.dev>
-References: <548154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Xfce updates 2026-08-02
+Date: Sun, 02 Aug 2026 08:12:30 +0000
+Message-ID: <548282.merged.1785658350@nixpkgs.nixlore.dev>
+In-Reply-To: <548282@nixpkgs.nixlore.dev>
+References: <548282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548154
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548282
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fa4affa68518efb4b7113b1b27183614199feb0.
+Merged into master as 5db0c17d769d0744f2db515bb25f8177be7f9f2f.
