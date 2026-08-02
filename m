@@ -1,13 +1,13 @@
-From: "yaaaarn" <yaaaarn@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overused-grotesk: init at 0.5-alpha.2
-Date: Sun, 02 Aug 2026 09:39:36 +0000
-Message-ID: <548371.c5156913449@nixpkgs.nixlore.dev>
-In-Reply-To: <548371@nixpkgs.nixlore.dev>
-References: <548371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.daft: use fetchCargoVendor
+Date: Sun, 02 Aug 2026 09:42:52 +0000
+Message-ID: <548351.c5156930469@nixpkgs.nixlore.dev>
+In-Reply-To: <548351@nixpkgs.nixlore.dev>
+References: <548351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548371#issuecomment-5156913449
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548351#issuecomment-5156930469
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 548371`
-Commit: `0bc4aee6b9523e34658d9677dd91e5a3bf2220e1`
+Command: `nixpkgs-review pr 548351`
+Commit: `4f4a3725384e0343d0446c75db5873d680d4439f`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- overused-grotesk
+- python313Packages.daft
+- python314Packages.daft
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.daft
+- python314Packages.daft
