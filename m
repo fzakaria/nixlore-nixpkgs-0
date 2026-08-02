@@ -1,15 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_63/83]_[backport_staging-26.05]_libssh2:_patch_CVE-2026-?= =?utf-8?q?58050_and_CVE-2026-5=E2=80=A6?=
-Date: Sun, 02 Aug 2026 06:08:11 +0000
-Message-ID: <548333.patch.4238fa441ead@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/83] spidermonkey_140: 140.11.0 -> 140.13.0
+Date: Sun, 02 Aug 2026 06:08:12 +0000
+Message-ID: <548333.patch.fbda08258105@nixpkgs.nixlore.dev>
 In-Reply-To: <548333@nixpkgs.nixlore.dev>
 References: <548333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/4238fa441eadc46922da3c5457b17bfc5a02d872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/fbda0825810563d3315f2fad0de5430a45a24682
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4238fa441eadc46922da3c5457b17bfc5a02d872 is a merge and has no patch of its own.]
+https://github.com/mozilla-firefox/firefox/commits/FIREFOX_140_13_0esr_RELEASE/js/src/build
+https://github.com/mozilla-firefox/firefox/commits/FIREFOX_140_13_0esr_RELEASE/build
+
+Security advisories:
+- 140.12.0: https://www.mozilla.org/en-US/security/advisories/mfsa2026-58/
+- 140.13.0: https://www.mozilla.org/en-US/security/advisories/mfsa2026-70/
+
+Fixes: CVE-2026-12315, CVE-2026-15718, CVE-2026-16355, CVE-2026-16363, CVE-2026-16368, CVE-2026-16369
+(cherry picked from commit bdd41cf25ff46202d27f60e979c6311c70e47067)
+---
+ pkgs/development/interpreters/spidermonkey/140.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/spidermonkey/140.nix b/pkgs/development/interpreters/spidermonkey/140.nix
+index 49908ebc35ef..b42f3db4901a 100644
+--- a/pkgs/development/interpreters/spidermonkey/140.nix
++++ b/pkgs/development/interpreters/spidermonkey/140.nix
+@@ -1,4 +1,4 @@
+ import ./common.nix {
+-  version = "140.11.0";
+-  hash = "sha512-0GrbPvTeEyTj1hhy1w3jGrCKwBPzOQNUm+0oxuvMW03ulLs2OIKCwZNdd9GlZAefOtvwjWu4AoSomcuz2GEwDA==";
++  version = "140.13.0";
++  hash = "sha512-k3pBA9ccXh5L8FGCFyn26nC1wY1ESTCkh2lcwj10cSoBNARySPasAjBeAb7LcFQmpVudiXOfAqAe2gHs9bwn8Q==";
+ }
