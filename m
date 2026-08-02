@@ -1,22 +1,19 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] romm: init at 5.1.0; nixos/romm: init
-Date: Sun, 02 Aug 2026 21:51:41 +0000
-Message-ID: <547607.r4839791196@nixpkgs.nixlore.dev>
-In-Reply-To: <547607@nixpkgs.nixlore.dev>
-References: <547607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testcontainers: 4.14.2 -> 4.15.0
+Date: Sun, 02 Aug 2026 23:25:10 +0000
+Message-ID: <547920.r4839975450@nixpkgs.nixlore.dev>
+In-Reply-To: <547920@nixpkgs.nixlore.dev>
+References: <547920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547607#pullrequestreview-4839791196
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547920#pullrequestreview-4839975450
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-`rec` pattern is obsolete in pkgs definitions. The `finalAttrs` pattern is preferred, as it allows attribute overriding.
+all failures are already on master
 
-example:
-
-`buildNpmPackage (finalAttrs: {`
-`tag = "v${finalAttrs.version}";`
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
