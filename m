@@ -1,12 +1,12 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] pkgs/os-specific: fix typos
-Date: Sun, 02 Aug 2026 16:32:04 +0000
-Message-ID: <548474.patch.857a1c3a4f78@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] pkgs/servers: fix typos
+Date: Sun, 02 Aug 2026 16:32:05 +0000
+Message-ID: <548474.patch.2176cc9b3fd8@nixpkgs.nixlore.dev>
 In-Reply-To: <548474@nixpkgs.nixlore.dev>
 References: <548474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548474/commits/857a1c3a4f784759f1ff4298dab20be9a2cc8858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548474/commits/2176cc9b3fd84b80a231bc02db17eaa018a6a5c3
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,123 +14,89 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5)
 ---
- pkgs/os-specific/bsd/freebsd/pkgs/pciconf.nix                 | 2 +-
- pkgs/os-specific/bsd/freebsd/pkgs/vidcontrol.nix              | 2 +-
- pkgs/os-specific/cygwin/newlib-cygwin/default.nix             | 2 +-
- .../darwin/sourceRelease/update-source-releases.sh            | 2 +-
- pkgs/os-specific/linux/kernel/common-config.nix               | 4 ++--
- pkgs/os-specific/linux/lvm2/common.nix                        | 2 +-
- pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix           | 2 +-
- pkgs/os-specific/linux/trelay/default.nix                     | 2 +-
- 8 files changed, 9 insertions(+), 9 deletions(-)
+ pkgs/servers/home-assistant/custom-components/README.md         | 2 +-
+ pkgs/servers/home-assistant/update-component-packages.py        | 2 +-
+ pkgs/servers/icingaweb2/theme-lsd/default.nix                   | 2 +-
+ .../monitoring/nagios-plugins/check_wmi_plus/default.nix        | 2 +-
+ pkgs/servers/sql/postgresql/ext/smlar.nix                       | 2 +-
+ pkgs/servers/web-apps/wordpress/packages/default.nix            | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/pciconf.nix b/pkgs/os-specific/bsd/freebsd/pkgs/pciconf.nix
-index fc925e46ec09..87fa9e270413 100644
---- a/pkgs/os-specific/bsd/freebsd/pkgs/pciconf.nix
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/pciconf.nix
-@@ -28,6 +28,6 @@ mkDerivation {
-     cp "${pciutils}/share/pci.ids" "$out/share/pci.ids"
+diff --git a/pkgs/servers/home-assistant/custom-components/README.md b/pkgs/servers/home-assistant/custom-components/README.md
+index b8b1fed85764..deba06c5ca22 100644
+--- a/pkgs/servers/home-assistant/custom-components/README.md
++++ b/pkgs/servers/home-assistant/custom-components/README.md
+@@ -12,7 +12,7 @@ function arguments. Pass them into `dependencies` for them to
+ be available to Home Assistant.
+ 
+ Out-of-tree components need to use Python packages from
+-`home-assistant.python3Pacakges` as to not introduce conflicting package
++`home-assistant.python3Packages` as to not introduce conflicting package
+ versions into the Python environment.
+ 
+ 
+diff --git a/pkgs/servers/home-assistant/update-component-packages.py b/pkgs/servers/home-assistant/update-component-packages.py
+index fa4eadd027ba..784f4e16d55d 100755
+--- a/pkgs/servers/home-assistant/update-component-packages.py
++++ b/pkgs/servers/home-assistant/update-component-packages.py
+@@ -148,7 +148,7 @@ def repository_root() -> str:
+     return os.path.abspath(sys.argv[0] + "/../../../..")
+ 
+ 
+-# For a package attribute and and an extra, check if the package exposes it via passthru.optional-dependencies
++# For a package attribute and an extra, check if the package exposes it via passthru.optional-dependencies
+ def has_extra(package: str, extra: str):
+     cmd = [
+         "nix-instantiate",
+diff --git a/pkgs/servers/icingaweb2/theme-lsd/default.nix b/pkgs/servers/icingaweb2/theme-lsd/default.nix
+index 0b6c110e9f13..5e34bd043e4d 100644
+--- a/pkgs/servers/icingaweb2/theme-lsd/default.nix
++++ b/pkgs/servers/icingaweb2/theme-lsd/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
    '';
  
--  meta.platorms = lib.platforms.freebsd;
-+  meta.platforms = lib.platforms.freebsd;
-   meta.mainProgram = "pciconf";
- }
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/vidcontrol.nix b/pkgs/os-specific/bsd/freebsd/pkgs/vidcontrol.nix
-index 45d70b5fc35e..3c368c001417 100644
---- a/pkgs/os-specific/bsd/freebsd/pkgs/vidcontrol.nix
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/vidcontrol.nix
-@@ -6,5 +6,5 @@ mkDerivation {
-   path = "usr.sbin/vidcontrol";
+   meta = {
+-    description = "Psychadelic theme for IcingaWeb 2";
++    description = "Psychedelic theme for IcingaWeb 2";
+     homepage = "https://github.com/Mikesch-mp/icingaweb2-theme-lsd";
+     license = lib.licenses.publicDomain;
+     platforms = lib.platforms.all;
+diff --git a/pkgs/servers/monitoring/nagios-plugins/check_wmi_plus/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_wmi_plus/default.nix
+index b7bc0cb46fa1..bdbfbe464496 100644
+--- a/pkgs/servers/monitoring/nagios-plugins/check_wmi_plus/default.nix
++++ b/pkgs/servers/monitoring/nagios-plugins/check_wmi_plus/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   pname = "check-wmi-plus";
+   version = "1.65";
  
-   meta.mainProgram = "vidcontrol";
--  meta.platorms = lib.platforms.freebsd;
-+  meta.platforms = lib.platforms.freebsd;
- }
-diff --git a/pkgs/os-specific/cygwin/newlib-cygwin/default.nix b/pkgs/os-specific/cygwin/newlib-cygwin/default.nix
-index 516498e6ec3b..86420948acf6 100644
---- a/pkgs/os-specific/cygwin/newlib-cygwin/default.nix
-+++ b/pkgs/os-specific/cygwin/newlib-cygwin/default.nix
-@@ -154,7 +154,7 @@
-           "--enable-static"
-           "--disable-dumper"
-           "--with-cross-bootstrap"
--          # if gm4 or gnum4 are in PATH, they would be be preferred to nixpkgs m4
-+          # if gm4 or gnum4 are in PATH, they would be preferred to nixpkgs m4
-           "M4=m4"
-         ];
- 
-diff --git a/pkgs/os-specific/darwin/sourceRelease/update-source-releases.sh b/pkgs/os-specific/darwin/sourceRelease/update-source-releases.sh
-index 8e416bfc3483..29f2bfc1edff 100755
---- a/pkgs/os-specific/darwin/sourceRelease/update-source-releases.sh
-+++ b/pkgs/os-specific/darwin/sourceRelease/update-source-releases.sh
-@@ -104,7 +104,7 @@ git clone --branch "$tag" https://github.com/apple-oss-distributions/distributio
- cd distribution-macOS
- 
- for package in "${packages[@]}"; do
--    # If the tag exists in `release.json`, use that as an optimization to avoid downloading unnecessarily from Github.
-+    # If the tag exists in `release.json`, use that as an optimization to avoid downloading unnecessarily from GitHub.
-     packageTag=$(jq -r --arg package "$package" '.projects[] | select(.project == $package) | .tag' release.json)
-     packageCommit=$(git ls-tree -d HEAD "$package" | awk '{print $3}')
- 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index ef681fa9e292..c4e858e676fa 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -670,7 +670,7 @@ let
- 
-       USB_EHCI_ROOT_HUB_TT = yes; # Root Hub Transaction Translators
-       USB_EHCI_TT_NEWSCHED = yes; # Improved transaction translator scheduling
--      USB_HIDDEV = yes; # USB Raw HID Devices (like monitor controls and Uninterruptable Power Supplies)
-+      USB_HIDDEV = yes; # USB Raw HID Devices (like monitor controls and Uninterruptible Power Supplies)
- 
-       # default to dual role mode
-       USB_DWC2_DUAL_ROLE = yes;
-@@ -1393,7 +1393,7 @@ let
-         HOTPLUG_PCI_ACPI = yes; # PCI hotplug using ACPI
-         HOTPLUG_PCI_PCIE = yes; # PCI-Expresscard hotplug support
- 
--        # Allos PCIe devices report errors with Advanced Error Reporting (AER).
-+        # Allows PCIe devices to report errors with Advanced Error Reporting (AER).
-         PCIEAER = yes;
-         ACPI_APEI_PCIEAER = yes;
- 
-diff --git a/pkgs/os-specific/linux/lvm2/common.nix b/pkgs/os-specific/linux/lvm2/common.nix
-index 83b6502405c8..5a9c206950cb 100644
---- a/pkgs/os-specific/linux/lvm2/common.nix
-+++ b/pkgs/os-specific/linux/lvm2/common.nix
-@@ -17,7 +17,7 @@
-   udev,
-   udevCheckHook,
-   onlyLib ? stdenv.hostPlatform.isStatic,
--  # Otherwise we have a infinity recursion during static compilation
-+  # Otherwise we have an infinite recursion during static compilation
-   enableUtilLinux ? !stdenv.hostPlatform.isStatic,
-   util-linux,
-   enableVDO ? false,
-diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-index f81a304ba152..d0cac9dee6ad 100644
---- a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
+-  # Upstream has been moved from Github to tarballs on the author's website.
++  # Upstream has been moved from GitHub to tarballs on the author's website.
+   # See https://edcint.co.nz/checkwmiplus/releases/
+   src = fetchFromGitHub {
+     owner = "speartail";
+diff --git a/pkgs/servers/sql/postgresql/ext/smlar.nix b/pkgs/servers/sql/postgresql/ext/smlar.nix
+index e02e7aa2334b..a76353fa10df 100644
+--- a/pkgs/servers/sql/postgresql/ext/smlar.nix
++++ b/pkgs/servers/sql/postgresql/ext/smlar.nix
+@@ -18,7 +18,7 @@ postgresqlBuildExtension {
+   makeFlags = [ "USE_PGXS=1" ];
  
    meta = {
-     homepage = "https://www.nvidia.com/object/unix.html";
--    description = "Fabricmanager daemon for NVLink intialization and control";
-+    description = "Fabricmanager daemon for NVLink initialization and control";
-     license = lib.licenses.unfreeRedistributable;
-     platforms = nvidia_x11.meta.platforms;
-     mainProgram = "nv-fabricmanager";
-diff --git a/pkgs/os-specific/linux/trelay/default.nix b/pkgs/os-specific/linux/trelay/default.nix
-index eaf83d64f982..017b12af72a1 100644
---- a/pkgs/os-specific/linux/trelay/default.nix
-+++ b/pkgs/os-specific/linux/trelay/default.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+-    description = "Compute similary of any one-dimensional arrays";
++    description = "Compute similarity of any one-dimensional arrays";
+     homepage = "http://sigaev.ru/git/gitweb.cgi?p=smlar.git";
+     platforms = postgresql.meta.platforms;
+     license = lib.licenses.bsd2;
+diff --git a/pkgs/servers/web-apps/wordpress/packages/default.nix b/pkgs/servers/web-apps/wordpress/packages/default.nix
+index c7630cbeb1a5..43780dd9362f 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/default.nix
++++ b/pkgs/servers/web-apps/wordpress/packages/default.nix
+@@ -116,7 +116,7 @@ let
+         }
+       ) { };
  
-   meta = {
--    description = "For relaying IP packets between two devices to build a IP bridge between them";
-+    description = "For relaying IP packets between two devices to build an IP bridge between them";
-     longDescription = ''
-       A kernel module that relays ethernet packets between two devices (similar to a bridge),
-       but without any MAC address checks.
+-      # Filter out all characters that might occur in a version string but that that are not allowed
++      # Filter out all characters that might occur in a version string but that are not allowed
+       # in store paths.
+       filterWPString =
+         builtins.replaceStrings
