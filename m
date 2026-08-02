@@ -1,15 +1,15 @@
-From: "ashsystems" <ashsystems@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discourse v2026.1.4 -> 2026.7.0 [tracking issue]
-Date: Sun, 02 Aug 2026 02:54:33 +0000
-Message-ID: <548288.c5154797449@nixpkgs.nixlore.dev>
-In-Reply-To: <548288@nixpkgs.nixlore.dev>
-References: <548288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopher64: 1.1.20 -> 1.1.34
+Date: Sun, 02 Aug 2026 02:58:46 +0000
+Message-ID: <548293.c5154817153@nixpkgs.nixlore.dev>
+In-Reply-To: <548293@nixpkgs.nixlore.dev>
+References: <548293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548288#issuecomment-5154797449
-X-GitHub-Login: ashsystems
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548293#issuecomment-5154817153
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course, as soon as i make this, I find a solution. re https://github.com/rubyjs/mini_racer/issues/422#issuecomment-5154784227 , disabling the `mini_racer_single_threaded` option (enabled by default in the official config) fixes the segfault. The tests now pass.
+I think my changes here have been incorporated into https://github.com/NixOS/nixpkgs/pull/548230, so let's continue there.
