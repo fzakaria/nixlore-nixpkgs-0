@@ -1,42 +1,15 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/83] audit: 4.2 -> 4.2.1
-Date: Sun, 02 Aug 2026 06:07:56 +0000
-Message-ID: <548333.patch.7257f49bf5de@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/83] Backport 547227 to staging 26.05 (#547339)
+Date: Sun, 02 Aug 2026 06:07:57 +0000
+Message-ID: <548333.patch.fb61fa5450b7@nixpkgs.nixlore.dev>
 In-Reply-To: <548333@nixpkgs.nixlore.dev>
 References: <548333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/7257f49bf5de02118bdb5729e8cce3e3bb912a19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/fb61fa5450b78ba4965667d93999309c60040304
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/linux-audit/audit-userspace/compare/v4.2...v4.2.1
-
-Changelog: https://github.com/linux-audit/audit-userspace/releases/tag/v4.2.1
-(cherry picked from commit c391d0bec6e291bd4ea5f9856a0d0ec4b524fddb)
----
- pkgs/by-name/au/audit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
-index 21abe380fdd2..722eb7039611 100644
---- a/pkgs/by-name/au/audit/package.nix
-+++ b/pkgs/by-name/au/audit/package.nix
-@@ -30,13 +30,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "audit";
--  version = "4.2";
-+  version = "4.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "linux-audit";
-     repo = "audit-userspace";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-poldhsF+ccutCxK7KE/gYpxa1x3wUQJWoCwU6pGFj6A=";
-+    hash = "sha256-W8VyeOYQGPAvvmQUe3F22u5ldWwIuxrVJ/sXyu0Qrl4=";
-   };
- 
-   postPatch = ''
+[nixlore: commit fb61fa5450b78ba4965667d93999309c60040304 is a merge and has no patch of its own.]
