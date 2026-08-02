@@ -1,59 +1,46 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cinny-unwrapped: 4.12.3 -> 4.12.6, cinny-desktop: 4.12.5 -> 4.12.6
-Date: Sun, 02 Aug 2026 14:57:31 +0000
-Message-ID: <548438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cinny-unwrapped: 4.12.3 -> 4.12.6
+Date: Sun, 02 Aug 2026 14:57:32 +0000
+Message-ID: <548438.patch.f04ab55e3b96@nixpkgs.nixlore.dev>
+In-Reply-To: <548438@nixpkgs.nixlore.dev>
+References: <548438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548438/commits/f04ab55e3b96c2ef8d44f9ef59881dbf1e5920db
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## cinny-desktop: 4.12.5 -> 4.12.6
-
-Changelog: https://github.com/cinnyapp/cinny-desktop/releases/tag/v4.12.6
-
-Diff: https://github.com/cinnyapp/cinny-desktop/compare/v4.12.5...v4.12.6
-
-## cinny-unwrapped: 4.12.3 -> 4.12.6
-
 Changelog: https://github.com/cinnyapp/cinny/releases/tag/v4.12.6
 
 Diff: https://github.com/cinnyapp/cinny/compare/v4.12.3...v4.12.6
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548438
-base-commit: 691da7a9b161dcc9e4199816d44eb6400a6942de
+ pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+index f8b00f00cf07..f1e6010dff07 100644
+--- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -7,17 +7,17 @@
+ buildNpmPackage (finalAttrs: {
+   pname = "cinny-unwrapped";
+   # Remember to update cinny-desktop when bumping this version.
+-  version = "4.12.3";
++  version = "4.12.6";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitHub {
+     owner = "cinnyapp";
+     repo = "cinny";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RjPdq9xNvUbJESV7CqxmgfqAx+MoKZbhUtJNTcH9aUk=";
++    hash = "sha256-rxW26obe+9FJmWFAZijfEqVQxH8DYSaq5/faoypmV3I=";
+   };
+ 
+-  npmDepsHash = "sha256-CU8AVRuMFOGI0/LbN0LGysBk+qc2XQYxQGfrrH72stc=";
++  npmDepsHash = "sha256-zzyc04GrmEtqzVo2LPMw6l9Hb24XZF3XVBReWY79Pxc=";
+ 
+   # Skip rebuilding native modules since they're not needed for the web app
+   npmRebuildFlags = [
