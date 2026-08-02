@@ -1,15 +1,20 @@
-From: "flandweber" <flandweber@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: brscan5: ds-640 can't be found
-Date: Sun, 02 Aug 2026 10:59:39 +0000
-Message-ID: <548146.closed.1785668379@nixpkgs.nixlore.dev>
-In-Reply-To: <548146@nixpkgs.nixlore.dev>
-References: <548146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: don't read all of /nix/store during installation
+Date: Sun, 02 Aug 2026 11:03:45 +0000
+Message-ID: <548388.rc3698784869@nixpkgs.nixlore.dev>
+In-Reply-To: <548388.patch.764a4ebdf25b@nixpkgs.nixlore.dev>
+References: <548388@nixpkgs.nixlore.dev> <548388.patch.764a4ebdf25b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548146
-X-GitHub-Login: flandweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548388#discussion_r3698784869
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
+> @@ -1,4 +1,4 @@
+> -#!@python3@/bin/python3 -B
+> +#!@python3@/bin/python3 -BP
+
+I've never seen B nor P, do we need any of that?
