@@ -1,31 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.envisage: 7.0.4-unstable-2026-07-07 -> 7.0.4
-Date: Sun, 02 Aug 2026 00:08:20 +0000
-Message-ID: <548267.patch.c89e8075dde6@nixpkgs.nixlore.dev>
-In-Reply-To: <548267@nixpkgs.nixlore.dev>
-References: <548267@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg-full-8.1.2: failed checking for nvcc
+Date: Sun, 02 Aug 2026 00:16:33 +0000
+Message-ID: <548167.c5154145761@nixpkgs.nixlore.dev>
+In-Reply-To: <548167@nixpkgs.nixlore.dev>
+References: <548167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548267/commits/c89e8075dde6c8c4b694a4924e0685e36fcc39a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548167#issuecomment-5154145761
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/envisage/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> `ERROR: failed checking for nvcc.`
 
-diff --git a/pkgs/development/python-modules/envisage/default.nix b/pkgs/development/python-modules/envisage/default.nix
-index 600f57697931..8fb0d33c90c5 100644
---- a/pkgs/development/python-modules/envisage/default.nix
-+++ b/pkgs/development/python-modules/envisage/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage {
-   pname = "envisage";
--  version = "7.0.4-unstable-2026-07-07";
-+  version = "7.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Thats related to cuda ~how does your nixpkgs cuda config look like?~
+
+Edit: Seems to be intruduced by #537844, temp fix would be to either turn `withCudaLLVM` or `withCudaNVCC` off.
