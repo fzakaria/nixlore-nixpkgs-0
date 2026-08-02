@@ -1,42 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpcs: 0.8.3 -> 0.8.4
-Date: Sun, 02 Aug 2026 17:03:33 +0000
-Message-ID: <548406.c5159422033@nixpkgs.nixlore.dev>
-In-Reply-To: <548406@nixpkgs.nixlore.dev>
-References: <548406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocis, pnpm_9: drop
+Date: Sun, 02 Aug 2026 17:04:15 +0000
+Message-ID: <548482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548406#issuecomment-5159422033
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548482
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Our version of ocis is from November 2024 and https://github.com/NixOS/nixpkgs/pull/384343 has not made progress in over a year.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+closes https://github.com/NixOS/nixpkgs/pull/384343
+fixes https://github.com/NixOS/nixpkgs/issues/529285
 
-Command: `nixpkgs-review pr 548406`
-Commit: [`1138662d7407310a7bd0cc332837b95c818688f4`](https://github.com/NixOS/nixpkgs/commit/1138662d7407310a7bd0cc332837b95c818688f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1138662d7407310a7bd0cc332837b95c818688f4..pull/548406/head))
-Merge: [`0257244e8cb55ac99e1f70d7da3fa0381877296f`](https://github.com/NixOS/nixpkgs/commit/0257244e8cb55ac99e1f70d7da3fa0381877296f)
+## Things done
 
-Triggered by @anthonyroussel (220084)
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/30757910870/attempts/1
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- vpcs
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- vpcs
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- vpcs
+GitHub: https://github.com/NixOS/nixpkgs/pull/548482
+base-commit: 7637ceb963b45eb7ee30326a64cdef225aa8c9ce
