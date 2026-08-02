@@ -1,15 +1,24 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.409 -> 0.410
-Date: Sun, 02 Aug 2026 04:36:58 +0000
-Message-ID: <548289.merged.1785645418@nixpkgs.nixlore.dev>
-In-Reply-To: <548289@nixpkgs.nixlore.dev>
-References: <548289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] audiobookshelf: 2.35.1 -> 2.36.0
+Date: Sun, 02 Aug 2026 04:44:18 +0000
+Message-ID: <548319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548289
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548319
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e5245b048d9e67ae6865ef92877028f308523c97.
+Bot-based backport to `release-26.05`, triggered by a label in #546543.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548319
+base-commit: cc33b0bca16571558f86174e11bf70ad1d511ff1
