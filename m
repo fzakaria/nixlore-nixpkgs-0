@@ -1,54 +1,107 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clonehero: 1.1.0.6085 -> 1.1.0.6142, modernize & update script
-Date: Sun, 02 Aug 2026 15:15:23 +0000
-Message-ID: <548447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clonehero: modernize, add update script
+Date: Sun, 02 Aug 2026 15:15:24 +0000
+Message-ID: <548447.patch.efd1bbda01a4@nixpkgs.nixlore.dev>
+In-Reply-To: <548447@nixpkgs.nixlore.dev>
+References: <548447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548447/commits/efd1bbda01a40cb5183daee3308c7edfcf18157d
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/clonehero-game/releases/releases/tag/v1.1.0.6142-final
-
-- Bumped to latest version
-- Modernized the expression: `strictDeps`, `__structuredAttrs`, `meta.mainProgram`
-- Added `nix-update-script` config. [Bot is failing on its own](https://nixpkgs-update-logs.nix-community.org/clonehero/) and this should fix it
-- Changed the desktop item install to use `copyDesktopItems` hook
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548447
-base-commit: d0d399b2fdfd29d369f659618b516b2e11ef7809
+ pkgs/by-name/cl/clonehero/package.nix | 39 +++++++++++++++++++--------
+ 1 file changed, 28 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clonehero/package.nix b/pkgs/by-name/cl/clonehero/package.nix
+index b5c40213ce42..b5e65b22e150 100644
+--- a/pkgs/by-name/cl/clonehero/package.nix
++++ b/pkgs/by-name/cl/clonehero/package.nix
+@@ -3,6 +3,9 @@
+   stdenv,
+   fetchurl,
+   autoPatchelfHook,
++  copyDesktopItems,
++  makeDesktopItem,
++  nix-update-script,
+   gtk3,
+   zlib,
+   alsa-lib,
+@@ -19,7 +22,6 @@
+   udev,
+   vulkan-loader, # (not used by default, enable in settings menu)
+   wayland, # (not used by default, enable with SDL_VIDEODRIVER=wayland - doesn't support HiDPI)
+-  makeDesktopItem,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -31,7 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-xy7/3SDNgKw67ikA7CtRVK2gNrfjqx4cTDeRUkkSBKo=";
+   };
+ 
+-  nativeBuildInputs = [ autoPatchelfHook ];
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    copyDesktopItems
++  ];
+ 
+   buildInputs = [
+     # Load-time libraries (loaded from DT_NEEDED section in ELF binary)
+@@ -56,14 +64,16 @@ stdenv.mkDerivation (finalAttrs: {
+     wayland
+   ];
+ 
+-  desktopItem = makeDesktopItem {
+-    name = "clonehero";
+-    desktopName = "Clone Hero";
+-    comment = finalAttrs.meta.description;
+-    icon = "clonehero";
+-    exec = "clonehero";
+-    categories = [ "Game" ];
+-  };
++  desktopItems = [
++    (makeDesktopItem {
++      name = "clonehero";
++      desktopName = "Clone Hero";
++      comment = finalAttrs.meta.description;
++      icon = "clonehero";
++      exec = "clonehero";
++      categories = [ "Game" ];
++    })
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -74,7 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     mkdir -p "$out/share"
+     cp -r clonehero_Data "$out/share/clonehero"
+-    install -Dm644 "$desktopItem/share/applications/clonehero.desktop" "$out/share/applications/clonehero.desktop"
+ 
+     mkdir -p "$out/bin" "$out/share/icons/hicolor/128x128/apps"
+     ln -s "$out/libexec/clonehero/clonehero" "$out/bin/clonehero"
+@@ -115,10 +124,18 @@ stdenv.mkDerivation (finalAttrs: {
+       "$out/lib/clonehero/UnityPlayer.so"
+   '';
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v([0-9.]+)-final$"
++    ];
++  };
++
+   meta = {
+     description = "Clone of Guitar Hero and Rockband-style games";
+     homepage = "https://clonehero.net";
+     license = lib.licenses.unfree;
++    mainProgram = "clonehero";
+     maintainers = with lib.maintainers; [
+       kira-bruneau
+       syboxez
