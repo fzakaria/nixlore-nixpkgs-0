@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bbot: 2.8.0 -> 3.0.1
-Date: Sun, 02 Aug 2026 22:08:05 +0000
-Message-ID: <548240.merged.1785708485@nixpkgs.nixlore.dev>
-In-Reply-To: <548240@nixpkgs.nixlore.dev>
-References: <548240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] gn: enable strictDeps and __structuredAttrs
+Date: Sun, 02 Aug 2026 22:09:54 +0000
+Message-ID: <548200.merged.1785708594@nixpkgs.nixlore.dev>
+In-Reply-To: <548200@nixpkgs.nixlore.dev>
+References: <548200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548240
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548200
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 665b3a66290294f7d4b4721b88bfc42430af7425.
+Merged into staging-26.05 as e56b4a08d5f132c034756db4de826d8d4c33dafa.
