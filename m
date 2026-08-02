@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.symex: 0.2 -> 0.3
-Date: Sun, 02 Aug 2026 21:27:58 +0000
-Message-ID: <548578.patch.3cf8c1fb065e@nixpkgs.nixlore.dev>
-In-Reply-To: <548578@nixpkgs.nixlore.dev>
-References: <548578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnused: enable strictDeps, enable structuredAttrs, modernize
+Date: Sun, 02 Aug 2026 21:28:14 +0000
+Message-ID: <548571.rc3700338675@nixpkgs.nixlore.dev>
+In-Reply-To: <548571.patch.8e1d4e81b470@nixpkgs.nixlore.dev>
+References: <548571@nixpkgs.nixlore.dev> <548571.patch.8e1d4e81b470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548578/commits/3cf8c1fb065eefafd70a1f800bbd3daceaad075f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548571#discussion_r3700338675
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/symex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/text/gnused/default.nix b/pkgs/tools/text/gnused/default.nix
+> @@ -24,13 +24,18 @@ stdenv.mkDerivation rec {
+> [...]
+>    preConfigure = "patchShebangs ./build-aux/help2man";
+>  
+>    # Prevents attempts of running 'help2man' on cross-built binaries.
+>    env = lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
+>      PERL = "missing";
+>    };
+>  
+> +  __structuredAttrs = true;
 
-diff --git a/pkgs/development/ocaml-modules/symex/default.nix b/pkgs/development/ocaml-modules/symex/default.nix
-index b9ab401cefbb..f909bdb2e46a 100644
---- a/pkgs/development/ocaml-modules/symex/default.nix
-+++ b/pkgs/development/ocaml-modules/symex/default.nix
-@@ -9,13 +9,13 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "symex";
--  version = "0.2";
-+  version = "0.3";
- 
-   src = fetchFromGitHub {
-     owner = "ocamlpro";
-     repo = "symex";
-     tag = finalAttrs.version;
--    hash = "sha256-KX+OHiCsAHEw0kBWLUDVakIcshUNXLYjm2f2le75Mj8=";
-+    hash = "sha256-4p7FnaNP4GPatkpWBwD3OZYFlkKzyNoQFf4Kdc/39wo=";
-   };
- 
-   propagatedBuildInputs = [
+Maybe keep it close to `strictDeps`?
