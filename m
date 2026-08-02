@@ -1,15 +1,35 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_picolibc:_1.8.9-2_=E2=86=92_1.8.12-1;_add_maint?= =?utf-8?q?ainer?=
-Date: Sat, 01 Aug 2026 19:01:10 +0000
-Message-ID: <539970.r4835487727@nixpkgs.nixlore.dev>
-In-Reply-To: <539970@nixpkgs.nixlore.dev>
-References: <539970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmodsecurity: 3.0.15 -> 3.0.16
+Date: Sun, 02 Aug 2026 17:59:38 +0000
+Message-ID: <539669.r4839385261@nixpkgs.nixlore.dev>
+In-Reply-To: <539669@nixpkgs.nixlore.dev>
+References: <539669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539970#pullrequestreview-4835487727
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539669#pullrequestreview-4839385261
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes seem reasonable to me. I'm assuming you've tested the new targets with emulators? (Referring to riscv passthru test)
+Approved.
+
+Test succeeds, let's merge.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 539669 --additional-package libmodsecurity.tests`
+Commit: `2356d4e708e3a4ad4cb3cd6bb196d2fef78af3d8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- libmodsecurity
+- libmodsecurity.tests.nginx-modsecurity
+- tengine
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
