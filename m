@@ -1,26 +1,19 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: strip dynamic libraries
-Date: Sat, 01 Aug 2026 23:47:26 +0000
-Message-ID: <542871.rc3696946804@nixpkgs.nixlore.dev>
-In-Reply-To: <542871.patch.21020ff8377e@nixpkgs.nixlore.dev>
-References: <542871@nixpkgs.nixlore.dev> <542871.patch.21020ff8377e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: disable tests on 32-bit to fix build
+Date: Sun, 02 Aug 2026 02:25:34 +0000
+Message-ID: <542559.r4836659469@nixpkgs.nixlore.dev>
+In-Reply-To: <542559@nixpkgs.nixlore.dev>
+References: <542559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542871#discussion_r3696946804
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542559#pullrequestreview-4836659469
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
-> @@ -5,8 +5,8 @@
->    xvfb-run,
->    util-linux,
->    gettext,
-> -  gfortran,
->    libiconv,
-> +  removeReferencesTo,
+Approved.
 
-```suggestion
-```
-Leftover?
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
