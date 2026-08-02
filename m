@@ -1,83 +1,78 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "staticdev" <staticdev-support@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dispatcharr: init at 0.28.2
-Date: Sun, 02 Aug 2026 19:35:39 +0000
-Message-ID: <548530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.django-db-geventpool: init at 4.0.8
+Date: Sun, 02 Aug 2026 19:35:40 +0000
+Message-ID: <548530.patch.ac83c85faff5@nixpkgs.nixlore.dev>
+In-Reply-To: <548530@nixpkgs.nixlore.dev>
+References: <548530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530/commits/ac83c85faff5559121626c7cde35f5d8689b0293
 X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR packages Dispatcharr 0.28.2 in nixpkgs.
-Superseeds https://github.com/NixOS/nixpkgs/pull/497011
-
-Dispatcharr is an IPTV stream, M3U/EPG, and HDHomeRun management
-companion (https://github.com/Dispatcharr/Dispatcharr).
-
-Changes:
-- python3Packages.django-db-geventpool: init at 4.0.8
-  Required PostgreSQL connection-pool dependency for Dispatcharr.
-- dispatcharr: init at 0.28.2
-  - Builds the Vite/React frontend inside the derivation.
-  - Patches the npm lockfile so the webworkify-webpack GitHub
-    shorthand is resolved from the npm registry.
-  - Uses Django 6 via python3Packages.django_6.
-  - Provides a dispatcharr-manage wrapper that exposes the
-    runtime tools (ffmpeg, streamlink, uwsgi, vlc) on PATH.
-  - Installs repo-root manage.py and version.py next to the
-    site-packages so Django can find them at runtime.
-  - Exposes `passthru.python` and `passthru.pythonPath` so the
-    NixOS module can reuse the same Python environment.
-- nixos/dispatcharr: init module
-  - Minimal NixOS module that provisions PostgreSQL and Redis.
-  - Runs migrations and collectstatic automatically.
-  - Starts Daphne (web UI) plus Celery worker and beat.
-  - Redirects mutable paths (static, media, backups, plugins) to
-    the configured state directory instead of the Nix store.
-  - Includes a NixOS VM test.
-
-Tested:
-- nix-build -A dispatcharr
-- ./result/bin/dispatcharr-manage --version
-- ./result/bin/dispatcharr-manage check (with sqlite/Redis disabled)
-- nix-build -A nixosTests.dispatcharr
-- ./ci/nixpkgs-vet.sh master
-
-This PR was prepared with assistance from an AI coding assistant. I reviewed and tested all changes.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Sisyphus (OhMyOpenCode / Kimi K2.7-code)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548530
-base-commit: 451bf9f2c2400e8c7187b7c2c212d4a1d1598149
+ .../django-db-geventpool/default.nix          | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-db-geventpool/default.nix
+
+diff --git a/pkgs/development/python-modules/django-db-geventpool/default.nix b/pkgs/development/python-modules/django-db-geventpool/default.nix
+new file mode 100644
+index 000000000000..05b038cc8cda
+--- /dev/null
++++ b/pkgs/development/python-modules/django-db-geventpool/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  hatchling,
++  django,
++  psycopg,
++  gevent,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "django-db-geventpool";
++  version = "4.0.8";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "django_db_geventpool";
++    inherit (finalAttrs) version;
++    hash = "sha256-jqEA5IFRUnL3bHf03zuzQBzoOMl1SXgtDTD6+ZDQy/Q=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    django
++    psycopg
++    gevent
++  ];
++
++  pythonImportsCheck = [ "django_db_geventpool" ];
++
++  meta = {
++    description = "Another DB pool using gevent for PostgreSQL DB";
++    homepage = "https://github.com/jneight/django-db-geventpool";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ staticdev ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index df6b03ec5ba0..0cae72824f4b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4543,6 +4543,8 @@ self: super: with self; {
+ 
+   django-currentuser = callPackage ../development/python-modules/django-currentuser { };
+ 
++  django-db-geventpool = callPackage ../development/python-modules/django-db-geventpool { };
++
+   django-dbbackup = callPackage ../development/python-modules/django-dbbackup { };
+ 
+   django-debug-toolbar = callPackage ../development/python-modules/django-debug-toolbar { };
