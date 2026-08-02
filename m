@@ -1,181 +1,114 @@
 From: "ProxyVT" <tikit.us@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixosTests.aria2-next: init
-Date: Sun, 02 Aug 2026 12:18:09 +0000
-Message-ID: <548401.patch.a710d0bb2fc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] aria2-next: init at 3.1.0
+Date: Sun, 02 Aug 2026 12:18:10 +0000
+Message-ID: <548401.patch.dd24dcf21681@nixpkgs.nixlore.dev>
 In-Reply-To: <548401@nixpkgs.nixlore.dev>
 References: <548401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401/commits/a710d0bb2fc0557b59f2d9feea03b20db22662ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401/commits/dd24dcf21681212dbfccc168f9058526d4ca765c
 X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/AnInsomniacy/aria2-next/releases/tag/v3.1.0
 ---
- nixos/tests/all-tests.nix  |   1 +
- nixos/tests/aria2-next.nix | 143 +++++++++++++++++++++++++++++++++++++
- 2 files changed, 144 insertions(+)
- create mode 100644 nixos/tests/aria2-next.nix
+ pkgs/by-name/ar/aria2-next/package.nix | 88 ++++++++++++++++++++++++++
+ 1 file changed, 88 insertions(+)
+ create mode 100644 pkgs/by-name/ar/aria2-next/package.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1fbd745cc07f..7ff846582732 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -294,6 +294,7 @@ in
-   appliance-repart-image = runTest ./appliance-repart-image.nix;
-   appliance-repart-image-verity-store = runTest ./appliance-repart-image-verity-store.nix;
-   aria2 = runTest ./aria2.nix;
-+  aria2-next = runTest ./aria2-next.nix;
-   armagetronad = runTest ./armagetronad.nix;
-   artalk = runTest ./artalk.nix;
-   asynch = runTest ./asynch.nix;
-diff --git a/nixos/tests/aria2-next.nix b/nixos/tests/aria2-next.nix
+diff --git a/pkgs/by-name/ar/aria2-next/package.nix b/pkgs/by-name/ar/aria2-next/package.nix
 new file mode 100644
-index 000000000000..a9c956c62494
+index 000000000000..db7dc0c6a3f1
 --- /dev/null
-+++ b/nixos/tests/aria2-next.nix
-@@ -0,0 +1,143 @@
-+{ pkgs, lib, ... }:
-+let
-+  rpcSecret = "supersecret";
-+  rpcPort = 6800;
-+
-+  curlBody = {
-+    jsonrpc = "2.0";
-+    id = 1;
-+    method = "aria2.getVersion";
-+    params = [ "token:${rpcSecret}" ];
-+  };
-+
-+  addUriBody = {
-+    jsonrpc = "2.0";
-+    id = 2;
-+    method = "aria2.addUri";
-+    params = [
-+      "token:${rpcSecret}"
-+      [ "http://localhost/index.html" ]
-+      {
-+        dir = "/tmp";
-+        out = "test-download.txt";
-+      }
-+    ];
-+  };
-+
-+  getGlobalStatBody = {
-+    jsonrpc = "2.0";
-+    id = 4;
-+    method = "aria2.getGlobalStat";
-+    params = [ "token:${rpcSecret}" ];
-+  };
-+
-+  xmlRpcBody = pkgs.writeText "rpc-body.xml" ''
-+    <?xml version="1.0"?>
-+    <methodCall>
-+      <methodName>aria2.getVersion</methodName>
-+      <params>
-+        <param>
-+          <value><string>token:${rpcSecret}</string></value>
-+        </param>
-+      </params>
-+    </methodCall>
-+  '';
-+in
++++ b/pkgs/by-name/ar/aria2-next/package.nix
+@@ -0,0 +1,88 @@
 +{
-+  name = "aria2-next";
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  ninja,
++  perl,
++  makeWrapper,
++  installShellFiles,
++  cacert,
++  versionCheckHook,
++  nixosTests,
++  nix-update-script,
++}:
 +
-+  nodes.machine = { pkgs, ... }: {
-+    environment.etc."aria2Rpc".text = rpcSecret;
++stdenv.mkDerivation (finalAttrs: {
++  pname = "aria2-next";
++  version = "3.1.0";
++  strictDeps = true;
++  __structuredAttrs = true;
 +
-+    services.nginx = {
-+      enable = true;
-+      virtualHosts."localhost" = {
-+        root = pkgs.writeTextDir "index.html" "<html><body>Test</body></html>";
-+        locations."/" = {
-+          tryFiles = "$uri $uri/ =404";
-+        };
-+      };
-+    };
-+
-+    services.aria2 = {
-+      enable = true;
-+      package = pkgs.aria2-next;
-+      rpcSecretFile = "/etc/aria2Rpc";
-+      settings = {
-+        enable-rpc = true;
-+        rpc-listen-port = rpcPort;
-+        allow-overwrite = false;
-+        check-integrity = true;
-+        console-log-level = "warn";
-+        listen-port = [
-+          {
-+            from = 20000;
-+            to = 20010;
-+          }
-+          {
-+            from = 22222;
-+            to = 22222;
-+          }
-+        ];
-+        max-concurrent-downloads = 50;
-+        seed-ratio = 1.2;
-+        summary-interval = 0;
-+      };
-+    };
-+
-+    environment.systemPackages = with pkgs; [ curl ];
++  src = fetchFromGitHub {
++    owner = "AnInsomniacy";
++    repo = "aria2-next";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-n4dLwJ9n50LazPz2geFSaYfJXB0DCThvs1+1JJdIg3Y=";
 +  };
 +
-+  testScript = ''
-+    machine.start()
-+    machine.wait_for_unit("aria2.service")
-+    machine.wait_for_unit("nginx.service")
-+    machine.wait_for_open_port(${toString rpcPort})
++  nativeBuildInputs = [
++    cmake
++    ninja
++    perl
++    makeWrapper
++    installShellFiles
++    cacert
++  ];
 +
-+    print("Testing JSON-RPC getVersion...")
-+    curl_cmd = 'curl --fail-with-body -X POST -H "Content-Type: application/json" \
-+                -d \'${builtins.toJSON curlBody}\' http://localhost:${toString rpcPort}/jsonrpc'
-+    response = machine.wait_until_succeeds(curl_cmd)
-+    assert '"result"' in response, f"getVersion: no result in {response!r}"
-+    assert '"error"' not in response, f"getVersion: error in {response!r}"
-+    print(f"getVersion response: {response}")
-+
-+    print("Testing XML-RPC getVersion...")
-+    xml_cmd = 'curl --fail-with-body -X POST -H "Content-Type: application/xml" \
-+               -d @${xmlRpcBody} http://localhost:${toString rpcPort}/rpc'
-+    xml_response = machine.wait_until_succeeds(xml_cmd)
-+    assert "<methodResponse>" in xml_response, \
-+        f"XML-RPC: no <methodResponse> in {xml_response!r}"
-+    assert "<name>version</name>" in xml_response, \
-+        f"XML-RPC: no version field in {xml_response!r}"
-+    print(f"XML-RPC response: {xml_response}")
-+
-+    print("Testing HTTP download...")
-+    add_cmd = 'curl --fail-with-body -X POST -H "Content-Type: application/json" \
-+               -d \'${builtins.toJSON addUriBody}\' http://localhost:${toString rpcPort}/jsonrpc'
-+    add_response = machine.succeed(add_cmd)
-+    assert '"result"' in add_response, f"addUri: no result in {add_response!r}"
-+    assert '"error"' not in add_response, f"addUri: error in {add_response!r}"
-+    print(f"addUri response: {add_response}")
-+    machine.wait_until_succeeds("test -f /tmp/test-download.txt")
-+    machine.wait_until_succeeds("grep -q 'Test' /tmp/test-download.txt")
-+    print("Download completed successfully")
-+
-+    print("Testing getGlobalStat...")
-+    stat_cmd = 'curl --fail-with-body -X POST -H "Content-Type: application/json" \
-+                -d \'${builtins.toJSON getGlobalStatBody}\' http://localhost:${toString rpcPort}/jsonrpc'
-+    stat_response = machine.succeed(stat_cmd)
-+    assert '"result"' in stat_response, f"getGlobalStat: no result in {stat_response!r}"
-+    assert '"error"' not in stat_response, f"getGlobalStat: error in {stat_response!r}"
-+    print(f"Global stat: {stat_response}")
-+
-+    print("Testing graceful shutdown...")
-+    machine.succeed("systemctl stop aria2.service")
-+    machine.wait_until_fails("systemctl is-active --quiet aria2.service")
-+    print("Service stopped cleanly")
-+
-+    machine.shutdown()
++  postPatch = ''
++    # Force lib/ install dir for vendored deps
++    substituteInPlace cmake/superbuild/Dependencies.cmake \
++      --replace-fail \
++        '-DCMAKE_POSITION_INDEPENDENT_CODE=ON)' \
++        '-DCMAKE_POSITION_INDEPENDENT_CODE=ON
++      -DCMAKE_INSTALL_LIBDIR=lib)'
 +  '';
 +
-+  meta.maintainers = with lib.maintainers; [ ProxyVT ];
-+}
++  installPhase = ''
++    runHook preInstall
++
++    installBin ./aria2-next
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    # Set CA cert paths for HTTPS
++    wrapProgram $out/bin/aria2-next \
++      --set SSL_CERT_FILE "${cacert}/etc/ssl/certs/ca-bundle.crt" \
++      --set SSL_CERT_DIR "${cacert}/etc/ssl/certs"
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  passthru = {
++    tests.aria2-next = nixosTests.aria2-next;
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    homepage = "https://github.com/AnInsomniacy/aria2-next";
++    changelog = "https://github.com/AnInsomniacy/aria2-next/releases/tag/v${finalAttrs.version}";
++    description = "Aria2 fork with extensive bug fixes and modernized architecture";
++    longDescription = ''
++      Aria2 Next is an actively maintained download engine and the embedded engine used by Rayburst.
++      HTTP, HTTPS, SFTP, Metalink, ED2K, RPC, and libaria2 remain supported.
++      HTTP, HTTPS, SFTP, and Metalink payload transfers use libcurl 8.21 with nghttp2.
++      BitTorrent uses libtorrent-rasterbar 2.1.
++      FTP and the former custom stream protocol stacks have been removed.
++    '';
++    mainProgram = "aria2-next";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ ProxyVT ];
++  };
++})
