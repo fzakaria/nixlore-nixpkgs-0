@@ -1,45 +1,39 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
+From: "Stephan" <stephan.siegl@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] colloid-gtk-theme: remove gtk-2
-Date: Sun, 02 Aug 2026 22:05:25 +0000
-Message-ID: <548595.patch.6a2ec38afa8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] vorta: 0.11.0 -> 0.11.5
+Date: Sun, 02 Aug 2026 22:05:26 +0000
+Message-ID: <548595.patch.d5e42ac0c282@nixpkgs.nixlore.dev>
 In-Reply-To: <548595@nixpkgs.nixlore.dev>
 References: <548595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/6a2ec38afa8c8c532ae034d026f0806663a9c2b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/d5e42ac0c282f3a55a603d115d7f2bba54235e98
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/colloid-gtk-theme/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/by-name/vo/vorta/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/colloid-gtk-theme/package.nix b/pkgs/by-name/co/colloid-gtk-theme/package.nix
-index 79d6bd2c1687..02eb548b8cb5 100644
---- a/pkgs/by-name/co/colloid-gtk-theme/package.nix
-+++ b/pkgs/by-name/co/colloid-gtk-theme/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
--  gtk-engine-murrine,
-   jdupes,
-   sassc,
-   themeVariants ? [ ], # default: blue
-@@ -70,12 +69,10 @@ lib.checkListOfEnum "colloid-gtk-theme: theme variants"
-       sassc
-     ];
+diff --git a/pkgs/by-name/vo/vorta/package.nix b/pkgs/by-name/vo/vorta/package.nix
+index 48b4d617aa72..726f583769ea 100644
+--- a/pkgs/by-name/vo/vorta/package.nix
++++ b/pkgs/by-name/vo/vorta/package.nix
+@@ -11,14 +11,14 @@
  
--    propagatedUserEnvPkgs = [
--      gtk-engine-murrine
--    ];
--
-     postPatch = ''
-       patchShebangs install.sh
-+
-+      sed -i '/"$THEME_DIR\/gtk-2.0/d' install.sh
-     '';
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "vorta";
+-  version = "0.11.0";
++  version = "0.11.5";
+   pyproject = true;
  
-     installPhase = ''
+   src = fetchFromGitHub {
+     owner = "borgbase";
+     repo = "vorta";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/60KVJGKNz3aouv5jzubFlz+AxPEbRDSv4ZO9MEi3V0=";
++    hash = "sha256-6WY1UAB5Vr+5Az6UYq2DwXwjabcQr7A3QAEQ2/aIzfg=";
+   };
+ 
+   nativeBuildInputs = [
