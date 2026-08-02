@@ -1,39 +1,41 @@
-From: "Stephan" <stephan.siegl@me.com>
+From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] vorta: add passthru.updateScript
-Date: Sun, 02 Aug 2026 22:05:28 +0000
-Message-ID: <548595.patch.08b063e91c12@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] dioxus-cli: 0.7.9 -> 0.7.10
+Date: Sun, 02 Aug 2026 22:05:29 +0000
+Message-ID: <548595.patch.7ed6b9d5d439@nixpkgs.nixlore.dev>
 In-Reply-To: <548595@nixpkgs.nixlore.dev>
 References: <548595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/08b063e91c1248292f5b5aa2d1b88ca1f73664ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/7ed6b9d5d439bea8ecf1bdea4f133ae957d446d0
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vo/vorta/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/di/dioxus-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/vo/vorta/package.nix b/pkgs/by-name/vo/vorta/package.nix
-index 8bdb5653e1d7..f61d71b3168d 100644
---- a/pkgs/by-name/vo/vorta/package.nix
-+++ b/pkgs/by-name/vo/vorta/package.nix
-@@ -6,6 +6,7 @@
-   qt6Packages,
-   borgbackup,
-   versionCheckHook,
-+  nix-update-script,
-   makeFontsConf,
- }:
+diff --git a/pkgs/by-name/di/dioxus-cli/package.nix b/pkgs/by-name/di/dioxus-cli/package.nix
+index ce34b458922b..746f686683a2 100644
+--- a/pkgs/by-name/di/dioxus-cli/package.nix
++++ b/pkgs/by-name/di/dioxus-cli/package.nix
+@@ -17,15 +17,15 @@
  
-@@ -94,6 +95,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "tests/network_manager/test_darwin.py"
-   ];
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "dioxus-cli";
+-  version = "0.7.9";
++  version = "0.7.10";
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     changelog = "https://github.com/borgbase/vorta/releases/tag/v${finalAttrs.version}";
-     description = "Desktop Backup Client for Borg";
+   src = fetchCrate {
+     pname = "dioxus-cli";
+     version = finalAttrs.version;
+-    hash = "sha256-tLMtUlohSJt3okdJh+ARweQNGmzj/vYiNl8iZhDbSAc=";
++    hash = "sha256-kPzo5zRSVs46SjiDRKpKxca8kPcWUgqc/LMKQsk0sC8=";
+   };
+ 
+-  cargoHash = "sha256-h5wkxHP8ehZLHqcUsro08/dpqSPnPuBbZuUGG8i4nBc=";
++  cargoHash = "sha256-cvBVIkIqBjXFifYNpL2DqZpQcBaX/59Xw0ZJKUvUcIs=";
+   buildFeatures = [
+     "no-downloads"
+   ]
