@@ -1,15 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_50/83]_[Backport_staging-26.05]_wrapGAppsHook:_prepare_f?= =?utf-8?q?or_structuredAttrs_(=E2=80=A6?=
-Date: Sun, 02 Aug 2026 06:07:58 +0000
-Message-ID: <548333.patch.572e8aaf179d@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/83] wrapGAppsHook: make more bash variables local
+Date: Sun, 02 Aug 2026 06:07:59 +0000
+Message-ID: <548333.patch.57fd2993312d@nixpkgs.nixlore.dev>
 In-Reply-To: <548333@nixpkgs.nixlore.dev>
 References: <548333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/572e8aaf179d0effe90b67f44cac1080b57e5dbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/57fd2993312db4b657639865424fa54b8d523d5c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 572e8aaf179d0effe90b67f44cac1080b57e5dbe is a merge and has no patch of its own.]
+(cherry picked from commit e64ef4b13710934154312e52349f882a82a2002e)
+---
+ .../setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh             | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
+index ea3e81bfdf27..92b7a5eee3e7 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
+@@ -51,6 +51,8 @@ wrapGAppsHook() {
+     wrapGAppsHookHasRunForOutput["$output"]=1
+ 
+     if [[ -z "${dontWrapGApps:-}" ]]; then
++        local targetDirsThatExist targetDirsRealPath targetDirs targetDir
++
+         targetDirsThatExist=()
+         targetDirsRealPath=()
+ 
+@@ -71,6 +73,7 @@ wrapGAppsHook() {
+         # wrap links to binaries that point outside targetDirs
+         # Note: links to binaries within targetDirs do not need
+         #       to be wrapped as the binaries have already been wrapped
++        local linkPathReal targetPath
+         if [[ ${#targetDirsThatExist[@]} -ne 0 ]]; then
+             find "${targetDirsThatExist[@]}" -type l -xtype f -executable -print0 |
+                 while IFS= read -r -d '' linkPath; do
