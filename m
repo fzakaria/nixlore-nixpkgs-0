@@ -1,26 +1,27 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "ejiektpobehuk" <ejiektpobehuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.scipy: Fix build failure
-Date: Sun, 02 Aug 2026 11:37:43 +0000
-Message-ID: <547098.c5157576704@nixpkgs.nixlore.dev>
-In-Reply-To: <547098@nixpkgs.nixlore.dev>
-References: <547098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark: 16.6.0 -> 16.8.9
+Date: Sun, 02 Aug 2026 12:45:26 +0000
+Message-ID: <547161.rc3699050906@nixpkgs.nixlore.dev>
+In-Reply-To: <547161.rc3695181438@nixpkgs.nixlore.dev>
+References: <547161@nixpkgs.nixlore.dev> <547161.rc3695181438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547098#issuecomment-5157576704
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547161#discussion_r3699050906
+X-GitHub-Login: ejiektpobehuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar
-> commit message is incorrect, see `CONTRIBUTING.md`...
+> diff --git a/pkgs/by-name/ma/mark/package.nix b/pkgs/by-name/ma/mark/package.nix
+> @@ -1,42 +1,62 @@
+> [...]
+>    buildGoModule,
+>    fetchFromGitHub,
+> +  iana-etc,
+> +  libredirect,
+>  }:
+>  
+>  # Tests with go 1.24 do not work. For now
+>  # https://github.com/kovetskiy/mark/pull/581#issuecomment-2797872996
 
-Your response to an incorrect commit message is incorrect, next time do this:
-
-> your commit message does not fit `CONTRIBUTING.md`, the correct commit message is:
-`python312Packages.scipy: fix build failure`
-
-@marius851000 Please 
-- [change the comment phrasing](https://github.com/NixOS/nixpkgs/pull/547098#discussion_r3699060709)
-- run `nix fmt` in the repo directory to apply nixpkgs formatting style.
-- change the commit message to `python312Packages.scipy: fix build failure`.
+Deleted the commet, force upated the branch, mention you as a co-author
