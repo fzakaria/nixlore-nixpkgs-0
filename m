@@ -1,19 +1,27 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Contract for files containing secrets
-Date: Sun, 02 Aug 2026 13:37:50 +0000
-Message-ID: <495303.c5158255002@nixpkgs.nixlore.dev>
-In-Reply-To: <495303@nixpkgs.nixlore.dev>
-References: <495303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sing-box: support naive outbound
+Date: Sun, 02 Aug 2026 15:36:49 +0000
+Message-ID: <495515.rc3699543914@nixpkgs.nixlore.dev>
+In-Reply-To: <495515.rc3698968887@nixpkgs.nixlore.dev>
+References: <495515@nixpkgs.nixlore.dev> <495515.rc3698968887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495303#issuecomment-5158255002
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495515#discussion_r3699543914
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in retrospect, i think we might as well reopen this (maybe with request/response naming as suggested at #522054).
+> diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+> @@ -1,17 +1,28 @@
+> [...]
+>    installShellFiles,
+> -  coreutils,
+> -  nix-update-script,
+>    nixosTests,
+> -}:
+> +  stdenvNoCC,
+>  
+> +  withStaticCronet ? true,
 
-if vars people would object to this abstraction i think their feedback would be of value (cc @prescientmoon, @mrVanDalo, @Lassulus), while for sops/age i think we could just provide an out-of-tree usage example.
-
-the compatibility concern i'm not sure i follow, given stash would retain its support for path-typed secrets.
+This will break darwin builds: only linux support `withStaticCronet = false`.
