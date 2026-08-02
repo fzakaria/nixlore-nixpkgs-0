@@ -1,43 +1,42 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/github-script/get-pr-commit-details: output file list for merge commits
-Date: Sun, 02 Aug 2026 00:35:55 +0000
-Message-ID: <548277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script/get-pr-commit-details: output file list for merge commits
+Date: Sun, 02 Aug 2026 00:35:56 +0000
+Message-ID: <548277.patch.e7804286db15@nixpkgs.nixlore.dev>
+In-Reply-To: <548277@nixpkgs.nixlore.dev>
+References: <548277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548277/commits/e7804286db15fd0b296b58e64ed3f181a03f4b44
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a bug that was originally found by Claude and reported to the NixOS security team by Anthropic as a security issue.
+Fixes a bug that was originally found by Claude and reported to the NixOS
+security team by Anthropic as a security issue.
 
 Previously, the file list was never output for merge commits.
 
-This could have allowed someone who buried an edit to a file that shouldn't be edited manually in a merge commit to not trigger the check.
+This could have allowed someone who buried an edit to a file that shouldn't be
+edited manually in a merge commit to not trigger the check.
 
-It isn't a security issue, though, because the manual-file-edits check is not a security boundary (just a friendly reminder to committers).
+It isn't a security issue, though, because the manual-file-edits check is not
+a security boundary (just a friendly reminder to committers).
 
 Anthropic report ID: ANT-2026-223Q3FSE
-
-## Things done
-
-- [x] Tested locally with PR #548270.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548277
-base-commit: cd017c33bbf56d9d918cb6d21b3118acb4cee58d
+ ci/github-script/get-pr-commit-details.js | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/ci/github-script/get-pr-commit-details.js b/ci/github-script/get-pr-commit-details.js
+index b268e7cf6202..5841bb8177eb 100644
+--- a/ci/github-script/get-pr-commit-details.js
++++ b/ci/github-script/get-pr-commit-details.js
+@@ -84,6 +84,7 @@ async function getCommitDetailsForPR({ core, pr, repoPath }) {
+             'log',
+             '--format=%s\t%aN\t%aE\t%cN\t%cE',
+             '--name-only',
++            '-m',
+             '-1',
+             sha,
+           ],
