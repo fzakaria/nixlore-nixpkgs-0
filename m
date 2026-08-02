@@ -1,32 +1,76 @@
-From: "justvam" <justvam@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 6.0.2.1 -> 6.0.3
-Date: Sun, 02 Aug 2026 00:51:43 +0000
-Message-ID: <546550.c5154276897@nixpkgs.nixlore.dev>
-In-Reply-To: <546550@nixpkgs.nixlore.dev>
-References: <546550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sweet-nova: fix version, use finalAttrs
+Date: Sun, 02 Aug 2026 01:23:19 +0000
+Message-ID: <546502.c5154405882@nixpkgs.nixlore.dev>
+In-Reply-To: <546502@nixpkgs.nixlore.dev>
+References: <546502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546550#issuecomment-5154276897
-X-GitHub-Login: justvam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546502#issuecomment-5154405882
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you buiild and test it? it doesn't build for me, sorry I haven't find time to look into it
+## :white_check_mark: `nixpkgs-review` result
 
-It builds and seems to run just fine for me, can draw, etc.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-[krita-unwrapped-x86_64-linux.log](https://github.com/user-attachments/files/30624842/krita-unwrapped-x86_64-linux.log)
-[krita-plugin-gmic-x86_64-linux.log](https://github.com/user-attachments/files/30624845/krita-plugin-gmic-x86_64-linux.log)
-krita-x86_64-linux.log is empty
+Command: `nixpkgs-review pr 546502`
+Commit: [`4f3cf8494a072efa7be68eaacba248aa06c8be05`](https://github.com/NixOS/nixpkgs/commit/4f3cf8494a072efa7be68eaacba248aa06c8be05) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f3cf8494a072efa7be68eaacba248aa06c8be05..pull/546502/head))
+Merge: [`4e16d3ed561a2495d5ce87243a9b11e4ca104448`](https://github.com/NixOS/nixpkgs/commit/4e16d3ed561a2495d5ce87243a9b11e4ca104448)
 
+Logs: https://github.com/Vonfry/nixpkgs-review-gha/actions/runs/30726841304/attempts/1
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vonfry-nixpkgs-review.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vonfry-nixpkgs-review.cachix.org-1:uFeNq5O9aboWs5/u62APA8ODSuYMUiUFI8iAzh2wYjs=
+  ' \
+  /nix/store/0kpp4zh2zfs57afsdwj7yb3z52v72j8s-sweet-nova-0-unstable-2023-09-30
 ```
-[nix-shell:~/.cache/nixpkgs-review/pr-546550-1]$ krita --version
-Fontconfig warning: ignoring en_Latn_US: not a valid region tag
-No "haiku" available.
-No "macos" available.
-No "breeze" available.
-Set style "fusion"
-krita 6.0.3
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vonfry-nixpkgs-review.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vonfry-nixpkgs-review.cachix.org-1:uFeNq5O9aboWs5/u62APA8ODSuYMUiUFI8iAzh2wYjs=
+  ' \
+  /nix/store/j9l6w8x2d9ss8m0p4xd1kvms4vymhjxn-sweet-nova-0-unstable-2023-09-30
 ```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vonfry-nixpkgs-review.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vonfry-nixpkgs-review.cachix.org-1:uFeNq5O9aboWs5/u62APA8ODSuYMUiUFI8iAzh2wYjs=
+  ' \
+  /nix/store/yvcbqkx4b78mj24a1i59fp8rws5mn02d-sweet-nova-0-unstable-2023-09-30
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sweet-nova
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sweet-nova
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sweet-nova
