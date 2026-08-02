@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] autoconf269: enable strictDeps
-Date: Sun, 02 Aug 2026 21:01:46 +0000
-Message-ID: <548565.patch.4645c0768770@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] autoconf269: use sri hash
+Date: Sun, 02 Aug 2026 21:01:47 +0000
+Message-ID: <548565.patch.e86ec915a5d3@nixpkgs.nixlore.dev>
 In-Reply-To: <548565@nixpkgs.nixlore.dev>
 References: <548565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548565/commits/4645c076877016315471eef418289eb40ac165fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548565/commits/e86ec915a5d377c51027944647d31961e9aa4636
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/autoconf/2.69.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/tools/misc/autoconf/2.69.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/misc/autoconf/2.69.nix b/pkgs/development/tools/misc/autoconf/2.69.nix
-index ca2f881db326..147dcd16ad7e 100644
+index 147dcd16ad7e..2c8f7fb75851 100644
 --- a/pkgs/development/tools/misc/autoconf/2.69.nix
 +++ b/pkgs/development/tools/misc/autoconf/2.69.nix
-@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   buildInputs = [ m4 ];
+@@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  strictDeps = true;
-+
-   # Work around a known issue in Cygwin.  See
-   # http://thread.gmane.org/gmane.comp.sysutils.autoconf.bugs/6822 for
-   # details.
+   src = fetchurl {
+     url = "mirror://gnu/autoconf/autoconf-${finalAttrs.version}.tar.xz";
+-    sha256 = "113nlmidxy9kjr45kg9x3ngar4951mvag1js2a3j8nxcz34wxsv4";
++    hash = "sha256-ZOvOyfisWySHElqGp3YNJZGsnh09vVlIljP53mKldoQ=";
+   };
+ 
+   nativeBuildInputs = [
