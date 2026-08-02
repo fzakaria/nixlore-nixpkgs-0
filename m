@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.environs: 15.0.1 -> 15.1.0
-Date: Sun, 02 Aug 2026 07:54:08 +0000
-Message-ID: <548327.r4837699050@nixpkgs.nixlore.dev>
-In-Reply-To: <548327@nixpkgs.nixlore.dev>
-References: <548327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.types-aiobotocore-*: 3.7.0 -> 3.8.0
+Date: Sun, 02 Aug 2026 07:57:39 +0000
+Message-ID: <548245.merged.1785657459@nixpkgs.nixlore.dev>
+In-Reply-To: <548245@nixpkgs.nixlore.dev>
+References: <548245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548327#pullrequestreview-4837699050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548245
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 98eefd579fb294c3d78fab6f4d6a6a0599f84f15.
