@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] angie: mark as vulnerable due to insufficient nixpkgs maintainer attention
-Date: Sun, 02 Aug 2026 21:09:16 +0000
-Message-ID: <548563.merged.1785704956@nixpkgs.nixlore.dev>
-In-Reply-To: <548563@nixpkgs.nixlore.dev>
-References: <548563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioweenect: add pyprojectVersionPatchHook
+Date: Sun, 02 Aug 2026 21:12:54 +0000
+Message-ID: <548567.r4839718346@nixpkgs.nixlore.dev>
+In-Reply-To: <548567@nixpkgs.nixlore.dev>
+References: <548567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548563
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548567#pullrequestreview-4839718346
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9713013c5ea93170221ede49ca6830489189df33.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
