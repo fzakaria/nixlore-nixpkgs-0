@@ -1,51 +1,33 @@
-From: "FatBoyXPC" <FatBoyXPC@users.noreply.github.com>
+From: "James LaChance" <fatboyxpc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fosrl-pangolin: fix permission issues
-Date: Sun, 02 Aug 2026 04:04:25 +0000
-Message-ID: <548313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fosrl-pangolin: fix permission issues
+Date: Sun, 02 Aug 2026 04:04:26 +0000
+Message-ID: <548313.patch.8d7676cf5284@nixpkgs.nixlore.dev>
+In-Reply-To: <548313@nixpkgs.nixlore.dev>
+References: <548313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548313/commits/8d7676cf5284ff7fc417840e3fd47b4dee9df1fd
 X-GitHub-Login: FatBoyXPC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When updating pangolin I keep running into a `rm -rf /var/lib/pangolin/.next/some/file/here.js` getting permission denied. `.next` was not writeable. This is a way to fix it, I'm open to suggestions otherwise. This is a bit odd because the code in this diff happens both at build time and run time.
-
-Closes #538346
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548313
-base-commit: 0f32f712065e94f008b713717eb613c3f8b9d39d
+ pkgs/by-name/fo/fosrl-pangolin/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+index cd7d05205f09..a8b659e67b8f 100644
+--- a/pkgs/by-name/fo/fosrl-pangolin/package.nix
++++ b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+@@ -130,7 +130,9 @@ buildNpmPackage (finalAttrs: {
+                dir:
+                "test -f ${dir}/.nix_skip_setup || { rm -${lib.optionalString (dir == ".next") "r"}f ${dir} && ${
+                  if (dir == ".next") then "cp -rd" else "ln -s"
+-               } ${placeholder "out"}/share/pangolin/${dir} .; }"
++               } ${placeholder "out"}/share/pangolin/${dir} .${
++                 lib.optionalString (dir == ".next") " && chmod -R u+w ${dir}"
++               }; }"
+              )
+              [
+                ".next"
