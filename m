@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leafnode: drop
-Date: Sun, 02 Aug 2026 23:01:31 +0000
-Message-ID: <548068.merged.1785711691@nixpkgs.nixlore.dev>
-In-Reply-To: <548068@nixpkgs.nixlore.dev>
-References: <548068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ani-cli: 4.14 -> 5.0
+Date: Sun, 02 Aug 2026 23:02:10 +0000
+Message-ID: <548182.c5160764273@nixpkgs.nixlore.dev>
+In-Reply-To: <548182@nixpkgs.nixlore.dev>
+References: <548182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548068
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548182#issuecomment-5160764273
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e0d206c8c84fcc484908e1ccd97a3ea436214c6.
+Successfully created backport PR for `release-26.05`:
+- #548606
