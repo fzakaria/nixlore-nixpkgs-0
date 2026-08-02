@@ -1,49 +1,60 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "jaredmontoya" <49511278+jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-cuda: add fractal, gtksourceview, inkscape, newsflash, papers, waybar
-Date: Sun, 02 Aug 2026 23:16:40 +0000
-Message-ID: <548611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-cuda: add fractal, gtksourceview, inkscape, newsflash, papers, waybar
+Date: Sun, 02 Aug 2026 23:16:41 +0000
+Message-ID: <548611.patch.696788cc5cc7@nixpkgs.nixlore.dev>
+In-Reply-To: <548611@nixpkgs.nixlore.dev>
+References: <548611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548611/commits/696788cc5cc71478bdbec77f0dae4939ef3e33f6
 X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-These packages seem to not be cached when `cudaSupport` is true.
-Similar PR: #458013
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548611
-base-commit: 1e3994e673cf21356dda1eedcb0327856304d79d
+ pkgs/top-level/release-cuda.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
+index b7111fedb63e..857588ec4f7a 100644
+--- a/pkgs/top-level/release-cuda.nix
++++ b/pkgs/top-level/release-cuda.nix
+@@ -92,10 +92,13 @@ let
+       firefox-beta-unwrapped = linux;
+       firefox-devedition = linux;
+       firefox-devedition-unwrapped = linux;
++      fractal = linux;
+       freecad = linux;
+       gimp = linux;
+       gpu-screen-recorder = linux;
+       gst_all_1.gst-plugins-bad = linux;
++      gtksourceview = linux;
++      inkscape = linux;
+       jellyfin-ffmpeg = linux;
+       kdePackages.kdenlive = linux;
+       krita = linux;
+@@ -104,6 +107,7 @@ let
+       meshlab = linux;
+       mistral-rs = linux;
+       monado = linux; # Failed in https://github.com/NixOS/nixpkgs/pull/233581
++      newsflash = linux;
+       noisetorch = linux;
+       obs-studio-plugins.obs-backgroundremoval = linux;
+       octave = linux; # because depend on SuiteSparse which need rebuild when cuda enabled
+@@ -113,6 +117,7 @@ let
+       openmvs = linux;
+       opentrack = linux;
+       openvino = linux;
++      papers = linux;
+       pixinsight = linux; # Failed in https://github.com/NixOS/nixpkgs/pull/233581
+       qgis = linux;
+       rtabmap = linux;
+@@ -124,6 +129,7 @@ let
+       truecrack-cuda = linux;
+       tts = linux;
+       ueberzugpp = linux; # Failed in https://github.com/NixOS/nixpkgs/pull/233581
++      waybar = linux;
+       wyoming-faster-whisper = linux;
+       xgboost = linux;
+ 
