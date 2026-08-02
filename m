@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.napari-plugin-engine: fix meta.changelog
-Date: Sun, 02 Aug 2026 18:57:40 +0000
-Message-ID: <547583.r4839486324@nixpkgs.nixlore.dev>
-In-Reply-To: <547583@nixpkgs.nixlore.dev>
-References: <547583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot: 1.24.0 -> 1.24.3
+Date: Sun, 02 Aug 2026 18:58:07 +0000
+Message-ID: <547593.r4839486973@nixpkgs.nixlore.dev>
+In-Reply-To: <547593@nixpkgs.nixlore.dev>
+References: <547593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547583#pullrequestreview-4839486324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547593#pullrequestreview-4839486973
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
