@@ -1,58 +1,24 @@
-From: "yaaaarn" <git@yarncat.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] overused-grotesk: init at 0.5-alpha.2
-Date: Sun, 02 Aug 2026 09:24:57 +0000
-Message-ID: <548371.patch.821d02ef62c4@nixpkgs.nixlore.dev>
-In-Reply-To: <548371@nixpkgs.nixlore.dev>
-References: <548371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] bird2: 2.19.1 -> 2.19.2, bird3: 3.3.1 -> 3.3.2
+Date: Sun, 02 Aug 2026 09:26:28 +0000
+Message-ID: <548372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548371/commits/821d02ef62c43cbf5a7c0f9eb7d36bba469e42b1
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548372
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ov/overused-grotesk/package.nix | 33 ++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/ov/overused-grotesk/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #547658.
 
-diff --git a/pkgs/by-name/ov/overused-grotesk/package.nix b/pkgs/by-name/ov/overused-grotesk/package.nix
-new file mode 100644
-index 000000000000..3df4974ead94
---- /dev/null
-+++ b/pkgs/by-name/ov/overused-grotesk/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+  installFonts,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "overused-grotesk";
-+  version = "0.5-alpha.2";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchzip {
-+    url = "https://github.com/RandomMaerks/Overused-Grotesk/releases/download/v${finalAttrs.version}/OverusedGrotesk-v${finalAttrs.version}.zip";
-+    stripRoot = false;
-+    hash = "sha256-XNylWbD9ZjEAcIUNCQECEy4ATlTlrzXrKP4Fb5YSCUw=";
-+  };
-+
-+  nativeBuildInputs = [ installFonts ];
-+
-+  sourceRoot = "${finalAttrs.src.name}/ttf";
-+
-+  meta = {
-+    homepage = "https://randommaerks.github.io/overused-grotesk";
-+    changelog = "https://github.com/RandomMaerks/Overused-Grotesk/releases";
-+    description = "A variable sans serif typeface inspired by the classic neo-grotesk Swiss design";
-+    license = lib.licenses.ofl;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ yarn ];
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548372
+base-commit: 597c624bb8ddb26dfa1c39f834d469e7e8bb311a
