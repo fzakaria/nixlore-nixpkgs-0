@@ -1,49 +1,34 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "Andrew Kvalheim" <andrew@kvalhe.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qgis: install MIME type definitions
-Date: Sun, 02 Aug 2026 21:29:13 +0000
-Message-ID: <548579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgis: install MIME type definitions
+Date: Sun, 02 Aug 2026 21:29:14 +0000
+Message-ID: <548579.patch.3ed31dd75375@nixpkgs.nixlore.dev>
+In-Reply-To: <548579@nixpkgs.nixlore.dev>
+References: <548579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548579/commits/3ed31dd75375d7bf7effcefebaf77e256441303c
 X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `$out/share/mime/packages/[qgis.xml](https://github.com/qgis/QGIS/blob/final-4_0_3/debian/qgis.xml)` to resolve #356249.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Resolves #356249
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548579
-base-commit: 6fa61c09354cbccad472e0a416f99ef84c9aeeb7
+ pkgs/applications/gis/qgis/unwrapped.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 82baf6af3594..48b111c64798 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -202,6 +202,10 @@ stdenv.mkDerivation rec {
+     "-DGRASS_PREFIX${gmajor}=${grass}/grass${gmajor}${gminor}"
+   );
+ 
++  postInstall = ''
++    install -Dm644 -t "$out/share/mime/packages" "$src/debian/qgis.xml"
++  '';
++
+   qtWrapperArgs = [
+     "--set QT_QPA_PLATFORM_PLUGIN_PATH ${qtbase}/${qtbase.qtPluginPrefix}/platforms"
+   ];
