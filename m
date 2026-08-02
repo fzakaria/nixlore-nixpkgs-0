@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.daft: 0.7.14 -> 0.7.21
-Date: Sun, 02 Aug 2026 08:37:12 +0000
-Message-ID: <547932.rc3698424397@nixpkgs.nixlore.dev>
-In-Reply-To: <547932.rc3697459430@nixpkgs.nixlore.dev>
-References: <547932@nixpkgs.nixlore.dev> <547932.rc3697459430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgvector: 0.8.5 -> 0.8.6
+Date: Sun, 02 Aug 2026 09:05:56 +0000
+Message-ID: <548044.merged.1785661556@nixpkgs.nixlore.dev>
+In-Reply-To: <548044@nixpkgs.nixlore.dev>
+References: <548044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547932#discussion_r3698424397
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548044
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/daft/Cargo.lock b/pkgs/development/python-modules/daft/Cargo.lock
-
-https://github.com/NixOS/nixpkgs/pull/548351
+Merged into master as f6ae727beeb37d41c4fa40fb7979ff1b8a139ac9.
