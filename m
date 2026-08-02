@@ -1,50 +1,15 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "meows67" <meows67@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib60870: 2.3.6 -> 2.4.1
-Date: Sun, 02 Aug 2026 06:58:33 +0000
-Message-ID: <548343.patch.c321a2d68d28@nixpkgs.nixlore.dev>
-In-Reply-To: <548343@nixpkgs.nixlore.dev>
-References: <548343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catgirldownloader: init at 0.5
+Date: Sun, 02 Aug 2026 07:00:05 +0000
+Message-ID: <548341.c5156068049@nixpkgs.nixlore.dev>
+In-Reply-To: <548341@nixpkgs.nixlore.dev>
+References: <548341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548343/commits/c321a2d68d2856cc46e98275d12b90052ac6c762
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548341#issuecomment-5156068049
+X-GitHub-Login: meows67
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://redirect.github.com/mz-automation/lib60870/releases/tag/v2.4.1
-
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
----
- pkgs/by-name/li/lib60870/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/lib60870/package.nix b/pkgs/by-name/li/lib60870/package.nix
-index 0878ce66cec0..953c0d10f406 100644
---- a/pkgs/by-name/li/lib60870/package.nix
-+++ b/pkgs/by-name/li/lib60870/package.nix
-@@ -9,20 +9,21 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lib60870";
--  version = "2.3.6";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "mz-automation";
-     repo = "lib60870";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-9VqLl1pDmi8TauBA8uCyymzsYd3w4b5AKtqH7XW80N4=";
-+    hash = "sha256-WXEe+G7ib9XNAZSsNl/RZcFHXpIbCMKNfPLnxZzz09E=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/lib60870-C";
- 
-   postPatch = ''
-+    # Keep system mbedTLS support enabled without vendored mbedTLS sources.
-     substituteInPlace CMakeLists.txt \
--      --replace-fail "cmake_minimum_required(VERSION 3.0)" "cmake_minimum_required(VERSION 3.10)"
-+      --replace-fail "if(MBEDTLS_DIR)" "if(MBEDTLS_DIR OR WITH_MBEDTLS3)"
-   ''
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace src/CMakeLists.txt \
+this is soo good, the best nixpkgs pull yet
