@@ -1,60 +1,43 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/83] wrapGAppsHook: prepare for structuredAttrs
-Date: Sun, 02 Aug 2026 06:07:34 +0000
-Message-ID: <548333.patch.b08921be9af8@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/83] musl: patch known vulnerabilities
+Date: Sun, 02 Aug 2026 06:07:35 +0000
+Message-ID: <548333.patch.4cbd45857017@nixpkgs.nixlore.dev>
 In-Reply-To: <548333@nixpkgs.nixlore.dev>
 References: <548333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/b08921be9af8d4681b24689069d14af006e6f343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/4cbd458570173ed4ad0324e4f33e9c98256799d0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hook is called in the fixupPhase via
-
-```
-local output
-for output in $(getAllOutputNames); do
-  prefix="${!output}" runHook fixupOutput
-done
-```
-
-Without `__structuredAttrs`, `getAllOutputNames` returns the `output` array, in order.
-However, with `__structuredAttrs`, it returns the keys of the `output` associative array,
-which are no longer necessarily ordered in the same way.
-
-In the case of some packages (e.g. `mate-panel-with-applets`) this means that instead of
-`[ "out" "man" ]`, we process `[ "man" "out" ]`. Running the hook for `"man"` then sets
-`wrapGAppsHookHasRun` and no wrapping is done for `"out"`, which is what was really needed.
-
-Instead, keep track of whether the hook has run on a per-output basis. That way, the order
-does not matter and any executables that are spread around multiple outputs are wrapped.
-
-(cherry picked from commit a0ee89704420278abb4c28c7b974500b0d19d39c)
+SECURITY ADVISORY: All releases through 1.2.6 are affected by CVE-2026-40200 on 32-bit archs, and should be patched.
+https://www.openwall.com/lists/musl/2026/04/10/3
+SECURITY ADVISORY: All releases through 1.2.6 are affected by CVE-2026-6042. Users who may have iconv exposed to untrusted data should patch to avoid a denial of service.
+https://www.openwall.com/lists/oss-security/2026/04/09/19
 ---
- .../setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh        | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/mu/musl/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
-index 7487dabd5aad..ea3e81bfdf27 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
-@@ -42,11 +42,13 @@ wrapGApp() {
-     wrapProgram "$program" "${gappsWrapperArgs[@]}" "$@"
- }
- 
-+declare -gA wrapGAppsHookHasRunForOutput
-+
- # Note: $gappsWrapperArgs still gets defined even if ${dontWrapGApps-} is set.
- wrapGAppsHook() {
--    # guard against running multiple times (e.g. due to propagation)
--    [ -z "$wrapGAppsHookHasRun" ] || return 0
--    wrapGAppsHookHasRun=1
-+    # guard against running multiple times for the same output (e.g. due to propagation)
-+    [ "${wrapGAppsHookHasRunForOutput["$output"]:-}" = 1 ] && return 0
-+    wrapGAppsHookHasRunForOutput["$output"]=1
- 
-     if [[ -z "${dontWrapGApps:-}" ]]; then
-         targetDirsThatExist=()
+diff --git a/pkgs/by-name/mu/musl/package.nix b/pkgs/by-name/mu/musl/package.nix
+index b13ea98e18b7..a5948784c57b 100644
+--- a/pkgs/by-name/mu/musl/package.nix
++++ b/pkgs/by-name/mu/musl/package.nix
+@@ -94,6 +94,16 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://www.openwall.com/lists/musl/2025/02/13/1/2";
+       hash = "sha256-BiD87k6KTlLr4ep14rUdIZfr2iQkicBYaSTq+p6WBqE=";
+     })
++    (fetchurl {
++      name = "CVE-2026-6042.patch";
++      url = "https://www.openwall.com/lists/musl/2026/04/03/2/1";
++      hash = "sha256-RE+nDlLKFY+31LrVYGN3kLv49y6AuC//hA3Wb6gwkeM=";
++    })
++    (fetchurl {
++      name = "CVE-2026-40200.patch";
++      url = "https://www.openwall.com/lists/musl/2026/04/10/3/1";
++      hash = "sha256-HuKfZPnKjorXw0l3nWYf9rUhJqJ1ddNYaYE1elLEBvs=";
++    })
+     # required for systemd user namespacing and oomd to work correctly on musl
+     # drop next release
+     # https://git.musl-libc.org/cgit/musl/commit/?id=fde29c04adbab9d5b081bf6717b5458188647f1c
