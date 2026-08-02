@@ -1,19 +1,27 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/lk-jwt-service:_update_configuration_opti?= =?utf-8?q?ons_to_align_with_upst=E2=80=A6?=
-Date: Sun, 02 Aug 2026 15:25:02 +0000
-Message-ID: <548367.r4838940664@nixpkgs.nixlore.dev>
-In-Reply-To: <548367@nixpkgs.nixlore.dev>
-References: <548367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyramid-jinja2: fix build
+Date: Sun, 02 Aug 2026 15:25:18 +0000
+Message-ID: <548396.rc3699509762@nixpkgs.nixlore.dev>
+In-Reply-To: <548396.patch.748f708e7a68@nixpkgs.nixlore.dev>
+References: <548396@nixpkgs.nixlore.dev> <548396.patch.748f708e7a68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548367#pullrequestreview-4838940664
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548396#discussion_r3699509762
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/pyramid-jinja2/default.nix b/pkgs/development/python-modules/pyramid-jinja2/default.nix
+> @@ -9,20 +9,23 @@
+>    pytest-cov-stub,
+>    zope-deprecation,
+>    pyramid,
+> +  setuptools_80,
+>  }:
+>  
+>  buildPythonPackage rec {
 
-Hmm. I never got a notification for your original issue, otherwise I'd have fixed it, sorry.
-
-This mostly good to me, though I haven't tested it as of yet. Just a nit:
+```suggestion
+buildPythonPackage (finalAttrs: {
+```
