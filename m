@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kaggle: 2.2.3 -> 2.2.4
-Date: Sun, 02 Aug 2026 19:50:26 +0000
-Message-ID: <548294.r4839575044@nixpkgs.nixlore.dev>
-In-Reply-To: <548294@nixpkgs.nixlore.dev>
-References: <548294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] killport: 2.0.1 -> 2.0.2
+Date: Sun, 02 Aug 2026 19:51:06 +0000
+Message-ID: <548114.merged.1785700266@nixpkgs.nixlore.dev>
+In-Reply-To: <548114@nixpkgs.nixlore.dev>
+References: <548114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548294#pullrequestreview-4839575044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548114
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 2c903f708e04d252682cb271ff6c78809ba2fc5b.
