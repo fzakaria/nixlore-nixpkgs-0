@@ -1,29 +1,26 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvim-treesitter/update.py: source from nvim-treesitter derivation
-Date: Sun, 02 Aug 2026 10:20:05 +0000
-Message-ID: <547258.rc3698680471@nixpkgs.nixlore.dev>
-In-Reply-To: <547258.patch.b0d904be601a@nixpkgs.nixlore.dev>
-References: <547258@nixpkgs.nixlore.dev> <547258.patch.b0d904be601a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.scipy: Fix build failure
+Date: Sun, 02 Aug 2026 11:37:43 +0000
+Message-ID: <547098.c5157576704@nixpkgs.nixlore.dev>
+In-Reply-To: <547098@nixpkgs.nixlore.dev>
+References: <547098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547258#discussion_r3698680471
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547098#issuecomment-5157576704
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update-shell.nix b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update-shell.nix
-> @@ -5,16 +5,18 @@
-> [...]
->  mkShell {
->    packages = [
->      nurl
-> -    pythonWithPackages
-> +    python3
-> +    luaWithPackages
->    ];
-> +  NVIM_TREESITTER = pkgs.vimPlugins.nvim-treesitter;
+@doronbehar
+> commit message is incorrect, see `CONTRIBUTING.md`...
 
-```suggestion
-  env.NVIM_TREESITTER = pkgs.vimPlugins.nvim-treesitter;
-```
+Your response to an incorrect commit message is incorrect, next time do this:
+
+> your commit message does not fit `CONTRIBUTING.md`, the correct commit message is:
+`python312Packages.scipy: fix build failure`
+
+@marius851000 Please 
+- [change the comment phrasing](https://github.com/NixOS/nixpkgs/pull/547098#discussion_r3699060709)
+- run `nix fmt` in the repo directory to apply nixpkgs formatting style.
+- change the commit message to `python312Packages.scipy: fix build failure`.
