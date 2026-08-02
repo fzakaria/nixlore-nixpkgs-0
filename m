@@ -1,13 +1,13 @@
-From: "neobrain" <neobrain@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vllm: 0.16.0 -> 0.24.0
-Date: Thu, 30 Jul 2026 09:00:04 +0000
-Message-ID: <498040.rc3681384680@nixpkgs.nixlore.dev>
+Date: Sun, 02 Aug 2026 00:41:58 +0000
+Message-ID: <498040.rc3697064714@nixpkgs.nixlore.dev>
 In-Reply-To: <498040.rc3681337922@nixpkgs.nixlore.dev>
 References: <498040@nixpkgs.nixlore.dev> <498040.rc3681337922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498040#discussion_r3681384680
-X-GitHub-Login: neobrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498040#discussion_r3697064714
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      rev = "a6ec2ba7bd0a7dff98b3f4d3e6b52b159c48d78b";
 > +      hash = "sha256-Oj37H0swZdxaprpaHq0XfOCagc0ypYKpS8e6JzqcDQg=";
 
-Haven't rebuilt yet, but seems like `fetchSubmodules = true;` was accidentally added here instead of adding it to the `MSA` dependency?
+Yes, sorry, rebased it incorrectly. I need to maintain two versions of this patchset because nixpkgs break faster than I manage to update this patchset D:
