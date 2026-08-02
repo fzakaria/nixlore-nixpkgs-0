@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.prboom: 0-unstable-2026-07-21 -> 0-unstable-2026-08-11
-Date: Sun, 02 Aug 2026 05:44:02 +0000
-Message-ID: <548330.patch.4661941dddca@nixpkgs.nixlore.dev>
-In-Reply-To: <548330@nixpkgs.nixlore.dev>
-References: <548330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: remove unneeded buildWithGit override for elisp packages
+Date: Sun, 02 Aug 2026 05:49:20 +0000
+Message-ID: <548095.c5155750679@nixpkgs.nixlore.dev>
+In-Reply-To: <548095@nixpkgs.nixlore.dev>
+References: <548095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548330/commits/4661941dddcaf3878cba9b6c8a3eca5de4b4ec81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548095#issuecomment-5155750679
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/prboom.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+During compilation, some elisp packages need to access more things than what is available in the nix build sandbox.  Thus, their nix build fails.  For example, they need network access or need to run some commands.  See comments in melpa-packages.nix for more examples.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/prboom.nix b/pkgs/applications/emulators/libretro/cores/prboom.nix
-index 93e102a11fd2..a7f8b2529af0 100644
---- a/pkgs/applications/emulators/libretro/cores/prboom.nix
-+++ b/pkgs/applications/emulators/libretro/cores/prboom.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "prboom";
--  version = "0-unstable-2026-07-21";
-+  version = "0-unstable-2026-08-11";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-prboom";
--    rev = "c5b09532fa633e015ac75c0a2acfec049f65ded3";
--    hash = "sha256-13oL/U3uwNejqTIbKmITRbK8Eddg9YH5CMDIDXA6zKs=";
-+    rev = "c180d47a5f9f1b5f74be18bf74deb5eccf97057e";
-+    hash = "sha256-Y076+K39Ge2gTlEMQnB6BhoT3ebLPtME6XKeRMpzoYs=";
-   };
- 
-   makefile = "Makefile";
+To properly fix this, we should patch those elisp packages and try to upstream the patch, which needs time and effort.  See comments in melpa-packages.nix for things to fix.  People are encouraged to fix them and remove override entries.  Some of my work on this can be seen in:
+
+- https://github.com/NixOS/nixpkgs/pull/343925
+- https://github.com/NixOS/nixpkgs/issues/335442
+
+Alternatively, we can work around this issue to make nix build succeed by means like ignoring build errors (`ignoreCompilationError`) or making needed tools available (`buildWithGit`).
+
+---
+
+The removal of `buildWithGit` in this PR is, I think, due to fixes in magit and forge:
+
+- https://github.com/magit/magit/issues/5490
+- https://github.com/magit/forge/issues/828
