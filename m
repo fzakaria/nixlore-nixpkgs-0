@@ -1,15 +1,36 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib60870: 2.3.6 -> 2.4.1
-Date: Sun, 02 Aug 2026 15:13:41 +0000
-Message-ID: <548343.merged.1785683621@nixpkgs.nixlore.dev>
-In-Reply-To: <548343@nixpkgs.nixlore.dev>
-References: <548343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: remove hallucinated npmDepsFetcherVersion 3
+Date: Sun, 02 Aug 2026 15:14:08 +0000
+Message-ID: <548225.rc3699476877@nixpkgs.nixlore.dev>
+In-Reply-To: <548225.patch.553fb879c3f8@nixpkgs.nixlore.dev>
+References: <548225@nixpkgs.nixlore.dev> <548225.patch.553fb879c3f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548343
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548225#discussion_r3699476877
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0d399b2fdfd29d369f659618b516b2e11ef7809.
+> diff --git a/pkgs/build-support/node/prefetch-npm-deps/default.nix b/pkgs/build-support/node/prefetch-npm-deps/default.nix
+> @@ -300,8 +300,19 @@
+> [...]
+> +                1 # Initial version
+> +                2 # enables packument fetching for workspace support
+> +              ];
+> +            in
+> +            assert lib.assertMsg (lib.elem fetcherVersion validFetcherVersions)
+> +              "fetchNpmDeps: fetcher version must be one of: ${
+> +                lib.concatMapStringsSep ", " toString validFetcherVersions
+> +              }.";
+
+Maybe
+```suggestion
+            assert
+              lib.elem fetcherVersion validFetcherVersions
+              || throw "fetchNpmDeps: fetcher version must be one of: ${
+                lib.concatMapStringsSep ", " toString validFetcherVersions
+              }.";
+```
+is the best option: https://github.com/NixOS/nixpkgs/issues/523851
+But this is not really performance critical, so it doesn't matter.
