@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ndavd" <ndavd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pandas-stubs: 3.0.3.260530 -> 3.0.5.260730
-Date: Sun, 02 Aug 2026 23:17:15 +0000
-Message-ID: <548612.patch.7aa85a36717e@nixpkgs.nixlore.dev>
-In-Reply-To: <548612@nixpkgs.nixlore.dev>
-References: <548612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agevault: init at 1.1.2
+Date: Sun, 02 Aug 2026 23:17:18 +0000
+Message-ID: <548613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548612/commits/7aa85a36717e13cdf0b350bb0c5b0758cab045f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548613
+X-GitHub-Login: ndavd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pandas-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/pandas-stubs/default.nix b/pkgs/development/python-modules/pandas-stubs/default.nix
-index afc1fcb17466..c051d46f9bf5 100644
---- a/pkgs/development/python-modules/pandas-stubs/default.nix
-+++ b/pkgs/development/python-modules/pandas-stubs/default.nix
-@@ -43,14 +43,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "pandas-stubs";
--  version = "3.0.3.260530";
-+  version = "3.0.5.260730";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pandas-dev";
-     repo = "pandas-stubs";
-     tag = "v${version}";
--    hash = "sha256-vPXz4ibNbFE2B14pkGPN5EDAwhA92VgFXzMLR9da6WQ=";
-+    hash = "sha256-Ke1v5ubrUe32fvf8vw1Neux6jzRcDA9QvxIP3765EG0=";
-   };
- 
-   build-system = [ poetry-core ];
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548613
+base-commit: 6a61d5a655f0458442aed2d25991e61809a98db1
