@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kanidm_1_11: init at 1.11.0
-Date: Sun, 02 Aug 2026 16:29:35 +0000
-Message-ID: <548426.merged.1785688175@nixpkgs.nixlore.dev>
-In-Reply-To: <548426@nixpkgs.nixlore.dev>
-References: <548426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.313.0 -> 0.313.1
+Date: Sun, 02 Aug 2026 16:30:47 +0000
+Message-ID: <548472.merged.1785688247@nixpkgs.nixlore.dev>
+In-Reply-To: <548472@nixpkgs.nixlore.dev>
+References: <548472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548426
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548472
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6be5924cf955c1989f1dc1c8da61d918c69adb42.
+Merged into master as aad40d1f4607c7f2f8347fec0203a218099ae15b.
