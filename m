@@ -1,17 +1,17 @@
-From: "EdamAme-x" <EdamAme-x@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pentect: init at 0.0.16
-Date: Sun, 02 Aug 2026 09:03:55 +0000
-Message-ID: <548362.c5156729369@nixpkgs.nixlore.dev>
-In-Reply-To: <548362@nixpkgs.nixlore.dev>
-References: <548362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nodejs: fix cross-compilation
+Date: Sun, 02 Aug 2026 09:04:02 +0000
+Message-ID: <548364.r4837886432@nixpkgs.nixlore.dev>
+In-Reply-To: <548364@nixpkgs.nixlore.dev>
+References: <548364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548362#issuecomment-5156729369
-X-GitHub-Login: EdamAme-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548364#pullrequestreview-4837886432
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pentect
+Approved.
 
-Automation disclosure: OpenAI Codex (GPT-5) assisted in preparing this build request; I reviewed it before posting.
+Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
