@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.313.0 -> 0.313.1
-Date: Sun, 02 Aug 2026 16:30:47 +0000
-Message-ID: <548472.merged.1785688247@nixpkgs.nixlore.dev>
-In-Reply-To: <548472@nixpkgs.nixlore.dev>
-References: <548472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellijPlugins.workspace: init at 0.3.2
+Date: Sun, 02 Aug 2026 16:30:56 +0000
+Message-ID: <548444.r4839173448@nixpkgs.nixlore.dev>
+In-Reply-To: <548444@nixpkgs.nixlore.dev>
+References: <548444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548472
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548444#pullrequestreview-4839173448
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aad40d1f4607c7f2f8347fec0203a218099ae15b.
+Approved.
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
