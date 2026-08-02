@@ -1,17 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: remove hallucinated npmDepsFetcherVersion 3
-Date: Sun, 02 Aug 2026 15:14:18 +0000
-Message-ID: <548225.r4838915049@nixpkgs.nixlore.dev>
-In-Reply-To: <548225@nixpkgs.nixlore.dev>
-References: <548225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] lib60870: 2.3.6 -> 2.4.1
+Date: Sun, 02 Aug 2026 15:14:20 +0000
+Message-ID: <548446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548225#pullrequestreview-4838915049
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548446
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #548343.
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548446
+base-commit: 586dfe60dafc66030196fc64574f9b4e9d2e1d4a
