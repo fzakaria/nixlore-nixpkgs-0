@@ -1,39 +1,24 @@
-From: "Matthew Coder" <matthewcoder@tutamail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] viber: fix libxshmfence library
-Date: Sun, 02 Aug 2026 15:00:35 +0000
-Message-ID: <548440.patch.2f5e8ceb1ee6@nixpkgs.nixlore.dev>
-In-Reply-To: <548440@nixpkgs.nixlore.dev>
-References: <548440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] panoply: 5.9.2 -> 5.10.0
+Date: Sun, 02 Aug 2026 15:02:07 +0000
+Message-ID: <548441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548440/commits/2f5e8ceb1ee6ccb1363b4a676a399c04dd97f6f8
-X-GitHub-Login: MatthewCoder13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548441
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing library
----
- pkgs/by-name/vi/viber/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #537040.
 
-diff --git a/pkgs/by-name/vi/viber/package.nix b/pkgs/by-name/vi/viber/package.nix
-index 82902371245c..bbbc3af62d72 100644
---- a/pkgs/by-name/vi/viber/package.nix
-+++ b/pkgs/by-name/vi/viber/package.nix
-@@ -62,6 +62,7 @@
-   libxcb-image,
-   libxtst,
-   libxscrnsaver,
-+  libxshmfence,
-   libxrender,
-   libxrandr,
-   libxi,
-@@ -163,6 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libxrandr
-     libxrender
-     libxscrnsaver
-+    libxshmfence
-     libxtst
-     libxcb
-     libxcb-image
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548441
+base-commit: 586dfe60dafc66030196fc64574f9b4e9d2e1d4a
