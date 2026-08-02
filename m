@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipx: 1.14.0 -> 1.16.5
-Date: Sat, 01 Aug 2026 17:11:30 +0000
-Message-ID: <536749.merged.1785604290@nixpkgs.nixlore.dev>
-In-Reply-To: <536749@nixpkgs.nixlore.dev>
-References: <536749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panoply: 5.9.2 -> 5.10.0
+Date: Sun, 02 Aug 2026 15:02:08 +0000
+Message-ID: <537040.c5158722648@nixpkgs.nixlore.dev>
+In-Reply-To: <537040@nixpkgs.nixlore.dev>
+References: <537040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536749
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537040#issuecomment-5158722648
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0f76278c93348e77562758a8578cc5eab4867c5.
+Successfully created backport PR for `release-26.05`:
+- #548441
