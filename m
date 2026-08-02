@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llm-ollama: 0.16.1 -> 0.16.2
-Date: Sun, 02 Aug 2026 05:04:26 +0000
-Message-ID: <548322.patch.24a6033474d3@nixpkgs.nixlore.dev>
-In-Reply-To: <548322@nixpkgs.nixlore.dev>
-References: <548322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ci/github-script/get-pr-commit-details: output file list for merge commits
+Date: Sun, 02 Aug 2026 05:04:49 +0000
+Message-ID: <548323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548322/commits/24a6033474d3851edda79d6aac88142eef4fafbf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548323
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llm-ollama/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #548277.
 
-diff --git a/pkgs/development/python-modules/llm-ollama/default.nix b/pkgs/development/python-modules/llm-ollama/default.nix
-index 50c6000d0fcd..7e0011b043b7 100644
---- a/pkgs/development/python-modules/llm-ollama/default.nix
-+++ b/pkgs/development/python-modules/llm-ollama/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "llm-ollama";
--  version = "0.16.1";
-+  version = "0.16.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "taketwo";
-     repo = "llm-ollama";
-     tag = version;
--    hash = "sha256-PoFn/nl7CU9I3ssBMpkUMp0akQxQDz1bbht9ko+Tpc0=";
-+    hash = "sha256-xQmUN1PKZofyy+Q4pWHl386gJg499GczDGc1SVsnWCg=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548323
+base-commit: cc33b0bca16571558f86174e11bf70ad1d511ff1
