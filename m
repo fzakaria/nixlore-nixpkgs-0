@@ -1,17 +1,17 @@
-From: "nettika-cat" <nettika-cat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scholarsome: init at 1.2.0-unstable-2024-07-24, nixos/scholarsome: init
-Date: Sun, 02 Aug 2026 22:00:44 +0000
-Message-ID: <544112.r4839806927@nixpkgs.nixlore.dev>
-In-Reply-To: <544112@nixpkgs.nixlore.dev>
-References: <544112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Darwin linux-builder drop-in solution with Rosetta support
+Date: Sun, 02 Aug 2026 23:54:11 +0000
+Message-ID: <544193.c5160951892@nixpkgs.nixlore.dev>
+In-Reply-To: <544193@nixpkgs.nixlore.dev>
+References: <544193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544112#pullrequestreview-4839806927
-X-GitHub-Login: nettika-cat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544193#issuecomment-5160951892
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: nettika-cat <nettika-cat@users.noreply.github.com>
+https://discourse.nixos.org/t/dmv-nix-user-group/78686/5
