@@ -1,53 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.teslemetry-stream: migrate to finalAttrs
-Date: Sun, 02 Aug 2026 20:44:02 +0000
-Message-ID: <548560.patch.7324ea6f4dc4@nixpkgs.nixlore.dev>
-In-Reply-To: <548560@nixpkgs.nixlore.dev>
-References: <548560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper-engine: 3.0.0 -> 3.1.1
+Date: Sun, 02 Aug 2026 20:45:17 +0000
+Message-ID: <548556.c5160261350@nixpkgs.nixlore.dev>
+In-Reply-To: <548556@nixpkgs.nixlore.dev>
+References: <548556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548560/commits/7324ea6f4dc45b2a8504d206d6efe9c667c735ea
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548556#issuecomment-5160261350
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/teslemetry-stream/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/teslemetry-stream/default.nix b/pkgs/development/python-modules/teslemetry-stream/default.nix
-index f63457e77143..cdc2c0f4e875 100644
---- a/pkgs/development/python-modules/teslemetry-stream/default.nix
-+++ b/pkgs/development/python-modules/teslemetry-stream/default.nix
-@@ -6,7 +6,7 @@
-   aiohttp,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "teslemetry-stream";
-   version = "0.10.0";
-   pyproject = true;
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "Teslemetry";
-     repo = "python-teslemetry-stream";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-ko9H0qhstD9VnR5707E9BUdJG2/KGGLsUxQpQ8F28y4=";
-   };
- 
-@@ -27,10 +27,10 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "teslemetry_stream" ];
- 
-   meta = {
--    changelog = "https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/${src.tag}";
-+    changelog = "https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/${finalAttrs.src.tag}";
-     description = "Python library for the Teslemetry Streaming API";
-     homepage = "https://github.com/Teslemetry/python-teslemetry-stream";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ hexa ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 548556`
+Commit: [`449baad0e850c389c0729c6e7d28402b8b48a5e2`](https://github.com/NixOS/nixpkgs/commit/449baad0e850c389c0729c6e7d28402b8b48a5e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/449baad0e850c389c0729c6e7d28402b8b48a5e2..pull/548556/head))
+Merge: [`4a4e04e681766ed76ef7f2e567fb0a532ac9b726`](https://github.com/NixOS/nixpkgs/commit/4a4e04e681766ed76ef7f2e567fb0a532ac9b726)
+
+Triggered by @ZainKergaye (62440012)
+Logs: https://github.com/ZainKergaye/nixpkgs-review-gha/actions/runs/30766041332/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- waypaper-engine
