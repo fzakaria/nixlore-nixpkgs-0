@@ -1,38 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clonehero: 1.1.0.6085 -> 1.1.0.6142, modernize & update script
-Date: Sun, 02 Aug 2026 15:21:37 +0000
-Message-ID: <548447.c5158834881@nixpkgs.nixlore.dev>
-In-Reply-To: <548447@nixpkgs.nixlore.dev>
-References: <548447@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/lk-jwt-service:_update_configuration_opti?= =?utf-8?q?ons_to_align_with_upst=E2=80=A6?=
+Date: Sun, 02 Aug 2026 15:21:51 +0000
+Message-ID: <548367.rc3699499830@nixpkgs.nixlore.dev>
+In-Reply-To: <548367.patch.6bc4cc7845f3@nixpkgs.nixlore.dev>
+References: <548367@nixpkgs.nixlore.dev> <548367.patch.6bc4cc7845f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548447#issuecomment-5158834881
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548367#discussion_r3699499830
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
+> @@ -48,14 +114,11 @@ in
+> [...]
+>        after = [ "network-online.target" ];
+> -      environment = {
+> -        LIVEKIT_URL = cfg.livekitUrl;
+> -        LIVEKIT_JWT_BIND = ":${toString cfg.port}";
+> -        LIVEKIT_KEY_FILE = "/run/credentials/lk-jwt-service.service/livekit-secrets";
+> -      };
+> +
+> +      environment = cfg.environment;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
-
-Command: `nixpkgs-review pr 548447`
-Commit: [`8ce7a87700a67f8d540b97df2b2d588409f4c6dc`](https://github.com/NixOS/nixpkgs/commit/8ce7a87700a67f8d540b97df2b2d588409f4c6dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ce7a87700a67f8d540b97df2b2d588409f4c6dc..pull/548447/head))
-Merge: [`ad32b09a3f4f079305b86e1249ce184ff90b5ab6`](https://github.com/NixOS/nixpkgs/commit/ad32b09a3f4f079305b86e1249ce184ff90b5ab6)
-
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/30753957715/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- clonehero
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Could this be `inherit (cfg) environment`?
