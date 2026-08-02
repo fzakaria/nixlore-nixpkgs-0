@@ -1,12 +1,12 @@
 From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] validator-nu: 25.12.12 -> 26.11.9.2
-Date: Sun, 02 Aug 2026 02:14:10 +0000
-Message-ID: <522875.c5154615957@nixpkgs.nixlore.dev>
-In-Reply-To: <522875@nixpkgs.nixlore.dev>
-References: <522875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper: 2.7-unstable-2026-01-13 -> 2.8
+Date: Sun, 02 Aug 2026 02:30:50 +0000
+Message-ID: <522621.c5154688828@nixpkgs.nixlore.dev>
+In-Reply-To: <522621@nixpkgs.nixlore.dev>
+References: <522621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522875#issuecomment-5154615957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522621#issuecomment-5154688828
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,26 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 522875`
-Commit: `f3c33edc7eca7f6de8f513bef1ef5228142b08c3`
+Command: `nixpkgs-review pr 522621`
+Commit: `06ba48baca69a584ab838df7bf81dfec9829e531`
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- validator-nu
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- validator-nu
+- waypaper
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- validator-nu
+- waypaper
