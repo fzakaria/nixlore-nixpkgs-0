@@ -1,13 +1,13 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "headblockhead" <headblockhead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vanilla-wiiu: init at 0-unstable-2026-09-22
-Date: Sun, 02 Aug 2026 23:42:45 +0000
-Message-ID: <479026.rc3700618823@nixpkgs.nixlore.dev>
-In-Reply-To: <479026.patch.9b41094db005@nixpkgs.nixlore.dev>
-References: <479026@nixpkgs.nixlore.dev> <479026.patch.9b41094db005@nixpkgs.nixlore.dev>
+Date: Sun, 02 Aug 2026 23:46:00 +0000
+Message-ID: <479026.rc3700626400@nixpkgs.nixlore.dev>
+In-Reply-To: <479026.rc3700618823@nixpkgs.nixlore.dev>
+References: <479026@nixpkgs.nixlore.dev> <479026.rc3700618823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479026#discussion_r3700618823
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479026#discussion_r3700626400
+X-GitHub-Login: headblockhead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    description = "A software clone of the Wii U gamepad for Linux";
 
-```suggestion
-    description = "Software clone of the Wii U gamepad for Linux";
-```
-Whoops, missed this.
-
-nit: `meta.description` can't begin with an article
+Fixed, and dropped the unnecessary "for Linux" too.
+Thanks!
