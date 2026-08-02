@@ -1,15 +1,15 @@
-From: "agarmu" <agarmu@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libgphoto2 (aarch64-darwin)
-Date: Sun, 02 Aug 2026 15:53:03 +0000
-Message-ID: <548457.c5159014484@nixpkgs.nixlore.dev>
-In-Reply-To: <548457@nixpkgs.nixlore.dev>
-References: <548457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.DateManip: fix CVE-2026-60074 and CVE-2026-60075
+Date: Sun, 02 Aug 2026 15:54:05 +0000
+Message-ID: <548409.merged.1785686045@nixpkgs.nixlore.dev>
+In-Reply-To: <548409@nixpkgs.nixlore.dev>
+References: <548409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548457#issuecomment-5159014484
-X-GitHub-Login: agarmu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548409
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked at it a bit more and was able to fix it
+Merged into master as 6d23509948f9e8cb740f2b018bb9d2ed262f732b.
