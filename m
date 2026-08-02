@@ -1,15 +1,15 @@
 From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] pyhanko-cli: 0.4.0 -> 0.4.2 (#547505)
-Date: Sun, 02 Aug 2026 22:04:45 +0000
-Message-ID: <548595.patch.d2f242c31e48@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] gurk-rs: 0.9.3 -> 0.10.1 (#547686)
+Date: Sun, 02 Aug 2026 22:04:46 +0000
+Message-ID: <548595.patch.90302d23cb22@nixpkgs.nixlore.dev>
 In-Reply-To: <548595@nixpkgs.nixlore.dev>
 References: <548595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/d2f242c31e48c5ab533b4ef5a320dd31e562f3af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/90302d23cb22375aac8638099ac39923a6ce102d
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d2f242c31e48c5ab533b4ef5a320dd31e562f3af is a merge and has no patch of its own.]
+[nixlore: commit 90302d23cb22375aac8638099ac39923a6ce102d is a merge and has no patch of its own.]
