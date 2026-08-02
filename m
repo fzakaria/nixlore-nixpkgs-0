@@ -1,49 +1,34 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] shotcut: fix build on darwin
-Date: Sun, 02 Aug 2026 21:35:29 +0000
-Message-ID: <548583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] shotcut: fix build on darwin
+Date: Sun, 02 Aug 2026 21:35:30 +0000
+Message-ID: <548583.patch.35432ef08536@nixpkgs.nixlore.dev>
+In-Reply-To: <548583@nixpkgs.nixlore.dev>
+References: <548583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548583/commits/35432ef0853634070e5593f5fd9a46fca33876a9
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This had 2 issues: shotcut would try and use qt wayland module on darwin, and the mlt package would fail to load its plugins, in turn making the application non-functional.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548583
-base-commit: 0057d3b0a544fcfa6e45be815ea1b2a5f222782f
+ pkgs/by-name/sh/shotcut/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sh/shotcut/package.nix b/pkgs/by-name/sh/shotcut/package.nix
+index 43f5886217cf..1f09338bae25 100644
+--- a/pkgs/by-name/sh/shotcut/package.nix
++++ b/pkgs/by-name/sh/shotcut/package.nix
+@@ -47,8 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
+     qt6.qttools
+     qt6.qtmultimedia
+     qt6.qtcharts
+-    qt6.qtwayland
+     qt6.qtwebsockets
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    qt6.qtwayland
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = "-DSHOTCUT_NOUPGRADE";
