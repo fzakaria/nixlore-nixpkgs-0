@@ -1,20 +1,30 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: don't read all of /nix/store during installation
-Date: Sun, 02 Aug 2026 11:03:45 +0000
-Message-ID: <548388.rc3698784869@nixpkgs.nixlore.dev>
-In-Reply-To: <548388.patch.764a4ebdf25b@nixpkgs.nixlore.dev>
-References: <548388@nixpkgs.nixlore.dev> <548388.patch.764a4ebdf25b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kloak: 0.8.6-1 -> 0.8.9-1
+Date: Sun, 02 Aug 2026 11:06:13 +0000
+Message-ID: <548331.c5157395100@nixpkgs.nixlore.dev>
+In-Reply-To: <548331@nixpkgs.nixlore.dev>
+References: <548331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548388#discussion_r3698784869
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548331#issuecomment-5157395100
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
-> @@ -1,4 +1,4 @@
-> -#!@python3@/bin/python3 -B
-> +#!@python3@/bin/python3 -BP
+@sotormd wants to merge this PR.
 
-I've never seen B nor P, do we need any of that?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: sotormd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sotormd is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
