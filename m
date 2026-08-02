@@ -1,27 +1,21 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dispatcharr: init at 0.28.2
-Date: Sun, 02 Aug 2026 23:20:29 +0000
-Message-ID: <548530.rc3700572817@nixpkgs.nixlore.dev>
-In-Reply-To: <548530.patch.9e7704c023fe@nixpkgs.nixlore.dev>
-References: <548530@nixpkgs.nixlore.dev> <548530.patch.9e7704c023fe@nixpkgs.nixlore.dev>
+Date: Sun, 02 Aug 2026 23:23:06 +0000
+Message-ID: <548530.r4839944971@nixpkgs.nixlore.dev>
+In-Reply-To: <548530@nixpkgs.nixlore.dev>
+References: <548530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530#discussion_r3700572817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530#pullrequestreview-4839944971
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/dispatcharr/package.nix b/pkgs/by-name/di/dispatcharr/package.nix
-> @@ -0,0 +1,186 @@
-> [...]
-> +      .packages["node_modules/webworkify-webpack"] |= {
-> +        version: "2.1.5",
-> +        resolved: "https://registry.npmjs.org/webworkify-webpack/-/webworkify-webpack-2.1.5.tgz",
-> +        integrity: "sha512-2akF8FIyUvbiBBdD+RoHpoTbHMQF2HwjcxfDvgztAX5YwbZNyrtfUMgvfgFVsgDhDPVTlkbb5vyasqDHfIDPQw==",
-> +        license: "MIT"
-> +      }
-> +      | .packages["node_modules/mpegts.js"].dependencies["webworkify-webpack"] = "2.1.5"
-> +    ' frontend/package-lock.json > frontend/package-lock.json.tmp
+> This PR was prepared with assistance from an AI coding assistant. I reviewed and tested all changes.
 
-This seems like something that can easily break with updates. Isn't there a better solution here?
+> Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+
+According to the policy, commits must have an `Assisted-by:` trailer.
+
+PS: You seem to have requested review from many unrelated people 🤔 Does not seem nice for their inbox. (It's fine for me since I opened the original PR)
