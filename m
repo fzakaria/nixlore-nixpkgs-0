@@ -1,49 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/83] unbound: 1.25.1 -> 1.25.2
-Date: Sun, 02 Aug 2026 06:07:17 +0000
-Message-ID: <548333.patch.a9546b34ce17@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/83] libffiReal: 3.7.0 -> 3.7.1
+Date: Sun, 02 Aug 2026 06:07:18 +0000
+Message-ID: <548333.patch.2ddcc20bd057@nixpkgs.nixlore.dev>
 In-Reply-To: <548333@nixpkgs.nixlore.dev>
 References: <548333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/a9546b34ce174fda003a9497601f94b07417b6ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/2ddcc20bd057729cf028446b0a76d2412b8a62f0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NLnetLabs/unbound/releases/tag/release-1.25.2
-
-Fixes:
-CVE-2026-14586, CVE-2026-32665, CVE-2026-40691, CVE-2026-41637,
-CVE-2026-42955, CVE-2026-44621, CVE-2026-44687, CVE-2026-44690,
-CVE-2026-46582, CVE-2026-50045, CVE-2026-50046, CVE-2026-50243,
-CVE-2026-50248, CVE-2026-50251, CVE-2026-50252, CVE-2026-52863,
-CVE-2026-54478, CVE-2026-55708, CVE-2026-55717, CVE-2026-55973,
-CVE-2026-55990, CVE-2026-55991, CVE-2026-56416, CVE-2026-56444
-
-(cherry picked from commit d2cff906ccda0f0d676331e0d1b8a9b6e5df713e)
+(cherry picked from commit cbd66b68e2eeebccd29d17927e5e3e51397e7cf7)
 ---
- pkgs/by-name/un/unbound/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libffiReal/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
-index b2b52eadbb27..a90eb0b1d364 100644
---- a/pkgs/by-name/un/unbound/package.nix
-+++ b/pkgs/by-name/un/unbound/package.nix
-@@ -63,13 +63,13 @@ assert lib.assertMsg (
- ) "unbound: withDoQ requires OpenSSL with QUIC support (OpenSSL >= 3.5)";
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unbound";
--  version = "1.25.1";
-+  version = "1.25.2";
+diff --git a/pkgs/by-name/li/libffiReal/package.nix b/pkgs/by-name/li/libffiReal/package.nix
+index 3ccee9419fc5..be10e7392350 100644
+--- a/pkgs/by-name/li/libffiReal/package.nix
++++ b/pkgs/by-name/li/libffiReal/package.nix
+@@ -13,13 +13,13 @@
  
-   src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = "unbound";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-1PXnxCPxoB5IrVBQIsrxiWAq+IoH7Ma9T1TTJsoTJc4=";
-+    hash = "sha256-zt0JpVmct7w6ay+p8CdH6SGt/rL/v//e7K3MT8KZfOY=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libffi";
+-  version = "3.7.0";
++  version = "3.7.1";
+ 
+   src = fetchurl {
+     url =
+       with finalAttrs;
+       "https://github.com/libffi/libffi/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    hash = "sha256-IlXFpjjftRv2fCChKnu3DRf+senqurrAX1VzFG9YZDY=";
++    hash = "sha256-1emmY43b0lE921RRjrZ+S75vpwe8wBwQ9iEvCgiNgZ0=";
    };
  
+   # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -32,9 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ./freebsd-tsan-pthread.patch
+   ];
+ 
+-  # To workaround https://github.com/libffi/libffi/issues/993, we empty the test file:
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin "echo 'int main (void) { return 0; }' > testsuite/libffi.call/i128-1.c";
+-
+   strictDeps = true;
    outputs = [
+     "out"
