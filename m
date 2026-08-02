@@ -1,89 +1,178 @@
-From: "Mynacol" <git@mynacol.xyz>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] omniroute: add optional playwright chromium browser
-Date: Sun, 02 Aug 2026 15:31:33 +0000
-Message-ID: <548454.patch.a256277d436e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/omniroute: init module
+Date: Sun, 02 Aug 2026 15:31:34 +0000
+Message-ID: <548454.patch.682096be7038@nixpkgs.nixlore.dev>
 In-Reply-To: <548454@nixpkgs.nixlore.dev>
 References: <548454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548454/commits/a256277d436eaffe2cace0c61f50b82e98fab963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548454/commits/682096be7038a86337aafa8d213aa3364d204f9f
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some model provider implementations require a chromium browser for
-playwright, e.g. Cloudflare AI Playground. This commit uses the nixpkgs
-playwright version and makes the packaged playwright chromium available.
-
-Assisted-by: opencode + claude-opus-5
+Assisted-by: opencode + calude-opus-5
 ---
- pkgs/by-name/om/omniroute/package.nix | 39 +++++++++++++++++++++++----
- 1 file changed, 34 insertions(+), 5 deletions(-)
+ .../manual/release-notes/rl-2611.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/web-apps/omniroute.nix | 125 ++++++++++++++++++
+ 3 files changed, 128 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/omniroute.nix
 
-diff --git a/pkgs/by-name/om/omniroute/package.nix b/pkgs/by-name/om/omniroute/package.nix
-index 352d0eef9fa9..534c72f1bfef 100644
---- a/pkgs/by-name/om/omniroute/package.nix
-+++ b/pkgs/by-name/om/omniroute/package.nix
-@@ -7,6 +7,14 @@
-   bun,
-   makeWrapper,
-   nodejs,
-+  stdenv,
-+  playwright-driver,
-+  playwright-test,
-+  # Some providers (e.g. the Cloudflare AI Playground, Gemini web and the
-+  # ChatGPT web executors) drive a headless Chromium via Playwright. Upstream
-+  # expects `npx playwright install`, which cannot work in the sandbox, so the
-+  # nixpkgs Playwright and its matching browsers are wired in instead.
-+  withBrowser ? lib.meta.availableOn stdenv.hostPlatform playwright-driver,
-   nix-update-script,
- }:
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 8f756ce7a253..ec90180e5caf 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -99,6 +99,8 @@
  
-@@ -51,6 +59,16 @@ buildNpmPackage (finalAttrs: {
-     rm -r @omniroute/opencode-plugin
-   '';
+ - [LibreQoS](https://libreqos.io/), a traffic shaping and quality-of-experience management platform for ISPs. Available as [services.libreqos](#opt-services.libreqos.enable).
  
-+  # Playwright only launches browsers matching the revisions pinned in its own
-+  # browsers.json, so replace the locked copy with the nixpkgs one, for which
-+  # playwright-driver provides the browsers.
-+  preBuild = ''
-+    for pkg in playwright playwright-core; do
-+      rm -r "node_modules/$pkg"
-+      cp -r --no-preserve=mode ${playwright-test}/lib/node_modules/$pkg "node_modules/$pkg"
-+    done
-+  '';
++- [OmniRoute](https://www.omniroute.online/), an AI gateway supporting more than 300 providers. Available as [services.omniroute](#opt-services.omniroute.enable).
 +
-   nativeBuildInputs = [
-     pkg-config
-     bun
-@@ -67,13 +85,24 @@ buildNpmPackage (finalAttrs: {
-     # Remove broken symlinks
-     find "$out" -xtype l -print -delete
+ - [Noctalia](https://noctalia.dev), a sleek and customizable desktop shell crafted for Wayland. Available as [programs.noctalia](#opt-programs.noctalia.enable).
  
-+    # Replace playwright in the output (after npm pack) again
-+    for pkg in playwright playwright-core; do
-+      rm -r "$out/lib/node_modules/omniroute/node_modules/$pkg"
-+      ln -s ${playwright-test}/lib/node_modules/$pkg "$out/lib/node_modules/omniroute/node_modules/$pkg"
-+    done
+ - [Watt](https://github.com/NotAShelf/watt), a CPU frequency and power management daemon for Linux. Available as [services.watt](#opt-services.watt.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0a872e4a009d..8743d3c3399d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1824,6 +1824,7 @@
+   ./services/web-apps/nostr-rs-relay.nix
+   ./services/web-apps/ocis.nix
+   ./services/web-apps/olivetin.nix
++  ./services/web-apps/omniroute.nix
+   ./services/web-apps/oncall.nix
+   ./services/web-apps/onlyoffice.nix
+   ./services/web-apps/open-web-calendar.nix
+diff --git a/nixos/modules/services/web-apps/omniroute.nix b/nixos/modules/services/web-apps/omniroute.nix
+new file mode 100644
+index 000000000000..ee782bb33078
+--- /dev/null
++++ b/nixos/modules/services/web-apps/omniroute.nix
+@@ -0,0 +1,125 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.services.omniroute;
++  dataDir = "/var/lib/omniroute";
++in
++{
++  options.services.omniroute = {
++    enable = lib.mkEnableOption "OmniRoute AI gateway";
++    package = lib.mkPackageOption pkgs "omniroute" { };
 +
-     # Provide required runtime binaries
-     wrapProgram $out/bin/omniroute \
--      --prefix PATH : ${
--        lib.makeBinPath [
--          nodejs
--        ]
--      }
-+      --prefix PATH : ${lib.makeBinPath [ nodejs ]} ${lib.optionalString withBrowser ''
-+        \
-+             --set-default PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD 1 \
-+             --set-default PLAYWRIGHT_BROWSERS_PATH ${
-+               playwright-driver.browsers.override {
-+                 withFirefox = false;
-+                 withWebkit = false;
-+                 withFfmpeg = false;
-+               }
-+             }''}
-   '';
- 
-   passthru.updateScript = nix-update-script { };
++    settings = lib.mkOption {
++      type =
++        with lib.types;
++        submodule {
++          freeformType = attrsOf (
++            nullOr (
++              coercedTo
++                (oneOf [
++                  bool
++                  int
++                ])
++                lib.toJSON
++                (oneOf [
++                  str
++                  path
++                  package
++                ])
++            )
++          );
++          options = {
++            OMNIROUTE_SHOW_LOG = lib.mkOption {
++              type = lib.types.bool;
++              default = true;
++              apply = value: if value then "1" else "0";
++              description = ''
++                Whether to expose the service logs to the system journal.
++              '';
++            };
++          };
++        };
++      description = ''
++        Freeform attribute where all environment variables that OmniRoute supports can be set.
++        A full list is found at [ENVIRONMENT.md](https://github.com/diegosouzapw/OmniRoute/blob/main/docs/reference/ENVIRONMENT.md)
++      '';
++    };
++
++    environmentFiles = lib.mkOption {
++      type = lib.types.listOf lib.types.path;
++      default = [ ];
++      description = ''
++        Additional files that are passed as environment variables.
++        Useful for secrets.
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    services.omniroute.settings.DATA_DIR = dataDir;
++
++    systemd.services.omniroute = {
++      description = "OmniRoute AI gateway";
++      documentation = [ "https://github.com/diegosouzapw/OmniRoute" ];
++      wantedBy = [ "multi-user.target" ];
++
++      environment = cfg.settings;
++
++      serviceConfig = {
++        Type = "exec";
++        DynamicUser = true;
++
++        StateDirectory = "omniroute";
++        WorkingDirectory = dataDir;
++
++        ExecStart = "${lib.getExe cfg.package} --no-open";
++        Restart = "on-failure";
++
++        EnvironmentFile = cfg.environmentFiles;
++
++        # Hardening
++        ProtectHome = true;
++        PrivateDevices = true;
++        ProtectClock = true;
++        ProtectKernelLogs = true;
++        ProtectControlGroups = true;
++        ProtectKernelModules = true;
++        ProtectHostname = true;
++        ProtectKernelTunables = true;
++        PrivateUsers = true;
++        ProtectProc = "ptraceable";
++        ProcSubset = "pid";
++        RestrictRealtime = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_UNIX" # Required for JS os.homedir() function
++        ];
++        RestrictNamespaces = [
++          # user, pid and net are required for the chromium-internal sandbox
++          "~uts"
++          "~mnt"
++          "~cgroup"
++          "~ipc"
++        ];
++        CapabilityBoundingSet = null;
++        LockPersonality = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          # @privileged (partially implicity allowed) and @mount are required for the chromium-internal sandbox
++          "@system-service"
++          "@mount"
++          "~@resources"
++        ];
++        SystemCallErrorNumber = "EPERM";
++        UMask = "0077";
++      };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [ mynacol ];
++}
