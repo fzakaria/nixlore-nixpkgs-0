@@ -1,32 +1,53 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnused: enable strictDeps
-Date: Sun, 02 Aug 2026 21:16:51 +0000
-Message-ID: <548571.patch.534007437497@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnused: enable structuredAttrs, use finalAttrs, hash
+Date: Sun, 02 Aug 2026 21:16:52 +0000
+Message-ID: <548571.patch.8e1d4e81b470@nixpkgs.nixlore.dev>
 In-Reply-To: <548571@nixpkgs.nixlore.dev>
 References: <548571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548571/commits/53400743749740cbb266557070ad1fa9339021db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548571/commits/8e1d4e81b470df70bf12a775082d3ba20ca6666f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/gnused/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/tools/text/gnused/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/text/gnused/default.nix b/pkgs/tools/text/gnused/default.nix
-index 7f1cfe514425..a1e793e6eba5 100644
+index a1e793e6eba5..ba45205c1359 100644
 --- a/pkgs/tools/text/gnused/default.nix
 +++ b/pkgs/tools/text/gnused/default.nix
-@@ -24,6 +24,9 @@ stdenv.mkDerivation rec {
-     updateAutotoolsGnuConfigScriptsHook
-     perl
+@@ -6,13 +6,13 @@
+   perl,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gnused";
+   version = "4.10";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/sed/sed-${version}.tar.xz";
+-    sha256 = "sha256-uOchgrLslqNXTimYxHt6qmTMIM4ADY6awxPMB87PKMc=";
++    url = "mirror://gnu/sed/sed-${finalAttrs.version}.tar.xz";
++    hash = "sha256-uOchgrLslqNXTimYxHt6qmTMIM4ADY6awxPMB87PKMc=";
+   };
+ 
+   outputs = [
+@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
    ];
-+
-+  strictDeps = true;
-+
+ 
+   strictDeps = true;
++  __structuredAttrs = true;
+ 
    preConfigure = "patchShebangs ./build-aux/help2man";
  
-   # Prevents attempts of running 'help2man' on cross-built binaries.
+@@ -53,4 +54,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ mic92 ];
+     mainProgram = "sed";
+   };
+-}
++})
