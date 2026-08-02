@@ -1,15 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "teto" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/83] [Backport staging-26.05] imagemagick: 7.1.2-28 -> 7.1.2-29 (#547275)
-Date: Sun, 02 Aug 2026 06:07:52 +0000
-Message-ID: <548333.patch.ed4c3e908272@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/83] luajit: update deprecated `substituteInPlace --replace`
+Date: Sun, 02 Aug 2026 06:07:53 +0000
+Message-ID: <548333.patch.01f2caa1f3bb@nixpkgs.nixlore.dev>
 In-Reply-To: <548333@nixpkgs.nixlore.dev>
 References: <548333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/ed4c3e9082728f59bb38f332c21185876ba348e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/01f2caa1f3bb70d27464aadffe272237d9417529
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ed4c3e9082728f59bb38f332c21185876ba348e4 is a merge and has no patch of its own.]
+(cherry picked from commit a00e12bc536bd4d8ec340f8c40ec036fdf1e2012)
+---
+ pkgs/development/interpreters/luajit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+index 91c706e4efa8..fede20472a1e 100644
+--- a/pkgs/development/interpreters/luajit/default.nix
++++ b/pkgs/development/interpreters/luajit/default.nix
+@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+   luaversion = "5.1";
+ 
+   postPatch = ''
+-    substituteInPlace Makefile --replace ldconfig :
++    substituteInPlace Makefile --replace-fail ldconfig :
+     if test -n "''${dontStrip-}"; then
+       # CCDEBUG must be non-empty or everything will be stripped, -g being
+       # passed by nixpkgs CC wrapper is insufficient on its own
