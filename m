@@ -1,36 +1,33 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clonehero: 1.1.0.6085 -> 1.1.0.6142
-Date: Sun, 02 Aug 2026 15:15:25 +0000
-Message-ID: <548447.patch.8ce7a87700a6@nixpkgs.nixlore.dev>
-In-Reply-To: <548447@nixpkgs.nixlore.dev>
-References: <548447@nixpkgs.nixlore.dev>
+Subject: Re: rust-analyser: should export bin/rust-analyzer-proc-macro-srv
+Date: Sun, 02 Aug 2026 15:16:52 +0000
+Message-ID: <548257.c5158807895@nixpkgs.nixlore.dev>
+In-Reply-To: <548257@nixpkgs.nixlore.dev>
+References: <548257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548447/commits/8ce7a87700a67f8d540b97df2b2d588409f4c6dc
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548257#issuecomment-5158807895
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clonehero/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For example, Arch Linux does not expose `rust-analyzer-proc-macro-srv` in `bin/`
 
-diff --git a/pkgs/by-name/cl/clonehero/package.nix b/pkgs/by-name/cl/clonehero/package.nix
-index b5e65b22e150..3907725915d4 100644
---- a/pkgs/by-name/cl/clonehero/package.nix
-+++ b/pkgs/by-name/cl/clonehero/package.nix
-@@ -26,11 +26,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clonehero";
--  version = "1.1.0.6085";
-+  version = "1.1.0.6142";
- 
-   src = fetchurl {
-     url = "https://github.com/clonehero-game/releases/releases/download/v${finalAttrs.version}-final/Linux.x86_64-Standalone.tar";
--    hash = "sha256-xy7/3SDNgKw67ikA7CtRVK2gNrfjqx4cTDeRUkkSBKo=";
-+    hash = "sha256-Vylx2TCSKDxdDVIAaia1Krjo+xKNz7QqNJbeJsiqIx0=";
-   };
- 
-   __structuredAttrs = true;
+Here's a part of the list of files their packages for Rust provide (package name on the left, file path on the right)
+
+Rustup:
+```
+rustup usr/bin/cargo
+rustup usr/bin/rustc
+rustup usr/bin/rustup
+rustup usr/lib/rustup/bin/rust-analyzer
+```
+
+Arch's rust toolchain:
+```
+rust usr/bin/cargo
+rust usr/bin/rustc
+rust usr/lib/rust-analyzer-proc-macro-srv
+rust-analyzer usr/bin/rust-analyzer
+```
