@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: call {pre,post}Install in installPhase
-Date: Sun, 02 Aug 2026 19:32:41 +0000
-Message-ID: <548321.c5159988764@nixpkgs.nixlore.dev>
-In-Reply-To: <548321@nixpkgs.nixlore.dev>
-References: <548321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxglove-cli: 1.0.32 -> 1.0.33
+Date: Sun, 02 Aug 2026 19:32:56 +0000
+Message-ID: <548191.r4839545317@nixpkgs.nixlore.dev>
+In-Reply-To: <548191@nixpkgs.nixlore.dev>
+References: <548191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548321#issuecomment-5159988764
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548191#pullrequestreview-4839545317
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #548527
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
