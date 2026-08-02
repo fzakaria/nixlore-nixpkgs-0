@@ -1,29 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgs/README: explain better why to use a `passthru.updateScript`
-Date: Sun, 02 Aug 2026 14:29:34 +0000
-Message-ID: <545903.rc3699348891@nixpkgs.nixlore.dev>
-In-Reply-To: <545903.rc3685903568@nixpkgs.nixlore.dev>
-References: <545903@nixpkgs.nixlore.dev> <545903.rc3685903568@nixpkgs.nixlore.dev>
+Date: Sun, 02 Aug 2026 15:02:38 +0000
+Message-ID: <545903.rc3699444102@nixpkgs.nixlore.dev>
+In-Reply-To: <545903.rc3685614617@nixpkgs.nixlore.dev>
+References: <545903@nixpkgs.nixlore.dev> <545903.rc3685614617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545903#discussion_r3699348891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545903#discussion_r3699444102
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -1052,10 +1048,65 @@ Furthermore each update script will be passed the following environment variable
+> @@ -913,131 +913,127 @@ stdenv.mkDerivation {
 > [...]
->  > [!Note]
->  > An update script will be usually run from the root of the Nixpkgs repository, but you should not rely on that.
-> -> Also note that `update.nix` executes update scripts in parallel by default, so you should avoid running `git commit` or any other commands that cannot handle that.
-> +> Also note that `update.nix` executes update scripts in parallel by default, so you should avoid running `git commit` or any other commands that cannot handle that, unless the `commit` feature is set for your `updateScript` (see [update-script-supported-features][supported-features]).
->  
->  While update scripts should not create commits themselves, `update.nix` supports automatically creating commits when running it with `--arg commit true`.
-> -If you need to customize commit message, you can have the update script implement the `commit` feature.
-> +If you need to customize commit message, you can have the update script implement the `commit` feature, as described in [update-script-supported-features][supported-features].
+>  The [community bot `r-ryantm`](https://nix-community.org/update-bot/), periodically tries to update all packages in Nixpkgs.
+> -`r-ryantm` runs the program [`nixpkgs-update`](https://nix-community.github.io/nixpkgs-update/) to find new versions of packages.
+> -In most cases, `nixpkgs-update` will be capable of finding new versions and perform the update with out any special instructions.
+> -Putting a `passthru.updateScript` attribute sets an explicit update procedure for `nixpkgs-update`, but this is not required for most cases.
+> -To learn more about the default update procedures, read their [FAQ for Nixpkgs maintainers](https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/).
+> +It runs the program [`nixpkgs-update`](https://nix-community.github.io/nixpkgs-update/) which finds new versions of packages, modifies the relevant files, and opens a Nixpkgs PR.
+> +`nixpkgs-update` has a specific set of capabilities of finding new versions for a package, and updating Nix files accordingly (see their [FAQ](https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/)).
+> +However, setting a `passthru.updateScript` for a package sets an explicit update procedure for `nixpkgs-update`, that can both find the latest version, and modify the necessary files.
 
-> I know `[supported-features]` has already been used in the doc before this PR. However, The rendered doc, at least by GitHub, does not know that link.
+> I do not think we need a "However" here.
 
-That's fixed now :).
+I understand, please see the updated version of this sentence.
