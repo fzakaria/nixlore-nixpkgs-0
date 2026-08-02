@@ -1,15 +1,15 @@
-From: "pengwius" <pengwius@users.noreply.github.com>
+From: "ndavd" <ndavd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegram-delete-all-messages: init at 0.0.2
-Date: Mon, 27 Jul 2026 12:26:25 +0000
-Message-ID: <459764.closed.1785155185@nixpkgs.nixlore.dev>
-In-Reply-To: <459764@nixpkgs.nixlore.dev>
-References: <459764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agevault: init at 1.1.1
+Date: Sun, 02 Aug 2026 23:19:20 +0000
+Message-ID: <459756.c5160827901@nixpkgs.nixlore.dev>
+In-Reply-To: <459756@nixpkgs.nixlore.dev>
+References: <459756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459764
-X-GitHub-Login: pengwius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459756#issuecomment-5160827901
+X-GitHub-Login: ndavd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks @afh 👋🏻! I've actually released a new version improving documentation, adding unit tests and some small fixes. I believe this PR can be closed in favor of https://github.com/NixOS/nixpkgs/pull/548613.
