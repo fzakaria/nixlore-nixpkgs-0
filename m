@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl_gamecontrollerdb: 0-unstable-2026-07-23 -> 0-unstable-2026-07-31
-Date: Sun, 02 Aug 2026 06:01:31 +0000
-Message-ID: <548332.patch.b208bae1f7b9@nixpkgs.nixlore.dev>
-In-Reply-To: <548332@nixpkgs.nixlore.dev>
-References: <548332@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/83] staging-next-26.05 iteration 4 - 2026-08-02
+Date: Sun, 02 Aug 2026 06:07:08 +0000
+Message-ID: <548333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548332/commits/b208bae1f7b9961abddb56bf74b1af177272c242
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+##### Helpful links
 
-diff --git a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-index cb4953993819..7394df312177 100644
---- a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-+++ b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sdl_gamecontrollerdb";
--  version = "0-unstable-2026-07-23";
-+  version = "0-unstable-2026-07-31";
- 
-   src = fetchFromGitHub {
-     owner = "mdqinc";
-     repo = "SDL_GameControllerDB";
--    rev = "fa9c1fb9df83bdabb9f699eadac66adc9759b14d";
--    hash = "sha256-t8fTiPT0g08QbPJGnlppJEe64ZHGNyV8fv0Za471DD8=";
-+    rev = "92580540a27913da37a34cfcc006f973d471c081";
-+    hash = "sha256-awINI/AItJ/ReuFWiuH6NTA9RrgAWXe/M3wIWk9ytlA=";
-   };
- 
-   dontBuild = true;
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.05/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.05/darwin-tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-26.05-small/tested#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-26.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-26.05: https://github.com/NixOS/nixpkgs/pull/543944
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548333
+base-commit: c5616decbcd6afb6f8fc03f491e4c1e0cbc7b478
