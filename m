@@ -1,328 +1,138 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] darling: init at unstable-2026-06-09
-Date: Sun, 02 Aug 2026 10:03:38 +0000
-Message-ID: <548378.patch.32453e248a63@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/darling: add module and test
+Date: Sun, 02 Aug 2026 10:03:39 +0000
+Message-ID: <548378.patch.6eefb2434096@nixpkgs.nixlore.dev>
 In-Reply-To: <548378@nixpkgs.nixlore.dev>
 References: <548378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548378/commits/32453e248a63e1b91fa716b4b68af62851930e64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548378/commits/6eefb24340962dbd9ec1490f407550a529a7a963
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/darling/package.nix | 303 ++++++++++++++++++++++++++++
- 1 file changed, 303 insertions(+)
- create mode 100644 pkgs/by-name/da/darling/package.nix
+ nixos/modules/module-list.nix      |  1 +
+ nixos/modules/programs/darling.nix | 27 ++++++++++++++++
+ nixos/tests/all-tests.nix          |  1 +
+ nixos/tests/darling.nix            | 52 ++++++++++++++++++++++++++++++
+ 4 files changed, 81 insertions(+)
+ create mode 100644 nixos/modules/programs/darling.nix
+ create mode 100644 nixos/tests/darling.nix
 
-diff --git a/pkgs/by-name/da/darling/package.nix b/pkgs/by-name/da/darling/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8640bb985aac..7d17feffffee 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -205,6 +205,7 @@
+   ./programs/corefreq.nix
+   ./programs/cpu-energy-meter.nix
+   ./programs/criu.nix
++  ./programs/darling.nix
+   ./programs/dconf.nix
+   ./programs/devenv.nix
+   ./programs/digitalbitbox/default.nix
+diff --git a/nixos/modules/programs/darling.nix b/nixos/modules/programs/darling.nix
 new file mode 100644
-index 000000000000..58f584fee6ea
+index 000000000000..fc9a56e1165b
 --- /dev/null
-+++ b/pkgs/by-name/da/darling/package.nix
-@@ -0,0 +1,303 @@
++++ b/nixos/modules/programs/darling.nix
+@@ -0,0 +1,27 @@
 +{
-+  clangStdenv,
++  config,
 +  lib,
-+  runCommandWith,
-+  writeShellScript,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  nixosTests,
-+
-+  freetype,
-+  libjpeg,
-+  libpng,
-+  libtiff,
-+  giflib,
-+  libx11,
-+  libxext,
-+  libxrandr,
-+  libxcursor,
-+  libxkbfile,
-+  cairo,
-+  libglvnd,
-+  fontconfig,
-+  dbus,
-+  libGLU,
-+  fuse3,
-+  ffmpeg,
-+  pulseaudio,
-+
-+  makeWrapper,
-+  python3,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  bison,
-+  flex,
-+  # Provides setcap, which the build looks for with find_package(Setcap REQUIRED)
-+  libcap,
-+
-+  libbsd,
-+  openssl,
-+
-+  xdg-user-dirs,
-+
-+  addDriverRunpath,
++  pkgs,
++  ...
 +}:
++
 +let
-+  stdenv = clangStdenv;
-+
-+  # The build system invokes clang to compile Darwin executables.
-+  # In this case, our cc-wrapper must not be used.
-+  ccWrapperBypass =
-+    runCommandWith
-+      {
-+        inherit stdenv;
-+        name = "cc-wrapper-bypass";
-+        runLocal = false;
-+        derivationArgs = {
-+          template = writeShellScript "template" ''
-+            for (( i=1; i<=$#; i++)); do
-+              j=$((i+1))
-+              if [[ "''${!i}" == "-target" && "''${!j}" == *"darwin"* ]]; then
-+                # their flags must take precedence
-+                exec @unwrapped@ "$@" $NIX_CFLAGS_COMPILE
-+              fi
-+            done
-+            exec @wrapped@ "$@"
-+          '';
-+        };
-+      }
-+      ''
-+        unwrapped_bin=${stdenv.cc.cc}/bin
-+        wrapped_bin=${stdenv.cc}/bin
-+
-+        mkdir -p $out/bin
-+
-+        unwrapped=$unwrapped_bin/$CC wrapped=$wrapped_bin/$CC \
-+          substituteAll $template $out/bin/$CC
-+        unwrapped=$unwrapped_bin/$CXX wrapped=$wrapped_bin/$CXX \
-+          substituteAll $template $out/bin/$CXX
-+
-+        chmod +x $out/bin/$CC $out/bin/$CXX
-+      '';
-+
-+  wrappedLibs = [
-+    # To find all of them: rg -w wrap_elf
-+
-+    # src/native/CMakeLists.txt
-+    freetype
-+    libjpeg
-+    libpng
-+    libtiff
-+    giflib
-+    libx11
-+    libxext
-+    libxrandr
-+    libxcursor
-+    libxkbfile
-+    cairo
-+    libglvnd
-+    fontconfig
-+    dbus
-+    libGLU
-+
-+    # src/external/darling-dmg/CMakeLists.txt
-+    fuse3
-+
-+    # src/CoreAudio/CMakeLists.txt
-+    ffmpeg
-+    pulseaudio
-+  ];
++  cfg = config.programs.darling;
 +in
-+stdenv.mkDerivation {
-+  pname = "darling";
-+  version = "unstable-2026-06-09";
-+
-+  src = fetchFromGitHub {
-+    owner = "darlinghq";
-+    repo = "darling";
-+    rev = "e947f0d5a3c6bba27e3631d9bf0da2a9840e6894";
-+    fetchSubmodules = true;
-+    hash = "sha256-ZPq433Bg3H6OJnMTcLOqZJ2vpSYdGyo/q6qGMbXKuYk=";
-+    # Remove 500MB of dependency test files to get under Hydra output limit
-+    postFetch = ''
-+      rm -r $out/src/external/openjdk/test
-+      rm -r $out/src/external/libmalloc/tests
-+      rm -r $out/src/external/libarchive/libarchive/tar/test
-+    '';
++{
++  options = {
++    programs.darling = {
++      enable = lib.mkEnableOption "Darling, a Darwin/macOS compatibility layer for Linux";
++      package = lib.mkPackageOption pkgs "darling" { };
++    };
 +  };
 +
-+  patches = [
-+    # fuse2 was removed from nixpkgs; port darling-dmg (hdiutil) to fuse3
-+    # https://github.com/darlinghq/darling-dmg/pull/108
-+    (fetchpatch {
-+      name = "darling-dmg-fuse3.patch";
-+      url = "https://github.com/darlinghq/darling-dmg/commit/bce2b6fc76cd43446b41e6fb0cb2935721b49105.patch";
-+      stripLen = 1;
-+      extraPrefix = "src/external/darling-dmg/";
-+      hash = "sha256-welyn9Uvfmq7DNz1MMuc7pHEJnXqAc9IHl5PDnlQ8mE=";
-+    })
-+  ];
-+
-+  outputs = [
-+    "out"
-+    "sdk"
-+  ];
-+
-+  postPatch = ''
-+    # We have to be careful - Patching everything indiscriminately
-+    # would affect Darwin scripts as well
-+    chmod +x src/external/bootstrap_cmds/migcom.tproj/mig.sh
-+    patchShebangs \
-+      src/external/bootstrap_cmds/migcom.tproj/mig.sh \
-+      src/external/darlingserver/scripts \
-+      src/external/openssl_certificates/scripts
-+
-+    substituteInPlace src/startup/CMakeLists.txt --replace-fail SETUID ""
-+    substituteInPlace src/external/basic_cmds/CMakeLists.txt --replace-fail SETGID ""
-+
-+    # Darling-specific parts of the fuse3 port, not covered by the upstream patch
-+    substituteInPlace src/external/darling-dmg/CMakeLists.txt \
-+      --replace-fail "pkg_check_modules(FUSE REQUIRED fuse)" "pkg_check_modules(FUSE REQUIRED fuse3)" \
-+      --replace-fail "wrap_elf(fuse libfuse.so)" "wrap_elf(fuse libfuse3.so)"
-+    substituteInPlace src/external/darling-dmg/src/main-fuse.h \
-+      --replace-fail "#include <fuse3/fuse.h>" "#include <fuse.h>"
-+    substituteInPlace src/external/darling-dmg/src/main-hdiutil.cpp \
-+      --replace-fail '"fusermount"' '"fusermount3"'
-+
-+    # Fix compiler error: read of non-constexpr variable 'lastSlash' is not allowed in a constant expression (VLA error in templates)
-+    substituteInPlace src/external/cctools-port/cctools/ld64/src/ld/HeaderAndLoadCommands.hpp \
-+      --replace-fail "char frameworkName[strlen(lastSlash)+20];" "char* frameworkName = (char*)__builtin_alloca(strlen(lastSlash)+20);"
-+
-+    # Fix compiler error: no member named 'clone' in 'Security::BlobCore'
-+    # The anchors avoid the tab-indented lines around them, as .nix files must not contain tabs
-+    substituteInPlace src/external/cctools-port/cctools/ld64/src/ld/code-sign-blobs/blob.h \
-+      --replace-fail "template <class BlobType>" "BlobCore *clone() const;
-+
-+      template <class BlobType>"
-+
-+    substituteInPlace src/external/cctools-port/cctools/ld64/src/ld/code-sign-blobs/blob.cpp \
-+      --replace-fail "BlobWrapper *BlobWrapper::alloc(const void *data, size_t length, Magic magic /* = _magic */)" "BlobCore *BlobCore::clone() const
-+      {
-+        size_t len = this->length();
-+        BlobCore *copy = (BlobCore *)malloc(len);
-+        if (copy) {
-+          memcpy(copy, this, len);
-+        }
-+        return copy;
-+      }
-+
-+      BlobWrapper *BlobWrapper::alloc(const void *data, size_t length, Magic magic /* = _magic */)"
-+  '';
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    bison
-+    ccWrapperBypass
-+    cmake
-+    flex
-+    libcap
-+    makeWrapper
-+    ninja
-+    # Also a buildInput; the CA bundle is hashed with the openssl CLI at build time
-+    openssl
-+    pkg-config
-+    python3
-+  ];
-+  buildInputs = wrappedLibs ++ [
-+    libbsd
-+    openssl
-+    stdenv.cc.libc.linuxHeaders
-+  ];
-+
-+  # Breaks valid paths like
-+  # Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include
-+  dontFixCmake = true;
-+
-+  # src/external/objc4 forces OBJC_IS_DEBUG_BUILD=1, which conflicts with NDEBUG
-+  # TODO: Fix in a better way
-+  cmakeBuildType = " ";
-+
-+  cmakeFlags = [
-+    "-DTARGET_i386=OFF"
-+    "-DCOMPILE_PY2_BYTECODE=OFF"
-+    "-DDARLINGSERVER_XDG_USER_DIR_CMD=${xdg-user-dirs}/bin/xdg-user-dir"
-+    "-DCMAKE_C_LINKER_DEPFILE_SUPPORTED=OFF"
-+    "-DCMAKE_CXX_LINKER_DEPFILE_SUPPORTED=OFF"
-+  ];
-+
-+  env.NIX_CFLAGS_COMPILE = "-Wno-macro-redefined -Wno-unused-command-line-argument -fno-aligned-allocation";
-+
-+  # Linux .so's are dlopen'd by wrapgen during the build
-+  env.LD_LIBRARY_PATH = lib.makeLibraryPath wrappedLibs;
-+
-+  # Breaks shebangs of Darwin scripts
-+  dontPatchShebangs = true;
-+
-+  # Disable broken symlink checks as Darling intentionally bundles dangling symlinks for its simulated macOS root prefix
-+  dontCheckForBrokenSymlinks = true;
-+
-+  postInstall = ''
-+    # Install the SDK as a separate output
-+    mkdir -p $sdk
-+
-+    sdkDir=$(readlink -f ../Developer)
-+
-+    while read -r path; do
-+      dst="$sdk/Developer/''${path#$sdkDir}"
-+
-+      if [[ -L "$path" ]]; then
-+        target=$(readlink -m "$path")
-+        if [[ -e "$target" && "$target" == "$NIX_BUILD_TOP"* && "$target" != "$sdkDir"* ]]; then
-+          # dereference
-+          cp -r -L "$path" "$dst"
-+        elif [[ -e "$target" ]]; then
-+          # preserve symlink
-+          cp -d "$path" "$dst"
-+        else
-+          # ignore symlink
-+          >&2 echo "Ignoring symlink $path -> $target"
-+        fi
-+      elif [[ -f $path ]]; then
-+        cp "$path" "$dst"
-+      elif [[ -d $path ]]; then
-+        mkdir -p "$dst"
-+      fi
-+    done < <(find $sdkDir)
-+
-+    mkdir -p $sdk/bin
-+    cp src/external/cctools-port/cctools/ld64/src/*-ld $sdk/bin
-+    cp src/external/cctools-port/cctools/ar/*-{ar,ranlib} $sdk/bin
-+  '';
-+
-+  postFixup = ''
-+    echo "Checking for references to $NIX_STORE in Darling root..."
-+
-+    set +e
-+    grep -r --exclude=mldr "$NIX_STORE" $out/libexec/darling
-+    ret=$?
-+    set -e
-+
-+    if [[ $ret == 0 ]]; then
-+      echo "Found references to $NIX_STORE in Darling root (see above)"
-+      exit 1
-+    fi
-+
-+    patchelf --add-rpath "${lib.makeLibraryPath wrappedLibs}:${addDriverRunpath.driverLink}/lib" \
-+      $out/libexec/darling/usr/libexec/darling/mldr
-+  '';
-+
-+  passthru.tests.nixos = nixosTests.darling;
-+
-+  meta = with lib; {
-+    description = "Open-source Darwin/macOS emulation layer for Linux";
-+    homepage = "https://www.darlinghq.org";
-+    changelog = "https://github.com/darlinghq/darling/releases";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ kirillrdy ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "darling";
++  config = lib.mkIf cfg.enable {
++    security.wrappers.darling = {
++      source = lib.getExe cfg.package;
++      owner = "root";
++      group = "root";
++      setuid = true;
++    };
 +  };
 +}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e4a285debfab..96f17a046922 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -540,6 +540,7 @@ in
+   custom-ca = import ./custom-ca.nix { inherit pkgs runTest; };
+   cyrus-imap = runTest ./cyrus-imap.nix;
+   dae = runTest ./dae.nix;
++  darling = handleTest ./darling.nix { };
+   darling-dmg = runTest ./darling-dmg.nix;
+   dashy = runTest ./web-apps/dashy.nix;
+   davis = runTest ./davis.nix;
+diff --git a/nixos/tests/darling.nix b/nixos/tests/darling.nix
+new file mode 100644
+index 000000000000..9b7e379e97b1
+--- /dev/null
++++ b/nixos/tests/darling.nix
+@@ -0,0 +1,52 @@
++import ./make-test-python.nix (
++  { pkgs, lib, ... }:
++
++  let
++    # Well, we _can_ cross-compile from Linux :)
++    hello =
++      pkgs.runCommand "hello"
++        {
++          sdk = "${pkgs.darling.sdk}/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk";
++          nativeBuildInputs = with pkgs.llvmPackages; [
++            clang-unwrapped
++            lld
++          ];
++          src = pkgs.writeText "hello.c" ''
++            #include <stdio.h>
++            int main() {
++              printf("Hello, Darling!\n");
++              return 0;
++            }
++          '';
++        }
++        ''
++          clang \
++            -target x86_64-apple-darwin \
++            -fuse-ld=lld \
++            -nostdinc -nostdlib \
++            -mmacosx-version-min=10.15 \
++            --sysroot $sdk \
++            -isystem $sdk/usr/include \
++            -L $sdk/usr/lib -lSystem \
++            $src -o $out
++        '';
++  in
++  {
++    name = "darling";
++
++    meta.maintainers = with lib.maintainers; [ kirillrdy ];
++
++    nodes.machine = {
++      programs.darling.enable = true;
++    };
++
++    testScript = ''
++      start_all()
++
++      # Darling holds stdout until the server is shutdown
++      machine.succeed("darling ${hello} >hello.out")
++      machine.succeed("grep Hello hello.out")
++      machine.succeed("darling shutdown")
++    '';
++  }
++)
