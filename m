@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ashsystems" <ashsystems@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgsf: 1.14.55 -> 1.14.58
-Date: Sun, 02 Aug 2026 11:34:49 +0000
-Message-ID: <548392.patch.72e4c581f9ea@nixpkgs.nixlore.dev>
-In-Reply-To: <548392@nixpkgs.nixlore.dev>
-References: <548392@nixpkgs.nixlore.dev>
+Subject: Re: discourse v2026.1.4 -> 2026.7.0 [tracking issue]
+Date: Sun, 02 Aug 2026 11:37:26 +0000
+Message-ID: <548288.c5157575296@nixpkgs.nixlore.dev>
+In-Reply-To: <548288@nixpkgs.nixlore.dev>
+References: <548288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548392/commits/72e4c581f9ea10b7a82dbf6e851d41f5fd291040
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548288#issuecomment-5157575296
+X-GitHub-Login: ashsystems
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fc130d960758ccd66e1ffc862f2d908e0a9f2ab4)
----
- pkgs/by-name/li/libgsf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libgsf/package.nix b/pkgs/by-name/li/libgsf/package.nix
-index aede43ff621f..56151be8ef97 100644
---- a/pkgs/by-name/li/libgsf/package.nix
-+++ b/pkgs/by-name/li/libgsf/package.nix
-@@ -20,7 +20,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libgsf";
--  version = "1.14.55";
-+  version = "1.14.58";
- 
-   outputs = [
-     "out"
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GNOME";
-     repo = "libgsf";
-     tag = "LIBGSF_${lib.replaceString "." "_" finalAttrs.version}";
--    hash = "sha256-lx/FgF4X0aLtUFRaX69gX9J7w9ZlO0A1xoVg9Fgvtfo=";
-+    hash = "sha256-0QQas3AsH46OOCSuezoBSeIQSilaenl50stpNwNJsKc=";
-   };
- 
-   postPatch = ''
+Glad I'm able to help :) I updated the plugins on my fork and they appear to work, there are some loose ends I want to tie up but I'll hopefully put in a PR with the changes soon.
