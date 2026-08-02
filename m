@@ -1,42 +1,21 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aria2-next: init at 3.1.0
-Date: Sun, 02 Aug 2026 13:05:24 +0000
-Message-ID: <548401.c5158076625@nixpkgs.nixlore.dev>
-In-Reply-To: <548401@nixpkgs.nixlore.dev>
-References: <548401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] app2unit: 1.4.2 -> 1.4.4
+Date: Sun, 02 Aug 2026 13:05:25 +0000
+Message-ID: <548360.c5158076693@nixpkgs.nixlore.dev>
+In-Reply-To: <548360@nixpkgs.nixlore.dev>
+References: <548360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401#issuecomment-5158076625
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548360#issuecomment-5158076693
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Hi there, thanks for the contribution!
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+Regrettably I don't actually use app2unit anymore, so I am no longer sufficiently able to test the package when updating etc.
 
-Command: `nixpkgs-review pr 548401`
-Commit: [`4c1b8ca7fd20098bf11c1eeb623d358113713254`](https://github.com/NixOS/nixpkgs/commit/4c1b8ca7fd20098bf11c1eeb623d358113713254) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c1b8ca7fd20098bf11c1eeb623d358113713254..pull/548401/head))
-Merge: [`af68f1f29f9943a972dabd81ba9107a552704456`](https://github.com/NixOS/nixpkgs/commit/af68f1f29f9943a972dabd81ba9107a552704456)
+If you're up for it, it would be great if you would be able to maintain the package as well? Don't worry if not.
 
-Triggered by @ProxyVT (86965169)
-Logs: https://github.com/ProxyVT/nixpkgs-review-gha/actions/runs/30748899804/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- aria2-next
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- aria2-next
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- aria2-next
+I am still able to perform basic tests, so approving based on the successful local build and a few test commands.
