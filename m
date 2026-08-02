@@ -1,51 +1,30 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] calls: 49.1.1 -> 50.0
-Date: Sun, 02 Aug 2026 13:17:46 +0000
-Message-ID: <548412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] calls: add changelog
+Date: Sun, 02 Aug 2026 13:17:47 +0000
+Message-ID: <548412.patch.387c6d87b51c@nixpkgs.nixlore.dev>
+In-Reply-To: <548412@nixpkgs.nixlore.dev>
+References: <548412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548412/commits/387c6d87b51cdbaedd8f165c0d978921173c77b9
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was part of GNOME 50.0 (@NixOS/gnome).
-
-Release notes: https://gitlab.gnome.org/GNOME/calls/-/releases/v50.0
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548412
-base-commit: a134127b7aa6d062fa3cada459b5886f0233a965
+ pkgs/by-name/ca/calls/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ca/calls/package.nix b/pkgs/by-name/ca/calls/package.nix
+index 85350e4e8569..5b2ba6c060d9 100644
+--- a/pkgs/by-name/ca/calls/package.nix
++++ b/pkgs/by-name/ca/calls/package.nix
+@@ -127,6 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Phone dialer and call handler";
+     longDescription = "GNOME Calls is a phone dialer and call handler. Setting NixOS option `programs.calls.enable = true` is recommended.";
+     homepage = "https://gitlab.gnome.org/GNOME/calls";
++    changelog = "https://gitlab.gnome.org/GNOME/calls/-/blob/v${finalAttrs.version}/NEWS";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ craigem ];
+     platforms = lib.platforms.linux;
