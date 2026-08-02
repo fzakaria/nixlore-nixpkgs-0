@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.8.6 -> 2.8.7
-Date: Sun, 02 Aug 2026 16:32:13 +0000
-Message-ID: <544400.c5159252999@nixpkgs.nixlore.dev>
-In-Reply-To: <544400@nixpkgs.nixlore.dev>
-References: <544400@nixpkgs.nixlore.dev>
+Subject: Re: h2o: security issues before June 4
+Date: Sun, 02 Aug 2026 20:45:05 +0000
+Message-ID: <544146.closed.1785703505@nixpkgs.nixlore.dev>
+In-Reply-To: <544146@nixpkgs.nixlore.dev>
+References: <544146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544400#issuecomment-5159252999
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544146
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3208
+Closed.
