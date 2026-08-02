@@ -1,58 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: remove hallucinated npmDepsFetcherVersion 3
-Date: Sun, 02 Aug 2026 11:18:25 +0000
-Message-ID: <548225.c5157468062@nixpkgs.nixlore.dev>
-In-Reply-To: <548225@nixpkgs.nixlore.dev>
-References: <548225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracula-theme: reinstate at 4.0.0-unstable
+Date: Sun, 02 Aug 2026 11:18:49 +0000
+Message-ID: <548380.rc3698825105@nixpkgs.nixlore.dev>
+In-Reply-To: <548380.rc3698750470@nixpkgs.nixlore.dev>
+References: <548380@nixpkgs.nixlore.dev> <548380.rc3698750470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548225#issuecomment-5157468062
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548380#discussion_r3698825105
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/dr/dracula-theme/package.nix b/pkgs/by-name/dr/dracula-theme/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    rev = "1188c8eabdfc33c42738862b91caf7fab884c767";
+> +    hash = "sha256-Z3dMgkk5SvpCWjxdm8hd5FBeEvq0uCJuj3zC5boQEdk=";
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/share/themes/${themeName}
+> +    cp -a {assets,cinnamon,gnome-shell,gtk-2.0,gtk-3.0,gtk-3.20,gtk-4.0,index.theme,metacity-1,unity,xfwm4} $out/share/themes/${themeName}
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548225`
-Commit: `553fb879c3f8d84396b45e1b322924086356173e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- bitwarden-desktop
-- exo
-- ghui
-- glitchtip
-- qwen-code
-- snyk
-- vaultwarden-webvault
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- bitwarden-desktop
-- exo
-- ghui
-- glitchtip
-- qwen-code
-- snyk
-- vaultwarden-webvault
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- bitwarden-desktop
-- exo
-- ghui
-- qwen-code
-- snyk
-- vaultwarden-webvault
+good point
