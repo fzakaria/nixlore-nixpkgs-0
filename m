@@ -1,61 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] olivetin-3k: 3000.17.3 -> 3000.18.1
-Date: Sun, 02 Aug 2026 22:05:30 +0000
-Message-ID: <548595.patch.7dd0835d801a@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] betterleaks: 1.6.1 -> 1.7.2
+Date: Sun, 02 Aug 2026 22:05:31 +0000
+Message-ID: <548595.patch.c1deaa7e6ed4@nixpkgs.nixlore.dev>
 In-Reply-To: <548595@nixpkgs.nixlore.dev>
 References: <548595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/7dd0835d801a13ce3881bb7727ab30193cc4300c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/c1deaa7e6ed46a47812fb7953cba1c72b28667e6
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ol/olivetin/3k.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/be/betterleaks/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ol/olivetin/3k.nix b/pkgs/by-name/ol/olivetin/3k.nix
-index 67812e8ddc6c..008be82216ca 100644
---- a/pkgs/by-name/ol/olivetin/3k.nix
-+++ b/pkgs/by-name/ol/olivetin/3k.nix
-@@ -16,18 +16,18 @@
+diff --git a/pkgs/by-name/be/betterleaks/package.nix b/pkgs/by-name/be/betterleaks/package.nix
+index f6c4d9b3b4d2..327f4de33041 100644
+--- a/pkgs/by-name/be/betterleaks/package.nix
++++ b/pkgs/by-name/be/betterleaks/package.nix
+@@ -10,16 +10,16 @@
  
  buildGoModule (finalAttrs: {
-   pname = "olivetin";
--  version = "3000.17.3";
-+  version = "3000.18.1";
+   pname = "betterleaks";
+-  version = "1.6.1";
++  version = "1.7.2";
  
    src = fetchFromGitHub {
-     owner = "OliveTin";
-     repo = "OliveTin";
-     tag = finalAttrs.version;
--    hash = "sha256-fC+J1ejRDQDe3LfCNuZrt52mvXUxw8eMScCk1wsuQCo=";
-+    hash = "sha256-74G/klFYD2dXBnTI6Pe1qArM3ZGFralsmGZJ2HlNN24=";
+     owner = "betterleaks";
+     repo = "betterleaks";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2VjvTS2qOUH8W+hFm4xA3xCGZZs+oP1KQOSq6FBLjaw=";
++    hash = "sha256-tJk63QED2J0XV893M57xekVJrT50Dbqs0BoK5urDsSc=";
    };
  
-   modRoot = "service";
+-  vendorHash = "sha256-UBzobzZeIYzP+mU3+9GRF4lAs+cpqkIt+3mBpTN1BN8=";
++  vendorHash = "sha256-vwy3GJV7MPRxmM7ztwghKit5HZWnz+IyWNX5v/TKkfY=";
  
--  vendorHash = "sha256-33tP6bZgwOTAXBgxfdbq1Dn73uVJE5dYR1drlxBe7eo=";
-+  vendorHash = "sha256-QslY0UIdr0EXYxYfWe7URfEYroLEZ+Dm26Q4hpLxkJI=";
- 
-   subPackages = [ "." ];
- 
-@@ -75,14 +75,14 @@ buildGoModule (finalAttrs: {
-     '';
- 
-     outputHashMode = "recursive";
--    outputHash = "sha256-+Afw5Q+3u24+eDk6yxN3WiyKmLtodaq9uk/mAKAz/G4=";
-+    outputHash = "sha256-+U6WTWVVZI5QBAquhpNwbJQDp5GlDNL9T0xYEssF0TM=";
-   };
- 
-   webui = buildNpmPackage {
-     pname = "olivetin-webui";
-     inherit (finalAttrs) version src;
- 
--    npmDepsHash = "sha256-c76uc+t/hRZKRGeOnqbjAK7KbaWncBkovtjMm7pgGUs=";
-+    npmDepsHash = "sha256-uXbUAREi9jyKqLwrA5bNDpnJ41QUbwYrk9PJDhTqV7U=";
- 
-     sourceRoot = "${finalAttrs.src.name}/frontend";
- 
+   ldflags = [
+     "-s"
