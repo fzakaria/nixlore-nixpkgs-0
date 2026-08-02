@@ -1,44 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] dolt: 2.2.2 -> 2.2.3
-Date: Sun, 02 Aug 2026 22:06:04 +0000
-Message-ID: <548595.patch.f07095d73102@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] expresslrs-configurator: 1.8.2 -> 1.8.3
+Date: Sun, 02 Aug 2026 22:06:05 +0000
+Message-ID: <548595.patch.eee8e3f4570a@nixpkgs.nixlore.dev>
 In-Reply-To: <548595@nixpkgs.nixlore.dev>
 References: <548595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/f07095d73102a09ad6f9d4bc996b3baeabe17499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/eee8e3f4570a84fe66caa433445de037dd2d2bb5
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/dolt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ex/expresslrs-configurator/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/do/dolt/package.nix b/pkgs/by-name/do/dolt/package.nix
-index a64297a736d9..25b6d11e48f5 100644
---- a/pkgs/by-name/do/dolt/package.nix
-+++ b/pkgs/by-name/do/dolt/package.nix
-@@ -7,18 +7,18 @@
+diff --git a/pkgs/by-name/ex/expresslrs-configurator/package.nix b/pkgs/by-name/ex/expresslrs-configurator/package.nix
+index 11d43e3febc5..af5177cf5685 100644
+--- a/pkgs/by-name/ex/expresslrs-configurator/package.nix
++++ b/pkgs/by-name/ex/expresslrs-configurator/package.nix
+@@ -12,7 +12,7 @@
  
- buildGoModule (finalAttrs: {
-   pname = "dolt";
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "dolthub";
-     repo = "dolt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vy5Bw8hALFlsQAYFoTnk0AX87ebiDDu0nGqVbaZ3P5E=";
-+    hash = "sha256-KCefzDqFMXpqtPPVOyD41hdM9j7p1kftO1cNaGzDT0w=";
+ let
+   pname = "expresslrs-configurator";
+-  version = "1.8.2";
++  version = "1.8.3";
+   installPath = "share/${pname}";
+   resourcesPath = "${installPath}/resources";
+ in
+@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+   src = fetchzip {
+     url = "https://github.com/ExpressLRS/ExpressLRS-Configurator/releases/download/v${version}/${pname}-${version}.zip";
+     stripRoot = false;
+-    hash = "sha256-fVERT1JkXYwEqP0UJZZxT8AgkEMRzlvSqWPM4Zo9KXU=";
++    hash = "sha256-KoT9YoeAkYrr9FIS7+Lm1CafTNwvV+jLTYYHziCVvrs=";
    };
  
-   modRoot = "./go";
-   subPackages = [ "cmd/dolt" ];
--  vendorHash = "sha256-DO3lR4sjxFOSiO2YIri8PqH3cpNuxD45FWX7Ushov3s=";
-+  vendorHash = "sha256-CEqdHw9cFLcoewQyd4Y1yXdkSAdaQ/cRyVTxa5qCyMM=";
-   proxyVendor = true;
-   doCheck = false;
- 
+   nativeBuildInputs = [
