@@ -1,15 +1,20 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfs-ganesha: 12.0 -> 13.0
-Date: Sun, 02 Aug 2026 22:13:04 +0000
-Message-ID: <548130.merged.1785708784@nixpkgs.nixlore.dev>
-In-Reply-To: <548130@nixpkgs.nixlore.dev>
-References: <548130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: 4.9.5 -> 4.10.0
+Date: Sun, 02 Aug 2026 22:34:59 +0000
+Message-ID: <548386.c5160667839@nixpkgs.nixlore.dev>
+In-Reply-To: <548386@nixpkgs.nixlore.dev>
+References: <548386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548130
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548386#issuecomment-5160667839
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7a1c74d57452cf2eef00b1ce77ad525478e9099.
+Changelog: https://github.com/weechat/weechat/releases/tag/v4.10.0
+
+---
+
+It would be kinda nice to mention the Changelog in the commit message as well as the PR description.
+It makes it easier to review in my opinion.
