@@ -1,12 +1,12 @@
 From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] secp256k1-jdk: add nix-update-script
-Date: Sun, 02 Aug 2026 16:14:13 +0000
-Message-ID: <548466.c5159144155@nixpkgs.nixlore.dev>
+Date: Sun, 02 Aug 2026 16:14:42 +0000
+Message-ID: <548466.c5159146843@nixpkgs.nixlore.dev>
 In-Reply-To: <548466@nixpkgs.nixlore.dev>
 References: <548466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548466#issuecomment-5159144155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548466#issuecomment-5159146843
 X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
