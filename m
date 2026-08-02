@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kanidm_1_10: 1.10.4 -> 1.10.5
-Date: Sun, 02 Aug 2026 08:01:01 +0000
-Message-ID: <548349.merged.1785657661@nixpkgs.nixlore.dev>
-In-Reply-To: <548349@nixpkgs.nixlore.dev>
-References: <548349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: add slang support
+Date: Sun, 02 Aug 2026 08:06:30 +0000
+Message-ID: <548109.c5156423254@nixpkgs.nixlore.dev>
+In-Reply-To: <548109@nixpkgs.nixlore.dev>
+References: <548109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548349
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548109#issuecomment-5156423254
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 92828efa7727bc5183d441969a1ae4b015f4ec40.
+https://github.com/NixOS/nixpkgs/pull/461994 should unbreak sv-lang on darwin
