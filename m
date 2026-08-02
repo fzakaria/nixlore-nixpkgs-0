@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.datadrivers_nexus: 2.8.0 -> 3.0.0
-Date: Sun, 02 Aug 2026 20:05:38 +0000
-Message-ID: <548336.merged.1785701138@nixpkgs.nixlore.dev>
-In-Reply-To: <548336@nixpkgs.nixlore.dev>
-References: <548336@nixpkgs.nixlore.dev>
+Subject: Re: GitPython before 3.1.50 Newline Injection via config_writer section
+Date: Sun, 02 Aug 2026 20:05:48 +0000
+Message-ID: <548549.c5160112229@nixpkgs.nixlore.dev>
+In-Reply-To: <548549@nixpkgs.nixlore.dev>
+References: <548549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548336
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548549#issuecomment-5160112229
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed65b57886cf8e2e945d912bd586324c83e4cae3.
+https://github.com/NixOS/nixpkgs/pull/518027
