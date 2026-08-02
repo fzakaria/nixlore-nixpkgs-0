@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] xtool: init at 1.24.0
-Date: Sun, 02 Aug 2026 19:15:47 +0000
-Message-ID: <548520.patch.d9eb8be2f1b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] xtoolBuildHook: init
+Date: Sun, 02 Aug 2026 19:15:48 +0000
+Message-ID: <548520.patch.3f59d3e721f7@nixpkgs.nixlore.dev>
 In-Reply-To: <548520@nixpkgs.nixlore.dev>
 References: <548520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548520/commits/d9eb8be2f1b38ffe1f846b4479a68022bb29fcd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548520/commits/3f59d3e721f7010c1070c83eae2f1d9b13f6b825
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,250 +14,335 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/xt/xtool/package.nix             | 135 ++++++++++++++++++
- .../xt/xtool/sdk-version-overrides.patch      |  41 ++++++
- pkgs/by-name/xt/xtool/sdk.nix                 |  45 ++++++
- 3 files changed, 221 insertions(+)
- create mode 100644 pkgs/by-name/xt/xtool/package.nix
- create mode 100644 pkgs/by-name/xt/xtool/sdk-version-overrides.patch
- create mode 100644 pkgs/by-name/xt/xtool/sdk.nix
+ doc/hooks/xtool-build-hook.section.md      | 67 ++++++++++++++++++++++
+ doc/nav.json                               |  4 ++
+ doc/redirects.json                         | 24 ++++++++
+ doc/release-notes/rl-2611.section.md       |  2 +
+ pkgs/by-name/xt/xtool/package.nix          | 38 ++++++++++++
+ pkgs/by-name/xt/xtoolBuildHook/clang.sh    | 12 ++++
+ pkgs/by-name/xt/xtoolBuildHook/hook.sh     | 51 ++++++++++++++++
+ pkgs/by-name/xt/xtoolBuildHook/package.nix | 45 +++++++++++++++
+ 8 files changed, 243 insertions(+)
+ create mode 100644 doc/hooks/xtool-build-hook.section.md
+ create mode 100755 pkgs/by-name/xt/xtoolBuildHook/clang.sh
+ create mode 100644 pkgs/by-name/xt/xtoolBuildHook/hook.sh
+ create mode 100644 pkgs/by-name/xt/xtoolBuildHook/package.nix
 
-diff --git a/pkgs/by-name/xt/xtool/package.nix b/pkgs/by-name/xt/xtool/package.nix
+diff --git a/doc/hooks/xtool-build-hook.section.md b/doc/hooks/xtool-build-hook.section.md
 new file mode 100644
-index 000000000000..a6a27c185d88
+index 000000000000..c92930037f21
 --- /dev/null
-+++ b/pkgs/by-name/xt/xtool/package.nix
-@@ -0,0 +1,135 @@
++++ b/doc/hooks/xtool-build-hook.section.md
+@@ -0,0 +1,67 @@
++# `xtoolBuildHook` {#xtool-build-hook}
++
++Build iOS apps from SwiftPM packages with [xtool](https://xtool.sh).
++It links the Darwin SDK from `xtool.sdk` into the build environment, runs {command}`xtool dev build`, and copies the resulting `.app` (or `.ipa`) into `$out`.
++
++The hook only works on Linux.
++The SDK needs Xcode, which must be added to the Nix store manually.
++
++The hook provides Swift, so only `swiftpm` needs to be added.
++List `xtoolBuildHook` before `swiftpm` in `nativeBuildInputs`, since the SwiftPM hook would otherwise set the build and install phases.
++
++## Example {#xtool-build-hook-example}
++
++:::{.example #xtool-build-hook-example-snippet}
++
++# Building an iOS app with `xtoolBuildHook`
++
++```nix
 +{
-+  lib,
-+  callPackage,
-+  coreutils,
 +  stdenv,
 +  fetchFromGitHub,
 +  fetchSwiftPMDeps,
-+  gnutar,
-+  makeWrapper,
-+  swift,
 +  swiftpm,
-+  pkg-config,
-+  libimobiledevice,
-+  libimobiledevice-glue,
-+  libplist,
-+  libusbmuxd,
-+  linkFarm,
-+  llvmPackages,
-+  open-apple-macros,
-+  openssl,
-+  unzip,
-+  versionCheckHook,
-+  xz,
-+  zip,
-+  zlib,
++  xtoolBuildHook,
 +}:
 +
-+let
-+  # same layout as the darwin-tools-linux-llvm release
-+  toolset = linkFarm "xtool-toolset" {
-+    "bin/ld64.lld" = lib.getExe' llvmPackages.lld "ld64.lld";
-+    "bin/libtool" = lib.getExe' llvmPackages.llvm "llvm-libtool-darwin";
-+    "bin/dsymutil" = lib.getExe' llvmPackages.llvm "dsymutil";
-+  };
-+
-+  # same layout as the OpenAppleMacros release
-+  openAppleMacros = linkFarm "xtool-open-apple-macros" {
-+    "info.json" = "${open-apple-macros}/share/open-apple-macros/info.json";
-+    OpenAppleMacrosServer = "${open-apple-macros}/libexec/swift/plugins/OpenAppleMacrosServer";
-+  };
-+in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xtool";
-+  version = "1.24.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
++  pname = "some-ios-app";
++  version = "1.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "xtool-org";
-+    repo = "xtool";
++    owner = "JohnSwift";
++    repo = "SomeApp";
 +    tag = finalAttrs.version;
-+    hash = "sha256-M02JxXLd65daN+/CtpC5jaRw/Pv9VKVbCawHvHjFfxw=";
++    hash = "...";
 +  };
-+
-+  patches = [ ./sdk-version-overrides.patch ];
 +
 +  swiftpmDeps = fetchSwiftPMDeps {
 +    inherit (finalAttrs) pname version src;
-+    hash = "sha256-8T66nOMEl+agG8dJ2gU7o83sKkyexTMg0qeMR/q9ZS0=";
++    hash = "...";
 +  };
 +
 +  nativeBuildInputs = [
-+    makeWrapper
-+    pkg-config
-+    swift
++    xtoolBuildHook
 +    swiftpm
 +  ];
-+
-+  buildInputs = [
-+    libimobiledevice
-+    libimobiledevice-glue
-+    libplist
-+    libusbmuxd
-+    openssl
-+    xz
-+    zlib
-+  ];
-+
-+  env = {
-+    XTOOL_VERSION = finalAttrs.version;
-+    # use the nixpkgs libraries instead of downloading prebuilt xcframeworks
-+    XTL_SYSTEM_LIBRARIES = "1";
-+  };
-+
-+  doCheck = true;
-+
-+  makeWrapperArgs = [
-+    # commands xtool runs from PATH
-+    "--suffix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [
-+      coreutils
-+      gnutar
-+      unzip
-+      zip
-+    ])
-+  ]
-+  # build the Darwin SDK with nixpkgs' tools instead of downloaded binaries
-+  # Xcode provides the SDK on macOS
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    "--set-default"
-+    "XTL_TOOLSET_TARBALL"
-+    toolset
-+    "--set-default"
-+    "XTL_OAM_TARBALL"
-+    openAppleMacros
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram "$out/bin/xtool" "''${makeWrapperArgs[@]}"
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    sdk = callPackage ./sdk.nix { xtool = finalAttrs.finalPackage; };
-+  };
-+
-+  meta = {
-+    description = "Cross-platform Xcode replacement";
-+    homepage = "https://xtool.sh";
-+    changelog = "https://github.com/xtool-org/xtool/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ anish ];
-+    mainProgram = "xtool";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ]
-+    ++ lib.platforms.darwin;
-+  };
 +})
-diff --git a/pkgs/by-name/xt/xtool/sdk-version-overrides.patch b/pkgs/by-name/xt/xtool/sdk-version-overrides.patch
-new file mode 100644
-index 000000000000..e4cc75dfc87d
++```
++:::
++
++## Variables controlling `xtoolBuildHook` {#xtool-build-hook-variables}
++
++### `xtoolBuildFlags` {#xtool-build-hook-flags}
++
++Extra arguments to {command}`xtool dev build`, such as `--triple arm64-apple-ios-simulator` or `--ipa`.
++
++### `xtoolBuildConfig` {#xtool-build-hook-config}
++
++The build configuration, `release` by default.
++
++### `dontUseXtoolBuild` {#xtool-build-hook-dont-build}
++
++Don't use the hook's build phase.
++
++### `dontUseXtoolInstall` {#xtool-build-hook-dont-install}
++
++Don't use the hook's install phase.
+diff --git a/doc/nav.json b/doc/nav.json
+index fcd077f8abf5..c3009b5681fe 100644
+--- a/doc/nav.json
++++ b/doc/nav.json
+@@ -632,6 +632,10 @@
+                 {
+                   "id": "xfce4-dev-tools",
+                   "file": "hooks/xfce4-dev-tools.section.md"
++                },
++                {
++                  "id": "xtool-build-hook",
++                  "file": "hooks/xtool-build-hook.section.md"
+                 }
+               ]
+             }
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 32c14fced5e0..4ac2679ccd10 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -1179,6 +1179,30 @@
+   "x86_64-darwin-26.11": [
+     "release-notes.html#x86_64-darwin-26.11"
+   ],
++  "xtool-build-hook": [
++    "index.html#xtool-build-hook"
++  ],
++  "xtool-build-hook-config": [
++    "index.html#xtool-build-hook-config"
++  ],
++  "xtool-build-hook-dont-build": [
++    "index.html#xtool-build-hook-dont-build"
++  ],
++  "xtool-build-hook-dont-install": [
++    "index.html#xtool-build-hook-dont-install"
++  ],
++  "xtool-build-hook-example": [
++    "index.html#xtool-build-hook-example"
++  ],
++  "xtool-build-hook-example-snippet": [
++    "index.html#xtool-build-hook-example-snippet"
++  ],
++  "xtool-build-hook-flags": [
++    "index.html#xtool-build-hook-flags"
++  ],
++  "xtool-build-hook-variables": [
++    "index.html#xtool-build-hook-variables"
++  ],
+   "zip-files": [
+     "index.html#zip-files"
+   ],
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 0fcee2392c7d..b364c369644f 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -512,6 +512,8 @@
+   SingularityCE 4.6.0 was the last release.
+   Use Apptainer (`apptainer`) instead.
+ 
++- [`xtoolBuildHook`](#xtool-build-hook) has been added for building iOS apps from SwiftPM packages with [xtool](https://xtool.sh).
++
+ - Swift has been upgraded to Swift 6.4.0 from Swift 5.10.1.
+   The Swift packaging has been rewritten.
+ 
+diff --git a/pkgs/by-name/xt/xtool/package.nix b/pkgs/by-name/xt/xtool/package.nix
+index a6a27c185d88..002fd7923b77 100644
+--- a/pkgs/by-name/xt/xtool/package.nix
++++ b/pkgs/by-name/xt/xtool/package.nix
+@@ -21,6 +21,7 @@
+   unzip,
+   versionCheckHook,
+   xz,
++  xtoolBuildHook,
+   zip,
+   zlib,
+ }:
+@@ -117,6 +118,43 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru = {
+     sdk = callPackage ./sdk.nix { xtool = finalAttrs.finalPackage; };
++
++    tests =
++      let
++        # builds one of upstream's examples the way their Examples/test.sh does
++        buildExample =
++          name: dir: extraAttrs:
++          stdenv.mkDerivation (
++            {
++              name = "xtool-${name}";
++              inherit (finalAttrs) src;
++              sourceRoot = "${finalAttrs.src.name}/Examples/${dir}";
++
++              nativeBuildInputs = [
++                (xtoolBuildHook.override { xtool = finalAttrs.finalPackage; })
++                swiftpm
++              ];
++
++              xtoolBuildFlags = [
++                "--triple"
++                "arm64-apple-ios-simulator"
++              ];
++            }
++            // extraAttrs
++          );
++      in
++      {
++        demo-simple = buildExample "demo-simple" "DemoSimple" { };
++
++        demo-tca = buildExample "demo-tca" "DemoTCA" {
++          swiftpmDeps = fetchSwiftPMDeps {
++            name = "xtool-demo-tca";
++            inherit (finalAttrs) src;
++            sourceRoot = "${finalAttrs.src.name}/Examples/DemoTCA";
++            hash = "sha256-q86v9UoEqD5afZN9tS/zfgjheS1t0/p5GhZradwcKMk=";
++          };
++        };
++      };
+   };
+ 
+   meta = {
+diff --git a/pkgs/by-name/xt/xtoolBuildHook/clang.sh b/pkgs/by-name/xt/xtoolBuildHook/clang.sh
+new file mode 100755
+index 000000000000..3d271270c499
 --- /dev/null
-+++ b/pkgs/by-name/xt/xtool/sdk-version-overrides.patch
-@@ -0,0 +1,41 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Anish Pallati <i@anish.land>
-+Date: Fri, 23 Oct 2026 02:06:46 -0400
-+Subject: [PATCH] sdk: include tarball overrides in the sdk version
-+
-+The SDK version stamp only records the pinned darwin-tools and
-+OpenAppleMacros versions, so an SDK built from an override still counts
-+as up to date after the override changes. Include the override paths in
-+the stamp so xtool rebuilds the SDK when they change.
-+
-+Signed-off-by: Anish Pallati <i@anish.land>
-+---
-+ Sources/XToolSupport/SDKBuilder.swift | 14 +++++++++++---
-+ 1 file changed, 11 insertions(+), 3 deletions(-)
-+
-+diff --git a/Sources/XToolSupport/SDKBuilder.swift b/Sources/XToolSupport/SDKBuilder.swift
-+index c0632c4..a8d7175 100644
-+--- a/Sources/XToolSupport/SDKBuilder.swift
-++++ b/Sources/XToolSupport/SDKBuilder.swift
-+@@ -83,10 +83,18 @@ struct SDKBuilder {
-+     // tag from https://github.com/xtool-org/OpenAppleMacros
-+     static let oamVersion = "1.4.1"
-+ 
-++    static let overrideEnvironmentVariables = ["XTL_TOOLSET_TARBALL", "XTL_OAM_TARBALL"]
-++
-+     static var currentSDKVersion: String {
-+-        """
-+-        epoch=\(sdkEpoch),darwinTools=\(darwinToolsVersion),oam=\(oamVersion)
-+-        """
-++        var version = "epoch=\(sdkEpoch),darwinTools=\(darwinToolsVersion),oam=\(oamVersion)"
-++        // local overrides can change without the versions above changing
-++        let environment = ProcessInfo.processInfo.environment
-++        for name in overrideEnvironmentVariables {
-++            if let path = environment[name] {
-++                version += ",\(name)=\(path)"
-++            }
-++        }
-++        return version
-+     }
-+ 
-+     // swiftlint:disable:next function_body_length
-diff --git a/pkgs/by-name/xt/xtool/sdk.nix b/pkgs/by-name/xt/xtool/sdk.nix
++++ b/pkgs/by-name/xt/xtoolBuildHook/clang.sh
+@@ -0,0 +1,12 @@
++#!@shell@
++# Apple targets use the unwrapped clang, everything else the wrapped one.
++prev=
++for arg in "$@"; do
++  case "$prev/$arg" in
++    -target/*-apple-* | -triple/*-apple-* | */--target=*-apple-*)
++      exec "@apple@" "$@"
++      ;;
++  esac
++  prev=$arg
++done
++exec "@host@" "$@"
+diff --git a/pkgs/by-name/xt/xtoolBuildHook/hook.sh b/pkgs/by-name/xt/xtoolBuildHook/hook.sh
 new file mode 100644
-index 000000000000..0cc0df84bb2d
+index 000000000000..76259756d528
 --- /dev/null
-+++ b/pkgs/by-name/xt/xtool/sdk.nix
++++ b/pkgs/by-name/xt/xtoolBuildHook/hook.sh
+@@ -0,0 +1,51 @@
++# shellcheck shell=bash
++
++# xtool looks for the SDK in SwiftPM's config directory
++xtoolSetupSdk() {
++    export XDG_CONFIG_HOME="$NIX_BUILD_TOP/.config"
++    mkdir -p "$XDG_CONFIG_HOME/swiftpm/swift-sdks"
++    ln -s @sdk@ "$XDG_CONFIG_HOME/swiftpm/swift-sdks/darwin.artifactbundle"
++}
++
++postHooks+=(xtoolSetupSdk)
++
++xtoolBuildPhase() {
++    runHook preBuild
++
++    local flagsArray=(
++        --configuration "${xtoolBuildConfig-release}"
++    )
++    concatTo flagsArray xtoolBuildFlags xtoolBuildFlagsArray
++
++    echoCmd 'xtool build flags' "${flagsArray[@]}"
++    xtool dev build "${flagsArray[@]}"
++
++    runHook postBuild
++}
++
++if [ -z "${dontUseXtoolBuild-}" ] && [ -z "${buildPhase-}" ]; then
++    buildPhase=xtoolBuildPhase
++fi
++
++xtoolInstallPhase() {
++    runHook preInstall
++
++    local bundle bundles=()
++    for bundle in xtool/*.app xtool/*.ipa; do
++        [ -e "$bundle" ] && bundles+=("$bundle")
++    done
++    if [ ${#bundles[@]} -eq 0 ]; then
++        echo "xtoolInstallPhase: no .app or .ipa in xtool/" >&2
++        exit 1
++    fi
++
++    # shellcheck disable=SC2154
++    mkdir -p "$out"
++    cp -R "${bundles[@]}" "$out/"
++
++    runHook postInstall
++}
++
++if [ -z "${dontUseXtoolInstall-}" ] && [ -z "${installPhase-}" ]; then
++    installPhase=xtoolInstallPhase
++fi
+diff --git a/pkgs/by-name/xt/xtoolBuildHook/package.nix b/pkgs/by-name/xt/xtoolBuildHook/package.nix
+new file mode 100644
+index 000000000000..6a71ad11b9dd
+--- /dev/null
++++ b/pkgs/by-name/xt/xtoolBuildHook/package.nix
 @@ -0,0 +1,45 @@
 +{
 +  lib,
++  makeSetupHook,
 +  runCommand,
-+  darwin,
-+  jq,
++  runtimeShell,
 +  swift,
 +  xtool,
-+  # keep in sync with the Swift version in Nixpkgs
-+  xcode ? darwin.xcode_27_1,
 +}:
 +
-+runCommand "xtool-darwin-sdk-${xcode.version}"
-+  {
-+    nativeBuildInputs = [
-+      jq
-+      swift
-+      xtool
-+    ];
-+    meta = {
-+      description = "Darwin Swift SDK built by xtool from Xcode";
-+      longDescription = ''
-+        Enable `programs.xtool.sdk.enable` on NixOS, or link this to
-+        `$XDG_CONFIG_HOME/swiftpm/swift-sdks/darwin.artifactbundle`
-+        (`~/.swiftpm/swift-sdks/darwin.artifactbundle` if it is unset).
-+        Builds that use `xtoolBuildHook` link this SDK automatically.
++let
++  # TODO: drop once Swift's bin/clang can build for Apple targets
++  # cc-wrapper adds Linux link flags, and the fork's libclang emits flags upstream clang rejects
++  swift' = swift.override (prev: {
++    llvmPackages_upstream = prev.llvmPackages_upstream // {
++      clang = runCommand "xtool-clang" { } ''
++        mkdir -p $out/bin
++        # Swift reads the libc flags from here
++        ln -s ${prev.llvmPackages_upstream.clang}/nix-support $out/nix-support
++        for c in clang clang++; do
++          substitute ${./clang.sh} $out/bin/$c \
++            --subst-var-by shell ${runtimeShell} \
++            --subst-var-by apple ${prev.llvmPackages.clang-unwrapped}/bin/$c \
++            --subst-var-by host ${prev.llvmPackages_upstream.clang}/bin/$c
++          chmod +x $out/bin/$c
++        done
 +      '';
-+      homepage = "https://xtool.sh";
-+      license = lib.licenses.unfree;
-+      sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+      inherit (xtool.meta) maintainers;
-+      platforms = [
-+        "x86_64-linux"
-+        "aarch64-linux"
-+      ];
-+      hydraPlatforms = [ ];
 +    };
-+  }
-+  ''
-+    xtool sdk build ${xcode} "$TMPDIR"
-+    mv "$TMPDIR/darwin.xtoolsdk" "$out"
-+
-+    # headers xtool sdk install would add from the host Swift toolchain
-+    resources=$(swiftc -print-target-info | jq -r .paths.runtimeResourcePath)
-+    cp -r "$resources/clang/include" "$out/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/clang/include"
-+  ''
++  });
++in
++makeSetupHook {
++  name = "xtool-build-hook";
++  propagatedBuildInputs = [
++    xtool
++    swift'
++  ];
++  substitutions.sdk = xtool.sdk;
++  passthru.tests = xtool.tests;
++  meta = {
++    description = "Setup hook for building iOS apps with xtool";
++    inherit (xtool.meta) maintainers;
++    inherit (xtool.sdk.meta) platforms;
++    hydraPlatforms = [ ];
++    license = lib.licenses.mit;
++  };
++} ./hook.sh
