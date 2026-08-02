@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sing-box: support naive outbound
-Date: Sun, 02 Aug 2026 03:40:00 +0000
-Message-ID: <495515.c5155027624@nixpkgs.nixlore.dev>
+Date: Sun, 02 Aug 2026 05:46:10 +0000
+Message-ID: <495515.c5155736035@nixpkgs.nixlore.dev>
 In-Reply-To: <495515@nixpkgs.nixlore.dev>
 References: <495515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495515#issuecomment-5155027624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495515#issuecomment-5155736035
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Commit: [`32db8d6e993b9021d60c51f8166f3268a63f6891`](https://github.com/NixOS/ni
 Merge: [`e56414f1d026176270d411e078c5829278ac5b8c`](https://github.com/NixOS/nixpkgs/commit/e56414f1d026176270d411e078c5829278ac5b8c)
 
 Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/30729580776/attempts/1
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/30733100325/attempts/1
 
 ---
 ### `x86_64-linux`
@@ -40,7 +40,7 @@ Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/30729580776/a
 - sing-box
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
 
 - sing-box
