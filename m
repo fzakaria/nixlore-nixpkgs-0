@@ -1,16 +1,15 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapserver: add dbus config for avahi
-Date: Sun, 02 Aug 2026 19:42:25 +0000
-Message-ID: <548066.c5160024971@nixpkgs.nixlore.dev>
-In-Reply-To: <548066@nixpkgs.nixlore.dev>
-References: <548066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.davidanson.vscode-markdownlint: 0.61.2 -> 0.62.0
+Date: Sun, 02 Aug 2026 19:43:40 +0000
+Message-ID: <548186.merged.1785699820@nixpkgs.nixlore.dev>
+In-Reply-To: <548186@nixpkgs.nixlore.dev>
+References: <548186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548066#issuecomment-5160024971
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548186
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. It was an easy solution, but yes, removing the "sandbox" is maybe not the best one.
-I’ll check the systemd report
+Merged into master as b5082863439a8e461c4582c00d9f3a4aa4748071.
