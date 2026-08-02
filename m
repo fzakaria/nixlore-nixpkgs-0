@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: add all official plugins
-Date: Sat, 01 Aug 2026 09:23:04 +0000
-Message-ID: <538192.c5150813425@nixpkgs.nixlore.dev>
-In-Reply-To: <538192@nixpkgs.nixlore.dev>
-References: <538192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 16.9 -> 16.11
+Date: Sun, 02 Aug 2026 06:56:04 +0000
+Message-ID: <538508.c5156050398@nixpkgs.nixlore.dev>
+In-Reply-To: <538508@nixpkgs.nixlore.dev>
+References: <538508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538192#issuecomment-5150813425
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538508#issuecomment-5156050398
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7329
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 538508`
+Commit: `18d8eb673884f3368249f0f27303a7f1b8f29080`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gpxsee
