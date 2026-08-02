@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "moseb57" <moseb57@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] warpgate: 0.23.4 -> 0.26.1
-Date: Sun, 02 Aug 2026 21:08:06 +0000
-Message-ID: <547912.merged.1785704886@nixpkgs.nixlore.dev>
-In-Reply-To: <547912@nixpkgs.nixlore.dev>
-References: <547912@nixpkgs.nixlore.dev>
+Subject: Re: firefox: graphical corruption on unstable
+Date: Sun, 02 Aug 2026 21:27:41 +0000
+Message-ID: <547568.c5160420317@nixpkgs.nixlore.dev>
+In-Reply-To: <547568@nixpkgs.nixlore.dev>
+References: <547568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547912
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547568#issuecomment-5160420317
+X-GitHub-Login: moseb57
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 879e668c2dde40a7a14aecd4422e7aae80e3d6b5.
+render bug here too 
+gfx.webrender.compositor = false
+gfx.webrender.compositor.fore-enabled = false
+firefox 153.0.1 and 153.0.0 
+nvidia-open  595.71.05-7.1.4 and 595.71.05-7.1.5  
+
+no bug on firefox 152 
+no bug on firefox 153 on nvidia 595.71.05-7.1.3
+
+nixos 26.05
