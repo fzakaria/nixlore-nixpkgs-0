@@ -1,74 +1,73 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.huggingface-hub: 1.23.0 -> 1.16.0
-Date: Sun, 02 Aug 2026 21:22:57 +0000
-Message-ID: <548574.patch.53256856fa53@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.gradio{,-client}: unbreak
+Date: Sun, 02 Aug 2026 21:22:58 +0000
+Message-ID: <548574.patch.f0310d7bdb33@nixpkgs.nixlore.dev>
 In-Reply-To: <548574@nixpkgs.nixlore.dev>
 References: <548574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548574/commits/53256856fa538e2592894958a99be3d19d2ae348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548574/commits/f0310d7bdb334a2bdf1a5886f9f17229b67935b7
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/huggingface/huggingface_hub/releases/tag/v1.16.0
+fixes https://hydra.nixos.org/build/339136111
 
-Required downgrade, becaus we rolled back the Click 8.4 update.
-
-(cherry picked from commit 1b19e5e19615fcc2fab31c038c0a345c29b8aff9)
+(cherry picked from commit 4fa87fa204aaaf6dd2208aa1095f3c4b4e28b95f)
 ---
- .../python-modules/huggingface-hub/default.nix            | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/gradio/client.nix  | 1 +
+ pkgs/development/python-modules/gradio/default.nix | 7 +++++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-index 57948a00daf2..9edd32ac8c5d 100644
---- a/pkgs/development/python-modules/huggingface-hub/default.nix
-+++ b/pkgs/development/python-modules/huggingface-hub/default.nix
-@@ -7,7 +7,6 @@
-   setuptools,
+diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
+index ce360b14f476..d45ab10c0567 100644
+--- a/pkgs/development/python-modules/gradio/client.nix
++++ b/pkgs/development/python-modules/gradio/client.nix
+@@ -134,6 +134,7 @@ buildPythonPackage (finalAttrs: {
+       disabledTests = [ ];
+       pythonImportsCheck = null;
+       dontCheckRuntimeDeps = true;
++      dontCheckPythonMetadata = true; # broken due to changed pname
+     });
  
-   # dependencies
--  click,
-   filelock,
-   fsspec,
-   hf-xet,
-@@ -15,6 +14,7 @@
-   packaging,
-   pyyaml,
-   tqdm,
-+  typer,
+     inherit (gradio) updateScript;
+diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+index 7e11791b068b..cf31fdfbc9d9 100644
+--- a/pkgs/development/python-modules/gradio/default.nix
++++ b/pkgs/development/python-modules/gradio/default.nix
+@@ -49,6 +49,7 @@
+   typer,
    typing-extensions,
+   uvicorn,
++  urllib3,
  
-   # optional-dependencies
-@@ -41,20 +41,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "huggingface-hub";
--  version = "1.23.0";
-+  version = "1.16.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "huggingface_hub";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Xl9girALcJw7aeLjFd4d/xITS8bTz9xlmziEQwrOdQ0=";
-+    hash = "sha256-GuTsoz7ow3A/PJyU3L/xLp56r3RVx5O1YH3nr3T4u7U=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   dependencies = [
--    click
-     filelock
-     fsspec
-     hf-xet
-@@ -62,6 +61,7 @@ buildPythonPackage (finalAttrs: {
-     packaging
-     pyyaml
-     tqdm
-+    typer
+   # oauth
+   authlib,
+@@ -157,6 +158,7 @@ buildPythonPackage (finalAttrs: {
+     typer
      typing-extensions
-   ];
+     uvicorn
++    urllib3
+   ]
+   ++ lib.optionals (pythonAtLeast "3.13") [
+     audioop-lts
+@@ -196,6 +198,10 @@ buildPythonPackage (finalAttrs: {
+   ++ finalAttrs.passthru.optional-dependencies.oauth
+   ++ pydantic.optional-dependencies.email;
  
++  pythonRelaxDeps = [
++    "tomlkit" # pre-emptive upper bound
++  ];
++
+   preBuild = ''
+     pnpm build
+     pnpm package
+@@ -440,6 +446,7 @@ buildPythonPackage (finalAttrs: {
+           '';
+           pythonImportsCheck = null;
+           dontCheckRuntimeDeps = true;
++          dontCheckPythonMetadata = true; # broken due to changed pname
+         });
+ 
+     # We can't use gitUpdater, because we need to update the pnpm hash.
