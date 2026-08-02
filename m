@@ -1,42 +1,60 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/83] imagemagick: 7.1.2-27 -> 7.1.2-28
-Date: Sun, 02 Aug 2026 06:07:33 +0000
-Message-ID: <548333.patch.be63548ec462@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/83] wrapGAppsHook: prepare for structuredAttrs
+Date: Sun, 02 Aug 2026 06:07:34 +0000
+Message-ID: <548333.patch.b08921be9af8@nixpkgs.nixlore.dev>
 In-Reply-To: <548333@nixpkgs.nixlore.dev>
 References: <548333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/be63548ec46229e8292a20738f754227c8c5ddbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/b08921be9af8d4681b24689069d14af006e6f343
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-27...7.1.2-28
+This hook is called in the fixupPhase via
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/docs/changelog/index.md
-(cherry picked from commit 465aa74425d28f11bcc285a0c45d078c38331639)
+```
+local output
+for output in $(getAllOutputNames); do
+  prefix="${!output}" runHook fixupOutput
+done
+```
+
+Without `__structuredAttrs`, `getAllOutputNames` returns the `output` array, in order.
+However, with `__structuredAttrs`, it returns the keys of the `output` associative array,
+which are no longer necessarily ordered in the same way.
+
+In the case of some packages (e.g. `mate-panel-with-applets`) this means that instead of
+`[ "out" "man" ]`, we process `[ "man" "out" ]`. Running the hook for `"man"` then sets
+`wrapGAppsHookHasRun` and no wrapping is done for `"out"`, which is what was really needed.
+
+Instead, keep track of whether the hook has run on a per-output basis. That way, the order
+does not matter and any executables that are spread around multiple outputs are wrapped.
+
+(cherry picked from commit a0ee89704420278abb4c28c7b974500b0d19d39c)
 ---
- pkgs/by-name/im/imagemagick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh        | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
-index 5f41fb32d203..20f5b0681ba1 100644
---- a/pkgs/by-name/im/imagemagick/package.nix
-+++ b/pkgs/by-name/im/imagemagick/package.nix
-@@ -88,13 +88,13 @@ in
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
+index 7487dabd5aad..ea3e81bfdf27 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
+@@ -42,11 +42,13 @@ wrapGApp() {
+     wrapProgram "$program" "${gappsWrapperArgs[@]}" "$@"
+ }
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-27";
-+  version = "7.1.2-28";
++declare -gA wrapGAppsHookHasRunForOutput
++
+ # Note: $gappsWrapperArgs still gets defined even if ${dontWrapGApps-} is set.
+ wrapGAppsHook() {
+-    # guard against running multiple times (e.g. due to propagation)
+-    [ -z "$wrapGAppsHookHasRun" ] || return 0
+-    wrapGAppsHookHasRun=1
++    # guard against running multiple times for the same output (e.g. due to propagation)
++    [ "${wrapGAppsHookHasRunForOutput["$output"]:-}" = 1 ] && return 0
++    wrapGAppsHookHasRunForOutput["$output"]=1
  
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-QCC2CO2zkhwlEWymwF739uSNuS7QCqqGIJnF/LtYzVc=";
-+    hash = "sha256-CO1FZJy3rAoyw8WSmXIzmTIjC3iHJc5JxmSNCVZ3TPo=";
-   };
- 
-   outputs = [
+     if [[ -z "${dontWrapGApps:-}" ]]; then
+         targetDirsThatExist=()
