@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospace: refactor to use finalAttrs
-Date: Sun, 02 Aug 2026 22:04:16 +0000
-Message-ID: <548481.c5160552972@nixpkgs.nixlore.dev>
-In-Reply-To: <548481@nixpkgs.nixlore.dev>
-References: <548481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 2.2.0 -> 2.2.1
+Date: Sun, 02 Aug 2026 22:04:44 +0000
+Message-ID: <548400.merged.1785708284@nixpkgs.nixlore.dev>
+In-Reply-To: <548400@nixpkgs.nixlore.dev>
+References: <548400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548481#issuecomment-5160552972
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548400
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto yes, LLM usage is disclosed by the `Assisted-by` footer.
+Merged into master as 1d06b40621156eaac66051f9e3b67576e21fd4db.
