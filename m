@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astc-encoder: 5.6.0 -> 5.7.0
+Subject: Re: [PATCH 0/1] vpxtool: 0.33.6 -> 0.33.8
 Date: Sun, 02 Aug 2026 19:20:04 +0000
-Message-ID: <547811.merged.1785698404@nixpkgs.nixlore.dev>
-In-Reply-To: <547811@nixpkgs.nixlore.dev>
-References: <547811@nixpkgs.nixlore.dev>
+Message-ID: <547812.merged.1785698404@nixpkgs.nixlore.dev>
+In-Reply-To: <547812@nixpkgs.nixlore.dev>
+References: <547812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547812
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c5eba9c070fb45a29e16095b8645166fce6c4d5.
+Merged into master as 668d1db0418f3dfbbede2e64bed3869de79e4ac3.
