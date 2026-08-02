@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "EmilCh" <EmilCh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sushi: patch to use host gjs, set strictDeps
-Date: Fri, 31 Jul 2026 20:41:56 +0000
-Message-ID: <526178.c5147277743@nixpkgs.nixlore.dev>
-In-Reply-To: <526178@nixpkgs.nixlore.dev>
-References: <526178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ONLYOFFICE DesktopEditors: updates
+Date: Sun, 02 Aug 2026 14:58:02 +0000
+Message-ID: <526315.c5158699891@nixpkgs.nixlore.dev>
+In-Reply-To: <526315@nixpkgs.nixlore.dev>
+References: <526315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526178#issuecomment-5147277743
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526315#issuecomment-5158699891
+X-GitHub-Login: EmilCh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #547893
+Why is it taking so long to merge this PR?
