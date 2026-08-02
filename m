@@ -1,50 +1,42 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.trezor: 0.20.0 -> 0.20.2
-Date: Sun, 02 Aug 2026 22:04:59 +0000
-Message-ID: <548595.patch.efabce55eaea@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] terramate: 0.17.1 -> 0.17.2
+Date: Sun, 02 Aug 2026 22:05:00 +0000
+Message-ID: <548595.patch.d359b87f406c@nixpkgs.nixlore.dev>
 In-Reply-To: <548595@nixpkgs.nixlore.dev>
 References: <548595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/efabce55eaeabb5476b80f2adc4870414353a5f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/d359b87f406ce467635d56bba2d5f415979d5bf0
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/trezor/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/te/terramate/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
-index 6b124472de72..cc6a730bc3da 100644
---- a/pkgs/development/python-modules/trezor/default.nix
-+++ b/pkgs/development/python-modules/trezor/default.nix
-@@ -3,7 +3,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  hatchling,
-+  flit-core,
-   pytestCheckHook,
-   pytest-random-order,
-   # dependencies
-@@ -30,15 +30,15 @@
+diff --git a/pkgs/by-name/te/terramate/package.nix b/pkgs/by-name/te/terramate/package.nix
+index 02fdbf1f698c..17d35e3375ad 100644
+--- a/pkgs/by-name/te/terramate/package.nix
++++ b/pkgs/by-name/te/terramate/package.nix
+@@ -7,16 +7,16 @@
  
- buildPythonPackage rec {
-   pname = "trezor";
--  version = "0.20.0";
-+  version = "0.20.2";
-   pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "terramate";
+-  version = "0.17.1";
++  version = "0.17.2";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-TAmOIDFbJxZnOr3vQCgi5xiRAVmMfAPyN0ndIBDuJQQ=";
-+    hash = "sha256-CrPOu0T+y1Mrd9WitAG1AYeh1wtyUabMLfVJTlL/31c=";
+   src = fetchFromGitHub {
+     owner = "terramate-io";
+     repo = "terramate";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-jdhOuaSFcq3bw9cX+IJN233x4o76shMfZQDmyUiTWO4=";
++    hash = "sha256-NoQLxvby0sUA/tcyfJUMuNQukfQINS+v1oJDS0+ehJ0=";
    };
  
--  build-system = [ hatchling ];
-+  build-system = [ flit-core ];
+-  vendorHash = "sha256-tjAsA8rxFE4zINc0Dpm2/5PpJ6BGYJiz059dBKCKsck=";
++  vendorHash = "sha256-vmweLyq9lr2V4ou2mzVnIaI8p63D9c0IVLKo8vYLm54=";
  
-   dependencies = [
-     click
+   # required for version info
+   nativeBuildInputs = [ git ];
