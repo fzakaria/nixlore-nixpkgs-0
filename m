@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.ktextaddons: 2.1.1 -> 2.1.2
-Date: Sun, 02 Aug 2026 07:18:46 +0000
-Message-ID: <548285.merged.1785655126@nixpkgs.nixlore.dev>
-In-Reply-To: <548285@nixpkgs.nixlore.dev>
-References: <548285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flclash: fix librust_api.so not found at runtime
+Date: Sun, 02 Aug 2026 07:23:24 +0000
+Message-ID: <548071.c5156184466@nixpkgs.nixlore.dev>
+In-Reply-To: <548071@nixpkgs.nixlore.dev>
+References: <548071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548285
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548071#issuecomment-5156184466
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ce9bf27330c422129f5a02922aaf743cbaf0cbf.
+What do you mean fix? Explain it in the topic of this pull request.
