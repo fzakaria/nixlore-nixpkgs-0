@@ -1,66 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.faust-cchardet: 2.1.20 -> 2.2.1
-Date: Sun, 02 Aug 2026 15:22:51 +0000
-Message-ID: <548451.patch.4899257e7aa0@nixpkgs.nixlore.dev>
-In-Reply-To: <548451@nixpkgs.nixlore.dev>
-References: <548451@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/lk-jwt-service:_update_configuration_opti?= =?utf-8?q?ons_to_align_with_upst=E2=80=A6?=
+Date: Sun, 02 Aug 2026 15:23:03 +0000
+Message-ID: <548367.rc3699503103@nixpkgs.nixlore.dev>
+In-Reply-To: <548367.patch.6bc4cc7845f3@nixpkgs.nixlore.dev>
+References: <548367@nixpkgs.nixlore.dev> <548367.patch.6bc4cc7845f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548451/commits/4899257e7aa0d85f97ee4eebdbcf29e077897962
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548367#discussion_r3699503103
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/faust-streaming/cChardet/compare/v2.1.20...v2.2.1
+> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
+> @@ -48,14 +114,11 @@ in
+> [...]
+> -        LIVEKIT_KEY_FILE = "/run/credentials/lk-jwt-service.service/livekit-secrets";
+> -      };
+> +
+> +      environment = cfg.environment;
+>  
+>        serviceConfig = {
+> -        LoadCredential = [ "livekit-secrets:${cfg.keyFile}" ];
+> +        EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
 
-Changelog: https://github.com/faust-streaming/cChardet/blob/v2.2.1/CHANGES.rst
----
- .../python-modules/faust-cchardet/default.nix   | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/development/python-modules/faust-cchardet/default.nix b/pkgs/development/python-modules/faust-cchardet/default.nix
-index 29ce8f863728..d0e6cd163a63 100644
---- a/pkgs/development/python-modules/faust-cchardet/default.nix
-+++ b/pkgs/development/python-modules/faust-cchardet/default.nix
-@@ -3,16 +3,14 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   cython,
--  packaging,
--  pkgconfig,
--  setuptools,
-+  meson-python,
-   pytestCheckHook,
-   python,
- }:
- 
- buildPythonPackage rec {
-   pname = "faust-cchardet";
--  version = "2.1.20";
-+  version = "2.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -20,19 +18,12 @@ buildPythonPackage rec {
-     repo = "cChardet";
-     tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-MeRX/g38c+q2jiTtEhUpaGYf+5tkhexRGuIG0PdUGvI=";
-+    hash = "sha256-m/wa41dhLFmRg20iAn1YkXVCIubp5bT4PI+YuUIK3Wc=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "packaging<26" packaging
--  '';
--
-   build-system = [
-     cython
--    packaging
--    pkgconfig
--    setuptools
-+    meson-python
-   ];
- 
-   postFixup = ''
+Does this actually do anything more than `EnvironmentFile = cfg.environmentFile`? Because I believe `lib.optional` returns `null` if the condition is false, therefore this doesn't do anything.
