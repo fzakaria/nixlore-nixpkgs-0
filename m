@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] dub-to-nix: fetch submodules for git dependencies
-Date: Sun, 02 Aug 2026 19:54:08 +0000
-Message-ID: <548537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dub-to-nix: fetch submodules for git dependencies
+Date: Sun, 02 Aug 2026 19:54:09 +0000
+Message-ID: <548514.c5160067902@nixpkgs.nixlore.dev>
+In-Reply-To: <548514@nixpkgs.nixlore.dev>
+References: <548514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548514#issuecomment-5160067902
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #548514.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/548537
-base-commit: 5c1494e18f36f22a15b6ef62169254fffc743c99
+Successfully created backport PR for `release-26.05`:
+- #548537
