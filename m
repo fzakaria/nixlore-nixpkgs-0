@@ -1,26 +1,42 @@
-From: "ManUtopiK" <ManUtopiK@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bifrost: init at 2.1.3
-Date: Sun, 02 Aug 2026 09:29:22 +0000
-Message-ID: <548274.c5156860548@nixpkgs.nixlore.dev>
-In-Reply-To: <548274@nixpkgs.nixlore.dev>
-References: <548274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] eclipse-mat: 1.15.0.20231206 -> 1.17.0.20260601; add darwin and aarch64-linux support
+Date: Sun, 02 Aug 2026 09:30:05 +0000
+Message-ID: <548368.c5156863996@nixpkgs.nixlore.dev>
+In-Reply-To: <548368@nixpkgs.nixlore.dev>
+References: <548368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548274#issuecomment-5156860548
-X-GitHub-Login: ManUtopiK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548368#issuecomment-5156863996
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @mio-19, thanks for flagging this rather than just landing it.
+## :white_check_mark: `nixpkgs-review` result
 
-You're right that we can't both use `pkgs/by-name/bi/bifrost`: the attribute name is globally unique, so it's a real conflict and not just a merge conflict.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-For context, the two projects are unrelated:
+Command: `nixpkgs-review pr 548368`
+Commit: [`4e317c6cae8f12c1ccf800488c02d4570febf149`](https://github.com/NixOS/nixpkgs/commit/4e317c6cae8f12c1ccf800488c02d4570febf149) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e317c6cae8f12c1ccf800488c02d4570febf149..pull/548368/head))
+Merge: [`3715a8d50e42143722c48d14d884f89c3f86ca61`](https://github.com/NixOS/nixpkgs/commit/3715a8d50e42143722c48d14d884f89c3f86ca61)
 
-- #521236 (opened May 17): [maximhq/bifrost](https://github.com/maximhq/bifrost), an OpenAI-compatible LLM gateway (Go daemon + a `services.bifrost` NixOS module). Main program is `bifrost-http`.
-- #548274 (this PR): [zacharee/Bifrost](https://github.com/zacharee/Bifrost), a Samsung firmware downloader (Compose desktop app). Main program is `Bifrost`.
+Triggered by @dfjay (41841630)
+Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/30741748097/attempts/1
 
-There's no written rule in `pkgs/README.md` for homonyms, but the usual outcome is that one package keeps the bare name and the other gets a qualified one. My suggestion would be to keep `bifrost` for #521236 because it's been open since May and is only waiting on a reviewer, and the upstream binary is literally named `bifrost`, and to rename this one to something like `bifrost-samsung`, keeping `pname = "bifrost"` so users still see the upstream name. Incidentally, your patches show `rootProject.name = "SamloaderKotlin"`, so `samloader-kotlin` might be an option too if upstream is a rename of that project.
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-That said, I don't want to claim the name unilaterally. If you'd rather have both disambiguated (`bifrost-gateway` and `bifrost-samsung`, leaving `bifrost` unused), I'm fine with that as well, it just means I'd also rename the NixOS module. Happy to go with whatever a committer prefers.
+- eclipse-mat
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- eclipse-mat
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- eclipse-mat
