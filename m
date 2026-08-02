@@ -1,17 +1,15 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbtree: init at 0.1.0
-Date: Sun, 02 Aug 2026 15:12:50 +0000
-Message-ID: <547836.r4838911532@nixpkgs.nixlore.dev>
-In-Reply-To: <547836@nixpkgs.nixlore.dev>
-References: <547836@nixpkgs.nixlore.dev>
+Subject: Re: lib60870: security issues < 2.4.1
+Date: Sun, 02 Aug 2026 15:13:43 +0000
+Message-ID: <547732.closed.1785683623@nixpkgs.nixlore.dev>
+In-Reply-To: <547732@nixpkgs.nixlore.dev>
+References: <547732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547836#pullrequestreview-4838911532
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547732
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
+Closed.
