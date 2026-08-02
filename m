@@ -1,19 +1,19 @@
-From: "attoknot" <attoknot@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 25.09.4 -> 26.08, fix build
-Date: Sun, 02 Aug 2026 02:09:38 +0000
-Message-ID: <545869.c5154595571@nixpkgs.nixlore.dev>
-In-Reply-To: <545869@nixpkgs.nixlore.dev>
-References: <545869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: build with gtk3, fix homepage
+Date: Sun, 02 Aug 2026 09:23:16 +0000
+Message-ID: <545943.r4837940335@nixpkgs.nixlore.dev>
+In-Reply-To: <545943@nixpkgs.nixlore.dev>
+References: <545943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545869#issuecomment-5154595571
-X-GitHub-Login: attoknot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545943#pullrequestreview-4837940335
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah. Looks like it is trying to download dev-dependencies. I will try to fix it. 
+Approved.
 
-Also, turns out anki on master is broken (irrelevant of my changes) for a similar (same?) reason.
+Looks good to me. Thanks!
 
-One thing I noticed is that `uv export --no-dev` is outputting 0 packages (both on the old version and master)
+Reviewed-by: smaret <smaret@users.noreply.github.com>
