@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] Merge branch 'staging-nixos' into test-merge-commit
-Date: Sun, 02 Aug 2026 00:20:57 +0000
-Message-ID: <548270.patch.b5b871fb0618@nixpkgs.nixlore.dev>
-In-Reply-To: <548270@nixpkgs.nixlore.dev>
-References: <548270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpnote: 1.26.7 -> 1.27.0
+Date: Sun, 02 Aug 2026 00:21:06 +0000
+Message-ID: <548236.c5154160863@nixpkgs.nixlore.dev>
+In-Reply-To: <548236@nixpkgs.nixlore.dev>
+References: <548236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548270/commits/b5b871fb0618d3f121fc9357e63de3349e0029ee
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548236#issuecomment-5154160863
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b5b871fb0618d3f121fc9357e63de3349e0029ee is a merge and has no patch of its own.]
+ @NixOS/nixpkgs-merge-bot merge
