@@ -1,54 +1,68 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ceph: fix
-Date: Sun, 02 Aug 2026 21:35:25 +0000
-Message-ID: <548582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.cython_0: fix version-related build error, cleanup
+Date: Sun, 02 Aug 2026 21:35:26 +0000
+Message-ID: <548582.patch.d837703765d5@nixpkgs.nixlore.dev>
+In-Reply-To: <548582@nixpkgs.nixlore.dev>
+References: <548582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548582/commits/d837703765d57342d19ebf195df47ce6a980d8da
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Fixes error:
 
-- **ceph-python: skip metadata check**
-- **python3Packages.cython_0: cleanup, fix**
-- **python3Packages.scipy: skip failing test on python 3.12**
-- **ceph: fix build**
+    Executing pythonMetadataCheckPhase
+    The 'cython' derivation has version '0.29.37.1' but .dist-info/METADATA specifies version '0.29.37'.
 
+The only upstream code is in `.github/workflows/`:
+https://github.com/cython/cython/compare/0.29.37...0.29.37.1
+But the `.1` cython upstream release is "broken" in this regard because it bumped
+the version but didn't udpate that file.
+
+Also use `finalAttrs` for better overridability.
 ---
+ pkgs/development/python-modules/cython/0.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/548582
-base-commit: 78c52f7d829a8bcaea32c1fc95588773fc6ce49b
+diff --git a/pkgs/development/python-modules/cython/0.nix b/pkgs/development/python-modules/cython/0.nix
+index 53d0847d1d90..547043168b75 100644
+--- a/pkgs/development/python-modules/cython/0.nix
++++ b/pkgs/development/python-modules/cython/0.nix
+@@ -32,9 +32,9 @@ let
+     "overflow_check_longlong"
+   ];
+ in
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "cython";
+-  version = "0.29.37.1";
++  version = "0.29.37";
+   pyproject = true;
+ 
+   # error: too few arguments to function '_PyLong_AsByteArray'
+@@ -43,8 +43,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "cython";
+     repo = "cython";
+-    tag = version;
+-    hash = "sha256-XsEy2NrG7hq+VXRCRbD4BRaBieU6mVoE0GT52L3mMhs=";
++    tag = finalAttrs.version;
++    hash = "sha256-8LQsfN0LjWvBcRyFNR66jilijGGswgbjrZ9xnOQTjjk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -98,9 +98,9 @@ buildPythonPackage rec {
+   setupHook = ./setup-hook.sh;
+ 
+   meta = {
+-    changelog = "https://github.com/cython/cython/blob/${version}/CHANGES.rst";
++    changelog = "https://github.com/cython/cython/blob/${finalAttrs.version}/CHANGES.rst";
+     description = "Optimising static compiler for both the Python programming language and the extended Cython programming language";
+     homepage = "https://cython.org";
+     license = lib.licenses.asl20;
+   };
+-}
++})
