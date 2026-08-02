@@ -1,37 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] redmine: Update rails to 7.2.3.2
-Date: Sun, 02 Aug 2026 19:53:23 +0000
-Message-ID: <547857.r4839579728@nixpkgs.nixlore.dev>
-In-Reply-To: <547857@nixpkgs.nixlore.dev>
-References: <547857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tmdbsimple: 2.9.6 -> 2.9.8
+Date: Sun, 02 Aug 2026 19:55:44 +0000
+Message-ID: <548042.merged.1785700544@nixpkgs.nixlore.dev>
+In-Reply-To: <548042@nixpkgs.nixlore.dev>
+References: <548042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547857#pullrequestreview-4839579728
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548042
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 547857 --additional-package redmine.tests`
-Commit: `b17bb7d10488acdd296d3871816e759d88d54104`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- redmine
-- redmine.tests.redmine.mysql
-- redmine.tests.redmine.pgsql
-- redmine.tests.redmine.restart
-- redmine.tests.redmine.sqlite3
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Merged into master as 3ba8530535d636f9ab711623d5e4aeda769b5be9.
