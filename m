@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dpaulat" <dpaulat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] supercell-wx: 0.5.3 -> 0.6.1
-Date: Sun, 02 Aug 2026 11:53:40 +0000
-Message-ID: <543607.rc3698915956@nixpkgs.nixlore.dev>
+Date: Sun, 02 Aug 2026 13:28:06 +0000
+Message-ID: <543607.rc3699173885@nixpkgs.nixlore.dev>
 In-Reply-To: <543607.rc3696578173@nixpkgs.nixlore.dev>
 References: <543607@nixpkgs.nixlore.dev> <543607.rc3696578173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543607#discussion_r3698915956
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543607#discussion_r3699173885
+X-GitHub-Login: dpaulat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    githubId = 2886605;
 > +  };
 
-could you squash the first and last commit, or reword the last commit title to `add email` instead of just `add`?
-
-https://github.com/user-attachments/assets/6e033784-be58-4c7f-8ef5-9d44093af109
+The first and last commits have been squashed. Let me know if you need anything else.
