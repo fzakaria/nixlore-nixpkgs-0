@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tk-safe: 26.2.4 -> 26.2.6
-Date: Sun, 02 Aug 2026 16:06:56 +0000
-Message-ID: <548469.patch.c56f2a0530b2@nixpkgs.nixlore.dev>
-In-Reply-To: <548469@nixpkgs.nixlore.dev>
-References: <548469@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_eternal-terminal:_6.2.11_=E2=86=92_7.0.0;_misce?= =?utf-8?q?llanious_upgrades?=
+Date: Sun, 02 Aug 2026 16:08:53 +0000
+Message-ID: <548459.c5159111694@nixpkgs.nixlore.dev>
+In-Reply-To: <548459@nixpkgs.nixlore.dev>
+References: <548459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548469/commits/c56f2a0530b2d22f015150408168dbceeab0359d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548459#issuecomment-5159111694
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tk/tk-safe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tk/tk-safe/package.nix b/pkgs/by-name/tk/tk-safe/package.nix
-index 58ffdea9a73e..e1d734158d4f 100644
---- a/pkgs/by-name/tk/tk-safe/package.nix
-+++ b/pkgs/by-name/tk/tk-safe/package.nix
-@@ -21,12 +21,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tk-safe";
--  version = "26.2.4";
--  revision = "28";
-+  version = "26.2.6";
-+  revision = "29";
- 
-   src = fetchurl {
-     url = "https://api.snapcraft.io/api/v1/snaps/download/rLNeIGEaag0TKFQLO0TxF3ARXg3rcTNx_${revision}.snap";
--    hash = "sha512-5C0J4WFrlBUCGnNhHfi4TrZmDnu/ws/+ATSP2LmoPRhmjoJkW0WFmkwMzaEkbsrunpyK2g5c3gGFvuVlHJwTFQ==";
-+    hash = "sha512-XvVXLmzopmzyIavLHcOItIe+wI9ACDTe/YOBYN7z8kAwA8Wlwf3Sz9eFQ2NZ6t25Am022uTI1WP8yi3Lt5fa7g==";
-   };
- 
-   desktopItems = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 548459`
+Commit: [`f4343cb2bfdce4f80b99a80952f874f4b5ed34ac`](https://github.com/NixOS/nixpkgs/commit/f4343cb2bfdce4f80b99a80952f874f4b5ed34ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f4343cb2bfdce4f80b99a80952f874f4b5ed34ac..pull/548459/head))
+Merge: [`4deddebc9929450f5d672f894177d2a9310ac5af`](https://github.com/NixOS/nixpkgs/commit/4deddebc9929450f5d672f894177d2a9310ac5af)
+
+Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/30755474081/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eternal-terminal
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eternal-terminal
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- eternal-terminal
