@@ -1,54 +1,49 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] gyroflow: add aarch64-darwin support; fix build; gyroflow-bin: drop
-Date: Sun, 02 Aug 2026 14:24:13 +0000
-Message-ID: <548433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gyroflow: pin to ffmpeg_7 to fix build
+Date: Sun, 02 Aug 2026 14:24:14 +0000
+Message-ID: <548433.patch.2fe4eb1f6171@nixpkgs.nixlore.dev>
+In-Reply-To: <548433@nixpkgs.nixlore.dev>
+References: <548433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548433/commits/2fe4eb1f61719c766a41e462eceb444e0e6a296d
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Adds gyroflow support for aarch64-darwin
-- Updates lens profiles in gyroflow v36 -> v41
-- Fixes gyroflow build on linux (ffmpeg 8 broke build)
-- Adds myself as maintainer since it was maintainerless
-- Modernizes the package & fixes issue breaking reproducibility
-- Drops gyroflow-bin since it no longer has any reason to exist. @Br1ght0ne you were the maintainer on gyroflow-bin, please let me know if you want to be added as maintainer here :)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548433
-base-commit: dea0d9eeca494734e596f3f4a813324d6af41265
+ pkgs/by-name/gy/gyroflow/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gy/gyroflow/package.nix b/pkgs/by-name/gy/gyroflow/package.nix
+index f3db838c18c9..a3c2661c9da7 100644
+--- a/pkgs/by-name/gy/gyroflow/package.nix
++++ b/pkgs/by-name/gy/gyroflow/package.nix
+@@ -10,7 +10,7 @@
+   qt6,
+   alsa-lib,
+   bash,
+-  ffmpeg,
++  ffmpeg_7,
+   mdk-sdk,
+   ocl-icd,
+   opencv,
+@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [
+     alsa-lib
+     bash
+-    ffmpeg
++    ffmpeg_7
+     mdk-sdk
+     ocl-icd
+     opencv
+@@ -85,7 +85,7 @@ rustPlatform.buildRustPackage rec {
+   # does not contain ffmpeg *headers*.  gyroflow assumes that it
+   # contains ffmpeg *libraries*, but builds fine as long as it is set
+   # with any value.
+-  env.FFMPEG_DIR = ffmpeg.dev;
++  env.FFMPEG_DIR = ffmpeg_7.dev;
+ 
+   # These variables are needed by gyroflow/build.rs.
+   # OPENCV_LINK_LIBS is based on the value in gyroflow/_scripts/common.just, with opencv_dnn added to fix linking.
