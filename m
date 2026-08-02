@@ -1,50 +1,24 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-pass-cli: 2.2.3 -> 2.2.4
-Date: Sun, 02 Aug 2026 16:36:39 +0000
-Message-ID: <548475.patch.1ff04d5701d0@nixpkgs.nixlore.dev>
-In-Reply-To: <548475@nixpkgs.nixlore.dev>
-References: <548475@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_[Backport_release-26.05]_h2o:_2.3.0-rolling-2026-06?= =?utf-8?q?-29_=E2=86=92_2.3.0-rolling-2026-07-31?=
+Date: Sun, 02 Aug 2026 16:37:03 +0000
+Message-ID: <548476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548475/commits/1ff04d5701d08e1554baca34046f01ffd0c741d6
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548476
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-pass-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #546029.
 
-diff --git a/pkgs/by-name/pr/proton-pass-cli/package.nix b/pkgs/by-name/pr/proton-pass-cli/package.nix
-index 07bbf6f3450b..c6c3e429f89b 100644
---- a/pkgs/by-name/pr/proton-pass-cli/package.nix
-+++ b/pkgs/by-name/pr/proton-pass-cli/package.nix
-@@ -15,7 +15,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "proton-pass-cli";
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -57,15 +57,15 @@ stdenv.mkDerivation (finalAttrs: {
-     sources = {
-       "aarch64-darwin" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-macos-aarch64";
--        hash = "sha256-gxjlrznYmXgCFOxixtHCz9x2KLsgNtuo9yr3TJpjxzI=";
-+        hash = "sha256-DtXcwCVpaep0OPkFMO3vLJYNwfBtCl6jnVaj4cMSWSQ=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-linux-aarch64";
--        hash = "sha256-NdBabzetuIJEbu81Rfg3hUVEw8BJ2A3Who/i08/qwMs=";
-+        hash = "sha256-aqipkzdJwZYIpzZYNpuBM0Qbb/7T6DrGzz8yuYUbn6Y=";
-       };
-       "x86_64-linux" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-linux-x86_64";
--        hash = "sha256-cYjwKnweeahg9xZq0sNPei5slhJltwZ34nBPIW3Rdtk=";
-+        hash = "sha256-nVDLhgTjx67gvdKfzs9Glu0yWRNKbBfkuK2t/eF9e7Y=";
-       };
-     };
-     updateScript = writeShellScript "update-proton-pass-cli" ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548476
+base-commit: f954e18fab3ce6bb12223d871892c1594015abe3
