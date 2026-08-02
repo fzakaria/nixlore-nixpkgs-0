@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] .github: avoid full checkout on backport
-Date: Sun, 02 Aug 2026 17:55:19 +0000
-Message-ID: <548494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github: avoid full checkout on backport
+Date: Sun, 02 Aug 2026 17:55:20 +0000
+Message-ID: <548494.patch.c8187c1719f2@nixpkgs.nixlore.dev>
+In-Reply-To: <548494@nixpkgs.nixlore.dev>
+References: <548494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548494/commits/c8187c1719f266c0d5074b79f7b18201efa8a0e0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #547594.
+The backport action should work with a sparse tree, so materializing all
+files is just wasteful.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Since total time allocated for backport jobs is just 3 mins, sometimes a
+slow worktree checkout consumes a good chunk of it and pushes the job to
+timeout, resulting in missed backport. See for example:
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/NixOS/nixpkgs/actions/runs/30587897004/job/91023481883
+(cherry picked from commit 830255b283cd4ba6a4a81b74891cedc40763d7c1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548494
-base-commit: 96adf676da5dc5f9b6bc8058cce88693729ede34
+ .github/workflows/backport.yml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index 5805401b08c7..ba5c06452664 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -39,6 +39,8 @@ jobs:
+       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+         with:
+           ref: ${{ github.event.pull_request.head.sha }}
++          # Avoid materializing full nixpkgs tree
++          sparse-checkout: .
+           token: ${{ steps.app-token.outputs.token }}
+           persist-credentials: true
+ 
