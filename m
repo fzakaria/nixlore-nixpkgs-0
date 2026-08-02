@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cocci-syntax: init at 0-unstable-2025-03-19
-Date: Sun, 02 Aug 2026 21:23:15 +0000
-Message-ID: <548508.merged.1785705795@nixpkgs.nixlore.dev>
-In-Reply-To: <548508@nixpkgs.nixlore.dev>
-References: <548508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 2.2.0 -> 2.2.1
+Date: Sun, 02 Aug 2026 21:24:43 +0000
+Message-ID: <548400.r4839736458@nixpkgs.nixlore.dev>
+In-Reply-To: <548400@nixpkgs.nixlore.dev>
+References: <548400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548508
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548400#pullrequestreview-4839736458
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98776996ea993948e4e3bd18eca9897ac65160b1.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
