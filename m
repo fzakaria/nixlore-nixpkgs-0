@@ -1,194 +1,86 @@
 From: "dfjay" <mail@dfjay.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] eclipse-mat: add darwin and aarch64-linux support
-Date: Sun, 02 Aug 2026 09:22:54 +0000
-Message-ID: <548368.patch.cb1180830331@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] eclipse-mat: add update script
+Date: Sun, 02 Aug 2026 09:22:55 +0000
+Message-ID: <548368.patch.0d252b11b372@nixpkgs.nixlore.dev>
 In-Reply-To: <548368@nixpkgs.nixlore.dev>
 References: <548368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548368/commits/cb1180830331fba94116f10097df247c8c6645b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548368/commits/0d252b11b3726d5274e70d8d511bb2bca732f303
 X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream publishes archives for both. x86_64-darwin is left out,
-Nixpkgs 26.11 no longer supports it.
-
-The macOS .app is notarized, so skip the fixup steps that would
-invalidate its signature.
+There is one hash per platform, so nix-update-script would only refresh
+the one for the system the update bot runs on.
 
 Assisted-by: Claude Code (claude-opus-5)
 ---
- pkgs/by-name/ec/eclipse-mat/package.nix | 123 ++++++++++++++++--------
- 1 file changed, 83 insertions(+), 40 deletions(-)
+ pkgs/by-name/ec/eclipse-mat/package.nix |  2 ++
+ pkgs/by-name/ec/eclipse-mat/update.sh   | 43 +++++++++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+ create mode 100755 pkgs/by-name/ec/eclipse-mat/update.sh
 
 diff --git a/pkgs/by-name/ec/eclipse-mat/package.nix b/pkgs/by-name/ec/eclipse-mat/package.nix
-index 53f6ad5a4954..4f65bb8dc115 100644
+index 4f65bb8dc115..0358119b0c2a 100644
 --- a/pkgs/by-name/ec/eclipse-mat/package.nix
 +++ b/pkgs/by-name/ec/eclipse-mat/package.nix
-@@ -19,6 +19,24 @@ stdenvNoCC.mkDerivation (
-   finalAttrs:
-   let
-     baseVersion = lib.versions.pad 3 finalAttrs.version;
-+
-+    sources = {
-+      x86_64-linux = {
-+        suffix = "linux.gtk.x86_64";
-+        hash = "sha256-4eqAp5hNQR5MTX37qwktqSVfe3ctaBolamEEm8yIN2c=";
-+      };
-+      aarch64-linux = {
-+        suffix = "linux.gtk.aarch64";
-+        hash = "sha256-MJUome0KjXjmjROTTnDbSTSnDKiUGHt6LAZY1giXmQ0=";
-+      };
-+      aarch64-darwin = {
-+        suffix = "macosx.cocoa.aarch64";
-+        hash = "sha256-Of/BJTaxD6x0+aNDKeod1RVWG86XFBmk8qdbU/p73qQ=";
-+      };
-+    };
-+
-+    inherit (stdenvNoCC.hostPlatform) system;
-+    source = sources.${system} or (throw "Unsupported system: ${system}");
-   in
-   {
-     pname = "eclipse-mat";
-@@ -29,27 +47,36 @@ stdenvNoCC.mkDerivation (
+@@ -140,6 +140,8 @@ stdenvNoCC.mkDerivation (
+           runHook postInstall
+         '';
  
-     src = fetchurl {
-       urls = [
--        "https://ftp.halifax.rwth-aachen.de/eclipse/mat/${baseVersion}/rcp/MemoryAnalyzer-${finalAttrs.version}-linux.gtk.x86_64.zip"
--        "https://download.eclipse.org/mat/${baseVersion}/rcp/MemoryAnalyzer-${finalAttrs.version}-linux.gtk.x86_64.zip"
-+        "https://ftp.halifax.rwth-aachen.de/eclipse/mat/${baseVersion}/rcp/MemoryAnalyzer-${finalAttrs.version}-${source.suffix}.zip"
-+        "https://download.eclipse.org/mat/${baseVersion}/rcp/MemoryAnalyzer-${finalAttrs.version}-${source.suffix}.zip"
-       ];
--      hash = "sha256-4eqAp5hNQR5MTX37qwktqSVfe3ctaBolamEEm8yIN2c=";
-+      inherit (source) hash;
-     };
- 
-     sourceRoot = ".";
- 
-     nativeBuildInputs = [
--      copyDesktopItems
--      glib
-       makeWrapper
-       unzip
-+    ]
-+    ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+      copyDesktopItems
-+      glib
-     ];
- 
--    buildInputs = [
-+    buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-       gsettings-desktop-schemas
-       gtk3
-     ];
- 
--    desktopItems = [
-+    # Keep the .app's notarized upstream signature valid
-+    dontPatchShebangs = stdenvNoCC.hostPlatform.isDarwin;
++    passthru.updateScript = ./update.sh;
 +
-+    # The bundle ships JNA natives for every OS, so auditTmpdir finds Linux ELF
-+    # objects and calls patchelf, which does not exist on Darwin.
-+    noAuditTmpdir = stdenvNoCC.hostPlatform.isDarwin;
-+
-+    desktopItems = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-       (makeDesktopItem {
-         name = "eclipse-mat";
-         exec = "eclipse-mat";
-@@ -64,38 +91,54 @@ stdenvNoCC.mkDerivation (
-       })
-     ];
- 
--    installPhase = ''
--      runHook preInstall
--
--      mkdir -p $out
--      cp -r mat $out/mat
--
--      patchelf --set-interpreter ${bintools.dynamicLinker} $out/mat/MemoryAnalyzer
--
--      # Pass -configuration so that settings are written to ~/.eclipse-mat/<version>
--      # instead of the read-only store path.
--      makeWrapper $out/mat/MemoryAnalyzer $out/bin/eclipse-mat \
--        --prefix PATH : ${lib.makeBinPath [ jdk ]} \
--        --set JAVA_HOME ${jdk.home} \
--        --prefix LD_LIBRARY_PATH : ${
--          lib.makeLibraryPath [
--            glib
--            gtk3
--            libxtst
--            webkitgtk_4_1
--          ]
--        } \
--        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
--        --add-flags "-configuration \$HOME/.eclipse-mat/${finalAttrs.version}/configuration"
--
--      unzip -j -q mat/plugins/org.eclipse.mat.ui.rcp_*.jar "icons/memory_analyzer_*.png" -d icons
--      for size in 32 48 64 128 256; do
--        install -Dm444 icons/memory_analyzer_$size.png \
--          $out/share/icons/hicolor/''${size}x''${size}/apps/eclipse-mat.png
--      done
--
--      runHook postInstall
--    '';
-+    installPhase =
-+      if stdenvNoCC.hostPlatform.isDarwin then
-+        ''
-+          runHook preInstall
-+
-+          mkdir -p $out/Applications
-+          cp -R MemoryAnalyzer.app $out/Applications/
-+
-+          makeWrapper $out/Applications/MemoryAnalyzer.app/Contents/MacOS/MemoryAnalyzer $out/bin/eclipse-mat \
-+            --prefix PATH : ${lib.makeBinPath [ jdk ]} \
-+            --set JAVA_HOME ${jdk.home} \
-+            --add-flags "-configuration \$HOME/.eclipse-mat/${finalAttrs.version}/configuration"
-+
-+          runHook postInstall
-+        ''
-+      else
-+        ''
-+          runHook preInstall
-+
-+          mkdir -p $out
-+          cp -r mat $out/mat
-+
-+          patchelf --set-interpreter ${bintools.dynamicLinker} $out/mat/MemoryAnalyzer
-+
-+          # Pass -configuration so that settings are written to ~/.eclipse-mat/<version>
-+          # instead of the read-only store path.
-+          makeWrapper $out/mat/MemoryAnalyzer $out/bin/eclipse-mat \
-+            --prefix PATH : ${lib.makeBinPath [ jdk ]} \
-+            --set JAVA_HOME ${jdk.home} \
-+            --prefix LD_LIBRARY_PATH : ${
-+              lib.makeLibraryPath [
-+                glib
-+                gtk3
-+                libxtst
-+                webkitgtk_4_1
-+              ]
-+            } \
-+            --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
-+            --add-flags "-configuration \$HOME/.eclipse-mat/${finalAttrs.version}/configuration"
-+
-+          unzip -j -q mat/plugins/org.eclipse.mat.ui.rcp_*.jar "icons/memory_analyzer_*.png" -d icons
-+          for size in 32 48 64 128 256; do
-+            install -Dm444 icons/memory_analyzer_$size.png \
-+              $out/share/icons/hicolor/''${size}x''${size}/apps/eclipse-mat.png
-+          done
-+
-+          runHook postInstall
-+        '';
- 
      meta = {
        description = "Fast and feature-rich Java heap analyzer";
-@@ -116,7 +159,7 @@ stdenvNoCC.mkDerivation (
-       license = lib.licenses.epl20;
-       mainProgram = "eclipse-mat";
-       maintainers = [ lib.maintainers.ktor ];
--      platforms = [ "x86_64-linux" ];
-+      platforms = lib.attrNames sources;
-     };
-   }
- )
+       longDescription = ''
+diff --git a/pkgs/by-name/ec/eclipse-mat/update.sh b/pkgs/by-name/ec/eclipse-mat/update.sh
+new file mode 100755
+index 000000000000..274c14b78791
+--- /dev/null
++++ b/pkgs/by-name/ec/eclipse-mat/update.sh
+@@ -0,0 +1,43 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -I nixpkgs=./. -i bash -p bash curl gnused coreutils common-updater-scripts
++
++set -euo pipefail
++
++BASEDIR="$(dirname "$(readlink -f "$0")")/../../../.."
++MIRROR="https://ftp.halifax.rwth-aachen.de/eclipse/mat"
++
++baseVersion=$(curl -sL "$MIRROR/" |
++    sed -n 's/.*href="\([0-9]\+\.[0-9]\+\.[0-9]\+\)\/".*/\1/p' |
++    sort -V | tail -1)
++
++latestVersion=$(curl -sL "$MIRROR/$baseVersion/rcp/" |
++    sed -n 's/.*href="MemoryAnalyzer-\([0-9.]\+\)-linux\.gtk\.x86_64\.zip".*/\1/p' |
++    sort -V | tail -1)
++
++currentVersion=$(nix-instantiate --eval -E "with import $BASEDIR {}; lib.getVersion eclipse-mat" | tr -d '"')
++
++echo "latest  version: $latestVersion"
++echo "current version: $currentVersion"
++
++if [[ -z "$latestVersion" ]]; then
++    echo "could not determine the latest version" >&2
++    exit 1
++fi
++
++if [[ "$latestVersion" == "$currentVersion" ]]; then
++    echo "package is up-to-date"
++    exit 0
++fi
++
++for target in \
++    "x86_64-linux:linux.gtk.x86_64" \
++    "aarch64-linux:linux.gtk.aarch64" \
++    "aarch64-darwin:macosx.cocoa.aarch64"; do
++    nixSystem="${target%%:*}"
++    suffix="${target#*:}"
++
++    prefetch=$(nix-prefetch-url "$MIRROR/$baseVersion/rcp/MemoryAnalyzer-$latestVersion-$suffix.zip")
++    hash=$(nix-hash --type sha256 --to-sri "$prefetch")
++
++    (cd "$BASEDIR" && update-source-version eclipse-mat "$latestVersion" "$hash" --system="$nixSystem" --ignore-same-version)
++done
