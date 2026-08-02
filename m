@@ -1,12 +1,12 @@
 From: "staticdev" <staticdev-support@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.django-db-geventpool: init at 4.0.8
-Date: Sun, 02 Aug 2026 19:35:40 +0000
-Message-ID: <548530.patch.ac83c85faff5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] dispatcharr: init at 0.28.2
+Date: Sun, 02 Aug 2026 19:35:41 +0000
+Message-ID: <548530.patch.4920b1f507b3@nixpkgs.nixlore.dev>
 In-Reply-To: <548530@nixpkgs.nixlore.dev>
 References: <548530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530/commits/ac83c85faff5559121626c7cde35f5d8689b0293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530/commits/4920b1f507b33c653c6dc3820a6ef7fc88af25cc
 X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,65 +14,201 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Sisyphus (OhMyOpenCode / Kimi K2.7-code)
 ---
- .../django-db-geventpool/default.nix          | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-db-geventpool/default.nix
+ pkgs/by-name/di/dispatcharr/package.nix | 188 ++++++++++++++++++++++++
+ 1 file changed, 188 insertions(+)
+ create mode 100644 pkgs/by-name/di/dispatcharr/package.nix
 
-diff --git a/pkgs/development/python-modules/django-db-geventpool/default.nix b/pkgs/development/python-modules/django-db-geventpool/default.nix
+diff --git a/pkgs/by-name/di/dispatcharr/package.nix b/pkgs/by-name/di/dispatcharr/package.nix
 new file mode 100644
-index 000000000000..05b038cc8cda
+index 000000000000..04288a83641d
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-db-geventpool/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/by-name/di/dispatcharr/package.nix
+@@ -0,0 +1,188 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  hatchling,
-+  django,
-+  psycopg,
-+  gevent,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  jq,
++  makeWrapper,
++  moreutils,
++  nodejs,
++  npmHooks,
++  python3Packages,
++  ffmpeg,
++  streamlink,
++  uwsgi,
++  vlc,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "django-db-geventpool";
-+  version = "4.0.8";
-+  pyproject = true;
++let
++  python = python3Packages.python.override {
++    self = python;
++    packageOverrides = final: prev: {
++      django = prev.django_6;
++    };
++  };
++  pythonPackages = python.pkgs;
++in
 +
-+  src = fetchPypi {
-+    pname = "django_db_geventpool";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-jqEA5IFRUnL3bHf03zuzQBzoOMl1SXgtDTD6+ZDQy/Q=";
++pythonPackages.buildPythonApplication (finalAttrs: {
++  pname = "dispatcharr";
++  version = "0.28.2";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Dispatcharr";
++    repo = "Dispatcharr";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-rO3ZltWG29/fxFNiWzZP18yAMSUewm43mThQireTbtI=";
 +  };
 +
-+  build-system = [ hatchling ];
++  npmRoot = "frontend";
 +
-+  dependencies = [
-+    django
-+    psycopg
-+    gevent
++  # mpegts.js depends on webworkify-webpack through a GitHub shorthand
++  # (`github:xqq/webworkify-webpack`). fetchNpmDeps cannot correctly handle git
++  # deps without a lockfile, so replace the lockfile entry with the equivalent
++  # GitHub tarball before the npm deps are fetched.
++  postPatch = ''
++    lockfile=frontend/package-lock.json
++    if [ ! -f "$lockfile" ]; then
++      lockfile=package-lock.json
++    fi
++    ${lib.getExe jq} '
++      .packages["node_modules/webworkify-webpack"] |= {
++        version: "2.1.5",
++        resolved: "https://codeload.github.com/xqq/webworkify-webpack/tar.gz/24d1e719b4a6cac37a518b2bb10fe124527ef4ef",
++        integrity: "sha512-DPqNW8CSRNB+5wfoia6e63A04AuOnkFPsBZMtEB2TMbQbBDcmrsBgwmppiCZZlvl1ve9i2p6f9ivCMtkz8q87A==",
++        license: "MIT"
++      }
++      | .packages["node_modules/mpegts.js"].dependencies["webworkify-webpack"] = "2.1.5"
++    ' "$lockfile" | sponge "$lockfile"
++  '';
++
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) src postPatch;
++    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
++    fetcherVersion = 2;
++    nativeBuildInputs = [ moreutils ];
++    hash = "sha256-cg/85fmhjSKk9j5LiQXGiK9hJpNfFVygxi3gBTu501Y=";
++  };
++
++  makeCacheWritable = true;
++
++  nativeBuildInputs = [
++    jq
++    makeWrapper
++    moreutils
++    nodejs
++    npmHooks.npmConfigHook
 +  ];
 +
-+  pythonImportsCheck = [ "django_db_geventpool" ];
++  preBuild = ''
++    pushd frontend
++    npm run build
++    popd
++  '';
++
++  build-system = with pythonPackages; [
++    hatchling
++  ];
++
++  dependencies = with pythonPackages; [
++    celery
++    channels
++    channels-redis
++    daphne
++    django
++    django-celery-beat
++    django-cors-headers
++    django-db-geventpool
++    django-filter
++    django-redis
++    djangorestframework
++    djangorestframework-simplejwt
++    drf-spectacular
++    gevent
++    lxml
++    m3u8
++    packaging
++    pillow
++    psutil
++    psycopg
++    python-vlc
++    pytz
++    rapidfuzz
++    regex
++    requests
++    sentence-transformers
++    torch
++    tzlocal
++    yt-dlp
++  ];
++
++  pythonRemoveDeps = [
++    # streamlink and uwsgi are runtime command-line tools, not Python imports
++    "streamlink"
++    "uwsgi"
++  ];
++
++  pythonRelaxDeps = [
++    "channels"
++    "channels-redis"
++    "django"
++    "django-celery-beat"
++    "django-cors-headers"
++    "djangorestframework-simplejwt"
++    "drf-spectacular"
++    "gevent"
++    "lxml"
++    "psutil"
++    "rapidfuzz"
++    "requests"
++    "sentence-transformers"
++    "torch"
++  ];
++
++  postInstall = ''
++    # The frontend dist is served by Django from BASE_DIR / "frontend/dist".
++    # BASE_DIR resolves to the site-packages directory that holds dispatcharr/,
++    # apps/, and core/, so install the built assets next to them.
++    mkdir -p $out/${pythonPackages.python.sitePackages}/frontend
++    cp -r frontend/dist $out/${pythonPackages.python.sitePackages}/frontend/
++
++    # manage.py and version.py live at the repo root and are not included in
++    # the wheel. Install them at the site-packages root so they can be found at
++    # runtime and so running manage.py does not put dispatcharr/ on sys.path.
++    cp manage.py version.py $out/${pythonPackages.python.sitePackages}/
++    chmod +x $out/${pythonPackages.python.sitePackages}/manage.py
++
++    # Provide a manage.py wrapper that exposes the runtime command-line tools.
++    makeWrapper $out/${pythonPackages.python.sitePackages}/manage.py $out/bin/dispatcharr-manage \
++      --prefix PATH : "$out/bin:${
++        lib.makeBinPath [
++          ffmpeg
++          streamlink
++          uwsgi
++          vlc
++        ]
++      }" \
++      --prefix PYTHONPATH : "$PYTHONPATH"
++  '';
++
++  pythonImportsCheck = [
++    "dispatcharr"
++    "apps"
++    "core"
++  ];
 +
 +  meta = {
-+    description = "Another DB pool using gevent for PostgreSQL DB";
-+    homepage = "https://github.com/jneight/django-db-geventpool";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ staticdev ];
++    description = "IPTV stream, M3U/EPG, and HDHomeRun management companion";
++    homepage = "https://github.com/Dispatcharr/Dispatcharr";
++    changelog = "https://github.com/Dispatcharr/Dispatcharr/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [
++      diogotcorreia
++      staticdev
++    ];
++    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df6b03ec5ba0..0cae72824f4b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4543,6 +4543,8 @@ self: super: with self; {
- 
-   django-currentuser = callPackage ../development/python-modules/django-currentuser { };
- 
-+  django-db-geventpool = callPackage ../development/python-modules/django-db-geventpool { };
-+
-   django-dbbackup = callPackage ../development/python-modules/django-dbbackup { };
- 
-   django-debug-toolbar = callPackage ../development/python-modules/django-debug-toolbar { };
