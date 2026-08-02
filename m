@@ -1,51 +1,32 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/83] audit: 4.1.4 -> 4.2
-Date: Sun, 02 Aug 2026 06:07:25 +0000
-Message-ID: <548333.patch.a734bf826cf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/83] javaPackages.compiler.openjdk21: 21.0.12+2 -> 21.0.12+8
+Date: Sun, 02 Aug 2026 06:07:26 +0000
+Message-ID: <548333.patch.27d055804421@nixpkgs.nixlore.dev>
 In-Reply-To: <548333@nixpkgs.nixlore.dev>
 References: <548333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/a734bf826cf6cb313fb295bba05aa9e4c76a284d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333/commits/27d055804421e2ac9ed9dcdda88abcb5b8803261
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/linux-audit/audit-userspace/releases/tag/v4.2
-Diff: https://github.com/linux-audit/audit-userspace/compare/v4.1.4...v4.2
-
-(cherry picked from commit 2dc0d42192388dff951eed8d89d427471c599668)
+(cherry picked from commit aa7a3b1c68b1992f1541d950a5b9490af73b327d)
 ---
- pkgs/by-name/au/audit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/openjdk/21/source.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
-index 3b2389e7843c..657e74647d6f 100644
---- a/pkgs/by-name/au/audit/package.nix
-+++ b/pkgs/by-name/au/audit/package.nix
-@@ -30,13 +30,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "audit";
--  version = "4.1.4";
-+  version = "4.2";
- 
-   src = fetchFromGitHub {
-     owner = "linux-audit";
-     repo = "audit-userspace";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GdJ9nzlDAdOazOHH/YWuEoELrJh+G5ZJUKwIqAKAzpo=";
-+    hash = "sha256-poldhsF+ccutCxK7KE/gYpxa1x3wUQJWoCwU6pGFj6A=";
-   };
- 
-   postPatch = ''
-@@ -165,7 +165,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     homepage = "https://people.redhat.com/sgrubb/audit/";
-     description = "Audit Library";
--    changelog = "https://github.com/linux-audit/audit-userspace/releases/tag/v4.1.2";
-+    changelog = "https://github.com/linux-audit/audit-userspace/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ grimmauld ];
-     teams = [ lib.teams.security-review ];
+diff --git a/pkgs/development/compilers/openjdk/21/source.json b/pkgs/development/compilers/openjdk/21/source.json
+index e394396960d8..6e896ae41dfe 100644
+--- a/pkgs/development/compilers/openjdk/21/source.json
++++ b/pkgs/development/compilers/openjdk/21/source.json
+@@ -1,6 +1,6 @@
+ {
+-  "hash": "sha256-5QWicPXWUyP1VkmTDIOjIgu9NXkB27nvtgUbrL+mSxg=",
++  "hash": "sha256-XxD5Tn5dMwirOoESCsza1dPvcgMF795Uh8YgaGUli1g=",
+   "owner": "openjdk",
+   "repo": "jdk21u",
+-  "rev": "refs/tags/jdk-21.0.12+2"
++  "rev": "refs/tags/jdk-21.0.12+8"
+ }
