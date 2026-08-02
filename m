@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goshs: 2.1.4 -> 2.1.5, fix security issues
-Date: Sun, 02 Aug 2026 21:10:56 +0000
-Message-ID: <548555.merged.1785705056@nixpkgs.nixlore.dev>
-In-Reply-To: <548555@nixpkgs.nixlore.dev>
-References: <548555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tk-safe: 26.2.4 -> 26.2.6
+Date: Sun, 02 Aug 2026 21:13:26 +0000
+Message-ID: <548469.merged.1785705206@nixpkgs.nixlore.dev>
+In-Reply-To: <548469@nixpkgs.nixlore.dev>
+References: <548469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548555
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548469
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 792c0803cade9f3f40411c22333baf0cc1211953.
+Merged into master as 8042a69495e5019d40c41fdbaacfbb75422ad2ab.
