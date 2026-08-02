@@ -1,44 +1,36 @@
-From: "dramforever" <dramforever@live.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] nixos/tests/predictable-interface-names: Fix systemd reference
-Date: Sun, 02 Aug 2026 22:04:39 +0000
-Message-ID: <548595.patch.60be170a3a66@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.apex: fix build
+Date: Sun, 02 Aug 2026 22:04:40 +0000
+Message-ID: <548595.patch.f7f95d1b3326@nixpkgs.nixlore.dev>
 In-Reply-To: <548595@nixpkgs.nixlore.dev>
 References: <548595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/60be170a3a6693186e1472d594188147c2fa7dc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/f7f95d1b33264890ad57c53e0db9d179881b2534
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgs.systemd does not respect config.systemd.package and
-config.boot.initrd.systemd.package overrides. Fix references to the
-systemd package to ensure that the udevadm used is copied into the
-initrd.
 ---
- nixos/tests/predictable-interface-names.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/apex/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/tests/predictable-interface-names.nix b/nixos/tests/predictable-interface-names.nix
-index 6282c433bae7..f1f0f80fea0e 100644
---- a/nixos/tests/predictable-interface-names.nix
-+++ b/nixos/tests/predictable-interface-names.nix
-@@ -43,10 +43,15 @@ pkgs.lib.listToAttrs (
-         meta = { };
+diff --git a/pkgs/development/python-modules/apex/default.nix b/pkgs/development/python-modules/apex/default.nix
+index 75dc021a58f1..3e090f5b433e 100644
+--- a/pkgs/development/python-modules/apex/default.nix
++++ b/pkgs/development/python-modules/apex/default.nix
+@@ -75,6 +75,13 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+         --replace-fail \
+           "lerp(" \
+           "apex_lerp("
++    ''
++    # Upstream hardcodes `version="0.1"` in setup.py, which fails the metadata check
++    + ''
++      substituteInPlace setup.py \
++        --replace-fail \
++          'version="0.1",' \
++          'version="${finalAttrs.version}",'
+     '';
  
-         nodes.machine =
--          { pkgs, lib, ... }:
-+          {
-+            config,
-+            pkgs,
-+            lib,
-+            ...
-+          }:
-           let
-             script = ''
--              ${lib.getExe' pkgs.systemd "udevadm"} settle --timeout=180
-+              ${lib.getExe' config.boot.initrd.systemd.package "udevadm"} settle --timeout=180
-               ip link
-               if ${lib.optionalString predictable "!"} ip link show eth0; then
-                 echo Success
+   env = {
