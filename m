@@ -1,17 +1,30 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sable-desktop: init at 1.21
-Date: Sun, 02 Aug 2026 20:56:37 +0000
-Message-ID: <548099.c5160304156@nixpkgs.nixlore.dev>
-In-Reply-To: <548099@nixpkgs.nixlore.dev>
-References: <548099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustical: 0.14.0 -> 0.14.1
+Date: Sun, 02 Aug 2026 20:56:57 +0000
+Message-ID: <548526.c5160305346@nixpkgs.nixlore.dev>
+In-Reply-To: <548526@nixpkgs.nixlore.dev>
+References: <548526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548099#issuecomment-5160304156
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548526#issuecomment-5160305346
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Im sure you know, but when you are ready for this to be reviewed by me and others, just un-draft it. 
+@poperigby wants to merge this PR.
 
-Also, commits need to be squashed. One commit for adding yourself to the maintainers list, and then one commit for the package itself. So effectively you need to squash every commit after the second one into the second one.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: poperigby is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: poperigby is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
