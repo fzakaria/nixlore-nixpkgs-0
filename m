@@ -1,51 +1,55 @@
-From: "0xgsvs" <0xgsvs@users.noreply.github.com>
+From: "Venkat-Sundaraneedi" <venkat.subrahmanyam.34@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oxfmt: 0.59.0 -> 0.61.0
-Date: Sun, 02 Aug 2026 11:42:56 +0000
-Message-ID: <548394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oxfmt: 0.59.0 -> 0.61.0
+Date: Sun, 02 Aug 2026 11:42:57 +0000
+Message-ID: <548394.patch.089dfce09ce5@nixpkgs.nixlore.dev>
+In-Reply-To: <548394@nixpkgs.nixlore.dev>
+References: <548394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548394/commits/089dfce09ce5d6b099cb1a7029c91692d42a29f3
 X-GitHub-Login: 0xgsvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/oxc-project/oxc/compare/oxfmt_v0.59.0...oxfmt_v0.61.0
+Diff: https://github.com/oxc-project/oxc/compare/oxfmt_v0.61.0...oxfmt_v0.61.0
 
 Changelog: https://github.com/oxc-project/oxc/blob/oxfmt_v0.61.0/apps/oxfmt/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548394
-base-commit: b5a865a8a4069922f4cf60b8a1f4e1138e8062e7
+ pkgs/by-name/ox/oxfmt/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ox/oxfmt/package.nix b/pkgs/by-name/ox/oxfmt/package.nix
+index 2f8d77a71b97..3f147de85d47 100644
+--- a/pkgs/by-name/ox/oxfmt/package.nix
++++ b/pkgs/by-name/ox/oxfmt/package.nix
+@@ -21,25 +21,25 @@
+ # A pure Rust build would lack the Prettier plugin functionality.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "oxfmt";
+-  version = "0.59.0";
++  version = "0.61.0";
+ 
+   src = fetchFromGitHub {
+     owner = "oxc-project";
+     repo = "oxc";
+     tag = "oxfmt_v${finalAttrs.version}";
+-    hash = "sha256-hDWlKeQf2cvJLjRwkqJPaRIZY5Yx4weThT0BULSFesM=";
++    hash = "sha256-uXkAD4+B8ghUbti1ts1RO+Jc0wQlpovl6+JzZA1JaRk=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-8PYQYOlRs5E6+Q3yx9DtlFLxSs/CPQN4V3zj5xf0KvY=";
++    hash = "sha256-eZAJdMDC09nE9n2Arh72ZZUQjmMFdA68rPCmH2tSx2w=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 3;
+-    hash = "sha256-f9pO9Uvl9yujRbR3HHtzdy/BR/JKtAE1T6ipQuTPvf8=";
++    hash = "sha256-WZ4eYwQNeDF55ax3mW5swKafCDeYG5rWPPzJk5f+H1k=";
+   };
+ 
+   nativeBuildInputs = [
