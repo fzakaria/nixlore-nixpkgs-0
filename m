@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-ollama: 0.16.1 -> 0.16.2
-Date: Sun, 02 Aug 2026 19:45:27 +0000
-Message-ID: <548322.r4839567092@nixpkgs.nixlore.dev>
-In-Reply-To: <548322@nixpkgs.nixlore.dev>
-References: <548322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxglove-cli: 1.0.32 -> 1.0.33
+Date: Sun, 02 Aug 2026 19:45:49 +0000
+Message-ID: <548191.merged.1785699949@nixpkgs.nixlore.dev>
+In-Reply-To: <548191@nixpkgs.nixlore.dev>
+References: <548191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548322#pullrequestreview-4839567092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548191
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 3e610ea098fada9d2689e6cea1b1ab064f8525e2.
