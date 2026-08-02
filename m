@@ -1,19 +1,24 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.12.0 -> 0.12.1
-Date: Sun, 02 Aug 2026 15:54:46 +0000
-Message-ID: <548060.c5159025052@nixpkgs.nixlore.dev>
-In-Reply-To: <548060@nixpkgs.nixlore.dev>
-References: <548060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] perlPackages.DateManip: fix CVE-2026-60074 and CVE-2026-60075
+Date: Sun, 02 Aug 2026 15:55:00 +0000
+Message-ID: <548464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548060#issuecomment-5159025052
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548464
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to have broken `anki` on `master`:
-- https://github.com/NixOS/nixpkgs/issues/548443
+Bot-based backport to `release-26.05`, triggered by a label in #548409.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-uv 0.12.1 changelog: https://github.com/astral-sh/uv/releases/tag/0.12.1
+GitHub: https://github.com/NixOS/nixpkgs/pull/548464
+base-commit: af1d4254a9bc5868f8bff0039ccb7c2aa5d76cdb
