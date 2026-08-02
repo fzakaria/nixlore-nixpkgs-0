@@ -1,49 +1,37 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libbass: update instructions, libbassmidi: 2.4.15.3 -> 2.4.16
-Date: Sun, 02 Aug 2026 00:59:30 +0000
-Message-ID: <548284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libbass: add internet archive mention to update instructions
+Date: Sun, 02 Aug 2026 00:59:31 +0000
+Message-ID: <548284.patch.638035665b29@nixpkgs.nixlore.dev>
+In-Reply-To: <548284@nixpkgs.nixlore.dev>
+References: <548284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548284/commits/638035665b294954d0bf26292f0af80eee30e93d
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added better info about internet archive usage to the package update instructions and updated the one library that there's a newer version for
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548284
-base-commit: cd017c33bbf56d9d918cb6d21b3118acb4cee58d
+ pkgs/development/libraries/audio/libbass/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/audio/libbass/default.nix b/pkgs/development/libraries/audio/libbass/default.nix
+index a5291d643e80..008cbe9c1628 100644
+--- a/pkgs/development/libraries/audio/libbass/default.nix
++++ b/pkgs/development/libraries/audio/libbass/default.nix
+@@ -9,11 +9,11 @@
+ 
+ # Upstream changes files in-place, to update:
+ # 1. Check latest version at http://www.un4seen.com/
+-# 2. Update `version`s and `hash` sums.
++# 2. Upload that URL to the internet archive (https://web.archive.org/save).
++# 3. Use the internet archive URL.
++# 4. Update `version`s and `hash` sums.
+ # See also http://www.un4seen.com/forum/?topic=18614.0
+ 
+-# Internet Archive used due to upstream URLs being unstable
+-
+ let
+   allBass = {
+     bass = {
