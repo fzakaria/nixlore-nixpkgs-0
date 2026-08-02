@@ -1,22 +1,15 @@
-From: "Feeflak" <Feeflak@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: davinci-resolve: No Microphone Audio Input
-Date: Sat, 01 Aug 2026 17:46:57 +0000
-Message-ID: <531001.c5152630066@nixpkgs.nixlore.dev>
-In-Reply-To: <531001@nixpkgs.nixlore.dev>
-References: <531001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] read-it-later: 0.6.2 -> 0.6.3
+Date: Sun, 02 Aug 2026 22:58:30 +0000
+Message-ID: <530930.merged.1785711510@nixpkgs.nixlore.dev>
+In-Reply-To: <530930@nixpkgs.nixlore.dev>
+References: <530930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531001#issuecomment-5152630066
-X-GitHub-Login: Feeflak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530930
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have this issue too, are there any workarounds?
-
-I've tried all the fixes for other distros but none of them worked.
-Even doistro box!
-
-I just have a ffmpeg recording sceipt binded to a shortcut.
-
-In general I'd say that davinci is just annoying on linux- somethimes pasting doesn't work, sometimes files don't want to reload automatically.
+Merged into master as aee7e36f6bdf903b96043aad61b466bf4ba827e7.
