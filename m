@@ -1,48 +1,40 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audiobookshelf: call {pre,post}Install in installPhase
-Date: Sun, 02 Aug 2026 04:54:42 +0000
-Message-ID: <548321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audiobookshelf: call {pre,post}Install in installPhase
+Date: Sun, 02 Aug 2026 04:54:43 +0000
+Message-ID: <548321.patch.1af43b97cf16@nixpkgs.nixlore.dev>
+In-Reply-To: <548321@nixpkgs.nixlore.dev>
+References: <548321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548321/commits/1af43b97cf162e5382cc622cad592651e9a17c17
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548321
-base-commit: 0744b525fbf7b2c858fae4693767d651a18a0243
+ pkgs/by-name/au/audiobookshelf/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
+index d3ca939b161a..0999eb5d8094 100644
+--- a/pkgs/by-name/au/audiobookshelf/package.nix
++++ b/pkgs/by-name/au/audiobookshelf/package.nix
+@@ -70,6 +70,8 @@ buildNpmPackage {
+   npmInstallFlags = [ "--only-production" ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/opt/client
+     cp -r index.js server package* node_modules $out/opt/
+     cp -r ${client}/lib/node_modules/audiobookshelf-client/dist $out/opt/client/dist
+@@ -79,6 +81,8 @@ buildNpmPackage {
+     echo "  exec ${nodejs_22}/bin/node $out/opt/index.js" >> $out/bin/audiobookshelf
+ 
+     chmod +x $out/bin/audiobookshelf
++
++    runHook postInstall
+   '';
+ 
+   passthru = {
