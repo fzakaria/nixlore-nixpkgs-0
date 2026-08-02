@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tmdbsimple: 2.9.6 -> 2.9.8
-Date: Sun, 02 Aug 2026 19:55:44 +0000
-Message-ID: <548042.merged.1785700544@nixpkgs.nixlore.dev>
-In-Reply-To: <548042@nixpkgs.nixlore.dev>
-References: <548042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] redmine: Update rails to 7.2.3.2
+Date: Sun, 02 Aug 2026 19:58:49 +0000
+Message-ID: <547857.merged.1785700729@nixpkgs.nixlore.dev>
+In-Reply-To: <547857@nixpkgs.nixlore.dev>
+References: <547857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548042
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547857
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ba8530535d636f9ab711623d5e4aeda769b5be9.
+Merged into release-26.05 as 8dc4e5961db6bbfc0c0f7b28bf1b21ee7d4e4943.
