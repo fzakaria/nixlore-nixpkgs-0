@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/OWNERS: add whole qt-kde team as owner
-Date: Sun, 02 Aug 2026 07:18:00 +0000
-Message-ID: <548237.merged.1785655080@nixpkgs.nixlore.dev>
-In-Reply-To: <548237@nixpkgs.nixlore.dev>
-References: <548237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.ktextaddons: 2.1.1 -> 2.1.2
+Date: Sun, 02 Aug 2026 07:18:46 +0000
+Message-ID: <548285.merged.1785655126@nixpkgs.nixlore.dev>
+In-Reply-To: <548285@nixpkgs.nixlore.dev>
+References: <548285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548285
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3c6b34fcc5e78a0e9e5db181b6499297ca5888d.
+Merged into master as 6ce9bf27330c422129f5a02922aaf743cbaf0cbf.
