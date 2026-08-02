@@ -1,31 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell-modules/generic-builder: move logic to higher scope
-Date: Sun, 02 Aug 2026 09:38:22 +0000
-Message-ID: <546701.rc3698581224@nixpkgs.nixlore.dev>
-In-Reply-To: <546701.rc3669065284@nixpkgs.nixlore.dev>
-References: <546701@nixpkgs.nixlore.dev> <546701.rc3669065284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphify: 0.4.23 -> 0.9.28
+Date: Sun, 02 Aug 2026 10:23:52 +0000
+Message-ID: <546600.rc3698688946@nixpkgs.nixlore.dev>
+In-Reply-To: <546600@nixpkgs.nixlore.dev>
+References: <546600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546701#discussion_r3698581224
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546600#discussion_r3698688946
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -209,10 +209,38 @@ let
+> diff --git a/pkgs/development/python-modules/tree-sitter-grammars/default.nix b/pkgs/development/python-modules/tree-sitter-grammars/default.nix
+> @@ -203,6 +203,13 @@ buildPythonPackage {
 > [...]
-> +
-> +  enableExternalInterpreterDefault =
-> +    isCross && crossSupport.canProxyTH && crossSupport.needsExternalInterpreterSetup;
->  in
->  {
->    pname,
-> -  dontStrip ? stdenv.hostPlatform.isGhcjs,
-> +  dontStrip ? dontStripDefault,
+>    pythonImportsCheck = [ snakeCaseName ];
+> 
+> +  # The derivation is named `python-tree-sitter-<lang>` per the nixpkgs naming
+> +  # convention, but the distribution it builds must keep the upstream name
+> +  # `tree_sitter_<lang>` so consumers declaring a `tree-sitter-<lang>`
+> +  # dependency resolve it. pythonMetadataCheckPhase looks the distribution up
+> +  # by `pname`, so it always fails on that intentional mismatch.
+> +  dontCheckPythonMetadata = true;
 
-I think my own line is between "moving existing indirections around" and "creating new indirections". The former is OK, the latter is not.
-
-Some very common prefixes can be omitted (like lib, stdenv, etc.) - fine. Some existing definitions of things can be moved to a different location - I need to look this thing up anyway, when I encounter it and most likely the existing position is not right next to the code using it anyway. Fine.
-
-But having to scroll / jump all the time when looking at default values (for example! there are other cases in here where the same applies), when I didn't have to do it before? You'd need really good arguments to make that change. I don't see them, yet.
+Can the phase be parameterized and then use the correct string for this package set, instead?
