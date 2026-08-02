@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goaccess: 1.10.2 -> 1.11
-Date: Sun, 02 Aug 2026 06:48:57 +0000
-Message-ID: <548246.c5156017080@nixpkgs.nixlore.dev>
-In-Reply-To: <548246@nixpkgs.nixlore.dev>
-References: <548246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotiflac: 7.1.8 -> 7.2.0
+Date: Sun, 02 Aug 2026 06:53:01 +0000
+Message-ID: <548233.c5156036322@nixpkgs.nixlore.dev>
+In-Reply-To: <548233@nixpkgs.nixlore.dev>
+References: <548233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548246#issuecomment-5156017080
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548233#issuecomment-5156036322
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Tbh i shouldn't have packaged Spotiflac in the first place, it is one of the worst managed projects that i have ever seen. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548246`
-Commit: `350b7cf07b06ec666d1ef2d889ee8f17aba14e45`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- goaccess
+Apparently now if you want to download a song it opens a web page to verify that you are not a robot with cloudflare.
