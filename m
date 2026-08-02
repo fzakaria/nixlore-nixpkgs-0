@@ -1,52 +1,34 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pygments-style-github: migrate to pyproject
+Subject: [PATCH 1/2] python3Packages.amcrest: patch version
 Date: Sun, 02 Aug 2026 21:27:54 +0000
-Message-ID: <548576.patch.7d5aed1a4a20@nixpkgs.nixlore.dev>
-In-Reply-To: <548576@nixpkgs.nixlore.dev>
-References: <548576@nixpkgs.nixlore.dev>
+Message-ID: <548577.patch.39b834a63392@nixpkgs.nixlore.dev>
+In-Reply-To: <548577@nixpkgs.nixlore.dev>
+References: <548577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548576/commits/7d5aed1a4a20530df669215803d3ed8258025ae1
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548577/commits/39b834a63392d94e67429a9be0b7e393677270d9
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pygments-style-github/default.nix     | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/amcrest/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pygments-style-github/default.nix b/pkgs/development/python-modules/pygments-style-github/default.nix
-index 6e311d49f09a..f6467185e07d 100644
---- a/pkgs/development/python-modules/pygments-style-github/default.nix
-+++ b/pkgs/development/python-modules/pygments-style-github/default.nix
-@@ -3,23 +3,26 @@
-   buildPythonPackage,
-   fetchPypi,
-   pygments,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/amcrest/default.nix b/pkgs/development/python-modules/amcrest/default.nix
+index 5144a6b07adf..6da95950eef4 100644
+--- a/pkgs/development/python-modules/amcrest/default.nix
++++ b/pkgs/development/python-modules/amcrest/default.nix
+@@ -35,6 +35,11 @@ buildPythonPackage rec {
+     })
+   ];
  
- buildPythonPackage rec {
-   pname = "pygments-style-github";
-   version = "0.4";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-D8q9IxR9VMhiQPYhZ4xTyZin3vqg0naRHB8t7wpF9Kc=";
-   };
- 
-+  build-system = [ setuptools ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail 'version="1.9.10",' 'version="${version}",'
++  '';
 +
-+  dependencies = [ pygments ];
-+
-   # no tests exist on upstream repo
-   doCheck = false;
+   build-system = [ setuptools ];
  
--  propagatedBuildInputs = [ pygments ];
--
-   pythonImportsCheck = [ "pygments_style_github" ];
- 
-   meta = {
+   dependencies = [
