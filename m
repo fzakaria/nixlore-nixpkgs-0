@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "EdamAme-x" <EdamAme-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rs-reticulum: 1.0.1 -> 1.1.0
-Date: Sun, 02 Aug 2026 09:15:30 +0000
-Message-ID: <548203.merged.1785662130@nixpkgs.nixlore.dev>
-In-Reply-To: <548203@nixpkgs.nixlore.dev>
-References: <548203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pentect: init at 0.0.16
+Date: Sun, 02 Aug 2026 09:17:09 +0000
+Message-ID: <548362.c5156799705@nixpkgs.nixlore.dev>
+In-Reply-To: <548362@nixpkgs.nixlore.dev>
+References: <548362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548203
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548362#issuecomment-5156799705
+X-GitHub-Login: EdamAme-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 782620b5f8d4adcb2e79432452b5626fc7deede6.
+@ofborg build pentect
+
+Retry on the current head after providing writable HOME/XDG directories to the sandboxed test phase. Automation disclosure: OpenAI Codex (GPT-5) assisted in preparing this request; I reviewed it before posting.
