@@ -1,30 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.86.0 -> 0.88.0
-Date: Sun, 02 Aug 2026 10:28:53 +0000
-Message-ID: <548374.c5157187358@nixpkgs.nixlore.dev>
-In-Reply-To: <548374@nixpkgs.nixlore.dev>
-References: <548374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotiflac: 7.1.8 -> 7.2.0
+Date: Sun, 02 Aug 2026 10:31:00 +0000
+Message-ID: <548233.c5157201852@nixpkgs.nixlore.dev>
+In-Reply-To: <548233@nixpkgs.nixlore.dev>
+References: <548233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548374#issuecomment-5157187358
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548233#issuecomment-5157201852
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DaVinci42 wants to merge this PR.
+> > Tbh i shouldn't have packaged Spotiflac in the first place, it is one of the worst managed projects that i have ever seen.
+> > Apparently now if you want to download a song it opens a web page to verify that you are not a robot with cloudflare.
+> 
+> SpotiFLAC have many issues api are down every time only the SpotiFLAC Next work fine ;-;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: DaVinci42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: DaVinci42 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I transitioned to using Lidarr with torrents which is much more convenient IMO, better quality (SpotiFLAC flac's are fake, most of the time they are converted from mp3) and no proprietary API's involved.
