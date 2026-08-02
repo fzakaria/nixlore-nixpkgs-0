@@ -1,30 +1,40 @@
 From: =?utf-8?q?Tom=C3=A1s_Rivera?= <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] eternal-terminal: add tomasrivera as maintainer
-Date: Sun, 02 Aug 2026 15:45:53 +0000
-Message-ID: <548459.patch.0873cf0dae3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] eternal-terminal: add versionCheckHook
+Date: Sun, 02 Aug 2026 15:45:54 +0000
+Message-ID: <548459.patch.5e94baef8424@nixpkgs.nixlore.dev>
 In-Reply-To: <548459@nixpkgs.nixlore.dev>
 References: <548459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548459/commits/0873cf0dae3ac59b8efc64063203aae544127031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548459/commits/5e94baef8424718ed4addccae07629a83b4bd382
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/et/eternal-terminal/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/et/eternal-terminal/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/et/eternal-terminal/package.nix b/pkgs/by-name/et/eternal-terminal/package.nix
-index 9068f6dc7d01..399483fe5e6e 100644
+index 399483fe5e6e..c88cdba172b7 100644
 --- a/pkgs/by-name/et/eternal-terminal/package.nix
 +++ b/pkgs/by-name/et/eternal-terminal/package.nix
-@@ -58,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       jshort
-+      tomasrivera
-     ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+@@ -9,6 +9,7 @@
+   protobuf,
+   zlib,
+   catch2,
++  versionCheckHook
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -50,6 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
    };
+ 
+   doCheck = true;
++  doInstallCheck = true;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   meta = {
+     description = "Remote shell that automatically reconnects without interrupting the session";
