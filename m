@@ -1,15 +1,31 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Vo Van Nghia" <git@vnghia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] tests.makeBinaryWrapper: fix broken tests (#505373)
-Date: Sun, 02 Aug 2026 22:05:01 +0000
-Message-ID: <548595.patch.584b9b1a8000@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] keepassxc: fix typo chromium native messaging
+Date: Sun, 02 Aug 2026 22:05:02 +0000
+Message-ID: <548595.patch.7fa0e9097318@nixpkgs.nixlore.dev>
 In-Reply-To: <548595@nixpkgs.nixlore.dev>
 References: <548595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/584b9b1a800068d635a6519c5b25d38dac8a1b49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595/commits/7fa0e9097318357459c49a00864dbcca2c257ef4
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 584b9b1a800068d635a6519c5b25d38dac8a1b49 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/ke/keepassxc/chromium-native-messaging-host.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ke/keepassxc/chromium-native-messaging-host.json b/pkgs/by-name/ke/keepassxc/chromium-native-messaging-host.json
+index 34fca93f94eb..30e233794173 100644
+--- a/pkgs/by-name/ke/keepassxc/chromium-native-messaging-host.json
++++ b/pkgs/by-name/ke/keepassxc/chromium-native-messaging-host.json
+@@ -3,7 +3,7 @@
+     "description": "KeePassXC integration with native messaging support",
+     "path": "@out@/bin/keepassxc-proxy",
+     "type": "stdio",
+-    "allowed_extensions": [
++    "allowed_origins": [
+         "chrome-extension://iopaggbpplllidnfmcghoonnokmjoicf/",
+         "chrome-extension://oboonakemofpalcgghocfoadofidjkkk/",
+         "chrome-extension://pdffhmdngciaglkoonimfcmckehcpafo/"
