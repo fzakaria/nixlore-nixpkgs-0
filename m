@@ -1,30 +1,20 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyatspi: add gnome team
-Date: Sun, 02 Aug 2026 12:02:20 +0000
-Message-ID: <548399.patch.0514d747e09f@nixpkgs.nixlore.dev>
-In-Reply-To: <548399@nixpkgs.nixlore.dev>
-References: <548399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: don't read all of /nix/store during installation
+Date: Sun, 02 Aug 2026 12:03:33 +0000
+Message-ID: <548388.rc3698940083@nixpkgs.nixlore.dev>
+In-Reply-To: <548388.rc3698784869@nixpkgs.nixlore.dev>
+References: <548388@nixpkgs.nixlore.dev> <548388.rc3698784869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548399/commits/0514d747e09faad971f7a62a735ed9776bf33cda
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548388#discussion_r3698940083
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyatspi/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
+> @@ -1,4 +1,4 @@
+> -#!@python3@/bin/python3 -B
+> +#!@python3@/bin/python3 -BP
 
-diff --git a/pkgs/development/python-modules/pyatspi/default.nix b/pkgs/development/python-modules/pyatspi/default.nix
-index 76769be723f7..09a710fc23fd 100644
---- a/pkgs/development/python-modules/pyatspi/default.nix
-+++ b/pkgs/development/python-modules/pyatspi/default.nix
-@@ -48,6 +48,7 @@ buildPythonPackage rec {
-     homepage = "https://gitlab.gnome.org/GNOME/pyatspi2";
-     license = lib.licenses.lgpl2Only;
-     maintainers = with lib.maintainers; [ jtojnar ];
-+    teams = [ lib.teams.gnome ];
-     platforms = with lib.platforms; unix;
-   };
- }
+There's also a shell wrapper around it, and that is written direct to the store. I guess we happened to place it in bin which made the PYTHONPATH issue not happen since it would only search bin, but we did not get so lucky with rEFInd and limine.
