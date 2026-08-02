@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2026-07-10 -> 0-unstable-2026-07-27
-Date: Sun, 02 Aug 2026 19:04:06 +0000
-Message-ID: <547450.r4839496656@nixpkgs.nixlore.dev>
-In-Reply-To: <547450@nixpkgs.nixlore.dev>
-References: <547450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samrewritten: 1.4.5 -> 1.4.6
+Date: Sun, 02 Aug 2026 19:04:25 +0000
+Message-ID: <547451.r4839497134@nixpkgs.nixlore.dev>
+In-Reply-To: <547451@nixpkgs.nixlore.dev>
+References: <547451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547450#pullrequestreview-4839496656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547451#pullrequestreview-4839497134
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
