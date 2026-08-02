@@ -1,43 +1,28 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bird3: 3.3.1 -> 3.3.2
-Date: Sun, 02 Aug 2026 09:26:30 +0000
-Message-ID: <548372.patch.ec862f18a029@nixpkgs.nixlore.dev>
-In-Reply-To: <548372@nixpkgs.nixlore.dev>
-References: <548372@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/lk-jwt-service:_update_configuration_opti?= =?utf-8?q?ons_to_align_with_upst=E2=80=A6?=
+Date: Sun, 02 Aug 2026 09:27:26 +0000
+Message-ID: <548367.c5156851254@nixpkgs.nixlore.dev>
+In-Reply-To: <548367@nixpkgs.nixlore.dev>
+References: <548367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548372/commits/ec862f18a0295f72fc0a111635c9aa08163ccb58
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548367#issuecomment-5156851254
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.nic.cz/labs/bird/-/compare/v3.3.1...v3.3.2
+## `nixpkgs-review` result
 
-Changelog: https://gitlab.nic.cz/labs/bird/-/blob/v3.3.2/NEWS
-(cherry picked from commit fb7525623abc2d0fb366ac1302995a17c4442719)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548367`
+Commit: `924ea463d4eb1e4d77c317fe4e7c022f6ae67039`
+
 ---
- pkgs/by-name/bi/bird3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/bi/bird3/package.nix b/pkgs/by-name/bi/bird3/package.nix
-index 4ca4633c9efd..9f84375e3648 100644
---- a/pkgs/by-name/bi/bird3/package.nix
-+++ b/pkgs/by-name/bi/bird3/package.nix
-@@ -12,14 +12,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bird";
--  version = "3.3.1";
-+  version = "3.3.2";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.nic.cz";
-     owner = "labs";
-     repo = "bird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aJo6Ut/ULBDGoekSXgN1WvmFmonTzNA3TES1FHqCiOM=";
-+    hash = "sha256-qrzi8uYZiohpIRosdPQXxnDu6fP3V9i8PPo8BV8XTZI=";
-   };
- 
-   nativeBuildInputs = [
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
