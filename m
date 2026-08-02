@@ -1,21 +1,22 @@
-From: "Naitrate" <Naitrate@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xencelabs: init at 1.3.4-26
-Date: Thu, 30 Jul 2026 19:22:33 +0000
-Message-ID: <498720.rc3685611297@nixpkgs.nixlore.dev>
-In-Reply-To: <498720.rc3680092930@nixpkgs.nixlore.dev>
-References: <498720@nixpkgs.nixlore.dev> <498720.rc3680092930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] helium: init at 0.20.3
+Date: Sun, 02 Aug 2026 02:51:44 +0000
+Message-ID: <498572.rc3697489021@nixpkgs.nixlore.dev>
+In-Reply-To: <498572.patch.25855500341b@nixpkgs.nixlore.dev>
+References: <498572@nixpkgs.nixlore.dev> <498572.patch.25855500341b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498720#discussion_r3685611297
-X-GitHub-Login: Naitrate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#discussion_r3697489021
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/xencelabs.nix b/nixos/modules/hardware/xencelabs.nix
-> @@ -0,0 +1,44 @@
-> +{
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -972,7 +1006,8 @@ let
+>          use_pulseaudio = true;
+>          link_pulseaudio = true;
+>        }
+> -      // lib.optionalAttrs ungoogled (lib.importTOML ./ungoogled-flags.toml)
 
-> Please remember to add this to `nixos/modules/module-list.nix`
-
-Just did this alongside updating the version of the Xencelabs package from 1.3.4-26 to 1.3.5-33.
+shouldn't we delete `ungoogled-flags.toml` since it seems to be replaced by `./variants/ungoogled/flags.toml` ?
