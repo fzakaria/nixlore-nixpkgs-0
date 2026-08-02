@@ -1,29 +1,21 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskell.compiler.ghc966: bootstrap natively on riscv64-linux
-Date: Sun, 02 Aug 2026 09:49:40 +0000
-Message-ID: <541587.rc3698607790@nixpkgs.nixlore.dev>
-In-Reply-To: <541587.patch.b433eb067ebd@nixpkgs.nixlore.dev>
-References: <541587@nixpkgs.nixlore.dev> <541587.patch.b433eb067ebd@nixpkgs.nixlore.dev>
+Date: Sun, 02 Aug 2026 09:55:01 +0000
+Message-ID: <541587.r4838008419@nixpkgs.nixlore.dev>
+In-Reply-To: <541587@nixpkgs.nixlore.dev>
+References: <541587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541587#discussion_r3698607790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541587#pullrequestreview-4838008419
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix b/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix
-> @@ -66,7 +97,9 @@ let
->      targetPackages.stdenv.cc
->      targetPackages.stdenv.cc.bintools
->      coreutils # for cat
-> -  ];
-> +  ]
-> +  # GHC 9.6 has no ncg for riscv64, is use llvm
+> This is currently missing the condition branches for `ghc967` and `ghc984` to be buildable with the added riscv64 bootstrap compiler.
 
-Did you mean the following?
+This is still missing.
 
+> Now that we're targeting haskell-updates and GHC 9.12, this should not need any other changes than adding the source information to the Debian 9.6 file, correct?
 
-```suggestion
-  # GHC 9.6 has no NCG for riscv64, it uses LLVM.
-```
+It seems that is not the case, because this is about the GHC version in the debian bindist, which requires LLVM. So there is no benefit in targeting haskell-updates here - in fact it would only delay this PR reaching master by *a lot*. So I suggest to go back to master :)
