@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armadillo: 15.4.1 -> 15.8.0
-Date: Sun, 02 Aug 2026 09:13:31 +0000
-Message-ID: <548365.patch.6be2dad8e912@nixpkgs.nixlore.dev>
-In-Reply-To: <548365@nixpkgs.nixlore.dev>
-References: <548365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.etebase: 0.31.7 -> 0.31.8
+Date: Sun, 02 Aug 2026 09:14:42 +0000
+Message-ID: <548366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548365/commits/6be2dad8e9121d2e9cf0d25183ac0ce3469e074f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548366
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/armadillo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ar/armadillo/package.nix b/pkgs/by-name/ar/armadillo/package.nix
-index 7c1206d274d3..b6ce2a133aad 100644
---- a/pkgs/by-name/ar/armadillo/package.nix
-+++ b/pkgs/by-name/ar/armadillo/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "armadillo";
--  version = "15.4.1";
-+  version = "15.8.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/arma/armadillo-${finalAttrs.version}.tar.xz";
--    hash = "sha256-EngbrzPHG2IsLwQP0nFDR50SDsidQPiJYh8LG7YjLic=";
-+    hash = "sha256-hMumaV+lI6e/nUa9INAAxNTxCPvcFbpFwpTVB/Xe+IA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+update the package,
+also remove patches that are now upstream
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548366
+base-commit: f6ae727beeb37d41c4fa40fb7979ff1b8a139ac9
