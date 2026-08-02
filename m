@@ -1,47 +1,50 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proton-pass-cli: 2.2.3 -> 2.2.4
-Date: Sun, 02 Aug 2026 16:36:38 +0000
-Message-ID: <548475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proton-pass-cli: 2.2.3 -> 2.2.4
+Date: Sun, 02 Aug 2026 16:36:39 +0000
+Message-ID: <548475.patch.1ff04d5701d0@nixpkgs.nixlore.dev>
+In-Reply-To: <548475@nixpkgs.nixlore.dev>
+References: <548475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548475/commits/1ff04d5701d08e1554baca34046f01ffd0c741d6
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548475
-base-commit: 1a84b4731d53ca5c47984427017bbc5bfb9cf395
+ pkgs/by-name/pr/proton-pass-cli/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pr/proton-pass-cli/package.nix b/pkgs/by-name/pr/proton-pass-cli/package.nix
+index 07bbf6f3450b..c6c3e429f89b 100644
+--- a/pkgs/by-name/pr/proton-pass-cli/package.nix
++++ b/pkgs/by-name/pr/proton-pass-cli/package.nix
+@@ -15,7 +15,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "proton-pass-cli";
+-  version = "2.2.3";
++  version = "2.2.4";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -57,15 +57,15 @@ stdenv.mkDerivation (finalAttrs: {
+     sources = {
+       "aarch64-darwin" = fetchurl {
+         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-macos-aarch64";
+-        hash = "sha256-gxjlrznYmXgCFOxixtHCz9x2KLsgNtuo9yr3TJpjxzI=";
++        hash = "sha256-DtXcwCVpaep0OPkFMO3vLJYNwfBtCl6jnVaj4cMSWSQ=";
+       };
+       "aarch64-linux" = fetchurl {
+         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-linux-aarch64";
+-        hash = "sha256-NdBabzetuIJEbu81Rfg3hUVEw8BJ2A3Who/i08/qwMs=";
++        hash = "sha256-aqipkzdJwZYIpzZYNpuBM0Qbb/7T6DrGzz8yuYUbn6Y=";
+       };
+       "x86_64-linux" = fetchurl {
+         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-linux-x86_64";
+-        hash = "sha256-cYjwKnweeahg9xZq0sNPei5slhJltwZ34nBPIW3Rdtk=";
++        hash = "sha256-nVDLhgTjx67gvdKfzs9Glu0yWRNKbBfkuK2t/eF9e7Y=";
+       };
+     };
+     updateScript = writeShellScript "update-proton-pass-cli" ''
