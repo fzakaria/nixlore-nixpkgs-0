@@ -1,69 +1,63 @@
 From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] goshs: 2.1.4 -> 2.1.5
-Date: Sun, 02 Aug 2026 20:31:43 +0000
-Message-ID: <548555.patch.336c962146e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] goshs: fix CVE-2026-5160
+Date: Sun, 02 Aug 2026 20:31:44 +0000
+Message-ID: <548555.patch.ffaf4a611274@nixpkgs.nixlore.dev>
 In-Reply-To: <548555@nixpkgs.nixlore.dev>
 References: <548555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548555/commits/336c962146e77da57dbd5e5caf270208e69bc135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548555/commits/ffaf4a61127477ba92c7d83e9194710b1a93dfe4
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://redirect.github.com/goshs-labs/goshs/releases/tag/v2.1.5
+Update goldmark to 1.7.17, the first patched version.
+
+https://pkg.go.dev/vuln/GO-2026-5320
 
 Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
 ---
- pkgs/by-name/go/goshs/package.nix | 18 ++++--------------
- 1 file changed, 4 insertions(+), 14 deletions(-)
+ pkgs/by-name/go/goshs/CVE-2026-5160.patch | 14 ++++++++++++++
+ pkgs/by-name/go/goshs/package.nix         |  7 ++++++-
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/go/goshs/CVE-2026-5160.patch
 
+diff --git a/pkgs/by-name/go/goshs/CVE-2026-5160.patch b/pkgs/by-name/go/goshs/CVE-2026-5160.patch
+new file mode 100644
+index 000000000000..b2d75c21f5e2
+--- /dev/null
++++ b/pkgs/by-name/go/goshs/CVE-2026-5160.patch
+@@ -0,0 +1,14 @@
++diff --git a/go.mod b/go.mod
++index fe507b4678693915f275648ff052c2d2d859f4cc..aeb7e04795d9527edd1c4c100a870b38f4de538c 100644
++--- a/go.mod
+++++ b/go.mod
++@@ -104 +104 @@ require (
++-	github.com/yuin/goldmark v1.7.13 // indirect
+++	github.com/yuin/goldmark v1.7.17 // indirect
++diff --git a/go.sum b/go.sum
++index 1c56fd543ca070281c9c23e83a3387b16cf3dac3..9cc1bcb4a0fac0eb2e366a9b438da16d6cd13428 100644
++--- a/go.sum
+++++ b/go.sum
++@@ -217,0 +218,2 @@ github.com/yuin/goldmark v1.7.13/go.mod h1:ip/1k0VRfGynBgxOz0yCqHrbZXhcjxyuS66Br
+++github.com/yuin/goldmark v1.7.17 h1:p36OVWwRb246iHxA/U4p8OPEpOTESm4n+g+8t0EE5uA=
+++github.com/yuin/goldmark v1.7.17/go.mod h1:ip/1k0VRfGynBgxOz0yCqHrbZXhcjxyuS66Brc7iBKg=
 diff --git a/pkgs/by-name/go/goshs/package.nix b/pkgs/by-name/go/goshs/package.nix
-index 15c2ca9a5243..621c928ce919 100644
+index 621c928ce919..75337e167359 100644
 --- a/pkgs/by-name/go/goshs/package.nix
 +++ b/pkgs/by-name/go/goshs/package.nix
-@@ -3,31 +3,21 @@
-   stdenv,
-   buildGoModule,
-   fetchFromGitHub,
--  fetchpatch2,
-   versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "goshs";
--  version = "2.1.4";
-+  version = "2.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "goshs-labs";
-     repo = "goshs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8xSYdLO+2AB044sV3JJw0RXB0RuLQ7eIzWvwgoJdp5k=";
-+    hash = "sha256-mVgBY1QhQ+tDQnfangqylNeCbBJTSJaM0y7vZ95BU3Y=";
+@@ -17,7 +17,12 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-mVgBY1QhQ+tDQnfangqylNeCbBJTSJaM0y7vZ95BU3Y=";
    };
  
--  vendorHash = "sha256-yKNJHs6A7Du9NvGOpwaDmABz6SBMPVzJNoQb7W32IfA=";
--
--  patches = [
--    # Remove when updating to 2.1.5 or later.
--    (fetchpatch2 {
--      name = "CVE-2026-66063+CVE-2026-66064.patch";
--      url = "https://github.com/goshs-labs/goshs/commit/f3ef599e409151d1380866e47de8b1afb0bb54fa.patch?full_index=1";
--      hash = "sha256-fIKeqWKraaLcocp7aaWE58ffkA1/2NVwR7KMmJfXL5g=";
--    })
--  ];
-+  vendorHash = "sha256-lwZ+F/DaP5pYiaihMxFAo1DokKm6itreX7yG1CNCdWM=";
+-  vendorHash = "sha256-lwZ+F/DaP5pYiaihMxFAo1DokKm6itreX7yG1CNCdWM=";
++  vendorHash = "sha256-LLYgb0DIFx97+ZXOlQc4yVdjjiw7ebXx76hADfWnlkw=";
++
++  patches = [
++    # No upstream fix yet; remove when updating to a release that uses goldmark 1.7.17 or later.
++    ./CVE-2026-5160.patch
++  ];
  
    ldflags = [ "-s" ];
  
-@@ -53,7 +43,7 @@ buildGoModule (finalAttrs: {
-   meta = {
-     description = "Simple, yet feature-rich web server written in Go";
-     homepage = "https://goshs.de";
--    changelog = "https://github.com/goshs-labs/goshs/releases/tag/${finalAttrs.src.rev}";
-+    changelog = "https://github.com/goshs-labs/goshs/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       fab
