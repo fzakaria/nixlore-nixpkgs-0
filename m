@@ -1,53 +1,42 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.DateManip: fix CVE-2026-60074 and CVE-2026-60075
-Date: Sun, 02 Aug 2026 13:00:55 +0000
-Message-ID: <548409.patch.7e09d3726c58@nixpkgs.nixlore.dev>
-In-Reply-To: <548409@nixpkgs.nixlore.dev>
-References: <548409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aria2-next: init at 3.1.0
+Date: Sun, 02 Aug 2026 13:05:24 +0000
+Message-ID: <548401.c5158076625@nixpkgs.nixlore.dev>
+In-Reply-To: <548401@nixpkgs.nixlore.dev>
+References: <548401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548409/commits/7e09d3726c5850ddb11930780212eb14776e704e
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401#issuecomment-5158076625
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply CPAN Security's complete fixes for rejecting non-ASCII numeric
-date fields and bounding parser input before expensive regular
-expressions run.
+## :white_check_mark: `nixpkgs-review` result
 
-Move the existing date fallback substitution to postPatch so the
-standard patch phase applies the security patches first.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+Command: `nixpkgs-review pr 548401`
+Commit: [`4c1b8ca7fd20098bf11c1eeb623d358113713254`](https://github.com/NixOS/nixpkgs/commit/4c1b8ca7fd20098bf11c1eeb623d358113713254) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c1b8ca7fd20098bf11c1eeb623d358113713254..pull/548401/head))
+Merge: [`af68f1f29f9943a972dabd81ba9107a552704456`](https://github.com/NixOS/nixpkgs/commit/af68f1f29f9943a972dabd81ba9107a552704456)
+
+Triggered by @ProxyVT (86965169)
+Logs: https://github.com/ProxyVT/nixpkgs-review-gha/actions/runs/30748899804/attempts/1
+
 ---
- pkgs/top-level/perl-packages.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index aed44234b45b..7c52ed9443bc 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -8987,8 +8987,21 @@ with self;
-       url = "mirror://cpan/authors/id/S/SB/SBECK/Date-Manip-6.98.tar.gz";
-       hash = "sha256-rP2KYFGbpM0YHIpnqD1/ApxtmrTosCEtxH5B1iEP2kk=";
-     };
-+    # Remove when updating to the first release containing both CVE fixes.
-+    patches = [
-+      (fetchpatch {
-+        name = "CVE-2026-60074.patch";
-+        url = "https://security.metacpan.org/patches/D/Date-Manip/6.99/CVE-2026-60074-r1.patch";
-+        hash = "sha256-leXFfzLyy0yBpBXgT3u3ZyFaIbsbJSFzVkdam9hb3+0=";
-+      })
-+      (fetchpatch {
-+        name = "CVE-2026-60075.patch";
-+        url = "https://security.metacpan.org/patches/D/Date-Manip/6.99/CVE-2026-60075-r1.patch";
-+        hash = "sha256-vMsOrUhrfn8efKRzfJ+jaypOHER8MlUIob5u88n/TAw=";
-+      })
-+    ];
-     # for some reason, parsing /etc/localtime does not work anymore - make sure that the fallback "/bin/date +%Z" will work
--    patchPhase = ''
-+    postPatch = ''
-       sed -i "s#/bin/date#${pkgs.coreutils}/bin/date#" lib/Date/Manip/TZ.pm
-     '';
-     doCheck = !stdenv.hostPlatform.isi686; # build freezes during tests on i686
+- aria2-next
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- aria2-next
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- aria2-next
