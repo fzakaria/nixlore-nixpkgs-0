@@ -1,55 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] autoconf: enable structuredAttrs, use finalAttrs
-Date: Sun, 02 Aug 2026 21:01:45 +0000
-Message-ID: <548565.patch.4869f0e3d6a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] autoconf269: enable strictDeps
+Date: Sun, 02 Aug 2026 21:01:46 +0000
+Message-ID: <548565.patch.4645c0768770@nixpkgs.nixlore.dev>
 In-Reply-To: <548565@nixpkgs.nixlore.dev>
 References: <548565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548565/commits/4869f0e3d6a5352b1a9536df832b40c507ed045a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548565/commits/4645c076877016315471eef418289eb40ac165fc
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/autoconf/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/autoconf/2.69.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/autoconf/default.nix b/pkgs/development/tools/misc/autoconf/default.nix
-index 818117f1bb12..c311d32ac713 100644
---- a/pkgs/development/tools/misc/autoconf/default.nix
-+++ b/pkgs/development/tools/misc/autoconf/default.nix
-@@ -12,7 +12,7 @@
- # cgit) that are needed here should be included directly in Nixpkgs as
- # files.
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "autoconf";
-   version = "2.73";
-   outputs = [
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/misc/autoconf/2.69.nix b/pkgs/development/tools/misc/autoconf/2.69.nix
+index ca2f881db326..147dcd16ad7e 100644
+--- a/pkgs/development/tools/misc/autoconf/2.69.nix
++++ b/pkgs/development/tools/misc/autoconf/2.69.nix
+@@ -21,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
    ];
+   buildInputs = [ m4 ];
  
-   src = fetchurl {
--    url = "mirror://gnu/autoconf/autoconf-${version}.tar.xz";
-+    url = "mirror://gnu/autoconf/autoconf-${finalAttrs.version}.tar.xz";
-     hash = "sha256-n9ZyschCX6wvpn+gR3uZCYcmi5D/NtXwFtrle+DWtS4=";
-   };
- 
-@@ -57,6 +57,8 @@ stdenv.mkDerivation rec {
-     export TESTSUITEFLAGS="-j$NIX_BUILD_CORES"
-   '';
- 
-+  __structuredAttrs = true;
++  strictDeps = true;
 +
-   meta = {
-     homepage = "https://www.gnu.org/software/autoconf/";
-     description = "Part of the GNU Build System";
-@@ -75,4 +77,4 @@ stdenv.mkDerivation rec {
- 
-     platforms = lib.platforms.all;
-   };
--}
-+})
+   # Work around a known issue in Cygwin.  See
+   # http://thread.gmane.org/gmane.comp.sysutils.autoconf.bugs/6822 for
+   # details.
