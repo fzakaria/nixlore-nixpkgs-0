@@ -1,10 +1,12 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.05] matrix-continuwuity: backport SEC10
-Date: Sun, 02 Aug 2026 08:46:23 +0000
-Message-ID: <548357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-continuwuity: backport SEC10
+Date: Sun, 02 Aug 2026 08:46:24 +0000
+Message-ID: <548357.patch.05fd3b44bd33@nixpkgs.nixlore.dev>
+In-Reply-To: <548357@nixpkgs.nixlore.dev>
+References: <548357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548357/commits/05fd3b44bd3312c750b0185f6c07c94021e1d9a4
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,280 @@ Content-Transfer-Encoding: 8bit
 This is a partial backport of https://github.com/NixOS/nixpkgs/pull/547486, backporting the security fix in release v26.7.2 of Continuwuity to v0.5.10.
 Original patch: https://forgejo.ellis.link/continuwuation/continuwuity/commit/71016a0d7f79289f3bf8d7816c1fec3c85c43153
 See also: https://forgejo.ellis.link/continuwuation/continuwuity/releases/tag/v26.7.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548357
-base-commit: 92828efa7727bc5183d441969a1ae4b015f4ec40
+ .../0001-fix-backport-SEC10.patch             | 250 ++++++++++++++++++
+ .../ma/matrix-continuwuity/package.nix        |   4 +
+ 2 files changed, 254 insertions(+)
+ create mode 100644 pkgs/by-name/ma/matrix-continuwuity/0001-fix-backport-SEC10.patch
+
+diff --git a/pkgs/by-name/ma/matrix-continuwuity/0001-fix-backport-SEC10.patch b/pkgs/by-name/ma/matrix-continuwuity/0001-fix-backport-SEC10.patch
+new file mode 100644
+index 000000000000..042b4b12aaf2
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-continuwuity/0001-fix-backport-SEC10.patch
+@@ -0,0 +1,250 @@
++From d25c12c343b53ea90025c11808700ad6267f4e59 Mon Sep 17 00:00:00 2001
++From: timedout <git@nexy7574.co.uk>
++Date: Wed, 29 Jul 2026 16:38:05 +0100
++Subject: [PATCH] fix(backport): SEC10
++
++Reviewed-By: Ginger <ginger@gingershaped.computer>
++Co-Authored-By: Erwan Leboucher <erwanleboucher@gmail.com>
++
++(cherry picked from commit 71016a0d7f79289f3bf8d7816c1fec3c85c43153)
++---
++ src/api/client/sync/v5.rs | 133 +++++++++++++++++++++++++++++++-------
++ 1 file changed, 111 insertions(+), 22 deletions(-)
++
++diff --git a/src/api/client/sync/v5.rs b/src/api/client/sync/v5.rs
++index 183f3aaac..03a4c1972 100644
++--- a/src/api/client/sync/v5.rs
+++++ b/src/api/client/sync/v5.rs
++@@ -1,6 +1,6 @@
++ use std::{
++ 	cmp::{self, Ordering},
++-	collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque},
+++	collections::{BTreeMap, BTreeSet, HashMap, HashSet},
++ 	ops::Deref,
++ 	time::Duration,
++ };
++@@ -28,6 +28,7 @@
++ use ruma::{
++ 	DeviceId, OwnedEventId, OwnedRoomId, RoomId, UInt, UserId,
++ 	api::client::sync::sync_events::{self, DeviceLists, UnreadNotificationsCount},
+++	assign,
++ 	directory::RoomTypeFilter,
++ 	events::{
++ 		AnyRawAccountDataEvent, AnySyncEphemeralRoomEvent, AnySyncStateEvent, StateEventType,
++@@ -139,6 +140,13 @@ pub(crate) async fn sync_events_v5_route(
++ 	let (all_joined_rooms, all_invited_rooms, all_knocked_rooms) =
++ 		join3(all_joined_rooms, all_invited_rooms, all_knocked_rooms).await;
++ 
+++	let allowed_rooms: BTreeSet<OwnedRoomId> = all_joined_rooms
+++		.iter()
+++		.chain(all_invited_rooms.iter())
+++		.chain(all_knocked_rooms.iter())
+++		.cloned()
+++		.collect();
+++
++ 	let all_joined_rooms = all_joined_rooms.iter().map(AsRef::as_ref);
++ 	let all_invited_rooms = all_invited_rooms.iter().map(AsRef::as_ref);
++ 	let all_knocked_rooms = all_knocked_rooms.iter().map(AsRef::as_ref);
++@@ -192,13 +200,14 @@ pub(crate) async fn sync_events_v5_route(
++ 	)
++ 	.await;
++ 
++-	fetch_subscriptions(services, sync_info, &known_rooms, &mut todo_rooms).await;
+++	fetch_subscriptions(services, sync_info, &known_rooms, &allowed_rooms, &mut todo_rooms).await;
++ 
++ 	response.rooms = process_rooms(
++ 		services,
++ 		sender_user,
++ 		next_batch,
++ 		all_invited_rooms.clone(),
+++		all_knocked_rooms.clone(),
++ 		&todo_rooms,
++ 		&mut response,
++ 		&body,
++@@ -208,6 +217,7 @@ pub(crate) async fn sync_events_v5_route(
++ 	if response.rooms.iter().all(|(id, r)| {
++ 		r.timeline.is_empty()
++ 			&& r.required_state.is_empty()
+++			&& r.invite_state.is_none()
++ 			&& !response.extensions.receipts.rooms.contains_key(id)
++ 	}) && response
++ 		.extensions
++@@ -238,10 +248,17 @@ async fn fetch_subscriptions(
++ 	services: &Services,
++ 	(sender_user, sender_device, globalsince, body): SyncInfo<'_>,
++ 	known_rooms: &KnownRooms,
+++	allowed_rooms: &BTreeSet<OwnedRoomId>,
++ 	todo_rooms: &mut TodoRooms,
++ ) {
++ 	let mut known_subscription_rooms = BTreeSet::new();
++ 	for (room_id, room) in &body.room_subscriptions {
+++		// Silently ignore subscriptions to rooms the user is not a member of
+++		// (joined or invited).
+++		if !allowed_rooms.contains(room_id) {
+++			continue;
+++		}
+++
++ 		let not_exists = services.rooms.metadata.exists(room_id).eq(&false);
++ 
++ 		let is_disabled = services.rooms.metadata.is_disabled(room_id);
++@@ -399,11 +416,13 @@ async fn handle_lists<'a, Rooms, AllRooms>(
++ 	BTreeMap::default()
++ }
++ 
+++#[allow(clippy::too_many_arguments)]
++ async fn process_rooms<'a, Rooms>(
++ 	services: &Services,
++ 	sender_user: &UserId,
++ 	next_batch: u64,
++ 	all_invited_rooms: Rooms,
+++	all_knocked_rooms: Rooms,
++ 	todo_rooms: &TodoRooms,
++ 	response: &mut sync_events::v5::Response,
++ 	body: &sync_events::v5::Request,
++@@ -416,38 +435,99 @@ async fn process_rooms<'a, Rooms>(
++ 		let roomsincecount = PduCount::Normal(*roomsince);
++ 
++ 		let mut timestamp: Option<_> = None;
++-		let mut invite_state = None;
++ 		let (timeline_pdus, limited);
++ 		let new_room_id: &RoomId = (*room_id).as_ref();
++ 		if all_invited_rooms.clone().any(is_equal_to!(new_room_id)) {
+++			let Ok(invite_count) = services
+++				.rooms
+++				.state_cache
+++				.get_invite_count(room_id, sender_user)
+++				.await
+++			else {
+++				continue;
+++			};
+++
+++			if *roomsince >= invite_count {
+++				continue;
+++			}
+++
++ 			// TODO: figure out a timestamp we can use for remote invites
++-			invite_state = services
+++			let invite_state = services
++ 				.rooms
++ 				.state_cache
++ 				.invite_state(sender_user, room_id)
++ 				.await
++ 				.ok();
++ 
++-			(timeline_pdus, limited) = (VecDeque::new(), true);
++-		} else {
++-			TimelinePdus { pdus: timeline_pdus, limited } = match load_timeline(
++-				services,
++-				sender_user,
++-				room_id,
++-				Some(roomsincecount),
++-				Some(PduCount::from(next_batch)),
++-				*timeline_limit,
++-			)
++-			.await
++-			{
++-				| Ok(value) => value,
++-				| Err(err) => {
++-					warn!("Encountered missing timeline in {}, error {}", room_id, err);
++-					continue;
++-				},
+++			rooms.insert(room_id.clone(), sync_events::v5::response::Room {
+++				initial: Some(roomsince == &0),
+++				invite_state,
+++				limited: true,
+++				..Default::default()
+++			});
+++			continue;
+++		}
+++
+++		if all_knocked_rooms.clone().any(is_equal_to!(new_room_id)) {
+++			let Ok(knock_count) = services
+++				.rooms
+++				.state_cache
+++				.get_knock_count(room_id, sender_user)
+++				.await
+++			else {
+++				continue;
++ 			};
+++
+++			if *roomsince >= knock_count {
+++				continue;
+++			}
+++
+++			let Ok(knock_state) = services
+++				.rooms
+++				.state_cache
+++				.knock_state(sender_user, room_id)
+++				.await
+++			else {
+++				continue;
+++			};
+++
+++			rooms.insert(
+++				room_id.clone(),
+++				assign!(sync_events::v5::response::Room::new(), {
+++					initial: Some(roomsince == &0),
+++					invite_state: Some(knock_state),
+++					limited: true,
+++				}),
+++			);
+++			continue;
+++		}
+++
+++		if !services
+++			.rooms
+++			.state_cache
+++			.is_joined(sender_user, room_id)
+++			.await
+++		{
+++			continue;
++ 		}
++ 
+++		TimelinePdus { pdus: timeline_pdus, limited } = match load_timeline(
+++			services,
+++			sender_user,
+++			room_id,
+++			Some(roomsincecount),
+++			Some(PduCount::from(next_batch)),
+++			*timeline_limit,
+++		)
+++		.await
+++		{
+++			| Ok(value) => value,
+++			| Err(err) => {
+++				warn!("Encountered missing timeline in {}, error {}", room_id, err);
+++				continue;
+++			},
+++		};
+++
++ 		if body.extensions.account_data.enabled == Some(true) {
++ 			response.extensions.account_data.rooms.insert(
++ 				room_id.to_owned(),
++@@ -627,7 +707,7 @@ async fn process_rooms<'a, Rooms>(
++ 			},
++ 			initial: Some(roomsince == &0),
++ 			is_dm: None,
++-			invite_state,
+++			invite_state: None,
++ 			unread_notifications: UnreadNotificationsCount {
++ 				highlight_count: Some(
++ 					services
++@@ -753,6 +833,15 @@ async fn collect_typing_events(
++ 
++ 	let mut typing_response = sync_events::v5::response::Typing::default();
++ 	for (room_id, (_, _, roomsince)) in todo_rooms {
+++		if !services
+++			.rooms
+++			.state_cache
+++			.is_joined(sender_user, room_id)
+++			.await
+++		{
+++			continue;
+++		}
+++
++ 		if services.rooms.typing.last_typing_update(room_id).await? <= *roomsince {
++ 			continue;
++ 		}
++-- 
++2.55.0
++
+diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+index 57ee2cd74ca2..3ba5195b6a6d 100644
+--- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
++++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+@@ -50,6 +50,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-uvMiFURXxkLbbbwq4pG5hevsLZHQ1wVfTNvzQRTQWxE=";
+ 
++  patches = [
++    ./0001-fix-backport-SEC10.patch
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     rustPlatform.bindgenHook
