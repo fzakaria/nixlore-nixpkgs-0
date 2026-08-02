@@ -1,56 +1,30 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyfakefs: enable structuredAttrs, use finalAttrs
-Date: Sun, 02 Aug 2026 14:25:49 +0000
-Message-ID: <548434.patch.39dfd99e22bd@nixpkgs.nixlore.dev>
-In-Reply-To: <548434@nixpkgs.nixlore.dev>
-References: <548434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui-beta: 8.12.26-31.BETA -> 8.12.32-26.BETA
+Date: Sun, 02 Aug 2026 14:30:20 +0000
+Message-ID: <548407.c5158539482@nixpkgs.nixlore.dev>
+In-Reply-To: <548407@nixpkgs.nixlore.dev>
+References: <548407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548434/commits/39dfd99e22bdec40a2ff970de82615d4e42b1a4a
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548407#issuecomment-5158539482
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyfakefs/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+@bdd wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pyfakefs/default.nix b/pkgs/development/python-modules/pyfakefs/default.nix
-index f4b5925a6914..16ae4ce87ead 100644
---- a/pkgs/development/python-modules/pyfakefs/default.nix
-+++ b/pkgs/development/python-modules/pyfakefs/default.nix
-@@ -16,13 +16,13 @@
-   xlrd,
- }:
- let
--  self = buildPythonPackage rec {
-+  self = buildPythonPackage (finalAttrs: {
-     pname = "pyfakefs";
-     version = "6.2.0";
-     pyproject = true;
- 
-     src = fetchPypi {
--      inherit pname version;
-+      inherit (finalAttrs) pname version;
-       hash = "sha256-5Zo220R79QnOnJerPRUQwIzFGJXFMRMlpWCl5bXcGUA=";
-     };
- 
-@@ -56,13 +56,15 @@ let
-       ];
-     });
- 
-+    __structuredAttrs = true;
-+
-     meta = {
-       description = "Fake file system that mocks the Python file system modules";
-       homepage = "https://pyfakefs.org/";
--      changelog = "https://github.com/jmcgeheeiv/pyfakefs/blob/v${version}/CHANGES.md";
-+      changelog = "https://github.com/jmcgeheeiv/pyfakefs/blob/v${finalAttrs.version}/CHANGES.md";
-       license = lib.licenses.asl20;
-       maintainers = [ ];
-     };
--  };
-+  });
- in
- self
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bdd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bdd is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
