@@ -1,17 +1,17 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/services.ente Configure virtual host for albums instead of alias
-Date: Sun, 02 Aug 2026 17:33:29 +0000
-Message-ID: <545460.c5159534759@nixpkgs.nixlore.dev>
-In-Reply-To: <545460@nixpkgs.nixlore.dev>
-References: <545460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] omxplayer: drop
+Date: Sun, 02 Aug 2026 17:44:58 +0000
+Message-ID: <545175.r4839357327@nixpkgs.nixlore.dev>
+In-Reply-To: <545175@nixpkgs.nixlore.dev>
+References: <545175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545460#issuecomment-5159534759
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545175#pullrequestreview-4839357327
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:  I can confirm both the issue and the fix from my installation of the module.
+Approved.
 
-Thanks!
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
