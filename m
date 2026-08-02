@@ -1,19 +1,16 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdbook-graphviz: 0.2.1 -> 0.3.1
+Subject: [PATCH 0/1] dracula-theme: reinstate at 4.0.0-unstable
 Date: Sun, 02 Aug 2026 10:09:24 +0000
-Message-ID: <548379@nixpkgs.nixlore.dev>
+Message-ID: <548380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548379
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548380
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump `mdbook-graphviz` from 0.2.1 to 0.3.1
-
-Added `versionCheckHook` and `nix-update-script`.
-I did not change the `rev` to the modern `tag` due to the existing comment of existing `tags` being rewritten before.
+Reinstates the dracula-theme package which was removed for dependency on `gtk-murrine-engine`. After removing this dependency it seems to work fine locally though I'm not really an expert on how gtk works so I could be missing something.
 
 ## Things done
 
@@ -25,7 +22,7 @@ I did not change the `rev` to the modern `tag` due to the existing comment of ex
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
@@ -48,5 +45,5 @@ I did not change the `rev` to the modern `tag` due to the existing comment of ex
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548379
-base-commit: 74392a0264ea0cedcefed282dcef2e96acef4b4d
+GitHub: https://github.com/NixOS/nixpkgs/pull/548380
+base-commit: 09ea391e3d24c44b36a0e5af58d90acb571e9350
