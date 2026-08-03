@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [release-26.05] python3Packages.gradio-client: 2.5.0 -> 2.6.0
-Date: Mon, 03 Aug 2026 20:14:14 +0000
-Message-ID: <548574.merged.1785788054@nixpkgs.nixlore.dev>
-In-Reply-To: <548574@nixpkgs.nixlore.dev>
-References: <548574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.echo: 0.63 -> 0.65
+Date: Mon, 03 Aug 2026 20:15:28 +0000
+Message-ID: <548644.merged.1785788128@nixpkgs.nixlore.dev>
+In-Reply-To: <548644@nixpkgs.nixlore.dev>
+References: <548644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548574
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548644
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 3366e4a74eb6c3a9587ff83d2842aabde64fd34b.
+Merged into master as 54b153767d42f979aba946ed7e196e787992c6fb.
