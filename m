@@ -1,102 +1,27 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-desktop-portal-generic: init at 0.5.0
-Date: Mon, 03 Aug 2026 16:48:51 +0000
-Message-ID: <548873.patch.bdd83025bb90@nixpkgs.nixlore.dev>
-In-Reply-To: <548873@nixpkgs.nixlore.dev>
-References: <548873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-generic: init at 0.5.0
+Date: Mon, 03 Aug 2026 16:50:49 +0000
+Message-ID: <548873.rc3706017128@nixpkgs.nixlore.dev>
+In-Reply-To: <548873.patch.bdd83025bb90@nixpkgs.nixlore.dev>
+References: <548873@nixpkgs.nixlore.dev> <548873.patch.bdd83025bb90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548873/commits/bdd83025bb90c669adc5b7e247e37da5c35a6556
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548873#discussion_r3706017128
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lamco-admin/xdg-desktop-portal-generic
+> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  postInstall = ''
+> +    install -Dm644 data/generic.portal -t $out/share/xdg-desktop-portal/portals
+> +    install -Dm644 data/org.freedesktop.impl.portal.desktop.generic.service -t $out/share/dbus-1/services
+> +    install -Dm644 data/xdg-desktop-portal-generic.service -t $out/share/systemd/user
+> +
+> +    mkdir -p $out/libexec
+> +    mv $out/bin/xdg-desktop-portal-generic $out/libexec/
+> +    rmdir $out/bin
 
-A generic XDG Desktop Portal backend for Wayland compositors.
-Targeted at any compositor that implements ext- or wlr- Wayland protocols,
-ie. Niri, Jay, COSMIC.
-
-Implements RemoteDesktop, ScreenCast, Clipboard, Settings, Screenshot portal
-backends.
----
- .../xd/xdg-desktop-portal-generic/package.nix | 69 +++++++++++++++++++
- 1 file changed, 69 insertions(+)
- create mode 100644 pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix
-
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix
-new file mode 100644
-index 000000000000..a2f604b84519
---- /dev/null
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix
-@@ -0,0 +1,69 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  pipewire,
-+  wayland,
-+  libxkbcommon,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "xdg-desktop-portal-generic";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "lamco-admin";
-+    repo = "xdg-desktop-portal-generic";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-Owx4GnsVzu16Md0ARQLwkjFN5bCurhS216nguA95EDg=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  postPatch = ''
-+    substituteInPlace data/org.freedesktop.impl.portal.desktop.generic.service \
-+      --replace-fail '/usr/libexec/' '${placeholder "out"}/libexec/'
-+
-+    substituteInPlace data/xdg-desktop-portal-generic.service \
-+      --replace-fail '/usr/libexec/' '${placeholder "out"}/libexec/'
-+  '';
-+
-+  cargoHash = "sha256-m/OdKQNX4ufUBIBg5+dZyr46X9ovgKXMLa5AvdbOQ5Q=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    pipewire
-+    wayland
-+    libxkbcommon
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 data/generic.portal -t $out/share/xdg-desktop-portal/portals
-+    install -Dm644 data/org.freedesktop.impl.portal.desktop.generic.service -t $out/share/dbus-1/services
-+    install -Dm644 data/xdg-desktop-portal-generic.service -t $out/share/systemd/user
-+
-+    mkdir -p $out/libexec
-+    mv $out/bin/xdg-desktop-portal-generic $out/libexec/
-+    rmdir $out/bin
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Generic XDG Desktop Portal backend for Wayland compositors";
-+    homepage = "https://github.com/lamco-admin/xdg-desktop-portal-generic";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    maintainers = with lib.maintainers; [ johnrtitor ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+`postInstall` moves the only executable out of `$out/bin` into `$out/libexec` and then removes `$out/bin`. That breaks `meta.mainProgram`/`lib.getExe` expectations and makes `nix run .#xdg-desktop-portal-generic` (and other tooling that looks in `$out/bin`) fail. Keep a `$out/bin/xdg-desktop-portal-generic` entry (e.g. a symlink to the libexec binary) instead of removing the bin dir.
