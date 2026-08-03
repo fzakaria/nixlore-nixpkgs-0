@@ -1,10 +1,12 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/uptime-kuma: Harden /proc visibility by setting ProcSubset to pid
-Date: Mon, 03 Aug 2026 04:47:58 +0000
-Message-ID: <548674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/uptime-kuma: Harden /proc visibility by setting ProcSubset to pid
+Date: Mon, 03 Aug 2026 04:47:59 +0000
+Message-ID: <548674.patch.b2463760f5e2@nixpkgs.nixlore.dev>
+In-Reply-To: <548674@nixpkgs.nixlore.dev>
+References: <548674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548674/commits/b2463760f5e253cf28f19f59c530317bbbf8a4b9
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#ProcSubset=
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548674
-base-commit: 3939c15de1fe3ee41f23f0ae1710c3a375c99f21
+ nixos/modules/services/monitoring/uptime-kuma.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/monitoring/uptime-kuma.nix b/nixos/modules/services/monitoring/uptime-kuma.nix
+index 5c2100607c73..e1b4bcf15c10 100644
+--- a/nixos/modules/services/monitoring/uptime-kuma.nix
++++ b/nixos/modules/services/monitoring/uptime-kuma.nix
+@@ -73,6 +73,7 @@ in
+         PrivateMounts = true;
+         PrivateTmp = true;
+         PrivateUsers = true;
++        ProcSubset = "pid";
+         ProtectClock = true;
+         ProtectControlGroups = "strict";
+         ProtectHome = true;
