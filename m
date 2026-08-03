@@ -1,42 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.videoclip: 0.2-unstable-2026-07-07 -> 26.7.30.0
-Date: Mon, 03 Aug 2026 19:32:38 +0000
-Message-ID: <548728.c5170850854@nixpkgs.nixlore.dev>
-In-Reply-To: <548728@nixpkgs.nixlore.dev>
-References: <548728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] faiss: 1.14.3 -> 1.15.0
+Date: Mon, 03 Aug 2026 19:33:30 +0000
+Message-ID: <548910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548728#issuecomment-5170850854
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548910
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+Diff: https://github.com/facebookresearch/faiss/compare/v1.14.2...v1.15.0
+Changelog: https://github.com/facebookresearch/faiss/blob/v1.15.0/CHANGELOG.md
 
-Command: `nixpkgs-review pr 548728`
-Commit: [`3bac237d6086fa9299750be888bd33b4ee6d47ad`](https://github.com/NixOS/nixpkgs/commit/3bac237d6086fa9299750be888bd33b4ee6d47ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bac237d6086fa9299750be888bd33b4ee6d47ad..pull/548728/head))
-Merge: [`6efdaba22dc09ba1152a444676ba731b1d94cccb`](https://github.com/NixOS/nixpkgs/commit/6efdaba22dc09ba1152a444676ba731b1d94cccb)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Triggered by @BatteredBunny (52951851)
-Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/30845927589/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- mpvScripts.videoclip
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- mpvScripts.videoclip
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- mpvScripts.videoclip
+GitHub: https://github.com/NixOS/nixpkgs/pull/548910
+base-commit: 12c94161fe558cb8e309b5256de648b0527ef15e
