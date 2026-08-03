@@ -1,15 +1,24 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtnbdbackup: 2.47 -> 2.48
-Date: Mon, 03 Aug 2026 08:31:47 +0000
-Message-ID: <548608.c5164071879@nixpkgs.nixlore.dev>
-In-Reply-To: <548608@nixpkgs.nixlore.dev>
-References: <548608@nixpkgs.nixlore.dev>
+Subject: gnome: request to join team
+Date: Mon, 03 Aug 2026 08:37:51 +0000
+Message-ID: <548725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548608#issuecomment-5164071879
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548725
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Hi @jtojnar & @bobby285271,
+
+I hope it's ok I ask this here via the issue system, it seems like you are not active on Matrix or Discourse.
+
+I would like to become member of the @NixOS/gnome team to be notified of issues & PRs and help out with updates and reviews. @nekowinston also voiced interest and @thunze might also be interested, as they did a bunch of GNOME maintenance work lately.
+
+I would also like to know where you coordinate issues & PRs at the moment. thunze, winston and I are using the NixOS GNOME matrix channel at the moment.
+
+Thanks!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/548725
