@@ -1,51 +1,51 @@
-From: "UwU 420" <164377175+uwu-420@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.opencloud: fix LDAPS and aarch64 WebDriver setup
-Date: Mon, 03 Aug 2026 09:12:25 +0000
-Message-ID: <548734.patch.f54c56f1492e@nixpkgs.nixlore.dev>
-In-Reply-To: <548734@nixpkgs.nixlore.dev>
-References: <548734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [26.05] python3Packages.general-sam: 1.0.3 -> 1.0.5
+Date: Mon, 03 Aug 2026 09:14:27 +0000
+Message-ID: <548722.c5164457604@nixpkgs.nixlore.dev>
+In-Reply-To: <548722@nixpkgs.nixlore.dev>
+References: <548722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548734/commits/f54c56f1492ebb1d96c695aff61cb66a23c97bd5
-X-GitHub-Login: uwu-420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548722#issuecomment-5164457604
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenCloud 7.2 switched the IDM default listener from LDAPS on port 9235 to LDAP on port 9236. Enable the LDAPS listener explicitly because the test configures clients to use it.
+## :white_check_mark: `nixpkgs-review` result
 
-Pass geckodriver to Selenium explicitly. Selenium Manager does not support aarch64-linux even though geckodriver is already installed by the test.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-Assisted-by: OpenAI Codex (GPT-5)
+Command: `nixpkgs-review pr 548722`
+Commit: [`b4446c3630e79916327fe92efa729d59eaa5e302`](https://github.com/NixOS/nixpkgs/commit/b4446c3630e79916327fe92efa729d59eaa5e302) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4446c3630e79916327fe92efa729d59eaa5e302..pull/548722/head))
+Merge: [`c8218e85cd5778ba3411ce57633c5ac2ba960289`](https://github.com/NixOS/nixpkgs/commit/c8218e85cd5778ba3411ce57633c5ac2ba960289)
+
+Triggered by @BatteredBunny (52951851)
+Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/30800076683/attempts/1
+
 ---
- nixos/tests/opencloud.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
 
-diff --git a/nixos/tests/opencloud.nix b/nixos/tests/opencloud.nix
-index 919ed99f4b5d..25bd5295f68c 100644
---- a/nixos/tests/opencloud.nix
-+++ b/nixos/tests/opencloud.nix
-@@ -21,12 +21,14 @@ let
-         from selenium.webdriver.common.by import By
-         from selenium.webdriver import Firefox
-         from selenium.webdriver.firefox.options import Options
-+        from selenium.webdriver.firefox.service import Service
-         from selenium.webdriver.support.ui import WebDriverWait
-         from selenium.webdriver.support import expected_conditions as EC
- 
-         options = Options()
-         options.add_argument('--headless')
--        driver = Firefox(options=options)
-+        service = Service(executable_path="${lib.getExe pkgs.geckodriver}")
-+        driver = Firefox(options=options, service=service)
- 
-         host = sys.argv[1]
-         user = sys.argv[2]
-@@ -71,6 +73,7 @@ in
-       environment = {
-         ADMIN_PASSWORD = adminPassword;
-         IDM_CREATE_DEMO_USERS = "true";
-+        IDM_LDAPS_ADDR = "127.0.0.1:9235";
-         IDM_LDAPS_CERT = "${certs.${domain}.cert}";
-         IDM_LDAPS_KEY = "${certs.${domain}.key}";
-         OC_INSECURE = "false";
+- python313Packages.formatron
+- python313Packages.general-sam
+- python314Packages.formatron
+- python314Packages.general-sam
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- python313Packages.formatron
+- python313Packages.general-sam
+- python314Packages.formatron
+- python314Packages.general-sam
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 4 packages built:
+
+- python313Packages.formatron
+- python313Packages.general-sam
+- python314Packages.formatron
+- python314Packages.general-sam
