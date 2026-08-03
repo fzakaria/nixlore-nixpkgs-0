@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feishu-cli: 1.37.1 -> 1.38.3
-Date: Mon, 03 Aug 2026 16:11:08 +0000
-Message-ID: <548862.patch.513c9e14a63f@nixpkgs.nixlore.dev>
-In-Reply-To: <548862@nixpkgs.nixlore.dev>
-References: <548862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.13.1 -> 1.13.2
+Date: Mon, 03 Aug 2026 16:12:25 +0000
+Message-ID: <548788.c5168874993@nixpkgs.nixlore.dev>
+In-Reply-To: <548788@nixpkgs.nixlore.dev>
+References: <548788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548862/commits/513c9e14a63f05c2680913820f49f4b19ea6578f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548788#issuecomment-5168874993
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/feishu-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fe/feishu-cli/package.nix b/pkgs/by-name/fe/feishu-cli/package.nix
-index 2b6b44c8209a..8bbdd285cf31 100644
---- a/pkgs/by-name/fe/feishu-cli/package.nix
-+++ b/pkgs/by-name/fe/feishu-cli/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "feishu-cli";
--  version = "1.37.1";
-+  version = "1.38.3";
- 
-   src = fetchFromGitHub {
-     owner = "riba2534";
-     repo = "feishu-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-d6hOSDjkfdIBv9T/UzRuksjKnOh0Dl4/HyBdzGSzork=";
-+    hash = "sha256-wLPR7uet73JUOgXqneNAPy3Rk3/WMSnIa6zIQUXEcic=";
-   };
- 
--  vendorHash = "sha256-vRefU38o9Q4Q96aXoUXUggcRsfQePjlUrSsNERJH3YU=";
-+  vendorHash = "sha256-JhrcuZ/FyvtUfsSq6YoYHNMjqFU/+FhxgCJ5bPtyYD8=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 548788`
+Commit: [`fa367f94290fa6f1cff50758d9d5c47aefab218a`](https://github.com/NixOS/nixpkgs/commit/fa367f94290fa6f1cff50758d9d5c47aefab218a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa367f94290fa6f1cff50758d9d5c47aefab218a..pull/548788/head))
+Merge: [`272b434e41d048d30b2149ae58c134b6bfe43e5f`](https://github.com/NixOS/nixpkgs/commit/272b434e41d048d30b2149ae58c134b6bfe43e5f)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/30813156223/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- zed-editor
