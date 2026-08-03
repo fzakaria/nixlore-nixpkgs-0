@@ -1,17 +1,17 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] github-copilot-app: init at 1.1.2
-Date: Mon, 03 Aug 2026 15:57:31 +0000
-Message-ID: <547419.r4846090969@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2026 16:00:43 +0000
+Message-ID: <547419.c5168750872@nixpkgs.nixlore.dev>
 In-Reply-To: <547419@nixpkgs.nixlore.dev>
 References: <547419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547419#pullrequestreview-4846090969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547419#issuecomment-5168750872
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+can't launch it in aarch64-linux but could be my systems' config
 
-Reviewed-by: tebriel <tebriel@users.noreply.github.com>
+> Could not create default EGL display: EGL_BAD_PARAMETER. Aborting...
