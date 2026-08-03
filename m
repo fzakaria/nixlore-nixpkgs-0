@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbox: 1.8.1 -> 1.8.2
-Date: Mon, 03 Aug 2026 19:01:23 +0000
-Message-ID: <548904.patch.906200147c7d@nixpkgs.nixlore.dev>
-In-Reply-To: <548904@nixpkgs.nixlore.dev>
-References: <548904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: 26.7.0 -> 26.8.0
+Date: Mon, 03 Aug 2026 19:02:50 +0000
+Message-ID: <548881.rc3706934309@nixpkgs.nixlore.dev>
+In-Reply-To: <548881.rc3706863054@nixpkgs.nixlore.dev>
+References: <548881@nixpkgs.nixlore.dev> <548881.rc3706863054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548904/commits/906200147c7d8c2f25063904f5928e75fc439c7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548881#discussion_r3706934309
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tb/tbox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
+> @@ -71,6 +65,11 @@ stdenv.mkDerivation (finalAttrs: {
+>    __darwinAllowLocalNetworking = true;
+>  
+>    postPatch = ''
+> +    # The bundled Yarn release is newer than yarn-berry_4, and the two disagree
+> +    # on builtin patch hashes. Letting it run would re-resolve the lockfile.
+> +    substituteInPlace .yarnrc.yml \
+> +      --replace-fail "yarnPath: .yarn/releases/yarn-4.17.1.cjs" ""
 
-diff --git a/pkgs/by-name/tb/tbox/package.nix b/pkgs/by-name/tb/tbox/package.nix
-index 18b7c25dd6a0..a9295eee79e3 100644
---- a/pkgs/by-name/tb/tbox/package.nix
-+++ b/pkgs/by-name/tb/tbox/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tbox";
--  version = "1.8.1";
-+  version = "1.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "tboox";
-     repo = "tbox";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-tUN9H6TejbFbJR4Lr0N8HoYkRAo8a/Rh4HEMOG1aPoE=";
-+    hash = "sha256-qrmlS2ympche4o0EquQWcy9+tP+WdqOhyRkN6SsSJLk=";
-   };
- 
-   configureFlags = [
+Works for me. Done.
