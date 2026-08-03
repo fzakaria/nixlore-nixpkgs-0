@@ -1,17 +1,24 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishu-cli: 1.37.1 -> 1.38.3
-Date: Mon, 03 Aug 2026 22:28:44 +0000
-Message-ID: <548862.r4849042811@nixpkgs.nixlore.dev>
-In-Reply-To: <548862@nixpkgs.nixlore.dev>
-References: <548862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] weechat: 4.9.5 -> 4.10.0
+Date: Mon, 03 Aug 2026 22:29:01 +0000
+Message-ID: <548956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548862#pullrequestreview-4849042811
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548956
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #548386.
 
-Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548956
+base-commit: a7bb645019743570d75466f73ad2cbe399ab6314
