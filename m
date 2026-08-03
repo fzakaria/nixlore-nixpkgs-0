@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.warp-lang: 1.11.0 -> 1.15.0
-Date: Sun, 02 Aug 2026 19:07:52 +0000
-Message-ID: <539392.merged.1785697672@nixpkgs.nixlore.dev>
-In-Reply-To: <539392@nixpkgs.nixlore.dev>
-References: <539392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mkl-gnulibs: a variant of mkl linked against GNU OpenMP
+Date: Mon, 03 Aug 2026 12:35:50 +0000
+Message-ID: <539283.rc3703895721@nixpkgs.nixlore.dev>
+In-Reply-To: <539283.rc3676263227@nixpkgs.nixlore.dev>
+References: <539283@nixpkgs.nixlore.dev> <539283.rc3676263227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539392
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539283#discussion_r3703895721
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5d89ce633144e170cbca5647a0748c178973133.
+> diff --git a/pkgs/by-name/mk/mkl-gnulibs/package.nix b/pkgs/by-name/mk/mkl-gnulibs/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +})
+> +// {
+> +  isILP64 = false;
+> +  implementation = "mkl";
+> +  blasProvider = mkl;
+> +  blasImplementation = "mkl";
+> +  provider = mkl;
+> +}
+
+Fixed in the latest push.
