@@ -1,46 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shopify-cli: 4.5.2 -> 4.6.0
-Date: Mon, 03 Aug 2026 04:58:44 +0000
-Message-ID: <548676.patch.ce45daab99ec@nixpkgs.nixlore.dev>
-In-Reply-To: <548676@nixpkgs.nixlore.dev>
-References: <548676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] calculix-ccx: 2.22 -> 2.23, adopt, update meta.hompage
+Date: Mon, 03 Aug 2026 05:05:14 +0000
+Message-ID: <548677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548676/commits/ce45daab99ec2ae08b228dcd51eb0e6660fb3382
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548677
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shopify-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Update from version 2.22 to 2.23
 
-diff --git a/pkgs/by-name/sh/shopify-cli/package.nix b/pkgs/by-name/sh/shopify-cli/package.nix
-index bfa75b433c8f..830fe89f013b 100644
---- a/pkgs/by-name/sh/shopify-cli/package.nix
-+++ b/pkgs/by-name/sh/shopify-cli/package.nix
-@@ -19,20 +19,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shopify";
--  version = "4.5.2";
-+  version = "4.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "shopify";
-     repo = "cli";
-     tag = finalAttrs.version;
--    hash = "sha256-nASorXGqT9/qixYDcEznXL6FJJTokhKmw2ShMDKJTjc=";
-+    hash = "sha256-iSXONoEcnLvaEGRzsXhyogjOw3jiQ5+JqDyKgplL9zg=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-kePjDqONRE0I11bztaH0+uu6t2dUtSD347EIOS5O1CE=";
-+    hash = "sha256-091Zp3bzAYdZzOElCz9WqdkuRfz1T6BFBCj4EfegQ4g=";
-   };
- 
-   nativeBuildInputs = [
+Changes: https://www.dhondt.de/new_calc.htm
+
+Tested against an upstream reference test solution `truss2`.
+
+I have adopted this unmaintained package.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548677
+base-commit: 3939c15de1fe3ee41f23f0ae1710c3a375c99f21
