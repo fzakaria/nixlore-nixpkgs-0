@@ -1,27 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
-Date: Mon, 03 Aug 2026 18:15:31 +0000
-Message-ID: <548837.rc3706626810@nixpkgs.nixlore.dev>
-In-Reply-To: <548837.patch.61a85857c6f0@nixpkgs.nixlore.dev>
-References: <548837@nixpkgs.nixlore.dev> <548837.patch.61a85857c6f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agevault: init at 1.1.2
+Date: Mon, 03 Aug 2026 18:15:44 +0000
+Message-ID: <548613.merged.1785780944@nixpkgs.nixlore.dev>
+In-Reply-To: <548613@nixpkgs.nixlore.dev>
+References: <548613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#discussion_r3706626810
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548613
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sstorytime/package.nix b/pkgs/by-name/ss/sstorytime/package.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +  __structuredAttrs = true;
-> +
-> +  outputs = [
-> +    "out"
-> +    "examples"
-> +  ];
-> +
-> +  src = fetchFromGitHub {
-
-in my experience with nixpkgs, you could move the src part before the outputs part
+Merged into master as e9ed96f41b2f7b32c89cd644a7504415cfcb0612.
