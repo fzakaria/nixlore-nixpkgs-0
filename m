@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] matrix-continuwuity: backport SEC10
-Date: Mon, 03 Aug 2026 20:47:06 +0000
-Message-ID: <548357.merged.1785790026@nixpkgs.nixlore.dev>
-In-Reply-To: <548357@nixpkgs.nixlore.dev>
-References: <548357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ibm-cloud-sdk-core: 3.25.0 -> 3.26.0
+Date: Mon, 03 Aug 2026 20:48:13 +0000
+Message-ID: <548540.r4848430954@nixpkgs.nixlore.dev>
+In-Reply-To: <548540@nixpkgs.nixlore.dev>
+References: <548540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548357
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548540#pullrequestreview-4848430954
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as c5037e7f54d7b9728b08ef603ff32d5eeff5725d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
