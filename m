@@ -1,22 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell-modules/generic-builder: move logic to higher scope
-Date: Mon, 03 Aug 2026 13:15:39 +0000
-Message-ID: <546701.rc3704177793@nixpkgs.nixlore.dev>
-In-Reply-To: <546701.rc3669098743@nixpkgs.nixlore.dev>
-References: <546701@nixpkgs.nixlore.dev> <546701.rc3669098743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.emerge: init at 2.8.1
+Date: Mon, 03 Aug 2026 13:31:54 +0000
+Message-ID: <546633.r4844563432@nixpkgs.nixlore.dev>
+In-Reply-To: <546633@nixpkgs.nixlore.dev>
+References: <546633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546701#discussion_r3704177793
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546633#pullrequestreview-4844563432
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -43,16 +43,28 @@ let
->      ;
->  
->    isCross = stdenv.buildPlatform != stdenv.hostPlatform;
-> +  inherit (stdenv.hostPlatform)
+Approved.
 
-I think we already had that at some point and changed it to use `stdenv` everywhere since it would be introduced anyways over time (after all stdenv is in scope and its the normal thing to use). Stuff like that is hard to catch and enforce in reviews.
+Looks good, the non-broken tests runs for me and everything builds!
+
+Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
