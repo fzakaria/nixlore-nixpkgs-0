@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flux9s: 0.12.0 -> 1.0.0
-Date: Mon, 03 Aug 2026 22:36:07 +0000
-Message-ID: <546567.merged.1785796567@nixpkgs.nixlore.dev>
-In-Reply-To: <546567@nixpkgs.nixlore.dev>
-References: <546567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] famistudio: 4.5.1 -> 4.5.2
+Date: Mon, 03 Aug 2026 22:51:28 +0000
+Message-ID: <546653.r4849154496@nixpkgs.nixlore.dev>
+In-Reply-To: <546653@nixpkgs.nixlore.dev>
+References: <546653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546567
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546653#pullrequestreview-4849154496
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e119a1e73ad3f522dfee8dd73148280a62b8fe97.
+Approved.
+
+Checked, builds & runs fine.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
