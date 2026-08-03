@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pythonkuma: fix meta.changelog
-Date: Mon, 03 Aug 2026 23:25:57 +0000
-Message-ID: <548955.merged.1785799557@nixpkgs.nixlore.dev>
-In-Reply-To: <548955@nixpkgs.nixlore.dev>
-References: <548955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pyinotify: migrate to pyproject
+Date: Mon, 03 Aug 2026 23:25:59 +0000
+Message-ID: <548949.r4849311773@nixpkgs.nixlore.dev>
+In-Reply-To: <548949@nixpkgs.nixlore.dev>
+References: <548949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548955
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548949#pullrequestreview-4849311773
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 122bee7190de144d7d35f7f414f35069dbe69196.
+Approved.
+
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
