@@ -1,15 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/31] Linux kernels 2026-08-03 (#548786)
-Date: Mon, 03 Aug 2026 11:58:54 +0000
-Message-ID: <548796.patch.7b5ebcde2f3a@nixpkgs.nixlore.dev>
-In-Reply-To: <548796@nixpkgs.nixlore.dev>
-References: <548796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport staging-nixos-26.05] Linux kernels 2026-08-03
+Date: Mon, 03 Aug 2026 11:59:19 +0000
+Message-ID: <548797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548796/commits/7b5ebcde2f3acd10f9abc23346de6cf8f57729d0
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548797
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7b5ebcde2f3acd10f9abc23346de6cf8f57729d0 is a merge and has no patch of its own.]
+Bot-based backport to `staging-nixos-26.05`, triggered by a label in #548786.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548797
+base-commit: adf94d23626bc31d543e28010ad3b71c64ff5619
