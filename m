@@ -1,17 +1,27 @@
 From: "nettika-cat" <nettika-cat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sarin: init at 1.4.0
-Date: Mon, 03 Aug 2026 02:20:10 +0000
-Message-ID: <546108.c5161653475@nixpkgs.nixlore.dev>
-In-Reply-To: <546108@nixpkgs.nixlore.dev>
-References: <546108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] empserver: init at 4.4.1
+Date: Mon, 03 Aug 2026 02:24:44 +0000
+Message-ID: <546097.rc3700984488@nixpkgs.nixlore.dev>
+In-Reply-To: <546097.patch.b56c43e431c1@nixpkgs.nixlore.dev>
+References: <546097@nixpkgs.nixlore.dev> <546097.patch.b56c43e431c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546108#issuecomment-5161653475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546097#discussion_r3700984488
 X-GitHub-Login: nettika-cat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/faeef7d3-d46a-4686-8690-a2c392506840
+> diff --git a/pkgs/by-name/em/empserver/package.nix b/pkgs/by-name/em/empserver/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    ./bootstrap
+> +  '';
+> +
+> +  doCheck = true;
+> +
+> +  meta = {
+> +    description = "Multi-player, client/server Internet based war game";
+> +    homepage = "https://www.wolfpackempire.com/";
 
-Well written package, looks good to me! Thanks for contributing
+The `https:` website is broken. Consider switching this to `http:` until that is fixed.
