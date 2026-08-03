@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "jtrrll" <jtrrll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph: 1.2.7 -> 1.2.10
-Date: Mon, 03 Aug 2026 16:27:52 +0000
-Message-ID: <542194.r4846362585@nixpkgs.nixlore.dev>
-In-Reply-To: <542194@nixpkgs.nixlore.dev>
-References: <542194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: use timedelta for timeouts and durations
+Date: Mon, 03 Aug 2026 16:52:57 +0000
+Message-ID: <542374.c5169283062@nixpkgs.nixlore.dev>
+In-Reply-To: <542374@nixpkgs.nixlore.dev>
+References: <542374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542194#pullrequestreview-4846362585
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542374#issuecomment-5169283062
+X-GitHub-Login: jtrrll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+@Ma27 I updated the release notes and added a `_warn_if_numeric_duration` helper that does the same style of deprecation warning in places where the parameter type changed from `int`/`float` -> `Duration`, so that the following release can make a complete switch to `timedelta` and drop backward compatibility (if desired)
