@@ -1,34 +1,51 @@
-From: "octvs" <octvs@posteo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papis: fix isbn importer by upstream patch
-Date: Mon, 03 Aug 2026 11:20:27 +0000
-Message-ID: <548778.patch.2e715183e51d@nixpkgs.nixlore.dev>
-In-Reply-To: <548778@nixpkgs.nixlore.dev>
-References: <548778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.reolink-aio: 0.21.4 -> 0.21.8
+Date: Mon, 03 Aug 2026 11:20:42 +0000
+Message-ID: <548779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548778/commits/2e715183e51dc3bc787180cf41a135006b6f0885
-X-GitHub-Login: octvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548779
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/papis/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Diff: https://github.com/starkillerOG/reolink_aio/compare/0.21.4...0.21.8
 
-diff --git a/pkgs/development/python-modules/papis/default.nix b/pkgs/development/python-modules/papis/default.nix
-index 4eb60b37b24d..0193b0caf8e6 100644
---- a/pkgs/development/python-modules/papis/default.nix
-+++ b/pkgs/development/python-modules/papis/default.nix
-@@ -139,6 +139,11 @@ buildPythonPackage (finalAttrs: {
-       url = "https://github.com/papis/papis/commit/15cae5986ae9dec75c7d103757adbd73c39feb89.patch?full_index=1";
-       hash = "sha256-kuVZdOd+H99TinM7yAs7NJrfw7rOPyxDlSaT0P2NeC4=";
-     })
-+    # Commit ae77020: feat: show error instead of raising when missing isbnlib
-+    (fetchpatch2 {
-+      url = "https://github.com/papis/papis/commit/ae77020dcb3d44613f66c69e3ba86d55e2f2cb3e.patch?full_index=1";
-+      hash = "sha256-BewySBqLoV8ID62vmT4lgRxrQVVXBIUgwpbEaTUy+X8=";
-+    })
-   ];
- 
-   meta = {
+Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.21.8
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548779
+base-commit: d2d54d2785ee3c59c76e7ef6f70e296a34107414
