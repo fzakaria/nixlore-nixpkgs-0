@@ -1,43 +1,43 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.sentence-transformers: 5.7.0 -> 6.0.0
-Date: Mon, 03 Aug 2026 22:47:16 +0000
-Message-ID: <548960.patch.093cac61e985@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.huggingface-hub: 1.27.0 -> 1.28.0
+Date: Mon, 03 Aug 2026 22:47:17 +0000
+Message-ID: <548960.patch.30afa3524c9d@nixpkgs.nixlore.dev>
 In-Reply-To: <548960@nixpkgs.nixlore.dev>
 References: <548960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548960/commits/093cac61e98569228c0d8ff403cf1dd1e2bba597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548960/commits/30afa3524c9d323d849b59490f883f057b61e21b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/sentence-transformers/compare/v5.7.0...v6.0.0
+Diff: https://github.com/huggingface/huggingface_hub/compare/v1.27.0...v1.28.0
 
-Changelog: https://github.com/huggingface/sentence-transformers/releases/tag/v6.0.0
+Changelog: https://github.com/huggingface/huggingface_hub/releases/tag/v1.28.0
 ---
- .../python-modules/sentence-transformers/default.nix          | 4 ++--
+ pkgs/development/python-modules/huggingface-hub/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sentence-transformers/default.nix b/pkgs/development/python-modules/sentence-transformers/default.nix
-index bd8932854485..9e4213bd4ca5 100644
---- a/pkgs/development/python-modules/sentence-transformers/default.nix
-+++ b/pkgs/development/python-modules/sentence-transformers/default.nix
-@@ -34,7 +34,7 @@
+diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
+index 5ffdcbe9c83c..8d97c623bc5d 100644
+--- a/pkgs/development/python-modules/huggingface-hub/default.nix
++++ b/pkgs/development/python-modules/huggingface-hub/default.nix
+@@ -41,7 +41,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "sentence-transformers";
--  version = "5.7.0";
-+  version = "6.0.0";
+   pname = "huggingface-hub";
+-  version = "1.27.0";
++  version = "1.28.0";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
+@@ -49,7 +49,7 @@ buildPythonPackage (finalAttrs: {
      owner = "huggingface";
-     repo = "sentence-transformers";
+     repo = "huggingface_hub";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-0H/sgSxEcDnZkDEtAroSV9zVLfLF04AsjSV0m0Csyk0=";
-+    hash = "sha256-uT/3TxhKJKeTz/xBho/YjJJPk9BdCM4PPPNiHruHg/U=";
+-    hash = "sha256-AJglCIJZPeabIjgx+qeEpKM2HhX2hr4xx4SWpghDrhE=";
++    hash = "sha256-nUdBUBLM2NivmQiumY36GfUYREl+4hRszlJEM6ryj1w=";
    };
  
    build-system = [ setuptools ];
