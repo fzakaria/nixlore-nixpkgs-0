@@ -1,15 +1,17 @@
-From: "DenzoNL" <DenzoNL@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] romm: init at 5.1.0; nixos/romm: init
-Date: Mon, 03 Aug 2026 11:45:57 +0000
-Message-ID: <547607.c5165890991@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2026 12:10:46 +0000
+Message-ID: <547607.r4843851530@nixpkgs.nixlore.dev>
 In-Reply-To: <547607@nixpkgs.nixlore.dev>
 References: <547607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547607#issuecomment-5165890991
-X-GitHub-Login: DenzoNL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547607#pullrequestreview-4843851530
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gaelj addressed both comments :)
+Changes requested.
+
+thanks ! finalAttrs is still missing from the romm package.
