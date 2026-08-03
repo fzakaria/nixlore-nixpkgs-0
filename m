@@ -1,61 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 03 Aug 2026 20:18:47 +0000
-Message-ID: <548918.patch.70bc778f6911@nixpkgs.nixlore.dev>
-In-Reply-To: <548918@nixpkgs.nixlore.dev>
-References: <548918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.moreheaders: 0.36 -> 0.40
+Date: Mon, 03 Aug 2026 20:19:00 +0000
+Message-ID: <548635.merged.1785788340@nixpkgs.nixlore.dev>
+In-Reply-To: <548635@nixpkgs.nixlore.dev>
+References: <548635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548918/commits/70bc778f691140465b33bb1cae4b1d7ed1576491
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548635
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/github-teams.json | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 5df1479fcfbf..dd6fb2723095 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -203,6 +203,7 @@
-       "Prince213": 25235514,
-       "Samasaur1": 30577766,
-       "Steven0351": 24440751,
-+      "TyceHerrman": 22066434,
-       "afh": 16507,
-       "azuwis": 9315,
-       "booxter": 90200,
-@@ -212,7 +213,6 @@
-       "copumpkin": 2623,
-       "devusb": 4951663,
-       "domenkozar": 126339,
--      "donn": 12652988,
-       "dwt": 57199,
-       "eclairevoyant": 848000,
-       "ethancedwards8": 60861925,
-@@ -418,10 +418,13 @@
-     "description": "Maintain GNOME desktop environment and platform.",
-     "id": 3806133,
-     "maintainers": {
-+      "bobby285271": 20080233,
-       "jtojnar": 705123
-     },
-     "members": {
--      "bobby285271": 20080233
-+      "nekowinston": 79978224,
-+      "theCapypara": 3512122,
-+      "thunze": 22795263
-     },
-     "name": "GNOME"
-   },
-@@ -1002,7 +1005,6 @@
-       "philiptaron": 43863
-     },
-     "members": {
--      "Artturin": 56650223,
-       "Ericson2314": 1055245,
-       "reckenrode": 7413633
-     },
+Merged into master as df95cf1655e31eb7474f131e3f71da8ec17e7d50.
