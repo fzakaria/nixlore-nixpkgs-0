@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bearer: 2.0.2 -> 2.1.0
-Date: Mon, 03 Aug 2026 21:16:20 +0000
-Message-ID: <548869.merged.1785791780@nixpkgs.nixlore.dev>
-In-Reply-To: <548869@nixpkgs.nixlore.dev>
-References: <548869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coturn: 4.13.1 -> 4.16.0
+Date: Mon, 03 Aug 2026 21:16:34 +0000
+Message-ID: <548928.rc3707740156@nixpkgs.nixlore.dev>
+In-Reply-To: <548928.rc3707728849@nixpkgs.nixlore.dev>
+References: <548928@nixpkgs.nixlore.dev> <548928.rc3707728849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548869
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548928#discussion_r3707740156
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c57c8a494d5f9175024fa982d2632c03eae898d.
+> diff --git a/pkgs/by-name/co/coturn/package.nix b/pkgs/by-name/co/coturn/package.nix
+> @@ -30,7 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
+>    buildInputs = [
+>      openssl
+>      (libevent.override { inherit openssl; })
+
+What's the problem with that?
