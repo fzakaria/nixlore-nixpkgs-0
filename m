@@ -1,15 +1,17 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 5.10.0-1.26352.10 -> 5.11.0-1.26379.2
-Date: Mon, 03 Aug 2026 09:57:12 +0000
-Message-ID: <548712.c5164904269@nixpkgs.nixlore.dev>
-In-Reply-To: <548712@nixpkgs.nixlore.dev>
-References: <548712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparkle: 1.26.6 -> 1.26.7
+Date: Mon, 03 Aug 2026 10:00:13 +0000
+Message-ID: <548726.r4842894887@nixpkgs.nixlore.dev>
+In-Reply-To: <548726@nixpkgs.nixlore.dev>
+References: <548726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548712#issuecomment-5164904269
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548726#pullrequestreview-4842894887
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
