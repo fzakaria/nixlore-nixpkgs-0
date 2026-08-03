@@ -1,15 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bintools-wrapper changes cause massive build time regressions
-Date: Mon, 03 Aug 2026 21:09:34 +0000
-Message-ID: <545973.c5171742476@nixpkgs.nixlore.dev>
-In-Reply-To: <545973@nixpkgs.nixlore.dev>
-References: <545973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.7.1 -> 3.7.3
+Date: Mon, 03 Aug 2026 21:15:34 +0000
+Message-ID: <545718.c5171812792@nixpkgs.nixlore.dev>
+In-Reply-To: <545718@nixpkgs.nixlore.dev>
+References: <545718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545973#issuecomment-5171742476
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545718#issuecomment-5171812792
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the problem we have is not so much sandbox builds as builds in devshells. check out https://git.lix.systems/lix-project/lix.git, run `nix develop`, and in that shell run `just setup`. it should complete within a few seconds, but on our machine it takes over two minutes
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545718`
+Commit: `4afb4e6743bf9f7abff902e3bd74b1d518f2b020`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- siyuan
