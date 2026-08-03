@@ -1,13 +1,13 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "HugoMartel" <HugoMartel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
-Date: Mon, 03 Aug 2026 22:28:43 +0000
-Message-ID: <544993.rc3708108742@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2026 22:29:27 +0000
+Message-ID: <544993.rc3708112252@nixpkgs.nixlore.dev>
 In-Reply-To: <544993.rc3686241964@nixpkgs.nixlore.dev>
 References: <544993@nixpkgs.nixlore.dev> <544993.rc3686241964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r3708108742
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r3708112252
+X-GitHub-Login: HugoMartel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    runHook preInstall
 > +    dune install --prefix $out ${pname}
 
-Actually that would cause issues when used in a Nix profile, hmm.
-Could you write a `postPatch` that calls
-
-```
-substituteInPlace ide/rocqide/ideutils.ml \
-  --replace-fail 'System.get_toplevel_path "coqidetop"' '${lib.getExe coqidetop}'
-```
+You mean only having a single `ln -s ${rocqide-server}/bin/coqidetop $out/bin/coqidetop` in installPhase?
