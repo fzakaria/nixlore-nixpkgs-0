@@ -1,19 +1,15 @@
-From: "ayushthoren" <ayushthoren@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] omniroute: init at 3.8.53, add nixos module
-Date: Mon, 03 Aug 2026 08:08:24 +0000
-Message-ID: <548454.c5163839452@nixpkgs.nixlore.dev>
-In-Reply-To: <548454@nixpkgs.nixlore.dev>
-References: <548454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis-ltr: 3.44.11 -> 3.44.12
+Date: Mon, 03 Aug 2026 08:09:48 +0000
+Message-ID: <548344.merged.1785744588@nixpkgs.nixlore.dev>
+In-Reply-To: <548344@nixpkgs.nixlore.dev>
+References: <548344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548454#issuecomment-5163839452
-X-GitHub-Login: ayushthoren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548344
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe that, according to the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions), the commit message should be something along the lines of: 
-```
-omniroute: init at 3.8.49
-```
-(And it may also be helpful to rename the PR accordingly 🙂)
+Merged into master as a105fe028ac26583175eb3e1f03eaf87df5666eb.
