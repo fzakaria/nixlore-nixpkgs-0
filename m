@@ -1,21 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coturn: 4.13.1 -> 4.16.0
-Date: Mon, 03 Aug 2026 21:16:34 +0000
-Message-ID: <548928.rc3707740156@nixpkgs.nixlore.dev>
-In-Reply-To: <548928.rc3707728849@nixpkgs.nixlore.dev>
-References: <548928@nixpkgs.nixlore.dev> <548928.rc3707728849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclint: 0.8.0 -> 0.9.0
+Date: Mon, 03 Aug 2026 21:17:04 +0000
+Message-ID: <548803.c5171826421@nixpkgs.nixlore.dev>
+In-Reply-To: <548803@nixpkgs.nixlore.dev>
+References: <548803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548928#discussion_r3707740156
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548803#issuecomment-5171826421
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/coturn/package.nix b/pkgs/by-name/co/coturn/package.nix
-> @@ -30,7 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
->    buildInputs = [
->      openssl
->      (libevent.override { inherit openssl; })
+## :white_check_mark: `nixpkgs-review` result
 
-What's the problem with that?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 548803`
+Commit: [`dce50468d3aa4b0f952f9d0f13a961cb343aeead`](https://github.com/NixOS/nixpkgs/commit/dce50468d3aa4b0f952f9d0f13a961cb343aeead) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dce50468d3aa4b0f952f9d0f13a961cb343aeead..pull/548803/head))
+Merge: [`52eeb0a3222c9f93f6ed7325371185ac8180e3d9`](https://github.com/NixOS/nixpkgs/commit/52eeb0a3222c9f93f6ed7325371185ac8180e3d9)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/30852822090/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- tclint
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tclint
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- tclint
