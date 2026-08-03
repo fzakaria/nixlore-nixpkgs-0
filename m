@@ -1,83 +1,81 @@
 From: "nick-linux8" <nick.stationengineer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] frei0r: 2.5.1 -> 3.2.1 add new dep gavl
-Date: Mon, 03 Aug 2026 08:24:11 +0000
-Message-ID: <548723.patch.eb6caa3d4119@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gavl: init at 2.0.1
+Date: Mon, 03 Aug 2026 08:24:12 +0000
+Message-ID: <548723.patch.cb9c39d4659b@nixpkgs.nixlore.dev>
 In-Reply-To: <548723@nixpkgs.nixlore.dev>
 References: <548723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548723/commits/eb6caa3d4119bb2c54d779756697cc42d6facfc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548723/commits/cb9c39d4659b2c9f9f969c76b5cf06bd24f53a69
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/frei0r/package.nix | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ pkgs/by-name/ga/gavl/package.nix | 56 ++++++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/ga/gavl/package.nix
 
-diff --git a/pkgs/by-name/fr/frei0r/package.nix b/pkgs/by-name/fr/frei0r/package.nix
-index 586010b65ecd..3f163cb95631 100644
---- a/pkgs/by-name/fr/frei0r/package.nix
-+++ b/pkgs/by-name/fr/frei0r/package.nix
-@@ -1,33 +1,38 @@
- {
--  lib,
--  config,
--  stdenv,
--  fetchFromGitHub,
-   cairo,
-   cmake,
-+  config,
+diff --git a/pkgs/by-name/ga/gavl/package.nix b/pkgs/by-name/ga/gavl/package.nix
+new file mode 100644
+index 000000000000..32a6d6f3237b
+--- /dev/null
++++ b/pkgs/by-name/ga/gavl/package.nix
+@@ -0,0 +1,56 @@
++{
++  autoreconfHook,
++  doxygen,
 +  fetchFromGitHub,
-+  gavl,
++  gnutls,
 +  lib,
-   opencv,
-   pkg-config,
--  cudaSupport ? config.cudaSupport,
++  libdrm,
++  libGL,
++  libGLU,
++  libpng,
++  nettle,
++  pkg-config,
 +  stdenv,
-   cudaPackages,
-+  cudaSupport ? config.cudaSupport,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "frei0r-plugins";
--  version = "2.5.1";
-+  version = "3.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "dyne";
-     repo = "frei0r";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-3gUWvO5izOrJt+XwcNBNiLfu+iMqo4nuPbx++TYzao0=";
-+    hash = "sha256-eBaaEE+4mKYr5VCXUnoS/4aE6EV8DnXFJLFYsrk3gs0=";
-   };
- 
++  zlib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gavl";
++  version = "2.0.1";
++
++  src = fetchFromGitHub {
++    owner = "bplaum";
++    repo = "gavl";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-nvgBsUiSF6+voMzo5XRWHig2Iq8DD2hVV5hWodGxgQo=";
++  };
++
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-   ];
-   buildInputs = [
-     cairo
-+    gavl
-     opencv
-   ]
-   ++ lib.optionals cudaSupport [
-@@ -42,10 +47,12 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   meta = {
--    homepage = "https://frei0r.dyne.org";
-     description = "Minimalist, cross-platform, shared video plugins";
-+    homepage = "https://frei0r.dyne.org";
-     license = lib.licenses.gpl2Plus;
--    maintainers = [ ];
++  nativeBuildInputs = [
++    autoreconfHook
++    doxygen
++    pkg-config
++  ];
++
++  buildInputs = [
++    gnutls
++    libdrm
++    libGL
++    libGLU
++    libpng
++    nettle
++    zlib
++  ];
++
++  meta = {
++    description = "Low level library for handling uncompressed audio and video data";
++    homepage = "https://github.com/bplaum/gavl";
++    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [
 +      nick-linux
 +    ];
-     platforms = lib.platforms.unix;
-   };
- })
++    platforms = lib.platforms.unix;
++  };
++})
