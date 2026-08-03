@@ -1,37 +1,28 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] pdfding: 1.10.0 -> 1.12.0
-Date: Mon, 03 Aug 2026 19:27:09 +0000
-Message-ID: <548890.c5170797316@nixpkgs.nixlore.dev>
-In-Reply-To: <548890@nixpkgs.nixlore.dev>
-References: <548890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nicegui-highcharts: add pyprojectVersionPatchHook
+Date: Mon, 03 Aug 2026 19:27:50 +0000
+Message-ID: <548901.c5170805799@nixpkgs.nixlore.dev>
+In-Reply-To: <548901@nixpkgs.nixlore.dev>
+References: <548901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548890#issuecomment-5170797316
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548901#issuecomment-5170805799
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 548890 -p pdfding.passthru.tests.e2e`
-Commit: [`68d7d0ab28be776b26b301c9e54577c3a21336e1`](https://github.com/NixOS/nixpkgs/commit/68d7d0ab28be776b26b301c9e54577c3a21336e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/68d7d0ab28be776b26b301c9e54577c3a21336e1..pull/548890/head))
-Merge: [`6cd287d63381e89ecc4945e8362da7a2f84ed834`](https://github.com/NixOS/nixpkgs/commit/6cd287d63381e89ecc4945e8362da7a2f84ed834)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30840976954/attempts/1
+Command: `nixpkgs-review pr 548901`
+Commit: `bfcc6537ef97ded35f6df6caf321af9063a41cdd`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- pdfding.passthru.tests.e2e
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- pdfding.passthru.tests.e2e
+- python313Packages.nicegui-highcharts
+- python314Packages.nicegui-highcharts
