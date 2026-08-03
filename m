@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] uptime-kuma: 2.4.0 -> 2.5.0
-Date: Mon, 03 Aug 2026 04:09:23 +0000
-Message-ID: <548669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uptime-kuma: 2.4.0 -> 2.5.0
+Date: Mon, 03 Aug 2026 04:09:24 +0000
+Message-ID: <548669.patch.c8cb3e13fa85@nixpkgs.nixlore.dev>
+In-Reply-To: <548669@nixpkgs.nixlore.dev>
+References: <548669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548669/commits/c8cb3e13fa85f823b42035944321b78b08c09554
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #548166.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 696368503fbd2d314e478f696f9fccf0dae33585)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548669
-base-commit: 93c4e5bcb20b040f1405c1efd61a039d576fc3f3
+ pkgs/by-name/up/uptime-kuma/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/up/uptime-kuma/package.nix b/pkgs/by-name/up/uptime-kuma/package.nix
+index f4317ee785f6..b13caedcc4dc 100644
+--- a/pkgs/by-name/up/uptime-kuma/package.nix
++++ b/pkgs/by-name/up/uptime-kuma/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "uptime-kuma";
+-  version = "2.4.0";
++  version = "2.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "louislam";
+     repo = "uptime-kuma";
+     tag = finalAttrs.version;
+-    hash = "sha256-iqkf9/UAQOnSA+nncK/fmjbqZpIQeUmigI/78m5qKrM=";
++    hash = "sha256-C9XBPhCQNU5y2C9svsieiC0FTMdW9sJQI2OeiCjqte8=";
+   };
+ 
+-  npmDepsHash = "sha256-chvykBfnARLto+Il9gumm6UTRSTPPBjg5pj4yGFiOcg=";
++  npmDepsHash = "sha256-qe8qK0bWYFyzClrMNAXdxuqrBIn14Xf3oN40ch1cqnY=";
+ 
+   patches = [
+     # Fixes the permissions of the database being not set correctly
