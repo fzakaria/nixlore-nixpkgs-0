@@ -1,47 +1,49 @@
-From: "Pillowin" <Pillowin@users.noreply.github.com>
+From: "Pillo" <pillo@42lyon.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zed-editor: 1.13.1 -> 1.13.2
-Date: Mon, 03 Aug 2026 11:38:13 +0000
-Message-ID: <548788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zed-editor: 1.13.1 -> 1.13.2
+Date: Mon, 03 Aug 2026 11:38:14 +0000
+Message-ID: <548788.patch.fa367f94290f@nixpkgs.nixlore.dev>
+In-Reply-To: <548788@nixpkgs.nixlore.dev>
+References: <548788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548788/commits/fa367f94290fa6f1cff50758d9d5c47aefab218a
 X-GitHub-Login: Pillowin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-
-Update `zed-editor` from 1.13.1 to 1.13.2.
-
-Changelog: https://github.com/zed-industries/zed/releases/tag/v1.13.2
-
-- Fixed Option+Left stopping to the left of punctuation between words (#62065)
-- Fixed a panic when selections are added by tab-expanded column (#62063)
-- Fixed Gruvbox parameter colors (#61987)
-- Improved CLI documentation by adding the missing `--existing` option (#61981)
-
-No breaking changes; straightforward version bump (`hash` and `cargoHash` updated via `nix-update`).
-
-## Things done
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548788
-base-commit: 788ca75a13220e242b652f89943d7670cc5d5005
+ pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index 034204e8ccbb..d7a4a72e88a1 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -98,7 +98,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zed-editor";
+-  version = "1.13.1";
++  version = "1.13.2";
+ 
+   outputs = [
+     "out"
+@@ -111,7 +111,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "zed-industries";
+     repo = "zed";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NPLuMYJD29zNYNMLR24FXQh4IvUEJxJyMtTYEAeTJNk=";
++    hash = "sha256-RbldT52JzEKvI1ES+HbwcNT4fTGx78vrEiT8+W83sDo=";
+   };
+ 
+   postPatch = ''
+@@ -134,7 +134,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
+   '';
+ 
+-  cargoHash = "sha256-HXv/8b1+CahO/l5sP9ZMREI4/zk2HSh7gStR6XB+cQY=";
++  cargoHash = "sha256-9DsCcOTJJvvjjivyxFgzkVJSvq/bNFg3hbtEltJyP6M=";
+ 
+   __structuredAttrs = true;
+ 
