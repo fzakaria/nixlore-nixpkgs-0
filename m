@@ -1,30 +1,30 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] udevCheckHook: enable `__structuredAttrs`
-Date: Mon, 03 Aug 2026 07:57:12 +0000
-Message-ID: <548713.patch.0f41c55306bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] versionCheckHook: enable `__structuredAttrs`
+Date: Mon, 03 Aug 2026 07:57:13 +0000
+Message-ID: <548713.patch.a2659c802750@nixpkgs.nixlore.dev>
 In-Reply-To: <548713@nixpkgs.nixlore.dev>
 References: <548713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548713/commits/0f41c55306bd4c8dc6b843bfc1c74c16fb2cd210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548713/commits/a2659c802750377e3fe9d1cf9f31aaa2478aaf8a
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ud/udevCheckHook/package.nix | 1 +
+ pkgs/by-name/ve/versionCheckHook/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ud/udevCheckHook/package.nix b/pkgs/by-name/ud/udevCheckHook/package.nix
-index b93b447a999b..42841b4d83af 100644
---- a/pkgs/by-name/ud/udevCheckHook/package.nix
-+++ b/pkgs/by-name/ud/udevCheckHook/package.nix
-@@ -18,6 +18,7 @@ makeSetupHook {
-   substitutions = {
-     udevadm = if applyHook then lib.getExe' systemdMinimal "udevadm" else "";
+diff --git a/pkgs/by-name/ve/versionCheckHook/package.nix b/pkgs/by-name/ve/versionCheckHook/package.nix
+index 6e5f3301f774..9836af765ba0 100644
+--- a/pkgs/by-name/ve/versionCheckHook/package.nix
++++ b/pkgs/by-name/ve/versionCheckHook/package.nix
+@@ -10,6 +10,7 @@ makeSetupHook {
+     storeDir = builtins.storeDir;
+     envCommand = lib.getExe' coreutils "env"; # Cannot call it env, because it isn't an attrset of environment variables!
    };
 +  __structuredAttrs = true;
    meta = {
-     description = "Check validity of udev rules in outputs";
-     maintainers = with lib.maintainers; [ grimmauld ];
+     description = "Lookup for $version in the output of --help and --version";
+     maintainers = with lib.maintainers; [ doronbehar ];
