@@ -1,15 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.typed-argparse
-Date: Mon, 03 Aug 2026 15:22:01 +0000
-Message-ID: <548842.c5168320947@nixpkgs.nixlore.dev>
-In-Reply-To: <548842@nixpkgs.nixlore.dev>
-References: <548842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.57.0 -> 1.57.1
+Date: Mon, 03 Aug 2026 15:23:03 +0000
+Message-ID: <548776.merged.1785770583@nixpkgs.nixlore.dev>
+In-Reply-To: <548776@nixpkgs.nixlore.dev>
+References: <548776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548842#issuecomment-5168320947
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548776
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Raised upstream as typed-argparse/typed-argparse#84
+Merged into master as b81ea39d60c9fb0f796ba4b52dac2368c0ce1fae.
