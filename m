@@ -1,55 +1,72 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dspy: init at 3.2.1
-Date: Mon, 03 Aug 2026 16:04:27 +0000
-Message-ID: <542504.c5168788413@nixpkgs.nixlore.dev>
-In-Reply-To: <542504@nixpkgs.nixlore.dev>
-References: <542504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph: 1.2.7 -> 1.2.10
+Date: Mon, 03 Aug 2026 16:27:51 +0000
+Message-ID: <542194.c5169030145@nixpkgs.nixlore.dev>
+In-Reply-To: <542194@nixpkgs.nixlore.dev>
+References: <542194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542504#issuecomment-5168788413
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542194#issuecomment-5169030145
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 542504`
-Commit: [`05bba2aa090f66fd33ee352ba685ad6d51ff9fd9`](https://github.com/NixOS/nixpkgs/commit/05bba2aa090f66fd33ee352ba685ad6d51ff9fd9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/05bba2aa090f66fd33ee352ba685ad6d51ff9fd9..pull/542504/head))
-Merge: [`fd54c069c7f44d62794ca18b1e8392ccd663a252`](https://github.com/NixOS/nixpkgs/commit/fd54c069c7f44d62794ca18b1e8392ccd663a252)
-
-Triggered by @felbinger (26925347)
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/30829771306/attempts/1
+Command: `nixpkgs-review pr 542194 --checkout commit`
+Commit: `5d314d474ff2fcfa8074d482875a0d7f6ab2f871`
 
 ---
-### `x86_64-linux`
-:x: 4 packages failed to build:
+### `aarch64-darwin`
 
-- python313Packages.dspy
-- python313Packages.gepa
-- python314Packages.dspy
-- python314Packages.gepa
+  :white_check_mark: 46 packages built:
 
----
-### `aarch64-linux`
-:x: 4 packages failed to build:
-
-- python313Packages.dspy
-- python313Packages.gepa
-- python314Packages.dspy
-- python314Packages.gepa
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 4 packages failed to build:
-
-- python313Packages.dspy
-- python313Packages.gepa
-- python314Packages.dspy
-- python314Packages.gepa
+- langgraph-cli
+- mlflow-server
+- python313Packages.databricks-sdk
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-classic
+- python313Packages.langchain-community
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-openai
+- python313Packages.langchain-xai
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-cli
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-store-mongodb
+- python313Packages.mlflow
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-tracing
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.sagemaker-mlflow
+- python314Packages.databricks-sdk
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-aws
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-openai
+- python314Packages.langchain-xai
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-store-mongodb
+- python314Packages.mlflow
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.sagemaker-mlflow
