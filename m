@@ -1,27 +1,27 @@
 From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dispatcharr: init at 0.28.2
-Date: Mon, 03 Aug 2026 11:09:51 +0000
-Message-ID: <548530.rc3703371392@nixpkgs.nixlore.dev>
-In-Reply-To: <548530.rc3700559959@nixpkgs.nixlore.dev>
-References: <548530@nixpkgs.nixlore.dev> <548530.rc3700559959@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2026 11:10:01 +0000
+Message-ID: <548530.rc3703372236@nixpkgs.nixlore.dev>
+In-Reply-To: <548530.rc3700560563@nixpkgs.nixlore.dev>
+References: <548530@nixpkgs.nixlore.dev> <548530.rc3700560563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530#discussion_r3703371392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530#discussion_r3703372236
 X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/dispatcharr/package.nix b/pkgs/by-name/di/dispatcharr/package.nix
-> @@ -0,0 +1,186 @@
+> diff --git a/pkgs/development/python-modules/django-db-geventpool/default.nix b/pkgs/development/python-modules/django-db-geventpool/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +    "apps"
-> +    "core"
-> +  ];
+> +  fetchurl,
+> +  hatchling,
+> +  django,
+> +  psycopg,
+> +  gevent,
+> +}:
 > +
-> +  meta = {
-> +    description = "IPTV stream, M3U/EPG, and HDHomeRun management companion";
-> +    homepage = "https://github.com/Dispatcharr/Dispatcharr";
-> +    changelog = "https://github.com/Dispatcharr/Dispatcharr/blob/v${finalAttrs.version}/CHANGELOG.md";
+> +buildPythonPackage rec {
 
-Updated.
+Done.
