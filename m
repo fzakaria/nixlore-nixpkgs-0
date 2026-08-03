@@ -1,38 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Daste745" <Daste745@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fly: 8.2.4 -> 8.2.5
-Date: Mon, 03 Aug 2026 21:34:29 +0000
-Message-ID: <548944.patch.2e6360676a95@nixpkgs.nixlore.dev>
-In-Reply-To: <548944@nixpkgs.nixlore.dev>
-References: <548944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma_7, prisma-engines_7: 7.8.0 -> 7.9.1
+Date: Mon, 03 Aug 2026 21:35:17 +0000
+Message-ID: <548929.c5171988183@nixpkgs.nixlore.dev>
+In-Reply-To: <548929@nixpkgs.nixlore.dev>
+References: <548929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548944/commits/2e6360676a9574c6be52de8480b0e5288e4cfe43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548929#issuecomment-5171988183
+X-GitHub-Login: Daste745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fly/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`umami` is failing, because it uses `prisma_7` with an override pinning prisma's version to `7.8.0`. Bumping to `7.9.1` also updates pnpm from `10` to `11`, which isn't covered by the override.
 
-diff --git a/pkgs/by-name/fl/fly/package.nix b/pkgs/by-name/fl/fly/package.nix
-index 38d281348bf1..852f5b6a6975 100644
---- a/pkgs/by-name/fl/fly/package.nix
-+++ b/pkgs/by-name/fl/fly/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fly";
--  version = "8.2.4";
-+  version = "8.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "concourse";
-     repo = "concourse";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-iY0oPeP3D6/nsPDdGE3lvjFlhH/z9QQ5gHpjpamdl5M=";
-+    hash = "sha256-snY4O9W7oxrc2EqyekzkwTvgGRIaTbg0R7ef8gQB8Rw=";
-   };
- 
-   vendorHash = "sha256-ZNhGt+nyl7zmQIHT+5f/c2hixyZ8kLmCWO5qa7CAGuY=";
+I got `umami` to build with this patch:
+```diff
+diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
+index 4503fb19f254..7f093e161ee7 100644
+--- a/pkgs/by-name/um/umami/package.nix
++++ b/pkgs/by-name/um/umami/package.nix
+@@ -64,7 +64,7 @@ let
+       };
+     }
+   );
+-  prisma' = (prisma_7.override { prisma-engines_7 = prisma-engines'; }).overrideAttrs (
++  prisma' = (prisma_7.override { pnpm_11 = pnpm_10; prisma-engines_7 = prisma-engines'; }).overrideAttrs (
+     finalAttrs: prevAttrs: {
+       version = "7.8.0";
+       src = fetchFromGitHub {
+@@ -75,6 +75,7 @@ let
+       };
+       pnpmDeps = prevAttrs.pnpmDeps.override {
+         inherit (finalAttrs) src version;
++        fetcherVersion = 3;
+         hash = "sha256-mrFU5SAF4QuTBJj5TP8tUkYDG4zchttjcQMLtx6OBnI=";
+       };
+     }
+```
+Formatted patch
+```diff
+diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
+index 4503fb19f254..53dfd45ccfa6 100644
+--- a/pkgs/by-name/um/umami/package.nix
++++ b/pkgs/by-name/um/umami/package.nix
+@@ -64,21 +64,27 @@ let
+       };
+     }
+   );
+-  prisma' = (prisma_7.override { prisma-engines_7 = prisma-engines'; }).overrideAttrs (
+-    finalAttrs: prevAttrs: {
+-      version = "7.8.0";
+-      src = fetchFromGitHub {
+-        owner = "prisma";
+-        repo = "prisma";
+-        tag = finalAttrs.version;
+-        hash = "sha256-89q5433z54h3oGX+lEYDQykN2mNltGz4+LWlYSE75/E=";
+-      };
+-      pnpmDeps = prevAttrs.pnpmDeps.override {
+-        inherit (finalAttrs) src version;
+-        hash = "sha256-mrFU5SAF4QuTBJj5TP8tUkYDG4zchttjcQMLtx6OBnI=";
+-      };
+-    }
+-  );
++  prisma' =
++    (prisma_7.override {
++      pnpm_11 = pnpm_10;
++      prisma-engines_7 = prisma-engines';
++    }).overrideAttrs
++      (
++        finalAttrs: prevAttrs: {
++          version = "7.8.0";
++          src = fetchFromGitHub {
++            owner = "prisma";
++            repo = "prisma";
++            tag = finalAttrs.version;
++            hash = "sha256-89q5433z54h3oGX+lEYDQykN2mNltGz4+LWlYSE75/E=";
++          };
++          pnpmDeps = prevAttrs.pnpmDeps.override {
++            inherit (finalAttrs) src version;
++            fetcherVersion = 3;
++            hash = "sha256-mrFU5SAF4QuTBJj5TP8tUkYDG4zchttjcQMLtx6OBnI=";
++          };
++        }
++      );
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "umami";
+```
+Esentially, hacking `pnpm_11` to actually be `pnpm_10` via `.override` and downgrading `fetcherVersion` back to `3`.  This can of course be dropped once umami uses prisma `>= 7.9.0`
+
+@diogotcorreia do you see any issues with this or have a better solution?
