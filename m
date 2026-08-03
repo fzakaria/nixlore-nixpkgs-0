@@ -1,46 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.general-sam: 1.0.3 -> 1.0.4.post0
-Date: Mon, 03 Aug 2026 08:19:28 +0000
-Message-ID: <548722.patch.8afb558f1fd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.general-sam: 1.0.4.post0 -> 1.0.5
+Date: Mon, 03 Aug 2026 08:19:29 +0000
+Message-ID: <548722.patch.b4446c3630e7@nixpkgs.nixlore.dev>
 In-Reply-To: <548722@nixpkgs.nixlore.dev>
 References: <548722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548722/commits/8afb558f1fd350f9092764364cdaa33f8bdc7e5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548722/commits/b4446c3630e79916327fe92efa729d59eaa5e302
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aea32a03a4928172b803256a694bd7a059894726)
+(cherry picked from commit 09a0c4f7e6ad69d6ff38981b93dee7c8ce481ac4)
 ---
  pkgs/development/python-modules/general-sam/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/general-sam/default.nix b/pkgs/development/python-modules/general-sam/default.nix
-index 9611dfaf988d..955c9df7a6cb 100644
+index 955c9df7a6cb..d92bc3943beb 100644
 --- a/pkgs/development/python-modules/general-sam/default.nix
 +++ b/pkgs/development/python-modules/general-sam/default.nix
 @@ -10,19 +10,19 @@
  
  buildPythonPackage rec {
    pname = "general-sam";
--  version = "1.0.3";
-+  version = "1.0.4.post0";
+-  version = "1.0.4.post0";
++  version = "1.0.5";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "ModelTC";
      repo = "general-sam-py";
      rev = "v${version}";
--    hash = "sha256-++6Z9Ocee4QFN1u0nK/g9uGdmB1UYnfHhhJj74zboCE=";
-+    hash = "sha256-bpJL6kpcpMWNNUOSLUnRLsAi7yp3fl0WKzvfXiGwYeE=";
+-    hash = "sha256-bpJL6kpcpMWNNUOSLUnRLsAi7yp3fl0WKzvfXiGwYeE=";
++    hash = "sha256-/hfq14oFNPhPrhjlIDCyjMfdCuhMdKZ5DBc/nlEQKno=";
    };
  
    cargoDeps = rustPlatform.fetchCargoVendor {
      inherit pname version src;
--    hash = "sha256-8HHIM1Abz5KxnVphFFNJp6L3D6iPeoB7qVmxy11CUZs=";
-+    hash = "sha256-kmc1sGlSTQHdLaW7fDk0AmkEDmttEEljVEsc6inLRuw=";
+-    hash = "sha256-kmc1sGlSTQHdLaW7fDk0AmkEDmttEEljVEsc6inLRuw=";
++    hash = "sha256-8uUCe/isN1qos8cBml16NOzUYHfr94G/GzllQt/5vWg=";
    };
  
    build-system = [
