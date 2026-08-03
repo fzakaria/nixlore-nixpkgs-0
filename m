@@ -1,27 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.emerge: init at 2.8.1
-Date: Mon, 03 Aug 2026 07:53:19 +0000
-Message-ID: <546633.rc3702183315@nixpkgs.nixlore.dev>
-In-Reply-To: <546633.patch.315c64a994f0@nixpkgs.nixlore.dev>
-References: <546633@nixpkgs.nixlore.dev> <546633.patch.315c64a994f0@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2026 08:14:40 +0000
+Message-ID: <546633.rc3702310881@nixpkgs.nixlore.dev>
+In-Reply-To: <546633.rc3702113449@nixpkgs.nixlore.dev>
+References: <546633@nixpkgs.nixlore.dev> <546633.rc3702113449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546633#discussion_r3702183315
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546633#discussion_r3702310881
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nvmath-python/default.nix b/pkgs/development/python-modules/nvmath-python/default.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/development/python-modules/emerge/default.nix b/pkgs/development/python-modules/emerge/default.nix
+> @@ -0,0 +1,160 @@
 > [...]
-> +    "nvmath"
-> +  ];
 > +
 > +  meta = {
-> +    description = "NVIDIA Math Libraries for the Python Ecosystem";
-> +    homepage = "https://pypi.org/project/nvmath-python";
-> +    license = with lib.licenses; [ asl20 ];
-> +    maintainers = with lib.maintainers; [ eljamm ];
+> +    description = "Electromagnetic field computation program";
+> +    homepage = "https://github.com/FennisRobert/EMerge";
+> +    license = with lib.licenses; [
+> +      cc0 # lib.py
+> +      gpl2Plus # Gmsh-derived components
+> +    ];
 
-Could we add the ngi team? as it is foss and we are allowed to maintain core dependencies like this.
+Ah, I only read [LICENSE](https://github.com/FennisRobert/EMerge/blob/a4431ef580f7f9adc90a9fff74b6b92edef70143/LICENSE#L14) and didn't check that, thanks.
