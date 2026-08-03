@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tclint: 0.8.0 -> 0.9.0
-Date: Mon, 03 Aug 2026 21:12:55 +0000
-Message-ID: <548803.merged.1785791575@nixpkgs.nixlore.dev>
-In-Reply-To: <548803@nixpkgs.nixlore.dev>
-References: <548803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] python3Packages.exllamav3: 1.2.1 -> 1.3.0; tabbyapi: 0-unstable-2026-07-18 -> 0-unstable-2026-07-31
+Date: Mon, 03 Aug 2026 21:13:54 +0000
+Message-ID: <548932.merged.1785791634@nixpkgs.nixlore.dev>
+In-Reply-To: <548932@nixpkgs.nixlore.dev>
+References: <548932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548803
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548932
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52eeb0a3222c9f93f6ed7325371185ac8180e3d9.
+Merged into release-26.05 as 4c75c7a223caa3ed35b64051bc9166fd135a025f.
