@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.busylight-*: update
-Date: Mon, 03 Aug 2026 06:46:50 +0000
-Message-ID: <548189.c5163184018@nixpkgs.nixlore.dev>
-In-Reply-To: <548189@nixpkgs.nixlore.dev>
-References: <548189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulsemeeter: 2.1.1 -> 2.2.0
+Date: Mon, 03 Aug 2026 06:56:27 +0000
+Message-ID: <548310.r4841509242@nixpkgs.nixlore.dev>
+In-Reply-To: <548310@nixpkgs.nixlore.dev>
+References: <548310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548189#issuecomment-5163184018
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548310#pullrequestreview-4841509242
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548189`
-Commit: `98e7cc5ca7242e1d274be1dd9b17613d0e8e48d5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.busylight-core
-- python313Packages.busylight-for-humans
-- python314Packages.busylight-core
-- python314Packages.busylight-for-humans
+Reviewed-by: TheRobot2105 <TheRobot2105@users.noreply.github.com>
