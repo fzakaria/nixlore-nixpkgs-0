@@ -1,40 +1,31 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] meson: use --replace-fail, lib.getExe'
-Date: Mon, 03 Aug 2026 00:20:49 +0000
-Message-ID: <548621.patch.fdb2910f214e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] meson: respect NIX_BUILD_CORES in tests
+Date: Mon, 03 Aug 2026 00:20:50 +0000
+Message-ID: <548621.patch.9bdf09b40d0f@nixpkgs.nixlore.dev>
 In-Reply-To: <548621@nixpkgs.nixlore.dev>
 References: <548621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548621/commits/fdb2910f214e3b40eea96f9ca6e04e7e84ad52f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548621/commits/9bdf09b40d0fbc77ee4f56a21e68eef898307319
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/meson/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/me/meson/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
-index 7eeee851086e..700d7949f386 100644
+index 700d7949f386..30727c12b71b 100644
 --- a/pkgs/by-name/me/meson/package.nix
 +++ b/pkgs/by-name/me/meson/package.nix
-@@ -121,7 +121,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-         substituteInPlace \
+@@ -122,6 +122,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
            'test cases/native/8 external program shebang parsing/script.int.in' \
            'test cases/common/274 customtarget exe for test/generate.py' \
--            --replace /usr/bin/env ${coreutils}/bin/env
-+            --replace-fail /usr/bin/env ${lib.getExe' coreutils "env"}
+             --replace-fail /usr/bin/env ${lib.getExe' coreutils "env"}
++        substituteInPlace run_project_tests.py \
++          --replace-fail "multiprocessing.cpu_count()" "int(os.environ['NIX_BUILD_CORES'])"
        ''
      ]
      # Remove problematic tests
-@@ -181,7 +181,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     rm $out/nix-support/propagated-build-inputs
- 
-     substituteInPlace "$out/share/bash-completion/completions/meson" \
--      --replace "python3 -c " "${python3.interpreter} -c "
-+      --replace-fail "python3 -c " "${python3.interpreter} -c "
-   '';
- 
-   setupHook = ./setup-hook.sh;
