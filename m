@@ -1,54 +1,31 @@
-From: "LaurenPyne" <LaurenPyne@users.noreply.github.com>
+From: "Lauren" <lauren.pyne@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lycheeslicer: add x-scheme-handler MIME type
-Date: Mon, 03 Aug 2026 10:26:41 +0000
-Message-ID: <548756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github-actions: fix pull request detection logic
+Date: Mon, 03 Aug 2026 10:26:42 +0000
+Message-ID: <548756.patch.b62414de6b03@nixpkgs.nixlore.dev>
+In-Reply-To: <548756@nixpkgs.nixlore.dev>
+References: <548756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548756/commits/b62414de6b03269cd09a3fb42d3d3b7855263323
 X-GitHub-Login: LaurenPyne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the x-scheme-handler MIME type entries so Lychee Slicer can be
-launched from supported URL schemes and correctly registers itself as a
-handler for slicer-related links.
-
-This fixes desktop integration issues where opening Lychee Slicer links
-from external applications would not work.
-
-## Things done
-
-- Built on platform:
-  - [X ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548756
-base-commit: fabe8711490f10ae1995fb95499db79ea450bdda
+ pkgs/by-name/ly/lycheeslicer/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ly/lycheeslicer/package.nix b/pkgs/by-name/ly/lycheeslicer/package.nix
+index bf7e3e864f0b..78311eb8d832 100644
+--- a/pkgs/by-name/ly/lycheeslicer/package.nix
++++ b/pkgs/by-name/ly/lycheeslicer/package.nix
+@@ -22,7 +22,7 @@ let
+     comment = "All-in-one 3D slicer for Resin and Filament";
+     desktopName = "LycheeSlicer";
+     noDisplay = false;
+-    exec = "lycheeslicer";
++    exec = "lycheeslicer %U";
+     terminal = false;
+     mimeTypes = [ "model/stl" ];
+     categories = [ "Graphics" ];
