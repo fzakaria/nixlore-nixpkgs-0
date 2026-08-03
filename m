@@ -1,55 +1,51 @@
-From: "uwu-420" <uwu-420@users.noreply.github.com>
+From: "UwU 420" <164377175+uwu-420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.opencloud: fix LDAPS and aarch64 WebDriver setup
-Date: Mon, 03 Aug 2026 09:12:24 +0000
-Message-ID: <548734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.opencloud: fix LDAPS and aarch64 WebDriver setup
+Date: Mon, 03 Aug 2026 09:12:25 +0000
+Message-ID: <548734.patch.f54c56f1492e@nixpkgs.nixlore.dev>
+In-Reply-To: <548734@nixpkgs.nixlore.dev>
+References: <548734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548734/commits/f54c56f1492ebb1d96c695aff61cb66a23c97bd5
 X-GitHub-Login: uwu-420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenCloud 7.2 changed the IDM default listener from LDAPS on port 9235 to loopback LDAP on port 9236. This test still configures its clients to use LDAPS, so enable the LDAPS listener explicitly.
+OpenCloud 7.2 switched the IDM default listener from LDAPS on port 9235 to LDAP on port 9236. Enable the LDAPS listener explicitly because the test configures clients to use it.
 
-Pass the packaged geckodriver to Selenium instead of invoking Selenium Manager, which does not support aarch64-linux.
-
-`nixosTests.opencloud` passes on aarch64-linux with OpenCloud 7.3.0, including the admin and demo-user browser login checks.
+Pass geckodriver to Selenium explicitly. Selenium Manager does not support aarch64-linux even though geckodriver is already installed by the test.
 
 Assisted-by: OpenAI Codex (GPT-5)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548734
-base-commit: e8b5226f60faff47f095137159f50119f4a9789b
+ nixos/tests/opencloud.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/opencloud.nix b/nixos/tests/opencloud.nix
+index 919ed99f4b5d..25bd5295f68c 100644
+--- a/nixos/tests/opencloud.nix
++++ b/nixos/tests/opencloud.nix
+@@ -21,12 +21,14 @@ let
+         from selenium.webdriver.common.by import By
+         from selenium.webdriver import Firefox
+         from selenium.webdriver.firefox.options import Options
++        from selenium.webdriver.firefox.service import Service
+         from selenium.webdriver.support.ui import WebDriverWait
+         from selenium.webdriver.support import expected_conditions as EC
+ 
+         options = Options()
+         options.add_argument('--headless')
+-        driver = Firefox(options=options)
++        service = Service(executable_path="${lib.getExe pkgs.geckodriver}")
++        driver = Firefox(options=options, service=service)
+ 
+         host = sys.argv[1]
+         user = sys.argv[2]
+@@ -71,6 +73,7 @@ in
+       environment = {
+         ADMIN_PASSWORD = adminPassword;
+         IDM_CREATE_DEMO_USERS = "true";
++        IDM_LDAPS_ADDR = "127.0.0.1:9235";
+         IDM_LDAPS_CERT = "${certs.${domain}.cert}";
+         IDM_LDAPS_KEY = "${certs.${domain}.key}";
+         OC_INSECURE = "false";
