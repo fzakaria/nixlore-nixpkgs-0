@@ -1,149 +1,17 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tests/loops-server: init
-Date: Mon, 03 Aug 2026 18:47:38 +0000
-Message-ID: <548899.patch.186c4d8d847a@nixpkgs.nixlore.dev>
-In-Reply-To: <548899@nixpkgs.nixlore.dev>
-References: <548899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: enable structuredAttrs
+Date: Mon, 03 Aug 2026 18:47:42 +0000
+Message-ID: <548604.r4847543624@nixpkgs.nixlore.dev>
+In-Reply-To: <548604@nixpkgs.nixlore.dev>
+References: <548604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548899/commits/186c4d8d847aec1592fb2ffec11af4922bf1ad70
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548604#pullrequestreview-4847543624
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix    |   1 +
- nixos/tests/loops-server.nix | 111 +++++++++++++++++++++++++++++++++++
- 2 files changed, 112 insertions(+)
- create mode 100644 nixos/tests/loops-server.nix
+Approved.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 9c71a8590124..5b2eb1e4fc9d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1078,6 +1078,7 @@ in
-   lomiri-mediaplayer-app = runTest ./lomiri-mediaplayer-app.nix;
-   lomiri-music-app = runTest ./lomiri-music-app.nix;
-   lomiri-system-settings = runTest ./lomiri-system-settings.nix;
-+  loops-server = runTest ./loops-server.nix;
-   lorri = runTest ./lorri/default.nix;
-   luks = runTest ./luks.nix;
-   luks-suspend = runTest ./luks-suspend.nix;
-diff --git a/nixos/tests/loops-server.nix b/nixos/tests/loops-server.nix
-new file mode 100644
-index 000000000000..9315fd4c2f86
---- /dev/null
-+++ b/nixos/tests/loops-server.nix
-@@ -0,0 +1,111 @@
-+{
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+{
-+  name = "loops-server";
-+  meta = {
-+    maintainers = [ lib.maintainers.onny ];
-+    teams = [ lib.teams.ngi ];
-+  };
-+
-+  nodes = {
-+    server = {
-+
-+      virtualisation.memorySize = 4096;
-+
-+      environment.systemPackages = [ pkgs.jq ];
-+
-+      services.loops-server = {
-+        enable = true;
-+        domain = "localhost";
-+        # Configure NGINX.
-+        nginx = { };
-+        secretFile = (
-+          pkgs.writeText "secrets.env" ''
-+            # Snakeoil secret, can be any random 32-chars secret via CSPRNG.
-+            APP_KEY=adKK9EcY8Hcj3PLU7rzG9rJ6KKTOtYfA
-+          ''
-+        );
-+        # For local testing without SSL and S3
-+        settings = {
-+          FORCE_HTTPS_URLS = false;
-+          FORCE_HTTPS = false;
-+          AWS_DRIVER = "local";
-+          APP_URL = "http://server";
-+        };
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    import json
-+    import shlex
-+
-+    ADMIN_EMAIL = "admin@example.org"
-+    ADMIN_PASSWORD = "admin123"
-+
-+    server.start()
-+    server.wait_for_unit("loops-horizon.service")
-+    server.wait_for_open_port(80)
-+    server.wait_for_file("/run/phpfpm/loops-server.sock")
-+    server.succeed("curl -sSfL http://server/login | grep '<title>Loops</title>'")
-+
-+    server.succeed(
-+        "loops-manage create-admin-account "
-+        f"--name=admin --username=admin --email={shlex.quote(ADMIN_EMAIL)} "
-+        f"--password={shlex.quote(ADMIN_PASSWORD)} --silent"
-+    )
-+
-+    # grab session + CSRF cookies
-+    server.succeed(
-+        "curl -sSf -c /tmp/cookies.txt "
-+        "http://server/sanctum/csrf-cookie -o /dev/null"
-+    )
-+
-+    # Extract XSRF-TOKEN from the cookie jar
-+    csrf_token = server.succeed(
-+        "awk '$6 == \"XSRF-TOKEN\" {print $7}' /tmp/cookies.txt "
-+        "| sed 's/%3D/=/g'"
-+    ).strip()
-+
-+    assert csrf_token, "failed to obtain XSRF-TOKEN"
-+
-+    # log in with default credentials
-+    payload = json.dumps({
-+        "email": ADMIN_EMAIL,
-+        "password": ADMIN_PASSWORD,
-+        "remember": False,
-+        "add_account": False,
-+    })
-+    login_result = server.succeed(
-+        "curl -sSf "
-+        "-c /tmp/cookies.txt -b /tmp/cookies.txt "
-+        "-X POST http://server/login "
-+        "-H 'Content-Type: application/json' "
-+        "-H 'Accept: application/json' "
-+        "-H 'X-Requested-With: XMLHttpRequest' "
-+        f"-H {shlex.quote(f'X-XSRF-TOKEN: {csrf_token}')} "
-+        f"-d {shlex.quote(payload)}"
-+    )
-+
-+    assert '"redirect"' in login_result, f"login failed: {login_result}"
-+
-+    # Enable federation
-+    server.succeed(
-+        "loops-manage db:seed --class=AdminSettingsSeeder --force"
-+    )
-+    server.succeed(
-+        "loops-manage tinker --execute=\"App\Models\AdminSetting::where('key', 'federation.enableFederation')->update(['value' => true]);\""
-+    )
-+    server.succeed(
-+        "loops-manage optimize:clear"
-+    )
-+
-+    # Test federation
-+    server.wait_until_succeeds("curl -sS -f http://server/nodeinfo/2.0 | jq '.usage.users.total' | grep -q '^1$'")
-+  '';
-+
-+}
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
