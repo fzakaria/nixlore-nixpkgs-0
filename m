@@ -1,12 +1,12 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zhong-hong-hvac: 1.0.13 -> 1.0.15
-Date: Mon, 03 Aug 2026 14:59:31 +0000
-Message-ID: <548825.r4845492936@nixpkgs.nixlore.dev>
-In-Reply-To: <548825@nixpkgs.nixlore.dev>
-References: <548825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fressnapftracker: 0.2.2 -> 0.3.0
+Date: Mon, 03 Aug 2026 15:00:20 +0000
+Message-ID: <548808.r4845502474@nixpkgs.nixlore.dev>
+In-Reply-To: <548808@nixpkgs.nixlore.dev>
+References: <548808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548825#pullrequestreview-4845492936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548808#pullrequestreview-4845502474
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
