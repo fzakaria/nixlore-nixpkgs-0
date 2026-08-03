@@ -1,24 +1,62 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ani-cli: update dependencies
-Date: Mon, 03 Aug 2026 08:07:21 +0000
-Message-ID: <548716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ani-cli: remove openssl, add curl-impersonate, __structuredAttrs, strictDeps
+Date: Mon, 03 Aug 2026 08:07:22 +0000
+Message-ID: <548716.patch.df43982d05f9@nixpkgs.nixlore.dev>
+In-Reply-To: <548716@nixpkgs.nixlore.dev>
+References: <548716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548716/commits/df43982d05f92c8caa278cb144444867530c31ef
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545289.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e6dee3775d38c616413f09c36ba5683509165cdf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548716
-base-commit: 4f4b87d5b5c33d2e14c3d85124e39a0fa7624fad
+ pkgs/by-name/an/ani-cli/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/an/ani-cli/package.nix b/pkgs/by-name/an/ani-cli/package.nix
+index 79b1d8bdab15..bf6a9ea38db3 100644
+--- a/pkgs/by-name/an/ani-cli/package.nix
++++ b/pkgs/by-name/an/ani-cli/package.nix
+@@ -5,13 +5,12 @@
+   lib,
+   gnugrep,
+   gnused,
+-  curl,
++  curl-impersonate,
+   catt,
+   syncplay,
+-  openssl,
+   ffmpeg,
+   fzf,
+-  aria2,
++  yt-dlp,
+   mpv,
+   vlc,
+   iina,
+@@ -39,17 +38,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   runtimeInputs = [
+-    openssl
+     gnugrep
+     gnused
+-    curl
++    curl-impersonate
+     fzf
+     ffmpeg
+-    aria2
++    yt-dlp
+   ]
+   ++ lib.optional chromecastSupport catt
+   ++ lib.optional syncSupport syncplay;
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   installPhase = ''
+     runHook preInstall
+ 
