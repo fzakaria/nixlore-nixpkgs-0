@@ -1,54 +1,87 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] huggingface: update
-Date: Mon, 03 Aug 2026 22:47:14 +0000
-Message-ID: <548960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.tokenizers: 0.22.2 -> 0.23.1
+Date: Mon, 03 Aug 2026 22:47:15 +0000
+Message-ID: <548960.patch.3a30da1547d9@nixpkgs.nixlore.dev>
+In-Reply-To: <548960@nixpkgs.nixlore.dev>
+References: <548960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548960/commits/3a30da1547d9ddd4ba302911f7ee0bf70db7dbcf
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/huggingface/tokenizers/compare/v0.22.2...v0.23.1
 
-- **python3Packages.tokenizers: 0.22.2 -> 0.23.1** ([Diff](https://github.com/huggingface/tokenizers/compare/v0.22.2...v0.23.1), [Changelog](https://github.com/huggingface/tokenizers/releases/tag/v0.23.1))
-- **python3Packages.sentence-transformers: 5.7.0 -> 6.0.0** ([Diff](https://github.com/huggingface/sentence-transformers/compare/v5.7.0...v6.0.0), [Changelog](https://github.com/huggingface/sentence-transformers/releases/tag/v6.0.0))
-- **python3Packages.huggingface-hub: 1.27.0 -> 1.28.0** ([Diff](https://github.com/huggingface/huggingface_hub/compare/v1.27.0...v1.28.0), [Changelog](https://github.com/huggingface/huggingface_hub/releases/tag/v1.28.0))
-- **python3Packages.transformers: 5.15.0 -> 5.16.1** ([Diff](https://github.com/huggingface/transformers/compare/v5.15.0...v5.16.1), [Changelog](https://github.com/huggingface/transformers/releases/tag/v5.16.1))
-
+Changelog: https://github.com/huggingface/tokenizers/releases/tag/v0.23.1
 ---
+ .../python-modules/tokenizers/default.nix     | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/548960
-base-commit: 1cc54f3923e94820b57529f5a1b7f30d1f8bcb2b
+diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
+index a55e69894771..70b3883ea126 100644
+--- a/pkgs/development/python-modules/tokenizers/default.nix
++++ b/pkgs/development/python-modules/tokenizers/default.nix
+@@ -74,29 +74,30 @@ let
+     };
+   };
+ in
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "tokenizers";
+-  version = "0.22.2";
++  version = "0.23.1";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = "tokenizers";
+-    tag = "v${version}";
+-    hash = "sha256-krc+FUA5H3J7L4D1xyjyFMpjXMU8TEfwdfRT4+uvti8=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-tY1pzbcCRQVxk3Qxd4FjFZTQJicm7Iwa0qRgjUrR+rk=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit
++    inherit (finalAttrs)
+       pname
+       version
+       src
+       sourceRoot
+       ;
+-    hash = "sha256-anYZ7M5OvLOOHDy+sLuZlHQ/cNTk6xHksBHSHa75iY4=";
++    hash = "sha256-JUhjjDyWsl9+hsRYIfNMX68b1GU+F++KS1tHEl6OzHA=";
+   };
+ 
+-  sourceRoot = "${src.name}/bindings/python";
++  sourceRoot = "${finalAttrs.src.name}/bindings/python";
+ 
+   nativeBuildInputs = [
+     cargo
+@@ -136,9 +137,10 @@ buildPythonPackage rec {
+ 
+   disabledTests = [
+     # Downloads data using the datasets module
++    "TestTrainFromIterators"
++    "TestUnigram"
+     "test_encode_special_tokens"
+     "test_splitting"
+-    "TestTrainFromIterators"
+ 
+     # Require downloading from huggingface
+     # huggingface_hub.errors.LocalEntryNotFoundError
+@@ -171,9 +173,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Fast State-of-the-Art Tokenizers optimized for Research and Production";
+     homepage = "https://github.com/huggingface/tokenizers";
+-    changelog = "https://github.com/huggingface/tokenizers/releases/tag/v${version}";
++    changelog = "https://github.com/huggingface/tokenizers/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
