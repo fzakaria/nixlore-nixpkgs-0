@@ -1,13 +1,13 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgphoto2: fix build on macOS
-Date: Mon, 03 Aug 2026 10:44:02 +0000
-Message-ID: <548463.c5165337381@nixpkgs.nixlore.dev>
-In-Reply-To: <548463@nixpkgs.nixlore.dev>
-References: <548463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ssdp: fix tests
+Date: Mon, 03 Aug 2026 11:07:43 +0000
+Message-ID: <548122.c5165545825@nixpkgs.nixlore.dev>
+In-Reply-To: <548122@nixpkgs.nixlore.dev>
+References: <548122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548463#issuecomment-5165337381
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548122#issuecomment-5165545825
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,24 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 548463`
-Commit: `0321305c640d0a67e3b5eed9b54b3ac0bb692d7e`
+Command: `nixpkgs-review pr 548122`
+Commit: `9cc212bd6396289d9a2e8bc7f1dee9de404bbe74`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 13 packages built:
+  :white_check_mark: 3 packages built:
 
-- darktable
-- gnome-online-accounts
-- gphoto2
-- gvfs
-- haskellPackages.bindings-sane
-- libgphoto2
-- perlPackages.ImageSane (perl5Packages.ImageSane)
-- python313Packages.gphoto2
-- python313Packages.sane
-- python314Packages.gphoto2
-- python314Packages.sane
-- rapidraw
-- sane-backends
+- isponsorblocktv
+- python313Packages.ssdp
+- python314Packages.ssdp
