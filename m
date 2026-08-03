@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nettika-cat" <nettika-cat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 4.9.4 -> 4.9.5
-Date: Sun, 02 Aug 2026 22:42:37 +0000
-Message-ID: <546070.c5160695784@nixpkgs.nixlore.dev>
-In-Reply-To: <546070@nixpkgs.nixlore.dev>
-References: <546070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clin: init at 0.9.9
+Date: Mon, 03 Aug 2026 01:59:04 +0000
+Message-ID: <546410.rc3700919539@nixpkgs.nixlore.dev>
+In-Reply-To: <546410.patch.38a11eaedd49@nixpkgs.nixlore.dev>
+References: <546410@nixpkgs.nixlore.dev> <546410.patch.38a11eaedd49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546070#issuecomment-5160695784
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546410#discussion_r3700919539
+X-GitHub-Login: nettika-cat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #548603
+> diff --git a/pkgs/by-name/cl/clin/package.nix b/pkgs/by-name/cl/clin/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  pname = "clin";
+> +  version = "0.9.9";
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "reekta92";
+> +    repo = "clin-rs";
+> +    tag = finalAttrs.version;
+
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
