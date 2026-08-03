@@ -1,31 +1,30 @@
-From: "Lauren" <lauren.pyne@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-actions: fix pull request detection logic
-Date: Mon, 03 Aug 2026 10:26:42 +0000
-Message-ID: <548756.patch.b62414de6b03@nixpkgs.nixlore.dev>
-In-Reply-To: <548756@nixpkgs.nixlore.dev>
-References: <548756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 5.10.0-1.26352.10 -> 5.11.0-1.26379.2
+Date: Mon, 03 Aug 2026 10:27:08 +0000
+Message-ID: <548712.c5165189730@nixpkgs.nixlore.dev>
+In-Reply-To: <548712@nixpkgs.nixlore.dev>
+References: <548712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548756/commits/b62414de6b03269cd09a3fb42d3d3b7855263323
-X-GitHub-Login: LaurenPyne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548712#issuecomment-5165189730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ly/lycheeslicer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@konradmalik wants to merge this PR.
 
-diff --git a/pkgs/by-name/ly/lycheeslicer/package.nix b/pkgs/by-name/ly/lycheeslicer/package.nix
-index bf7e3e864f0b..78311eb8d832 100644
---- a/pkgs/by-name/ly/lycheeslicer/package.nix
-+++ b/pkgs/by-name/ly/lycheeslicer/package.nix
-@@ -22,7 +22,7 @@ let
-     comment = "All-in-one 3D slicer for Resin and Filament";
-     desktopName = "LycheeSlicer";
-     noDisplay = false;
--    exec = "lycheeslicer";
-+    exec = "lycheeslicer %U";
-     terminal = false;
-     mimeTypes = [ "model/stl" ];
-     categories = [ "Graphics" ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: konradmalik is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
