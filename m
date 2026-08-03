@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirrord: 3.237.0 -> 3.243.0
-Date: Mon, 03 Aug 2026 06:36:48 +0000
-Message-ID: <548338.c5163113579@nixpkgs.nixlore.dev>
-In-Reply-To: <548338@nixpkgs.nixlore.dev>
-References: <548338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlas: 1.2.3 -> 1.3.0
+Date: Mon, 03 Aug 2026 06:36:50 +0000
+Message-ID: <548458.c5163113831@nixpkgs.nixlore.dev>
+In-Reply-To: <548458@nixpkgs.nixlore.dev>
+References: <548458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548338#issuecomment-5163113579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548458#issuecomment-5163113831
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
