@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] supercell-wx: 0.5.3 -> 0.6.1
-Date: Sun, 02 Aug 2026 22:56:03 +0000
-Message-ID: <543607.merged.1785711363@nixpkgs.nixlore.dev>
-In-Reply-To: <543607@nixpkgs.nixlore.dev>
-References: <543607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llvmPackages_git: 23.0.0-unstable-2026-07-12 -> 24.0.0-unstable-2026-07-26
+Date: Mon, 03 Aug 2026 03:40:12 +0000
+Message-ID: <543715.c5162045999@nixpkgs.nixlore.dev>
+In-Reply-To: <543715@nixpkgs.nixlore.dev>
+References: <543715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543607
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543715#issuecomment-5162045999
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cec0c89e0d0c93e355b9bf93cc7a219accd6fca3.
+Backported in #548663
