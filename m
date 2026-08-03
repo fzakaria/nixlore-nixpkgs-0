@@ -1,15 +1,19 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdk-sdk: support aarch64-darwin; 0.35.1 -> 0.37.0
-Date: Mon, 03 Aug 2026 11:30:58 +0000
-Message-ID: <548773.c5165755996@nixpkgs.nixlore.dev>
-In-Reply-To: <548773@nixpkgs.nixlore.dev>
-References: <548773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyhanko-certvalidator: 0.31.1 -> 0.31.4
+Date: Mon, 03 Aug 2026 11:31:32 +0000
+Message-ID: <548747.r4843548100@nixpkgs.nixlore.dev>
+In-Reply-To: <548747@nixpkgs.nixlore.dev>
+References: <548747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548773#issuecomment-5165755996
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548747#pullrequestreview-4843548100
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gyroflow failure is unrelated and is fixed by https://github.com/NixOS/nixpkgs/pull/548433
+Approved.
+
+sasview is broken independently of this update.
+
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
