@@ -1,174 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ayushthoren" <ayushthoren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.syne-tune: 0.15.0 -> 0.16.0
-Date: Mon, 03 Aug 2026 17:42:16 +0000
-Message-ID: <548882.patch.42d9ffb2d02e@nixpkgs.nixlore.dev>
-In-Reply-To: <548882@nixpkgs.nixlore.dev>
-References: <548882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] backgroundremover: 0.4.4 -> 0.4.5
+Date: Mon, 03 Aug 2026 17:42:30 +0000
+Message-ID: <548883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548882/commits/42d9ffb2d02edf72544efc9e4480b9b168d4a2af
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548883
+X-GitHub-Login: ayushthoren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/syne-tune/syne-tune/compare/v0.15.0...v0.16.0
+Duplicate of #542529, however I am also volunteering to adopt this package.
 
-Changelog: https://github.com/syne-tune/syne-tune/releases/tag/v0.16.0
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/syne-tune/default.nix      | 99 +++++--------------
- 1 file changed, 22 insertions(+), 77 deletions(-)
-
-diff --git a/pkgs/development/python-modules/syne-tune/default.nix b/pkgs/development/python-modules/syne-tune/default.nix
-index 21645320fe63..c788e5d43a6e 100644
---- a/pkgs/development/python-modules/syne-tune/default.nix
-+++ b/pkgs/development/python-modules/syne-tune/default.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -11,119 +10,65 @@
-   dill,
-   numpy,
-   pandas,
-+  psutil,
-+  scikit-learn,
-   sortedcontainers,
-+  statsmodels,
-+  tqdm,
-   typing-extensions,
-+  xgboost,
- 
--  # optional-dependencies
--  autograd,
-+  # tests
-   botorch,
--  # configspace,
-   fastparquet,
-   h5py,
-   huggingface-hub,
--  matplotlib,
-   pymoo,
--  scikit-learn,
--  scipy,
--  # smac,
--  statsmodels,
--  xgboost,
--  # yahpo-gym,
--
--  # tests
--  pytestCheckHook,
-   pytest-timeout,
--  ray,
-+  pytestCheckHook,
-   writableTmpDirAsHomeHook,
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "syne-tune";
--  version = "0.15.0";
-+  version = "0.16.0";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "syne-tune";
-     repo = "syne-tune";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UNBpfC+aLXhkbyvCG2K00yedJnpYpfldqisZ/wDPtuA=";
-+    hash = "sha256-fejG/KWWT6HrGCGzGh4p/Q3kzIDgYbRgfwGQf5sgKic=";
-   };
- 
-   build-system = [
-     setuptools
-   ];
- 
--  pythonRelaxDeps = [
--    "numpy"
--  ];
--
-   dependencies = [
-     dill
-     numpy
-     pandas
-+    psutil
-+    scikit-learn
-     sortedcontainers
-+    statsmodels
-+    tqdm
-     typing-extensions
-+    xgboost
-   ];
- 
--  optional-dependencies = lib.fix (self: {
--    blackbox-repository = [
--      fastparquet
--      h5py
--      huggingface-hub
--      numpy
--      pandas
--      scikit-learn
--      xgboost
--    ];
--    bore = [
--      scikit-learn
--      xgboost
--    ];
--    botorch = [ botorch ];
--    gpsearchers = [
--      autograd
--      scipy
--    ];
--    kde = [ statsmodels ];
--    moo = [
--      pymoo
--      scipy
--    ];
--    sklearn = [ scikit-learn ];
--    # smac = [ smac swig ]; # smac unavailable on nixpkgs
--    visual = [ matplotlib ];
--    # yahpo = [ configspace onnxruntime pandas pyyaml yahpo-gym ]; # yahpo-gym unavailable on nixpkgs
--  });
-+  pythonImportsCheck = [ "syne_tune" ];
- 
-   nativeCheckInputs = [
--    pytestCheckHook
-+    botorch
-+    fastparquet
-+    h5py
-+    huggingface-hub
-+    pymoo
-     pytest-timeout
--    ray
-+    pytestCheckHook
-     writableTmpDirAsHomeHook
--  ]
--  ++ ray.optional-dependencies.tune
--  ++ finalAttrs.passthru.optional-dependencies.blackbox-repository
--  ++ finalAttrs.passthru.optional-dependencies.bore
--  ++ finalAttrs.passthru.optional-dependencies.botorch
--  ++ finalAttrs.passthru.optional-dependencies.gpsearchers
--  ++ finalAttrs.passthru.optional-dependencies.kde
--  ++ finalAttrs.passthru.optional-dependencies.sklearn;
--
--  disabledTests = [
--    # NameError: name 'HV' is not defined
--    # these require pkg `pymoo` and adding `pymoo` raises:
--    # setuptools.errors.PackageDiscoveryError: Multiple top-level packages discovered in a flat-layout: ['cma', 'notebooks'].
--    "test_append_hypervolume_indicator"
--    "test_hypervolume"
--    "test_hypervolume_progress"
--    "test_hypervolume_simple"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # assert np.float64(1.0114686865847489e-12) < 1e-12
--    "test_cholesky_factorization"
--  ];
--
--  pythonImportsCheck = [
--    "syne_tune"
-   ];
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/548883
+base-commit: 0adbd05f9f410c2b26d550d344ac019efa6b7224
