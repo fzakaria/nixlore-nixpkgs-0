@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.akamai_akamai: 10.3.0 -> 10.4.0
-Date: Mon, 03 Aug 2026 20:56:03 +0000
-Message-ID: <548790.r4848487848@nixpkgs.nixlore.dev>
-In-Reply-To: <548790@nixpkgs.nixlore.dev>
-References: <548790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.modelscope: 1.38.1 -> 1.39.0
+Date: Mon, 03 Aug 2026 20:56:17 +0000
+Message-ID: <548821.merged.1785790577@nixpkgs.nixlore.dev>
+In-Reply-To: <548821@nixpkgs.nixlore.dev>
+References: <548821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548790#pullrequestreview-4848487848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548821
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as e6e3d7b95b16ed1ffb1127efe0b6978ffd60e9ca.
