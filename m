@@ -1,27 +1,27 @@
-From: "bjsowa" <bjsowa@users.noreply.github.com>
+From: "tbaldwin-dev" <tbaldwin-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysconfig: init at 1.28.0.4712
-Date: Mon, 03 Aug 2026 09:28:08 +0000
-Message-ID: <544280.rc3702753287@nixpkgs.nixlore.dev>
-In-Reply-To: <544280.rc3648625890@nixpkgs.nixlore.dev>
-References: <544280@nixpkgs.nixlore.dev> <544280.rc3648625890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimega: init at 3.0.1
+Date: Mon, 03 Aug 2026 14:03:52 +0000
+Message-ID: <544060.rc3704610668@nixpkgs.nixlore.dev>
+In-Reply-To: <544060.rc3655504284@nixpkgs.nixlore.dev>
+References: <544060@nixpkgs.nixlore.dev> <544060.rc3655504284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544280#discussion_r3702753287
-X-GitHub-Login: bjsowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544060#discussion_r3704610668
+X-GitHub-Login: tbaldwin-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/sysconfig/package.nix b/pkgs/by-name/sy/sysconfig/package.nix
-> @@ -0,0 +1,178 @@
+> diff --git a/pkgs/by-name/mi/minimega/package.nix b/pkgs/by-name/mi/minimega/package.nix
+> @@ -0,0 +1,102 @@
 > [...]
-> +    ln -sf ${package}/share/icons $out/share/icons
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +  ];
 > +
-> +    # The CLI is a plain node process (no GUI/GL deps), so it doesn't need
-> +    # to run inside the FHS sandbox - expose it directly.
-> +    ln -sf ${package}/bin/sysconfig-cli $out/bin/sysconfig-cli
-> +  '';
-> +  targetPkgs = _: [ libGL ];
-> +}).overrideAttrs
+> +  buildInputs = [
+> +    libpcap
+> +    libpcap.lib
+> +    libnl.out
 
-`buildFHSEnv` only uses select arguments and doesn't pass all attributes to the final derivation.
+That is not entirely true. The `libnl` derivation has 4 outputs: `bin`, `dev`, `man`, and `out`. Building the package with `nix build .#linbl` yields the `bin` output that does not contain the library or header files. You are right the there is a bin directory in most derivation `out` outputs, but in this case, bin is split into its own output.
