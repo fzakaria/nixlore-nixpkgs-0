@@ -1,73 +1,94 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] boringssl: 0.20260526.0 -> 0.20260803.0
-Date: Mon, 03 Aug 2026 10:11:10 +0000
-Message-ID: <548746.patch.847b648097a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] trusttunnel-endpoint: fix compatibility with newer boringssl
+Date: Mon, 03 Aug 2026 10:11:11 +0000
+Message-ID: <548746.patch.f68f32a21248@nixpkgs.nixlore.dev>
 In-Reply-To: <548746@nixpkgs.nixlore.dev>
 References: <548746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548746/commits/847b648097a5cf5b4dc71a6e4d47a22a26b189e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548746/commits/f68f32a21248732ec25bf496295b7a02227a0a95
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/google/boringssl/compare/0.20260526.0...0.20260803.0
----
- pkgs/by-name/bo/boringssl/package.nix         |  9 ++-------
- .../bo/boringssl/secp224r1-compat.patch       | 20 -------------------
- 2 files changed, 2 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/by-name/bo/boringssl/secp224r1-compat.patch
+trusttunnel-endpoint currently depends on the boring crate on version 4,
+which is pinned to a three years old version of boringssl.
+As they do not make use of any deprecated features we only have to fix
+one missing symbol, and can hopefully remove the patch once the PR
+bringing quiche to boring v5 has been merged.
 
-diff --git a/pkgs/by-name/bo/boringssl/package.nix b/pkgs/by-name/bo/boringssl/package.nix
-index 3ac6ddb79621..f02541e32ca0 100644
---- a/pkgs/by-name/bo/boringssl/package.nix
-+++ b/pkgs/by-name/bo/boringssl/package.nix
-@@ -13,19 +13,14 @@
- # reference: https://boringssl.googlesource.com/boringssl/+/refs/tags/0.20250818.0/BUILDING.md
- stdenv.mkDerivation (finalAttrs: {
-   pname = "boringssl";
--  version = "0.20260526.0";
-+  version = "0.20260803.0";
+Co-Authored-By: K900 <me@0upti.me>
+---
+ .../boring-no-secp224r1.patch                 | 47 +++++++++++++++++++
+ .../tr/trusttunnel-endpoint/package.nix       |  3 ++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/tr/trusttunnel-endpoint/boring-no-secp224r1.patch
+
+diff --git a/pkgs/by-name/tr/trusttunnel-endpoint/boring-no-secp224r1.patch b/pkgs/by-name/tr/trusttunnel-endpoint/boring-no-secp224r1.patch
+new file mode 100644
+index 000000000000..96f0886f8930
+--- /dev/null
++++ b/pkgs/by-name/tr/trusttunnel-endpoint/boring-no-secp224r1.patch
+@@ -0,0 +1,47 @@
++--- a/src/nid.rs
+++++ b/src/nid.rs
++@@ -173,7 +173,6 @@ impl Nid {
++     pub const SECP160R2: Nid = Nid(ffi::NID_secp160r2);
++     pub const SECP192K1: Nid = Nid(ffi::NID_secp192k1);
++     pub const SECP224K1: Nid = Nid(ffi::NID_secp224k1);
++-    pub const SECP224R1: Nid = Nid(ffi::NID_secp224r1);
++     pub const SECP256K1: Nid = Nid(ffi::NID_secp256k1);
++     pub const SECP384R1: Nid = Nid(ffi::NID_secp384r1);
++     pub const SECP521R1: Nid = Nid(ffi::NID_secp521r1);
++--- a/src/ssl/mod.rs
+++++ b/src/ssl/mod.rs
++@@ -708,8 +708,6 @@ pub struct SslCurveNid(c_int);
++ pub struct SslCurve(c_int);
++
++ impl SslCurve {
++-    pub const SECP224R1: SslCurve = SslCurve(ffi::SSL_CURVE_SECP224R1 as _);
++-
++     pub const SECP256R1: SslCurve = SslCurve(ffi::SSL_CURVE_SECP256R1 as _);
++
++     pub const SECP384R1: SslCurve = SslCurve(ffi::SSL_CURVE_SECP384R1 as _);
++@@ -774,7 +772,6 @@ impl SslCurve {
++     #[allow(dead_code)]
++     pub fn nid(&self) -> Option<SslCurveNid> {
++         match self.0 {
++-            ffi::SSL_CURVE_SECP224R1 => Some(ffi::NID_secp224r1),
++             ffi::SSL_CURVE_SECP256R1 => Some(ffi::NID_X9_62_prime256v1),
++             ffi::SSL_CURVE_SECP384R1 => Some(ffi::NID_secp384r1),
++             ffi::SSL_CURVE_SECP521R1 => Some(ffi::NID_secp521r1),
++--- a/src/ssl/test/mod.rs
+++++ b/src/ssl/test/mod.rs
++@@ -989,7 +989,6 @@ fn get_curve() {
++
++ #[test]
++ fn get_curve_name() {
++-    assert_eq!(SslCurve::SECP224R1.name(), Some("P-224"));
++     assert_eq!(SslCurve::SECP256R1.name(), Some("P-256"));
++     assert_eq!(SslCurve::SECP384R1.name(), Some("P-384"));
++     assert_eq!(SslCurve::SECP521R1.name(), Some("P-521"));
++@@ -1001,7 +1000,6 @@ fn get_curve_name() {
++ fn set_curves() {
++     let mut ctx = SslContext::builder(SslMethod::tls()).unwrap();
++     ctx.set_curves(&[
++-        SslCurve::SECP224R1,
++         SslCurve::SECP256R1,
++         SslCurve::SECP384R1,
++         SslCurve::X25519,
+diff --git a/pkgs/by-name/tr/trusttunnel-endpoint/package.nix b/pkgs/by-name/tr/trusttunnel-endpoint/package.nix
+index be5c3aee93c3..49d321b02640 100644
+--- a/pkgs/by-name/tr/trusttunnel-endpoint/package.nix
++++ b/pkgs/by-name/tr/trusttunnel-endpoint/package.nix
+@@ -26,6 +26,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     substituteInPlace $cargoDepsCopy/*/boring-sys-*/build/main.rs $cargoDepsCopy/*/quiche-*/src/build.rs \
+       --replace-fail "cargo:rustc-link-lib=static=crypto" "cargo:rustc-link-lib=dylib=crypto" \
+       --replace-fail "cargo:rustc-link-lib=static=ssl" "cargo:rustc-link-lib=dylib=ssl"
++
++    # remove reference to deprecated boringssl API
++    patch -d $cargoDepsCopy/*/boring-4.19.0/ -p1 -i ${./boring-no-secp224r1.patch}
+   '';
  
-   src = fetchgit {
-     url = "https://boringssl.googlesource.com/boringssl";
-     tag = finalAttrs.version;
--    hash = "sha256-SmyImyzGn7v2b5qGJbMmQZX5bODA9i6+8jy3uGwOawA=";
-+    hash = "sha256-GmaXG6I2euA+Q7naO2Oxu+P4mK37RbgwW5iM7ync6Gg=";
-   };
- 
--  patches = [
--    # Add SECP224R1 for backward compatibility
--    ./secp224r1-compat.patch
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     ninja
-diff --git a/pkgs/by-name/bo/boringssl/secp224r1-compat.patch b/pkgs/by-name/bo/boringssl/secp224r1-compat.patch
-deleted file mode 100644
-index b710a8dbec19..000000000000
---- a/pkgs/by-name/bo/boringssl/secp224r1-compat.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff --git a/include/openssl/ssl.h b/include/openssl/ssl.h
--index 51417d412..a961a1093 100644
----- a/include/openssl/ssl.h
--+++ b/include/openssl/ssl.h
--@@ -2522,6 +2522,7 @@ OPENSSL_EXPORT size_t SSL_CTX_get_num_tickets(const SSL_CTX *ctx);
-- // |SSL_SIGN_*|.
-- 
-- // SSL_GROUP_* define TLS group IDs.
--+#define SSL_GROUP_SECP224R1 22
-- #define SSL_GROUP_SECP256R1 23
-- #define SSL_GROUP_SECP384R1 24
-- #define SSL_GROUP_SECP521R1 25
--@@ -5836,6 +5837,7 @@ OPENSSL_EXPORT int SSL_CTX_set_tlsext_status_arg(SSL_CTX *ctx, void *arg);
-- #define SSL_R_TLSV1_CERTIFICATE_REQUIRED SSL_R_TLSV1_ALERT_CERTIFICATE_REQUIRED
-- 
-- // The following symbols are compatibility aliases for |SSL_GROUP_*|.
--+#define SSL_CURVE_SECP224R1 SSL_GROUP_SECP224R1
-- #define SSL_CURVE_SECP256R1 SSL_GROUP_SECP256R1
-- #define SSL_CURVE_SECP384R1 SSL_GROUP_SECP384R1
-- #define SSL_CURVE_SECP521R1 SSL_GROUP_SECP521R1
+   env = {
