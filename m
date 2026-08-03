@@ -1,64 +1,47 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] nixos/nginx: generally turn off MemoryDenyWriteExecute
-Date: Mon, 03 Aug 2026 22:35:18 +0000
-Message-ID: <548957.patch.ea6542782d73@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] nixos/{gitea,forgejo}: remove MemoryDenyWriteExecute
+Date: Mon, 03 Aug 2026 22:35:19 +0000
+Message-ID: <548957.patch.9ace30d98e53@nixpkgs.nixlore.dev>
 In-Reply-To: <548957@nixpkgs.nixlore.dev>
 References: <548957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548957/commits/ea6542782d73f7a516052acfc458a78869e53df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548957/commits/9ace30d98e53f0a54f897262d0247437274db244
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #384302 for the issues associated with it.
+We don't use the experimental pcre2 allocator anymore that originally
+hid the problem.
 ---
- nixos/modules/services/web-servers/nginx/default.nix     | 6 +-----
- pkgs/servers/http/nginx/modules/lua-upstream/package.nix | 2 --
- pkgs/servers/http/nginx/modules/lua/package.nix          | 2 --
- 3 files changed, 1 insertion(+), 9 deletions(-)
+ nixos/modules/services/misc/forgejo.nix | 2 +-
+ nixos/modules/services/misc/gitea.nix   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 0a0ccf403ebc..6bf841a0c527 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -1614,11 +1614,7 @@ in
-           ];
-           RestrictNamespaces = true;
-           LockPersonality = true;
--          MemoryDenyWriteExecute =
--            !(
--              (builtins.any (mod: (mod.allowMemoryWriteExecute or false)) cfg.package.modules)
--              || (lib.getName cfg.package == "openresty")
--            );
-+          MemoryDenyWriteExecute = false; # for pcre2 & several plugins
-           RestrictRealtime = true;
-           RestrictSUIDSGID = true;
-           RemoveIPC = true;
-diff --git a/pkgs/servers/http/nginx/modules/lua-upstream/package.nix b/pkgs/servers/http/nginx/modules/lua-upstream/package.nix
-index 02e24a2dae9d..8467c16d66e9 100644
---- a/pkgs/servers/http/nginx/modules/lua-upstream/package.nix
-+++ b/pkgs/servers/http/nginx/modules/lua-upstream/package.nix
-@@ -19,8 +19,6 @@ mkNginxPlugin (finalAttrs: {
- 
-   buildInputs = [ luajit_openresty ];
- 
--  allowMemoryWriteExecute = true;
--
-   meta = {
-     description = "Expose Lua API to ngx_lua for Nginx upstreams";
-     homepage = "https://github.com/openresty/lua-upstream-nginx-module";
-diff --git a/pkgs/servers/http/nginx/modules/lua/package.nix b/pkgs/servers/http/nginx/modules/lua/package.nix
-index f8f45586e4ab..fff949d6a66c 100644
---- a/pkgs/servers/http/nginx/modules/lua/package.nix
-+++ b/pkgs/servers/http/nginx/modules/lua/package.nix
-@@ -23,8 +23,6 @@ mkNginxPlugin (finalAttrs: {
-     export LUAJIT_INC="$(realpath ${luajit_openresty}/include/luajit-*)"
-   '';
- 
--  allowMemoryWriteExecute = true;
--
-   meta = {
-     description = "Embed the Power of Lua";
-     homepage = "https://github.com/openresty/lua-nginx-module";
+diff --git a/nixos/modules/services/misc/forgejo.nix b/nixos/modules/services/misc/forgejo.nix
+index 6834ca2008ea..5ed68d6df619 100644
+--- a/nixos/modules/services/misc/forgejo.nix
++++ b/nixos/modules/services/misc/forgejo.nix
+@@ -777,7 +777,7 @@ in
+         ];
+         RestrictNamespaces = true;
+         LockPersonality = true;
+-        MemoryDenyWriteExecute = true;
++        MemoryDenyWriteExecute = false; # pcre2 jit
+         RestrictRealtime = true;
+         RestrictSUIDSGID = true;
+         RemoveIPC = true;
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index 3a0f637c5ca6..6c334776462a 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -953,7 +953,7 @@ in
+         ++ lib.optional (useSendmail && config.services.postfix.enable) "AF_NETLINK";
+         RestrictNamespaces = true;
+         LockPersonality = true;
+-        MemoryDenyWriteExecute = true;
++        MemoryDenyWriteExecute = false; # pcre2 jit
+         RestrictRealtime = true;
+         RestrictSUIDSGID = true;
+         RemoveIPC = true;
