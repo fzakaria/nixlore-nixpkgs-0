@@ -1,177 +1,573 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] loops-server: init at 1.0.0-beta.14
-Date: Mon, 03 Aug 2026 18:47:35 +0000
-Message-ID: <548899.patch.62badd8edbf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/loops-server: init
+Date: Mon, 03 Aug 2026 18:47:36 +0000
+Message-ID: <548899.patch.f52c54933a30@nixpkgs.nixlore.dev>
 In-Reply-To: <548899@nixpkgs.nixlore.dev>
 References: <548899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548899/commits/62badd8edbf95173437001a4d71a9f109cbefd01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548899/commits/f52c54933a3057c7c7abfa36bcdfefe584547603
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../disable-hardcoded-https.patch             | 14 +++
- .../make-storage-configurable.patch           | 28 ++++++
- pkgs/by-name/lo/loops-server/package.nix      | 94 +++++++++++++++++++
- 3 files changed, 136 insertions(+)
- create mode 100644 pkgs/by-name/lo/loops-server/disable-hardcoded-https.patch
- create mode 100644 pkgs/by-name/lo/loops-server/make-storage-configurable.patch
- create mode 100644 pkgs/by-name/lo/loops-server/package.nix
+ .../manual/release-notes/rl-2611.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/web-apps/loops-server.nix        | 521 ++++++++++++++++++
+ 3 files changed, 524 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/loops-server.nix
 
-diff --git a/pkgs/by-name/lo/loops-server/disable-hardcoded-https.patch b/pkgs/by-name/lo/loops-server/disable-hardcoded-https.patch
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 8a006ed90670..c6db0051dfcb 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -106,6 +106,8 @@
+ 
+ - [GARM](https://github.com/cloudbase/garm), a self-hosted, multi-provider runner manager for GitHub Actions and Gitea Actions. Available as [services.garm](#opt-services.garm.enable).
+ 
++- [Loops](https://joinloops.org), web application for federated short video sharing. Available at [services.loops-server](#opt-services.loops-server.enable).
++
+ - [Unpackerr](https://unpackerr.zip), extracts downloads for Radarr, Sonarr, Lidarr, Readarr, and/or a Watch folder. Available as [services.unpackerr](#opt-services.unpackerr.enable).
+ 
+ - [ioquake3](https://ioquake3.org), a open-source port of the 3D action shooter Quake 3 Arena. Available as [programs.ioquake3](#opt-programs.ioquake3.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index eb1fc19cecec..057ee0885a30 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1780,6 +1780,7 @@
+   ./services/web-apps/limesurvey.nix
+   ./services/web-apps/linkding.nix
+   ./services/web-apps/linkwarden.nix
++  ./services/web-apps/loops-server.nix
+   ./services/web-apps/lubelogger.nix
+   ./services/web-apps/mainsail.nix
+   ./services/web-apps/mastodon.nix
+diff --git a/nixos/modules/services/web-apps/loops-server.nix b/nixos/modules/services/web-apps/loops-server.nix
 new file mode 100644
-index 000000000000..271b04b2d877
+index 000000000000..66144c682a40
 --- /dev/null
-+++ b/pkgs/by-name/lo/loops-server/disable-hardcoded-https.patch
-@@ -0,0 +1,14 @@
-+diff --git a/app/Providers/AppServiceProvider.php b/app/Providers/AppServiceProvider.php
-+index b6e86bb6..3aaa3933 100644
-+--- a/app/Providers/AppServiceProvider.php
-++++ b/app/Providers/AppServiceProvider.php
-+@@ -219,6 +219,8 @@ public function boot(): void
-+ 
-+     protected function configureSecureUrls()
-+     {
-+-        URL::forceHttps(true);
-++        if (config('app.force_https')) {
-++            URL::forceHttps(true);
-++        }
-+     }
-+ }
-diff --git a/pkgs/by-name/lo/loops-server/make-storage-configurable.patch b/pkgs/by-name/lo/loops-server/make-storage-configurable.patch
-new file mode 100644
-index 000000000000..b05cb5a495c3
---- /dev/null
-+++ b/pkgs/by-name/lo/loops-server/make-storage-configurable.patch
-@@ -0,0 +1,28 @@
-+diff --git a/config/filesystems.php b/config/filesystems.php
-+index 12f6054d..a179e829 100644
-+--- a/config/filesystems.php
-++++ b/config/filesystems.php
-+@@ -52,19 +52,21 @@
-+         ],
-+ 
-+         's3' => [
-+-            'driver' => 's3',
-++            'driver' => env('AWS_DRIVER', 's3'),
-+             'key' => env('AWS_ACCESS_KEY_ID'),
-+             'secret' => env('AWS_SECRET_ACCESS_KEY'),
-+             'region' => env('AWS_DEFAULT_REGION'),
-+             'bucket' => env('AWS_BUCKET'),
-+-            'url' => env('AWS_URL'),
-++            'url' => env('AWS_URL', env('APP_URL').'/storage'),
-+             'endpoint' => env('AWS_ENDPOINT'),
-+             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
-++            'root' => env('AWS_ROOT', storage_path('app/public')),
-++            'visibility' => env('AWS_VISIBILITY', 'public'),
-+             'throw' => false,
-+             'options' => [
-+                 'request_checksum_calculation' => env('AWS_REQUEST_CHECKSUM_CALCULATION', 'WHEN_SUPPORTED'),
-+                 'response_checksum_validation' => env('AWS_RESPONSE_CHECKSUM_VALIDATION', 'WHEN_SUPPORTED'),
-+             ],
-+         ],
-+ 
-+         'backupS3' => [
-diff --git a/pkgs/by-name/lo/loops-server/package.nix b/pkgs/by-name/lo/loops-server/package.nix
-new file mode 100644
-index 000000000000..cd9f4e060e03
---- /dev/null
-+++ b/pkgs/by-name/lo/loops-server/package.nix
-@@ -0,0 +1,94 @@
++++ b/nixos/modules/services/web-apps/loops-server.nix
+@@ -0,0 +1,521 @@
 +{
++  config,
 +  lib,
-+  fetchFromGitHub,
-+  php,
-+  fetchNpmDeps,
-+  npmHooks,
-+  nodejs,
-+  nix-update-script,
-+  nixosTests,
++  pkgs,
++  ...
 +}:
 +
-+php.buildComposerProject2 (finalAttrs: {
-+  pname = "loops-server";
-+  version = "1.0.0-beta.14";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "joinloops";
-+    repo = "loops-server";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-oH44zXcRaUuwQINCSKN/0b1aq1WyV1XHEOL+rOeJNNE=";
++let
++  cfg = config.services.loops-server;
++  # https://github.com/joinloops/loops-server/blob/main/INSTALLATION.md
++  extraPrograms = with pkgs; [ ffmpeg ];
++  # Ensure PHP extensions: https://github.com/joinloops/loops-server/blob/main/INSTALLATION.md
++  # json and xml already included in nix php env
++  phpPackage = cfg.phpPackage.buildEnv {
++    extensions =
++      { enabled, all }:
++      enabled
++      ++ (with all; [
++        bcmath
++        ctype
++        fileinfo
++        intl
++        mbstring
++        openssl
++        pdo
++        tokenizer
++        gd
++        redis
++      ]);
 +  };
-+
-+  patches = [
-+    # Add ability to disable https for testing
-+    # See https://github.com/joinloops/loops-server/pull/1431
-+    ./disable-hardcoded-https.patch
-+    # Make hardcoded s3 usage configurable
-+    ./make-storage-configurable.patch
-+  ];
-+
-+  vendorHash = "sha256-fUsGb5ljj48SuFHWUHZsalXhurWsWtgI+eVEZvB799k=";
-+
-+  npmDeps = fetchNpmDeps {
-+    inherit (finalAttrs) src;
-+    hash = "sha256-5kl0qsn9c94wL02loFZKwy42AZijYNMRljK26n52MjI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    npmHooks.npmConfigHook
-+    npmHooks.npmInstallHook
-+  ];
-+
-+  # npmHooks.npmBuildHook wont work because it gets overriden by
-+  # buildComposerProject2 buildPhase
-+  postBuild = ''
-+    npm run build
++  configFile = pkgs.writeText "loops-env" (lib.generators.toKeyValue { } cfg.settings);
++  # Management script
++  loops-manage = pkgs.writeShellScriptBin "loops-manage" ''
++    cd ${cfg.package}
++    sudo=exec
++    if [[ "$USER" != ${cfg.user} ]]; then
++      sudo='exec /run/wrappers/bin/sudo -u ${cfg.user}'
++    fi
++    $sudo ${phpPackage}/bin/php artisan "$@"
 +  '';
++  redisService = "redis-loops-server.service";
 +
-+  postInstall = ''
-+    srcDir="$out/share/php/loops-server"
-+    mkdir -p $out
-+    for item in \
-+      app \
-+      config \
-+      database \
-+      lang \
-+      public \
-+      resources \
-+      routes \
-+      vendor \
-+      artisan \
-+      composer.json
-+    do
-+      cp -r "$srcDir/$item" "$out/$item"
-+    done
-+
-+    cp -r $srcDir/bootstrap $out/bootstrap-static
-+    cp -r $srcDir/storage $out/storage-static
-+
-+    ln -s /run/loops-server/storage $out/storage
-+    ln -s /run/loops-server/storage/app/public $out/public/storage
-+    ln -s /run/loops-server/storage/app/public/videos $out/public/videos
-+    ln -s /run/loops-server/.env $out/.env
-+    ln -s /run/loops-server $out/bootstrap
-+  '';
-+
-+  passthru = {
-+    tests = { inherit (nixosTests) loops-server; };
-+    updateScript = nix-update-script { };
++  defaultServiceConfig = {
++    User = cfg.user;
++    Group = cfg.group;
++    WorkingDirectory = cfg.dataDir;
++    StateDirectory = lib.mkIf (cfg.dataDir == "/var/lib/loops-server") "loops-server";
++    # Service hardening
++    ReadWritePaths = [ cfg.dataDir ];
++    CacheDirectory = "loops-server";
++    AmbientCapabilities = "";
++    CapabilityBoundingSet = "";
++    # ProtectClock adds DeviceAllow=char-rtc r
++    DeviceAllow = "";
++    DevicePolicy = "closed";
++    LockPersonality = true;
++    # Loosening setting, required by Horizon daemon
++    MemoryDenyWriteExecute = false;
++    NoNewPrivileges = true;
++    RemoveIPC = true;
++    PrivateDevices = true;
++    PrivateMounts = true;
++    PrivateTmp = true;
++    PrivateUsers = true;
++    ProtectClock = true;
++    ProtectHome = true;
++    ProtectHostname = true;
++    ProtectSystem = "strict";
++    ProtectControlGroups = true;
++    ProtectKernelLogs = true;
++    ProtectKernelModules = true;
++    ProtectKernelTunables = true;
++    ProtectProc = "invisible";
++    ProcSubset = "pid";
++    RestrictAddressFamilies = [
++      "AF_UNIX"
++      "AF_INET"
++      "AF_INET6"
++    ];
++    RestrictNamespaces = true;
++    RestrictRealtime = true;
++    RestrictSUIDSGID = true;
++    SystemCallArchitectures = "native";
++    SystemCallFilter = [
++      "@system-service"
++      "~@privileged @setuid @keyring"
++    ];
++    UMask = "0077";
 +  };
++in
++{
 +
 +  meta = {
-+    description = "Federated short video sharing platform";
-+    changelog = "https://github.com/joinloops/loops-server/releases/tag/v${finalAttrs.version}";
-+    homepage = "https://joinloops.org";
-+    license = lib.licenses.agpl3Only;
 +    maintainers = [ lib.maintainers.onny ];
 +    teams = [ lib.teams.ngi ];
-+    platforms = php.meta.platforms;
 +  };
-+})
++
++  options.services = {
++    loops-server = {
++      enable = lib.mkEnableOption "a Loops instance";
++      package = lib.mkPackageOption pkgs "loops-server" { };
++      phpPackage = lib.mkPackageOption pkgs "php85" { };
++
++      user = lib.mkOption {
++        type = lib.types.str;
++        default = "loops";
++        description = ''
++          User account under which Loops runs.
++
++          ::: {.note}
++          If left as the default value this user will automatically be created
++          on system activation, otherwise you are responsible for
++          ensuring the user exists before the Loops application starts.
++          :::
++        '';
++      };
++
++      group = lib.mkOption {
++        type = lib.types.str;
++        default = "loops";
++        description = ''
++          Group account under which Loops runs.
++
++          ::: {.note}
++          If left as the default value this group will automatically be created
++          on system activation, otherwise you are responsible for
++          ensuring the group exists before the Loops application starts.
++          :::
++        '';
++      };
++
++      domain = lib.mkOption {
++        type = lib.types.str;
++        description = ''
++          FQDN for the Loops instance.
++        '';
++      };
++
++      secretFile = lib.mkOption {
++        type = lib.types.path;
++        description = ''
++          A secret file to be sourced for the .env settings.
++          Place `APP_KEY` and other settings that should not end up in the Nix store here.
++        '';
++      };
++
++      settings = lib.mkOption {
++        type =
++          with lib.types;
++          (attrsOf (oneOf [
++            bool
++            int
++            str
++          ]));
++        description = ''
++          .env settings for Loops.
++          Secrets should use `secretFile` option instead.
++        '';
++      };
++
++      nginx = lib.mkOption {
++        type = lib.types.nullOr (
++          lib.types.submodule (
++            import ../web-servers/nginx/vhost-options.nix {
++              inherit config lib;
++            }
++          )
++        );
++        default = null;
++        example = lib.literalExpression ''
++          {
++            serverAliases = [
++              "pics.''${config.networking.domain}"
++            ];
++            enableACME = true;
++            forceSSL = true;
++          }
++        '';
++        description = ''
++          With this option, you can customize an nginx virtual host which already has sensible defaults for Loops.
++          Set to {} if you do not need any customization to the virtual host.
++          If enabled, then by default, the {option}`serverName` is
++          `''${domain}`,
++          If this is set to null (the default), no nginx virtualHost will be configured.
++        '';
++      };
++
++      redis.createLocally =
++        lib.mkEnableOption "a local Redis database using UNIX socket authentication"
++        // {
++          default = true;
++        };
++
++      database = {
++
++        createLocally = lib.mkEnableOption "a local database using UNIX socket authentication" // {
++          default = true;
++        };
++
++        automaticMigrations = lib.mkEnableOption "automatic migrations for database schema and data" // {
++          default = true;
++        };
++
++        name = lib.mkOption {
++          type = lib.types.str;
++          default = "loops";
++          description = "Database name.";
++        };
++      };
++
++      maxUploadSize = lib.mkOption {
++        type = lib.types.str;
++        default = "100M";
++        description = ''
++          Max upload size with units.
++        '';
++      };
++
++      poolConfig = lib.mkOption {
++        type =
++          with lib.types;
++          attrsOf (oneOf [
++            int
++            str
++            bool
++          ]);
++        default = { };
++
++        description = ''
++          Options for Loops's PHP-FPM pool.
++        '';
++      };
++
++      dataDir = lib.mkOption {
++        type = lib.types.str;
++        default = "/var/lib/loops-server";
++        description = ''
++          State directory of the `loops` user which holds
++          the application's state and data.
++        '';
++      };
++
++      schedulerInterval = lib.mkOption {
++        type = lib.types.str;
++        default = "1d";
++        description = "How often the Loops cron task should run";
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++
++    services.loops-server.settings = lib.mkMerge [
++      {
++        # https://github.com/joinloops/loops-server/blob/main/.env.example
++        APP_NAME = lib.mkDefault "Loops";
++        APP_ENV = lib.mkDefault "production";
++        APP_DEBUG = lib.mkDefault false;
++        APP_URL = lib.mkDefault "https://${cfg.domain}";
++        OAUTH_ENABLED = lib.mkDefault true;
++        QUEUE_CONNECTION = "redis";
++        LOG_CHANNEL = lib.mkDefault "stderr";
++      }
++      (lib.mkIf (cfg.redis.createLocally) {
++        REDIS_HOST = config.services.redis.servers.loops-server.unixSocket;
++        REDIS_PATH = config.services.redis.servers.loops-server.unixSocket;
++        REDIS_PORT = 0;
++      })
++      (lib.mkIf (cfg.database.createLocally) {
++        DB_CONNECTION = "mysql";
++        DB_SOCKET = "/run/mysqld/mysqld.sock";
++        DB_DATABASE = cfg.database.name;
++        DB_USERNAME = cfg.user;
++        # No TCP/IP connection.
++        DB_PORT = 0;
++      })
++    ];
++
++    systemd.tmpfiles.rules = [
++      "L+ /run/loops-server - - - - ${cfg.dataDir}"
++      "d ${cfg.dataDir}/cache 0755 ${cfg.user} ${cfg.group} -"
++      "d ${cfg.dataDir}/storage 0755 ${cfg.user} ${cfg.group} -"
++    ];
++
++    services.mysql = lib.mkIf (cfg.database.createLocally) {
++      enable = lib.mkDefault true;
++      package = lib.mkDefault pkgs.mariadb;
++      ensureDatabases = [ cfg.database.name ];
++      ensureUsers = [
++        {
++          name = cfg.user;
++          ensurePermissions = {
++            "${cfg.database.name}.*" = "ALL PRIVILEGES";
++          };
++        }
++      ];
++    };
++
++    # Make each individual option overridable with lib.mkDefault.
++    services.loops-server.poolConfig = lib.mapAttrs' (n: v: lib.nameValuePair n (lib.mkDefault v)) {
++      "pm" = "dynamic";
++      "php_admin_value[error_log]" = "stderr";
++      "php_admin_flag[log_errors]" = true;
++      "catch_workers_output" = true;
++      # PHP-FPM settings
++      # https://github.com/joinloops/loops-server/blob/main/INSTALLATION.md#3-configure-php-fpm
++      "pm.max_children" = 50;
++      "pm.start_servers" = 10;
++      "pm.min_spare_servers" = 5;
++      "pm.max_spare_servers" = 20;
++      "pm.max_requests" = 1000;
++    };
++
++    services.phpfpm.pools.loops-server = {
++      inherit (cfg) user group;
++      inherit phpPackage;
++
++      phpOptions = ''
++        post_max_size = ${toString cfg.maxUploadSize}
++        upload_max_filesize = ${toString cfg.maxUploadSize}
++        max_execution_time = 300;
++        memory_limit = 512M
++        # OPcache settings
++        # https://github.com/joinloops/loops-server/blob/main/INSTALLATION.md#2-enable-opcache
++        opcache.enable = 1;
++        opcache.memory_consumption = 128;
++        opcache.interned_strings_buffer = 8;
++        opcache.max_accelerated_files = 4000;
++        opcache.revalidate_freq = 2;
++        opcache.fast_shutdown = 1;
++      '';
++
++      settings = {
++        "listen.owner" = cfg.user;
++        "listen.group" = cfg.group;
++        "listen.mode" = "0660";
++        "catch_workers_output" = "yes";
++      }
++      // cfg.poolConfig;
++    };
++
++    systemd.services.phpfpm-loops-server = {
++      after = [ "loops-data-setup.service" ];
++      requires = [
++        "loops-horizon.service"
++        "loops-data-setup.service"
++      ]
++      ++ (lib.optional cfg.database.createLocally "mysql.service")
++      ++ (lib.optional cfg.redis.createLocally redisService);
++      path = extraPrograms;
++    };
++
++    systemd.services.loops-horizon = {
++      description = "Loops task queueing via Laravel Horizon framework";
++      after = [
++        "network.target"
++        "loops-data-setup.service"
++      ];
++      requires = [
++        "loops-data-setup.service"
++      ]
++      ++ (lib.optional cfg.database.createLocally "mysql.service")
++      ++ (lib.optional cfg.redis.createLocally redisService);
++      wantedBy = [ "multi-user.target" ];
++      path = extraPrograms;
++
++      serviceConfig = {
++        Type = "simple";
++        ExecStart = "${lib.getExe loops-manage} horizon";
++        Restart = "on-failure";
++      }
++      // defaultServiceConfig;
++    };
++
++    systemd.timers.loops-cron = {
++      description = "Loops periodic tasks timer";
++      after = [ "loops-data-setup.service" ];
++      requires = [ "phpfpm-loops-server.service" ];
++      wantedBy = [ "timers.target" ];
++
++      timerConfig = {
++        OnBootSec = cfg.schedulerInterval;
++        OnUnitActiveSec = cfg.schedulerInterval;
++      };
++    };
++
++    systemd.services.loops-cron = {
++      description = "Loops periodic tasks";
++      path = extraPrograms;
++      serviceConfig = {
++        ExecStart = "${lib.getExe loops-manage} schedule:run";
++      }
++      // defaultServiceConfig;
++    };
++
++    systemd.services.loops-data-setup = {
++      description = "Loops setup: migrations, environment file update, cache reload, data changes";
++      wantedBy = [ "multi-user.target" ];
++      after = lib.optional cfg.database.createLocally "mysql.service";
++      requires = lib.optional cfg.database.createLocally "mysql.service";
++      path =
++        with pkgs;
++        [
++          bash
++          loops-manage
++          rsync
++        ]
++        ++ extraPrograms;
++
++      serviceConfig = {
++        Type = "oneshot";
++        LoadCredential = "env-secrets:${cfg.secretFile}";
++        UMask = "077";
++      }
++      // defaultServiceConfig;
++
++      script = ''
++        # Before running any PHP program, cleanup the code cache.
++        # It's necessary if you upgrade the application otherwise you might
++        # try to import non-existent modules.
++        rm -f ${cfg.dataDir}/app.php
++        rm -rf ${cfg.dataDir}/cache/*
++
++        # Concatenate non-secret .env and secret .env
++        rm -f ${cfg.dataDir}/.env
++        cp --no-preserve=all ${configFile} ${cfg.dataDir}/.env
++        echo -e '\n' >> ${cfg.dataDir}/.env
++        cat "$CREDENTIALS_DIRECTORY/env-secrets" >> ${cfg.dataDir}/.env
++
++        # Link the static storage (package provided) to the runtime storage
++        # Necessary for static media files.
++        rsync -av --no-perms ${cfg.package}/storage-static/ ${cfg.dataDir}/storage
++        chmod -R +w ${cfg.dataDir}/storage
++
++        chmod g+x ${cfg.dataDir}/storage ${cfg.dataDir}/storage/app
++        chmod -R g+rX ${cfg.dataDir}/storage/app/public
++
++        # Link app.php and providers.php in the runtime folder.
++        # We cannot link the cache folder only because bootstrap folder needs to be writeable.
++        ln -sf ${cfg.package}/bootstrap-static/app.php ${cfg.dataDir}/app.php
++        ln -sf ${cfg.package}/bootstrap-static/providers.php ${cfg.dataDir}/providers.php
++
++        # Perform the first migration.
++        [[ ! -f ${cfg.dataDir}/.initial-migration ]] && loops-manage migrate --force && touch ${cfg.dataDir}/.initial-migration
++
++        ${lib.optionalString cfg.database.automaticMigrations ''
++          # Force migrate the database.
++          loops-manage migrate --force
++        ''}
++
++        ${lib.optionalString cfg.settings.OAUTH_ENABLED ''
++          # Generate Passport encryption keys
++          [[ ! -f ${cfg.dataDir}/.passport-keys-generated ]] && loops-manage passport:keys && touch ${cfg.dataDir}/.passport-keys-generated
++        ''}
++
++        loops-manage route:cache
++        loops-manage view:cache
++        loops-manage config:clear
++        loops-manage config:cache
++      '';
++    };
++
++    services.nginx = lib.mkIf (cfg.nginx != null) {
++      enable = true;
++      virtualHosts."${cfg.domain}" = lib.mkMerge [
++        cfg.nginx
++        {
++          root = lib.mkForce "${cfg.package}/public/";
++          locations."/".tryFiles = "$uri $uri/ /index.php?$query_string";
++          locations."/favicon.ico".extraConfig = ''
++            access_log off; log_not_found off;
++          '';
++          locations."/robots.txt".extraConfig = ''
++            access_log off; log_not_found off;
++          '';
++          locations."~ \\.php$".extraConfig = ''
++            fastcgi_split_path_info ^(.+\.php)(/.+)$;
++            fastcgi_pass unix:${config.services.phpfpm.pools.loops-server.socket};
++            fastcgi_index index.php;
++          '';
++          locations."~ /\\.(?!well-known).*".extraConfig = ''
++            deny all;
++          '';
++          extraConfig = ''
++            add_header X-Frame-Options "SAMEORIGIN";
++            add_header X-Content-Type-Options "nosniff";
++            index index.html index.htm index.php;
++            error_page 404 /index.php;
++            client_max_body_size ${toString cfg.maxUploadSize};
++          '';
++        }
++      ];
++    };
++
++    services.redis.servers.loops-server = {
++      enable = lib.mkIf cfg.redis.createLocally true;
++      settings.loadmodule = [
++        "${pkgs.redisbloom}/lib/redisbloom.so"
++      ];
++    };
++
++    users.users = lib.mkMerge [
++      (lib.mkIf (cfg.user == "loops") {
++        loops = {
++          isSystemUser = true;
++          group = cfg.group;
++          home = cfg.dataDir;
++          extraGroups = lib.optional cfg.redis.createLocally "redis-loops-server";
++        };
++      })
++      # Enable NGINX to access our phpfpm-socket.
++      (lib.optionalAttrs (cfg.nginx != null) {
++        "${config.services.nginx.user}".extraGroups = [ cfg.group ];
++      })
++    ];
++    users.groups.loops = lib.mkIf (cfg.group == "loops") { };
++
++    environment.systemPackages = [ loops-manage ];
++
++  };
++}
