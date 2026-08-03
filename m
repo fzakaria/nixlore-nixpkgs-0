@@ -1,30 +1,47 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.pyinstaller-versionfile: add meta.changelog
-Date: Mon, 03 Aug 2026 21:57:17 +0000
-Message-ID: <548950.patch.eda71f64dfc1@nixpkgs.nixlore.dev>
-In-Reply-To: <548950@nixpkgs.nixlore.dev>
-References: <548950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] harlequin: 2.5.2 -> 2.6.0
+Date: Mon, 03 Aug 2026 21:58:40 +0000
+Message-ID: <548913.c5172196426@nixpkgs.nixlore.dev>
+In-Reply-To: <548913@nixpkgs.nixlore.dev>
+References: <548913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548950/commits/eda71f64dfc113a3d09e7903896d6db7eac943ae
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548913#issuecomment-5172196426
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyinstaller-versionfile/default.nix           | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyinstaller-versionfile/default.nix b/pkgs/development/python-modules/pyinstaller-versionfile/default.nix
-index 175d8aa7168b..dce65e651556 100644
---- a/pkgs/development/python-modules/pyinstaller-versionfile/default.nix
-+++ b/pkgs/development/python-modules/pyinstaller-versionfile/default.nix
-@@ -33,6 +33,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Create a windows version-file from a simple YAML file that can be used by PyInstaller";
-     mainProgram = "create-version-file";
-+    changelog = "https://github.com/DudeNr33/pyinstaller-versionfile/blob/v${finalAttrs.version}/CHANGELOG.md";
-     homepage = "https://pypi.org/project/pyinstaller-versionfile/";
-     license = lib.licenses.mit;
-     maintainers = [ ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548913`
+Commit: `acdae4c97d70a2aa57a8229c2d35dcb5bed6b82e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- harlequin
+- python313Packages.sqlfmt
+- python314Packages.sqlfmt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- harlequin
+- python313Packages.sqlfmt
+- python314Packages.sqlfmt
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- harlequin
+- python313Packages.sqlfmt
+- python314Packages.sqlfmt
