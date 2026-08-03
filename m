@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.whenever: 0.10.3 -> 0.10.4
-Date: Mon, 03 Aug 2026 19:34:08 +0000
-Message-ID: <548872.merged.1785785648@nixpkgs.nixlore.dev>
-In-Reply-To: <548872@nixpkgs.nixlore.dev>
-References: <548872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
+Date: Mon, 03 Aug 2026 19:35:53 +0000
+Message-ID: <548837.rc3707130151@nixpkgs.nixlore.dev>
+In-Reply-To: <548837.patch.18f6da582b5f@nixpkgs.nixlore.dev>
+References: <548837@nixpkgs.nixlore.dev> <548837.patch.18f6da582b5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548872
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#discussion_r3707130151
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22e5fbfa4806c4fc54fa5799089692c3cfc75f33.
+> diff --git a/nixos/modules/services/web-apps/sstorytime.nix b/nixos/modules/services/web-apps/sstorytime.nix
+> @@ -0,0 +1,250 @@
+> [...]
+> +      environment = serviceEnvironment;
+> +      unitConfig = {
+> +        StartLimitBurst = 5;
+> +        StartLimitIntervalSec = 100;
+> +      };
+> +      preStart = ''
+> +        if [ ! -f cert.pem ] || [ ! -f key.pem ]; then
+> +          openssl req -x509 -newkey rsa:4096 \
+
+i haven't checked but this might cause the generated keys to have open permissions
