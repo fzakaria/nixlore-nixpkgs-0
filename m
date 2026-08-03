@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: obsidian
-Date: Mon, 03 Aug 2026 14:37:35 +0000
-Message-ID: <548445.closed.1785767855@nixpkgs.nixlore.dev>
-In-Reply-To: <548445@nixpkgs.nixlore.dev>
-References: <548445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sniffnet: 1.5.0 -> 1.5.1
+Date: Mon, 03 Aug 2026 14:49:46 +0000
+Message-ID: <548261.r4845380462@nixpkgs.nixlore.dev>
+In-Reply-To: <548261@nixpkgs.nixlore.dev>
+References: <548261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548445
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548261#pullrequestreview-4845380462
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
