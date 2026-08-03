@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fuse-overlayfs: 1.16 -> 1.17
-Date: Sun, 02 Aug 2026 22:03:14 +0000
-Message-ID: <547536.merged.1785708194@nixpkgs.nixlore.dev>
-In-Reply-To: <547536@nixpkgs.nixlore.dev>
-References: <547536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipaste: 2.4.0 -> 2.4.1
+Date: Mon, 03 Aug 2026 01:42:53 +0000
+Message-ID: <547324.c5161453839@nixpkgs.nixlore.dev>
+In-Reply-To: <547324@nixpkgs.nixlore.dev>
+References: <547324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547536
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547324#issuecomment-5161453839
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as c9822b4fe2001d855d95813e5a69a08dc20291cb.
+Fixed
