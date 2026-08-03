@@ -1,42 +1,44 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] powertop-macos: 1.3.3 -> 1.3.7
-Date: Mon, 03 Aug 2026 13:10:35 +0000
-Message-ID: <548810.c5166726794@nixpkgs.nixlore.dev>
-In-Reply-To: <548810@nixpkgs.nixlore.dev>
-References: <548810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] opengist: 1.14.0 -> 1.15.0
+Date: Mon, 03 Aug 2026 13:10:36 +0000
+Message-ID: <548757.c5166726987@nixpkgs.nixlore.dev>
+In-Reply-To: <548757@nixpkgs.nixlore.dev>
+References: <548757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548810#issuecomment-5166726794
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548757#issuecomment-5166726987
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-Command: `nixpkgs-review pr 548810`
-Commit: [`c3cdcf63734e6b4b5f55ba3f91a73e1d75c0dd3f`](https://github.com/NixOS/nixpkgs/commit/c3cdcf63734e6b4b5f55ba3f91a73e1d75c0dd3f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3cdcf63734e6b4b5f55ba3f91a73e1d75c0dd3f..pull/548810/head))
-Merge: [`c647a0f2c8993fd7b429db80c7b8337b93c31a60`](https://github.com/NixOS/nixpkgs/commit/c647a0f2c8993fd7b429db80c7b8337b93c31a60)
+Command: `nixpkgs-review pr 548757`
+Commit: [`dd75ae55ca8400272a1fbb892a4d11934b8f6135`](https://github.com/NixOS/nixpkgs/commit/dd75ae55ca8400272a1fbb892a4d11934b8f6135) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd75ae55ca8400272a1fbb892a4d11934b8f6135..pull/548757/head))
+Merge: [`2adfc1297131066318e4ce0405971be981bf076b`](https://github.com/NixOS/nixpkgs/commit/2adfc1297131066318e4ce0405971be981bf076b)
 
-Triggered by @mnixry (32300164)
-Logs: https://github.com/mnixry/nixpkgs-review-gha/actions/runs/30816415740/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30816140250/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- opengist
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+  :white_check_mark: 1 package built:
+
+- opengist
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
 
-- powertop-macos
+  :white_check_mark: 1 package built:
+
+- opengist
