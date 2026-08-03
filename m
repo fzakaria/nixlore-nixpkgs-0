@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose: 5.3.1 -> 5.4.0
-Date: Mon, 03 Aug 2026 18:54:16 +0000
-Message-ID: <548861.c5170479738@nixpkgs.nixlore.dev>
-In-Reply-To: <548861@nixpkgs.nixlore.dev>
-References: <548861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] which: enable structuredAttrs
+Date: Mon, 03 Aug 2026 18:54:32 +0000
+Message-ID: <548765.r4847598440@nixpkgs.nixlore.dev>
+In-Reply-To: <548765@nixpkgs.nixlore.dev>
+References: <548765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548861#issuecomment-5170479738
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548765#pullrequestreview-4847598440
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you ;)
+Approved.
+
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
