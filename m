@@ -1,12 +1,12 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] command-code: init at 1.19.0
-Date: Mon, 03 Aug 2026 15:38:20 +0000
-Message-ID: <548781.rc3705446075@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2026 15:38:52 +0000
+Message-ID: <548781.rc3705449925@nixpkgs.nixlore.dev>
 In-Reply-To: <548781.rc3703652658@nixpkgs.nixlore.dev>
 References: <548781@nixpkgs.nixlore.dev> <548781.rc3703652658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548781#discussion_r3705446075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548781#discussion_r3705449925
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    cp ${./package-lock.json} package-lock.json
 > +  '';
 
-Yes, until CommandCodeAI/command-code#621 is fixed
+```suggestion
+  # required until https://github.com/CommandCodeAI/command-code/issues/621 is fixed
+  postPatch = ''
+    cp ${./package.json} package.json
+    cp ${./package-lock.json} package-lock.json
+  '';
+```
