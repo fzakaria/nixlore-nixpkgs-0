@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-recent: 2.1.0 -> 2.2.0
-Date: Mon, 03 Aug 2026 05:44:34 +0000
-Message-ID: <548686.patch.d3769c05a512@nixpkgs.nixlore.dev>
-In-Reply-To: <548686@nixpkgs.nixlore.dev>
-References: <548686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdenlive-bin: init at 26.04.3
+Date: Mon, 03 Aug 2026 05:44:44 +0000
+Message-ID: <548684.c5162750067@nixpkgs.nixlore.dev>
+In-Reply-To: <548684@nixpkgs.nixlore.dev>
+References: <548684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548686/commits/d3769c05a512fc727972e7fcb85680211f127890
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548684#issuecomment-5162750067
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-recent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/git-recent/package.nix b/pkgs/by-name/gi/git-recent/package.nix
-index 00c1575ad9d1..7b44a7afa5a6 100644
---- a/pkgs/by-name/gi/git-recent/package.nix
-+++ b/pkgs/by-name/gi/git-recent/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "git-recent";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "paulirish";
-     repo = "git-recent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qE6UNNuFfB2n3MuR+9gCRQCJKe0jOgW8ZwzlBZwvkrs=";
-+    hash = "sha256-ScgzMG40uR9+4cjTIHwmefSoAxVNELNx8fDVXGFl8rU=";
-   };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 548684`
+Commit: [`43a6ee8b1b4be84560ca537ee79586fdc9967ff8`](https://github.com/NixOS/nixpkgs/commit/43a6ee8b1b4be84560ca537ee79586fdc9967ff8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43a6ee8b1b4be84560ca537ee79586fdc9967ff8..pull/548684/head))
+Merge: [`6f6f36624a7da4401d4f8e49595df5461dff07b1`](https://github.com/NixOS/nixpkgs/commit/6f6f36624a7da4401d4f8e49595df5461dff07b1)
+
+Triggered by @BatteredBunny (52951851)
+Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/30787768352/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- kdenlive-bin
