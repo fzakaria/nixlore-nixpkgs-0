@@ -1,66 +1,43 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [26.05] python3Packages.gitpython: 3.1.50 -> 3.1.58
-Date: Mon, 03 Aug 2026 13:24:54 +0000
-Message-ID: <548820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.gitpython: 3.1.50 -> 3.1.51
+Date: Mon, 03 Aug 2026 13:24:55 +0000
+Message-ID: <548820.patch.4c01ab6de7e0@nixpkgs.nixlore.dev>
+In-Reply-To: <548820@nixpkgs.nixlore.dev>
+References: <548820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548820/commits/4c01ab6de7e04a17a18b055c4d1de664e4b779a6
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports GitPython 3.1.51, 3.1.57, and 3.1.58 to NixOS 26.05.
+https://redirect.github.com/gitpython-developers/GitPython/blob/3.1.51/doc/source/changes.rst
 
-Security fixes:
-
-- 3.1.51: CVE-2026-67323, CVE-2026-67324, and CVE-2026-67325 ([changelog](https://redirect.github.com/gitpython-developers/GitPython/blob/3.1.51/doc/source/changes.rst), [#541370](https://redirect.github.com/NixOS/nixpkgs/pull/541370)).
-- 3.1.57: nine additional security advisories ([changelog](https://redirect.github.com/gitpython-developers/GitPython/blob/3.1.57/doc/source/changes.rst), [#548847](https://redirect.github.com/NixOS/nixpkgs/pull/548847)).
-- 3.1.58: five high- and one medium-severity security advisories ([changelog](https://redirect.github.com/gitpython-developers/GitPython/blob/3.1.58/doc/source/changes.rst), [#549312](https://redirect.github.com/NixOS/nixpkgs/pull/549312)).
-
-Validation on x86_64-linux:
-
-- Built `python313Packages.gitpython` and `python314Packages.gitpython`.
-- Security checks for the addressed advisories pass with Python 3.13 and 3.14.
-- `nixpkgs-review` builds both packages successfully.
-- Evaluation reports 607 Linux and 515 Darwin rebuilds.
-
-Addresses #548546, #548548, and #549105.
-
+(cherry picked from commit 65c5a6dac2c3a7833272b5246598ba39a76a3383)
 Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548820
-base-commit: 0307f0ffe2b6163503cf85664d47d2808d6e3e60
+ pkgs/development/python-modules/gitpython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gitpython/default.nix b/pkgs/development/python-modules/gitpython/default.nix
+index 10486c955e8f..d612c47d5830 100644
+--- a/pkgs/development/python-modules/gitpython/default.nix
++++ b/pkgs/development/python-modules/gitpython/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "gitpython";
+-  version = "3.1.50";
++  version = "3.1.51";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "gitpython-developers";
+     repo = "GitPython";
+     tag = finalAttrs.version;
+-    hash = "sha256-oHJrN/iYaAZUNPgOLS+8Ekr1eLES8APfXynmR4OySwk=";
++    hash = "sha256-c8tjBvWjVR7krR59Tfx5jKoJc/fcLWVt5D4xk15DvP4=";
+   };
+ 
+   postPatch = ''
