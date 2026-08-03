@@ -1,19 +1,304 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtail: enable `__structuredAttrs`
-Date: Mon, 03 Aug 2026 20:00:36 +0000
-Message-ID: <548645.r4848068915@nixpkgs.nixlore.dev>
-In-Reply-To: <548645@nixpkgs.nixlore.dev>
-References: <548645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [release-26.05] python3Packages.gradio-client: 2.5.0 -> 2.6.0
+Date: Mon, 03 Aug 2026 20:01:10 +0000
+Message-ID: <548574.c5171108559@nixpkgs.nixlore.dev>
+In-Reply-To: <548574@nixpkgs.nixlore.dev>
+References: <548574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548645#pullrequestreview-4848068915
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548574#issuecomment-5171108559
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-seems like it was a fluke :p
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Command: `nixpkgs-review pr 548574`
+Commit: `0599c7605ea9fda1d05cd3328970cdb47ef35ac9`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- openllm
+- python313Packages.kserve
+- python313Packages.torchrl
+- python313Packages.vllm
+- vllm
+
+  :x: 6 packages failed to build:
+
+- python313Packages.executorch
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.torchtune
+- python314Packages.mmcv
+- python314Packages.mmengine
+
+  :white_check_mark: 261 packages built:
+
+- aider-chat
+- aider-chat-full
+- aider-chat-with-bedrock
+- aider-chat-with-browser
+- aider-chat-with-help
+- aider-chat-with-playwright
+- alpaca
+- babeldoc
+- convertx
+- crewai (python313Packages.crewai)
+- datatrove
+- exo
+- gpt-cli
+- heretic (python313Packages.heretic-llm)
+- hns
+- immich-machine-learning
+- lacus
+- libretranslate (python313Packages.libretranslate)
+- litellm
+- markitdown-mcp
+- minari (python313Packages.minari)
+- mokuro
+- newelle
+- obliteratus
+- open-webui
+- owocr
+- pocket-tts (python313Packages.pocket-tts)
+- python313Packages.accelerate
+- python313Packages.amd-quark
+- python313Packages.argilla
+- python313Packages.argos-translate-files
+- python313Packages.argostranslate
+- python313Packages.banks
+- python313Packages.chromadb
+- python313Packages.cleanlab
+- python313Packages.cleanvision
+- python313Packages.cltk
+- python313Packages.clu
+- python313Packages.cohere
+- python313Packages.colbert-ai
+- python313Packages.compressed-tensors
+- python313Packages.ctranslate2
+- python313Packages.curated-transformers
+- python313Packages.datasets
+- python313Packages.datasets_3
+- python313Packages.deepsearch-toolkit
+- python313Packages.diffusers
+- python313Packages.dm-sonnet
+- python313Packages.docling-core
+- python313Packages.docling-ibm-models
+- python313Packages.effdet
+- python313Packages.evaluate
+- python313Packages.fastembed
+- python313Packages.faster-whisper
+- python313Packages.flash-linear-attention
+- python313Packages.gliner
+- python313Packages.gradio
+- python313Packages.gradio-client
+- python313Packages.gradio-pdf
+- python313Packages.guidance
+- python313Packages.hf-gradio
+- python313Packages.huggingface-hub
+- python313Packages.k-diffusion
+- python313Packages.kagglehub
+- python313Packages.kernels
+- python313Packages.kokoro
+- python313Packages.kserve-storage
+- python313Packages.lacuscore
+- python313Packages.langchain-chroma
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-mistralai
+- python313Packages.lerobot
+- python313Packages.lida
+- python313Packages.litellm
+- python313Packages.llama-cloud
+- python313Packages.llama-cpp-python
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-core
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.llguidance
+- python313Packages.llm-command-r
+- python313Packages.llm-gguf
+- python313Packages.llm-sentence-transformers
+- python313Packages.llmx
+- python313Packages.lm-eval
+- python313Packages.manga-ocr
+- python313Packages.manifest-ml
+- python313Packages.markitdown
+- python313Packages.mflux
+- python313Packages.mistral-common
+- python313Packages.mlx-lm
+- python313Packages.mlx-vlm
+- python313Packages.open-clip-torch
+- python313Packages.optimum
+- python313Packages.optimum-onnx
+- python313Packages.outlines
+- python313Packages.outlines-core
+- python313Packages.paddleocr
+- python313Packages.paddlex
+- python313Packages.peacasso
+- python313Packages.peft
+- python313Packages.pyannote-audio
+- python313Packages.pypasser
+- python313Packages.pytorch-tokenizers
+- python313Packages.sentence-transformers
+- python313Packages.skorch
+- python313Packages.smolagents
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-transformers
+- python313Packages.speechbrain
+- python313Packages.speechrecognition
+- python313Packages.stanza
+- python313Packages.staticvectors
+- python313Packages.syne-tune
+- python313Packages.tami4edgeapi
+- python313Packages.tensorflow-datasets
+- python313Packages.timm
+- python313Packages.tinygrad
+- python313Packages.tokenizers
+- python313Packages.torchao
+- python313Packages.torchdata
+- python313Packages.torchinfo
+- python313Packages.torchtitan
+- python313Packages.transformers
+- python313Packages.translatehtml
+- python313Packages.trl
+- python313Packages.txtai
+- python313Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.unstructured-inference
+- python313Packages.vqgan-jax
+- whisperx (python313Packages.whisperx)
+- python313Packages.xformers
+- python313Packages.xgrammar
+- python314Packages.accelerate
+- python314Packages.amd-quark
+- python314Packages.argilla
+- python314Packages.banks
+- python314Packages.chromadb
+- python314Packages.cleanvision
+- python314Packages.cohere
+- python314Packages.colbert-ai
+- python314Packages.compressed-tensors
+- python314Packages.crewai
+- python314Packages.ctranslate2
+- python314Packages.curated-transformers
+- python314Packages.datasets
+- python314Packages.datasets_3
+- python314Packages.deepsearch-toolkit
+- python314Packages.diffusers
+- python314Packages.docling-core
+- python314Packages.docling-ibm-models
+- python314Packages.effdet
+- python314Packages.evaluate
+- python314Packages.fastembed
+- python314Packages.faster-whisper
+- python314Packages.flash-linear-attention
+- python314Packages.gliner
+- python314Packages.gradio
+- python314Packages.gradio-client
+- python314Packages.gradio-pdf
+- python314Packages.guidance
+- python314Packages.heretic-llm
+- python314Packages.hf-gradio
+- python314Packages.huggingface-hub
+- python314Packages.k-diffusion
+- python314Packages.kagglehub
+- python314Packages.kernels
+- python314Packages.kserve-storage
+- python314Packages.lacuscore
+- python314Packages.langchain-chroma
+- python314Packages.langchain-huggingface
+- python314Packages.langchain-mistralai
+- python314Packages.lida
+- python314Packages.litellm
+- python314Packages.llama-cpp-python
+- python314Packages.llguidance
+- python314Packages.llm-command-r
+- python314Packages.llm-gguf
+- python314Packages.llm-sentence-transformers
+- python314Packages.llmx
+- python314Packages.lm-eval
+- python314Packages.manga-ocr
+- python314Packages.manifest-ml
+- python314Packages.markitdown
+- python314Packages.mflux
+- python314Packages.mistral-common
+- python314Packages.mlx-lm
+- python314Packages.mlx-vlm
+- python314Packages.open-clip-torch
+- python314Packages.optimum
+- python314Packages.optimum-onnx
+- python314Packages.outlines-core
+- python314Packages.paddlex
+- python314Packages.peacasso
+- python314Packages.peft
+- python314Packages.pocket-tts
+- python314Packages.pyannote-audio
+- python314Packages.pypasser
+- python314Packages.pytorch-tokenizers
+- python314Packages.sentence-transformers
+- python314Packages.skorch
+- python314Packages.smolagents
+- python314Packages.speechbrain
+- python314Packages.speechrecognition
+- python314Packages.stanza
+- python314Packages.staticvectors
+- python314Packages.syne-tune
+- python314Packages.tami4edgeapi
+- python314Packages.timm
+- python314Packages.tinygrad
+- python314Packages.tokenizers
+- python314Packages.torchdata
+- python314Packages.torchinfo
+- python314Packages.torchtitan
+- python314Packages.transformers
+- python314Packages.trl
+- python314Packages.txtai
+- python314Packages.unstructured-inference
+- python314Packages.whisperx
+- python314Packages.xformers
+- python314Packages.xgrammar
+- ramalama
+- rclip
+- rembg
+- rlama
+- seagoat
+- shell-gpt
+- tandoor-recipes
+- tests.home-assistant-components.tami4
+- tts
+- unstructured-api
+- vectorcode
+- vimPlugins.vectorcode-nvim
+- whisper-ctranslate2
+- wyoming-faster-whisper
