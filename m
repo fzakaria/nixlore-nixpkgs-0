@@ -1,17 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gyroflow: add aarch64-darwin support; fix build; gyroflow-bin: drop
-Date: Mon, 03 Aug 2026 15:37:44 +0000
-Message-ID: <548433.r4845900792@nixpkgs.nixlore.dev>
-In-Reply-To: <548433@nixpkgs.nixlore.dev>
-References: <548433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu: enable __structuredAttrs and strictDeps
+Date: Mon, 03 Aug 2026 15:38:45 +0000
+Message-ID: <548140.merged.1785771525@nixpkgs.nixlore.dev>
+In-Reply-To: <548140@nixpkgs.nixlore.dev>
+References: <548140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548433#pullrequestreview-4845900792
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548140
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Merged into staging as a10eb3880911a7338ce35df05c122914d5339b56.
