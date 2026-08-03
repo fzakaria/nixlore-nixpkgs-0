@@ -1,21 +1,15 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.13.1 -> 1.13.2
-Date: Mon, 03 Aug 2026 12:22:53 +0000
-Message-ID: <548788.c5166250509@nixpkgs.nixlore.dev>
-In-Reply-To: <548788@nixpkgs.nixlore.dev>
-References: <548788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] staging-nixos-26.05 merge for 2026-08-03
+Date: Mon, 03 Aug 2026 12:24:02 +0000
+Message-ID: <548800.merged.1785759842@nixpkgs.nixlore.dev>
+In-Reply-To: <548800@nixpkgs.nixlore.dev>
+References: <548800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548788#issuecomment-5166250509
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548800
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reopened it just because we still like people opening the PRs themselves.
-
-@Pillowin just to let you know you don't need to write all the changes in the PR description, you just need a link to the changes, but otherwise thanks :)
-
-Running nixpkgs-review:
-
-https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/30813156223
+Merged into release-26.05 as 28f57852228dcf545a752046006d281b98d7000a.
