@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] jocalsend: 1.618033988 -> 1.6180339887
-Date: Mon, 03 Aug 2026 18:31:34 +0000
-Message-ID: <548887.merged.1785781894@nixpkgs.nixlore.dev>
-In-Reply-To: <548887@nixpkgs.nixlore.dev>
-References: <548887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
+Date: Mon, 03 Aug 2026 18:31:36 +0000
+Message-ID: <548837.rc3706729203@nixpkgs.nixlore.dev>
+In-Reply-To: <548837.rc3706637001@nixpkgs.nixlore.dev>
+References: <548837@nixpkgs.nixlore.dev> <548837.rc3706637001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548887
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#discussion_r3706729203
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 20ff1134918b280e60cc50900b154f07f55d8236.
+> diff --git a/pkgs/by-name/ss/sstorytime/package.nix b/pkgs/by-name/ss/sstorytime/package.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +  patches = [
+> +    ./configurable-ports-and-certs.patch
+> +  ];
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  # Upstream Makefile runs CSS codegen + certs; CSS is in tree, certs at runtime.
+> +  postPatch = ''
+
+I think there are more things to fix there apart from packaging hahaha
+
+Like the SQL queries
