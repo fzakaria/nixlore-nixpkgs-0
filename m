@@ -1,12 +1,12 @@
 From: "HugoMartel" <HugoMartel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
-Date: Mon, 03 Aug 2026 22:29:27 +0000
-Message-ID: <544993.rc3708112252@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2026 22:30:07 +0000
+Message-ID: <544993.rc3708115061@nixpkgs.nixlore.dev>
 In-Reply-To: <544993.rc3686241964@nixpkgs.nixlore.dev>
 References: <544993@nixpkgs.nixlore.dev> <544993.rc3686241964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r3708112252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r3708115061
 X-GitHub-Login: HugoMartel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    runHook preInstall
 > +    dune install --prefix $out ${pname}
 
-You mean only having a single `ln -s ${rocqide-server}/bin/coqidetop $out/bin/coqidetop` in installPhase?
+oh yes a lib.getExe feels a lot cleaner! forgot about that function
