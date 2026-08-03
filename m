@@ -1,27 +1,15 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dataform: init at 3.0.63
-Date: Mon, 03 Aug 2026 02:44:36 +0000
-Message-ID: <548647.c5161769023@nixpkgs.nixlore.dev>
-In-Reply-To: <548647@nixpkgs.nixlore.dev>
-References: <548647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typora: 1.13.6 -> 1.14.8
+Date: Mon, 03 Aug 2026 02:48:12 +0000
+Message-ID: <548592.merged.1785725292@nixpkgs.nixlore.dev>
+In-Reply-To: <548592@nixpkgs.nixlore.dev>
+References: <548592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548647#issuecomment-5161769023
-X-GitHub-Login: KristijanZic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548592
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `fee2318660a9c244a6beb60fc8801451fe8a1acd`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dataform
+Merged into master as e435af0d31b514bc4fff3e4ae63ebc3abb2beeac.
