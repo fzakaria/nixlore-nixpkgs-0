@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
-Date: Mon, 03 Aug 2026 22:22:23 +0000
-Message-ID: <513841.rc3708080481@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2026 22:23:19 +0000
+Message-ID: <513841.rc3708084847@nixpkgs.nixlore.dev>
 In-Reply-To: <513841.patch.3e93e86619f2@nixpkgs.nixlore.dev>
 References: <513841@nixpkgs.nixlore.dev> <513841.patch.3e93e86619f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r3708080481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r3708084847
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/xr/xrt/xdna.nix b/pkgs/by-name/xr/xrt/xdna.nix
 > @@ -0,0 +1,143 @@
 > [...]
-> +  protobuf,
-> +  systemd,
-> +  libsystemtap,
-> +}:
 > +
-> +let
-> +  # Build the NPU-aware plugin
-> +  xrt-amdxdna-plugin = stdenv.mkDerivation {
+> +    __structuredAttrs = true;
+> +    strictDeps = true;
+> +
+> +    src = fetchFromGitHub {
+> +      owner = "amd";
+> +      repo = "xdna-driver";
+> +      tag = xrt.version;
 
-We should promote this to a top level package.
+And opt xrt out from auto update, and add comments near the xrt version = saying this should be updated together with it.
