@@ -1,19 +1,27 @@
-From: "derekcollison" <derekcollison@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [26.05] nats-server: 2.14.1 -> 2.14.4
-Date: Mon, 03 Aug 2026 15:38:10 +0000
-Message-ID: <548749.r4845905000@nixpkgs.nixlore.dev>
-In-Reply-To: <548749@nixpkgs.nixlore.dev>
-References: <548749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] command-code: init at 1.19.0
+Date: Mon, 03 Aug 2026 15:38:20 +0000
+Message-ID: <548781.rc3705446075@nixpkgs.nixlore.dev>
+In-Reply-To: <548781.rc3703652658@nixpkgs.nixlore.dev>
+References: <548781@nixpkgs.nixlore.dev> <548781.rc3703652658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548749#pullrequestreview-4845905000
-X-GitHub-Login: derekcollison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548781#discussion_r3705446075
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/command-code/package.nix b/pkgs/by-name/co/command-code/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    url = "https://registry.npmjs.org/command-code/-/command-code-${finalAttrs.version}.tgz";
+> +    hash = "sha256-cqi8dvR0+WX3YQqvsXGpTy6KlwFwrKy5WfGO9EUynNc=";
+> +  };
+> +
+> +  postPatch = ''
+> +    cp ${./package.json} package.json
+> +    cp ${./package-lock.json} package-lock.json
+> +  '';
 
-LGTM
-
-Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>
+Yes, until CommandCodeAI/command-code#621 is fixed
