@@ -1,19 +1,15 @@
-From: "wattmto" <wattmto@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt: split ChatGPT and ChatGPT Classic desktop apps
-Date: Sun, 02 Aug 2026 23:16:00 +0000
-Message-ID: <546961.r4839960463@nixpkgs.nixlore.dev>
-In-Reply-To: <546961@nixpkgs.nixlore.dev>
-References: <546961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages_23: 23.1.0-rc1 -> 23.1.0
+Date: Mon, 03 Aug 2026 03:39:54 +0000
+Message-ID: <546736.c5162044550@nixpkgs.nixlore.dev>
+In-Reply-To: <546736@nixpkgs.nixlore.dev>
+References: <546736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546961#pullrequestreview-4839960463
-X-GitHub-Login: wattmto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546736#issuecomment-5162044550
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks, LGTM!
-
-Reviewed-by: wattmto <wattmto@users.noreply.github.com>
+Sorry, just got to it now: #548663
