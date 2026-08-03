@@ -1,17 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] communique: 1.2.3 -> 1.3.0
-Date: Mon, 03 Aug 2026 14:27:40 +0000
-Message-ID: <548683.r4845155874@nixpkgs.nixlore.dev>
-In-Reply-To: <548683@nixpkgs.nixlore.dev>
-References: <548683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass: 1.101.2 -> 1.102.0
+Date: Mon, 03 Aug 2026 14:27:54 +0000
+Message-ID: <548629.c5167672477@nixpkgs.nixlore.dev>
+In-Reply-To: <548629@nixpkgs.nixlore.dev>
+References: <548629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548683#pullrequestreview-4845155874
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548629#issuecomment-5167672477
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
