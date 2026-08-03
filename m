@@ -1,66 +1,59 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.sqlfmt: 0.30.0 -> 0.31.0
-Date: Mon, 03 Aug 2026 19:39:57 +0000
-Message-ID: <548913.patch.026f2821e6b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] harlequin: 2.5.2 -> 2.6.0
+Date: Mon, 03 Aug 2026 19:39:58 +0000
+Message-ID: <548913.patch.acdae4c97d70@nixpkgs.nixlore.dev>
 In-Reply-To: <548913@nixpkgs.nixlore.dev>
 References: <548913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548913/commits/026f2821e6b41520fe85fbe2ae459e1a6180571b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548913/commits/acdae4c97d70a2aa57a8229c2d35dcb5bed6b82e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tconbeer/sqlfmt/compare/v0.30.0...v0.31.0
+Diff: https://github.com/tconbeer/harlequin/compare/v2.5.2...v2.6.0
 
-Changelog: https://github.com/tconbeer/sqlfmt/blob/v0.31.0/CHANGELOG.md
+Changelog: https://github.com/tconbeer/harlequin/releases/tag/v2.6.0
 ---
- .../python-modules/sqlfmt/default.nix            | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ pkgs/by-name/ha/harlequin/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlfmt/default.nix b/pkgs/development/python-modules/sqlfmt/default.nix
-index 05432ca9b957..68cda3e0e04d 100644
---- a/pkgs/development/python-modules/sqlfmt/default.nix
-+++ b/pkgs/development/python-modules/sqlfmt/default.nix
-@@ -26,20 +26,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "sqlfmt";
--  version = "0.30.0";
-+  version = "0.31.0";
+diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
+index 26246b46aa86..4ccfc4385d78 100644
+--- a/pkgs/by-name/ha/harlequin/package.nix
++++ b/pkgs/by-name/ha/harlequin/package.nix
+@@ -29,14 +29,14 @@ let
+ in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "harlequin";
+-  version = "2.5.2";
++  version = "2.6.0";
    pyproject = true;
-+  __structuredAttrs = true;
  
    src = fetchFromGitHub {
      owner = "tconbeer";
-     repo = "sqlfmt";
+     repo = "harlequin";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-/8BTH2nuqO+du6PsTPB59L21HvvAIZKDcG1kV9XHxsg=";
-+    hash = "sha256-nbgLzeMOXgiXtvV/XHu1I0LkwwaTrzj8ga6EtoZuvRk=";
+-    hash = "sha256-ea8fR+tsur/tIQwfUS88HvjCADv8VgEjHD7JnR44Twk=";
++    hash = "sha256-jZGQ6t6djiKK9B+R8TYMPwXKkLPk7Z+dXuUcVQuZMfU=";
    };
  
-   build-system = [ hatchling ];
+   pythonRelaxDeps = [
+@@ -90,6 +90,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
--  pythonRelaxDeps = [ "click" ];
--
-   dependencies = [
-     click
-     jinja2
-@@ -61,13 +60,10 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = with python3Packages; [
+     pytest-asyncio
++    pytest-xdist
+     pytestCheckHook
      versionCheckHook
      writableTmpDirAsHomeHook
-   ]
--  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
--  disabledTestPaths = [
--    # TypeError: CliRunner.__init__() got an unexpected keyword argument 'mix_stderr'
--    "tests/functional_tests/test_end_to_end.py"
--    "tests/unit_tests/test_cli.py"
--  ];
-+  # importlib.metadata.PackageNotFoundError: No package metadata was found for sqlfmt
-+  dontCheckPythonMetadata = true;
- 
+@@ -117,7 +118,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
    meta = {
-     description = "Formatter for dbt SQL files";
+     description = "SQL IDE for Your Terminal";
+     homepage = "https://harlequin.sh";
+-    changelog = "https://github.com/tconbeer/harlequin/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/tconbeer/harlequin/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     mainProgram = "harlequin";
+     maintainers = with lib.maintainers; [ pcboy ];
