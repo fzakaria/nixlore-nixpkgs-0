@@ -1,19 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gyroflow: add aarch64-darwin support; fix build; gyroflow-bin: drop
-Date: Mon, 03 Aug 2026 14:25:50 +0000
-Message-ID: <548433.r4845137662@nixpkgs.nixlore.dev>
-In-Reply-To: <548433@nixpkgs.nixlore.dev>
-References: <548433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] budgie-desktop-with-plugins: Fix nested buildInputs
+Date: Mon, 03 Aug 2026 14:33:46 +0000
+Message-ID: <548350.merged.1785767626@nixpkgs.nixlore.dev>
+In-Reply-To: <548350@nixpkgs.nixlore.dev>
+References: <548350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548433#pullrequestreview-4845137662
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548350
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks for doing this! And yes, please add me as a maintainer :)
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+Merged into master as 2066b11633dce9cfa1d4a7fa6631e1339dcd1e90.
