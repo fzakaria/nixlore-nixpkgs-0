@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ibm-cloud-sdk-core: 3.25.0 -> 3.26.0
-Date: Mon, 03 Aug 2026 20:55:06 +0000
-Message-ID: <548540.merged.1785790506@nixpkgs.nixlore.dev>
-In-Reply-To: <548540@nixpkgs.nixlore.dev>
-References: <548540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.gradio-client: 2.5.0 -> 2.6.0
+Date: Mon, 03 Aug 2026 21:23:10 +0000
+Message-ID: <548391.closed.1785792190@nixpkgs.nixlore.dev>
+In-Reply-To: <548391@nixpkgs.nixlore.dev>
+References: <548391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548540
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548391
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c258049dd381fcffe078788092e63b5e9916cf78.
+Closed without merging.
