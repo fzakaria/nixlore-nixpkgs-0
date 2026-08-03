@@ -1,58 +1,51 @@
-From: "BatteredBunny" <ayes2022@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mdk-sdk: 0.35.1 -> 0.37.0
-Date: Mon, 03 Aug 2026 11:14:26 +0000
-Message-ID: <548773.patch.c9b165350f0c@nixpkgs.nixlore.dev>
-In-Reply-To: <548773@nixpkgs.nixlore.dev>
-References: <548773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nibe: 2.23.0 -> 2.24.0
+Date: Mon, 03 Aug 2026 11:14:53 +0000
+Message-ID: <548774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548773/commits/c9b165350f0cf836e9d89a749850b69a7b0cbe73
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548774
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdk-sdk/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Diff: https://github.com/yozik04/nibe/compare/2.23.0...2.24.0
 
-diff --git a/pkgs/by-name/md/mdk-sdk/package.nix b/pkgs/by-name/md/mdk-sdk/package.nix
-index 0393fc617c5b..419f4bd4d8dc 100644
---- a/pkgs/by-name/md/mdk-sdk/package.nix
-+++ b/pkgs/by-name/md/mdk-sdk/package.nix
-@@ -12,6 +12,7 @@
-   libglvnd,
-   libpulseaudio,
-   libxcb,
-+  lz4,
-   wayland,
-   xz,
-   zlib,
-@@ -31,16 +32,16 @@ let
-     }
-     .${stdenv.hostPlatform.system} or "";
- 
--  version = "0.35.1";
-+  version = "0.37.0";
- 
-   linux = {
-     url = "https://github.com/wang-bin/mdk-sdk/releases/download/v${version}/mdk-sdk-linux.tar.xz";
--    hash = "sha256-qdsYWu0bRRhPTbOEeGBFhPdk3S2JpqroOz+gd3KMDts=";
-+    hash = "sha256-bBneSsNHfMH2MoDddT1cOtnyWjRNYHo0UTqnjrLpk4Q=";
-   };
- 
-   darwin = {
-     url = "https://github.com/wang-bin/mdk-sdk/releases/download/v${version}/mdk-sdk-apple.tar.xz";
--    hash = "sha256-u70LG4SiQnP9Fh0MEo7DHX1ISAvq37A9D0FMIOU/aAY=";
-+    hash = "sha256-KGKzwy/unzkCUoh/dGjk0BVEUgDdMx5jy1Qt5C357DQ=";
-   };
- 
-   sources = {
-@@ -72,6 +73,7 @@ stdenv.mkDerivation {
-     libglvnd
-     libpulseaudio
-     libxcb
-+    lz4
-     wayland
-     xz
-     zlib
+Changelog: https://github.com/yozik04/nibe/releases/tag/2.24.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548774
+base-commit: 52e882c01ae335ec52fbaefd982902fbd201c8e5
