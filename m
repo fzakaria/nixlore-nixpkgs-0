@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.videoclip: 0.2-unstable-2026-05-31 -> 0.2-unstable-2026-07-07
-Date: Mon, 03 Aug 2026 08:25:00 +0000
-Message-ID: <548724.patch.6fc012547b15@nixpkgs.nixlore.dev>
-In-Reply-To: <548724@nixpkgs.nixlore.dev>
-References: <548724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 5.10.0-1.26352.10 -> 5.11.0-1.26379.2
+Date: Mon, 03 Aug 2026 08:25:17 +0000
+Message-ID: <548712.c5164012971@nixpkgs.nixlore.dev>
+In-Reply-To: <548712@nixpkgs.nixlore.dev>
+References: <548712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548724/commits/6fc012547b1535a03100d80699ebe17890ec61db
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548712#issuecomment-5164012971
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b3fe0b9500dcdf49d577f42f58257f9a639e4a41)
----
- pkgs/by-name/mp/mpv/scripts/videoclip.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mp/mpv/scripts/videoclip.nix b/pkgs/by-name/mp/mpv/scripts/videoclip.nix
-index 762bc7400eca..ee75757f57e8 100644
---- a/pkgs/by-name/mp/mpv/scripts/videoclip.nix
-+++ b/pkgs/by-name/mp/mpv/scripts/videoclip.nix
-@@ -10,13 +10,13 @@
- }:
- buildLua {
-   pname = "videoclip";
--  version = "0.2-unstable-2026-05-31";
-+  version = "0.2-unstable-2026-07-07";
- 
-   src = fetchFromGitHub {
-     owner = "Ajatt-Tools";
-     repo = "videoclip";
--    rev = "d9a3e0966b238b824b86767956eb44a11ac367c6";
--    hash = "sha256-NZaflGehxoIf9eY3/p9WrKXXQj3x6GDZ6iMLeu5BhPc=";
-+    rev = "979bae398da7ccd70cb2fb305c371b7af9259b10";
-+    hash = "sha256-k3fxSeAjRZg4J5x5IQhKGYtUqfBE4heR1KNurGTElGs=";
-   };
- 
-   patchPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 548712`
+Commit: [`3cf2145bb29c6e3ab53a462bb0bc3424bcc1681d`](https://github.com/NixOS/nixpkgs/commit/3cf2145bb29c6e3ab53a462bb0bc3424bcc1681d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3cf2145bb29c6e3ab53a462bb0bc3424bcc1681d..pull/548712/head))
+Merge: [`26eaccf98daecf9b45a25f685f4a2ff8ee6aec0a`](https://github.com/NixOS/nixpkgs/commit/26eaccf98daecf9b45a25f685f4a2ff8ee6aec0a)
+
+Triggered by @konradmalik (13033392)
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/30796756176/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- roslyn-ls
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- roslyn-ls
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- roslyn-ls
