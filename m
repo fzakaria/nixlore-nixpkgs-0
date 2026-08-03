@@ -1,43 +1,52 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.huggingface-hub: 1.27.0 -> 1.28.0
-Date: Mon, 03 Aug 2026 22:47:17 +0000
-Message-ID: <548960.patch.30afa3524c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.transformers: 5.15.0 -> 5.16.1
+Date: Mon, 03 Aug 2026 22:47:18 +0000
+Message-ID: <548960.patch.c5350a32e583@nixpkgs.nixlore.dev>
 In-Reply-To: <548960@nixpkgs.nixlore.dev>
 References: <548960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548960/commits/30afa3524c9d323d849b59490f883f057b61e21b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548960/commits/c5350a32e583572bdebdf3a1c63f32c837f06794
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/huggingface_hub/compare/v1.27.0...v1.28.0
+Diff:
+https://github.com/huggingface/transformers/compare/v5.15.0...v5.16.1
 
-Changelog: https://github.com/huggingface/huggingface_hub/releases/tag/v1.28.0
+Changelog: https://github.com/huggingface/transformers/releases/tag/v5.16.1
 ---
- pkgs/development/python-modules/huggingface-hub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/transformers/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-index 5ffdcbe9c83c..8d97c623bc5d 100644
---- a/pkgs/development/python-modules/huggingface-hub/default.nix
-+++ b/pkgs/development/python-modules/huggingface-hub/default.nix
-@@ -41,7 +41,7 @@
+diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+index 35c19c296084..f61f96a0886e 100644
+--- a/pkgs/development/python-modules/transformers/default.nix
++++ b/pkgs/development/python-modules/transformers/default.nix
+@@ -79,7 +79,6 @@
+   mistral-common,
+   # chat_template
+   jinja2,
+-  jmespath,
+   # quality
+   ruff,
+   gitpython,
+@@ -94,7 +93,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "huggingface-hub";
--  version = "1.27.0";
-+  version = "1.28.0";
+   pname = "transformers";
+-  version = "5.15.0";
++  version = "5.16.1";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -49,7 +49,7 @@ buildPythonPackage (finalAttrs: {
+@@ -102,7 +101,7 @@ buildPythonPackage (finalAttrs: {
      owner = "huggingface";
-     repo = "huggingface_hub";
+     repo = "transformers";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-AJglCIJZPeabIjgx+qeEpKM2HhX2hr4xx4SWpghDrhE=";
-+    hash = "sha256-nUdBUBLM2NivmQiumY36GfUYREl+4hRszlJEM6ryj1w=";
+-    hash = "sha256-DAQrsE2onVc2/MWJlGmlXFBzai5/ysAxpPEFMxDo7wI=";
++    hash = "sha256-VgBgaj4Qh2NVmJoqlrdb3hED/n1otIqDawXcALBpb2c=";
    };
  
    build-system = [ setuptools ];
