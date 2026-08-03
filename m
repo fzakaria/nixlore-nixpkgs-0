@@ -1,59 +1,31 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] bind: enable tests, always disable time_test partially
-Date: Mon, 03 Aug 2026 12:18:27 +0000
-Message-ID: <548800.patch.0a361c0c6a65@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] bind: enable structuredAttrs
+Date: Mon, 03 Aug 2026 12:18:28 +0000
+Message-ID: <548800.patch.0a69d76548af@nixpkgs.nixlore.dev>
 In-Reply-To: <548800@nixpkgs.nixlore.dev>
 References: <548800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548800/commits/0a361c0c6a65b8a2f5beef71c1cd84d7972fe7e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548800/commits/0a69d76548af9c7efc4068c8ee1219acb6842cc9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5f4424afe571e1644b9d299cf46bbd7a1288a21)
+(cherry picked from commit 3af077a023c39694c0c72d75f3c4e1922873c149)
 ---
- pkgs/by-name/bi/bind/package.nix | 25 +++++--------------------
- 1 file changed, 5 insertions(+), 20 deletions(-)
+ pkgs/by-name/bi/bind/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
-index c47a0cb1433e..84d905730c01 100644
+index 84d905730c01..383a26bfcd6e 100644
 --- a/pkgs/by-name/bi/bind/package.nix
 +++ b/pkgs/by-name/bi/bind/package.nix
-@@ -110,30 +110,15 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -109,6 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    enableParallelBuilding = true;
    strictDeps = true;
++  __structuredAttrs = true;
  
--  doCheck = false;
--  # TODO: investigate failures; see this and linked discussions:
--  # https://github.com/NixOS/nixpkgs/pull/192962
--  /*
--    doCheck = with stdenv.hostPlatform; !isStatic && !(isAarch64 && isLinux)
--      # https://gitlab.isc.org/isc-projects/bind9/-/issues/4269
--      && !is32bit;
--  */
-+  doCheck = with stdenv.hostPlatform; !isStatic && isLinux;
+   doCheck = with stdenv.hostPlatform; !isStatic && isLinux;
    checkTarget = "unit";
-   checkInputs = [
-     cmocka
--  ]
--  ++ lib.optionals (!stdenv.hostPlatform.isMusl) [
--    tzdata
-   ];
--  preCheck =
--    lib.optionalString stdenv.hostPlatform.isMusl ''
--      # musl doesn't respect TZDIR, skip timezone-related tests
--      sed -i '/^ISC_TEST_ENTRY(isc_time_formatISO8601L/d' tests/isc/time_test.c
--    ''
--    + lib.optionalString stdenv.hostPlatform.isDarwin ''
--      # Test timeouts on Darwin
--      sed -i '/^ISC_TEST_ENTRY(tcpdns_recv_one/d' tests/isc/netmgr_test.c
--    '';
-+  preCheck = ''
-+    # skip timezone-related tests, they are flaky inside the nix sandbox
-+    sed -i '/^ISC_TEST_ENTRY(isc_time_formatISO8601L/d' tests/isc/time_test.c
-+  '';
- 
-   postFixup = ''
-     remove-references-to -t "$out" "$dnsutils/bin/delv"
