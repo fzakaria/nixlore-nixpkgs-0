@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxKernel.kernels.linux_zen: 7.1.4 -> 7.1.5
-Date: Mon, 03 Aug 2026 23:43:08 +0000
-Message-ID: <548968.merged.1785800588@nixpkgs.nixlore.dev>
-In-Reply-To: <548968@nixpkgs.nixlore.dev>
-References: <548968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] proxysql: fix build by adjusting for gcc 15
+Date: Mon, 03 Aug 2026 23:43:34 +0000
+Message-ID: <548971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548968
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548971
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as fc4335b5dafb4c5d43ba3bfdd7d2aa494c36830d.
+Bot-based backport to `release-26.05`, triggered by a label in #546437.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548971
+base-commit: fc4335b5dafb4c5d43ba3bfdd7d2aa494c36830d
