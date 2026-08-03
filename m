@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] weechat: 4.9.4 -> 4.9.5
-Date: Mon, 03 Aug 2026 20:05:36 +0000
-Message-ID: <548603.merged.1785787536@nixpkgs.nixlore.dev>
-In-Reply-To: <548603@nixpkgs.nixlore.dev>
-References: <548603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [release-26.05] python3Packages.gradio-client: 2.5.0 -> 2.6.0
+Date: Mon, 03 Aug 2026 20:07:04 +0000
+Message-ID: <548574.c5171163138@nixpkgs.nixlore.dev>
+In-Reply-To: <548574@nixpkgs.nixlore.dev>
+References: <548574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548603
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548574#issuecomment-5171163138
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8205406c5678d1554bc56f556d4010151ac70add.
+Yep, these are fixed on `master`.
