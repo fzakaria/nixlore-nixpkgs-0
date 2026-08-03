@@ -1,33 +1,24 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] command-code: init at 1.19.0
-Date: Mon, 03 Aug 2026 15:38:52 +0000
-Message-ID: <548781.rc3705449925@nixpkgs.nixlore.dev>
-In-Reply-To: <548781.rc3703652658@nixpkgs.nixlore.dev>
-References: <548781@nixpkgs.nixlore.dev> <548781.rc3703652658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] zulu: enable __structuredAttrs and strictDeps
+Date: Mon, 03 Aug 2026 15:39:12 +0000
+Message-ID: <548854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548781#discussion_r3705449925
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548854
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/command-code/package.nix b/pkgs/by-name/co/command-code/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    url = "https://registry.npmjs.org/command-code/-/command-code-${finalAttrs.version}.tgz";
-> +    hash = "sha256-cqi8dvR0+WX3YQqvsXGpTy6KlwFwrKy5WfGO9EUynNc=";
-> +  };
-> +
-> +  postPatch = ''
-> +    cp ${./package.json} package.json
-> +    cp ${./package-lock.json} package-lock.json
-> +  '';
+Bot-based backport to `staging-26.05`, triggered by a label in #548140.
 
-```suggestion
-  # required until https://github.com/CommandCodeAI/command-code/issues/621 is fixed
-  postPatch = ''
-    cp ${./package.json} package.json
-    cp ${./package-lock.json} package-lock.json
-  '';
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548854
+base-commit: 79463ee60d02859c3c3a8354dba42c3d7588c672
