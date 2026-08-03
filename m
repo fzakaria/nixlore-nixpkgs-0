@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluidsynth: 2.5.6 -> 2.5.7
-Date: Mon, 03 Aug 2026 05:48:27 +0000
-Message-ID: <548688.patch.0990422b6c5f@nixpkgs.nixlore.dev>
-In-Reply-To: <548688@nixpkgs.nixlore.dev>
-References: <548688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] shotcut: fix build on darwin
+Date: Mon, 03 Aug 2026 05:50:01 +0000
+Message-ID: <548583.c5162784103@nixpkgs.nixlore.dev>
+In-Reply-To: <548583@nixpkgs.nixlore.dev>
+References: <548583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548688/commits/0990422b6c5f87edd6dd7823f7279b89f55d0a35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548583#issuecomment-5162784103
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluidsynth/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fl/fluidsynth/package.nix b/pkgs/by-name/fl/fluidsynth/package.nix
-index 13b0587b9f22..f1f967ba420f 100644
---- a/pkgs/by-name/fl/fluidsynth/package.nix
-+++ b/pkgs/by-name/fl/fluidsynth/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fluidsynth";
--  version = "2.5.6";
-+  version = "2.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "FluidSynth";
-     repo = "fluidsynth";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-q4NdfemCprYEYCrKlHumeRM8TyNz8eJcFM18EsB0p0c=";
-+    hash = "sha256-H393iXAHoZtE5HgDKq4waJ59iA0tocBolITkFxX+fyc=";
-     fetchSubmodules = true;
-   };
- 
+opencv4 was changed to build with full ffmpeg only when used with MLT dependent packages(see #524863)  removing the override may break some packages where opencv4 needs mlt's provided ffmpeg libs in the build closure. What was failing in MLT with that in place?
