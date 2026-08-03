@@ -1,24 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vala: 0.56.18 -> 0.56.19
-Date: Mon, 03 Aug 2026 20:53:41 +0000
-Message-ID: <548397.r4848472393@nixpkgs.nixlore.dev>
-In-Reply-To: <548397@nixpkgs.nixlore.dev>
-References: <548397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ibm-cloud-sdk-core: 3.25.0 -> 3.26.0
+Date: Mon, 03 Aug 2026 20:55:06 +0000
+Message-ID: <548540.merged.1785790506@nixpkgs.nixlore.dev>
+In-Reply-To: <548540@nixpkgs.nixlore.dev>
+References: <548540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548397#pullrequestreview-4848472393
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548540
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Diff LGTM
-- After rebasing on the merge base between `master` and `staging` (7acf45fcfe8c52cb11074436bf69f59616597295 at the time of writing) on `x86_64-linux`:
-  - Verified that `vala` builds
-  - Verified that `vala.override { withGraphviz = true; }` builds
-  - Verified that `gnome-clocks` builds
-  - Verified basic functionality of `gnome-clocks`
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Merged into master as c258049dd381fcffe078788092e63b5e9916cf78.
