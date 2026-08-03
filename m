@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.limit-speed: 0.1-unstable-2014-03-21 -> 0.1
-Date: Mon, 03 Aug 2026 20:13:29 +0000
-Message-ID: <548636.c5171220732@nixpkgs.nixlore.dev>
-In-Reply-To: <548636@nixpkgs.nixlore.dev>
-References: <548636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [release-26.05] python3Packages.gradio-client: 2.5.0 -> 2.6.0
+Date: Mon, 03 Aug 2026 20:14:14 +0000
+Message-ID: <548574.merged.1785788054@nixpkgs.nixlore.dev>
+In-Reply-To: <548574@nixpkgs.nixlore.dev>
+References: <548574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548636#issuecomment-5171220732
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548574
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Downgrade to 2011.
+Merged into release-26.05 as 3366e4a74eb6c3a9587ff83d2842aabde64fd34b.
