@@ -1,43 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libadwaita: 1.9.2 -> 1.9.3
-Date: Mon, 03 Aug 2026 22:39:57 +0000
-Message-ID: <548959.patch.6c0c69ed6271@nixpkgs.nixlore.dev>
-In-Reply-To: <548959@nixpkgs.nixlore.dev>
-References: <548959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authentik: 2026.5.3 -> 2026.5.6, fix build
+Date: Mon, 03 Aug 2026 22:41:53 +0000
+Message-ID: <548752.rc3708166155@nixpkgs.nixlore.dev>
+In-Reply-To: <548752.patch.31d3aa23ac67@nixpkgs.nixlore.dev>
+References: <548752@nixpkgs.nixlore.dev> <548752.patch.31d3aa23ac67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548959/commits/6c0c69ed62712c46c5eb5e58b6aa92b37e4e6885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548752#discussion_r3708166155
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.9.2...1.9.3
+> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+> @@ -189,7 +189,7 @@ let
+>  
+>      outputHash =
+>        {
+> -        "aarch64-linux" = "sha256-41xZEfLul92vJATZqyVnd7Pp++NzLL/u8NeJJPHpXrw=";
+> +        "aarch64-linux" = "sha256-ZdfDKrrcVpNImY8cYa9CPEwI7tuaoPn3kM6MXGGio2U=";
+>          "x86_64-linux" = "sha256-p6xjAinU2Isl/uYgoJuacqHN7jBnbWam40J6AQudbtQ=";
 
-Changelog: https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.9.3/NEWS
----
- pkgs/by-name/li/libadwaita/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libadwaita/package.nix b/pkgs/by-name/li/libadwaita/package.nix
-index fdad6431655b..c158da4ee9af 100644
---- a/pkgs/by-name/li/libadwaita/package.nix
-+++ b/pkgs/by-name/li/libadwaita/package.nix
-@@ -23,7 +23,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libadwaita";
--  version = "1.9.2";
-+  version = "1.9.3";
- 
-   outputs = [
-     "out"
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GNOME";
-     repo = "libadwaita";
-     tag = finalAttrs.version;
--    hash = "sha256-XKKjnZz4CII6w9fKFptPK3aTNa5eMfyE7rcerbgaDco=";
-+    hash = "sha256-1V3L10YgRnOoJud/lybfSj2AYOY0kRAJdfamJg+S1fo=";
-   };
- 
-   depsBuildBuild = [
+This doesn't need updating?
