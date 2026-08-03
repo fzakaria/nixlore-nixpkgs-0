@@ -1,30 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishu-cli: 1.37.1 -> 1.38.3
-Date: Mon, 03 Aug 2026 22:30:46 +0000
-Message-ID: <548862.c5172436484@nixpkgs.nixlore.dev>
-In-Reply-To: <548862@nixpkgs.nixlore.dev>
-References: <548862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.granian: 2.7.9 -> 2.8.1, run tests kinda
+Date: Mon, 03 Aug 2026 22:31:42 +0000
+Message-ID: <548939.c5172443173@nixpkgs.nixlore.dev>
+In-Reply-To: <548939@nixpkgs.nixlore.dev>
+References: <548939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548862#issuecomment-5172436484
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548939#issuecomment-5172443173
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chillcicada wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 548939 --additional-package python314Packages.granian.tests --additional-package python313Packages.granian.tests`
+Commit: `437ea5a6ec76ea38a1af471317d311544cd22907`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- glitchtip
+- granian
+- paperless-ngx
+- python313Packages.granian
+- python313Packages.granian.tests.pytest
+- python313Packages.prowlpy
+- python313Packages.pyreqwest
+- python313Packages.reflex
+- python314Packages.granian
+- python314Packages.granian.tests.pytest
+- python314Packages.prowlpy
+- python314Packages.pyreqwest
+- python314Packages.reflex
+- tests.home-assistant-components.prowl
+- weblate
