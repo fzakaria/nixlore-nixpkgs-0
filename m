@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ayushthoren" <ayushthoren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] audiobookshelf: call {pre,post}Install in installPhase
-Date: Mon, 03 Aug 2026 00:38:48 +0000
-Message-ID: <548527.merged.1785717528@nixpkgs.nixlore.dev>
-In-Reply-To: <548527@nixpkgs.nixlore.dev>
-References: <548527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.auto-accent-colour: fix gjs runtime path
+Date: Mon, 03 Aug 2026 01:01:32 +0000
+Message-ID: <548346.c5161259586@nixpkgs.nixlore.dev>
+In-Reply-To: <548346@nixpkgs.nixlore.dev>
+References: <548346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548527
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548346#issuecomment-5161259586
+X-GitHub-Login: ayushthoren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 93c4e5bcb20b040f1405c1efd61a039d576fc3f3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `92e63f4ce0d516b93eabbcbd73412607bcb05e3e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gnomeExtensions.auto-accent-colour
