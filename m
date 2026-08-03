@@ -1,47 +1,31 @@
-From: "mnixry" <mnixry@users.noreply.github.com>
+From: "Mix" <32300164+mnixry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] powertop-macos: 1.3.3 -> 1.3.7
-Date: Mon, 03 Aug 2026 13:02:07 +0000
-Message-ID: <548810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] powertop-macos: add mnixry as maintainer
+Date: Mon, 03 Aug 2026 13:02:08 +0000
+Message-ID: <548810.patch.ce27fdfe52ef@nixpkgs.nixlore.dev>
+In-Reply-To: <548810@nixpkgs.nixlore.dev>
+References: <548810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548810/commits/ce27fdfe52ef930cb5e20e6ccd0a2ac59c42e266
 X-GitHub-Login: mnixry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548810
-base-commit: 001911cd2312be69278953c2ff898873cfbb6dfc
+ pkgs/by-name/po/powertop-macos/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/po/powertop-macos/package.nix b/pkgs/by-name/po/powertop-macos/package.nix
+index 8afec4ad9362..bc763dd2fc88 100644
+--- a/pkgs/by-name/po/powertop-macos/package.nix
++++ b/pkgs/by-name/po/powertop-macos/package.nix
+@@ -53,7 +53,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     description = "Menu bar app for monitoring MacBook power usage";
+     homepage = "https://github.com/kDolphin/PowerTop";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ mnixry ];
+     mainProgram = "powertop-macos";
+     platforms = [ "aarch64-darwin" ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
