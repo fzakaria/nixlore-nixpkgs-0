@@ -1,19 +1,17 @@
-From: "blurrq" <blurrq@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qmplay2: 26.06.27 -> 26.08.02
-Date: Mon, 03 Aug 2026 02:04:29 +0000
-Message-ID: <548515.c5161569667@nixpkgs.nixlore.dev>
-In-Reply-To: <548515@nixpkgs.nixlore.dev>
-References: <548515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 2.4.0 -> 2.5.0
+Date: Mon, 03 Aug 2026 03:55:12 +0000
+Message-ID: <548166.r4840669073@nixpkgs.nixlore.dev>
+In-Reply-To: <548166@nixpkgs.nixlore.dev>
+References: <548166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-5161569667
-X-GitHub-Login: blurrq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548166#pullrequestreview-4840669073
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vulkan headers not changed at qmplay
-https://github.com/user-attachments/assets/8640aaf5-a2c5-40a9-9628-7e170a94263b
-https://github.com/user-attachments/assets/c6e665e8-99a5-4370-85ba-21c75a609743
+Approved.
 
-But if 1.4.358 works with qmplay, maybe this is not a problem
+Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
