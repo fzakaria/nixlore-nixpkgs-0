@@ -1,34 +1,30 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cronet-go: add moraxyc as maintainer
-Date: Mon, 03 Aug 2026 11:44:48 +0000
-Message-ID: <548792.patch.b93af6efdb1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sing-box: add moraxyc as maintainer
+Date: Mon, 03 Aug 2026 11:44:49 +0000
+Message-ID: <548792.patch.5bf7af61e8da@nixpkgs.nixlore.dev>
 In-Reply-To: <548792@nixpkgs.nixlore.dev>
 References: <548792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548792/commits/b93af6efdb1ceae11e35e9df30a39516ecc93cfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548792/commits/5bf7af61e8da227f711ecfc552b7cc1d1f3a5a93
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/cronet-go/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/si/sing-box/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/cr/cronet-go/package.nix b/pkgs/by-name/cr/cronet-go/package.nix
-index ffdbf1e7b9eb..099206a3f26b 100644
---- a/pkgs/by-name/cr/cronet-go/package.nix
-+++ b/pkgs/by-name/cr/cronet-go/package.nix
-@@ -95,7 +95,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Go bindings for naiveproxy";
-     homepage = "https://github.com/SagerNet/cronet-go";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ prince213 ];
-+    maintainers = with lib.maintainers; [
-+      prince213
+diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+index 42960d0db491..7a33b4b6e8f5 100644
+--- a/pkgs/by-name/si/sing-box/package.nix
++++ b/pkgs/by-name/si/sing-box/package.nix
+@@ -111,6 +111,7 @@ buildGoModule (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       nickcao
+       prince213
 +      moraxyc
-+    ];
-     platforms = lib.platforms.darwin ++ lib.platforms.linux;
+     ];
+     mainProgram = "sing-box";
    };
- })
