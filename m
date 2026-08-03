@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pradyuman" <pradyuman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] justbuild: 1.6.5 -> 1.6.6
-Date: Mon, 03 Aug 2026 00:41:46 +0000
-Message-ID: <548625.patch.f73f25496ff6@nixpkgs.nixlore.dev>
-In-Reply-To: <548625@nixpkgs.nixlore.dev>
-References: <548625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] work-louder-input: init at 0.18.0
+Date: Mon, 03 Aug 2026 00:44:00 +0000
+Message-ID: <548626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548625/commits/f73f25496ff6a754afad2f8c0aecbfbe17396e5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548626
+X-GitHub-Login: pradyuman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/justbuild/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adding [Input](https://worklouder.cc/input), a keyboard configurator for Work Louder devices. There is a community-driven Linux version, but it isn't officially supported so I'm not including it in this package.
 
-diff --git a/pkgs/by-name/ju/justbuild/package.nix b/pkgs/by-name/ju/justbuild/package.nix
-index 2192558735b4..9293bf217992 100644
---- a/pkgs/by-name/ju/justbuild/package.nix
-+++ b/pkgs/by-name/ju/justbuild/package.nix
-@@ -34,13 +34,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "justbuild";
--  version = "1.6.5";
-+  version = "1.6.6";
- 
-   src = fetchFromGitHub {
-     owner = "just-buildsystem";
-     repo = "justbuild";
-     tag = "v${version}";
--    hash = "sha256-aeBIgbjSD9iVhwtkOOs63Xrpn8OshoABtOZhrjn3/jw=";
-+    hash = "sha256-WvoH4xPtXbF0QoJLVOcrajavfbsEdnFSV+P6eTWV/vA=";
-   };
- 
-   bazelapi = fetchurl {
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548626
+base-commit: 243895692ae2a2fbd08a05141462c0cc0d3ca10f
