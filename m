@@ -1,19 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "antoineco" <antoineco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lrexlib-pcre: drop
-Date: Mon, 03 Aug 2026 19:25:15 +0000
-Message-ID: <548558.c5170779625@nixpkgs.nixlore.dev>
-In-Reply-To: <548558@nixpkgs.nixlore.dev>
-References: <548558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-stack: distribute the agent skill
+Date: Mon, 03 Aug 2026 19:25:51 +0000
+Message-ID: <548750.rc3707071282@nixpkgs.nixlore.dev>
+In-Reply-To: <548750.rc3706862882@nixpkgs.nixlore.dev>
+References: <548750@nixpkgs.nixlore.dev> <548750.rc3706862882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548558#issuecomment-5170779625
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548750#discussion_r3707071282
+X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dont think that's what the linked thread suggested, rather add to overrides.nix
+> diff --git a/pkgs/by-name/gh/gh-stack/package.nix b/pkgs/by-name/gh/gh-stack/package.nix
+> @@ -30,6 +30,10 @@ buildGoModule (finalAttrs: {
+>      "-X=github.com/github/gh-stack/cmd.Version=${finalAttrs.version}"
+>    ];
+>  
+> +  postInstall = ''
+> +    install -Dm444 skills/gh-stack/SKILL.md $out/share/gh-stack/skills/gh-stack/SKILL.md
 
-```
-lib.optionalAttrs config.allowAliases { lrexlib-pcre = throw "lrexlib-pcre dropped blabla.."; }
-```
+Got it, that was a good call
