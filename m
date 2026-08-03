@@ -1,10 +1,12 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-desktop-portal-generic: init at 0.5.0
-Date: Mon, 03 Aug 2026 16:48:50 +0000
-Message-ID: <548873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-desktop-portal-generic: init at 0.5.0
+Date: Mon, 03 Aug 2026 16:48:51 +0000
+Message-ID: <548873.patch.bdd83025bb90@nixpkgs.nixlore.dev>
+In-Reply-To: <548873@nixpkgs.nixlore.dev>
+References: <548873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548873/commits/bdd83025bb90c669adc5b7e247e37da5c35a6556
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,89 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/lamco-admin/xdg-desktop-portal-generic
 
-A generic XDG Desktop Portal backend for Wayland compositors. Targeted at any compositor that implements ext- or wlr- Wayland protocols, ie. Niri, Jay, COSMIC.
+A generic XDG Desktop Portal backend for Wayland compositors.
+Targeted at any compositor that implements ext- or wlr- Wayland protocols,
+ie. Niri, Jay, COSMIC.
 
-Implements RemoteDesktop, ScreenCast, Clipboard, Settings, Screenshot portal backends.
-
-
-## Things done
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Implements RemoteDesktop, ScreenCast, Clipboard, Settings, Screenshot portal
+backends.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548873
-base-commit: b49d3ccceb86748a2a2550be86b3bc0c85535a60
+ .../xd/xdg-desktop-portal-generic/package.nix | 69 +++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix
+
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix
+new file mode 100644
+index 000000000000..a2f604b84519
+--- /dev/null
++++ b/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  pipewire,
++  wayland,
++  libxkbcommon,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "xdg-desktop-portal-generic";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "lamco-admin";
++    repo = "xdg-desktop-portal-generic";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-Owx4GnsVzu16Md0ARQLwkjFN5bCurhS216nguA95EDg=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  postPatch = ''
++    substituteInPlace data/org.freedesktop.impl.portal.desktop.generic.service \
++      --replace-fail '/usr/libexec/' '${placeholder "out"}/libexec/'
++
++    substituteInPlace data/xdg-desktop-portal-generic.service \
++      --replace-fail '/usr/libexec/' '${placeholder "out"}/libexec/'
++  '';
++
++  cargoHash = "sha256-m/OdKQNX4ufUBIBg5+dZyr46X9ovgKXMLa5AvdbOQ5Q=";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    pipewire
++    wayland
++    libxkbcommon
++  ];
++
++  postInstall = ''
++    install -Dm644 data/generic.portal -t $out/share/xdg-desktop-portal/portals
++    install -Dm644 data/org.freedesktop.impl.portal.desktop.generic.service -t $out/share/dbus-1/services
++    install -Dm644 data/xdg-desktop-portal-generic.service -t $out/share/systemd/user
++
++    mkdir -p $out/libexec
++    mv $out/bin/xdg-desktop-portal-generic $out/libexec/
++    rmdir $out/bin
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Generic XDG Desktop Portal backend for Wayland compositors";
++    homepage = "https://github.com/lamco-admin/xdg-desktop-portal-generic";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = with lib.maintainers; [ johnrtitor ];
++    platforms = lib.platforms.linux;
++  };
++})
