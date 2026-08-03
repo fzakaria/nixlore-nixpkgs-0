@@ -1,27 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
-Date: Mon, 03 Aug 2026 18:19:40 +0000
-Message-ID: <548837.rc3706651448@nixpkgs.nixlore.dev>
-In-Reply-To: <548837.patch.61a85857c6f0@nixpkgs.nixlore.dev>
-References: <548837@nixpkgs.nixlore.dev> <548837.patch.61a85857c6f0@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2026 18:20:29 +0000
+Message-ID: <548837.r4847300002@nixpkgs.nixlore.dev>
+In-Reply-To: <548837@nixpkgs.nixlore.dev>
+References: <548837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#discussion_r3706651448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#pullrequestreview-4847300002
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sstorytime/package.nix b/pkgs/by-name/ss/sstorytime/package.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +  };
-> +
-> +  preCheck = ''
-> +    export SST_CONFIG_PATH="$NIX_BUILD_TOP/source/SSTconfig"
-> +    mkdir -p "$NIX_BUILD_TOP/source/tests/test_outputs"
-> +  '';
-> +
-> +  checkPhase = ''
-
-this checkPhase is quite extensive and complex. where does ti come from? we could consider moving it into a separate file
+Quite a complex project, not easy to review everything. But feel free to ping me
