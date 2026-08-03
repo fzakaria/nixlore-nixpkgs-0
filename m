@@ -1,32 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-cuda: add fractal, gtksourceview, inkscape, newsflash, papers, waybar
-Date: Mon, 03 Aug 2026 11:48:38 +0000
-Message-ID: <548611.c5165917228@nixpkgs.nixlore.dev>
-In-Reply-To: <548611@nixpkgs.nixlore.dev>
-References: <548611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deebot-client: 18.4.0 -> 18.5.1
+Date: Mon, 03 Aug 2026 11:48:42 +0000
+Message-ID: <548785.c5165917987@nixpkgs.nixlore.dev>
+In-Reply-To: <548785@nixpkgs.nixlore.dev>
+References: <548785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548611#issuecomment-5165917228
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548785#issuecomment-5165917987
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If `hydra-jobsets` repository is pending deletion and `release-cuda.nix`
+## `nixpkgs-review` result
 
-It is not likely to be deleted in the near future.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 548785`
+Commit: `ce9d80607fe36933aee6644f017929dd7c844578`
 
+---
+### `x86_64-linux`
 
-> what is `release-cuda.nix` used for currently
+  :white_check_mark: 2 packages built:
 
-For now, nothing.
-
-
-> what will be used to populate `cache.nixos-cuda.org` in the future after `hydra-jobsets` is deleted?
-
-`release-cuda.nix` eventually... maybe.
-
->  Should I open a PR against https://github.com/nixos-cuda/hydra-jobsets instead for the time being?
-
-Sure, feel free to do so :)
+- python314Packages.deebot-client
+- tests.home-assistant-components.ecovacs
