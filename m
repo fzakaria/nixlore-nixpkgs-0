@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] framework-tool-tui: 0.8.4 -> 0.8.5
-Date: Mon, 03 Aug 2026 00:51:22 +0000
-Message-ID: <548630.patch.2fd6ef722d75@nixpkgs.nixlore.dev>
-In-Reply-To: <548630@nixpkgs.nixlore.dev>
-References: <548630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper-engine: 3.0.0 -> 3.1.1
+Date: Mon, 03 Aug 2026 00:52:38 +0000
+Message-ID: <548556.c5161218251@nixpkgs.nixlore.dev>
+In-Reply-To: <548556@nixpkgs.nixlore.dev>
+References: <548556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548630/commits/2fd6ef722d752a17b90f740a2ea3a31f1f4ca7d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548556#issuecomment-5161218251
+X-GitHub-Login: ZainKergaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/framework-tool-tui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fr/framework-tool-tui/package.nix b/pkgs/by-name/fr/framework-tool-tui/package.nix
-index 0c9c957e1d8b..e3468a432221 100644
---- a/pkgs/by-name/fr/framework-tool-tui/package.nix
-+++ b/pkgs/by-name/fr/framework-tool-tui/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "framework-tool-tui";
--  version = "0.8.4";
-+  version = "0.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "grouzen";
-     repo = "framework-tool-tui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IZq2amZYQJxt9ojZfjgrj303vdh+NAKg6fmd2TZa4q8=";
-+    hash = "sha256-AvxLx3BoAcbL7iekRZwlSA04VdBN3EVZYOCsPfZ9ZFc=";
-   };
- 
--  cargoHash = "sha256-jd6M7tq4BTAsETimFsSmX1KLz7G+wTloBFmq4V8svRg=";
-+  cargoHash = "sha256-y+QJ4gKZ17oYxDLnt3UrGRmdEF1OJqzxvsJTKsYNOFw=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ udev ];
+@NixOS/nixpkgs-merge-bot merge
