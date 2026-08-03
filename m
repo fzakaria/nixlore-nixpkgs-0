@@ -1,30 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
-Date: Mon, 03 Aug 2026 18:43:30 +0000
-Message-ID: <548837.rc3706807639@nixpkgs.nixlore.dev>
-In-Reply-To: <548837.patch.61a85857c6f0@nixpkgs.nixlore.dev>
-References: <548837@nixpkgs.nixlore.dev> <548837.patch.61a85857c6f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pygments-style-github: migrate to pyproject
+Date: Mon, 03 Aug 2026 18:44:02 +0000
+Message-ID: <548576.r4847519478@nixpkgs.nixlore.dev>
+In-Reply-To: <548576@nixpkgs.nixlore.dev>
+References: <548576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#discussion_r3706807639
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548576#pullrequestreview-4847519478
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sstorytime/package.nix b/pkgs/by-name/ss/sstorytime/package.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +      '	mkdir -p ../bin' \
-> +      '	go build -o ../bin/http_server ./...' \
-> +      > src/server/Makefile
-> +  '';
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
+Approved.
 
-```suggestion
-```
-
-see https://github.com/NixOS/nixpkgs/issues/346380
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
