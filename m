@@ -1,50 +1,89 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.flash-linear-attention: 0.5.1 -> 0.5.2
-Date: Mon, 03 Aug 2026 08:12:43 +0000
-Message-ID: <548719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.flash-linear-attention: 0.5.1 -> 0.5.2
+Date: Mon, 03 Aug 2026 08:12:44 +0000
+Message-ID: <548719.patch.a1ac309c6641@nixpkgs.nixlore.dev>
+In-Reply-To: <548719@nixpkgs.nixlore.dev>
+References: <548719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548719/commits/a1ac309c664136c0f0d55277223d8c48602be0e2
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fla-org/flash-linear-attention/releases/tag/v0.5.2
-https://github.com/fla-org/flash-linear-attention/compare/v0.5.1...v0.5.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548719
-base-commit: 68a054e8a5dd554844ccc913bd274c4b9036c310
+ .../flash-linear-attention/default.nix        | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flash-linear-attention/default.nix b/pkgs/development/python-modules/flash-linear-attention/default.nix
+index 14fd32763b38..e8ea968b3be0 100644
+--- a/pkgs/development/python-modules/flash-linear-attention/default.nix
++++ b/pkgs/development/python-modules/flash-linear-attention/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
+ 
+   # build-system
+   setuptools,
+@@ -13,42 +12,52 @@
+   transformers,
+ 
+   # optional-dependencies
++  tilelang,
+   causal-conv1d,
++  pandas,
++  pytest-xdist,
+   matplotlib,
+   datasets,
+   pytest,
++  triton,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "flash-linear-attention";
+-  version = "0.5.1";
++  version = "0.5.2";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.10";
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "fla-org";
+     repo = "flash-linear-attention";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-vxNbZ+FkxJh2E0TF09Z7ghkm8eas7Q96heeSXwgV4uU=";
++    hash = "sha256-Z4TEy8ycUA9NNw/yA4uIJHooqsmXUF2EIG0Lo454NXg=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+     einops
+-    torch
++    torch # Requires torch to function
+     transformers
+   ];
+ 
+   optional-dependencies = {
+-    # tilelang = [ tilelang ];
++    cuda = [ triton ];
++    cpu = [ triton ];
++    tilelang = [ tilelang ];
+     conv1d = [ causal-conv1d ];
+     benchmark = [
+       matplotlib
++      pandas
+       datasets
+     ];
+-    test = [ pytest ];
++    test = [
++      pytest
++      pytest-xdist
++    ];
+   };
+ 
+   # Tests require a GPU
