@@ -1,21 +1,19 @@
-From: "nettika-cat" <nettika-cat@users.noreply.github.com>
+From: "aljazerzen" <aljazerzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] empserver: init at 4.4.1
-Date: Mon, 03 Aug 2026 02:30:53 +0000
-Message-ID: <546097.r4840407036@nixpkgs.nixlore.dev>
-In-Reply-To: <546097@nixpkgs.nixlore.dev>
-References: <546097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.05] zensical: 0.0.43 -> 0.0.51
+Date: Mon, 03 Aug 2026 07:06:53 +0000
+Message-ID: <546393.c5163329740@nixpkgs.nixlore.dev>
+In-Reply-To: <546393@nixpkgs.nixlore.dev>
+References: <546393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546097#pullrequestreview-4840407036
-X-GitHub-Login: nettika-cat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546393#issuecomment-5163329740
+X-GitHub-Login: aljazerzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Note that I'm not associated with zensical, I'm just a maintainer of the nixpkgs package. The nixpkgs backport policy should have precedence over my opinion.
 
-https://github.com/user-attachments/assets/76bd0d54-170d-4af8-ba34-7c80a11f0dab
+That said, it does look like zensical [did ship way more bug fixes than added a new features](https://github.com/zensical/zensical/releases), so the probability of a change to user-observed behavior is low.
 
-Builds and runs. Well written package, lgtm. Thank you for contributing!
-
-Reviewed-by: nettika-cat <nettika-cat@users.noreply.github.com>
+@Atemu, make the final call
