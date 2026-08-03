@@ -1,15 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: remove gtk2 support where it is off by default
-Date: Mon, 03 Aug 2026 07:44:51 +0000
-Message-ID: <544746.merged.1785743091@nixpkgs.nixlore.dev>
-In-Reply-To: <544746@nixpkgs.nixlore.dev>
-References: <544746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal: 1.20.4 -> 1.22.1
+Date: Mon, 03 Aug 2026 08:54:48 +0000
+Message-ID: <544674.c5164280273@nixpkgs.nixlore.dev>
+In-Reply-To: <544674@nixpkgs.nixlore.dev>
+References: <544674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544746
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544674#issuecomment-5164280273
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb960bbb9465029797c70288b1ef5b3b51790f99.
+Looking at the upstream changes, there appear to be some regressions:
+
+- https://github.com/flatpak/xdg-desktop-portal/pull/1830#issuecomment-3431854020
+- https://github.com/flatpak/xdg-desktop-portal/issues/1983#issuecomment-4651275776
