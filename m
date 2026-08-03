@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] [26.05] tengine: mark as vulnerable
-Date: Mon, 03 Aug 2026 14:27:13 +0000
-Message-ID: <548595.closed.1785767233@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2026 14:27:16 +0000
+Message-ID: <548595.reopened.1785767236@nixpkgs.nixlore.dev>
 In-Reply-To: <548595@nixpkgs.nixlore.dev>
 References: <548595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
