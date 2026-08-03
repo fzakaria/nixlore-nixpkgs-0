@@ -1,49 +1,40 @@
 From: "Ayush Thoren" <ayushthoren@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ayushthoren
-Date: Mon, 03 Aug 2026 17:42:31 +0000
-Message-ID: <548883.patch.1ceaaed7f674@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] backgroundremover: 0.4.4 -> 0.4.5
+Date: Mon, 03 Aug 2026 17:42:32 +0000
+Message-ID: <548883.patch.3bb82de07223@nixpkgs.nixlore.dev>
 In-Reply-To: <548883@nixpkgs.nixlore.dev>
 References: <548883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548883/commits/1ceaaed7f6748f7b0736756778844fcb01082f33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548883/commits/3bb82de07223e6611d225a55fd9e8fe7381e7adf
 X-GitHub-Login: ayushthoren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               | 6 ++++++
- pkgs/by-name/ba/backgroundremover/package.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/ba/backgroundremover/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f2ed390c0edb..6b9ed9be3e90 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2929,6 +2929,12 @@
-     githubId = 22575913;
-     name = "Anish Lakhwara";
-   };
-+  ayushthoren = {
-+    email = "ayushthoren@gmail.com";
-+    github = "ayushthoren";
-+    githubId = 29691296;
-+    name = "Ayush Thoren";
-+  };
-   azahi = {
-     name = "Azat Bahawi";
-     email = "azat@bahawi.net";
 diff --git a/pkgs/by-name/ba/backgroundremover/package.nix b/pkgs/by-name/ba/backgroundremover/package.nix
-index a43c97fcd594..0dc8dd7b8409 100644
+index 0dc8dd7b8409..85734924c7c5 100644
 --- a/pkgs/by-name/ba/backgroundremover/package.nix
 +++ b/pkgs/by-name/ba/backgroundremover/package.nix
-@@ -109,7 +109,7 @@ let
-       homepage = "https://BackgroundRemoverAI.com";
-       downloadPage = "https://github.com/nadermx/backgroundremover/releases";
-       license = lib.licenses.mit;
--      maintainers = [ ];
-+      maintainers = with lib.maintainers; [ ayushthoren ];
+@@ -12,7 +12,7 @@ let
+   p = python3.pkgs;
+   self = p.buildPythonApplication rec {
+     pname = "backgroundremover";
+-    version = "0.4.4";
++    version = "0.4.5";
+     pyproject = true;
+ 
+     build-system = [
+@@ -23,7 +23,7 @@ let
+       owner = "nadermx";
+       repo = "backgroundremover";
+       tag = "v${version}";
+-      hash = "sha256-S6irFkNw+5HHr3ziMRxaeg3QoXWe1qqf10CGTTHKpb4=";
++      hash = "sha256-PFOMuYgYP0ADts5XJCXl0ikSAWS16ruPScaF8DJaaVU=";
      };
-   };
- in
+ 
+     models = runCommand "background-remover-models" { } ''
