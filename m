@@ -1,27 +1,28 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "jtrrll" <jtrrll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioquake3: 0-unstable-2025-05-15 -> 0-unstable-2026-07-19
-Date: Mon, 03 Aug 2026 13:07:10 +0000
-Message-ID: <542537.c5166685583@nixpkgs.nixlore.dev>
-In-Reply-To: <542537@nixpkgs.nixlore.dev>
-References: <542537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: use timedelta for timeouts and durations
+Date: Mon, 03 Aug 2026 14:03:57 +0000
+Message-ID: <542374.rc3704611380@nixpkgs.nixlore.dev>
+In-Reply-To: <542374.rc3698715572@nixpkgs.nixlore.dev>
+References: <542374@nixpkgs.nixlore.dev> <542374.rc3698715572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542537#issuecomment-5166685583
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542374#discussion_r3704611380
+X-GitHub-Login: jtrrll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+> @@ -99,24 +101,47 @@ def make_command(args: list) -> str:
+> [...]
+>      """
+> +    if timeout_seconds is not None:
+> +        if timeout is not None:
+> +            raise TypeError(
+> +                "retry() got both 'timeout' and 'timeout_seconds' arguments. Pass only 'timeout'"
+> +            )
+> +        warnings.warn(
+> +            "The 'timeout_seconds' argument is deprecated. Use 'timeout' instead.",
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 542537 --package ioquake3`
-Commit: `8bba026aecbd107f0df9452d83f501217db03bbe`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ioquake3
+Is this sufficient? Or should I qualify the function name in some way?
+`"wait(): The 'timeout_seconds' argument is deprecated. Use 'timeout' instead."`
