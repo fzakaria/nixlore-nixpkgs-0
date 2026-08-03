@@ -1,42 +1,44 @@
-From: "Christoph Jabs" <contact@christophjabs.info>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-semver-checks: 0.49.0 -> 0.50.0
-Date: Mon, 03 Aug 2026 15:27:11 +0000
-Message-ID: <548852.patch.06c6f571fbfc@nixpkgs.nixlore.dev>
-In-Reply-To: <548852@nixpkgs.nixlore.dev>
-References: <548852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.48.1 -> 0.49.4
+Date: Mon, 03 Aug 2026 15:27:19 +0000
+Message-ID: <548708.c5168383175@nixpkgs.nixlore.dev>
+In-Reply-To: <548708@nixpkgs.nixlore.dev>
+References: <548708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548852/commits/06c6f571fbfcef46e63d0a2c455ac2c91fa8df01
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548708#issuecomment-5168383175
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-semver-checks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-semver-checks/package.nix b/pkgs/by-name/ca/cargo-semver-checks/package.nix
-index 5f0ed6d9cde3..a4cf210527ef 100644
---- a/pkgs/by-name/ca/cargo-semver-checks/package.nix
-+++ b/pkgs/by-name/ca/cargo-semver-checks/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-semver-checks";
--  version = "0.49.0";
-+  version = "0.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "obi1kenobi";
-     repo = "cargo-semver-checks";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dTfcpUVR3zDtNLTKG/Oj1dxVEzLuCYR3tFlCIapYJp8=";
-+    hash = "sha256-tXUEWla7dUjx7eaNzKyHNg59LXr8LP+jXxkexR3vSdk=";
-   };
- 
--  cargoHash = "sha256-VZxaEwQqHt8LKXp/SzOUAxT6e8jvCnS7OlyxTI1rg6c=";
-+  cargoHash = "sha256-rc3F104atiV+KecsNtThfFwe80jyKOFLHKn53Nhm++w=";
- 
-   nativeBuildInputs = [
-     cmake
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`192454a`](https://github.com/Defelo/nixpkgs-review-gha/commit/192454a72580d15e2be95688d2783bceb17f7c44))
+
+Command: `nixpkgs-review pr 548708`
+Commit: [`8895c43bd55c3c2eee85bab32ecd4034adbcc0cf`](https://github.com/NixOS/nixpkgs/commit/8895c43bd55c3c2eee85bab32ecd4034adbcc0cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8895c43bd55c3c2eee85bab32ecd4034adbcc0cf..pull/548708/head))
+Merge: [`ad43ae7b9587f9092a9f62d0092726267b398f23`](https://github.com/NixOS/nixpkgs/commit/ad43ae7b9587f9092a9f62d0092726267b398f23)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/30826947153/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- resterm
