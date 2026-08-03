@@ -1,17 +1,17 @@
-From: "idkdontaskm3" <idkdontaskm3@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix: use mkDefault for default values
-Date: Mon, 03 Aug 2026 16:51:37 +0000
-Message-ID: <548858.rc3706022975@nixpkgs.nixlore.dev>
-In-Reply-To: <548858.rc3705978251@nixpkgs.nixlore.dev>
-References: <548858@nixpkgs.nixlore.dev> <548858.rc3705978251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [backport release-26.05] llvmPackages_git: 23.0.0-unstable-2026-07-12 -> 24.0.0-unstable-2026-07-26
+Date: Mon, 03 Aug 2026 16:54:43 +0000
+Message-ID: <548663.r4846605136@nixpkgs.nixlore.dev>
+In-Reply-To: <548663@nixpkgs.nixlore.dev>
+References: <548663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548858#discussion_r3706022975
-X-GitHub-Login: idkdontaskm3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548663#pullrequestreview-4846605136
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/display-managers/regreet.nix b/nixos/modules/services/display-managers/regreet.nix
+Approved.
 
-oop good catch
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
