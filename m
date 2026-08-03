@@ -1,42 +1,51 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] switchfin: use bundled tweeny
-Date: Mon, 03 Aug 2026 09:02:46 +0000
-Message-ID: <548731.patch.0d167eca7b44@nixpkgs.nixlore.dev>
-In-Reply-To: <548731@nixpkgs.nixlore.dev>
-References: <548731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qman: better darwin support, respect /etc/xdg/qman/qman.conf
+Date: Mon, 03 Aug 2026 09:05:02 +0000
+Message-ID: <548732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548731/commits/0d167eca7b446188612a9e8f1c6b709378a660af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548732
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/dragonflylee/switchfin/issues/242
----
- pkgs/by-name/sw/switchfin/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+This updates the qman package to match the package definition from #434438. This supports darwin better (using `/usr/bin/open` for URLs and email addresses instead of `xdg-utils`), allows for disabling tests, updates the manpage, and removes the copy of the sample config file so that way qman will respect any config at `/etc/xdg/qman/qman.conf`.
 
-diff --git a/pkgs/by-name/sw/switchfin/package.nix b/pkgs/by-name/sw/switchfin/package.nix
-index 0cb4bf667030..8432728ea63d 100644
---- a/pkgs/by-name/sw/switchfin/package.nix
-+++ b/pkgs/by-name/sw/switchfin/package.nix
-@@ -41,7 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mpv
-     SDL2
-     tinyxml-2
--    tweeny
-   ];
- 
-   cmakeFlags = [
-@@ -55,7 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DUSE_SYSTEM_FMT=ON"
-     "-DUSE_SYSTEM_SDL2=ON"
-     "-DUSE_SYSTEM_TINYXML2=ON"
--    "-DUSE_SYSTEM_TWEENY=ON"
-+    # Should be enabled in the next release, see:
-+    # https://github.com/dragonflylee/switchfin/issues/242
-+    "-DUSE_SYSTEM_TWEENY=OFF"
-   ];
- 
-   meta = {
+The resulting package definition is equivalent to that from #434438 but some code was moved around to minimize the diff, and I left the maintainer list alone.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548732
+base-commit: b0ec63e92275b026e6973ad8fca3a5e46f37cd2e
