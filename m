@@ -1,55 +1,35 @@
-From: "mmulqueen" <mmulqueen@users.noreply.github.com>
+From: "Michael Mulqueen" <michael@mulqueen.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pystrich: init at 0.20
-Date: Mon, 03 Aug 2026 10:24:01 +0000
-Message-ID: <548754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mmulqueen
+Date: Mon, 03 Aug 2026 10:24:02 +0000
+Message-ID: <548754.patch.59db99299be4@nixpkgs.nixlore.dev>
+In-Reply-To: <548754@nixpkgs.nixlore.dev>
+References: <548754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548754/commits/59db99299be4c6551a2e3584dbf84960237370f1
 X-GitHub-Login: mmulqueen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New package for inclusion in nixpkgs. pyStrich is an established Python library for generating 1D and 2D barcodes. It also provides a CLI for ad-hoc use.
-
-Repo: https://github.com/mmulqueen/pyStrich
-Docs: https://www.method-b.uk/pyStrich/docs/index.html
-PyPI: https://pypi.org/project/pyStrich/
-
-I am the upstream maintainer and intend to keep the nix definition in sync.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548754
-base-commit: 93b565316f437a98480dcd0d1e9e986cb554100e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 18bbe6ca8151..2a64a282a6c5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19342,6 +19342,12 @@
+     githubId = 708570;
+     name = "Manuel Mendez";
+   };
++  mmulqueen = {
++    email = "michael@mulqueen.me.uk";
++    github = "mmulqueen";
++    githubId = 6616321;
++    name = "Michael Mulqueen";
++  };
+   mmusnjak = {
+     email = "marko.musnjak@gmail.com";
+     github = "mmusnjak";
