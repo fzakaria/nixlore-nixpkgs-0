@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SeqBra" <SeqBra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.echo: 0.63 -> 0.65
-Date: Mon, 03 Aug 2026 20:15:28 +0000
-Message-ID: <548644.merged.1785788128@nixpkgs.nixlore.dev>
-In-Reply-To: <548644@nixpkgs.nixlore.dev>
-References: <548644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libportal: 0.9.1 -> 0.10.0
+Date: Mon, 03 Aug 2026 20:15:57 +0000
+Message-ID: <548917.closed.1785788157@nixpkgs.nixlore.dev>
+In-Reply-To: <548917@nixpkgs.nixlore.dev>
+References: <548917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548644
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548917
+X-GitHub-Login: SeqBra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54b153767d42f979aba946ed7e196e787992c6fb.
+Closed without merging.
