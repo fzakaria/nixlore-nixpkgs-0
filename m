@@ -1,56 +1,24 @@
-From: "Dee Anzorge" <d.anzorge@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamlink: 8.4.0 -> 8.5.0
-Date: Mon, 03 Aug 2026 16:32:12 +0000
-Message-ID: <548870.patch.b55eb3289424@nixpkgs.nixlore.dev>
-In-Reply-To: <548870@nixpkgs.nixlore.dev>
-References: <548870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfding: 1.11.0 -> 1.12.0
+Date: Mon, 03 Aug 2026 16:32:41 +0000
+Message-ID: <548733.c5169081513@nixpkgs.nixlore.dev>
+In-Reply-To: <548733@nixpkgs.nixlore.dev>
+References: <548733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548870/commits/b55eb32894242935c577820692614ac82a367c57
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548733#issuecomment-5169081513
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-https://streamlink.github.io/changelog.html#streamlink-8-5-0-2026-08-01
----
- pkgs/by-name/st/streamlink/package.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/st/streamlink/package.nix b/pkgs/by-name/st/streamlink/package.nix
-index ec665ae01763..23e22581b3d9 100644
---- a/pkgs/by-name/st/streamlink/package.nix
-+++ b/pkgs/by-name/st/streamlink/package.nix
-@@ -7,29 +7,22 @@
-   extras ? [
-     "decompress"
-   ],
--  fetchpatch2,
- }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "streamlink";
--  version = "8.4.0";
-+  version = "8.5.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9HfpSTM2vLfDorEO6nKmCumn9J6WitoNTQG/946sRLs=";
-+    hash = "sha256-gIJwNzTfe+BzfE2b4d6/VyquZmnP5cWJFEGnoWNv8yA=";
-   };
- 
-   patches = [
-     (replaceVars ./ffmpeg-path.patch {
-       ffmpeg = lib.getExe ffmpeg;
-     })
--    # remove when bumping to >8.4.0
--    (fetchpatch2 {
--      name = "fix-read-timeout-test.patch";
--      url = "https://github.com/streamlink/streamlink/commit/a1875a2c85cef47ddf6b1375c3651d52c8e799a1.patch?full_index=1";
--      hash = "sha256-9C4NedVyuk0ed3JvpKtvxei3Wo+r4SPlQXbBpoRXZ4k=";
--    })
-   ];
- 
-   nativeBuildInputs = with python3Packages; [
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-548733-to-release-26.05 origin/release-26.05
+cd .worktree/backport-548733-to-release-26.05
+git switch --create backport-548733-to-release-26.05
+git cherry-pick -x 8da67b34c2c0dcd90e8dfbb9d78637c9868191ba
+```
