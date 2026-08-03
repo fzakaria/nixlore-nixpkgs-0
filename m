@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "blurrq" <blurrq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.volkswagencarnet: 5.4.11 -> 5.4.12
-Date: Mon, 03 Aug 2026 01:38:27 +0000
-Message-ID: <548529.merged.1785721107@nixpkgs.nixlore.dev>
-In-Reply-To: <548529@nixpkgs.nixlore.dev>
-References: <548529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qmplay2: 26.06.27 -> 26.08.02
+Date: Mon, 03 Aug 2026 02:04:29 +0000
+Message-ID: <548515.c5161569667@nixpkgs.nixlore.dev>
+In-Reply-To: <548515@nixpkgs.nixlore.dev>
+References: <548515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548529
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-5161569667
+X-GitHub-Login: blurrq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac7e5d6d7ee77c566951356e3ea5a360ca7c0da8.
+Vulkan headers not changed at qmplay
+https://github.com/user-attachments/assets/8640aaf5-a2c5-40a9-9628-7e170a94263b
+https://github.com/user-attachments/assets/c6e665e8-99a5-4370-85ba-21c75a609743
+
+But if 1.4.358 works with qmplay, maybe this is not a problem
