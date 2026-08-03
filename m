@@ -1,94 +1,149 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] redisbloom: init at 8.8.0
-Date: Mon, 03 Aug 2026 18:47:37 +0000
-Message-ID: <548899.patch.51c7e7598539@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/loops-server: init
+Date: Mon, 03 Aug 2026 18:47:38 +0000
+Message-ID: <548899.patch.186c4d8d847a@nixpkgs.nixlore.dev>
 In-Reply-To: <548899@nixpkgs.nixlore.dev>
 References: <548899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548899/commits/51c7e759853981bb604a12bd77a20e1730268671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548899/commits/186c4d8d847aec1592fb2ffec11af4922bf1ad70
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/redisbloom/package.nix | 69 ++++++++++++++++++++++++++
- 1 file changed, 69 insertions(+)
- create mode 100644 pkgs/by-name/re/redisbloom/package.nix
+ nixos/tests/all-tests.nix    |   1 +
+ nixos/tests/loops-server.nix | 111 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 112 insertions(+)
+ create mode 100644 nixos/tests/loops-server.nix
 
-diff --git a/pkgs/by-name/re/redisbloom/package.nix b/pkgs/by-name/re/redisbloom/package.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 9c71a8590124..5b2eb1e4fc9d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1078,6 +1078,7 @@ in
+   lomiri-mediaplayer-app = runTest ./lomiri-mediaplayer-app.nix;
+   lomiri-music-app = runTest ./lomiri-music-app.nix;
+   lomiri-system-settings = runTest ./lomiri-system-settings.nix;
++  loops-server = runTest ./loops-server.nix;
+   lorri = runTest ./lorri/default.nix;
+   luks = runTest ./luks.nix;
+   luks-suspend = runTest ./luks-suspend.nix;
+diff --git a/nixos/tests/loops-server.nix b/nixos/tests/loops-server.nix
 new file mode 100644
-index 000000000000..1123a9f875ca
+index 000000000000..9315fd4c2f86
 --- /dev/null
-+++ b/pkgs/by-name/re/redisbloom/package.nix
-@@ -0,0 +1,69 @@
++++ b/nixos/tests/loops-server.nix
+@@ -0,0 +1,111 @@
 +{
-+  cmake,
-+  fetchFromGitHub,
 +  lib,
-+  nix-update-script,
-+  redis,
-+  stdenv,
++  pkgs,
++  ...
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "redisbloom";
-+  version = "8.10.1";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "RedisBloom";
-+    repo = "RedisBloom";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-/CdVi3zBGdSLLXtqGKjtPOB+CK1Wk2yBSrQfCSxURz8=";
-+    fetchSubmodules = true;
++{
++  name = "loops-server";
++  meta = {
++    maintainers = [ lib.maintainers.onny ];
++    teams = [ lib.teams.ngi ];
 +  };
 +
-+  makeFlags = [
-+    # Force building shared libray
-+    "SO_LD_FLAGS=-shared"
-+    # RedisBloom only supports 64-bit architectures (x64, arm64v8)
-+    # and requires an extra platform mapping.
-+    # https://github.com/redis/redis/blob/65401042dc6105eac649dfc3b52eadb3fbb852a2/modules/common.mk#L8-L12
-+    "ARCH=${
-+      with stdenv.hostPlatform;
-+      if isAarch64 then
-+        "arm64v8"
-+      else if isx86_64 then
-+        "x64"
-+      else
-+        throw "Unsupported system: ${system}"
-+    }"
-+  ];
++  nodes = {
++    server = {
 +
-+  dontUseCmakeConfigure = true;
++      virtualisation.memorySize = 4096;
 +
-+  nativeBuildInputs = [ cmake ];
++      environment.systemPackages = [ pkgs.jq ];
 +
-+  installPhase = ''
-+    runHook preInstall
++      services.loops-server = {
++        enable = true;
++        domain = "localhost";
++        # Configure NGINX.
++        nginx = { };
++        secretFile = (
++          pkgs.writeText "secrets.env" ''
++            # Snakeoil secret, can be any random 32-chars secret via CSPRNG.
++            APP_KEY=adKK9EcY8Hcj3PLU7rzG9rJ6KKTOtYfA
++          ''
++        );
++        # For local testing without SSL and S3
++        settings = {
++          FORCE_HTTPS_URLS = false;
++          FORCE_HTTPS = false;
++          AWS_DRIVER = "local";
++          APP_URL = "http://server";
++        };
++      };
++    };
++  };
 +
-+    mkdir -p $out/lib
-+    cp bin/*/*.so $out/lib
++  testScript = ''
++    import json
++    import shlex
 +
-+    runHook postInstall
++    ADMIN_EMAIL = "admin@example.org"
++    ADMIN_PASSWORD = "admin123"
++
++    server.start()
++    server.wait_for_unit("loops-horizon.service")
++    server.wait_for_open_port(80)
++    server.wait_for_file("/run/phpfpm/loops-server.sock")
++    server.succeed("curl -sSfL http://server/login | grep '<title>Loops</title>'")
++
++    server.succeed(
++        "loops-manage create-admin-account "
++        f"--name=admin --username=admin --email={shlex.quote(ADMIN_EMAIL)} "
++        f"--password={shlex.quote(ADMIN_PASSWORD)} --silent"
++    )
++
++    # grab session + CSRF cookies
++    server.succeed(
++        "curl -sSf -c /tmp/cookies.txt "
++        "http://server/sanctum/csrf-cookie -o /dev/null"
++    )
++
++    # Extract XSRF-TOKEN from the cookie jar
++    csrf_token = server.succeed(
++        "awk '$6 == \"XSRF-TOKEN\" {print $7}' /tmp/cookies.txt "
++        "| sed 's/%3D/=/g'"
++    ).strip()
++
++    assert csrf_token, "failed to obtain XSRF-TOKEN"
++
++    # log in with default credentials
++    payload = json.dumps({
++        "email": ADMIN_EMAIL,
++        "password": ADMIN_PASSWORD,
++        "remember": False,
++        "add_account": False,
++    })
++    login_result = server.succeed(
++        "curl -sSf "
++        "-c /tmp/cookies.txt -b /tmp/cookies.txt "
++        "-X POST http://server/login "
++        "-H 'Content-Type: application/json' "
++        "-H 'Accept: application/json' "
++        "-H 'X-Requested-With: XMLHttpRequest' "
++        f"-H {shlex.quote(f'X-XSRF-TOKEN: {csrf_token}')} "
++        f"-d {shlex.quote(payload)}"
++    )
++
++    assert '"redirect"' in login_result, f"login failed: {login_result}"
++
++    # Enable federation
++    server.succeed(
++        "loops-manage db:seed --class=AdminSettingsSeeder --force"
++    )
++    server.succeed(
++        "loops-manage tinker --execute=\"App\Models\AdminSetting::where('key', 'federation.enableFederation')->update(['value' => true]);\""
++    )
++    server.succeed(
++        "loops-manage optimize:clear"
++    )
++
++    # Test federation
++    server.wait_until_succeeds("curl -sS -f http://server/nodeinfo/2.0 | jq '.usage.users.total' | grep -q '^1$'")
 +  '';
 +
-+  # Try to keep redis modules in sync with the version of redis.
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=${redis.version}" ];
-+  };
-+
-+  meta = {
-+    description = "Probabilistic Datatypes Module for Redis";
-+    homepage = "https://github.com/RedisBloom/RedisBloom";
-+    changelog = "https://github.com/RedisBloom/RedisBloom/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.agpl3Only;
-+    platforms = lib.intersectLists lib.platforms.linux (lib.platforms.x86_64 ++ lib.platforms.aarch64);
-+    maintainers = [ lib.maintainers.onny ];
-+    teams = [ lib.teams.redis ];
-+  };
-+})
++}
