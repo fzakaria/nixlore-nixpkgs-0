@@ -2,14 +2,14 @@ From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dwm: 6.6 -> 6.8
 Date: Mon, 03 Aug 2026 23:04:00 +0000
-Message-ID: <479924.c5172662822@nixpkgs.nixlore.dev>
+Message-ID: <479924.closed.1785798240@nixpkgs.nixlore.dev>
 In-Reply-To: <479924@nixpkgs.nixlore.dev>
 References: <479924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479924#issuecomment-5172662822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479924
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by https://github.com/NixOS/nixpkgs/pull/548021
+Closed without merging.
