@@ -1,28 +1,55 @@
-From: "jtrrll" <jtrrll@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: use timedelta for timeouts and durations
-Date: Mon, 03 Aug 2026 14:03:57 +0000
-Message-ID: <542374.rc3704611380@nixpkgs.nixlore.dev>
-In-Reply-To: <542374.rc3698715572@nixpkgs.nixlore.dev>
-References: <542374@nixpkgs.nixlore.dev> <542374.rc3698715572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dspy: init at 3.2.1
+Date: Mon, 03 Aug 2026 16:04:27 +0000
+Message-ID: <542504.c5168788413@nixpkgs.nixlore.dev>
+In-Reply-To: <542504@nixpkgs.nixlore.dev>
+References: <542504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542374#discussion_r3704611380
-X-GitHub-Login: jtrrll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542504#issuecomment-5168788413
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-> @@ -99,24 +101,47 @@ def make_command(args: list) -> str:
-> [...]
->      """
-> +    if timeout_seconds is not None:
-> +        if timeout is not None:
-> +            raise TypeError(
-> +                "retry() got both 'timeout' and 'timeout_seconds' arguments. Pass only 'timeout'"
-> +            )
-> +        warnings.warn(
-> +            "The 'timeout_seconds' argument is deprecated. Use 'timeout' instead.",
+## :x: `nixpkgs-review` result
 
-Is this sufficient? Or should I qualify the function name in some way?
-`"wait(): The 'timeout_seconds' argument is deprecated. Use 'timeout' instead."`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 542504`
+Commit: [`05bba2aa090f66fd33ee352ba685ad6d51ff9fd9`](https://github.com/NixOS/nixpkgs/commit/05bba2aa090f66fd33ee352ba685ad6d51ff9fd9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/05bba2aa090f66fd33ee352ba685ad6d51ff9fd9..pull/542504/head))
+Merge: [`fd54c069c7f44d62794ca18b1e8392ccd663a252`](https://github.com/NixOS/nixpkgs/commit/fd54c069c7f44d62794ca18b1e8392ccd663a252)
+
+Triggered by @felbinger (26925347)
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/30829771306/attempts/1
+
+---
+### `x86_64-linux`
+:x: 4 packages failed to build:
+
+- python313Packages.dspy
+- python313Packages.gepa
+- python314Packages.dspy
+- python314Packages.gepa
+
+---
+### `aarch64-linux`
+:x: 4 packages failed to build:
+
+- python313Packages.dspy
+- python313Packages.gepa
+- python314Packages.dspy
+- python314Packages.gepa
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 4 packages failed to build:
+
+- python313Packages.dspy
+- python313Packages.gepa
+- python314Packages.dspy
+- python314Packages.gepa
