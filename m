@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome: request to join team
-Date: Mon, 03 Aug 2026 14:24:44 +0000
-Message-ID: <548725.c5167636165@nixpkgs.nixlore.dev>
-In-Reply-To: <548725@nixpkgs.nixlore.dev>
-References: <548725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [26.05] tengine: mark as vulnerable
+Date: Mon, 03 Aug 2026 14:27:13 +0000
+Message-ID: <548595.closed.1785767233@nixpkgs.nixlore.dev>
+In-Reply-To: <548595@nixpkgs.nixlore.dev>
+References: <548595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548725#issuecomment-5167636165
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548595
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added y'all.
+Closed without merging.
