@@ -1,26 +1,48 @@
-From: "RealDaroche" <RealDaroche@users.noreply.github.com>
+From: "OG-OXY" <OG-OXY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.licenses: Introduce FSFAP license
-Date: Mon, 03 Aug 2026 17:14:01 +0000
-Message-ID: <548876.rc3706198609@nixpkgs.nixlore.dev>
-In-Reply-To: <548876.rc3706177179@nixpkgs.nixlore.dev>
-References: <548876@nixpkgs.nixlore.dev> <548876.rc3706177179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fix(regreet): Use lib.mkDefault
+Date: Mon, 03 Aug 2026 17:15:27 +0000
+Message-ID: <548878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548876#discussion_r3706198609
-X-GitHub-Login: RealDaroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548878
+X-GitHub-Login: OG-OXY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-> @@ -925,6 +925,11 @@ lib.mapAttrs mkLicense (
->        redistributable = true;
->      };
->  
-> +    fsfap = {
-> +      spdxId = "FSFAP";
-> +      fullName = "FSF All Permissive License";
 
-Took the other free licenses as template, it defaults to free like all the others.
+## Things done
 
-The url attribute also gets handled by https://github.com/ekala-project/nix-lib/blob/master/licenses.nix#L28
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548878
+base-commit: 08e66d8c9eac702a888989dcdac110016754348b
