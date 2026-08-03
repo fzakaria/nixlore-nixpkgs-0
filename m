@@ -1,51 +1,123 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authentik: 2026.5.3 -> 2026.5.6, fix build
-Date: Mon, 03 Aug 2026 10:22:31 +0000
-Message-ID: <548752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authentik: 2026.5.3 -> 2026.5.6, fix build
+Date: Mon, 03 Aug 2026 10:22:32 +0000
+Message-ID: <548752.patch.31d3aa23ac67@nixpkgs.nixlore.dev>
+In-Reply-To: <548752@nixpkgs.nixlore.dev>
+References: <548752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548752/commits/31d3aa23ac676969e5aa68339e984777359a4f93
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/goauthentik/authentik/releases/tag/version%2F2026.5.4
-https://github.com/goauthentik/authentik/releases/tag/version%2F2026.5.5
-https://github.com/goauthentik/authentik/releases/tag/version%2F2026.5.6
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548752
-base-commit: 7833b7f01b7e15023af726ae69a575ac6a02b88e
+ pkgs/by-name/au/authentik/package.nix | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+index 13b363cbded6..0b2a898d7dac 100644
+--- a/pkgs/by-name/au/authentik/package.nix
++++ b/pkgs/by-name/au/authentik/package.nix
+@@ -25,7 +25,7 @@
+ let
+   nodejs = nodejs_24;
+ 
+-  version = "2026.5.3";
++  version = "2026.5.6";
+ 
+   cargoPackageFlags = [
+     "--package"
+@@ -36,7 +36,7 @@ let
+     owner = "goauthentik";
+     repo = "authentik";
+     tag = "version/${version}";
+-    hash = "sha256-nmAX8nwZpdDcFAPvC9hAEp0x43RnFtGLUTAm7NcvNZo=";
++    hash = "sha256-/HdXzjjvuSW7zjbCNJKm3Fj8gvIwfrDf8mOYev0yuIg=";
+   };
+ 
+   meta = {
+@@ -129,7 +129,7 @@ let
+     sourceRoot = "${src.name}/website";
+ 
+     inherit nodejs;
+-    npmDepsHash = "sha256-SkIZF+wQPgoZOGJc0YR8Ot07KCsAdA1985SLQaoibfA=";
++    npmDepsHash = "sha256-5zAsS+Jw/hcBOws+MvFGZMMSn+NNKcpUmmkd9NO9fTY=";
+     npmDepsFetcherVersion = 2;
+     makeCacheWritable = true;
+     npmInstallFlags = [ "--legacy-peer-deps" ];
+@@ -189,7 +189,7 @@ let
+ 
+     outputHash =
+       {
+-        "aarch64-linux" = "sha256-41xZEfLul92vJATZqyVnd7Pp++NzLL/u8NeJJPHpXrw=";
++        "aarch64-linux" = "sha256-ZdfDKrrcVpNImY8cYa9CPEwI7tuaoPn3kM6MXGGio2U=";
+         "x86_64-linux" = "sha256-p6xjAinU2Isl/uYgoJuacqHN7jBnbWam40J6AQudbtQ=";
+       }
+       .${stdenvNoCC.hostPlatform.system} or (throw "authentik-webui-deps: unsupported host platform");
+@@ -292,6 +292,8 @@ let
+ 
+         build-system = with final; [ hatchling ];
+ 
++        nativeBuildInputs = with final; [ pyprojectVersionPatchHook ];
++
+         propagatedBuildInputs = with final; [
+           django
+           typing-extensions
+@@ -307,6 +309,8 @@ let
+ 
+         build-system = with final; [ hatchling ];
+ 
++        nativeBuildInputs = with final; [ pyprojectVersionPatchHook ];
++
+         pythonRelaxDeps = [
+           "structlog"
+         ];
+@@ -333,6 +337,8 @@ let
+ 
+         build-system = with final; [ hatchling ];
+ 
++        nativeBuildInputs = with final; [ pyprojectVersionPatchHook ];
++
+         pythonRelaxDeps = [
+           "structlog"
+         ];
+@@ -360,6 +366,8 @@ let
+ 
+         build-system = with final; [ hatchling ];
+ 
++        nativeBuildInputs = with final; [ pyprojectVersionPatchHook ];
++
+         propagatedBuildInputs = with final; [
+           django
+           django-postgres-extra
+@@ -367,7 +375,7 @@ let
+       };
+ 
+       authentik-django = final.buildPythonPackage {
+-        pname = "authentik-django";
++        pname = "authentik";
+         inherit version src meta;
+         pyproject = true;
+ 
+@@ -383,9 +391,7 @@ let
+             --replace-fail "and (self._base_dir.is_mount() or (self._base_dir / self.usage.value).is_mount())" ""
+         '';
+ 
+-        build-system = [
+-          final.hatchling
+-        ];
++        build-system = with final; [ hatchling ];
+ 
+         pythonRemoveDeps = [ "dumb-init" ];
+ 
+@@ -486,7 +492,7 @@ let
+     pname = "authentik-worker";
+     inherit version src meta;
+ 
+-    cargoHash = "sha256-KExlNyT9G3R5rnt99beT2pYrWxezMLhGw+Q9T1X2kj4=";
++    cargoHash = "sha256-bpS1cXIG8srVE4tTS1rXL6R+ZBE65BZTlMghSPiAJy4=";
+ 
+     nativeBuildInputs = [
+       cmake
