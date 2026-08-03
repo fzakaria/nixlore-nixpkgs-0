@@ -1,15 +1,15 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: 0.15.9 -> 0.15.10
-Date: Mon, 03 Aug 2026 14:32:02 +0000
-Message-ID: <548668.c5167718021@nixpkgs.nixlore.dev>
-In-Reply-To: <548668@nixpkgs.nixlore.dev>
-References: <548668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] communique: 1.2.3 -> 1.3.0
+Date: Mon, 03 Aug 2026 14:33:29 +0000
+Message-ID: <548683.merged.1785767609@nixpkgs.nixlore.dev>
+In-Reply-To: <548683@nixpkgs.nixlore.dev>
+References: <548683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548668#issuecomment-5167718021
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548683
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 260aed4cf8f282989ab9bbe0235a8ef91c7d5379.
