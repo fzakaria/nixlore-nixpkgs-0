@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: fix typos
-Date: Mon, 03 Aug 2026 21:48:11 +0000
-Message-ID: <548474.c5172113622@nixpkgs.nixlore.dev>
-In-Reply-To: <548474@nixpkgs.nixlore.dev>
-References: <548474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nginxModules: mark as broken / remove some
+Date: Mon, 03 Aug 2026 22:04:16 +0000
+Message-ID: <548381.c5172239550@nixpkgs.nixlore.dev>
+In-Reply-To: <548381@nixpkgs.nixlore.dev>
+References: <548381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548474#issuecomment-5172113622
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548381#issuecomment-5172239550
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only delta of 96 now. I have reviewed all the changes.
+> Actually forked to https://github.com/wargio/naxsi. Was added by @Izorkin.
+
+Given this wasn't touched since 2020, I think the removal is still warranted as apparently nobody was willing to step up for it in the past 6 years.
