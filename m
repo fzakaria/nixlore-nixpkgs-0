@@ -1,38 +1,44 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] taisei: 1.4.5 -> 1.4.6
-Date: Mon, 03 Aug 2026 15:36:17 +0000
-Message-ID: <548853.patch.97adec06f145@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] taisei: fix gles30 and sdlgpu backends on linux
+Date: Mon, 03 Aug 2026 15:36:18 +0000
+Message-ID: <548853.patch.8c37f1e03cf8@nixpkgs.nixlore.dev>
 In-Reply-To: <548853@nixpkgs.nixlore.dev>
 References: <548853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548853/commits/97adec06f1450b2fe4b85a63fea638eb839f55f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548853/commits/8c37f1e03cf851dcc2a68ede175892924adf4e51
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These two backends were not working on linux prior to this update, and
+so, support for them were disabled for the linux builds.
+
+Now that they work properly, this patch remove the `isDarwin` gate so
+both platforms have the necessary dependencies.
 ---
- pkgs/by-name/ta/taisei/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ta/taisei/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/by-name/ta/taisei/package.nix b/pkgs/by-name/ta/taisei/package.nix
-index 6115df12f862..cff55a493e7c 100644
+index cff55a493e7c..cc45f84199d2 100644
 --- a/pkgs/by-name/ta/taisei/package.nix
 +++ b/pkgs/by-name/ta/taisei/package.nix
-@@ -37,13 +37,13 @@
+@@ -73,8 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mimalloc
+     libogg
+     libunibreak
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     glslang
+     spirv-cross
+   ]
+@@ -91,7 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "install_freedesktop" stdenv.hostPlatform.isLinux)
+     (lib.mesonEnable "install_macos_bundle" stdenv.hostPlatform.isDarwin)
+     (lib.mesonEnable "install_relocatable" stdenv.hostPlatform.isDarwin)
+-    (lib.mesonEnable "shader_transpiler" stdenv.hostPlatform.isDarwin)
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "taisei";
--  version = "1.4.5";
-+  version = "1.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "taisei-project";
-     repo = "taisei";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xjEfSrtxZBBWUU8nv0fyNAofHSGVTeO3CBR/BhKSGHg=";
-+    hash = "sha256-F5fmTY3kl5HW4C/SH5JDZF0vTWescExTANQDYZ2vPmI=";
-     fetchSubmodules = true;
-   };
- 
+   preConfigure = ''
