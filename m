@@ -1,49 +1,46 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.05] python3Packages.general-sam: 1.0.3 -> 1.0.5
-Date: Mon, 03 Aug 2026 08:19:27 +0000
-Message-ID: <548722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.general-sam: 1.0.3 -> 1.0.4.post0
+Date: Mon, 03 Aug 2026 08:19:28 +0000
+Message-ID: <548722.patch.8afb558f1fd3@nixpkgs.nixlore.dev>
+In-Reply-To: <548722@nixpkgs.nixlore.dev>
+References: <548722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548722/commits/8afb558f1fd350f9092764364cdaa33f8bdc7e5a
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports general-sam 1.0.3 -> 1.0.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit aea32a03a4928172b803256a694bd7a059894726)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548722
-base-commit: 5c6bb6bfe4ad46881f6652d6532b0e8cf638fe1a
+ pkgs/development/python-modules/general-sam/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/general-sam/default.nix b/pkgs/development/python-modules/general-sam/default.nix
+index 9611dfaf988d..955c9df7a6cb 100644
+--- a/pkgs/development/python-modules/general-sam/default.nix
++++ b/pkgs/development/python-modules/general-sam/default.nix
+@@ -10,19 +10,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "general-sam";
+-  version = "1.0.3";
++  version = "1.0.4.post0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ModelTC";
+     repo = "general-sam-py";
+     rev = "v${version}";
+-    hash = "sha256-++6Z9Ocee4QFN1u0nK/g9uGdmB1UYnfHhhJj74zboCE=";
++    hash = "sha256-bpJL6kpcpMWNNUOSLUnRLsAi7yp3fl0WKzvfXiGwYeE=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-8HHIM1Abz5KxnVphFFNJp6L3D6iPeoB7qVmxy11CUZs=";
++    hash = "sha256-kmc1sGlSTQHdLaW7fDk0AmkEDmttEEljVEsc6inLRuw=";
+   };
+ 
+   build-system = [
