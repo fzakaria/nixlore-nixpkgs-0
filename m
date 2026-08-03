@@ -1,45 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woodpecker-{agent,cli,server}: 3.16.0 -> 3.17.0
-Date: Mon, 03 Aug 2026 20:50:43 +0000
-Message-ID: <548925.patch.6ee4e897516e@nixpkgs.nixlore.dev>
-In-Reply-To: <548925@nixpkgs.nixlore.dev>
-References: <548925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.modelscope: 1.38.1 -> 1.39.0
+Date: Mon, 03 Aug 2026 20:51:11 +0000
+Message-ID: <548821.r4848453147@nixpkgs.nixlore.dev>
+In-Reply-To: <548821@nixpkgs.nixlore.dev>
+References: <548821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548925/commits/6ee4e897516e9f0bf485ec4e12b3299f38dc955a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548821#pullrequestreview-4848453147
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/woodpecker-ci/woodpecker/releases/tag/v3.17.0
-Diff: https://github.com/woodpecker-ci/woodpecker/compare/v3.16.0...v3.17.0
----
- .../tools/continuous-integration/woodpecker/common.nix    | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-index 956298d7a111..c65c8b2267b9 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-@@ -1,8 +1,8 @@
- { lib, fetchFromGitHub }:
- let
--  version = "3.16.0";
--  vendorHash = "sha256-z87enzlH2jVq/BI6uVbpLG6jKsO5Wr2alJOcFjt/+MM=";
--  nodeModulesHash = "sha256-zj8InXWu8hRgJaN0dkb6K16kWvXAhAzUPUU1OQcw0Yo=";
-+  version = "3.17.0";
-+  vendorHash = "sha256-+opo+WWxRY3FVoshancL/9cWdgQ12uPmdDaERgMikOg=";
-+  nodeModulesHash = "sha256-ZbQJvYfwzXFe/gKb5/S/BdKSlnhbyO0wCpC7fdDtd9Q=";
- in
- {
-   inherit version vendorHash nodeModulesHash;
-@@ -11,7 +11,7 @@ in
-     owner = "woodpecker-ci";
-     repo = "woodpecker";
-     tag = "v${version}";
--    hash = "sha256-9Bc7225CZFELgra5gnmo7KeNeY4X7+YpyvVGG/Y+sAs=";
-+    hash = "sha256-qdptuPcrB9UFFC1Ua+WQCbaJNonJwudKYgz4/wHUXGs=";
-   };
- 
-   postInstall = ''
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
