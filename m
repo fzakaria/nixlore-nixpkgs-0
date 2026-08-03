@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] zulu: enable __structuredAttrs and strictDeps
-Date: Mon, 03 Aug 2026 15:39:12 +0000
-Message-ID: <548854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zulu: enable __structuredAttrs and strictDeps
+Date: Mon, 03 Aug 2026 15:39:13 +0000
+Message-ID: <548854.patch.a55f6e31f8b4@nixpkgs.nixlore.dev>
+In-Reply-To: <548854@nixpkgs.nixlore.dev>
+References: <548854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548854/commits/a55f6e31f8b4ffbca524e83abef8151a5d00f14c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #548140.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f49b48c48e3047f02a9d7cb9ad5577ca44b37014)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548854
-base-commit: 79463ee60d02859c3c3a8354dba42c3d7588c672
+ pkgs/development/compilers/zulu/common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
+index 46724ffea83c..88b0f98aa0f8 100644
+--- a/pkgs/development/compilers/zulu/common.nix
++++ b/pkgs/development/compilers/zulu/common.nix
+@@ -81,6 +81,9 @@ let
+     pname = "zulu-${javaPackage}";
+     version = dist.jdkVersion;
+ 
++    __structuredAttrs = true;
++    strictDeps = true;
++
+     src = fetchurl {
+       url = "https://cdn.azul.com/zulu/bin/zulu${dist.zuluVersion}-${javaPackage}${dist.jdkVersion}-${platform}_${arch}.tar.gz";
+       inherit (dist) hash;
