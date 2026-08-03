@@ -1,17 +1,27 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "clay53" <clay53@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.loro: 1.13.1 -> 1.13.2
-Date: Mon, 03 Aug 2026 18:22:49 +0000
-Message-ID: <545072.r4847353619@nixpkgs.nixlore.dev>
-In-Reply-To: <545072@nixpkgs.nixlore.dev>
-References: <545072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-mcp-server: init at 1.14.0
+Date: Mon, 03 Aug 2026 18:38:39 +0000
+Message-ID: <545338.c5170329704@nixpkgs.nixlore.dev>
+In-Reply-To: <545338@nixpkgs.nixlore.dev>
+References: <545338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545072#pullrequestreview-4847353619
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545338#issuecomment-5170329704
+X-GitHub-Login: clay53
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: dmadisetti <dmadisetti@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545338`
+Commit: `7f09081b003656ab01ef23a923b66effcb0c6b87`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mongodb-mcp-server
