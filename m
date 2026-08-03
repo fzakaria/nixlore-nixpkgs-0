@@ -1,18 +1,15 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shotcut: fix build on darwin
-Date: Mon, 03 Aug 2026 15:43:53 +0000
-Message-ID: <548583.c5168575125@nixpkgs.nixlore.dev>
-In-Reply-To: <548583@nixpkgs.nixlore.dev>
-References: <548583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-nixos-26.05] nixos/security.wrappers: Fix loop condition to include last_cap
+Date: Mon, 03 Aug 2026 15:45:33 +0000
+Message-ID: <548851.merged.1785771933@nixpkgs.nixlore.dev>
+In-Reply-To: <548851@nixpkgs.nixlore.dev>
+References: <548851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548583#issuecomment-5168575125
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548851
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After reviewing further the bump while needed won't solve the issue. We will want to not remove the opencv override in mlt and instead add another to frei0r, something like this I believe to tie them together.
-`(frei0r.override { opencv = opencv4.override { ffmpeg-headless = ffmpeg; }; })`
-
-If you want to do that and test I don't see any reason not to merge.
+Merged into staging-nixos-26.05 as 7722c5f4f313391a8cc7f0f09fb3f5628e43a960.
