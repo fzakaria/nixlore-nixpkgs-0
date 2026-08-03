@@ -1,42 +1,26 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulu: enable __structuredAttrs and strictDeps
-Date: Mon, 03 Aug 2026 00:16:45 +0000
-Message-ID: <548140.c5161051815@nixpkgs.nixlore.dev>
-In-Reply-To: <548140@nixpkgs.nixlore.dev>
-References: <548140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] networkmanager: 1.56.0 -> 1.58.0
+Date: Mon, 03 Aug 2026 00:17:04 +0000
+Message-ID: <548280.rc3700686744@nixpkgs.nixlore.dev>
+In-Reply-To: <548280.rc3697076955@nixpkgs.nixlore.dev>
+References: <548280@nixpkgs.nixlore.dev> <548280.rc3697076955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548140#issuecomment-5161051815
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548280#discussion_r3700686744
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ne/networkmanager/package.nix b/pkgs/by-name/ne/networkmanager/package.nix
+> @@ -79,60 +96,63 @@ stdenv.mkDerivation (finalAttrs: {
+>      "doc"
+>    ];
+>  
+> +  # TODO: only disable for clang used for bpf builds
+> +  # this breaks clang target bpf, which does not support -fzero-call-used-regs=used-gpr
+> +  hardeningDisable = [ "zerocallusedregs" ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+fwiw systemd does the same since #328648.
 
-Command: `nixpkgs-review pr 548140`
-Commit: `f49b48c48e3047f02a9d7cb9ad5577ca44b37014`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- bisq1
-- bisq2
-- cryptomator
-- sparrow
-
-  :white_check_mark: 7 packages built:
-
-- cryptomator-cli
-- gradle-dependency-tree-diff
-- zulu (zulu21)
-- zulu11
-- zulu17
-- zulu25
-- zulu8
-
-Failures due to (at least) https://github.com/NixOS/nixpkgs/pull/547452
+I looked into this and all I could come up with are hacks and hacks.
