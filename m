@@ -1,17 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/uptime-kuma: Harden /proc visibility by setting ProcSubset to pid
-Date: Mon, 03 Aug 2026 19:22:14 +0000
-Message-ID: <548674.r4847803694@nixpkgs.nixlore.dev>
-In-Reply-To: <548674@nixpkgs.nixlore.dev>
-References: <548674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lrexlib-pcre: drop
+Date: Mon, 03 Aug 2026 19:25:15 +0000
+Message-ID: <548558.c5170779625@nixpkgs.nixlore.dev>
+In-Reply-To: <548558@nixpkgs.nixlore.dev>
+References: <548558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548674#pullrequestreview-4847803694
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548558#issuecomment-5170779625
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I dont think that's what the linked thread suggested, rather add to overrides.nix
 
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+```
+lib.optionalAttrs config.allowAliases { lrexlib-pcre = throw "lrexlib-pcre dropped blabla.."; }
+```
