@@ -1,19 +1,27 @@
-From: "Sighery" <Sighery@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing-relay: add cert and key option
-Date: Mon, 03 Aug 2026 07:38:57 +0000
-Message-ID: <513794.r4841766594@nixpkgs.nixlore.dev>
-In-Reply-To: <513794@nixpkgs.nixlore.dev>
-References: <513794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
+Date: Mon, 03 Aug 2026 22:19:36 +0000
+Message-ID: <513841.rc3708067588@nixpkgs.nixlore.dev>
+In-Reply-To: <513841.patch.3e93e86619f2@nixpkgs.nixlore.dev>
+References: <513841@nixpkgs.nixlore.dev> <513841.patch.3e93e86619f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513794#pullrequestreview-4841766594
-X-GitHub-Login: Sighery
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#discussion_r3708067588
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/xr/xrt/package.nix b/pkgs/by-name/xr/xrt/package.nix
+> @@ -0,0 +1,140 @@
+> [...]
+> +    repo = "XRT";
+> +    tag = finalAttrs.version;
+> +    fetchSubmodules = true;
+> +    hash = "sha256-sujiSRZuIelhvUew7yeCfApAmp/Pf2+F38KO9cxI2HE=";
+> +  };
+> +
+> +  postPatch =
+> +    # Disable static aiebu utilities which require static glibc
 
-I've [already been running it for a month](https://github.com/Sighery/sighery-nixpkgs/blob/main/modules/syncthing-relay.nix), together with my changes from #541149
-
-Reviewed-by: Sighery <Sighery@users.noreply.github.com>
+Have we tried `glibc.static`?
