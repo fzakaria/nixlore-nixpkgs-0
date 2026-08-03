@@ -1,29 +1,20 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
-Date: Mon, 03 Aug 2026 19:42:37 +0000
-Message-ID: <548837.rc3707170357@nixpkgs.nixlore.dev>
-In-Reply-To: <548837.rc3707130151@nixpkgs.nixlore.dev>
-References: <548837@nixpkgs.nixlore.dev> <548837.rc3707130151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtail: enable `__structuredAttrs`
+Date: Mon, 03 Aug 2026 19:43:46 +0000
+Message-ID: <548645.c5170953151@nixpkgs.nixlore.dev>
+In-Reply-To: <548645@nixpkgs.nixlore.dev>
+References: <548645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#discussion_r3707170357
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548645#issuecomment-5170953151
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/sstorytime.nix b/nixos/modules/services/web-apps/sstorytime.nix
-> @@ -0,0 +1,250 @@
-> [...]
-> +      environment = serviceEnvironment;
-> +      unitConfig = {
-> +        StartLimitBurst = 5;
-> +        StartLimitIntervalSec = 100;
-> +      };
-> +      preStart = ''
-> +        if [ ! -f cert.pem ] || [ ! -f key.pem ]; then
-> +          openssl req -x509 -newkey rsa:4096 \
-
-Well, I initially steal that from the forge. 
-
-I may just do something on the project itself to solve this, like, idempotent keygen, actually I would even prefer that the program itself delegated HTTPS to a reverse proxy. Ill try something upstream, perhaps leveraging the stacked PRs
+did it just segfault my nix 🫪
+```
+downloading 'https://github.com/just1602/nixpkgs/archive/push_lwvvpzolsksr.tar.gz'...
+*** bit out of range 0 - FD_SETSIZE on fd_set ***: terminated
+[1]    1111770 abort (core dumped)  nix-build -E  --argstr "remote" "just1602:push_lwvvpzolsksr" --cores 10 -v
+``
