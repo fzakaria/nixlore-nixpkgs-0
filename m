@@ -1,22 +1,24 @@
-From: "RealDaroche" <RealDaroche@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lib.licenses: Introduce FSFAP license
-Date: Mon, 03 Aug 2026 17:11:52 +0000
-Message-ID: <548876.rc3706185611@nixpkgs.nixlore.dev>
-In-Reply-To: <548876.rc3706177906@nixpkgs.nixlore.dev>
-References: <548876@nixpkgs.nixlore.dev> <548876.rc3706177906@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2026 17:13:17 +0000
+Message-ID: <548876.rc3706193953@nixpkgs.nixlore.dev>
+In-Reply-To: <548876.rc3706177179@nixpkgs.nixlore.dev>
+References: <548876@nixpkgs.nixlore.dev> <548876.rc3706177179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548876#discussion_r3706185611
-X-GitHub-Login: RealDaroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548876#discussion_r3706193953
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -6319,6 +6319,12 @@
->      github = "darkyzhou";
->      githubId = 7220778;
->    };
-> +  daroche = {
+> diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+> @@ -925,6 +925,11 @@ lib.mapAttrs mkLicense (
+>        redistributable = true;
+>      };
+>  
+> +    fsfap = {
+> +      spdxId = "FSFAP";
+> +      fullName = "FSF All Permissive License";
 
-Have some packages in the work, I branched all of them from the maintainer add one. Will move it to another PR if required
+spdxId provides the canonical license text, and free is the default.  This is how licenses in SPDX are normally defined — look at others in the file.
