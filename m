@@ -1,15 +1,15 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "octvs" <octvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopls: 0.23.0 -> 0.23.0-pre.2
-Date: Sat, 01 Aug 2026 20:36:44 +0000
-Message-ID: <540423.closed.1785616604@nixpkgs.nixlore.dev>
-In-Reply-To: <540423@nixpkgs.nixlore.dev>
-References: <540423@nixpkgs.nixlore.dev>
+Subject: Re: nixos/plymouth: animation only plays during shutdown
+Date: Mon, 03 Aug 2026 21:47:54 +0000
+Message-ID: <540357.c5172111465@nixpkgs.nixlore.dev>
+In-Reply-To: <540357@nixpkgs.nixlore.dev>
+References: <540357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540423
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540357#issuecomment-5172111465
+X-GitHub-Login: octvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Isn't this a duplicate of https://github.com/NixOS/nixpkgs/issues/526076?
