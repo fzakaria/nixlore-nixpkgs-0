@@ -1,25 +1,23 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 26.7.0 -> 26.8.0
-Date: Mon, 03 Aug 2026 19:02:50 +0000
-Message-ID: <548881.rc3706934309@nixpkgs.nixlore.dev>
-In-Reply-To: <548881.rc3706863054@nixpkgs.nixlore.dev>
-References: <548881@nixpkgs.nixlore.dev> <548881.rc3706863054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix: use mkDefault for default values
+Date: Mon, 03 Aug 2026 19:03:50 +0000
+Message-ID: <548858.rc3706940027@nixpkgs.nixlore.dev>
+In-Reply-To: <548858.patch.250a6ff11d99@nixpkgs.nixlore.dev>
+References: <548858@nixpkgs.nixlore.dev> <548858.patch.250a6ff11d99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548881#discussion_r3706934309
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548858#discussion_r3706940027
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-> @@ -71,6 +65,11 @@ stdenv.mkDerivation (finalAttrs: {
->    __darwinAllowLocalNetworking = true;
->  
->    postPatch = ''
-> +    # The bundled Yarn release is newer than yarn-berry_4, and the two disagree
-> +    # on builtin patch hashes. Letting it run would re-resolve the lockfile.
-> +    substituteInPlace .yarnrc.yml \
-> +      --replace-fail "yarnPath: .yarn/releases/yarn-4.17.1.cjs" ""
+> diff --git a/nixos/modules/services/display-managers/regreet.nix b/nixos/modules/services/display-managers/regreet.nix
+> @@ -203,4 +203,4 @@ in
+>        }
+>      ];
+>    };
+> -}
+> +}
 
-Works for me. Done.
+?
