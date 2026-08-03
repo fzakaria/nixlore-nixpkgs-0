@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uptime-kuma: 2.4.0 -> 2.5.0
-Date: Mon, 03 Aug 2026 04:09:25 +0000
-Message-ID: <548166.c5162186189@nixpkgs.nixlore.dev>
-In-Reply-To: <548166@nixpkgs.nixlore.dev>
-References: <548166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocis, pnpm_9: drop
+Date: Mon, 03 Aug 2026 04:51:31 +0000
+Message-ID: <548482.c5162427119@nixpkgs.nixlore.dev>
+In-Reply-To: <548482@nixpkgs.nixlore.dev>
+References: <548482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548166#issuecomment-5162186189
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548482#issuecomment-5162427119
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #548669
+In light of https://github.com/NixOS/nixpkgs/pull/409138, I removed the commit dropping ocis_5-bin.
