@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfga: 1.18.1 -> 1.18.2
-Date: Mon, 03 Aug 2026 19:37:17 +0000
-Message-ID: <548912.patch.42fd3c938d51@nixpkgs.nixlore.dev>
-In-Reply-To: <548912@nixpkgs.nixlore.dev>
-References: <548912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: 26.7.0 -> 26.8.0
+Date: Mon, 03 Aug 2026 19:38:21 +0000
+Message-ID: <548885.rc3707144916@nixpkgs.nixlore.dev>
+In-Reply-To: <548885.rc3706952206@nixpkgs.nixlore.dev>
+References: <548885@nixpkgs.nixlore.dev> <548885.rc3706952206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548912/commits/42fd3c938d51aa8324041c7aec66f703e13040f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548885#discussion_r3707144916
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openfga/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ac/actual-server/fix-yarnrc.patch b/pkgs/by-name/ac/actual-server/fix-yarnrc.patch
+> @@ -0,0 +1,15 @@
+> [...]
+> ++++ b/.yarnrc.yml
+> +@@ -6,11 +6,12 @@ enableTransparentWorkspaces: false
+> + 
+> + nodeLinker: node-modules
+> + 
+> +-yarnPath: .yarn/releases/yarn-4.17.1.cjs
+> ++approvedGitRepositories:
+> ++  - "**"
 
-diff --git a/pkgs/by-name/op/openfga/package.nix b/pkgs/by-name/op/openfga/package.nix
-index 0eb4ebfebb9f..e1db8c7a871f 100644
---- a/pkgs/by-name/op/openfga/package.nix
-+++ b/pkgs/by-name/op/openfga/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openfga";
--  version = "1.18.1";
-+  version = "1.18.2";
- 
-   src = fetchFromGitHub {
-     owner = "openfga";
-     repo = "openfga";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ERS1cg1VbaxcU8t7p22PnoApZUKzCaZI1L6nNpaoi20=";
-+    hash = "sha256-lmTrAED94yXrdlhQu6BUdsEicMhkgBzReBx5/X36k+M=";
-   };
- 
--  vendorHash = "sha256-CeYNV1jRqUERS6qpZQtlJu68gr1qDFwl4u2n9im2EgU=";
-+  vendorHash = "sha256-lB6DoULR0zTOcdVAQUNIH0Rwa6mPWh7y7erClmk0mws=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Looks like we don't.
