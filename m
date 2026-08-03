@@ -1,15 +1,19 @@
-From: "crumblingMizzle" <crumblingMizzle@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swig: fix cross-compilation
-Date: Mon, 03 Aug 2026 22:39:05 +0000
-Message-ID: <544392.c5172495873@nixpkgs.nixlore.dev>
+Date: Mon, 03 Aug 2026 23:51:09 +0000
+Message-ID: <544392.r4849414659@nixpkgs.nixlore.dev>
 In-Reply-To: <544392@nixpkgs.nixlore.dev>
 References: <544392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544392#issuecomment-5172495873
-X-GitHub-Login: crumblingMizzle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544392#pullrequestreview-4849414659
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, I didn't know that was possible!  For now I've just added some additional detail to the comment; there aren't many examples in nixpkgs using `buildPackages.targetPackages` so I'm guessing the environment variable is preferable.
+Approved.
+
+Yup, sounds good to me now. Thanks!
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
