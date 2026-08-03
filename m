@@ -1,27 +1,30 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkd3d-proton: 2.14.1 -> 3.0.1
-Date: Sun, 02 Aug 2026 02:31:24 +0000
-Message-ID: <522873.c5154691156@nixpkgs.nixlore.dev>
-In-Reply-To: <522873@nixpkgs.nixlore.dev>
-References: <522873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dr14_tmeter: migrate to pyproject
+Date: Mon, 03 Aug 2026 22:15:05 +0000
+Message-ID: <522820.rc3708047164@nixpkgs.nixlore.dev>
+In-Reply-To: <522820.patch.32e9c26f9242@nixpkgs.nixlore.dev>
+References: <522820@nixpkgs.nixlore.dev> <522820.patch.32e9c26f9242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522873#issuecomment-5154691156
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522820#discussion_r3708047164
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/dr/dr14_tmeter/package.nix b/pkgs/by-name/dr/dr14_tmeter/package.nix
+> @@ -2,13 +2,17 @@
+> [...]
+> +  lame,
+>  }:
+>  
+>  python3Packages.buildPythonApplication {
+>    pname = "dr14_tmeter";
+>    version = "1.0.16-unstable-2025-09-27";
+> -  format = "setuptools";
+> +  pyproject = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 522873`
-Commit: `838bf5a38a20ebfddf4e6d4b024caacbdf315780`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vkd3d-proton
+```suggestion
+  pyproject = true;
+  __structuredAttrs = true;
+```
