@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/67] gtk-engine-murrine: drop with all themes
-Date: Sun, 02 Aug 2026 22:37:17 +0000
-Message-ID: <544598.c5160676203@nixpkgs.nixlore.dev>
-In-Reply-To: <544598@nixpkgs.nixlore.dev>
-References: <544598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: remove gtk2 support where it is off by default
+Date: Mon, 03 Aug 2026 07:44:51 +0000
+Message-ID: <544746.merged.1785743091@nixpkgs.nixlore.dev>
+In-Reply-To: <544746@nixpkgs.nixlore.dev>
+References: <544746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598#issuecomment-5160676203
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544746
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ilya-fedin see #548594 for `adapta-gtk-theme`.
+Merged into master as eb960bbb9465029797c70288b1ef5b3b51790f99.
