@@ -1,27 +1,30 @@
-From: "gefla" <gefla@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] empserver: init at 4.4.1
-Date: Mon, 03 Aug 2026 20:29:35 +0000
-Message-ID: <546097.rc3707447884@nixpkgs.nixlore.dev>
-In-Reply-To: <546097.rc3700984488@nixpkgs.nixlore.dev>
-References: <546097@nixpkgs.nixlore.dev> <546097.rc3700984488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.e2b: 1.5.1 -> 2.35.0, python3Packages.e2b-code-interpreter: 1.5.1 -> 2.9.0
+Date: Mon, 03 Aug 2026 21:12:00 +0000
+Message-ID: <546306.rc3707710914@nixpkgs.nixlore.dev>
+In-Reply-To: <546306.patch.0449d940743f@nixpkgs.nixlore.dev>
+References: <546306@nixpkgs.nixlore.dev> <546306.patch.0449d940743f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546097#discussion_r3707447884
-X-GitHub-Login: gefla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546306#discussion_r3707710914
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/empserver/package.nix b/pkgs/by-name/em/empserver/package.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/development/python-modules/connectrpc/default.nix b/pkgs/development/python-modules/connectrpc/default.nix
+> @@ -0,0 +1,77 @@
 > [...]
-> +    ./bootstrap
-> +  '';
+> +  pytestCheckHook,
+> +  zstandard,
+> +}:
 > +
-> +  doCheck = true;
-> +
-> +  meta = {
-> +    description = "Multi-player, client/server Internet based war game";
-> +    homepage = "https://www.wolfpackempire.com/";
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "connectrpc";
+> +  version = "0.11.1";
+> +  pyproject = true;
 
-Decided to fix https instead. Looks like SourceForge broke https for VHOSTs at some point. Once cached DNS records have expired, it should work with the new reverse proxy terminating https in front of SF.
+```suggestion
+  pyproject = true;
+  __structuredAttrs = true;
+```
