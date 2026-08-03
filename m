@@ -1,19 +1,15 @@
-From: "idkdontaskm3" <idkdontaskm3@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] backgroundremover: 0.4.4 -> 0.4.5
-Date: Mon, 03 Aug 2026 18:58:38 +0000
-Message-ID: <548883.r4847631826@nixpkgs.nixlore.dev>
-In-Reply-To: <548883@nixpkgs.nixlore.dev>
-References: <548883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 5.3.1 -> 5.4.0
+Date: Mon, 03 Aug 2026 18:59:13 +0000
+Message-ID: <548861.merged.1785783553@nixpkgs.nixlore.dev>
+In-Reply-To: <548861@nixpkgs.nixlore.dev>
+References: <548861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548883#pullrequestreview-4847631826
-X-GitHub-Login: idkdontaskm3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548861
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGMT
-
-Reviewed-by: idkdontaskm3 <idkdontaskm3@users.noreply.github.com>
+Merged into master as 18cd847149020082a5134427fba6d396b87e857e.
