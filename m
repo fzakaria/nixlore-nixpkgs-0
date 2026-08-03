@@ -1,83 +1,106 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.python-crontab: modernize
-Date: Mon, 03 Aug 2026 06:37:18 +0000
-Message-ID: <548699.patch.09f1dc2791bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.celery-redbeat: 2.9.0 -> 2.4.2
+Date: Mon, 03 Aug 2026 06:37:19 +0000
+Message-ID: <548699.patch.860b874a492a@nixpkgs.nixlore.dev>
 In-Reply-To: <548699@nixpkgs.nixlore.dev>
 References: <548699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548699/commits/09f1dc2791bd603c45155fcc26b003539d89bb7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548699/commits/860b874a492a041cfb95a1acddb9a9b8868dd70a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Source from django-celery-beat was used
 ---
- .../python-modules/python-crontab/default.nix | 33 +++++++++----------
- 1 file changed, 15 insertions(+), 18 deletions(-)
+ .../python-modules/celery-redbeat/default.nix | 48 +++++++------------
+ 1 file changed, 18 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-crontab/default.nix b/pkgs/development/python-modules/python-crontab/default.nix
-index 9f29afbdaefe..1c166f925e0b 100644
---- a/pkgs/development/python-modules/python-crontab/default.nix
-+++ b/pkgs/development/python-modules/python-crontab/default.nix
-@@ -1,21 +1,24 @@
- {
+diff --git a/pkgs/development/python-modules/celery-redbeat/default.nix b/pkgs/development/python-modules/celery-redbeat/default.nix
+index e8271e625051..a136f85cac8b 100644
+--- a/pkgs/development/python-modules/celery-redbeat/default.nix
++++ b/pkgs/development/python-modules/celery-redbeat/default.nix
+@@ -2,64 +2,52 @@
    lib,
    buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitLab,
-   python-dateutil,
+   celery,
+-  cron-descriptor,
+-  django-timezone-field,
+-  django,
+   fakeredis,
+   fetchFromGitHub,
+-  mock,
    pytestCheckHook,
-   setuptools,
+-  python-crontab,
+   python-dateutil,
++  pbr,
++  redis,
+   pytz,
+-  setuptools,
++  tenacity,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "python-crontab";
-   version = "3.3.0";
+   pname = "celery-redbeat";
+-  version = "2.9.0";
++  version = "2.4.2";
    pyproject = true;
  
--  src = fetchPypi {
--    pname = "python_crontab";
--    inherit version;
--    hash = "sha256-AHyK7mjd3z4E7E3OD6wSS5O9aL50cPyV0qlhehXeKRs=";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitLab {
-+    owner = "doctormo";
-+    repo = "python-crontab";
+   src = fetchFromGitHub {
+-    owner = "celery";
+-    repo = "django-celery-beat";
+-    tag = "v${version}";
+-    hash = "sha256-UGKMSXB+Hg865sAk5ePc/noO3eNTr7b3pp7tvNvn1T8=";
++    owner = "sibson";
++    repo = "redbeat";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-eJXtvTRwokbewWrTArHJ2FXGDLvlkGA/5ZZR01koMW8=";
++    hash = "sha256-dva4th7CAvVKA8UeIQdFsDd5xOFxsluVYDzvn5Y5Pi4=";
    };
  
-   build-system = [ setuptools ];
-@@ -24,15 +27,6 @@ buildPythonPackage rec {
+-  postPatch = ''
+-    # Hack the custom dependency resolution in setup.py to avoid pulling in pip
+-    substituteInPlace setup.py \
+-      --replace-fail "install_requires=reqs('default.txt') + reqs('runtime.txt')," "install_requires=[],"
+-  '';
++  build-system = [ pbr ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
+-  build-system = [ setuptools ];
++  env.PBR_VERSION = finalAttrs.version;
  
--  disabledTests = [
--    "test_07_non_posix_shell"
--    # doctest that assumes /tmp is writeable, awkward to patch
--    "test_03_usage"
--    # Test is assuming $CURRENT_YEAR is not a leap year
--    "test_19_frequency_at_month"
--    "test_20_frequency_at_year"
--  ];
+   dependencies = [
+     celery
+-    cron-descriptor
+-    django
+-    django-timezone-field
+-    python-crontab
+     python-dateutil
++    redis
++    tenacity
+   ];
+ 
+   nativeCheckInputs = [
+-    mock
++    fakeredis
+     pytestCheckHook
+     pytz
+   ];
+ 
+-  pythonImportsCheck = [ "django_celery_beat" ];
 -
-   pythonImportsCheck = [ "crontab" ];
+-  # Tests require additional work
+-  doCheck = false;
++  pythonImportsCheck = [ "redbeat" ];
  
    meta = {
-@@ -42,7 +36,10 @@ buildPythonPackage rec {
-       and accessing the system cron automatically and simply using a direct API.
-     '';
-     homepage = "https://gitlab.com/doctormo/python-crontab/";
--    license = lib.licenses.lgpl3Plus;
--    maintainers = with lib.maintainers; [ kfollesdal ];
-+    license = lib.licenses.lgpl21Only;
-+    maintainers = with lib.maintainers; [
-+      fab
-+      kfollesdal
-+    ];
+     description = "Database-backed Periodic Tasks";
+-    homepage = "https://github.com/celery/django-celery-beat";
+-    changelog = "https://github.com/celery/django-celery-beat/releases/tag/${src.tag}";
++    homepage = "https://github.com/sibson/redbeat";
++    changelog = "https://github.com/sibson/redbeat/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ onny ];
    };
 -}
 +})
