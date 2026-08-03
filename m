@@ -1,53 +1,30 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] questdb: 9.3.5 -> 9.4.3
-Date: Mon, 03 Aug 2026 05:21:20 +0000
-Message-ID: <548681.patch.8538a1420cac@nixpkgs.nixlore.dev>
-In-Reply-To: <548681@nixpkgs.nixlore.dev>
-References: <548681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] uptime-kuma: 2.4.0 -> 2.5.0
+Date: Mon, 03 Aug 2026 05:23:12 +0000
+Message-ID: <548669.c5162616917@nixpkgs.nixlore.dev>
+In-Reply-To: <548669@nixpkgs.nixlore.dev>
+References: <548669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548681/commits/8538a1420cac0ce9bc209ba1bbbf6ad70a5b0630
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548669#issuecomment-5162616917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/questdb/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@felixsinger wants to merge this PR.
 
-diff --git a/pkgs/by-name/qu/questdb/package.nix b/pkgs/by-name/qu/questdb/package.nix
-index 6ee0f8055619..ea5d0fde45ca 100644
---- a/pkgs/by-name/qu/questdb/package.nix
-+++ b/pkgs/by-name/qu/questdb/package.nix
-@@ -1,6 +1,6 @@
- {
-   fetchurl,
--  jdk17_headless,
-+  jdk25_headless,
-   lib,
-   makeBinaryWrapper,
-   stdenv,
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "questdb";
--  version = "9.3.5";
-+  version = "9.4.3";
- 
-   src = fetchurl {
-     url = "https://github.com/questdb/questdb/releases/download/${finalAttrs.version}/questdb-${finalAttrs.version}-no-jre-bin.tar.gz";
--    hash = "sha256-TvymN030Q9k9qPbBvrtHcOjT9KILw0tzCle1pdI7Bj8=";
-+    hash = "sha256-f8EaA7jiq4UxQia3sQvtVN/v4dh8fsg26FyK1hdefVw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cp questdb.jar $out/share/java
- 
-     ln -s $out/share/java/questdb.jar $out/bin
--    wrapProgram $out/bin/questdb.sh --set JAVA_HOME "${jdk17_headless}"
-+    wrapProgram $out/bin/questdb.sh --set JAVA_HOME "${jdk25_headless}"
- 
-     runHook postInstall
-   '';
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
