@@ -1,43 +1,49 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deno: move libdenort.so to its own output
-Date: Mon, 03 Aug 2026 12:29:00 +0000
-Message-ID: <548804.patch.8564bda760ed@nixpkgs.nixlore.dev>
-In-Reply-To: <548804@nixpkgs.nixlore.dev>
-References: <548804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.graph-tool: 2.98 -> 3.6
+Date: Mon, 03 Aug 2026 12:29:53 +0000
+Message-ID: <548805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548804/commits/8564bda760ed03fb33911c811a3f2966197b8657
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548805
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move it out of $out into a dedicated libdenort output to reduce the deno
-closure size, like denort already is (5e8a08a2a8c8).
+https://git.skewed.de/count0/graph-tool/-/compare/refs/tags/release-2.98..refs/tags/release-3.6
 
-libdenort.so is large (~112M) and not linked by the deno CLI. It is the
-base for `deno desktop`, and upstream ships it as a separate artifact.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/de/deno/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index c6b7c62753d7..e598422946b2 100644
---- a/pkgs/by-name/de/deno/package.nix
-+++ b/pkgs/by-name/de/deno/package.nix
-@@ -43,6 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   outputs = [
-     "out"
-     "denort"
-+    "libdenort"
-   ];
- 
-   src = fetchFromGitHub {
-@@ -244,6 +245,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   postInstall = ''
-     moveToOutput "bin/denort" "$denort"
-+    moveToOutput "lib/libdenort${stdenv.hostPlatform.extensions.sharedLibrary}" "$libdenort"
- 
-     # Remove non-essential binaries like test_server
-     find $out/bin/* -not -name "deno" -delete
+GitHub: https://github.com/NixOS/nixpkgs/pull/548805
+base-commit: bf5e99db60059eb0f4eb5c3f64a72162eb04e372
