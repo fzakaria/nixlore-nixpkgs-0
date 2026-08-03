@@ -1,22 +1,49 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nextcloud: support multiple instances
+Subject: [PATCH 0/2] python3Packages.pyhomepilot: migrate to pyproject
 Date: Mon, 03 Aug 2026 21:32:00 +0000
-Message-ID: <548831.c5171960434@nixpkgs.nixlore.dev>
-In-Reply-To: <548831@nixpkgs.nixlore.dev>
-References: <548831@nixpkgs.nixlore.dev>
+Message-ID: <548943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548831#issuecomment-5171960434
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548943
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really see why. To me, this feels like an edge-case deployment-wise. Sure, there's software where this does make sense (e.g. gitlab/github runner), but Nextcloud already gives you strong user separation and if you want to have instance-level separation for different tenants, I don't see why these instances should live on the same system in the first place?
+## Things done
 
-Feel free to explain your use-case, but right now this seems like a very large, expensive change with very little gain.
+- #515974
 
-> explore a modular service alongside the current module, or take another direction?
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-I still think that's a massively flawed design (see the discussions in https://github.com/NixOS/nixpkgs/issues/428084).
-I'm not going to stop people from adding that to nixpkgs, but I'll strongly believe this shouldn't be part of the scope of this maintainer team and I'm not going to guarantee anything beyond syntactic integrity.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548943
+base-commit: d6484a43deb68e4ed411bd277ab56e09e9948a72
