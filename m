@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/niri: pin defaultSession so GDM 50 stops bouncing to gnome-session
-Date: Mon, 03 Aug 2026 16:53:05 +0000
-Message-ID: <528521.merged.1785775985@nixpkgs.nixlore.dev>
-In-Reply-To: <528521@nixpkgs.nixlore.dev>
-References: <528521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.oidc: init at 0.6.0
+Date: Mon, 03 Aug 2026 20:33:10 +0000
+Message-ID: <528285.c5171398827@nixpkgs.nixlore.dev>
+In-Reply-To: <528285@nixpkgs.nixlore.dev>
+References: <528285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528521
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528285#issuecomment-5171398827
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae793fd9edc1006a0277f521a5c2e41b467086de.
+Needs a rebase.
