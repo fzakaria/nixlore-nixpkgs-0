@@ -1,32 +1,15 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] bind: disable tests on loongarch
-Date: Mon, 03 Aug 2026 12:18:33 +0000
-Message-ID: <548800.patch.6648bdd30209@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/19]_[Backport_staging-nixos-26.05]_bind:_disable_test?= =?utf-8?q?s_on_loongarch_(#547=E2=80=A6?=
+Date: Mon, 03 Aug 2026 12:18:34 +0000
+Message-ID: <548800.patch.5c7a0153d3b0@nixpkgs.nixlore.dev>
 In-Reply-To: <548800@nixpkgs.nixlore.dev>
 References: <548800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548800/commits/6648bdd302093015e1c29d043b7a5240a4b1ebaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548800/commits/5c7a0153d3b0f28bff6a0189cf978b79b36be75b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 30e4c6ce1ad7bd8f6630edcc88fc325133927aa0)
----
- pkgs/by-name/bi/bind/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
-index a58597fbd394..9fa7ba683f44 100644
---- a/pkgs/by-name/bi/bind/package.nix
-+++ b/pkgs/by-name/bi/bind/package.nix
-@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
-   __structuredAttrs = true;
- 
--  doCheck = with stdenv.hostPlatform; !isStatic && isLinux;
-+  doCheck = with stdenv.hostPlatform; !isStatic && isLinux && !isLoongArch64;
-   checkTarget = "unit";
-   checkInputs = [
-     cmocka
+[nixlore: commit 5c7a0153d3b0f28bff6a0189cf978b79b36be75b is a merge and has no patch of its own.]
