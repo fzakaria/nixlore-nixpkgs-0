@@ -1,51 +1,44 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.cdcs: migrate to finalAttrs
-Date: Mon, 03 Aug 2026 06:36:56 +0000
-Message-ID: <548698.patch.b7b76ef7785e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.numericalunits: 1.26 -> 1.28
+Date: Mon, 03 Aug 2026 06:36:57 +0000
+Message-ID: <548698.patch.1627846afbad@nixpkgs.nixlore.dev>
 In-Reply-To: <548698@nixpkgs.nixlore.dev>
 References: <548698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548698/commits/b7b76ef7785eb9d7b894a88cc22b1df06e394b10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548698/commits/1627846afbadaf4ccc8579938a6822273d17c3b4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/sbyrnes321/numericalunits/compare/numericalunits-1.26...numericalunits-1.28
 ---
- pkgs/development/python-modules/cdcs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/numericalunits/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cdcs/default.nix b/pkgs/development/python-modules/cdcs/default.nix
-index 65d2ec2afefa..50f4ccc1b5c4 100644
---- a/pkgs/development/python-modules/cdcs/default.nix
-+++ b/pkgs/development/python-modules/cdcs/default.nix
-@@ -12,7 +12,7 @@
-   tqdm,
- }:
+diff --git a/pkgs/development/python-modules/numericalunits/default.nix b/pkgs/development/python-modules/numericalunits/default.nix
+index b848048f1549..12d91d726672 100644
+--- a/pkgs/development/python-modules/numericalunits/default.nix
++++ b/pkgs/development/python-modules/numericalunits/default.nix
+@@ -9,17 +9,16 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "cdcs";
-   version = "0.2.6";
+ buildPythonPackage (finalAttrs: {
+   pname = "numericalunits";
+-  version = "1.26";
++  version = "1.28";
    pyproject = true;
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+ 
+-  # AttributeError: module 'ast' has no attribute 'Num'
+-  disabled = pythonAtLeast "3.14";
++  __structuredAttrs = true;
+ 
    src = fetchFromGitHub {
-     owner = "usnistgov";
-     repo = "pycdcs";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-P6fFL9yqnVbeUNBejnTcFowcf9xZP6XwheHwNUZKKlM=";
+     owner = "sbyrnes321";
+     repo = "numericalunits";
+     tag = "numericalunits-${finalAttrs.version}";
+-    hash = "sha256-vPB1r+j+p9n+YLnBjHuk2t+QSr+adEOjyC45QSbeb4M=";
++    hash = "sha256-ep+lkVFdaHxaMeBJimjI55KFsE3OUgrcvXHl//glG70=";
    };
  
-@@ -50,8 +50,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python client for performing REST calls to configurable data curation system (CDCS) databases";
-     homepage = "https://github.com/usnistgov/pycdcs";
--    changelog = "https://github.com/usnistgov/pycdcs/releases/tag/v${version}";
-+    changelog = "https://github.com/usnistgov/pycdcs/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   build-system = [
