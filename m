@@ -1,29 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ssdp: fix tests
-Date: Mon, 03 Aug 2026 11:07:43 +0000
-Message-ID: <548122.c5165545825@nixpkgs.nixlore.dev>
-In-Reply-To: <548122@nixpkgs.nixlore.dev>
-References: <548122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dispatcharr: init at 0.28.2
+Date: Mon, 03 Aug 2026 11:08:15 +0000
+Message-ID: <548530.c5165550909@nixpkgs.nixlore.dev>
+In-Reply-To: <548530@nixpkgs.nixlore.dev>
+References: <548530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548122#issuecomment-5165545825
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530#issuecomment-5165550909
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > This PR was prepared with assistance from an AI coding assistant. I reviewed and tested all changes.
+> 
+> > Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+> 
+> According to the policy, commits must have an `Assisted-by:` trailer.
+> 
+> PS: You seem to have requested review from many unrelated people 🤔 Does not seem nice for their inbox. (It's fine for me since I opened the original PR)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548122`
-Commit: `9cc212bd6396289d9a2e8bc7f1dee9de404bbe74`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- isponsorblocktv
-- python313Packages.ssdp
-- python314Packages.ssdp
+Added Assisted-by: Sisyphus (OhMyOpenCode / Kimi K2.7-code) to both commits.
