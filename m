@@ -1,17 +1,23 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_11: 11.18.0 -> 11.20.0
-Date: Mon, 03 Aug 2026 23:45:06 +0000
-Message-ID: <548223.c5172919896@nixpkgs.nixlore.dev>
-In-Reply-To: <548223@nixpkgs.nixlore.dev>
-References: <548223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: fix typos
+Date: Mon, 03 Aug 2026 23:49:23 +0000
+Message-ID: <548474.r4849406835@nixpkgs.nixlore.dev>
+In-Reply-To: <548474@nixpkgs.nixlore.dev>
+References: <548474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548223#issuecomment-5172919896
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548474#pullrequestreview-4849406835
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (I can't wait for the source built pnpm 12 where we have the chance to patch these out)
+Approved.
 
-While I agree that flexibility is good (my pnpm 12 PR started as me trying to package pnpm 11 from source and then noticing pnpm 12 is soon to-be-released), I think this is probably unsustainable in the long run. Especially given how upstream seems to be entirely vibe coded now with very verbose diffs
+Some changes to capitalization are still present, even though they are arguably not that valuable, but the current diff is now reviewable and I'd say pretty uncontroversial.
+
+AI attribution seems to be done properly too.
+
+So, why not
+
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
