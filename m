@@ -1,17 +1,24 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tengine: drop
-Date: Mon, 03 Aug 2026 23:31:44 +0000
-Message-ID: <548850.c5172838949@nixpkgs.nixlore.dev>
-In-Reply-To: <548850@nixpkgs.nixlore.dev>
-References: <548850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] linuxKernel.kernels.linux_zen: 7.1.4 -> 7.1.5
+Date: Mon, 03 Aug 2026 23:33:23 +0000
+Message-ID: <548968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548850#issuecomment-5172838949
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm aware of that like i mentioned. But i must say i wouldn't want to subject unsuspecting users to another situation (which IMHO seems highly likely would happen again) where extremely insecure and outdated software is shipped via nixpkgs. Some of those CVEs are now months(!) old and they were reported quite widely. So now having an RC seems to me like too little too late.
+Bot-based backport to `release-26.05`, triggered by a label in #548590.
 
-Also, `services.nginx.package` isn't going away if anyone actually wants to run it. But i must say i do think nixpkgs has a responsibitly towards it's users to filter at least a tiny little bit what is available via the official repo and what isn't.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548968
+base-commit: a7bb645019743570d75466f73ad2cbe399ab6314
