@@ -1,44 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sighery" <Sighery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fastflowlm: init at 1.0.15
-Date: Sun, 02 Aug 2026 17:01:35 +0000
-Message-ID: <513841.c5159413795@nixpkgs.nixlore.dev>
-In-Reply-To: <513841@nixpkgs.nixlore.dev>
-References: <513841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing-relay: add cert and key option
+Date: Mon, 03 Aug 2026 07:38:57 +0000
+Message-ID: <513794.r4841766594@nixpkgs.nixlore.dev>
+In-Reply-To: <513794@nixpkgs.nixlore.dev>
+References: <513794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513841#issuecomment-5159413795
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513794#pullrequestreview-4841766594
+X-GitHub-Login: Sighery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I've [already been running it for a month](https://github.com/Sighery/sighery-nixpkgs/blob/main/modules/syncthing-relay.nix), together with my changes from #541149
 
-Command: `nixpkgs-review pr 513841`
-Commit: `1f24460ba1a72972800829335b25fa785ab7ebd4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- fastflowlm
-- tokenizers-cpp
-- xrt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- tokenizers-cpp
-- xrt
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- tokenizers-cpp
+Reviewed-by: Sighery <Sighery@users.noreply.github.com>
