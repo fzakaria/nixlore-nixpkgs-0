@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-runner: 1.9.1 -> 1.9.3
-Date: Mon, 03 Aug 2026 19:33:55 +0000
-Message-ID: <548911.patch.771de2f1a49f@nixpkgs.nixlore.dev>
-In-Reply-To: <548911@nixpkgs.nixlore.dev>
-References: <548911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.whenever: 0.10.3 -> 0.10.4
+Date: Mon, 03 Aug 2026 19:34:08 +0000
+Message-ID: <548872.merged.1785785648@nixpkgs.nixlore.dev>
+In-Reply-To: <548872@nixpkgs.nixlore.dev>
+References: <548872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548911/commits/771de2f1a49ff08653d77e6555368dadd9dc90c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548872
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vs/vscode-runner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vs/vscode-runner/package.nix b/pkgs/by-name/vs/vscode-runner/package.nix
-index 942ade85af68..3ba0571f35a5 100644
---- a/pkgs/by-name/vs/vscode-runner/package.nix
-+++ b/pkgs/by-name/vs/vscode-runner/package.nix
-@@ -7,13 +7,13 @@
- }:
- 
- let
--  version = "1.9.1";
-+  version = "1.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "Merrit";
-     repo = "vscode-runner";
-     rev = "v${version}";
--    hash = "sha256-y9mexT02z6rw0uAbkHxOsPZQw5kgsm4v9qHHlyumcmo=";
-+    hash = "sha256-qeB6lroBxdZP5+AFfMgTzli2ID8Ed3+1m2nACb1d+Bk=";
-   };
- in
- buildDartApplication {
+Merged into master as 22e5fbfa4806c4fc54fa5799089692c3cfc75f33.
