@@ -1,25 +1,42 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] networkmanager: 1.56.0 -> 1.58.0
-Date: Mon, 03 Aug 2026 00:16:23 +0000
-Message-ID: <548280.rc3700685119@nixpkgs.nixlore.dev>
-In-Reply-To: <548280.patch.a61e0179cbd3@nixpkgs.nixlore.dev>
-References: <548280@nixpkgs.nixlore.dev> <548280.patch.a61e0179cbd3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu: enable __structuredAttrs and strictDeps
+Date: Mon, 03 Aug 2026 00:16:45 +0000
+Message-ID: <548140.c5161051815@nixpkgs.nixlore.dev>
+In-Reply-To: <548140@nixpkgs.nixlore.dev>
+References: <548140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548280#discussion_r3700685119
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548140#issuecomment-5161051815
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/networkmanager/package.nix b/pkgs/by-name/ne/networkmanager/package.nix
-> @@ -103,6 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->      # Features
->      # Allow using iwd when configured to do so
-> +    (lib.mesonBool "clat" (lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform)) # fails to find UAPI headers
->      "-Diwd=true"
+## `nixpkgs-review` result
 
-The `iwd` comment dates back to #60060 and belongs to `"-Diwd=true"` not to the newly inserted `"clat"`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Move the comment or remove it. Personally, I don't think the comment holds much value.
+Command: `nixpkgs-review pr 548140`
+Commit: `f49b48c48e3047f02a9d7cb9ad5577ca44b37014`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- bisq1
+- bisq2
+- cryptomator
+- sparrow
+
+  :white_check_mark: 7 packages built:
+
+- cryptomator-cli
+- gradle-dependency-tree-diff
+- zulu (zulu21)
+- zulu11
+- zulu17
+- zulu25
+- zulu8
+
+Failures due to (at least) https://github.com/NixOS/nixpkgs/pull/547452
