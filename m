@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-autocomplete: 25.03.19 -> 26.08.03
-Date: Mon, 03 Aug 2026 18:34:37 +0000
-Message-ID: <548892.patch.4a43fa3cbb91@nixpkgs.nixlore.dev>
-In-Reply-To: <548892@nixpkgs.nixlore.dev>
-References: <548892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
+Date: Mon, 03 Aug 2026 18:34:52 +0000
+Message-ID: <548689.rc3706750843@nixpkgs.nixlore.dev>
+In-Reply-To: <548689.patch.5d430012ea91@nixpkgs.nixlore.dev>
+References: <548689@nixpkgs.nixlore.dev> <548689.patch.5d430012ea91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548892/commits/4a43fa3cbb91d97612a586265c769ea6c3c63642
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#discussion_r3706750843
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh-autocomplete/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+> @@ -7,242 +7,324 @@
+> [...]
+> +            allowed = true;
+> +            system = false;
+> +          };
+> +          "lipstick" = {
+> +            allowed = true;
+> +            system = false;
+> +          };
+> +        };
 
-diff --git a/pkgs/by-name/zs/zsh-autocomplete/package.nix b/pkgs/by-name/zs/zsh-autocomplete/package.nix
-index 36686ed86718..4f9559e74be8 100644
---- a/pkgs/by-name/zs/zsh-autocomplete/package.nix
-+++ b/pkgs/by-name/zs/zsh-autocomplete/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "zsh-autocomplete";
--  version = "25.03.19";
-+  version = "26.08.03";
- 
-   src = fetchFromGitHub {
-     owner = "marlonrichert";
-     repo = "zsh-autocomplete";
-     rev = version;
--    sha256 = "sha256-eb5a5WMQi8arZRZDt4aX1IV+ik6Iee3OxNMCiMnjIx4=";
-+    sha256 = "sha256-NZLlRJZobUj3W94mRG245lGqDb1hE9x0nC9tRx58+Js=";
-   };
- 
-   strictDeps = true;
+Since the default for `appConfig` is set for the `attrsOf` as a whole, if anything sets something in `appConfig`, it will remove all the default values. Previously this was handled by unconditionally setting the default in the config (rather than having a default value), but I'm not fond of this solution. Maybe there should be a `defaultAppConfig` option that sets it? Or maybe things should just be kept the way they are.
