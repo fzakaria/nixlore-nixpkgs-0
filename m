@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.nestopia: 0-unstable-2026-04-02 -> 0-unstable-2026-07-29
-Date: Mon, 03 Aug 2026 09:23:54 +0000
-Message-ID: <548709.r4842576144@nixpkgs.nixlore.dev>
-In-Reply-To: <548709@nixpkgs.nixlore.dev>
-References: <548709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mango: 0.15.5 -> 0.15.6
+Date: Mon, 03 Aug 2026 09:27:06 +0000
+Message-ID: <548714.merged.1785749226@nixpkgs.nixlore.dev>
+In-Reply-To: <548714@nixpkgs.nixlore.dev>
+References: <548714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548709#pullrequestreview-4842576144
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548714
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as c76bc1cef8640d37cb06fcc3a8084f690fd8feba.
