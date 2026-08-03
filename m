@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.danielsanmedium.dscodegpt: 3.24.29 -> 3.24.39
-Date: Mon, 03 Aug 2026 21:17:55 +0000
-Message-ID: <548897.merged.1785791875@nixpkgs.nixlore.dev>
-In-Reply-To: <548897@nixpkgs.nixlore.dev>
-References: <548897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coturn: 4.13.1 -> 4.16.0
+Date: Mon, 03 Aug 2026 21:18:17 +0000
+Message-ID: <548928.rc3707750598@nixpkgs.nixlore.dev>
+In-Reply-To: <548928.rc3707728849@nixpkgs.nixlore.dev>
+References: <548928@nixpkgs.nixlore.dev> <548928.rc3707728849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548897
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548928#discussion_r3707750598
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f982660e66b9eec0a4be61edbdad9f144f0a701c.
+> diff --git a/pkgs/by-name/co/coturn/package.nix b/pkgs/by-name/co/coturn/package.nix
+> @@ -30,7 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
+>    buildInputs = [
+>      openssl
+>      (libevent.override { inherit openssl; })
+
+Nothing unless you override openssl.
