@@ -1,27 +1,15 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.48.0 -> 0.49.0
-Date: Mon, 03 Aug 2026 21:08:49 +0000
-Message-ID: <548894.c5171735532@nixpkgs.nixlore.dev>
-In-Reply-To: <548894@nixpkgs.nixlore.dev>
-References: <548894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastapi: 0.139.0 -> 0.141.1
+Date: Mon, 03 Aug 2026 21:08:54 +0000
+Message-ID: <548924.c5171736362@nixpkgs.nixlore.dev>
+In-Reply-To: <548924@nixpkgs.nixlore.dev>
+References: <548924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548894#issuecomment-5171735532
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548924#issuecomment-5171736362
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548894 --package emacs.pkgs.ghostel`
-Commit: `c4c740d3a5794ecd894aef09ec2cd2ae8157d576`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- emacs.pkgs.ghostel
+Thanks for making the PR ! I can confirm this fixes the `get_body_field() got an unexpected keyword argument 'body_params'` issue that the recent update of fastapi-pagination introduced.
