@@ -1,17 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl_2_4_6: skip `elf-sans-immobile.test.sh` to avoid ZFS hang
-Date: Mon, 03 Aug 2026 06:38:14 +0000
-Message-ID: <548013.r4841397603@nixpkgs.nixlore.dev>
-In-Reply-To: <548013@nixpkgs.nixlore.dev>
-References: <548013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 11.7.7 -> 11.7.8
+Date: Mon, 03 Aug 2026 07:31:09 +0000
+Message-ID: <547928.c5163530752@nixpkgs.nixlore.dev>
+In-Reply-To: <547928@nixpkgs.nixlore.dev>
+References: <547928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548013#pullrequestreview-4841397603
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547928#issuecomment-5163530752
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+@ofborg build mattermost.tests
