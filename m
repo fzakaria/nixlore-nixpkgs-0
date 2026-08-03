@@ -1,15 +1,15 @@
-From: "LaurenPyne" <LaurenPyne@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lycheeslicer: register lycheeslicer URI scheme
-Date: Mon, 03 Aug 2026 05:36:12 +0000
-Message-ID: <548348.c5162699453@nixpkgs.nixlore.dev>
-In-Reply-To: <548348@nixpkgs.nixlore.dev>
-References: <548348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.237.0 -> 3.243.0
+Date: Mon, 03 Aug 2026 05:54:15 +0000
+Message-ID: <548338.c5162809598@nixpkgs.nixlore.dev>
+In-Reply-To: <548338@nixpkgs.nixlore.dev>
+References: <548338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548348#issuecomment-5162699453
-X-GitHub-Login: LaurenPyne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548338#issuecomment-5162809598
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the comment, it's my first pull, so I'm still learning. I ran into this issue too, so I figured it should be fixed.
+@NixOS/nixpkgs-merge-bot merge
