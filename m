@@ -1,48 +1,74 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pysbd: modernize, enable tests
-Date: Mon, 03 Aug 2026 01:57:35 +0000
-Message-ID: <548640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pysbd: modernize, enable tests
+Date: Mon, 03 Aug 2026 01:57:36 +0000
+Message-ID: <548640.patch.e188f6e03633@nixpkgs.nixlore.dev>
+In-Reply-To: <548640@nixpkgs.nixlore.dev>
+References: <548640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548640/commits/e188f6e036338f1c920c1d6ad2f25389586a54cb
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/548640
-base-commit: ac7e5d6d7ee77c566951356e3ea5a360ca7c0da8
+ .../python-modules/pysbd/default.nix          | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysbd/default.nix b/pkgs/development/python-modules/pysbd/default.nix
+index 09e666419918..3458d04ecb77 100644
+--- a/pkgs/development/python-modules/pysbd/default.nix
++++ b/pkgs/development/python-modules/pysbd/default.nix
+@@ -2,30 +2,37 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
+   tqdm,
+   spacy,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pysbd";
+   version = "0.3.4";
+-  format = "setuptools";
++  pyproject = true;
++
++  __structuredAttrs = true;
+ 
+   # provides no sdist on pypi
+   src = fetchFromGitHub {
+     owner = "nipunsadvilkar";
+     repo = "pySBD";
+-    rev = "v${version}";
+-    sha256 = "12p7qm237z56hw4zr03n8rycgfymhki2m9c4w3ib0mvqq122a5dp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-txUlRMB4V7Di4ISlKuKE1bvHfEZ2gPwJh6b8M0TF54o=";
+   };
+ 
++  build-system = [
++    setuptools
++  ];
++
+   nativeCheckInputs = [
+-    tqdm
++    pytestCheckHook
+     spacy
++    tqdm
+   ];
+ 
+-  doCheck = false; # requires pyconll and blingfire
+-
+   pythonImportsCheck = [ "pysbd" ];
+ 
+   meta = {
+@@ -34,4 +41,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     teams = [ lib.teams.tts ];
+   };
+-}
++})
