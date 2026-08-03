@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valeStyles.microsoft: 0.14.2 -> 0.15.0
-Date: Mon, 03 Aug 2026 06:25:16 +0000
-Message-ID: <547914.merged.1785738316@nixpkgs.nixlore.dev>
-In-Reply-To: <547914@nixpkgs.nixlore.dev>
-References: <547914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl_2_4_6: skip `elf-sans-immobile.test.sh` to avoid ZFS hang
+Date: Mon, 03 Aug 2026 06:38:14 +0000
+Message-ID: <548013.r4841397603@nixpkgs.nixlore.dev>
+In-Reply-To: <548013@nixpkgs.nixlore.dev>
+References: <548013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547914
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548013#pullrequestreview-4841397603
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc15198a420d01a6e444e10cd7da6cd900a31967.
+Approved.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
