@@ -1,23 +1,37 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-stack: distribute the agent skill
-Date: Mon, 03 Aug 2026 19:25:51 +0000
-Message-ID: <548750.rc3707071282@nixpkgs.nixlore.dev>
-In-Reply-To: <548750.rc3706862882@nixpkgs.nixlore.dev>
-References: <548750@nixpkgs.nixlore.dev> <548750.rc3706862882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] pdfding: 1.10.0 -> 1.12.0
+Date: Mon, 03 Aug 2026 19:27:09 +0000
+Message-ID: <548890.c5170797316@nixpkgs.nixlore.dev>
+In-Reply-To: <548890@nixpkgs.nixlore.dev>
+References: <548890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548750#discussion_r3707071282
-X-GitHub-Login: antoineco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548890#issuecomment-5170797316
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/gh-stack/package.nix b/pkgs/by-name/gh/gh-stack/package.nix
-> @@ -30,6 +30,10 @@ buildGoModule (finalAttrs: {
->      "-X=github.com/github/gh-stack/cmd.Version=${finalAttrs.version}"
->    ];
->  
-> +  postInstall = ''
-> +    install -Dm444 skills/gh-stack/SKILL.md $out/share/gh-stack/skills/gh-stack/SKILL.md
+## `nixpkgs-review` result
 
-Got it, that was a good call
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 548890 -p pdfding.passthru.tests.e2e`
+Commit: [`68d7d0ab28be776b26b301c9e54577c3a21336e1`](https://github.com/NixOS/nixpkgs/commit/68d7d0ab28be776b26b301c9e54577c3a21336e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/68d7d0ab28be776b26b301c9e54577c3a21336e1..pull/548890/head))
+Merge: [`6cd287d63381e89ecc4945e8362da7a2f84ed834`](https://github.com/NixOS/nixpkgs/commit/6cd287d63381e89ecc4945e8362da7a2f84ed834)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30840976954/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdfding.passthru.tests.e2e
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pdfding.passthru.tests.e2e
