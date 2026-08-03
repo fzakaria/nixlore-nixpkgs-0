@@ -1,17 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyinputevent: fix version scheme
-Date: Mon, 03 Aug 2026 23:25:44 +0000
-Message-ID: <548952.r4849310799@nixpkgs.nixlore.dev>
-In-Reply-To: <548952@nixpkgs.nixlore.dev>
-References: <548952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pythonkuma: fix meta.changelog
+Date: Mon, 03 Aug 2026 23:25:57 +0000
+Message-ID: <548955.merged.1785799557@nixpkgs.nixlore.dev>
+In-Reply-To: <548955@nixpkgs.nixlore.dev>
+References: <548955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548952#pullrequestreview-4849310799
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548955
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Merged into master as 122bee7190de144d7d35f7f414f35069dbe69196.
