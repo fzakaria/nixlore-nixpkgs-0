@@ -1,67 +1,28 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "uwu-420" <uwu-420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] siesta: 5.4.1 -> 5.4.2
-Date: Mon, 03 Aug 2026 13:58:37 +0000
-Message-ID: <548830.patch.4ab58f87b7ac@nixpkgs.nixlore.dev>
-In-Reply-To: <548830@nixpkgs.nixlore.dev>
-References: <548830@nixpkgs.nixlore.dev>
+Subject: nixos/nextcloud: support multiple instances
+Date: Mon, 03 Aug 2026 14:02:52 +0000
+Message-ID: <548831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548830/commits/4ab58f87b7aca2110a1d65de0e3751ce9a2efd0d
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548831
+X-GitHub-Login: uwu-420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/siesta/package.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+I would like to implement support for running several independent Nextcloud instances on one NixOS host. Before starting a large refactor, I would like the Nextcloud team's view on the interface and compatibility approach.
 
-diff --git a/pkgs/by-name/si/siesta/package.nix b/pkgs/by-name/si/siesta/package.nix
-index 7c6dd18d31c0..2eca0f97e1f5 100644
---- a/pkgs/by-name/si/siesta/package.nix
-+++ b/pkgs/by-name/si/siesta/package.nix
-@@ -8,6 +8,7 @@
-   useMpi ? false,
-   mpi,
-   fetchFromGitLab,
-+  fetchpatch,
-   cmake,
-   pkg-config,
-   readline,
-@@ -18,16 +19,25 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "siesta";
--  version = "5.4.1";
-+  version = "5.4.2";
- 
-   src = fetchFromGitLab {
-     owner = "siesta-project";
-     repo = "siesta";
-     tag = finalAttrs.version;
--    hash = "sha256-pud8RlJAT+0TwyPRsbf5D/8FfLjZvPYPf84Xb7UH6os=";
-+    hash = "sha256-J6cR8h6wMaofNLcTVyH9cr59FN533GhkviOQ4/5whIM=";
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    # upstream patch, remove with next upgrade
-+    (fetchpatch {
-+      name = "gcc-bug-125383";
-+      url = "https://gitlab.com/siesta-project/siesta/-/commit/bb6d7f5493c19078ecc236cf36b8672eeaf228c8.patch";
-+      hash = "sha256-p7jE5m055m0XW/lJHtyHYmGIJ3Dz+5sLy0jcG/zyAqg=";
-+    })
-+  ];
-+
-   passthru = {
-     inherit mpi;
-     updateScript = nix-update-script { };
-@@ -59,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-   ];
- 
--  enableParallelBuilding = false; # Started making trouble with gcc-11
-+  enableParallelBuilding = true;
- 
-   preBuild =
-     if useMpi then
+The conservative option I see is to keep `services.nextcloud.*` as the existing instance and add `services.nextcloud.instances.<name>` for additional instances. Both interfaces could feed one internal per-instance implementation. The existing instance would keep its current names and paths, while named instances would use distinct names and paths for managed resources such as the user, state and runtime directories, locally created database and database user, Redis server, PHP-FPM pool, credential runtime directory, systemd units and timers, OCC wrapper, and Nginx virtual host.
+
+Another option is to add a Nextcloud modular service imported through [`system.services.<name>`](https://nixos.org/manual/nixos/unstable/#modular-services), alongside the existing module. The current [contributor guidance](https://github.com/NixOS/nixpkgs/blob/master/nixos/README-modular-services.md) says this framework is still in development and cautions against using a modular service to implement a widely used NixOS module, so I would only choose that with agreement here. Progress and open questions are tracked in #428084.
+
+I would add a focused NixOS VM test with one instance using the current interface and one using the new interface. It would verify distinct setup, state and data directories, locally created databases, Redis and PHP-FPM sockets, systemd units, OCC wrappers, and HTTP endpoints.
+
+Would the team be interested in reviewing this work? If so, should I use the compatibility-preserving `instances` design, explore a modular service alongside the current module, or take another direction?
+
+cc @bachp @britter @dotlambda @Ma27 @provokateurin @staticdev
+
+Assisted-by: OpenAI Codex (GPT-5)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/548831
