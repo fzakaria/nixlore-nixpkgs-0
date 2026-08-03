@@ -1,15 +1,27 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] romm: init at 5.1.0; nixos/romm: init
-Date: Mon, 03 Aug 2026 17:14:44 +0000
-Message-ID: <547607.c5169496996@nixpkgs.nixlore.dev>
-In-Reply-To: <547607@nixpkgs.nixlore.dev>
-References: <547607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weston: 15.0.1 -> 16.0.0
+Date: Mon, 03 Aug 2026 17:15:54 +0000
+Message-ID: <547936.rc3706210441@nixpkgs.nixlore.dev>
+In-Reply-To: <547936.patch.d3a8c914daec@nixpkgs.nixlore.dev>
+References: <547936@nixpkgs.nixlore.dev> <547936.patch.d3a8c914daec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547607#issuecomment-5169496996
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547936#discussion_r3706210441
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You just need to rebase on top of staging and target this PR to that branch as well. Or make a second PR just for fastapi (also based on and targeting staging)
+> diff --git a/pkgs/by-name/we/weston/package.nix b/pkgs/by-name/we/weston/package.nix
+> @@ -127,16 +113,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      (lib.mesonBool "color-management-lcms" lcmsSupport)
+>      (lib.mesonBool "demo-clients" demoSupport)
+>      (lib.mesonBool "image-jpeg" jpegSupport)
+>      (lib.mesonBool "image-webp" webpSupport)
+> -    (lib.mesonBool "pipewire" pipewireSupport)
+> -    (lib.mesonBool "remoting" remotingSupport)
+> +    (lib.mesonBool "deprecated-pipewire" pipewireSupport)
+> +    (lib.mesonBool "deprecated-remoting" remotingSupport)
+
+Deprecated stuff probably ought to be defaulted to false?
