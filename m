@@ -1,15 +1,19 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsemeeter: 2.1.1 -> 2.2.0
-Date: Mon, 03 Aug 2026 06:56:49 +0000
-Message-ID: <548310.c5163254210@nixpkgs.nixlore.dev>
-In-Reply-To: <548310@nixpkgs.nixlore.dev>
-References: <548310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.busylight-*: update
+Date: Mon, 03 Aug 2026 07:25:42 +0000
+Message-ID: <548189.r4841685307@nixpkgs.nixlore.dev>
+In-Reply-To: <548189@nixpkgs.nixlore.dev>
+References: <548189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548310#issuecomment-5163254210
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548189#pullrequestreview-4841685307
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
