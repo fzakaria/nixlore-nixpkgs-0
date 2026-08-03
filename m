@@ -1,17 +1,24 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update lubsch
-Date: Mon, 03 Aug 2026 04:19:06 +0000
-Message-ID: <548670.r4840744310@nixpkgs.nixlore.dev>
-In-Reply-To: <548670@nixpkgs.nixlore.dev>
-References: <548670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zsh-patina: 1.7.0 -> 1.9.0
+Date: Mon, 03 Aug 2026 04:23:24 +0000
+Message-ID: <548671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548670#pullrequestreview-4840744310
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548671
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #546002.
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548671
+base-commit: 93c4e5bcb20b040f1405c1efd61a039d576fc3f3
