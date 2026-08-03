@@ -1,44 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-aw: 0.83.1 -> 0.85.4
-Date: Mon, 03 Aug 2026 09:39:28 +0000
-Message-ID: <548738.patch.4797802f4adb@nixpkgs.nixlore.dev>
-In-Reply-To: <548738@nixpkgs.nixlore.dev>
-References: <548738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/flarum: manage `config.php` declaratively, guard reinstall with marker file
+Date: Mon, 03 Aug 2026 09:43:23 +0000
+Message-ID: <548739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548738/commits/4797802f4adb3501815d8c399df6eb6d6167b0f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548739
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-aw/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Regenerate `config.php`declaratively from module options on every activation instead of leaving it as a one-time installer artifact, guarded by a new `.flarum-installed` marker file so reinstalling never reruns against an existing database. This is prep for Flarum 2, which will support multiple database.
 
-diff --git a/pkgs/by-name/gh/gh-aw/package.nix b/pkgs/by-name/gh/gh-aw/package.nix
-index 0329d1381c6f..e1efcb2cb13c 100644
---- a/pkgs/by-name/gh/gh-aw/package.nix
-+++ b/pkgs/by-name/gh/gh-aw/package.nix
-@@ -6,7 +6,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "gh-aw";
--  version = "0.83.1";
-+  version = "0.85.4";
- 
-   __structuredAttrs = true;
- 
-@@ -14,10 +14,10 @@ buildGoModule (finalAttrs: {
-     owner = "github";
-     repo = "gh-aw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NJOQGJxj46sqKPVUnGF2m/EFmSXZszHY9FXjjtL2/Cc=";
-+    hash = "sha256-jipw55+0KuEDdiipkM0S3396fBUzBSyNqFoOjdQV+hE=";
-   };
- 
--  vendorHash = "sha256-0fbfRPlf+m8lvR40h3d7UtMoDN608MtgZVj3ZX5EyPE=";
-+  vendorHash = "sha256-TmjjbVv6mfq66C7HyIez8OP1vY9OdjbDk1Jbux9vD4o=";
- 
-   subPackages = [ "cmd/gh-aw" ];
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548739
+base-commit: 8953f115309cd4aa15775d66f0b1bb7545d24751
