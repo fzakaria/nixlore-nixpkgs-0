@@ -1,57 +1,81 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] faiss: 1.14.3 -> 1.15.0
-Date: Mon, 03 Aug 2026 19:33:31 +0000
-Message-ID: <548910.patch.65d24b65078e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.autofaiss: cleanup, fix build
+Date: Mon, 03 Aug 2026 19:33:32 +0000
+Message-ID: <548910.patch.3a1d0bd68789@nixpkgs.nixlore.dev>
 In-Reply-To: <548910@nixpkgs.nixlore.dev>
 References: <548910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548910/commits/65d24b65078eef8b819456579fe95eb79625629a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548910/commits/3a1d0bd6878980155c6fecd56219bdc04c3848b4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/facebookresearch/faiss/compare/v1.14.2...v1.15.0
-
-Changelog:
-https://github.com/facebookresearch/faiss/blob/v1.15.0/CHANGELOG.md
 ---
- pkgs/by-name/fa/faiss/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/autofaiss/default.nix       | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/fa/faiss/package.nix b/pkgs/by-name/fa/faiss/package.nix
-index 6d219a8eae52..934f801fba54 100644
---- a/pkgs/by-name/fa/faiss/package.nix
-+++ b/pkgs/by-name/fa/faiss/package.nix
-@@ -42,7 +42,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "faiss";
--  version = "1.14.3";
-+  version = "1.15.0";
+diff --git a/pkgs/development/python-modules/autofaiss/default.nix b/pkgs/development/python-modules/autofaiss/default.nix
+index ffe764851671..654fdb48380b 100644
+--- a/pkgs/development/python-modules/autofaiss/default.nix
++++ b/pkgs/development/python-modules/autofaiss/default.nix
+@@ -14,18 +14,20 @@
+   numpy,
+   pyarrow,
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebookresearch";
-     repo = "faiss";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lIyb+T3tvCqfIqUJ6KtubnLWYTlOt5Cz51mZmDW+AYo=";
-+    hash = "sha256-cP13HRNa17KL5ZE6if8QmoyKQBLf8ckAa0bOaioEOgE=";
++  # tests
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "autofaiss";
+   version = "2.18.0";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "criteo";
+     repo = "autofaiss";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-XuubpTxmyKdV9nWqLTljp5cNyIwLt2BKJYcBzwPNzD8=";
    };
  
-   nativeBuildInputs = [
-@@ -83,6 +83,11 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "FAISS_ENABLE_GPU" cudaSupport)
-     (lib.cmakeBool "FAISS_ENABLE_PYTHON" pythonSupport)
-     (lib.cmakeFeature "FAISS_OPT_LEVEL" optLevel)
-+
-+    # NOTE The `metal` command-line utility used to build the Metal kernels is not open-source.
-+    # To build mlx with Metal support in Nix, you'd need to use one of the sandbox escape
-+    # hatches which let you interact with a native install of Xcode, such as `composeXcodeWrapper`
-+    (lib.cmakeBool "FAISS_ENABLE_METAL" false)
-   ]
-   ++ lib.optionals cudaSupport [
-     (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" flags.cmakeCudaArchitecturesString)
+@@ -40,12 +42,10 @@ buildPythonPackage rec {
+   ];
+ 
+   pythonRelaxDeps = [
++    "pandas"
+     # As of v2.15.4, autofaiss asks for fire<0.5 but we have fire v0.5.0 in
+     # nixpkgs at the time of writing (2022-12-25).
+     "fire"
+-    # As of v2.15.3, autofaiss asks for pyarrow<8 but we have pyarrow v9.0.0 in
+-    # nixpkgs at the time of writing (2022-12-15).
+-    "pyarrow"
+ 
+     # No official numpy2 support yet
+     "numpy"
+@@ -60,7 +60,9 @@ buildPythonPackage rec {
+     pyarrow
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   disabledTests = [
+     # Attempts to spin up a Spark cluster and talk to it which doesn't work in
+@@ -81,8 +83,8 @@ buildPythonPackage rec {
+     description = "Automatically create Faiss knn indices with the most optimal similarity search parameters";
+     mainProgram = "autofaiss";
+     homepage = "https://github.com/criteo/autofaiss";
+-    changelog = "https://github.com/criteo/autofaiss/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/criteo/autofaiss/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ samuela ];
+   };
+-}
++})
