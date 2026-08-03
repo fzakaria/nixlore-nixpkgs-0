@@ -1,39 +1,40 @@
 From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.exllamav3: 1.2.1 -> 1.3.0
-Date: Mon, 03 Aug 2026 16:17:34 +0000
-Message-ID: <548863.patch.ca88151ea457@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tabbyapi: 0-unstable-2026-07-18 -> 0-unstable-2026-07-31
+Date: Mon, 03 Aug 2026 16:17:35 +0000
+Message-ID: <548863.patch.78c2ffc20a1a@nixpkgs.nixlore.dev>
 In-Reply-To: <548863@nixpkgs.nixlore.dev>
 References: <548863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548863/commits/ca88151ea457baa33869559cfae3fd6edeba612e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548863/commits/78c2ffc20a1a10caf64fc28726fbce27027e92b7
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/exllamav3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ta/tabbyapi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/exllamav3/default.nix b/pkgs/development/python-modules/exllamav3/default.nix
-index c339bd7165e1..86cd146e35ee 100644
---- a/pkgs/development/python-modules/exllamav3/default.nix
-+++ b/pkgs/development/python-modules/exllamav3/default.nix
-@@ -27,14 +27,14 @@ let
- in
- buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   pname = "exllamav3";
--  version = "1.2.1";
-+  version = "1.3.0";
+diff --git a/pkgs/by-name/ta/tabbyapi/package.nix b/pkgs/by-name/ta/tabbyapi/package.nix
+index 2ecf9cb6b700..e6eed91c61ff 100644
+--- a/pkgs/by-name/ta/tabbyapi/package.nix
++++ b/pkgs/by-name/ta/tabbyapi/package.nix
+@@ -7,14 +7,14 @@
+ }:
+ python3Packages.buildPythonApplication {
+   pname = "tabbyapi";
+-  version = "0-unstable-2026-07-18";
++  version = "0-unstable-2026-07-31";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "turboderp-org";
-     repo = "exllamav3";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ErsCtCM/T1YuCQAwrKhc860ETLgiS5Qu4nrQSuEzsPk=";
-+    hash = "sha256-pWdh5fiGZEkdSLXvI5DAEdj6XmBFquzew57L1YIsEg8=";
+     owner = "theroyallab";
+     repo = "tabbyAPI";
+-    rev = "0158fb48d76546a6475d1d63f6cd5b90932d1d11";
+-    hash = "sha256-Bkpx3MyZg7Np5zXAsq8mgxdAFsHUZhy2NZ93XSLbJgk=";
++    rev = "29680f496b57e3ed1a496c580677d2d67ac729b8";
++    hash = "sha256-eB8Q4iVlNCrgHHWutuhxzD+bQfC5Yx3z2rSCCSFsrL4=";
    };
  
-   pythonRelaxDeps = [
+   build-system = with python3Packages; [
