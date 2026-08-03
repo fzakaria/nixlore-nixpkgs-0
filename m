@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nxv: 0.6.0 -> 0.7.0
-Date: Mon, 03 Aug 2026 20:40:23 +0000
-Message-ID: <548600.r4848367612@nixpkgs.nixlore.dev>
-In-Reply-To: <548600@nixpkgs.nixlore.dev>
-References: <548600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsflash: 5.2.4 -> 5.2.5
+Date: Mon, 03 Aug 2026 20:41:00 +0000
+Message-ID: <548602.c5171474131@nixpkgs.nixlore.dev>
+In-Reply-To: <548602@nixpkgs.nixlore.dev>
+References: <548602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548600#pullrequestreview-4848367612
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548602#issuecomment-5171474131
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548602`
+Commit: `762dcfad09daa7ce488676b97312652bccf39c0e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- newsflash
