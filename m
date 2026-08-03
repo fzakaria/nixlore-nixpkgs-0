@@ -1,35 +1,37 @@
-From: "Ivan Berlin" <me@godmod.dev>
+From: "g0dm0d" <g0dm0d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jitsi-videobridge: 2.3-249-g9a2123ad4 -> 2.3-295-g8d5c0037b
-Date: Mon, 03 Aug 2026 02:56:33 +0000
-Message-ID: <548652.patch.0fdd3eccf5e1@nixpkgs.nixlore.dev>
-In-Reply-To: <548652@nixpkgs.nixlore.dev>
-References: <548652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jitsi-excalidraw: 21 -> 2026.3.0
+Date: Mon, 03 Aug 2026 02:56:34 +0000
+Message-ID: <548653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548652/commits/0fdd3eccf5e12973094a41c528ba3e745289cbeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548653
 X-GitHub-Login: g0dm0d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ji/jitsi-videobridge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes: https://github.com/jitsi/excalidraw-backend/compare/x22...2026.3.0
 
-diff --git a/pkgs/by-name/ji/jitsi-videobridge/package.nix b/pkgs/by-name/ji/jitsi-videobridge/package.nix
-index e40ef5360577..7183325eda68 100644
---- a/pkgs/by-name/ji/jitsi-videobridge/package.nix
-+++ b/pkgs/by-name/ji/jitsi-videobridge/package.nix
-@@ -11,10 +11,10 @@
- 
- let
-   pname = "jitsi-videobridge2";
--  version = "2.3-249-g9a2123ad4";
-+  version = "2.3-295-g8d5c0037b";
-   src = fetchurl {
-     url = "https://download.jitsi.org/stable/jitsi-videobridge2_${version}-1_all.deb";
--    sha256 = "b8hYuDyweRLAagaehHMzC2/XjZHNlxMchM8za8zPtj4=";
-+    sha256 = "+9h3hlPUlMO8+nTz6sA8MnDXo64cSI+mjK2aGwbWt9I=";
-   };
- in
- stdenv.mkDerivation {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548653
+base-commit: e435af0d31b514bc4fff3e4ae63ebc3abb2beeac
