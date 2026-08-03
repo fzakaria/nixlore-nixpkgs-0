@@ -1,47 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zuban: 0.9.0 -> 0.9.1
-Date: Mon, 03 Aug 2026 11:52:36 +0000
-Message-ID: <548794.patch.8407d34de1ce@nixpkgs.nixlore.dev>
-In-Reply-To: <548794@nixpkgs.nixlore.dev>
-References: <548794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boringssl: 0.20260526.0 -> 0.20260803.0
+Date: Mon, 03 Aug 2026 11:53:45 +0000
+Message-ID: <548746.c5165965315@nixpkgs.nixlore.dev>
+In-Reply-To: <548746@nixpkgs.nixlore.dev>
+References: <548746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548794/commits/8407d34de1ce2e80bcd1b4ca7f23effb48f630ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548746#issuecomment-5165965315
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zu/zuban/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zu/zuban/package.nix b/pkgs/by-name/zu/zuban/package.nix
-index 6c8266fdd4b2..63b562acb99f 100644
---- a/pkgs/by-name/zu/zuban/package.nix
-+++ b/pkgs/by-name/zu/zuban/package.nix
-@@ -9,13 +9,13 @@
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zuban";
- 
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "zubanls";
-     repo = "zuban";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g06iHdbKb/uZkGkbX7fHB0MMDbuYYnGodQAEPvA18KA=";
-+    hash = "sha256-06NECIV6f1kFspWMMOQ4C+t83ESwv8CVuoShH4G0VyU=";
-     fetchSubmodules = true;
-   };
- 
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildAndTestSubdir = "crates/zuban";
- 
--  cargoHash = "sha256-bfiWuig9ySkbJ/2CL4jGlNYn/YvVClB3Eg0cq8dKi3E=";
-+  cargoHash = "sha256-m5d5Q/fv3yAlUT8ILaA54uQe6FVrKFk5YGXX97ln1p0=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548746`
+Commit: `f68f32a21248732ec25bf496295b7a02227a0a95`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- mautrix-signal
+
+  :white_check_mark: 7 packages built:
+
+- boringssl
+- janus-gateway
+- libsignal-ffi
+- python313Packages.ustreamer
+- ustreamer (python314Packages.ustreamer)
+- signal-desktop
+- trusttunnel-endpoint
