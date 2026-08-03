@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastbencode: 0.3.10 -> 0.3.11
-Date: Mon, 03 Aug 2026 23:25:40 +0000
-Message-ID: <548963.merged.1785799540@nixpkgs.nixlore.dev>
-In-Reply-To: <548963@nixpkgs.nixlore.dev>
-References: <548963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyinputevent: fix version scheme
+Date: Mon, 03 Aug 2026 23:25:44 +0000
+Message-ID: <548952.r4849310799@nixpkgs.nixlore.dev>
+In-Reply-To: <548952@nixpkgs.nixlore.dev>
+References: <548952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548963
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548952#pullrequestreview-4849310799
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7ba01f227e9d8cae0d78d9c8c5ce7764b49258e.
+Approved.
+
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
