@@ -1,15 +1,51 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shotcut: fix build on darwin
-Date: Mon, 03 Aug 2026 05:50:01 +0000
-Message-ID: <548583.c5162784103@nixpkgs.nixlore.dev>
-In-Reply-To: <548583@nixpkgs.nixlore.dev>
-References: <548583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
+Date: Mon, 03 Aug 2026 05:53:07 +0000
+Message-ID: <548689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548583#issuecomment-5162784103
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-opencv4 was changed to build with full ffmpeg only when used with MLT dependent packages(see #524863)  removing the override may break some packages where opencv4 needs mlt's provided ffmpeg libs in the build closure. What was failing in MLT with that in place?
+Major refactor of the geoclue2 nixos module for improved maintainability and forwards-compatibility.  Specifically caused by the introduction of the new `[ip]` section in the config.
+
+Closes https://github.com/NixOS/nixpkgs/pull/254060, closes https://github.com/NixOS/nixpkgs/pull/555644.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548689
+base-commit: fe1fc5cb7d6a4a36858824845bb9e7caa9e19d2c
