@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MysaaJava" <MysaaJava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wildergarden-maim: 1.1.1-unstable-2025-12-17 -> 1.1.1-unstable-2026-07-23
-Date: Mon, 03 Aug 2026 23:29:02 +0000
-Message-ID: <548966.patch.9d84f5b34d48@nixpkgs.nixlore.dev>
-In-Reply-To: <548966@nixpkgs.nixlore.dev>
-References: <548966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocqPackages.unicoq: init at 1.6-9.1
+Date: Mon, 03 Aug 2026 23:29:42 +0000
+Message-ID: <548967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548966/commits/9d84f5b34d483972b9d706d5c273a3c7e148cc1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548967
+X-GitHub-Login: MysaaJava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wildergarden-maim/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Cloned the file from coqPackages.unicoq to rocqPackages
 
-diff --git a/pkgs/by-name/wi/wildergarden-maim/package.nix b/pkgs/by-name/wi/wildergarden-maim/package.nix
-index 54bc00f569ed..7d7e9aa1367d 100644
---- a/pkgs/by-name/wi/wildergarden-maim/package.nix
-+++ b/pkgs/by-name/wi/wildergarden-maim/package.nix
-@@ -28,7 +28,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   name = "wildergarden-maim";
--  version = "1.1.1-unstable-2025-12-17";
-+  version = "1.1.1-unstable-2026-07-23";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -36,8 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ArdenButterfield";
-     repo = "Maim";
--    rev = "181fe240ff99b446858f054074f8241401304e84";
--    hash = "sha256-Ht8Mj8nViXyQm/uHabSxYG1RuJj60MEsCJmISSrn6x0=";
-+    rev = "985ed209436d02fb9f805ec983f4ab2c1c37d40a";
-+    hash = "sha256-Cmxo74H0DDolHhlsnn+rxawsbtjz+FtfzSWBi7DEcuo=";
-     fetchSubmodules = true;
-   };
- 
+Should the package be renamed to unirocq like with coq-elpi and rocq-elpi ? (and who decides of this)
+
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548967
+base-commit: f2bc13a08970a0582608d8d9d355048af83ec7f7
