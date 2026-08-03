@@ -1,19 +1,19 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 2.109.1 -> 2.111.0
-Date: Mon, 03 Aug 2026 14:18:16 +0000
-Message-ID: <548495.r4845058063@nixpkgs.nixlore.dev>
-In-Reply-To: <548495@nixpkgs.nixlore.dev>
-References: <548495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gyroflow: add aarch64-darwin support; fix build; gyroflow-bin: drop
+Date: Mon, 03 Aug 2026 14:25:50 +0000
+Message-ID: <548433.r4845137662@nixpkgs.nixlore.dev>
+In-Reply-To: <548433@nixpkgs.nixlore.dev>
+References: <548433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548495#pullrequestreview-4845058063
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548433#pullrequestreview-4845137662
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
+LGTM, thanks for doing this! And yes, please add me as a maintainer :)
 
-Reviewed-by: yuannan <yuannan@users.noreply.github.com>
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
