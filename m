@@ -1,17 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Th1nkK1D" <Th1nkK1D@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xen: 4.20.4 -> 4.22.0
-Date: Sat, 01 Aug 2026 12:49:18 +0000
-Message-ID: <471250.c5151493017@nixpkgs.nixlore.dev>
-In-Reply-To: <471250@nixpkgs.nixlore.dev>
-References: <471250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ark: init wrapper
+Date: Mon, 03 Aug 2026 11:42:34 +0000
+Message-ID: <471079.c5165859885@nixpkgs.nixlore.dev>
+In-Reply-To: <471079@nixpkgs.nixlore.dev>
+References: <471079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471250#issuecomment-5151493017
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471079#issuecomment-5165859885
+X-GitHub-Login: Th1nkK1D
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mercifully 4.22 is a minor-ish release, so no major changes were needed. They also rebased all of the XSAs so no work is needed on that end.
-
-Needs #548079
+Hi @jbedo, not sure if you could help checking this out. I think this PR is in a very good state.
