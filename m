@@ -1,17 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talloc: 2.4.4 -> 2.5.0
-Date: Mon, 03 Aug 2026 09:43:43 +0000
-Message-ID: <548664.r4842764489@nixpkgs.nixlore.dev>
-In-Reply-To: <548664@nixpkgs.nixlore.dev>
-References: <548664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.python-crontab: modernize
+Date: Mon, 03 Aug 2026 09:43:45 +0000
+Message-ID: <548699.rc3702861745@nixpkgs.nixlore.dev>
+In-Reply-To: <548699@nixpkgs.nixlore.dev>
+References: <548699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548664#pullrequestreview-4842764489
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548699#discussion_r3702861745
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3695,8 +3693,6 @@ self: super: with self; {
+>  
+>    cronsim = callPackage ../development/python-modules/cronsim { };
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Please add `crontab` entry in `pkgs/top-level/python-aliases.nix`, which would direct users to the new package.
