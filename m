@@ -1,19 +1,15 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzf-rs: 1.3.6 -> 1.3.7
-Date: Mon, 03 Aug 2026 14:40:53 +0000
-Message-ID: <548798.r4845291534@nixpkgs.nixlore.dev>
-In-Reply-To: <548798@nixpkgs.nixlore.dev>
-References: <548798@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.typed-argparse
+Date: Mon, 03 Aug 2026 14:42:35 +0000
+Message-ID: <548842.c5167833329@nixpkgs.nixlore.dev>
+In-Reply-To: <548842@nixpkgs.nixlore.dev>
+References: <548842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548798#pullrequestreview-4845291534
-X-GitHub-Login: pcboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548842#issuecomment-5167833329
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: pcboy <pcboy@users.noreply.github.com>
+Looks like 26.05 is also affected.
