@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namespace-cli: 0.0.550 -> 0.0.551
-Date: Mon, 03 Aug 2026 21:00:58 +0000
-Message-ID: <548771.r4848522462@nixpkgs.nixlore.dev>
-In-Reply-To: <548771@nixpkgs.nixlore.dev>
-References: <548771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.videoclip: 0.2-unstable-2026-07-07 -> 26.7.30.0
+Date: Mon, 03 Aug 2026 21:01:09 +0000
+Message-ID: <548728.merged.1785790869@nixpkgs.nixlore.dev>
+In-Reply-To: <548728@nixpkgs.nixlore.dev>
+References: <548728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548771#pullrequestreview-4848522462
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548728
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 66b50587a0e019d333fdc2f26c30d9486146fbd9.
