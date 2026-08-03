@@ -1,62 +1,49 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.verilogae: 24.0.0mob-unstable-2025-07-21 -> 24.0.0mob-unstable-2026-08-01
-Date: Mon, 03 Aug 2026 04:47:03 +0000
-Message-ID: <548618.c5162405000@nixpkgs.nixlore.dev>
-In-Reply-To: <548618@nixpkgs.nixlore.dev>
-References: <548618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/uptime-kuma: Harden /proc visibility by setting ProcSubset to pid
+Date: Mon, 03 Aug 2026 04:47:58 +0000
+Message-ID: <548674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548618#issuecomment-5162405000
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548674
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#ProcSubset=
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+## Things done
 
-Command: `nixpkgs-review pr 548618`
-Commit: [`65d7c2b82f7a4e61518aae202b87436d2ecc26d8`](https://github.com/NixOS/nixpkgs/commit/65d7c2b82f7a4e61518aae202b87436d2ecc26d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65d7c2b82f7a4e61518aae202b87436d2ecc26d8..pull/548618/head))
-Merge: [`1fbc9930ffa99b124d38eb236029a081ce092898`](https://github.com/NixOS/nixpkgs/commit/1fbc9930ffa99b124d38eb236029a081ce092898)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30784963402/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.dmt-core
-- python314Packages.dmt-core
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.verilogae
-- python314Packages.verilogae
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.dmt-core
-- python314Packages.dmt-core
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.verilogae
-- python314Packages.verilogae
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- python313Packages.dmt-core
-- python314Packages.dmt-core
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.verilogae
-- python314Packages.verilogae
+GitHub: https://github.com/NixOS/nixpkgs/pull/548674
+base-commit: 3939c15de1fe3ee41f23f0ae1710c3a375c99f21
