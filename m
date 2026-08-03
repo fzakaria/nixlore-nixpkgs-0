@@ -1,23 +1,30 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyatspi: 2.58.1 -> 2.58.2
-Date: Mon, 03 Aug 2026 19:34:31 +0000
-Message-ID: <548399.r4847891069@nixpkgs.nixlore.dev>
-In-Reply-To: <548399@nixpkgs.nixlore.dev>
-References: <548399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] calls: 49.1.1 -> 50.0
+Date: Mon, 03 Aug 2026 19:53:33 +0000
+Message-ID: <548412.rc3707230995@nixpkgs.nixlore.dev>
+In-Reply-To: <548412.patch.7702c44339b1@nixpkgs.nixlore.dev>
+References: <548412@nixpkgs.nixlore.dev> <548412.patch.7702c44339b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548399#pullrequestreview-4847891069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548412#discussion_r3707230995
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, didn't mean to post the nixpkgs-review result this early.
+> diff --git a/pkgs/by-name/ca/calls/package.nix b/pkgs/by-name/ca/calls/package.nix
+> @@ -123,10 +124,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    };
+> +  };
+> +
+>    meta = {
+>      description = "Phone dialer and call handler";
+>      longDescription = "GNOME Calls is a phone dialer and call handler. Setting NixOS option `programs.calls.enable = true` is recommended.";
+>      homepage = "https://gitlab.gnome.org/GNOME/calls";
+> +    changelog = "https://gitlab.gnome.org/GNOME/calls/-/blob/${finalAttrs.version}/NEWS";
 
-Upstream diff: https://gitlab.gnome.org/GNOME/pyatspi2/-/compare/2.58.1...2.58.2
 
-Please update the commit message and PR title to `python3Packages.pyatspi: 2.58.1 -> 2.58.2` as per the [Python contributing guidelines](https://nixos.org/manual/nixpkgs/unstable/#contributing-guidelines). `pythonPackages` is dead. Otherwise LGTM.
-
-There's a bunch of cleanup we could do here from a `buildPythonPackage` perspective (I'm relatively active in that ecosystem), but that would be unrelated to this change, so I won't bother for this update.
-
-Should we add the GNOME team to `meta.teams` of this package?
+```suggestion
+    changelog = "https://gitlab.gnome.org/GNOME/calls/-/blob/v${finalAttrs.version}/NEWS";
+```
