@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.plyfile: 1.1.4 -> 1.1.5
-Date: Mon, 03 Aug 2026 14:17:30 +0000
-Message-ID: <548835.patch.778d59bd168a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.plyfile: add missing meta attributes
+Date: Mon, 03 Aug 2026 14:17:31 +0000
+Message-ID: <548835.patch.5290ec24e36b@nixpkgs.nixlore.dev>
 In-Reply-To: <548835@nixpkgs.nixlore.dev>
 References: <548835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548835/commits/778d59bd168a1a1dcbc0ce48ff5244ae6c52403e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548835/commits/5290ec24e36b6b0f7a46e95057350858b912c20d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plyfile/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/plyfile/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/python-modules/plyfile/default.nix b/pkgs/development/python-modules/plyfile/default.nix
-index 798f88e6fb3f..a648e5bdc793 100644
+index a648e5bdc793..bd8505eeddfd 100644
 --- a/pkgs/development/python-modules/plyfile/default.nix
 +++ b/pkgs/development/python-modules/plyfile/default.nix
-@@ -14,14 +14,14 @@
+@@ -1,4 +1,5 @@
+ {
++  lib,
+   fetchFromGitHub,
+   buildPythonPackage,
  
- buildPythonPackage (finalAttrs: {
-   pname = "plyfile";
--  version = "1.1.4";
-+  version = "1.1.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dranjan";
-     repo = "python-plyfile";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uV5gwRb3LKPF+pPQt/m85mwgVGTaEwusJZVUbmxQrJg=";
-+    hash = "sha256-eyVw2QSNAa0c3b4NFKLDRH57H+YbuSOw8WdwO1afAeo=";
+@@ -35,6 +36,8 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     description = "NumPy-based text/binary PLY file reader/writer for Python";
+     homepage = "https://github.com/dranjan/python-plyfile";
++    changelog = "https://github.com/dranjan/python-plyfile/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.gpl3Only;
+     maintainers = [ ];
    };
- 
-   build-system = [ pdm-backend ];
+ })
