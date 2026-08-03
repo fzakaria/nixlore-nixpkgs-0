@@ -1,19 +1,17 @@
-From: "jungfred" <jungfred@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt6.qttools: Crash notification after user login
-Date: Thu, 30 Jul 2026 10:48:28 +0000
-Message-ID: <517705.c5129859548@nixpkgs.nixlore.dev>
-In-Reply-To: <517705@nixpkgs.nixlore.dev>
-References: <517705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-sitter-grammars.tree-sitter-vcl: init at 0.4.0
+Date: Mon, 03 Aug 2026 00:16:09 +0000
+Message-ID: <517714.c5161048599@nixpkgs.nixlore.dev>
+In-Reply-To: <517714@nixpkgs.nixlore.dev>
+References: <517714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/517705#issuecomment-5129859548
-X-GitHub-Login: jungfred
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517714#issuecomment-5161048599
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since updating to KDE Plasma 6.7.3 on unstable channel i have never encountered this crash notification again on my machine.
-I'm not using any workarounds.
-I guess we can close this issue from my side.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@zierf You seem to be more involved with this bug. Did it get fixed for you too?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7331
