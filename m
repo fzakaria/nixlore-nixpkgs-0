@@ -1,68 +1,49 @@
-From: "KangaZero" <samuelyongw@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-metrics: 0.2.6 -> 0.2.7
-Date: Tue, 04 Aug 2026 00:39:37 +0000
-Message-ID: <548983.patch.316526dba240@nixpkgs.nixlore.dev>
-In-Reply-To: <548983@nixpkgs.nixlore.dev>
-References: <548983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox-unwrapped: 153.0.1 -> 153.0.3
+Date: Tue, 04 Aug 2026 00:39:42 +0000
+Message-ID: <548984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548983/commits/316526dba240be57963af0e55c747f9f682ff3a9
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548984
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added to `checkFlags` - `config_override` test introduced in `0.2.7` to skip
-Added `versionCheckHook`, `updateScript` and `changelog` attrs to `meta`
----
- pkgs/by-name/gi/git-metrics/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+https://www.firefox.com/en-US/firefox/153.0.3/releasenotes/
 
-diff --git a/pkgs/by-name/gi/git-metrics/package.nix b/pkgs/by-name/gi/git-metrics/package.nix
-index 1072b3574423..66609492f41e 100644
---- a/pkgs/by-name/gi/git-metrics/package.nix
-+++ b/pkgs/by-name/gi/git-metrics/package.nix
-@@ -5,20 +5,22 @@
-   gitMinimal,
-   rustPlatform,
-   openssl,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "git-metrics";
--  version = "0.2.6";
-+  version = "0.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "jdrouet";
-     repo = "git-metrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SdA/FpdrbC36Ny7aBpTUvFldbYXyajSqWGheaDPHYoE=";
-+    hash = "sha256-z34yzKHoTskIDPWl9LHy9dsXeNxwlI6kD73EzeSUrN0=";
-   };
- 
--  cargoHash = "sha256-e4CdpwoFl8leV5HJWkWBpvPrVrk+7vq49yTPkpeQ2Ng=";
-+  cargoHash = "sha256-7/1Jf3GJmEydTDVL3oGIKIkCHAMKJ8BE6PUmpWH0xcQ=";
- 
-   buildInputs = [
-     openssl
-@@ -38,10 +40,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=tests::display_diff::execute"
-     "--skip=tests::simple_use_case::execute::with_command_backend"
-     "--skip=tests::simple_use_case::execute::with_git2_backend"
-+    "--skip=tests::config_override"
-   ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
-     homepage = "https://github.com/jdrouet/git-metrics";
-+    changelog = "https://github.com/jdrouet/git-metrics/releases/tag/v${finalAttrs.version}";
-     description = "Git extension to be able to track metrics about your project, within the git repository";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/548984
+base-commit: cad39ce77bc7b048efe759b15ed10662d0d8e83e
