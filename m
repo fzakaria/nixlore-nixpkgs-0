@@ -1,43 +1,372 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] comfyui: 0.29.0 -> 0.30.1
-Date: Tue, 04 Aug 2026 23:47:45 +0000
-Message-ID: <549337.patch.c3f5e3f2a43b@nixpkgs.nixlore.dev>
-In-Reply-To: <549337@nixpkgs.nixlore.dev>
-References: <549337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] Migrate to stestrCheckHook
+Date: Tue, 04 Aug 2026 23:49:26 +0000
+Message-ID: <549305.c5185871945@nixpkgs.nixlore.dev>
+In-Reply-To: <549305@nixpkgs.nixlore.dev>
+References: <549305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549337/commits/c3f5e3f2a43b58770de1c11cd63eddf261e40f9d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549305#issuecomment-5185871945
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Comfy-Org/ComfyUI/compare/v0.29.0...v0.30.1
+## :x: `nixpkgs-review` result
 
-Changelog: https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.30.1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 549305`
+Commit: [`0c98b4eb6cf67f7888a4d24f1c1dd8a98203433b`](https://github.com/NixOS/nixpkgs/commit/0c98b4eb6cf67f7888a4d24f1c1dd8a98203433b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c98b4eb6cf67f7888a4d24f1c1dd8a98203433b..pull/549305/head))
+Merge: [`194ada73b28b74efe19afaca1201181ad09cf12e`](https://github.com/NixOS/nixpkgs/commit/194ada73b28b74efe19afaca1201181ad09cf12e)
+
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/30957814584/attempts/1
+
 ---
- pkgs/by-name/co/comfyui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:x: 3 packages failed to build:
 
-diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
-index c0a4ee63e466..4d2b79647d2d 100644
---- a/pkgs/by-name/co/comfyui/package.nix
-+++ b/pkgs/by-name/co/comfyui/package.nix
-@@ -74,7 +74,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "comfyui";
--  version = "0.29.0";
-+  version = "0.30.1";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -83,7 +83,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "Comfy-Org";
-     repo = "ComfyUI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sbIsVBHfs8aPPmNDklbrqPnz5ekQUguIPjGm2v2WTis=";
-+    hash = "sha256-z8bBKnW2iF8WXI3Ju6Ei+8YpOWqmbUgYiErKiVBBwEk=";
-   };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
+- jenkins-job-builder
+- python313Packages.jenkins-job-builder
+- python314Packages.jenkins-job-builder
+:white_check_mark: 106 packages built:
+
+- barbicanclient
+- bashate
+- glanceclient
+- heatclient
+- html5validator
+- ironicclient
+- kolla
+- magnumclient
+- manilaclient
+- mistralclient
+- neutronclient
+- nixpkgs-manual
+- openstackclient
+- openstackclient-full
+- prowler
+- python313Packages.aodhclient
+- python313Packages.hacking
+- python313Packages.keystoneauth1
+- python313Packages.openstacksdk
+- python313Packages.os-client-config
+- python313Packages.osc-lib
+- python313Packages.osc-placement
+- python313Packages.oslo-concurrency
+- python313Packages.oslo-config
+- python313Packages.oslo-context
+- python313Packages.oslo-db
+- python313Packages.oslo-i18n
+- python313Packages.oslo-log
+- python313Packages.oslo-metrics
+- python313Packages.oslo-serialization
+- python313Packages.oslo-utils
+- python313Packages.osprofiler
+- python313Packages.otcextensions
+- python313Packages.pyghmi
+- python313Packages.python-barbicanclient
+- python313Packages.python-cinderclient
+- python313Packages.python-designateclient
+- python313Packages.python-glanceclient
+- python313Packages.python-heatclient
+- python313Packages.python-ironicclient
+- python313Packages.python-jenkins
+- python313Packages.python-keystoneclient
+- python313Packages.python-magnumclient
+- python313Packages.python-manilaclient
+- python313Packages.python-mistralclient
+- python313Packages.python-neutronclient
+- python313Packages.python-novaclient
+- python313Packages.python-octaviaclient
+- python313Packages.python-openstackclient
+- python313Packages.python-swiftclient
+- python313Packages.python-troveclient
+- python313Packages.python-watcherclient
+- python313Packages.python-zaqarclient
+- python313Packages.python-zunclient
+- python313Packages.reno
+- python313Packages.stestrCheckHook
+- python313Packages.swift
+- python313Packages.tempest
+- python314Packages.aodhclient
+- python314Packages.hacking
+- python314Packages.keystoneauth1
+- python314Packages.openstacksdk
+- python314Packages.os-client-config
+- python314Packages.osc-lib
+- python314Packages.osc-placement
+- python314Packages.oslo-concurrency
+- python314Packages.oslo-config
+- python314Packages.oslo-context
+- python314Packages.oslo-db
+- python314Packages.oslo-i18n
+- python314Packages.oslo-log
+- python314Packages.oslo-metrics
+- python314Packages.oslo-serialization
+- python314Packages.oslo-utils
+- python314Packages.osprofiler
+- python314Packages.otcextensions
+- python314Packages.pyghmi
+- python314Packages.python-barbicanclient
+- python314Packages.python-cinderclient
+- python314Packages.python-designateclient
+- python314Packages.python-glanceclient
+- python314Packages.python-heatclient
+- python314Packages.python-ironicclient
+- python314Packages.python-jenkins
+- python314Packages.python-keystoneclient
+- python314Packages.python-magnumclient
+- python314Packages.python-manilaclient
+- python314Packages.python-mistralclient
+- python314Packages.python-neutronclient
+- python314Packages.python-novaclient
+- python314Packages.python-octaviaclient
+- python314Packages.python-openstackclient
+- python314Packages.python-swiftclient
+- python314Packages.python-troveclient
+- python314Packages.python-watcherclient
+- python314Packages.python-zaqarclient
+- python314Packages.python-zunclient
+- python314Packages.reno
+- python314Packages.stestrCheckHook
+- python314Packages.swift
+- python314Packages.tempest
+- reno
+- swiftclient
+- troveclient
+- watcherclient
+- zunclient
+
+---
+### `aarch64-linux`
+:x: 3 packages failed to build:
+
+- jenkins-job-builder
+- python313Packages.jenkins-job-builder
+- python314Packages.jenkins-job-builder
+:white_check_mark: 106 packages built:
+
+- barbicanclient
+- bashate
+- glanceclient
+- heatclient
+- html5validator
+- ironicclient
+- kolla
+- magnumclient
+- manilaclient
+- mistralclient
+- neutronclient
+- nixpkgs-manual
+- openstackclient
+- openstackclient-full
+- prowler
+- python313Packages.aodhclient
+- python313Packages.hacking
+- python313Packages.keystoneauth1
+- python313Packages.openstacksdk
+- python313Packages.os-client-config
+- python313Packages.osc-lib
+- python313Packages.osc-placement
+- python313Packages.oslo-concurrency
+- python313Packages.oslo-config
+- python313Packages.oslo-context
+- python313Packages.oslo-db
+- python313Packages.oslo-i18n
+- python313Packages.oslo-log
+- python313Packages.oslo-metrics
+- python313Packages.oslo-serialization
+- python313Packages.oslo-utils
+- python313Packages.osprofiler
+- python313Packages.otcextensions
+- python313Packages.pyghmi
+- python313Packages.python-barbicanclient
+- python313Packages.python-cinderclient
+- python313Packages.python-designateclient
+- python313Packages.python-glanceclient
+- python313Packages.python-heatclient
+- python313Packages.python-ironicclient
+- python313Packages.python-jenkins
+- python313Packages.python-keystoneclient
+- python313Packages.python-magnumclient
+- python313Packages.python-manilaclient
+- python313Packages.python-mistralclient
+- python313Packages.python-neutronclient
+- python313Packages.python-novaclient
+- python313Packages.python-octaviaclient
+- python313Packages.python-openstackclient
+- python313Packages.python-swiftclient
+- python313Packages.python-troveclient
+- python313Packages.python-watcherclient
+- python313Packages.python-zaqarclient
+- python313Packages.python-zunclient
+- python313Packages.reno
+- python313Packages.stestrCheckHook
+- python313Packages.swift
+- python313Packages.tempest
+- python314Packages.aodhclient
+- python314Packages.hacking
+- python314Packages.keystoneauth1
+- python314Packages.openstacksdk
+- python314Packages.os-client-config
+- python314Packages.osc-lib
+- python314Packages.osc-placement
+- python314Packages.oslo-concurrency
+- python314Packages.oslo-config
+- python314Packages.oslo-context
+- python314Packages.oslo-db
+- python314Packages.oslo-i18n
+- python314Packages.oslo-log
+- python314Packages.oslo-metrics
+- python314Packages.oslo-serialization
+- python314Packages.oslo-utils
+- python314Packages.osprofiler
+- python314Packages.otcextensions
+- python314Packages.pyghmi
+- python314Packages.python-barbicanclient
+- python314Packages.python-cinderclient
+- python314Packages.python-designateclient
+- python314Packages.python-glanceclient
+- python314Packages.python-heatclient
+- python314Packages.python-ironicclient
+- python314Packages.python-jenkins
+- python314Packages.python-keystoneclient
+- python314Packages.python-magnumclient
+- python314Packages.python-manilaclient
+- python314Packages.python-mistralclient
+- python314Packages.python-neutronclient
+- python314Packages.python-novaclient
+- python314Packages.python-octaviaclient
+- python314Packages.python-openstackclient
+- python314Packages.python-swiftclient
+- python314Packages.python-troveclient
+- python314Packages.python-watcherclient
+- python314Packages.python-zaqarclient
+- python314Packages.python-zunclient
+- python314Packages.reno
+- python314Packages.stestrCheckHook
+- python314Packages.swift
+- python314Packages.tempest
+- reno
+- swiftclient
+- troveclient
+- watcherclient
+- zunclient
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 5 packages failed to build:
+
+- jenkins-job-builder
+- python313Packages.jenkins-job-builder
+- python313Packages.swift
+- python314Packages.jenkins-job-builder
+- python314Packages.swift
+:white_check_mark: 104 packages built:
+
+- barbicanclient
+- bashate
+- glanceclient
+- heatclient
+- html5validator
+- ironicclient
+- kolla
+- magnumclient
+- manilaclient
+- mistralclient
+- neutronclient
+- nixpkgs-manual
+- openstackclient
+- openstackclient-full
+- prowler
+- python313Packages.aodhclient
+- python313Packages.hacking
+- python313Packages.keystoneauth1
+- python313Packages.openstacksdk
+- python313Packages.os-client-config
+- python313Packages.osc-lib
+- python313Packages.osc-placement
+- python313Packages.oslo-concurrency
+- python313Packages.oslo-config
+- python313Packages.oslo-context
+- python313Packages.oslo-db
+- python313Packages.oslo-i18n
+- python313Packages.oslo-log
+- python313Packages.oslo-metrics
+- python313Packages.oslo-serialization
+- python313Packages.oslo-utils
+- python313Packages.osprofiler
+- python313Packages.otcextensions
+- python313Packages.pyghmi
+- python313Packages.python-barbicanclient
+- python313Packages.python-cinderclient
+- python313Packages.python-designateclient
+- python313Packages.python-glanceclient
+- python313Packages.python-heatclient
+- python313Packages.python-ironicclient
+- python313Packages.python-jenkins
+- python313Packages.python-keystoneclient
+- python313Packages.python-magnumclient
+- python313Packages.python-manilaclient
+- python313Packages.python-mistralclient
+- python313Packages.python-neutronclient
+- python313Packages.python-novaclient
+- python313Packages.python-octaviaclient
+- python313Packages.python-openstackclient
+- python313Packages.python-swiftclient
+- python313Packages.python-troveclient
+- python313Packages.python-watcherclient
+- python313Packages.python-zaqarclient
+- python313Packages.python-zunclient
+- python313Packages.reno
+- python313Packages.stestrCheckHook
+- python313Packages.tempest
+- python314Packages.aodhclient
+- python314Packages.hacking
+- python314Packages.keystoneauth1
+- python314Packages.openstacksdk
+- python314Packages.os-client-config
+- python314Packages.osc-lib
+- python314Packages.osc-placement
+- python314Packages.oslo-concurrency
+- python314Packages.oslo-config
+- python314Packages.oslo-context
+- python314Packages.oslo-db
+- python314Packages.oslo-i18n
+- python314Packages.oslo-log
+- python314Packages.oslo-metrics
+- python314Packages.oslo-serialization
+- python314Packages.oslo-utils
+- python314Packages.osprofiler
+- python314Packages.otcextensions
+- python314Packages.pyghmi
+- python314Packages.python-barbicanclient
+- python314Packages.python-cinderclient
+- python314Packages.python-designateclient
+- python314Packages.python-glanceclient
+- python314Packages.python-heatclient
+- python314Packages.python-ironicclient
+- python314Packages.python-jenkins
+- python314Packages.python-keystoneclient
+- python314Packages.python-magnumclient
+- python314Packages.python-manilaclient
+- python314Packages.python-mistralclient
+- python314Packages.python-neutronclient
+- python314Packages.python-novaclient
+- python314Packages.python-octaviaclient
+- python314Packages.python-openstackclient
+- python314Packages.python-swiftclient
+- python314Packages.python-troveclient
+- python314Packages.python-watcherclient
+- python314Packages.python-zaqarclient
+- python314Packages.python-zunclient
+- python314Packages.reno
+- python314Packages.stestrCheckHook
+- python314Packages.tempest
+- reno
+- swiftclient
+- troveclient
+- watcherclient
+- zunclient
