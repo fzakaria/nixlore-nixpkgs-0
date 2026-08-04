@@ -1,42 +1,15 @@
-From: "temidaradev" <temidaradev@proton.me>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kopuz: 0.13.0 -> 0.14.0
-Date: Tue, 04 Aug 2026 17:00:59 +0000
-Message-ID: <549214.patch.e8e3116b6c0a@nixpkgs.nixlore.dev>
-In-Reply-To: <549214@nixpkgs.nixlore.dev>
-References: <549214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] erlang: 29.0.4 -> 29.0.5, 28.5.0.4 -> 28.5.0.5, 27.3.4.15 -> 27.3.4.16
+Date: Tue, 04 Aug 2026 17:03:37 +0000
+Message-ID: <549142.merged.1785863017@nixpkgs.nixlore.dev>
+In-Reply-To: <549142@nixpkgs.nixlore.dev>
+References: <549142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549214/commits/e8e3116b6c0ae9f727c80165d9fe84f6eee7fbb1
-X-GitHub-Login: temidaradev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549142
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kopuz/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ko/kopuz/package.nix b/pkgs/by-name/ko/kopuz/package.nix
-index a2d4b6927e62..94076e523df5 100644
---- a/pkgs/by-name/ko/kopuz/package.nix
-+++ b/pkgs/by-name/ko/kopuz/package.nix
-@@ -45,16 +45,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "kopuz";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "Kopuz-org";
-     repo = "kopuz";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-q8770ay1+z2twTOKZtcMD2AmQSHsfm6wrvb8wzq6z+4=";
-+    hash = "sha256-sqfI4v3J6GAMTQaB+UhnLlwpfBKFJq2JUl7fZMt1yxE=";
-   };
- 
--  cargoHash = "sha256-+snetG9lM3vYqcyzj37Y1rnNJ6Sw9miELCjRq+vB/hc=";
-+  cargoHash = "sha256-lu1PaWf02D0dK+IV+fIzIKNr8ORfkSHFnRhnPdXaueI=";
- 
-   env = {
-     RUSTY_V8_ARCHIVE = librustyV8;
+Merged into master as 0057d3b0a544fcfa6e45be815ea1b2a5f222782f.
