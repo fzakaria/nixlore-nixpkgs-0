@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] intel-npu-driver: 1.28.0 -> 1.35.0
-Date: Tue, 04 Aug 2026 12:57:34 +0000
-Message-ID: <549075.closed.1785848254@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2026 12:57:36 +0000
+Message-ID: <549075.reopened.1785848256@nixpkgs.nixlore.dev>
 In-Reply-To: <549075@nixpkgs.nixlore.dev>
 References: <549075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
