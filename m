@@ -1,15 +1,44 @@
-From: "jakub-pravda" <jakub-pravda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] questdb: 9.3.5 -> 9.4.3
-Date: Tue, 04 Aug 2026 07:11:27 +0000
-Message-ID: <521583.c5175758920@nixpkgs.nixlore.dev>
-In-Reply-To: <521583@nixpkgs.nixlore.dev>
-References: <521583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aurulent-sans: migration to installFonts
+Date: Tue, 04 Aug 2026 07:23:25 +0000
+Message-ID: <521735.c5175861181@nixpkgs.nixlore.dev>
+In-Reply-To: <521735@nixpkgs.nixlore.dev>
+References: <521735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521583#issuecomment-5175758920
-X-GitHub-Login: jakub-pravda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521735#issuecomment-5175861181
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed, JVM upgrade needed - fixed by #548681
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 521735 --package python313Packages.transformers --package python314Packages.transformers`
+Commit: `46e0f09353a6469ddabbde888f449fcb105622cd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.transformers
+- python314Packages.transformers
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.transformers
+- python314Packages.transformers
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.transformers
+- python314Packages.transformers
