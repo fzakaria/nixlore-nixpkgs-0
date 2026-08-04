@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stasis: 1.4.0 -> 1.4.1
-Date: Tue, 04 Aug 2026 19:52:36 +0000
-Message-ID: <549047.merged.1785873156@nixpkgs.nixlore.dev>
-In-Reply-To: <549047@nixpkgs.nixlore.dev>
-References: <549047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-gei: 1.30.3 -> 1.31.0
+Date: Tue, 04 Aug 2026 19:57:56 +0000
+Message-ID: <548995.merged.1785873476@nixpkgs.nixlore.dev>
+In-Reply-To: <548995@nixpkgs.nixlore.dev>
+References: <548995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548995
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8374fd498dd317e17e3258748532cd0a24054650.
+Merged into master as 06066074cf7a360b238287a5838397532d18f196.
