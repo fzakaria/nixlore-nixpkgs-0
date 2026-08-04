@@ -1,62 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reka: init at 0-unstable-2026-08-16
-Date: Tue, 04 Aug 2026 07:40:29 +0000
-Message-ID: <549046.c5176024905@nixpkgs.nixlore.dev>
-In-Reply-To: <549046@nixpkgs.nixlore.dev>
-References: <549046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] powerdns-admin: 0.4.2 -> 0.6.1
+Date: Tue, 04 Aug 2026 07:45:10 +0000
+Message-ID: <549053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549046#issuecomment-5176024905
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549053
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff : https://github.com/PowerDNS-Admin/PowerDNS-Admin/compare/v0.4.2...v0.6.1
+Changelog :
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+- https://github.com/PowerDNS-Admin/PowerDNS-Admin/releases/tag/v0.5.1
+- https://github.com/PowerDNS-Admin/PowerDNS-Admin/releases/tag/v0.6.0
+- https://github.com/PowerDNS-Admin/PowerDNS-Admin/releases/tag/v0.6.1
 
-Command: `nixpkgs-review pr 549046`
-Commit: [`83d0a41f756641da45bb689c46a8c468ac17df1b`](https://github.com/NixOS/nixpkgs/commit/83d0a41f756641da45bb689c46a8c468ac17df1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83d0a41f756641da45bb689c46a8c468ac17df1b..pull/549046/head))
-Merge: [`cc84f1be022be4557b887badb3183c9e191e3110`](https://github.com/NixOS/nixpkgs/commit/cc84f1be022be4557b887badb3183c9e191e3110)
+## Things done
 
-Triggered by @yzhou216 (50000936)
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/30887251364/attempts/2
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/i5i49x05gj3wy4d881danll6vdmc82xd-reka-0-unstable-2026-04-19
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/3q2n9b3vl0gwhszjaw9hl3z1l0jiac3w-reka-0-unstable-2026-04-19
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- reka
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- reka
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/549053
+base-commit: 1f5a62ea007185cc75f0596668d6824a052f06ed
