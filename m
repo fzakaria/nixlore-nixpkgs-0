@@ -1,19 +1,19 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "olillin" <olillin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/asusd: restore declarative configs on restart
-Date: Tue, 04 Aug 2026 14:27:25 +0000
-Message-ID: <548037.c5180448266@nixpkgs.nixlore.dev>
-In-Reply-To: <548037@nixpkgs.nixlore.dev>
-References: <548037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 29.37.0 -> 30.4.0
+Date: Tue, 04 Aug 2026 14:39:56 +0000
+Message-ID: <547845.r4855733275@nixpkgs.nixlore.dev>
+In-Reply-To: <547845@nixpkgs.nixlore.dev>
+References: <547845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548037#issuecomment-5180448266
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547845#pullrequestreview-4855733275
+X-GitHub-Login: olillin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1. What if make it optional?
-> 
->     2. I don't think the daemon should have write-access to the config; feels like an nix module anti-pattern to allow this behavior
+Approved.
 
-option with default to true should be fine, and if the tries to modify these files we can always just turn the toggle off.
+Looks good! I noticed that upstream released a new version (30.5.0, edit: now 30.6.1) but I think it is better to get this merged and let the automatic update get it as upstream creates releases very frequently.
+
+Reviewed-by: olillin <olillin@users.noreply.github.com>
