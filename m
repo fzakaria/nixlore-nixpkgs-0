@@ -1,27 +1,36 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
-Date: Tue, 04 Aug 2026 18:45:30 +0000
-Message-ID: <548837.rc3715274093@nixpkgs.nixlore.dev>
-In-Reply-To: <548837.rc3706630397@nixpkgs.nixlore.dev>
-References: <548837@nixpkgs.nixlore.dev> <548837.rc3706630397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.python-crontab: modernize
+Date: Tue, 04 Aug 2026 19:15:02 +0000
+Message-ID: <548699.c5183521698@nixpkgs.nixlore.dev>
+In-Reply-To: <548699@nixpkgs.nixlore.dev>
+References: <548699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#discussion_r3715274093
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548699#issuecomment-5183521698
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sstorytime/package.nix b/pkgs/by-name/ss/sstorytime/package.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +    repo = "SSTorytime";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-pw4uC91lqdRI3RP5c3lsfHDtf9KhTeGEV5I19RArWJE=";
-> +  };
-> +
-> +  vendorHash = "sha256-lei5IG02QYSigHmLArlE7huDFVGoVMkw8DTEQeJWFX0=";
-> +
-> +  patches = [
+## `nixpkgs-review` result
 
-I removed the patch as I am working on upstreaming some fixes
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548699`
+Commit: `2992797be02116f959f8510b140b011378e178db`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- devtoolbox
+- froide
+- froide-govplan
+- python313Packages.celery-redbeat
+- python313Packages.django-celery-beat
+- python313Packages.python-crontab
+- python314Packages.celery-redbeat
+- python314Packages.django-celery-beat
+- python314Packages.python-crontab
+- weblate
