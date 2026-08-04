@@ -1,15 +1,24 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cntr: 2.0.0 -> 2.1.0
-Date: Tue, 04 Aug 2026 07:17:15 +0000
-Message-ID: <548453.c5175808018@nixpkgs.nixlore.dev>
-In-Reply-To: <548453@nixpkgs.nixlore.dev>
-References: <548453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulsemeeter: 2.1.1 -> 2.2.0
+Date: Tue, 04 Aug 2026 07:48:44 +0000
+Message-ID: <548310.c5176108383@nixpkgs.nixlore.dev>
+In-Reply-To: <548310@nixpkgs.nixlore.dev>
+References: <548310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548453#issuecomment-5175808018
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548310#issuecomment-5176108383
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works, but the test failure seems odd. I'm debugging it locally, but `result` seems to evaluate to nothing? Did the behaviour of `exec` change?
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-548310-to-release-26.05 origin/release-26.05
+cd .worktree/backport-548310-to-release-26.05
+git switch --create backport-548310-to-release-26.05
+git cherry-pick -x f91a88e0fc8d711e1a8f5855a238609e06bc09ad
+```
