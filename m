@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-cl: avoid empty path segments in prefixed env variables
-Date: Tue, 04 Aug 2026 19:07:16 +0000
-Message-ID: <545580.c5183445805@nixpkgs.nixlore.dev>
-In-Reply-To: <545580@nixpkgs.nixlore.dev>
-References: <545580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kepler: switch to finalAttrs, unstable-2023-07-1->1.0.1
+Date: Tue, 04 Aug 2026 19:12:02 +0000
+Message-ID: <545801.c5183491918@nixpkgs.nixlore.dev>
+In-Reply-To: <545801@nixpkgs.nixlore.dev>
+References: <545801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545580#issuecomment-5183445805
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545801#issuecomment-5183491918
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #549258
+* https://github.com/NixOS/nixpkgs/pull/546036
