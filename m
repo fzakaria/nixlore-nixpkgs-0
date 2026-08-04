@@ -1,49 +1,46 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.strict-rfc3339: migrate to pyproject
-Date: Tue, 04 Aug 2026 21:24:13 +0000
-Message-ID: <549300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.strict-rfc3339: migrate to pyproject
+Date: Tue, 04 Aug 2026 21:24:14 +0000
+Message-ID: <549300.patch.3dec74c68dae@nixpkgs.nixlore.dev>
+In-Reply-To: <549300@nixpkgs.nixlore.dev>
+References: <549300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549300/commits/3dec74c68dae24ed05a9a5d89eef71aea0696d5c
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- #515974
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549300
-base-commit: 52bbd5511789bb225cf383e2c4ace16a464830ec
+ pkgs/development/python-modules/strict-rfc3339/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/strict-rfc3339/default.nix b/pkgs/development/python-modules/strict-rfc3339/default.nix
+index 87364e77ac4a..467b09a20cb9 100644
+--- a/pkgs/development/python-modules/strict-rfc3339/default.nix
++++ b/pkgs/development/python-modules/strict-rfc3339/default.nix
+@@ -2,18 +2,22 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "strict-rfc3339";
+   version = "0.7";
+-  format = "setuptools";
++
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-XK0Xvt/Dr1ezmdsP7TJ3Hxj8VLvZF+hVRgiGB6xeEnc=";
+   };
+ 
++  build-system = [ setuptools ];
++
+   doCheck = false;
+ 
+   meta = {
