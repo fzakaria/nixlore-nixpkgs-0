@@ -1,33 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django_6: 6.0.7 -> 6.0.8
-Date: Tue, 04 Aug 2026 18:50:13 +0000
-Message-ID: <549202.c5183269658@nixpkgs.nixlore.dev>
-In-Reply-To: <549202@nixpkgs.nixlore.dev>
-References: <549202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 26.7.9 -> 26.8.0
+Date: Tue, 04 Aug 2026 18:51:24 +0000
+Message-ID: <549219.c5183281517@nixpkgs.nixlore.dev>
+In-Reply-To: <549219@nixpkgs.nixlore.dev>
+References: <549219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549202#issuecomment-5183269658
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549219#issuecomment-5183281517
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@pbek wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 549202`
-Commit: `9f3786284c5c028e7f8b3f2ea74d9b2ea343fd9c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- glitchtip
-- healthchecks
-- linkding
-- pretalx
-- python313Packages.django_6
-- python314Packages.django_6
-- weblate
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
