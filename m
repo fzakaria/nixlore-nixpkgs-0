@@ -1,52 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxlint: 1.76.0 -> 1.77.0
-Date: Tue, 04 Aug 2026 07:40:22 +0000
-Message-ID: <549052.patch.e9b7ea1f9b0d@nixpkgs.nixlore.dev>
-In-Reply-To: <549052@nixpkgs.nixlore.dev>
-References: <549052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reka: init at 0-unstable-2026-08-16
+Date: Tue, 04 Aug 2026 07:40:29 +0000
+Message-ID: <549046.c5176024905@nixpkgs.nixlore.dev>
+In-Reply-To: <549046@nixpkgs.nixlore.dev>
+References: <549046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549052/commits/e9b7ea1f9b0d909577b58f36e36712e8094885dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549046#issuecomment-5176024905
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ox/oxlint/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ox/oxlint/package.nix b/pkgs/by-name/ox/oxlint/package.nix
-index 2647a436ec1b..5fb41d4fcdf6 100644
---- a/pkgs/by-name/ox/oxlint/package.nix
-+++ b/pkgs/by-name/ox/oxlint/package.nix
-@@ -23,25 +23,25 @@
- # runs without an external linter, which leaves `jsPlugins` configs inert.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "oxlint";
--  version = "1.76.0";
-+  version = "1.77.0";
- 
-   src = fetchFromGitHub {
-     owner = "oxc-project";
-     repo = "oxc";
-     tag = "oxlint_v${finalAttrs.version}";
--    hash = "sha256-uXkAD4+B8ghUbti1ts1RO+Jc0wQlpovl6+JzZA1JaRk=";
-+    hash = "sha256-9l0E4S7xx5UkaPY06Qy21maJiWnwzNAlg/oJDZThqi4=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-eZAJdMDC09nE9n2Arh72ZZUQjmMFdA68rPCmH2tSx2w=";
-+    hash = "sha256-AJHfTJe1oyflsjqx128FfZJlqVH1hX2ityAoR9E3rXM=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-WZ4eYwQNeDF55ax3mW5swKafCDeYG5rWPPzJk5f+H1k=";
-+    hash = "sha256-CjhQyPY9Bsj8g+tVVqfd5i/wKDSeU+geEssEzDsSi1A=";
-   };
- 
-   dontUseCmakeConfigure = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 549046`
+Commit: [`83d0a41f756641da45bb689c46a8c468ac17df1b`](https://github.com/NixOS/nixpkgs/commit/83d0a41f756641da45bb689c46a8c468ac17df1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83d0a41f756641da45bb689c46a8c468ac17df1b..pull/549046/head))
+Merge: [`cc84f1be022be4557b887badb3183c9e191e3110`](https://github.com/NixOS/nixpkgs/commit/cc84f1be022be4557b887badb3183c9e191e3110)
+
+Triggered by @yzhou216 (50000936)
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/30887251364/attempts/2
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/i5i49x05gj3wy4d881danll6vdmc82xd-reka-0-unstable-2026-04-19
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/3q2n9b3vl0gwhszjaw9hl3z1l0jiac3w-reka-0-unstable-2026-04-19
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- reka
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- reka
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
