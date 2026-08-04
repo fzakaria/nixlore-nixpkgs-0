@@ -1,40 +1,37 @@
-From: "Christopher Crouse" <mail@amz-x.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-files: 7.3.1 -> 7.3.2
-Date: Tue, 04 Aug 2026 06:38:01 +0000
-Message-ID: <549040.patch.4adc464000d7@nixpkgs.nixlore.dev>
-In-Reply-To: <549040@nixpkgs.nixlore.dev>
-References: <549040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.copilot-lua: reuse packaged copilot-language-server
+Date: Tue, 04 Aug 2026 06:40:24 +0000
+Message-ID: <549038.c5175501183@nixpkgs.nixlore.dev>
+In-Reply-To: <549038@nixpkgs.nixlore.dev>
+References: <549038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549040/commits/4adc464000d72c3ae8419130632919d3b2ba38ef
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549038#issuecomment-5175501183
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/pantheon/apps/elementary-files/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-index 694e96d6814f..4371f554ee14 100644
---- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-@@ -27,7 +27,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-files";
--  version = "7.3.1";
-+  version = "7.3.2";
- 
-   outputs = [
-     "out"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = "files";
-     rev = version;
--    hash = "sha256-53JzGLlRIeRVq54/YbZd24M8DiS2LuTvgC3/0pRrja4=";
-+    hash = "sha256-DFW2C9Uoa9RIqP7DoskEK0X0RQxb0nYe85xsgogOaKs=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 549038`
+Commit: [`5d0c51546478269376bbbf47414b3020fb31fa1c`](https://github.com/NixOS/nixpkgs/commit/5d0c51546478269376bbbf47414b3020fb31fa1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d0c51546478269376bbbf47414b3020fb31fa1c..pull/549038/head))
+Merge: [`6f25526dac88e3fedb2569e8970ab7fe97225a97`](https://github.com/NixOS/nixpkgs/commit/6f25526dac88e3fedb2569e8970ab7fe97225a97)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/30884529149/attempts/1
+
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
