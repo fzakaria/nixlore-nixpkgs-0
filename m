@@ -1,49 +1,51 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.txdbus: modernize
-Date: Tue, 04 Aug 2026 16:09:54 +0000
-Message-ID: <549196.patch.b7b7bc604059@nixpkgs.nixlore.dev>
-In-Reply-To: <549196@nixpkgs.nixlore.dev>
-References: <549196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tmb: migrate to pyproject
+Date: Tue, 04 Aug 2026 16:10:09 +0000
+Message-ID: <549188.c5181653148@nixpkgs.nixlore.dev>
+In-Reply-To: <549188@nixpkgs.nixlore.dev>
+References: <549188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549196/commits/b7b7bc60405992a66d7438e57d88d8d7d776eff4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549188#issuecomment-5181653148
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/txdbus/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/txdbus/default.nix b/pkgs/development/python-modules/txdbus/default.nix
-index 4f63c373c569..9271bfda2133 100644
---- a/pkgs/development/python-modules/txdbus/default.nix
-+++ b/pkgs/development/python-modules/txdbus/default.nix
-@@ -7,14 +7,17 @@
-   twisted,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "txdbus";
-   version = "1.1.2";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "8375a5fb68a12054f0def91af800c821fb2232949337756ed975f88d8ea2bc97";
-+    pname = "txdbus";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-g3Wl+2ihIFTw3vka+ADIIfsiMpSTN3Vu2XX4jY6ivJc=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -32,4 +35,4 @@ buildPythonPackage rec {
-     platforms = lib.platforms.linux;
-     maintainers = [ ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 549188`
+Commit: [`fccaa3415ec41fcad485b0cbfdaf304e5bea5e9d`](https://github.com/NixOS/nixpkgs/commit/fccaa3415ec41fcad485b0cbfdaf304e5bea5e9d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fccaa3415ec41fcad485b0cbfdaf304e5bea5e9d..pull/549188/head))
+Merge: [`fc533f7e9804a88a88e8cbc685e89b7cc869a535`](https://github.com/NixOS/nixpkgs/commit/fc533f7e9804a88a88e8cbc685e89b7cc869a535)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/30927342034/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tmb
+- python314Packages.tmb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tmb
+- python314Packages.tmb
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tmb
+- python314Packages.tmb
