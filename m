@@ -1,36 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/72] reqable: 3.2.10 -> 3.2.16
-Date: Tue, 04 Aug 2026 04:13:01 +0000
-Message-ID: <549021.patch.288887a20afd@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/72] atop: 2.12.1 -> 2.13.0
+Date: Tue, 04 Aug 2026 04:13:02 +0000
+Message-ID: <549021.patch.db6568dfd814@nixpkgs.nixlore.dev>
 In-Reply-To: <549021@nixpkgs.nixlore.dev>
 References: <549021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/288887a20afd9bc518be524faf9a62c6a58a2b1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/db6568dfd8141963f46d8e125eade0c8fa256133
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/reqable/package.nix | 4 ++--
+ pkgs/by-name/at/atop/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/re/reqable/package.nix b/pkgs/by-name/re/reqable/package.nix
-index a50b69ba9f4a..fd9e675f9912 100644
---- a/pkgs/by-name/re/reqable/package.nix
-+++ b/pkgs/by-name/re/reqable/package.nix
-@@ -28,11 +28,11 @@
+diff --git a/pkgs/by-name/at/atop/package.nix b/pkgs/by-name/at/atop/package.nix
+index 0463c91245ea..f5dcfc82c50b 100644
+--- a/pkgs/by-name/at/atop/package.nix
++++ b/pkgs/by-name/at/atop/package.nix
+@@ -16,11 +16,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "reqable";
--  version = "3.2.10";
-+  version = "3.2.16";
+   pname = "atop";
+-  version = "2.12.1";
++  version = "2.13.0";
  
    src = fetchurl {
-     url = "https://github.com/reqable/reqable-app/releases/download/${finalAttrs.version}/reqable-app-linux-x86_64.deb";
--    hash = "sha256-IojbkSAQK7eL2dR6ZqXXBCs/TWpEeB/SGYbuN70Ecnw=";
-+    hash = "sha256-E9bVx3BcHOY9Vq7ZyH3UsIRG3NWWXkRIbW9Zvy9lTQo=";
+     url = "https://www.atoptool.nl/download/atop-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-T9vmfF36+JQFY54YWZ9OrneXgHP/pU88eMNoq1S9EvY=";
++    hash = "sha256-6hgvhMn1LKki5a9PF9/5f/QkQApPL5I5Mxemr2bmqHQ=";
    };
  
    nativeBuildInputs = [
