@@ -1,31 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgs/README: explain better why to use a `passthru.updateScript`
-Date: Tue, 04 Aug 2026 22:42:11 +0000
-Message-ID: <545903.rc3716684107@nixpkgs.nixlore.dev>
-In-Reply-To: <545903.rc3685831489@nixpkgs.nixlore.dev>
-References: <545903@nixpkgs.nixlore.dev> <545903.rc3685831489@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2026 22:44:44 +0000
+Message-ID: <545903.rc3716695300@nixpkgs.nixlore.dev>
+In-Reply-To: <545903.rc3700519994@nixpkgs.nixlore.dev>
+References: <545903@nixpkgs.nixlore.dev> <545903.rc3700519994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545903#discussion_r3716684107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545903#discussion_r3716695300
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -913,131 +913,127 @@ stdenv.mkDerivation {
+> @@ -913,107 +913,210 @@ stdenv.mkDerivation {
 > [...]
->  ### How are update scripts executed?
+> +- `commitBody` (optional) – a string with extra content to be appended to the default commit message (useful for adding changelog links)
+> +- `commitMessage` (optional) – a string to use instead of the default commit message
 >  
-> -Update scripts are to be invoked by the [automatic package update script](../maintainers/scripts/update.nix).
-> +Update scripts can be invoked by:
-> +
-> +- The [automatic package update script](../maintainers/scripts/update.nix).
-> +- `nixpkgs-update` iterating Nixpkgs continuously.
-> +- [`nix-update`](https://github.com/Mic92/nix-update) when used with the `--use-update-script` flag.
+> -    A string containing the canonical attribute path for the package.
+> +If the returned list contains exactly one object (e.g. `[{}]`), all values are optional and will be determined automatically.
+>  
+> -    If present, it will be passed to the update script instead of the attribute path on which the package was discovered during Nixpkgs traversal.
+> +### General Purpose Update Scripts
 
-> I still do not see why we should mention `nixpkgs-update` and `nix-update` here because none of 4 points in my first comment is addressed. (Yes, I have seen your updated diff.)
-> 
-> I suggest we postpone the not-very-related addition to a future PR to not slow down the merge of this PR.
+> We should also document [update script combinators](https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/combinators.nix?rgh-link-date=2026-08-02T22%3A57%3A00Z), maybe in a future PR.
 
-I think it is related, but I'm ready to not insist on it. Reverted this diff.
+I added a placeholder header for it.
