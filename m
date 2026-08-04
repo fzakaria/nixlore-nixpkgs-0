@@ -1,27 +1,22 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dracula-theme: reinstate at 4.0.0-unstable
-Date: Tue, 04 Aug 2026 18:00:03 +0000
-Message-ID: <548380.rc3714983066@nixpkgs.nixlore.dev>
-In-Reply-To: <548380.rc3699495915@nixpkgs.nixlore.dev>
-References: <548380@nixpkgs.nixlore.dev> <548380.rc3699495915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] calls: 49.1.1 -> 50.0
+Date: Tue, 04 Aug 2026 18:05:43 +0000
+Message-ID: <548412.r4857469161@nixpkgs.nixlore.dev>
+In-Reply-To: <548412@nixpkgs.nixlore.dev>
+References: <548412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548380#discussion_r3714983066
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548412#pullrequestreview-4857469161
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/dracula-theme/package.nix b/pkgs/by-name/dr/dracula-theme/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +let
-> +  themeName = "Dracula";
-> +  version = "4.0.0-unstable-2026-03-01";
-> +in
-> +stdenvNoCC.mkDerivation {
-> +  pname = "dracula-theme";
-> +  inherit version;
-> +
+Approved.
 
-Thanks, didn't know about these options
+- Diff LGTM
+- Verified that the package builds on `x86_64-linux`
+- Verified basic functionality of the app (GUI opens, contacts are imported; I haven't tested actual calls) on `x86_64-linux`
+- Verified that the update script correctly updates from 49.1.1 to 50.0 on `x86_64-linux`
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
