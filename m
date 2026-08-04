@@ -1,10 +1,12 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-call: 0.22.0 -> 0.23.0
-Date: Tue, 04 Aug 2026 12:58:31 +0000
-Message-ID: <549133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-call: 0.22.0 -> 0.23.0
+Date: Tue, 04 Aug 2026 12:58:32 +0000
+Message-ID: <549133.patch.e9f70d4a8e8c@nixpkgs.nixlore.dev>
+In-Reply-To: <549133@nixpkgs.nixlore.dev>
+References: <549133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549133/commits/e9f70d4a8e8c718123f1d8762deb40bd0fd07579
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/element-hq/element-call/compare/v0.22.0...v0.23.0
 
 Changelog: https://github.com/element-hq/element-call/releases/tag/v0.23.0
-
-No matrix-js-sdk update, or even a lockfile change in this one.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549133
-base-commit: 6a6cd0cc60f12b867bb44573eb866d3034545093
+ pkgs/by-name/el/element-call/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
+index cf9948d4d585..98160025af33 100644
+--- a/pkgs/by-name/el/element-call/package.nix
++++ b/pkgs/by-name/el/element-call/package.nix
+@@ -58,13 +58,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "element-call";
+-  version = "0.22.0";
++  version = "0.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "element-call";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nYW7KOz6lDWvgXTYrVQmpwo3uGqSCMnC3nU2kBgUnlA=";
++    hash = "sha256-xDhU8y480MXZ9Zo5C6b7ykL73D9faouI95df0CEMaBM=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
