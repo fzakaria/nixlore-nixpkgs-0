@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pipewire: fix build without systemd
-Date: Tue, 04 Aug 2026 14:27:01 +0000
-Message-ID: <549160.closed.1785853621@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2026 14:27:03 +0000
+Message-ID: <549160.reopened.1785853623@nixpkgs.nixlore.dev>
 In-Reply-To: <549160@nixpkgs.nixlore.dev>
 References: <549160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
