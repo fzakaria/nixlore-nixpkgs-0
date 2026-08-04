@@ -1,30 +1,19 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] babeldoc: enable __structuredAttrs
-Date: Tue, 04 Aug 2026 07:52:47 +0000
-Message-ID: <549055.patch.ba45d8e24259@nixpkgs.nixlore.dev>
-In-Reply-To: <549055@nixpkgs.nixlore.dev>
-References: <549055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.36.2 -> 1.36.3
+Date: Tue, 04 Aug 2026 07:55:02 +0000
+Message-ID: <549054.r4851919583@nixpkgs.nixlore.dev>
+In-Reply-To: <549054@nixpkgs.nixlore.dev>
+References: <549054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549055/commits/ba45d8e24259d45184c76aa2fea75e10df0315e1
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549054#pullrequestreview-4851919583
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/babeldoc/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/ba/babeldoc/package.nix b/pkgs/by-name/ba/babeldoc/package.nix
-index fc003ca6e1ba..0d79adbe14cd 100644
---- a/pkgs/by-name/ba/babeldoc/package.nix
-+++ b/pkgs/by-name/ba/babeldoc/package.nix
-@@ -12,6 +12,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "babeldoc";
-   version = "0.6.4";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "funstory-ai";
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
