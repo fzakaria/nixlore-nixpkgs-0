@@ -1,135 +1,90 @@
-From: "Euclid Projects" <e.hasanov.250194@gmail.com>
+From: "euclidprojects" <euclidprojects@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] Add full ISO and SquashFS verification
-Date: Tue, 04 Aug 2026 03:14:42 +0000
-Message-ID: <549013.patch.379fce81edcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] Refactor Euclid Linux 3D to Budgie+Compiz Architecture
+Date: Tue, 04 Aug 2026 03:14:43 +0000
+Message-ID: <549013.patch.e595e831a2aa@nixpkgs.nixlore.dev>
 In-Reply-To: <549013@nixpkgs.nixlore.dev>
 References: <549013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549013/commits/379fce81edcdfa8a1e85457a1e25c65fb96865e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549013/commits/e595e831a2aacb68ca0939affdc64d44bcfc575a
 X-GitHub-Login: euclidprojects
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enhanced ISO verification process with thorough checks for ISO and embedded SquashFS image. Updated artifact handling and size verification.
----
- .github/workflows/iso.yml | 84 ++++++++++++++++++++++++++++++++++++---
- 1 file changed, 79 insertions(+), 5 deletions(-)
+- Completely removed all references and modules for Lumina, MATE, and Plasma desktop environments.
+- Implemented `euclid-budgie-compiz` customized X11 desktop session using Budgie Desktop explicitly wrapping Compiz.
+- Packaged and integrated the Compiz Reloaded ecosystem into the ISO.
+- Added a Unity-style Budgie layout default configuration (vertical left dock, top panel) utilizing dconf profiles.
+- Integrated a customized Euclid-3D Icon Theme derived from the official logo in multiple sizes.
+- Rebranded the installation to "Euclid Linux 3D Budgie+Compiz" throughout the system (os-release, Welcome app).
+- Converted old stub smoke test to an actual Nix evaluation/closure checking script.
 
-diff --git a/.github/workflows/iso.yml b/.github/workflows/iso.yml
-index 91fb44c350e9..ea4f7582e562 100644
---- a/.github/workflows/iso.yml
-+++ b/.github/workflows/iso.yml
-@@ -37,17 +37,77 @@ jobs:
-             --extra-experimental-features "nix-command flakes" \
-             --print-build-logs
- 
--      - name: Verify ISO
-+      - name: Verify ISO thoroughly
-+        shell: bash
-         run: |
--          find result/iso -maxdepth 1 -type f -print
-+          set -euo pipefail
- 
--          if ! find result/iso -maxdepth 1 -type f -name "*.iso" | grep -q .; then
-+          iso_file="$(find -L result/iso -maxdepth 1 -type f -name '*.iso' -print -quit)"
-+
-+          if [ -z "$iso_file" ]; then
-             echo "ERROR: No ISO file was generated."
-             exit 1
-           fi
- 
-+          echo "Found ISO: $iso_file"
-+          echo "ISO information:"
-+          ls -lh "$iso_file"
-+          stat "$iso_file"
-+          sha256sum "$iso_file"
-+          file "$iso_file"
-+
-+          nix shell \
-+            nixpkgs#xorriso \
-+            nixpkgs#p7zip \
-+            nixpkgs#squashfsTools \
-+            --extra-experimental-features "nix-command flakes" \
-+            --command bash -euo pipefail -c '
-+              ISO="$1"
-+              WORK="$(mktemp -d)"
-+
-+              cleanup() {
-+                rm -rf "$WORK"
-+              }
-+
-+              trap cleanup EXIT
-+
-+              echo "Checking ISO filesystem..."
-+              xorriso -indev "$ISO" -check_media --
-+
-+              echo "Testing ISO archive structure..."
-+              7z t "$ISO"
-+
-+              echo "Extracting ISO contents..."
-+              mkdir -p "$WORK/iso"
-+              7z x "$ISO" -o"$WORK/iso"
-+
-+              SQUASHFS="$(find "$WORK/iso" -type f \
-+                \( -name "*.squashfs" -o -name "nix-store.squashfs" \) \
-+                -print -quit)"
-+
-+              if [ -z "$SQUASHFS" ]; then
-+                echo "ERROR: Embedded SquashFS image was not found."
-+                find "$WORK/iso" -maxdepth 4 -type f -print
-+                exit 1
-+              fi
-+
-+              echo "Found SquashFS: $SQUASHFS"
-+              ls -lh "$SQUASHFS"
-+
-+              echo "Checking SquashFS metadata..."
-+              unsquashfs -s "$SQUASHFS"
-+
-+              echo "Listing SquashFS contents..."
-+              unsquashfs -ll "$SQUASHFS" > /dev/null
-+
-+              echo "ISO and embedded SquashFS passed verification."
-+            ' bash "$iso_file"
-+
-       - name: Prepare ISO artifact
-+        shell: bash
-         run: |
-+          set -euo pipefail
-+
-           rm -rf artifact
-           mkdir -p artifact
- 
-@@ -60,10 +120,23 @@ jobs:
- 
-           echo "Found ISO: $iso_file"
- 
--          cp -L "$iso_file" artifact/
-+          cp -L "$iso_file" artifact/euclid-linux-3d.iso
-+
-+          original_size="$(stat -c '%s' "$iso_file")"
-+          copied_size="$(stat -c '%s' artifact/euclid-linux-3d.iso)"
-+
-+          echo "Original size: $original_size bytes"
-+          echo "Copied size:   $copied_size bytes"
-+
-+          if [ "$original_size" != "$copied_size" ]; then
-+            echo "ERROR: Artifact copy has a different size."
-+            exit 1
-+          fi
-+
-+          cmp "$iso_file" artifact/euclid-linux-3d.iso
- 
-           cd artifact
--          sha256sum *.iso > SHA256SUMS
-+          sha256sum euclid-linux-3d.iso > SHA256SUMS
-           cat SHA256SUMS
- 
-       - name: Upload ISO
-@@ -73,3 +146,4 @@ jobs:
-           path: euclid-linux-3d/artifact/
-           if-no-files-found: error
-           retention-days: 30
-+          compression-level: 0
+Co-authored-by: euclidprojects <305047773+euclidprojects@users.noreply.github.com>
+---
+ euclid-linux-3d/.gitignore                    |   1 +
+ .../assets/branding/euclid-linux-3d-logo.png  | Bin 0 -> 1344067 bytes
+ euclid-linux-3d/closure.txt                   |   0
+ euclid-linux-3d/docs/DESKTOP-ARCHITECTURE.md  |   3 +
+ euclid-linux-3d/docs/DESKTOP-FLAVORS.md       |   1 -
+ euclid-linux-3d/flake.nix                     |   5 +-
+ euclid-linux-3d/modules/branding/default.nix  |  20 +++++
+ .../modules/desktop/budgie-config.nix         |  56 +++++++++++++
+ euclid-linux-3d/modules/desktop/budgie.nix    |  33 ++++++++
+ euclid-linux-3d/modules/desktop/lumina.nix    |  29 -------
+ euclid-linux-3d/modules/desktop/mate.nix      |  29 -------
+ euclid-linux-3d/modules/desktop/plasma.nix    |  30 -------
+ euclid-linux-3d/overlays/default.nix          |   7 +-
+ euclid-linux-3d/overlays/lumina.nix           |   8 --
+ .../packages/euclid-icon-theme/default.nix    |  77 ++++++++++++++----
+ .../packages/euclid-wallpapers/default.nix    |   6 +-
+ .../packages/euclid-welcome/default.nix       |  34 ++++----
+ euclid-linux-3d/profiles/budgie-compiz.nix    |  12 +++
+ euclid-linux-3d/profiles/lumina-compiz.nix    |   5 --
+ euclid-linux-3d/profiles/mate-compiz.nix      |   5 --
+ euclid-linux-3d/profiles/plasma.nix           |   5 --
+ euclid-linux-3d/tests/boot-smoke-test.sh      |  15 ++--
+ 22 files changed, 222 insertions(+), 159 deletions(-)
+ create mode 100644 euclid-linux-3d/.gitignore
+ create mode 100644 euclid-linux-3d/assets/branding/euclid-linux-3d-logo.png
+ create mode 100644 euclid-linux-3d/closure.txt
+ create mode 100644 euclid-linux-3d/docs/DESKTOP-ARCHITECTURE.md
+ delete mode 100644 euclid-linux-3d/docs/DESKTOP-FLAVORS.md
+ create mode 100644 euclid-linux-3d/modules/branding/default.nix
+ create mode 100644 euclid-linux-3d/modules/desktop/budgie-config.nix
+ create mode 100644 euclid-linux-3d/modules/desktop/budgie.nix
+ delete mode 100644 euclid-linux-3d/modules/desktop/lumina.nix
+ delete mode 100644 euclid-linux-3d/modules/desktop/mate.nix
+ delete mode 100644 euclid-linux-3d/modules/desktop/plasma.nix
+ delete mode 100644 euclid-linux-3d/overlays/lumina.nix
+ create mode 100644 euclid-linux-3d/profiles/budgie-compiz.nix
+ delete mode 100644 euclid-linux-3d/profiles/lumina-compiz.nix
+ delete mode 100644 euclid-linux-3d/profiles/mate-compiz.nix
+ delete mode 100644 euclid-linux-3d/profiles/plasma.nix
+
+[nixlore: this patch is 1832402 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/euclid-linux-3d/.gitignore b/euclid-linux-3d/.gitignore
+diff --git a/euclid-linux-3d/assets/branding/euclid-linux-3d-logo.png b/euclid-linux-3d/assets/branding/euclid-linux-3d-logo.png
+diff --git a/euclid-linux-3d/closure.txt b/euclid-linux-3d/closure.txt
+diff --git a/euclid-linux-3d/docs/DESKTOP-ARCHITECTURE.md b/euclid-linux-3d/docs/DESKTOP-ARCHITECTURE.md
+diff --git a/euclid-linux-3d/docs/DESKTOP-FLAVORS.md b/euclid-linux-3d/docs/DESKTOP-FLAVORS.md
+diff --git a/euclid-linux-3d/flake.nix b/euclid-linux-3d/flake.nix
+diff --git a/euclid-linux-3d/modules/branding/default.nix b/euclid-linux-3d/modules/branding/default.nix
+diff --git a/euclid-linux-3d/modules/desktop/budgie-config.nix b/euclid-linux-3d/modules/desktop/budgie-config.nix
+diff --git a/euclid-linux-3d/modules/desktop/budgie.nix b/euclid-linux-3d/modules/desktop/budgie.nix
+diff --git a/euclid-linux-3d/modules/desktop/lumina.nix b/euclid-linux-3d/modules/desktop/lumina.nix
+diff --git a/euclid-linux-3d/modules/desktop/mate.nix b/euclid-linux-3d/modules/desktop/mate.nix
+diff --git a/euclid-linux-3d/modules/desktop/plasma.nix b/euclid-linux-3d/modules/desktop/plasma.nix
+diff --git a/euclid-linux-3d/overlays/default.nix b/euclid-linux-3d/overlays/default.nix
+diff --git a/euclid-linux-3d/overlays/lumina.nix b/euclid-linux-3d/overlays/lumina.nix
+diff --git a/euclid-linux-3d/packages/euclid-icon-theme/default.nix b/euclid-linux-3d/packages/euclid-icon-theme/default.nix
+diff --git a/euclid-linux-3d/packages/euclid-wallpapers/default.nix b/euclid-linux-3d/packages/euclid-wallpapers/default.nix
+diff --git a/euclid-linux-3d/packages/euclid-welcome/default.nix b/euclid-linux-3d/packages/euclid-welcome/default.nix
+diff --git a/euclid-linux-3d/profiles/budgie-compiz.nix b/euclid-linux-3d/profiles/budgie-compiz.nix
+diff --git a/euclid-linux-3d/profiles/lumina-compiz.nix b/euclid-linux-3d/profiles/lumina-compiz.nix
+diff --git a/euclid-linux-3d/profiles/mate-compiz.nix b/euclid-linux-3d/profiles/mate-compiz.nix
+diff --git a/euclid-linux-3d/profiles/plasma.nix b/euclid-linux-3d/profiles/plasma.nix
+diff --git a/euclid-linux-3d/tests/boot-smoke-test.sh b/euclid-linux-3d/tests/boot-smoke-test.sh
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e595e831a2aacb68ca0939affdc64d44bcfc575a.patch
