@@ -1,35 +1,100 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/72] libosip: 5.3.1 -> 5.3.2
-Date: Tue, 04 Aug 2026 04:12:57 +0000
-Message-ID: <549021.patch.2365696627e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/72] texlive-bin-big: autoreconf to fix build with gcc 16
+Date: Tue, 04 Aug 2026 04:12:58 +0000
+Message-ID: <549021.patch.ea040368e2f7@nixpkgs.nixlore.dev>
 In-Reply-To: <549021@nixpkgs.nixlore.dev>
 References: <549021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/2365696627e689ffc74d0e0ab926c914223baedb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/ea040368e2f7d264d849d2263410cf5cdceffdbd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libosip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(texlive-bin-big is not a real attribute, but it does not appear to be
+actually exposed as an attribute. we're building this as a dependency of
+`texlivePackages.texlive-scripts`.)
 
-diff --git a/pkgs/by-name/li/libosip/package.nix b/pkgs/by-name/li/libosip/package.nix
-index b0515180856f..1a3e05729ba5 100644
---- a/pkgs/by-name/li/libosip/package.nix
-+++ b/pkgs/by-name/li/libosip/package.nix
-@@ -4,10 +4,10 @@
-   fetchurl,
- }:
- stdenv.mkDerivation (finalAttrs: {
--  version = "5.3.1";
-+  version = "5.3.2";
-   src = fetchurl {
-     url = "mirror://gnu/osip/libosip2-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-/oL+hBYIJmrBWlwRGCFtoAxVTVAG4odaisN1Kx5q3Hk=";
-+    sha256 = "sha256-Fhhvb1VAk2tiw6rKboQJ4a8lzSKrw4grOTviFfSdOwA=";
-   };
-   pname = "libosip2";
+autoconf 2.72 has a bug where AC_PROG_CXX would reject c++20 compilers,
+and attempts to switch to c++98 or c++11 instead of using the compiler's
+default. when using gcc 16, which defaults to c++20, this causes
+texlive-bin-big to be built with c++20, causing issues with some of the
+included icu4c headers. this bug was fixed in autoconf 2.73, so we
+regenerate the autoconf declarations with the newest version of autconf
+(currently 2.73). once the configure scripts distributed with the source
+are regenerated with autoconf 2.73+, the `reautoconf` call should be
+removed.
+---
+ pkgs/tools/typesetting/tex/texlive/bin.nix    | 28 +++++++++++++++----
+ .../tools/typesetting/tex/texlive/default.nix |  3 ++
+ 2 files changed, 26 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 9ebe2d90d7d9..b13dd6c3eec3 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -26,6 +26,9 @@
+   perlPackages,
+   python3Packages,
+   pkg-config,
++  autoconf,
++  automake,
++  libtool,
+   cmake,
+   ninja,
+   libpaper,
+@@ -415,7 +418,12 @@ rec {
  
+     hardeningDisable = [ "format" ];
+ 
+-    inherit (core) nativeBuildInputs depsBuildBuild;
++    inherit (core) depsBuildBuild;
++    nativeBuildInputs = core.nativeBuildInputs ++ [
++      autoconf
++      automake
++      libtool
++    ];
+     buildInputs = core.buildInputs ++ [
+       core
+       cairo
+@@ -426,11 +434,21 @@ rec {
+       potrace
+     ];
+ 
+-    /*
+-      deleting the unused packages speeds up configure by a considerable margin
+-      and ensures we do not rebuild existing libraries by mistake
+-    */
++    # autoconf 2.72 has a bug where AC_PROG_CXX would reject c++20 compilers,
++    # and attempts to switch to c++98 or c++11 instead of using the compiler's
++    # default. when using gcc 16, which defaults to c++20, this causes
++    # texlive-bin-big to be built with c++11, leading to issues with some of
++    # the included icu4c headers. this bug was fixed in autoconf 2.73, so we
++    # regenerate the autoconf declarations with the newest version of autconf.
++    # once the configure scripts distributed with the source are regenerated
++    # with autoconf 2.73+, the `reautoconf` call should be removed.
++    #
++    # deleting the unused packages speeds up configure by a considerable margin
++    # and ensures we do not rebuild existing libraries by mistake
+     preConfigure = ''
++      substituteInPlace ./reautoconf --replace-fail "/bin/pwd" "pwd"
++      ./reautoconf
++
+       rm -r libs/{cairo,freetype2,gd,gmp,graphite2,harfbuzz,icu,libpaper,libpng} \
+         libs/{mpfr,pixman,xpdf,zlib,zziplib} \
+         texk/{afm2pl,bibtex-x,chktex,cjkutils,detex,dtl,dvi2tty,dvidvi,dviljk,dviout-util} \
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index ceba25edf09c..12de9b6345b5 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -53,6 +53,9 @@
+   perlPackages,
+   python3Packages,
+   pkg-config,
++  autoconf,
++  automake,
++  libtool,
+   cmake,
+   ninja,
+   libpaper,
