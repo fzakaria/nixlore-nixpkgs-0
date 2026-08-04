@@ -1,49 +1,87 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "snicket2100" <57048005+snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/72] data/fonts/open-relay: use installFonts
-Date: Tue, 04 Aug 2026 04:12:53 +0000
-Message-ID: <549021.patch.318f67fcf0a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/72] firejail: 0.9.76 -> 0.9.80
+Date: Tue, 04 Aug 2026 04:12:54 +0000
+Message-ID: <549021.patch.3189debed6b4@nixpkgs.nixlore.dev>
 In-Reply-To: <549021@nixpkgs.nixlore.dev>
 References: <549021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/318f67fcf0a58542726eed1c2b6cf25425a8dcb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/3189debed6b4762800b9e215de1ce451ec120507
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+the patch can be safely removed as the `--overlay` mode
+which it used to address is now entirely gone from the `firejail`
+codebase
 ---
- pkgs/data/fonts/open-relay/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ .../firejail/mount-nix-dir-on-overlay.patch   | 27 -------------------
+ pkgs/by-name/fi/firejail/package.nix          |  8 ++----
+ 2 files changed, 2 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/by-name/fi/firejail/mount-nix-dir-on-overlay.patch
 
-diff --git a/pkgs/data/fonts/open-relay/default.nix b/pkgs/data/fonts/open-relay/default.nix
-index caeb085fa28c..db897c3c1ab4 100644
---- a/pkgs/data/fonts/open-relay/default.nix
-+++ b/pkgs/data/fonts/open-relay/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  installFonts,
- }:
+diff --git a/pkgs/by-name/fi/firejail/mount-nix-dir-on-overlay.patch b/pkgs/by-name/fi/firejail/mount-nix-dir-on-overlay.patch
+deleted file mode 100644
+index 6493eb4fdf26..000000000000
+--- a/pkgs/by-name/fi/firejail/mount-nix-dir-on-overlay.patch
++++ /dev/null
+@@ -1,27 +0,0 @@
+---- a/src/firejail/fs_overlayfs.c
+-+++ b/src/firejail/fs_overlayfs.c
+-@@ -327,6 +327,16 @@
+- 		errExit("mounting /dev");
+- 	fs_logger("whitelist /dev");
+- 
+-+	// mount-bind /nix
+-+	if (arg_debug)
+-+		printf("Mounting /nix\n");
+-+	char *nix;
+-+	if (asprintf(&nix, "%s/nix", oroot) == -1)
+-+		errExit("asprintf");
+-+	if (mount("/nix", nix, NULL, MS_BIND|MS_REC, NULL) < 0)
+-+		errExit("mounting /nix");
+-+	fs_logger("whitelist /nix");
+-+
+- 	// mount-bind run directory
+- 	if (arg_debug)
+- 		printf("Mounting /run\n");
+-@@ -384,6 +394,7 @@
+- 	free(odiff);
+- 	free(owork);
+- 	free(dev);
+-+	free(nix);
+- 	free(run);
+- 	free(tmp);
+- }
+diff --git a/pkgs/by-name/fi/firejail/package.nix b/pkgs/by-name/fi/firejail/package.nix
+index 881e83f4f5d5..5a6af45aed8c 100644
+--- a/pkgs/by-name/fi/firejail/package.nix
++++ b/pkgs/by-name/fi/firejail/package.nix
+@@ -11,13 +11,13 @@
  
- let
-@@ -19,14 +20,11 @@ let
-         hash = "sha256-UI3JP/5Os7xWB07dwlEpWuDMG1awpsOr0itmZpxGtyg=";
-       };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "firejail";
+-  version = "0.9.76";
++  version = "0.9.80";
  
--      installPhase = ''
--        runHook preInstall
-+      sourceRoot = "${finalAttrs.src.name}/${directory}";
-+      nativeBuildInputs = [ installFonts ];
+   src = fetchFromGitHub {
+     owner = "netblue30";
+     repo = "firejail";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-0zb5olSuXOHeRj4dqeevubedjqOuDnUEBQaD/vOj2CM=";
++    sha256 = "sha256-rw1hNX8QFy5UFDx4vaYiiWV+hy7ji6XY6eEPvieGQoM=";
+   };
  
+   nativeBuildInputs = [
+@@ -34,10 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   patches = [
+-    # Adds the /nix directory when using an overlay.
+-    # Required to run any programs under this mode.
+-    ./mount-nix-dir-on-overlay.patch
 -
--        install -D -m444 -t "$out/share/fonts/truetype" "${directory}/"*.ttf
--        install -D -m644 -t "$out/share/doc/${finalAttrs.pname}-${finalAttrs.version}" "${directory}/OFL.txt"
--
--        runHook postInstall
-+      postInstall = ''
-+        install -D -m644 -t "$out/share/doc/${finalAttrs.pname}-${finalAttrs.version}" OFL.txt
-       '';
- 
-       meta = {
+     # By default fbuilder hardcodes the firejail binary to the install path.
+     # On NixOS the firejail binary is a setuid wrapper available in $PATH.
+     ./fbuilder-call-firejail-on-path.patch
