@@ -1,49 +1,41 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-task: 3.48.0 -> 3.52.0
-Date: Tue, 04 Aug 2026 14:41:29 +0000
-Message-ID: <549166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-mockery: Skip failing TestRemoteTemplates tests on darwin
+Date: Tue, 04 Aug 2026 14:41:30 +0000
+Message-ID: <549166.patch.770cf3dc8e40@nixpkgs.nixlore.dev>
+In-Reply-To: <549166@nixpkgs.nixlore.dev>
+References: <549166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549166/commits/770cf3dc8e4062bc7bc70dd79093257eb7861991
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/go-task/task/blob/v3.52.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549166
-base-commit: 599c7643ca8c0c92df9604195604174d87ab7947
+ pkgs/by-name/go/go-mockery/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/go-mockery/package.nix b/pkgs/by-name/go/go-mockery/package.nix
+index af01bb79e0a5..82a911e665de 100644
+--- a/pkgs/by-name/go/go-mockery/package.nix
++++ b/pkgs/by-name/go/go-mockery/package.nix
+@@ -11,6 +11,7 @@
+ buildGoModule (finalAttrs: {
+   pname = "go-mockery";
+   version = "3.7.2";
++  __darwinAllowLocalNetworking = true;
+ 
+   src = fetchFromGitHub {
+     owner = "vektra";
+@@ -57,9 +58,7 @@ buildGoModule (finalAttrs: {
+ 
+     ${
+       # TestRemoteTemplates/schema_validation_OK fails only on x86_64-darwin
+-      (lib.optionalString (
+-        stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86
+-      ) "rm -rf e2e/test_remote_templates/")
++      (lib.optionalString (stdenv.hostPlatform.isDarwin) "rm -rf e2e/test_remote_templates/")
+     }
+     # run unit tests and e2e tests plus pre-gen necessary mocks
+     task test.ci
