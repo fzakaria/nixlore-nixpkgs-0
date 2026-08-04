@@ -1,53 +1,24 @@
-From: "Jack Boykin" <jtboykin.jb@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: use ffmpeg 8 for browsers that support it
-Date: Tue, 04 Aug 2026 13:12:20 +0000
-Message-ID: <549139.patch.56bf6801320b@nixpkgs.nixlore.dev>
-In-Reply-To: <549139@nixpkgs.nixlore.dev>
-References: <549139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] coturn: 4.13.1 -> 4.16.0
+Date: Tue, 04 Aug 2026 13:18:31 +0000
+Message-ID: <549140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549139/commits/56bf6801320ba9296c10966b6072ca945c2415bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549140
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Fable 5)
-(cherry picked from commit e7e521c4f9dd23a15da56810bc03bca0fccb5f83)
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #548928.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 3befbc5047e1..9d08133aa610 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -13,6 +13,7 @@
- 
-   ## various stuff that can be plugged in
-   ffmpeg_7,
-+  ffmpeg_8,
-   libxxf86vm,
-   libxxf86dga,
-   libxt,
-@@ -89,6 +90,11 @@ let
- 
-     let
-       ffmpegSupport = browser.ffmpegSupport or false;
-+      # Firefox dlopens libavcodec by hardcoded soname, so each ffmpeg major needs
-+      # explicit browser support; keep versioned pins here (never the ffmpeg alias)
-+      # and add a tier when a release gains the next ABI. 146 added libavcodec 62
-+      # (https://bugzilla.mozilla.org/show_bug.cgi?id=1962139), not uplifted to ESR 140.
-+      ffmpegPackage = if lib.versionAtLeast browser.version "146" then ffmpeg_8 else ffmpeg_7;
-       gssSupport = browser.gssSupport or false;
-       alsaSupport = browser.alsaSupport or false;
-       pipewireSupport = browser.pipewireSupport or false;
-@@ -114,7 +120,7 @@ let
-           ++ lib.optional (cfg.speechSynthesisSupport or true) speechd-minimal
-         )
-         ++ lib.optional pipewireSupport pipewire
--        ++ lib.optional ffmpegSupport ffmpeg_7
-+        ++ lib.optional ffmpegSupport ffmpegPackage
-         ++ lib.optional gssSupport libkrb5
-         ++ lib.optional useGlvnd libglvnd
-         ++ lib.optionals (cfg.enableQuakeLive or false) [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549140
+base-commit: 3850b7cacb8fc8de431235f4e115a976e75e7c84
