@@ -1,71 +1,58 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GitPython before 3.1.53 Config Injection via Submodule Names
-Date: Tue, 04 Aug 2026 11:10:36 +0000
-Message-ID: <549105@nixpkgs.nixlore.dev>
+Subject: Litestar: AllowedHostsMiddleware bypasses host validation via client-controlled X-Forwarded-Host header
+Date: Tue, 04 Aug 2026 11:10:38 +0000
+Message-ID: <549106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549106
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2344)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2345)
 
-## [CVE-2026-69097](https://nvd.nist.gov/vuln/detail/CVE-2026-69097)
+## [CVE-2026-48061](https://nvd.nist.gov/vuln/detail/CVE-2026-48061)
 
-**7.3 HIGH** | CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+**5.9 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
 
-**GitPython before 3.1.53 Config Injection via Submodule Names**
-GitPython before 3.1.53 fails to properly escape section names in git config files, allowing attackers to inject arbitrary configuration directives through malicious submodule names. Attackers can inject core.sshCommand or other dangerous config keys into the victim's .git/config via create_submodule or clone_from operations, achieving remote code execution when git performs ssh operations.
+**Litestar: AllowedHostsMiddleware bypasses host validation via client-controlled X-Forwarded-Host header**
+Litestar is an Asynchronous Server Gateway Interface (ASGI) framework. In versions prior to 2.22.0, an attacker can bypass the allowed hosts validation by omitting the Host header and supplying an X-Forwarded-Host header set to a whitelisted domain. The AllowedHostsMiddleware trusts the X-Forwarded-Host header as a fallback when the Host header is absent. Since X-Forwarded-Host is a client-controllable header, this enables host header injection attacks such as password reset poisoning, cache poisoning, and server-side request routing manipulation. Any application using AllowedHostsConfig is affected when deployed without a reverse proxy that strips X-Forwarded-Host, or when accepting HTTP/1.0 connections. This issue has been fixed in version 2.22.0.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-3rp5-jjmw-4wv2)](https://github.com/gitpython-developers/GitPython/security/advisories/GHSA-3rp5-jjmw-4wv2) (`vendor-advisory`, `exploit`)
-- [VulnCheck Advisory: GitPython before 3.1.53 Config Injection via Submodule Names](https://www.vulncheck.com/advisories/gitpython-before-config-injection-via-submodule-names) (`third-party-advisory`)
+- [https://github.com/litestar-org/litestar/security/advisories/GHSA-3qmc-cj7q-62hv](https://github.com/litestar-org/litestar/security/advisories/GHSA-3qmc-cj7q-62hv) (`x_refsource_CONFIRM`)
+- [https://github.com/litestar-org/litestar/commit/6930a20ceb543912cd651b42deae5b9f3637a262](https://github.com/litestar-org/litestar/commit/6930a20ceb543912cd651b42deae5b9f3637a262) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `python313Packages.gitpython` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.gitpython+in%3Atitle+-%3E+in%3Atitle))
-  - 3.1.50@nixos-26.05
-  - 3.1.50@nixos-unstable
-- `python314Packages.gitpython` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.gitpython+in%3Atitle+-%3E+in%3Atitle))
-  - 3.1.50@nixos-26.05
-  - 3.1.50@nixos-unstable
-Affected package maintainers: cc @fabaff
+- `litestar` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+litestar+in%3Atitle+-%3E+in%3Atitle))
+  - 2.21.1@nixos-26.05
+  - 2.21.1@nixos-unstable
+- `python313Packages.litestar` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.litestar+in%3Atitle+-%3E+in%3Atitle))
+  - 2.21.1@nixos-26.05
+  - 2.21.1@nixos-unstable
+- `python314Packages.litestar` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.litestar+in%3Atitle+-%3E+in%3Atitle))
+  - 2.21.1@nixos-26.05
+  - 2.21.1@nixos-unstable
+Affected package maintainers: cc @Bot-wxt1221
 
 # Next steps
 
@@ -73,4 +60,4 @@ Affected package maintainers: cc @fabaff
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/549105
+GitHub: https://github.com/NixOS/nixpkgs/issues/549106
