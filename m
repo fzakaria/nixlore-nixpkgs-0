@@ -1,22 +1,49 @@
-From: "highghlow" <highghlow@users.noreply.github.com>
+From: "temidaradev" <temidaradev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weston: allow building without systemd
-Date: Tue, 04 Aug 2026 16:59:37 +0000
-Message-ID: <549158.c5182166544@nixpkgs.nixlore.dev>
-In-Reply-To: <549158@nixpkgs.nixlore.dev>
-References: <549158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kopuz: 0.13.0 -> 0.14.0
+Date: Tue, 04 Aug 2026 17:00:58 +0000
+Message-ID: <549214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549158#issuecomment-5182166544
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549214
+X-GitHub-Login: temidaradev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> so this wouldn't actually work on a system where systemd is unavailable
+updated kopuz to v0.14.0 from v0.13.0
 
-I mean, it does... (although here the `systemd` packages were replaces by `libudev-zero`)
-https://github.com/user-attachments/assets/ec7c2784-0dbf-4739-853a-4d1ede276914
+## Things done
 
-I also checked that it successfully evaluates with `systemd`, `systemdLibs` and `systemdMinimal` marked as broken (if you remove `libinput` and `libdisplay-info_0_2` from `buildInputs`, which depend on systemd themselves).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Though your second point still stands. I'll try to make it work on `pkgsStatic` or `pkgsMusl`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549214
+base-commit: f243cdcc7871f7aadf39ce410eced9a98f86f3f8
