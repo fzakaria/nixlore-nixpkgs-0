@@ -1,17 +1,24 @@
-From: "Momi-V" <Momi-V@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitwarden-desktop: 2026.6.1 -> 2026.7.0
-Date: Tue, 04 Aug 2026 17:40:26 +0000
-Message-ID: <545058.c5182572670@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2026 17:48:09 +0000
+Message-ID: <545058.c5182646999@nixpkgs.nixlore.dev>
 In-Reply-To: <545058@nixpkgs.nixlore.dev>
 References: <545058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545058#issuecomment-5182572670
-X-GitHub-Login: Momi-V
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545058#issuecomment-5182646999
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this going to get back ported to 26.05?
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Currently bitwarden-desktop has to be rebuild again and again because the stable package still relies on electron_39
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-545058-to-release-26.05 origin/release-26.05
+cd .worktree/backport-545058-to-release-26.05
+git switch --create backport-545058-to-release-26.05
+git cherry-pick -x 998099c713defb0f49b55a7776865e0065f3e671
+```
