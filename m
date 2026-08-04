@@ -1,44 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-desktop: 1.28.2 -> 1.29.1
-Date: Tue, 04 Aug 2026 11:34:51 +0000
-Message-ID: <549112.c5178431968@nixpkgs.nixlore.dev>
-In-Reply-To: <549112@nixpkgs.nixlore.dev>
-References: <549112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.mkhl.shfmt: do not set default `shfmt` path
+Date: Tue, 04 Aug 2026 11:35:22 +0000
+Message-ID: <549057.rc3711946981@nixpkgs.nixlore.dev>
+In-Reply-To: <549057.patch.bfbe5ae48471@nixpkgs.nixlore.dev>
+References: <549057@nixpkgs.nixlore.dev> <549057.patch.bfbe5ae48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549112#issuecomment-5178431968
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549057#discussion_r3711946981
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vscode/extensions/mkhl.shfmt/default.nix b/pkgs/applications/editors/vscode/extensions/mkhl.shfmt/default.nix
+> @@ -13,10 +11,9 @@ vscode-utils.buildVscodeMarketplaceExtension {
+> [...]
+>  
+> -  postInstall = ''
+> -    cd "$out/$installPrefix"
+> -    ${lib.getExe jq} '.contributes.configuration.properties."shfmt.executablePath".default = "${lib.getExe shfmt}"' package.json | ${lib.getExe' moreutils "sponge"} package.json
+> -  '';
+> +  buildInputs = [
+> +    shfmt
+> +  ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
-
-Command: `nixpkgs-review pr 549112`
-Commit: [`2747741fd7345e052e8666884608ab4c171052fc`](https://github.com/NixOS/nixpkgs/commit/2747741fd7345e052e8666884608ab4c171052fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2747741fd7345e052e8666884608ab4c171052fc..pull/549112/head))
-Merge: [`b6bd57af24fd502dd82d8823298cd8b24b23cb17`](https://github.com/NixOS/nixpkgs/commit/b6bd57af24fd502dd82d8823298cd8b24b23cb17)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30904623834/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- podman-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- podman-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- podman-desktop
+Note that, by itself, this `buildInputs` setting does nothing. I'm guessing you copied this from what you saw in #549024? In that PR, the `buildInputs` in the final package only works in combination with the patching done earlier.
