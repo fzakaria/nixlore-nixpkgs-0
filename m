@@ -1,31 +1,60 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "Minish777" <Minish777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/doc: add note about comment stripping for `formats.pythonVars`
-Date: Tue, 04 Aug 2026 11:34:17 +0000
-Message-ID: <549114.patch.bcfcbbee9599@nixpkgs.nixlore.dev>
-In-Reply-To: <549114@nixpkgs.nixlore.dev>
-References: <549114@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_goofcord_2.2.1_=E2=86=92_2.3.0?=
+Date: Tue, 04 Aug 2026 11:34:20 +0000
+Message-ID: <549115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549114/commits/bcfcbbee9599b1211382dd8f68825b3d5d47c614
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549115
+X-GitHub-Login: Minish777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/development/settings-options.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
-index e5532f00f371..3b03a087e834 100644
---- a/nixos/doc/manual/development/settings-options.section.md
-+++ b/nixos/doc/manual/development/settings-options.section.md
-@@ -395,7 +395,7 @@ have a predefined type and string generator already declared under
- 
-     `mkRaw pythonCode`
- 
--    :   Outputs the given string as raw Python code
-+    :   Outputs the given string as raw Python code. Note that the final result will be stripped of any comments.
- 
-     `_imports`
- 
+26.05
+
+### Package name
+
+goofcord
+
+### Upstream version
+
+2.3.0
+
+### Nixpkgs version
+
+2.2.1
+
+### Changelog
+
+https://github.com/Milkshiift/GoofCord/releases/tag/v2.3.0
+
+### Additional context
+
+The nixpkgs package (pkgs/by-name/go/goofcord/package.nix) relies on those env vars and the venbind addon, so packaging will need adaptation, not just a version bump.
+
+### Notify maintainers
+
+@nyabinary @miniharinn @baba
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/549115
