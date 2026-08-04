@@ -1,29 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] renovate: 43.214.1 -> 44.13.1
-Date: Tue, 04 Aug 2026 02:29:10 +0000
-Message-ID: <549005.c5173911210@nixpkgs.nixlore.dev>
-In-Reply-To: <549005@nixpkgs.nixlore.dev>
-References: <549005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glaze: 7.9.1 -> 8.0.0
+Date: Tue, 04 Aug 2026 02:33:01 +0000
+Message-ID: <548864.merged.1785810781@nixpkgs.nixlore.dev>
+In-Reply-To: <548864@nixpkgs.nixlore.dev>
+References: <548864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549005#issuecomment-5173911210
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548864
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 549005 --additional-package renovate.tests`
-Commit: `909e8739f971ebde192a55b43a9a0e8be84c6441`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- renovate
-- renovate.tests.version
-- renovate.tests.vm-test
+Merged into master as 7e97b4f41c2bf29c3d795c7f509f5ae5120ab5d7.
