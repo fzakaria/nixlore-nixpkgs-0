@@ -1,15 +1,27 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] elk: 7.x -> 8.19.16 (elasticsearch, logstash, beats); drop journalbeat
-Date: Mon, 03 Aug 2026 08:10:47 +0000
-Message-ID: <525946.c5163863871@nixpkgs.nixlore.dev>
-In-Reply-To: <525946@nixpkgs.nixlore.dev>
-References: <525946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fleet-{desktop,orbit}: init at 1.55.0
+Date: Tue, 04 Aug 2026 16:59:13 +0000
+Message-ID: <525702.rc3714568912@nixpkgs.nixlore.dev>
+In-Reply-To: <525702.patch.7e52e1b78e19@nixpkgs.nixlore.dev>
+References: <525702@nixpkgs.nixlore.dev> <525702.patch.7e52e1b78e19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-5163863871
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525702#discussion_r3714568912
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Malix-Labs yes, i'm going one by one intentionally to facilitate state migration for ElasticSearch
+> diff --git a/pkgs/by-name/fl/fleet-orbit/package.nix b/pkgs/by-name/fl/fleet-orbit/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  fetchFromGitHub,
+> +  nixosTests,
+> +  versionCheckHook,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  pname = "fleet-orbit";
+> +  version = "1.55.0";
+
+The up-to-date version is 1.58.0 by now.
