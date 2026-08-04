@@ -1,27 +1,24 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-wide: Remove usage of AUR from packages marked as secure
-Date: Tue, 04 Aug 2026 19:06:33 +0000
-Message-ID: <549179.rc3715423608@nixpkgs.nixlore.dev>
-In-Reply-To: <549179.patch.44cfb2b9d20b@nixpkgs.nixlore.dev>
-References: <549179@nixpkgs.nixlore.dev> <549179.patch.44cfb2b9d20b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nix-cl: avoid empty path segments in prefixed env variables
+Date: Tue, 04 Aug 2026 19:07:13 +0000
+Message-ID: <549258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549179#discussion_r3715423608
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549258
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
-> @@ -27,10 +27,8 @@ stdenv.mkDerivation {
->    patches = [
->      # Fixes "implicit declaration of function" errors
->      # source of patch: https://aur.archlinux.org/packages/epson-inkjet-printer-escpr2
-> -    (fetchurl {
-> -      url = "https://aur.archlinux.org/cgit/aur.git/plain/bug_x86_64.patch?h=epson-inkjet-printer-escpr2&id=8fbca325d6d39fa3ffe001f90a432380bdeacc2f";
+Bot-based backport to `release-26.05`, triggered by a label in #545580.
 
-Once again, these are pinned down to a hash, and (imo) are even less likely to be updated than package `src`s.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Meanwhile, vendoring them here results in adding 5k lines of code, which bloats the `nixpkgs` tarball.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-- cc #327064
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549258
+base-commit: 04607e1165ac22c5fde6dcc54c9e0b3c0487c555
