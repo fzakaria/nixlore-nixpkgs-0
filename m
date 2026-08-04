@@ -1,62 +1,54 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "twoneis" <twoneis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] mk-kde-derivation: remove no longer needed license overrides
-Date: Tue, 04 Aug 2026 10:23:02 +0000
-Message-ID: <549090.patch.82ab66f8df6a@nixpkgs.nixlore.dev>
-In-Reply-To: <549090@nixpkgs.nixlore.dev>
-References: <549090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osmium: add missing libs
+Date: Tue, 04 Aug 2026 10:23:08 +0000
+Message-ID: <549091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549090/commits/82ab66f8df6ace39eb7593237711d72878c07d02
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549091
+X-GitHub-Login: twoneis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/lib/mk-kde-derivation.nix | 22 ----------------------
- 1 file changed, 22 deletions(-)
+Adding missing libraries to `LD_LIBRARY_PATH`. This is necessary as chromium uses dlopen so autopatchelfhook will not correctly patch them.
 
-diff --git a/pkgs/kde/lib/mk-kde-derivation.nix b/pkgs/kde/lib/mk-kde-derivation.nix
-index 1c53a4a45af3..6635b6cf9dc0 100644
---- a/pkgs/kde/lib/mk-kde-derivation.nix
-+++ b/pkgs/kde/lib/mk-kde-derivation.nix
-@@ -35,25 +35,8 @@ let
-       # https://invent.kde.org/kdevelop/kdevelop/-/blob/master/LICENSES/LicenseRef-MIT-KDevelop-Ideal.txt
-       "LicenseRef-MIT-KDevelop-Ideal" = lib.licenses.mit;
- 
--      "FSFULLR" = {
--        spdxId = "FSFULLR";
--        fullName = "FSF Unlimited License (with License Retention)";
--      };
--
--      "W3C-20150513" = {
--        spdxId = "W3C-20150513";
--        fullName = "W3C Software Notice and Document License (2015-05-13)";
--      };
--
--      "LGPL" = lib.licenses.lgpl2Plus;
--
--      # Technically not exact
--      "bzip2-1.0.6" = lib.licenses.bsdOriginal;
--
-       # FIXME: typo lol
-       "ICS" = lib.licenses.isc;
--      "BSD-2-Clauses" = lib.licenses.bsd2;
--      "BSD-3-clause" = lib.licenses.bsd3;
-       "BSD-3-Clauses" = lib.licenses.bsd3;
- 
-       # These are only relevant to Qt commercial users
-@@ -62,13 +45,8 @@ let
-       "LicenseRef-Qt-Commercial-exception-1.0" = null;
- 
-       # FIXME: ???
--      "Qt-GPL-exception-1.0" = null;
-       "LicenseRef-Qt-LGPL-exception-1.0" = null;
--      "Qt-LGPL-exception-1.1" = null;
-       "LicenseRef-Qt-exception" = null;
--      "GCC-exception-3.1" = null;
--      "Bison-exception-2.2" = null;
--      "Font-exception-2.0" = null;
-       None = null;
-     };
- 
+libva -> hardware encoding for screen sharing
+pipewire -> audio capture
+libnotify -> notifications
+alsa/pulse -> expose audio devices for selector
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549091
+base-commit: 35a280722f33283b40be542006a683b8493cdf0a
