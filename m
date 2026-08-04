@@ -1,17 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "aquanjsw" <aquanjsw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siesta: 5.4.1 -> 5.4.2
-Date: Tue, 04 Aug 2026 07:12:13 +0000
-Message-ID: <548830.r4851583772@nixpkgs.nixlore.dev>
-In-Reply-To: <548830@nixpkgs.nixlore.dev>
-References: <548830@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.torch
+Date: Tue, 04 Aug 2026 07:12:23 +0000
+Message-ID: <549002.closed.1785827543@nixpkgs.nixlore.dev>
+In-Reply-To: <549002@nixpkgs.nixlore.dev>
+References: <549002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548830#pullrequestreview-4851583772
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549002
+X-GitHub-Login: aquanjsw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Closed.
