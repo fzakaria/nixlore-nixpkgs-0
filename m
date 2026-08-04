@@ -1,84 +1,253 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.stookalert: drop
-Date: Tue, 04 Aug 2026 21:08:10 +0000
-Message-ID: <549294.patch.9202af3aff90@nixpkgs.nixlore.dev>
-In-Reply-To: <549294@nixpkgs.nixlore.dev>
-References: <549294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.nlua: keep the full shebang
+Date: Tue, 04 Aug 2026 21:08:41 +0000
+Message-ID: <549290.c5184649745@nixpkgs.nixlore.dev>
+In-Reply-To: <549290@nixpkgs.nixlore.dev>
+References: <549290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549294/commits/9202af3aff90e3cef18a8dfdbdb6b27e050d14d8
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549290#issuecomment-5184649745
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/stookalert/default.nix     | 32 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 34 deletions(-)
- delete mode 100644 pkgs/development/python-modules/stookalert/default.nix
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/stookalert/default.nix b/pkgs/development/python-modules/stookalert/default.nix
-deleted file mode 100644
-index 0948c8773157..000000000000
---- a/pkgs/development/python-modules/stookalert/default.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchPypi,
--  requests,
--}:
--
--buildPythonPackage rec {
--  pname = "stookalert";
--  version = "0.1.4";
--
--  format = "setuptools";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "38c479e2fb7668f9b37aff0f9ffdd7bfd1ee9393528f2d3d36b5911b40da70a1";
--  };
--
--  propagatedBuildInputs = [ requests ];
--
--  # upstream has no tests
--  doCheck = false;
--
--  pythonImportsCheck = [ "stookalert" ];
--
--  meta = {
--    description = "Python package for the RIVM Stookalert";
--    homepage = "https://github.com/fwestenberg/stookalert";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ dotlambda ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index b9e1bc0722a2..92bbb1161941 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -665,6 +665,7 @@ mapAliases {
-   sqlalchemy_1_3 = throw "'sqlalchemy_1_3' has been removed because it was actually version 1.4.54"; # added 2026-07-20
-   sqlalchemy_migrate = throw "'sqlalchemy_migrate' has been renamed to/replaced by 'sqlalchemy-migrate'"; # Converted to throw 2025-10-29
-   steamship = throw "'steamship' has been removed because it is broken and unmaintained upstream"; # Added 2026-05-06
-+  stookalert = throw "'stookalert' has been removed because it is unmaintained upstream"; # Added 2026-08-04
-   strawberry-django = strawberry-graphql-django; # Added 2026-07-14
-   subunit2sql = throw "subunit2sql has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
-   subunit = python-subunit; # added 2026-06-21
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d70e57ff7a9e..78311cb3a474 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19597,8 +19597,6 @@ self: super: with self; {
- 
-   stone = callPackage ../development/python-modules/stone { };
- 
--  stookalert = callPackage ../development/python-modules/stookalert { };
--
-   stookwijzer = callPackage ../development/python-modules/stookwijzer { };
- 
-   stop-words = callPackage ../development/python-modules/stop-words { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 549290`
+Commit: [`c1acac5d6955debc57d1aad20816b9262d730551`](https://github.com/NixOS/nixpkgs/commit/c1acac5d6955debc57d1aad20816b9262d730551) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1acac5d6955debc57d1aad20816b9262d730551..pull/549290/head))
+Merge: [`13c93b6cc0011c00c837bcc19b7f6ade987add5d`](https://github.com/NixOS/nixpkgs/commit/13c93b6cc0011c00c837bcc19b7f6ade987add5d)
+
+Logs: https://github.com/mrcjkb/nixpkgs-review-gha/actions/runs/30950702965/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 53 packages failed to build:
+
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.lualine-nvim
+- lua51Packages.lz-n
+- lua51Packages.lzn-auto-require
+- lua51Packages.neorg
+- lua51Packages.neorg-interim-ls
+- lua51Packages.neotest
+- lua51Packages.neotest-nix
+- lua51Packages.nvim-nio
+- lua51Packages.pathlib-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-lazy-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.lualine-nvim
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- luajitPackages.neorg
+- luajitPackages.neorg-interim-ls
+- luajitPackages.neotest
+- luajitPackages.neotest-nix
+- luajitPackages.nvim-nio
+- luajitPackages.pathlib-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-lazy-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neorg-interim-ls
+- vimPlugins.neotest
+- vimPlugins.neotest-nix
+- vimPlugins.nvim-nio
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-dev-nvim
+- vimPlugins.rocks-git-nvim
+- vimPlugins.rocks-lazy-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+
+  :white_check_mark: 17 packages built:
+
+- lua51Packages.grug-far-nvim
+- lua51Packages.nlua
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.neotest-nix (lua52Packages.neotest-nix)
+- luaPackages.nlua (lua52Packages.nlua)
+- lua53Packages.neotest
+- lua53Packages.neotest-nix
+- lua53Packages.nlua
+- lua54Packages.neotest
+- lua54Packages.neotest-nix
+- lua54Packages.nlua
+- lua55Packages.neotest
+- lua55Packages.neotest-nix
+- lua55Packages.nlua
+- luajitPackages.grug-far-nvim
+- luajitPackages.nlua
+- vimPlugins.grug-far-nvim
+
+---
+### `aarch64-linux`
+
+  :x: 53 packages failed to build:
+
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.lualine-nvim
+- lua51Packages.lz-n
+- lua51Packages.lzn-auto-require
+- lua51Packages.neorg
+- lua51Packages.neorg-interim-ls
+- lua51Packages.neotest
+- lua51Packages.neotest-nix
+- lua51Packages.nvim-nio
+- lua51Packages.pathlib-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-lazy-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.lualine-nvim
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- luajitPackages.neorg
+- luajitPackages.neorg-interim-ls
+- luajitPackages.neotest
+- luajitPackages.neotest-nix
+- luajitPackages.nvim-nio
+- luajitPackages.pathlib-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-lazy-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neorg-interim-ls
+- vimPlugins.neotest
+- vimPlugins.neotest-nix
+- vimPlugins.nvim-nio
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-dev-nvim
+- vimPlugins.rocks-git-nvim
+- vimPlugins.rocks-lazy-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+
+  :white_check_mark: 17 packages built:
+
+- lua51Packages.grug-far-nvim
+- lua51Packages.nlua
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.neotest-nix (lua52Packages.neotest-nix)
+- luaPackages.nlua (lua52Packages.nlua)
+- lua53Packages.neotest
+- lua53Packages.neotest-nix
+- lua53Packages.nlua
+- lua54Packages.neotest
+- lua54Packages.neotest-nix
+- lua54Packages.nlua
+- lua55Packages.neotest
+- lua55Packages.neotest-nix
+- lua55Packages.nlua
+- luajitPackages.grug-far-nvim
+- luajitPackages.nlua
+- vimPlugins.grug-far-nvim
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 53 packages failed to build:
+
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.lualine-nvim
+- lua51Packages.lz-n
+- lua51Packages.lzn-auto-require
+- lua51Packages.neorg
+- lua51Packages.neorg-interim-ls
+- lua51Packages.neotest
+- lua51Packages.neotest-nix
+- lua51Packages.nvim-nio
+- lua51Packages.pathlib-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-lazy-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.lualine-nvim
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- luajitPackages.neorg
+- luajitPackages.neorg-interim-ls
+- luajitPackages.neotest
+- luajitPackages.neotest-nix
+- luajitPackages.nvim-nio
+- luajitPackages.pathlib-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-lazy-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neorg-interim-ls
+- vimPlugins.neotest
+- vimPlugins.neotest-nix
+- vimPlugins.nvim-nio
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-dev-nvim
+- vimPlugins.rocks-git-nvim
+- vimPlugins.rocks-lazy-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.nlua
+- luaPackages.nlua (lua52Packages.nlua)
+- lua53Packages.nlua
+- lua54Packages.nlua
+- lua55Packages.nlua
+- luajitPackages.nlua
