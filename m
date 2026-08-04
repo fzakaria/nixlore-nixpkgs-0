@@ -1,96 +1,56 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.nlua: keep the full shebang
-Date: Tue, 04 Aug 2026 21:59:31 +0000
-Message-ID: <549290.c5185099512@nixpkgs.nixlore.dev>
-In-Reply-To: <549290@nixpkgs.nixlore.dev>
-References: <549290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kache: init at 0.13.0
+Date: Tue, 04 Aug 2026 21:59:34 +0000
+Message-ID: <549316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549290#issuecomment-5185099512
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549316
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add a complete nixpkgs derivation for kache v0.13.0, a zero-copy
+content-addressed build cache for Rust and C/C++.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+<--
 
-Command: `nixpkgs-review pr 549290`
-Commit: `51782c9910c613d538b7cf3b7c1b5ad1c94c757f`
+For package updates please link to a changelog or describe changes, this helps your fellow maintainers discover breaking updates.
+For new packages please briefly describe the package or provide a link to its homepage.
+-->
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 70 packages built:
-
-- lua51Packages.grug-far-nvim
-- lua51Packages.haskell-tools-nvim
-- lua51Packages.lualine-nvim
-- lua51Packages.lz-n
-- lua51Packages.lzn-auto-require
-- lua51Packages.neorg
-- lua51Packages.neorg-interim-ls
-- lua51Packages.neotest
-- lua51Packages.neotest-nix
-- lua51Packages.nlua
-- lua51Packages.nvim-nio
-- lua51Packages.pathlib-nvim
-- lua51Packages.rest-nvim
-- lua51Packages.rocks-config-nvim
-- lua51Packages.rocks-dev-nvim
-- lua51Packages.rocks-git-nvim
-- lua51Packages.rocks-lazy-nvim
-- lua51Packages.rocks-nvim
-- lua51Packages.rtp-nvim
-- lua51Packages.rustaceanvim
-- luaPackages.neotest (lua52Packages.neotest)
-- luaPackages.neotest-nix (lua52Packages.neotest-nix)
-- luaPackages.nlua (lua52Packages.nlua)
-- lua53Packages.neotest
-- lua53Packages.neotest-nix
-- lua53Packages.nlua
-- lua54Packages.neotest
-- lua54Packages.neotest-nix
-- lua54Packages.nlua
-- lua55Packages.neotest
-- lua55Packages.neotest-nix
-- lua55Packages.nlua
-- luajitPackages.grug-far-nvim
-- luajitPackages.haskell-tools-nvim
-- luajitPackages.lualine-nvim
-- luajitPackages.lz-n
-- luajitPackages.lzn-auto-require
-- luajitPackages.neorg
-- luajitPackages.neorg-interim-ls
-- luajitPackages.neotest
-- luajitPackages.neotest-nix
-- luajitPackages.nlua
-- luajitPackages.nvim-nio
-- luajitPackages.pathlib-nvim
-- luajitPackages.rest-nvim
-- luajitPackages.rocks-config-nvim
-- luajitPackages.rocks-dev-nvim
-- luajitPackages.rocks-git-nvim
-- luajitPackages.rocks-lazy-nvim
-- luajitPackages.rocks-nvim
-- luajitPackages.rtp-nvim
-- luajitPackages.rustaceanvim
-- vimPlugins.grug-far-nvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.lualine-nvim
-- vimPlugins.lz-n
-- vimPlugins.lzn-auto-require
-- vimPlugins.neorg
-- vimPlugins.neorg-interim-ls
-- vimPlugins.neotest
-- vimPlugins.neotest-nix
-- vimPlugins.nvim-nio
-- vimPlugins.rest-nvim
-- vimPlugins.rocks-config-nvim
-- vimPlugins.rocks-dev-nvim
-- vimPlugins.rocks-git-nvim
-- vimPlugins.rocks-lazy-nvim
-- vimPlugins.rocks-nvim
-- vimPlugins.rtp-nvim
-- vimPlugins.rustaceanvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/549316
+base-commit: e2ff8a747e2f2d3d3412640e1191908804a8339d
