@@ -1,34 +1,24 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qaul, qauld: init at 2.0.0-rc.6
-Date: Tue, 04 Aug 2026 20:51:56 +0000
-Message-ID: <549249.c5184482847@nixpkgs.nixlore.dev>
-In-Reply-To: <549249@nixpkgs.nixlore.dev>
-References: <549249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libadwaita: 1.9.2 -> 1.9.3
+Date: Tue, 04 Aug 2026 20:52:19 +0000
+Message-ID: <549289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549249#issuecomment-5184482847
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549289
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## nixpkgs-review
+Bot-based backport to `staging-26.05`, triggered by a label in #548959.
 
-**Workflow:** https://github.com/lucasew/nixcfg/actions/runs/30948093149  
-**Commit:** `1242dd769c874e8279ae582e235bca001c87d8b7`
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-### `x86_64-linux`
-- :white_check_mark: **qauld** built
-- :x: **qaul** failed
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-### `aarch64-linux`
-- :white_check_mark: **qauld** built
-- :x: **qaul** failed
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-### `qaul` failure
-
-```
-ln: failed to create symbolic link 'pubspec.lock' -> '': No such file or directory
-```
-
-`build-dart-application` does `ln -sf "$pubspecLockFilePath" pubspec.lock` via `passAsFile`. With `__structuredAttrs = true` that path is empty, so configure dies. Follow-up: write the lock from the vendored JSON in `preConfigure` (replaces the broken default `ln`).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549289
+base-commit: 20a5386e656ef6996ca6cf55946ebd1837542a18
