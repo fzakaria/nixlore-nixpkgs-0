@@ -1,45 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.myjwt: add pyprojectVersionPatchHook
-Date: Tue, 04 Aug 2026 09:41:34 +0000
-Message-ID: <549080.patch.7803c38dd1df@nixpkgs.nixlore.dev>
-In-Reply-To: <549080@nixpkgs.nixlore.dev>
-References: <549080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.karton-classifier: disable failing test
+Date: Tue, 04 Aug 2026 09:44:24 +0000
+Message-ID: <549081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549080/commits/7803c38dd1df68bd825e83edb03f13834e3016e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549081
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/myjwt/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/myjwt/default.nix b/pkgs/development/python-modules/myjwt/default.nix
-index 17d623a4efec..16b0fa16d98a 100644
---- a/pkgs/development/python-modules/myjwt/default.nix
-+++ b/pkgs/development/python-modules/myjwt/default.nix
-@@ -10,11 +10,12 @@
-   poetry-core,
-   pyopenssl,
-   pyperclip,
-+  pyprojectVersionPatchHook,
-   pytest-mock,
-   pytestCheckHook,
-   questionary,
--  requests,
-   requests-mock,
-+  requests,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -37,6 +38,8 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [ poetry-core ];
- 
-+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
-+
-   dependencies = [
-     click
-     colorama
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549081
+base-commit: 7c650584adc46ecd1cce3df60938574555e16ac0
