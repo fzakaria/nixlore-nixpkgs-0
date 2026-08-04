@@ -1,57 +1,97 @@
-From: "danielo515" <danielo515@users.noreply.github.com>
+From: "edrobertsrayne" <edrobertsrayne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linear: no bin/ launcher, `nix run nixpkgs#linear` fails on darwin
-Date: Tue, 04 Aug 2026 14:33:55 +0000
-Message-ID: <549164@nixpkgs.nixlore.dev>
+Subject: nixos/prowlarr: a custom dataDir is chowned away from the DynamicUser by systemd-tmpfiles, breaking the service while it stays "active"
+Date: Tue, 04 Aug 2026 14:35:56 +0000
+Message-ID: <549165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549164
-X-GitHub-Login: danielo515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549165
+X-GitHub-Login: edrobertsrayne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Issue description
+### Describe the bug
 
-`linear` (pkgs/by-name/li/linear/package.nix) cannot be executed with `nix run` on darwin. The derivation only copies the app bundle into `$out/Applications/Linear.app` and creates no `bin/` entry, so `nix run` tries to execute a path that does not exist:
+`services.prowlarr.dataDir` set to anything other than `/var/lib/prowlarr` produces a configuration that works when the service starts and then breaks, silently, the next time `systemd-tmpfiles` runs — which on a typical machine is every `nixos-rebuild switch/test`, plus every boot.
 
+Once broken, Prowlarr cannot open its SQLite databases. Crucially, the unit **stays `active (running)`** and the web UI keeps answering `200` on `/`, so nothing surfaces the failure. Only `/ping`, which touches the database, reveals it:
+```console
+$ curl -s -i http://127.0.0.1:9696/ping
+HTTP/1.1 500 Internal Server Error
+{
+  "status": "Error"
+}
 ```
-$ NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:NixOS/nixpkgs/nixos-unstable#linear
-error: unable to execute '/nix/store/5mqrnxnp45ykwspyqgii3zbins9c7lsl-linear-1.31.1/bin/linear': No such file or directory
+and the journal loops on:
 ```
-
-The package itself builds fine and the bundle is intact (`codesign -v --deep` passes, `Contents/MacOS/Linear` executes), so this is only about the missing launcher:
-
+System.Data.SQLite (Log): SQLite error (14): os_unix.c:45499: (13) lstat(/var/lib/private/prowlarr/prowlarr.db) -
+[Error] TaskExtensions: Task Error
+[v2.5.2.5491] code = CantOpen (14), message = System.Data.SQLite.SQLiteException (0x87AF03F3): unable to open database file
+   at NzbDrone.Core.Datastore.DbFactory...
 ```
-$ ls result/
-Applications
-$ ls result/Applications/
-Linear.app
-```
+`(13)` is `EACCES` — a permissions problem, not a missing file. `systemctl restart prowlarr` fixes it until the next `systemd-tmpfiles` run.
 
-### Suggested fix
+### Root cause
 
-Add a small launcher so `nix run`/`meta.mainProgram` work, e.g. in `installPhase`:
-
+The module supports a custom `dataDir` by bind-mounting it onto the `StateDirectory` and pinning it with a tmpfiles rule ([`nixos/modules/services/misc/servarr/prowlarr.nix`](https://github.com/NixOS/nixpkgs/blob/5c474379fca601ff6e61f689fab7c7093bd8e982/nixos/modules/services/misc/servarr/prowlarr.nix#L52-L74), added in #410531):
 ```nix
-mkdir -p $out/bin
-makeWrapper $out/Applications/Linear.app/Contents/MacOS/Linear $out/bin/linear
-```
+serviceConfig = {
+  DynamicUser = true;
+  StateDirectory = "prowlarr";
+  ExecStart = "${lib.getExe cfg.package} -nobrowser -data=/var/lib/prowlarr";
+};
 
-(or a script that does `open -na "$out/Applications/Linear.app"` if launching through LaunchServices is preferred), plus `meta.mainProgram = "linear";`.
+tmpfiles.settings."10-prowlarr".${cfg.dataDir}.d = lib.mkIf isCustomDataDir {
+  user = "root";
+  group = "root";
+  mode = "0700";
+};
+
+mounts = lib.optional isCustomDataDir {
+  what = cfg.dataDir;
+  where = "/var/lib/private/prowlarr";
+  options = "bind";
+};
+```
+The tmpfiles rule and `DynamicUser` fight over the same inode:
+
+1. systemd chowns the `StateDirectory` to the service's dynamic UID when the unit starts. Because of the bind mount, that chown lands on `cfg.dataDir`. Prowlarr works.
+2. `systemd-tmpfiles --create` later re-applies `d <dataDir> 0700 root root`. A `d` line **adjusts the ownership of an existing directory**, so `cfg.dataDir` — and therefore `/var/lib/private/prowlarr` — goes back to `root:root 0700`.
+3. The running service, still holding the old dynamic UID, can no longer traverse into its own state directory. Every scheduled task fails; the unit never exits, so nothing reports a failure.
+
+The rule names `root` because a `DynamicUser` service has no user to name — so this is not a fixable value, it is the two mechanisms being mutually exclusive.
 
 ### Steps to reproduce
+```nix
+services.prowlarr = {
+  enable = true;
+  dataDir = "/srv/prowlarr";
+};
+```
+1. `nixos-rebuild switch`, then confirm `curl -s http://127.0.0.1:9696/ping` returns `{"status":"OK"}`.
+2. `systemd-tmpfiles --create` (or simply run `nixos-rebuild switch` a second time — activation triggers `systemd-tmpfiles-resetup.service`).
+3. `stat -c '%U:%G' /srv/prowlarr` → `root:root`, where it was the dynamic UID a moment earlier.
+4. `curl -s -i http://127.0.0.1:9696/ping` → `500`, while `systemctl is-active prowlarr` still says `active` and `/` still returns `200`.
 
-1. On an aarch64-darwin machine: `NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:NixOS/nixpkgs/nixos-unstable#linear`
+Observed in the wild on a machine with `system.autoUpgrade` enabled: Prowlarr broke daily and a manual restart was the only remedy. The directory's `ctime` matched `systemd-tmpfiles-resetup.service` to the second.
 
-### Technical details
+### Expected behaviour
 
-- system: aarch64-darwin (macOS, Apple M4 Pro)
-- nixpkgs: github:NixOS/nixpkgs/e72e4f299401a3689d4b3d5fc6496b11db7064eb (nixos-unstable)
-- package version: linear-1.31.1
+Either a custom `dataDir` keeps working across `systemd-tmpfiles` runs, or the option refuses to evaluate rather than producing a configuration that degrades a few minutes later.
 
-### Notify maintainers
+### Possible fixes
 
-@iniw @pradyuman
+- **Drop the ownership fields from the rule.** Leaving `user`/`group` as `-` still creates the directory when missing but never adjusts an existing one, leaving systemd's `StateDirectory` handling as the sole owner. This is the minimal change and is what I applied downstream as a workaround.
+- **Give the module a `user`/`group` option** (as `sonarr`/`radarr`/`lidarr` have) and drop `DynamicUser` when a custom `dataDir` is set — those modules generate the same rule with `user = cfg.user` and are unaffected for exactly this reason.
+- **Assert instead**, if the bind-mount approach is not worth maintaining. #445983 ("services.prowlarr doesn't use dataDir option", closed as not-planned) suggests the option's history here is already unhappy.
+
+Happy to open a PR for whichever direction maintainers prefer.
+
+### Notes
+
+Reproduced on `26.11.20260730.1559d3d` with `prowlarr` 2.5.2.5491. The module code is unchanged on master at `5c47437`, so this affects unstable and 25.11 — present since #410531 merged 2025-05-26.
+
+cc @NyCodeGHG (author of #410531)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/549164
+GitHub: https://github.com/NixOS/nixpkgs/issues/549165
