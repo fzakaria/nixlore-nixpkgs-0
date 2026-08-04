@@ -1,27 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] calls: 49.1.1 -> 50.0
-Date: Tue, 04 Aug 2026 17:57:46 +0000
-Message-ID: <548412.rc3714968152@nixpkgs.nixlore.dev>
-In-Reply-To: <548412.patch.7702c44339b1@nixpkgs.nixlore.dev>
-References: <548412@nixpkgs.nixlore.dev> <548412.patch.7702c44339b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracula-theme: reinstate at 4.0.0-unstable
+Date: Tue, 04 Aug 2026 18:00:03 +0000
+Message-ID: <548380.rc3714983066@nixpkgs.nixlore.dev>
+In-Reply-To: <548380.rc3699495915@nixpkgs.nixlore.dev>
+References: <548380@nixpkgs.nixlore.dev> <548380.rc3699495915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548412#discussion_r3714968152
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548380#discussion_r3714983066
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/calls/package.nix b/pkgs/by-name/ca/calls/package.nix
-> @@ -123,12 +124,20 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/dr/dracula-theme/package.nix b/pkgs/by-name/dr/dracula-theme/package.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +    };
-> +  };
+> +let
+> +  themeName = "Dracula";
+> +  version = "4.0.0-unstable-2026-03-01";
+> +in
+> +stdenvNoCC.mkDerivation {
+> +  pname = "dracula-theme";
+> +  inherit version;
 > +
->    meta = {
->      description = "Phone dialer and call handler";
->      longDescription = "GNOME Calls is a phone dialer and call handler. Setting NixOS option `programs.calls.enable = true` is recommended.";
->      homepage = "https://gitlab.gnome.org/GNOME/calls";
-> +    changelog = "https://gitlab.gnome.org/GNOME/calls/-/blob/v${finalAttrs.version}/NEWS";
 
-FYI I think a part of this change accidentally slipped into the version bump commit.
+Thanks, didn't know about these options
