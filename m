@@ -1,29 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyialarm: migrate to pyproject
-Date: Tue, 04 Aug 2026 09:24:16 +0000
-Message-ID: <548946.c5177087789@nixpkgs.nixlore.dev>
-In-Reply-To: <548946@nixpkgs.nixlore.dev>
-References: <548946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyi2cflash: migrate to pyproject
+Date: Tue, 04 Aug 2026 09:24:43 +0000
+Message-ID: <548945.r4852651425@nixpkgs.nixlore.dev>
+In-Reply-To: <548945@nixpkgs.nixlore.dev>
+References: <548945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548946#issuecomment-5177087789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548945#pullrequestreview-4852651425
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 548946`
-Commit: `3e8b30267f491035ee72018e3238aa3e60022c11`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.pyialarm
-- python314Packages.pyialarm
-- tests.home-assistant-components.ialarm
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
