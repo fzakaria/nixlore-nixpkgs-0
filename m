@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluez-headers: 5.86 -> 5.87
-Date: Tue, 04 Aug 2026 11:44:22 +0000
-Message-ID: <549023.c5178528847@nixpkgs.nixlore.dev>
-In-Reply-To: <549023@nixpkgs.nixlore.dev>
-References: <549023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma_7, prisma-engines_7: 7.8.0 -> 7.9.1
+Date: Tue, 04 Aug 2026 11:45:59 +0000
+Message-ID: <548929.r4853868836@nixpkgs.nixlore.dev>
+In-Reply-To: <548929@nixpkgs.nixlore.dev>
+References: <548929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549023#issuecomment-5178528847
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548929#pullrequestreview-4853868836
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think just having it in the update commit might also be fine but im not sure
+Approved.
 
-It should be just that one commit.
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
