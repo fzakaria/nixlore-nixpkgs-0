@@ -1,30 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-runner: 1.9.1 -> 1.9.3
-Date: Tue, 04 Aug 2026 12:32:35 +0000
-Message-ID: <548911.c5179087799@nixpkgs.nixlore.dev>
-In-Reply-To: <548911@nixpkgs.nixlore.dev>
-References: <548911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] meson: 1.10.2 -> 1.12.0, modernize
+Date: Tue, 04 Aug 2026 12:34:22 +0000
+Message-ID: <548621.rc3712499468@nixpkgs.nixlore.dev>
+In-Reply-To: <548621.patch.9bdf09b40d0f@nixpkgs.nixlore.dev>
+References: <548621@nixpkgs.nixlore.dev> <548621.patch.9bdf09b40d0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548911#issuecomment-5179087799
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548621#discussion_r3712499468
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pinage404 wants to merge this PR.
+> diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
+> @@ -177,6 +274,10 @@ python3.pkgs.buildPythonApplication rec {
+>  
+>    setupHook = ./setup-hook.sh;
+>    env.hostPlatform = stdenv.targetPlatform.system;
+> +  passthru.tests = {
+> +    extraTests1 = meson.override { _extraTests = 1; };
+> +    extraTests2 = meson.override { _extraTests = 2; };
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: pinage404 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pinage404 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I'm not sure I get why we need to have both of these?  I understand having 0 and 2, but what's the point of 1?
