@@ -1,19 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.nlua: keep the full shebang
-Date: Tue, 04 Aug 2026 22:12:17 +0000
-Message-ID: <549290.r4859403209@nixpkgs.nixlore.dev>
-In-Reply-To: <549290@nixpkgs.nixlore.dev>
-References: <549290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onionshare: 2.6.4 -> 2.6.5
+Date: Tue, 04 Aug 2026 22:12:28 +0000
+Message-ID: <549266.merged.1785881548@nixpkgs.nixlore.dev>
+In-Reply-To: <549266@nixpkgs.nixlore.dev>
+References: <549266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549290#pullrequestreview-4859403209
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549266
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
+Merged into master as abccd7cd1cc19c434a442302d4c365f1932cd0c8.
