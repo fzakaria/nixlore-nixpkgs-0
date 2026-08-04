@@ -1,103 +1,49 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/nixos-render-docs: add xhtml unit test
-Date: Tue, 04 Aug 2026 08:24:18 +0000
-Message-ID: <549056.patch.8a4722a42c59@nixpkgs.nixlore.dev>
-In-Reply-To: <549056@nixpkgs.nixlore.dev>
-References: <549056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.mkhl.shfmt: do not set default `shfmt` path
+Date: Tue, 04 Aug 2026 08:26:26 +0000
+Message-ID: <549057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549056/commits/8a4722a42c59d273f39ee354fa92c1c121df7f5d
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549057
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../src/nixos_render_docs/manual.py           |  2 +
- .../src/tests/test_manual.py                  | 47 +++++++++++++++++++
- 2 files changed, 49 insertions(+)
+Adresses #548951
 
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-index c6c2e087cd0d..3f61608d60fa 100644
---- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-+++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-@@ -387,6 +387,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
-             //]]>
-         """
-         intersection_observer_js = """
-+//<![CDATA[
- function createObserver() {
-   const content = document.querySelector(".content");
-   const headings = content.querySelectorAll("h1, h2, h3, h4, h5, h6");
-@@ -442,6 +443,7 @@ function createObserver() {
- }
- 
- document.addEventListener("DOMContentLoaded", createObserver);
-+//]]>
-         """
- 
-         header_content = ""
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_manual.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_manual.py
-index 14f7024ce186..45bce4cb6e78 100644
---- a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_manual.py
-+++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_manual.py
-@@ -1,8 +1,28 @@
-+import xml.parsers.expat as expat
-+from html.entities import name2codepoint
- from pathlib import Path
- 
- from nixos_render_docs.manual import HTMLConverter, HTMLParameters
- 
- 
-+def _parse_xhtml(text: str) -> None:
-+    parser = expat.ParserCreate()
-+    # Use offline html entity definitions
-+    # and enble to use them (XML_PARAM_ENTITY_PARSING_ALWAYS)
-+    parser.UseForeignDTD(True)
-+    parser.SetParamEntityParsing(expat.XML_PARAM_ENTITY_PARSING_ALWAYS)
-+
-+    def external_entity_ref(context: str | None, base: str | None,
-+                            system_id: str | None, public_id: str | None) -> int:
-+        sub = parser.ExternalEntityParserCreate(context)
-+        sub.Parse("".join(f'<!ENTITY {name} "&#{cp};">'
-+                          for name, cp in name2codepoint.items()), True)
-+        return 1
-+
-+    parser.ExternalEntityRefHandler = external_entity_ref
-+    parser.Parse(text, True)
-+
-+
- def _build(tmp_path: Path, sidebar_depth: int = 2, sidebar_open: frozenset[str] = frozenset()) -> str:
-     (tmp_path / "part.md").write_text(
-         "# Build helpers {#part-builders}\n\n" # -> h2
-@@ -122,3 +142,30 @@ def test_chunked_pages_carry_the_sidebar(tmp_path: Path) -> None:
-     assert '<h4 id="sub-a" class="title"' in chunk
-     assert chunk.count("<h1") <= 1
-     assert "Table of Contents" not in chunk
-+
-+
-+def test_output_is_well_formed_xhtml(tmp_path: Path) -> None:
-+    (tmp_path / "chapter.md").write_text(
-+        "# Fixed-point arguments {#chap-fpa}\n\n"
-+        "Intro.\n\n"
-+        "## First section {#sec-first}\n\n"
-+        "Body.\n"
-+    )
-+    (tmp_path / "index.md").write_text(
-+        "# Test manual {#book-test}\n\n"
-+        "## Version 1\n\n"
-+        "```{=include=} chapters html:into-file=//chapter.html\nchapter.md\n```\n"
-+    )
-+    out = tmp_path / "out"
-+    out.mkdir(exist_ok=True)
-+    conv = HTMLConverter(
-+        "1.0.0",
-+        HTMLParameters("test-gen", [], [], 3, Path("media")),
-+        {},
-+    )
-+    conv.convert(tmp_path / "index.md", out / "index.html")
-+    pages = sorted(out.glob("*.html"))
-+    # Test that pages produced orderly with into-file
-+    assert {p.name for p in pages} == {"index.html", "chapter.html"}
-+    for page in pages:
-+        _parse_xhtml(page.read_text())
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549057
+base-commit: 39f5cb44029130d1363be4cdfd4066c120c275e6
