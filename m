@@ -1,44 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/72] tailscale: 1.98.10 -> 1.102.1
-Date: Tue, 04 Aug 2026 04:13:07 +0000
-Message-ID: <549021.patch.a89659eb86b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/72] ci: fix typos
+Date: Tue, 04 Aug 2026 04:13:08 +0000
+Message-ID: <549021.patch.39940b557c33@nixpkgs.nixlore.dev>
 In-Reply-To: <549021@nixpkgs.nixlore.dev>
 References: <549021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/a89659eb86b71085c0569feaaed9851decc28fbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/39940b557c33554ad2267c87e90a66f16880da08
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (claude-opus-5)
 ---
- pkgs/by-name/ta/tailscale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ ci/github-script/get-pr-commit-details.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index eb6560dbe2bf..c779517f9b79 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -24,7 +24,7 @@
+diff --git a/ci/github-script/get-pr-commit-details.js b/ci/github-script/get-pr-commit-details.js
+index 5841bb8177eb..097e14db7047 100644
+--- a/ci/github-script/get-pr-commit-details.js
++++ b/ci/github-script/get-pr-commit-details.js
+@@ -76,7 +76,7 @@ async function getCommitDetailsForPR({ core, pr, repoPath }) {
  
- buildGoModule (finalAttrs: {
-   pname = "tailscale";
--  version = "1.98.10";
-+  version = "1.102.1";
- 
-   outputs = [
-     "out"
-@@ -35,10 +35,10 @@ buildGoModule (finalAttrs: {
-     owner = "tailscale";
-     repo = "tailscale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RHnHMS5xHQ2BDn6SiHkmwwwzvHjye7OrB+QRqu3gIU8=";
-+    hash = "sha256-zsYFnk6QI1MAc8ROL3RPSoQTKtmINYWAbAsaDwom0WI=";
-   };
- 
--  vendorHash = "sha256-oORTAfLmCGhIxgn3lapgvQLmdqxcOMhsdXbzxYeoR0o=";
-+  vendorHash = "sha256-amKkUPszyhG4N5ZtrB01swBACYq76raSS+SQRneLmwc=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+   return Promise.all(
+     shas.map(async (sha) => {
+-      // Subject, author name, author email, committer name, committer email (all tab-seperated)
++      // Subject, author name, author email, committer name, committer email (all tab-separated)
+       // then a blank line, then filenames.
+       const result = (
+         await runGit({
