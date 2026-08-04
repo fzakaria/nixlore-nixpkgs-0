@@ -1,19 +1,17 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "babeuh" <babeuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipaste: 2.4.0 -> 2.4.1
-Date: Tue, 04 Aug 2026 08:14:46 +0000
-Message-ID: <547324.r4852074603@nixpkgs.nixlore.dev>
-In-Reply-To: <547324@nixpkgs.nixlore.dev>
-References: <547324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multiviewer-for-f1: 2.7.3 -> 2.8.3
+Date: Tue, 04 Aug 2026 08:49:23 +0000
+Message-ID: <547347.r4852345972@nixpkgs.nixlore.dev>
+In-Reply-To: <547347@nixpkgs.nixlore.dev>
+References: <547347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547324#pullrequestreview-4852074603
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547347#pullrequestreview-4852345972
+X-GitHub-Login: babeuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Reviewed-by: babeuh <babeuh@users.noreply.github.com>
