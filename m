@@ -1,68 +1,82 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.hyperscan: 0.8.0 -> 0.8.2
-Date: Tue, 04 Aug 2026 07:52:44 +0000
-Message-ID: <549055.patch.fe38f663cd78@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] babeldoc: 0.5.22 -> 0.6.4
+Date: Tue, 04 Aug 2026 07:52:45 +0000
+Message-ID: <549055.patch.64dbb96f60d8@nixpkgs.nixlore.dev>
 In-Reply-To: <549055@nixpkgs.nixlore.dev>
 References: <549055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549055/commits/fe38f663cd785fae5bfe25cee262bdd4ee2b0283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549055/commits/64dbb96f60d89d992b55cecb8b26ddfc99217058
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/darvid/python-hyperscan/compare/v0.8.0...v0.8.2
+Diff: https://github.com/funstory-ai/BabelDOC/compare/v0.5.22...v0.6.4
 
-Changelog: https://github.com/darvid/python-hyperscan/blob/v0.8.2/CHANGELOG.md
+Changelog: https://github.com/funstory-ai/BabelDOC/releases/tag/v0.6.4
 ---
- .../python-modules/hyperscan/default.nix       | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/by-name/ba/babeldoc/package.nix | 25 +++++++++----------------
+ 1 file changed, 9 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hyperscan/default.nix b/pkgs/development/python-modules/hyperscan/default.nix
-index 2d74a368bf31..33d8286fe3bb 100644
---- a/pkgs/development/python-modules/hyperscan/default.nix
-+++ b/pkgs/development/python-modules/hyperscan/default.nix
-@@ -21,19 +21,23 @@ let
-     ];
-   };
- in
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "hyperscan";
--  version = "0.8.0";
-+  version = "0.8.2";
+diff --git a/pkgs/by-name/ba/babeldoc/package.nix b/pkgs/by-name/ba/babeldoc/package.nix
+index e2b9ed608e55..c8605f1100e3 100644
+--- a/pkgs/by-name/ba/babeldoc/package.nix
++++ b/pkgs/by-name/ba/babeldoc/package.nix
+@@ -1,34 +1,29 @@
+ {
+   lib,
+-  python3Packages,
++  python313Packages,
+   fetchFromGitHub,
+-  fetchpatch2,
+-  writableTmpDirAsHomeHook,
+   versionCheckHook,
+ }:
+ 
++let
++  python3Packages = python313Packages;
++in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "babeldoc";
+-  version = "0.5.22";
++  version = "0.6.4";
    pyproject = true;
-+  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "darvid";
-     repo = "python-hyperscan";
--    tag = "v${version}";
--    hash = "sha256-on++eSNaVY2Q6yT/O+unvE0x/Pt/SsIQFQblIqii2sM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-jIDUfl6ReWvypfWecM8hReux6YxzXSsLCFU3AO97xUY=";
+     owner = "funstory-ai";
+     repo = "BabelDOC";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ArLTv5AjpUdbsN8bQs03ATwg5ugXetld2FmHhicU8OE=";
++    hash = "sha256-eYCIXMYOJPGReDFkFdxgrhpkAG/pA14v3Si+5unfXz4=";
    };
  
--  env.CMAKE_ARGS = "-DHS_SRC_ROOT=${pkgs.hyperscan.src} -DHS_BUILD_LIB_ROOT=${lib-deps}/lib";
-+  env.CMAKE_ARGS = lib.toString [
-+    (lib.cmakeFeature "HS_SRC_ROOT" pkgs.hyperscan.src.outPath)
-+    (lib.cmakeFeature "HS_BUILD_LIB_ROOT" "${lib-deps}/lib")
-+  ];
+-  patches = [
+-    (fetchpatch2 {
+-      name = "rename-python-levenshtein-to-levenshtein";
+-      url = "https://github.com/funstory-ai/BabelDOC/pull/542.patch?full_index=1";
+-      hash = "sha256-rjXhKVFivkJo54WdYiihqB3lrlu4YEwVZZkE4WBatWs=";
+-    })
++  build-system = with python3Packages; [
++    hatchling
+   ];
  
-   dontUseCmakeConfigure = true;
+-  build-system = with python3Packages; [ hatchling ];
+-
+   dependencies =
+     with python3Packages;
+     [
+@@ -72,12 +67,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
-@@ -56,11 +60,11 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "babeldoc" ];
+ 
++  # Upstream dropped its test suite in 0.6.0
+   nativeCheckInputs = [
+-    writableTmpDirAsHomeHook
+-    python3Packages.pytestCheckHook
+     versionCheckHook
+   ];
+-  versionCheckKeepEnvironment = "HOME";
+ 
    meta = {
-     description = "CPython extension for the Hyperscan regular expression matching library";
-     homepage = "https://github.com/darvid/python-hyperscan";
--    changelog = "https://github.com/darvid/python-hyperscan/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/darvid/python-hyperscan/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     platforms = [
-       "x86_64-linux"
-     ];
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+     description = "PDF scientific paper translation and bilingual comparison library";
