@@ -1,45 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coc-texlab: 0-unstable-2026-06-20 -> 0-unstable-2026-07-27
-Date: Tue, 04 Aug 2026 09:08:47 +0000
-Message-ID: <549071.patch.af7d203b422d@nixpkgs.nixlore.dev>
-In-Reply-To: <549071@nixpkgs.nixlore.dev>
-References: <549071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.mkhl.shfmt: do not set default `shfmt` path
+Date: Tue, 04 Aug 2026 09:12:25 +0000
+Message-ID: <549057.c5176950868@nixpkgs.nixlore.dev>
+In-Reply-To: <549057@nixpkgs.nixlore.dev>
+References: <549057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549071/commits/af7d203b422df776d74fba35809acf392e03ea52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549057#issuecomment-5176950868
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coc-texlab/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+If i understand it correctly.
 
-diff --git a/pkgs/by-name/co/coc-texlab/package.nix b/pkgs/by-name/co/coc-texlab/package.nix
-index fff291b2587f..1b5448f23302 100644
---- a/pkgs/by-name/co/coc-texlab/package.nix
-+++ b/pkgs/by-name/co/coc-texlab/package.nix
-@@ -36,18 +36,18 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "coc-texlab";
--  version = "0-unstable-2026-06-20";
-+  version = "0-unstable-2026-07-27";
- 
-   src = fetchFromGitHub {
-     owner = "fannheyward";
-     repo = "coc-texlab";
--    rev = "bd18d69dcc43c95b0cca4b1a75d8b9d7894c19a2";
--    hash = "sha256-gOCs0ztJLlBdLpzzdC72UEXk01RO2d2vSXTawllPLX0=";
-+    rev = "80282b28a6e5c2667099529df40ab1beed3e0cd6";
-+    hash = "sha256-QUWg83Z27+Qi1sWkI9pkXPq3LgDAZ4EBl9cWAIXHYrc=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-2tjoLsmHDDnmC6f0d9IeK/bWprQJXrwEnGEFK9V4Lg0=";
-+    hash = "sha256-T8AkY+NfKgJ6kQGJtWBIzrqud8gYhESlvOiCSTdOScI=";
-   };
- 
-   nativeBuildInputs = [
+If for example a nix dev shell provides a specific `shfmt` version that is needed for that project and you use the vscode extension provided by nixpkgs with the hardcoded path to the nixpkgs version of `shfmt` it could for example format wrong because its the wrong version.
+
+If there is no value set it searches `PATH` for the executable and finds the one provided by the nix dev shell and works correctly.
+
+Thats my understanding of the problem.
