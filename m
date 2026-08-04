@@ -1,19 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "RealDaroche" <RealDaroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tengine: drop
-Date: Tue, 04 Aug 2026 05:43:58 +0000
-Message-ID: <548850.r4851012817@nixpkgs.nixlore.dev>
-In-Reply-To: <548850@nixpkgs.nixlore.dev>
-References: <548850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.licenses: Introduce FSFAP license
+Date: Tue, 04 Aug 2026 05:47:14 +0000
+Message-ID: <548876.rc3709784289@nixpkgs.nixlore.dev>
+In-Reply-To: <548876.rc3707555640@nixpkgs.nixlore.dev>
+References: <548876@nixpkgs.nixlore.dev> <548876.rc3707555640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548850#pullrequestreview-4851012817
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548876#discussion_r3709784289
+X-GitHub-Login: RealDaroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/kde/lib/mk-kde-derivation.nix b/pkgs/kde/lib/mk-kde-derivation.nix
+> @@ -35,10 +35,7 @@ let
+>        # https://invent.kde.org/kdevelop/kdevelop/-/blob/master/LICENSES/LicenseRef-MIT-KDevelop-Ideal.txt
+>        "LicenseRef-MIT-KDevelop-Ideal" = lib.licenses.mit;
+>  
+> -      "FSFAP" = {
+> -        spdxId = "FSFAP";
+> -        fullName = "FSF All Permissive License";
+> -      };
+> +      "FSFAP" = lib.licenses.fsfap;
 
-Also, the maintainer has packaged a bunch of nginx forks and doesn't seem to maintain them after all. With noone else having stepped up, I'd say that's fine.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+How come ? I still see some instances of that key in [pkgs/kde/generated/licenses.json](https://github.com/NixOS/nixpkgs/blob/master/pkgs/kde/generated/licenses.json#L1376)
