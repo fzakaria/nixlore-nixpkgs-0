@@ -1,42 +1,27 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.chrischinchilla.vscode-pandoc: build from source
-Date: Tue, 04 Aug 2026 14:25:56 +0000
-Message-ID: <549024.c5180431375@nixpkgs.nixlore.dev>
-In-Reply-To: <549024@nixpkgs.nixlore.dev>
-References: <549024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/act: init
+Date: Tue, 04 Aug 2026 14:27:39 +0000
+Message-ID: <549034.rc3713442030@nixpkgs.nixlore.dev>
+In-Reply-To: <549034.patch.fea47222309e@nixpkgs.nixlore.dev>
+References: <549034@nixpkgs.nixlore.dev> <549034.patch.fea47222309e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549024#issuecomment-5180431375
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549034#discussion_r3713442030
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/72ff3daa65418c74e953b26b7dd54e783961d721) · 2b36d81201b2cebbdd36b30a121614be9df95a7f → 5fe82392be89decdbe73ec9983a616282c1b435d
+> diff --git a/nixos/modules/programs/act.nix b/nixos/modules/programs/act.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    virtualisation.podman = lib.mkIf (!config.virtualisation.docker.enable) {
+> +      enable = true;
+> +      dockerSocket.enable = true;
 
-Expand this for a reproducible command.
-```sh
-npb --base 2b36d81201b2cebbdd36b30a121614be9df95a7f --head 22e5fbfa4806c4fc54fa5799089692c3cfc75f33 --patch 22e5fbfa4806c4fc54fa5799089692c3cfc75f33...5fe82392be89decdbe73ec9983a616282c1b435d -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
-### `x86_64-linux`
-
-✅ → ✅ · 1 package
-- `vscode-extensions.chrischinchilla.vscode-pandoc`
-
-### `aarch64-linux`
-
-✅ → ✅ · 1 package
-- `vscode-extensions.chrischinchilla.vscode-pandoc`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 1 package
-- `vscode-extensions.chrischinchilla.vscode-pandoc`
+Act uses the `DOCKER_HOST` environment variable, which (from what I can tell) this option doesn't set.
