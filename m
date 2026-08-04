@@ -1,34 +1,33 @@
-From: "Sergei Volkov" <taranarmo@gmail.com>
+From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprland: fix build by relaxing glaze dependency
-Date: Tue, 04 Aug 2026 18:58:17 +0000
-Message-ID: <549253.patch.e0832b878323@nixpkgs.nixlore.dev>
-In-Reply-To: <549253@nixpkgs.nixlore.dev>
-References: <549253@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] lib.types.attrs: special-case singleton
+Date: Tue, 04 Aug 2026 18:58:18 +0000
+Message-ID: <549252.patch.79a0a2dea56a@nixpkgs.nixlore.dev>
+In-Reply-To: <549252@nixpkgs.nixlore.dev>
+References: <549252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549253/commits/e0832b878323bd1236a6d2be42359f5741e0398b
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549252/commits/79a0a2dea56ae73190948da9359c786681af0018
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyprland/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ lib/types.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index 8368cf477579..912078403c4c 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -96,6 +96,11 @@ customStdenv.mkDerivation (finalAttrs: {
-   };
- 
-   postPatch = ''
-+    # Relax glaze dependency
-+    # FIXME: this shouldn't be needed once the upstream code will adopt it
-+    substituteInPlace CMakeLists.txt start/CMakeLists.txt hyprpm/CMakeLists.txt \
-+      --replace-fail "glaze 7...<8" "glaze"
-+
-     # Fix hardcoded paths to /usr installation
-     substituteInPlace src/render/types.hpp \
-       --replace-fail /usr $out
+diff --git a/lib/types.nix b/lib/types.nix
+index e3c88ef84404..ed206aa27f95 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -597,7 +597,9 @@ rec {
+     name = "attrs";
+     description = "attribute set";
+     check = isAttrs;
+-    merge = loc: foldl' (res: def: res // def.value) { };
++    merge =
++      loc: defs:
++      if length defs == 1 then (head defs).value else foldl' (res: def: res // def.value) { } defs;
+     emptyValue = {
+       value = { };
+     };
