@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gssdp_1_6: disable introspection if unavailable
-Date: Mon, 03 Aug 2026 13:24:07 +0000
-Message-ID: <532014.merged.1785763447@nixpkgs.nixlore.dev>
-In-Reply-To: <532014@nixpkgs.nixlore.dev>
-References: <532014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lincity-ng: 2.14.2 -> 2.15.0
+Date: Tue, 04 Aug 2026 01:28:31 +0000
+Message-ID: <531874.merged.1785806911@nixpkgs.nixlore.dev>
+In-Reply-To: <531874@nixpkgs.nixlore.dev>
+References: <531874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532014
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531874
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 696c13a7faf67647fcd25ddac327d2879da79724.
+Merged into master as 38a93949c479ddc0358ab03c12ba65207b58ff9d.
