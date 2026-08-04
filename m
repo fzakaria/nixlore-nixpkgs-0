@@ -1,49 +1,49 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.txdbus: migrate to pyproject
-Date: Tue, 04 Aug 2026 16:09:53 +0000
-Message-ID: <549196.patch.4285110002a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.txdbus: modernize
+Date: Tue, 04 Aug 2026 16:09:54 +0000
+Message-ID: <549196.patch.b7b7bc604059@nixpkgs.nixlore.dev>
 In-Reply-To: <549196@nixpkgs.nixlore.dev>
 References: <549196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549196/commits/4285110002a72252d622a6314db046d01c211445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549196/commits/b7b7bc60405992a66d7438e57d88d8d7d776eff4
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/txdbus/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/txdbus/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/txdbus/default.nix b/pkgs/development/python-modules/txdbus/default.nix
-index 5e3dd2fc3d4d..4f63c373c569 100644
+index 4f63c373c569..9271bfda2133 100644
 --- a/pkgs/development/python-modules/txdbus/default.nix
 +++ b/pkgs/development/python-modules/txdbus/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   six,
+@@ -7,14 +7,17 @@
    twisted,
  }:
-@@ -9,14 +10,16 @@
- buildPythonPackage rec {
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "txdbus";
    version = "1.1.2";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit pname version;
-     sha256 = "8375a5fb68a12054f0def91af800c821fb2232949337756ed975f88d8ea2bc97";
+-    inherit pname version;
+-    sha256 = "8375a5fb68a12054f0def91af800c821fb2232949337756ed975f88d8ea2bc97";
++    pname = "txdbus";
++    inherit (finalAttrs) version;
++    hash = "sha256-g3Wl+2ihIFTw3vka+ADIIfsiMpSTN3Vu2XX4jY6ivJc=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     six
-     twisted
-   ];
+   build-system = [ setuptools ];
+@@ -32,4 +35,4 @@ buildPythonPackage rec {
+     platforms = lib.platforms.linux;
+     maintainers = [ ];
+   };
+-}
++})
