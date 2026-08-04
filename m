@@ -1,30 +1,43 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-cooldown: init at 0.3.4
-Date: Tue, 04 Aug 2026 10:38:15 +0000
-Message-ID: <548659.rc3711548200@nixpkgs.nixlore.dev>
-In-Reply-To: <548659.rc3706845373@nixpkgs.nixlore.dev>
-References: <548659@nixpkgs.nixlore.dev> <548659.rc3706845373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis: 4.0.3 -> 4.2.1
+Date: Tue, 04 Aug 2026 10:41:30 +0000
+Message-ID: <548812.c5177901680@nixpkgs.nixlore.dev>
+In-Reply-To: <548812@nixpkgs.nixlore.dev>
+References: <548812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548659#discussion_r3711548200
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548812#issuecomment-5177901680
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-cooldown/package.nix b/pkgs/by-name/ca/cargo-cooldown/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-MQUr/twr2vbLgGhPavrVtnBbT4N5O0c2XFwL9+FGdqE=";
-> +
-> +  # Integration tests and some unit tests require network access (crates.io registry) which breaks
-> +  # in the Nix sandbox.
-> +  cargoTestFlags = [ "--bin=cargo-cooldown" ];
-> +  checkFlags = [
+## :white_check_mark: `nixpkgs-review` result
 
-Yes, because `checkFlags` are given to the test runner binary after it was compiled
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-otherwise we get:
-https://github.com/user-attachments/assets/2d010ef9-a212-4c67-994e-9c3c98e239c4
+Command: `nixpkgs-review pr 548812`
+Commit: [`aea30151067eeb733bf932d6bc16ee033c08bcfb`](https://github.com/NixOS/nixpkgs/commit/aea30151067eeb733bf932d6bc16ee033c08bcfb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aea30151067eeb733bf932d6bc16ee033c08bcfb..pull/548812/head))
+Merge: [`59a61ac226a00dc0ad79737eeb09d28c276f09b4`](https://github.com/NixOS/nixpkgs/commit/59a61ac226a00dc0ad79737eeb09d28c276f09b4)
+
+Logs: https://github.com/imincik/nixpkgs-review-gha/actions/runs/30891438463/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://imincik-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    imincik-nixpkgs-review-gha.cachix.org-1:vbkvABMrxmQ+ObRDwmF2qaLIEhGHdbF4MwXtOPU8Jmk=
+  ' \
+  /nix/store/h5hs40pn6hpy9gvy3r8b40mpgh6986pj-qgis-unwrapped-4.2.1-man \
+  /nix/store/x6w9z628a4vsp71cd08y0i0qdxvwbs1q-qgis-4.2.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qgis
