@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] romm: init at 5.1.0; nixos/romm: init
-Date: Tue, 04 Aug 2026 22:43:45 +0000
-Message-ID: <547607.c5185432435@nixpkgs.nixlore.dev>
-In-Reply-To: <547607@nixpkgs.nixlore.dev>
-References: <547607@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.banks: security issues < 2.4.4
+Date: Tue, 04 Aug 2026 22:59:30 +0000
+Message-ID: <547737.closed.1785884370@nixpkgs.nixlore.dev>
+In-Reply-To: <547737@nixpkgs.nixlore.dev>
+References: <547737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547607#issuecomment-5185432435
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547737
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7344
+Closed.
