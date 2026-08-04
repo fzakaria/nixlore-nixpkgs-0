@@ -1,47 +1,62 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.standardwebhooks: 1.0.1 -> 1.1.0
-Date: Tue, 04 Aug 2026 12:08:12 +0000
-Message-ID: <549123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.standardwebhooks: 1.0.1 -> 1.1.0
+Date: Tue, 04 Aug 2026 12:08:13 +0000
+Message-ID: <549123.patch.429ed4411e8c@nixpkgs.nixlore.dev>
+In-Reply-To: <549123@nixpkgs.nixlore.dev>
+References: <549123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549123/commits/429ed4411e8ca7f47a65919f406a03eda0e4eb29
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549123
-base-commit: fe0400c61ddb45eeb9d939c47fca6ae38ab105ca
+ .../python-modules/standardwebhooks/default.nix      | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/standardwebhooks/default.nix b/pkgs/development/python-modules/standardwebhooks/default.nix
+index d2d248a51d7c..7107b34e853c 100644
+--- a/pkgs/development/python-modules/standardwebhooks/default.nix
++++ b/pkgs/development/python-modules/standardwebhooks/default.nix
+@@ -4,25 +4,24 @@
+   buildPythonPackage,
+   deprecated,
+   fetchPypi,
++  hatchling,
+   httpx,
+-  pytestCheckHook,
+   python-dateutil,
+-  setuptools,
+   types-deprecated,
+   types-python-dateutil,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "standardwebhooks";
+-  version = "1.0.1";
++  version = "1.1.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-tVe7LksWraF5pRfsD+bL7FrPl2xWGZIr8pxFf4mkUb0=";
++    hash = "sha256-5ctm4hpjVuu5N1rrV/E0hYMyMBWAjUdafBuqpLcYBoo=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     attrs
+@@ -33,7 +32,8 @@ buildPythonPackage (finalAttrs: {
+     types-python-dateutil
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  # Tests are no shipped
++  doCheck = false;
+ 
+   pythonImportsCheck = [ "standardwebhooks" ];
+ 
