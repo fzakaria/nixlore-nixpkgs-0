@@ -1,33 +1,43 @@
 From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] sparrow: split nativeBuildInputs and buildInputs
-Date: Tue, 04 Aug 2026 08:50:35 +0000
-Message-ID: <549066.patch.6dcc1c965cd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] sparrow: fix launcher module opens for nsmenufx
+Date: Tue, 04 Aug 2026 08:50:36 +0000
+Message-ID: <549066.patch.d9b2b9a7a520@nixpkgs.nixlore.dev>
 In-Reply-To: <549066@nixpkgs.nixlore.dev>
 References: <549066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549066/commits/6dcc1c965cd172d2af747864e647bf3dc6380995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549066/commits/d9b2b9a7a5207e9513b561a347b130582c0eb207
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fix the cross compilation
+Update the target module name from 'centerdevice.nsmenufx' to
+'nsmenufx' in '--add-opens' options to resolve Java startup warnings.
+
+Assisted-by: gemini-cli
 ---
- pkgs/by-name/sp/sparrow/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/sp/sparrow/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/sp/sparrow/package.nix b/pkgs/by-name/sp/sparrow/package.nix
-index 338690333319..e284225aea2f 100644
+index e284225aea2f..24cf879001cb 100644
 --- a/pkgs/by-name/sp/sparrow/package.nix
 +++ b/pkgs/by-name/sp/sparrow/package.nix
-@@ -180,6 +180,9 @@ let
-       gnugrep
-       openjdk
-       autoPatchelfHook
-+    ];
-+
-+    buildInputs = [
-       (lib.getLib stdenv.cc.cc)
-       zlib
-       libusb1
+@@ -110,11 +110,11 @@ let
+       --add-opens=javafx.controls/javafx.scene.control.cell=com.sparrowwallet.sparrow
+       --add-opens=org.controlsfx.controls/impl.org.controlsfx.skin=com.sparrowwallet.sparrow
+       --add-opens=org.controlsfx.controls/impl.org.controlsfx.skin=javafx.fxml
+-      --add-opens=javafx.graphics/com.sun.javafx.tk=centerdevice.nsmenufx
+-      --add-opens=javafx.graphics/com.sun.javafx.tk.quantum=centerdevice.nsmenufx
+-      --add-opens=javafx.graphics/com.sun.glass.ui=centerdevice.nsmenufx
+-      --add-opens=javafx.controls/com.sun.javafx.scene.control=centerdevice.nsmenufx
+-      --add-opens=javafx.graphics/com.sun.javafx.menu=centerdevice.nsmenufx
++      --add-opens=javafx.graphics/com.sun.javafx.tk=nsmenufx
++      --add-opens=javafx.graphics/com.sun.javafx.tk.quantum=nsmenufx
++      --add-opens=javafx.graphics/com.sun.glass.ui=nsmenufx
++      --add-opens=javafx.controls/com.sun.javafx.scene.control=nsmenufx
++      --add-opens=javafx.graphics/com.sun.javafx.menu=nsmenufx
+       --add-opens=javafx.graphics/com.sun.glass.ui=com.sparrowwallet.sparrow
+       --add-opens=javafx.graphics/javafx.scene.input=com.sparrowwallet.sparrow
+       --add-opens=javafx.graphics/com.sun.javafx.application=com.sparrowwallet.sparrow
