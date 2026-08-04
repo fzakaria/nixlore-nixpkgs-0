@@ -1,29 +1,27 @@
 From: "HugoMartel" <HugoMartel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
-Date: Tue, 04 Aug 2026 16:53:09 +0000
-Message-ID: <544993.rc3714528069@nixpkgs.nixlore.dev>
-In-Reply-To: <544993.rc3686973564@nixpkgs.nixlore.dev>
-References: <544993@nixpkgs.nixlore.dev> <544993.rc3686973564@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2026 16:55:40 +0000
+Message-ID: <544993.rc3714543636@nixpkgs.nixlore.dev>
+In-Reply-To: <544993.rc3686236500@nixpkgs.nixlore.dev>
+References: <544993@nixpkgs.nixlore.dev> <544993.rc3686236500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r3714528069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r3714543636
 X-GitHub-Login: HugoMartel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocq-modules/rocqide-server/default.nix b/pkgs/development/rocq-modules/rocqide-server/default.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/development/rocq-modules/rocqide/default.nix b/pkgs/development/rocq-modules/rocqide/default.nix
+> @@ -0,0 +1,85 @@
 > [...]
-> +  rocq-core,
-> +  version ? null,
-> +}:
+> +    ln -s ${rocqide-server}/bin/rocqidetop $out/bin/coqidetop
+> +  '';
 > +
-> +mkRocqDerivation rec {
-> +  pname = "rocqide-server";
-> +  owner = "rocq-prover";
-> +  inherit version;
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      name = "rocqide";
+> +      exec = "rocqide";
+> +      icon = "rocq";
 
-Finally properly fixed, this was a bit weirdly due to directly reusing `rocq-core.src`. It made the `mkRocqDerivation` fetcher fall into the `case = isString`, causing to set the package version as `-dev` even though it fetched the correct `src` version (i.e. not the latest master called "dev").
-
-see <https://github.com/NixOS/nixpkgs/blob/f243cdcc7871f7aadf39ce410eced9a98f86f3f8/pkgs/build-support/rocq/meta-fetch/default.nix#L189> for more details. I should probably open an issue about it.
+The RocqIDE build puts the icon in `$out/share/coq/coq.png`, I changed the icon to `coq` instead of `rocq` but I am a bit unsure if it is the correct thing to put since I didn't quite fully get how the `icon` field is used in "regular desktop environments".
