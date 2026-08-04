@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.chrischinchilla.vscode-pandoc: build from source
-Date: Tue, 04 Aug 2026 14:47:16 +0000
-Message-ID: <549024.c5180679906@nixpkgs.nixlore.dev>
-In-Reply-To: <549024@nixpkgs.nixlore.dev>
-References: <549024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.reditorsupport.r: prefer R from PATH
+Date: Tue, 04 Aug 2026 14:47:17 +0000
+Message-ID: <549025.c5180680073@nixpkgs.nixlore.dev>
+In-Reply-To: <549025@nixpkgs.nixlore.dev>
+References: <549025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549024#issuecomment-5180679906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549025#issuecomment-5180680073
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
