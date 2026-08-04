@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-ext-applet-weather: 0-unstable-2026-07-19 -> 0-unstable-2026-08-02
-Date: Tue, 04 Aug 2026 19:47:12 +0000
-Message-ID: <549120.merged.1785872832@nixpkgs.nixlore.dev>
-In-Reply-To: <549120@nixpkgs.nixlore.dev>
-References: <549120@nixpkgs.nixlore.dev>
+Subject: Re: hyprland: fails to build after glaze 7.9.1 -> 8.0.0 (#548864): CMake find_package(glaze) fails, falls back to a network FetchContent that can't work in the sandbox
+Date: Tue, 04 Aug 2026 19:48:04 +0000
+Message-ID: <549246.closed.1785872884@nixpkgs.nixlore.dev>
+In-Reply-To: <549246@nixpkgs.nixlore.dev>
+References: <549246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549120
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549246
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce880aef7f68c73e43ccb1beea5576a3aca51868.
+Closed as a duplicate.
