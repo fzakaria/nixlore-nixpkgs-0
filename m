@@ -1,65 +1,69 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vpcs: enable strictDeps, add versionCheckHook, meta.changelog
-Date: Tue, 04 Aug 2026 10:59:00 +0000
-Message-ID: <549101.patch.31de722ea999@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vpcs: 0.8.4 -> 0.8.5
+Date: Tue, 04 Aug 2026 10:59:01 +0000
+Message-ID: <549101.patch.965861a08d26@nixpkgs.nixlore.dev>
 In-Reply-To: <549101@nixpkgs.nixlore.dev>
 References: <549101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549101/commits/31de722ea9990a8e1cc20de7a0ffe7989dad8205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549101/commits/965861a08d26013479629fcd7fcb7e298e9e41c7
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/GNS3/vpcs/compare/v0.8.4...v0.8.5
+
+Changelog: https://github.com/GNS3/vpcs/releases/tag/v0.8.5
 ---
- pkgs/by-name/vp/vpcs/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/by-name/vp/vpcs/package.nix | 22 +++++++++-------------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/by-name/vp/vpcs/package.nix b/pkgs/by-name/vp/vpcs/package.nix
-index 258e79efc224..7e2943a8a9ba 100644
+index 7e2943a8a9ba..0ac95f329d07 100644
 --- a/pkgs/by-name/vp/vpcs/package.nix
 +++ b/pkgs/by-name/vp/vpcs/package.nix
-@@ -2,14 +2,16 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  testers,
--  vpcs,
-+  versionCheckHook,
- }:
+@@ -7,7 +7,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "vpcs";
-   version = "0.8.4";
+-  version = "0.8.4";
++  version = "0.8.5";
  
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -16,26 +16,22 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "GNS3";
      repo = "vpcs";
-@@ -34,10 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-sWqQDf3xqrr6k7MFXV/9K9KdsEAvftsDkGlSUhA5CmY=";
++    hash = "sha256-8urJy4eKHF3CSQtZ4bksNHnRx9KNVb1OYYjDNMTf0ZI=";
+   };
  
-   enableParallelBuilding = true;
+-  sourceRoot = "${finalAttrs.src.name}/src";
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc $(CCOPT)" ];
  
--  passthru.tests.version = testers.testVersion {
--    package = vpcs;
--    command = "vpcs -v";
--  };
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-v";
-+  doInstallCheck = true;
+-  buildPhase = ''
+-    runHook preBuild
++  enableParallelBuilding = true;
  
-   meta = {
-     description = "Simple virtual PC simulator";
-@@ -46,7 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
-       ping/traceroute them, or ping/traceroute the other hosts/routers from the
-       VPCS when you study the Cisco routers in the dynamips.
-     '';
--    inherit (finalAttrs.src.meta) homepage;
-+    homepage = "https://github.com/GNS3/vpcs";
-+    changelog = "https://github.com/GNS3/vpcs/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.bsd2;
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     mainProgram = "vpcs";
+-    MKOPT="CC=${stdenv.cc.targetPrefix}cc" ./mk.sh ${stdenv.buildPlatform.linuxArch}
++  installPhase = ''
++    runHook preInstall
+ 
+-    runHook postBuild
+-  '';
++    install -Dm755 src/vpcs -t $out/bin
++    install -Dm644 man/vpcs.1 -t $out/share/man/man1
+ 
+-  postInstall = ''
+-    install -D -m555 vpcs $out/bin/vpcs
+-    install -D -m444 ../man/vpcs.1 $out/share/man/man1/vpcs.1
++    runHook postInstall
+   '';
+ 
+-  enableParallelBuilding = true;
+-
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "-v";
+   doInstallCheck = true;
