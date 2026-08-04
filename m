@@ -1,49 +1,34 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] mk-kde-derivation: clean up licenses
-Date: Tue, 04 Aug 2026 10:22:55 +0000
-Message-ID: <549090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] lib.licenses: add bisonException22
+Date: Tue, 04 Aug 2026 10:22:56 +0000
+Message-ID: <549090.patch.7f94e89554a6@nixpkgs.nixlore.dev>
+In-Reply-To: <549090@nixpkgs.nixlore.dev>
+References: <549090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549090/commits/7f94e89554a63cebbf0cb82f00de12ce2f178b03
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These licenses all have an SPDX ID, so let's move them to `lib.licenses`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549090
-base-commit: 35a280722f33283b40be542006a683b8493cdf0a
+ lib/licenses/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+index facab88c2908..1cd22fb6f2e4 100644
+--- a/lib/licenses/licenses.nix
++++ b/lib/licenses/licenses.nix
+@@ -178,6 +178,11 @@ lib.mapAttrs mkLicense (
+       fullName = "Baekmuk License";
+     };
+ 
++    bisonException22 = {
++      spdxId = "Bison-exception-2.2";
++      fullName = "Bison exception 2.2";
++    };
++
+     bitstreamCharter = {
+       spdxId = "Bitstream-Charter";
+       fullName = "Bitstream Charter Font License";
