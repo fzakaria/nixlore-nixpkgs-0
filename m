@@ -1,34 +1,49 @@
-From: "Moraxyc" <i@qaq.li>
+From: "amz-x" <amz-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] copilot-language-server: add meta.sourceProvenance
-Date: Tue, 04 Aug 2026 06:25:11 +0000
-Message-ID: <549036.patch.7216056a6f17@nixpkgs.nixlore.dev>
-In-Reply-To: <549036@nixpkgs.nixlore.dev>
-References: <549036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-terminal: 8.0.0 -> 8.1.0
+Date: Tue, 04 Aug 2026 06:27:14 +0000
+Message-ID: <549037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549036/commits/7216056a6f174cb730d71b315ff2fd7a69830245
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549037
+X-GitHub-Login: amz-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copilot-language-server/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+https://github.com/elementary/terminal/compare/8.0.0...8.1.0
 
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index eb0777388ab4..dbc798ab8c8a 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -77,6 +77,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       shortName = "GitHub Copilot License";
-       url = "https://github.com/customer-terms/github-copilot-product-specific-terms";
-     };
-+    sourceProvenance = with lib.sourceTypes; [
-+      binaryNativeCode # prebuild directory
-+      binaryBytecode # WASM files
-+      obfuscatedCode # minified JavaScript
-+    ];
-     mainProgram = "copilot-language-server";
-     platforms = [
-       "x86_64-linux"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549037
+base-commit: dbf56e90c2225d547fddbda29626ba05241ed35b
