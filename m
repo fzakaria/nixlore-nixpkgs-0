@@ -1,20 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.python-crontab: modernize
-Date: Tue, 04 Aug 2026 16:03:04 +0000
-Message-ID: <548699.rc3714181151@nixpkgs.nixlore.dev>
-In-Reply-To: <548699.rc3702861745@nixpkgs.nixlore.dev>
-References: <548699@nixpkgs.nixlore.dev> <548699.rc3702861745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxelar: 0.4.7 -> 0.5.1
+Date: Tue, 04 Aug 2026 16:05:21 +0000
+Message-ID: <548900.merged.1785859521@nixpkgs.nixlore.dev>
+In-Reply-To: <548900@nixpkgs.nixlore.dev>
+References: <548900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548699#discussion_r3714181151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548900
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -3695,8 +3693,6 @@ self: super: with self; {
->  
->    cronsim = callPackage ../development/python-modules/cronsim { };
-
-`python-crontab` is not a new package. As far I can tell are the consumers already using `python-crontab`.
+Merged into master as 462138c6945f252a8752e7039b1f68ff02544bbe.
