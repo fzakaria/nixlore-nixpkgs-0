@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: add slang support
-Date: Tue, 04 Aug 2026 20:48:57 +0000
-Message-ID: <548109.c5184454202@nixpkgs.nixlore.dev>
-In-Reply-To: <548109@nixpkgs.nixlore.dev>
-References: <548109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] boost: backport regression fixes for boost.context
+Date: Tue, 04 Aug 2026 21:00:17 +0000
+Message-ID: <548497.c5184563570@nixpkgs.nixlore.dev>
+In-Reply-To: <548497@nixpkgs.nixlore.dev>
+References: <548497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548109#issuecomment-5184454202
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548497#issuecomment-5184563570
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, why did it attribute the authorship of that commit to _me_? Awful. Thank you for the patch soyouzpanda, sorry about that.
+Nix seems to work and it's a backport, I see no reason to delay merging
