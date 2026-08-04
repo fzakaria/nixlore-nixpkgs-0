@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dniku" <dniku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyca: remove
-Date: Tue, 04 Aug 2026 08:20:27 +0000
-Message-ID: <547677.merged.1785831627@nixpkgs.nixlore.dev>
-In-Reply-To: <547677@nixpkgs.nixlore.dev>
-References: <547677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deluge: fix certificate generation with PyOpenSSL 26
+Date: Tue, 04 Aug 2026 08:39:30 +0000
+Message-ID: <548035.c5176589153@nixpkgs.nixlore.dev>
+In-Reply-To: <548035@nixpkgs.nixlore.dev>
+References: <548035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547677
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548035#issuecomment-5176589153
+X-GitHub-Login: dniku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39f5cb44029130d1363be4cdfd4066c120c275e6.
+Thanks!
+
+Caveat: upstream have not merged https://github.com/deluge-torrent/deluge/pull/514 yet. Is it OK to merge a patch that depends on an unmerged upstream fix?
