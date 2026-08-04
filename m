@@ -1,15 +1,15 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dispatcharr: init at 0.28.2
-Date: Tue, 04 Aug 2026 08:26:56 +0000
-Message-ID: <548530.c5176471532@nixpkgs.nixlore.dev>
-In-Reply-To: <548530@nixpkgs.nixlore.dev>
-References: <548530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.troi: 2026.03.10.0 -> 2026.07.31.0
+Date: Tue, 04 Aug 2026 08:28:17 +0000
+Message-ID: <548255.merged.1785832097@nixpkgs.nixlore.dev>
+In-Reply-To: <548255@nixpkgs.nixlore.dev>
+References: <548255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530#issuecomment-5176471532
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548255
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did all the proposed changes @diogotcorreia. LGTM?
+Merged into master as b0b9a9cfe9e5736e5abb8503f178ed4545c98c3a.
