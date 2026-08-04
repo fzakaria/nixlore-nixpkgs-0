@@ -1,45 +1,43 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/40] python3Packages.python-ironicclient: use stestrCheckHook
-Date: Tue, 04 Aug 2026 21:31:52 +0000
-Message-ID: <549305.patch.c5caebd3c5ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/40] python3Packages.python-keystoneclient: use stestrCheckHook
+Date: Tue, 04 Aug 2026 21:31:53 +0000
+Message-ID: <549305.patch.39e5d4eb5be0@nixpkgs.nixlore.dev>
 In-Reply-To: <549305@nixpkgs.nixlore.dev>
 References: <549305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549305/commits/c5caebd3c5ef9b767624c978c7d97ed9a9abb51f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549305/commits/39e5d4eb5be01cc7ae87650c78cec834d676d7f0
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-ironicclient/default.nix     | 10 ++--------
+ .../python-modules/python-keystoneclient/default.nix   | 10 ++--------
  1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-ironicclient/default.nix b/pkgs/development/python-modules/python-ironicclient/default.nix
-index cf6e4579b01f..6bab870ced73 100644
---- a/pkgs/development/python-modules/python-ironicclient/default.nix
-+++ b/pkgs/development/python-modules/python-ironicclient/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/python-keystoneclient/default.nix b/pkgs/development/python-modules/python-keystoneclient/default.nix
+index 8e48f0248aff..4e1b51c8e00a 100644
+--- a/pkgs/development/python-modules/python-keystoneclient/default.nix
++++ b/pkgs/development/python-modules/python-keystoneclient/default.nix
+@@ -9,7 +9,7 @@
+   pbr,
+   requests-mock,
    setuptools,
-   sphinxcontrib-apidoc,
-   sphinxHook,
 -  stestr,
 +  stestrCheckHook,
-   stevedore,
+   testresources,
+   testscenarios,
  }:
- 
-@@ -60,19 +60,13 @@ buildPythonPackage rec {
-   ];
- 
+@@ -37,17 +37,11 @@ buildPythonPackage rec {
    nativeCheckInputs = [
+     openssl
+     requests-mock
 -    stestr
 +    stestrCheckHook
-     requests-mock
-     oslotest
+     testresources
+     testscenarios
    ];
- 
-   env.PBR_VERSION = version;
  
 -  checkPhase = ''
 -    runHook preCheck
@@ -47,6 +45,6 @@ index cf6e4579b01f..6bab870ced73 100644
 -    runHook postCheck
 -  '';
 -
-   pythonImportsCheck = [ "ironicclient" ];
+   pythonImportsCheck = [ "keystoneclient" ];
  
    meta = {
