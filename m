@@ -1,27 +1,23 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] calls: 49.1.1 -> 50.0
-Date: Tue, 04 Aug 2026 18:13:54 +0000
-Message-ID: <548412.rc3715071940@nixpkgs.nixlore.dev>
-In-Reply-To: <548412.rc3714968152@nixpkgs.nixlore.dev>
-References: <548412@nixpkgs.nixlore.dev> <548412.rc3714968152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyatspi: 2.58.1 -> 2.58.2
+Date: Tue, 04 Aug 2026 18:21:21 +0000
+Message-ID: <548399.r4857651229@nixpkgs.nixlore.dev>
+In-Reply-To: <548399@nixpkgs.nixlore.dev>
+References: <548399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548412#discussion_r3715071940
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548399#pullrequestreview-4857651229
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/calls/package.nix b/pkgs/by-name/ca/calls/package.nix
-> @@ -123,12 +124,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    };
-> +  };
-> +
->    meta = {
->      description = "Phone dialer and call handler";
->      longDescription = "GNOME Calls is a phone dialer and call handler. Setting NixOS option `programs.calls.enable = true` is recommended.";
->      homepage = "https://gitlab.gnome.org/GNOME/calls";
-> +    changelog = "https://gitlab.gnome.org/GNOME/calls/-/blob/v${finalAttrs.version}/NEWS";
+Approved.
 
-Argh, I was rebasing and was like "is this the right commit to add the change to" - and then didn't double check. Fixed.
+- Diff LGTM
+- Verified that all of `python3{13,14}Packages.pyatspi` build on `x86_64-linux`
+- Verified that `accerciser` and `onboard` (reverse dependencies) build on `x86_64-linux`
+- Verified basic functionality of `accerciser` on `x86_64-linux`... somewhat: It shows errors in the GUI and leaves a pretty broken impression, but nothing that wouldn't also be present on `master` FWICT. And the upstream diff is small enough to effectively rule out regressions.
+- Verified basic functionality of `onboard` on `x86_64-linux`
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
