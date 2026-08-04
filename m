@@ -1,17 +1,15 @@
-From: "Qusic" <Qusic@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slock: 1.6 -> 1.7
-Date: Tue, 04 Aug 2026 07:05:07 +0000
-Message-ID: <548974.r4851537307@nixpkgs.nixlore.dev>
-In-Reply-To: <548974@nixpkgs.nixlore.dev>
-References: <548974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qc: 0.6.2 -> 0.6.3
+Date: Tue, 04 Aug 2026 07:05:38 +0000
+Message-ID: <548907.merged.1785827138@nixpkgs.nixlore.dev>
+In-Reply-To: <548907@nixpkgs.nixlore.dev>
+References: <548907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548974#pullrequestreview-4851537307
-X-GitHub-Login: Qusic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548907
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Qusic <Qusic@users.noreply.github.com>
+Merged into master as bf34f174fe0a57f22a32afc55fc4b586e2c86bad.
