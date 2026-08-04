@@ -1,53 +1,49 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "freeman94" <freeman94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.streamdeck: migrate to pyproject
-Date: Tue, 04 Aug 2026 17:16:31 +0000
-Message-ID: <549217.c5182335934@nixpkgs.nixlore.dev>
-In-Reply-To: <549217@nixpkgs.nixlore.dev>
-References: <549217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages.tensorrt: 10.14.1 -> 10.16.1
+Date: Tue, 04 Aug 2026 17:20:27 +0000
+Message-ID: <549221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549217#issuecomment-5182335934
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549221
+X-GitHub-Login: freeman94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bumps tensorrt. This version contains a fix to a security vulnerability which was identified in https://github.com/NixOS/nixpkgs/issues/522570 and partially addressed in https://github.com/NixOS/nixpkgs/pull/523147
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+## Things done
 
-Command: `nixpkgs-review pr 549217`
-Commit: [`d47a65b9ec7c945070fa4717ece6401066e88377`](https://github.com/NixOS/nixpkgs/commit/d47a65b9ec7c945070fa4717ece6401066e88377) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d47a65b9ec7c945070fa4717ece6401066e88377..pull/549217/head))
-Merge: [`eeaabaed967ee5baa4f18465d206f26ac11f9e00`](https://github.com/NixOS/nixpkgs/commit/eeaabaed967ee5baa4f18465d206f26ac11f9e00)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/30932663976/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.streamdeck
-- python314Packages.streamdeck
-- streamdeck-ui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.streamdeck
-- python314Packages.streamdeck
-- streamdeck-ui
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.streamdeck
-- python314Packages.streamdeck
+GitHub: https://github.com/NixOS/nixpkgs/pull/549221
+base-commit: 0439a8cd53af799ba9cf8b4e8320d3b18b9f2021
