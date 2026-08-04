@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "vietNGit" <vietNGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale: 1.98.10 -> 1.102.1
-Date: Tue, 04 Aug 2026 15:54:19 +0000
-Message-ID: <548465.c5181479241@nixpkgs.nixlore.dev>
-In-Reply-To: <548465@nixpkgs.nixlore.dev>
-References: <548465@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: obsidian
+Date: Tue, 04 Aug 2026 17:09:56 +0000
+Message-ID: <548445.c5182271175@nixpkgs.nixlore.dev>
+In-Reply-To: <548445@nixpkgs.nixlore.dev>
+References: <548445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548465#issuecomment-5181479241
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548445#issuecomment-5182271175
+X-GitHub-Login: vietNGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing indications on Reddit that [Funnel is broken](https://old.reddit.com/r/Tailscale/comments/1vfbh3n/funnel_busted_on_v11021/) on 1.102.1
+Hi @Xantibody, does the fix work for you? I think I'm having the same problem as yours here https://github.com/NixOS/nixpkgs/issues/549208
