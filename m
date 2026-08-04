@@ -1,51 +1,34 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] copilot-language-server: use versionCheckHook
-Date: Tue, 04 Aug 2026 06:25:10 +0000
-Message-ID: <549036.patch.653c6d832a91@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] copilot-language-server: add meta.sourceProvenance
+Date: Tue, 04 Aug 2026 06:25:11 +0000
+Message-ID: <549036.patch.7216056a6f17@nixpkgs.nixlore.dev>
 In-Reply-To: <549036@nixpkgs.nixlore.dev>
 References: <549036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549036/commits/653c6d832a9107e8d4f92be2c8a27e9abb67669f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549036/commits/7216056a6f174cb730d71b315ff2fd7a69830245
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/copilot-language-server/package.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/copilot-language-server/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index 133cab89c0fe..eb0777388ab4 100644
+index eb0777388ab4..dbc798ab8c8a 100644
 --- a/pkgs/by-name/co/copilot-language-server/package.nix
 +++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -5,8 +5,8 @@
-   fetchzip,
-   nix-update-script,
-   nodejs-slim,
--
--  testers,
-+  writableTmpDirAsHomeHook,
-+  versionCheckHook,
- }:
- let
-   inherit (stdenvNoCC.hostPlatform.node) arch platform;
-@@ -54,9 +54,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    writableTmpDirAsHomeHook
-+    versionCheckHook
-+  ];
-+  # uv_os_homedir returned ENOENT (no such file or directory)
-+  versionCheckKeepEnvironment = lib.optionals stdenvNoCC.hostPlatform.isDarwin [ "HOME" ];
-+
-   passthru = {
-     updateScript = nix-update-script { };
--    tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
-   };
- 
-   meta = {
+@@ -77,6 +77,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       shortName = "GitHub Copilot License";
+       url = "https://github.com/customer-terms/github-copilot-product-specific-terms";
+     };
++    sourceProvenance = with lib.sourceTypes; [
++      binaryNativeCode # prebuild directory
++      binaryBytecode # WASM files
++      obfuscatedCode # minified JavaScript
++    ];
+     mainProgram = "copilot-language-server";
+     platforms = [
+       "x86_64-linux"
