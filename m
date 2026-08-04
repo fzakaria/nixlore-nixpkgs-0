@@ -1,23 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] logseq_2: init at 2.0.2
-Date: Mon, 03 Aug 2026 13:06:01 +0000
-Message-ID: <516682.rc3704105374@nixpkgs.nixlore.dev>
-In-Reply-To: <516682.rc3700888175@nixpkgs.nixlore.dev>
-References: <516682@nixpkgs.nixlore.dev> <516682.rc3700888175@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: authentik
+Date: Tue, 04 Aug 2026 00:10:44 +0000
+Message-ID: <516785.closed.1785802244@nixpkgs.nixlore.dev>
+In-Reply-To: <516785@nixpkgs.nixlore.dev>
+References: <516785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516682#discussion_r3704105374
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516785
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/logseq-og/package.nix b/pkgs/by-name/lo/logseq-og/package.nix
-> @@ -30,13 +30,13 @@ let
->  in
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "logseq";
-> -  version = "0.10.15";
-> +  version = "1.0.0";
-
-I updated to the latest revision anyways, because they changed the internals a little bit to not conflict with the non-OG version.
+Closed.
