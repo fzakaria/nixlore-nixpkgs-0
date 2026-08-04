@@ -1,140 +1,51 @@
-From: "Jacob Freeman" <jacob@saronic.com>
+From: "vietNGit" <vietNGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.tensorrt: 10.14.1 -> 10.16.1
-Date: Tue, 04 Aug 2026 17:20:28 +0000
-Message-ID: <549221.patch.9045d5396e5c@nixpkgs.nixlore.dev>
-In-Reply-To: <549221@nixpkgs.nixlore.dev>
-References: <549221@nixpkgs.nixlore.dev>
+Subject: Re: Obsidian: Cannot build obsidian-1.13.4 on aarch64-darwin
+Date: Tue, 04 Aug 2026 17:21:02 +0000
+Message-ID: <549208.c5182383309@nixpkgs.nixlore.dev>
+In-Reply-To: <549208@nixpkgs.nixlore.dev>
+References: <549208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549221/commits/9045d5396e5cfffca88b0cfeb33b365e2b40e34d
-X-GitHub-Login: freeman94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549208#issuecomment-5182383309
+X-GitHub-Login: vietNGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../packages/tensorrt-samples/passthru.nix         |  4 ++--
- .../python-modules/tensorrt/default.nix            | 13 +++++++++----
- pkgs/top-level/cuda-packages.nix                   | 14 +++++++-------
- 3 files changed, 18 insertions(+), 13 deletions(-)
+I'm sorry but I'm not sure why I have 2 nixpkgs references in my lock file. The nixpkgs_2 is after that commit, nixpkgs is before. Here's my nixpkgs lock references:
+```
+nixpkgs": {
+      "locked": {
+        "lastModified": 1785141334,
+        "narHash": "sha256-kh35kIx7el4Jk8Ki3BH9/Pn1eZYSYLJ6LMALos0zOy0=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "38a4887411571457d700c51c64a6e49ead2ed5ab",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1785747939,
+        "narHash": "sha256-D740uKsMbgsfK2oaDenJLLPIZfq7W0/g4KN/Fls8eKs=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "104240a772428cc2e20d8fd86c9ddbb886bbaff2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+```
 
-diff --git a/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix b/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
-index 8b2eea89ebd1..58c7d7c44ede 100644
---- a/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
-+++ b/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
-@@ -17,8 +17,8 @@ in
-       # Releases prior to 10.14.1 don't have any sample data available to them, so just use the 10.14.1 release's
-       # sample data.
-       sample-data_10_14_1 = {
--        url = "https://github.com/NVIDIA/TensorRT/releases/download/v10.14/tensorrt_sample_data_20251106.zip";
--        hash = "sha256-IA1pH8idtk/7FD1Tf0hKtyP7A5SW/2ugezyBRluG8yk=";
-+        url = "https://github.com/NVIDIA/TensorRT/releases/download/v10.14/tensorrt_sample_data_20260128.zip";
-+        hash = "sha256-KSUKJsBaOSRHJKDp5SUzmfHNWlcEP1TwTgXja3nhVKI=";
-       };
-     in
-     fetchzip (
-diff --git a/pkgs/development/python-modules/tensorrt/default.nix b/pkgs/development/python-modules/tensorrt/default.nix
-index 4f5a2d22f4f9..abb67a63a48b 100644
---- a/pkgs/development/python-modules/tensorrt/default.nix
-+++ b/pkgs/development/python-modules/tensorrt/default.nix
-@@ -1,10 +1,11 @@
- {
--  autoPatchelfHook,
--  buildPythonPackage,
--  cudaPackages,
-   lib,
--  python,
-   stdenv,
-+  cudaPackages,
-+  buildPythonPackage,
-+  pythonAtLeast,
-+  python,
-+  autoPatchelfHook,
- }:
- let
-   inherit (cudaPackages.tensorrt)
-@@ -23,6 +24,9 @@ buildPythonPackage {
- 
-   inherit version;
- 
-+  # cudaPackages.tensorrt.src does not contain the wheel for python>=3.14.
-+  disabled = pythonAtLeast "3.14";
-+
-   src =
-     let
-       # https://peps.python.org/pep-0427/#file-name-convention
-@@ -34,6 +38,7 @@ buildPythonPackage {
-     src + "/python/${distribution}-${version}-${pythonTag}-${abiTag}-${platformTag}.whl";
- 
-   format = "wheel";
-+  __structuredAttrs = true;
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
-diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index e8ba07abea45..9b2664e494e6 100644
---- a/pkgs/top-level/cuda-packages.nix
-+++ b/pkgs/top-level/cuda-packages.nix
-@@ -46,7 +46,7 @@ let
-         else if hostPlatform.isAarch64 then
-           "10.13.0"
-         else
--          "10.14.1";
-+          "10.16.1";
-     };
- 
-   cudaPackages_12_8 =
-@@ -73,7 +73,7 @@ let
-         else if hostPlatform.isAarch64 then
-           "10.13.0"
-         else
--          "10.14.1";
-+          "10.16.1";
-     };
- 
-   cudaPackages_12_9 =
-@@ -100,7 +100,7 @@ let
-         else if hostPlatform.isAarch64 then
-           "10.13.0"
-         else
--          "10.14.1";
-+          "10.16.1";
-     };
- 
-   # NOTE: Thor is supported from CUDA 13.0, so our check needs to capture whether pre-Thor devices were selected.
-@@ -126,7 +126,7 @@ let
-       nvpl = "25.5";
-       nvtiff = "0.5.1";
-       tensorrt =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "10.7.0" else "10.14.1";
-+        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "10.7.0" else "10.16.1";
-     };
- 
-   cudaPackages_13_1 =
-@@ -149,7 +149,7 @@ let
-       nvpl = "25.5";
-       nvtiff = "0.5.1";
-       tensorrt =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "10.7.0" else "10.14.1";
-+        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "10.7.0" else "10.16.1";
-     };
- 
-   cudaPackages_13_2 =
-@@ -172,7 +172,7 @@ let
-       nvpl = "25.5";
-       nvtiff = "0.5.1";
-       tensorrt =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "10.7.0" else "10.14.1";
-+        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "10.7.0" else "10.16.1";
-     };
- 
-   cudaPackages_13_3 =
-@@ -195,7 +195,7 @@ let
-       nvpl = "25.5";
-       nvtiff = "0.5.1";
-       tensorrt =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "10.7.0" else "10.14.1";
-+        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "10.7.0" else "10.16.1";
-     };
- in
- {
+Thank you for having a look at this 🙏🏽
