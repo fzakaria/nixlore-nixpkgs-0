@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.gitpython: 3.1.57 -> 3.1.58
-Date: Tue, 04 Aug 2026 22:03:04 +0000
-Message-ID: <549312.merged.1785880984@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2026 22:03:23 +0000
+Message-ID: <549312.c5185131686@nixpkgs.nixlore.dev>
 In-Reply-To: <549312@nixpkgs.nixlore.dev>
 References: <549312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549312
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549312#issuecomment-5185131686
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c1f11a8f950c3df71bdb8cc320bceab2c116d78e.
+Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-26.05
+git worktree add -d .worktree/backport-549312-to-staging-26.05 origin/staging-26.05
+cd .worktree/backport-549312-to-staging-26.05
+git switch --create backport-549312-to-staging-26.05
+git cherry-pick -x 2740d7bc7806b77af282cb14fdc1a4993d414e63
+```
