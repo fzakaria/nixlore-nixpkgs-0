@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fly: 8.2.4 -> 8.2.5
-Date: Tue, 04 Aug 2026 19:37:12 +0000
-Message-ID: <548944.merged.1785872232@nixpkgs.nixlore.dev>
-In-Reply-To: <548944@nixpkgs.nixlore.dev>
-References: <548944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.databricks.databricks: 2.12.3 -> 2.12.4
+Date: Tue, 04 Aug 2026 19:37:33 +0000
+Message-ID: <548962.merged.1785872253@nixpkgs.nixlore.dev>
+In-Reply-To: <548962@nixpkgs.nixlore.dev>
+References: <548962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548962
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e636d4e5e111d8adedfa93f629d40f46b67facd.
+Merged into master as abed8c3c3ae64a1ae3c796bd8efd540b1218fae2.
