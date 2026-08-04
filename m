@@ -1,15 +1,15 @@
-From: "highghlow" <highghlow@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pipewire: depends on systemd even when enableSystemd is false
-Date: Tue, 04 Aug 2026 12:57:23 +0000
-Message-ID: <549074.c5179390315@nixpkgs.nixlore.dev>
-In-Reply-To: <549074@nixpkgs.nixlore.dev>
-References: <549074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-npu-driver: 1.28.0 -> 1.35.0
+Date: Tue, 04 Aug 2026 12:57:34 +0000
+Message-ID: <549075.closed.1785848254@nixpkgs.nixlore.dev>
+In-Reply-To: <549075@nixpkgs.nixlore.dev>
+References: <549075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549074#issuecomment-5179390315
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549075
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, that works! I'll be making a PR soon.
+Closed without merging.
