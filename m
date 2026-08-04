@@ -1,15 +1,23 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.chrischinchilla.vscode-pandoc: build from source
-Date: Tue, 04 Aug 2026 14:20:58 +0000
-Message-ID: <549024.c5180373692@nixpkgs.nixlore.dev>
-In-Reply-To: <549024@nixpkgs.nixlore.dev>
-References: <549024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] makeSetupHook: support `__structuredAttrs`
+Date: Tue, 04 Aug 2026 14:25:42 +0000
+Message-ID: <548713.rc3713426500@nixpkgs.nixlore.dev>
+In-Reply-To: <548713.rc3702530157@nixpkgs.nixlore.dev>
+References: <548713@nixpkgs.nixlore.dev> <548713.rc3702530157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549024#issuecomment-5180373692
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548713#discussion_r3713426500
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pandapip1 I've applied all your suggestions (and fixed `meta.downloadPage` too since I realized that was incorrect). I also realized that the path I had written in the PR description for a reference example was wrong; I've edited it now, but I'm guessing it added confusion, so I'm sorry about that.
+> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+> @@ -732,14 +732,11 @@ rec {
+>      script:
+>      runCommand name
+>        (
+> -        substitutions
+> +        (if __structuredAttrs then { inherit substitutions; } else substitutions)
+
+Added docs about the default substitutions and `__structuredAttrs`, and added a release note
