@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tyro: fix build
-Date: Tue, 04 Aug 2026 18:53:34 +0000
-Message-ID: <549237.merged.1785869614@nixpkgs.nixlore.dev>
-In-Reply-To: <549237@nixpkgs.nixlore.dev>
-References: <549237@nixpkgs.nixlore.dev>
+Subject: Re: hyprland: fails to build after glaze 7.9.1 -> 8.0.0 (#548864): CMake find_package(glaze) fails, falls back to a network FetchContent that can't work in the sandbox
+Date: Tue, 04 Aug 2026 18:55:00 +0000
+Message-ID: <549246.c5183320347@nixpkgs.nixlore.dev>
+In-Reply-To: <549246@nixpkgs.nixlore.dev>
+References: <549246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549237
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549246#issuecomment-5183320347
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 831d6cefaf0390ca594eaec1acc8876cfcd739e1.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/549201. Let's keep discussion over there
