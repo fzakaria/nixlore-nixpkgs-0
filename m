@@ -1,17 +1,17 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "Tarinaky" <Tarinaky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] libgsf: 1.14.55 -> 1.14.58
-Date: Tue, 04 Aug 2026 12:28:30 +0000
-Message-ID: <548392.r4854333084@nixpkgs.nixlore.dev>
-In-Reply-To: <548392@nixpkgs.nixlore.dev>
-References: <548392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lycheeslicer: register lycheeslicer URI scheme
+Date: Tue, 04 Aug 2026 12:50:21 +0000
+Message-ID: <548348.r4854588598@nixpkgs.nixlore.dev>
+In-Reply-To: <548348@nixpkgs.nixlore.dev>
+References: <548348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548392#pullrequestreview-4854333084
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548348#pullrequestreview-4854588598
+X-GitHub-Login: Tarinaky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+Reviewed-by: Tarinaky <Tarinaky@users.noreply.github.com>
