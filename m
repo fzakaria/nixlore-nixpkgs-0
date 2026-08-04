@@ -1,407 +1,232 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python3Packages.docling-slim: init at 2.118.0
-Date: Tue, 04 Aug 2026 09:36:27 +0000
-Message-ID: <549079.patch.2a92f3d888ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python3Packages.docling: 2.69.1 -> 2.118.0
+Date: Tue, 04 Aug 2026 09:36:28 +0000
+Message-ID: <549079.patch.8a38365f9291@nixpkgs.nixlore.dev>
 In-Reply-To: <549079@nixpkgs.nixlore.dev>
 References: <549079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549079/commits/2a92f3d888ee5a7e5f66831f59947b48be373440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549079/commits/8a38365f9291d7d5bd4a36f37bc7f43ede071f2d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/docling-slim/default.nix   | 368 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 370 insertions(+)
- create mode 100644 pkgs/development/python-modules/docling-slim/default.nix
+Diff: https://github.com/docling-project/docling/compare/v2.69.1...v2.118.0
 
-diff --git a/pkgs/development/python-modules/docling-slim/default.nix b/pkgs/development/python-modules/docling-slim/default.nix
-new file mode 100644
-index 000000000000..368a0e9cf5a5
---- /dev/null
-+++ b/pkgs/development/python-modules/docling-slim/default.nix
-@@ -0,0 +1,368 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
+Changelog: https://github.com/DS4SD/docling/blob/v2.118.0/CHANGELOG.md
+---
+ .../python-modules/docling/default.nix        | 178 ++----------------
+ 1 file changed, 19 insertions(+), 159 deletions(-)
+
+diff --git a/pkgs/development/python-modules/docling/default.nix b/pkgs/development/python-modules/docling/default.nix
+index d58e3a9198a0..e53352e7e101 100644
+--- a/pkgs/development/python-modules/docling/default.nix
++++ b/pkgs/development/python-modules/docling/default.nix
+@@ -1,187 +1,47 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  docling-slim,
+ 
+   # build system
+-  poetry-core,
+-
+-  # dependencies
+-  accelerate,
+-  beautifulsoup4,
+-  certifi,
+-  docling-core,
+-  docling-ibm-models,
+-  docling-parse,
+-  easyocr,
+-  filetype,
+-  huggingface-hub,
+-  lxml,
+-  marko,
+-  # ocrmac # not yet packaged
+-  onnxruntime,
+-  openpyxl,
+-  pandas,
+-  pillow,
+-  pluggy,
+-  pydantic,
+-  pydantic-settings,
+-  pylatexenc,
+-  pypdfium2,
+-  python-docx,
+-  python-pptx,
+-  rapidocr,
+-  requests,
+-  rtree,
+-  scipy,
+-  tesserocr,
+-  tqdm,
+-  transformers,
+-  typer,
+-
+-  # optional dependencies
+-  # mkdocs-click # not yet packaged
+-  mkdocs-jupyter,
+-  mkdocs-material,
+-  mkdocstrings,
 +  hatchling,
-+
-+  # dependencies
-+  certifi,
-+  docling-core,
-+  filetype,
-+  pluggy,
-+  pydantic,
-+  pydantic-settings,
-+  requests,
-+  tqdm,
-+
-+  # optional-dependencies
-+  # cli:
-+  python-dotenv,
-+  rich,
-+  typer,
-+  # convert-core:
-+  numpy,
-+  pillow,
-+  rtree,
-+  scipy,
-+  # extract-core:
-+  polyfactory,
-+  # feat-ocr-easyocr:
-+  easyocr,
-+  scikit-image,
-+  # feat-ocr-rapidocr-onnx:
-+  onnxruntime,
-+  rapidocr,
-+  # feat-ocr-tesserocr:
-+  pandas,
-+  tesserocr,
-+  # format-audio:
-+  numba,
-+  openai-whisper,
-+  # format-docx:
-+  python-docx,
-+  # format-email:
-+  mail-parser,
-+  # format-html:
-+  beautifulsoup4,
-+  # format-html-render:
-+  playwright,
-+  # format-latex:
-+  pylatexenc,
-+  # format-markdown:
-+  marko,
-+  # format-opendocument:
-+  odfdo,
-+  # format-pdf-docling:
-+  docling-parse,
-+  pypdfium2,
-+  # format-pptx:
-+  python-pptx,
-+  # format-video:
-+  librosa,
-+  scikit-learn,
-+  soundfile,
-+  # format-xlsx:
-+  openpyxl,
-+  #  format-xml-jats:
-+  lxml,
-+  # format-xml-uspto:
-+  defusedxml,
-+  # models-local:
-+  accelerate,
-+  docling-ibm-models,
-+  huggingface-hub,
-+  torch,
-+  torchvision,
-+  # models-remote:
-+  tritonclient,
-+  # models-vlm-inline:
-+  peft,
-+  transformers,
-+  # service-client:
-+  httpx,
-+  websockets,
-+
-+  # tests
-+  ffmpeg-headless,
-+  gitMinimal,
-+  pytestCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+
+ 
+   # tests
+-  pytestCheckHook,
+-  writableTmpDirAsHomeHook,
++  versionCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  pname = "docling-slim";
-+  version = "2.118.0";
-+  pyproject = true;
+   pname = "docling";
+-  version = "2.69.1";
++  inherit (docling-slim) version src;
+   pyproject = true;
 +  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "docling-project";
-+    repo = "docling";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-99XxwibuvorgXXvqZtHHjJ4wvjoQdTNC36S6GnQTMXQ=";
-+  };
-+
-+  build-system = [
+ 
+-  src = fetchFromGitHub {
+-    owner = "docling-project";
+-    repo = "docling";
+-    tag = "v${version}";
+-    hash = "sha256-r7jAah/tqLylPyyzrK0NW2ok66NVdb/V/YLV95McGC4=";
+-  };
++  sourceRoot = "${finalAttrs.src.name}/packages/docling";
+ 
+   build-system = [
+-    poetry-core
 +    hatchling
-+  ];
-+
-+  dependencies = [
-+    certifi
-+    docling-core
-+    filetype
-+    pluggy
-+    pydantic
-+    pydantic-settings
-+    requests
-+    tqdm
-+  ];
-+
-+  optional-dependencies = rec {
-+    cli = [
-+      python-dotenv
-+      rich
-+      typer
-+    ];
-+    convert-core = [
-+      numpy
-+      pillow
-+      rtree
-+      scipy
-+    ];
-+    extract-core = convert-core ++ [
-+      polyfactory
-+    ];
-+    # docling-core[chunking], whose extra deps nixpkgs already ships unconditionally
-+    feat-chunking = [
-+      docling-core
-+    ];
-+    feat-ocr-easyocr = [
-+      easyocr
-+      scikit-image
-+    ];
-+    # ocrmac is darwin-only and not packaged in nixpkgs
-+    feat-ocr-mac = [ ];
-+    feat-ocr-rapidocr = [
-+      rapidocr
-+    ];
-+    feat-ocr-rapidocr-onnx = [
-+      onnxruntime
-+      rapidocr
-+    ];
-+    feat-ocr-tesserocr = [
-+      pandas
-+      tesserocr
-+    ];
-+    # whisper-s2t-reborn is not packaged in nixpkgs
-+    format-audio = [
-+      numba
-+      openai-whisper
-+    ];
-+    format-docx = [
-+      python-docx
-+    ];
-+    format-email = format-html ++ [
-+      mail-parser
-+    ];
-+    format-html = [
-+      beautifulsoup4
-+    ];
-+    format-html-render = [
-+      playwright
-+    ];
-+    format-latex = [
-+      pylatexenc
-+    ];
-+    format-markdown = [
-+      marko
-+    ];
-+    format-office = format-docx ++ format-pptx ++ format-xlsx;
-+    format-opendocument = [
-+      odfdo
-+    ];
-+    format-pdf = format-pdf-pypdfium2 ++ format-pdf-docling;
-+    format-pdf-docling = [
-+      docling-parse
-+      pypdfium2
-+    ];
-+    format-pdf-pypdfium2 = [
-+      pypdfium2
-+    ];
-+    format-pptx = [
-+      python-pptx
-+    ];
-+    # resemblyzer is not packaged in nixpkgs
-+    format-video = format-audio ++ [
-+      librosa
-+      scikit-learn
-+      soundfile
-+    ];
-+    format-web = format-html ++ format-markdown;
-+    format-xlsx = [
-+      openpyxl
-+    ];
-+    format-xml-jats = format-html ++ [
-+      lxml
-+    ];
-+    format-xml-uspto = format-html ++ [
-+      defusedxml
-+    ];
-+    # arelle-release is not packaged in nixpkgs
-+    format-xml-xbrl = [ ];
-+    models-local = [
-+      accelerate
-+      defusedxml
-+      docling-ibm-models
-+      huggingface-hub
-+      torch
-+      torchvision
-+    ];
-+    models-onnxruntime = [
-+      onnxruntime
-+      # onnxruntime-gpu
-+    ];
-+    models-remote = [
-+      tritonclient
-+    ];
-+    # qwen-vl-utils is not packaged in nixpkgs
-+    models-vlm-inline = [
-+      accelerate
-+      peft
-+      transformers
-+    ];
-+    service-client = [
-+      httpx
-+      python-dotenv
-+      rich
-+      typer
-+      websockets
-+    ];
-+
-+    standard =
-+      cli
-+      ++ extract-core
-+      ++ feat-chunking
-+      ++ feat-ocr-rapidocr
-+      ++ format-email
-+      ++ format-latex
-+      ++ format-office
-+      ++ format-pdf
-+      ++ format-web
-+      ++ models-local
-+      ++ service-client;
-+
-+    # format-video is deliberately excluded, as upstream does
-+    all =
-+      standard
-+      ++ feat-ocr-easyocr
-+      ++ feat-ocr-mac
-+      ++ feat-ocr-tesserocr
-+      ++ format-audio
-+      ++ format-html-render
-+      ++ format-xml-jats
-+      ++ format-xml-uspto
-+      ++ format-xml-xbrl
-+      ++ models-onnxruntime
-+      ++ models-remote
-+      ++ models-vlm-inline;
-+  };
-+
+   ];
+ 
++  # Meta-package: it ships no Python module of its own, only the console scripts. `docling` itself
++  # is provided by docling-slim, which upstream pulls in with the `standard` extra.
+   dependencies = [
+-    accelerate
+-    beautifulsoup4
+-    certifi
+-    docling-core
+-    docling-ibm-models
+-    docling-parse
+-    easyocr
+-    filetype
+-    huggingface-hub
+-    lxml
+-    marko
+-    # ocrmac # not yet packaged
+-    onnxruntime
+-    openpyxl
+-    pandas
+-    pillow
+-    pluggy
+-    pydantic
+-    pydantic-settings
+-    pylatexenc
+-    pypdfium2
+-    python-docx
+-    python-pptx
+-    rapidocr
+-    requests
+-    rtree
+-    scipy
+-    tesserocr
+-    tqdm
+-    transformers
+-    typer
+-  ];
+-
+-  pythonRelaxDeps = [
+-    "lxml"
+-    "pypdfium2"
+-    "pillow"
+-  ];
+-
+-  optional-dependencies = {
+-    ocrmac = [
+-      # ocrmac # not yet packaged
+-    ];
+-    rapidocr = [
+-      onnxruntime
+-      rapidocr
+-    ];
+-    tesserocr = [
+-      tesserocr
+-    ];
++    docling-slim
++  ]
++  ++ docling-slim.optional-dependencies.standard;
+ 
+-    docs = [
+-      # mkdocs-click # not yet packaged
+-      mkdocs-jupyter
+-      mkdocs-material
+-      mkdocstrings
+-      # griffle-pydantic
+-    ];
+-  };
 +  pythonImportsCheck = [ "docling" ];
-+
-+  nativeCheckInputs = [
-+    beautifulsoup4
-+    docling-ibm-models
-+    docling-parse
-+    easyocr
-+    ffmpeg-headless
-+    gitMinimal
-+    mail-parser
-+    marko
-+    openpyxl
-+    pylatexenc
-+    pypdfium2
-+    pytestCheckHook
-+    python-docx
-+    python-pptx
-+    rapidocr
-+    rtree
-+    scipy
-+    websockets
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  disabledTests = [
-+    # Downloads models from HuggingFace or fetches remote documents
-+    "test_cli_convert"
-+    "test_cli_html_fetches_remote_images_with_separate_headers"
-+    "test_confidence"
-+    "test_convert_path"
-+    "test_convert_remote_too_large_filesize_limit_wout_exception"
-+    "test_convert_stream"
-+    "test_document_timeout"
-+    "test_e2e_conversions"
-+    "test_e2e_html_conversion_with_images"
-+    "test_extraction_with_dict_template"
-+    "test_extraction_with_pydantic_class_template"
-+    "test_extraction_with_pydantic_instance_template"
-+    "test_extraction_with_string_template"
-+    "test_fetch_remote_images"
-+    "test_fetch_remote_images_with_custom_headers"
-+    "test_get_text_from_rect_rotated"
-+    "test_load_image_data_enforces_size_limit"
-+    "test_page_error_carries_page_no"
-+    "test_page_range"
-+    "test_parser_backends"
-+    "test_pipeline_cache_after_initialize"
-+    "test_pipeline_cache_with_chart_extraction"
-+    "test_threaded_and_standard_backends_convert_with_standard_pipeline"
-+    "test_threaded_pipeline_multiple_documents"
-+    "test_threaded_pipeline_page_range"
-+    "test_threaded_pipeline_with_pypdfium_backend"
-+
-+    # Require openai-whisper, which is too heavy a dependency to pull in just for these
-+    "test_asr_pipeline_conversion"
-+    "test_asr_pipeline_with_silent_audio"
-+    "test_has_text_and_determine_status_helpers"
-+    "test_native_and_mlx_transcribe_language_handling"
-+    "test_native_distil_artifacts_path_missing_checkpoint_raises"
-+    "test_native_init_with_artifacts_path_and_device_logging"
-+    "test_native_run_failure_sets_status"
-+    "test_native_run_success_with_bytesio_builds_document"
-+
-+    # The sandbox pins OMP_NUM_THREADS=1, while the test expects the built-in default of 4
-+    "test_accelerator_options"
-+
-+    # Needs LibreOffice on PATH to render DrawingML, and a Pillow with WMF support
-+    "test_e2e_docx_conversions"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Download models from HuggingFace or fetch remote documents
-+    "tests/test_backend_webp.py"
-+    "tests/test_code_formula.py"
-+    "tests/test_conversion_result_json.py"
-+    "tests/test_document_picture_classifier.py"
-+    "tests/test_e2e_conversion.py"
-+    "tests/test_failed_pages.py"
-+    "tests/test_heading_hierarchy_pdf.py"
-+    "tests/test_layout_picture_table_overlap.py"
-+    "tests/test_pdf_password.py"
-+
-+    # arelle-release is not packaged in nixpkgs
-+    "tests/test_backend_xbrl.py"
-+
-+    # tesserocr is packaged without the tessdata it needs to initialize
-+    "tests/test_e2e_ocr_conversion.py"
-+  ];
-+
-+  meta = {
-+    description = "Modular version of the Docling package";
-+    homepage = "https://github.com/docling-project/docling";
-+    changelog = "https://github.com/docling-project/docling/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
+ 
++  # No python tests in this subpackage, they all live in docling-slim
+   nativeCheckInputs = [
+-    pytestCheckHook
+-    writableTmpDirAsHomeHook
+-  ];
+-
+-  pythonImportsCheck = [
+-    "docling"
+-  ];
+-
+-  disabledTests = [
+-    "test_e2e_pdfs_conversions" # AssertionError: ## TableFormer: Table Structure Understanding with Transf
+-    "test_e2e_conversions" # RuntimeError: Tesseract is not available
+-
+-    # AssertionError
+-    # assert doc.export_to_markdown() == pair[1], f"Error in case {idx}"
+-    "test_ordered_lists"
+-
+-    # AssertionError: export to md
+-    "test_e2e_html_conversions"
+-
+-    # AssertionError: assert 'Unordered li...d code block:' == 'Unordered li...d code block:'
+-    "test_convert_valid"
+-
+-    # AssertionError: Markdown file mismatch against groundtruth pftaps057006474.md
+-    "test_patent_groundtruth"
+-
+-    # huggingface_hub.errors.LocalEntryNotFoundError: An error happened
+-    "test_cli_convert"
+-    "test_code_and_formula_conversion"
+-    "test_picture_classifier"
+-    "test_convert_path"
+-    "test_convert_stream"
+-    "test_compare_legacy_output"
+-    "test_ocr_coverage_threshold"
+-    "test_formula_conversion_with_page_range"
+-
+-    # requires network access
+-    "test_page_range"
+-    "test_parser_backends"
+-    "test_confidence"
+-    "test_e2e_webp_conversions"
+-    "test_asr_pipeline_conversion"
+-    "test_threaded_pipeline"
+-    "test_pipeline_comparison"
+-
+-    # AssertionError: pred_itxt==true_itxt
+-    "test_e2e_valid_csv_conversions"
++    versionCheckHook
+   ];
+ 
+   meta = {
+-    description = "Get your documents ready for gen AI";
++    description = "SDK and CLI for parsing PDF, DOCX, HTML, and more, to a unified document representation for powering downstream workflows such as gen AI applications";
+     homepage = "https://github.com/DS4SD/docling";
+-    changelog = "https://github.com/DS4SD/docling/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/DS4SD/docling/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ happysalada ];
+     mainProgram = "docling";
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 416f5f021536..04ab0065e256 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5042,6 +5042,8 @@ self: super: with self; {
- 
-   docling-serve = callPackage ../development/python-modules/docling-serve { };
- 
-+  docling-slim = callPackage ../development/python-modules/docling-slim { };
-+
-   docloud = callPackage ../development/python-modules/docloud { };
- 
-   docopt = callPackage ../development/python-modules/docopt { };
