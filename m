@@ -1,53 +1,51 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.emsutil: 0.8.3 -> 0.8.3-unstable-2026-08-03
-Date: Tue, 04 Aug 2026 08:55:50 +0000
-Message-ID: <549062.c5176763879@nixpkgs.nixlore.dev>
-In-Reply-To: <549062@nixpkgs.nixlore.dev>
-References: <549062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tensorflow-datasets: fix build
+Date: Tue, 04 Aug 2026 08:56:43 +0000
+Message-ID: <549068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549062#issuecomment-5176763879
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549068
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
+```
+The 'tensorflow-datasets' derivation has version '4.9.10' but .dist-info/METADATA specifies version '4.9.10+nightly'.
+This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
+Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation's version.
+```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Command: `nixpkgs-review pr 549062`
-Commit: [`0b4df11b6f4f2705b2b871b164bf5cda92b1c6b0`](https://github.com/NixOS/nixpkgs/commit/0b4df11b6f4f2705b2b871b164bf5cda92b1c6b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0b4df11b6f4f2705b2b871b164bf5cda92b1c6b0..pull/549062/head))
-Merge: [`546a52cc7934ea12d63bb0d0cbe9e2255db41904`](https://github.com/NixOS/nixpkgs/commit/546a52cc7934ea12d63bb0d0cbe9e2255db41904)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/30893379076/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.emerge
-- python313Packages.emsutil
-- python314Packages.emerge
-- python314Packages.emsutil
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.emerge
-- python313Packages.emsutil
-- python314Packages.emerge
-- python314Packages.emsutil
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.emerge
-- python313Packages.emsutil
-- python314Packages.emerge
-- python314Packages.emsutil
+GitHub: https://github.com/NixOS/nixpkgs/pull/549068
+base-commit: c97b7f2e30722397841028912c915dec9549c16e
