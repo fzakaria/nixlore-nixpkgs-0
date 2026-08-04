@@ -1,43 +1,49 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/40] python3Packages.debtcollector: use stestrCheckHook
-Date: Tue, 04 Aug 2026 21:31:36 +0000
-Message-ID: <549305.patch.e88fa1ac1df8@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/40] python3Packages.hacking: use stestrCheckHook
+Date: Tue, 04 Aug 2026 21:31:37 +0000
+Message-ID: <549305.patch.081fb597295d@nixpkgs.nixlore.dev>
 In-Reply-To: <549305@nixpkgs.nixlore.dev>
 References: <549305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549305/commits/e88fa1ac1df8e200b9edbc57ba61ab0282ea63a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549305/commits/081fb597295d4123c4b3fccf5553098077b1a5b6
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/debtcollector/tests.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/hacking/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/debtcollector/tests.nix b/pkgs/development/python-modules/debtcollector/tests.nix
-index a2013d7e8336..141bdbfba3cc 100644
---- a/pkgs/development/python-modules/debtcollector/tests.nix
-+++ b/pkgs/development/python-modules/debtcollector/tests.nix
-@@ -1,7 +1,7 @@
- {
-   buildPythonPackage,
-   debtcollector,
+diff --git a/pkgs/development/python-modules/hacking/default.nix b/pkgs/development/python-modules/hacking/default.nix
+index 260ceea913ad..ccd7c68cec25 100644
+--- a/pkgs/development/python-modules/hacking/default.nix
++++ b/pkgs/development/python-modules/hacking/default.nix
+@@ -6,7 +6,7 @@
+   flake8,
+   pbr,
+   setuptools,
 -  stestr,
 +  stestrCheckHook,
+   testscenarios,
  }:
  
- buildPythonPackage {
-@@ -20,10 +20,6 @@ buildPythonPackage {
+@@ -33,16 +33,10 @@ buildPythonPackage rec {
  
    nativeCheckInputs = [
-     debtcollector
+     ddt
 -    stestr
 +    stestrCheckHook
+     testscenarios
    ];
--
+ 
 -  checkPhase = ''
+-    runHook preCheck
 -    stestr run
+-    runHook postCheck
 -  '';
- }
+-
+   pythonImportsCheck = [ "hacking" ];
+ 
+   meta = {
