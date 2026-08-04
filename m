@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita: 1.9.2 -> 1.9.3
-Date: Tue, 04 Aug 2026 20:52:21 +0000
-Message-ID: <548959.c5184486767@nixpkgs.nixlore.dev>
-In-Reply-To: <548959@nixpkgs.nixlore.dev>
-References: <548959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
+Date: Tue, 04 Aug 2026 20:53:02 +0000
+Message-ID: <548689.rc3716100140@nixpkgs.nixlore.dev>
+In-Reply-To: <548689.patch.5d430012ea91@nixpkgs.nixlore.dev>
+References: <548689@nixpkgs.nixlore.dev> <548689.patch.5d430012ea91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548959#issuecomment-5184486767
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#discussion_r3716100140
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #549289
+> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+> @@ -7,242 +7,339 @@
+> [...]
+> +
+> +            agent.whitelist = lib.mkOption {
+> +              type = lib.types.nullOr (lib.types.listOf lib.types.str);
+> +              default = [
+> +                "gnome-shell"
+> +                "io.elementary.desktop.agent-geoclue2"
+> +                "sm.puri.Phosh"
+> +                "lipstick"
+
+Why was this added?
