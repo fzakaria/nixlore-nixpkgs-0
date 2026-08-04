@@ -1,17 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita: 1.9.2 -> 1.9.3
-Date: Tue, 04 Aug 2026 20:33:09 +0000
-Message-ID: <548959.c5184298419@nixpkgs.nixlore.dev>
-In-Reply-To: <548959@nixpkgs.nixlore.dev>
-References: <548959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zxing-cpp: enable old and new writers, 3.0.2 -> 3.1.1
+Date: Tue, 04 Aug 2026 20:43:22 +0000
+Message-ID: <548782.r4858789562@nixpkgs.nixlore.dev>
+In-Reply-To: <548782@nixpkgs.nixlore.dev>
+References: <548782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548959#issuecomment-5184298419
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548782#pullrequestreview-4858789562
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's see if the merge bot will let me merge this now that I'm on the GNOME team.
+Approved.
 
-@NixOS/nixpkgs-merge-bot merge
+Reviewed-by: qweered <qweered@users.noreply.github.com>
