@@ -1,17 +1,19 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.petl: 1.7.20 -> 1.7.22
-Date: Tue, 04 Aug 2026 11:25:33 +0000
-Message-ID: <549102.r4853666773@nixpkgs.nixlore.dev>
-In-Reply-To: <549102@nixpkgs.nixlore.dev>
-References: <549102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mk-kde-derivation: clean up licenses
+Date: Tue, 04 Aug 2026 11:25:43 +0000
+Message-ID: <549090.r4853667856@nixpkgs.nixlore.dev>
+In-Reply-To: <549090@nixpkgs.nixlore.dev>
+References: <549090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549102#pullrequestreview-4853666773
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549090#pullrequestreview-4853667856
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: alapshin <alapshin@users.noreply.github.com>
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
