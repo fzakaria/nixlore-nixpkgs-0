@@ -1,49 +1,58 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] niks3: cleanup
-Date: Tue, 04 Aug 2026 09:13:41 +0000
-Message-ID: <549072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] niks3: cleanup
+Date: Tue, 04 Aug 2026 09:13:42 +0000
+Message-ID: <549072.patch.5e5ebca7d22f@nixpkgs.nixlore.dev>
+In-Reply-To: <549072@nixpkgs.nixlore.dev>
+References: <549072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549072/commits/5e5ebca7d22f6df4f7fc0f88092c14982061eaf3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Minor cleanup
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549072
-base-commit: 75b3119d73d9e23f02bd8ba5d56df94ac6063131
+ pkgs/by-name/ni/niks3/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ni/niks3/package.nix b/pkgs/by-name/ni/niks3/package.nix
+index 2e1c955df1dd..2cd085f223fa 100644
+--- a/pkgs/by-name/ni/niks3/package.nix
++++ b/pkgs/by-name/ni/niks3/package.nix
+@@ -4,11 +4,13 @@
+   fetchFromGitHub,
+   makeWrapper,
+   nix,
++  nix-update-script,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "niks3";
+   version = "1.8.0";
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Mic92";
+@@ -29,7 +31,6 @@ buildGoModule (finalAttrs: {
+ 
+   ldflags = [
+     "-s"
+-    "-w"
+   ];
+ 
+   # The niks3 client shells out to `nix path-info` which differs between Nix and Lix; pinning Nix
+@@ -38,10 +39,12 @@ buildGoModule (finalAttrs: {
+     wrapProgram $out/bin/niks3 --prefix PATH : ${lib.makeBinPath [ nix ]}
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "S3-backed Nix binary cache with garbage collection";
+     homepage = "https://github.com/Mic92/niks3";
+-    changelog = "https://github.com/Mic92/niks3/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/Mic92/niks3/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       mic92
