@@ -1,58 +1,74 @@
-From: "marcelmanz" <code@marcel.cool>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinny-desktop: add gstreamer core + base plugins to buildInputs
-Date: Tue, 04 Aug 2026 14:59:41 +0000
-Message-ID: <549174.patch.8262e4455794@nixpkgs.nixlore.dev>
-In-Reply-To: <549174@nixpkgs.nixlore.dev>
-References: <549174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-health-probe: 0.4.53 -> 0.4.54
+Date: Tue, 04 Aug 2026 15:03:02 +0000
+Message-ID: <549161.c5180875684@nixpkgs.nixlore.dev>
+In-Reply-To: <549161@nixpkgs.nixlore.dev>
+References: <549161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549174/commits/8262e4455794f46deab574fe5dc9522d4a37a18d
-X-GitHub-Login: marcelmanz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549161#issuecomment-5180875684
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WebKitGTK uses GStreamer for all media pipelines, but cinny-desktop's
-wrapper only exposed the tauri-asset-gst-plugin to the runtime. With no
-core GStreamer elements available (fakesink, queue, typefind, ...),
-WebKit's media pipeline cannot construct and the web process renders
-blank: the app shows its UI for ~1s then turns into a white screen.
+## :white_check_mark: `nixpkgs-review` result
 
-This also left voice notes unplayable: opusdec/oggdemux (WhatsApp bridges)
-and playbin/decodebin are all in gst-plugins-base, which was not on the
-plugin path.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-Add gstreamer (core) and gst-plugins-base to buildInputs. The gstreamer
-setup-hook (addGstreamer1LibPath) prepends each package's
-lib/gstreamer-1.0 to GST_PLUGIN_SYSTEM_PATH_1_0 via wrapGAppsHook3, so
-the elements become available to the web process. Mirrors the pattern
-used by epiphany and other WebKitGTK apps in nixpkgs.
+Command: `nixpkgs-review pr 549161`
+Commit: [`d78d3f76f3cf7d74a3bce0f27e392548554a2310`](https://github.com/NixOS/nixpkgs/commit/d78d3f76f3cf7d74a3bce0f27e392548554a2310) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d78d3f76f3cf7d74a3bce0f27e392548554a2310..pull/549161/head))
+Merge: [`8d356db4b9dd56980307c90090d09b4fe02cdbe0`](https://github.com/NixOS/nixpkgs/commit/8d356db4b9dd56980307c90090d09b4fe02cdbe0)
 
-Verified against the built wrapper: coreelements:fakesink,
-opus:opusdec, ogg:oggdemux, playback:playbin/decodebin all load with
-zero gst-inspect errors.
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/30921706340/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/s8l3vj1nk1nkqmda27xvdvr2vhrrbm5n-grpc-health-probe-0.4.54
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/x9ggsi0894bx7j80xbi1mwlay37q29ma-grpc-health-probe-0.4.54
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/frm2b6qskcs0f7nzpqs0w50r7sn228yw-grpc-health-probe-0.4.54
+```
 ---
- pkgs/by-name/ci/cinny-desktop/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
-index 4654b89dc523..58e7848c0934 100644
---- a/pkgs/by-name/ci/cinny-desktop/package.nix
-+++ b/pkgs/by-name/ci/cinny-desktop/package.nix
-@@ -12,6 +12,7 @@
-   openssl,
-   glib-networking,
-   webkitgtk_4_1,
-+  gst_all_1,
-   jq,
-   moreutils,
-   nix-update-script,
-@@ -75,6 +76,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     glib-networking
-     openssl
-     webkitgtk_4_1
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-   ];
- 
-   buildNoDefaultFeatures = true;
+- grpc-health-probe
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- grpc-health-probe
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- grpc-health-probe
