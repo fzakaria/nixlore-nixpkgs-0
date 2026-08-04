@@ -1,15 +1,27 @@
-From: "vietNGit" <vietNGit@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: obsidian
-Date: Tue, 04 Aug 2026 17:09:56 +0000
-Message-ID: <548445.c5182271175@nixpkgs.nixlore.dev>
-In-Reply-To: <548445@nixpkgs.nixlore.dev>
-References: <548445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] calls: 49.1.1 -> 50.0
+Date: Tue, 04 Aug 2026 17:57:46 +0000
+Message-ID: <548412.rc3714968152@nixpkgs.nixlore.dev>
+In-Reply-To: <548412.patch.7702c44339b1@nixpkgs.nixlore.dev>
+References: <548412@nixpkgs.nixlore.dev> <548412.patch.7702c44339b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548445#issuecomment-5182271175
-X-GitHub-Login: vietNGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548412#discussion_r3714968152
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Xantibody, does the fix work for you? I think I'm having the same problem as yours here https://github.com/NixOS/nixpkgs/issues/549208
+> diff --git a/pkgs/by-name/ca/calls/package.nix b/pkgs/by-name/ca/calls/package.nix
+> @@ -123,12 +124,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    };
+> +  };
+> +
+>    meta = {
+>      description = "Phone dialer and call handler";
+>      longDescription = "GNOME Calls is a phone dialer and call handler. Setting NixOS option `programs.calls.enable = true` is recommended.";
+>      homepage = "https://gitlab.gnome.org/GNOME/calls";
+> +    changelog = "https://gitlab.gnome.org/GNOME/calls/-/blob/v${finalAttrs.version}/NEWS";
+
+FYI I think a part of this change accidentally slipped into the version bump commit.
