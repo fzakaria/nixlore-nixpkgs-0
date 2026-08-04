@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xknxproject: 3.9.0 -> 3.10.0
-Date: Tue, 04 Aug 2026 17:13:41 +0000
-Message-ID: <549220.patch.2c0d4d653540@nixpkgs.nixlore.dev>
-In-Reply-To: <549220@nixpkgs.nixlore.dev>
-References: <549220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.streamdeck: migrate to pyproject
+Date: Tue, 04 Aug 2026 17:16:31 +0000
+Message-ID: <549217.c5182335934@nixpkgs.nixlore.dev>
+In-Reply-To: <549217@nixpkgs.nixlore.dev>
+References: <549217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549220/commits/2c0d4d6535409464439da2452eb2e47bce1ef3db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549217#issuecomment-5182335934
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xknxproject/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/xknxproject/default.nix b/pkgs/development/python-modules/xknxproject/default.nix
-index b17d19664027..8bd770b77c18 100644
---- a/pkgs/development/python-modules/xknxproject/default.nix
-+++ b/pkgs/development/python-modules/xknxproject/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "xknxproject";
--  version = "3.9.0";
-+  version = "3.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "XKNX";
-     repo = "xknxproject";
-     tag = version;
--    hash = "sha256-IA6rEH7iv5IbmfAvNpuLXQQKdatTOzPXf+PwToBtlcg=";
-+    hash = "sha256-WVSJcgOtu8z39jY3KSsDgItlQPQKPfpptiIKO2UX8go=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 549217`
+Commit: [`d47a65b9ec7c945070fa4717ece6401066e88377`](https://github.com/NixOS/nixpkgs/commit/d47a65b9ec7c945070fa4717ece6401066e88377) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d47a65b9ec7c945070fa4717ece6401066e88377..pull/549217/head))
+Merge: [`eeaabaed967ee5baa4f18465d206f26ac11f9e00`](https://github.com/NixOS/nixpkgs/commit/eeaabaed967ee5baa4f18465d206f26ac11f9e00)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/30932663976/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.streamdeck
+- python314Packages.streamdeck
+- streamdeck-ui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.streamdeck
+- python314Packages.streamdeck
+- streamdeck-ui
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.streamdeck
+- python314Packages.streamdeck
