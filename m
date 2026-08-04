@@ -1,21 +1,17 @@
-From: "savtrip" <savtrip@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-cli: 2.34.1 -> 2.38.2-beta.01
-Date: Tue, 04 Aug 2026 10:56:17 +0000
-Message-ID: <542758.c5178039672@nixpkgs.nixlore.dev>
-In-Reply-To: <542758@nixpkgs.nixlore.dev>
-References: <542758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npc: init at 1.0.0
+Date: Tue, 04 Aug 2026 15:05:11 +0000
+Message-ID: <543008.c5180900579@nixpkgs.nixlore.dev>
+In-Reply-To: <543008@nixpkgs.nixlore.dev>
+References: <543008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542758#issuecomment-5178039672
-X-GitHub-Login: savtrip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543008#issuecomment-5180900579
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @NickCao and @khaneliman , I hope you're both well.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I noticed a few weeks back that this PR is syncing the main 1password cli with the beta channel which Austin then pulled (thanks for that).
-
-The cli is now quite out of date (current version is 2.38.1), I am more than happy to assist with this one but wanted to double check to see if anyone else had been working on it.
-
-Seems like the problem would be with the `update.sh` script incorrectly pulling the latest beta version due to some change from 1password in how they publish the package. This is purely an assumption without traversing the script yet, happy to go in depth this weekend if no one else is investigating.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3213
