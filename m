@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
-Date: Tue, 04 Aug 2026 12:50:22 +0000
-Message-ID: <548918.c5179318633@nixpkgs.nixlore.dev>
-In-Reply-To: <548918@nixpkgs.nixlore.dev>
-References: <548918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-cooldown: init at 0.3.4
+Date: Tue, 04 Aug 2026 12:52:53 +0000
+Message-ID: <548659.r4854617930@nixpkgs.nixlore.dev>
+In-Reply-To: <548659@nixpkgs.nixlore.dev>
+References: <548659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548918#issuecomment-5179318633
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548659#pullrequestreview-4854617930
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #549130
+Approved.
+
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
