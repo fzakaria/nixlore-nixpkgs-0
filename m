@@ -1,52 +1,48 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/40] python3Packages.oslo-i18n: use stestrCheckHook
-Date: Tue, 04 Aug 2026 21:31:43 +0000
-Message-ID: <549305.patch.c10d48b7fef2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/40] python3Packages.oslo-metrics: use stestrCheckHook
+Date: Tue, 04 Aug 2026 21:31:44 +0000
+Message-ID: <549305.patch.491ad1d3d0f7@nixpkgs.nixlore.dev>
 In-Reply-To: <549305@nixpkgs.nixlore.dev>
 References: <549305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549305/commits/c10d48b7fef28177e59faa1f76929a251eb2020d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549305/commits/491ad1d3d0f726aab0b588f1c13e4763e87179d4
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/oslo-i18n/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ .../python-modules/oslo-metrics/default.nix            | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-i18n/default.nix b/pkgs/development/python-modules/oslo-i18n/default.nix
-index 4f65f6174cdc..15c4d07ab887 100644
---- a/pkgs/development/python-modules/oslo-i18n/default.nix
-+++ b/pkgs/development/python-modules/oslo-i18n/default.nix
-@@ -5,8 +5,8 @@
+diff --git a/pkgs/development/python-modules/oslo-metrics/default.nix b/pkgs/development/python-modules/oslo-metrics/default.nix
+index a4f266cac69f..54080539e049 100644
+--- a/pkgs/development/python-modules/oslo-metrics/default.nix
++++ b/pkgs/development/python-modules/oslo-metrics/default.nix
+@@ -14,7 +14,7 @@
+ 
+   # tests
    oslotest,
-   pbr,
-   setuptools,
-+  stestrCheckHook,
-   testscenarios,
 -  stestr,
++  stestrCheckHook,
  }:
  
  buildPythonPackage rec {
-@@ -33,18 +33,10 @@ buildPythonPackage rec {
+@@ -44,15 +44,9 @@ buildPythonPackage rec {
  
    nativeCheckInputs = [
      oslotest
 -    stestr
 +    stestrCheckHook
-     testscenarios
    ];
  
 -  checkPhase = ''
 -    runHook preCheck
--
 -    stestr run
--
 -    runHook postCheck
 -  '';
 -
-   pythonImportsCheck = [ "oslo_i18n" ];
+   pythonImportsCheck = [ "oslo_metrics" ];
  
    meta = {
