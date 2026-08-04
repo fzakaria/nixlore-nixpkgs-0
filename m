@@ -1,15 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-askpass-fullscreen: drop
-Date: Tue, 04 Aug 2026 15:37:34 +0000
-Message-ID: <548859.merged.1785857854@nixpkgs.nixlore.dev>
-In-Reply-To: <548859@nixpkgs.nixlore.dev>
-References: <548859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seq24: drop
+Date: Tue, 04 Aug 2026 15:37:51 +0000
+Message-ID: <549006.merged.1785857871@nixpkgs.nixlore.dev>
+In-Reply-To: <549006@nixpkgs.nixlore.dev>
+References: <549006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549006
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6df26ebd42f3c471393d77c5f9e8e39f006a4203.
+Merged into master as 40f695cdbab16ad5a6759dd60c645124e9f0c7bb.
