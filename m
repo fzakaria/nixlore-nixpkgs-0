@@ -1,48 +1,47 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rundeck: 6.0.1 -> 6.1.0
-Date: Tue, 04 Aug 2026 09:41:17 +0000
-Message-ID: <549076.c5177263602@nixpkgs.nixlore.dev>
-In-Reply-To: <549076@nixpkgs.nixlore.dev>
-References: <549076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.myjwt: add pyprojectVersionPatchHook
+Date: Tue, 04 Aug 2026 09:41:33 +0000
+Message-ID: <549080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549076#issuecomment-5177263602
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549080
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 549076`
-Commit: [`673d69ba19e72252b178165dc8b546e4b8ebdaef`](https://github.com/NixOS/nixpkgs/commit/673d69ba19e72252b178165dc8b546e4b8ebdaef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/673d69ba19e72252b178165dc8b546e4b8ebdaef..pull/549076/head))
-Merge: [`dff2120cc7b48f40d8c632e82bb47e1b5c0873ec`](https://github.com/NixOS/nixpkgs/commit/dff2120cc7b48f40d8c632e82bb47e1b5c0873ec)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/30897100538/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rundeck
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rundeck
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- rundeck
+GitHub: https://github.com/NixOS/nixpkgs/pull/549080
+base-commit: 25bdf0e4901c638bb88d8b390d6e74f9e7e01e02
