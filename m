@@ -1,49 +1,39 @@
-From: "highghlow" <highghlow@users.noreply.github.com>
+From: "highghlow" <highghlow@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weston: allow building without systemd
-Date: Tue, 04 Aug 2026 14:12:36 +0000
-Message-ID: <549158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weston: allow building without systemd
+Date: Tue, 04 Aug 2026 14:12:37 +0000
+Message-ID: <549158.patch.982ada9921df@nixpkgs.nixlore.dev>
+In-Reply-To: <549158@nixpkgs.nixlore.dev>
+References: <549158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549158/commits/982ada9921dfef329578d0c54f62f1deece36989
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A simple flag in weston that allows you to disable systemd. I tested it on a systemd-less system -- it works fine.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549158
-base-commit: f0ff326af338676ad5555054cf5d4dc3d70dd4e3
+ pkgs/by-name/we/weston/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/we/weston/package.nix b/pkgs/by-name/we/weston/package.nix
+index 921656aae6ca..b0fee90cfe39 100644
+--- a/pkgs/by-name/we/weston/package.nix
++++ b/pkgs/by-name/we/weston/package.nix
+@@ -52,6 +52,8 @@
+   xwaylandSupport ? true,
+   libxcursor,
+   xwayland,
++  systemd,
++  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -142,6 +144,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonBool "shell-lua" luaSupport)
+     (lib.mesonBool "test-junit-xml" false)
+     (lib.mesonBool "xwayland" xwaylandSupport)
++    (lib.mesonBool "systemd" systemdSupport)
+   ]
+   ++ lib.optionals xwaylandSupport [
+     (lib.mesonOption "xwayland-path" (lib.getExe xwayland))
