@@ -1,32 +1,37 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shotcut: fix build on darwin
-Date: Tue, 04 Aug 2026 14:43:06 +0000
-Message-ID: <548583.c5180633441@nixpkgs.nixlore.dev>
-In-Reply-To: <548583@nixpkgs.nixlore.dev>
-References: <548583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] makeSetupHook: support `__structuredAttrs`
+Date: Tue, 04 Aug 2026 14:46:13 +0000
+Message-ID: <548713.rc3713584081@nixpkgs.nixlore.dev>
+In-Reply-To: <548713.patch.49ca43ff4b06@nixpkgs.nixlore.dev>
+References: <548713@nixpkgs.nixlore.dev> <548713.patch.49ca43ff4b06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548583#issuecomment-5180633441
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548713#discussion_r3713584081
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd rather not rely on passthru to keep this in sync, inline override guarantees the dedup at the point where MLT actually declares its own deps. So yes this style
-```
-buildInputs = [
-    gdk-pixbuf
-    opencv4.override { ffmpeg-headless = ffmpeg; }
-    ffmpeg
-    fftw
-    fontconfig
-    frei0r.override { opencv = opencv4.override { ffmpeg-headless = ffmpeg; }; }
-    
-...
-  preFixup = ''
-    wrapProgram $out/bin/melt \
-      --prefix FREI0R_PATH : ${frei0r.override { opencv = opencv4.override { ffmpeg-headless = ffmpeg; }; }}/lib/frei0r-1 \
+> diff --git a/doc/build-helpers/special/makesetuphook.section.md b/doc/build-helpers/special/makesetuphook.section.md
+> @@ -45,11 +45,16 @@ pkgs.makeSetupHook
+> [...]
+> +## Default substitutions {#sec-pkgs.makeSetupHook-default-substitutions}
+> +
+> +`@name@`, `@pname@`, `@version@` and `@system@` are always substituted, without being listed in `substitutions`. Everything else must be declared explicitly.
+> +
+>  ## Attributes {#sec-pkgs.makeSetupHook-attributes}
+>  
+>  * `name` Set the name of the hook.
+>  * `propagatedBuildInputs` Runtime dependencies (such as binaries) of the hook.
 
-```
+(Non-blocking)
 
-Is the one I deem the better way for something like MLT which is a framework meant to expose many things to many packages. Then Shotcut should use the identical inline override for its own frei0r/FREI0R_PATH wrapping, since the override is pure, it'll resolve to the same store path MLT built against, no passthru needed to guarantee that. To me this offers less opportunity to conflict(or silently drop) across the MLT tree.
+A definition list would better fit the semantics.
+
+Since the unordered list syntax choice predates this PR, the conversion should be done in a separate commit or PR.
+
+
+```suggestion
+`propagatedBuildInputs`
+: Runtime dependencies (such as binaries) of the hook.
+```
