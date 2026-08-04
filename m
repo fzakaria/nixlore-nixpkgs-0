@@ -1,16 +1,15 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "attoknot" <attoknot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debcraft: 0.9.2 -> 0.9.3
-Date: Tue, 04 Aug 2026 18:16:05 +0000
-Message-ID: <546511.c5182922971@nixpkgs.nixlore.dev>
-In-Reply-To: <546511@nixpkgs.nixlore.dev>
-References: <546511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.checksumdir: fix build by switching to poetry-core
+Date: Tue, 04 Aug 2026 18:39:10 +0000
+Message-ID: <546402.c5183157599@nixpkgs.nixlore.dev>
+In-Reply-To: <546402@nixpkgs.nixlore.dev>
+References: <546402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546511#issuecomment-5182922971
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546402#issuecomment-5183157599
+X-GitHub-Login: attoknot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks alright to me.
-@NixOS/nixpkgs-merge-bot merge
+Closed by #548074
