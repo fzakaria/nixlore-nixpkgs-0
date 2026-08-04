@@ -1,19 +1,24 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liteparse: minor cleanup
-Date: Tue, 04 Aug 2026 23:00:30 +0000
-Message-ID: <549325.r4859645130@nixpkgs.nixlore.dev>
-In-Reply-To: <549325@nixpkgs.nixlore.dev>
-References: <549325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cryptography: 49.0.0 -> 50.0.0
+Date: Tue, 04 Aug 2026 23:00:33 +0000
+Message-ID: <549223.c5185547094@nixpkgs.nixlore.dev>
+In-Reply-To: <549223@nixpkgs.nixlore.dev>
+References: <549223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549325#pullrequestreview-4859645130
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549223#issuecomment-5185547094
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
 
-Thanks @GaetanLepage !
-
-Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-26.05
+git worktree add -d .worktree/backport-549223-to-staging-26.05 origin/staging-26.05
+cd .worktree/backport-549223-to-staging-26.05
+git switch --create backport-549223-to-staging-26.05
+git cherry-pick -x a7e1a760ab81e9f3f07b628208c01635a88837ed
+```
