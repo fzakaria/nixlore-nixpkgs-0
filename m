@@ -1,58 +1,68 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Litestar: AllowedHostsMiddleware bypasses host validation via client-controlled X-Forwarded-Host header
-Date: Tue, 04 Aug 2026 11:10:38 +0000
-Message-ID: <549106@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?PostCSS:_incomplete_fix_of_CVE-2026-45623_=E2=80=94_attacker-co?= =?utf-8?q?ntrolled_sourceMappingURL_reads_arbitrary_.map_files_when_`from?= =?utf-8?q?`_is_unset?=
+Date: Tue, 04 Aug 2026 11:10:40 +0000
+Message-ID: <549107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549107
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2345)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2346)
 
-## [CVE-2026-48061](https://nvd.nist.gov/vuln/detail/CVE-2026-48061)
+## [CVE-2026-69153](https://nvd.nist.gov/vuln/detail/CVE-2026-69153)
 
-**5.9 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N
-- CVSS version (CVSS): 3.1
+**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Litestar: AllowedHostsMiddleware bypasses host validation via client-controlled X-Forwarded-Host header**
-Litestar is an Asynchronous Server Gateway Interface (ASGI) framework. In versions prior to 2.22.0, an attacker can bypass the allowed hosts validation by omitting the Host header and supplying an X-Forwarded-Host header set to a whitelisted domain. The AllowedHostsMiddleware trusts the X-Forwarded-Host header as a fallback when the Host header is absent. Since X-Forwarded-Host is a client-controllable header, this enables host header injection attacks such as password reset poisoning, cache poisoning, and server-side request routing manipulation. Any application using AllowedHostsConfig is affected when deployed without a reverse proxy that strips X-Forwarded-Host, or when accepting HTTP/1.0 connections. This issue has been fixed in version 2.22.0.
+**PostCSS: incomplete fix of CVE-2026-45623 — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset**
+PostCSS takes a CSS file and provides an API to analyze and modify its rules by transforming the rules into an Abstract Syntax Tree. Prior to 8.5.19, if from is unset, an attacker can cause PreviousMap.loadFile() to read an unintended source-map file by supplying an absolute or directory-traversal sourceMappingURL. The resulting map’s sources and sourcesContent may then be exposed to the application. This issue is fixed in version 8.5.19.
 
 ### References
 
-- [https://github.com/litestar-org/litestar/security/advisories/GHSA-3qmc-cj7q-62hv](https://github.com/litestar-org/litestar/security/advisories/GHSA-3qmc-cj7q-62hv) (`x_refsource_CONFIRM`)
-- [https://github.com/litestar-org/litestar/commit/6930a20ceb543912cd651b42deae5b9f3637a262](https://github.com/litestar-org/litestar/commit/6930a20ceb543912cd651b42deae5b9f3637a262) (`x_refsource_MISC`)
+- [https://github.com/postcss/postcss/security/advisories/GHSA-fxqj-rqcc-2cmp](https://github.com/postcss/postcss/security/advisories/GHSA-fxqj-rqcc-2cmp) (`exploit`, `x_refsource_CONFIRM`)
+- [https://github.com/postcss/postcss/commit/7beca139e70f9075c6b19700fcb00dd8033e5da8](https://github.com/postcss/postcss/commit/7beca139e70f9075c6b19700fcb00dd8033e5da8) (`x_refsource_MISC`)
+- [https://github.com/postcss/postcss/releases/tag/8.5.19](https://github.com/postcss/postcss/releases/tag/8.5.19) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `litestar` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+litestar+in%3Atitle+-%3E+in%3Atitle))
-  - 2.21.1@nixos-26.05
-  - 2.21.1@nixos-unstable
-- `python313Packages.litestar` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.litestar+in%3Atitle+-%3E+in%3Atitle))
-  - 2.21.1@nixos-26.05
-  - 2.21.1@nixos-unstable
-- `python314Packages.litestar` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.litestar+in%3Atitle+-%3E+in%3Atitle))
-  - 2.21.1@nixos-26.05
-  - 2.21.1@nixos-unstable
-Affected package maintainers: cc @Bot-wxt1221
+- `postcss` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+postcss+in%3Atitle+-%3E+in%3Atitle))
+  - 8.5.14@nixos-26.05
+  - 8.5.15@nixos-unstable
 
 # Next steps
 
@@ -60,4 +70,4 @@ Affected package maintainers: cc @Bot-wxt1221
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/549106
+GitHub: https://github.com/NixOS/nixpkgs/issues/549107
