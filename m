@@ -1,12 +1,12 @@
 From: "tincotema" <tincotema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.{pytango,zapf,quango,pluto}: init
-Date: Tue, 04 Aug 2026 16:24:32 +0000
-Message-ID: <547650.rc3714334241@nixpkgs.nixlore.dev>
-In-Reply-To: <547650.rc3703450892@nixpkgs.nixlore.dev>
-References: <547650@nixpkgs.nixlore.dev> <547650.rc3703450892@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2026 16:26:01 +0000
+Message-ID: <547650.rc3714344828@nixpkgs.nixlore.dev>
+In-Reply-To: <547650.rc3703466272@nixpkgs.nixlore.dev>
+References: <547650@nixpkgs.nixlore.dev> <547650.rc3703466272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547650#discussion_r3714334241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547650#discussion_r3714344828
 X-GitHub-Login: tincotema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,94 @@
 > [...]
 > +
-> +  pythonImportsCheck = [ "tango" ];
+> +  dontUseCmakeConfigure = true;
 > +
-> +  meta = {
-> +    description = "Python bindings for the cppTango library, part of the Tango Distributed Control System toolkit";
-> +    homepage = "https://www.tango-controls.org/";
-> +    changelog = "https://gitlab.com/tango-controls/pytango/-/releases";
-> +    license = lib.licenses.lgpl3Only;
+> +  build-system = [
+> +    scikit-build-core
+> +    pybind11
+> +    numpy
+> +    pybind11-stubgen
 
-you are correct it is plus, i rechecked the other once, they are all gpl2plus
+shoud be fixted now, the .pyi files now show up
