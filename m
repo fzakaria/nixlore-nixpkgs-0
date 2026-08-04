@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.charon: 2026.07.16 -> 2026.07.28
-Date: Mon, 03 Aug 2026 22:36:41 +0000
-Message-ID: <543488.merged.1785796601@nixpkgs.nixlore.dev>
-In-Reply-To: <543488@nixpkgs.nixlore.dev>
-References: <543488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdarr-node: 2.81.01 -> 2.85.01
+Date: Tue, 04 Aug 2026 12:49:26 +0000
+Message-ID: <543302.c5179308928@nixpkgs.nixlore.dev>
+In-Reply-To: <543302@nixpkgs.nixlore.dev>
+References: <543302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543488
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543302#issuecomment-5179308928
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c747ea5725dc8a66c5bafbb1903b43ae82cb98cb.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3211
