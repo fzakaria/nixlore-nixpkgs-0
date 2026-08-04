@@ -1,39 +1,142 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-fontconfig: 0.6.2 -> 0.6.3
-Date: Tue, 04 Aug 2026 14:19:05 +0000
-Message-ID: <549159.patch.c93b1d67f5fa@nixpkgs.nixlore.dev>
-In-Reply-To: <549159@nixpkgs.nixlore.dev>
-References: <549159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] erlang: 29.0.4 -> 29.0.5, 28.5.0.4 -> 28.5.0.5, 27.3.4.15 -> 27.3.4.16
+Date: Tue, 04 Aug 2026 14:20:51 +0000
+Message-ID: <549142.c5180372317@nixpkgs.nixlore.dev>
+In-Reply-To: <549142@nixpkgs.nixlore.dev>
+References: <549142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549159/commits/c93b1d67f5fa7b4a2ede2a14d8a8d08da4cf6fd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549142#issuecomment-5180372317
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-fontconfig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-fontconfig/default.nix b/pkgs/development/python-modules/python-fontconfig/default.nix
-index bbe579e63648..b914a1890244 100644
---- a/pkgs/development/python-modules/python-fontconfig/default.nix
-+++ b/pkgs/development/python-modules/python-fontconfig/default.nix
-@@ -22,14 +22,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "python-fontconfig";
--  version = "0.6.2";
-+  version = "0.6.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lilydjwg";
-     repo = "python-fontconfig";
-     tag = "v${version}";
--    hash = "sha256-4qxl5a9oKmhrF8O2OjA8X1wsHyEHL4ViRt20IcU/ANw=";
-+    hash = "sha256-Z7Yj3TmUXBe1rJIuoo6TNB+3IaPfUFlFL+9Vo9fJU4c=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549142 --skip-package mercury --skip-package sonic-pi --skip-package notmuch-bower --skip-package mobilizon`
+Commit: `9a9a1547573dfcf84996b0c7d49c36dcd2f46098`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 116 packages built:
+
+- akkoma
+- beam27Packages.elixir (beam27Packages.elixir_1_18)
+- beam27Packages.elixir-ls
+- beam27Packages.elixir_1_17
+- beam27Packages.elixir_1_19
+- beam27Packages.elixir_1_20
+- beam27Packages.elvis-erlang
+- beam27Packages.erlang
+- beam27Packages.erlfmt
+- beam27Packages.ex_doc
+- beam27Packages.expert
+- beam27Packages.hex
+- beam27Packages.lfe
+- beam27Packages.livebook
+- beam27Packages.pc
+- beam27Packages.rebar
+- beam27Packages.rebar3
+- beam27Packages.rebar3-nix
+- beam27Packages.rebar3-proper
+- beam28Packages.elixir (beam28Packages.elixir_1_18)
+- elixir-ls (beam28Packages.elixir-ls)
+- beam28Packages.elixir_1_19
+- beam28Packages.elixir_1_20
+- elvis-erlang (beam28Packages.elvis-erlang)
+- beam28Packages.erlang
+- erlfmt (beam28Packages.erlfmt)
+- beam28Packages.ex_doc
+- beam28Packages.expert
+- beam28Packages.hex
+- beam28Packages.livebook
+- beam28Packages.pc
+- rebar (beam28Packages.rebar)
+- rebar3 (beam28Packages.rebar3)
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beam29Packages.elixir (beam29Packages.elixir_1_18)
+- beam29Packages.elixir-ls
+- beam29Packages.elixir_1_20
+- beam29Packages.elvis-erlang
+- beam29Packages.erlang
+- beam29Packages.erlfmt
+- beam29Packages.ex_doc
+- beam29Packages.expert
+- beam29Packages.hex
+- beam29Packages.livebook
+- beam29Packages.pc
+- beam29Packages.rebar
+- beam29Packages.rebar3
+- beam29Packages.rebar3-nix
+- beam29Packages.rebar3-proper
+- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
+- beamMinimal27Packages.elixir-ls
+- beamMinimal27Packages.elixir_1_17
+- beamMinimal27Packages.elixir_1_19
+- beamMinimal27Packages.elixir_1_20
+- beamMinimal27Packages.elvis-erlang
+- beamMinimal27Packages.erlang
+- beamMinimal27Packages.erlfmt
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.expert
+- beamMinimal27Packages.hex
+- beamMinimal27Packages.lfe
+- beamMinimal27Packages.livebook
+- beamMinimal27Packages.pc
+- beamMinimal27Packages.rebar
+- beamMinimal27Packages.rebar3
+- beamMinimal27Packages.rebar3-nix
+- beamMinimal27Packages.rebar3-proper
+- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
+- beamMinimal28Packages.elixir-ls
+- beamMinimal28Packages.elixir_1_19
+- beamMinimal28Packages.elixir_1_20
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlang
+- beamMinimal28Packages.erlfmt
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.expert
+- beamMinimal28Packages.hex
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar
+- beamMinimal28Packages.rebar3
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- beamMinimal29Packages.elixir (beamMinimal29Packages.elixir_1_18)
+- beamMinimal29Packages.elixir-ls
+- beamMinimal29Packages.elixir_1_20
+- beamMinimal29Packages.elvis-erlang
+- beamMinimal29Packages.erlang
+- beamMinimal29Packages.erlfmt
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.expert
+- beamMinimal29Packages.hex
+- beamMinimal29Packages.livebook
+- beamMinimal29Packages.pc
+- beamMinimal29Packages.rebar
+- beamMinimal29Packages.rebar3
+- beamMinimal29Packages.rebar3-nix
+- beamMinimal29Packages.rebar3-proper
+- cl
+- couchdb3
+- ejabberd
+- firezone-server (firezone-server-domain)
+- firezone-server-api
+- firezone-server-web
+- gleam
+- infer
+- mix2nix
+- pinchflat
+- plausible
+- pleroma
+- protoc-gen-elixir
+- rabbitmq-server
+- tsung
+- wings
+- yaws
