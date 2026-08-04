@@ -1,17 +1,15 @@
-From: "just1602" <just1602@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juicefs: 1.3.1 -> 1.4.1
-Date: Tue, 04 Aug 2026 02:45:56 +0000
-Message-ID: <538932.r4850128964@nixpkgs.nixlore.dev>
-In-Reply-To: <538932@nixpkgs.nixlore.dev>
-References: <538932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ed-odyssey-materials-helper: 3.7.0 -> 3.13.11
+Date: Tue, 04 Aug 2026 04:23:10 +0000
+Message-ID: <539010.c5174583027@nixpkgs.nixlore.dev>
+In-Reply-To: <539010@nixpkgs.nixlore.dev>
+References: <539010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538932#pullrequestreview-4850128964
-X-GitHub-Login: just1602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539010#issuecomment-5174583027
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: just1602 <just1602@users.noreply.github.com>
+Adding @chayleaf as a reviewer because this touches the Gradle machinery, which is their specialty. Input from the Java team is also welcome as always.
