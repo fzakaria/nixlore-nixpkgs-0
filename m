@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.reditorsupport.r: prefer R from PATH
-Date: Tue, 04 Aug 2026 14:47:17 +0000
-Message-ID: <549025.c5180680073@nixpkgs.nixlore.dev>
-In-Reply-To: <549025@nixpkgs.nixlore.dev>
-References: <549025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nufraw{,-thumbnailer}: drop
+Date: Tue, 04 Aug 2026 15:33:05 +0000
+Message-ID: <548855.r4856250836@nixpkgs.nixlore.dev>
+In-Reply-To: <548855@nixpkgs.nixlore.dev>
+References: <548855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549025#issuecomment-5180680073
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548855#pullrequestreview-4856250836
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3212
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
