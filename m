@@ -1,15 +1,15 @@
-From: "fulsomenko" <fulsomenko@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanban: 0.7.2 -> 0.8.0
-Date: Tue, 04 Aug 2026 12:48:41 +0000
-Message-ID: <549017.c5179301089@nixpkgs.nixlore.dev>
-In-Reply-To: <549017@nixpkgs.nixlore.dev>
-References: <549017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Tue, 04 Aug 2026 12:49:56 +0000
+Message-ID: <548918.merged.1785847796@nixpkgs.nixlore.dev>
+In-Reply-To: <548918@nixpkgs.nixlore.dev>
+References: <548918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549017#issuecomment-5179301089
-X-GitHub-Login: fulsomenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548918
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 6a6cd0cc60f12b867bb44573eb866d3034545093.
