@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/25] azure-cli-extensions.storage-mover: 1.3.0 -> 1.3.1
-Date: Tue, 04 Aug 2026 07:30:15 +0000
-Message-ID: <549051.patch.9995c101333a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/25] azure-cli-extensions.appnet-preview: 1.0.0b2 -> 1.0.0b3
+Date: Tue, 04 Aug 2026 07:30:16 +0000
+Message-ID: <549051.patch.c31810235f79@nixpkgs.nixlore.dev>
 In-Reply-To: <549051@nixpkgs.nixlore.dev>
 References: <549051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549051/commits/9995c101333ab3328c830cd6e305a9b372ed5297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549051/commits/c31810235f7921a378568b767467a49d8058ab7e
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index c7f48b9851d8..a03178237ab5 100644
+index a03178237ab5..8d2d778f8439 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -1114,9 +1114,9 @@
+@@ -92,9 +92,9 @@
    },
-   "storage-mover": {
-     "pname": "storage-mover",
--    "version": "1.3.0",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/storage_mover-1.3.0-py3-none-any.whl",
--    "hash": "sha256-gPJWrRTS7q4cig11lCpnueSzO/EqjW++YW3yqa/U3oA=",
-+    "version": "1.3.1",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/storage_mover-1.3.1-py3-none-any.whl",
-+    "hash": "sha256-XtFAhouEZH9bGjUY6Hgm+aw5OQrzYUpgoEggcAZxNgA=",
-     "description": "Microsoft Azure Command-Line Tools StorageMover Extension"
+   "appnet-preview": {
+     "pname": "appnet-preview",
+-    "version": "1.0.0b2",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/appnet_preview-1.0.0b2-py3-none-any.whl",
+-    "hash": "sha256-JGt61AOwZxk4oxZh4ohktQQH73cBnuHyHwvreev+xH0=",
++    "version": "1.0.0b3",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/appnet_preview-1.0.0b3-py3-none-any.whl",
++    "hash": "sha256-2aretbpSZKQCLbTNuYtl83Ws/C0kLzocx4imjB652c8=",
+     "description": "Azure CLI commands for working with Azure Kubernetes Application Network resources"
    },
-   "storagesync": {
+   "arcgateway": {
