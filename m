@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Talles Coelho" <talles.hoc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] kid3: add tallesCoelho as maintainer
-Date: Tue, 04 Aug 2026 18:03:43 +0000
-Message-ID: <549234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kid3: add tallesCoelho as maintainer
+Date: Tue, 04 Aug 2026 18:03:44 +0000
+Message-ID: <549234.patch.96d8575c2ed7@nixpkgs.nixlore.dev>
+In-Reply-To: <549234@nixpkgs.nixlore.dev>
+References: <549234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549234/commits/96d8575c2ed72e7360cf01cae1b65bc764d98068
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #549226.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c66e06395968153f878fb9131ece5f098faace38)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549234
-base-commit: 04607e1165ac22c5fde6dcc54c9e0b3c0487c555
+ pkgs/by-name/ki/kid3/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ki/kid3/package.nix b/pkgs/by-name/ki/kid3/package.nix
+index 83bc340d5d28..7d47f18cb50a 100644
+--- a/pkgs/by-name/ki/kid3/package.nix
++++ b/pkgs/by-name/ki/kid3/package.nix
+@@ -138,7 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
+         "kid3"
+       else
+         "kid3-cli";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ tallesCoelho ];
+     platforms = lib.platforms.linux;
+   };
+ })
