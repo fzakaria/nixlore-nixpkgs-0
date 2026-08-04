@@ -1,85 +1,77 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.oci-lexer-parser: init at 0.1.2-unstable-2026-08-03
-Date: Tue, 04 Aug 2026 22:38:40 +0000
-Message-ID: <549324.patch.1b7556802f42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocinferno: init at 0.6.2-unstable-2026-08-03
+Date: Tue, 04 Aug 2026 22:38:41 +0000
+Message-ID: <549324.patch.fb329d149bd5@nixpkgs.nixlore.dev>
 In-Reply-To: <549324@nixpkgs.nixlore.dev>
 References: <549324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549324/commits/1b7556802f42f6fa24b57a6020956c1d67de16af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549324/commits/fb329d149bd50e1a1d112518399c47ab741ac7ab
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Utility to convert OCI IAM Policy Statements and Dynamic Group Matching
-Rules to serialized JSON output
+Tool for enumeration/download/graphical analysis of OCI content
 
-https://github.com/NetSPI/oci-lexer-parser
+https://github.com/NetSPI/OCInferno
 ---
- .../oci-lexer-parser/default.nix              | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/oci-lexer-parser/default.nix
+ pkgs/by-name/oc/ocinferno/package.nix | 49 +++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/oc/ocinferno/package.nix
 
-diff --git a/pkgs/development/python-modules/oci-lexer-parser/default.nix b/pkgs/development/python-modules/oci-lexer-parser/default.nix
+diff --git a/pkgs/by-name/oc/ocinferno/package.nix b/pkgs/by-name/oc/ocinferno/package.nix
 new file mode 100644
-index 000000000000..b8784f926d83
+index 000000000000..beaa2da565cf
 --- /dev/null
-+++ b/pkgs/development/python-modules/oci-lexer-parser/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/oc/ocinferno/package.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  antlr4-python3-runtime,
-+  pytestCheckHook,
 +  nix-update-script,
++  python3Packages,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "oci-lexer-parser";
-+  version = "0.1.2-unstable-2026-08-03";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "ocinferno";
++  version = "0.6.2-unstable-2026-08-03";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "NetSPI";
-+    repo = "oci-lexer-parser";
-+    # https://github.com/NetSPI/oci-lexer-parser/issues/15
-+    rev = "bc3c90c411009cf12ad44690d4ad2a0b172f9f1b";
-+    hash = "sha256-AAOPMR94zH57pW5S8NAjzakXR3CyI5kLFXwfvOoOn4c=";
++    repo = "OCInferno";
++    # https://github.com/NetSPI/OCInferno/issues/30
++    rev = "3cb32c783ad3a39ffc378005db8f0b30bb967be6";
++    hash = "sha256-dOemOE3+FOMQxQ7yseBbPjSLCoHQxl/3t7Y6mFfC3yI=";
 +  };
 +
-+  build-system = [ setuptools ];
++  pythonRelaxDeps = [ "oci" ];
 +
-+  dependencies = [ antlr4-python3-runtime ];
++  build-system = with python3Packages; [ setuptools ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = with python3Packages; [
++    oci
++    oci-lexer-parser
++    pandas
++    prettytable
++    requests
++    xlsxwriter
++  ];
 +
-+  pythonImportsCheck = [ "oci_lexer_parser" ];
++  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "ocinferno" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Utility to convert OCI IAM Policy Statements and Dynamic Group Matching Rules to serialized JSON output";
-+    homepage = "https://github.com/NetSPI/oci-lexer-parser";
++    description = "Tool for enumeration/download/graphical analysis of OCI content";
++    homepage = "https://github.com/NetSPI/OCInferno";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "ocinferno";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df6b03ec5ba0..6c9965bbc0f9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12017,6 +12017,8 @@ self: super: with self; {
- 
-   oci = callPackage ../development/python-modules/oci { };
- 
-+  oci-lexer-parser = callPackage ../development/python-modules/oci-lexer-parser { };
-+
-   ocifs = callPackage ../development/python-modules/ocifs { };
- 
-   ocrmypdf = callPackage ../development/python-modules/ocrmypdf { tesseract = pkgs.tesseract5; };
