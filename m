@@ -1,48 +1,43 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/40] python3Packages.oslo-serialization: use stestrCheckHook
-Date: Tue, 04 Aug 2026 21:31:45 +0000
-Message-ID: <549305.patch.79b2b000a4c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/40] python3Packages.oslotest: use stestrCheckHook
+Date: Tue, 04 Aug 2026 21:31:46 +0000
+Message-ID: <549305.patch.8b81b30810b4@nixpkgs.nixlore.dev>
 In-Reply-To: <549305@nixpkgs.nixlore.dev>
 References: <549305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549305/commits/79b2b000a4c509e7b4c820a1fd233ea49e9935d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549305/commits/8b81b30810b46e5b903d3abb70ddbe51cefbce96
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oslo-serialization/default.nix      | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/oslotest/tests.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-serialization/default.nix b/pkgs/development/python-modules/oslo-serialization/default.nix
-index 13e881408051..16972f780318 100644
---- a/pkgs/development/python-modules/oslo-serialization/default.nix
-+++ b/pkgs/development/python-modules/oslo-serialization/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/oslotest/tests.nix b/pkgs/development/python-modules/oslotest/tests.nix
+index 03d8dbf73eb8..5ff7fd6ebdb4 100644
+--- a/pkgs/development/python-modules/oslotest/tests.nix
++++ b/pkgs/development/python-modules/oslotest/tests.nix
+@@ -2,7 +2,7 @@
+   buildPythonPackage,
+   oslo-config,
    oslotest,
-   pbr,
-   setuptools,
 -  stestr,
 +  stestrCheckHook,
  }:
  
- buildPythonPackage rec {
-@@ -33,15 +33,9 @@ buildPythonPackage rec {
- 
+ buildPythonPackage {
+@@ -22,10 +22,6 @@ buildPythonPackage {
    nativeCheckInputs = [
      oslotest
+     oslo-config
 -    stestr
 +    stestrCheckHook
    ];
- 
--  checkPhase = ''
--    runHook preCheck
--    stestr run
--    runHook postCheck
--  '';
 -
-   pythonImportsCheck = [ "oslo_serialization" ];
- 
-   meta = {
+-  checkPhase = ''
+-    stestr run
+-  '';
+ }
