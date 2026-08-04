@@ -1,44 +1,53 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] act: add nixos test to passthru.tests
-Date: Tue, 04 Aug 2026 06:18:31 +0000
-Message-ID: <549034.patch.4d033324ff81@nixpkgs.nixlore.dev>
-In-Reply-To: <549034@nixpkgs.nixlore.dev>
-References: <549034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] tengine: mark as vulnerable
+Date: Tue, 04 Aug 2026 06:19:52 +0000
+Message-ID: <549035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549034/commits/4d033324ff8140699c67ae348e7753c9e3af38e9
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549035
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/act/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+The package has been dropped on master in #548850.
 
-diff --git a/pkgs/by-name/ac/act/package.nix b/pkgs/by-name/ac/act/package.nix
-index c06d1a1d2dc3..488a5fe01694 100644
---- a/pkgs/by-name/ac/act/package.nix
-+++ b/pkgs/by-name/ac/act/package.nix
-@@ -4,6 +4,7 @@
-   buildGoModule,
-   testers,
-   nix-update-script,
-+  nixosTests,
-   act,
- }:
- buildGoModule (finalAttrs: {
-@@ -28,8 +29,11 @@ buildGoModule (finalAttrs: {
-   ];
- 
-   passthru = {
--    tests.version = testers.testVersion {
--      package = act;
-+    tests = {
-+      inherit (nixosTests) act;
-+      version = testers.testVersion {
-+        package = act;
-+      };
-     };
- 
-     updateScript = nix-update-script { };
+The current version is over 3 years old. There are multiple serious CVEs.
+
+Therefore it also should be marked as vulnerable in 26.05.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549035
+base-commit: d622e36f10639aa4e714e9f6364989d16cdcdbcf
