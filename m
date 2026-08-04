@@ -1,41 +1,24 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-call: 0.22.0 -> 0.23.0
-Date: Tue, 04 Aug 2026 12:58:32 +0000
-Message-ID: <549133.patch.e9f70d4a8e8c@nixpkgs.nixlore.dev>
-In-Reply-To: <549133@nixpkgs.nixlore.dev>
-References: <549133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] firefox-unwrapped: 153.0.1 -> 153.0.3
+Date: Tue, 04 Aug 2026 13:00:29 +0000
+Message-ID: <549134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549133/commits/e9f70d4a8e8c718123f1d8762deb40bd0fd07579
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549134
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/element-hq/element-call/compare/v0.22.0...v0.23.0
+Bot-based backport to `release-26.05`, triggered by a label in #548984.
 
-Changelog: https://github.com/element-hq/element-call/releases/tag/v0.23.0
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/el/element-call/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
-index cf9948d4d585..98160025af33 100644
---- a/pkgs/by-name/el/element-call/package.nix
-+++ b/pkgs/by-name/el/element-call/package.nix
-@@ -58,13 +58,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "element-call";
--  version = "0.22.0";
-+  version = "0.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "element-call";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nYW7KOz6lDWvgXTYrVQmpwo3uGqSCMnC3nU2kBgUnlA=";
-+    hash = "sha256-xDhU8y480MXZ9Zo5C6b7ykL73D9faouI95df0CEMaBM=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+GitHub: https://github.com/NixOS/nixpkgs/pull/549134
+base-commit: 3850b7cacb8fc8de431235f4e115a976e75e7c84
