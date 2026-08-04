@@ -1,48 +1,27 @@
-From: "z10bn" <ziobn@proton.me>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/72] bluez-headers: 5.86 -> 5.87
-Date: Tue, 04 Aug 2026 04:13:53 +0000
-Message-ID: <549021.patch.fcb5958ceb03@nixpkgs.nixlore.dev>
-In-Reply-To: <549021@nixpkgs.nixlore.dev>
-References: <549021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "matcha-gtk-theme: remove"
+Date: Tue, 04 Aug 2026 04:14:20 +0000
+Message-ID: <549019.c5174530646@nixpkgs.nixlore.dev>
+In-Reply-To: <549019@nixpkgs.nixlore.dev>
+References: <549019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/fcb5958ceb03b52d14a5c4d935911ebf56ccec7e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549019#issuecomment-5174530646
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/bluez-headers/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bl/bluez-headers/package.nix b/pkgs/by-name/bl/bluez-headers/package.nix
-index 06e4aa0aae1e..47efbb311552 100644
---- a/pkgs/by-name/bl/bluez-headers/package.nix
-+++ b/pkgs/by-name/bl/bluez-headers/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bluez-headers";
--  version = "5.86";
-+  version = "5.87";
- 
-   # This package has the source, because of the emulatorAvailable check in the
-   # bluez function args, that causes an infinite recursion with Python on cross
-   # builds.
-   src = fetchurl {
-     url = "mirror://kernel/linux/bluetooth/bluez-${finalAttrs.version}.tar.xz";
--    hash = "sha256-mfFEVAxgcFkeTFO8uXfrQmZMYrezbLNaKc9y3tM5Yh0=";
-+    hash = "sha256-Jr3PLOvXMQxvWYhQYGsDfvDFFf5mCOvFTSLFDEwys18=";
-   };
- 
-   dontConfigure = true;
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   meta = {
--    homepage = "https://www.bluez.org/";
-+    homepage = "https://bluez.github.io/";
-     description = "Official Linux Bluetooth protocol stack";
-     changelog = "https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/ChangeLog?h=${finalAttrs.version}";
-     license = with lib.licenses; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `6a513dee33728cda2e717c9eafd7fd788193e2fe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- matcha-gtk-theme
