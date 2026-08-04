@@ -1,58 +1,63 @@
-From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
+From: "Hritwik" <git@thorin.theoakenshield.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] filebrowser: 2.63.18 -> 2.63.23
-Date: Tue, 04 Aug 2026 07:23:28 +0000
-Message-ID: <549048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] filebrowser: 2.63.18 -> 2.63.23
+Date: Tue, 04 Aug 2026 07:23:29 +0000
+Message-ID: <549048.patch.0217af142fd7@nixpkgs.nixlore.dev>
+In-Reply-To: <549048@nixpkgs.nixlore.dev>
+References: <549048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549048/commits/0217af142fd76aee2dbe28ae4b6773ffdbfaac58
 X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps `filebrowser` on `release-26.05` to **2.63.23**, the final upstream release.
+Final upstream release: File Browser is winding down and its repository
+will be archived on 2026-09-01, after which there will be no further
+releases, bug fixes, or security fixes.
 
-Upstream's [release notes for v2.63.23](https://github.com/filebrowser/filebrowser/releases/tag/v2.63.23) state:
+https://github.com/filebrowser/filebrowser/releases/tag/v2.63.23
 
-> File Browser is winding down and this is the last planned release. The repository is archived on **2026-09-01**. After that date there will be no further releases, bug fixes, or security fixes. Existing releases and Docker images stay online and will not be withdrawn.
-
-Since 26.05 users will not receive anything further from upstream, this gets the release branch to the last version that will ever exist. It is a patch-level bump with no option or config changes.
-
-Changelog for the range: [2.63.18...2.63.23](https://github.com/filebrowser/filebrowser/compare/v2.63.18...v2.63.23)
-
-### Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests]. (`nixosTests.filebrowser` passes)
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-The upstream Go test suite also runs as part of the build and passes.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-
+Not-cherry-picked-because: master builds the frontend with pnpmBuildHook, which does not exist on release-26.05
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549048
-base-commit: b30cfe1aa1e531070ee449a042eed48fbc426bae
+ pkgs/by-name/fi/filebrowser/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
+index f5b9ef58148b..0ca4403782ea 100644
+--- a/pkgs/by-name/fi/filebrowser/package.nix
++++ b/pkgs/by-name/fi/filebrowser/package.nix
+@@ -12,13 +12,13 @@
+ }:
+ 
+ let
+-  version = "2.63.18";
++  version = "2.63.23";
+ 
+   src = fetchFromGitHub {
+     owner = "filebrowser";
+     repo = "filebrowser";
+     rev = "v${version}";
+-    hash = "sha256-0j0i6bKKbyUi4O0wBT+xYjvywjRzAGd0/13Yh/dG5GA=";
++    hash = "sha256-G0TIQE+Rru4JWBJIi8kdxSaP0CDPo2DyWLmcU2AX7Fs=";
+   };
+ 
+   frontend = buildNpmPackage rec {
+@@ -41,7 +41,7 @@ let
+         ;
+       fetcherVersion = 3;
+       pnpm = pnpm_10;
+-      hash = "sha256-UwTA7Eogp2GrvmXDbdfGBTJS3DuOTJ42e6fHlQxSHoA=";
++      hash = "sha256-XZdHaXnIfjA1wO6KQihj6PwXQ5LEcMrLRe2Md65nQ38=";
+     };
+ 
+     installPhase = ''
+@@ -59,7 +59,7 @@ buildGoModule {
+   pname = "filebrowser";
+   inherit version src;
+ 
+-  vendorHash = "sha256-BXw+fURCh1qNlwWo49aXIpSM339bV3Gwn9Ov8HLEVF0=";
++  vendorHash = "sha256-CuYi2PfR0F0lppFiRFzFj0yLms7VFNxzKpzlmEaCWWs=";
+ 
+   excludedPackages = [ "tools" ];
+ 
