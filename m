@@ -1,33 +1,32 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "SandaruKasa" <SandaruKasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ffmpeg: 8.1.2 -> 9.0
-Date: Tue, 04 Aug 2026 20:38:38 +0000
-Message-ID: <549284.patch.2b893e55b8da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] various: ffmpeg: enable `__structuredAttrs` for all versions
+Date: Tue, 04 Aug 2026 20:38:39 +0000
+Message-ID: <549284.patch.b22907c04974@nixpkgs.nixlore.dev>
 In-Reply-To: <549284@nixpkgs.nixlore.dev>
 References: <549284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549284/commits/2b893e55b8dad54e975d03d03a6eef4cc9b10435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549284/commits/b22907c0497433fa25e42250c303a3fbd85573c6
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: dotlambda <github@dotlambda.de>
 ---
- pkgs/development/libraries/ffmpeg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
-index 28e51a85d4dd..9a37a2d12637 100644
---- a/pkgs/development/libraries/ffmpeg/default.nix
-+++ b/pkgs/development/libraries/ffmpeg/default.nix
-@@ -75,7 +75,7 @@ rec {
-   # unversioned aliases to allow for quicker migration to new releases,
-   # but can pin one of the versioned variants if they do not work with
-   # the current default version.
--  ffmpeg = ffmpeg_8;
--  ffmpeg-headless = ffmpeg_8-headless;
--  ffmpeg-full = ffmpeg_8-full;
-+  ffmpeg = ffmpeg_9;
-+  ffmpeg-headless = ffmpeg_9-headless;
-+  ffmpeg-full = ffmpeg_9-full;
- }
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 1fcc6d47ebf6..644c4348873d 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -838,7 +838,7 @@ stdenv.mkDerivation (
+       in
+       "remove-references-to ${lib.concatMapStringsSep " " (o: "-t ${o}") toStrip} config.h";
+ 
+-    __structuredAttrs = versionAtLeast version "9";
++    __structuredAttrs = true;
+     strictDeps = true;
+ 
+     nativeBuildInputs = [
