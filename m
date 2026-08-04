@@ -1,39 +1,41 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rundeck: 6.0.1 -> 6.1.0
-Date: Tue, 04 Aug 2026 09:24:13 +0000
-Message-ID: <549076.patch.e2db1a7ce0cf@nixpkgs.nixlore.dev>
-In-Reply-To: <549076@nixpkgs.nixlore.dev>
-References: <549076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seagoat: 1.1.0 -> 1.2.0
+Date: Tue, 04 Aug 2026 09:24:23 +0000
+Message-ID: <549069.c5177089128@nixpkgs.nixlore.dev>
+In-Reply-To: <549069@nixpkgs.nixlore.dev>
+References: <549069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549076/commits/e2db1a7ce0cfdd073ad1e49bd8246eee4e68547f
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549069#issuecomment-5177089128
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rundeck/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rundeck/package.nix b/pkgs/by-name/ru/rundeck/package.nix
-index 4f5849efa18c..4eb18c481ba2 100644
---- a/pkgs/by-name/ru/rundeck/package.nix
-+++ b/pkgs/by-name/ru/rundeck/package.nix
-@@ -12,11 +12,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rundeck";
--  version = "6.0.1-20260715";
-+  version = "6.1.0-20260803";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
- 
-   src = fetchurl {
-     url = "https://packagecloud.io/pagerduty/rundeck/packages/java/org.rundeck/rundeck-${finalAttrs.version}.war/artifacts/rundeck-${finalAttrs.version}.war/download?distro_version_id=167";
--    hash = "sha256-TuA09wAHLIkF5ynK1kihXGNHYb61TmKp/uX9dApBO7k=";
-+    hash = "sha256-gY4QhMGANKfOeD4mW8RsyMb8DOUEU82oCst7ZAowdVk=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549069`
+Commit: `90da532017551b6d8015c217d67eb616a23128bb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- seagoat
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- seagoat
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- seagoat
