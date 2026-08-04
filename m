@@ -1,27 +1,27 @@
-From: "HugoMartel" <HugoMartel@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
-Date: Tue, 04 Aug 2026 16:55:40 +0000
-Message-ID: <544993.rc3714543636@nixpkgs.nixlore.dev>
-In-Reply-To: <544993.rc3686236500@nixpkgs.nixlore.dev>
-References: <544993@nixpkgs.nixlore.dev> <544993.rc3686236500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gnome2: drop package set
+Date: Tue, 04 Aug 2026 17:00:24 +0000
+Message-ID: <544888.rc3714577039@nixpkgs.nixlore.dev>
+In-Reply-To: <544888.patch.7796168a3c61@nixpkgs.nixlore.dev>
+References: <544888@nixpkgs.nixlore.dev> <544888.patch.7796168a3c61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r3714543636
-X-GitHub-Login: HugoMartel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544888#discussion_r3714577039
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocq-modules/rocqide/default.nix b/pkgs/development/rocq-modules/rocqide/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    ln -s ${rocqide-server}/bin/rocqidetop $out/bin/coqidetop
-> +  '';
-> +
-> +  desktopItems = [
-> +    (makeDesktopItem {
-> +      name = "rocqide";
-> +      exec = "rocqide";
-> +      icon = "rocq";
+> diff --git a/pkgs/by-name/gt/gtkglext/package.nix b/pkgs/by-name/gt/gtkglext/package.nix
+> @@ -32,6 +32,9 @@ stdenv.mkDerivation {
+>      sha256 = "1d1bp4635nla7d07ci40c7w4drkagdqk8wg93hywvdipmjfb4yqb";
+>    };
+>  
+> +  strictDeps = true;
 
-The RocqIDE build puts the icon in `$out/share/coq/coq.png`, I changed the icon to `coq` instead of `rocq` but I am a bit unsure if it is the correct thing to put since I didn't quite fully get how the `icon` field is used in "regular desktop environments".
+This package can be dropped, it's archived (unmaintained):
+https://gitlab.gnome.org/Archive/gtkglext
+
+Last update was 2014
+
+If you don't want to yet (too many dependants?) I can do it in a follow-up PR (plan to remove all archived GNOME packages).
