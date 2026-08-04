@@ -1,232 +1,185 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] python3Packages.docling: 2.69.1 -> 2.118.0
-Date: Tue, 04 Aug 2026 09:36:28 +0000
-Message-ID: <549079.patch.8a38365f9291@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] python3Packages.docling-parse: 5.0.0 -> 7.8.1
+Date: Tue, 04 Aug 2026 09:36:29 +0000
+Message-ID: <549079.patch.c3fc5b56ba88@nixpkgs.nixlore.dev>
 In-Reply-To: <549079@nixpkgs.nixlore.dev>
 References: <549079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549079/commits/8a38365f9291d7d5bd4a36f37bc7f43ede071f2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549079/commits/c3fc5b56ba88e44cb02f635785ccc5571a5d188a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/docling-project/docling/compare/v2.69.1...v2.118.0
+Diff: https://github.com/docling-project/docling-parse/compare/v5.0.0...v7.8.1
 
-Changelog: https://github.com/DS4SD/docling/blob/v2.118.0/CHANGELOG.md
+Changelog: https://github.com/DS4SD/docling-parse/blob/v7.8.1/CHANGELOG.md
 ---
- .../python-modules/docling/default.nix        | 178 ++----------------
- 1 file changed, 19 insertions(+), 159 deletions(-)
+ .../python-modules/docling-parse/default.nix  | 100 +++++++++---------
+ 1 file changed, 51 insertions(+), 49 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docling/default.nix b/pkgs/development/python-modules/docling/default.nix
-index d58e3a9198a0..e53352e7e101 100644
---- a/pkgs/development/python-modules/docling/default.nix
-+++ b/pkgs/development/python-modules/docling/default.nix
-@@ -1,187 +1,47 @@
- {
+diff --git a/pkgs/development/python-modules/docling-parse/default.nix b/pkgs/development/python-modules/docling-parse/default.nix
+index 0cfb2b047488..549b155ff045 100644
+--- a/pkgs/development/python-modules/docling-parse/default.nix
++++ b/pkgs/development/python-modules/docling-parse/default.nix
+@@ -2,108 +2,110 @@
    lib,
    buildPythonPackage,
--  fetchFromGitHub,
-+  docling-slim,
- 
-   # build system
--  poetry-core,
--
--  # dependencies
--  accelerate,
--  beautifulsoup4,
--  certifi,
+   fetchFromGitHub,
++
++  # build-system
+   cmake,
++  pybind11,
++  setuptools,
++
++  # nativeBuildInputs
+   pkg-config,
++
++  # buildInputs
++  blend2d,
+   cxxopts,
+-  setuptools,
+-  pybind11,
+-  zlib,
+-  nlohmann_json,
+-  utf8cpp,
++  freetype,
++  lcms2,
+   libjpeg,
+-  qpdf,
+   loguru-cpp,
+-  # python dependencies
+-  tabulate,
++  nlohmann_json,
++  openjpeg,
++  qpdf,
++  utf8cpp,
++  zlib,
++
++  # dependencies
++  docling-core,
+   pillow,
+   pydantic,
 -  docling-core,
--  docling-ibm-models,
--  docling-parse,
--  easyocr,
--  filetype,
--  huggingface-hub,
--  lxml,
--  marko,
--  # ocrmac # not yet packaged
--  onnxruntime,
--  openpyxl,
--  pandas,
--  pillow,
--  pluggy,
--  pydantic,
--  pydantic-settings,
--  pylatexenc,
--  pypdfium2,
--  python-docx,
--  python-pptx,
--  rapidocr,
--  requests,
--  rtree,
--  scipy,
--  tesserocr,
--  tqdm,
--  transformers,
--  typer,
--
--  # optional dependencies
--  # mkdocs-click # not yet packaged
--  mkdocs-jupyter,
--  mkdocs-material,
--  mkdocstrings,
-+  hatchling,
- 
-   # tests
 -  pytestCheckHook,
--  writableTmpDirAsHomeHook,
-+  versionCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "docling";
--  version = "2.69.1";
-+  inherit (docling-slim) version src;
+   pname = "docling-parse";
+-  version = "5.0.0";
++  version = "7.8.1";
    pyproject = true;
 +  __structuredAttrs = true;
  
--  src = fetchFromGitHub {
--    owner = "docling-project";
--    repo = "docling";
+   src = fetchFromGitHub {
+     owner = "docling-project";
+     repo = "docling-parse";
 -    tag = "v${version}";
--    hash = "sha256-r7jAah/tqLylPyyzrK0NW2ok66NVdb/V/YLV95McGC4=";
--  };
-+  sourceRoot = "${finalAttrs.src.name}/packages/docling";
+-    hash = "sha256-qxD3ryU1jXf8Gm5/IiG2NTOnRgA6HADPfgBj6Kn+Pj4=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WTXWIJWwxfBdPnoCvo1sq7o9itG/MUX3FNz1GGtvaVo=";
+   };
+ 
++  # cibuildwheel and delocate are listed as build-system dependencies but are only used in CI to
++  # build wheels.
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail \
+-        '"cmake>=3.27.0,<4.0.0"' \
+-        '"cmake>=3.27.0"'
++        "cmake>=3.27.0,<4.0.0" \
++        "cmake>=3.27.0" \
++      --replace-fail \
++        "\"cibuildwheel>=2.19.2,<4.0.0; python_version >= '3.11'\"," \
++        "" \
++      --replace-fail \
++        '"delocate>=0.11.0,<1.0.0",' \
++        ""
+   '';
+ 
+   dontUseCmakeConfigure = true;
+ 
+   nativeBuildInputs = [
+-    cmake
+     pkg-config
+   ];
  
    build-system = [
--    poetry-core
-+    hatchling
++    cmake
++    pybind11
+     setuptools
    ];
  
-+  # Meta-package: it ships no Python module of its own, only the console scripts. `docling` itself
-+  # is provided by docling-slim, which upstream pulls in with the `standard` extra.
-   dependencies = [
--    accelerate
--    beautifulsoup4
--    certifi
--    docling-core
--    docling-ibm-models
--    docling-parse
--    easyocr
--    filetype
--    huggingface-hub
--    lxml
--    marko
--    # ocrmac # not yet packaged
--    onnxruntime
--    openpyxl
--    pandas
--    pillow
--    pluggy
--    pydantic
--    pydantic-settings
--    pylatexenc
--    pypdfium2
--    python-docx
--    python-pptx
--    rapidocr
--    requests
--    rtree
--    scipy
--    tesserocr
--    tqdm
--    transformers
--    typer
+-  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev utf8cpp}/include/utf8cpp";
++  env = {
++    NIX_CFLAGS_COMPILE = "-I${lib.getDev utf8cpp}/include/utf8cpp";
++    USE_SYSTEM_DEPS = "ON";
++  };
+ 
+   buildInputs = [
+-    pybind11
++    blend2d
+     cxxopts
++    freetype
++    lcms2
+     libjpeg
+     loguru-cpp
+     nlohmann_json
++    openjpeg
+     qpdf
+     utf8cpp
+     zlib
+   ];
+ 
+-  env.USE_SYSTEM_DEPS = true;
+-
+-  cmakeFlags = [
+-    "-DUSE_SYSTEM_DEPS=True"
 -  ];
 -
+   dependencies = [
+-    tabulate
++    docling-core
+     pillow
+     pydantic
+-    docling-core
+   ];
+ 
 -  pythonRelaxDeps = [
--    "lxml"
--    "pypdfium2"
+-    "pydantic"
 -    "pillow"
 -  ];
--
--  optional-dependencies = {
--    ocrmac = [
--      # ocrmac # not yet packaged
--    ];
--    rapidocr = [
--      onnxruntime
--      rapidocr
--    ];
--    tesserocr = [
--      tesserocr
--    ];
-+    docling-slim
-+  ]
-+  ++ docling-slim.optional-dependencies.standard;
++  pythonImportsCheck = [ "docling_parse" ];
  
--    docs = [
--      # mkdocs-click # not yet packaged
--      mkdocs-jupyter
--      mkdocs-material
--      mkdocstrings
--      # griffle-pydantic
--    ];
--  };
-+  pythonImportsCheck = [ "docling" ];
- 
-+  # No python tests in this subpackage, they all live in docling-slim
-   nativeCheckInputs = [
--    pytestCheckHook
--    writableTmpDirAsHomeHook
--  ];
+-  # Listed as runtime dependencies but only used in CI to build wheels
+-  preBuild = ''
+-    sed -i '/cibuildwheel/d' pyproject.toml
+-    sed -i '/delocate/d' pyproject.toml
+-  '';
 -
 -  pythonImportsCheck = [
--    "docling"
+-    "docling_parse"
 -  ];
 -
--  disabledTests = [
--    "test_e2e_pdfs_conversions" # AssertionError: ## TableFormer: Table Structure Understanding with Transf
--    "test_e2e_conversions" # RuntimeError: Tesseract is not available
--
--    # AssertionError
--    # assert doc.export_to_markdown() == pair[1], f"Error in case {idx}"
--    "test_ordered_lists"
--
--    # AssertionError: export to md
--    "test_e2e_html_conversions"
--
--    # AssertionError: assert 'Unordered li...d code block:' == 'Unordered li...d code block:'
--    "test_convert_valid"
--
--    # AssertionError: Markdown file mismatch against groundtruth pftaps057006474.md
--    "test_patent_groundtruth"
--
--    # huggingface_hub.errors.LocalEntryNotFoundError: An error happened
--    "test_cli_convert"
--    "test_code_and_formula_conversion"
--    "test_picture_classifier"
--    "test_convert_path"
--    "test_convert_stream"
--    "test_compare_legacy_output"
--    "test_ocr_coverage_threshold"
--    "test_formula_conversion_with_page_range"
--
--    # requires network access
--    "test_page_range"
--    "test_parser_backends"
--    "test_confidence"
--    "test_e2e_webp_conversions"
--    "test_asr_pipeline_conversion"
--    "test_threaded_pipeline"
--    "test_pipeline_comparison"
--
--    # AssertionError: pred_itxt==true_itxt
--    "test_e2e_valid_csv_conversions"
-+    versionCheckHook
-   ];
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  # The whole test suite requires the test corpus, which `tests/conftest.py` unconditionally
++  # downloads from HuggingFace in `pytest_sessionstart`.
++  doCheck = false;
  
    meta = {
--    description = "Get your documents ready for gen AI";
-+    description = "SDK and CLI for parsing PDF, DOCX, HTML, and more, to a unified document representation for powering downstream workflows such as gen AI applications";
-     homepage = "https://github.com/DS4SD/docling";
--    changelog = "https://github.com/DS4SD/docling/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/DS4SD/docling/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+-    changelog = "https://github.com/DS4SD/docling-parse/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/DS4SD/docling-parse/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Simple package to extract text with coordinates from programmatic PDFs";
+     homepage = "https://github.com/DS4SD/docling-parse";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ happysalada ];
-     mainProgram = "docling";
+     maintainers = [ ];
+-    # error: no matching conversion for functional-style cast from 'bool' to 'nlohmann::basic_json<>'
+-    # See https://github.com/docling-project/docling-parse/issues/172 for context
+-    broken = true;
    };
 -}
 +})
