@@ -1,15 +1,28 @@
-From: "tristan957" <tristan957@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mjmap: 1.0.1 -> 1.1.1
-Date: Tue, 04 Aug 2026 21:38:51 +0000
-Message-ID: <549306.c5184923938@nixpkgs.nixlore.dev>
-In-Reply-To: <549306@nixpkgs.nixlore.dev>
-References: <549306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stookalert: drop
+Date: Tue, 04 Aug 2026 21:39:10 +0000
+Message-ID: <549294.c5184926630@nixpkgs.nixlore.dev>
+In-Reply-To: <549294@nixpkgs.nixlore.dev>
+References: <549294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549306#issuecomment-5184923938
-X-GitHub-Login: tristan957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549294#issuecomment-5184926630
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy I am happy to help co-maintain this package with you by the way. I am a frequent user, so I can definitely help share responsibility.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549294`
+Commit: `89f68570761a92d71eba65f3a5574b195b81ce83`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.stookalert
+- python314Packages.stookalert
