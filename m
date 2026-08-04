@@ -1,43 +1,38 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qgis: 4.0.3 -> 4.2.1
-Date: Tue, 04 Aug 2026 10:41:30 +0000
-Message-ID: <548812.c5177901680@nixpkgs.nixlore.dev>
-In-Reply-To: <548812@nixpkgs.nixlore.dev>
-References: <548812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns-admin: 0.4.2 -> 0.6.1
+Date: Tue, 04 Aug 2026 10:43:05 +0000
+Message-ID: <549053.c5177916215@nixpkgs.nixlore.dev>
+In-Reply-To: <549053@nixpkgs.nixlore.dev>
+References: <549053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548812#issuecomment-5177901680
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549053#issuecomment-5177916215
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 548812`
-Commit: [`aea30151067eeb733bf932d6bc16ee033c08bcfb`](https://github.com/NixOS/nixpkgs/commit/aea30151067eeb733bf932d6bc16ee033c08bcfb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aea30151067eeb733bf932d6bc16ee033c08bcfb..pull/548812/head))
-Merge: [`59a61ac226a00dc0ad79737eeb09d28c276f09b4`](https://github.com/NixOS/nixpkgs/commit/59a61ac226a00dc0ad79737eeb09d28c276f09b4)
+Command: `nixpkgs-review pr 549053 --additional-package nixosTests.powerdns-admin`
+Commit: `4f74132eec87a0ad74bfa7eade9ea6645fdeef01`
 
-Logs: https://github.com/imincik/nixpkgs-review-gha/actions/runs/30891438463/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://imincik-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    imincik-nixpkgs-review-gha.cachix.org-1:vbkvABMrxmQ+ObRDwmF2qaLIEhGHdbF4MwXtOPU8Jmk=
-  ' \
-  /nix/store/h5hs40pn6hpy9gvy3r8b40mpgh6986pj-qgis-unwrapped-4.2.1-man \
-  /nix/store/x6w9z628a4vsp71cd08y0i0qdxvwbs1q-qgis-4.2.1
-```
 ---
 ### `x86_64-linux`
 
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 tests built:
+
+- nixosTests.powerdns-admin.mysql
+- nixosTests.powerdns-admin.postgresql
+- nixosTests.powerdns-admin.unix-listener
+
   :white_check_mark: 1 package built:
 
-- qgis
+- powerdns-admin
