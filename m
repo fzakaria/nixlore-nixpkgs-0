@@ -1,36 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.python-crontab: modernize
-Date: Tue, 04 Aug 2026 19:15:02 +0000
-Message-ID: <548699.c5183521698@nixpkgs.nixlore.dev>
-In-Reply-To: <548699@nixpkgs.nixlore.dev>
-References: <548699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fly: 8.2.4 -> 8.2.5
+Date: Tue, 04 Aug 2026 19:32:04 +0000
+Message-ID: <548944.r4858237318@nixpkgs.nixlore.dev>
+In-Reply-To: <548944@nixpkgs.nixlore.dev>
+References: <548944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548699#issuecomment-5183521698
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548944#pullrequestreview-4858237318
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548699`
-Commit: `2992797be02116f959f8510b140b011378e178db`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- devtoolbox
-- froide
-- froide-govplan
-- python313Packages.celery-redbeat
-- python313Packages.django-celery-beat
-- python313Packages.python-crontab
-- python314Packages.celery-redbeat
-- python314Packages.django-celery-beat
-- python314Packages.python-crontab
-- weblate
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
