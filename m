@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.36.2 -> 1.36.3
-Date: Tue, 04 Aug 2026 07:55:48 +0000
-Message-ID: <549054.c5176174274@nixpkgs.nixlore.dev>
-In-Reply-To: <549054@nixpkgs.nixlore.dev>
-References: <549054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/act: init
+Date: Tue, 04 Aug 2026 07:57:47 +0000
+Message-ID: <549034.rc3710503126@nixpkgs.nixlore.dev>
+In-Reply-To: <549034.rc3710136488@nixpkgs.nixlore.dev>
+References: <549034@nixpkgs.nixlore.dev> <549034.rc3710136488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549054#issuecomment-5176174274
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549034#discussion_r3710503126
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@saschagrunert wants to merge this PR.
+> diff --git a/nixos/modules/programs/act.nix b/nixos/modules/programs/act.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    virtualisation.podman = lib.mkIf (!config.virtualisation.docker.enable) {
+> +      enable = true;
+> +      dockerSocket.enable = true;
+> +    };
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: saschagrunert is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I can't speak for everyone, but I've only gotten it to work with podman.  I'm happy to hear more opinions on which one is better.
