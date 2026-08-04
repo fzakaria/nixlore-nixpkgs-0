@@ -1,27 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.nlua: keep the full shebang
-Date: Tue, 04 Aug 2026 21:08:48 +0000
-Message-ID: <549290.c5184651111@nixpkgs.nixlore.dev>
-In-Reply-To: <549290@nixpkgs.nixlore.dev>
-References: <549290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bentopdf: 2.8.6 -> 2.8.7
+Date: Tue, 04 Aug 2026 21:09:27 +0000
+Message-ID: <549110.c5184657401@nixpkgs.nixlore.dev>
+In-Reply-To: <549110@nixpkgs.nixlore.dev>
+References: <549110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549290#issuecomment-5184651111
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549110#issuecomment-5184657401
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need to get rid of the /usr/bin/env else I get 
+## `nixpkgs-review` result
 
-```
-       > sh: nlua: not found
-       For full logs, run:
-         nix log /nix/store/frn6p7m2vw08mpivdb3lirxc26zw007h-lua5.1-haskell-tools.nvim-10.0.1-1.drv
-❯ cat /nix/store/6q1rydn8ywb70vps7kds5p217mhh0xln-lua5.1-nlua-0.3.1-1/bin/nlua
-#!/usr/bin/env -S 
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-so dont merge yet
+Command: `nixpkgs-review pr 549110`
+Commit: `a93b2e48003cd74d00e58249193a4510aa6ac569`
 
-FYI this is what we were removing `-u NONE -U NONE -N -i NONE`
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bentopdf
