@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] lib.licenses: add qtLgplException11
-Date: Tue, 04 Aug 2026 10:23:00 +0000
-Message-ID: <549090.patch.4a8a197207a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] lib.licenses: add w3c-20150513
+Date: Tue, 04 Aug 2026 10:23:01 +0000
+Message-ID: <549090.patch.a4340ecc476d@nixpkgs.nixlore.dev>
 In-Reply-To: <549090@nixpkgs.nixlore.dev>
 References: <549090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549090/commits/4a8a197207a70084632c0a1fe2775a6cfd6b5322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549090/commits/a4340ecc476dbcb25a01f447c7e2ab5fc617082c
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+)
 
 diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-index 34141920b787..5c0f5fca2711 100644
+index 5c0f5fca2711..f58e809cd089 100644
 --- a/lib/licenses/licenses.nix
 +++ b/lib/licenses/licenses.nix
-@@ -1375,6 +1375,11 @@ lib.mapAttrs mkLicense (
-       fullName = "Qt GPL exception 1.0";
+@@ -1657,6 +1657,11 @@ lib.mapAttrs mkLicense (
+       fullName = "W3C Software Notice and License (1998-07-20)";
      };
  
-+    qtLgplException11 = {
-+      spdxId = "Qt-LGPL-exception-1.1";
-+      fullName = "Qt LPL exception 1.1";
++    w3c-20150513 = {
++      spdxId = "W3C-20150513";
++      fullName = "W3C Software Notice and Document License (2015-05-13)";
 +    };
 +
-     qwtException = {
-       spdxId = "Qwt-exception-1.0";
-       fullName = "Qwt exception 1.0";
+     wadalab = {
+       fullName = "Wadalab Font License";
+       url = "https://fedoraproject.org/wiki/Licensing:Wadalab?rd=Licensing/Wadalab";
