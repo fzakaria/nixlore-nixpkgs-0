@@ -1,15 +1,15 @@
-From: "attoknot" <attoknot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.checksumdir: fix build by switching to poetry-core
-Date: Tue, 04 Aug 2026 18:39:10 +0000
-Message-ID: <546402.closed.1785868750@nixpkgs.nixlore.dev>
-In-Reply-To: <546402@nixpkgs.nixlore.dev>
-References: <546402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bspwm: modernize
+Date: Tue, 04 Aug 2026 19:18:52 +0000
+Message-ID: <546058.merged.1785871132@nixpkgs.nixlore.dev>
+In-Reply-To: <546058@nixpkgs.nixlore.dev>
+References: <546058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546402
-X-GitHub-Login: attoknot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546058
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 56087907a559905bb74c319a33774db89b601ae5.
