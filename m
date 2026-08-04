@@ -1,15 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpine: 2.29.9 -> 2.29.99
-Date: Tue, 04 Aug 2026 01:20:49 +0000
-Message-ID: <518856.merged.1785806449@nixpkgs.nixlore.dev>
-In-Reply-To: <518856@nixpkgs.nixlore.dev>
-References: <518856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: split out modular services options to a separate section
+Date: Tue, 04 Aug 2026 13:15:12 +0000
+Message-ID: <519015.rc3712862577@nixpkgs.nixlore.dev>
+In-Reply-To: <519015.rc3701358612@nixpkgs.nixlore.dev>
+References: <519015@nixpkgs.nixlore.dev> <519015.rc3701358612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518856
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519015#discussion_r3712862577
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78783113dc83faae4911c6deb424312228ace508.
+> diff --git a/doc/modules/package-modules.chapter.md b/doc/modules/package-modules.chapter.md
+> @@ -0,0 +1,12 @@
+> +# Package Modules {#package-modules}
+> +
+> +Nixpkgs ships modules under `pkgs.<pkg>.<category>`, available to any module-system consumer:
+
+> for modular services `services` _is_ that `<category>`
+
+Aha, got it. Thanks.
