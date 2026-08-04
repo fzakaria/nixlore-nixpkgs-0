@@ -1,24 +1,72 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nix-cl: avoid empty path segments in prefixed env variables
-Date: Tue, 04 Aug 2026 19:07:13 +0000
-Message-ID: <549258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-cl: avoid empty path segments in prefixed env variables
+Date: Tue, 04 Aug 2026 19:07:14 +0000
+Message-ID: <549258.patch.8d48810ab057@nixpkgs.nixlore.dev>
+In-Reply-To: <549258@nixpkgs.nixlore.dev>
+References: <549258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549258/commits/8d48810ab0571a3b11ca229200233adfc212f665
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545580.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6bf6d4c64fa3673ec19b33aef7481938d05a5cbb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549258
-base-commit: 04607e1165ac22c5fde6dcc54c9e0b3c0487c555
+ pkgs/development/lisp-modules/nix-cl.nix | 42 +++++++++++++++++-------
+ 1 file changed, 30 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/lisp-modules/nix-cl.nix b/pkgs/development/lisp-modules/nix-cl.nix
+index 8441f9e90f56..be418d13f9a9 100644
+--- a/pkgs/development/lisp-modules/nix-cl.nix
++++ b/pkgs/development/lisp-modules/nix-cl.nix
+@@ -365,18 +365,36 @@ let
+         nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
+         installPhase = ''
+           mkdir -pv $out/bin
+-          makeWrapper \
+-            ${o.pkg}/bin/${o.program} \
+-            $out/bin/${o.program} \
+-            --add-flags "${toString o.flags}" \
+-            --set ASDF "${o.asdfFasl}/asdf.${o.faslExt}" \
+-            --prefix CL_SOURCE_REGISTRY : "$CL_SOURCE_REGISTRY''${CL_SOURCE_REGISTRY:+:}" \
+-            --prefix ASDF_OUTPUT_TRANSLATIONS : "$(echo $CL_SOURCE_REGISTRY | sed s,//:,::,g):" \
+-            --prefix LD_LIBRARY_PATH : "$LD_LIBRARY_PATH" \
+-            --prefix DYLD_LIBRARY_PATH : "$DYLD_LIBRARY_PATH" \
+-            --prefix CLASSPATH : "$CLASSPATH" \
+-            --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
+-            --prefix PATH : "${makeBinPath (o.propagatedBuildInputs or [ ])}"
++
++          wrapperArgs=(
++            "${o.pkg}/bin/${o.program}"
++            "$out/bin/${o.program}"
++            --add-flags "${toString o.flags}"
++            --set ASDF "${o.asdfFasl}/asdf.${o.faslExt}"
++          )
++          if [ -n "$CL_SOURCE_REGISTRY" ]; then
++            wrapperArgs+=(
++              --prefix CL_SOURCE_REGISTRY : "$CL_SOURCE_REGISTRY:"
++              --prefix ASDF_OUTPUT_TRANSLATIONS : "$(echo $CL_SOURCE_REGISTRY | sed s,//:,::,g):"
++            )
++          fi
++          if [ -n "$LD_LIBRARY_PATH" ]; then
++            wrapperArgs+=(--prefix LD_LIBRARY_PATH : "$LD_LIBRARY_PATH")
++          fi
++          if [ -n "$DYLD_LIBRARY_PATH" ]; then
++            wrapperArgs+=(--prefix DYLD_LIBRARY_PATH : "$DYLD_LIBRARY_PATH")
++          fi
++          if [ -n "$CLASSPATH" ]; then
++            wrapperArgs+=(--prefix CLASSPATH : "$CLASSPATH")
++          fi
++          if [ -n "$GI_TYPELIB_PATH" ]; then
++            wrapperArgs+=(--prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH")
++          fi
++          ${lib.optionalString ((o.propagatedBuildInputs or [ ]) != [ ]) ''
++            wrapperArgs+=(--prefix PATH : "${makeBinPath (o.propagatedBuildInputs or [ ])}")
++          ''}
++
++          makeWrapper "''${wrapperArgs[@]}"
+         '';
+       });
+ 
