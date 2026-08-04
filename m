@@ -1,27 +1,44 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] meson: 1.10.2 -> 1.12.0, modernize
-Date: Tue, 04 Aug 2026 12:28:13 +0000
-Message-ID: <548621.rc3712430696@nixpkgs.nixlore.dev>
-In-Reply-To: <548621.rc3704165411@nixpkgs.nixlore.dev>
-References: <548621@nixpkgs.nixlore.dev> <548621.rc3704165411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-cooldown: init at 0.3.4
+Date: Tue, 04 Aug 2026 12:29:25 +0000
+Message-ID: <548659.c5179041036@nixpkgs.nixlore.dev>
+In-Reply-To: <548659@nixpkgs.nixlore.dev>
+References: <548659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548621#discussion_r3712430696
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548659#issuecomment-5179041036
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
-> @@ -114,26 +189,51 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
->      ++ (map (f: ''rm -vr "${f}";'') (
->        [
-> +        # Nixpkgs cctools does not have bitcode support.
-> +        "test cases/osx/7 bitcode"
-> +        # Fails because "_FORTIFY_SOURCE requires compiling with optimization (-O)"
-> +        "test cases/common/282 -D_FORTIFY_SOURCE=2 and -O0"
-> +        # requires static zlib, see #66461
-> +        "test cases/linuxlike/14 static dynamic linkage"
+## :white_check_mark: `nixpkgs-review` result
 
-Thanks for digging that PR out.  I don't know why I didn't find it before — perhaps just didn't do too much digging because I was hoping somebody would be able to explain it.  But going by e.g. https://github.com/NixOS/nixpkgs/pull/246067#issuecomment-1656871822 it's very much intentional, so I suppose skipping the test is the right thing to do.  It could use a better comment though.  The current one doesn't explain this at all.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 548659`
+Commit: [`ea61bc36d5286e15efdf2e44a849facb2dc3b204`](https://github.com/NixOS/nixpkgs/commit/ea61bc36d5286e15efdf2e44a849facb2dc3b204) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea61bc36d5286e15efdf2e44a849facb2dc3b204..pull/548659/head))
+Merge: [`a4daea32ecb1720f23c7f2f34a1f9950bfba30e7`](https://github.com/NixOS/nixpkgs/commit/a4daea32ecb1720f23c7f2f34a1f9950bfba30e7)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30908591396/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-cooldown
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-cooldown
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cargo-cooldown
