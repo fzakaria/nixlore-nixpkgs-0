@@ -1,27 +1,17 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "just1602" <just1602@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weston: 15.0.1 -> 16.0.0
-Date: Tue, 04 Aug 2026 01:59:49 +0000
-Message-ID: <547936.rc3708918039@nixpkgs.nixlore.dev>
-In-Reply-To: <547936.rc3706210441@nixpkgs.nixlore.dev>
-References: <547936@nixpkgs.nixlore.dev> <547936.rc3706210441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cqlsh-rs: 0.5.12 -> 0.5.15
+Date: Tue, 04 Aug 2026 02:55:15 +0000
+Message-ID: <548019.r4850173737@nixpkgs.nixlore.dev>
+In-Reply-To: <548019@nixpkgs.nixlore.dev>
+References: <548019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547936#discussion_r3708918039
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548019#pullrequestreview-4850173737
+X-GitHub-Login: just1602
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/weston/package.nix b/pkgs/by-name/we/weston/package.nix
-> @@ -127,16 +113,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      (lib.mesonBool "color-management-lcms" lcmsSupport)
->      (lib.mesonBool "demo-clients" demoSupport)
->      (lib.mesonBool "image-jpeg" jpegSupport)
->      (lib.mesonBool "image-webp" webpSupport)
-> -    (lib.mesonBool "pipewire" pipewireSupport)
-> -    (lib.mesonBool "remoting" remotingSupport)
-> +    (lib.mesonBool "deprecated-pipewire" pipewireSupport)
-> +    (lib.mesonBool "deprecated-remoting" remotingSupport)
+Approved.
 
-Yeah seems to be the case with previously deprecated options. Changed.
+Reviewed-by: just1602 <just1602@users.noreply.github.com>
