@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTests.opencloud: fix LDAPS and aarch64 WebDriver setup
-Date: Tue, 04 Aug 2026 12:14:09 +0000
-Message-ID: <548734.closed.1785845649@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2026 12:14:11 +0000
+Message-ID: <548734.reopened.1785845651@nixpkgs.nixlore.dev>
 In-Reply-To: <548734@nixpkgs.nixlore.dev>
 References: <548734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
