@@ -1,19 +1,15 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] task-keeper: 0.33.0 -> 0.35.3
-Date: Tue, 04 Aug 2026 11:11:00 +0000
-Message-ID: <549050.r4853546898@nixpkgs.nixlore.dev>
-In-Reply-To: <549050@nixpkgs.nixlore.dev>
-References: <549050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.5.3 -> 0.5.4
+Date: Tue, 04 Aug 2026 11:11:14 +0000
+Message-ID: <549014.c5178190490@nixpkgs.nixlore.dev>
+In-Reply-To: <549014@nixpkgs.nixlore.dev>
+References: <549014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549050#pullrequestreview-4853546898
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549014#issuecomment-5178190490
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
