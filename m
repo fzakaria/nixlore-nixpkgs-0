@@ -1,15 +1,15 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "highghlow" <highghlow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian: Cannot build obsidian-1.13.4 on aarch64-darwin
-Date: Tue, 04 Aug 2026 17:38:45 +0000
-Message-ID: <549208.c5182556734@nixpkgs.nixlore.dev>
-In-Reply-To: <549208@nixpkgs.nixlore.dev>
-References: <549208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weston: allow building without systemd
+Date: Tue, 04 Aug 2026 17:39:26 +0000
+Message-ID: <549158.c5182563233@nixpkgs.nixlore.dev>
+In-Reply-To: <549158@nixpkgs.nixlore.dev>
+References: <549158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549208#issuecomment-5182556734
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549158#issuecomment-5182563233
+X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both of the Nixpkgs commits you mentioned are older than the fix commit dea0d9eeca494734e596f3f4a813324d6af41265. Can you try on a commit more recent than the fix commit?
+So, until I figure out a way to port weston to a non-systemd system (which is unlikely, but would be very funny, so I'll try it), this PR will be on hold. (as I don't think nixpkgs has support for linux systems without `udev`, which is the only systemd component weston depends on)
