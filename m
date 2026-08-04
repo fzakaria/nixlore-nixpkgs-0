@@ -1,17 +1,30 @@
-From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_Request:_stirling-pdf_2.8.0_=E2=86=92_2.11.0?=
-Date: Tue, 04 Aug 2026 09:33:39 +0000
-Message-ID: <523283.c5177188721@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2026 14:27:51 +0000
+Message-ID: <523283.c5180453547@nixpkgs.nixlore.dev>
 In-Reply-To: <523283@nixpkgs.nixlore.dev>
 References: <523283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523283#issuecomment-5177188721
-X-GitHub-Login: BlastboomStrice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523283#issuecomment-5180453547
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was not able to solve the issues myself, but someone else has figured it out in [#547458](https://github.com/NixOS/nixpkgs/pull/547458) If you have the time, please leave a review.
-
-Im a bit stuck on an old unstable due to some broken packages, so it might take me some time before I test this:/
+You can always just do
+```nix
+  services.stirling-pdf =
+    let
+      pkgs-from-pr = import (fetchTarball {  # below is the commit rev from the merged PR 
+        url = "https://github.com/NixOS/nixpkgs/archive/da1cbfb3861d192eeef075aa8d121991d2f37f5d.tar.gz";
+        sha256 = "0lf8fswkd01n15wcyp8mw2gg80p3pcl4vyrirqb74va0k7i4a1x0";
+      }) { inherit (pkgs.stdenv.hostPlatform) system; };
+    in
+    {
+      enable = true;
+      package = pkgs-from-pr.stirling-pdf;
+      # ...
+    };
+```
+and you'll use the PR revision for only this package
