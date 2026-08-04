@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iptvnator: init at 0.22.0
-Date: Tue, 04 Aug 2026 00:56:55 +0000
-Message-ID: <540929.c5173357675@nixpkgs.nixlore.dev>
-In-Reply-To: <540929@nixpkgs.nixlore.dev>
-References: <540929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libnfs: `__structuredAtts`, `strictDeps`, `meta.license`, `outputs`
+Date: Tue, 04 Aug 2026 11:06:55 +0000
+Message-ID: <541055.c5178139488@nixpkgs.nixlore.dev>
+In-Reply-To: <541055@nixpkgs.nixlore.dev>
+References: <541055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540929#issuecomment-5173357675
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541055#issuecomment-5178139488
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-in-distress/3604/139
+Oh god, the typo changed from `__srtucturedAtts` to `__structuredAtts`. Sorry I didn't notice the `r`.
