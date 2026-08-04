@@ -1,41 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.copilot-lua: reuse packaged copilot-language-server
-Date: Tue, 04 Aug 2026 07:27:34 +0000
-Message-ID: <549038.c5175898520@nixpkgs.nixlore.dev>
-In-Reply-To: <549038@nixpkgs.nixlore.dev>
-References: <549038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] task-keeper: 0.33.0 -> 0.35.3
+Date: Tue, 04 Aug 2026 07:28:48 +0000
+Message-ID: <549050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549038#issuecomment-5175898520
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549050
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bumps `task-keeper` from 0.33.0 to 0.35.3.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Drop `version.patch`: upstream PR #20 was merged since and only relevant for `v0.33.0`.
+Added `nix-update-script` to `passthru`.
+Added `versionCheckhook`.
+Added `changelog` to `meta`
 
-Command: `nixpkgs-review pr 549038 --package vimPlugins.copilot-lua`
-Commit: `5d0c51546478269376bbbf47414b3020fb31fa1c`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.copilot-lua
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.copilot-lua
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.copilot-lua
+GitHub: https://github.com/NixOS/nixpkgs/pull/549050
+base-commit: 3830d396514bce5604dd9ac6676924345310a6a6
