@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] lib.licenses: add bisonException22
-Date: Tue, 04 Aug 2026 10:22:56 +0000
-Message-ID: <549090.patch.7f94e89554a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] lib.licenses: add gccException31
+Date: Tue, 04 Aug 2026 10:22:57 +0000
+Message-ID: <549090.patch.5bbd03b727be@nixpkgs.nixlore.dev>
 In-Reply-To: <549090@nixpkgs.nixlore.dev>
 References: <549090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549090/commits/7f94e89554a63cebbf0cb82f00de12ce2f178b03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549090/commits/5bbd03b727be8492399e33a552cf1a2204b76730
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+)
 
 diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-index facab88c2908..1cd22fb6f2e4 100644
+index 1cd22fb6f2e4..3b122a8a56cb 100644
 --- a/lib/licenses/licenses.nix
 +++ b/lib/licenses/licenses.nix
-@@ -178,6 +178,11 @@ lib.mapAttrs mkLicense (
-       fullName = "Baekmuk License";
+@@ -699,6 +699,11 @@ lib.mapAttrs mkLicense (
+       url = "https://geant4.web.cern.ch/geant4/license/LICENSE.html";
      };
  
-+    bisonException22 = {
-+      spdxId = "Bison-exception-2.2";
-+      fullName = "Bison exception 2.2";
++    gccException31 = {
++      spdxId = "GCC-exception-3.1";
++      fullName = "GCC Runtime Library exception 3.1";
 +    };
 +
-     bitstreamCharter = {
-       spdxId = "Bitstream-Charter";
-       fullName = "Bitstream Charter Font License";
+     geogebra = {
+       fullName = "GeoGebra Non-Commercial License Agreement";
+       url = "https://www.geogebra.org/license";
