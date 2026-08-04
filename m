@@ -1,15 +1,23 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] wakapi: 2.17.3 -> 2.17.4
-Date: Tue, 04 Aug 2026 19:15:49 +0000
-Message-ID: <549256.merged.1785870949@nixpkgs.nixlore.dev>
-In-Reply-To: <549256@nixpkgs.nixlore.dev>
-References: <549256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-wide: Remove usage of AUR from packages marked as secure
+Date: Tue, 04 Aug 2026 19:15:54 +0000
+Message-ID: <549179.rc3715482113@nixpkgs.nixlore.dev>
+In-Reply-To: <549179.rc3715423608@nixpkgs.nixlore.dev>
+References: <549179@nixpkgs.nixlore.dev> <549179.rc3715423608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549256
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549179#discussion_r3715482113
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 42adcc3924089d7c5d81c3c0289b0ee4ab831332.
+> diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
+> @@ -27,10 +27,8 @@ stdenv.mkDerivation {
+>    patches = [
+>      # Fixes "implicit declaration of function" errors
+>      # source of patch: https://aur.archlinux.org/packages/epson-inkjet-printer-escpr2
+> -    (fetchurl {
+> -      url = "https://aur.archlinux.org/cgit/aur.git/plain/bug_x86_64.patch?h=epson-inkjet-printer-escpr2&id=8fbca325d6d39fa3ffe001f90a432380bdeacc2f";
+
+The idea was that we want to avoid accidentally pulling in malicious software on for example r-ryantm PRs. I guess it's unlikely to happen with patches.
