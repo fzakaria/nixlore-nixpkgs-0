@@ -1,27 +1,15 @@
-From: "HugoMartel" <HugoMartel@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
-Date: Mon, 03 Aug 2026 22:30:07 +0000
-Message-ID: <544993.rc3708115061@nixpkgs.nixlore.dev>
-In-Reply-To: <544993.rc3686241964@nixpkgs.nixlore.dev>
-References: <544993@nixpkgs.nixlore.dev> <544993.rc3686241964@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sbcl 2.4.6
+Date: Tue, 04 Aug 2026 14:40:48 +0000
+Message-ID: <544703.c5180607043@nixpkgs.nixlore.dev>
+In-Reply-To: <544703@nixpkgs.nixlore.dev>
+References: <544703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r3708115061
-X-GitHub-Login: HugoMartel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544703#issuecomment-5180607043
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocq-modules/rocqide/default.nix b/pkgs/development/rocq-modules/rocqide/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  '';
-> +
-> +  # Override the whole installPhase since useDune=true still uses broken `coq`
-> +  # related commands that fail currently
-> +  # [/pkgs/build-support/rocq/default.nix#L225]
-> +  installPhase = ''
-> +    runHook preInstall
-> +    dune install --prefix $out ${pname}
-
-oh yes a lib.getExe feels a lot cleaner! forgot about that function
+@mweinelt, should we close this now that https://github.com/NixOS/nixpkgs/pull/548013 has landed? Or would you prefer to keep this around to track the proper fix (deploying the not-yet-existent zfs fix and removing the workaround we've added)?
