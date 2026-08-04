@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "louwers" <louwers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-vcache: 2.3.0 -> 3.1.1
-Date: Tue, 04 Aug 2026 00:15:31 +0000
-Message-ID: <542065.merged.1785802531@nixpkgs.nixlore.dev>
-In-Reply-To: <542065@nixpkgs.nixlore.dev>
-References: <542065@nixpkgs.nixlore.dev>
+Subject: Re: filebrowser before 2.63.17 Stale Public Share via Trailing-Slash Delete
+Date: Tue, 04 Aug 2026 07:52:55 +0000
+Message-ID: <542128.c5176147360@nixpkgs.nixlore.dev>
+In-Reply-To: <542128@nixpkgs.nixlore.dev>
+References: <542128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542065
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542128#issuecomment-5176147360
+X-GitHub-Login: louwers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cad39ce77bc7b048efe759b15ed10662d0d8e83e.
+Should probably be marked as insecure now that it is no longer maintained. https://hacdias.com/2026/07/28/filebrowser/
