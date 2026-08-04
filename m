@@ -1,29 +1,50 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weston: allow building without systemd
-Date: Tue, 04 Aug 2026 17:05:31 +0000
-Message-ID: <549158.c5182226672@nixpkgs.nixlore.dev>
-In-Reply-To: <549158@nixpkgs.nixlore.dev>
-References: <549158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.streamdeck: migrate to pyproject
+Date: Tue, 04 Aug 2026 17:10:20 +0000
+Message-ID: <549217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549158#issuecomment-5182226672
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549217
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > so this wouldn't actually work on a system where systemd is unavailable
-> 
-> I mean, it does...
+- #515974 (Part Of)
 
-No, I mean "unavailable" in the sense of `meta.availableOn`.  Where there is no systemd package available.  What you've done is build for a system that does have a systemd package available, with that systemd package as an input, but told the build system to ignore it.
+## Things done
 
-> I also checked that it successfully evaluates with `systemd`, `systemdLibs` and `systemdMinimal` marked as broken (if you remove `libinput` and `libdisplay-info_0_2` from `buildInputs`, which depend on systemd themselves).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Yes, this is my point.  This change is not helpful as it stands, because it hasn't been tested to actually remove any systemd requirement (and has now been confirmed not to).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-(FWIW I don't think that fixing other platforms should necessarily be a _requirement_, so I'd merge this change if it correctly removed the systemd requirement, but I get the impression you're going to be doing more of these, and the fact that this one is wrong suggests you're going to need better some way of assuring yourself that these changes are correct before submitting them, because based on my own experience doing what you're trying to do, I don't expect reviewers to want to put too much work into supporting non-systemd configurations, especially that are not based on fundamental platform constraints.)
- 
-> Though your second point still stands. I'll try to make it work on `pkgsStatic` or `pkgsMusl`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-It won't work on pkgsStatic because GPU stuff is incompatible with pkgsStatic.  pkgsMusl has systemd, so is not interesting for this purpose.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549217
+base-commit: 0057d3b0a544fcfa6e45be815ea1b2a5f222782f
