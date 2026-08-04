@@ -1,37 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/72] alpine: 2.29.9 -> 2.29.99
-Date: Tue, 04 Aug 2026 04:12:48 +0000
-Message-ID: <549021.patch.2dae572f5291@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/72] liberation_ttf: use installFonts hook
+Date: Tue, 04 Aug 2026 04:12:49 +0000
+Message-ID: <549021.patch.39f7e919f2e2@nixpkgs.nixlore.dev>
 In-Reply-To: <549021@nixpkgs.nixlore.dev>
 References: <549021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/2dae572f529125e4cca9bc0c0d784685cff21b47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/39f7e919f2e29d9d0965d2898535a399cdd8d5c1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alpine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/fonts/liberation-fonts/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/al/alpine/package.nix b/pkgs/by-name/al/alpine/package.nix
-index aed6da79df56..50eb784ba0e6 100644
---- a/pkgs/by-name/al/alpine/package.nix
-+++ b/pkgs/by-name/al/alpine/package.nix
-@@ -15,12 +15,12 @@
+diff --git a/pkgs/data/fonts/liberation-fonts/default.nix b/pkgs/data/fonts/liberation-fonts/default.nix
+index bf211347e022..6a13ca682586 100644
+--- a/pkgs/data/fonts/liberation-fonts/default.nix
++++ b/pkgs/data/fonts/liberation-fonts/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   fontforge,
++  installFonts,
+   python3,
+ }:
+ let
+@@ -10,6 +11,7 @@ let
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "alpine";
--  version = "2.29.9";
-+  version = "2.29.99";
+   commonNativeBuildInputs = [
+     fontforge
++    installFonts
+     python3
+   ];
+   common =
+@@ -34,12 +36,14 @@ let
+       inherit nativeBuildInputs postPatch;
  
-   src = fetchgit {
-     url = "https://repo.or.cz/alpine.git";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uAPQlF2IQPSZ0QoK9bwh6RBGsb1X0ktP1eVhs3RO44I=";
-+    hash = "sha256-h/6HSqEmMZAjVtDJ+9MqM1WYBalthl0mfsC1/f4OmOw=";
-   };
+       installPhase = ''
+-        find . -name '*.ttf' -exec install -m444 -Dt $out/share/fonts/truetype {} \;
++        runHook preInstall
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+         for i in ${toString docsToInstall}; do
+           # not all docs exist in all versions
+           install -m444 -Dt $out/share/doc/${pname}-${version} $i || true
+         done
++
++        runHook postInstall
+       '';
+ 
+       meta = {
