@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django_5: 5.2.16 -> 5.2.17
-Date: Tue, 04 Aug 2026 16:47:05 +0000
-Message-ID: <549206.r4856888747@nixpkgs.nixlore.dev>
-In-Reply-To: <549206@nixpkgs.nixlore.dev>
-References: <549206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-mcp-server: 1.1.0 -> 1.2.0
+Date: Tue, 04 Aug 2026 16:50:04 +0000
+Message-ID: <549191.merged.1785862204@nixpkgs.nixlore.dev>
+In-Reply-To: <549191@nixpkgs.nixlore.dev>
+References: <549191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549206#pullrequestreview-4856888747
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 3746 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as f243cdcc7871f7aadf39ce410eced9a98f86f3f8.
