@@ -1,37 +1,15 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/72] tailscale: skip testwrapper race tests that require cgo
-Date: Tue, 04 Aug 2026 04:13:19 +0000
-Message-ID: <549021.patch.0fc9d65faea5@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/72] tailscale: 1.98.10 -> 1.102.1 (#548465)
+Date: Tue, 04 Aug 2026 04:13:20 +0000
+Message-ID: <549021.patch.538882a8bb6d@nixpkgs.nixlore.dev>
 In-Reply-To: <549021@nixpkgs.nixlore.dev>
 References: <549021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/0fc9d65faea53cf3268e620dbcde85c35a011808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/538882a8bb6d61c85002f72f19cce252c12bb497
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TestRaceAttributedToPassingTest and TestRaceSuppressesFlakyRetry run
-`go test -race`, which requires cgo, but we build with CGO_ENABLED=0.
-
-Assisted-by: Claude Code (claude-fable-5)
----
- pkgs/by-name/ta/tailscale/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index c779517f9b79..85941ed43519 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -176,6 +176,10 @@ buildGoModule (finalAttrs: {
-         # Fails because we vendor dependencies
-         "TestLicenseHeaders"
- 
-+        # Runs `go test -race`, which requires cgo, but we build with CGO_ENABLED=0
-+        "TestRaceAttributedToPassingTest" # cmd/testwrapper
-+        "TestRaceSuppressesFlakyRetry" # cmd/testwrapper
-+
-         # Uses testing/synctest which spawns goroutines that block on syscalls
-         # incompatible with synctest's bubble mechanism
-         "TestDNSTrampleRecovery"
+[nixlore: commit 538882a8bb6d61c85002f72f19cce252c12bb497 is a merge and has no patch of its own.]
