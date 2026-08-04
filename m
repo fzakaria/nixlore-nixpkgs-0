@@ -1,19 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxelar: 0.4.7 -> 0.5.1
-Date: Tue, 04 Aug 2026 16:00:07 +0000
-Message-ID: <548900.c5181544131@nixpkgs.nixlore.dev>
-In-Reply-To: <548900@nixpkgs.nixlore.dev>
-References: <548900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.python-crontab: modernize
+Date: Tue, 04 Aug 2026 16:03:04 +0000
+Message-ID: <548699.rc3714181151@nixpkgs.nixlore.dev>
+In-Reply-To: <548699.rc3702861745@nixpkgs.nixlore.dev>
+References: <548699@nixpkgs.nixlore.dev> <548699.rc3702861745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548900#issuecomment-5181544131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548699#discussion_r3714181151
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is a "standard update" done with `nix-update`.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3695,8 +3693,6 @@ self: super: with self; {
+>  
+>    cronsim = callPackage ../development/python-modules/cronsim { };
 
-> Did you just forget?
-
-No, I ignore it for updates as I don't see much sense to check "Ran nixpkgs-review on this PR." if the first comment is the output from `nix-review`. Also, clicking 150-250 checkboxes every day is not really feasible.
+`python-crontab` is not a new package. As far I can tell are the consumers already using `python-crontab`.
