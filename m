@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pipewire: depends on systemd even when enableSystemd is false
-Date: Tue, 04 Aug 2026 15:32:38 +0000
-Message-ID: <549074.closed.1785857558@nixpkgs.nixlore.dev>
-In-Reply-To: <549074@nixpkgs.nixlore.dev>
-References: <549074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] zammad: 7.1.1 -> 7.1.2
+Date: Tue, 04 Aug 2026 15:35:58 +0000
+Message-ID: <549177.merged.1785857758@nixpkgs.nixlore.dev>
+In-Reply-To: <549177@nixpkgs.nixlore.dev>
+References: <549177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549074
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549177
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into release-26.05 as 8f33f641f6ee648430e58e67e002218c3fff137c.
