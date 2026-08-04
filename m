@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxelar: 0.4.7 -> 0.5.1
-Date: Tue, 04 Aug 2026 16:05:21 +0000
-Message-ID: <548900.merged.1785859521@nixpkgs.nixlore.dev>
-In-Reply-To: <548900@nixpkgs.nixlore.dev>
-References: <548900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-files: 7.3.1 -> 7.3.2
+Date: Tue, 04 Aug 2026 16:08:29 +0000
+Message-ID: <549040.merged.1785859709@nixpkgs.nixlore.dev>
+In-Reply-To: <549040@nixpkgs.nixlore.dev>
+References: <549040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548900
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549040
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 462138c6945f252a8752e7039b1f68ff02544bbe.
+Merged into master as 815025cf19384f35432276c999f0d33573b79a42.
