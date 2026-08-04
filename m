@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jackboykin" <jackboykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.disposable-email-domains: 0.0.231 -> 0.0.237
-Date: Tue, 04 Aug 2026 23:45:57 +0000
-Message-ID: <549336.patch.10f870e36f03@nixpkgs.nixlore.dev>
-In-Reply-To: <549336@nixpkgs.nixlore.dev>
-References: <549336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_9: init at 9.0
+Date: Tue, 04 Aug 2026 23:46:02 +0000
+Message-ID: <549282.c5185851454@nixpkgs.nixlore.dev>
+In-Reply-To: <549282@nixpkgs.nixlore.dev>
+References: <549282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549336/commits/10f870e36f03aeec8b49ba253dc431906f238cb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549282#issuecomment-5185851454
+X-GitHub-Login: jackboykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/disposable-email-domains/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When building here, all Vulkan filters are missing. 9.0 compiles them at build time with glslc, and this PR doesn't supply one, so configure silently drops them:
 
-diff --git a/pkgs/development/python-modules/disposable-email-domains/default.nix b/pkgs/development/python-modules/disposable-email-domains/default.nix
-index b23a4fd21cd0..9695dd53d4f2 100644
---- a/pkgs/development/python-modules/disposable-email-domains/default.nix
-+++ b/pkgs/development/python-modules/disposable-email-domains/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "disposable-email-domains";
--  version = "0.0.231";
-+  version = "0.0.237";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "disposable_email_domains";
-     inherit (finalAttrs) version;
--    hash = "sha256-WE49zcOLlx4oa0k8QEes1kc0vH10BK7l+ei6nNxKPy0=";
-+    hash = "sha256-gKBV8rICYFEBabn5ZqDQbyoF1zohS34V8VReD8z4elg=";
-   };
- 
-   build-system = [
+```text
+# this PR (#549282)
+❯ ^/nix/store/xrin6xsffasd8z7qhqm66dc1pnfapla3-ffmpeg-9.0-bin/bin/ffmpeg -hide_banner -filters | lines | where $it =~ vulkan | length
+0
+
+# #549291
+❯ ^/nix/store/wxznm6dwz2w1awbzmsi7yj4q8h9csmzy-ffmpeg-9.0-bin/bin/ffmpeg -hide_banner -filters | lines | where $it =~ vulkan | length
+18
+```
+
+My PR at #549291 addresses this and a few other 9.0 changes. I checked for duplicates ~30 minutes before publishing and didn't recheck, sorry for the overlap. I don't mind which of the two lands let me know what you'd prefer.
