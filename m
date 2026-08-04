@@ -1,23 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: fix typos
-Date: Mon, 03 Aug 2026 23:49:23 +0000
-Message-ID: <548474.r4849406835@nixpkgs.nixlore.dev>
-In-Reply-To: <548474@nixpkgs.nixlore.dev>
-References: <548474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale: 1.98.10 -> 1.102.1
+Date: Tue, 04 Aug 2026 00:00:40 +0000
+Message-ID: <548465.c5173013037@nixpkgs.nixlore.dev>
+In-Reply-To: <548465@nixpkgs.nixlore.dev>
+References: <548465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548474#pullrequestreview-4849406835
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548465#issuecomment-5173013037
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Pushed a commit fixing the `passthru.tests` failure.
 
-Some changes to capitalization are still present, even though they are arguably not that valuable, but the current diff is now reviewable and I'd say pretty uncontroversial.
-
-AI attribution seems to be done properly too.
-
-So, why not
-
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Upstream added `TestRaceAttributedToPassingTest` and `TestRaceSuppressesFlakyRetry` in `cmd/testwrapper`, which invoke `go test -race`. Skip em.
