@@ -1,60 +1,44 @@
-From: "Minish777" <Minish777@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_goofcord_2.2.1_=E2=86=92_2.3.0?=
-Date: Tue, 04 Aug 2026 11:34:20 +0000
-Message-ID: <549115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman-desktop: 1.28.2 -> 1.29.1
+Date: Tue, 04 Aug 2026 11:34:51 +0000
+Message-ID: <549112.c5178431968@nixpkgs.nixlore.dev>
+In-Reply-To: <549112@nixpkgs.nixlore.dev>
+References: <549112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549115
-X-GitHub-Login: Minish777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549112#issuecomment-5178431968
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-26.05
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-### Package name
+Command: `nixpkgs-review pr 549112`
+Commit: [`2747741fd7345e052e8666884608ab4c171052fc`](https://github.com/NixOS/nixpkgs/commit/2747741fd7345e052e8666884608ab4c171052fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2747741fd7345e052e8666884608ab4c171052fc..pull/549112/head))
+Merge: [`b6bd57af24fd502dd82d8823298cd8b24b23cb17`](https://github.com/NixOS/nixpkgs/commit/b6bd57af24fd502dd82d8823298cd8b24b23cb17)
 
-goofcord
-
-### Upstream version
-
-2.3.0
-
-### Nixpkgs version
-
-2.2.1
-
-### Changelog
-
-https://github.com/Milkshiift/GoofCord/releases/tag/v2.3.0
-
-### Additional context
-
-The nixpkgs package (pkgs/by-name/go/goofcord/package.nix) relies on those env vars and the venbind addon, so packaging will need adaptation, not just a version bump.
-
-### Notify maintainers
-
-@nyabinary @miniharinn @baba
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/30904623834/attempts/1
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- podman-desktop
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/549115
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- podman-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- podman-desktop
