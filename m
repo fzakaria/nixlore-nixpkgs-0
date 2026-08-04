@@ -1,75 +1,182 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jetty_11: remove
-Date: Tue, 04 Aug 2026 11:07:15 +0000
-Message-ID: <549103.patch.6b920a0f696e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jetty: migrate to pkgs/by-name
+Date: Tue, 04 Aug 2026 11:07:16 +0000
+Message-ID: <549103.patch.c106c5982e03@nixpkgs.nixlore.dev>
 In-Reply-To: <549103@nixpkgs.nixlore.dev>
 References: <549103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549103/commits/6b920a0f696ed593aad8d273b497f10766bc6ce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549103/commits/c106c5982e03838993d0ef961bb8ce082d5bc776
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jetty 11 has reached end of life, use jetty_12 instead.
+Signed-off-by: Anthony Roussel <anthony@roussel.dev>
 ---
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
- pkgs/servers/http/jetty/default.nix               | 5 -----
- pkgs/top-level/aliases.nix                        | 1 +
- pkgs/top-level/all-packages.nix                   | 1 -
- 4 files changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/je/jetty/default.nix   | 58 +++++++++++++++++++++++++++++
+ pkgs/by-name/je/jetty/package.nix   |  5 +++
+ pkgs/servers/http/jetty/default.nix | 58 -----------------------------
+ pkgs/top-level/all-packages.nix     |  4 +-
+ 4 files changed, 64 insertions(+), 61 deletions(-)
+ create mode 100644 pkgs/by-name/je/jetty/default.nix
+ create mode 100644 pkgs/by-name/je/jetty/package.nix
+ delete mode 100644 pkgs/servers/http/jetty/default.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index b03d72b733dd..481102733c21 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -107,6 +107,8 @@
- 
- - Rustical migrates from `settings.http.host` and `settings.http.port` to `settings.http.bind` to support UNIX domain sockets as well as TCP sockets in one setting.
- 
-+- The `jetty_11` package has been removed as it reached end of life. Use `jetty_12` instead.
+diff --git a/pkgs/by-name/je/jetty/default.nix b/pkgs/by-name/je/jetty/default.nix
+new file mode 100644
+index 000000000000..48a787cf0c62
+--- /dev/null
++++ b/pkgs/by-name/je/jetty/default.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  gitUpdater,
++}:
 +
- - The Mullvad VPN service now has a separate toggle to enable the Mullvad VPN graphical user interface. If you have previously used Mullvad on a desktop by setting `services.mullvad-vpn.package` to `pkgs.mullvad-vpn`, you should now **unset that option**, and enable `services.mullvad-vpn.gui.enable`. The VPN will not work if `services.mullvad-vpn.package` is set to `pkgs.mullvad-vpn`, as `pkgs.mullvad-vpn` no longer contains the Mullvad Daemon; please ensure that `services.mullvad-vpn.package` is set to `pkgs.mullvad`, regardless if you plan to enable the graphical user interface or not.
- 
- - A number of options for `services.llama-cpp` have been removed in favor of the structured [](#opt-services.llama-cpp.settings) option, attributes from which are used as arguments to `llama-server` executable, you can see all available options by running `llama-server --help`. Configuring model presets using Nix attribute set via `services.llama-cpp.modelsPreset` is no longer supported, please use `services.llama-cpp.settings.models-preset` with a path to an INI file containing desired options.
++let
++  generic =
++    { version, hash }:
++    stdenvNoCC.mkDerivation rec {
++      pname = "jetty";
++
++      inherit version;
++
++      src = fetchurl {
++        url = "mirror://maven/org/eclipse/jetty/jetty-home/${version}/jetty-home-${version}.tar.gz";
++        inherit hash;
++      };
++
++      dontBuild = true;
++
++      installPhase = ''
++        mkdir -p $out
++        mv etc lib modules start.jar $out
++      '';
++
++      passthru.updateScript = gitUpdater {
++        url = "https://github.com/jetty/jetty.project.git";
++        allowedVersions = "^${lib.versions.major version}\\.";
++        ignoredVersions = "(alpha|beta).*";
++        rev-prefix = "jetty-";
++      };
++
++      meta = {
++        changelog = "https://github.com/jetty/jetty.project/releases/tag/jetty-${version}";
++        description = "Web server and javax.servlet container";
++        homepage = "https://jetty.org/";
++        platforms = lib.platforms.all;
++        sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++        license = with lib.licenses; [
++          asl20
++          epl10
++        ];
++        maintainers = with lib.maintainers; [
++          emmanuelrosa
++          anthonyroussel
++        ];
++      };
++    };
++
++in
++{
++  jetty_12 = generic {
++    version = "12.1.11";
++    hash = "sha256-fkXPjyO6xFZ/r5RiSzrEPgrrSSXLklQJ52BAmQocvpw=";
++  };
++}
+diff --git a/pkgs/by-name/je/jetty/package.nix b/pkgs/by-name/je/jetty/package.nix
+new file mode 100644
+index 000000000000..10d453b24373
+--- /dev/null
++++ b/pkgs/by-name/je/jetty/package.nix
+@@ -0,0 +1,5 @@
++{
++  jetty_12,
++}:
++
++jetty_12
 diff --git a/pkgs/servers/http/jetty/default.nix b/pkgs/servers/http/jetty/default.nix
-index c9d6919aeb3f..d2222f1380cc 100644
+deleted file mode 100644
+index d2222f1380cc..000000000000
 --- a/pkgs/servers/http/jetty/default.nix
-+++ b/pkgs/servers/http/jetty/default.nix
-@@ -51,11 +51,6 @@ let
- 
- in
- {
--  jetty_11 = common {
--    version = "11.0.26";
--    hash = "sha256-uJgh/+/uGjchTgtoF38f7jIvbdrwdToAsqqVOlYtMIM=";
--  };
++++ /dev/null
+@@ -1,58 +0,0 @@
+-{
+-  lib,
+-  stdenvNoCC,
+-  fetchurl,
+-  gitUpdater,
+-}:
 -
-   jetty_12 = common {
-     version = "12.1.11";
-     hash = "sha256-fkXPjyO6xFZ/r5RiSzrEPgrrSSXLklQJ52BAmQocvpw=";
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 873155b0c504..8bdf923cd0e6 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1146,6 +1146,7 @@ mapAliases {
-   jellyfin-media-player = jellyfin-desktop; # Added 2025-12-14
-   jellyseerr = warnAlias "'jellyseerr' has been renamed to 'seerr'" seerr; # Added 2026-03-17
-   jesec-rtorrent = throw "'jesec-rtorrent' has been removed due to lack of maintenance upstream."; # Added 2025-11-20
-+  jetty_11 = throw "'jetty_11' has been removed as it has reached end of life. Please migrate to 'jetty_12'."; # Added 2026-08-04
-   jextract-21 = throw "'jextract-21' has been removed due to lack of maintenance upstream. Please use 'jextract'"; # Added 2026-05-13
-   jhentai = throw "'jhentai' has been removed, as it is unmaintained"; # Added 2026-01-25
-   jikespg = throw "'jikespg' has been removed due to lack of maintenance upstream."; # Added 2025-06-10
+-let
+-  common =
+-    { version, hash }:
+-    stdenvNoCC.mkDerivation rec {
+-      pname = "jetty";
+-
+-      inherit version;
+-
+-      src = fetchurl {
+-        url = "mirror://maven/org/eclipse/jetty/jetty-home/${version}/jetty-home-${version}.tar.gz";
+-        inherit hash;
+-      };
+-
+-      dontBuild = true;
+-
+-      installPhase = ''
+-        mkdir -p $out
+-        mv etc lib modules start.jar $out
+-      '';
+-
+-      passthru.updateScript = gitUpdater {
+-        url = "https://github.com/jetty/jetty.project.git";
+-        allowedVersions = "^${lib.versions.major version}\\.";
+-        ignoredVersions = "(alpha|beta).*";
+-        rev-prefix = "jetty-";
+-      };
+-
+-      meta = {
+-        changelog = "https://github.com/jetty/jetty.project/releases/tag/jetty-${version}";
+-        description = "Web server and javax.servlet container";
+-        homepage = "https://jetty.org/";
+-        platforms = lib.platforms.all;
+-        sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+-        license = with lib.licenses; [
+-          asl20
+-          epl10
+-        ];
+-        maintainers = with lib.maintainers; [
+-          emmanuelrosa
+-          anthonyroussel
+-        ];
+-      };
+-    };
+-
+-in
+-{
+-  jetty_12 = common {
+-    version = "12.1.11";
+-    hash = "sha256-fkXPjyO6xFZ/r5RiSzrEPgrrSSXLklQJ52BAmQocvpw=";
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 06c2f88e70c7..8c6cceeaf300 100644
+index 8c6cceeaf300..a27f5cbf5700 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7361,7 +7361,6 @@ with pkgs;
+@@ -7360,12 +7360,10 @@ with pkgs;
+ 
    inspircdMinimal = inspircd.override { extraModules = [ ]; };
  
-   inherit (callPackages ../servers/http/jetty { })
--    jetty_11
+-  inherit (callPackages ../servers/http/jetty { })
++  inherit (callPackages ../by-name/je/jetty { })
      jetty_12
      ;
  
+-  jetty = jetty_12;
+-
+   inherit
+     ({
+       kanidm_1_8 = callPackage ../servers/kanidm/1_8.nix {
