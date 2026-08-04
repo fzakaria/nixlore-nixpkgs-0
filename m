@@ -1,49 +1,65 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vpcs: 0.8.4 -> 0.8.5, modernize
-Date: Tue, 04 Aug 2026 10:58:59 +0000
-Message-ID: <549101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vpcs: enable strictDeps, add versionCheckHook, meta.changelog
+Date: Tue, 04 Aug 2026 10:59:00 +0000
+Message-ID: <549101.patch.31de722ea999@nixpkgs.nixlore.dev>
+In-Reply-To: <549101@nixpkgs.nixlore.dev>
+References: <549101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549101/commits/31de722ea9990a8e1cc20de7a0ffe7989dad8205
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/GNS3/vpcs/releases/tag/v0.8.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549101
-base-commit: 3c5a57c1bf072964ff43b014da77345e6e864885
+ pkgs/by-name/vp/vpcs/package.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/vp/vpcs/package.nix b/pkgs/by-name/vp/vpcs/package.nix
+index 258e79efc224..7e2943a8a9ba 100644
+--- a/pkgs/by-name/vp/vpcs/package.nix
++++ b/pkgs/by-name/vp/vpcs/package.nix
+@@ -2,14 +2,16 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  testers,
+-  vpcs,
++  versionCheckHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vpcs";
+   version = "0.8.4";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchFromGitHub {
+     owner = "GNS3";
+     repo = "vpcs";
+@@ -34,10 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = vpcs;
+-    command = "vpcs -v";
+-  };
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "-v";
++  doInstallCheck = true;
+ 
+   meta = {
+     description = "Simple virtual PC simulator";
+@@ -46,7 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
+       ping/traceroute them, or ping/traceroute the other hosts/routers from the
+       VPCS when you study the Cisco routers in the dynamips.
+     '';
+-    inherit (finalAttrs.src.meta) homepage;
++    homepage = "https://github.com/GNS3/vpcs";
++    changelog = "https://github.com/GNS3/vpcs/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     mainProgram = "vpcs";
