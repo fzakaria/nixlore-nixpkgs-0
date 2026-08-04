@@ -1,80 +1,66 @@
-From: "LukeIsPhoenix" <LukeIsPhoenix@users.noreply.github.com>
+From: "fullmetalsheep" <fullmetalsheep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Discourse: discourse-math plugin returns 404 error
-Date: Tue, 04 Aug 2026 00:40:06 +0000
-Message-ID: <548985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] koboldcpp: fix runtime failure
+Date: Tue, 04 Aug 2026 00:40:39 +0000
+Message-ID: <548986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548985
-X-GitHub-Login: LukeIsPhoenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548986
+X-GitHub-Login: fullmetalsheep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Summary
 
-- Stable (26.05)
+Hello,
 
-### Describe the bug
+Current `installPhase` logic moves `.embd` files from `bin/embd_res` to `bin/`. However, `koboldcpp` still looks up  `bin/embd_res` for .embd files. This disparity causes a runtime error (see below). This PR fixes it by preserving `bin/embd_res` folder structure.
 
-The discourse-math plugin is currently non-functional due to missing mathjax and katex files. It seems that this may be due to the way nix sandboxes the build environment preventing the `discourse_math_bundle` gem from downloading the mathjax and katex files leading to a 404 error when it tries to use either to render the math expressions.
+I've built and tested this after with **Steps to reproduce** below, and koboldcpp embd lookup works.
 
-### Steps to reproduce
+Hope this helps,
+Cheers!
 
-1. Enable discourse math plugin in the settings
-2. Put any math expression into a post or reply
-3. Check the browser developer console for the 404 error
-
-### Expected behaviour
-
-The math expression evaluates and renders via mathjax or katex
-
-### Screenshots
-
-https://github.com/user-attachments/assets/1446ad15-8d72-488f-8d6c-d349f974c0dc
-
-https://github.com/user-attachments/assets/9c55c65f-9ff0-4517-a7f7-6aefb2b21dc9
-
-https://github.com/user-attachments/assets/e6660239-aadd-4795-a9eb-1301376e9470
-
-### Relevant log output
-```console
-
+### Steps to reproduce (how I came across the issue)
+1. [Download starter pack config - originally mentioned in the koboldcpp wiki ](https://huggingface.co/api/resolve-cache/models/koboldcpp/kcppt/c5ac26476c0de1d9a1d855bec241e80d5503827e/starter-pack-v2.kcppt?%2Fkoboldcpp%2Fkcppt%2Fresolve%2Fmain%2Fstarter-pack-v2.kcppt=&etag=%22968da090bcd6e591ac75bb3a06f739b3e6c392ea%22)
+2. Run `koboldcpp --config ~/Downloads/starter-pack-v2.kcppt`
+3. Following error should occur
 ```
-### Additional context
+libc++abi: terminating due to uncaught exception of type std::runtime_error: 
+Failed to open file: /nix/store/...-koboldcpp-1.110/bin/embd_res/qwen2_merges_utf8_c_str.embd
+```
+## Things done
 
-_No response_
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-### System metadata
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- system: `"x86_64-linux"`
-- host os: `Linux 6.6.141, NixOS, 26.05 (Yarara), 26.05pre-git`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.34.7`
-- nixpkgs: `/nix/store/w6n2k401dq77r3h2kb1gf14iqyrq3zgj-0pdi7nh83qszh1kd5gj2363if8d7m2jj-nixos-26.05-b51242d7d43689db2f3be91bd05d5b24fbb469c4`
-
-### Notify maintainers
-
-@leona-ya
-@talyz
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/548985
+GitHub: https://github.com/NixOS/nixpkgs/pull/548986
+base-commit: cad39ce77bc7b048efe759b15ed10662d0d8e83e
