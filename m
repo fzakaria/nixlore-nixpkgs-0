@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openvino: 2026.2.1 -> 2026.3.0
+Subject: Re: [PATCH 0/1] function-runner: 9.2.1 -> 9.2.2
 Date: Tue, 04 Aug 2026 18:58:47 +0000
-Message-ID: <549199.merged.1785869927@nixpkgs.nixlore.dev>
-In-Reply-To: <549199@nixpkgs.nixlore.dev>
-References: <549199@nixpkgs.nixlore.dev>
+Message-ID: <549225.merged.1785869927@nixpkgs.nixlore.dev>
+In-Reply-To: <549225@nixpkgs.nixlore.dev>
+References: <549225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549199
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549225
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 665b7839b3a8dd262e9ae374ef7390a34f6c443a.
+Merged into master as 4e708bb52070718bf1edeaebf449a97ba7423cb4.
