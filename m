@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.21.12 -> 1.22.0
-Date: Tue, 04 Aug 2026 19:43:43 +0000
-Message-ID: <549064.r4858324649@nixpkgs.nixlore.dev>
-In-Reply-To: <549064@nixpkgs.nixlore.dev>
-References: <549064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf-language-server: 0.1.2 -> 0.1.4
+Date: Tue, 04 Aug 2026 19:44:10 +0000
+Message-ID: <549065.r4858327972@nixpkgs.nixlore.dev>
+In-Reply-To: <549065@nixpkgs.nixlore.dev>
+References: <549065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549064#pullrequestreview-4858324649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549065#pullrequestreview-4858327972
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
