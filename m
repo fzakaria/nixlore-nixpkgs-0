@@ -1,24 +1,65 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pg_exporter: init at 1.4.0
-Date: Tue, 04 Aug 2026 14:45:53 +0000
-Message-ID: <549168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pg_exporter: init at 1.4.0
+Date: Tue, 04 Aug 2026 14:45:54 +0000
+Message-ID: <549168.patch.034ef97c68d2@nixpkgs.nixlore.dev>
+In-Reply-To: <549168@nixpkgs.nixlore.dev>
+References: <549168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549168/commits/034ef97c68d2b10063c24a6703c70f6343ed8101
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #547093.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5e1a052b44715b172c4fa5e438ca65eb61305ec0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549168
-base-commit: 996ac698eeba8dc05ba4f50bd801e6b9dc4b1fcc
+ pkgs/by-name/pg/pg_exporter/package.nix | 39 +++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/pg/pg_exporter/package.nix
+
+diff --git a/pkgs/by-name/pg/pg_exporter/package.nix b/pkgs/by-name/pg/pg_exporter/package.nix
+new file mode 100644
+index 000000000000..87ec8e64f0c4
+--- /dev/null
++++ b/pkgs/by-name/pg/pg_exporter/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++  versionCheckHook,
++}:
++buildGoModule (finalAttrs: {
++  pname = "pg_exporter";
++  version = "1.4.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "pgsty";
++    repo = "pg_exporter";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-HDXs4yUeFmdITQATIxg6uRXHlgmA6yy1hA9Zasvk/zs=";
++  };
++
++  vendorHash = "sha256-XYgRwYKar/sqMCSnJ865FsM55mCVanbXrZ6aTf6Ksvc=";
++
++  env.CGO_ENABLED = 0;
++
++  ldflags = [ "-s" ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Advanced PostgreSQL & Pgbouncer Metrics Exporter for Prometheus";
++    homepage = "https://pigsty.io/docs/pg_exporter";
++    changelog = "https://github.com/pgsty/pg_exporter/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    mainProgram = "pg_exporter";
++    maintainers = [ lib.maintainers.bengsparks ];
++  };
++})
