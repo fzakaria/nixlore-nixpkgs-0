@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyhomepilot: migrate to pyproject
-Date: Tue, 04 Aug 2026 09:24:12 +0000
-Message-ID: <548943.r4852647386@nixpkgs.nixlore.dev>
-In-Reply-To: <548943@nixpkgs.nixlore.dev>
-References: <548943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-cooldown: init at 0.3.4
+Date: Tue, 04 Aug 2026 09:24:15 +0000
+Message-ID: <548659.rc3711066744@nixpkgs.nixlore.dev>
+In-Reply-To: <548659.rc3706841592@nixpkgs.nixlore.dev>
+References: <548659@nixpkgs.nixlore.dev> <548659.rc3706841592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548943#pullrequestreview-4852647386
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548659#discussion_r3711066744
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ca/cargo-cooldown/package.nix b/pkgs/by-name/ca/cargo-cooldown/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  };
+> +
+> +  meta = {
+> +    description = "Cargo wrapper that enforces a cooldown window for freshly published registry crates for improved supply chain security";
+> +    mainProgram = "cargo-cooldown";
+> +    homepage = "https://github.com/dertin/cargo-cooldown";
+> +    changelog = "https://github.com/dertin/cargo-cooldown/blob/v${finalAttrs.version}/CHANGELOG.md";
+> +    license = with lib.licenses; [
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+cool, didn't know this was a thing now! 👍
