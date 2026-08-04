@@ -1,43 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.accelerate: disable flaky tests on all platforms
-Date: Tue, 04 Aug 2026 22:13:52 +0000
-Message-ID: <549319.patch.3635438eeace@nixpkgs.nixlore.dev>
-In-Reply-To: <549319@nixpkgs.nixlore.dev>
-References: <549319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] simplex-chat-desktop: 6.5.6 -> 7.0.0
+Date: Tue, 04 Aug 2026 22:14:07 +0000
+Message-ID: <549320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549319/commits/3635438eeacef0c290d1cab12dca8c8f4722ec6e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549320
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests/test_cpu.py::MultiCPUTester::test_ops test failed for me on
-a machine with 16 cores 4 out of 5 times.
----
- pkgs/development/python-modules/accelerate/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #549173.
 
-diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
-index 13817fe7278b..b1a3d57db386 100644
---- a/pkgs/development/python-modules/accelerate/default.nix
-+++ b/pkgs/development/python-modules/accelerate/default.nix
-@@ -5,9 +5,6 @@
-   fetchFromGitHub,
-   pythonAtLeast,
- 
--  # buildInputs
--  llvmPackages,
--
-   # build-system
-   setuptools,
- 
-@@ -185,7 +182,7 @@ buildPythonPackage (finalAttrs: {
-     "CheckpointTest"
-   ];
- 
--  disabledTestPaths = lib.optionals (!(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64)) [
-+  disabledTestPaths = [
-     # numerous instances of torch.multiprocessing.spawn.ProcessRaisedException:
-     "tests/test_cpu.py"
-     "tests/test_grad_sync.py"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549320
+base-commit: 00bc389a83771a8c57846fa95c78eabcf0b8ae84
