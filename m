@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobgp: 4.7.0 -> 4.8.0
-Date: Tue, 04 Aug 2026 03:54:36 +0000
-Message-ID: <548996.c5174414353@nixpkgs.nixlore.dev>
-In-Reply-To: <548996@nixpkgs.nixlore.dev>
-References: <548996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgpd: 4.7.0 -> 4.8.0
+Date: Tue, 04 Aug 2026 03:54:38 +0000
+Message-ID: <548997.c5174414525@nixpkgs.nixlore.dev>
+In-Reply-To: <548997@nixpkgs.nixlore.dev>
+References: <548997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548996#issuecomment-5174414353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548997#issuecomment-5174414525
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
