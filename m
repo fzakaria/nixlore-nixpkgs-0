@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] buildbox: 1.4.13 -> 1.4.15
-Date: Tue, 04 Aug 2026 22:04:14 +0000
-Message-ID: <549317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildbox: 1.4.13 -> 1.4.15
+Date: Tue, 04 Aug 2026 22:04:15 +0000
+Message-ID: <549317.patch.d96883a2d6ad@nixpkgs.nixlore.dev>
+In-Reply-To: <549317@nixpkgs.nixlore.dev>
+References: <549317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549317/commits/d96883a2d6add22cd74a3a101f6bbefb3b094a7c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #549263.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 04e06ccb8441b18c98b53b99221564f5bcf1dbaf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549317
-base-commit: 00bc389a83771a8c57846fa95c78eabcf0b8ae84
+ pkgs/by-name/bu/buildbox/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
+index f54283ede299..7ffd120dbced 100644
+--- a/pkgs/by-name/bu/buildbox/package.nix
++++ b/pkgs/by-name/bu/buildbox/package.nix
+@@ -23,13 +23,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "buildbox";
+-  version = "1.4.13";
++  version = "1.4.15";
+ 
+   src = fetchFromGitLab {
+     owner = "BuildGrid";
+     repo = "buildbox/buildbox";
+     tag = finalAttrs.version;
+-    hash = "sha256-W/QV65A7zm2vUdvJRrR+bxe8O3Zogzrx86RmqFVCY84=";
++    hash = "sha256-V/dKo/ynKL37NNCY36D5NvepeIbE470qg3qPKH1jLoY=";
+   };
+ 
+   nativeBuildInputs = [
