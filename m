@@ -1,13 +1,13 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sparrow: 2.4.2 -> 2.5.3, fix native library loading, fix cross compilation
-Date: Tue, 04 Aug 2026 09:02:36 +0000
-Message-ID: <549066.c5176837997@nixpkgs.nixlore.dev>
-In-Reply-To: <549066@nixpkgs.nixlore.dev>
-References: <549066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual-textarea: 0.17.2 -> 0.17.3
+Date: Tue, 04 Aug 2026 09:03:27 +0000
+Message-ID: <549059.c5176850113@nixpkgs.nixlore.dev>
+In-Reply-To: <549059@nixpkgs.nixlore.dev>
+References: <549059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549066#issuecomment-5176837997
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549059#issuecomment-5176850113
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 549066 --pkgs=pkgsCross.aarch64-multiplatform --package sparrow`
-Commit: `e8579749f576988180eeca4adfeacf3875176353`
+Command: `nixpkgs-review pr 549059`
+Commit: `5eb52d629301f28559f27e56cbad8331f1d71e57`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- pkgsCross.aarch64-multiplatform.sparrow
+- harlequin
+- python313Packages.textual-textarea
+- python314Packages.textual-textarea
