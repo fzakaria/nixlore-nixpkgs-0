@@ -1,47 +1,54 @@
-From: "Jeremy Fleischman" <me@jfly.fyi>
+From: "rcmlz" <rcmlz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbcl_2_4_6: skip `elf-sans-immobile.test.sh` to avoid ZFS hang
-Date: Tue, 04 Aug 2026 10:33:32 +0000
-Message-ID: <549094.patch.f8be8fac1b34@nixpkgs.nixlore.dev>
-In-Reply-To: <549094@nixpkgs.nixlore.dev>
-References: <549094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tigerjython: 2.40 -> 2.42
+Date: Tue, 04 Aug 2026 10:36:23 +0000
+Message-ID: <549095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549094/commits/f8be8fac1b345c9d5d4193b3175600ff74eb9bea
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549095
+X-GitHub-Login: rcmlz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a workaround for https://github.com/NixOS/nixpkgs/issues/544703.
-The real issue is with ZFS, and will hopefully be fixed soon
-(https://github.com/openzfs/zfs/issues/18135).
+## Things done
 
-(cherry picked from commit 737e9afb7091fcb05d9addf9c89aa331249bba97)
+- Archived [upstream binary](https://www.tjgroup.ch/index.php?site=download) to https://web.archive.org
+- Updated version, url and hash in package.nix
+- Updated "Update instructions" in comments of  package.nix
+- build and run locally successfull
+
+----
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/compilers/sbcl/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
-index 36963b65f8d7..d72fb631118a 100644
---- a/pkgs/development/compilers/sbcl/default.nix
-+++ b/pkgs/development/compilers/sbcl/default.nix
-@@ -184,6 +184,19 @@ stdenv.mkDerivation (finalAttrs: {
-         ./patches/dynamic-space-size-envvar-2.5.2-tests.patch
-       ];
- 
-+  postPatch =
-+    # On SBCL < 2.5.0, `elf-sans-immobile.test.sh` triggers a bug in ZFS and
-+    # causes the build to hang indefinitely. See:
-+    # https://github.com/NixOS/nixpkgs/issues/544703#issuecomment-5141409041
-+    # https://github.com/openzfs/zfs/issues/18135#issuecomment-5141375047
-+    # To unbreak Hydra, skip the test.
-+    if lib.versionOlder finalAttrs.version "2.5.0" then
-+      ''
-+        rm tests/elf-sans-immobile.test.sh
-+      ''
-+    else
-+      null;
-+
-   sbclPatchPhase =
-     lib.optionalString (finalAttrs.disabledTestFiles != [ ]) ''
-       (cd tests ; rm -f ${lib.concatStringsSep " " finalAttrs.disabledTestFiles})
+GitHub: https://github.com/NixOS/nixpkgs/pull/549095
+base-commit: dfce2e038fa6fdbdfe2b9797b4738f6d694a8774
