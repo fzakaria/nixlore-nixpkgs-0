@@ -1,15 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/forgejo-runner: init
-Date: Sun, 02 Aug 2026 16:36:38 +0000
-Message-ID: <529621.c5159279820@nixpkgs.nixlore.dev>
-In-Reply-To: <529621@nixpkgs.nixlore.dev>
-References: <529621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monotone: migrate to by-name, use finalAttrs
+Date: Tue, 04 Aug 2026 01:27:57 +0000
+Message-ID: <529588.merged.1785806877@nixpkgs.nixlore.dev>
+In-Reply-To: <529588@nixpkgs.nixlore.dev>
+References: <529588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529621#issuecomment-5159279820
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529588
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I'm also running this in (private) production
+Merged into master as 53697e092c00429cecbca023ddab7fb23d2723f4.
