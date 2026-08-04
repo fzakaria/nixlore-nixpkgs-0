@@ -1,31 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portmod: 2.9.2 -> 2.9.1
-Date: Tue, 04 Aug 2026 19:10:43 +0000
-Message-ID: <549262.patch.a0759aed89ed@nixpkgs.nixlore.dev>
-In-Reply-To: <549262@nixpkgs.nixlore.dev>
-References: <549262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tree-wide: Remove usage of AUR from packages marked as secure
+Date: Tue, 04 Aug 2026 19:13:47 +0000
+Message-ID: <549179.rc3715469144@nixpkgs.nixlore.dev>
+In-Reply-To: <549179.rc3715330190@nixpkgs.nixlore.dev>
+References: <549179@nixpkgs.nixlore.dev> <549179.rc3715330190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549262/commits/a0759aed89ed13e2f96e5ab67be6e691ba8bf7b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549179#discussion_r3715469144
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/portmod/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/gt/gtkimageview/package.nix b/pkgs/by-name/gt/gtkimageview/package.nix
+> @@ -38,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        interpolation; GIF animation support.
+>      '';
+>  
+> +    knownVulnerabilities = [ "using a package soure from a compromised upstream (AUR)" ];
 
-diff --git a/pkgs/by-name/po/portmod/package.nix b/pkgs/by-name/po/portmod/package.nix
-index 3ebec998ab4d..1eb6f2f75d53 100644
---- a/pkgs/by-name/po/portmod/package.nix
-+++ b/pkgs/by-name/po/portmod/package.nix
-@@ -13,7 +13,7 @@
- }:
- 
- let
--  version = "2.9.2";
-+  version = "2.9.1";
- 
-   src = fetchFromGitLab {
-     owner = "portmod";
+This package is abandoned anyway and pending removal soon-ish. I asume there's some reason here we used the AUR and not upstream?
