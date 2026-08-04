@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-modules: 0.26.0 -> 0.27.0
-Date: Tue, 04 Aug 2026 09:10:59 +0000
-Message-ID: <548982.merged.1785834659@nixpkgs.nixlore.dev>
-In-Reply-To: <548982@nixpkgs.nixlore.dev>
-References: <548982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-metrics: 0.2.6 -> 0.2.7
+Date: Tue, 04 Aug 2026 09:11:16 +0000
+Message-ID: <548983.merged.1785834676@nixpkgs.nixlore.dev>
+In-Reply-To: <548983@nixpkgs.nixlore.dev>
+References: <548983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548983
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a0bf9eca331ce13efba822f5e27165037c9a272.
+Merged into master as 73a981cb094ddc16532861c8b8092518accccb4a.
