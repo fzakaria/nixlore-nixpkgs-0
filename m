@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jack Boykin" <jtboykin.jb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/72] glaze: 7.9.1 -> 8.0.0
-Date: Tue, 04 Aug 2026 04:13:15 +0000
-Message-ID: <549021.patch.6c89db18dac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/72] firefox: use ffmpeg 8 for browsers that support it
+Date: Tue, 04 Aug 2026 04:13:16 +0000
+Message-ID: <549021.patch.e7e521c4f9dd@nixpkgs.nixlore.dev>
 In-Reply-To: <549021@nixpkgs.nixlore.dev>
 References: <549021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/6c89db18dac4e561177cf1fce620587cfa6faf6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/e7e521c4f9dd23a15da56810bc03bca0fccb5f83
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (Claude Fable 5)
 ---
- pkgs/by-name/gl/glaze/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gl/glaze/package.nix b/pkgs/by-name/gl/glaze/package.nix
-index c432f350cfd0..b87d466bcdf1 100644
---- a/pkgs/by-name/gl/glaze/package.nix
-+++ b/pkgs/by-name/gl/glaze/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index d945a0a3d063..951d09baa4f9 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -12,6 +12,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glaze";
--  version = "7.9.1";
-+  version = "8.0.0";
+   ## various stuff that can be plugged in
+   ffmpeg_7,
++  ffmpeg_8,
+   libxxf86vm,
+   libxxf86dga,
+   libxt,
+@@ -88,6 +89,11 @@ let
  
-   src = fetchFromGitHub {
-     owner = "stephenberry";
-     repo = "glaze";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NRRq5MGF2f5PW0teYnq58ELzson+U6KHVPaY6r30KLA=";
-+    hash = "sha256-UQsR+b7FHGcC/nNpc7ffRurIyN3xM12PwN2UkrV1dRo=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+     let
+       ffmpegSupport = browser.ffmpegSupport or false;
++      # Firefox dlopens libavcodec by hardcoded soname, so each ffmpeg major needs
++      # explicit browser support; keep versioned pins here (never the ffmpeg alias)
++      # and add a tier when a release gains the next ABI. 146 added libavcodec 62
++      # (https://bugzilla.mozilla.org/show_bug.cgi?id=1962139), not uplifted to ESR 140.
++      ffmpegPackage = if lib.versionAtLeast browser.version "146" then ffmpeg_8 else ffmpeg_7;
+       gssSupport = browser.gssSupport or false;
+       alsaSupport = browser.alsaSupport or false;
+       pipewireSupport = browser.pipewireSupport or false;
+@@ -113,7 +119,7 @@ let
+           ++ lib.optional (cfg.speechSynthesisSupport or true) speechd-minimal
+         )
+         ++ lib.optional pipewireSupport pipewire
+-        ++ lib.optional ffmpegSupport ffmpeg_7
++        ++ lib.optional ffmpegSupport ffmpegPackage
+         ++ lib.optional gssSupport libkrb5
+         ++ lib.optional useGlvnd libglvnd
+         ++ lib.optionals (cfg.enableQuakeLive or false) [
