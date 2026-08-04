@@ -1,47 +1,39 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] azure-cli: 2.88.0 -> 2.89.0
-Date: Tue, 04 Aug 2026 07:30:03 +0000
-Message-ID: <549051@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] python3Packages.azure-mgmt-mysqlflexibleservers: 1.0.0 -> 1.1.0b3
+Date: Tue, 04 Aug 2026 07:30:04 +0000
+Message-ID: <549051.patch.e0143f9d62df@nixpkgs.nixlore.dev>
+In-Reply-To: <549051@nixpkgs.nixlore.dev>
+References: <549051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549051/commits/e0143f9d62dfe8afa9d46d51854b3c5174403d63
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549051
-base-commit: 3830d396514bce5604dd9ac6676924345310a6a6
+ .../azure-mgmt-mysqlflexibleservers/default.nix               | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-mgmt-mysqlflexibleservers/default.nix b/pkgs/development/python-modules/azure-mgmt-mysqlflexibleservers/default.nix
+index b2524c5286b3..93176b41dc54 100644
+--- a/pkgs/development/python-modules/azure-mgmt-mysqlflexibleservers/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-mysqlflexibleservers/default.nix
+@@ -13,13 +13,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "azure-mgmt-mysqlflexibleservers";
+-  version = "1.0.0";
++  version = "1.1.0b3";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "azure_mgmt_mysqlflexibleservers";
+     inherit version;
+-    hash = "sha256-0HemVoiKXFl39HmiRKZKxKHTUQAumaft2vakmoIZLlY=";
++    hash = "sha256-15uNv6MKuHxuXxeQYWbpmWQVhmkmzCYjeGkSIamGWAM=";
+   };
+ 
+   build-system = [
