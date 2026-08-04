@@ -1,15 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-desktop: 1.13.3 -> 1.13.4
-Date: Tue, 04 Aug 2026 12:26:13 +0000
-Message-ID: <548353.merged.1785846373@nixpkgs.nixlore.dev>
-In-Reply-To: <548353@nixpkgs.nixlore.dev>
-References: <548353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] libgsf: 1.14.55 -> 1.14.58
+Date: Tue, 04 Aug 2026 12:28:30 +0000
+Message-ID: <548392.r4854333084@nixpkgs.nixlore.dev>
+In-Reply-To: <548392@nixpkgs.nixlore.dev>
+References: <548392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548353
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548392#pullrequestreview-4854333084
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43f00bb3871d4421d52f505a222a1bc7f97edf2a.
+Approved.
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
