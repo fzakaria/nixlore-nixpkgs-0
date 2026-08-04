@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/25] python3Packages.azure-appconfiguration: 1.7.2 -> 1.8.0
-Date: Tue, 04 Aug 2026 07:30:06 +0000
-Message-ID: <549051.patch.da7fdcdcb634@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/25] python3Packages.azure-keyvault-administration: 4.7.0 -> 4.8.0b2
+Date: Tue, 04 Aug 2026 07:30:07 +0000
+Message-ID: <549051.patch.da0180525206@nixpkgs.nixlore.dev>
 In-Reply-To: <549051@nixpkgs.nixlore.dev>
 References: <549051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549051/commits/da7fdcdcb634d5d463c8ada0c870da1809cb657f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549051/commits/da01805252069ac7ffbfb99c9d47cbf63f39a04c
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../python-modules/azure-appconfiguration/default.nix         | 4 ++--
+ .../python-modules/azure-keyvault-administration/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-appconfiguration/default.nix b/pkgs/development/python-modules/azure-appconfiguration/default.nix
-index 43a9b1968a07..20bce7ac0cec 100644
---- a/pkgs/development/python-modules/azure-appconfiguration/default.nix
-+++ b/pkgs/development/python-modules/azure-appconfiguration/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/azure-keyvault-administration/default.nix b/pkgs/development/python-modules/azure-keyvault-administration/default.nix
+index 4c683b2c60b7..aad5427da3e3 100644
+--- a/pkgs/development/python-modules/azure-keyvault-administration/default.nix
++++ b/pkgs/development/python-modules/azure-keyvault-administration/default.nix
+@@ -10,13 +10,13 @@
  
  buildPythonPackage rec {
-   pname = "azure-appconfiguration";
--  version = "1.7.2";
-+  version = "1.8.0";
+   pname = "azure-keyvault-administration";
+-  version = "4.7.0";
++  version = "4.8.0b2";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "azure_appconfiguration";
+     pname = "azure_keyvault_administration";
      inherit version;
--    hash = "sha256-zv11spi4mKjtn3MEjz859OgQWaWM2DLQUjeH/B2RKgY=";
-+    hash = "sha256-Fo57AbNQ9dgGotk1qOw2lMWcY5TVocQJ6wX+8LVrGqA=";
+-    hash = "sha256-GSRWYnTEWWdf6qKbPojD2QspnDKMhNxcG4V85RCp7Zo=";
++    hash = "sha256-vpR+m+p8EnB8m5Xj0X2Ky/hnJ7bo5Pd85pj//qhGZ1g=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ setuptools ];
