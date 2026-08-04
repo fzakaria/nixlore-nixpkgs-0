@@ -1,54 +1,129 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] ioquake3: add test
-Date: Tue, 04 Aug 2026 06:59:41 +0000
-Message-ID: <549043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] nixos/tests/quake3: use nixos services and modularize
+Date: Tue, 04 Aug 2026 06:59:42 +0000
+Message-ID: <549043.patch.d384e1cf118a@nixpkgs.nixlore.dev>
+In-Reply-To: <549043@nixpkgs.nixlore.dev>
+References: <549043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549043/commits/d384e1cf118a8799f8957982872bd6ff8ba81ae9
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- rename test to ioquake3 (de-facto standard open-source implementation of the quake3 engine)
-- reuse programs and service module in ioquake3 test
-- switch from X11 to wayland in ioquake3 test
-- fixes for ioquake/quake3-server modules
-
-Depends on https://github.com/NixOS/nixpkgs/pull/551446
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549043
-base-commit: 4462bf4fed805185ce3e661681ce75a583189fbe
+ nixos/tests/quake3.nix | 74 +++++++++++++++++++++++++++---------------
+ 1 file changed, 48 insertions(+), 26 deletions(-)
+
+diff --git a/nixos/tests/quake3.nix b/nixos/tests/quake3.nix
+index 0ecfade54e59..be23d296e535 100644
+--- a/nixos/tests/quake3.nix
++++ b/nixos/tests/quake3.nix
+@@ -1,4 +1,9 @@
+-{ lib, ... }:
++{
++  lib,
++  pkgs,
++  config,
++  ...
++}:
+ let
+   # Build Quake with coverage instrumentation.
+   overrides = pkgs: {
+@@ -8,53 +13,70 @@ let
+   };
+ 
+   client =
+-    { pkgs, ... }:
+     {
+-      imports = [ ./common/x11.nix ];
++      playerName,
++      ...
++    }:
++    {
++      config,
++      ...
++    }:
++    {
++      imports = [ ./common/wayland-cage.nix ];
+       hardware.graphics.enable = true;
+-      environment.systemPackages = [ pkgs.quake3demo ];
+-      nixpkgs.config.packageOverrides = overrides;
++      services.cage.program = "${lib.getExe config.programs.ioquake3.finalPackage} +connect server";
++
++      programs.ioquake3 = {
++        enable = true;
++        settings = {
++          r_fullscreen = 0;
++          name = playerName;
++        };
++      };
++      # nixpkgs.config.packageOverrides = overrides;
+     };
+ in
+ {
+   name = "quake3";
+   meta.maintainers = [ ];
+ 
+-  node.pkgsReadOnly = false;
+-
+   # TODO: lcov doesn't work atm
+   #makeCoverageReport = true;
+ 
+   nodes = {
+     server =
+-      { pkgs, ... }:
++      { ... }:
+       {
+-        systemd.services.quake3-server = {
+-          wantedBy = [ "multi-user.target" ];
+-          script =
+-            "${pkgs.quake3demo}/bin/quake3-server +set g_gametype 0 "
+-            + "+map q3dm7 +addbot grunt +addbot daemia 2> /tmp/log";
++        services.quake3-server = {
++          enable = true;
++          openFirewall = true;
++          settings.g_gametype = 0;
++          extraConfig = ''
++            map q3dm7
++            addbot grunt
++            addbot daemia
++          '';
+         };
+-        nixpkgs.config.packageOverrides = overrides;
+-        networking.firewall.allowedUDPPorts = [ 27960 ];
++        # nixpkgs.config.packageOverrides = overrides;
+       };
+ 
+-    client1 = client;
+-    client2 = client;
++    client1 = client { playerName = "Foo"; };
++    client2 = client { playerName = "Bar"; };
+   };
+ 
+-  testScript = ''
++  testScript = { nodes, ... }: ''
+     start_all()
+ 
+-    server.wait_for_unit("quake3-server")
+-    client1.wait_for_x()
+-    client2.wait_for_x()
+-
+-    client1.execute("quake3 +set r_fullscreen 0 +set name Foo +connect server >&2 &", check_return = False)
+-    client2.execute("quake3 +set r_fullscreen 0 +set name Bar +connect server >&2 &", check_return = False)
++    # server.wait_for_unit("q3ds")
++    client1.wait_for_unit("graphical.target")
++    client2.wait_for_unit("graphical.target")
+ 
+-    server.wait_until_succeeds("grep -q 'Foo.*entered the game' /tmp/log")
+-    server.wait_until_succeeds("grep -q 'Bar.*entered the game' /tmp/log")
++    server.wait_until_succeeds(
++        "journalctl -u q3ds.service | grep -q 'Foo.*entered the game'"
++    )
++    server.wait_until_succeeds(
++        "journalctl -u q3ds.service | grep -q 'Bar.*entered the game'"
++    )
+ 
+     server.sleep(10)  # wait for a while to get a nice screenshot
+ 
