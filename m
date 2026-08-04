@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyialarm: migrate to pyproject
+Subject: Re: [PATCH 0/1] python3Packages.pydeps: 3.0.6 -> 3.0.7
 Date: Tue, 04 Aug 2026 09:30:50 +0000
-Message-ID: <548946.merged.1785835850@nixpkgs.nixlore.dev>
-In-Reply-To: <548946@nixpkgs.nixlore.dev>
-References: <548946@nixpkgs.nixlore.dev>
+Message-ID: <548981.merged.1785835850@nixpkgs.nixlore.dev>
+In-Reply-To: <548981@nixpkgs.nixlore.dev>
+References: <548981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548981
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 747ec542d14231be90093ce54976990cf58c62c5.
+Merged into master as 5a6e3b932f5936329808b2353464b03f048def3d.
