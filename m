@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shader-slang: 2026.14 -> 2026.14.1
-Date: Tue, 04 Aug 2026 18:19:18 +0000
-Message-ID: <549240.patch.ebd16f67dbb2@nixpkgs.nixlore.dev>
-In-Reply-To: <549240@nixpkgs.nixlore.dev>
-References: <549240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tyro: fix build
+Date: Tue, 04 Aug 2026 18:20:24 +0000
+Message-ID: <549237.c5182965004@nixpkgs.nixlore.dev>
+In-Reply-To: <549237@nixpkgs.nixlore.dev>
+References: <549237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549240/commits/ebd16f67dbb2f4c4ad58518da484903c959b9232
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549237#issuecomment-5182965004
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shader-slang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
-index 2f3327b3c35c..8f629e3d0963 100644
---- a/pkgs/by-name/sh/shader-slang/package.nix
-+++ b/pkgs/by-name/sh/shader-slang/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shader-slang";
--  version = "2026.14";
-+  version = "2026.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "shader-slang";
-     repo = "slang";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-D/D0V7960g3AD9XM9FA1H/NP2sapFLO4UyH1MJ7O5Fo=";
-+    hash = "sha256-D4n2WsZMzHS6cLpaKlPvoz/JPBEzAMff1LOxNbpHPgg=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `a0f7b596cf86bf5e8d287b20b29d44f8d72818c5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.torchtitan
+- python313Packages.tyro
+- python313Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.viser
+- python314Packages.torchtitan
+- python314Packages.tyro
+- python314Packages.viser
