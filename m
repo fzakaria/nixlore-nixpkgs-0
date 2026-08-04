@@ -1,84 +1,250 @@
-From: "Fenhl" <fenhl@fenhl.net>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio-experimental: 2.1.11 -> 2.1.12
-Date: Tue, 04 Aug 2026 21:32:43 +0000
-Message-ID: <549307.patch.602d08ac0215@nixpkgs.nixlore.dev>
-In-Reply-To: <549307@nixpkgs.nixlore.dev>
-References: <549307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.nlua: keep the full shebang
+Date: Tue, 04 Aug 2026 21:32:54 +0000
+Message-ID: <549290.c5184873534@nixpkgs.nixlore.dev>
+In-Reply-To: <549290@nixpkgs.nixlore.dev>
+References: <549290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549307/commits/602d08ac02153edbe68e59b11c2f0eda442ab440
-X-GitHub-Login: fenhl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549290#issuecomment-5184873534
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/factorio/versions.json | 32 +++++++++++++-------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
-index 2e6614cd3507..7242c663e25f 100644
---- a/pkgs/by-name/fa/factorio/versions.json
-+++ b/pkgs/by-name/fa/factorio/versions.json
-@@ -3,14 +3,14 @@
-     "alpha": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio_linux_2.1.11.tar.xz"
-+          "factorio_linux_2.1.12.tar.xz"
-         ],
--        "name": "factorio_alpha_x64-2.1.11.tar.xz",
-+        "name": "factorio_alpha_x64-2.1.12.tar.xz",
-         "needsAuth": true,
--        "sha256": "da45e9d77b1824a04c1962f568351ed2adc84ea5f54c47a71c9888bb2e586669",
-+        "sha256": "551765f1c0b3d7500cdfd86f6ee9811d081341f23326ee07d6cb8b649d890b0e",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.1.11/alpha/linux64",
--        "version": "2.1.11"
-+        "url": "https://factorio.com/get-download/2.1.12/alpha/linux64",
-+        "version": "2.1.12"
-       },
-       "stable": {
-         "candidateHashFilenames": [
-@@ -51,14 +51,14 @@
-     "expansion": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio-space-age_linux_2.1.11.tar.xz"
-+          "factorio-space-age_linux_2.1.12.tar.xz"
-         ],
--        "name": "factorio_expansion_x64-2.1.11.tar.xz",
-+        "name": "factorio_expansion_x64-2.1.12.tar.xz",
-         "needsAuth": true,
--        "sha256": "6366cdfb2816d8aaddfc872fe99810e8a08c198bc0d3fe266abb16c63718d003",
-+        "sha256": "abffbe356b15081017e0d319e4498210d162557cfc61aea0c425c892ffad3214",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.1.11/expansion/linux64",
--        "version": "2.1.11"
-+        "url": "https://factorio.com/get-download/2.1.12/expansion/linux64",
-+        "version": "2.1.12"
-       },
-       "stable": {
-         "candidateHashFilenames": [
-@@ -75,15 +75,15 @@
-     "headless": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio-headless_linux_2.1.11.tar.xz",
--          "factorio_headless_x64_2.1.11.tar.xz"
-+          "factorio-headless_linux_2.1.12.tar.xz",
-+          "factorio_headless_x64_2.1.12.tar.xz"
-         ],
--        "name": "factorio_headless_x64-2.1.11.tar.xz",
-+        "name": "factorio_headless_x64-2.1.12.tar.xz",
-         "needsAuth": false,
--        "sha256": "a11c63ccf7fc56538254b16df2640f6caead8abe1b87a3f7c970e33b60926196",
-+        "sha256": "885ff029a40b0edd815cfe1fc13845f232723da1ea8fe9a83eae114d1eccd3fe",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.1.11/headless/linux64",
--        "version": "2.1.11"
-+        "url": "https://factorio.com/get-download/2.1.12/headless/linux64",
-+        "version": "2.1.12"
-       },
-       "stable": {
-         "candidateHashFilenames": [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 549290`
+Commit: [`3c28201e972740a9b0905cc3bf3af496b6693a73`](https://github.com/NixOS/nixpkgs/commit/3c28201e972740a9b0905cc3bf3af496b6693a73) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c28201e972740a9b0905cc3bf3af496b6693a73..pull/549290/head))
+Merge: [`cc3be92adb6fc126af4094108e443b80da3813ee`](https://github.com/NixOS/nixpkgs/commit/cc3be92adb6fc126af4094108e443b80da3813ee)
+
+Logs: https://github.com/mrcjkb/nixpkgs-review-gha/actions/runs/30952419817/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 53 packages failed to build:
+
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.lualine-nvim
+- lua51Packages.lz-n
+- lua51Packages.lzn-auto-require
+- lua51Packages.neorg
+- lua51Packages.neorg-interim-ls
+- lua51Packages.neotest
+- lua51Packages.neotest-nix
+- lua51Packages.nvim-nio
+- lua51Packages.pathlib-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-lazy-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.lualine-nvim
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- luajitPackages.neorg
+- luajitPackages.neorg-interim-ls
+- luajitPackages.neotest
+- luajitPackages.neotest-nix
+- luajitPackages.nvim-nio
+- luajitPackages.pathlib-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-lazy-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neorg-interim-ls
+- vimPlugins.neotest
+- vimPlugins.neotest-nix
+- vimPlugins.nvim-nio
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-dev-nvim
+- vimPlugins.rocks-git-nvim
+- vimPlugins.rocks-lazy-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+
+  :white_check_mark: 17 packages built:
+
+- lua51Packages.grug-far-nvim
+- lua51Packages.nlua
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.neotest-nix (lua52Packages.neotest-nix)
+- luaPackages.nlua (lua52Packages.nlua)
+- lua53Packages.neotest
+- lua53Packages.neotest-nix
+- lua53Packages.nlua
+- lua54Packages.neotest
+- lua54Packages.neotest-nix
+- lua54Packages.nlua
+- lua55Packages.neotest
+- lua55Packages.neotest-nix
+- lua55Packages.nlua
+- luajitPackages.grug-far-nvim
+- luajitPackages.nlua
+- vimPlugins.grug-far-nvim
+
+---
+### `aarch64-linux`
+
+  :x: 53 packages failed to build:
+
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.lualine-nvim
+- lua51Packages.lz-n
+- lua51Packages.lzn-auto-require
+- lua51Packages.neorg
+- lua51Packages.neorg-interim-ls
+- lua51Packages.neotest
+- lua51Packages.neotest-nix
+- lua51Packages.nvim-nio
+- lua51Packages.pathlib-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-lazy-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.lualine-nvim
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- luajitPackages.neorg
+- luajitPackages.neorg-interim-ls
+- luajitPackages.neotest
+- luajitPackages.neotest-nix
+- luajitPackages.nvim-nio
+- luajitPackages.pathlib-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-lazy-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neorg-interim-ls
+- vimPlugins.neotest
+- vimPlugins.neotest-nix
+- vimPlugins.nvim-nio
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-dev-nvim
+- vimPlugins.rocks-git-nvim
+- vimPlugins.rocks-lazy-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
+
+  :white_check_mark: 17 packages built:
+
+- lua51Packages.grug-far-nvim
+- lua51Packages.nlua
+- luaPackages.neotest (lua52Packages.neotest)
+- luaPackages.neotest-nix (lua52Packages.neotest-nix)
+- luaPackages.nlua (lua52Packages.nlua)
+- lua53Packages.neotest
+- lua53Packages.neotest-nix
+- lua53Packages.nlua
+- lua54Packages.neotest
+- lua54Packages.neotest-nix
+- lua54Packages.nlua
+- lua55Packages.neotest
+- lua55Packages.neotest-nix
+- lua55Packages.nlua
+- luajitPackages.grug-far-nvim
+- luajitPackages.nlua
+- vimPlugins.grug-far-nvim
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 59 packages built:
+
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.lualine-nvim
+- lua51Packages.lz-n
+- lua51Packages.lzn-auto-require
+- lua51Packages.neorg
+- lua51Packages.neorg-interim-ls
+- lua51Packages.neotest
+- lua51Packages.neotest-nix
+- lua51Packages.nlua
+- lua51Packages.nvim-nio
+- lua51Packages.pathlib-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-lazy-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- luaPackages.nlua (lua52Packages.nlua)
+- lua53Packages.nlua
+- lua54Packages.nlua
+- lua55Packages.nlua
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.lualine-nvim
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- luajitPackages.neorg
+- luajitPackages.neorg-interim-ls
+- luajitPackages.neotest
+- luajitPackages.neotest-nix
+- luajitPackages.nlua
+- luajitPackages.nvim-nio
+- luajitPackages.pathlib-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-lazy-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rustaceanvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lz-n
+- vimPlugins.lzn-auto-require
+- vimPlugins.neorg
+- vimPlugins.neorg-interim-ls
+- vimPlugins.neotest
+- vimPlugins.neotest-nix
+- vimPlugins.nvim-nio
+- vimPlugins.rest-nvim
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-dev-nvim
+- vimPlugins.rocks-git-nvim
+- vimPlugins.rocks-lazy-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rtp-nvim
+- vimPlugins.rustaceanvim
