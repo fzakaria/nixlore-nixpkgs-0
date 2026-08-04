@@ -1,44 +1,63 @@
 From: "Bad3r" <github@unsigned.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pydantic-extra-types: 2.11.0 -> 2.11.1
-Date: Tue, 04 Aug 2026 10:57:51 +0000
-Message-ID: <549099.patch.9456a6407cd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pytenable: fix build with pytest 9
+Date: Tue, 04 Aug 2026 10:57:52 +0000
+Message-ID: <549099.patch.a8b4f21ad815@nixpkgs.nixlore.dev>
 In-Reply-To: <549099@nixpkgs.nixlore.dev>
 References: <549099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549099/commits/9456a6407cd4a02a7beaaf9c1311ddd1e00dd474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549099/commits/a8b4f21ad81506bd567129b1f9bbdd3e9587c934
 X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pydantic/pydantic-extra-types/blob/v2.11.1/HISTORY.md
-Validation: nix-build -A python3Packages.pydantic-extra-types (13471 passed, 37 deselected)
-Reverse dependencies rebuilt: fastapi, litestar, uiprotect, mistral-common, npe2, pytenable
-kfactory still fails on ruamel-yaml-string-0.1.1 lacking python3.14 support, unchanged from before
-this bump.
----
- .../python-modules/pydantic-extra-types/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+pytest 9.1.1 dropped the PytestRemovedIn9Warning class, so the "-Wignore::pytest.PytestRemovedIn9Warning"
+flag aborted the run before collection:
 
-diff --git a/pkgs/development/python-modules/pydantic-extra-types/default.nix b/pkgs/development/python-modules/pydantic-extra-types/default.nix
-index ea0f6d053597..68aada2b0e40 100644
---- a/pkgs/development/python-modules/pydantic-extra-types/default.nix
-+++ b/pkgs/development/python-modules/pydantic-extra-types/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "pydantic-extra-types";
--  version = "2.11.0";
-+  version = "2.11.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "pydantic-extra-types";
-     tag = "v${version}";
--    hash = "sha256-aXhlfDBCpk8h3F4gXAQ40fVKxsoFvkmfO/roaqrGxho=";
-+    hash = "sha256-4seg6MqCvKUgJj5BLAQE5sHUkz95hRA/0xBMLuoNO9k=";
+  AttributeError: module 'pytest' has no attribute 'PytestRemovedIn9Warning'
+
+Dropping the flag exposes what it had been hiding. Applying a mark to a fixture is no longer a warning but
+a collection error in pytest 9:
+
+  ERROR tests/sc - Failed: Marks cannot be applied to fixtures.
+
+tests/sc/conftest.py stacks @pytest.mark.filterwarnings('ignore::DeprecationWarning') under
+@pytest.fixture on security_center, admin and api_uuid. The mark never took effect there, and
+pyproject.toml already sets the equivalent "ignore::DeprecationWarning:tenable.*" filter globally, so
+removing the three decorators preserves behaviour. Upstream still pins pytest>=8,<9 and has no issue
+tracking this.
+
+Validation: nix-build -A python3Packages.pytenable (1336 passed, 14 skipped), nix-build -A audiness
+---
+ pkgs/development/python-modules/pytenable/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
+index f0a576c45d60..b0a94549f3a7 100644
+--- a/pkgs/development/python-modules/pytenable/default.nix
++++ b/pkgs/development/python-modules/pytenable/default.nix
+@@ -37,6 +37,12 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-KRZbrJgIxdNAnlmP7Ww/JasoDJqJZkBkd0qXm9gfXp4=";
    };
  
-   build-system = [ hatchling ];
++  postPatch = ''
++    # pytest 9 rejects marks on fixtures, where they never had any effect
++    substituteInPlace tests/sc/conftest.py \
++      --replace-fail "@pytest.mark.filterwarnings('ignore::DeprecationWarning')" ""
++  '';
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -65,10 +71,6 @@ buildPythonPackage (finalAttrs: {
+     responses
+   ];
+ 
+-  pytestFlags = [
+-    "-Wignore::pytest.PytestRemovedIn9Warning"
+-  ];
+-
+   disabledTestPaths = [
+     # Disable tests that requires network access
+     "tests/io/"
