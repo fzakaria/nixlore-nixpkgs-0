@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runners: GitHub App authentication and multi-org runners
-Date: Tue, 04 Aug 2026 14:48:15 +0000
-Message-ID: <533377.c5180691537@nixpkgs.nixlore.dev>
-In-Reply-To: <533377@nixpkgs.nixlore.dev>
-References: <533377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3Packages.jupyterlab: 4.5.10 -> 4.6.3
+Date: Tue, 04 Aug 2026 23:18:21 +0000
+Message-ID: <533165.c5185669315@nixpkgs.nixlore.dev>
+In-Reply-To: <533165@nixpkgs.nixlore.dev>
+References: <533165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533377#issuecomment-5180691537
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533165#issuecomment-5185669315
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i would like to dismiss myself from review on this PR - while the functionality is super cool it isn't code i would personally like to maintain
-
-likely there are others involved in this PR who are interested though, so we can wait to hear their feedback
+Maybe we should first update to 4.5.9 (which can be backported) to fix CVE-2026-67338?
