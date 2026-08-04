@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita: 1.9.2 -> 1.9.3
-Date: Tue, 04 Aug 2026 20:46:52 +0000
-Message-ID: <548959.c5184433022@nixpkgs.nixlore.dev>
-In-Reply-To: <548959@nixpkgs.nixlore.dev>
-References: <548959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
+Date: Tue, 04 Aug 2026 20:50:14 +0000
+Message-ID: <548689.rc3716080928@nixpkgs.nixlore.dev>
+In-Reply-To: <548689.patch.5d430012ea91@nixpkgs.nixlore.dev>
+References: <548689@nixpkgs.nixlore.dev> <548689.patch.5d430012ea91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548959#issuecomment-5184433022
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#discussion_r3716080928
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thunze wants to merge this PR.
+> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+> @@ -7,242 +7,339 @@
+> [...]
+> +      '')
+> +      (mkRemovedOptionModule [ "services" "geoclue2" "staticAltitude" ] ''
+> +        Use `services.geoclue2.settings.staticLocation.altitude' instead.
+> +      '')
+> +      (mkRemovedOptionModule [ "services" "geoclue2" "staticAccuracy" ] ''
+> +        Use `services.geoclue2.settings.staticLocation.accuracy' instead.
+> +      '')
+> +    ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: thunze is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: thunze is a maintainer of all touched packages on the staging branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
+I think we should use `mkRenamedOptionModule` instead.
