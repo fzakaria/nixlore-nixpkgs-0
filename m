@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.36.2 -> 1.36.3
-Date: Tue, 04 Aug 2026 08:00:36 +0000
-Message-ID: <549054.merged.1785830436@nixpkgs.nixlore.dev>
-In-Reply-To: <549054@nixpkgs.nixlore.dev>
-References: <549054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/act: init
+Date: Tue, 04 Aug 2026 08:00:42 +0000
+Message-ID: <549034.rc3710521582@nixpkgs.nixlore.dev>
+In-Reply-To: <549034.rc3710119931@nixpkgs.nixlore.dev>
+References: <549034@nixpkgs.nixlore.dev> <549034.rc3710119931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549054
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549034#discussion_r3710521582
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8af9f0e409f2e822f7669de0924304a01fe71b8f.
+> diff --git a/nixos/modules/programs/act.nix b/nixos/modules/programs/act.nix
+
+I am not aware of such a policy.  Just a personal opinion.
