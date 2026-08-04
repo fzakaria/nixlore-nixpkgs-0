@@ -1,17 +1,19 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-health-probe: 0.4.53 -> 0.4.54
-Date: Tue, 04 Aug 2026 15:04:24 +0000
-Message-ID: <549161.r4855971759@nixpkgs.nixlore.dev>
-In-Reply-To: <549161@nixpkgs.nixlore.dev>
-References: <549161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zammad: 7.1.1 -> 7.1.2
+Date: Tue, 04 Aug 2026 15:05:22 +0000
+Message-ID: <549169.r4855981771@nixpkgs.nixlore.dev>
+In-Reply-To: <549169@nixpkgs.nixlore.dev>
+References: <549169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549161#pullrequestreview-4855971759
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549169#pullrequestreview-4855981771
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
