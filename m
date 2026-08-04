@@ -1,16 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] Migrate to stestrCheckHook
-Date: Tue, 04 Aug 2026 23:21:01 +0000
-Message-ID: <549305.c5185686578@nixpkgs.nixlore.dev>
-In-Reply-To: <549305@nixpkgs.nixlore.dev>
-References: <549305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stookalert: drop
+Date: Tue, 04 Aug 2026 23:24:37 +0000
+Message-ID: <549294.merged.1785885877@nixpkgs.nixlore.dev>
+In-Reply-To: <549294@nixpkgs.nixlore.dev>
+References: <549294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549305#issuecomment-5185686578
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549294
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* `jenkins-job-builder` build already failing on all platforms: https://hydra.nixos.org/build/340265667
-* `python3Packages.pyeclib` build already failing on Darwin: https://hydra.nixos.org/build/340340050
+Merged into master as 317fafb581f4cf7c3ddab11ff683564e9ba4be02.
