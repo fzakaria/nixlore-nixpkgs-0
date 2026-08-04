@@ -1,41 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pseudocc" <pseudocc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niks3: cleanup
-Date: Tue, 04 Aug 2026 09:20:28 +0000
-Message-ID: <549072.c5177045377@nixpkgs.nixlore.dev>
-In-Reply-To: <549072@nixpkgs.nixlore.dev>
-References: <549072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] intel-npu-driver: 1.28.0 -> 1.35.0
+Date: Tue, 04 Aug 2026 09:20:38 +0000
+Message-ID: <549075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549072#issuecomment-5177045377
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549075
+X-GitHub-Login: pseudocc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- Update intel npu driver to [v1.35.0](https://github.com/intel/linux-npu-driver/releases/tag/v1.35.0)
+- Fix the intel npu driver build, there are massive CMake changes in v1.30.0 release https://github.com/intel/linux-npu-driver/commit/3897263520820dd8d552f8e430139fc721f32491
+- Update Intel NPU PCI IDs from [linux@v7.1/drivers/accel/ivpu/ivpu_drv.h](https://github.com/torvalds/linux/blob/v7.1/drivers/accel/ivpu/ivpu_drv.h#L31) in nixos-generate-config,pl
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 549072`
-Commit: `5e5ebca7d22f6df4f7fc0f88092c14982061eaf3`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- niks3
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- niks3
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- niks3
+GitHub: https://github.com/NixOS/nixpkgs/pull/549075
+base-commit: 32641f4ce6864100b0328e8e5d31f8fa76fc2fb8
