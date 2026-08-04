@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hyprland: fails to build after glaze 7.9.1 -> 8.0.0 (#548864): CMake find_package(glaze) fails, falls back to a network FetchContent that can't work in the sandbox
-Date: Tue, 04 Aug 2026 19:48:04 +0000
-Message-ID: <549246.closed.1785872884@nixpkgs.nixlore.dev>
-In-Reply-To: <549246@nixpkgs.nixlore.dev>
-References: <549246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.11.114 -> 0.11.116
+Date: Tue, 04 Aug 2026 19:48:05 +0000
+Message-ID: <549125.merged.1785872885@nixpkgs.nixlore.dev>
+In-Reply-To: <549125@nixpkgs.nixlore.dev>
+References: <549125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549246
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549125
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Merged into master as 2bcaaa8a5f87edc77dd89a88e8ca12346ce3cd85.
