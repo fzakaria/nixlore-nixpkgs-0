@@ -1,15 +1,15 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charles: 5.1 -> 5.2.1
-Date: Tue, 04 Aug 2026 09:41:46 +0000
-Message-ID: <549007.c5177267956@nixpkgs.nixlore.dev>
-In-Reply-To: <549007@nixpkgs.nixlore.dev>
-References: <549007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] boringssl: 0.20260526.0 -> 0.20260803.0
+Date: Tue, 04 Aug 2026 09:42:58 +0000
+Message-ID: <548860.merged.1785836578@nixpkgs.nixlore.dev>
+In-Reply-To: <548860@nixpkgs.nixlore.dev>
+References: <548860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549007#issuecomment-5177267956
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548860
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as cfcbc3aef2cb87519f13a0477d2f7dedd8738965.
