@@ -1,17 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trzsz-ssh: 0.1.24 -> 0.1.26
-Date: Tue, 04 Aug 2026 11:41:28 +0000
-Message-ID: <549041.c5178500505@nixpkgs.nixlore.dev>
-In-Reply-To: <549041@nixpkgs.nixlore.dev>
-References: <549041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium-hsts-preload-list: 152.0.7972.1 -> 153.0.7990.1
+Date: Tue, 04 Aug 2026 11:42:34 +0000
+Message-ID: <549028.merged.1785843754@nixpkgs.nixlore.dev>
+In-Reply-To: <549028@nixpkgs.nixlore.dev>
+References: <549028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549041#issuecomment-5178500505
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549028
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KangaZero has upstream fixed this?  If so, you can cherry pick a patch.  If not (and the issue is not unique to Nixpkgs), please open an issue to upstream.
-
-(not a blocker)
+Merged into master as dd2b949d47d40baf439f52f2b8aff3be7cb64ee8.
