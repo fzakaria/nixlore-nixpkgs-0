@@ -1,15 +1,19 @@
-From: "Ink-Sakura" <Ink-Sakura@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blender: crashes at startup with vulkan backend
-Date: Tue, 04 Aug 2026 13:01:59 +0000
-Message-ID: <549044.c5179441090@nixpkgs.nixlore.dev>
-In-Reply-To: <549044@nixpkgs.nixlore.dev>
-References: <549044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentype-sanitizer: 9.2.0 -> 9.3.0
+Date: Tue, 04 Aug 2026 13:02:01 +0000
+Message-ID: <549009.r4854722215@nixpkgs.nixlore.dev>
+In-Reply-To: <549009@nixpkgs.nixlore.dev>
+References: <549009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549044#issuecomment-5179441090
-X-GitHub-Login: Ink-Sakura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549009#pullrequestreview-4854722215
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh sorry my bad||| Should I create new issues or copy a template to edit (edited in advance)? QwQ
+Approved.
+
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
