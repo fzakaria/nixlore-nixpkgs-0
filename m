@@ -1,33 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: Override arrow-cpp 24 -> 23 to fix build
-Date: Tue, 04 Aug 2026 21:55:37 +0000
-Message-ID: <542348.rc3716458398@nixpkgs.nixlore.dev>
-In-Reply-To: <542348.rc3592199117@nixpkgs.nixlore.dev>
-References: <542348@nixpkgs.nixlore.dev> <542348.rc3592199117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dspy: init at 3.2.1
+Date: Tue, 04 Aug 2026 22:53:15 +0000
+Message-ID: <542504.r4859607820@nixpkgs.nixlore.dev>
+In-Reply-To: <542504@nixpkgs.nixlore.dev>
+References: <542504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542348#discussion_r3716458398
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542504#pullrequestreview-4859607820
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/ceph/arrow-cpp.nix b/pkgs/by-name/ce/ceph/arrow-cpp.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +# Ceph's `s3select` code (`src/s3select`) includes `arrow/util/span.h`, which
-> +# `arrow-cpp` removed in version 24.0.0 in favour of `std::span`:
-> +#     https://github.com/apache/arrow/pull/49492
-> +# This broke the Ceph build once nixpkgs' `arrow-cpp` was bumped to 24.0.0:
-> +#     https://github.com/NixOS/nixpkgs/issues/542206
-> +# There is no upstream Ceph fix available yet, so we vendor the last `arrow-cpp`
-> +# version that still ships `arrow/util/span.h` (23.0.0) for use by Ceph only.
-> +arrow-cpp.overrideAttrs (finalAttrs: {
-
-I would copy the derivation to `pkgs/by-name/arrow-cpp_23` and then drop it again once ceph moves to v24.
-You can also set
-```nix
-meta = {
-  inherit (ceph.meta) maintainers;
-};
-```
+The PR's base branch is set to `master`, and this PR causes 571 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
