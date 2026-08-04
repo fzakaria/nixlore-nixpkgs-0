@@ -1,15 +1,15 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 7.9.1 -> 8.0.0
-Date: Tue, 04 Aug 2026 20:00:57 +0000
-Message-ID: <548864.c5183970991@nixpkgs.nixlore.dev>
-In-Reply-To: <548864@nixpkgs.nixlore.dev>
-References: <548864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdgmenumaker: 2.4 -> 2.5
+Date: Tue, 04 Aug 2026 20:01:57 +0000
+Message-ID: <549020.merged.1785873717@nixpkgs.nixlore.dev>
+In-Reply-To: <549020@nixpkgs.nixlore.dev>
+References: <549020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548864#issuecomment-5183970991
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549020
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw, i would have also triggered a merge since libraries like this can have potential security risks
+Merged into master as 7d3ce9768f2e22d84acbf9c4193559f2d69db550.
