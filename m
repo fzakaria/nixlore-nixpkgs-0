@@ -1,27 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] codexbar: 0.43.0 -> 0.45.1
-Date: Tue, 04 Aug 2026 17:31:29 +0000
-Message-ID: <543491.c5182486013@nixpkgs.nixlore.dev>
+Date: Tue, 04 Aug 2026 17:37:08 +0000
+Message-ID: <543491.merged.1785865028@nixpkgs.nixlore.dev>
 In-Reply-To: <543491@nixpkgs.nixlore.dev>
 References: <543491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543491#issuecomment-5182486013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543491
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 543491`
-Commit: `3fb6b541b7d8de97d57a707c61ee5cf725f37e77`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- codexbar
+Merged into master as 09ea391e3d24c44b36a0e5af58d90acb571e9350.
