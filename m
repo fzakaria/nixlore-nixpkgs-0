@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.nlua: keep the full shebang
-Date: Tue, 04 Aug 2026 22:06:26 +0000
-Message-ID: <549290.c5185156037@nixpkgs.nixlore.dev>
-In-Reply-To: <549290@nixpkgs.nixlore.dev>
-References: <549290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonobus: 1.7.2 -> android_1.7.4
+Date: Tue, 04 Aug 2026 22:07:56 +0000
+Message-ID: <549315.c5185167721@nixpkgs.nixlore.dev>
+In-Reply-To: <549315@nixpkgs.nixlore.dev>
+References: <549315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549290#issuecomment-5185156037
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549315#issuecomment-5185167721
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it still loads my plugins for some reason :s
+top 10 fakenukes of ALL TIME
