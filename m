@@ -1,100 +1,111 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/72] texlive-bin-big: autoreconf to fix build with gcc 16
-Date: Tue, 04 Aug 2026 04:12:58 +0000
-Message-ID: <549021.patch.ea040368e2f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/72] monotone: switch to finalAttrs, use SRI hash, add strictDeps and structuredAttrs, hardcode pname
+Date: Tue, 04 Aug 2026 04:12:59 +0000
+Message-ID: <549021.patch.485b1d73f6d1@nixpkgs.nixlore.dev>
 In-Reply-To: <549021@nixpkgs.nixlore.dev>
 References: <549021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/ea040368e2f7d264d849d2263410cf5cdceffdbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021/commits/485b1d73f6d187eeff5a793636ef060cbd0709a2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(texlive-bin-big is not a real attribute, but it does not appear to be
-actually exposed as an attribute. we're building this as a dependency of
-`texlivePackages.texlive-scripts`.)
-
-autoconf 2.72 has a bug where AC_PROG_CXX would reject c++20 compilers,
-and attempts to switch to c++98 or c++11 instead of using the compiler's
-default. when using gcc 16, which defaults to c++20, this causes
-texlive-bin-big to be built with c++20, causing issues with some of the
-included icu4c headers. this bug was fixed in autoconf 2.73, so we
-regenerate the autoconf declarations with the newest version of autconf
-(currently 2.73). once the configure scripts distributed with the source
-are regenerated with autoconf 2.73+, the `reautoconf` call should be
-removed.
+Assisted-by: Cursor Composer 2.5
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix    | 28 +++++++++++++++----
- .../tools/typesetting/tex/texlive/default.nix |  3 ++
- 2 files changed, 26 insertions(+), 5 deletions(-)
+ .../version-management/monotone/default.nix   | 24 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  4 +---
+ 2 files changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index 9ebe2d90d7d9..b13dd6c3eec3 100644
---- a/pkgs/tools/typesetting/tex/texlive/bin.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -26,6 +26,9 @@
-   perlPackages,
-   python3Packages,
-   pkg-config,
-+  autoconf,
-+  automake,
-+  libtool,
-   cmake,
-   ninja,
-   libpaper,
-@@ -415,7 +418,12 @@ rec {
+diff --git a/pkgs/applications/version-management/monotone/default.nix b/pkgs/applications/version-management/monotone/default.nix
+index 0bc7b6a2044e..6d745a221080 100644
+--- a/pkgs/applications/version-management/monotone/default.nix
++++ b/pkgs/applications/version-management/monotone/default.nix
+@@ -22,7 +22,6 @@
+ }:
  
-     hardeningDisable = [ "format" ];
+ let
+-  version = "1.1-unstable-2021-05-01";
+   perlVersion = lib.getVersion perl;
  
--    inherit (core) nativeBuildInputs depsBuildBuild;
-+    inherit (core) depsBuildBuild;
-+    nativeBuildInputs = core.nativeBuildInputs ++ [
-+      autoconf
-+      automake
-+      libtool
-+    ];
-     buildInputs = core.buildInputs ++ [
-       core
-       cairo
-@@ -426,11 +434,21 @@ rec {
-       potrace
-     ];
+   botan = callPackage ./botan2.nix { enableForMonotone = true; };
+@@ -30,13 +29,16 @@ in
  
--    /*
--      deleting the unused packages speeds up configure by a considerable margin
--      and ensures we do not rebuild existing libraries by mistake
--    */
-+    # autoconf 2.72 has a bug where AC_PROG_CXX would reject c++20 compilers,
-+    # and attempts to switch to c++98 or c++11 instead of using the compiler's
-+    # default. when using gcc 16, which defaults to c++20, this causes
-+    # texlive-bin-big to be built with c++11, leading to issues with some of
-+    # the included icu4c headers. this bug was fixed in autoconf 2.73, so we
-+    # regenerate the autoconf declarations with the newest version of autconf.
-+    # once the configure scripts distributed with the source are regenerated
-+    # with autoconf 2.73+, the `reautoconf` call should be removed.
-+    #
-+    # deleting the unused packages speeds up configure by a considerable margin
-+    # and ensures we do not rebuild existing libraries by mistake
-     preConfigure = ''
-+      substituteInPlace ./reautoconf --replace-fail "/bin/pwd" "pwd"
-+      ./reautoconf
+ assert perlVersion != "";
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "monotone";
+-  inherit version;
++  version = "1.1-unstable-2021-05-01";
 +
-       rm -r libs/{cairo,freetype2,gd,gmp,graphite2,harfbuzz,icu,libpaper,libpng} \
-         libs/{mpfr,pixman,xpdf,zlib,zziplib} \
-         texk/{afm2pl,bibtex-x,chktex,cjkutils,detex,dtl,dvi2tty,dvidvi,dviljk,dviout-util} \
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index ceba25edf09c..12de9b6345b5 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -53,6 +53,9 @@
-   perlPackages,
-   python3Packages,
-   pkg-config,
-+  autoconf,
-+  automake,
-+  libtool,
-   cmake,
-   ninja,
-   libpaper,
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   #  src = fetchurl {
+   #    url = "http://monotone.ca/downloads/${version}/monotone-${version}.tar.bz2";
+-  #    sha256 = "124cwgi2q86hagslbk5idxbs9j896rfjzryhr6z63r6l485gcp7r";
++  #    hash = "sha256-+Vz2CiLU5GG+ydDnL102CcmkV2+xzEX1U9AgLOLjjIg=";
+   #  };
+ 
+   # My mirror of upstream Monotone repository
+@@ -46,7 +48,7 @@ stdenv.mkDerivation rec {
+     owner = "7c6f434c";
+     repo = "monotone-mirror";
+     rev = "b30b0e1c16def043d2dad57d1467d5bfdecdb070";
+-    hash = "sha256:1hfy8vaap3184cd7h3qhz0da7c992idkc6q2nz9frhma45c5vgmd";
++    hash = "sha256-rb5dWCGqwuzStwIbNlsUKbGjGvgQD3gaIyiMq9RG3sE=";
+   };
+ 
+   patches = [
+@@ -56,7 +58,7 @@ stdenv.mkDerivation rec {
+       name = "rm-clang-float128-hack.patch";
+       url = "https://github.com/7c6f434c/monotone-mirror/commit/5f01a3a9326a8dbdae7fc911b208b7c319e5f456.patch";
+       revert = true;
+-      sha256 = "0fzjdv49dx5lzvqhkvk50lkccagwx8h0bfha4a0k6l4qh36f9j7c";
++      hash = "sha256-7MjkzICYUDOBIgq6BSDq/CnGJgVl7gnx/rT0lshu8js=";
+     })
+     ./monotone-1.1-gcc-14.patch
+   ];
+@@ -94,15 +96,15 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postInstall = ''
+-    mkdir -p $out/share/${pname}-${version}
+-    cp -rv contrib/ $out/share/${pname}-${version}/contrib
++    mkdir -p $out/share/monotone-${finalAttrs.version}
++    cp -rv contrib/ $out/share/monotone-${finalAttrs.version}/contrib
+     mkdir -p $out/${perl.libPrefix}/${perlVersion}
+     cp -v contrib/Monotone.pm $out/${perl.libPrefix}/${perlVersion}
+ 
+     patchShebangs "$out/share/monotone"
+-    patchShebangs "$out/share/${pname}-${version}"
++    patchShebangs "$out/share/monotone-${finalAttrs.version}"
+ 
+-    find "$out"/share/{doc/monotone,${pname}-${version}}/contrib/ -type f | xargs sed -e 's@! */usr/bin/@!/usr/bin/env @; s@! */bin/bash@!/usr/bin/env bash@' -i
++    find "$out"/share/{doc/monotone,monotone-${finalAttrs.version}}/contrib/ -type f | xargs sed -e 's@! */usr/bin/@!/usr/bin/env @; s@! */bin/bash@!/usr/bin/env bash@' -i
+   '';
+ 
+   #doCheck = true; # some tests fail (and they take VERY long)
+@@ -114,4 +116,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.unix;
+     license = lib.licenses.gpl2Plus;
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79f255ec1773..5cecfaa6753a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9029,9 +9029,7 @@ with pkgs;
+ 
+   mercurialFull = mercurial.override { fullBuild = true; };
+ 
+-  monotone = callPackage ../applications/version-management/monotone {
+-    lua = lua5;
+-  };
++  monotone = callPackage ../applications/version-management/monotone { };
+ 
+   mopidyPackages = recurseIntoAttrs (
+     callPackages ../applications/audio/mopidy {
