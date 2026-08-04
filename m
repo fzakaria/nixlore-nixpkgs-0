@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.adguardhome: migrate to pyprojectVersionPatchHook
-Date: Tue, 04 Aug 2026 12:25:56 +0000
-Message-ID: <549093.merged.1785846356@nixpkgs.nixlore.dev>
-In-Reply-To: <549093@nixpkgs.nixlore.dev>
-References: <549093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testrepository: 0.0.21 -> 0.0.22
+Date: Tue, 04 Aug 2026 12:26:13 +0000
+Message-ID: <549096.merged.1785846373@nixpkgs.nixlore.dev>
+In-Reply-To: <549096@nixpkgs.nixlore.dev>
+References: <549096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549096
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c7c5565fd4d7f1edc1c68044b1b5cebce06bd6e.
+Merged into master as 06e4c6ce29b0a901226f02e8bf0455366d34dece.
