@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/72] bluez-headers: 5.86 -> 5.87
-Date: Tue, 04 Aug 2026 04:29:31 +0000
-Message-ID: <549021.closed.1785817771@nixpkgs.nixlore.dev>
-In-Reply-To: <549021@nixpkgs.nixlore.dev>
-References: <549021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] xen: 4.20.3 -> 4.20.4
+Date: Tue, 04 Aug 2026 04:36:42 +0000
+Message-ID: <549022.merged.1785818202@nixpkgs.nixlore.dev>
+In-Reply-To: <549022@nixpkgs.nixlore.dev>
+References: <549022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549021
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549022
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-26.05 as d622e36f10639aa4e714e9f6364989d16cdcdbcf.
