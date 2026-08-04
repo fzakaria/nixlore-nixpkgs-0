@@ -1,69 +1,17 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vpcs: 0.8.4 -> 0.8.5
-Date: Tue, 04 Aug 2026 10:59:01 +0000
-Message-ID: <549101.patch.965861a08d26@nixpkgs.nixlore.dev>
-In-Reply-To: <549101@nixpkgs.nixlore.dev>
-References: <549101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytenable: fix build with pytest 9, python3Packages.python-box: 7.3.2 -> 7.4.1, python3Packages.pydantic-extra-types: 2.11.0 -> 2.11.1
+Date: Tue, 04 Aug 2026 11:02:17 +0000
+Message-ID: <549099.r4853456438@nixpkgs.nixlore.dev>
+In-Reply-To: <549099@nixpkgs.nixlore.dev>
+References: <549099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549101/commits/965861a08d26013479629fcd7fcb7e298e9e41c7
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549099#pullrequestreview-4853456438
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/GNS3/vpcs/compare/v0.8.4...v0.8.5
-
-Changelog: https://github.com/GNS3/vpcs/releases/tag/v0.8.5
----
- pkgs/by-name/vp/vpcs/package.nix | 22 +++++++++-------------
- 1 file changed, 9 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/by-name/vp/vpcs/package.nix b/pkgs/by-name/vp/vpcs/package.nix
-index 7e2943a8a9ba..0ac95f329d07 100644
---- a/pkgs/by-name/vp/vpcs/package.nix
-+++ b/pkgs/by-name/vp/vpcs/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vpcs";
--  version = "0.8.4";
-+  version = "0.8.5";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -16,26 +16,22 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GNS3";
-     repo = "vpcs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sWqQDf3xqrr6k7MFXV/9K9KdsEAvftsDkGlSUhA5CmY=";
-+    hash = "sha256-8urJy4eKHF3CSQtZ4bksNHnRx9KNVb1OYYjDNMTf0ZI=";
-   };
- 
--  sourceRoot = "${finalAttrs.src.name}/src";
-+  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc $(CCOPT)" ];
- 
--  buildPhase = ''
--    runHook preBuild
-+  enableParallelBuilding = true;
- 
--    MKOPT="CC=${stdenv.cc.targetPrefix}cc" ./mk.sh ${stdenv.buildPlatform.linuxArch}
-+  installPhase = ''
-+    runHook preInstall
- 
--    runHook postBuild
--  '';
-+    install -Dm755 src/vpcs -t $out/bin
-+    install -Dm644 man/vpcs.1 -t $out/share/man/man1
- 
--  postInstall = ''
--    install -D -m555 vpcs $out/bin/vpcs
--    install -D -m444 ../man/vpcs.1 $out/share/man/man1/vpcs.1
-+    runHook postInstall
-   '';
- 
--  enableParallelBuilding = true;
--
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "-v";
-   doInstallCheck = true;
+The PR's base branch is set to `master`, but this PR causes 1346 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
