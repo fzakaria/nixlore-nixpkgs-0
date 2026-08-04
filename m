@@ -1,47 +1,51 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gitpython: don't propagate gitMinimal
-Date: Tue, 04 Aug 2026 20:22:01 +0000
-Message-ID: <549279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gitpython: don't propagate gitMinimal
+Date: Tue, 04 Aug 2026 20:22:02 +0000
+Message-ID: <549279.patch.7f5d8d18887d@nixpkgs.nixlore.dev>
+In-Reply-To: <549279@nixpkgs.nixlore.dev>
+References: <549279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549279/commits/7f5d8d18887dfa9ba27528b27a58a4fd79524e59
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549279
-base-commit: ca79de1232fbe5902aece8b8e03820e428a36a8d
+ pkgs/development/python-modules/gitpython/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gitpython/default.nix b/pkgs/development/python-modules/gitpython/default.nix
+index a2a183f6e448..34d4a662d6a4 100644
+--- a/pkgs/development/python-modules/gitpython/default.nix
++++ b/pkgs/development/python-modules/gitpython/default.nix
+@@ -1,10 +1,9 @@
+ {
+   lib,
+   buildPythonPackage,
+-  ddt,
+   fetchFromGitHub,
+   gitdb,
+-  pkgs,
++  gitMinimal,
+   setuptools,
+ }:
+ 
+@@ -22,15 +21,13 @@ buildPythonPackage (finalAttrs: {
+ 
+   postPatch = ''
+     substituteInPlace git/cmd.py \
+-      --replace 'git_exec_name = "git"' 'git_exec_name = "${pkgs.gitMinimal}/bin/git"'
++      --replace-fail 'git_exec_name = "git"' 'git_exec_name = "${lib.getExe gitMinimal}"'
+   '';
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+-    ddt
+     gitdb
+-    pkgs.gitMinimal
+   ];
+ 
+   # Tests require a git repo
