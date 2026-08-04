@@ -1,42 +1,15 @@
-From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-daemon: Set HOME for unprivileged daemon
-Date: Tue, 04 Aug 2026 15:03:03 +0000
-Message-ID: <549175.patch.dfca7cafbbe1@nixpkgs.nixlore.dev>
-In-Reply-To: <549175@nixpkgs.nixlore.dev>
-References: <549175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sigima: 1.1.5 -> 1.1.6
+Date: Tue, 04 Aug 2026 15:03:39 +0000
+Message-ID: <549085.merged.1785855819@nixpkgs.nixlore.dev>
+In-Reply-To: <549085@nixpkgs.nixlore.dev>
+References: <549085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549175/commits/dfca7cafbbe14c4d6ccf142eb80d55e2f7cccc5c
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549085
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes issues with fetching from substituter while running with an
-unprivileged daemon.
-
-Using the StateDirectory instead of CacheDirectory here since it is
-unclear what Nix will store there in the future.
----
- nixos/modules/services/system/nix-daemon.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/nixos/modules/services/system/nix-daemon.nix b/nixos/modules/services/system/nix-daemon.nix
-index 97a5752bd35c..ab799c778a34 100644
---- a/nixos/modules/services/system/nix-daemon.nix
-+++ b/nixos/modules/services/system/nix-daemon.nix
-@@ -102,10 +102,14 @@ in
-         systemd.services.nix-daemon = {
-           # Nix assumes it should use `daemon` if it isn't root, so we have to set `NIX_REMOTE` anyway
-           environment.NIX_REMOTE = "local?use-roots-daemon=true";
-+          # Nix wants a HOME it can access to cache substituter contents, among other things.
-+          environment.HOME = "%S/nix-daemon";
-           serviceConfig = {
-             User = cfg.daemonUser;
-             Group = cfg.daemonGroup;
- 
-+            StateDirectory = "nix-daemon";
-+
-             # Empty string needed to disable old Exec
-             ExecStart = [
-               ""
+Merged into master as 89d7357a58c5097f86a7cd58983a4e7ac10618e6.
