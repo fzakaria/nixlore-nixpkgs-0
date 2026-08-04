@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pcre2: remove withJitSealloc
-Date: Tue, 04 Aug 2026 11:40:49 +0000
-Message-ID: <548957.c5178493548@nixpkgs.nixlore.dev>
-In-Reply-To: <548957@nixpkgs.nixlore.dev>
-References: <548957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trzsz-ssh: 0.1.24 -> 0.1.26
+Date: Tue, 04 Aug 2026 11:41:28 +0000
+Message-ID: <549041.c5178500505@nixpkgs.nixlore.dev>
+In-Reply-To: <549041@nixpkgs.nixlore.dev>
+References: <549041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548957#issuecomment-5178493548
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549041#issuecomment-5178500505
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just wanted to say that it sounds correct to me but I am unable to test this in a reasonable time frame due to the amount of builds I would need to go through to deploy gitea with this.
+@KangaZero has upstream fixed this?  If so, you can cherry pick a patch.  If not (and the issue is not unique to Nixpkgs), please open an issue to upstream.
+
+(not a blocker)
