@@ -1,15 +1,35 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] proxysql: fix build by adjusting for gcc 15
-Date: Tue, 04 Aug 2026 00:05:17 +0000
-Message-ID: <548971.merged.1785801917@nixpkgs.nixlore.dev>
-In-Reply-To: <548971@nixpkgs.nixlore.dev>
-References: <548971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma_7, prisma-engines_7: 7.8.0 -> 7.9.1
+Date: Tue, 04 Aug 2026 00:05:34 +0000
+Message-ID: <548929.r4849476789@nixpkgs.nixlore.dev>
+In-Reply-To: <548929@nixpkgs.nixlore.dev>
+References: <548929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548971
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548929#pullrequestreview-4849476789
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e8e60dcd86d030beb1e0fe10b9220dabcb6eeb6f.
+Approved.
+
+Diff LGTM
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548929`
+Commit: `90054434de894a7dce278fe9aa988c124ddfc0e8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ghostfolio
+- prisma-engines_7
+- prisma_7
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
