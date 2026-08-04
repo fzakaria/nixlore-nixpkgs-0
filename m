@@ -1,17 +1,34 @@
-From: "uwu-420" <uwu-420@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nextcloud: support multiple instances
+Subject: [PATCH 7/9] nixos/quake3-server: fix execution in non-writeable store path
 Date: Tue, 04 Aug 2026 06:59:48 +0000
-Message-ID: <548831.c5175657880@nixpkgs.nixlore.dev>
-In-Reply-To: <548831@nixpkgs.nixlore.dev>
-References: <548831@nixpkgs.nixlore.dev>
+Message-ID: <549043.patch.f0d0d93187fe@nixpkgs.nixlore.dev>
+In-Reply-To: <549043@nixpkgs.nixlore.dev>
+References: <549043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548831#issuecomment-5175657880
-X-GitHub-Login: uwu-420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549043/commits/f0d0d93187fed4dacc8d115a7210bf1b2ccdf908
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A potential use case I would have had is having a second nextcloud deployment on my machine that I can use as playground for trying stuff that could break it. But TIL about NixOS containers and I think that solves all of what I had in mind. Thanks!
+---
+ nixos/modules/services/games/quake3-server.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-I'm okay with this issue getting closed if you want to.
+diff --git a/nixos/modules/services/games/quake3-server.nix b/nixos/modules/services/games/quake3-server.nix
+index e1346097ec68..6339beb3a2e5 100644
+--- a/nixos/modules/services/games/quake3-server.nix
++++ b/nixos/modules/services/games/quake3-server.nix
+@@ -162,8 +162,10 @@ in
+           ExecStartPre = optionalString (
+             !baseq3InStore
+           ) "+${lib.getExe' pkgs.coreutils "cp"} ${configFile} ${cfg.baseq3}/.q3a/baseq3/nix.cfg";
++          ExecStart = "${lib.getExe' cfg.package "ioq3ded"} +set fs_homepath ${
++            if baseq3InStore then home else cfg.baseq3
++          }/.q3a +exec nix.cfg";
+ 
+-          ExecStart = "${lib.getExe' cfg.package "ioq3ded"} +exec nix.cfg";
+         };
+       };
+     };
