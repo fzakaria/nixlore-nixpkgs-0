@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliyun-cli: 3.4.10 -> 3.4.11
-Date: Tue, 04 Aug 2026 05:12:09 +0000
-Message-ID: <549031.patch.28df5af2c5ed@nixpkgs.nixlore.dev>
-In-Reply-To: <549031@nixpkgs.nixlore.dev>
-References: <549031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluez-headers: 5.86 -> 5.87
+Date: Tue, 04 Aug 2026 05:15:19 +0000
+Message-ID: <549023.c5174901234@nixpkgs.nixlore.dev>
+In-Reply-To: <549023@nixpkgs.nixlore.dev>
+References: <549023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549031/commits/28df5af2c5edca146a2ac5c95dfae10d944592d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549023#issuecomment-5174901234
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/aliyun-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @kybe236
 
-diff --git a/pkgs/by-name/al/aliyun-cli/package.nix b/pkgs/by-name/al/aliyun-cli/package.nix
-index a93199a667e0..a655cc7fa0a3 100644
---- a/pkgs/by-name/al/aliyun-cli/package.nix
-+++ b/pkgs/by-name/al/aliyun-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "aliyun-cli";
--  version = "3.4.10";
-+  version = "3.4.11";
- 
-   src = fetchFromGitHub {
-     owner = "aliyun";
-     repo = "aliyun-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-74/25AMpsBLUrM9TEGVH1AgF1uigFpSwMMXU6P32LQY=";
-+    hash = "sha256-SMwp0Dei2TCwn7wad8gmdRB81DJIbzB9f4s5Inlej6Y=";
-     fetchSubmodules = true;
-   };
- 
+lgtm.
+Make sure you rename the `remove patches` commit to `bluez-headers: remove patches`.
+I think just having it in the update commit might also be fine but im not sure
