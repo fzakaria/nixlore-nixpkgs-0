@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hyprland: fails to build after glaze 7.9.1 -> 8.0.0 (#548864): CMake find_package(glaze) fails, falls back to a network FetchContent that can't work in the sandbox
-Date: Tue, 04 Aug 2026 18:55:00 +0000
-Message-ID: <549246.c5183320347@nixpkgs.nixlore.dev>
-In-Reply-To: <549246@nixpkgs.nixlore.dev>
-References: <549246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django_6: 6.0.7 -> 6.0.8
+Date: Tue, 04 Aug 2026 18:55:20 +0000
+Message-ID: <549202.merged.1785869720@nixpkgs.nixlore.dev>
+In-Reply-To: <549202@nixpkgs.nixlore.dev>
+References: <549202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549246#issuecomment-5183320347
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549202
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/549201. Let's keep discussion over there
+Merged into master as 9fa7739da07ffb0ed39d1214eeacfd083a5e1615.
