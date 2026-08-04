@@ -1,57 +1,33 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dspy: init at 3.2.1
-Date: Tue, 04 Aug 2026 18:37:32 +0000
-Message-ID: <542504.c5183139936@nixpkgs.nixlore.dev>
-In-Reply-To: <542504@nixpkgs.nixlore.dev>
-References: <542504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: Override arrow-cpp 24 -> 23 to fix build
+Date: Tue, 04 Aug 2026 21:55:37 +0000
+Message-ID: <542348.rc3716458398@nixpkgs.nixlore.dev>
+In-Reply-To: <542348.rc3592199117@nixpkgs.nixlore.dev>
+References: <542348@nixpkgs.nixlore.dev> <542348.rc3592199117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542504#issuecomment-5183139936
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542348#discussion_r3716458398
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ce/ceph/arrow-cpp.nix b/pkgs/by-name/ce/ceph/arrow-cpp.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +# Ceph's `s3select` code (`src/s3select`) includes `arrow/util/span.h`, which
+> +# `arrow-cpp` removed in version 24.0.0 in favour of `std::span`:
+> +#     https://github.com/apache/arrow/pull/49492
+> +# This broke the Ceph build once nixpkgs' `arrow-cpp` was bumped to 24.0.0:
+> +#     https://github.com/NixOS/nixpkgs/issues/542206
+> +# There is no upstream Ceph fix available yet, so we vendor the last `arrow-cpp`
+> +# version that still ships `arrow/util/span.h` (23.0.0) for use by Ceph only.
+> +arrow-cpp.overrideAttrs (finalAttrs: {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
-
-Command: `nixpkgs-review pr 542504`
-Commit: [`ba4b2fe80c4a10682119b88a366cf3f03e8508d1`](https://github.com/NixOS/nixpkgs/commit/ba4b2fe80c4a10682119b88a366cf3f03e8508d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba4b2fe80c4a10682119b88a366cf3f03e8508d1..pull/542504/head))
-Merge: [`664a6d9d8bc956180e169e4654151bf352bebcd5`](https://github.com/NixOS/nixpkgs/commit/664a6d9d8bc956180e169e4654151bf352bebcd5)
-
-Triggered by @felbinger (26925347)
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/30937771235/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 4 packages built:
-
-- python313Packages.dspy
-- python313Packages.gepa
-- python314Packages.dspy
-- python314Packages.gepa
-
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- python313Packages.dspy
-- python313Packages.gepa
-- python314Packages.dspy
-- python314Packages.gepa
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
-
-- python313Packages.dspy
-- python314Packages.dspy
-:white_check_mark: 2 packages built:
-
-- python313Packages.gepa
-- python314Packages.gepa
+I would copy the derivation to `pkgs/by-name/arrow-cpp_23` and then drop it again once ceph moves to v24.
+You can also set
+```nix
+meta = {
+  inherit (ceph.meta) maintainers;
+};
+```
