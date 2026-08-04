@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] function-runner: 9.2.1 -> 9.2.2
-Date: Tue, 04 Aug 2026 18:58:47 +0000
-Message-ID: <549225.merged.1785869927@nixpkgs.nixlore.dev>
-In-Reply-To: <549225@nixpkgs.nixlore.dev>
-References: <549225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django_5: 5.2.16 -> 5.2.17
+Date: Tue, 04 Aug 2026 18:59:08 +0000
+Message-ID: <549206.merged.1785869948@nixpkgs.nixlore.dev>
+In-Reply-To: <549206@nixpkgs.nixlore.dev>
+References: <549206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549225
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549206
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e708bb52070718bf1edeaebf449a97ba7423cb4.
+Merged into staging as 4d7f615568ddb168f1826b4bb652ee78f373efc1.
