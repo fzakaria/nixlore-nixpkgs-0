@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsemeeter: 2.1.1 -> 2.2.0
-Date: Tue, 04 Aug 2026 07:48:44 +0000
-Message-ID: <548310.c5176108383@nixpkgs.nixlore.dev>
-In-Reply-To: <548310@nixpkgs.nixlore.dev>
-References: <548310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dispatcharr: init at 0.28.2
+Date: Tue, 04 Aug 2026 08:16:40 +0000
+Message-ID: <548530.c5176372418@nixpkgs.nixlore.dev>
+In-Reply-To: <548530@nixpkgs.nixlore.dev>
+References: <548530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548310#issuecomment-5176108383
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530#issuecomment-5176372418
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> How have you tested this package? Since it doesn't have a binary to run
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-548310-to-release-26.05 origin/release-26.05
-cd .worktree/backport-548310-to-release-26.05
-git switch --create backport-548310-to-release-26.05
-git cherry-pick -x f91a88e0fc8d711e1a8f5855a238609e06bc09ad
-```
+Added an automated smoke test running `dispatcharr-manage --version`, I plan to follow up this PR with an actual Nixos module to run it as a service after the package is there.
