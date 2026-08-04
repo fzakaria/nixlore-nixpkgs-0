@@ -1,19 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/act: init
-Date: Tue, 04 Aug 2026 07:59:03 +0000
-Message-ID: <549034.rc3710511413@nixpkgs.nixlore.dev>
-In-Reply-To: <549034.rc3710119931@nixpkgs.nixlore.dev>
-References: <549034@nixpkgs.nixlore.dev> <549034.rc3710119931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slock: 1.6 -> 1.7
+Date: Tue, 04 Aug 2026 07:59:12 +0000
+Message-ID: <548974.c5176204969@nixpkgs.nixlore.dev>
+In-Reply-To: <548974@nixpkgs.nixlore.dev>
+References: <548974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549034#discussion_r3710511413
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548974#issuecomment-5176204969
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/act.nix b/nixos/modules/programs/act.nix
+@Qusic wants to merge this PR.
 
-> I do not see the value of such a simple module
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Qusic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Qusic is a maintainer of all touched packages on the master branch.
 
-Is that a Nixpkgs policy, where a module can't be too simple?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
