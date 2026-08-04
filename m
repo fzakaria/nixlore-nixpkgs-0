@@ -1,17 +1,15 @@
-From: "fliiiix" <fliiiix@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seq24: drop
-Date: Tue, 04 Aug 2026 06:08:06 +0000
-Message-ID: <549006.r4851156154@nixpkgs.nixlore.dev>
-In-Reply-To: <549006@nixpkgs.nixlore.dev>
-References: <549006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: 3.6.2.85969 -> 3.6.3.86383
+Date: Tue, 04 Aug 2026 06:10:01 +0000
+Message-ID: <549001.merged.1785823801@nixpkgs.nixlore.dev>
+In-Reply-To: <549001@nixpkgs.nixlore.dev>
+References: <549001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549006#pullrequestreview-4851156154
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549001
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fliiiix <fliiiix@users.noreply.github.com>
+Merged into master as dbf56e90c2225d547fddbda29626ba05241ed35b.
