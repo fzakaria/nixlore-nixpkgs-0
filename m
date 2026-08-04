@@ -1,12 +1,12 @@
 From: "just1602" <just1602@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cqlsh-rs: 0.5.12 -> 0.5.15
-Date: Tue, 04 Aug 2026 02:55:15 +0000
-Message-ID: <548019.r4850173737@nixpkgs.nixlore.dev>
-In-Reply-To: <548019@nixpkgs.nixlore.dev>
-References: <548019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sq: 0.50.0 -> 0.54.1, adopt package
+Date: Tue, 04 Aug 2026 02:59:42 +0000
+Message-ID: <547942.r4850191125@nixpkgs.nixlore.dev>
+In-Reply-To: <547942@nixpkgs.nixlore.dev>
+References: <547942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548019#pullrequestreview-4850173737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547942#pullrequestreview-4850191125
 X-GitHub-Login: just1602
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
