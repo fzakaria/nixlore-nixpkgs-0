@@ -1,43 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "antoineco" <antoineco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stasis: 1.4.0 -> 1.4.1
-Date: Tue, 04 Aug 2026 07:19:24 +0000
-Message-ID: <549047.patch.19764df61d4b@nixpkgs.nixlore.dev>
-In-Reply-To: <549047@nixpkgs.nixlore.dev>
-References: <549047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-stack: distribute the agent skill
+Date: Tue, 04 Aug 2026 07:21:30 +0000
+Message-ID: <548750.rc3710279723@nixpkgs.nixlore.dev>
+In-Reply-To: <548750.patch.50d632607e25@nixpkgs.nixlore.dev>
+References: <548750@nixpkgs.nixlore.dev> <548750.patch.50d632607e25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549047/commits/19764df61d4b0a55379fd0e0ae6087180b2a09c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548750#discussion_r3710279723
+X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stasis/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gh/gh-stack/package.nix b/pkgs/by-name/gh/gh-stack/package.nix
+> @@ -30,6 +30,10 @@ buildGoModule (finalAttrs: {
+>      "-X=github.com/github/gh-stack/cmd.Version=${finalAttrs.version}"
+>    ];
+>  
+> +  postInstall = ''
+> +    install -Dm444 skills/gh-stack/SKILL.md $out/share/gh-stack/skills/gh-stack/SKILL.md
 
-diff --git a/pkgs/by-name/st/stasis/package.nix b/pkgs/by-name/st/stasis/package.nix
-index 9908c6b7dbb3..e51ef74da67d 100644
---- a/pkgs/by-name/st/stasis/package.nix
-+++ b/pkgs/by-name/st/stasis/package.nix
-@@ -11,17 +11,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stasis";
--  version = "1.4.0";
-+  version = "1.4.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "saltnpepper97";
-     repo = "stasis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RwGmOa7wgmuT9WBBGkPCowho33oAy8UBqYb1cgpL2lI=";
-+    hash = "sha256-w+TfwtoEwjVLZu/g9+kpwpIMZo+PZFg77ryd7DIk3Uk=";
-   };
- 
--  cargoHash = "sha256-OHOC9tyvUqkyCpZ9nMYuXgtnZFogzIO2EtjDR4qrLDQ=";
-+  cargoHash = "sha256-DQ7Jir1kwWHiTh3Pso2cSRZNdy38trcu7NmbmlzW3bE=";
- 
-   nativeBuildInputs = [
-     pkg-config
+@iainlane just to make sure everybody's on the same page, the current consensus is to swap `skills/` and `$pname` in the path:
+
+```suggestion
+    install -Dm444 skills/gh-stack/SKILL.md $out/share/skills/gh-stack/gh-stack/SKILL.md
+```
+
+Sorry for the back and forth.
+
+I'm approving as-is regardless because at that point it is all just a suggestion towards a possible future standardization.
