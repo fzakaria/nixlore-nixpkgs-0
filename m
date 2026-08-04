@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bdffont: 0.0.40 -> 0.0.41
-Date: Tue, 04 Aug 2026 12:43:52 +0000
-Message-ID: <549129.patch.c3aa748ee576@nixpkgs.nixlore.dev>
-In-Reply-To: <549129@nixpkgs.nixlore.dev>
-References: <549129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.65 -> 0.0.66
+Date: Tue, 04 Aug 2026 12:49:30 +0000
+Message-ID: <549116.merged.1785847770@nixpkgs.nixlore.dev>
+In-Reply-To: <549116@nixpkgs.nixlore.dev>
+References: <549116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549129/commits/c3aa748ee5760709027b40eee1db011f3d43b186
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549116
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bdffont/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bdffont/default.nix b/pkgs/development/python-modules/bdffont/default.nix
-index ac47b3c235c9..1e9bf986991f 100644
---- a/pkgs/development/python-modules/bdffont/default.nix
-+++ b/pkgs/development/python-modules/bdffont/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "bdffont";
--  version = "0.0.40";
-+  version = "0.0.41";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TakWolf";
-     repo = "bdffont";
-     tag = finalAttrs.version;
--    hash = "sha256-gIdnkHA0TWOOgQv3BNl9lf0KKkdLSa9PeQJhf99fsGo=";
-+    hash = "sha256-Dwma4KvHFJd1DsdB2fAbfRipZJWkY0tjlSzgaCVD58o=";
-   };
- 
-   build-system = [ uv-build ];
+Merged into staging-nixos as aa0959c3c5ee7b2aef9e0b7704c278c658b5fd63.
