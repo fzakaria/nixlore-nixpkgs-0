@@ -1,45 +1,42 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.568.1 -> 2.568.2
-Date: Wed, 05 Aug 2026 16:34:48 +0000
-Message-ID: <549585.patch.a5d20bef5642@nixpkgs.nixlore.dev>
-In-Reply-To: <549585@nixpkgs.nixlore.dev>
-References: <549585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plezy: 2.11.0 -> 2.12.1
+Date: Wed, 05 Aug 2026 16:34:55 +0000
+Message-ID: <549580.c5194538222@nixpkgs.nixlore.dev>
+In-Reply-To: <549580@nixpkgs.nixlore.dev>
+References: <549580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549585/commits/a5d20bef56422da975128af906f254cdf81f94ec
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549580#issuecomment-5194538222
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes following CVEs:
+## :white_check_mark: `nixpkgs-review` result
 
-  * CVE-2026-70426
-  * CVE-2026-70427
-  * CVE-2026-70428
-  * CVE-2026-70429
-  * CVE-2026-70430
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
+Command: `nixpkgs-review pr 549580`
+Commit: [`4417f57d94eacee9553d29b383b4a9d02a27e89e`](https://github.com/NixOS/nixpkgs/commit/4417f57d94eacee9553d29b383b4a9d02a27e89e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4417f57d94eacee9553d29b383b4a9d02a27e89e..pull/549580/head))
+Merge: [`a47a7dee9c30fc8b02913ca4911942878ddb467a`](https://github.com/NixOS/nixpkgs/commit/a47a7dee9c30fc8b02913ca4911942878ddb467a)
+
+Triggered by @BatteredBunny (52951851)
+Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/31025201372/attempts/1
+
 ---
- pkgs/by-name/je/jenkins/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/je/jenkins/package.nix b/pkgs/by-name/je/jenkins/package.nix
-index 46338c62722f..fd2039199db9 100644
---- a/pkgs/by-name/je/jenkins/package.nix
-+++ b/pkgs/by-name/je/jenkins/package.nix
-@@ -18,11 +18,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "jenkins";
--  version = "2.568.1";
-+  version = "2.568.2";
- 
-   src = fetchurl {
-     url = "https://get.jenkins.io/war-stable/${finalAttrs.version}/jenkins.war";
--    hash = "sha256-WPJPOWX773cIYp++FY1RvxOP/Vd8rbyGtGNn6K0L64M=";
-+    hash = "sha256-m7srMp5Scwun3s0aehCVmH9iUOx2H7IRV9uyy80e9ZA=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+- plezy
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- plezy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- plezy
