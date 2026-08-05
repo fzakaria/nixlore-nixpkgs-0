@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: Set HOME for unprivileged daemon
-Date: Wed, 05 Aug 2026 06:23:52 +0000
-Message-ID: <549175.merged.1785911032@nixpkgs.nixlore.dev>
-In-Reply-To: <549175@nixpkgs.nixlore.dev>
-References: <549175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "linux: add MODULE_DECOMPRESS to common-config.nix"
+Date: Wed, 05 Aug 2026 06:26:19 +0000
+Message-ID: <549398.c5188339175@nixpkgs.nixlore.dev>
+In-Reply-To: <549398@nixpkgs.nixlore.dev>
+References: <549398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549175
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549398#issuecomment-5188339175
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffb96fed299d40b1bb0814cf4b60027d1e89fc02.
+That grep doesn't account for the packages that are performing module compression on their own in their Makefiles (for example), right?
