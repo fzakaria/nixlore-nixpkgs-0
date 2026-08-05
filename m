@@ -1,15 +1,26 @@
-From: "Ink-Sakura" <Ink-Sakura@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blender: it shows "CUDA nvcc compiler not found. Install CUDA toolkit in default location" when it switches to render mode in viewport.
-Date: Wed, 05 Aug 2026 06:05:58 +0000
-Message-ID: <549185.c5188191854@nixpkgs.nixlore.dev>
-In-Reply-To: <549185@nixpkgs.nixlore.dev>
-References: <549185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-cpp: 1.8.7 -> 1.9.2
+Date: Wed, 05 Aug 2026 06:06:20 +0000
+Message-ID: <549296.c5188194452@nixpkgs.nixlore.dev>
+In-Reply-To: <549296@nixpkgs.nixlore.dev>
+References: <549296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549185#issuecomment-5188191854
-X-GitHub-Login: Ink-Sakura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549296#issuecomment-5188194452
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Metadata after updating and an extra screenshot are added. This issue is still the same on the most recent e72e4f2. QwQ
+tested ok on amd64
+
+```[00:00:00.000 --> 00:00:02.580]   (upbeat music)
+[00:00:18.840 --> 00:00:22.680]   ♪ There are no strangers to love ♪
+[00:00:22.680 --> 00:00:26.920]   ♪ You know the rules and so do I ♪
+[00:00:26.920 --> 00:00:31.080]   ♪ I feel commitments while I'm taking off ♪
+[00:00:31.080 --> 00:00:35.060]   ♪ You wouldn't get this wrong any other guy ♪
+[00:00:35.060 --> 00:00:40.240]   ♪ I just wanna tell you how I feel ♪
+[00:00:40.240 --> 00:00:42.960]   ♪ Gotta make you understand ♪
+[00:00:42.960 --> 00:00:45.060]   ♪ If I'm gonna give you up ♪
+[00:00:45.060 --> 00:00:47.260]   ♪ If I'm gonna let you down ♪
+```
