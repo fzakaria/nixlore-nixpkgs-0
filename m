@@ -1,50 +1,30 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.221 -> 2.1.222
-Date: Wed, 05 Aug 2026 05:49:56 +0000
-Message-ID: <549397.c5188072962@nixpkgs.nixlore.dev>
-In-Reply-To: <549397@nixpkgs.nixlore.dev>
-References: <549397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerofs: 2.1.1 -> 2.2.1
+Date: Wed, 05 Aug 2026 05:53:32 +0000
+Message-ID: <549278.c5188098756@nixpkgs.nixlore.dev>
+In-Reply-To: <549278@nixpkgs.nixlore.dev>
+References: <549278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549397#issuecomment-5188072962
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549278#issuecomment-5188098756
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@lblasc wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: lblasc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lblasc is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 549397`
-Commit: [`0a667e40736c67d33da37c76b62bd7c3aa6b9843`](https://github.com/NixOS/nixpkgs/commit/0a667e40736c67d33da37c76b62bd7c3aa6b9843) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a667e40736c67d33da37c76b62bd7c3aa6b9843..pull/549397/head))
-Merge: [`197099d0407615e52a75a9158e038578a19b4370`](https://github.com/NixOS/nixpkgs/commit/197099d0407615e52a75a9158e038578a19b4370)
-
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/30979105768/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
