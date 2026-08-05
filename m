@@ -1,15 +1,24 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx-sso: 0.27.7 -> 0.27.8
-Date: Wed, 05 Aug 2026 10:15:43 +0000
-Message-ID: <549370.merged.1785924943@nixpkgs.nixlore.dev>
-In-Reply-To: <549370@nixpkgs.nixlore.dev>
-References: <549370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nginx-sso: 0.27.7 -> 0.27.8
+Date: Wed, 05 Aug 2026 10:16:14 +0000
+Message-ID: <549481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549370
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549481
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa7614e13b1371a28361b1c6f952aac77bd51982.
+Bot-based backport to `release-26.05`, triggered by a label in #549370.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549481
+base-commit: 33ad6320f86e6ae21117f02b3a77f492e90427cd
