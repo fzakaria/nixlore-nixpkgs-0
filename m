@@ -1,15 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libbass: update instructions, libbassmidi: 2.4.15.3 -> 2.4.16
-Date: Wed, 05 Aug 2026 11:39:34 +0000
-Message-ID: <548284.c5191250393@nixpkgs.nixlore.dev>
-In-Reply-To: <548284@nixpkgs.nixlore.dev>
-References: <548284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Enable strictDeps and __structuredAttrs on various packages
+Date: Wed, 05 Aug 2026 11:59:15 +0000
+Message-ID: <548300.r4864096873@nixpkgs.nixlore.dev>
+In-Reply-To: <548300@nixpkgs.nixlore.dev>
+References: <548300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548284#issuecomment-5191250393
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548300#pullrequestreview-4864096873
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we can benefit from adding an update script.
+Approved.
+
+Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
