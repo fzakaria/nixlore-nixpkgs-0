@@ -1,19 +1,36 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.nlua: keep the full shebang
-Date: Wed, 05 Aug 2026 16:37:24 +0000
-Message-ID: <549290.r4866659806@nixpkgs.nixlore.dev>
-In-Reply-To: <549290@nixpkgs.nixlore.dev>
-References: <549290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.10.0, add pyinfra-testing
+Date: Wed, 05 Aug 2026 16:39:29 +0000
+Message-ID: <549338.c5194584011@nixpkgs.nixlore.dev>
+In-Reply-To: <549338@nixpkgs.nixlore.dev>
+References: <549338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549290#pullrequestreview-4866659806
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#issuecomment-5194584011
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
+Command: `nixpkgs-review pr 549338`
+Commit: `8ff1960f9853ecd2a18bce885a6c342667a174eb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- pyinfra
+- pyinfra.dist
+- python313Packages.pyinfra
+- python313Packages.pyinfra-testing
+- python313Packages.pyinfra-testing.dist
+- python313Packages.pyinfra.dist
+- python314Packages.pyinfra
+- python314Packages.pyinfra-testing
+- python314Packages.pyinfra-testing.dist
+- python314Packages.pyinfra.dist
