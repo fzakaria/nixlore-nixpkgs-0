@@ -1,62 +1,15 @@
-From: "Trevor Opiyo" <trevoropiyo@trevoropiyo.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] herdr: update-herdr-to-80
-Date: Wed, 05 Aug 2026 06:54:27 +0000
-Message-ID: <549413.patch.d91fafaf1df3@nixpkgs.nixlore.dev>
-In-Reply-To: <549413@nixpkgs.nixlore.dev>
-References: <549413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] unicode-*: update license
+Date: Wed, 05 Aug 2026 06:54:46 +0000
+Message-ID: <549138.merged.1785912886@nixpkgs.nixlore.dev>
+In-Reply-To: <549138@nixpkgs.nixlore.dev>
+References: <549138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549413/commits/d91fafaf1df342bce793608f5bc7dc1038c9b3fa
-X-GitHub-Login: motheki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549138
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/herdr/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/he/herdr/package.nix b/pkgs/by-name/he/herdr/package.nix
-index 8f5c12c9d8d5..6ce52059ca22 100644
---- a/pkgs/by-name/he/herdr/package.nix
-+++ b/pkgs/by-name/he/herdr/package.nix
-@@ -12,7 +12,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "herdr";
--  version = "0.7.5";
-+  version = "0.8.0";
- 
-   __structuredAttrs = true;
- 
-@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "herdrdev";
-     repo = "herdr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3BA8eredGku+vsL2Af7sUf43QiArR5XTHNrI+X11vFM=";
-+    hash = "sha256-empFQ+hrnCh2JhOzQRWSCLV0YoZC3DXW3bY6k8YuJjk=";
-   };
- 
--  cargoHash = "sha256-lWnc0Ka0hp7bbm+dkKKj22Dbk+Cwrld86romXs3lzBs=";
-+  cargoHash = "sha256-E1lBgpTFZwNjeALeg/atwbDFL/XQbUnvCdX7ohbAHAc=";
- 
-   zigDeps = zig_0_15.fetchDeps {
-     inherit (finalAttrs) pname version;
-@@ -56,7 +56,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
- 
-   postInstall = ''
--    install -Dm444 SKILL.md -t $out/share/herdr/skills/herdr
-+    install -Dm444 skills/herdr/SKILL.md -t $out/share/herdr/skills/herdr
-   ''
-   + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd herdr \
-@@ -79,7 +79,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Agent multiplexer that lives in your terminal";
-     homepage = "https://herdr.dev";
-     changelog = "https://github.com/herdrdev/herdr/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.agpl3Plus;
-+    license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       kevinpita
-       faukah
+Merged into master as 0eb40845230d8142e4def0a4e3b71ffc14becdef.
