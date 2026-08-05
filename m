@@ -1,55 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.solaredge-web: 0.2.0 -> 0.3.0
-Date: Wed, 05 Aug 2026 17:38:01 +0000
-Message-ID: <549606.patch.9a78990ae7f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.tuya-device-sharing-sdk: 0.2.13 -> 0.2.14
+Date: Wed, 05 Aug 2026 17:38:02 +0000
+Message-ID: <549606.patch.fe65b3883311@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/9a78990ae7f784f3138ec7f800f2fe0233b5c908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/fe65b38833110d753ec42765092e7580c6516f64
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Solarlibs/solaredge-web/releases/tag/v0.3.0
+https://github.com/tuya/tuya-device-sharing-sdk/releases/tag/0.2.14
 ---
- pkgs/development/python-modules/solaredge-web/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/tuya-device-sharing-sdk/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/solaredge-web/default.nix b/pkgs/development/python-modules/solaredge-web/default.nix
-index 9bddf00e7cdb..96451018d3f1 100644
---- a/pkgs/development/python-modules/solaredge-web/default.nix
-+++ b/pkgs/development/python-modules/solaredge-web/default.nix
-@@ -3,20 +3,21 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   lib,
-+  pytest-asyncio,
-   pytestCheckHook,
-   setuptools,
- }:
+diff --git a/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix b/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
+index b06eb8ba7dd5..7f1df546ce54 100644
+--- a/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
++++ b/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
+@@ -10,14 +10,14 @@
  
- buildPythonPackage rec {
-   pname = "solaredge-web";
--  version = "0.2.0";
-+  version = "0.3.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "tuya-device-sharing-sdk";
+-  version = "0.2.13";
++  version = "0.2.14";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Solarlibs";
-     repo = "solaredge-web";
-     tag = "v${version}";
--    hash = "sha256-bONCD7dE8U0Y55UuQ0VYQE5r/q7ihtki33ZkPssiIJ4=";
-+    hash = "sha256-ptvONjdNBgdFWgxV2cRyfpa3rdvHjgTndhbmDzOfUZA=";
+     owner = "tuya";
+     repo = "tuya-device-sharing-sdk";
+     tag = finalAttrs.version;
+-    hash = "sha256-eeAm223Qt9/TYE0BSLJKFdeZY9egq23kIiiYb0F1Rh0=";
++    hash = "sha256-RiLSA8TQRAnnJVxAbPQd/BhINh8AQfdxLOM2EfQAwu4=";
    };
  
    build-system = [ setuptools ];
-@@ -28,6 +29,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "solaredge_web" ];
- 
-   nativeCheckInputs = [
-+    pytest-asyncio
-     pytestCheckHook
-   ];
- 
