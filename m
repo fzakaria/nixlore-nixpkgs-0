@@ -1,27 +1,22 @@
-From: "ulic75" <ulic75@users.noreply.github.com>
+From: "RafaelKr" <RafaelKr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
-Date: Wed, 05 Aug 2026 14:31:57 +0000
-Message-ID: <490985.rc3721431169@nixpkgs.nixlore.dev>
-In-Reply-To: <490985.patch.716e8be9571e@nixpkgs.nixlore.dev>
-References: <490985@nixpkgs.nixlore.dev> <490985.patch.716e8be9571e@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2026 14:51:16 +0000
+Message-ID: <490985.c5193341259@nixpkgs.nixlore.dev>
+In-Reply-To: <490985@nixpkgs.nixlore.dev>
+References: <490985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#discussion_r3721431169
-X-GitHub-Login: ulic75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#issuecomment-5193341259
+X-GitHub-Login: RafaelKr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-> @@ -1,168 +1,668 @@
-> [...]
-> +                  default = cfg.routing.file;
-> +                  defaultText = literalExpression "cfg.routing.file";
-> +                  description = "Load dynamic configuration from one or more .yml or .toml files in a directory";
-> +                };
-> +                directory = mkOption {
-> +                  default = cfg.routing.dir;
-> +                  defaultText = literalExpression "cfg.routing.dir";
-> +                  description = "Load dynamic configuration from a file.";
+@ulic75 I'm not sure if this PR is in a good state for review.
+@jackrosenberg and @SigmaSquadron asked @TheRealGramdalf to drop his commits, which didn't happen yet.
 
-Is this description flip flopped with the file description above?
+You could review the changes up until 162b5d33ca93eb2b4f9656ef96c2c24908a170bb: https://github.com/NixOS/nixpkgs/compare/3836cc44c259f27c5e3fc15e3e9aa9585a555334%5E...162b5d33ca93eb2b4f9656ef96c2c24908a170bb
+
+If you're very invested you might also like to check my previous comment. But I understand if you don’t have time for that 😆
+
+Edit: jackrosenberg just dropped the commits.
