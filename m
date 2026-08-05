@@ -1,21 +1,30 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "ci/github-script/get-pr-commit-details: output file list for merge commits"
-Date: Wed, 05 Aug 2026 21:36:37 +0000
-Message-ID: <549680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "ci/github-script/get-pr-commit-details: output file list for merge commits"
+Date: Wed, 05 Aug 2026 21:36:38 +0000
+Message-ID: <549680.patch.03bf53cdb59f@nixpkgs.nixlore.dev>
+In-Reply-To: <549680@nixpkgs.nixlore.dev>
+References: <549680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549680/commits/03bf53cdb59fa574088c106cc359fc07802664b4
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts NixOS/nixpkgs#548277
-
-Merge commits can show as changing files that weren't manually edited. See e.g. `git show -m --stat 752e10e708481f7b954d8003460a82a2e557d3a6`, which came from PR #540153 (which did not edit the github-teams file). That one caused a false positive, reported at https://github.com/NixOS/nixpkgs/pull/549606#issuecomment-5195819534 and https://github.com/NixOS/nixpkgs/pull/509418#issuecomment-5195824442.
-
-Since this wasn't really needed, remove it.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549680
-base-commit: b15477f00dcc4053606e1fdee5639502f86c6e1e
+ ci/github-script/get-pr-commit-details.js | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/ci/github-script/get-pr-commit-details.js b/ci/github-script/get-pr-commit-details.js
+index 097e14db7047..00c1211de95d 100644
+--- a/ci/github-script/get-pr-commit-details.js
++++ b/ci/github-script/get-pr-commit-details.js
+@@ -84,7 +84,6 @@ async function getCommitDetailsForPR({ core, pr, repoPath }) {
+             'log',
+             '--format=%s\t%aN\t%aE\t%cN\t%cE',
+             '--name-only',
+-            '-m',
+             '-1',
+             sha,
+           ],
