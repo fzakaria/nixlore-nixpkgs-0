@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.pyhomee: 1.4.2 -> 1.4.3
-Date: Wed, 05 Aug 2026 17:37:45 +0000
-Message-ID: <549606.patch.64178ec03fe1@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.pyintesishome: 1.8.8 -> 2.2.0
+Date: Wed, 05 Aug 2026 17:37:46 +0000
+Message-ID: <549606.patch.fec5d8109c4c@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/64178ec03fe11735535233ef6999ad410664a7bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/fec5d8109c4c6a44c2eeea7de3d28193428b17b8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Taraman17/pyHomee/releases/tag/v1.4.3
+https://github.com/jnimmo/pyIntesisHome/releases/tag/v2.2.0
 ---
- pkgs/development/python-modules/pyhomee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyintesishome/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhomee/default.nix b/pkgs/development/python-modules/pyhomee/default.nix
-index e445ca1c52b2..fe11fd1eff9f 100644
---- a/pkgs/development/python-modules/pyhomee/default.nix
-+++ b/pkgs/development/python-modules/pyhomee/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/pyintesishome/default.nix b/pkgs/development/python-modules/pyintesishome/default.nix
+index 6e1efec2efaf..07a7487b60b1 100644
+--- a/pkgs/development/python-modules/pyintesishome/default.nix
++++ b/pkgs/development/python-modules/pyintesishome/default.nix
+@@ -8,14 +8,14 @@
  
- buildPythonPackage rec {
-   pname = "pyhomee";
--  version = "1.4.2";
-+  version = "1.4.3";
+ buildPythonPackage (finalAttrs: {
+   pname = "pyintesishome";
+-  version = "1.8.8";
++  version = "2.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Taraman17";
-     repo = "pyHomee";
-     tag = "v${version}";
--    hash = "sha256-9oXMDvYN43qNbzNlbkEjBekmmRyHIOKgYUXpI2W3jdo=";
-+    hash = "sha256-wNVZySZMrA+doA3mYF+3Ydqf0nUAmnkfLYg0EEmmukA=";
+     owner = "jnimmo";
+     repo = "pyIntesisHome";
+-    tag = finalAttrs.version;
+-    hash = "sha256-wB4rrguafKEzAVYRTKQQTG4Z48obWrigLHbeGdoNQrQ=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-eTOamGfZEkQixJ9x/3R4ZGeHiHq7fFpTDgR7BWGUGfA=";
    };
  
    build-system = [ setuptools ];
