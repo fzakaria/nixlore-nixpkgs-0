@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: 8.8.1 -> 8.10.0
-Date: Wed, 05 Aug 2026 18:07:06 +0000
-Message-ID: <549414.c5195482308@nixpkgs.nixlore.dev>
-In-Reply-To: <549414@nixpkgs.nixlore.dev>
-References: <549414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] source-meta-json-schema: 16.3.0 -> 16.5.0
+Date: Wed, 05 Aug 2026 18:07:35 +0000
+Message-ID: <549245.merged.1785953255@nixpkgs.nixlore.dev>
+In-Reply-To: <549245@nixpkgs.nixlore.dev>
+References: <549245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549414#issuecomment-5195482308
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549245
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to skip tests tagged with `defrag` as they require the custom jemalloc, which we don't build by default. See #549488.
+Merged into master as 9e57802f3e12163dde815353165ae89e14a585f0.
