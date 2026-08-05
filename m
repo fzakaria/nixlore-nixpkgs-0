@@ -1,15 +1,44 @@
-From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_anki_25.09.4_=E2=86=92_26.05?=
-Date: Wed, 05 Aug 2026 21:23:02 +0000
-Message-ID: <545408.closed.1785964982@nixpkgs.nixlore.dev>
-In-Reply-To: <545408@nixpkgs.nixlore.dev>
-References: <545408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli: wrap in an FHS environment to fix the embedded bun
+Date: Wed, 05 Aug 2026 22:59:55 +0000
+Message-ID: <545426.c5198361531@nixpkgs.nixlore.dev>
+In-Reply-To: <545426@nixpkgs.nixlore.dev>
+References: <545426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545408
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545426#issuecomment-5198361531
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545426`
+Commit: `54db79781acdb80ec39c8e315966e3504b58c94f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kiro-cli
+- kiro-cli-unwrapped
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kiro-cli
+- kiro-cli-unwrapped
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- kiro-cli
+- kiro-cli-unwrapped
