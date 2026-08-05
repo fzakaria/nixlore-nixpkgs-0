@@ -1,44 +1,51 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-resolver_5: 5.7.7 -> 5.7.8
-Date: Wed, 05 Aug 2026 12:05:27 +0000
-Message-ID: <549476.c5191493680@nixpkgs.nixlore.dev>
-In-Reply-To: <549476@nixpkgs.nixlore.dev>
-References: <549476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fmi-reference-fmus: 0.0.39 -> 0.0.40
+Date: Wed, 05 Aug 2026 12:05:53 +0000
+Message-ID: <549512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549476#issuecomment-5191493680
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549512
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+0.0.40 removes build support for FMI version 1 and removes the previously vendored fmusim executable, which we no longer need to disable.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+https://github.com/modelica/Reference-FMUs/releases/tag/v0.0.40
 
-Command: `nixpkgs-review pr 549476`
-Commit: [`8c959a094409778e16da9c431f57dcffa0d05784`](https://github.com/NixOS/nixpkgs/commit/8c959a094409778e16da9c431f57dcffa0d05784) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c959a094409778e16da9c431f57dcffa0d05784..pull/549476/head))
-Merge: [`34e5fb85108de7ec85c7a916d4bde63c8e99acf6`](https://github.com/NixOS/nixpkgs/commit/34e5fb85108de7ec85c7a916d4bde63c8e99acf6)
+## Things done
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31003767630/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- knot-resolver_5
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- knot-resolver_5
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- knot-resolver_5
+GitHub: https://github.com/NixOS/nixpkgs/pull/549512
+base-commit: 18ea9296808884b1ebc4cd558decf2baf087f531
