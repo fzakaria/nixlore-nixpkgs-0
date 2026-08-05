@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] vimPlugins.codecompanion-nvim: 19.21.0 -> 19.22.0
-Date: Wed, 05 Aug 2026 17:35:09 +0000
-Message-ID: <549605.patch.68c029826025@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] vimPlugins.atroui: 4.0.0 -> 4.0.1
+Date: Wed, 05 Aug 2026 17:35:10 +0000
+Message-ID: <549605.patch.086f216b9525@nixpkgs.nixlore.dev>
 In-Reply-To: <549605@nixpkgs.nixlore.dev>
 References: <549605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549605/commits/68c029826025fa9f3e6b35f698b81ca427fecfce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549605/commits/086f216b9525a55c2999d094d29c17c797c36583
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 4645076ee253..092bab9cd832 100644
+index 092bab9cd832..2f97e994c329 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -3596,12 +3596,12 @@ final: prev: {
+@@ -1106,12 +1106,12 @@ final: prev: {
  
-   codecompanion-nvim = buildVimPlugin {
-     pname = "codecompanion.nvim";
--    version = "19.21.0";
-+    version = "19.22.0";
+   astroui = buildVimPlugin {
+     pname = "astroui";
+-    version = "4.0.0";
++    version = "4.0.1";
      src = fetchFromGitHub {
-       owner = "olimorris";
-       repo = "codecompanion.nvim";
--      tag = "v19.21.0";
--      hash = "sha256-+9VRCA1B9AUfjN8ht2Xer82SVNI9woXL6VzYW3lhC20=";
-+      tag = "v19.22.0";
-+      hash = "sha256-JYxW59FelB2vvC0Yr7eV2vqKeIIUzPs79ohmgVRc91Q=";
+       owner = "AstroNvim";
+       repo = "astroui";
+-      tag = "v4.0.0";
+-      hash = "sha256-290PxuIz8Pc1UWz6Huy0ZQH1CxGeoqN5x2U+VDCRBJc=";
++      tag = "v4.0.1";
++      hash = "sha256-9QU4eSd+6CtR8IhVFEp37L8M226iES8CAMkpxh6ThYQ=";
      };
-     meta.homepage = "https://github.com/olimorris/codecompanion.nvim/";
-     meta.license = getLicenseFromSpdxId "Apache-2.0";
+     meta.homepage = "https://github.com/AstroNvim/astroui/";
+     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
