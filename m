@@ -1,110 +1,71 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.wheelMetadataVersionPatchHook: init
-Date: Wed, 05 Aug 2026 00:14:33 +0000
-Message-ID: <549344.patch.8b158c318252@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.wheelMetadataVersionPatchHook: use packaging.Version check
+Date: Wed, 05 Aug 2026 00:14:34 +0000
+Message-ID: <549344.patch.d7fe69502cb6@nixpkgs.nixlore.dev>
 In-Reply-To: <549344@nixpkgs.nixlore.dev>
 References: <549344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549344/commits/8b158c318252c8d97de3ecf3c59576b1fc3d2278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549344/commits/d7fe69502cb6a8a633f2d48345a42309aba88401
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/python/hooks/default.nix     | 13 ++++
- .../wheel-metadata-version-patch-hook.sh      | 60 +++++++++++++++++++
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/interpreters/python/hooks/wheel-metadata-version-patch-hook.sh
+ .../interpreters/python/hooks/default.nix      |  6 +++++-
+ .../hooks/wheel-metadata-version-patch-hook.sh | 18 ++++++++++++++----
+ 2 files changed, 19 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index 4982332e88d1..3dbd56db7e4e 100644
+index 3dbd56db7e4e..6f2e21d0078f 100644
 --- a/pkgs/development/interpreters/python/hooks/default.nix
 +++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -505,6 +505,19 @@ in
-     ) { }
-   );
- 
-+  wheelMetadataVersionPatchHook = callPackage (
-+    { makePythonHook }:
-+    makePythonHook {
-+      name = "wheel-metadata-version-patch-hook.sh";
-+      substitutions = {
-+        inherit pythonInterpreter pythonSitePackages wheel;
-+      };
-+      meta = {
-+        maintainers = [ lib.maintainers.dotlambda ];
-+      };
-+    } ./wheel-metadata-version-patch-hook.sh
-+  ) { };
-+
-   wheelUnpackHook = callPackage (
-     { makePythonHook, wheel }:
+@@ -510,7 +510,11 @@ in
      makePythonHook {
+       name = "wheel-metadata-version-patch-hook.sh";
+       substitutions = {
+-        inherit pythonInterpreter pythonSitePackages wheel;
++        inherit pythonSitePackages wheel;
++        pythonInterpreter =
++          (pythonOnBuildForHost.withPackages (ps: [
++            ps.packaging
++          ])).interpreter;
+       };
+       meta = {
+         maintainers = [ lib.maintainers.dotlambda ];
 diff --git a/pkgs/development/interpreters/python/hooks/wheel-metadata-version-patch-hook.sh b/pkgs/development/interpreters/python/hooks/wheel-metadata-version-patch-hook.sh
-new file mode 100644
-index 000000000000..b5bc5e3b5314
---- /dev/null
+index b5bc5e3b5314..17d32b20ca9e 100644
+--- a/pkgs/development/interpreters/python/hooks/wheel-metadata-version-patch-hook.sh
 +++ b/pkgs/development/interpreters/python/hooks/wheel-metadata-version-patch-hook.sh
-@@ -0,0 +1,60 @@
-+# Setup hook for patching version metadata of python packages.
-+# mostly following `python-relax-deps-hook` implementation
-+# shellcheck shell=bash
-+
-+echo "Sourcing wheel-metadata-version-patch-hook.sh"
-+
-+_patchMetadataVersion() {
-+    local -r metadata_file="$1"
-+
-+    if [[ ! -f "$metadata_file" ]]; then
-+        echo "Error: Metadata file not found at '$metadata_file'"
-+        return 1
-+    fi
-+
-+    if grep -q "^Version: $version" "$metadata_file"; then
-+        echo "Error: The version already matches the derivation's version. Remove this hook"
-+        return 1
-+    fi
-+
-+    if grep -q "^Version:" "$metadata_file"; then
-+        sed -i -E "s/^(Version:).*/\1 $version/" "$metadata_file"
-+    else
+@@ -12,16 +12,26 @@ _patchMetadataVersion() {
+         return 1
+     fi
+ 
+-    if grep -q "^Version: $version" "$metadata_file"; then
+-        echo "Error: The version already matches the derivation's version. Remove this hook"
++    if ! grep -q "^Version:" "$metadata_file"; then
 +        echo "Error: No patchable version specification found"
-+    fi
-+}
+         return 1
+     fi
+ 
+-    if grep -q "^Version:" "$metadata_file"; then
++    local -r current_version=$(grep -P "^Version:" "$metadata_file" | cut -d ' ' -f 2-)
 +
-+wheelMatadataVersionPatchPhase() {
-+    pushd dist
++    if PYTHONPATH="@wheel@/@pythonSitePackages@:$PYTHONPATH" @pythonInterpreter@ -c "
++      from packaging.version import Version
++      import sys
 +
-+    local -r unpack_dir="unpacked"
-+    local -r metadata_file="$unpack_dir/*/*.dist-info/METADATA"
++      sys.exit(Version(sys.argv[1]) == Version(sys.argv[2]))
++    " "$current_version" "$version"; then
+         sed -i -E "s/^(Version:).*/\1 $version/" "$metadata_file"
+     else
+-        echo "Error: No patchable version specification found"
++        echo "Error: The version already matches the derivation's version. Remove wheelMetadataVersionPatchHook"
++        return 1
+     fi
 +
-+    # We generally shouldn't have multiple wheel files, but let's be safer here
-+    for wheel in *".whl"; do
-+
-+        PYTHONPATH="@wheel@/@pythonSitePackages@:$PYTHONPATH" \
-+            @pythonInterpreter@ -m wheel unpack --dest "$unpack_dir" "$wheel"
-+        rm -rf "$wheel"
-+
-+        # Using no quotes on purpose since we need to expand the glob from `$metadata_file`
-+        # shellcheck disable=SC2086
-+        _patchMetadataVersion $metadata_file
-+
-+        if (("${NIX_DEBUG:-0}" >= 1)); then
-+            echo "resulting METADATA for '$wheel':"
-+            # shellcheck disable=SC2086
-+            cat $metadata_file
-+        fi
-+
-+        PYTHONPATH="@wheel@/@pythonSitePackages@:$PYTHONPATH" \
-+            @pythonInterpreter@ -m wheel pack "$unpack_dir/"*
-+    done
-+
-+    # Remove the folder since it will otherwise be in the dist output.
-+    rm -rf "$unpack_dir"
-+
-+    popd
-+}
-+
-+postBuild+=" wheelMatadataVersionPatchPhase"
++    sed -i -E "s/^(Version:).*/\1 $version/" "$metadata_file"
+ }
+ 
+ wheelMatadataVersionPatchPhase() {
