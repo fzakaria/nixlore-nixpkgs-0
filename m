@@ -1,93 +1,116 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] authenticodeCheckHook: init
-Date: Wed, 05 Aug 2026 02:31:58 +0000
-Message-ID: <549373.patch.49b0b89ecc65@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] mkSignedPackages: init
+Date: Wed, 05 Aug 2026 02:31:59 +0000
+Message-ID: <549373.patch.4bb9adb77c3e@nixpkgs.nixlore.dev>
 In-Reply-To: <549373@nixpkgs.nixlore.dev>
 References: <549373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549373/commits/49b0b89ecc653f0bf1e5dd8d36b5606c9ce335a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549373/commits/4bb9adb77c3efc84257202a4f7a9a7bf2bc053c4
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../au/authenticodeCheckHook/package.nix      | 19 +++++++++
- .../au/authenticodeCheckHook/setup-hook.bash  | 41 +++++++++++++++++++
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/au/authenticodeCheckHook/package.nix
- create mode 100644 pkgs/by-name/au/authenticodeCheckHook/setup-hook.bash
+ ci/OWNERS                                    |  1 +
+ pkgs/misc/signed-packages/by-name/.gitignore |  0
+ pkgs/misc/signed-packages/default.nix        | 62 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 4 files changed, 65 insertions(+)
+ create mode 100644 pkgs/misc/signed-packages/by-name/.gitignore
+ create mode 100644 pkgs/misc/signed-packages/default.nix
 
-diff --git a/pkgs/by-name/au/authenticodeCheckHook/package.nix b/pkgs/by-name/au/authenticodeCheckHook/package.nix
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 573f7604ea0f..88787ed8a6e9 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -531,3 +531,4 @@ pkgs/by-name/wa/warp-terminal/  @emilytrau @imadnyc @4evy @johnrtitor
+ 
+ # Boot security
+ /pkgs/by-name/au/autopen    @NixOS/boot-security
++/pkgs/misc/signed-packages  @NixOS/boot-security
+diff --git a/pkgs/misc/signed-packages/by-name/.gitignore b/pkgs/misc/signed-packages/by-name/.gitignore
 new file mode 100644
-index 000000000000..caf2a3ba2fad
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/misc/signed-packages/default.nix b/pkgs/misc/signed-packages/default.nix
+new file mode 100644
+index 000000000000..248eb703d948
 --- /dev/null
-+++ b/pkgs/by-name/au/authenticodeCheckHook/package.nix
-@@ -0,0 +1,19 @@
++++ b/pkgs/misc/signed-packages/default.nix
+@@ -0,0 +1,62 @@
++let
++  autoCalledPackages = import ../../top-level/by-name-overlay.nix ./by-name;
++in
++
 +{
 +  lib,
-+  makeSetupHook,
-+  pesign,
++  newScope,
 +}:
 +
-+makeSetupHook {
-+  name = "authenticode-check-hook";
++{
++  uefiSigningKey,
++  uefiCertificate,
++}:
 +
-+  substitutions = {
-+    pesigcheck = lib.getExe' pesign "pesigcheck";
-+  };
++let
++  inherit (lib)
++    extends
++    functionArgs
++    isFunction
++    makeScope
++    setFunctionArgs
++    ;
++in
 +
-+  meta = {
-+    description = "Setup hook for verifying Authenticode signatures";
-+    inherit (pesign.meta) platforms;
-+    teams = [ lib.teams.boot-security ];
-+  };
-+} ./setup-hook.bash
-diff --git a/pkgs/by-name/au/authenticodeCheckHook/setup-hook.bash b/pkgs/by-name/au/authenticodeCheckHook/setup-hook.bash
-new file mode 100644
-index 000000000000..ea333f89b2cc
---- /dev/null
-+++ b/pkgs/by-name/au/authenticodeCheckHook/setup-hook.bash
-@@ -0,0 +1,41 @@
-+isPE() {
-+  local fd
-+  local magic
-+  exec {fd}< "$1"
-+  LANG=C read -r -n 2 -u "$fd" magic
-+  exec {fd}<&-
-+  if [[ $magic == MZ ]]; then
-+    # Let’s just assume this isn’t a DOS executable…
-+    return 0
-+  else
-+    return 1
-+  fi
-+}
++makeScope newScope (
++  self:
++  let
++    # This allows packages in this scope to take `uefiSigningKey` as an
++    # argument without leaking it outside of the scope.
++    withSigningKey =
++      fn:
++      let
++        f = if isFunction fn then fn else import fn;
++        fArgs = functionArgs f;
++      in
++      if fArgs ? uefiSigningKey then
++        setFunctionArgs (args: f (args // { inherit uefiSigningKey; })) (
++          removeAttrs fArgs [ "uefiSigningKey" ]
++        )
++      else
++        f;
 +
-+authenticodeCheckHook() {
-+  local excludeFlags=()
-+  for pattern in "${authenticodeCheckExclude[@]}"; do
-+    excludeFlags+=(
-+      -a '!' '(' -name "$pattern" -o -wholename "$prefix/$pattern" ')'
-+    )
-+  done
++    private =
++      extends autoCalledPackages
++        (_self: {
++          inherit uefiCertificate;
++        })
++        (
++          private
++          // self
++          // {
++            callPackage =
++              assert self.uefiCertificate.verificationKey == uefiSigningKey.verificationKey;
++              fn: self.callPackage (withSigningKey fn);
++          }
++        );
++  in
++  removeAttrs private [
++    "_internalCallByNamePackageFile"
++    "callPackage"
++  ]
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e7726cb782c..247ee600e060 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -759,6 +759,8 @@ with pkgs;
+   mkShell = callPackage ../build-support/mkshell { };
+   mkShellNoCC = mkShell.override { stdenv = stdenvNoCC; };
+ 
++  mkSignedPackages = callPackage ../misc/signed-packages { };
 +
-+  local checked=
-+
-+  while read -rd '' file; do
-+    if isPE "$file"; then
-+      checked=1
-+      "@pesigcheck@" \
-+        --no-system-db=0 \
-+        --certfile="$authenticodeCertificate" \
-+        --in="$file"
-+    fi
-+  done < <(find -L -- "$prefix" -type f "${excludeFlags[@]}" -print0)
-+
-+  if [[ -z $checked ]]; then
-+    nixErrorLog 'no PE files found'
-+    exit 1
-+  fi
-+}
-+
-+fixupOutputHooks+=(authenticodeCheckHook)
+   nixBufferBuilders = import ../applications/editors/emacs/build-support/buffer.nix {
+     inherit lib writeText;
+     inherit (emacs.pkgs) inherit-local;
