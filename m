@@ -1,10 +1,12 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] swayfx-unwrapped: 0.5.3 -> 0.6, scenefx{,_0_4,_0_5}: drop 0.4, move to pkgs/by-name, make 0_5 an alias
-Date: Wed, 05 Aug 2026 21:57:58 +0000
-Message-ID: <549685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] swayfx-unwrapped: 0.5.3 -> 0.6
+Date: Wed, 05 Aug 2026 21:57:59 +0000
+Message-ID: <549685.patch.e062076ec76b@nixpkgs.nixlore.dev>
+In-Reply-To: <549685@nixpkgs.nixlore.dev>
+References: <549685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549685/commits/e062076ec76bd8d72f1bc622ce2b5bc761f08543
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,65 @@ Content-Transfer-Encoding: 8bit
 https://github.com/wlrfx/swayfx/releases/tag/0.6
 
 also the repo was moved to an org thus the change to wlrfx
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-     - `passthru.tests.basic` fails on my machine, but also on 0.5.3, nixpkgs-review-gha successfully runs the test
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549685
-base-commit: 17eb5ccab961bfa61f9200c4e290625809fc31d3
+ pkgs/by-name/sw/swayfx-unwrapped/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/sw/swayfx-unwrapped/package.nix b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
+index 5d460d379065..e3e46455a024 100644
+--- a/pkgs/by-name/sw/swayfx-unwrapped/package.nix
++++ b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
+@@ -22,10 +22,10 @@
+   json_c,
+   libevdev,
+   scdoc,
+-  scenefx_0_4,
++  scenefx_0_5,
+   wayland-scanner,
+   libxcb-wm,
+-  wlroots_0_19,
++  wlroots_0_20,
+   testers,
+   nixosTests,
+   # Used by the NixOS module:
+@@ -44,13 +44,13 @@ stdenv.mkDerivation (finalAttrs: {
+     ;
+ 
+   pname = "swayfx-unwrapped";
+-  version = "0.5.3";
++  version = "0.6";
+ 
+   src = fetchFromGitHub {
+-    owner = "WillPower3309";
++    owner = "wlrfx";
+     repo = "swayfx";
+     tag = finalAttrs.version;
+-    hash = "sha256-TZNN5pQhH/10DfntCfGHL1kuAceLMYbxwa4RFq7OmrQ=";
++    hash = "sha256-yvVqwgKEZt/JbT4cxyRA95oK1t/KcZ2AvI5/o7gYa0M=";
+   };
+ 
+   separateDebugInfo = true;
+@@ -96,10 +96,10 @@ stdenv.mkDerivation (finalAttrs: {
+     libxkbcommon
+     pango
+     pcre2
+-    scenefx_0_4
++    scenefx_0_5
+     wayland
+     wayland-protocols
+-    (wlroots_0_19.override { inherit (finalAttrs) enableXWayland; })
++    (wlroots_0_20.override { inherit (finalAttrs) enableXWayland; })
+   ]
+   ++ lib.optionals finalAttrs.enableXWayland [ libxcb-wm ];
+ 
+@@ -133,8 +133,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Sway, but with eye candy";
+-    homepage = "https://github.com/WillPower3309/swayfx";
+-    changelog = "https://github.com/WillPower3309/swayfx/releases/tag/${finalAttrs.version}";
++    homepage = finalAttrs.src.meta.homepage;
++    changelog = "${finalAttrs.src.meta.homepage}/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       ricarch97
