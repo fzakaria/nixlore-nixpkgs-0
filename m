@@ -1,41 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] home-assistant-custom-lovelace-modules.multiple-entity-row: 4.7.1 -> 4.9.0
-Date: Wed, 05 Aug 2026 17:38:40 +0000
-Message-ID: <549606.patch.9f7a64d3380d@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] home-assistant-custom-lovelace-modules.mushroom: 5.2.1 -> 5.2.2
+Date: Wed, 05 Aug 2026 17:38:41 +0000
+Message-ID: <549606.patch.40aef6615930@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/9f7a64d3380dd35c27d0cdec83bde11b5f8d0627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/40aef6615930a808537809b26e78c31f54f0af0a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/benct/lovelace-multiple-entity-row/compare/v4.7.1...v4.9.0
+Diff: https://github.com/piitaya/lovelace-mushroom/compare/v5.2.1...v5.2.2
 
-Changelog: https://github.com/benct/lovelace-multiple-entity-row/blob/v4.9.0/CHANGELOG.md
+Changelog: https://github.com/piitaya/lovelace-mushroom/releases/tag/v5.2.2
 ---
- .../custom-lovelace-modules/multiple-entity-row/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-lovelace-modules/mushroom/package.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
-index 53ffd22b3c24..bd496ec0f2ea 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/package.nix
+index dd245f4eca95..09ef6d35612d 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/package.nix
+@@ -6,16 +6,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "multiple-entity-row";
--  version = "4.7.1";
-+  version = "4.9.0";
+ buildNpmPackage rec {
+   pname = "mushroom";
+-  version = "5.2.1";
++  version = "5.2.2";
  
    src = fetchFromGitHub {
-     owner = "benct";
-     repo = "lovelace-multiple-entity-row";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Tl/XXwIarWFyQUloMEBvIRRrqwPEQxIj0eyQqN1fGU8=";
-+    hash = "sha256-cX45gq30/XFJt1ihLWm2NkOHkG+RquwGcCPv0/bl828=";
+     owner = "piitaya";
+     repo = "lovelace-mushroom";
+     rev = "v${version}";
+-    hash = "sha256-S3nC6p35xG3Q33/XHlDF/h4qDXlKuoyMEtn0AywP/ag=";
++    hash = "sha256-H3dTOFezhkzCScgzOk7BrQ3wd2mZ0o5zD+QG0Jk36YY=";
    };
  
-   offlineCache = fetchYarnDeps {
+-  npmDepsHash = "sha256-7bVJIo3N7y3v6ck//bHhMwTQRUqEsNqoavfMuZZwE50=";
++  npmDepsHash = "sha256-tufEkxFr8ReYXJb/7u//m2CXpoIhLQIWGxObfl44B2o=";
+ 
+   installPhase = ''
+     runHook preInstall
