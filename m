@@ -1,83 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.tree-sitter-typescript: init at 0.23.2
-Date: Wed, 05 Aug 2026 20:42:18 +0000
-Message-ID: <549666.patch.5840771d86ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openhack: init at 0.2.1
+Date: Wed, 05 Aug 2026 20:42:19 +0000
+Message-ID: <549666.patch.eac95040cd79@nixpkgs.nixlore.dev>
 In-Reply-To: <549666@nixpkgs.nixlore.dev>
 References: <549666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549666/commits/5840771d86ec8f41ab424e921f01721470163172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549666/commits/eac95040cd791f1360cee43857a9a914a861dc36
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TypeScript grammar for tree-sitter
+Open Source Agentic Security Scanner
 
-https://github.com/tree-sitter/tree-sitter-typescript
+https://github.com/openhackai/openhack
 ---
- .../tree-sitter-typescript/default.nix        | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/tree-sitter-typescript/default.nix
+ pkgs/by-name/op/openhack/package.nix | 57 ++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/op/openhack/package.nix
 
-diff --git a/pkgs/development/python-modules/tree-sitter-typescript/default.nix b/pkgs/development/python-modules/tree-sitter-typescript/default.nix
+diff --git a/pkgs/by-name/op/openhack/package.nix b/pkgs/by-name/op/openhack/package.nix
 new file mode 100644
-index 000000000000..45ecab1ef036
+index 000000000000..e36e3a9d9458
 --- /dev/null
-+++ b/pkgs/development/python-modules/tree-sitter-typescript/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/by-name/op/openhack/package.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  tree-sitter,
++  nix-update-script,
++  python3Packages,
++  versionCheckHook,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "tree-sitter-typescript";
-+  version = "0.23.2";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "openhack";
++  version = "0.2.1";
 +  pyproject = true;
 +
++  __structuredAttrs = true;
++
 +  src = fetchFromGitHub {
-+    owner = "tree-sitter";
-+    repo = "tree-sitter-typescript";
++    owner = "openhackai";
++    repo = "openhack";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-CU55+YoFJb6zWbJnbd38B7iEGkhukSVpBN7sli6GkGY=";
++    hash = "sha256-GY95oijrD/yTZI8DpbRVkCXRhMIw5Zsukt22tnglCVc=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = with python3Packages; [ hatchling ];
 +
-+  optional-dependencies = {
-+    core = [
-+      tree-sitter
-+    ];
-+  };
++  dependencies = with python3Packages; [
++    aiohttp
++    httpx
++    openai
++    playwright
++    prompt-toolkit
++    pydantic
++    pydantic-settings
++    pygments
++    rich
++    tree-sitter
++    tree-sitter-javascript
++    tree-sitter-python
++    tree-sitter-typescript
++  ];
 +
-+  # There are no tests
-+  doCheck = false;
++  nativeInstallCheckInputs = [ versionCheckHook ];
 +
-+  pythonImportsCheck = [ "tree_sitter_typescript" ];
++  doInstallCheck = true;
++
++  pythonImportsCheck = [ "openhack" ];
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "TypeScript grammar for tree-sitter";
-+    homepage = "https://github.com/tree-sitter/tree-sitter-typescript";
-+    changelog = "https://github.com/tree-sitter/tree-sitter-typescript/releases/tag/v${finalAttrs.src.tag}";
++    description = "Open Source Agentic Security Scanner";
++    homepage = "https://github.com/openhackai/openhack";
++    changelog = "https://github.com/openhackai/openhack/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "openhack";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d65a5f79f723..3e109b2207be 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20754,6 +20754,8 @@ self: super: with self; {
- 
-   tree-sitter-sql = callPackage ../development/python-modules/tree-sitter-sql { };
- 
-+  tree-sitter-typescript = callPackage ../development/python-modules/tree-sitter-typescript { };
-+
-   tree-sitter-yaml = callPackage ../development/python-modules/tree-sitter-yaml { };
- 
-   tree-sitter-zeek = callPackage ../development/python-modules/tree-sitter-zeek { };
