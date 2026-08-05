@@ -1,131 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.docling-core: 2.73.0 -> 2.90.0
-Date: Wed, 05 Aug 2026 08:49:06 +0000
-Message-ID: <549079.c5189647086@nixpkgs.nixlore.dev>
-In-Reply-To: <549079@nixpkgs.nixlore.dev>
-References: <549079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jaq: generate manpage
+Date: Wed, 05 Aug 2026 08:49:08 +0000
+Message-ID: <549456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549079#issuecomment-5189647086
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549456
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 549079`
-Commit: `23693bb89fb538d036f524aa6b52694dccfb3ed6`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 33 packages built:
-
-- docling
-- docling-serve
-- immich-machine-learning
-- open-webui
-- owocr
-- python313Packages.azure-ai-vision-imageanalysis
-- python313Packages.deepsearch-toolkit
-- python313Packages.doclang
-- python313Packages.docling
-- python313Packages.docling-core
-- python313Packages.docling-ibm-models
-- python313Packages.docling-jobkit
-- python313Packages.docling-mcp
-- python313Packages.docling-parse
-- python313Packages.docling-serve
-- python313Packages.docling-slim
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-readers-docling
-- python313Packages.rapidocr
-- python314Packages.azure-ai-vision-imageanalysis
-- python314Packages.deepsearch-toolkit
-- python314Packages.doclang
-- python314Packages.docling
-- python314Packages.docling-core
-- python314Packages.docling-ibm-models
-- python314Packages.docling-jobkit
-- python314Packages.docling-mcp
-- python314Packages.docling-parse
-- python314Packages.docling-serve
-- python314Packages.docling-slim
-- python314Packages.llama-index-node-parser-docling
-- python314Packages.llama-index-readers-docling
-- python314Packages.rapidocr
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 33 packages built:
-
-- docling
-- docling-serve
-- immich-machine-learning
-- open-webui
-- owocr
-- python313Packages.azure-ai-vision-imageanalysis
-- python313Packages.deepsearch-toolkit
-- python313Packages.doclang
-- python313Packages.docling
-- python313Packages.docling-core
-- python313Packages.docling-ibm-models
-- python313Packages.docling-jobkit
-- python313Packages.docling-mcp
-- python313Packages.docling-parse
-- python313Packages.docling-serve
-- python313Packages.docling-slim
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-readers-docling
-- python313Packages.rapidocr
-- python314Packages.azure-ai-vision-imageanalysis
-- python314Packages.deepsearch-toolkit
-- python314Packages.doclang
-- python314Packages.docling
-- python314Packages.docling-core
-- python314Packages.docling-ibm-models
-- python314Packages.docling-jobkit
-- python314Packages.docling-mcp
-- python314Packages.docling-parse
-- python314Packages.docling-serve
-- python314Packages.docling-slim
-- python314Packages.llama-index-node-parser-docling
-- python314Packages.llama-index-readers-docling
-- python314Packages.rapidocr
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 27 packages built:
-
-- docling
-- python313Packages.azure-ai-vision-imageanalysis
-- python313Packages.deepsearch-toolkit
-- python313Packages.doclang
-- python313Packages.docling
-- python313Packages.docling-core
-- python313Packages.docling-ibm-models
-- python313Packages.docling-jobkit
-- python313Packages.docling-mcp
-- python313Packages.docling-parse
-- python313Packages.docling-slim
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-readers-docling
-- python313Packages.rapidocr
-- python314Packages.azure-ai-vision-imageanalysis
-- python314Packages.deepsearch-toolkit
-- python314Packages.doclang
-- python314Packages.docling
-- python314Packages.docling-core
-- python314Packages.docling-ibm-models
-- python314Packages.docling-jobkit
-- python314Packages.docling-mcp
-- python314Packages.docling-parse
-- python314Packages.docling-slim
-- python314Packages.llama-index-node-parser-docling
-- python314Packages.llama-index-readers-docling
-- python314Packages.rapidocr
+GitHub: https://github.com/NixOS/nixpkgs/pull/549456
+base-commit: f35e4d3593c03b38cad63714ec0d1e0f40ac904a
