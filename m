@@ -1,29 +1,25 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
-Date: Wed, 05 Aug 2026 13:37:19 +0000
-Message-ID: <548689.rc3721017448@nixpkgs.nixlore.dev>
-In-Reply-To: <548689.patch.5d430012ea91@nixpkgs.nixlore.dev>
-References: <548689@nixpkgs.nixlore.dev> <548689.patch.5d430012ea91@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renovate: 43.214.1 -> 44.13.1
+Date: Wed, 05 Aug 2026 13:47:40 +0000
+Message-ID: <549005.rc3721098630@nixpkgs.nixlore.dev>
+In-Reply-To: <549005.rc3710443444@nixpkgs.nixlore.dev>
+References: <549005@nixpkgs.nixlore.dev> <549005.rc3710443444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#discussion_r3721017448
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549005#discussion_r3721098630
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
-> @@ -7,242 +7,340 @@
-> [...]
-> -          type = lib.types.listOf lib.types.str;
-> -          default = [ ];
-> -          description = ''
-> -            List of UIDs of all users for which this application is allowed location
-> -            info access, Defaults to an empty string to allow it for all users.
-> -          '';
-> -        };
-> +  ini = pkgs.formats.ini { listToValue = xs: lib.concatStringsSep ";" xs; };
+> diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
+> @@ -61,10 +66,6 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>      # relax nodejs version
+>      yq '.engines.node = "${nodejs.version}"' -i package.json
+> -
+> -    pnpm build
+> -    find -name 'node_modules' -type d -exec rm -rf {} \; || true
+> -    pnpm install --offline --prod --ignore-scripts
 
-```suggestion
-  ini = pkgs.formats.ini { listToValue = lib.concatStringsSep ";"; };
-```
+Hmm, fair, I'll see if I can get that going then.
