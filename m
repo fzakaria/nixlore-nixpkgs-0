@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
-Date: Wed, 05 Aug 2026 20:33:16 +0000
-Message-ID: <524127.rc3723820652@nixpkgs.nixlore.dev>
-In-Reply-To: <524127.rc3672031988@nixpkgs.nixlore.dev>
-References: <524127@nixpkgs.nixlore.dev> <524127.rc3672031988@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2026 20:38:47 +0000
+Message-ID: <524127.rc3723855405@nixpkgs.nixlore.dev>
+In-Reply-To: <524127.rc3671335886@nixpkgs.nixlore.dev>
+References: <524127@nixpkgs.nixlore.dev> <524127.rc3671335886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#discussion_r3723820652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#discussion_r3723855405
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/hardware/printers.nix b/nixos/modules/hardware/printers.nix
 > @@ -130,29 +261,82 @@ in
 > [...]
-> +          (lib.optionalString (cfg.ensureDefaultPrinter != null) (
-> +            ensureDefaultPrinter cfg.ensureDefaultPrinter
-> +          ))
-> +          # Note: if cupsd is "stateless" the service can't be stopped,
-> +          # otherwise the configuration will be wiped on the next start.
-> +          (lib.optionalString (
-> +            with config.services.printing; startWhenNeeded && !stateless
-> +          ) "systemctl stop cups.service")
+>  
+> -  config = lib.mkIf (cfg.ensurePrinters != [ ] && config.services.printing.enable) {
+> -    systemd.services.ensure-printers = {
+> -      description = "Ensure NixOS-configured CUPS printers";
+> -      wantedBy = [ "multi-user.target" ];
+> -      wants = [ "cups.service" ];
+> -      after = [ "cups.service" ];
+> +  config.systemd.services.ensure-classes =
 
-I think having an entire unit for shutting down cups is a bit heavy handed. But I really like the idea of using the naming of the let binding to state intent, that's a good one!
+It's certainly a lot better, although it will cause more churn when or if eventually renaming both in the future. I do think it would be reasonable to just fix both right now since you're already making some significant changes, but if you'd rather go with the `ensure-printer-classes.service` plan then I'm not going to block on it :)
