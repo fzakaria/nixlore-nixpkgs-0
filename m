@@ -1,61 +1,96 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python3Packages.zha-quirks: 2.1.1 -> 2.2.0
-Date: Wed, 05 Aug 2026 17:38:11 +0000
-Message-ID: <549606.patch.917c16cd39a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.bleak-smlight: init at 1.1.1
+Date: Wed, 05 Aug 2026 17:38:12 +0000
+Message-ID: <549606.patch.ed2be10381d8@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/917c16cd39a83de597f63b00facee4cf7396701c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/ed2be10381d83f977928c06313d2e9d9bfffa4aa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zha-device-handlers/releases/tag/2.2.0
 ---
- .../python-modules/zha-quirks/default.nix       | 17 +++--------------
- 1 file changed, 3 insertions(+), 14 deletions(-)
+ .../python-modules/bleak-smlight/default.nix  | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bleak-smlight/default.nix
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index a73b02404d21..4dc7f9254d93 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/bleak-smlight/default.nix b/pkgs/development/python-modules/bleak-smlight/default.nix
+new file mode 100644
+index 000000000000..50147c47e748
+--- /dev/null
++++ b/pkgs/development/python-modules/bleak-smlight/default.nix
+@@ -0,0 +1,57 @@
++{
++  bluetooth-data-tools,
++  buildPythonPackage,
++  cython,
++  fetchFromGitHub,
++  habluetooth,
++  lib,
++  poetry-core,
++  pysmlight,
++  pytest-asyncio,
++  pytest-codspeed,
++  pytest-cov-stub,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "bleak-smlight";
++  version = "1.1.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "bluetooth-devices";
++    repo = "bleak-smlight";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-U98TZup4JV4D+g3YuVXyoUWTUjspGRymUiMasrT7ang=";
++  };
++
++  build-system = [
++    cython
++    poetry-core
++    setuptools
++  ];
++
++  dependencies = [
++    bluetooth-data-tools
++    habluetooth
++    pysmlight
++  ];
++
++  pythonImportsCheck = [ "bleak_smlight" ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-codspeed
++    pytest-cov-stub
++    pytestCheckHook
++  ];
++
++  meta = {
++    changelog = "https://github.com/bluetooth-devices/bleak-smlight/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Bleak backend for SMLIGHT SLZB Bluetooth proxies";
++    homepage = "https://github.com/bluetooth-devices/bleak-smlight";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.dotlambda ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0e296171383b..fddcb4d3036f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2483,6 +2483,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "2.1.1";
-+  version = "2.2.0";
-   pyproject = true;
+   bleak-retry-connector = callPackage ../development/python-modules/bleak-retry-connector { };
  
-   disabled = pythonOlder "3.12";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zha-device-handlers";
-     tag = version;
--    hash = "sha256-FI0T8kxyZiZBrYd4yW8kpc44DZ6OthqEwxVJBf3ocEg=";
-+    hash = "sha256-CHyp+uU6keMHoNL+mj5NhrwF/oQH2fEvWv1alHBLMg8=";
-   };
++  bleak-smlight = callPackage ../development/python-modules/bleak-smlight { };
++
+   blebox-uniapi = callPackage ../development/python-modules/blebox-uniapi { };
  
-   postPatch = ''
-@@ -49,18 +49,7 @@ buildPythonPackage rec {
-   disabledTests = [
-     # AssertionError: expected call not found
-     "test_tuya_mcu_set_time"
--  ];
--
--  disabledTestPaths = [
--    # function signature mismatch with zigpy 1.5.1
--    "tests/test_tuya.py"
--    "tests/test_tuya_builder.py"
--    "tests/test_tuya_dimmer.py"
--    "tests/test_tuya_rcbo.py"
--    "tests/test_tuya_siren.py"
--    "tests/test_tuya_spells.py"
--    "tests/test_tuya_trv.py"
--    "tests/test_tuya_valve.py"
-+    "test_moes"
-   ];
- 
-   pythonImportsCheck = [ "zhaquirks" ];
+   bless = callPackage ../development/python-modules/bless { };
