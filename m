@@ -1,43 +1,50 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python314Packages.python-cinderclient: clean up failing tests
-Date: Wed, 05 Aug 2026 14:08:16 +0000
-Message-ID: <549548.patch.de0169ba313a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python314Packages.python-glanceclient: clean up failing tests
+Date: Wed, 05 Aug 2026 14:08:17 +0000
+Message-ID: <549548.patch.29bec655406b@nixpkgs.nixlore.dev>
 In-Reply-To: <549548@nixpkgs.nixlore.dev>
 References: <549548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549548/commits/de0169ba313af7100de43d6fea2fce58486e96c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549548/commits/29bec655406bc627e3f8b2bc098ef8ca86147fd8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-cinderclient/default.nix | 14 +-------------
- 1 file changed, 1 insertion(+), 13 deletions(-)
+ .../python-glanceclient/default.nix           | 21 ++++---------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-cinderclient/default.nix b/pkgs/development/python-modules/python-cinderclient/default.nix
-index 7f7ea4edc134..6b3c99c167a8 100644
---- a/pkgs/development/python-modules/python-cinderclient/default.nix
-+++ b/pkgs/development/python-modules/python-cinderclient/default.nix
-@@ -62,19 +62,7 @@ buildPythonPackage rec {
-   checkPhase = ''
-     runHook preCheck
+diff --git a/pkgs/development/python-modules/python-glanceclient/default.nix b/pkgs/development/python-modules/python-glanceclient/default.nix
+index a6035fd9b3ee..1090b0dabd55 100644
+--- a/pkgs/development/python-modules/python-glanceclient/default.nix
++++ b/pkgs/development/python-modules/python-glanceclient/default.nix
+@@ -26,23 +26,10 @@ let
  
--    #   File "/build/python-cinderclient-9.6.0/cinderclient/client.py", line 196, in request
--    # if raise_exc and resp.status_code >= 400:
--    #                  ^^^^^^^^^^^^^^^^^^^^^^^
--    #
--    # TypeError: '>=' not supported between instances of 'Mock' and 'int'
--    stestr run -e <(echo "
--      cinderclient.tests.unit.test_client.ClientTest.test_keystone_request_raises_auth_failure_exception
--      cinderclient.tests.unit.test_client.ClientTest.test_sessionclient_request_method
--      cinderclient.tests.unit.test_client.ClientTest.test_sessionclient_request_method_raises_badrequest
--      cinderclient.tests.unit.test_client.ClientTest.test_sessionclient_request_method_raises_overlimit
--      cinderclient.tests.unit.test_shell.ShellTest.test_password_prompted
--      cinderclient.tests.unit.test_shell.TestLoadVersionedActions.test_load_versioned_actions_with_help
--    ")
-+    stestr run
- 
-     runHook postCheck
-   '';
+   disabledTests = [
+     # Skip tests which require networking.
+-    "test_http_chunked_response"
+-    "test_v1_download_has_no_stray_output_to_stdout"
+-    "test_v2_requests_valid_cert_verification"
+-    "test_download_has_no_stray_output_to_stdout"
+-    "test_v1_requests_cert_verification_no_compression"
+-    "test_v1_requests_cert_verification"
+-    "test_v2_download_has_no_stray_output_to_stdout"
+-    "test_v2_requests_bad_ca"
+-    "test_v2_requests_bad_cert"
+-    "test_v2_requests_cert_verification_no_compression"
+-    "test_v2_requests_cert_verification"
+-    "test_v2_requests_valid_cert_no_key"
+-    "test_v2_requests_valid_cert_verification_no_compression"
+-    "test_log_request_id_once"
+-    # asserts exact amount of mock calls
+-    "test_cache_schemas_gets_when_forced"
+-    "test_cache_schemas_gets_when_not_exists"
++    "glanceclient.tests.unit.test_http.TestClient.test_http_chunked_response"
++    "glanceclient.tests.unit.test_http.TestClient.test_log_request_id_once"
++    "glanceclient.tests.unit.test_http.TestClient.test_log_request_id_once"
++    ''glanceclient\.tests\.unit\.test_ssl\.TestHTTPSVerifyCert\..*''
+   ];
+ in
+ buildPythonPackage {
