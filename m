@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: add locations.<name>.useGrpcErrorPages option
-Date: Wed, 05 Aug 2026 18:59:07 +0000
-Message-ID: <549553.c5196072310@nixpkgs.nixlore.dev>
-In-Reply-To: <549553@nixpkgs.nixlore.dev>
-References: <549553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-resolver_6: 6.4.1 -> 6.4.2
+Date: Wed, 05 Aug 2026 19:00:17 +0000
+Message-ID: <549472.merged.1785956417@nixpkgs.nixlore.dev>
+In-Reply-To: <549472@nixpkgs.nixlore.dev>
+References: <549472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549553#issuecomment-5196072310
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549472
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://snix.dev/docs/guides/binary-cache/ is an example on how cumbersome this is currently, without the option.
+Merged into master as 8de8d2702260765f902e00c5ddf42cf65d281516.
