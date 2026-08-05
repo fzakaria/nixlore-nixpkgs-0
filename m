@@ -1,124 +1,64 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] doc: add section about `nukeReferences`
-Date: Wed, 05 Aug 2026 10:33:48 +0000
-Message-ID: <549486.patch.e6356e1c28f6@nixpkgs.nixlore.dev>
-In-Reply-To: <549486@nixpkgs.nixlore.dev>
-References: <549486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rundeck: 6.0.1 -> 6.1.0
+Date: Wed, 05 Aug 2026 10:34:52 +0000
+Message-ID: <549477.c5190668078@nixpkgs.nixlore.dev>
+In-Reply-To: <549477@nixpkgs.nixlore.dev>
+References: <549477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549486/commits/e6356e1c28f6a07c47a87fbf917df386cc0f3974
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549477#issuecomment-5190668078
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/packages/build-support.md                 | 59 +++++++++++++++++++
- doc/redirects.json                            |  6 ++
- .../build-support/nuke-references/default.nix |  5 +-
- 3 files changed, 66 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/doc/packages/build-support.md b/doc/packages/build-support.md
-index 1e4756d7f258..d56b90815d13 100644
---- a/doc/packages/build-support.md
-+++ b/doc/packages/build-support.md
-@@ -103,3 +103,62 @@ replaceVarsWith {
- 
- This will make the resulting file executable, put it in `bin/say-goodbye` and set `meta` attributes respectively.
- :::
-+
-+## `pkgs.nukeReferences` {#pkgs-nukereferences}
-+
-+`nuke-refs` replaces unwanted Nix store references in a file.
-+
-+:::{.example #ex-pkgs-nuke-references}
-+# Usage of `pkgs.nukeReferences`
-+
-+```nix
-+{
-+  stdenv,
-+  nukeReferences,
-+  libfoo,
-+  libbar,
-+}:
-+stdenv.mkDerivation {
-+  pname = "baz";
-+  version = "1.0";
-+  src = ./src;
-+
-+  nativeBuildInputs = [
-+    nukeReferences
-+    libfoo
-+  ];
-+  buildInputs = [ libbar ];
-+
-+  postFixup = ''
-+    nuke-refs -e "$out" -e "${libbar}" "$out/lib/baz.so"
-+  '';
-+}
-+```
-+
-+- `$out/lib/baz.so` links against `libbar`, so `libbar` is still needed at runtime.
-+- `libfoo` was only needed at buildtime to build `baz.so`, but its path ended up embedded anyway.
-+- `baz.so` also has its own install path, `$out/share/baz`, compiled in as a data directory, which is an intentional self-reference.
-+- `-e "${libbar}"` keeps all `libbar` references.
-+- `-e "$out"` keeps that self-reference to `$out`.
-+
-+`nuke-refs` replaces the `libfoo` reference, along with any other unwanted store path reference embedded in `$out/lib/baz.so`.
-+For example:
-+
-+```
-+/nix/store/lxra5fkapsdbdjqi6wa205s7vmqh1vxb-libfoo-1.2.3/lib/libfoo.so -> /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libfoo-1.2.3/lib/libfoo.so
-+```
-+:::
-+
-+[Nix scans all outputs for Nix store references, and registers them as runtime dependencies](https://nix.dev/manual/nix/stable/store/building.html#processing-outputs).
-+Any reference left behind by a build tool, e.g. a compiler path embedded in a generated file, can therefore pull in a much larger closure than intended.
-+Such references might even fail the build outright if it forms a reference cycle or violates [`disallowedReferences`](https://nix.dev/manual/nix/stable/language/advanced-attributes.html#adv-attr-disallowedReferences).
-+
-+`nuke-refs [-e <path>]... file...` replaces unwanted references in each `file` in place.
-+Pass one or more `-e path` arguments to keep certain store paths from being replaced.
-+
-+::: {.note}
-+`nuke-refs` replaces the hash of each store path with `eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee`.
-+
-+`-e` only matches on the hash, not the derivation name.
-+If you pass `-e /nix/store/<hash>-foo`, `nuke-refs` also keeps `/nix/store/<hash>-bar`.
-+:::
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 851bd489bef7..2ebca2298e61 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -128,6 +128,9 @@
-   "ex-pkgs-replace-vars-with": [
-     "index.html#ex-pkgs-replace-vars-with"
-   ],
-+  "ex-pkgs-nuke-references": [
-+    "index.html#ex-pkgs-nuke-references"
-+  ],
-   "ex-pnpm-build-hook": [
-     "index.html#ex-pnpm-build-hook"
-   ],
-@@ -367,6 +370,9 @@
-   "pkgs-replacevarswith": [
-     "index.html#pkgs-replacevarswith"
-   ],
-+  "pkgs-nukereferences": [
-+    "index.html#pkgs-nukereferences"
-+  ],
-   "part-toolchains": [
-     "index.html#part-toolchains"
-   ],
-diff --git a/pkgs/build-support/nuke-references/default.nix b/pkgs/build-support/nuke-references/default.nix
-index af84842aea62..5464a259500d 100644
---- a/pkgs/build-support/nuke-references/default.nix
-+++ b/pkgs/build-support/nuke-references/default.nix
-@@ -1,7 +1,4 @@
--# The program `nuke-refs' created by this derivation replaces all
--# references to the Nix store in the specified files by a non-existent
--# path (/nix/store/eeee...).  This is useful for getting rid of
--# dependencies that you know are not actually needed at runtime.
-+# See https://nixos.org/manual/nixpkgs/unstable/#pkgs-nukereferences
- 
- {
-   lib,
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549477`
+Commit: `43836cfc044cc3be4e92feb15c0c3f56f9fb07ac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- rundeck
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+---
+
+rundeck
+<pre>copying path &#x27;/nix/store/3spw9kzmz4dxfk1zmlzjsvbr5pv704bm-die-hook&#x27; from &#x27;https://cache.nixos.org&#x27;...
+copying path &#x27;/nix/store/j95fbgmcba72zn9dmy0zg1aix6ifg04b-dns-root-data-2025-04-14&#x27; from &#x27;https://cache.nixos.org&#x27;...
+copying path &#x27;/nix/store/vrhfg0048ddil8clprifsxwnwwskdq58-hidapi-0.15.0&#x27; from &#x27;https://cache.nixos.org&#x27;...
+copying path &#x27;/nix/store/gvqm7y95bnnrfxna3k9jwnmmzqn4hnbq-libcbor-0.13.0&#x27; from &#x27;https://cache.nixos.org&#x27;...
+copying path &#x27;/nix/store/iwcd5v082vz93gxkg9yjxf5v0l124gi4-set-java-classpath-hook&#x27; from &#x27;https://cache.nixos.org&#x27;...
+copying path &#x27;/nix/store/jnfsqxywi2fiznl7y5q42n0sr9xg5l44-which-2.23&#x27; from &#x27;https://cache.nixos.org&#x27;...
+copying path &#x27;/nix/store/jg0r9zf6alf0kn41ly6x1qf5hpmix53h-libedit-20251016-3.1&#x27; from &#x27;https://cache.nixos.org&#x27;...
+copying path &#x27;/nix/store/kr5jbdqixqkdmjrjq6acy9skw65kzy9v-zulu-ca-jdk-17.0.19&#x27; from &#x27;https://cache.nixos.org&#x27;...
+copying path &#x27;/nix/store/drywvfsxgh4syyzb67s683i3hx3bkj80-make-shell-wrapper-hook&#x27; from &#x27;https://cache.nixos.org&#x27;...
+copying path &#x27;/nix/store/5r5gldcmqqviqy3g8cf4a4k9wy7xxy6f-ldns-1.9.2&#x27; from &#x27;https://cache.nixos.org&#x27;...
+copying path &#x27;/nix/store/sfysv7qywglh1k1hhazy024i3yc4qs18-libfido2-1.17.0&#x27; from &#x27;https://cache.nixos.org&#x27;...
+copying path &#x27;/nix/store/bkb02dqi71z70yhfkb4xalrsc7kpzf3i-openssh-10.4p1&#x27; from &#x27;https://cache.nixos.org&#x27;...</pre>
