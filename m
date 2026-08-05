@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ak2k" <ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talosctl: 1.13.7 -> 1.13.8
-Date: Wed, 05 Aug 2026 15:30:59 +0000
-Message-ID: <549566.patch.8d77cd2dab73@nixpkgs.nixlore.dev>
-In-Reply-To: <549566@nixpkgs.nixlore.dev>
-References: <549566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] litestream: 0.5.15 -> 0.5.16
+Date: Wed, 05 Aug 2026 15:31:19 +0000
+Message-ID: <549567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549566/commits/8d77cd2dab7366c27c5b09d26ff5f01f7a260542
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549567
+X-GitHub-Login: ak2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/talosctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release: https://github.com/benbjohnson/litestream/releases/tag/v0.5.16
 
-diff --git a/pkgs/by-name/ta/talosctl/package.nix b/pkgs/by-name/ta/talosctl/package.nix
-index 57bac41477a6..4f0a24d74425 100644
---- a/pkgs/by-name/ta/talosctl/package.nix
-+++ b/pkgs/by-name/ta/talosctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "talosctl";
--  version = "1.13.7";
-+  version = "1.13.8";
- 
-   src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "talos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KT8ln7i3YkNS8GzMeNo+7ENXL5jAc+ZgyVL+7Ke4NDE=";
-+    hash = "sha256-uwcB0ibDLE1zDU9dCgh9THkcrmsAMwA93+Ihh7Sc4d4=";
-   };
- 
--  vendorHash = "sha256-8v4xJT4HfE3tTFPPxXeqKMHNE/kKUVGE73flW17zXKM=";
-+  vendorHash = "sha256-zQwvnfirUeN5w1FQu1wSR3pa9LJ3nurIliUVdZDCr8g=";
- 
-   ldflags = [
-     "-s"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests] — `nixosTests.litestream` passes on aarch64-darwin (30.4s, including the disaster-recovery subtest).
+  - [x] [Package tests] at `passthru.tests` — `tests.version` passes on both platforms.
+- [x] Ran `nixpkgs-review` on this PR — 1 package built, 0 failed, on both x86_64-linux and aarch64-darwin.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/` — `litestream version` reports `0.5.16` on both platforms.
+
+`cmd/litestream-vfs` fails its Go test setup (`build constraints exclude all Go files`) on both platforms. This reproduces identically on 0.5.15 (verified with `nix-build --check`), so it is pre-existing upstream rather than a regression from this bump.
+
+cc @cideM @konradmalik
+
+---
+
+Version and hash changes were produced by `nix-update`. This pull request description was drafted with Claude Code (Opus 5) and reviewed by me before submission.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549567
+base-commit: 32775db197d40b100a436aca0d5d212cd3719c0e
