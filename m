@@ -1,27 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "xaltsc" <xaltsc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages.kio-s3: init at 1.0.2
-Date: Wed, 05 Aug 2026 18:35:16 +0000
-Message-ID: <549621.rc3723081463@nixpkgs.nixlore.dev>
-In-Reply-To: <549621.patch.16ed75137d40@nixpkgs.nixlore.dev>
-References: <549621@nixpkgs.nixlore.dev> <549621.patch.16ed75137d40@nixpkgs.nixlore.dev>
+Subject: `gomuks(-(web|desktop))?`: refactor
+Date: Wed, 05 Aug 2026 18:35:24 +0000
+Message-ID: <549626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549621#discussion_r3723081463
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549626
+X-GitHub-Login: xaltsc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/misc/kio-s3/default.nix b/pkgs/kde/misc/kio-s3/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  extraNativeBuildInputs = [ pkg-config ];
-> +  extraBuildInputs = [
-> +    aws-sdk-cpp
-> +    kcmutils
-> +  ];
-> +
-> +  meta = {
-> +    license = with lib.licenses; [
+Currently, `gomuks` is shipped in `nixpkgs` in three versions: the old (unmaintained and abandoned upstream) `gomuks`, and the two tightly knit packages `gomuks-web` and its electron wrapper `gomuks-desktop`. This causes some maintainability issues as I've encountered in #547270 . I think the solution I proposed there, while working as expected, is not ideal.
 
-This should be possible to autogenerate with maintainers/scripts/kde/generate-licenses.
+I propose that, like what happened for `river`, the old TUI `gomuks` be moved to `gomuks-classic` and that the two packages `gomuks-{web,desktop}`, who share source and version, be packaged as subpackages of an abstract (does such a notion exist?) package `gomuks`.
+
+I am willing to work on this, but have no idea where to start from, so ideas and comments are very much welcome.
+
+cc @thetayloredman @katjakwast @chvp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/549626
