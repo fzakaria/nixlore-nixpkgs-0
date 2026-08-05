@@ -1,31 +1,35 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python314Packages.oslo-db: clean up failing tests
-Date: Wed, 05 Aug 2026 14:08:19 +0000
-Message-ID: <549548.patch.9ebf7618104a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python314Packages.keystoneauth1: clean up failing tests
+Date: Wed, 05 Aug 2026 14:08:20 +0000
+Message-ID: <549548.patch.9b4d591673f0@nixpkgs.nixlore.dev>
 In-Reply-To: <549548@nixpkgs.nixlore.dev>
 References: <549548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549548/commits/9ebf7618104a9608b51011fcc606cb35c536a03a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549548/commits/9b4d591673f050e9d9e9276aedc839c73af3038b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/oslo-db/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/keystoneauth1/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
-index 3f6f9053f759..279b5f511dd6 100644
---- a/pkgs/development/python-modules/oslo-db/default.nix
-+++ b/pkgs/development/python-modules/oslo-db/default.nix
-@@ -59,7 +59,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/keystoneauth1/default.nix b/pkgs/development/python-modules/keystoneauth1/default.nix
+index 9f81f82eada2..0e78d02fe9dc 100644
+--- a/pkgs/development/python-modules/keystoneauth1/default.nix
++++ b/pkgs/development/python-modules/keystoneauth1/default.nix
+@@ -69,11 +69,8 @@ buildPythonPackage rec {
+   ]
+   ++ lib.concatAttrValues optional-dependencies;
  
+-  # test_keystoneauth_betamax_fixture is incompatible with urllib3 2.0.0
+-  # https://bugs.launchpad.net/keystoneauth/+bug/2020112
    checkPhase = ''
-     runHook preCheck
--    stestr run -e <(echo "oslo_db.tests.sqlalchemy.test_utils.TestModelQuery.test_project_filter_allow_none")
+-    stestr run \
+-      -E "keystoneauth1.tests.unit.test_betamax_fixture.TestBetamaxFixture.test_keystoneauth_betamax_fixture"
 +    stestr run
-     runHook postCheck
    '';
  
+   pythonImportsCheck = [ "keystoneauth1" ];
