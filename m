@@ -1,30 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmeters: 1.11.0-2 -> 1.12.0
-Date: Wed, 05 Aug 2026 12:25:54 +0000
-Message-ID: <549483.c5191690129@nixpkgs.nixlore.dev>
-In-Reply-To: <549483@nixpkgs.nixlore.dev>
-References: <549483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-resolver_6: 6.4.1 -> 6.4.2
+Date: Wed, 05 Aug 2026 12:26:13 +0000
+Message-ID: <549472.c5191693114@nixpkgs.nixlore.dev>
+In-Reply-To: <549472@nixpkgs.nixlore.dev>
+References: <549472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549483#issuecomment-5191690129
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549472#issuecomment-5191693114
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: magnetophon is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 549472`
+Commit: [`f1c3eafd046fcb93c5e2e40d0ff78b8cadd792ef`](https://github.com/NixOS/nixpkgs/commit/f1c3eafd046fcb93c5e2e40d0ff78b8cadd792ef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1c3eafd046fcb93c5e2e40d0ff78b8cadd792ef..pull/549472/head))
+Merge: [`018d11910c4e647684fccc15d9a554e71a7cb9ef`](https://github.com/NixOS/nixpkgs/commit/018d11910c4e647684fccc15d9a554e71a7cb9ef)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31005212963/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- knot-resolver-manager_6
+- knot-resolver_6
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- knot-resolver-manager_6
+- knot-resolver_6
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- knot-resolver-manager_6
+- knot-resolver_6
