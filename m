@@ -1,15 +1,27 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-cpufreq: 3.0.0 -> 3.1.0
-Date: Wed, 05 Aug 2026 08:36:26 +0000
-Message-ID: <548844.merged.1785918986@nixpkgs.nixlore.dev>
-In-Reply-To: <548844@nixpkgs.nixlore.dev>
-References: <548844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
+Date: Wed, 05 Aug 2026 08:39:00 +0000
+Message-ID: <548837.rc3719154550@nixpkgs.nixlore.dev>
+In-Reply-To: <548837.rc3706626810@nixpkgs.nixlore.dev>
+References: <548837@nixpkgs.nixlore.dev> <548837.rc3706626810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548844
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#discussion_r3719154550
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 570fc113ed99c14760c842c52990f97d8ae777e5.
+> diff --git a/pkgs/by-name/ss/sstorytime/package.nix b/pkgs/by-name/ss/sstorytime/package.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +  __structuredAttrs = true;
+> +
+> +  outputs = [
+> +    "out"
+> +    "examples"
+> +  ];
+> +
+> +  src = fetchFromGitHub {
+
+we might need to defer merge until upstream reviews the big PR?
