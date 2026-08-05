@@ -1,17 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Ink-Sakura" <Ink-Sakura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "linux: add MODULE_DECOMPRESS to common-config.nix"
-Date: Wed, 05 Aug 2026 06:04:09 +0000
-Message-ID: <549398.r4861466331@nixpkgs.nixlore.dev>
-In-Reply-To: <549398@nixpkgs.nixlore.dev>
-References: <549398@nixpkgs.nixlore.dev>
+Subject: Re: blender: crashes at startup with vulkan backend
+Date: Wed, 05 Aug 2026 06:05:46 +0000
+Message-ID: <549184.c5188190279@nixpkgs.nixlore.dev>
+In-Reply-To: <549184@nixpkgs.nixlore.dev>
+References: <549184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549398#pullrequestreview-4861466331
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549184#issuecomment-5188190279
+X-GitHub-Login: Ink-Sakura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
+Metadata after updating is added. Can confirm this issue is gone by updating from 0954f7e to the most recent e72e4f2. But the other one isn't. Thank you! OvO
