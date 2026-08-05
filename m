@@ -1,17 +1,24 @@
-From: "uwu-420" <uwu-420@users.noreply.github.com>
+From: "iam-TJ" <iam-TJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] kdePackages.plasma-login-manager: fix display reconnect recovery
+Subject: Re: [PATCH 0/1] Revert "linux: add MODULE_DECOMPRESS to common-config.nix"
 Date: Wed, 05 Aug 2026 05:57:26 +0000
-Message-ID: <549301.c5188130272@nixpkgs.nixlore.dev>
-In-Reply-To: <549301@nixpkgs.nixlore.dev>
-References: <549301@nixpkgs.nixlore.dev>
+Message-ID: <549398.c5188130236@nixpkgs.nixlore.dev>
+In-Reply-To: <549398@nixpkgs.nixlore.dev>
+References: <549398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549301#issuecomment-5188130272
-X-GitHub-Login: uwu-420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549398#issuecomment-5188130236
+X-GitHub-Login: iam-TJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, should have given more context. I actually tested this on a x86_64 machine where disconnecting and reconnecting the monitor while in the login screen broke Plasma Login Manager and those patches fixed it for me. But I let an AI agent make this PR on my dev machine, which is a Mac so it only checked `aarch64-linux` in the platforms list.
+To be specific, in kernel we do hard-coded command-line in `scripts/Makefile.modinst` and `scripts/Makefile.lib` by setting `cmd_xz`:
+```
+quiet_cmd_xz = XZ      $@
+      cmd_xz = $(XZ) --check=crc32 --lzma2=dict=1MiB -f $<
+```
+`xz` without options (set either on command-line or via `XZ_OPT` environment variable), defaults to `--check=crc64 --lzma2=dict=8MiB`
 
-But I'd be fine with letting this PR sit for a while and see if others chime in and confirm.
+Therefore for a kernel using `CONFIG_MODULE_COMPRESS_XZ` the userspace kmod tools (`insmod`/`modprobe`) will delegate decompression to the in-kernel embedded xz decompressor when `/sys/module/compression` is `xz` and the `finit_module` syscall is available.
+
+This will result in the module failing to load with the report  `decompression failed with status 6`  ( that is `XZ_OPTIONS_ERROR` )
