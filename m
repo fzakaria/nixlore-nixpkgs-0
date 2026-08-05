@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python3Packages.jupyterlab: 4.5.10 -> 4.6.3
-Date: Tue, 04 Aug 2026 23:18:21 +0000
-Message-ID: <533165.c5185669315@nixpkgs.nixlore.dev>
-In-Reply-To: <533165@nixpkgs.nixlore.dev>
-References: <533165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jetty: 12.1.9 -> 12.1.10
+Date: Wed, 05 Aug 2026 08:35:39 +0000
+Message-ID: <533445.merged.1785918939@nixpkgs.nixlore.dev>
+In-Reply-To: <533445@nixpkgs.nixlore.dev>
+References: <533445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533165#issuecomment-5185669315
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533445
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should first update to 4.5.9 (which can be backported) to fix CVE-2026-67338?
+Merged into release-26.05 as ef6a9fa3022d752a76e385db315488ac5a125c62.
