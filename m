@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.spotipy: migrate to pyproject
-Date: Wed, 05 Aug 2026 18:04:52 +0000
-Message-ID: <549195.merged.1785953092@nixpkgs.nixlore.dev>
-In-Reply-To: <549195@nixpkgs.nixlore.dev>
-References: <549195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desync: 1.0.3 -> 1.0.4
+Date: Wed, 05 Aug 2026 18:06:30 +0000
+Message-ID: <549204.merged.1785953190@nixpkgs.nixlore.dev>
+In-Reply-To: <549204@nixpkgs.nixlore.dev>
+References: <549204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549204
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f1a39a8f5a69a5b1cc6dada50afb880f0e30b59.
+Merged into master as 2b18cf1017703a8064c4e3d3dc1139c4df1c8016.
