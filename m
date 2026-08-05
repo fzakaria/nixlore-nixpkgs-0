@@ -1,49 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] home-assistant-custom-lovelace-modules.custom-sidebar: 16.1.0 -> 17.0.0
-Date: Wed, 05 Aug 2026 17:38:37 +0000
-Message-ID: <549606.patch.0c59e27562f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] home-assistant-custom-lovelace-modules.kiosk-mode: 14.0.1 -> 14.0.2
+Date: Wed, 05 Aug 2026 17:38:38 +0000
+Message-ID: <549606.patch.971d45aa1a0e@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/0c59e27562f654a01e1fd285aab6845cfff8f489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/971d45aa1a0ed41fac8d4fcc44e32b127606a583
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/elchininet/custom-sidebar/compare/v16.1.0...v17.0.0
-
-Changelog: https://github.com/elchininet/custom-sidebar/releases/tag/v17.0.0
+Diff: https://github.com/nemesisre/kiosk-mode/compare/v14.0.1...v14.0.2
 ---
- .../custom-lovelace-modules/custom-sidebar/package.nix      | 6 +++---
+ .../custom-lovelace-modules/kiosk-mode/package.nix          | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix
-index eef080bdbef1..63d1696765ed 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-sidebar/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
+index 67a4a32f276f..50553320ab16 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/kiosk-mode/package.nix
 @@ -12,20 +12,20 @@ let
  in
  stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "custom-sidebar";
--  version = "16.1.0";
-+  version = "17.0.0";
+   pname = "kiosk-mode";
+-  version = "14.0.1";
++  version = "14.0.2";
  
    src = fetchFromGitHub {
-     owner = "elchininet";
-     repo = "custom-sidebar";
+     owner = "nemesisre";
+     repo = "kiosk-mode";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-41q0GxwX8jQEX9TOjSqLw9VU4wA/7D7tM0CTgKBYNcg=";
-+    hash = "sha256-ggUF1C9Evq87boXpxJzeDAkKRAXf/8qZLDHJO0ZHswI=";
+-    hash = "sha256-eQ2dYXmx4nnk/1bbTayPezPyghBo5UbNWf3USY20ePg=";
++    hash = "sha256-fs461HYpxrM8WbPXxLGYY/trD7EVM/GyY7qL4LtRIo8=";
    };
  
    pnpmDeps = fetchPnpmDeps {
      inherit (finalAttrs) pname version src;
      inherit pnpm;
      fetcherVersion = 3;
--    hash = "sha256-cwyhL2fC4j7XDayS/kaVCTOTdQ0BqfUgC7kp+l1fk8M=";
-+    hash = "sha256-xHGWqtv6rAp1+1DT18IegUdfBsJDR/WBNeNffjcIt00=";
+-    hash = "sha256-bCtk+cqWnYvPo4VsvLaN+m0LIlP8jgb951aIf1emGZg=";
++    hash = "sha256-0q2yQyUfUWDgiJ/moKsveLC63IrNlV+qsrvVqzUqsVM=";
    };
  
    nativeBuildInputs = [
