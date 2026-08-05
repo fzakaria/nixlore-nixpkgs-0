@@ -1,40 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.knx-frontend: 2026.7.23.145751 -> 2026.8.2.133643
-Date: Wed, 05 Aug 2026 17:37:30 +0000
-Message-ID: <549606.patch.8e25ae371215@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.knx-telegram-store: 0.4.0 -> 0.11.2
+Date: Wed, 05 Aug 2026 17:37:31 +0000
+Message-ID: <549606.patch.b959f5daa9ff@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/8e25ae37121591924d4513395cdb1a4dd7f90d90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/b959f5daa9ff225ef1c761442efbda1b08b46e33
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/XKNX/knx-frontend/releases/tag/2026.8.2.133643
+https://github.com/XKNX/knx-telegram-store/releases/tag/v0.11.2
 ---
- pkgs/development/python-modules/knx-frontend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/knx-telegram-store/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/knx-frontend/default.nix b/pkgs/development/python-modules/knx-frontend/default.nix
-index d453a4252d35..fbc952a92f9a 100644
---- a/pkgs/development/python-modules/knx-frontend/default.nix
-+++ b/pkgs/development/python-modules/knx-frontend/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/knx-telegram-store/default.nix b/pkgs/development/python-modules/knx-telegram-store/default.nix
+index cdbda0cf2b4b..ffb4cd985e59 100644
+--- a/pkgs/development/python-modules/knx-telegram-store/default.nix
++++ b/pkgs/development/python-modules/knx-telegram-store/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "knx-frontend";
--  version = "2026.7.23.145751";
-+  version = "2026.8.2.133643";
+   pname = "knx-telegram-store";
+-  version = "0.4.0";
++  version = "0.11.2";
    pyproject = true;
  
-   # TODO: source build, uses yarn.lock
-   src = fetchPypi {
-     pname = "knx_frontend";
-     inherit (finalAttrs) version;
--    hash = "sha256-8BjMPjSMmw6jtDcsp0L8KrZG8aJR57dDX+dyZbmoenU=";
-+    hash = "sha256-X1/nLJ53HYAB5XUPCCAwF0R9TnGbrTpmjmG2gT1dxNY=";
+   __structuredAttrs = true;
+@@ -22,7 +22,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "XKNX";
+     repo = "knx-telegram-store";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-t4Bmm5n9+XSBiR2Rvm6UKAKweH9fQuZwaNqG1W2q3Co=";
++    hash = "sha256-xTJ4mFmew4FbtE94kh+tBTEwH1j0x977qvcmi/ceVYg=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [
+@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
+     pytest-cov-stub
+     pytestCheckHook
+   ]
+-  ++ finalAttrs.passthru.optional-dependencies.sqlite;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   pythonImportsCheck = [
+     "knx_telegram_store"
