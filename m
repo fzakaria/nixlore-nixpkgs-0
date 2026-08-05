@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] home-assistant: 2026.7.4 -> 2026.8.0
-Date: Wed, 05 Aug 2026 18:40:44 +0000
-Message-ID: <549606.c5195819534@nixpkgs.nixlore.dev>
-In-Reply-To: <549606@nixpkgs.nixlore.dev>
-References: <549606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zipline: 4.6.4 -> 4.6.5
+Date: Wed, 05 Aug 2026 18:40:47 +0000
+Message-ID: <549627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606#issuecomment-5195819534
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549627
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaniels5757 nixpkgs-manual-edit-check hit a false positive here
+Bot-based backport to `release-26.05`, triggered by a label in #549617.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549627
+base-commit: 622b0483c72d4deb7a9919a89dffe07a8b1a2168
