@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/murmur: Harden /proc visibility by setting `ProcSubset` to `pid`
-Date: Wed, 05 Aug 2026 04:49:34 +0000
-Message-ID: <547980.c5187679767@nixpkgs.nixlore.dev>
-In-Reply-To: <547980@nixpkgs.nixlore.dev>
-References: <547980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/murmur: Use lib.types.ints.unsigned where it's appropriate
+Date: Wed, 05 Aug 2026 04:49:35 +0000
+Message-ID: <547969.c5187679854@nixpkgs.nixlore.dev>
+In-Reply-To: <547969@nixpkgs.nixlore.dev>
+References: <547969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547980#issuecomment-5187679767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547969#issuecomment-5187679854
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
