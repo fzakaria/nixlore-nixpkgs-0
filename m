@@ -1,25 +1,25 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] octodns: 1.15.0 -> 1.21.1
-Date: Wed, 05 Aug 2026 10:40:12 +0000
-Message-ID: <505165.rc3719890564@nixpkgs.nixlore.dev>
-In-Reply-To: <505165.patch.f9f2dfb7e19c@nixpkgs.nixlore.dev>
-References: <505165@nixpkgs.nixlore.dev> <505165.patch.f9f2dfb7e19c@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2026 10:59:03 +0000
+Message-ID: <505165.rc3719999186@nixpkgs.nixlore.dev>
+In-Reply-To: <505165.rc3719886456@nixpkgs.nixlore.dev>
+References: <505165@nixpkgs.nixlore.dev> <505165.rc3719886456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505165#discussion_r3719890564
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505165#discussion_r3719999186
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oc/octodns/providers/transip/package.nix b/pkgs/by-name/oc/octodns/providers/transip/package.nix
-> @@ -19,6 +20,14 @@ buildPythonPackage rec {
->      hash = "sha256-O9KhHjCdRt5lejwEqpv0OCwIXaqWVc2/u4ghzbYMiBA=";
+> diff --git a/pkgs/by-name/oc/octodns/providers/bind/package.nix b/pkgs/by-name/oc/octodns/providers/bind/package.nix
+> @@ -20,6 +21,14 @@ buildPythonPackage rec {
+>      hash = "sha256-pqcG39iHXjlL5U2InSkg0J7nhQ0TUK8+aYh6UKddSGU=";
 >    };
 >  
 > +  patches = [
 > +    (fetchpatch {
-> +      # Update hex comparison to be case insensitive in tests
-> +      url = "https://github.com/octodns/octodns-transip/pull/71.patch";
+> +      # Fix SRV record validation test
+> +      url = "https://github.com/octodns/octodns-bind/pull/108.patch";
 
-and here
+Thanks for the review. I changed the url to commit url.
