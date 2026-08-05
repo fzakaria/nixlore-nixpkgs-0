@@ -1,19 +1,44 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luaposix: remove std.normalize override
-Date: Wed, 05 Aug 2026 14:15:54 +0000
-Message-ID: <549540.r4865328867@nixpkgs.nixlore.dev>
-In-Reply-To: <549540@nixpkgs.nixlore.dev>
-References: <549540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: drop bundled Windows executables from node_modules
+Date: Wed, 05 Aug 2026 14:16:02 +0000
+Message-ID: <549498.c5192915856@nixpkgs.nixlore.dev>
+In-Reply-To: <549498@nixpkgs.nixlore.dev>
+References: <549498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549540#pullrequestreview-4865328867
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549498#issuecomment-5192915856
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-is that ok with you @khaneliman . Remember why you addded it in d70a7b6eb825a308f5be09d3e8a13d4d2aaeb93a ?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+Command: `nixpkgs-review pr 549498`
+Commit: `d07339e1b1461135f5c8d2d238151cf018d2db29`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
