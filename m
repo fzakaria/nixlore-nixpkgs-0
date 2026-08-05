@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.apache-tvm-ffi: 0.1.12 -> 0.1.13-post2
-Date: Wed, 05 Aug 2026 20:54:25 +0000
-Message-ID: <549501.merged.1785963265@nixpkgs.nixlore.dev>
-In-Reply-To: <549501@nixpkgs.nixlore.dev>
-References: <549501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] models-dev,opencode: generate JSON schema of model ids patch opencode schema to point to local version
+Date: Wed, 05 Aug 2026 20:54:42 +0000
+Message-ID: <549513.merged.1785963282@nixpkgs.nixlore.dev>
+In-Reply-To: <549513@nixpkgs.nixlore.dev>
+References: <549513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549501
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549513
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f8009ca7ec1011be6047ee1cb619b21610adab4.
+Merged into master as a7514220654ef4ba6566cf7a2f30507aee8fdcad.
