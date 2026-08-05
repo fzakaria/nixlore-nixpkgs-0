@@ -1,40 +1,68 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.python-homewizard-energy: 10.1.0 -> 10.2.0
-Date: Wed, 05 Aug 2026 17:37:56 +0000
-Message-ID: <549606.patch.82f6a91164b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.python-izone: 1.2.10 -> 1.3.9
+Date: Wed, 05 Aug 2026 17:37:57 +0000
+Message-ID: <549606.patch.9dd753e6f232@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/82f6a91164b570f9f82c54dd0a3ef6a22c3812ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/9dd753e6f2321f6cfac500710ca442d23543b2ce
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/homewizard/python-homewizard-energy/releases/tag/v10.2.0
 ---
- .../python-modules/python-homewizard-energy/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-izone/default.nix   | 21 +++++++++----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-index f766625b7f7c..c2a5637f2815 100644
---- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
-+++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/python-izone/default.nix b/pkgs/development/python-modules/python-izone/default.nix
+index fb81ff90b846..54714820171d 100644
+--- a/pkgs/development/python-modules/python-izone/default.nix
++++ b/pkgs/development/python-modules/python-izone/default.nix
+@@ -3,35 +3,34 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   aiohttp,
+-  netifaces,
++  ifaddr,
+   pytest-aio,
+   pytest-asyncio,
+   pytestCheckHook,
+-  setuptools-scm,
++  hatchling,
++  hatch-vcs,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "python-homewizard-energy";
--  version = "10.1.0";
-+  version = "10.2.0";
+ buildPythonPackage rec {
+   pname = "python-izone";
+-  version = "1.2.10";
++  version = "1.3.9";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "DCSBL";
-     repo = "python-homewizard-energy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8JgoikNo1ZWeQLQT/9Zn0X0qDcj+wszGht2SWMCRtto=";
-+    hash = "sha256-d81Jjm/ykmqzFR67xaiwFAWuixrNIwm7jNMpA2rg90s=";
+     owner = "Swamp-Ig";
+     repo = "pizone";
+     tag = "v${version}";
+-    hash = "sha256-/wErnm3SY5N/Bm1oODQsAVTPAtERcrJqwPt1ipDBuZ0=";
++    hash = "sha256-4A89HG1Zlw9Cx/1I+DiJzLiOMBeINWQ1eSQ856favgU=";
    };
  
-   postPatch = ''
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail '"setuptools_scm_git_archive",' ""
+-  '';
+-
+-  build-system = [ setuptools-scm ];
++  build-system = [
++    hatchling
++    hatch-vcs
++  ];
+ 
+   dependencies = [
+     aiohttp
+-    netifaces
++    ifaddr
+   ];
+ 
+   nativeCheckInputs = [
