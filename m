@@ -1,47 +1,212 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cgsuite: init at 2.1.1
-Date: Wed, 05 Aug 2026 19:18:56 +0000
-Message-ID: <549636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cgsuite: init at 2.1.1
+Date: Wed, 05 Aug 2026 19:18:57 +0000
+Message-ID: <549636.patch.52c36e49c27e@nixpkgs.nixlore.dev>
+In-Reply-To: <549636@nixpkgs.nixlore.dev>
+References: <549636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549636/commits/52c36e49c27e6823e261b73a5e03c3631a3a56b0
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549636
-base-commit: b287414fcd31813857545737f60b188ade44015e
+ pkgs/by-name/cg/cgsuite/package.nix | 187 ++++++++++++++++++++++++++++
+ 1 file changed, 187 insertions(+)
+ create mode 100644 pkgs/by-name/cg/cgsuite/package.nix
+
+diff --git a/pkgs/by-name/cg/cgsuite/package.nix b/pkgs/by-name/cg/cgsuite/package.nix
+new file mode 100644
+index 000000000000..757541cd5025
+--- /dev/null
++++ b/pkgs/by-name/cg/cgsuite/package.nix
+@@ -0,0 +1,187 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchurl,
++  makeBinaryWrapper,
++  autoPatchelfHook,
++  unzip,
++  ant,
++  jdk17,
++  jdk17_headless,
++  maven,
++  withGui ? true,
++}:
++
++let
++  version = "2.1.1";
++  jfxVersion = "17.0.6";
++
++  src = fetchFromGitHub {
++    owner = "aaron-siegel";
++    repo = "cgsuite";
++    tag = "v${version}";
++    hash = "sha256-Qm/0awaosDWLBQAmKAegx1CNaWj7ngRDaGaOdMAS/cM=";
++  };
++
++  coreLib = maven.buildMavenPackage {
++    pname = "cgsuite-core";
++    inherit version src;
++
++    # scala-maven-plugin caches the compiled zinc bridge under the JVM's user.home,
++    # which is not writable when Nix builds outside of the sandbox
++    mvnParameters = "-f lib/core/pom.xml -Duser.home=$TMPDIR";
++    mvnHash = "sha256-FlvrQS8e/jktLJQcLLLpfMly4BAy4h3JDbdDoNA1bk0=";
++    mvnJdk = jdk17;
++
++    # The post-build step reads a banner file containing non-ASCII characters
++    env.LANG = "C.UTF-8";
++    mvnFetchExtraArgs.env.LANG = "C.UTF-8";
++
++    nativeBuildInputs = [
++      maven
++      jdk17
++    ];
++
++    installPhase = ''
++      runHook preInstall
++      install -Dm644 lib/core/target/cgsuite-core-${version}-jar-with-dependencies.jar \
++        $out/share/java/cgsuite-core.jar
++      runHook postInstall
++    '';
++  };
++
++  jfxBundle = maven.buildMavenPackage {
++    pname = "cgsuite-jfx-bundle";
++    inherit version src;
++
++    mvnParameters = "-f lib/jfx-bundle/pom.xml -Djfx.classifier=linux";
++    mvnHash = "sha256-Hw2vWaGvsfkuh2kNk0sujtA8vnE4oZ2YloKg0pUFpkY=";
++    mvnJdk = jdk17;
++
++    nativeBuildInputs = [
++      maven
++      jdk17
++    ];
++
++    installPhase = ''
++      runHook preInstall
++      install -Dm644 lib/jfx-bundle/target/cgsuite-jfx-bundle-${jfxVersion}-jar-with-dependencies.jar \
++        $out/cgsuite-jfx-bundle.jar
++      runHook postInstall
++    '';
++
++    doCheck = false;
++  };
++
++  netbeansPlatform = fetchurl {
++    url = "https://web.archive.org/web/20260911112523/https://archive.apache.org/dist/netbeans/netbeans/17/netbeans-17-bin.zip";
++    hash = "sha256-UYhWAC2O2aZmF6OAyHfaxnrF6SsXchBhKGGeT55FZJM=";
++  };
++
++  replJdk = if withGui then jdk17 else jdk17_headless;
++in
++stdenv.mkDerivation {
++  pname = "cgsuite";
++  inherit version src;
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++  ]
++  ++ lib.optionals withGui [
++    ant
++    jdk17
++    unzip
++    autoPatchelfHook
++  ];
++
++  buildInputs = lib.optionals withGui [
++    stdenv.cc.cc.lib
++    jdk17
++  ];
++
++  # Copy missing boilerplate
++  postPatch = lib.optionalString withGui ''
++    cp desktop-app/CGSuiteCoreLib/nbproject/build-impl.xml desktop-app/JavaFX/nbproject/build-impl.xml
++
++    substituteInPlace desktop-app/build.xml \
++      --replace-fail 'cgsuite-jfx-bundle-mac-''${cgsuite.jfx.version}' 'cgsuite-jfx-bundle-${jfxVersion}'
++  '';
++
++  dontConfigure = true;
++
++  dontBuild = !withGui;
++
++  buildPhase = lib.optionalString withGui ''
++    runHook preBuild
++
++    mkdir -p netbeans-platform
++    unzip -q ${netbeansPlatform} -d netbeans-platform
++
++    mkdir -p lib/core/target lib/jfx-bundle/target
++    install -m644 ${coreLib}/share/java/cgsuite-core.jar \
++      lib/core/target/cgsuite-core-${version}-jar-with-dependencies.jar
++    install -m644 ${jfxBundle}/cgsuite-jfx-bundle.jar \
++      lib/jfx-bundle/target/cgsuite-jfx-bundle-${jfxVersion}-jar-with-dependencies.jar
++
++    cd desktop-app
++    ant \
++      -Dnbplatform.default.netbeans.dest.dir="$(pwd)/../netbeans-platform/netbeans" \
++      -Dnbplatform.default.harness.dir="$(pwd)/../netbeans-platform/netbeans/harness" \
++      suite.build-zip
++    cd ..
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 ${coreLib}/share/java/cgsuite-core.jar $out/share/java/cgsuite-core.jar
++
++    makeWrapper ${replJdk}/bin/java $out/bin/cgsuite \
++      --add-flags "-cp $out/share/java/cgsuite-core.jar org.cgsuite.lang.Repl"
++  ''
++  + lib.optionalString withGui ''
++    mkdir -p $out/share/cgsuite-gui
++    unzip -q desktop-app/dist/CGSuite.zip -d $out/share/cgsuite-gui
++    rm -f $out/share/cgsuite-gui/CGSuite/bin/CGSuite.exe $out/share/cgsuite-gui/CGSuite/bin/CGSuite64.exe
++
++    substituteInPlace $out/share/cgsuite-gui/CGSuite/etc/CGSuite.conf \
++      --replace-fail 'jdkhome=jre' 'jdkhome=${jdk17}'
++
++    # Fix for blank window at tiling window managers
++    makeWrapper $out/share/cgsuite-gui/CGSuite/bin/CGSuite $out/bin/cgsuite-gui \
++      --set _JAVA_AWT_WM_NONREPARENTING 1
++  ''
++  + ''
++    runHook postInstall
++  '';
++
++  # libjawt.so lives two levels deep in the JDK output, past where autoPatchelfHook looks by default
++  preFixup = lib.optionalString withGui ''
++    addAutoPatchelfSearchPath ${jdk17}/lib/openjdk/lib
++  '';
++
++  meta = {
++    description = "Computer algebra system for research in combinatorial game theory";
++    homepage = "https://www.cgsuite.org/";
++    changelog = "https://github.com/aaron-siegel/cgsuite/releases/tag/${src.tag}";
++    license = lib.licenses.gpl3Only;
++    sourceProvenance =
++      with lib.sourceTypes;
++      [
++        fromSource
++      ]
++      ++ lib.optionals withGui [
++        # From NetBeans Rich Client Platform
++        binaryNativeCode
++      ];
++    mainProgram = if withGui then "cgsuite-gui" else "cgsuite";
++    maintainers = with lib.maintainers; [ t4ccer ];
++    platforms = if withGui then lib.platforms.linux else jdk17_headless.meta.platforms;
++  };
++}
