@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.patchright: mark broken
-Date: Wed, 05 Aug 2026 22:11:36 +0000
-Message-ID: <549675.merged.1785967896@nixpkgs.nixlore.dev>
-In-Reply-To: <549675@nixpkgs.nixlore.dev>
-References: <549675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] networkmanager-iodine: 1.2.0-unstable-2025-12-22 -> 1.2.0-unstable-2026-03-14
+Date: Wed, 05 Aug 2026 22:11:48 +0000
+Message-ID: <549690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549675
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549690
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7c2ada94fe99c15b0dbcf4d11fd7850b957a436.
+Bot-based backport to `release-26.05`, triggered by a label in #478574.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549690
+base-commit: f0f0fa55ba5b7ff22d9ae1ba23338a38be37b0f0
