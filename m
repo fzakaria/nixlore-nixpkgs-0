@@ -1,17 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: init
-Date: Wed, 05 Aug 2026 17:47:33 +0000
-Message-ID: <540530.r4867206314@nixpkgs.nixlore.dev>
-In-Reply-To: <540530@nixpkgs.nixlore.dev>
-References: <540530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ical: 13.3.0 -> 14.0.1, python3Packages.gcal-sync: 9.0.0 -> 9.1.0
+Date: Wed, 05 Aug 2026 18:03:59 +0000
+Message-ID: <540153.closed.1785953039@nixpkgs.nixlore.dev>
+In-Reply-To: <540153@nixpkgs.nixlore.dev>
+References: <540153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540530#pullrequestreview-4867206314
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540153
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: samiser <samiser@users.noreply.github.com>
+Closed without merging.
