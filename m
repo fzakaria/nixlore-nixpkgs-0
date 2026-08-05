@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.aiowebostv: 0.7.5 -> 0.9.0
-Date: Wed, 05 Aug 2026 17:37:16 +0000
-Message-ID: <549606.patch.54db53b78c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.async-upnp-client: 0.46.2 -> 0.48.0
+Date: Wed, 05 Aug 2026 17:37:17 +0000
+Message-ID: <549606.patch.364483d71dfe@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/54db53b78c44c39281301e98b702a86f5f72d9d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/364483d71dfe3bd153e135b3d8c0218aa02ee8f4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/aiowebostv/releases/tag/v0.9.0
+https://github.com/StevenLooman/async_upnp_client/blob/0.48.0/CHANGES.rst
 ---
- pkgs/development/python-modules/aiowebostv/default.nix | 4 ++--
+ pkgs/development/python-modules/async-upnp-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiowebostv/default.nix b/pkgs/development/python-modules/aiowebostv/default.nix
-index 7ffa4ddb205b..b9a9ea973de8 100644
---- a/pkgs/development/python-modules/aiowebostv/default.nix
-+++ b/pkgs/development/python-modules/aiowebostv/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
+index 2c46c24ab636..11222e7919c9 100644
+--- a/pkgs/development/python-modules/async-upnp-client/default.nix
++++ b/pkgs/development/python-modules/async-upnp-client/default.nix
+@@ -21,14 +21,14 @@
  
  buildPythonPackage rec {
-   pname = "aiowebostv";
--  version = "0.7.5";
-+  version = "0.9.0";
+   pname = "async-upnp-client";
+-  version = "0.46.2";
++  version = "0.48.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "aiowebostv";
-     tag = "v${version}";
--    hash = "sha256-3O1NiFNzlWIR/9JR2Y7t9tL4t7tJ6haNwsS5r4m7lMM=";
-+    hash = "sha256-fdP5IfgjSFufHqbjujg68udF1mZTd1cHc5H0TogclUU=";
+     owner = "StevenLooman";
+     repo = "async_upnp_client";
+     tag = version;
+-    hash = "sha256-KJiEfu+JKDycBT14gFK4sBFCG3TN61DZEDth9y6CHp4=";
++    hash = "sha256-0D8hWDt3jFYbl0CGKI/L5xf58MQXWRtxcgsfJyHNLQQ=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
