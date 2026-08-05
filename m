@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_maintainers:_cvengler_=E2=86=92_cve?=
-Date: Wed, 05 Aug 2026 02:10:48 +0000
-Message-ID: <549058.r4860417329@nixpkgs.nixlore.dev>
-In-Reply-To: <549058@nixpkgs.nixlore.dev>
-References: <549058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.63.1 -> 0.64.0
+Date: Wed, 05 Aug 2026 02:10:56 +0000
+Message-ID: <549117.merged.1785895856@nixpkgs.nixlore.dev>
+In-Reply-To: <549117@nixpkgs.nixlore.dev>
+References: <549117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549058#pullrequestreview-4860417329
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549117
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 880b0b6f0f4a650dcac43d876b85921a37927ca4.
