@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencode: bundled Windows executables in `node_modules` cause nondeterministic fixed-output hash failures
-Date: Wed, 05 Aug 2026 11:43:52 +0000
-Message-ID: <549496.c5191289200@nixpkgs.nixlore.dev>
-In-Reply-To: <549496@nixpkgs.nixlore.dev>
-References: <549496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] anytype: 0.56.0 -> 0.56.1
+Date: Wed, 05 Aug 2026 11:44:05 +0000
+Message-ID: <549491.merged.1785930245@nixpkgs.nixlore.dev>
+In-Reply-To: <549491@nixpkgs.nixlore.dev>
+References: <549491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549496#issuecomment-5191289200
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549491
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just rebuilt `opencode.node-modules` (1.18.13, current version on master) three times on `aarch64-darwin and wasn't able to reproduce this.
+Merged into release-26.05 as bc1852d7a0fd81eacfcb00de074892165e189217.
