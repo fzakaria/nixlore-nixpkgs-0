@@ -1,69 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.pystiebeleltron: 0.3.2 -> 0.6.2
-Date: Wed, 05 Aug 2026 17:37:55 +0000
-Message-ID: <549606.patch.798cf66de4c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.python-homewizard-energy: 10.1.0 -> 10.2.0
+Date: Wed, 05 Aug 2026 17:37:56 +0000
+Message-ID: <549606.patch.82f6a91164b5@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/798cf66de4c405aa88289d530bf7deb52644ae14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/82f6a91164b570f9f82c54dd0a3ef6a22c3812ee
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/homewizard/python-homewizard-energy/releases/tag/v10.2.0
 ---
- .../python-modules/pystiebeleltron/default.nix   | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ .../python-modules/python-homewizard-energy/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pystiebeleltron/default.nix b/pkgs/development/python-modules/pystiebeleltron/default.nix
-index 1e9ba577a4fb..d53de9894a71 100644
---- a/pkgs/development/python-modules/pystiebeleltron/default.nix
-+++ b/pkgs/development/python-modules/pystiebeleltron/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
--  pymodbus,
-+  modbus-connection,
-   pytestCheckHook,
-   pytest-asyncio,
-   pytest-mock,
-@@ -11,19 +11,22 @@
+diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
+index f766625b7f7c..c2a5637f2815 100644
+--- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
++++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
+@@ -19,14 +19,14 @@
  
- buildPythonPackage rec {
-   pname = "pystiebeleltron";
--  version = "0.3.2";
-+  version = "0.6.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "python-homewizard-energy";
+-  version = "10.1.0";
++  version = "10.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "ThyMYthOS";
-     repo = "python-stiebel-eltron";
-     tag = "v${version}";
--    hash = "sha256-ApFhqJsYC/Kym1ITq5dn0/OQ6++led6RbG97DGvno0k=";
-+    hash = "sha256-tX9n+ez6+ToK7nVxZfhjywdk4hjqi685kTboNxSW+Ag=";
+     owner = "DCSBL";
+     repo = "python-homewizard-energy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8JgoikNo1ZWeQLQT/9Zn0X0qDcj+wszGht2SWMCRtto=";
++    hash = "sha256-d81Jjm/ykmqzFR67xaiwFAWuixrNIwm7jNMpA2rg90s=";
    };
  
-   build-system = [ hatchling ];
- 
--  dependencies = [ pymodbus ];
-+  dependencies = [
-+    modbus-connection
-+  ]
-+  ++ modbus-connection.optional-dependencies.pymodbus;
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-@@ -31,11 +34,6 @@ buildPythonPackage rec {
-     pytest-mock
-   ];
- 
--  disabledTestPaths = [
--    # mock server is not compatible with pymodbus 3.13
--    "test/test_pystiebeleltron.py"
--  ];
--
-   pythonImportsCheck = [ "pystiebeleltron" ];
- 
-   meta = {
+   postPatch = ''
