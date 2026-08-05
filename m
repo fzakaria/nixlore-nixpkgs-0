@@ -1,27 +1,51 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "elliotberman" <elliotberman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kunkun: init at 0.1.37
-Date: Wed, 05 Aug 2026 20:25:01 +0000
-Message-ID: <549654.c5196941217@nixpkgs.nixlore.dev>
-In-Reply-To: <549654@nixpkgs.nixlore.dev>
-References: <549654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-boot: Add option to preserve booted system
+Date: Wed, 05 Aug 2026 20:25:52 +0000
+Message-ID: <549661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549654#issuecomment-5196941217
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549661
+X-GitHub-Login: elliotberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add an option `boot.loader.systemd-boot.keepBootedSystemEntry`. If true, systemd-boot-builder adds the currently booted system to the list of systemd-boot menu items, even if the system has been switched more than `boot.loader.systemd-boot.configurationLimit` times such that the currently booted system would be removed from this list. This is useful because subsequent systems may not be bootable, so it provides a known fallback.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The booted system entry will not be garbage-collected because /run/booted-system will always provide a gcroot, even if the system profile is removed from /nix/var/nix/profiles/system-*-link.
 
-Command: `nixpkgs-review pr 549654`
-Commit: `2fefd59edb5780519feaf96b90a66df9f4ad10ff`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kunkun
+GitHub: https://github.com/NixOS/nixpkgs/pull/549661
+base-commit: a493fe67ff9ffc634de424fa94a372f6a57c6659
