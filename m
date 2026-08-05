@@ -1,40 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.holidays: 0.100 -> 0.102
-Date: Wed, 05 Aug 2026 17:37:25 +0000
-Message-ID: <549606.patch.18de7ef0eee5@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.ical: 13.3.0 -> 14.0.1
+Date: Wed, 05 Aug 2026 17:37:26 +0000
+Message-ID: <549606.patch.7c0677472dda@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/18de7ef0eee548635cb5929c954ce659ddaaa15a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/7c0677472dda81f165cefd02510f09054870cd4f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vacanza/holidays/blob/v0.102/CHANGES.md
+https://github.com/allenporter/ical/releases/tag/14.0.1
 ---
- pkgs/development/python-modules/holidays/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ical/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index 9ea840e1a4f5..ef0779b4747a 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
+index 248514e869e9..584a9235ae6f 100644
+--- a/pkgs/development/python-modules/ical/default.nix
++++ b/pkgs/development/python-modules/ical/default.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   freezegun,
+   tzdata,
++  pdoc,
+   pydantic,
+   pytest-benchmark,
+   pytestCheckHook,
+@@ -15,14 +16,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "holidays";
--  version = "0.100";
-+  version = "0.102";
+   pname = "ical";
+-  version = "13.3.0";
++  version = "14.0.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "vacanza";
-     repo = "python-holidays";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PY2N/UysRcz8AWQQ8cA4WlY0jVV6mpxhzVE65uLuWPg=";
-+    hash = "sha256-RQJR2+ltaDoNjB+vixOy+4hBGJyn5Ih5Iyw/ktSOxQI=";
+     owner = "allenporter";
+     repo = "ical";
+     tag = finalAttrs.version;
+-    hash = "sha256-tyPD0z2wWND6b6TKe/uXH2N5HcaJifhV4gQS9GEAQxs=";
++    hash = "sha256-y+YKHSVPd1Lkkjty2xA1O4YKmXvE4c0yIASEhjV82xo=";
    };
  
-   build-system = [
+   build-system = [ setuptools ];
+@@ -36,6 +37,7 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = [
+     emoji
+     freezegun
++    pdoc
+     pytest-benchmark
+     pytestCheckHook
+     syrupy
