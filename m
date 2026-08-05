@@ -1,28 +1,17 @@
-From: "mads256h" <mads256h@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: further systemd unit hardening
-Date: Wed, 05 Aug 2026 09:31:13 +0000
-Message-ID: <549463.c5190076696@nixpkgs.nixlore.dev>
-In-Reply-To: <549463@nixpkgs.nixlore.dev>
-References: <549463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.hourly-weather: 6.8.0 -> 6.9.0
+Date: Wed, 05 Aug 2026 09:32:23 +0000
+Message-ID: <549422.r4863037110@nixpkgs.nixlore.dev>
+In-Reply-To: <549422@nixpkgs.nixlore.dev>
+References: <549422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549463#issuecomment-5190076696
-X-GitHub-Login: mads256h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549422#pullrequestreview-4863037110
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 549463`
-Commit: `4b4a47dbd47c24e544555526a8d90a73c140f5bc`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
