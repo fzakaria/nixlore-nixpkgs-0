@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monotone: migrate to by-name, use finalAttrs
-Date: Tue, 04 Aug 2026 01:27:57 +0000
-Message-ID: <529588.merged.1785806877@nixpkgs.nixlore.dev>
-In-Reply-To: <529588@nixpkgs.nixlore.dev>
-References: <529588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] headroom-ai, ast-grep-cli: init
+Date: Wed, 05 Aug 2026 16:09:26 +0000
+Message-ID: <529964.c5194262477@nixpkgs.nixlore.dev>
+In-Reply-To: <529964@nixpkgs.nixlore.dev>
+References: <529964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529588
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529964#issuecomment-5194262477
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53697e092c00429cecbca023ddab7fb23d2723f4.
+ast-grep-cli will come through #549573 as that is already here and we do not need to duplicate it.
+
+I may or may not pick up headroom, not sure yet, but since the intentions are not to merge this PR I am going to close it to keep things grain of sand cleaner.
