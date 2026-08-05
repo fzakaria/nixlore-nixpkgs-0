@@ -1,44 +1,17 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "AstroSnail" <AstroSnail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archisteamfarm: 6.3.6.1 -> 6.3.8.4
-Date: Wed, 05 Aug 2026 16:15:09 +0000
-Message-ID: <549259.c5194325386@nixpkgs.nixlore.dev>
-In-Reply-To: <549259@nixpkgs.nixlore.dev>
-References: <549259@nixpkgs.nixlore.dev>
+Subject: Re: nixos/transmission: doesn't listen for local peer discovery on IPv4
+Date: Wed, 05 Aug 2026 16:26:37 +0000
+Message-ID: <549497.c5194446784@nixpkgs.nixlore.dev>
+In-Reply-To: <549497@nixpkgs.nixlore.dev>
+References: <549497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549259#issuecomment-5194325386
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549497#issuecomment-5194446784
+X-GitHub-Login: AstroSnail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Disregard my question. `network-online.target` is ordered `After=network.target` so I expect that an order `After=network-online.target` is sufficient as you described. Furthermore, [upstream transmission](https://github.com/transmission/transmission/blob/1d433cddca2190e1511cb03c0b19814f3829610c/daemon/transmission-daemon.service.in) seems to only depend and order on `network-online.target`, so that's probably correct.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
-
-Command: `nixpkgs-review pr 549259`
-Commit: [`562a783116b39943e54858f24501bb0e08f7db7b`](https://github.com/NixOS/nixpkgs/commit/562a783116b39943e54858f24501bb0e08f7db7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/562a783116b39943e54858f24501bb0e08f7db7b..pull/549259/head))
-Merge: [`3076b03132ed68fd3debc134101961324459f482`](https://github.com/NixOS/nixpkgs/commit/3076b03132ed68fd3debc134101961324459f482)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31023710745/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- archisteamfarm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- archisteamfarm
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- archisteamfarm
+I'm working on the PR now.
