@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [26.05] musl: patch known vulnerabilities
-Date: Wed, 05 Aug 2026 05:11:24 +0000
-Message-ID: <546309.closed.1785906684@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2026 05:11:25 +0000
+Message-ID: <546309.reopened.1785906685@nixpkgs.nixlore.dev>
 In-Reply-To: <546309@nixpkgs.nixlore.dev>
 References: <546309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
