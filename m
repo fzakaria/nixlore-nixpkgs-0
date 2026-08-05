@@ -1,15 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daktari: 0.0.344 -> 0.0.347
-Date: Wed, 05 Aug 2026 17:59:54 +0000
-Message-ID: <549276.merged.1785952794@nixpkgs.nixlore.dev>
-In-Reply-To: <549276@nixpkgs.nixlore.dev>
-References: <549276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 595.44.09 -> 595.44.16
+Date: Wed, 05 Aug 2026 18:01:31 +0000
+Message-ID: <549218.rc3722873572@nixpkgs.nixlore.dev>
+In-Reply-To: <549218.patch.d306cbfeda91@nixpkgs.nixlore.dev>
+References: <549218@nixpkgs.nixlore.dev> <549218.patch.d306cbfeda91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549218#discussion_r3722873572
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e54ff9c2f45167909100fb83cecbc0d2d3c46a68.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -100,14 +100,19 @@ rec {
+> [...]
+> -    openSha256 = "sha256-QboSiRWRZWseFg7GN/a4vZVQGGBF1UJlC9MyAxUxyF4=";
+> +    sha256_64bit = "sha256-ge5CDyDbZR1UO82yOin1SLjxn2RLNGwFJh8Q5Hho7zA=";
+> +    sha256_aarch64 = "sha256-ZklZmLNkJxyH78bZ3TZOrxer8LIQ0OB68r6UpXie3cs=";
+> +    openSha256 = "sha256-EUyRRqebVqR/DhX7UNZFF/n2BkDen/PvTPvOhvCLJ0o=";
+>      settingsSha256 = "sha256-Y45pryyM+6ZTJyRaRF3LMKaiIWxB5gF5gGEEcQVr9nA=";
+>      persistencedSha256 = "sha256-5FoeUaRRMBIPEWGy4Uo0Aho39KXmjzQsuAD9m/XkNpA=";
+> -    url = "https://developer.nvidia.com/downloads/vulkan-beta-${lib.concatStrings (lib.splitVersion version)}-linux";
+> +    url =
+
+Do we actually need to keep the old url?
