@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] python3Packages.mypy-boto3-organizations: 1.43.52 -> 1.43.64
-Date: Wed, 05 Aug 2026 20:43:01 +0000
-Message-ID: <549667.patch.767e4095281c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] python3Packages.mypy-boto3-sso-admin: 1.43.38 -> 1.43.64
+Date: Wed, 05 Aug 2026 20:43:02 +0000
+Message-ID: <549667.patch.d803e92df535@nixpkgs.nixlore.dev>
 In-Reply-To: <549667@nixpkgs.nixlore.dev>
 References: <549667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549667/commits/767e4095281c4c34289058de1f0839e867a35d7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549667/commits/d803e92df535ca054b5640eb1b96b37e8755d67e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 673262659d77..39812a066e5b 100644
+index 39812a066e5b..f8d19723b8c2 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -982,8 +982,8 @@ in
-       "sha256-JEuEjo0htTuDCZx2nNJK2Zq59oSUqkMf4BrNamerfVk=";
+@@ -1310,8 +1310,8 @@ in
+       "sha256-V1og1LY/ORrXbfFVs4vF8LYe30/kvG71F3rWwXmNSJ4=";
  
-   mypy-boto3-organizations =
--    buildMypyBoto3Package "organizations" "1.43.52"
--      "sha256-Z3hs0TLev/W3O9GI7k9oo3gSR9lRkn/dlo46ILyMDWo=";
-+    buildMypyBoto3Package "organizations" "1.43.64"
-+      "sha256-kyUieR7tYYUGbEOi6ftCEDD07+QfcyJ2cOWqrk2FVAs=";
+   mypy-boto3-sso-admin =
+-    buildMypyBoto3Package "sso-admin" "1.43.38"
+-      "sha256-XItUg7rif3WcSEFp5+7vLqibBz9j43OpmA+whTlu/iM=";
++    buildMypyBoto3Package "sso-admin" "1.43.64"
++      "sha256-wesA1gX4AOwwJs5LKmr6O+MZV8mJFpGh/Gh1wluUvgk=";
  
-   mypy-boto3-osis =
-     buildMypyBoto3Package "osis" "1.43.0"
+   mypy-boto3-sso-oidc =
+     buildMypyBoto3Package "sso-oidc" "1.43.0"
