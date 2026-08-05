@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.boschshcpy: 0.6.4 -> 0.6.6
-Date: Wed, 05 Aug 2026 18:35:24 +0000
-Message-ID: <549427.merged.1785954924@nixpkgs.nixlore.dev>
-In-Reply-To: <549427@nixpkgs.nixlore.dev>
-References: <549427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tack: 1.0.0 -> 1.0.1
+Date: Wed, 05 Aug 2026 18:36:43 +0000
+Message-ID: <549437.merged.1785955003@nixpkgs.nixlore.dev>
+In-Reply-To: <549437@nixpkgs.nixlore.dev>
+References: <549437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549427
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549437
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c91d98ed95d2b134e9e24c1d2b39bbedafc58d16.
+Merged into master as fee8993db191be0ce35531290e9b5358d26811b8.
