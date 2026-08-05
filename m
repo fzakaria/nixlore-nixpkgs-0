@@ -1,17 +1,19 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "barsikus007" <barsikus007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: add slang support
-Date: Wed, 05 Aug 2026 08:28:55 +0000
-Message-ID: <548109.c5189438432@nixpkgs.nixlore.dev>
-In-Reply-To: <548109@nixpkgs.nixlore.dev>
-References: <548109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcompare: 5.2.0.31950 -> 5.2.4.32425
+Date: Wed, 05 Aug 2026 09:25:27 +0000
+Message-ID: <548081.r4862985280@nixpkgs.nixlore.dev>
+In-Reply-To: <548081@nixpkgs.nixlore.dev>
+References: <548081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548109#issuecomment-5189438432
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548081#pullrequestreview-4862985280
+X-GitHub-Login: barsikus007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ugh, why did it attribute the authorship of that commit to _me_? Awful.
+Approved.
 
-That's because you're in the maintainers list of the package. You should remove yourself if you don't want any updates :)
+builds and works within my workflow
+
+Reviewed-by: barsikus007 <barsikus007@users.noreply.github.com>
