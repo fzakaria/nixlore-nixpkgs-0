@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rime-wanxiang: 16.3.2 -> 17.2.2
-Date: Wed, 05 Aug 2026 21:24:22 +0000
-Message-ID: <549674.patch.3ae8479bfc2a@nixpkgs.nixlore.dev>
-In-Reply-To: <549674@nixpkgs.nixlore.dev>
-References: <549674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srt-xtransmit: 0.2.0 -> 0.3.0
+Date: Wed, 05 Aug 2026 21:25:54 +0000
+Message-ID: <549638.r4868893508@nixpkgs.nixlore.dev>
+In-Reply-To: <549638@nixpkgs.nixlore.dev>
+References: <549638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549674/commits/3ae8479bfc2a03a3626578bf6c75b0a1c9e5abeb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549638#pullrequestreview-4868893508
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rime-wanxiang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ri/rime-wanxiang/package.nix b/pkgs/by-name/ri/rime-wanxiang/package.nix
-index d3a69ea92a8e..c3b4f59ea453 100644
---- a/pkgs/by-name/ri/rime-wanxiang/package.nix
-+++ b/pkgs/by-name/ri/rime-wanxiang/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "rime-wanxiang";
--  version = "16.3.2";
-+  version = "17.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "amzxyz";
-     repo = "rime-wanxiang";
-     tag = "v" + finalAttrs.version;
--    hash = "sha256-lSfoL7fX1SYlcgGz24vpgjBq/ixomISnWDuOuPh/0eE=";
-+    hash = "sha256-wMBhRSSo/PwQ8kW7URflrYO5xqB7qCEo1ME+ai0SJQ4=";
-   };
- 
-   installPhase = ''
+Verified on NixOS (x86_64-linux). LGTM 👍
+
+**Upstream is latest**
+- `v0.3.0` is the newest release *and* newest tag on `maxsharabayko/srt-xtransmit` (published 2026-08-05, not a prerelease; `releases/latest` = `v0.3.0`). Tag `v0.3.0` → commit `0838786a73b0d6251fab178cdf5eb6fadb5351b6`.
+
+**narHash independently verified**
+Recomputed the source hash straight from upstream (with submodules), not from the PR's derivation:
+```
+nix run nixpkgs#nix-prefetch-github -- maxsharabayko srt-xtransmit --rev v0.3.0 --fetch-submodules
+# => sha256-v2JMkuSChO6SWh33qG1Js6JSOXAQls0FKFkg314ULUU=
+```
+Exact match to the hash in this PR (and `.gitmodules` is present at the tag, so `fetchSubmodules = true` is correct).
+
+**Build**
+`nix-build -A srt-xtransmit` builds cleanly; existing `cmakeFlags` and the custom `installPhase` still work for 0.3.0.
+
+**Runtime**
+- `srt-xtransmit --help` runs (SRT library v1.5.6), `0.3.0` baked into the store path.
+- Localhost SRT loopback test: `generate` (caller) → `receive` (listener) over `127.0.0.1`, steady 20 Mbps for ~6 s. ~12.9 MB / 9496 packets received, **0 lost**; with `--enable-metrics` on both sides, no errors/warnings.
+
+Runtime-verified, not just a build.
+
+Reviewed-by: randomizedcoder <randomizedcoder@users.noreply.github.com>
