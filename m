@@ -1,56 +1,50 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsStatic.hdrhistogram_c
-Date: Wed, 05 Aug 2026 16:30:43 +0000
-Message-ID: <549561.c5194490578@nixpkgs.nixlore.dev>
-In-Reply-To: <549561@nixpkgs.nixlore.dev>
-References: <549561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python314: 3.14.6 -> 3.14.7; python313: 3.13.14 -> 3.13.15
+Date: Wed, 05 Aug 2026 16:31:55 +0000
+Message-ID: <549583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549561#issuecomment-5194490578
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549583
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hdrhistogram_c tries to build for both shard and static library by default. https://github.com/HdrHistogram/HdrHistogram_c/blob/df64f85d24fb8fd683e839adf6eec55df0fcde8e/src/CMakeLists.txt#L63-L73
+https://docs.python.org/release/3.14.6/whatsnew/changelog.html
+https://docs.python.org/release/3.13.15/whatsnew/changelog.html
 
-which (partially?) causes above failure. so I added a cmakeFlags below to hdrhistogram_c
-```nix
-  cmakeFlags = lib.optional stdenv.hostPlatform.isStatic [
-    "-DHDR_HISTOGRAM_BUILD_SHARED=OFF"
-    "-DHDR_HISTOGRAM_BUILD_STATIC=ON"
-    "-DHDR_HISTOGRAM_INSTALL_SHARED=OFF"
-    "-DHDR_HISTOGRAM_INSTALL_STATIC=ON"
-  ];
-```
-got new error.
-```
-@nix { "action": "setPhase", "phase": "buildPhase" }
-build flags: -j16 SHELL=/nix/store/7ik8057hajl6vq9j40h3jracxjn0bb5x-bash-5.3p15/bin/bash
-[ 20%] Building C object src/CMakeFiles/hdr_histogram_static.dir/hdr_histogram_log.c.o
-[ 20%] Building C object src/CMakeFiles/hdr_histogram_static.dir/hdr_interval_recorder.c.o
-[ 20%] Building C object src/CMakeFiles/hdr_histogram_static.dir/hdr_thread.c.o
-[ 23%] Building C object examples/CMakeFiles/hiccup.dir/hiccup.c.o
-[ 20%] Building C object src/CMakeFiles/hdr_histogram_static.dir/hdr_encoding.c.o
-[ 23%] Building C object src/CMakeFiles/hdr_histogram_static.dir/hdr_time.c.o
-[ 23%] Building C object examples/CMakeFiles/hdr_decoder.dir/hdr_decoder.c.o
-[ 26%] Building C object src/CMakeFiles/hdr_histogram_static.dir/hdr_histogram.c.o
-[ 30%] Building C object src/CMakeFiles/hdr_histogram_static.dir/hdr_writer_reader_phaser.c.o
-/build/source/examples/hdr_decoder.c:14:10: fatal error: hdr/hdr_histogram.h: No such file or directory
-   14 | #include <hdr/hdr_histogram.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [examples/CMakeFiles/hdr_decoder.dir/build.make:79: examples/CMakeFiles/hdr_decoder.dir/hdr_decoder.c.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1341: examples/CMakeFiles/hdr_decoder.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-/build/source/examples/hiccup.c:20:10: fatal error: hdr/hdr_histogram.h: No such file or directory
-   20 | #include <hdr/hdr_histogram.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [examples/CMakeFiles/hiccup.dir/build.make:79: examples/CMakeFiles/hiccup.dir/hiccup.c.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1373: examples/CMakeFiles/hiccup.dir/all] Error 2
-[ 33%] Linking C static library libhdr_histogram_static.a
-[ 33%] Built target hdr_histogram_static
-make: *** [Makefile:166: all] Error 2
-```
-so I can finally build it by adding `"-DHDR_HISTOGRAM_BUILD_PROGRAMS=OFF"` to `cmakeFlags` but it almost certainly is a hack.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549583
+base-commit: 2f4c2d447681a39e0a23bc43c066c881f8b8b89f
