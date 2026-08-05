@@ -1,52 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.claude-agent-sdk: 0.2.110 -> 0.2.130
-Date: Wed, 05 Aug 2026 22:02:32 +0000
-Message-ID: <549686.patch.7a33ffe222af@nixpkgs.nixlore.dev>
-In-Reply-To: <549686@nixpkgs.nixlore.dev>
-References: <549686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.tiered-debug: 1.4.0 -> 1.5.1
+Date: Wed, 05 Aug 2026 22:02:57 +0000
+Message-ID: <549687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549686/commits/7a33ffe222af25bc833e8b4ece6ad6ff2fd31d79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549687
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/anthropics/claude-agent-sdk-python/blob/v0.2.130/CHANGELOG.md
----
- .../python-modules/claude-agent-sdk/default.nix          | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Diff: https://github.com/untergeek/tiered-debug/compare/v1.4.0...v1.5.1
 
-diff --git a/pkgs/development/python-modules/claude-agent-sdk/default.nix b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-index b9aed7f1f68f..8bbc247598db 100644
---- a/pkgs/development/python-modules/claude-agent-sdk/default.nix
-+++ b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "claude-agent-sdk";
--  version = "0.2.110";
-+  version = "0.2.130";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anthropics";
-     repo = "claude-agent-sdk-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tz26ueGAMFM7sD95FoAzhKHvNo7NV9fYZoKfJy/t8Lw=";
-+    hash = "sha256-7hFgXoQ1OlKMrHWc2nhfqPuj1pDRw5OfIOgeGlc4CFw=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -48,6 +48,11 @@ buildPythonPackage (finalAttrs: {
-     "test_query_with_async_iterable"
-   ];
- 
-+  disabledTestPaths = [
-+    # Tests require claude code with is non-free
-+    "tests/test_close_cancellation.py"
-+  ];
-+
-   meta = {
-     description = "Python SDK for Claude Agent";
-     homepage = "https://github.com/anthropics/claude-agent-sdk-python";
+Changelog: https://github.com/untergeek/tiered-debug/releases/tag/v1.5.1
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549687
+base-commit: f8be13996267413aaedf86b4554bd2282208b0a8
