@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ocrmypdf: 17.8.1 -> 17.10.0
-Date: Wed, 05 Aug 2026 12:45:40 +0000
-Message-ID: <549520.patch.e1da93961430@nixpkgs.nixlore.dev>
-In-Reply-To: <549520@nixpkgs.nixlore.dev>
-References: <549520@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_labelife-label-printer:_2.3.1.001_=E2=86=92_2.3?= =?utf-8?q?.2.002?=
+Date: Wed, 05 Aug 2026 12:46:45 +0000
+Message-ID: <549518.c5191899453@nixpkgs.nixlore.dev>
+In-Reply-To: <549518@nixpkgs.nixlore.dev>
+References: <549518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549520/commits/e1da93961430640a0973c6c8fc4cdfcfa580196e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549518#issuecomment-5191899453
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ocrmypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
-index 390167a22966..0dc11a72e887 100644
---- a/pkgs/development/python-modules/ocrmypdf/default.nix
-+++ b/pkgs/development/python-modules/ocrmypdf/default.nix
-@@ -32,7 +32,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ocrmypdf";
--  version = "17.8.1";
-+  version = "17.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-+KDn/x1BNqteodwhdr9QKzZ8/j5/wkzwQ+cWxOzz63g=";
-+    hash = "sha256-eKDJE9QNV2e6mYQ1JkbpGJbSnwLZmBrt74LLLNS0LVw=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 549518`
+Commit: [`1bb6f06c587c12bea3acd89cc13b82ce39127d9d`](https://github.com/NixOS/nixpkgs/commit/1bb6f06c587c12bea3acd89cc13b82ce39127d9d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1bb6f06c587c12bea3acd89cc13b82ce39127d9d..pull/549518/head))
+Merge: [`4fdc845aca0b66851e57490afe523b44a0bc6834`](https://github.com/NixOS/nixpkgs/commit/4fdc845aca0b66851e57490afe523b44a0bc6834)
+
+Triggered by @daniel-fahey (7294692)
+Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/31006939929/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- labelife-label-printer
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- labelife-label-printer
