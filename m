@@ -1,15 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioquake3: 0-unstable-2025-05-15 -> 0-unstable-2026-07-19
-Date: Wed, 05 Aug 2026 06:33:26 +0000
-Message-ID: <542537.c5188393582@nixpkgs.nixlore.dev>
-In-Reply-To: <542537@nixpkgs.nixlore.dev>
-References: <542537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dspy: init at 3.2.1
+Date: Wed, 05 Aug 2026 09:36:15 +0000
+Message-ID: <542504.c5190125162@nixpkgs.nixlore.dev>
+In-Reply-To: <542504@nixpkgs.nixlore.dev>
+References: <542504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542537#issuecomment-5188393582
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542504#issuecomment-5190125162
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not quite sure what is going on, when I nix-review the build it fails, but when I checkout the branch and build that, it works. ¿¿¿
+Fixed the Darwin build failure by skipping the Darwin build for now. Opened https://github.com/NixOS/nixpkgs/pull/549466 (against `staging`) to fix the root issue, once that lands we can re-enable the Darwin build.
