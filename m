@@ -1,16 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.wheelMetadataVersionPatchHook: init
-Date: Wed, 05 Aug 2026 00:40:40 +0000
-Message-ID: <549344.r4860048794@nixpkgs.nixlore.dev>
-In-Reply-To: <549344@nixpkgs.nixlore.dev>
-References: <549344@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2026 00:42:12 +0000
+Message-ID: <549344.rc3717148002@nixpkgs.nixlore.dev>
+In-Reply-To: <549344.rc3717135345@nixpkgs.nixlore.dev>
+References: <549344@nixpkgs.nixlore.dev> <549344.rc3717135345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549344#pullrequestreview-4860048794
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549344#discussion_r3717148002
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message should have the `python3Packages.` prefix.
-I suggest we have a commit adding the new hook and then a treewide replacing pyprojectVersionPatchHook with the new hook.
+> diff --git a/pkgs/development/interpreters/python/hooks/wheel-metadata-version-patch-hook.sh b/pkgs/development/interpreters/python/hooks/wheel-metadata-version-patch-hook.sh
+> @@ -0,0 +1,60 @@
+> [...]
+> +    if grep -q "^Version:" "$metadata_file"; then
+> +        sed -i -E "s/^(Version:).*/\1 $version/" "$metadata_file"
+> +    else
+> +        echo "Error: No patchable version specification found"
+> +    fi
+> +}
+> +
+> +pyprojectVersionPatchPhase() {
+
+already done!
