@@ -1,52 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antigravity-cli: 1.1.8 -> 1.1.11
-Date: Wed, 05 Aug 2026 07:14:30 +0000
-Message-ID: <549416.patch.be32b4906a66@nixpkgs.nixlore.dev>
-In-Reply-To: <549416@nixpkgs.nixlore.dev>
-References: <549416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] streamlit: 1.60.0 -> 1.61.0
+Date: Wed, 05 Aug 2026 07:16:44 +0000
+Message-ID: <549375.c5188762697@nixpkgs.nixlore.dev>
+In-Reply-To: <549375@nixpkgs.nixlore.dev>
+References: <549375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549416/commits/be32b4906a66c14b35b557d43569993632b7127e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549375#issuecomment-5188762697
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antigravity-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/antigravity-cli/package.nix b/pkgs/by-name/an/antigravity-cli/package.nix
-index b76c251892eb..763777c444ee 100644
---- a/pkgs/by-name/an/antigravity-cli/package.nix
-+++ b/pkgs/by-name/an/antigravity-cli/package.nix
-@@ -6,8 +6,8 @@
-   versionCheckHook,
- }:
- let
--  version = "1.1.8";
--  buildId = "6463576488148992";
-+  version = "1.1.11";
-+  buildId = "6181354723999744";
-   wholeVersion = "${version}-${buildId}";
- 
-   throwSystem = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
-@@ -15,15 +15,15 @@ let
-   sourceData = {
-     x86_64-linux = fetchurl {
-       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-x64/cli_linux_x64.tar.gz";
--      hash = "sha256-ph4b0Hgm9hsnsy71jzwgCgik3BSkgPoqhcVSNKZwrCk=";
-+      hash = "sha256-8kOw7R3wtXxw1n5FA76FjmppB8oLFmu8h9Rh5sJaLK0=";
-     };
-     aarch64-linux = fetchurl {
-       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-arm/cli_linux_arm64.tar.gz";
--      hash = "sha256-GI7LZIx9sL3vqMSLcJ8/ZZjVrm3JGOx7AIlWD0PQIjI=";
-+      hash = "sha256-m6mj3gLwDPFTcQF22hofNpC06doHEzcSLl/QYlXoPew=";
-     };
-     aarch64-darwin = fetchurl {
-       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/darwin-arm/cli_mac_arm64.tar.gz";
--      hash = "sha256-LQ1gOZUpPpannVhjrSpNNy6CO2v6Ym22WkXnDAWOxok=";
-+      hash = "sha256-SK+7wgNOVGjmyt60Kj6XY1kSU85u5Y42WQ8bi7w4vX0=";
-     };
-   };
- in
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549375`
+Commit: `7248a15a2b1e0540a2cad23a76b7ebbcc9d9fa81`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 37 packages built:
+
+- aider-chat-full
+- aider-chat-with-browser
+- mlflow-server
+- python313Packages.cometx
+- python313Packages.extra-streamlit-components
+- python313Packages.mlflow
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.optuna-dashboard
+- python313Packages.sagemaker-mlflow
+- python313Packages.skops
+- python313Packages.st-pages
+- python313Packages.streamlit
+- python313Packages.streamlit-avatar
+- python313Packages.streamlit-card
+- python313Packages.streamlit-echarts
+- python313Packages.streamlit-folium
+- python313Packages.streamlit-kpi-card
+- python313Packages.streamlit-notify
+- python313Packages.txtai
+- python314Packages.cometx
+- python314Packages.extra-streamlit-components
+- python314Packages.mlflow
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.sagemaker-mlflow
+- python314Packages.skops
+- python314Packages.st-pages
+- python314Packages.streamlit
+- python314Packages.streamlit-avatar
+- python314Packages.streamlit-card
+- python314Packages.streamlit-echarts
+- python314Packages.streamlit-folium
+- python314Packages.streamlit-kpi-card
+- python314Packages.streamlit-notify
+- python314Packages.txtai
+- streamlit
