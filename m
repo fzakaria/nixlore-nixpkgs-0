@@ -1,17 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-26.05] pocket-id: 2.9.0 -> 2.12.0
-Date: Wed, 05 Aug 2026 10:51:24 +0000
-Message-ID: <541751.r4863604293@nixpkgs.nixlore.dev>
-In-Reply-To: <541751@nixpkgs.nixlore.dev>
-References: <541751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeBinaryWrapper: fix read past NUL
+Date: Wed, 05 Aug 2026 11:56:14 +0000
+Message-ID: <541663.rc3720337779@nixpkgs.nixlore.dev>
+In-Reply-To: <541663.rc3639190840@nixpkgs.nixlore.dev>
+References: <541663@nixpkgs.nixlore.dev> <541663.rc3639190840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541751#pullrequestreview-4863604293
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541663#discussion_r3720337779
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/test/make-binary-wrapper/combination/combination.c b/pkgs/test/make-binary-wrapper/combination/combination.c
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+I see now that we *also* test the behaviour of the wrapper in addition to its contents, so this is fine. I was just confused.
