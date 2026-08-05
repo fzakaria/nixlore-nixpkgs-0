@@ -1,51 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.tiered-debug: migrate to finalAttrs
-Date: Wed, 05 Aug 2026 22:02:59 +0000
-Message-ID: <549687.patch.cca753ed369e@nixpkgs.nixlore.dev>
-In-Reply-To: <549687@nixpkgs.nixlore.dev>
-References: <549687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swayfx-unwrapped: 0.5.3 -> 0.6, scenefx{,_0_4,_0_5}: drop 0.4, move to pkgs/by-name, make 0_5 an alias
+Date: Wed, 05 Aug 2026 22:04:31 +0000
+Message-ID: <549685.c5197920208@nixpkgs.nixlore.dev>
+In-Reply-To: <549685@nixpkgs.nixlore.dev>
+References: <549685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549687/commits/cca753ed369ea66fc60805ec549c41bddbd6d1b6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549685#issuecomment-5197920208
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tiered-debug/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tiered-debug/default.nix b/pkgs/development/python-modules/tiered-debug/default.nix
-index 84554ab49520..75937691c058 100644
---- a/pkgs/development/python-modules/tiered-debug/default.nix
-+++ b/pkgs/development/python-modules/tiered-debug/default.nix
-@@ -7,7 +7,7 @@
-   pytest-cov-stub,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "tiered-debug";
-   version = "1.5.1";
-   pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "untergeek";
-     repo = "tiered-debug";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-PIqRReT+m5nlq9koD88XJMeUvUsRwrXCqZDTylZGgPg=";
-   };
- 
-@@ -37,8 +37,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python logging helper module that allows for multiple tiers of debug logging";
-     homepage = "https://github.com/untergeek/tiered-debug";
--    changelog = "https://github.com/untergeek/tiered-debug/releases/tag/${src.tag}";
-+    changelog = "https://github.com/untergeek/tiered-debug/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 549685`
+Commit: [`8decfa58d916395e04975293a881733eee0e99c8`](https://github.com/NixOS/nixpkgs/commit/8decfa58d916395e04975293a881733eee0e99c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8decfa58d916395e04975293a881733eee0e99c8..pull/549685/head))
+Merge: [`9bd157b9fcf535e9115bdb3fa1eb3a182119fdf5`](https://github.com/NixOS/nixpkgs/commit/9bd157b9fcf535e9115bdb3fa1eb3a182119fdf5)
+
+Triggered by @quantenzitrone (74491719)
+Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/31050901206/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- swayfx
+- swayfx-unwrapped
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- swayfx
+- swayfx-unwrapped
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
