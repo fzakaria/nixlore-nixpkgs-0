@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.os-service-types: 1.8.2 -> 1.9.0
-Date: Wed, 05 Aug 2026 10:00:48 +0000
-Message-ID: <549475.patch.6f41b2cd7d02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.os-client-config: replace deprecated assertItemsEqual
+Date: Wed, 05 Aug 2026 10:00:49 +0000
+Message-ID: <549475.patch.d644eade0a7d@nixpkgs.nixlore.dev>
 In-Reply-To: <549475@nixpkgs.nixlore.dev>
 References: <549475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549475/commits/6f41b2cd7d028e593112453930a4771737340aa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549475/commits/d644eade0a7d9f802e17ef178a1b53edee351fdf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/os-service-types/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/os-client-config/default.nix          | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/os-service-types/default.nix b/pkgs/development/python-modules/os-service-types/default.nix
-index 8332320848c4..b1ea73c17f43 100644
---- a/pkgs/development/python-modules/os-service-types/default.nix
-+++ b/pkgs/development/python-modules/os-service-types/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "os-service-types";
--  version = "1.8.2";
-+  version = "1.9.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "os_service_types";
-     inherit version;
--    hash = "sha256-q3ZI1yMoSZQxluG7AKMOLiXmAPo7V7skHRW39SG1tXU=";
-+    hash = "sha256-Hy5ftx0fb0/zHYmSZ08jaEZbwvJc2UAYAVw92/xcYX8=";
+diff --git a/pkgs/development/python-modules/os-client-config/default.nix b/pkgs/development/python-modules/os-client-config/default.nix
+index 9e64f72bd64f..21ac2f3c9fa7 100644
+--- a/pkgs/development/python-modules/os-client-config/default.nix
++++ b/pkgs/development/python-modules/os-client-config/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
++  fetchpatch,
+   fetchPypi,
+   fixtures,
+   jsonschema,
+@@ -26,6 +27,14 @@ buildPythonPackage rec {
+     hash = "sha256-4WomDy/VAK8U8Ve5t7fWkpLOg7D4pGHsaM5qikKWfL0=";
    };
  
-   postPatch = ''
++  patches = [
++    # Replace deprecated assertItemsEqual
++    (fetchpatch {
++      url = "https://github.com/openstack/os-client-config/commit/a72d8845545d6ac3b64b6fc48d0e2ada5750f6fe.patch";
++      hash = "sha256-i8DZCdpZ8yoN0WHseczycI4iwDP55Ibzo0KLy7Moy4M=";
++    })
++  ];
++
+   build-system = [
+     pbr
+     setuptools
