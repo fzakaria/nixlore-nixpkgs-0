@@ -1,21 +1,27 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "SUBHAM-ROY" <SUBHAM-ROY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages: add license information
-Date: Wed, 05 Aug 2026 04:53:12 +0000
-Message-ID: <540767.c5187701064@nixpkgs.nixlore.dev>
-In-Reply-To: <540767@nixpkgs.nixlore.dev>
-References: <540767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iptvnator: init at 0.22.0
+Date: Wed, 05 Aug 2026 07:08:29 +0000
+Message-ID: <540929.rc3718640844@nixpkgs.nixlore.dev>
+In-Reply-To: <540929.rc3716419480@nixpkgs.nixlore.dev>
+References: <540929@nixpkgs.nixlore.dev> <540929.rc3716419480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540767#issuecomment-5187701064
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540929#discussion_r3718640844
+X-GitHub-Login: SUBHAM-ROY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anything that has a "file LICENSE" gets converted to a null and then later interpreted as unfree @Kupac I know you have a manual solution here which could be integrated.
+> diff --git a/pkgs/by-name/ip/iptvnator/package.nix b/pkgs/by-name/ip/iptvnator/package.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +    repo = "iptvnator";
+> +    rev = "v${version}";
+> +    hash = "sha256-LKLM9SQ7TJCmsH2cDN4GAkTbvMtEfsDA3y40i4dGqJs=";
+> +  };
+> +
+> +  electron = electron_41;
+> +in
+> +buildNpmPackage {
 
-I've done something similar. I think "file LICENSE" as unfree is quite severe. Very often it's just copyright info in there. Bioc actually has is_FOSS field and restricts_use fields, which is hand curated, I reckon. I also parsed these on the R side, and write in json if present. But didn't get around to using it in the nix code. 
-
-What do you think? Can we use these to decide on free/nonfree license if spdx is not present? https://github.com/Kupac/nixpkgs/blob/1f4a9fd2c9b32c8828827dca199f31cb08dd8eee/pkgs/development/r-modules/generate-r-packages.R#L150-L163
-
-PS: I also keep the spdx as a list even if it's just a single value. Makes it easier: lib.all isNull spdx would be sufficient
+I followed the [feishin](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/fe/feishin/package.nix) package here, but went ahead with the `finalAttrs:` refactor anyway.
