@@ -1,15 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nginx-sso: 0.27.7 -> 0.27.8
-Date: Wed, 05 Aug 2026 13:33:23 +0000
-Message-ID: <549481.merged.1785936803@nixpkgs.nixlore.dev>
-In-Reply-To: <549481@nixpkgs.nixlore.dev>
-References: <549481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] Migrate to stestrCheckHook
+Date: Wed, 05 Aug 2026 13:41:40 +0000
+Message-ID: <549305.rc3721051842@nixpkgs.nixlore.dev>
+In-Reply-To: <549305.patch.c5caebd3c5ef@nixpkgs.nixlore.dev>
+References: <549305@nixpkgs.nixlore.dev> <549305.patch.c5caebd3c5ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549481
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549305#discussion_r3721051842
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5ecc02330af01c4db38b275c52956a0294f3fe59.
+> diff --git a/pkgs/development/python-modules/python-ironicclient/default.nix b/pkgs/development/python-modules/python-ironicclient/default.nix
+> @@ -60,27 +60,23 @@ buildPythonPackage rec {
+> [...]
+> +    "ironicclient.tests.unit.osc.v1.test_baremetal_chassis.TestChassisCreate.test_chassis_create_with_description"
+> +    "ironicclient.tests.unit.osc.v1.test_baremetal_chassis.TestChassisCreate.test_chassis_create_with_extra"
+> +    "ironicclient.tests.unit.osc.v1.test_baremetal_chassis.TestChassisCreate.test_chassis_create_with_uuid"
+> +    "ironicclient.tests.unit.osc.v1.test_baremetal_conductor.TestBaremetalConductorShow.test_conductor_show"
+> +    "ironicclient.tests.unit.osc.v1.test_baremetal_node.TestBaremetalCreate"
+> +    "ironicclient.tests.unit.osc.v1.test_baremetal_node.TestBaremetalShow.test_baremetal_show"
+> +    "ironicclient.tests.unit.osc.v1.test_baremetal_node.TestNodeHistoryEventGet.test_baremetal_node_history_list"
+> +  ];
+
+going to clean up that in another PR
