@@ -1,8 +1,8 @@
 From: "gernotfeichter" <gernotfeichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alp: 1.1.18 -> 1.2.0
-Date: Wed, 05 Aug 2026 08:35:43 +0000
-Message-ID: <549350.closed.1785918943@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2026 08:35:49 +0000
+Message-ID: <549350.reopened.1785918949@nixpkgs.nixlore.dev>
 In-Reply-To: <549350@nixpkgs.nixlore.dev>
 References: <549350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
