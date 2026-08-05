@@ -1,26 +1,34 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: further systemd unit hardening
-Date: Wed, 05 Aug 2026 09:03:54 +0000
-Message-ID: <549463.r4862817795@nixpkgs.nixlore.dev>
-In-Reply-To: <549463@nixpkgs.nixlore.dev>
-References: <549463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] glpi-agent: 1.18 -> 1.19
+Date: Wed, 05 Aug 2026 09:04:26 +0000
+Message-ID: <549460.c5189817834@nixpkgs.nixlore.dev>
+In-Reply-To: <549460@nixpkgs.nixlore.dev>
+References: <549460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549463#pullrequestreview-4862817795
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549460#issuecomment-5189817834
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+## `nixpkgs-review` result
 
-This PR further hardens the `services.minecraft-server` systemd unit in the NixOS module to reduce the service’s `systemd-analyze security` exposure score.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-**Changes:**
-- Add `NoNewPrivileges=true` to prevent gaining additional privileges (e.g., via exec of setuid/setcap binaries).
-- Tighten filesystem/IPC restrictions via `ProtectSystem=full` and `RemoveIPC=true`.
-- Add a `SystemCallFilter` allow/deny set based on `@system-service` with additional syscall group exclusions.
+Command: `nixpkgs-review pr 549460`
+Commit: `83b584d1d992030ac5de61a1de9783926cd97762`
 
 ---
+### `x86_64-linux`
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+  :white_check_mark: 1 package built:
+
+- glpi-agent
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glpi-agent
