@@ -1,35 +1,30 @@
 From: "Md Taufik Khan" <147173391+kmdtaufik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add kmdtaufik
-Date: Wed, 05 Aug 2026 16:49:13 +0000
-Message-ID: <549590.patch.bcee4d09ea7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openclaude: init at 0.27.0
+Date: Wed, 05 Aug 2026 16:49:14 +0000
+Message-ID: <549590.patch.66cf9b00f6c5@nixpkgs.nixlore.dev>
 In-Reply-To: <549590@nixpkgs.nixlore.dev>
 References: <549590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549590/commits/bcee4d09ea7e45e871e8df1e256b5bc1f1142f9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549590/commits/66cf9b00f6c550a14ea25e65196116217b406eea
 X-GitHub-Login: kmdtaufik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/op/openclaude/package-lock.json | 8916 ++++++++++++++++++
+ pkgs/by-name/op/openclaude/package.nix       |   39 +
+ pkgs/by-name/op/openclaude/update.sh         |   77 +
+ 3 files changed, 9032 insertions(+)
+ create mode 100644 pkgs/by-name/op/openclaude/package-lock.json
+ create mode 100644 pkgs/by-name/op/openclaude/package.nix
+ create mode 100755 pkgs/by-name/op/openclaude/update.sh
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 53157a1cf238..0db1ab40bbe1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14953,6 +14953,12 @@
-     github = "kmcopper";
-     githubId = 57132115;
-   };
-+  kmdtaufik = {
-+    name = "Md Taufik Khan";
-+    email = "nixpkgs@khanmdtaufik.dev";
-+    github = "kmdtaufik";
-+    githubId = 147173391;
-+  };
-   kmeakin = {
-     email = "karlwfmeakin@gmail.com";
-     name = "Karl Meakin";
+[nixlore: this patch is 339582 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/op/openclaude/package-lock.json b/pkgs/by-name/op/openclaude/package-lock.json
+diff --git a/pkgs/by-name/op/openclaude/package.nix b/pkgs/by-name/op/openclaude/package.nix
+diff --git a/pkgs/by-name/op/openclaude/update.sh b/pkgs/by-name/op/openclaude/update.sh
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/66cf9b00f6c550a14ea25e65196116217b406eea.patch
