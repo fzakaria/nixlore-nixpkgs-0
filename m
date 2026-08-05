@@ -1,125 +1,102 @@
-From: "Defelo" <mail@defelo.de>
+From: "deripas" <deripas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zipline: 4.6.4 -> 4.6.5
-Date: Wed, 05 Aug 2026 18:17:22 +0000
-Message-ID: <549617.patch.e0c22449df92@nixpkgs.nixlore.dev>
-In-Reply-To: <549617@nixpkgs.nixlore.dev>
-References: <549617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/immich: add database.package option
+Date: Wed, 05 Aug 2026 18:18:49 +0000
+Message-ID: <549618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549617/commits/e0c22449df92f8ea66b56ebeadb8515b55170449
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549618
+X-GitHub-Login: deripas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/diced/zipline/releases/tag/v4.6.5
-Diff: https://github.com/diced/zipline/compare/v4.6.4...v4.6.5
----
- nixos/modules/services/web-apps/zipline.nix |  9 +++++++++
- nixos/tests/zipline.nix                     |  1 -
- pkgs/by-name/zi/zipline/package.nix         | 20 ++++++++++----------
- 3 files changed, 19 insertions(+), 11 deletions(-)
+# nixos/immich: postgresql client version is picked by the wrong condition
 
-diff --git a/nixos/modules/services/web-apps/zipline.nix b/nixos/modules/services/web-apps/zipline.nix
-index 45cf4704e4c3..00e6bb4091ca 100644
---- a/nixos/modules/services/web-apps/zipline.nix
-+++ b/nixos/modules/services/web-apps/zipline.nix
-@@ -51,6 +51,14 @@ in
-             default = 3000;
-             example = 8000;
-           };
-+
-+          CORE_TEMP_DIRECTORY = lib.mkOption {
-+            type = lib.types.path;
-+            description = "The temporary directory to use for file uploads.";
-+            defaultText = lib.literalExpression ''
-+              "''${config.services.zipline.settings.DATASOURCE_LOCAL_DIRECTORY}/.tmp"
-+            '';
-+          };
-         };
-       };
-     };
-@@ -78,6 +86,7 @@ in
-       DATABASE_URL = lib.mkIf cfg.database.createLocally "postgresql://zipline@localhost/zipline?host=/run/postgresql";
-       DATASOURCE_TYPE = lib.mkDefault "local";
-       DATASOURCE_LOCAL_DIRECTORY = lib.mkDefault "/var/lib/zipline/uploads"; # created automatically by zipline
-+      CORE_TEMP_DIRECTORY = lib.mkDefault "${cfg.settings.DATASOURCE_LOCAL_DIRECTORY}/.tmp";
-     };
- 
-     services.postgresql = lib.mkIf cfg.database.createLocally {
-diff --git a/nixos/tests/zipline.nix b/nixos/tests/zipline.nix
-index 40498db9133f..45da2e7fc9c1 100644
---- a/nixos/tests/zipline.nix
-+++ b/nixos/tests/zipline.nix
-@@ -45,7 +45,6 @@
- 
-     resp = machine.succeed("curl zipline.local:8000/api/setup -v -X POST -H 'Content-Type: application/json' -d '{\"username\": \"administrator\", \"password\": \"password\"}' 2>&1")
-     data = json.loads(resp.splitlines()[-1])
--    assert data["firstSetup"] is True
-     assert data["user"]["username"] == "administrator"
-     assert data["user"]["role"] == "SUPERADMIN"
- 
-diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
-index 05951189cfe2..1c60357709c1 100644
---- a/pkgs/by-name/zi/zipline/package.nix
-+++ b/pkgs/by-name/zi/zipline/package.nix
-@@ -7,7 +7,7 @@
-   pnpmConfigHook,
-   nodejs_24,
-   makeWrapper,
--  prisma-engines_6,
-+  prisma-engines_7,
-   ffmpeg,
-   openssl,
-   vips,
-@@ -24,11 +24,11 @@ let
-     NEXT_TELEMETRY_DISABLED = "1";
-     FFMPEG_PATH = lib.getExe ffmpeg;
-     FFPROBE_PATH = lib.getExe' ffmpeg "ffprobe";
--    PRISMA_SCHEMA_ENGINE_BINARY = lib.getExe' prisma-engines_6 "schema-engine";
--    PRISMA_QUERY_ENGINE_BINARY = lib.getExe' prisma-engines_6 "query-engine";
--    PRISMA_QUERY_ENGINE_LIBRARY = "${prisma-engines_6}/lib/libquery_engine.node";
--    PRISMA_INTROSPECTION_ENGINE_BINARY = lib.getExe' prisma-engines_6 "introspection-engine";
--    PRISMA_FMT_BINARY = lib.getExe' prisma-engines_6 "prisma-fmt";
-+    PRISMA_SCHEMA_ENGINE_BINARY = lib.getExe' prisma-engines_7 "schema-engine";
-+    PRISMA_QUERY_ENGINE_BINARY = lib.getExe' prisma-engines_7 "query-engine";
-+    PRISMA_QUERY_ENGINE_LIBRARY = "${prisma-engines_7}/lib/libquery_engine.node";
-+    PRISMA_INTROSPECTION_ENGINE_BINARY = lib.getExe' prisma-engines_7 "introspection-engine";
-+    PRISMA_FMT_BINARY = lib.getExe' prisma-engines_7 "prisma-fmt";
-   };
- 
-   pnpm' = pnpm_10.override { nodejs-slim = nodejs_24; };
-@@ -36,13 +36,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zipline";
--  version = "4.6.4";
-+  version = "4.6.5";
- 
-   src = fetchFromGitHub {
-     owner = "diced";
-     repo = "zipline";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-feGsg481S+LShOIE0JMHsCkIShQk+cYvfQUYupQnJp0=";
-+    hash = "sha256-ghliiEg6ZDpT3VRUx3fFgiTrkdweVYH5V6yug9oxnQ8=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse --short HEAD > $out/.git_head
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm';
-     fetcherVersion = 3;
--    hash = "sha256-iaC3jJ2+oLY3ycTBE01HzrDhBN9MpvgDFOyjzy2LLAo=";
-+    hash = "sha256-y6BZ7A/4jSMA2sSByDx3czwlc9WM6QUCcguLouNQouk=";
-   };
- 
-   buildInputs = [
-@@ -128,7 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
-   doInstallCheck = true;
- 
-   passthru = {
--    prisma-engines = prisma-engines_6;
-+    prisma-engines = prisma-engines_7;
-     tests = { inherit (nixosTests) zipline; };
-     updateScript = nix-update-script { };
-   };
+## Problem
+
+The package providing `psql` and `pg_dumpall` is selected by:
+
+```nix
+postgresqlPackage =
+  if cfg.database.enable then config.services.postgresql.package else pkgs.postgresql;
+```
+
+It lands in the `PATH` of `immich-server`, where immich's backup job finds `pg_dumpall`.
+
+The condition asks "does immich manage the cluster?", not "do we know the server version?". 
+
+These diverge when `services.postgresql` is configured by hand and `services.immich.database.enable = false`: the local cluster is there, `config.services.postgresql.package` evaluates fine, but the module falls back to `pkgs.postgresql`.
+
+The fallback comes from 62d2b6d593fe, and its guard is needed — the default of `services.postgresql.package` is assigned inside `config = mkIf cfg.enable`, so reading it throws when the postgresql module is disabled. 
+
+Only the condition is too coarse.
+
+## Example case
+
+```nix
+services.postgresql = {
+  enable = true;
+  package = pkgs.postgresql_18;
+  ensureDatabases = [ "immich" ];
+  ensureUsers = [
+    {
+      name = "immich";
+      ensureDBOwnership = true;
+    }
+  ];
+};
+
+services.immich = {
+  enable = true;
+  database = {
+    enable = false;
+    name = "immich";
+    user = "immich";
+    host = "/run/postgresql";
+  };
+};
+```
+
+My Postgres is 18 but `immich-server` gets `pg_dumpall` from `pkgs.postgresql`, which is 17 on `release-26.05`. 
+
+The backup job then fails:
+
+```
+pg_dumpall: error: server version: 18.x; pg_dumpall version: 17.x
+pg_dumpall: error: aborting because of server version mismatch
+```
+
+Not fixable from the configuration; the only workaround is prepending the package to the unit's `PATH` by hand (`mkBefore`, since the module already fills `path`):
+
+```nix
+systemd.services.immich-server.path = lib.mkBefore [ pkgs.postgresql_18 ];
+```
+
+## Solution
+
+1. Key the choice on the presence of a local cluster instead:
+
+   ```nix
+   if config.services.postgresql.enable then
+     config.services.postgresql.package
+   else
+     pkgs.postgresql
+   ```
+
+   The guard from 62d2b6d593fe is preserved, and no recursion is introduced — the postgresql module reads nothing from immich. `mastodon.nix` does the same via its `databaseActuallyCreateLocally` flag.
+
+2. Still a heuristic: a local cluster need not be the one immich talks to. So expose it as `services.immich.database.package`, defaulting to the above, for remote databases where the server version cannot be inferred.
+
+Both call sites use the new option: `psql` for the `ALTER SCHEMA public OWNER` statement, and the `immich-server` `PATH`.
+
+No release note — bug fix plus a new option.
+
+Tested with `nix fmt` and `nixosTests.immich` / `nixosTests.immich-vectorchord-reindex`. 
+
+Worth a backport to the release branch.
+
+Assisted-by: Claude Code (claude-opus-5)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549618
+base-commit: 0a32ba7551670d52297be36c2f13e32e42a98f8d
