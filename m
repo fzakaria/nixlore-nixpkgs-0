@@ -1,29 +1,53 @@
 From: "iam-TJ" <iam-TJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux: add MODULE_DECOMPRESS to common-config.nix
-Date: Wed, 05 Aug 2026 08:05:37 +0000
-Message-ID: <546157.c5189223672@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2026 08:48:02 +0000
+Message-ID: <546157.c5189637317@nixpkgs.nixlore.dev>
 In-Reply-To: <546157@nixpkgs.nixlore.dev>
 References: <546157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546157#issuecomment-5189223672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546157#issuecomment-5189637317
 X-GitHub-Login: iam-TJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also found a claim in a test file that 1 MiB is the [maximum supported dictionary size](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/lib/xz/xz_dec_test.c?h=v7.1#n16), though I haven’t found this corroborated in the actual code.
+> Is it not possible for us to write a script/hook which can assert that every ko.xz file in $out is compressed correctly so that it can be decompressed without issue through this mechanism, at build time, through a hook?
 
-In kernel's `kernel/module/decompress.c`  we use
+This could be the basis for a check:
 ```
-xz_dec = xz_dec_init(XZ_DYNALLOC, (u32)-1);
+#!/usr/bin/env sh
+# SPDX-License-Identifier: GPL-2.0
+# Copyright 2026 Tj <linux@iam.tj>
+#
+# Find xz compressed kernel modules that use options not compatible with kernel decompressor
+#
+# set KERNEL in environment to parent directory of modules to be checked
+# otherwise the current running kernel's modules will be checked
+
+set -e
+
+kernel="${KERNEL:-/usr/lib/modules/$(uname -r)/kernel}"
+if ! [ -d "${kernel}" ]; then
+  printf "Error: %s '%s'\n" "Directory incorrect" "${kernel}"
+  exit 1
+fi
+cd "${kernel}" || exit 1
+
+find . -type f -name '*.ko.xz' | \
+  while read -r filename; do
+    xz --robot --list --verbose --verbose "${filename}" \
+      | grep '^block' \
+      | while read -r _type _st_num _blk_num_st _blk_num_file _file_off_comp _file_off_uncomp \
+                _size_comp _size_uncomp _comp_ratio _check _check_hex _blk_hd_size _blk_flags \
+                _size_comp_data _decomp_mem_req _filters ; do
+          printf "%s %s %s\n" "${filename}" "${_check}" "${_filters}"
+        done
+  done \
+  | grep -vE '(CRC32|dict=1MiB)'
 ```
-so in theory the decompressor won't be affected by the dictionary size since `dict_max` is 4GiB -1.
-
-In the out-of-kernel embedded xz [0] it claims "LZMA2 supports at most 3 GiB dictionary".
-
-In kernel documentation recommends smaller dictionary sizes for embedded scenarios but larger can be used [1]
-
-[0] https://github.com/tukaani-project/xz-embedded
-
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/staging/xz.rst
+I deliberately recompressed a single module with `xz` default options and then ran it against 4231 modules and it reports:
+```
+$ /usr/my/bin/linux-xz-check.sh
+./drivers/i2c/busses/i2c-i801.ko.xz CRC64 --lzma2=dict=8MiB
+```
