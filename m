@@ -1,31 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.emsutil: 0.8.3-unstable-2026-08-03 -> 0.8.3
-Date: Wed, 05 Aug 2026 01:18:15 +0000
-Message-ID: <549360.patch.123f05e05a04@nixpkgs.nixlore.dev>
-In-Reply-To: <549360@nixpkgs.nixlore.dev>
-References: <549360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ctranslate2: rocm support
+Date: Wed, 05 Aug 2026 01:19:19 +0000
+Message-ID: <549361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549360/commits/123f05e05a04941a2609f13d0d7611f40c381c68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549361
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/emsutil/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/emsutil/default.nix b/pkgs/development/python-modules/emsutil/default.nix
-index c33ac5646c7b..91727fbe4bc6 100644
---- a/pkgs/development/python-modules/emsutil/default.nix
-+++ b/pkgs/development/python-modules/emsutil/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "emsutil";
--  version = "0.8.3-unstable-2026-08-03";
-+  version = "0.8.3";
-   pyproject = true;
-   __structuredAttrs = true;
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549361
+base-commit: 86446c1cd61cf32eb9972cd9e122b16515933a46
