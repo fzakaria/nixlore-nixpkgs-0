@@ -1,44 +1,30 @@
 From: "nick-linux8" <nick.stationengineer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] frei0r: gate gavl to linux & add the cmake flag to disable
-Date: Wed, 05 Aug 2026 06:29:27 +0000
-Message-ID: <549406.patch.f7a4fbc5df81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gavl: change platform to just linux support
+Date: Wed, 05 Aug 2026 06:29:28 +0000
+Message-ID: <549406.patch.bb5552f6f462@nixpkgs.nixlore.dev>
 In-Reply-To: <549406@nixpkgs.nixlore.dev>
 References: <549406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549406/commits/f7a4fbc5df81a5dce35c06fa89b734b92c95f128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549406/commits/bb5552f6f4627efcd97e127411f14b658e42c29f
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/frei0r/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/ga/gavl/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fr/frei0r/package.nix b/pkgs/by-name/fr/frei0r/package.nix
-index 3f163cb95631..5b46b5cbcd61 100644
---- a/pkgs/by-name/fr/frei0r/package.nix
-+++ b/pkgs/by-name/fr/frei0r/package.nix
-@@ -32,14 +32,20 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   buildInputs = [
-     cairo
--    gavl
-     opencv
-   ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    gavl
-+  ]
-   ++ lib.optionals cudaSupport [
-     cudaPackages.cuda_cudart
-     cudaPackages.cuda_nvcc
-   ];
- 
-+  cmakeFlags = [
-+    (lib.cmakeBool "WITHOUT_GAVL" (!stdenv.hostPlatform.isLinux))
-+  ];
-+
-   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     for f in $out/lib/frei0r-1/*.so* ; do
-       ln -s $f "''${f%.*}.dylib"
+diff --git a/pkgs/by-name/ga/gavl/package.nix b/pkgs/by-name/ga/gavl/package.nix
+index 32a6d6f3237b..06663d21f57d 100644
+--- a/pkgs/by-name/ga/gavl/package.nix
++++ b/pkgs/by-name/ga/gavl/package.nix
+@@ -51,6 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       nick-linux
+     ];
+-    platforms = lib.platforms.unix;
++    platforms = lib.platforms.linux;
+   };
+ })
