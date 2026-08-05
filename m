@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neowall: 0.5.3 -> 0.6.0
-Date: Wed, 05 Aug 2026 12:05:03 +0000
-Message-ID: <549511.patch.ee67c8504daf@nixpkgs.nixlore.dev>
-In-Reply-To: <549511@nixpkgs.nixlore.dev>
-References: <549511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-resolver_5: 5.7.7 -> 5.7.8
+Date: Wed, 05 Aug 2026 12:05:27 +0000
+Message-ID: <549476.c5191493680@nixpkgs.nixlore.dev>
+In-Reply-To: <549476@nixpkgs.nixlore.dev>
+References: <549476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549511/commits/ee67c8504dafc87ba63e862d76558384d10e1e8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549476#issuecomment-5191493680
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neowall/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/neowall/package.nix b/pkgs/by-name/ne/neowall/package.nix
-index 3844fda114cd..074225ee5a2d 100644
---- a/pkgs/by-name/ne/neowall/package.nix
-+++ b/pkgs/by-name/ne/neowall/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "neowall";
--  version = "0.5.3";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "1ay1";
-     repo = "neowall";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-He5zrEYHiOIx6K7U7HttV/3zGuZhCg6iRaTYxOkarGI=";
-+    hash = "sha256-ZJyWvq9Ro5nbkTk0nd+gMFGOQm7jB7Q75Y19W0kl9hg=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 549476`
+Commit: [`8c959a094409778e16da9c431f57dcffa0d05784`](https://github.com/NixOS/nixpkgs/commit/8c959a094409778e16da9c431f57dcffa0d05784) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c959a094409778e16da9c431f57dcffa0d05784..pull/549476/head))
+Merge: [`34e5fb85108de7ec85c7a916d4bde63c8e99acf6`](https://github.com/NixOS/nixpkgs/commit/34e5fb85108de7ec85c7a916d4bde63c8e99acf6)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31003767630/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- knot-resolver_5
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- knot-resolver_5
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- knot-resolver_5
