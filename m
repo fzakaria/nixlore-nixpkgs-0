@@ -1,15 +1,45 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.vice-x128: 0-unstable-2026-07-25 -> 0-unstable-2026-08-01
-Date: Wed, 05 Aug 2026 18:53:31 +0000
-Message-ID: <549485.merged.1785956011@nixpkgs.nixlore.dev>
-In-Reply-To: <549485@nixpkgs.nixlore.dev>
-References: <549485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinact: 4.1.0 -> 4.1.1
+Date: Wed, 05 Aug 2026 18:54:06 +0000
+Message-ID: <549529.r4867736000@nixpkgs.nixlore.dev>
+In-Reply-To: <549529@nixpkgs.nixlore.dev>
+References: <549529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549485
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549529#pullrequestreview-4867736000
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d803f92d827183eac9b6152450e07186205eb5fb.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549529`
+Commit: `bd76b39d949686c7e9c43ec2d3795e958dc2774e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pinact
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pinact
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pinact
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
