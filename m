@@ -1,48 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.hakuin: modernize
-Date: Wed, 05 Aug 2026 21:17:07 +0000
-Message-ID: <549672.patch.6516a6b0d4bb@nixpkgs.nixlore.dev>
-In-Reply-To: <549672@nixpkgs.nixlore.dev>
-References: <549672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimal-bootstrap: drop gcc runtime refs
+Date: Wed, 05 Aug 2026 21:20:01 +0000
+Message-ID: <549643.c5197480808@nixpkgs.nixlore.dev>
+In-Reply-To: <549643@nixpkgs.nixlore.dev>
+References: <549643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549672/commits/6516a6b0d4bb0eb9873be4c89f7477bf08cfda10
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549643#issuecomment-5197480808
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hakuin/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/hakuin/default.nix b/pkgs/development/python-modules/hakuin/default.nix
-index 9d1469a9c2ba..1f760768a110 100644
---- a/pkgs/development/python-modules/hakuin/default.nix
-+++ b/pkgs/development/python-modules/hakuin/default.nix
-@@ -10,15 +10,17 @@
-   sqlglot,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "hakuin";
-   version = "0.2.2";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "pruzko";
-     repo = "hakuin";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-97nh+woUsCXcoO2i5KprCwJiE24V3mg91qcNgy7bpgg=";
-   };
- 
-@@ -45,4 +47,4 @@ buildPythonPackage rec {
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "hk";
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549643 --package hello --package minimal-bootstrap.binutils-static --package minimal-bootstrap.python --package minimal-bootstrap.gcc-latest`
+Commit: `fd7f9ac6335fe56229a15962dc5e0a96eef257cd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- hello
+- minimal-bootstrap.binutils-static
+- minimal-bootstrap.gcc-latest
+- minimal-bootstrap.python
