@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] luaPackages.kulala-nvim: 6.22.0-1 -> 6.23.2-1
-Date: Wed, 05 Aug 2026 17:28:28 +0000
-Message-ID: <549603.patch.aa9a0d63836e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] luaPackages.luaprompt: 0.9-1 -> 0.10-1
+Date: Wed, 05 Aug 2026 17:28:29 +0000
+Message-ID: <549603.patch.51a1b3b7c2e8@nixpkgs.nixlore.dev>
 In-Reply-To: <549603@nixpkgs.nixlore.dev>
 References: <549603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549603/commits/aa9a0d63836ea64835c8c733193d4dd8a238d48d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549603/commits/51a1b3b7c2e802378054ff2d2348da6382e89f04
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,29 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 0765ada35e66..7b2c6b840a7a 100644
+index 7b2c6b840a7a..262391e284cb 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -1387,15 +1387,15 @@ final: prev: {
+@@ -3622,17 +3622,17 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "kulala.nvim";
--      version = "6.22.0-1";
-+      version = "6.23.2-1";
+       pname = "luaprompt";
+-      version = "0.9-1";
++      version = "0.10-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/kulala.nvim-6.22.0-1.rockspec";
--          sha256 = "0l1hdlyki6xn1fx2idf4irq1c2205yfl1qv8a7yq7qfxpsn244k8";
-+          url = "mirror://luarocks/kulala.nvim-6.23.2-1.rockspec";
-+          sha256 = "1z2qv9b98mp99rbqwp2v3li91i5hjccjmfqly3ylf331gjmlz1b7";
+-          url = "mirror://luarocks/luaprompt-0.9-1.rockspec";
+-          sha256 = "0bh4fpfrqbg9bappnrfr6blvl3lzc99plq7jac67mhph1bjki7rk";
++          url = "mirror://luarocks/luaprompt-0.10-1.rockspec";
++          sha256 = "1l824ya9srziwww0vsjbwqprg0yrrfwwfpc8ixn64rhphmhx15nx";
          }).outPath;
-       src = fetchzip {
--        url = "https://github.com/mistweaverco/kulala.nvim/archive/v6.22.0.zip";
--        sha256 = "0zi9l4lfjslhlww9p95mjrwm5sb6iwfdxq11l7wch62lb54xhgc5";
-+        url = "https://github.com/mistweaverco/kulala.nvim/archive/v6.23.2.zip";
-+        sha256 = "06c1yajrnmv3lbkq1m6zvmm9mpdaixrlz2i3mqk4b6d1hc4zar7c";
+       src = fetchFromGitHub {
+         owner = "dpapavas";
+         repo = "luaprompt";
+-        tag = "v0.9";
+-        hash = "sha256-S6bzlIY1KlMK3wy01wGuRujGFgPxcNWmCaISQ87EBGs=";
++        tag = "v0.10";
++        hash = "sha256-WhBLRSdvUyh1ACLgqs4fsKapDMIF3fP46x80Tq0EHAI=";
        };
  
        disabled = luaOlder "5.1";
