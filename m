@@ -1,73 +1,61 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazarus: 4.4 -> 4.8; gtk2 -> gtk3
-Date: Wed, 05 Aug 2026 14:05:43 +0000
-Message-ID: <549378.c5192795206@nixpkgs.nixlore.dev>
-In-Reply-To: <549378@nixpkgs.nixlore.dev>
-References: <549378@nixpkgs.nixlore.dev>
+Subject: Popt-devel: popt-static: off-by-one in poptstuffargs
+Date: Wed, 05 Aug 2026 14:06:05 +0000
+Message-ID: <549544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549378#issuecomment-5192795206
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549544
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2348)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+## [CVE-2026-18739](https://nvd.nist.gov/vuln/detail/CVE-2026-18739)
 
-Command: `nixpkgs-review pr 549378`
-Commit: [`b5f84b599def24fc1ddae7898acdae8d02930293`](https://github.com/NixOS/nixpkgs/commit/b5f84b599def24fc1ddae7898acdae8d02930293) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b5f84b599def24fc1ddae7898acdae8d02930293..pull/549378/head))
-Merge: [`46e12d127fc50ed7282674ac6d5e0aa32b3ff025`](https://github.com/NixOS/nixpkgs/commit/46e12d127fc50ed7282674ac6d5e0aa32b3ff025)
+**2.5 LOW** | CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:L
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): Low (L)
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/31010652755/attempts/1
+**Popt-devel: popt-static: off-by-one in poptstuffargs**
+A flaw was found in popt, a command-line option parsing library. An off-by-one error in the poptStuffArgs function, when repeatedly called by a host application or through deep alias nesting, can lead to corruption of internal program data. This corruption could potentially enable a local attacker to execute arbitrary code if the host application then unsafely processes the altered data.
 
----
-### `x86_64-linux`
-:x: 2 packages failed to build:
+### References
 
-- ddrescueview
-- transgui
-:white_check_mark: 13 packages built:
+- https://access.redhat.com/security/cve/CVE-2026-18739 (`x_refsource_REDHAT`, `vdb-entry`)
+- [RHBZ#2510737](https://bugzilla.redhat.com/show_bug.cgi?id=2510737) (`issue-tracking`, `x_refsource_REDHAT`)
 
-- cudatext (cudatext-qt)
-- cudatext-gtk
-- doublecmd
-- goverlay
-- kdePackages.libqtpas (qt6Packages.libqtpas)
-- lazarus
-- lazarus-qt5
-- lazarus-qt6
-- lazpaint
-- libsForQt5.libqtpas
-- pascube
-- peazip
-- tomboy-ng
+### Affected packages
 
----
-### `aarch64-linux`
-:x: 1 package failed to build:
+- `popt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+popt+in%3Atitle+-%3E+in%3Atitle))
+  - 1.19@nixos-26.05
+  - 1.19@nixos-unstable
+Affected package maintainers: cc @alyssais
 
-- ddrescueview
-:white_check_mark: 11 packages built:
+### Additional comment
+```
+Apparently no published fix yet (2026-08-05)
+```
+# Next steps
 
-- cudatext (cudatext-qt)
-- cudatext-gtk
-- doublecmd
-- kdePackages.libqtpas (qt6Packages.libqtpas)
-- lazarus
-- lazarus-qt5
-- lazarus-qt6
-- lazpaint
-- libsForQt5.libqtpas
-- peazip
-- tomboy-ng
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/issues/549544
