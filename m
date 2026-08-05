@@ -1,49 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] knot-resolver_6: 6.4.1 -> 6.4.2
-Date: Wed, 05 Aug 2026 09:57:48 +0000
-Message-ID: <549472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] knot-resolver_6: 6.4.1 -> 6.4.2
+Date: Wed, 05 Aug 2026 09:57:49 +0000
+Message-ID: <549472.patch.f1c3eafd046f@nixpkgs.nixlore.dev>
+In-Reply-To: <549472@nixpkgs.nixlore.dev>
+References: <549472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549472/commits/f1c3eafd046fcb93c5e2e40d0ff78b8cadd792ef
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.nic.cz/knot/knot-resolver/-/releases/v6.4.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549472
-base-commit: 4918f7dcada637d6fbf3c339922d50a8adc1a2dc
+ pkgs/by-name/kn/knot-resolver_6/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/kn/knot-resolver_6/package.nix b/pkgs/by-name/kn/knot-resolver_6/package.nix
+index 09058852a942..066f6f7d0998 100644
+--- a/pkgs/by-name/kn/knot-resolver_6/package.nix
++++ b/pkgs/by-name/kn/knot-resolver_6/package.nix
+@@ -36,11 +36,11 @@ let
+   # TODO: we could cut the `let` short here, but it would de-indent everything.
+   unwrapped = stdenv.mkDerivation (finalAttrs: {
+     pname = "knot-resolver_6";
+-    version = "6.4.1";
++    version = "6.4.2";
+ 
+     src = fetchurl {
+       url = "https://knot-resolver.nic.cz/release/knot-resolver-${finalAttrs.version}.tar.xz";
+-      hash = "sha256-GqTClyHAm86amfPVZXIjEQNj1ms1ytSYm5Wyr9qTeag=";
++      hash = "sha256-hUrSM2e6tmOS99dPFC8iGeMJCugRJrY1Qw/OexkW8aM=";
+     };
+ 
+     outputs = [
