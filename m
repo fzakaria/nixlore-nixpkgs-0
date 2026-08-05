@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ngff-zarr: 0.39.0 -> 0.41.0
-Date: Wed, 05 Aug 2026 08:20:56 +0000
-Message-ID: <549436.c5189365834@nixpkgs.nixlore.dev>
-In-Reply-To: <549436@nixpkgs.nixlore.dev>
-References: <549436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaq: 3.1.0 -> 3.1.1
+Date: Wed, 05 Aug 2026 08:21:06 +0000
+Message-ID: <549443.r4862470462@nixpkgs.nixlore.dev>
+In-Reply-To: <549443@nixpkgs.nixlore.dev>
+References: <549443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549436#issuecomment-5189365834
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549443#pullrequestreview-4862470462
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 549436`
-Commit: `1fd47b239646cc249c3fc15f224cf7682a5c8f30`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.multiscale-spatial-image
-- python313Packages.ngff-zarr
-- python314Packages.multiscale-spatial-image
-- python314Packages.ngff-zarr
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
