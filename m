@@ -1,17 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vanilla-wiiu: init at 0-unstable-2026-09-22
-Date: Mon, 03 Aug 2026 07:09:41 +0000
-Message-ID: <479026.c5163352808@nixpkgs.nixlore.dev>
-In-Reply-To: <479026@nixpkgs.nixlore.dev>
-References: <479026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager-iodine: 1.2.0-unstable-2025-12-22 -> 1.2.0-unstable-2026-03-14
+Date: Wed, 05 Aug 2026 21:56:51 +0000
+Message-ID: <478574.c5197851193@nixpkgs.nixlore.dev>
+In-Reply-To: <478574@nixpkgs.nixlore.dev>
+References: <478574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479026#issuecomment-5163352808
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478574#issuecomment-5197851193
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @sikmir This PR has been pending on your review for about 7 months - is there anything that's stopping this PR from getting merged?
+diff: https://gitlab.gnome.org/GNOME/network-manager-iodine/-/compare/c329a1fc2be59a6094ef7f7b1fe5fd92f73947a4...ce18eb60893887e104a7623fb919264c12769d03
 
-Just in case, my pending review isn't a blocker — it's just because I left a suggestion earlier.
+Just translation updates; seems sane.
+
+@NixOS/nixpkgs-merge-bot merge
