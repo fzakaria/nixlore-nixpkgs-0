@@ -1,43 +1,50 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] luaPackages.rocks-git-nvim: 2.5.10-1 -> 2.6.0-1
-Date: Wed, 05 Aug 2026 17:28:31 +0000
-Message-ID: <549603.patch.5f8f85f89baf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] luaPackages.rustaceanvim: 9.0.5-2 -> 9.2.0-2
+Date: Wed, 05 Aug 2026 17:28:32 +0000
+Message-ID: <549603.patch.4427efab1e0f@nixpkgs.nixlore.dev>
 In-Reply-To: <549603@nixpkgs.nixlore.dev>
 References: <549603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549603/commits/5f8f85f89bafcc759ef89c6d2ef023cc34856623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549603/commits/4427efab1e0f123ad9ef432cd53b5a70bcaf0072
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/lua-modules/generated-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index f6afd3204197..2339fc75ba7c 100644
+index 2339fc75ba7c..e3f874b6a4ca 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -5708,15 +5708,15 @@ final: prev: {
+@@ -5870,21 +5870,21 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "rocks-git.nvim";
--      version = "2.5.10-1";
-+      version = "2.6.0-1";
+       pname = "rustaceanvim";
+-      version = "9.0.5-2";
++      version = "9.2.0-2";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/rocks-git.nvim-2.5.10-1.rockspec";
--          sha256 = "0a01xh847gnpy844hdlmn8l6iwqhxj604mirqkhsqhr1l4rv715a";
-+          url = "mirror://luarocks/rocks-git.nvim-2.6.0-1.rockspec";
-+          sha256 = "1wplrbm1zqhb2cys89qx29jsiny0qpm5badf56xs041vp0v7mdbh";
+-          url = "mirror://luarocks/rustaceanvim-9.0.5-2.rockspec";
+-          sha256 = "1wqs1nri1q4j91l7myn57667sxznisa1sgwhx4cakgancnl5m8s1";
++          url = "mirror://luarocks/rustaceanvim-9.2.0-2.rockspec";
++          sha256 = "0iyhf54r870kfg9j6z18c3x152r4i6b70llyvpzpqaywrqql8qxs";
          }).outPath;
        src = fetchzip {
--        url = "https://github.com/lumen-oss/rocks-git.nvim/archive/v2.5.10.zip";
--        sha256 = "1hh0zrpdp4nc19wli6pm8bgjf6qzzjz4ydhshm4m2d22dmnh6ngz";
-+        url = "https://github.com/lumen-oss/rocks-git.nvim/archive/v2.6.0.zip";
-+        sha256 = "00l4l0v3ks9zl0cv87nrnxi71lxm7d30kk5clpsp47jf5fdxxd43";
+-        url = "https://github.com/mrcjkb/rustaceanvim/archive/refs/tags/v9.0.5.zip";
+-        sha256 = "14396a3m4px4zcnpmfwkj3csxsmrbgx0v7yx6w8zni94zaixdacx";
++        url = "https://github.com/mrcjkb/rustaceanvim/archive/refs/tags/v9.2.0.zip";
++        sha256 = "0a2zprnrgqkl8229rapjh3ighlhrbvawr67xg3scpyrj6ccfc7sz";
        };
  
        disabled = lua.luaversion != "5.1";
+ 
+       meta = {
+-        homepage = "https://github.com/mrcjkb/rustaceanvim/archive/refs/tags/v9.0.5.zip";
++        homepage = "https://github.com/mrcjkb/rustaceanvim/archive/refs/tags/v9.2.0.zip";
+         maintainers = with lib.maintainers; [ mrcjkb ];
+         license = lib.licenses.gpl2Only;
+         description = "🦀 Supercharge your Rust experience in Neovim! A heavily modified fork of rust-tools.nvim";
