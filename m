@@ -1,49 +1,58 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "KristijanZic" <kristijan.zic@10x.engineering>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.R-nvim: init at 1.0.0
-Date: Wed, 05 Aug 2026 13:46:19 +0000
-Message-ID: <549534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.R-nvim: init at 1.0.0
+Date: Wed, 05 Aug 2026 13:46:20 +0000
+Message-ID: <549534.patch.85025b0257fd@nixpkgs.nixlore.dev>
+In-Reply-To: <549534@nixpkgs.nixlore.dev>
+References: <549534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549534/commits/85025b0257fd9bfe9e1d2c9e16514d1766502132
 X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/R-nvim/R.nvim
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549534
-base-commit: c38efa9027d0908ac5e57a7b3b02b571a154dc6c
+ .../editors/vim/plugins/generated.nix             | 15 +++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names          |  1 +
+ 2 files changed, 16 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 325879d09f3b..449517060f48 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -402,6 +402,21 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  R-nvim = buildVimPlugin {
++    pname = "R.nvim";
++    version = "1.0.0";
++    src = fetchFromGitHub {
++      owner = "R-nvim";
++      repo = "R.nvim";
++      tag = "v1.0.0";
++      hash = "sha256-RWEDjiHOGYULfTvfz8cSdFQREW23xtan9nKfGXD4bJk=";
++      fetchSubmodules = true;
++    };
++    meta.homepage = "https://github.com/R-nvim/R.nvim/";
++    meta.license = getLicenseFromSpdxId "GPL-3.0-only";
++    meta.hydraPlatforms = [ ];
++  };
++
+   Recover-vim = buildVimPlugin {
+     pname = "Recover.vim";
+     version = "0-unstable-2022-09-07";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index b3f1e18acce3..3399266bafe5 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -27,6 +27,7 @@ https://github.com/Eutrius/Otree.nvim/,,
+ https://github.com/vim-scripts/PreserveNoEOL/,,
+ https://github.com/henriklovhaug/Preview.nvim/,,
+ https://github.com/yssl/QFEnter/,,
++https://github.com/R-nvim/R.nvim/,,
+ https://github.com/chrisbra/Recover.vim/,,
+ https://github.com/vim-scripts/Rename/,,
+ https://github.com/vim-scripts/ReplaceWithRegister/,,
