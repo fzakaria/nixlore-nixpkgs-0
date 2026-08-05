@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] streamlit: 1.60.0 -> 1.61.0
-Date: Wed, 05 Aug 2026 02:38:09 +0000
-Message-ID: <549375.patch.1f04b24e0bc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.streamlit-notify: disable failing tests
+Date: Wed, 05 Aug 2026 02:38:10 +0000
+Message-ID: <549375.patch.e3983c8599ad@nixpkgs.nixlore.dev>
 In-Reply-To: <549375@nixpkgs.nixlore.dev>
 References: <549375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549375/commits/1f04b24e0bc0638f1c0b4c49dbcbce20c312b46c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549375/commits/e3983c8599adc15197632d3a605dfbcf80efa0a4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/streamlit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/streamlit-notify/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/streamlit/default.nix b/pkgs/development/python-modules/streamlit/default.nix
-index b7e30c223155..54fe3873fc4d 100644
---- a/pkgs/development/python-modules/streamlit/default.nix
-+++ b/pkgs/development/python-modules/streamlit/default.nix
-@@ -34,12 +34,12 @@
+diff --git a/pkgs/development/python-modules/streamlit-notify/default.nix b/pkgs/development/python-modules/streamlit-notify/default.nix
+index 309cf41d09dd..36f2fc4e87d8 100644
+--- a/pkgs/development/python-modules/streamlit-notify/default.nix
++++ b/pkgs/development/python-modules/streamlit-notify/default.nix
+@@ -31,6 +31,11 @@ buildPythonPackage rec {
  
- buildPythonPackage (finalAttrs: {
-   pname = "streamlit";
--  version = "1.60.0";
-+  version = "1.61.0";
-   pyproject = true;
+   pythonImportsCheck = [ "streamlit_notify" ];
  
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-CfL90qq707NWCVN5VoHdZ11UeayCwh/C3Ora+b1ITqM=";
-+    hash = "sha256-EylIL/Im227YUVRYTDKtc6X4AZrePgVVNgRcTr5+Gzc=";
-   };
- 
-   build-system = [ setuptools ];
++  disabledTests = [
++    # App is not available
++    "TestStreamlitNotifyIntegration"
++  ];
++
+   meta = {
+     description = "Queues and displays Streamlit Status Elements notifications";
+     homepage = "https://github.com/pgarrett-scripps/Streamlit_Notify";
