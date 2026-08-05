@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gnome-contacts: add glycin-loaders to buildInputs
-Date: Wed, 05 Aug 2026 22:09:09 +0000
-Message-ID: <549689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-contacts: add glycin-loaders to buildInputs
+Date: Wed, 05 Aug 2026 22:09:10 +0000
+Message-ID: <549689.patch.1c3ada29fad2@nixpkgs.nixlore.dev>
+In-Reply-To: <549689@nixpkgs.nixlore.dev>
+References: <549689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549689/commits/1c3ada29fad27645bd07abd94534a563c1ba703e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539087.
+Otherwise gnome-concats will fail to display the profile pictures of contacts.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3b2c2a6e60d41d4d99c3a80aa547f084f814976c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549689
-base-commit: f0f0fa55ba5b7ff22d9ae1ba23338a38be37b0f0
+ pkgs/by-name/gn/gnome-contacts/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/gn/gnome-contacts/package.nix b/pkgs/by-name/gn/gnome-contacts/package.nix
+index 774afd839e5d..db837086577b 100644
+--- a/pkgs/by-name/gn/gnome-contacts/package.nix
++++ b/pkgs/by-name/gn/gnome-contacts/package.nix
+@@ -25,6 +25,7 @@
+   libadwaita,
+   libglycin,
+   libglycin-gtk4,
++  glycin-loaders,
+   gsettings-desktop-schemas,
+   gst_all_1,
+   pipewire,
+@@ -62,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     libportal-gtk4
+     evolution-data-server-gtk4
++    glycin-loaders
+     gsettings-desktop-schemas
+     folks
+     libadwaita
