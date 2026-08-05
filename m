@@ -1,64 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.meteo-lt-pkg: 0.2.4 -> 0.7.3
-Date: Wed, 05 Aug 2026 17:37:35 +0000
-Message-ID: <549606.patch.9feb7356753f@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.music-assistant-models: 1.1.139 -> 1.1.152
+Date: Wed, 05 Aug 2026 17:37:36 +0000
+Message-ID: <549606.patch.bb7559718ba8@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/9feb7356753fc4723fb1456ede9e04a03b56486c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/bb7559718ba8716e5e73efaf83be56e2be63c066
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Brunas/meteo_lt-pkg/blob/v0.7.3/CHANGELOG.md
+https://github.com/music-assistant/models/releases/tag/1.1.152
 ---
- .../python-modules/meteo-lt-pkg/default.nix            | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ .../python-modules/music-assistant-models/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/meteo-lt-pkg/default.nix b/pkgs/development/python-modules/meteo-lt-pkg/default.nix
-index 8b9cc97c733f..b84021421cf9 100644
---- a/pkgs/development/python-modules/meteo-lt-pkg/default.nix
-+++ b/pkgs/development/python-modules/meteo-lt-pkg/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   lib,
--  pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytestCheckHook,
-   setuptools,
-@@ -11,22 +10,18 @@
- 
- buildPythonPackage rec {
-   pname = "meteo-lt-pkg";
--  version = "0.2.4";
-+  version = "0.7.3";
+diff --git a/pkgs/development/python-modules/music-assistant-models/default.nix b/pkgs/development/python-modules/music-assistant-models/default.nix
+index 46790c8fc467..4881c2389d72 100644
+--- a/pkgs/development/python-modules/music-assistant-models/default.nix
++++ b/pkgs/development/python-modules/music-assistant-models/default.nix
+@@ -23,14 +23,14 @@ buildPythonPackage (finalAttrs: {
+   pname = "music-assistant-models";
+   # Must be compatible with music-assistant-client package
+   # nixpkgs-update: no auto update
+-  version = "1.1.139";
++  version = "1.1.152";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Brunas";
-     repo = "meteo_lt-pkg";
-     tag = "v${version}";
--    hash = "sha256-OjIBgIOSJ65ryIF4D/UUUa1Oq0sPkKnaQEJeviimqhE=";
-+    hash = "sha256-BOLmU4Hj/vL8HUrRJ0mC2s/rPOXI5kqPQPsL7a8rip8=";
+     owner = "music-assistant";
+     repo = "models";
+     tag = finalAttrs.version;
+-    hash = "sha256-AT+R0Sor3aDqydGfT8gJfk9/rEpqEOad5ytnGnW7B1U=";
++    hash = "sha256-tdjqg6N/g8fRtcpj7RLQ2QeX0f3zQlMndIfNTgtlCf4=";
    };
  
-   build-system = [ setuptools ];
- 
--  nativeBuildInputs = [
--    pyprojectVersionPatchHook
--  ];
--
-   dependencies = [
-     aiohttp
-   ];
-@@ -40,6 +35,7 @@ buildPythonPackage rec {
- 
-   disabledTests = [
-     # tests contact api.meteo.lt
-+    "test_context_manager"
-     "test_get_forecast"
-     "test_get_nearest_place"
-   ];
+   postPatch = ''
