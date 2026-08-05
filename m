@@ -1,17 +1,15 @@
-From: "xmnlz" <xmnlz@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.56.0 -> 0.56.1
-Date: Wed, 05 Aug 2026 09:02:49 +0000
-Message-ID: <549459.r4862808333@nixpkgs.nixlore.dev>
-In-Reply-To: <549459@nixpkgs.nixlore.dev>
-References: <549459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: add warning about cfg.package
+Date: Wed, 05 Aug 2026 09:03:52 +0000
+Message-ID: <549200.closed.1785920632@nixpkgs.nixlore.dev>
+In-Reply-To: <549200@nixpkgs.nixlore.dev>
+References: <549200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549459#pullrequestreview-4862808333
-X-GitHub-Login: xmnlz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549200
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xmnlz <xmnlz@users.noreply.github.com>
+Closed without merging.
