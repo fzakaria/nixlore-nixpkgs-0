@@ -1,45 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] home-assistant-custom-lovelace-modules.auto-entities: 2.6.0 -> 2.6.1
-Date: Wed, 05 Aug 2026 17:38:35 +0000
-Message-ID: <549606.patch.5cb6f9131a92@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] home-assistant-custom-lovelace-modules.custom-brand-icons: 2026.07.3 -> 2026.08.0
+Date: Wed, 05 Aug 2026 17:38:36 +0000
+Message-ID: <549606.patch.903d0e1ec65c@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/5cb6f9131a9294be40eab604b7154f1e6dbf1a58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/903d0e1ec65c9b0f1508559849a76e8158edcb6f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Lint-Free-Technology/lovelace-auto-entities/compare/v2.6.0...v2.6.1
+Diff: https://github.com/elax46/custom-brand-icons/compare/2026.07.3...2026.08.0
 
-Changelog: https://github.com/Lint-Free-Technology/lovelace-auto-entities/releases/tag/v2.6.1
+Changelog: https://github.com/elax46/custom-brand-icons/releases/tag/2026.08.0
 ---
- .../custom-lovelace-modules/auto-entities/package.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../custom-lovelace-modules/custom-brand-icons/package.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-index be780fcdfe2b..60cb201898bb 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
+index 04599c79577c..07b260dfb72e 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
+@@ -6,13 +6,13 @@
  
- buildNpmPackage rec {
-   pname = "auto-entities";
--  version = "2.6.0";
-+  version = "2.6.1";
+ buildNpmPackage (finalAttrs: {
+   pname = "custom-brand-icons";
+-  version = "2026.07.3";
++  version = "2026.08.0";
  
    src = fetchFromGitHub {
-     owner = "Lint-Free-Technology";
-     repo = "lovelace-auto-entities";
-     tag = "v${version}";
--    hash = "sha256-2lIeFtskvUq1ZrHinCXrv/VBtI06tZn7YwRAMvBm/uk=";
-+    hash = "sha256-hwNQwy93IE7cQnk8xyM8RiSeiqjP5Cju7UG7rPzy8As=";
+     owner = "elax46";
+     repo = "custom-brand-icons";
+     tag = finalAttrs.version;
+-    hash = "sha256-CDqrvY+Gcys1PE7aASfMVqgbw7BNsimCsTh6AkfFdys=";
++    hash = "sha256-4GegsGLLz/2QNC+DrkyPzIeVR4JLI4owFpJ4suUGo1k=";
    };
  
--  npmDepsHash = "sha256-XZcb5gFRGiC4Xj97ExDtRFXWRHbyWEOIp7spUzoS9EA=";
-+  npmDepsHash = "sha256-24205WinaiwkoyZQC0e00l77rZVJeJ9PuZ0CZJ7u41M=";
- 
-   installPhase = ''
-     runHook preInstall
+   npmDepsHash = "sha256-+Kn2WQ1MQMKTJ0He/k9NxUpoac9sB61zWRt2wha6c7g=";
