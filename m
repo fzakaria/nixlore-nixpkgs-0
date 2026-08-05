@@ -1,40 +1,95 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.zigpy-deconz: 0.25.5 -> 1.0.0
-Date: Wed, 05 Aug 2026 17:38:06 +0000
-Message-ID: <549606.patch.7fe9ace582b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.aiospinel: init at 1.2.0
+Date: Wed, 05 Aug 2026 17:38:07 +0000
+Message-ID: <549606.patch.27ffcdcb5593@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/7fe9ace582b514db0d5e92c60d424a7e6ddea8b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/27ffcdcb55931995ea0eeb32f9794063d88dca4d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zigpy-deconz/releases/tag/1.0.0
+New dependency for zigpy-ziggurat.
 ---
- pkgs/development/python-modules/zigpy-deconz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aiospinel/default.nix      | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiospinel/default.nix
 
-diff --git a/pkgs/development/python-modules/zigpy-deconz/default.nix b/pkgs/development/python-modules/zigpy-deconz/default.nix
-index 01c3eb9daa1e..0b2b261423c5 100644
---- a/pkgs/development/python-modules/zigpy-deconz/default.nix
-+++ b/pkgs/development/python-modules/zigpy-deconz/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/aiospinel/default.nix b/pkgs/development/python-modules/aiospinel/default.nix
+new file mode 100644
+index 000000000000..1e5156451762
+--- /dev/null
++++ b/pkgs/development/python-modules/aiospinel/default.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  setuptools-scm,
++  typing-extensions,
++  pytestCheckHook,
++  pytest-asyncio,
++  pytest-cov-stub,
++  pytest-timeout,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "aiospinel";
++  version = "1.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "home-assistant-libs";
++    repo = "aiospinel";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-AMIrm9AGFjRSDwJtDXcOH9HIBFiqszjjNma+egRa5Tw=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    typing-extensions
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++    pytest-cov-stub
++    pytest-timeout
++  ];
++
++  pythonImportsCheck = [
++    "aiospinel"
++  ];
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Asyncio implementation of the Spinel protocol used to communicate with OpenThread RCPs over a serial connection";
++    homepage = "https://github.com/home-assistant-libs/aiospinel";
++    changelog = "https://github.com/home-assistant-libs/aiospinel/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ hexa ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f792d912e4dc..0e296171383b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -560,6 +560,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "zigpy-deconz";
--  version = "0.25.5";
-+  version = "1.0.0";
-   pyproject = true;
+   aiosonos = callPackage ../development/python-modules/aiosonos { };
  
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "zigpy-deconz";
-     tag = version;
--    hash = "sha256-kwQF6RY6Fxba44wa3q4Hx4MRAbWl3Ho7WYvR7jRfrW8=";
-+    hash = "sha256-ZV5X075WEg9FMAphMD9kxnNxJ6TDX7k1EUcDI01mYLw=";
-   };
++  aiospinel = callPackage ../development/python-modules/aiospinel { };
++
+   aiosql = callPackage ../development/python-modules/aiosql { };
  
-   postPatch = ''
+   aiosqlite = callPackage ../development/python-modules/aiosqlite { };
