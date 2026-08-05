@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydaikin: 2.18.3 -> 2.18.4
-Date: Wed, 05 Aug 2026 18:27:09 +0000
-Message-ID: <549426.r4867510247@nixpkgs.nixlore.dev>
-In-Reply-To: <549426@nixpkgs.nixlore.dev>
-References: <549426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.255.0 -> 3.256.0
+Date: Wed, 05 Aug 2026 18:27:25 +0000
+Message-ID: <549484.merged.1785954445@nixpkgs.nixlore.dev>
+In-Reply-To: <549484@nixpkgs.nixlore.dev>
+References: <549484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549426#pullrequestreview-4867510247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549484
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 645c7a527f6b5803303d706709115228f4af0f15.
