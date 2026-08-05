@@ -1,47 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.aioesphomeapi: 45.3.1 -> 45.6.1
-Date: Wed, 05 Aug 2026 17:37:10 +0000
-Message-ID: <549606.patch.d1bb2c891f9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python3Packages.aiohomekit: 3.2.20 -> 4.0.0
+Date: Wed, 05 Aug 2026 17:37:11 +0000
+Message-ID: <549606.patch.5901d018bd79@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/d1bb2c891f9a8e34960ffe0aba43e3fc2fc8773a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/5901d018bd79b01933811c6eb1243b3b724836b8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/aioesphomeapi/releases/tag/v45.6.1
+https://github.com/Jc2k/aiohomekit/releases/tag/4.0.0
 ---
- pkgs/development/python-modules/aioesphomeapi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aiohomekit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index d1e903d25bb1..aa0a16cb4165 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -27,20 +27,20 @@
+diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
+index 32a2d917daa5..2e6dcf45d68c 100644
+--- a/pkgs/development/python-modules/aiohomekit/default.nix
++++ b/pkgs/development/python-modules/aiohomekit/default.nix
+@@ -20,14 +20,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "aioesphomeapi";
--  version = "45.3.1"; # must track the major version that home-assistant pins
-+  version = "45.6.1"; # must track the major version that home-assistant pins
+ buildPythonPackage rec {
+   pname = "aiohomekit";
+-  version = "3.2.20";
++  version = "4.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "aioesphomeapi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+8P6OL+4Y+qrKLYqXtjBL2ylcamsF24Ccn00Vt9ohD0=";
-+    hash = "sha256-pjpc3lHORiFID5spq8x0cH1JUdee8CJHUDxdP9pC3RA=";
+     owner = "Jc2k";
+     repo = "aiohomekit";
+     tag = version;
+-    hash = "sha256-iVLW7oaYJ2imVs0aMUpGbiCyE86JOaHZJr86ZGRkfLM=";
++    hash = "sha256-ptfL6MPnjAtKqYbsILzE6u+wkse3/Js4ZME4So3tVmU=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "setuptools>=82.0.1" setuptools \
--      --replace-fail "Cython>=3.2.5" Cython
-+      --replace-fail "Cython>=3.2.6" Cython
-   '';
- 
-   build-system = [
+   build-system = [ poetry-core ];
