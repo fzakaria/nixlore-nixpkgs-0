@@ -1,17 +1,27 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootdev-cli: 1.29.6 -> 1.31.1
-Date: Wed, 05 Aug 2026 10:01:40 +0000
-Message-ID: <548721.r4863259143@nixpkgs.nixlore.dev>
-In-Reply-To: <548721@nixpkgs.nixlore.dev>
-References: <548721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
+Date: Wed, 05 Aug 2026 10:21:37 +0000
+Message-ID: <548837.rc3719786371@nixpkgs.nixlore.dev>
+In-Reply-To: <548837.rc3706626810@nixpkgs.nixlore.dev>
+References: <548837@nixpkgs.nixlore.dev> <548837.rc3706626810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548721#pullrequestreview-4863259143
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#discussion_r3719786371
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ss/sstorytime/package.nix b/pkgs/by-name/ss/sstorytime/package.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +  __structuredAttrs = true;
+> +
+> +  outputs = [
+> +    "out"
+> +    "examples"
+> +  ];
+> +
+> +  src = fetchFromGitHub {
 
-Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>
+Yes, that's why I took another project to package
