@@ -1,135 +1,124 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tests.nukeReferences: init
-Date: Wed, 05 Aug 2026 10:33:47 +0000
-Message-ID: <549486.patch.3f542756fa46@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doc: add section about `nukeReferences`
+Date: Wed, 05 Aug 2026 10:33:48 +0000
+Message-ID: <549486.patch.e6356e1c28f6@nixpkgs.nixlore.dev>
 In-Reply-To: <549486@nixpkgs.nixlore.dev>
 References: <549486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549486/commits/3f542756fa46ce323a488ed1b8391227581e6dc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549486/commits/e6356e1c28f6a07c47a87fbf917df386cc0f3974
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/default.nix                 |  2 +
- pkgs/test/nuke-references/default.nix | 96 +++++++++++++++++++++++++++
- 2 files changed, 98 insertions(+)
- create mode 100644 pkgs/test/nuke-references/default.nix
+ doc/packages/build-support.md                 | 59 +++++++++++++++++++
+ doc/redirects.json                            |  6 ++
+ .../build-support/nuke-references/default.nix |  5 +-
+ 3 files changed, 66 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index d872ec067a7c..fb07583d68bf 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -277,6 +277,8 @@ in
+diff --git a/doc/packages/build-support.md b/doc/packages/build-support.md
+index 1e4756d7f258..d56b90815d13 100644
+--- a/doc/packages/build-support.md
++++ b/doc/packages/build-support.md
+@@ -103,3 +103,62 @@ replaceVarsWith {
  
-   substitute = recurseIntoAttrs (callPackage ./substitute { });
- 
-+  nukeReferences = recurseIntoAttrs (callPackage ./nuke-references { });
+ This will make the resulting file executable, put it in `bin/say-goodbye` and set `meta` attributes respectively.
+ :::
 +
-   build-environment-info = callPackage ./build-environment-info { };
- 
-   rust-hooks = recurseIntoAttrs (callPackages ../build-support/rust/hooks/test { });
-diff --git a/pkgs/test/nuke-references/default.nix b/pkgs/test/nuke-references/default.nix
-new file mode 100644
-index 000000000000..255007128a65
---- /dev/null
-+++ b/pkgs/test/nuke-references/default.nix
-@@ -0,0 +1,96 @@
++## `pkgs.nukeReferences` {#pkgs-nukereferences}
++
++`nuke-refs` replaces unwanted Nix store references in a file.
++
++:::{.example #ex-pkgs-nuke-references}
++# Usage of `pkgs.nukeReferences`
++
++```nix
 +{
-+  lib,
++  stdenv,
 +  nukeReferences,
-+  runCommand,
++  libfoo,
++  libbar,
 +}:
++stdenv.mkDerivation {
++  pname = "baz";
++  version = "1.0";
++  src = ./src;
 +
-+let
-+  hash1 = lib.strings.replicate 32 "a";
-+  hash2 = lib.strings.replicate 32 "b";
-+  hash3 = lib.strings.replicate 32 "c";
-+  fakeHash = lib.strings.replicate 32 "e";
++  nativeBuildInputs = [
++    nukeReferences
++    libfoo
++  ];
++  buildInputs = [ libbar ];
 +
-+  mkTest =
-+    {
-+      name,
-+      input,
-+      expected,
-+      extraNukeRefsArgs ? [ ],
-+    }:
-+    runCommand "nuke-refs-test-${name}" { } ''
-+      printf -- ${lib.escapeShellArg input} > input
-+      printf -- ${lib.escapeShellArg expected} > expected
-+
-+      cp input actual
-+      ${lib.getExe nukeReferences} ${lib.escapeShellArgs extraNukeRefsArgs} actual
-+
-+      if ! cmp -s actual expected; then
-+        echo "nuke-refs test '${name}' failed: output did not match expectation"
-+        echo "--- input ---"; od -c input
-+        echo "--- expected ---"; od -c expected
-+        echo "--- actual ---"; od -c actual
-+        exit 1
-+      fi
-+
-+      touch $out
-+    '';
-+in
-+{
-+  storeDirPrefixWithoutValidHash =
-+    let
-+      content = ''
-+        ${builtins.storeDir}/short-name
-+        ${builtins.storeDir}/ABCDEFGHIJKLMNOPQRSTUVWXYZ012345-name
-+        ${builtins.storeDir}/${hash1}NODASH
-+        ${builtins.storeDir}/
-+      '';
-+    in
-+    mkTest {
-+      name = "storedir-prefix-without-valid-hash";
-+      input = content;
-+      expected = content;
-+    };
-+
-+  hashWithoutStoreDirPrefix =
-+    let
-+      content = ''
-+        ${hash1}-name.so
-+        /some/other/dir/${hash1}-name.so
-+      '';
-+    in
-+    mkTest {
-+      name = "hash-without-storedir-prefix";
-+      input = content;
-+      expected = content;
-+    };
-+
-+  bytes = mkTest {
-+    name = "bytes";
-+    # `\x..` will be interpreted by `printf`
-+    input = "\\x7fELF\\x00\\x00\\x00\\x00${builtins.storeDir}/${hash1}-foo.so\\x00\\x00\\x00some\\x00embedded\\x00nulls\\x00here${builtins.storeDir}/${hash2}-bar.so\\x00";
-+    expected = "\\x7fELF\\x00\\x00\\x00\\x00${builtins.storeDir}/${fakeHash}-foo.so\\x00\\x00\\x00some\\x00embedded\\x00nulls\\x00here${builtins.storeDir}/${fakeHash}-bar.so\\x00";
-+  };
-+
-+  excludeOnBytes = mkTest {
-+    name = "exclude-on-bytes";
-+    input = "\\x7fELF\\x00\\x00\\x00\\x00${builtins.storeDir}/${hash1}-foo.so\\x00\\x00\\x00some\\x00embedded\\x00nulls\\x00here${builtins.storeDir}/${hash2}-bar.so\\x00";
-+    expected = "\\x7fELF\\x00\\x00\\x00\\x00${builtins.storeDir}/${hash1}-foo.so\\x00\\x00\\x00some\\x00embedded\\x00nulls\\x00here${builtins.storeDir}/${fakeHash}-bar.so\\x00";
-+    extraNukeRefsArgs = [
-+      "-e"
-+      "${builtins.storeDir}/${hash1}-foo.so"
-+    ];
-+  };
-+
-+  # This verifies that the regex built by multiple `-e` arguments works correctly
-+  excludeTwoOnBytes = mkTest {
-+    name = "exclude-two-on-bytes";
-+    input = "\\x7fELF\\x00\\x00\\x00\\x00${builtins.storeDir}/${hash1}-a.so\\x00${builtins.storeDir}/${hash2}-b.so\\x00${builtins.storeDir}/${hash3}-c.so\\x00";
-+    expected = "\\x7fELF\\x00\\x00\\x00\\x00${builtins.storeDir}/${hash1}-a.so\\x00${builtins.storeDir}/${fakeHash}-b.so\\x00${builtins.storeDir}/${hash3}-c.so\\x00";
-+    extraNukeRefsArgs = [
-+      "-e"
-+      "${builtins.storeDir}/${hash1}-a.so"
-+      "-e"
-+      "${builtins.storeDir}/${hash3}-c.so"
-+    ];
-+  };
++  postFixup = ''
++    nuke-refs -e "$out" -e "${libbar}" "$out/lib/baz.so"
++  '';
 +}
++```
++
++- `$out/lib/baz.so` links against `libbar`, so `libbar` is still needed at runtime.
++- `libfoo` was only needed at buildtime to build `baz.so`, but its path ended up embedded anyway.
++- `baz.so` also has its own install path, `$out/share/baz`, compiled in as a data directory, which is an intentional self-reference.
++- `-e "${libbar}"` keeps all `libbar` references.
++- `-e "$out"` keeps that self-reference to `$out`.
++
++`nuke-refs` replaces the `libfoo` reference, along with any other unwanted store path reference embedded in `$out/lib/baz.so`.
++For example:
++
++```
++/nix/store/lxra5fkapsdbdjqi6wa205s7vmqh1vxb-libfoo-1.2.3/lib/libfoo.so -> /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libfoo-1.2.3/lib/libfoo.so
++```
++:::
++
++[Nix scans all outputs for Nix store references, and registers them as runtime dependencies](https://nix.dev/manual/nix/stable/store/building.html#processing-outputs).
++Any reference left behind by a build tool, e.g. a compiler path embedded in a generated file, can therefore pull in a much larger closure than intended.
++Such references might even fail the build outright if it forms a reference cycle or violates [`disallowedReferences`](https://nix.dev/manual/nix/stable/language/advanced-attributes.html#adv-attr-disallowedReferences).
++
++`nuke-refs [-e <path>]... file...` replaces unwanted references in each `file` in place.
++Pass one or more `-e path` arguments to keep certain store paths from being replaced.
++
++::: {.note}
++`nuke-refs` replaces the hash of each store path with `eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee`.
++
++`-e` only matches on the hash, not the derivation name.
++If you pass `-e /nix/store/<hash>-foo`, `nuke-refs` also keeps `/nix/store/<hash>-bar`.
++:::
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 851bd489bef7..2ebca2298e61 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -128,6 +128,9 @@
+   "ex-pkgs-replace-vars-with": [
+     "index.html#ex-pkgs-replace-vars-with"
+   ],
++  "ex-pkgs-nuke-references": [
++    "index.html#ex-pkgs-nuke-references"
++  ],
+   "ex-pnpm-build-hook": [
+     "index.html#ex-pnpm-build-hook"
+   ],
+@@ -367,6 +370,9 @@
+   "pkgs-replacevarswith": [
+     "index.html#pkgs-replacevarswith"
+   ],
++  "pkgs-nukereferences": [
++    "index.html#pkgs-nukereferences"
++  ],
+   "part-toolchains": [
+     "index.html#part-toolchains"
+   ],
+diff --git a/pkgs/build-support/nuke-references/default.nix b/pkgs/build-support/nuke-references/default.nix
+index af84842aea62..5464a259500d 100644
+--- a/pkgs/build-support/nuke-references/default.nix
++++ b/pkgs/build-support/nuke-references/default.nix
+@@ -1,7 +1,4 @@
+-# The program `nuke-refs' created by this derivation replaces all
+-# references to the Nix store in the specified files by a non-existent
+-# path (/nix/store/eeee...).  This is useful for getting rid of
+-# dependencies that you know are not actually needed at runtime.
++# See https://nixos.org/manual/nixpkgs/unstable/#pkgs-nukereferences
+ 
+ {
+   lib,
