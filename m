@@ -1,27 +1,34 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
-Date: Wed, 05 Aug 2026 10:21:37 +0000
-Message-ID: <548837.rc3719786371@nixpkgs.nixlore.dev>
-In-Reply-To: <548837.rc3706626810@nixpkgs.nixlore.dev>
-References: <548837@nixpkgs.nixlore.dev> <548837.rc3706626810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
+Date: Wed, 05 Aug 2026 10:41:55 +0000
+Message-ID: <548689.rc3719900072@nixpkgs.nixlore.dev>
+In-Reply-To: <548689.rc3716138670@nixpkgs.nixlore.dev>
+References: <548689@nixpkgs.nixlore.dev> <548689.rc3716138670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#discussion_r3719786371
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#discussion_r3719900072
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sstorytime/package.nix b/pkgs/by-name/ss/sstorytime/package.nix
-> @@ -0,0 +1,156 @@
+> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+> @@ -312,63 +413,22 @@ in
 > [...]
-> +  __structuredAttrs = true;
-> +
-> +  outputs = [
-> +    "out"
-> +    "examples"
-> +  ];
-> +
-> +  src = fetchFromGitHub {
+> -        ${toString cfg.staticLongitude}
+> -        ${toString cfg.staticAltitude}
+> -        ${toString cfg.staticAccuracy}
+> +    environment.etc = {
+> +      "geoclue/geoclue.conf".text = ''
+> +        ${(ini.generate "" cfg.settings).text}
+> +        ${(ini.generate "" appConfig').text}
+>        '';
 
-Yes, that's why I took another project to package
+They shouldn't overlap, so that is not a problem. I guess we can use this if you still want to keep the same order:
+
+```nix
+"geoclue/geoclue.conf".source = pkgs.concatText "geoclue.conf" [  
+  (ini.generate "geoclue-settings.conf" cfg.settings)  
+  (ini.generate "geoclue-appConfig.conf" appConfig')  
+];
+```
