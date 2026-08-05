@@ -1,41 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jackboykin" <jackboykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alp: 1.1.18 -> 1.2.0
-Date: Wed, 05 Aug 2026 00:35:27 +0000
-Message-ID: <549350.patch.55514d59c10a@nixpkgs.nixlore.dev>
-In-Reply-To: <549350@nixpkgs.nixlore.dev>
-References: <549350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_9{,-headless,-full}: init at 9.0
+Date: Wed, 05 Aug 2026 00:35:38 +0000
+Message-ID: <549291.c5186161569@nixpkgs.nixlore.dev>
+In-Reply-To: <549291@nixpkgs.nixlore.dev>
+References: <549291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549350/commits/55514d59c10aa6e52238c32502d636499d807f39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549291#issuecomment-5186161569
+X-GitHub-Login: jackboykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/alp/package.nix b/pkgs/by-name/al/alp/package.nix
-index 12d9abb43802..70820e6de4a7 100644
---- a/pkgs/by-name/al/alp/package.nix
-+++ b/pkgs/by-name/al/alp/package.nix
-@@ -8,15 +8,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "alp";
--  version = "1.1.18";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "gernotfeichter";
-     repo = "alp";
-     tag = finalAttrs.version;
--    hash = "sha256-tE8qKNXLKvFcnDULVkJJ/EJyEsvATCk/3YFkZCmpHSo=";
-+    hash = "sha256-ITrvSKjRCNwUuFYrK0+D4bmSqEG7/7NPMLMaitxZgKM=";
-   };
--  vendorHash = "sha256-AHPVhtm6La7HWuxJfpxTsS5wFTUZUJoVyebLGYhNKTg=";
-+  vendorHash = "sha256-JTm40N0x5ucLbmS6fEsrGUNJy5rqjPUSOU+CXzAcGEw=";
- 
-   sourceRoot = "${finalAttrs.src.name}/linux";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549291`
+Commit: `b19ec74a84b2c45c0678802aa270cfadd7bb151d`
+
+---
+### `x86_64-linux`
+
+:white_check_mark: 4 packages built:
+
+ffmpeg_9
+ffmpeg_9-full
+ffmpeg_9-headless
+nixpkgs-manual
