@@ -1,35 +1,129 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.patchright: mark broken
-Date: Wed, 05 Aug 2026 21:28:18 +0000
-Message-ID: <549675.patch.8c27e9199977@nixpkgs.nixlore.dev>
-In-Reply-To: <549675@nixpkgs.nixlore.dev>
-References: <549675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] vimPlugins: update on 2026-08-05
+Date: Wed, 05 Aug 2026 21:29:39 +0000
+Message-ID: <549605.c5197576448@nixpkgs.nixlore.dev>
+In-Reply-To: <549605@nixpkgs.nixlore.dev>
+References: <549605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549675/commits/8c27e9199977f49eab8f7a21be4365182edba280
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549605#issuecomment-5197576448
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't actually contain the patchright project.
----
- pkgs/development/python-modules/patchright/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/patchright/default.nix b/pkgs/development/python-modules/patchright/default.nix
-index f36176539867..340dba3762b9 100644
---- a/pkgs/development/python-modules/patchright/default.nix
-+++ b/pkgs/development/python-modules/patchright/default.nix
-@@ -35,6 +35,11 @@ buildPythonPackage (finalAttrs: {
-   pythonImportsCheck = [ ];
- 
-   meta = {
-+    # From https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python/blob/main/pyproject.toml:
-+    #     Only for test Runs, does not relate to actual Patchright package
-+    # To package the correct project, replicate the following GitHub workflow:
-+    # https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python/blob/main/.github/workflows/patchright_release.yml
-+    broken = true;
-     description = "Undetected Python version of the Playwright testing and automation library";
-     homepage = "https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python";
-     changelog = "https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python/releases/tag/v${finalAttrs.src.tag}";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549605`
+Commit: `fe5a73b1ed6b251a79b37bc8b1b1559dcbfa5f9c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- vimPlugins.avante-nvim
+- vimPlugins.blink-pairs
+- vimPlugins.corePlugins
+- vimPlugins.nvim-treesitter-parsers.ada
+- vimPlugins.nvim-treesitter-parsers.bpftrace
+- vimPlugins.nvim-treesitter-parsers.diff
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.git_config
+- vimPlugins.nvim-treesitter-parsers.gnuplot
+- vimPlugins.nvim-treesitter-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.kitty
+- vimPlugins.nvim-treesitter-parsers.markdown
+- vimPlugins.nvim-treesitter-parsers.markdown_inline
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nickel
+- vimPlugins.nvim-treesitter-parsers.nu
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.razor
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.ssh_config
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 30 packages built:
+
+- vimPlugins.avante-nvim
+- vimPlugins.blink-pairs
+- vimPlugins.corePlugins
+- vimPlugins.nvim-treesitter-parsers.ada
+- vimPlugins.nvim-treesitter-parsers.bpftrace
+- vimPlugins.nvim-treesitter-parsers.diff
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.git_config
+- vimPlugins.nvim-treesitter-parsers.gnuplot
+- vimPlugins.nvim-treesitter-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.kitty
+- vimPlugins.nvim-treesitter-parsers.markdown
+- vimPlugins.nvim-treesitter-parsers.markdown_inline
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nickel
+- vimPlugins.nvim-treesitter-parsers.nu
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.razor
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.ssh_config
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.vhdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 30 packages built:
+
+- vimPlugins.avante-nvim
+- vimPlugins.blink-pairs
+- vimPlugins.corePlugins
+- vimPlugins.nvim-treesitter-parsers.ada
+- vimPlugins.nvim-treesitter-parsers.bpftrace
+- vimPlugins.nvim-treesitter-parsers.diff
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.erlang
+- vimPlugins.nvim-treesitter-parsers.fsharp
+- vimPlugins.nvim-treesitter-parsers.git_config
+- vimPlugins.nvim-treesitter-parsers.gnuplot
+- vimPlugins.nvim-treesitter-parsers.idl
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.kitty
+- vimPlugins.nvim-treesitter-parsers.markdown
+- vimPlugins.nvim-treesitter-parsers.markdown_inline
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nickel
+- vimPlugins.nvim-treesitter-parsers.nu
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.razor
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.nvim-treesitter-parsers.ssh_config
+- vimPlugins.nvim-treesitter-parsers.superhtml
+- vimPlugins.nvim-treesitter-parsers.systemverilog
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.vhdl
