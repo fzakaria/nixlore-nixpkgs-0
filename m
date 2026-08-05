@@ -1,34 +1,55 @@
 From: "Joe Lothan" <joe@tinfoil.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add lothan
-Date: Wed, 05 Aug 2026 19:20:51 +0000
-Message-ID: <549641.patch.33dacf12049e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tinfoil-proxy: init at 0.1.9
+Date: Wed, 05 Aug 2026 19:20:52 +0000
+Message-ID: <549641.patch.d9a116eaab10@nixpkgs.nixlore.dev>
 In-Reply-To: <549641@nixpkgs.nixlore.dev>
 References: <549641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549641/commits/33dacf12049ecbe0669c96542a3888f9a1565732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549641/commits/d9a116eaab1002fb24cc58f8a9f75b98fe662501
 X-GitHub-Login: lothan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ti/tinfoil-proxy/package.nix | 30 +++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/ti/tinfoil-proxy/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f2ed390c0edb..b4fd616f2157 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16465,6 +16465,11 @@
-     matrix = "@lostmsu:matrix.org";
-     name = "Victor Nova";
-   };
-+  lothan = {
-+    name = "Joe Lothan";
-+    github = "lothan";
-+    githubId = 18651528;
+diff --git a/pkgs/by-name/ti/tinfoil-proxy/package.nix b/pkgs/by-name/ti/tinfoil-proxy/package.nix
+new file mode 100644
+index 000000000000..7b1bf4ffdbc8
+--- /dev/null
++++ b/pkgs/by-name/ti/tinfoil-proxy/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++}:
++buildGoModule (finalAttrs: {
++  pname = "tinfoil-proxy";
++  version = "0.1.9";
++
++  src = fetchFromGitHub {
++    owner = "tinfoilsh";
++    repo = "tinfoil-proxy";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-rlAEWdxgpGNDAb1nm32bdFvb9FfK4CSVyO/yyZKvmEo=";
 +  };
-   loucass003 = {
-     name = "Lucas Lelievre";
-     email = "loucass003@gmail.com";
++
++  vendorHash = "sha256-zv7OQEWxiJXWOwkEoiMgLoj1T4x9X9i6njPxK8EVpbg=";
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Local proxy that secures connections to Tinfoil enclaves";
++    homepage = "https://github.com/tinfoilsh/tinfoil-proxy";
++    changelog = "https://github.com/tinfoilsh/tinfoil-proxy/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.lothan ];
++    mainProgram = "tinfoil-proxy";
++    platforms = lib.platforms.unix;
++  };
++})
