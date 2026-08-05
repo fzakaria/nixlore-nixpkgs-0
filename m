@@ -1,56 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.ical: 13.3.0 -> 14.0.1
-Date: Wed, 05 Aug 2026 17:37:26 +0000
-Message-ID: <549606.patch.7c0677472dda@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] home-assistant.intents: 2026.6.24 -> 2026.7.30
+Date: Wed, 05 Aug 2026 17:37:27 +0000
+Message-ID: <549606.patch.c41acf6319cb@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/7c0677472dda81f165cefd02510f09054870cd4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/c41acf6319cbd908b141c547ca1355ecbddfb726
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/allenporter/ical/releases/tag/14.0.1
+https://github.com/OHF-Voice/intents-package/releases/tag/2026.7.30
 ---
- pkgs/development/python-modules/ical/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/intents.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
-index 248514e869e9..584a9235ae6f 100644
---- a/pkgs/development/python-modules/ical/default.nix
-+++ b/pkgs/development/python-modules/ical/default.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   freezegun,
-   tzdata,
-+  pdoc,
-   pydantic,
-   pytest-benchmark,
-   pytestCheckHook,
-@@ -15,14 +16,14 @@
+diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
+index c8538c72df77..8a002b407fa4 100644
+--- a/pkgs/servers/home-assistant/intents.nix
++++ b/pkgs/servers/home-assistant/intents.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "ical";
--  version = "13.3.0";
-+  version = "14.0.1";
+   pname = "home-assistant-intents";
+-  version = "2026.6.24";
++  version = "2026.7.30";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "allenporter";
-     repo = "ical";
+@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
+     repo = "intents-package";
      tag = finalAttrs.version;
--    hash = "sha256-tyPD0z2wWND6b6TKe/uXH2N5HcaJifhV4gQS9GEAQxs=";
-+    hash = "sha256-y+YKHSVPd1Lkkjty2xA1O4YKmXvE4c0yIASEhjV82xo=";
+     fetchSubmodules = true;
+-    hash = "sha256-fuVS+s3l/oStgrRdeLzHrzCr9cmFesq6sYV8EgNNsIo=";
++    hash = "sha256-vnh2slsMH1zIC8oo97t8rWGh4hoeljgry9rsGtp7lT4=";
    };
  
-   build-system = [ setuptools ];
-@@ -36,6 +37,7 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [
-     emoji
-     freezegun
-+    pdoc
-     pytest-benchmark
-     pytestCheckHook
-     syrupy
+   build-system = [
