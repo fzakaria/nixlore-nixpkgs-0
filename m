@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 3.4.5 -> 3.4.6
-Date: Wed, 05 Aug 2026 17:13:38 +0000
-Message-ID: <548993.merged.1785950018@nixpkgs.nixlore.dev>
-In-Reply-To: <548993@nixpkgs.nixlore.dev>
-References: <548993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
+Date: Wed, 05 Aug 2026 17:56:20 +0000
+Message-ID: <548689.rc3722841352@nixpkgs.nixlore.dev>
+In-Reply-To: <548689.rc3701790133@nixpkgs.nixlore.dev>
+References: <548689@nixpkgs.nixlore.dev> <548689.rc3701790133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548993
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#discussion_r3722841352
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a148fcc791cc0a00629cb7992156949bad128e0.
+> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+> @@ -72,177 +17,262 @@ in
+> [...]
+> +            static-source.enable = lib.mkOption {
+> +              type = lib.types.bool;
+> +              default = cfg.staticLocation != null;
+> +              defaultText = lib.literalExpression "config.geoclue2.staticLocation != null";
+> +              description = ''
+> +                Enable the static source.  If you make use of this source, you
+> +                probably should disable other location sources so they won't
+> +                override the configured static location.
+
+I think if the user set their static location then it ought to be respected by enabling the static source. I'll change the others' defaults though.
