@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.togrill-bluetooth: 0.8.1 -> 0.9.0
-Date: Wed, 05 Aug 2026 18:55:55 +0000
-Message-ID: <549508.merged.1785956155@nixpkgs.nixlore.dev>
-In-Reply-To: <549508@nixpkgs.nixlore.dev>
-References: <549508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add locations.<name>.useGrpcErrorPages option
+Date: Wed, 05 Aug 2026 18:56:47 +0000
+Message-ID: <549553.c5196047546@nixpkgs.nixlore.dev>
+In-Reply-To: <549553@nixpkgs.nixlore.dev>
+References: <549553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549508
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549553#issuecomment-5196047546
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f2501bb8cee0b56ae159d9ce5a15ed2a44cc022.
+I added a VM test, testing the locations work as expected, and that they don't interfere with other location blocks where we don't want to enable gRPC error pages.
