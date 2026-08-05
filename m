@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 3.0.4 -> 3.0.5
-Date: Tue, 04 Aug 2026 23:13:28 +0000
-Message-ID: <548799.merged.1785885208@nixpkgs.nixlore.dev>
-In-Reply-To: <548799@nixpkgs.nixlore.dev>
-References: <548799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-cooldown: init at 0.3.4
+Date: Wed, 05 Aug 2026 01:01:32 +0000
+Message-ID: <548659.c5186316976@nixpkgs.nixlore.dev>
+In-Reply-To: <548659@nixpkgs.nixlore.dev>
+References: <548659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548799
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548659#issuecomment-5186316976
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86f08a2ff89882c14bb923d472e4033316d7903d.
+@SuperSandro2000 Hey, could you merge now that SandaruKasa is okay with my updates? 🙏
