@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xknx: 3.17.0 -> 3.18.0
-Date: Wed, 05 Aug 2026 08:25:10 +0000
-Message-ID: <549442.c5189404074@nixpkgs.nixlore.dev>
-In-Reply-To: <549442@nixpkgs.nixlore.dev>
-References: <549442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaq: 3.1.0 -> 3.1.1
+Date: Wed, 05 Aug 2026 08:25:18 +0000
+Message-ID: <549443.c5189405347@nixpkgs.nixlore.dev>
+In-Reply-To: <549443@nixpkgs.nixlore.dev>
+References: <549443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549442#issuecomment-5189404074
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549443#issuecomment-5189405347
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 549442`
-Commit: `c140a3cdbc52d79f66f2c54cab7c6ea067821017`
+Command: `nixpkgs-review pr 549443 --package jaq --package jaq.tests`
+Commit: `e7750174dc6f527581ac2d498c202bf40196cc36`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.xknx
-- python314Packages.xknx
-- tests.home-assistant-components.knx
+- jaq
+- jaq.tests.simple
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- jaq
+- jaq.tests.simple
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- jaq
+- jaq.tests.simple
