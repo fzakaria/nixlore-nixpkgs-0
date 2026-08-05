@@ -1,40 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.aioacaia: 0.1.18 -> 0.2.1
-Date: Wed, 05 Aug 2026 17:37:09 +0000
-Message-ID: <549606.patch.6b671d5df940@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.aioesphomeapi: 45.3.1 -> 45.6.1
+Date: Wed, 05 Aug 2026 17:37:10 +0000
+Message-ID: <549606.patch.d1bb2c891f9a@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/6b671d5df940873e6c4ec839293926f25b0406a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/d1bb2c891f9a8e34960ffe0aba43e3fc2fc8773a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zweckj/aioacaia/releases/tag/v0.2.1
+https://github.com/esphome/aioesphomeapi/releases/tag/v45.6.1
 ---
- pkgs/development/python-modules/aioacaia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aioesphomeapi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioacaia/default.nix b/pkgs/development/python-modules/aioacaia/default.nix
-index 2d07ffb4fba1..5a7bfcd9136c 100644
---- a/pkgs/development/python-modules/aioacaia/default.nix
-+++ b/pkgs/development/python-modules/aioacaia/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
+index d1e903d25bb1..aa0a16cb4165 100644
+--- a/pkgs/development/python-modules/aioesphomeapi/default.nix
++++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
+@@ -27,20 +27,20 @@
  
- buildPythonPackage rec {
-   pname = "aioacaia";
--  version = "0.1.18";
-+  version = "0.2.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "aioesphomeapi";
+-  version = "45.3.1"; # must track the major version that home-assistant pins
++  version = "45.6.1"; # must track the major version that home-assistant pins
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "zweckj";
-     repo = "aioacaia";
-     tag = "v${version}";
--    hash = "sha256-ltqY1n7Kvpf518q+cL8u+Cyg9BHySb0dopxKNtUdoA4=";
-+    hash = "sha256-lDz7pIi/Eap2r5rcIqCREW+XiREJiImHN4z2f5XliDE=";
+     owner = "esphome";
+     repo = "aioesphomeapi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+8P6OL+4Y+qrKLYqXtjBL2ylcamsF24Ccn00Vt9ohD0=";
++    hash = "sha256-pjpc3lHORiFID5spq8x0cH1JUdee8CJHUDxdP9pC3RA=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail "setuptools>=82.0.1" setuptools \
+-      --replace-fail "Cython>=3.2.5" Cython
++      --replace-fail "Cython>=3.2.6" Cython
+   '';
+ 
+   build-system = [
