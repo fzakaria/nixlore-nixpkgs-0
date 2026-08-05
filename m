@@ -1,42 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nezha-agent: 2.3.0 -> 2.3.1
-Date: Wed, 05 Aug 2026 11:09:20 +0000
-Message-ID: <549493.patch.21740b604437@nixpkgs.nixlore.dev>
-In-Reply-To: <549493@nixpkgs.nixlore.dev>
-References: <549493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal_capi: 0.2.4 -> 0.2.5
+Date: Wed, 05 Aug 2026 11:10:27 +0000
+Message-ID: <549388.c5190989591@nixpkgs.nixlore.dev>
+In-Reply-To: <549388@nixpkgs.nixlore.dev>
+References: <549388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549493/commits/21740b604437ff33814c10b3f585bd77e9c531a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549388#issuecomment-5190989591
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nezha-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nezha-agent/package.nix b/pkgs/by-name/ne/nezha-agent/package.nix
-index fb1413c9acdf..41339962c0c2 100644
---- a/pkgs/by-name/ne/nezha-agent/package.nix
-+++ b/pkgs/by-name/ne/nezha-agent/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "nezha-agent";
--  version = "2.3.0";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "nezhahq";
-     repo = "agent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PEj5BrnEiMzP7uKBH1vpcv4QaktlFS0+XOU9kWy7ALc=";
-+    hash = "sha256-Gpk1KWAumWF31MXMM7UytBaChOiPgsqC6PhdqSocpA4=";
-   };
- 
--  vendorHash = "sha256-sMnBnFBzsUYxT9BvNqDOq4GFyW8HQbBbXhm57VXb2y0=";
-+  vendorHash = "sha256-RGaU55R8si4N6CBr582ooZcOmVwQX3zneCi/q4GnZiw=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549388`
+Commit: `19f5427cc910a239b94911a47cda73c1270ddfaf`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- tabby
+
+  :white_check_mark: 26 packages built:
+
+- aporetic
+- chiri
+- feishin
+- feishin-web
+- grok-cli
+- iosevka
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-motion
+- iosevka-comfy.comfy-motion-duo
+- iosevka-comfy.comfy-motion-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-duo
+- iosevka-comfy.comfy-wide-fixed
+- iosevka-comfy.comfy-wide-motion
+- iosevka-comfy.comfy-wide-motion-duo
+- iosevka-comfy.comfy-wide-motion-fixed
+- llama-cpp
+- llama-cpp-vulkan
+- nodejs-slim_26 (nodejs-slim_latest)
+- nodejs_26 (nodejs_latest)
+- papra
+- ramalama
+- temporal_capi
+- vue-language-server
+
+---
+
+tabby
+<pre>...
+77 | /         LOCAL_RECORDER.with(|local_recorder| {
+78 | |             local_recorder.set(Some(recorder_ptr));
+79 | |         });
+   | |          ^
+   | |          |
+   | |__________`recorder` escapes the associated function body here
+   |            argument requires that `&#x27;1` must outlive `&#x27;static`
+   |
+note: raw pointer casts of trait objects cannot extend lifetimes
+  --&gt; /nix/var/nix/builds/nix-35057-611858286/tabby-0.28.0-vendor/source-registry-0/metrics-0.22.3/src/recorder/mod.rs:75:60
+   |
+75 |         let recorder_ptr = unsafe { NonNull::new_unchecked(recorder as *const _ as *mut _) };
+   |                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: this was previously accepted by the compiler but was changed recently
+   = help: see &lt;https://github.com/rust-lang/rust/issues/141402&gt; for more information
+
+For more information about this error, try `rustc --explain E0521`.
+error: could not compile `metrics` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...</pre>
