@@ -1,109 +1,142 @@
 From: "Bad3r" <github@unsigned.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] quarto: support aarch64-linux and aarch64-darwin
-Date: Wed, 05 Aug 2026 18:28:18 +0000
-Message-ID: <549623.patch.7e4a7735f89d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] quarto: provide bin/tools with nixpkgs tools and upstream typst-gather
+Date: Wed, 05 Aug 2026 18:28:19 +0000
+Message-ID: <549623.patch.2e8747c7ed70@nixpkgs.nixlore.dev>
 In-Reply-To: <549623@nixpkgs.nixlore.dev>
 References: <549623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549623/commits/7e4a7735f89d2760aa3b265ed6648e6378de68ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549623/commits/2e8747c7ed705b462ee7afe9913cf7a0ea7c6eea
 X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meta.platforms was lib.platforms.all while src hardcoded quarto-${version}-linux-amd64.tar.gz, so
-every non-x86_64-linux system fetched an x86-64 Linux tarball. Upstream ships linux-amd64,
-linux-arm64 and a universal macos asset for every release.
+installPhase deleted the whole bin/tools directory, which also removed typst-gather and
+deno_dom/libplugin.so. Neither has a nixpkgs substitute, so `quarto call typst-gather` failed the
+existsSync check in architectureToolsPath() and the DENO_DOM_PLUGIN exported by bin/quarto pointed
+at a nonexistent file. External consumers that build the path themselves, such as the VS Code
+visual editor, also broke (#268427, partially #256074).
 
-passthru.sources follows the pattern in pkgs/by-name/bu/bun/package.nix so update-source-version
---source-key keeps working, and meta.platforms is now derived from its attribute names.
-x86_64-darwin is omitted because nixpkgs 26.11 dropped it (pkgs/top-level/default.nix:82).
+bin/tools/$ARCH_DIR is now rebuilt: deno, pandoc, typst, esbuild and dart-sass become symlinks to
+the nixpkgs builds, the two binaries without a substitute are kept and patchelfed, and
+bin/tools/pandoc is restored for the pre-1.4 layout. On darwin the non-host architecture tree and
+the AppleDouble files are dropped from the universal macos asset.
 
-The macos asset unpacks flat rather than into a versioned directory, hence the conditional
-sourceRoot.
+which moves from nativeBuildInputs, where it was unreachable at runtime, to a PATH suffix on the
+wrapper, so quarto's internal `async function which(cmd)` helper resolves (#393246). A suffix keeps
+the user's own PATH ahead of it.
 
-Validation: `nix-instantiate --eval --strict -A quarto.meta.platforms`, `quarto.src.url` and
-`quarto.sourceRoot` evaluated for each of x86_64-linux, aarch64-linux and aarch64-darwin;
-`nix-build -A quarto` on x86_64-linux.
+strictDeps also requires bashNonInteractive as an explicit host dependency: without it
+patchShebangs --host cannot resolve bin/.quarto-wrapped's `#!/usr/bin/env bash`, leaving the
+launcher dependent on a bash from the caller's PATH.
+
+Validation: `nix-build -A quarto`, `-A quartoMinimal`; `quarto call typst-gather --help` exits 0
+(errored before); bin/tools/{pandoc,x86_64/{deno,pandoc,typst,esbuild,dart-sass/sass}} resolve and
+typst-gather + deno_dom/libplugin.so are present; auto-patchelf reports 0 unsatisfied dependencies;
+bin/.quarto-wrapped keeps its patched bash-5.3p15 interpreter.
 ---
- pkgs/by-name/qu/quarto/package.nix | 52 +++++++++++++++++++++---------
- 1 file changed, 36 insertions(+), 16 deletions(-)
+ pkgs/by-name/qu/quarto/package.nix | 59 ++++++++++++++++++++++++++++--
+ 1 file changed, 56 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/qu/quarto/package.nix b/pkgs/by-name/qu/quarto/package.nix
-index 36be9fee9e47..3bf08992145b 100644
+index 3bf08992145b..ffd93a79e227 100644
 --- a/pkgs/by-name/qu/quarto/package.nix
 +++ b/pkgs/by-name/qu/quarto/package.nix
-@@ -41,10 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "quarto";
-   version = "1.10.18";
+@@ -17,6 +17,8 @@
+   extraPythonPackages ? ps: [ ],
+   sysctl,
+   which,
++  autoPatchelfHook,
++  bashNonInteractive,
+ }:
  
--  src = fetchurl {
--    url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${finalAttrs.version}/quarto-${finalAttrs.version}-linux-amd64.tar.gz";
--    hash = "sha256-r60HG1vSLALy0wBpV0MYnTZQ4FN6Uwc+ZUtjDP8rDHM=";
--  };
-+  src =
-+    finalAttrs.passthru.sources.${stdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ let
+@@ -36,6 +38,12 @@ let
+     ]
+     ++ (extraPythonPackages ps)
+   );
 +
-+  # the macOS tarball unpacks flat instead of into a versioned directory
-+  sourceRoot = if stdenv.hostPlatform.isDarwin then "." else "quarto-${finalAttrs.version}";
++  # bin/quarto resolves every bundled tool through bin/tools/$ARCH_DIR, which it
++  # derives from uname and can only ever be x86_64 or aarch64
++  archDir = stdenv.hostPlatform.parsed.cpu.name;
++  denoDomExt = if stdenv.hostPlatform.isDarwin then "dylib" else "so";
++  denoDomPlugin = "libplugin.${denoDomExt}";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "quarto";
+@@ -48,10 +56,20 @@ stdenv.mkDerivation (finalAttrs: {
+   # the macOS tarball unpacks flat instead of into a versioned directory
+   sourceRoot = if stdenv.hostPlatform.isDarwin then "." else "quarto-${finalAttrs.version}";
  
++  strictDeps = true;
++
    nativeBuildInputs = [
      makeWrapper
-@@ -82,17 +84,35 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  passthru.tests = {
--    quarto-check =
--      runCommand "quarto-check"
--        {
--          nativeBuildInputs = [ which ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ sysctl ];
--        }
--        ''
--          export HOME="$(mktemp -d)"
--          ${quarto}/bin/quarto check
--          touch $out
--        '';
-+  passthru = {
-+    sources = {
-+      x86_64-linux = fetchurl {
-+        url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${finalAttrs.version}/quarto-${finalAttrs.version}-linux-amd64.tar.gz";
-+        hash = "sha256-r60HG1vSLALy0wBpV0MYnTZQ4FN6Uwc+ZUtjDP8rDHM=";
-+      };
-+      aarch64-linux = fetchurl {
-+        url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${finalAttrs.version}/quarto-${finalAttrs.version}-linux-arm64.tar.gz";
-+        hash = "sha256-9qB99o4lMwtd809l099mvKYFrM47gwxZOljpGITUz2w=";
-+      };
-+      # the macOS asset is a universal binary carrying both architectures
-+      aarch64-darwin = fetchurl {
-+        url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${finalAttrs.version}/quarto-${finalAttrs.version}-macos.tar.gz";
-+        hash = "sha256-3danGp4ESKsV+2VbxYnhHLZYmiSOw1zNf39EE3UxaI4=";
-+      };
-+    };
+-    which
+-  ];
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
 +
-+    tests = {
-+      quarto-check =
-+        runCommand "quarto-check"
-+          {
-+            nativeBuildInputs = [ which ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ sysctl ];
-+          }
-+          ''
-+            export HOME="$(mktemp -d)"
-+            ${quarto}/bin/quarto check
-+            touch $out
-+          '';
-+    };
-   };
++  buildInputs = [
++    # bin/quarto is a bash script; under strictDeps patchShebangs only resolves
++    # its interpreter from the host dependencies
++    bashNonInteractive
++  ]
++  # libgcc_s.so.1 for the retained typst-gather and deno_dom binaries
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ (stdenv.cc.cc.libgcc or null) ];
  
-   meta = {
-@@ -109,7 +129,7 @@ stdenv.mkDerivation (finalAttrs: {
-       minijackson
-       mrtarantoga
-     ];
--    platforms = lib.platforms.all;
-+    platforms = builtins.attrNames finalAttrs.passthru.sources;
-     sourceProvenance = with lib.sourceTypes; [
-       binaryNativeCode
-       binaryBytecode
+   dontStrip = true;
+ 
+@@ -62,6 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
+       --set-default QUARTO_ESBUILD ${lib.getExe esbuild} \
+       --set-default QUARTO_DART_SASS ${lib.getExe dart-sass} \
+       --set-default QUARTO_TYPST ${lib.getExe typst} \
++      --set-default QUARTO_DENO_DOM $out/bin/tools/${archDir}/deno_dom/${denoDomPlugin} \
++      --suffix PATH : ${lib.makeBinPath [ which ]} \
+       ${lib.optionalString (rWrapper != null) "--set-default QUARTO_R ${rWithPackages}/bin/R"} \
+       ${
+         lib.optionalString (python3 != null) "--set-default QUARTO_PYTHON ${pythonWithPackages}/bin/python3"
+@@ -75,8 +95,41 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preInstall
+ 
+     mkdir -p $out/bin $out/share
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # the macOS asset bundles a complete tool tree for every architecture,
++    # alongside AppleDouble metadata files
++    find bin/tools -mindepth 1 -maxdepth 1 -type d ! -name ${archDir} -exec rm -r {} +
++    find . -name '._*' -delete
++  ''
++  + ''
++    tools=bin/tools/${archDir}
++    if [ ! -d "$tools" ]; then
++      echo "upstream no longer ships $tools, which is where quarto looks up its tools" >&2
++      exit 1
++    fi
++
++    # swap the vendored tools for the nixpkgs builds. typst-gather and deno_dom
++    # have no nixpkgs equivalent and are kept: dropping the whole directory
++    # broke `quarto call typst-gather` and the DENO_DOM_PLUGIN export.
++    rm -r "$tools"/deno "$tools"/pandoc "$tools"/typst "$tools"/esbuild "$tools"/dart-sass
++
++    ln -s ${lib.getExe deno} "$tools"/deno
++    ln -s ${lib.getExe pandoc} "$tools"/pandoc
++    ln -s ${lib.getExe typst} "$tools"/typst
++    ln -s ${lib.getExe esbuild} "$tools"/esbuild
++    mkdir "$tools"/dart-sass
++    ln -s ${lib.getExe dart-sass} "$tools"/dart-sass/sass
++
++    # the linux-arm64 asset names the plugin libplugin-linux-aarch64.so, while
++    # bin/quarto and QUARTO_DENO_DOM only ever point at the unsuffixed name; a
++    # dlopen miss is swallowed and silently downgrades quarto to the wasm parser
++    if [ ! -e "$tools"/deno_dom/${denoDomPlugin} ]; then
++      mv "$tools"/deno_dom/libplugin*.${denoDomExt} "$tools"/deno_dom/${denoDomPlugin}
++    fi
+ 
+-    rm -r bin/tools
++    # pre-1.4 location, still probed by the VS Code extension
++    ln -s ${archDir}/pandoc bin/tools/pandoc
+ 
+     mv bin/* $out/bin
+     mv share/* $out/share
