@@ -1,38 +1,37 @@
-From: "Christopher Crouse" <mail@amz-x.com>
+From: "iam-TJ" <iam-TJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.switchboard-plug-display: 8.0.2 -> 8.0.3
-Date: Wed, 05 Aug 2026 06:20:02 +0000
-Message-ID: <549404.patch.865f19af2f18@nixpkgs.nixlore.dev>
-In-Reply-To: <549404@nixpkgs.nixlore.dev>
-References: <549404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "linux: add MODULE_DECOMPRESS to common-config.nix"
+Date: Wed, 05 Aug 2026 06:22:36 +0000
+Message-ID: <549398.c5188312576@nixpkgs.nixlore.dev>
+In-Reply-To: <549398@nixpkgs.nixlore.dev>
+References: <549398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549404/commits/865f19af2f18d184d4d00d2def9421b89c478855
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549398#issuecomment-5188312576
+X-GitHub-Login: iam-TJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pantheon/apps/switchboard-plugs/display/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+To complete the background here and capture the analysis done on Matrix:
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
-index 16b8be99a8d4..3fb3364fdd91 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "switchboard-plug-display";
--  version = "8.0.2";
-+  version = "8.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "settings-display";
-     rev = version;
--    sha256 = "sha256-/qWNs72x9Y2m+QOu5jLjtbIXjZhf6AGtLdpRpdED+AE=";
-+    sha256 = "sha256-5erlD+w9KN1/mbajdnQyevFm+uYavLYx7NsIbf85BVc=";
-   };
- 
-   nativeBuildInputs = [
+It would make sense to convert the out-of-tree module packages from manually issuing  install-and-compress commands  to use the kernel's Kbuild  `modules_install`   target since that will ensure the module does fully match the kernel. I wonder if there's any downside or caveats for doing that or the difference is just in replacing manual `installPhase` commands with `installTargets = [  "modules_install" ]` ?
+
+```
+$ git grep -n 'modules_install' pkgs/os-specific | wc -l
+32
+```
+Whilst there only appear to be 8 packages needing fix-ups (ignoring the non-command matches):
+```
+$ git grep -n '[\t ]xz '  pkgs/os-specific/
+pkgs/os-specific/linux/acer-wmi-battery/default.nix:36:    find . -name '*.ko' -exec xz -f {} \;
+pkgs/os-specific/linux/ena/default.nix:47:    xz $dest/ena.ko
+pkgs/os-specific/linux/minimal-bootstrap/default.nix:359:        xz = callPackage ./xz {
+pkgs/os-specific/linux/r8168/default.nix:53:    find ${modDestDir} -name '*.ko' -exec xz -f '{}' \;
+pkgs/os-specific/linux/rtl8192eu/default.nix:40:    find ${modDestDir} -name '*.ko' -exec xz -f {} \;
+pkgs/os-specific/linux/rtw88/default.nix:36:    find ${modDestDir} -name '*.ko' -exec xz -f {} \;
+pkgs/os-specific/linux/rtw89/default.nix:35:    find ${modDestDir} -name '*.ko' -exec xz -f {} \;
+pkgs/os-specific/linux/sysdig/default.nix:173:              xz -d $i
+pkgs/os-specific/linux/sysdig/default.nix:175:              xz -9 ''${i%.xz}
+pkgs/os-specific/linux/systemd/default.nix:95:  # adds bzip2, lz4, xz and zstd
+pkgs/os-specific/linux/tbs/default.nix:75:    find $out/lib/modules/${kernel.modDirVersion} -name "*.ko" -exec xz {} \;
+```
