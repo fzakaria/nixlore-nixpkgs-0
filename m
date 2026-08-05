@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swagger-typescript-api: 13.9.3 -> 13.12.4
-Date: Tue, 04 Aug 2026 17:30:47 +0000
-Message-ID: <541170.merged.1785864647@nixpkgs.nixlore.dev>
-In-Reply-To: <541170@nixpkgs.nixlore.dev>
-References: <541170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/nixos-render-docs: add prepend content via 'experimental-config'
+Date: Wed, 05 Aug 2026 12:59:33 +0000
+Message-ID: <541056.c5192032453@nixpkgs.nixlore.dev>
+In-Reply-To: <541056@nixpkgs.nixlore.dev>
+References: <541056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541170
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541056#issuecomment-5192032453
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc00b7742fc0e3ef2ea0a1a662d2a5e56caac1de.
+Just rebased this.
+
+Renaming --nav introduced [a month ago](https://github.com/NixOS/nixpkgs/pull/541056) shouldn't be a problem. I did a quick [search](https://github.com/search?q=%22nixos-render-docs%22+%22--nav%22&type=code) this yielded only results in nixpkgs and its forks.
