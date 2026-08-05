@@ -1,35 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remnote: 1.27.10 -> 1.27.19
-Date: Wed, 05 Aug 2026 22:08:35 +0000
-Message-ID: <549688.patch.573cc32fb8e3@nixpkgs.nixlore.dev>
-In-Reply-To: <549688@nixpkgs.nixlore.dev>
-References: <549688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gnome-contacts: add glycin-loaders to buildInputs
+Date: Wed, 05 Aug 2026 22:09:09 +0000
+Message-ID: <549689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549688/commits/573cc32fb8e3c025670fc850d02154f7b56e0e28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549689
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/remnote/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #539087.
 
-diff --git a/pkgs/by-name/re/remnote/package.nix b/pkgs/by-name/re/remnote/package.nix
-index eb3096da5395..ec42b0d34fab 100644
---- a/pkgs/by-name/re/remnote/package.nix
-+++ b/pkgs/by-name/re/remnote/package.nix
-@@ -7,10 +7,10 @@
- }:
- let
-   pname = "remnote";
--  version = "1.27.10";
-+  version = "1.27.19";
-   src = fetchurl {
-     url = "https://download2.remnote.io/remnote-desktop2/RemNote-${version}.AppImage";
--    hash = "sha256-FlfqI/Ej9lgzDiVzsbD6FJaGos9+JvN04lKTj3kHdIg=";
-+    hash = "sha256-efu5QQRzZan6S0mfNuxnCJMGnLCM+BSwMXpAqOPrqhI=";
-   };
-   appimageContents = appimageTools.extract { inherit pname version src; };
- in
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549689
+base-commit: f0f0fa55ba5b7ff22d9ae1ba23338a38be37b0f0
