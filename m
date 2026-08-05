@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeBinaryWrapper: fix read past NUL
-Date: Wed, 05 Aug 2026 03:45:03 +0000
-Message-ID: <541663.c5187286264@nixpkgs.nixlore.dev>
-In-Reply-To: <541663@nixpkgs.nixlore.dev>
-References: <541663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-26.05] pocket-id: 2.9.0 -> 2.12.0
+Date: Wed, 05 Aug 2026 10:37:21 +0000
+Message-ID: <541751.c5190690429@nixpkgs.nixlore.dev>
+In-Reply-To: <541751@nixpkgs.nixlore.dev>
+References: <541751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541663#issuecomment-5187286264
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541751#issuecomment-5190690429
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.05
-git worktree add -d .worktree/backport-541663-to-staging-26.05 origin/staging-26.05
-cd .worktree/backport-541663-to-staging-26.05
-git switch --create backport-541663-to-staging-26.05
-git cherry-pick -x d75cae80fa4ab7b5f6f39ddcbbbfbaa1a9183d81
-```
+I rebased to latest 26.05 where Go 1.27 is available and backported later Pocket ID version bumps (https://github.com/NixOS/nixpkgs/pull/541986 and https://github.com/NixOS/nixpkgs/pull/547868).
