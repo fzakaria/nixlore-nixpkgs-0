@@ -1,34 +1,27 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
-Date: Wed, 05 Aug 2026 10:41:55 +0000
-Message-ID: <548689.rc3719900072@nixpkgs.nixlore.dev>
-In-Reply-To: <548689.rc3716138670@nixpkgs.nixlore.dev>
-References: <548689@nixpkgs.nixlore.dev> <548689.rc3716138670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-generic: init at 0.5.0
+Date: Wed, 05 Aug 2026 11:02:19 +0000
+Message-ID: <548873.rc3720016130@nixpkgs.nixlore.dev>
+In-Reply-To: <548873.rc3706017128@nixpkgs.nixlore.dev>
+References: <548873@nixpkgs.nixlore.dev> <548873.rc3706017128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#discussion_r3719900072
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548873#discussion_r3720016130
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
-> @@ -312,63 +413,22 @@ in
+> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-generic/package.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> -        ${toString cfg.staticLongitude}
-> -        ${toString cfg.staticAltitude}
-> -        ${toString cfg.staticAccuracy}
-> +    environment.etc = {
-> +      "geoclue/geoclue.conf".text = ''
-> +        ${(ini.generate "" cfg.settings).text}
-> +        ${(ini.generate "" appConfig').text}
->        '';
+> +  postInstall = ''
+> +    install -Dm644 data/generic.portal -t $out/share/xdg-desktop-portal/portals
+> +    install -Dm644 data/org.freedesktop.impl.portal.desktop.generic.service -t $out/share/dbus-1/services
+> +    install -Dm644 data/xdg-desktop-portal-generic.service -t $out/share/systemd/user
+> +
+> +    mkdir -p $out/libexec
+> +    mv $out/bin/xdg-desktop-portal-generic $out/libexec/
+> +    rmdir $out/bin
 
-They shouldn't overlap, so that is not a problem. I guess we can use this if you still want to keep the same order:
-
-```nix
-"geoclue/geoclue.conf".source = pkgs.concatText "geoclue.conf" [  
-  (ini.generate "geoclue-settings.conf" cfg.settings)  
-  (ini.generate "geoclue-appConfig.conf" appConfig')  
-];
-```
+Removed mainProgram, it shouldn't be nix runnable.
