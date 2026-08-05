@@ -2,14 +2,14 @@ From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] shaka-packager: 3.9.2 -> 3.9.3
 Date: Wed, 05 Aug 2026 19:20:55 +0000
-Message-ID: <549620.c5196287883@nixpkgs.nixlore.dev>
+Message-ID: <549620.closed.1785957655@nixpkgs.nixlore.dev>
 In-Reply-To: <549620@nixpkgs.nixlore.dev>
 References: <549620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549620#issuecomment-5196287883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549620
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, seems it is merged.
+Closed without merging.
