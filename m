@@ -1,72 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype: 0.56.0 -> 0.56.1
-Date: Wed, 05 Aug 2026 08:54:34 +0000
-Message-ID: <549459.patch.618b5c1fc2f1@nixpkgs.nixlore.dev>
-In-Reply-To: <549459@nixpkgs.nixlore.dev>
-References: <549459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli: 2.14.2 -> 2.16.1
+Date: Wed, 05 Aug 2026 08:56:03 +0000
+Message-ID: <549415.merged.1785920163@nixpkgs.nixlore.dev>
+In-Reply-To: <549415@nixpkgs.nixlore.dev>
+References: <549415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549459/commits/618b5c1fc2f1f2f44f1aa57fc1cc875e61e255a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549415
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anytype-heart/package.nix | 4 ++--
- pkgs/by-name/an/anytype/package.nix       | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/an/anytype-heart/package.nix b/pkgs/by-name/an/anytype-heart/package.nix
-index a61626d715e7..13b8d25a84b7 100644
---- a/pkgs/by-name/an/anytype-heart/package.nix
-+++ b/pkgs/by-name/an/anytype-heart/package.nix
-@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
- 
-   # Use only versions specified in anytype-ts middleware.version file:
-   #  https://github.com/anyproto/anytype-ts/blob/v<anytype-ts-version>/middleware.version
--  version = "0.50.17";
-+  version = "0.50.18";
- 
-   # Update only together with 'anytype' package.
-   # nixpkgs-update: no auto update
-@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
-     owner = "anyproto";
-     repo = "anytype-heart";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2DXYpBc14z+q+kJNLScWSTqVSObolj/80FrVEwNU4cY=";
-+    hash = "sha256-OnDhtK9niJlHwW8BNBVwAfgf8nUKX4qtwdu7kXKqYKg=";
-   };
- 
-   vendorHash = "sha256-n0fcWzUSv4AuAbepWPk5c8DldClQX+Juo3MLca+tLV4=";
-diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index 7c9679fc918f..fac3d442eb07 100644
---- a/pkgs/by-name/an/anytype/package.nix
-+++ b/pkgs/by-name/an/anytype/package.nix
-@@ -24,7 +24,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "anytype";
--  version = "0.56.0";
-+  version = "0.56.1";
- 
-   strictDeps = true;
- 
-@@ -32,14 +32,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "anyproto";
-     repo = "anytype-ts";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-U4giu+5IjB/cSMszbIDynU9ddbv/pnY3M7GeC876oX8=";
-+    hash = "sha256-7e8wGrha3eiW1ou0vJa/njDna87wDOPzpk4fX6qj9qA=";
-   };
- 
-   locales = fetchFromGitHub {
-     owner = "anyproto";
-     repo = "l10n-anytype-ts";
--    rev = "94dd09449672e352a886b0b3c26a294802176444";
--    hash = "sha256-AORBgil78wOuzKrLdSekDvDTSjfFqs1L73Spyd/0rfk=";
-+    rev = "c16beda3d1a931d3330b1f7cc99185f7bdcba2f5";
-+    hash = "sha256-ludb8WyECZW0PxnhR/znHS3uXQuk8KDIXHujha4YeA0=";
-   };
- 
-   node_modules = stdenvNoCC.mkDerivation {
+Merged into master as 9c4a660d9eaf7ef5f53c8ad0a0d9368ff9a0caf8.
