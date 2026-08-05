@@ -1,51 +1,95 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] models-dev,opencode: generate JSON schema of model ids patch opencode schema to point to local version
-Date: Wed, 05 Aug 2026 12:09:56 +0000
-Message-ID: <549513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] models-dev: generate JSON schema of model ids and expose as passthru
+Date: Wed, 05 Aug 2026 12:09:57 +0000
+Message-ID: <549513.patch.306e98202057@nixpkgs.nixlore.dev>
+In-Reply-To: <549513@nixpkgs.nixlore.dev>
+References: <549513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549513/commits/306e98202057c477ed0335d7cc8b694df5eaa6e6
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-models-dev now generates the `model-schema.json` and exposes it via as passthru. In `opencode` we install `model-schema.json` to `$out/share` and update links in `config.json` pointing to https://models.dev/model-schema.json to the installed file.
-
-The generate script was AI generated from the upstream sources (see the link in the file). I tested the schema locally.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: opencode with deepseek-v4-flash-free
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549513
-base-commit: a493fe67ff9ffc634de424fa94a372f6a57c6659
+ pkgs/by-name/mo/models-dev/generate-schema.ts | 34 +++++++++++++++++++
+ pkgs/by-name/mo/models-dev/package.nix        | 16 +++++----
+ 2 files changed, 44 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/mo/models-dev/generate-schema.ts
+
+diff --git a/pkgs/by-name/mo/models-dev/generate-schema.ts b/pkgs/by-name/mo/models-dev/generate-schema.ts
+new file mode 100644
+index 000000000000..61d1cc96ceda
+--- /dev/null
++++ b/pkgs/by-name/mo/models-dev/generate-schema.ts
+@@ -0,0 +1,34 @@
++#!/usr/bin/env bun
++
++// This script was built after:
++// https://github.com/anomalyco/models.dev/blob/e19e7c6719650b38712d432760eda2ae3136e796/packages/function/src/worker.ts#L67-L102
++
++import { readFileSync, writeFileSync } from "node:fs";
++
++const [, , apiPath, outPath] = process.argv;
++
++const providers = JSON.parse(readFileSync(apiPath, "utf8")) as Record<
++  string,
++  { models: Record<string, unknown> }
++>;
++
++const modelIds: string[] = [];
++for (const [providerId, provider] of Object.entries(providers)) {
++  for (const modelId of Object.keys(provider.models)) {
++    modelIds.push(`${providerId}/${modelId}`);
++  }
++}
++
++const schema = {
++  $schema: "https://json-schema.org/draft/2020-12/schema",
++  $id: "https://models.dev/model-schema.json",
++  $defs: {
++    Model: {
++      type: "string",
++      enum: modelIds.sort(),
++      description: "AI model identifier in provider/model format",
++    },
++  },
++};
++
++writeFileSync(outPath, `${JSON.stringify(schema, null, 2)}\n`);
+diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
+index dcf42137dd1d..9871208dbaa8 100644
+--- a/pkgs/by-name/mo/models-dev/package.nix
++++ b/pkgs/by-name/mo/models-dev/package.nix
+@@ -85,6 +85,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     cd packages/web
+     bun run ./script/build.ts
++    bun ${./generate-schema.ts} ./dist/_api.json ./dist/model-schema.json
+ 
+     runHook postBuild
+   '';
+@@ -98,12 +99,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version=branch"
+-      "--subpackage"
+-      "node_modules"
+-    ];
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version=branch"
++        "--subpackage"
++        "node_modules"
++      ];
++    };
++    jsonschema = "${finalAttrs.finalPackage}/dist/model-schema.json";
+   };
+ 
+   meta = {
