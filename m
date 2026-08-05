@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youki: 0.6.0 -> 0.7.0
-Date: Wed, 05 Aug 2026 06:56:16 +0000
-Message-ID: <545709.merged.1785912976@nixpkgs.nixlore.dev>
-In-Reply-To: <545709@nixpkgs.nixlore.dev>
-References: <545709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs/README: explain better why to use a `passthru.updateScript`
+Date: Wed, 05 Aug 2026 14:22:34 +0000
+Message-ID: <545903.c5192994925@nixpkgs.nixlore.dev>
+In-Reply-To: <545903@nixpkgs.nixlore.dev>
+References: <545903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545709
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545903#issuecomment-5192994925
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b82be1831c2c237d4caacff6158e669f0cfe5878.
+Resolved all the easy review comments above, now the only part left is documenting the fetchers.
