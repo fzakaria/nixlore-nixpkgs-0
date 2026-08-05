@@ -1,22 +1,23 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] makeSetupHook: support `__structuredAttrs`
-Date: Wed, 05 Aug 2026 15:38:58 +0000
-Message-ID: <548713.rc3721936688@nixpkgs.nixlore.dev>
-In-Reply-To: <548713.patch.f767b4276c52@nixpkgs.nixlore.dev>
-References: <548713@nixpkgs.nixlore.dev> <548713.patch.f767b4276c52@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2026 15:39:42 +0000
+Message-ID: <548713.rc3721941737@nixpkgs.nixlore.dev>
+In-Reply-To: <548713.patch.49ca43ff4b06@nixpkgs.nixlore.dev>
+References: <548713@nixpkgs.nixlore.dev> <548713.patch.49ca43ff4b06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548713#discussion_r3721936688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548713#discussion_r3721941737
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-> @@ -159,6 +159,11 @@
->    Maintainers of derivations using the adapted fetchers should rely on the `drv.src.meta.identifiers.v1.purl` default identifier and can enhance their `drv.meta.identifiers.v1.purls` list once they would like to have additional identifiers.
->    Maintainers using `fetchurl` for `drv.src` are urged to adapt their `drv.meta.identifiers.purlParts` for proper identification.
+> diff --git a/doc/build-helpers/special/makesetuphook.section.md b/doc/build-helpers/special/makesetuphook.section.md
+> @@ -12,7 +12,7 @@ pkgs.makeSetupHook {
+>  } ./script.sh
+>  ```
 >  
-> +- `pkgs.makeSetupHook` now allows for hook derivations to be created with `__structuredAttrs` enabled.
+> -### setup hook that depends on the hello package and runs hello and @shell@ is substituted with path to bash {#sec-pkgs.makeSetupHook-usage-example}
+> +### Setup hook that depends on the hello package and runs hello and @shell@ is substituted with path to bash {#sec-pkgs.makeSetupHook-usage-example}
 
-I'd make this release note addition part of the main, 1st commit of the PR.
+I'd put this distracting change in a separate commit.
