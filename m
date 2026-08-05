@@ -1,49 +1,56 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "Christopher Crouse" <mail@amz-x.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-photos: 8.0.1 -> 8.0.2
-Date: Wed, 05 Aug 2026 13:16:06 +0000
-Message-ID: <549526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-photos: 8.0.1 -> 8.0.2
+Date: Wed, 05 Aug 2026 13:16:07 +0000
+Message-ID: <549526.patch.06b368ba8a12@nixpkgs.nixlore.dev>
+In-Reply-To: <549526@nixpkgs.nixlore.dev>
+References: <549526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549526/commits/06b368ba8a12e383b1de9e895bc63016250297d1
 X-GitHub-Login: amz-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/photos/compare/8.0.1...8.0.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549526
-base-commit: 131fd21d4174d2a664669b69b9e90d9c03741ec6
+ pkgs/desktops/pantheon/apps/elementary-photos/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
+index bfc600dbf8f2..25452f96285d 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
+@@ -13,7 +13,7 @@
+   libhandy,
+   libportal-gtk3,
+   geocode-glib_2,
+-  gexiv2,
++  gexiv2_0_16,
+   libgphoto2,
+   granite,
+   gst_all_1,
+@@ -26,13 +26,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-photos";
+-  version = "8.0.1";
++  version = "8.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "photos";
+     rev = version;
+-    sha256 = "sha256-+aqBeGRisngbH/EALROTr0IZvyrWIlQvFFEgJNfv95Y=";
++    sha256 = "sha256-weJ061ofCwOzq5gFRNxoW1GgSkEkr68cBNbyBfgCECc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     geocode-glib_2
+-    gexiv2
++    gexiv2_0_16
+     granite
+     gtk3
+     libexif
