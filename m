@@ -1,50 +1,52 @@
-From: "K900" <me@0upti.me>
+From: "UwU 420" <164377175+uwu-420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] opencloud.web: 7.1.2 -> 7.2.0
-Date: Wed, 05 Aug 2026 15:45:54 +0000
-Message-ID: <549569.patch.cea6672d6b17@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixosTests.opencloud: fix LDAPS and aarch64 WebDriver setup
+Date: Wed, 05 Aug 2026 15:45:55 +0000
+Message-ID: <549569.patch.e7557380bd8c@nixpkgs.nixlore.dev>
 In-Reply-To: <549569@nixpkgs.nixlore.dev>
 References: <549569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549569/commits/cea6672d6b179ba39046cf2aec3a29b717e9ae8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549569/commits/e7557380bd8c262283e6b4600a7060e9b552f612
 X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opencloud-eu/web/compare/v7.1.2...v7.2.0
+OpenCloud 7.2 switched the IDM default listener from LDAPS on port 9235 to LDAP on port 9236. Enable the LDAPS listener explicitly because the test configures clients to use it.
 
-Changelog: https://github.com/opencloud-eu/web/blob/v7.2.0/CHANGELOG.md
-(cherry picked from commit 0f718c1de397cfca76e6d5e1345a20202e8e5153)
+Pass geckodriver to Selenium explicitly. Selenium Manager does not support aarch64-linux even though geckodriver is already installed by the test.
+
+Assisted-by: OpenAI Codex (GPT-5)
+(cherry picked from commit f54c56f1492ebb1d96c695aff61cb66a23c97bd5)
 ---
- pkgs/by-name/op/opencloud/web.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/opencloud.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
-index 63367385af39..13e0d4a25879 100644
---- a/pkgs/by-name/op/opencloud/web.nix
-+++ b/pkgs/by-name/op/opencloud/web.nix
-@@ -10,20 +10,20 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencloud-web";
--  version = "7.1.2";
-+  version = "7.2.0";
+diff --git a/nixos/tests/opencloud.nix b/nixos/tests/opencloud.nix
+index 919ed99f4b5d..25bd5295f68c 100644
+--- a/nixos/tests/opencloud.nix
++++ b/nixos/tests/opencloud.nix
+@@ -21,12 +21,14 @@ let
+         from selenium.webdriver.common.by import By
+         from selenium.webdriver import Firefox
+         from selenium.webdriver.firefox.options import Options
++        from selenium.webdriver.firefox.service import Service
+         from selenium.webdriver.support.ui import WebDriverWait
+         from selenium.webdriver.support import expected_conditions as EC
  
-   src = fetchFromGitHub {
-     owner = "opencloud-eu";
-     repo = "web";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zwD/Mn7jL960EVaG3gVqFo6FPPMhQTMz3LKy8ZnOObk=";
-+    hash = "sha256-BiOue8+zQ3+6RLiDbLMnxKEen2aav3bljji4d+0Hr5c=";
-   };
+         options = Options()
+         options.add_argument('--headless')
+-        driver = Firefox(options=options)
++        service = Service(executable_path="${lib.getExe pkgs.geckodriver}")
++        driver = Firefox(options=options, service=service)
  
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_11;
-     fetcherVersion = 4;
--    hash = "sha256-YEdZ5B11I6U140qam7e1TMOacRqUeINhr/TI13ddAa0=";
-+    hash = "sha256-gCsgnOEi9rvtwTZy8J/i63D92Gl2V9ZihxCJ+Y5hLUE=";
-   };
- 
-   nativeBuildInputs = [
+         host = sys.argv[1]
+         user = sys.argv[2]
+@@ -71,6 +73,7 @@ in
+       environment = {
+         ADMIN_PASSWORD = adminPassword;
+         IDM_CREATE_DEMO_USERS = "true";
++        IDM_LDAPS_ADDR = "127.0.0.1:9235";
+         IDM_LDAPS_CERT = "${certs.${domain}.cert}";
+         IDM_LDAPS_KEY = "${certs.${domain}.key}";
+         OC_INSECURE = "false";
