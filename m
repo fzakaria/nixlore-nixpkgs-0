@@ -1,47 +1,51 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jaq: generate manpage
-Date: Wed, 05 Aug 2026 08:49:08 +0000
-Message-ID: <549456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jaq: generate manpage
+Date: Wed, 05 Aug 2026 08:49:09 +0000
+Message-ID: <549456.patch.3e9762275ca1@nixpkgs.nixlore.dev>
+In-Reply-To: <549456@nixpkgs.nixlore.dev>
+References: <549456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549456/commits/3e9762275ca1038c00f70f0bdda698891ef010d0
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549456
-base-commit: f35e4d3593c03b38cad63714ec0d1e0f40ac904a
+ pkgs/by-name/ja/jaq/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/by-name/ja/jaq/package.nix b/pkgs/by-name/ja/jaq/package.nix
+index d3dd148209ac..75917e32d11c 100644
+--- a/pkgs/by-name/ja/jaq/package.nix
++++ b/pkgs/by-name/ja/jaq/package.nix
+@@ -5,6 +5,7 @@
+   versionCheckHook,
+   nix-update-script,
+   runCommand,
++  jotdown,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -26,6 +27,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+   doInstallCheck = true;
+ 
++  nativeBuildInputs = [
++    jotdown # for manpage
++  ];
++
++  postBuild = ''
++    pushd docs || true
++    make jaq.1
++    popd
++  '';
++
++  postInstall = ''
++    install -D docs/jaq.1 -t $out/share/man/man1
++  '';
++
+   passthru = {
+     updateScript = nix-update-script {
+       extraArgs = [ "--version-regex=^v(\\d+\\.\\d+\\.\\d+)$" ];
