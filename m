@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metadata-cleaner: 4.0.0 -> 4.0.1
-Date: Wed, 05 Aug 2026 17:49:22 +0000
-Message-ID: <549348.merged.1785952162@nixpkgs.nixlore.dev>
-In-Reply-To: <549348@nixpkgs.nixlore.dev>
-References: <549348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] daktari: 0.0.344 -> 0.0.347
+Date: Wed, 05 Aug 2026 17:49:35 +0000
+Message-ID: <549276.r4867220977@nixpkgs.nixlore.dev>
+In-Reply-To: <549276@nixpkgs.nixlore.dev>
+References: <549276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549276#pullrequestreview-4867220977
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a81283d47da3c26880325647f10983c9a4d7ac12.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
