@@ -1,49 +1,57 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "KristijanZic" <kristijan.zic@10x.engineering>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.jupynium-nvim: init at 0.2.7
-Date: Wed, 05 Aug 2026 14:37:38 +0000
-Message-ID: <549552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.jupynium-nvim: init at 0.2.7
+Date: Wed, 05 Aug 2026 14:37:39 +0000
+Message-ID: <549552.patch.1e42553cb810@nixpkgs.nixlore.dev>
+In-Reply-To: <549552@nixpkgs.nixlore.dev>
+References: <549552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549552/commits/1e42553cb8105ecd43a90cbc3dc87a53e0019489
 X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/kiyoon/jupynium.nvim
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549552
-base-commit: 3b4aa778c5c261f80c8d8a9b8b828fb83e97fb95
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 2 files changed, 15 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 325879d09f3b..f28c93e27d0e 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -8331,6 +8331,20 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  jupynium-nvim = buildVimPlugin {
++    pname = "jupynium.nvim";
++    version = "0.2.7";
++    src = fetchFromGitHub {
++      owner = "kiyoon";
++      repo = "jupynium.nvim";
++      tag = "v0.2.7";
++      hash = "sha256-YLM1XaWeUx4twqaIDDxASP94CYIEf3iT78zmexzRZos=";
++    };
++    meta.homepage = "https://github.com/kiyoon/jupynium.nvim/";
++    meta.license = getLicenseFromSpdxId "MIT";
++    meta.hydraPlatforms = [ ];
++  };
++
+   jupytext-nvim = buildVimPlugin {
+     pname = "jupytext.nvim";
+     version = "0-unstable-2024-04-05";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index b3f1e18acce3..716b2255d54d 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -593,6 +593,7 @@ https://git.myzel394.app/Myzel394/jsonfly.nvim,,
+ https://github.com/yannvanhalewyn/jujutsu.nvim/,,
+ https://github.com/julelang/jule.nvim/,,
+ https://github.com/JuliaEditorSupport/julia-vim/,,
++https://github.com/kiyoon/jupynium.nvim/,,
+ https://github.com/GCBallesteros/jupytext.nvim/,,
+ https://github.com/nxuv/just.nvim/,,
+ https://github.com/thesimonho/kanagawa-paper.nvim/,,
