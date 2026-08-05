@@ -1,15 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] models-dev,opencode: generate JSON schema of model ids patch opencode schema to point to local version
-Date: Wed, 05 Aug 2026 20:48:40 +0000
-Message-ID: <549513.c5197168070@nixpkgs.nixlore.dev>
-In-Reply-To: <549513@nixpkgs.nixlore.dev>
-References: <549513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.apache-tvm-ffi: 0.1.12 -> 0.1.13-post2
+Date: Wed, 05 Aug 2026 20:49:10 +0000
+Message-ID: <549501.r4868618400@nixpkgs.nixlore.dev>
+In-Reply-To: <549501@nixpkgs.nixlore.dev>
+References: <549501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549513#issuecomment-5197168070
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549501#pullrequestreview-4868618400
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
