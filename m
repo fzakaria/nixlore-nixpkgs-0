@@ -1,39 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] srt-xtransmit: 0.2.0 -> 0.3.0
-Date: Wed, 05 Aug 2026 19:19:34 +0000
-Message-ID: <549638.patch.bd954bb164b4@nixpkgs.nixlore.dev>
-In-Reply-To: <549638@nixpkgs.nixlore.dev>
-References: <549638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] shaka-packager: 3.9.2 -> 3.9.3
+Date: Wed, 05 Aug 2026 19:19:52 +0000
+Message-ID: <549620.c5196278185@nixpkgs.nixlore.dev>
+In-Reply-To: <549620@nixpkgs.nixlore.dev>
+References: <549620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549638/commits/bd954bb164b4d68de5df12621db45efb46580c8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549620#issuecomment-5196278185
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sr/srt-xtransmit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sr/srt-xtransmit/package.nix b/pkgs/by-name/sr/srt-xtransmit/package.nix
-index 379cc05573a9..1c134e5e0549 100644
---- a/pkgs/by-name/sr/srt-xtransmit/package.nix
-+++ b/pkgs/by-name/sr/srt-xtransmit/package.nix
-@@ -9,14 +9,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "srt-xtransmit";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "maxsharabayko";
-     repo = "srt-xtransmit";
-     tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-AEqVJr7TLH+MV4SntZhFFXTttnmcywda/P1EoD2px6E=";
-+    hash = "sha256-v2JMkuSChO6SWh33qG1Js6JSOXAQls0FKFkg314ULUU=";
-   };
- 
-   nativeBuildInputs = [
+> removed this pull request from the [merge queue](https://github.com/NixOS/nixpkgs/queue/release-26.05) due to it being already merged [2 minutes ago](https://github.com/NixOS/nixpkgs/pull/549620#event-29029282330)
+What?
