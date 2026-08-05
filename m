@@ -1,27 +1,41 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
-Date: Wed, 05 Aug 2026 17:56:20 +0000
-Message-ID: <548689.rc3722841352@nixpkgs.nixlore.dev>
-In-Reply-To: <548689.rc3701790133@nixpkgs.nixlore.dev>
-References: <548689@nixpkgs.nixlore.dev> <548689.rc3701790133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.12.28 -> 8.12.30
+Date: Wed, 05 Aug 2026 17:58:49 +0000
+Message-ID: <548937.c5195396544@nixpkgs.nixlore.dev>
+In-Reply-To: <548937@nixpkgs.nixlore.dev>
+References: <548937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#discussion_r3722841352
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548937#issuecomment-5195396544
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
-> @@ -72,177 +17,262 @@ in
-> [...]
-> +            static-source.enable = lib.mkOption {
-> +              type = lib.types.bool;
-> +              default = cfg.staticLocation != null;
-> +              defaultText = lib.literalExpression "config.geoclue2.staticLocation != null";
-> +              description = ''
-> +                Enable the static source.  If you make use of this source, you
-> +                probably should disable other location sources so they won't
-> +                override the configured static location.
+## `nixpkgs-review` result
 
-I think if the user set their static location then it ought to be respected by enabling the static source. I'll change the others' defaults though.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548937`
+Commit: `ecaea0796cf0d0fea7e15e516575a3de2be65ad2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- _1password-gui
