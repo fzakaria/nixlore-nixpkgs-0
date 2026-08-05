@@ -1,53 +1,69 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.hassil: 3.8.0 -> 3.11.0
-Date: Wed, 05 Aug 2026 17:37:23 +0000
-Message-ID: <549606.patch.9d7da5ddc4d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.ha-iotawattpy: 0.1.2 -> 0.2.1
+Date: Wed, 05 Aug 2026 17:37:24 +0000
+Message-ID: <549606.patch.9411745672c5@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/9d7da5ddc4d3cccb073b38aefd4efdc71e983c17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/9411745672c5bbf2bb9861fef63ff0b61b24cd89
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OHF-Voice/hassil/blob/v3.11.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/hassil/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ .../python-modules/ha-iotawattpy/default.nix  | 28 +++++++++++++------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hassil/default.nix b/pkgs/development/python-modules/hassil/default.nix
-index 9fcc49b409ef..58c87e3a17df 100644
---- a/pkgs/development/python-modules/hassil/default.nix
-+++ b/pkgs/development/python-modules/hassil/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/ha-iotawattpy/default.nix b/pkgs/development/python-modules/ha-iotawattpy/default.nix
+index 4fe401a0db48..b8a911960a5f 100644
+--- a/pkgs/development/python-modules/ha-iotawattpy/default.nix
++++ b/pkgs/development/python-modules/ha-iotawattpy/default.nix
+@@ -1,27 +1,37 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   httpx,
+-  setuptools,
++  hatchling,
+   pytestCheckHook,
++  pytest-asyncio,
++  pytest-cov-stub,
++  respx,
+ }:
  
- let
-   pname = "hassil";
--  version = "3.8.0";
-+  version = "3.11.0";
- in
- buildPythonPackage rec {
-   inherit pname version;
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "OHF-Voice";
-     repo = "hassil";
-     tag = "v${version}";
--    hash = "sha256-b+ykT6P9yG8jZZN92K76uBaKTJpV6lkcqP3AAYbj3dU=";
-+    hash = "sha256-+9ZY2K2LBf1nlZgwcV6d6dpYhm5FGJrAZ/8142sYFDg=";
+ buildPythonPackage (finalAttrs: {
+   pname = "ha-iotawattpy";
+-  version = "0.1.2";
++  version = "0.2.1";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit (finalAttrs) pname version;
+-    hash = "sha256-eMsBEbmENjbJME9Gzo4O9LbGo1i0MP0IuwLUAYqxbI8=";
++  src = fetchFromGitHub {
++    owner = "home-assistant-libs";
++    repo = "iotawattpy";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-yPWQisSBeAGx5bTCXq6HeJmH06Frk7zlP+9kpoOHTOo=";
    };
  
-   build-system = [ setuptools ];
-@@ -38,11 +38,6 @@ buildPythonPackage rec {
+-  build-system = [ setuptools ];
++  build-system = [ hatchling ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
+-  propagatedBuildInputs = [ httpx ];
++  dependencies = [ httpx ];
  
--  disabledTestPaths = [
--    # infinite recursion with home-assistant.intents
--    "tests/test_fuzzy.py"
--  ];
--
-   meta = {
-     changelog = "https://github.com/OHF-Voice/hassil/blob/${src.tag}/CHANGELOG.md";
-     description = "Intent parsing for Home Assistant";
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++    pytest-cov-stub
++    respx
++  ];
+ 
+   pythonImportsCheck = [ "iotawattpy" ];
+ 
