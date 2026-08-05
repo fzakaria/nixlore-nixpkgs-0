@@ -1,15 +1,37 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] beamPackages.elixir_1_20: 1.20.2 -> 1.20.3
-Date: Wed, 05 Aug 2026 03:06:59 +0000
-Message-ID: <549358.merged.1785899219@nixpkgs.nixlore.dev>
-In-Reply-To: <549358@nixpkgs.nixlore.dev>
-References: <549358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: fix build by relaxing glaze dependency
+Date: Wed, 05 Aug 2026 03:15:09 +0000
+Message-ID: <549253.c5187116010@nixpkgs.nixlore.dev>
+In-Reply-To: <549253@nixpkgs.nixlore.dev>
+References: <549253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549358
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549253#issuecomment-5187116010
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 83d076f27a0be27033b41b3b0d891ea28a545b23.
+If you can’t wait for this fix to land on `nixos-unstable`, here’s the overlay version:
+```nix
+config.nixpkgs.overlays = [
+
+    # REVIEW: drop once
+    # https://github.com/NixOS/nixpkgs/pull/549253
+    # lands on nixos-unstable
+    (final: prev: {
+        hyprland = prev.hyprland.overrideAttrs (oldAttrs: {
+        postPatch = ''
+            # Relax glaze dependency
+            # FIXME: this shouldn't be needed once the upstream code will adopt it
+            substituteInPlace CMakeLists.txt start/CMakeLists.txt hyprpm/CMakeLists.txt \
+              --replace-fail "glaze 7...<8" "glaze"
+
+        ''
+        + (oldAttrs.postPatch or "");
+        });
+    })
+
+];
+```
+Thanks, @donovanglover!
