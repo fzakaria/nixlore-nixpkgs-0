@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-rs: 0.10.7 -> 0.10.8
-Date: Wed, 05 Aug 2026 14:07:15 +0000
-Message-ID: <547313.c5192813909@nixpkgs.nixlore.dev>
-In-Reply-To: <547313@nixpkgs.nixlore.dev>
-References: <547313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factor-lang: drop unused factor99.nix file
+Date: Wed, 05 Aug 2026 23:36:51 +0000
+Message-ID: <547389.merged.1785973011@nixpkgs.nixlore.dev>
+In-Reply-To: <547389@nixpkgs.nixlore.dev>
+References: <547389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547313#issuecomment-5192813909
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547389
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7350
+Merged into master as d84794bb7eba3e7bd69210581e40d5a971ab8e6c.
