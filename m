@@ -1,19 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vortex: init at 2.4.0
-Date: Thu, 30 Jul 2026 18:27:52 +0000
-Message-ID: <491344.c5134745965@nixpkgs.nixlore.dev>
-In-Reply-To: <491344@nixpkgs.nixlore.dev>
-References: <491344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcad: init at 0.5.0
+Date: Wed, 05 Aug 2026 10:51:38 +0000
+Message-ID: <491431.c5190818489@nixpkgs.nixlore.dev>
+In-Reply-To: <491431@nixpkgs.nixlore.dev>
+References: <491431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491344#issuecomment-5134745965
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491431#issuecomment-5190818489
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed up an autosquash-able commit that adds the update script I was discussing, which resolves some of my recent feedback.
-
-If you're happy, please squash it with `git pull && git rebase -i --autosquash HEAD^^` and mark the relevant threads[^1] resolved.
-
-[^1]: update script, DRY lock substitution, 7zip license, etc
+Added in #533059
