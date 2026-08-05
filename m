@@ -1,40 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.reolink-aio: 0.21.4 -> 0.21.8
-Date: Wed, 05 Aug 2026 17:38:00 +0000
-Message-ID: <549606.patch.67fadce81620@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.solaredge-web: 0.2.0 -> 0.3.0
+Date: Wed, 05 Aug 2026 17:38:01 +0000
+Message-ID: <549606.patch.9a78990ae7f7@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/67fadce816209c927ff40d57164a2e4b044a3cdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/9a78990ae7f784f3138ec7f800f2fe0233b5c908
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/starkillerOG/reolink_aio/releases/tag/0.21.8
+https://github.com/Solarlibs/solaredge-web/releases/tag/v0.3.0
 ---
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/solaredge-web/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index 63c4674a47ef..40c4bc5588d8 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/solaredge-web/default.nix b/pkgs/development/python-modules/solaredge-web/default.nix
+index 9bddf00e7cdb..96451018d3f1 100644
+--- a/pkgs/development/python-modules/solaredge-web/default.nix
++++ b/pkgs/development/python-modules/solaredge-web/default.nix
+@@ -3,20 +3,21 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   lib,
++  pytest-asyncio,
+   pytestCheckHook,
+   setuptools,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "reolink-aio";
--  version = "0.21.4";
-+  version = "0.21.8";
+ buildPythonPackage rec {
+   pname = "solaredge-web";
+-  version = "0.2.0";
++  version = "0.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     tag = finalAttrs.version;
--    hash = "sha256-qBGUhqjHur3vKhpHmOHIQUxeBn+YAIjECdm33o1c3jg=";
-+    hash = "sha256-b4VmYHrSf1NBiWI09IWdQQWrm9kMJlm2ScUaG08MC38=";
+     owner = "Solarlibs";
+     repo = "solaredge-web";
+     tag = "v${version}";
+-    hash = "sha256-bONCD7dE8U0Y55UuQ0VYQE5r/q7ihtki33ZkPssiIJ4=";
++    hash = "sha256-ptvONjdNBgdFWgxV2cRyfpa3rdvHjgTndhbmDzOfUZA=";
    };
  
    build-system = [ setuptools ];
+@@ -28,6 +29,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "solaredge_web" ];
+ 
+   nativeCheckInputs = [
++    pytest-asyncio
+     pytestCheckHook
+   ];
+ 
