@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "uwu-420" <uwu-420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerofs: 2.1.1 -> 2.2.1
-Date: Wed, 05 Aug 2026 05:53:32 +0000
-Message-ID: <549278.c5188098756@nixpkgs.nixlore.dev>
-In-Reply-To: <549278@nixpkgs.nixlore.dev>
-References: <549278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] kdePackages.plasma-login-manager: fix display reconnect recovery
+Date: Wed, 05 Aug 2026 05:57:26 +0000
+Message-ID: <549301.c5188130272@nixpkgs.nixlore.dev>
+In-Reply-To: <549301@nixpkgs.nixlore.dev>
+References: <549301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549278#issuecomment-5188098756
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549301#issuecomment-5188130272
+X-GitHub-Login: uwu-420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lblasc wants to merge this PR.
+Sorry, should have given more context. I actually tested this on a x86_64 machine where disconnecting and reconnecting the monitor while in the login screen broke Plasma Login Manager and those patches fixed it for me. But I let an AI agent make this PR on my dev machine, which is a Mac so it only checked `aarch64-linux` in the platforms list.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: lblasc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lblasc is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+But I'd be fine with letting this PR sit for a while and see if others chime in and confirm.
