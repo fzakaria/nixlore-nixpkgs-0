@@ -1,23 +1,17 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "MurtadhaInit" <MurtadhaInit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stash: 0.29.1 -> 0.31.1
-Date: Mon, 03 Aug 2026 17:15:27 +0000
-Message-ID: <510274.rc3706207345@nixpkgs.nixlore.dev>
-In-Reply-To: <510274.patch.b476aa4791f8@nixpkgs.nixlore.dev>
-References: <510274@nixpkgs.nixlore.dev> <510274.patch.b476aa4791f8@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2026 12:14:26 +0000
+Message-ID: <510274.c5191579479@nixpkgs.nixlore.dev>
+In-Reply-To: <510274@nixpkgs.nixlore.dev>
+References: <510274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510274#discussion_r3706207345
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510274#issuecomment-5191579479
+X-GitHub-Login: MurtadhaInit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stash/update.sh b/pkgs/by-name/st/stash/update.sh
-> @@ -0,0 +1,27 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p bash nix-update curl coreutils jq
+Any updates on this? There is almost a year difference between the existing package version in unstable and the current latest 😅
 
-nit:
-```suggestion
-#!nix-shell -i bash -p nix-update curl jq
-```
+Appreciate all the effort
