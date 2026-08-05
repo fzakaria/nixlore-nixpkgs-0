@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_h2o:_2.3.0-rolling-2026-07?= =?utf-8?q?-31_=E2=86=92_2.3.0-rolling-2026-08-04?=
-Date: Wed, 05 Aug 2026 14:24:27 +0000
-Message-ID: <549549@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_h2o:_2.3.0-rolling-2026-07-31_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2026-08-04?=
+Date: Wed, 05 Aug 2026 14:24:28 +0000
+Message-ID: <549549.patch.0cae902f57a4@nixpkgs.nixlore.dev>
+In-Reply-To: <549549@nixpkgs.nixlore.dev>
+References: <549549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549549/commits/0cae902f57a413d8b2cc9ba2bfe4e3d620510ea5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #549392.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ed8b78e9bdc8b186ed04b2916aa90733b979610b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549549
-base-commit: afef161ceeedd370690e758ee836bd589ab2a9f7
+ pkgs/by-name/h2/h2o/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
+index 7a5f1ccc7612..71973bb498c1 100644
+--- a/pkgs/by-name/h2/h2o/package.nix
++++ b/pkgs/by-name/h2/h2o/package.nix
+@@ -27,13 +27,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "h2o";
+-  version = "2.3.0-rolling-2026-07-31";
++  version = "2.3.0-rolling-2026-08-04";
+ 
+   src = fetchFromGitHub {
+     owner = "h2o";
+     repo = "h2o";
+-    rev = "ba16320ad18c2bb2e28478ce9e37b9a57a5c98f6";
+-    hash = "sha256-MmfypvlLJ3NeZ1Nyeyzo1mXxICllQPBwwseOo+rC1Ig=";
++    rev = "706842c0f8c0d9422efb97a4d8ef7d6ec9df87b7";
++    hash = "sha256-VAzD1Ki17TcV4z07rK7ByGRYP6Ikg6aVfny9KvGZKp4=";
+   };
+ 
+   outputs = [
