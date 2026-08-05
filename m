@@ -1,210 +1,107 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "AstroSnail" <AstroSnail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frei0r & gavl: gate gavl to linux & add the cmake flag to disable
-Date: Wed, 05 Aug 2026 11:29:45 +0000
-Message-ID: <549406.c5191161765@nixpkgs.nixlore.dev>
-In-Reply-To: <549406@nixpkgs.nixlore.dev>
-References: <549406@nixpkgs.nixlore.dev>
+Subject: nixos/transmission: doesn't listen for local peer discovery on IPv4
+Date: Wed, 05 Aug 2026 11:29:53 +0000
+Message-ID: <549497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549406#issuecomment-5191161765
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549497
+X-GitHub-Login: AstroSnail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 549406`
-Commit: [`bb5552f6f4627efcd97e127411f14b658e42c29f`](https://github.com/NixOS/nixpkgs/commit/bb5552f6f4627efcd97e127411f14b658e42c29f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bb5552f6f4627efcd97e127411f14b658e42c29f..pull/549406/head))
-Merge: [`8fae0b5311a9fe689a49d505fa925b94492a710d`](https://github.com/NixOS/nixpkgs/commit/8fae0b5311a9fe689a49d505fa925b94492a710d)
+### Describe the bug
 
-Logs: https://github.com/nick-linux8/nixpkgs-review-gha/actions/runs/30982244914/attempts/1
+Whenever the transmission service starts, it logs the following lines to the journal:
+```
+Jul 23 18:07:03 soon systemd[1]: Starting Transmission BitTorrent Service...
+Jul 23 18:07:03 soon transmission-daemon[965]: sendto: Network is unreachable
+Jul 23 18:07:03 soon transmission-daemon[965]: sendto: Network is unreachable
+Jul 23 18:07:03 soon transmission-daemon[965]: sendto: Network is unreachable
+Jul 23 18:07:03 soon transmission-daemon[965]: sendto: Network is unreachable
+Jul 23 18:07:08 soon systemd[1]: Started Transmission BitTorrent Service.
+Jul 23 18:07:09 soon transmission-daemon[965]: [2026-07-23T18:07:03.809+0000] ERR ip-cache.cc:306 Couldn't obtain source address in any IP protocol, no network connections possible (ip-cache.cc:306)
+```
 
----
-### `x86_64-linux`
+When I inspect open sockets with `sudo ss -Qlnpu | rg transmission` I see that it's listening for local peer discovery (port 6771) only on IPv6. This seems to happen on every boot. When i subsequently restart transmission while the system is running, it doesn't log any errors and it listens for local peer discovery on both IPv4 and IPv6.
 
-  :x: 2 packages failed to build:
+I inspected the service file and found that it lacks a dependency and order against `network-online.target`, which I suspect may be part of the problem. I added the following lines to my system configuration:
+```
+      systemd.services.transmission.wants = [ "network-online.target" ];
+      systemd.services.transmission.after = [ "network-online.target" ];
+```
 
-- manim-slides
-- python313Packages.gdsfactory
+After rebooting with this configuration active, transmission seems to work correctly.
 
-  :white_check_mark: 59 packages built:
+### Steps to reproduce
 
-- audiobookshelf
-- auto-editor
-- displaycal
-- escrotum
-- ffcast
-- ffmpeg-full (ffmpeg_8-full)
-- ffmpeg_4-full
-- ffmpeg_6-full
-- ffmpeg_7-full
-- flowblade
-- frei0r
-- giph
-- git-sim
-- handbrake
-- hikounomizu
-- imagination
-- immich
-- jellyfin
-- jellyfin-ffmpeg
-- kdePackages.kamoso
-- kdePackages.kdenlive
-- kdePackages.mlt (qt6Packages.mlt)
-- krita
-- krita-plugin-gmic
-- krita-unwrapped
-- liquidsoap
-- manim
-- midivisualizer
-- mlt
-- ocamlPackages.frei0r
-- ocamlPackages_latest.frei0r
-- peek
-- printrun
-- python313Packages.manim
-- python313Packages.manimgl
-- python313Packages.mlt
-- python313Packages.moderngl-window
-- python313Packages.pyglet
-- python313Packages.pyrender
-- python313Packages.pytmx
-- python313Packages.vmas
-- python314Packages.manim
-- python314Packages.manimgl
-- python314Packages.mlt
-- python314Packages.moderngl-window
-- python314Packages.pyglet
-- python314Packages.pyrender
-- python314Packages.pytmx
-- restream
-- rofi-screenshot
-- shotcut
-- stremio-service
-- synfigstudio
-- szurubooru.server
-- tdarr
-- tdarr-node
-- tdarr-server
-- tone
-- wlr-layout-ui
+1. Add the following lines to the system configuration (most probably don't matter, just throwing them all in):
+```
+      services.transmission.enable = true;
+      services.transmission.package = pkgs.transmission_4;
+      services.transmission.settings.download-dir = "/srv/transmission/Downloads";
+      services.transmission.settings.incomplete-dir = "/srv/transmission/.incomplete";
+      services.transmission.settings.incomplete-dir-enabled = false;
+      services.transmission.settings.rpc-bind-address = "::1";
+```
+2. Build this configuration for the next boot.
+3. Reboot.
+4. Check `journalctl -eu transmission` and `sudo ss -Qlnpu` as described above.
+
+### Expected behaviour
+
+Transmission shouldn't log errors, and should listen for LPD on both IPv4 and IPv6 with no user intervention.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.42, NixOS, 26.11 (Zokor), 26.11pre1047536.e72e4f299401`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/store/qmq67jncd3pm4aqrsb7jhsnahzinxrn2-nixos/nixos`
+
+### Notify maintainers
+
+@ju1m 
 
 ---
-### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- manim-slides
-- python313Packages.gdsfactory
 
-  :white_check_mark: 59 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- audiobookshelf
-- auto-editor
-- displaycal
-- escrotum
-- ffcast
-- ffmpeg-full (ffmpeg_8-full)
-- ffmpeg_4-full
-- ffmpeg_6-full
-- ffmpeg_7-full
-- flowblade
-- frei0r
-- giph
-- git-sim
-- handbrake
-- hikounomizu
-- imagination
-- immich
-- jellyfin
-- jellyfin-ffmpeg
-- kdePackages.kamoso
-- kdePackages.kdenlive
-- kdePackages.mlt (qt6Packages.mlt)
-- krita
-- krita-plugin-gmic
-- krita-unwrapped
-- liquidsoap
-- manim
-- midivisualizer
-- mlt
-- ocamlPackages.frei0r
-- ocamlPackages_latest.frei0r
-- peek
-- printrun
-- python313Packages.manim
-- python313Packages.manimgl
-- python313Packages.mlt
-- python313Packages.moderngl-window
-- python313Packages.pyglet
-- python313Packages.pyrender
-- python313Packages.pytmx
-- python313Packages.vmas
-- python314Packages.manim
-- python314Packages.manimgl
-- python314Packages.mlt
-- python314Packages.moderngl-window
-- python314Packages.pyglet
-- python314Packages.pyrender
-- python314Packages.pytmx
-- restream
-- rofi-screenshot
-- shotcut
-- stremio-service
-- synfigstudio
-- szurubooru.server
-- tdarr
-- tdarr-node
-- tdarr-server
-- tone
-- wlr-layout-ui
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 5 packages failed to build:
-
-- git-sim
-- hikounomizu
-- manim-slides
-- python313Packages.gdsfactory
-- synfigstudio
-
-  :white_check_mark: 33 packages built:
-
-- auto-editor
-- ffmpeg-full (ffmpeg_8-full)
-- ffmpeg_4-full
-- ffmpeg_6-full
-- ffmpeg_7-full
-- frei0r
-- jellyfin
-- jellyfin-ffmpeg
-- kdePackages.mlt (qt6Packages.mlt)
-- manim
-- mlt
-- ocamlPackages.frei0r
-- ocamlPackages_latest.frei0r
-- printrun
-- python313Packages.manim
-- python313Packages.manimgl
-- python313Packages.mlt
-- python313Packages.moderngl-window
-- python313Packages.pyglet
-- python313Packages.pytmx
-- python314Packages.manim
-- python314Packages.manimgl
-- python314Packages.mlt
-- python314Packages.moderngl-window
-- python314Packages.pyglet
-- python314Packages.pytmx
-- restream
-- stremio-service
-- szurubooru.server
-- tdarr
-- tdarr-node
-- tdarr-server
-- tone
+GitHub: https://github.com/NixOS/nixpkgs/issues/549497
