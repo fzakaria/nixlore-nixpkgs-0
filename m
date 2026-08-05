@@ -1,46 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jaq: 3.1.0 -> 3.1.1
-Date: Wed, 05 Aug 2026 08:20:26 +0000
-Message-ID: <549443.patch.e7750174dc6f@nixpkgs.nixlore.dev>
-In-Reply-To: <549443@nixpkgs.nixlore.dev>
-References: <549443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ngff-zarr: 0.39.0 -> 0.41.0
+Date: Wed, 05 Aug 2026 08:20:56 +0000
+Message-ID: <549436.c5189365834@nixpkgs.nixlore.dev>
+In-Reply-To: <549436@nixpkgs.nixlore.dev>
+References: <549436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549443/commits/e7750174dc6f527581ac2d498c202bf40196cc36
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549436#issuecomment-5189365834
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/01mf02/jaq/compare/v3.1.0...v3.1.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/01mf02/jaq/releases/tag/v3.1.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549436`
+Commit: `1fd47b239646cc249c3fc15f224cf7682a5c8f30`
+
 ---
- pkgs/by-name/ja/jaq/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ja/jaq/package.nix b/pkgs/by-name/ja/jaq/package.nix
-index d1f63072b49b..d3dd148209ac 100644
---- a/pkgs/by-name/ja/jaq/package.nix
-+++ b/pkgs/by-name/ja/jaq/package.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "jaq";
--  version = "3.1.0";
-+  version = "3.1.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "01mf02";
-     repo = "jaq";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cwHYsLp9uBb3/etH0bGYzNLOJJypeE4qED7jTBESHiE=";
-+    hash = "sha256-/yAwLcPwfW5UH+PCCrsFaM0Nuk1S5QONLsNgvVCBLX8=";
-   };
- 
--  cargoHash = "sha256-9vLD5aYcnbdjQC+5FsTglLFYhbv/1lSqsfkD8oclwBs=";
-+  cargoHash = "sha256-5+IBUOTO7XNWogQBNEt8XydLZ1xTvldvx5lIfh7K0QA=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+  :white_check_mark: 4 packages built:
+
+- python313Packages.multiscale-spatial-image
+- python313Packages.ngff-zarr
+- python314Packages.multiscale-spatial-image
+- python314Packages.ngff-zarr
