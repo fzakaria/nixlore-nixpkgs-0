@@ -1,63 +1,30 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwarfs: 0.14.0 -> 0.15.7
-Date: Wed, 05 Aug 2026 22:56:13 +0000
-Message-ID: <549694.c5198333588@nixpkgs.nixlore.dev>
-In-Reply-To: <549694@nixpkgs.nixlore.dev>
-References: <549694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katana: 1.6.1 -> 1.7.0
+Date: Wed, 05 Aug 2026 22:59:41 +0000
+Message-ID: <549658.c5198360013@nixpkgs.nixlore.dev>
+In-Reply-To: <549658@nixpkgs.nixlore.dev>
+References: <549658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549694#issuecomment-5198333588
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549658#issuecomment-5198360013
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#549694](https://github.com/NixOS/nixpkgs/pull/549694)
+@iamanaws wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 549694`
-Commit: [`05311a357fdaaefbe6a8f68d161dbf620e9606e3`](https://github.com/NixOS/nixpkgs/commit/05311a357fdaaefbe6a8f68d161dbf620e9606e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/05311a357fdaaefbe6a8f68d161dbf620e9606e3..pull/549694/head))
-Merge: [`f83746bbf441a9781d85b17c6f4ae51dbf39a153`](https://github.com/NixOS/nixpkgs/commit/f83746bbf441a9781d85b17c6f4ae51dbf39a153)
-
-Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/31053930364/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://builds.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    builds.cachix.org-1:628RFN/JZH6b09pwud65gIAvYg9oGIEGIqNPy8cDRU4=
-  ' \
-  /nix/store/41982jln0yxi4mzs3lfr8pd0ff96v12i-dwarfs-0.15.6 \
-  /nix/store/wqhj8vn07pa0zzd23bwqc994mp122sxr-gearlever-3.4.7
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://builds.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    builds.cachix.org-1:628RFN/JZH6b09pwud65gIAvYg9oGIEGIqNPy8cDRU4=
-  ' \
-  /nix/store/lhzq8jmi5ywl3rpzsfxrmvwwx5lgllzr-dwarfs-0.15.6 \
-  /nix/store/fhsid396w53nb492f1y2crpphrfygb2x-gearlever-3.4.7
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dwarfs
-- gearlever
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dwarfs
-- gearlever
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
