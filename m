@@ -1,27 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
-Date: Wed, 05 Aug 2026 08:39:00 +0000
-Message-ID: <548837.rc3719154550@nixpkgs.nixlore.dev>
-In-Reply-To: <548837.rc3706626810@nixpkgs.nixlore.dev>
-References: <548837@nixpkgs.nixlore.dev> <548837.rc3706626810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: 1.21.0 -> 1.22.0
+Date: Wed, 05 Aug 2026 08:58:16 +0000
+Message-ID: <548807.merged.1785920296@nixpkgs.nixlore.dev>
+In-Reply-To: <548807@nixpkgs.nixlore.dev>
+References: <548807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#discussion_r3719154550
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548807
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sstorytime/package.nix b/pkgs/by-name/ss/sstorytime/package.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +  __structuredAttrs = true;
-> +
-> +  outputs = [
-> +    "out"
-> +    "examples"
-> +  ];
-> +
-> +  src = fetchFromGitHub {
-
-we might need to defer merge until upstream reviews the big PR?
+Merged into staging as 6730587e838751b0e023c60ae5762c13b43e8a5e.
