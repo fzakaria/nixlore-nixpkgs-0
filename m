@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Gemefoll" <Gemefoll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radvd: set sysconfdir
-Date: Mon, 03 Aug 2026 13:21:08 +0000
-Message-ID: <529459.merged.1785763268@nixpkgs.nixlore.dev>
-In-Reply-To: <529459@nixpkgs.nixlore.dev>
-References: <529459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] throne: 1.1.2 -> 1.2.2
+Date: Wed, 05 Aug 2026 14:42:03 +0000
+Message-ID: <529124.c5193226251@nixpkgs.nixlore.dev>
+In-Reply-To: <529124@nixpkgs.nixlore.dev>
+References: <529124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529459
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529124#issuecomment-5193226251
+X-GitHub-Login: Gemefoll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5269127833778df97888ddc5b2dabc963ecc9ba.
+TUN works and Hysteria2 works. I don't have another protocols, because Throne doesn't support KCP. Sorry, I reviewed it too slow.
