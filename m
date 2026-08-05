@@ -1,27 +1,19 @@
 From: "zackw" <zackw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/security/pam: install unix_chkpwd wrapper with capabilities instead of setuid
-Date: Wed, 05 Aug 2026 17:17:39 +0000
-Message-ID: <524904.rc3722595653@nixpkgs.nixlore.dev>
-In-Reply-To: <524904.rc3719095249@nixpkgs.nixlore.dev>
-References: <524904@nixpkgs.nixlore.dev> <524904.rc3719095249@nixpkgs.nixlore.dev>
+Date: Wed, 05 Aug 2026 21:52:01 +0000
+Message-ID: <524904.c5197809546@nixpkgs.nixlore.dev>
+In-Reply-To: <524904@nixpkgs.nixlore.dev>
+References: <524904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524904#discussion_r3722595653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524904#issuecomment-5197809546
 X-GitHub-Login: zackw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -2551,7 +2551,7 @@ in
->  
->      security.wrappers = {
->        unix_chkpwd = {
-> -        setuid = true;
-> +        capabilities = "cap_dac_read_search,cap_audit_write=ep";
->          owner = "root";
->          group = "root";
+I updated my branch to latest staging (as of about six hours ago) and added a test that `ssh <user>@localhost` can tell the difference between an account that's expired and an account that's active.  In the process I tripped over several issues which I think should be addressed separately:
 
-> we would have to install `/etc/shadow` with permissions and ownership `-r(w)-r----- root shadow` instead
-
-While writing the automated test I promised, I discovered that the legacy `update-users-groups.pl` *does* install `/etc/shadow` with those permissions, but userborn doesn't.  I don't feel like digging through systemd's source code to figure out what systemd-sysusers does.  Regardless, until `/etc/shadow` is *consistently* installed mode 0640 ownership `root:shadow`, we can't make unix_chkpwd be setgid shadow.  And maybe, given that it's the *old* user database generator that does it that way, there was a decision taken at some point to move *away* from that setup? I don't know and I do not have the spare capacity to find out.
+1. userborn doesn't seem to support `users.users.<name>.expires` at all.
+2. The access permissions on `/etc/shadow` differ depending on whether it's created by userborn or by the legacy `make-users-groups.pl`.  userborn installs it mode 000 owner root:root, make-users-groups installs it mode 640 owner root:shadow.  If it were *consistently* created mode 640 root:shadow and kept that way by , then the unix_chkpwd wrapper would only need to be setgid shadow, not setcap `cap_dac_read_search`.
+3. I _thought_ that sshd needed unix_chkpwd to be an intrinsically privileged binary, but having written an automated test based on that assumption, I tried to verify that the test _fails_ when unix_chkpwd _isn't_ intrinsically privileged ... and it turns out it _doesn't._  sshd can't log anyone in if `/run/wrappers/bin/unix_chkpwd` _doesn't exist at all_, but if it is an ordinary executable (mode 0755 and no file capabilities), ssh-based logins work fine.  Now I'm wondering what, if anything, _does_ need it to be intrinsically privileged.  Does anyone know?
