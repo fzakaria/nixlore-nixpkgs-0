@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] vimPlugins.minuet-ai-nvim: 0.9.0 -> 0.10.0
-Date: Wed, 05 Aug 2026 17:35:04 +0000
-Message-ID: <549605.patch.6c611f885f95@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] vimPlugins.live-share-nvim: 2.1.4 -> 2.1.6
+Date: Wed, 05 Aug 2026 17:35:05 +0000
+Message-ID: <549605.patch.4e5cea15d6db@nixpkgs.nixlore.dev>
 In-Reply-To: <549605@nixpkgs.nixlore.dev>
 References: <549605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549605/commits/6c611f885f959eb4ef554b287c929ce235e77152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549605/commits/4e5cea15d6dbdd3aa109e204c1b68ac8651ac5be
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 0e0344db06be..f8eab82ef3b3 100644
+index f8eab82ef3b3..df92dac41b0c 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -10516,12 +10516,12 @@ final: prev: {
+@@ -9144,12 +9144,12 @@ final: prev: {
  
-   minuet-ai-nvim = buildVimPlugin {
-     pname = "minuet-ai.nvim";
--    version = "0.9.0";
-+    version = "0.10.0";
+   live-share-nvim = buildVimPlugin {
+     pname = "live-share.nvim";
+-    version = "2.1.4";
++    version = "2.1.6";
      src = fetchFromGitHub {
-       owner = "milanglacier";
-       repo = "minuet-ai.nvim";
--      tag = "v0.9.0";
--      hash = "sha256-eOhbOrzhXqlzByq34/xKaCKr7u2JX3AaddieTlEe9OQ=";
-+      tag = "v0.10.0";
-+      hash = "sha256-nTmC89VsaUIOmLZJLgRTBW8zeaVR2MO9mvbEDMYVR3w=";
+       owner = "azratul";
+       repo = "live-share.nvim";
+-      tag = "v2.1.4";
+-      hash = "sha256-MzgSIRZpBzvCiWppthKyFy5yocj7dghefsf5aonYQlg=";
++      tag = "v2.1.6";
++      hash = "sha256-AwPSOERnXhaRE7bK07XNbLaOI86EqtqnZFYj7zBPmhk=";
      };
-     meta.homepage = "https://github.com/milanglacier/minuet-ai.nvim/";
+     meta.homepage = "https://github.com/azratul/live-share.nvim/";
      meta.license = getLicenseFromSpdxId "GPL-3.0-only";
