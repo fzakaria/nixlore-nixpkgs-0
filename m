@@ -1,45 +1,41 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] testSignedPackages.fwupd-efi-signed: init
-Date: Wed, 05 Aug 2026 02:32:01 +0000
-Message-ID: <549373.patch.452def585735@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] testSignedPackages.systemd-boot-signed: init
+Date: Wed, 05 Aug 2026 02:32:02 +0000
+Message-ID: <549373.patch.f46d7676dbd9@nixpkgs.nixlore.dev>
 In-Reply-To: <549373@nixpkgs.nixlore.dev>
 References: <549373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549373/commits/452def58573597b597d342bf80d13a0e4f478be6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549373/commits/f46d7676dbd9ddd45b3a4474373dfc916f16bc80
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/signed-packages/by-name/.gitignore  |  0
- .../by-name/fw/fwupd-efi-signed/package.nix   | 57 +++++++++++++++++++
- 2 files changed, 57 insertions(+)
- delete mode 100644 pkgs/misc/signed-packages/by-name/.gitignore
- create mode 100644 pkgs/misc/signed-packages/by-name/fw/fwupd-efi-signed/package.nix
+ .../sy/systemd-boot-signed/package.nix        | 67 +++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/misc/signed-packages/by-name/sy/systemd-boot-signed/package.nix
 
-diff --git a/pkgs/misc/signed-packages/by-name/.gitignore b/pkgs/misc/signed-packages/by-name/.gitignore
-deleted file mode 100644
-index e69de29bb2d1..000000000000
-diff --git a/pkgs/misc/signed-packages/by-name/fw/fwupd-efi-signed/package.nix b/pkgs/misc/signed-packages/by-name/fw/fwupd-efi-signed/package.nix
+diff --git a/pkgs/misc/signed-packages/by-name/sy/systemd-boot-signed/package.nix b/pkgs/misc/signed-packages/by-name/sy/systemd-boot-signed/package.nix
 new file mode 100644
-index 000000000000..527fb9bd7837
+index 000000000000..c783010bd64b
 --- /dev/null
-+++ b/pkgs/misc/signed-packages/by-name/fw/fwupd-efi-signed/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/misc/signed-packages/by-name/sy/systemd-boot-signed/package.nix
+@@ -0,0 +1,67 @@
 +{
++  lib,
 +  stdenvNoCC,
++  autopen,
 +  lndir,
 +  authenticodeCheckHook,
-+  fwupd-efi,
-+  autopen,
++  systemd,
 +  uefiSigningKey,
 +  uefiCertificate,
 +}:
 +
 +stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "${finalAttrs.unsigned.pname}-signed";
++  pname = "systemd-boot-signed";
 +  inherit (finalAttrs.unsigned) version;
 +
 +  dontUnpack = true;
@@ -52,9 +48,14 @@ index 000000000000..527fb9bd7837
 +
 +  authenticodeCertificate = uefiCertificate;
 +
-+  unsigned = fwupd-efi;
++  authenticodeCheckExclude = [
++    # UKIs and addons are signed as a whole, not per stub.
++    "lib/systemd/boot/efi/*.stub"
++  ];
 +
-+  pePath = "libexec/fwupd/efi/fwupd${stdenvNoCC.hostPlatform.efiArch}.efi";
++  unsigned = systemd;
++
++  pePath = "lib/systemd/boot/efi/systemd-boot${stdenvNoCC.hostPlatform.efiArch}.efi";
 +
 +  signedPe = autopen.authenticode.mkSignedPe {
 +    inherit (finalAttrs.unsigned) pname version;
@@ -66,13 +67,9 @@ index 000000000000..527fb9bd7837
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p -- "$out/lib/pkgconfig"
-+    substitute \
-+      "$unsigned/lib/pkgconfig/fwupd-efi.pc" \
-+      "$out/lib/pkgconfig/fwupd-efi.pc" \
-+      --replace-fail "$unsigned" "$out"
-+    lndir "$unsigned" "$out"
-+    ln -sf -- "$signedPe" "$out/$pePath"
++    mkdir -p $out/lib/systemd/boot/efi
++    lndir {"$unsigned","$out"}/lib/systemd/boot/efi
++    ln -sf "$signedPe" "$out/$pePath"
 +
 +    runHook postInstall
 +  '';
@@ -81,7 +78,15 @@ index 000000000000..527fb9bd7837
 +
 +  __structuredAttrs = true;
 +
-+  meta = fwupd-efi.meta // {
-+    description = "${fwupd-efi.meta.description} (signed)";
++  meta = {
++    description = "A simple UEFI boot manager (signed)";
++    inherit (systemd.meta)
++      homepage
++      license
++      platforms
++      badPlatforms
++      identifiers
++      ;
++    teams = systemd.meta.teams ++ [ lib.teams.boot-security ];
 +  };
 +})
