@@ -1,65 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.librouteros: 3.4.1 -> 4.1.1
-Date: Wed, 05 Aug 2026 17:37:32 +0000
-Message-ID: <549606.patch.f85ab000ca45@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.matter-python-client: 0.8.0 -> 1.3.3
+Date: Wed, 05 Aug 2026 17:37:33 +0000
+Message-ID: <549606.patch.d5e3400872f1@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/f85ab000ca4524e07fa81ec8bf16657014ef8cf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/d5e3400872f12b17eafada253fb55627db27b498
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/luqasz/librouteros/blob/4.1.1/CHANGELOG.rst
+https://github.com/matter-js/matterjs-server/blob/v1.3.3/CHANGELOG.md
 ---
- .../python-modules/librouteros/default.nix           | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../python-modules/matter-python-client/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/librouteros/default.nix b/pkgs/development/python-modules/librouteros/default.nix
-index 99507057f1f6..1c0eee697fbc 100644
---- a/pkgs/development/python-modules/librouteros/default.nix
-+++ b/pkgs/development/python-modules/librouteros/default.nix
-@@ -2,33 +2,37 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  hypothesis,
-   pytest-asyncio,
-   pytest-xdist,
-   pytestCheckHook,
--  poetry-core,
-+  uv-build,
-+  stamina,
-   toml,
- }:
+diff --git a/pkgs/development/python-modules/matter-python-client/default.nix b/pkgs/development/python-modules/matter-python-client/default.nix
+index 70613b245faa..109b4dcd3219 100644
+--- a/pkgs/development/python-modules/matter-python-client/default.nix
++++ b/pkgs/development/python-modules/matter-python-client/default.nix
+@@ -19,14 +19,14 @@
  
- buildPythonPackage rec {
-   pname = "librouteros";
--  version = "3.4.1";
-+  version = "4.1.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "matter-python-client";
+-  version = "0.8.0";
++  version = "1.3.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "luqasz";
-     repo = "librouteros";
-     tag = version;
--    hash = "sha256-vN12LYqFOU7flD6bTFtGw5VhPJ238pZ0MStM3ljwDU4=";
-+    hash = "sha256-iqpaHSA+1AuN+VBfDfpxSjl5/g24yjbPmZd+dG32izQ=";
+     owner = "matter-js";
+     repo = "matterjs-server";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AjCfPovhYKUeU4Xrsh6uL0pPG+ja0n+efFTbwre83m4=";
++    hash = "sha256-s30pdP/ci/ft3V01sDrs57niZO3yPJ16qexprKICJZM=";
    };
  
--  build-system = [ poetry-core ];
-+  build-system = [ uv-build ];
- 
-   dependencies = [ toml ];
- 
-   nativeCheckInputs = [
-+    hypothesis
-     pytest-asyncio
-     pytest-xdist
-     pytestCheckHook
-+    stamina
-   ];
- 
-   disabledTests = [
+   sourceRoot = "${finalAttrs.src.name}/python_client";
