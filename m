@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] Migrate to stestrCheckHook
-Date: Wed, 05 Aug 2026 14:05:16 +0000
-Message-ID: <549305.rc3721228058@nixpkgs.nixlore.dev>
-In-Reply-To: <549305.r4864642017@nixpkgs.nixlore.dev>
-References: <549305@nixpkgs.nixlore.dev> <549305.r4864642017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] garnet: 2.1.0 -> 2.1.1
+Date: Wed, 05 Aug 2026 14:05:19 +0000
+Message-ID: <549304.merged.1785938719@nixpkgs.nixlore.dev>
+In-Reply-To: <549304@nixpkgs.nixlore.dev>
+References: <549304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549305#discussion_r3721228058
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549304
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keystoneauth1/default.nix b/pkgs/development/python-modules/keystoneauth1/default.nix
-> @@ -63,18 +63,17 @@ buildPythonPackage rec {
-> [...]
->  
->    # test_keystoneauth_betamax_fixture is incompatible with urllib3 2.0.0
->    # https://bugs.launchpad.net/keystoneauth/+bug/2020112
-> -  checkPhase = ''
-> -    stestr run \
-> -      -E "keystoneauth1.tests.unit.test_betamax_fixture.TestBetamaxFixture.test_keystoneauth_betamax_fixture"
-> -  '';
-> +  disabledTests = [
-
-same as below
+Merged into release-26.05 as 00419c0976fd71bc7717d43a2238fd093e8fdec1.
