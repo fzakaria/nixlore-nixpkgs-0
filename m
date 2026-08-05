@@ -1,45 +1,19 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] shogihome: 1.28.1 -> 1.29.0
-Date: Wed, 05 Aug 2026 21:22:29 +0000
-Message-ID: <549671.r4868861978@nixpkgs.nixlore.dev>
-In-Reply-To: <549671@nixpkgs.nixlore.dev>
-References: <549671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 151.0.7922.71 -> 151.0.7922.75
+Date: Wed, 05 Aug 2026 21:22:31 +0000
+Message-ID: <549645.r4868862204@nixpkgs.nixlore.dev>
+In-Reply-To: <549645@nixpkgs.nixlore.dev>
+References: <549645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549671#pullrequestreview-4868861978
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549645#pullrequestreview-4868862204
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
+Tested on x86_64-linux
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 549671`
-Commit: `cd586a9706ed0561e7b182d0e8f2cf28680ee6e4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shogihome
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shogihome
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- shogihome
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
