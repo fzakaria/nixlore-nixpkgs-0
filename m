@@ -1,31 +1,50 @@
-From: "NovaViper" <code4nova@aluwux.me>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update novaviper
-Date: Wed, 05 Aug 2026 05:49:40 +0000
-Message-ID: <549399.patch.2dcb263dba82@nixpkgs.nixlore.dev>
-In-Reply-To: <549399@nixpkgs.nixlore.dev>
-References: <549399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.221 -> 2.1.222
+Date: Wed, 05 Aug 2026 05:49:56 +0000
+Message-ID: <549397.c5188072962@nixpkgs.nixlore.dev>
+In-Reply-To: <549397@nixpkgs.nixlore.dev>
+References: <549397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549399/commits/2dcb263dba824cb355ce99cb7e5a5ba6f02e3a1b
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549397#issuecomment-5188072962
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 53157a1cf238..a7aa6c7cc741 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20800,7 +20800,7 @@
-     name = "nova madeline";
-   };
-   novaviper = {
--    email = "coder.nova99@mailbox.org";
-+    email = "code4nova@aluwux.me";
-     github = "novaviper";
-     githubId = 7191115;
-     name = "Nova Leary";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 549397`
+Commit: [`0a667e40736c67d33da37c76b62bd7c3aa6b9843`](https://github.com/NixOS/nixpkgs/commit/0a667e40736c67d33da37c76b62bd7c3aa6b9843) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a667e40736c67d33da37c76b62bd7c3aa6b9843..pull/549397/head))
+Merge: [`197099d0407615e52a75a9158e038578a19b4370`](https://github.com/NixOS/nixpkgs/commit/197099d0407615e52a75a9158e038578a19b4370)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/30979105768/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
