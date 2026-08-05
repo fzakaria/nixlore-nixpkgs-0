@@ -1,10 +1,12 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "Clara Engler" <cve@cve.cx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/soju: sandbox soju
-Date: Wed, 05 Aug 2026 08:48:51 +0000
-Message-ID: <549455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/soju: sandbox soju
+Date: Wed, 05 Aug 2026 08:48:52 +0000
+Message-ID: <549455.patch.fbb8658a1fd2@nixpkgs.nixlore.dev>
+In-Reply-To: <549455@nixpkgs.nixlore.dev>
+References: <549455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549455/commits/fbb8658a1fd25a1b6aab3d7608cf73c217e06ad0
 X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,54 @@ Content-Transfer-Encoding: 8bit
 
 This commit sandboxes soju using systemd primitives.
 
-I am happily using this myself on my own soju setup in combination with nginx and PostgreSQL, although I would appreciate to see others testing this with different setups.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+I am happily using this myself on my own soju setup in combination with
+nginx and PostgreSQL, although I would appreciate to see others testing
+this with different setups.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549455
-base-commit: f35e4d3593c03b38cad63714ec0d1e0f40ac904a
+ nixos/modules/services/networking/soju.nix | 33 ++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
+diff --git a/nixos/modules/services/networking/soju.nix b/nixos/modules/services/networking/soju.nix
+index b10cf91ecb83..af6c6221ab27 100644
+--- a/nixos/modules/services/networking/soju.nix
++++ b/nixos/modules/services/networking/soju.nix
+@@ -154,6 +154,39 @@ in
+         StateDirectory = "soju";
+         RuntimeDirectory = "soju";
+         WorkingDirectory = stateDir;
++
++        CapabilityBoundingSet = "";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        PrivateDevices = true;
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        RestrictAddressFamilies = [
++          "AF_UNIX"
++          "AF_INET"
++          "AF_INET6"
++        ];
++        RestrictNamespaces = [ "user" ];
++        RestrictRealtime = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "~@clock"
++          "~@cpu-emulation"
++          "~@debug"
++          "~@module"
++          "~@mount"
++          "~@obsolete"
++          "~@privileged"
++          "~@raw-io"
++          "~@reboot"
++          "~@resources"
++          "~@swap"
++        ];
+       };
+     };
+   };
