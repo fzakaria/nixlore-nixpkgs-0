@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 153.0.1-1 -> 153.0.3-1
-Date: Wed, 05 Aug 2026 13:58:33 +0000
-Message-ID: <549292.c5192705903@nixpkgs.nixlore.dev>
-In-Reply-To: <549292@nixpkgs.nixlore.dev>
-References: <549292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] garnet: 2.1.0 -> 2.1.1
+Date: Wed, 05 Aug 2026 13:58:34 +0000
+Message-ID: <549304.c5192706120@nixpkgs.nixlore.dev>
+In-Reply-To: <549304@nixpkgs.nixlore.dev>
+References: <549304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549292#issuecomment-5192705903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549304#issuecomment-5192706120
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
