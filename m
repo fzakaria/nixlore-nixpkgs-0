@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rioxarray: 0.22.0 -> 0.23.0
-Date: Wed, 05 Aug 2026 05:26:19 +0000
-Message-ID: <549393.patch.294ace53a319@nixpkgs.nixlore.dev>
-In-Reply-To: <549393@nixpkgs.nixlore.dev>
-References: <549393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.emerge: 2.8.1 -> 3.0.0
+Date: Wed, 05 Aug 2026 05:27:11 +0000
+Message-ID: <549353.c5187914850@nixpkgs.nixlore.dev>
+In-Reply-To: <549353@nixpkgs.nixlore.dev>
+References: <549353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549393/commits/294ace53a319c058ce4ab3f45d40a55179e014c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549353#issuecomment-5187914850
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rioxarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Currently, the main branch is tracking 2.x while 3.x is being developed in [another branch](https://github.com/FennisRobert/EMerge/tree/v3.0-dev). Since 3.x may not be ready for production, yet, we could continue using 2.x until it is.
 
-diff --git a/pkgs/development/python-modules/rioxarray/default.nix b/pkgs/development/python-modules/rioxarray/default.nix
-index 9d6b609b8cba..15b5db9d5900 100644
---- a/pkgs/development/python-modules/rioxarray/default.nix
-+++ b/pkgs/development/python-modules/rioxarray/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rioxarray";
--  version = "0.22.0";
-+  version = "0.23.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "corteva";
-     repo = "rioxarray";
-     tag = finalAttrs.version;
--    hash = "sha256-+0TJeEjAKIqi6cbLZiv14dPKW8Xza+4tn/Erzn88ZS0=";
-+    hash = "sha256-3zRfoCHINLZt88tIu9wSOyZGzQEryxMSWhfEBcviKSQ=";
-   };
- 
-   build-system = [ setuptools ];
+In the meantime, we should convert this PR to a draft.
