@@ -1,32 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django_6: respect NIX_BUILD_CORES during test
-Date: Wed, 05 Aug 2026 01:15:10 +0000
-Message-ID: <549357.patch.7b686ba8b5af@nixpkgs.nixlore.dev>
-In-Reply-To: <549357@nixpkgs.nixlore.dev>
-References: <549357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamPackages.elixir_1_20: 1.20.2 -> 1.20.3
+Date: Wed, 05 Aug 2026 01:15:29 +0000
+Message-ID: <549333.merged.1785892529@nixpkgs.nixlore.dev>
+In-Reply-To: <549333@nixpkgs.nixlore.dev>
+References: <549333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549357/commits/7b686ba8b5afcbc1cc93e60aaf0aea38a4e96205
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549333
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django/6.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/6.nix b/pkgs/development/python-modules/django/6.nix
-index 1fceb6305040..e50576c06853 100644
---- a/pkgs/development/python-modules/django/6.nix
-+++ b/pkgs/development/python-modules/django/6.nix
-@@ -127,8 +127,7 @@ buildPythonPackage (finalAttrs: {
-     runHook preCheck
- 
-     pushd tests
--    # without --parallel=1, tests fail with an "unexpected error due to a database lock" on Darwin
--    ${python.interpreter} runtests.py --settings=test_sqlite ${lib.optionalString stdenv.hostPlatform.isDarwin "--parallel=1"}
-+    ${python.interpreter} runtests.py --settings=test_sqlite --parallel=$NIX_BUILD_CORES
-     popd
- 
-     runHook postCheck
+Merged into master as 924396e6493ff00f363f19cc9fc4bcaad68e0f24.
