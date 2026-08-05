@@ -1,59 +1,31 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: init
-Date: Wed, 05 Aug 2026 19:24:11 +0000
-Message-ID: <540530.r4867980567@nixpkgs.nixlore.dev>
-In-Reply-To: <540530@nixpkgs.nixlore.dev>
-References: <540530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.appindicator: Hardcode gjs path
+Date: Wed, 05 Aug 2026 22:35:01 +0000
+Message-ID: <540374.c5198167924@nixpkgs.nixlore.dev>
+In-Reply-To: <540374@nixpkgs.nixlore.dev>
+References: <540374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540530#pullrequestreview-4867980567
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540374#issuecomment-5198167924
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get this error:
-```
-error:
-       … while calling the 'head' builtin
-         at «github:nixos/nixpkgs/643809054d65fdd466a63e3155b8c498cb483c04?narHash=sha256-vUfIeBEfpbAfZ5zjgIkYk7eHBeVfCYVjLbWnMkseYnk%3D»/lib/attrsets.nix:1719:13:
-         1718|           if length values == 1 || pred here (elemAt values 1) (head values) then
-         1719|             head values
-             |             ^
-         1720|           else
+## `nixpkgs-review` result
 
-       … while evaluating the attribute 'value'
-         at «github:nixos/nixpkgs/643809054d65fdd466a63e3155b8c498cb483c04?narHash=sha256-vUfIeBEfpbAfZ5zjgIkYk7eHBeVfCYVjLbWnMkseYnk%3D»/lib/modules.nix:1149:7:
-         1148|     // {
-         1149|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
-             |       ^
-         1150|       inherit (res.defsFinal') highestPrio;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-       … while evaluating the option `system.build.toplevel':
+Command: `nixpkgs-review pr 540374 --additional-package nixosTests.gnome-extensions`
+Commit: `e0250af0c5d36dc7395167622d3f788a7270c64b`
 
-       … while evaluating definitions from `/nix/store/2a2yjwdqfc0hrfhjpx5fny4fl5fmdgbx-source/nixos/modules/system/activation/top-level.nix':
+---
+### `x86_64-linux`
 
-       … while evaluating the option `warnings':
+  :white_check_mark: 1 test built:
 
-       … while evaluating definitions from `/nix/store/2a2yjwdqfc0hrfhjpx5fny4fl5fmdgbx-source/nixos/modules/system/boot/systemd/tmpfiles.nix':
+- nixosTests.gnome-extensions
 
-       … while evaluating the option `systemd.tmpfiles.settings."10-noctalia-greeter"."/var/lib/noctalia-greeter/greeter.toml"."L+".argument':
+  :white_check_mark: 1 package built:
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: A definition for option `systemd.tmpfiles.settings."10-noctalia-greeter"."/var/lib/noctalia-greeter/greeter.toml"."L+".argument' is not of type `string'. Definition values:
-       - In `/nix/store/26agy94g55wphp0jk1zl4ggvvn0wmma5-source/nixos/modules/services/display-managers/noctalia-greeter.nix': <derivation greeter.toml>
- ```
- `settings.displaymanager` entry for context:
- ```nix
-       noctalia-greeter = {
-        enable = true;
-        settings = {
-          keyboard = {
-            layout = "vou,de";
-            variant = ",neo_qwertz";
-            options = "grp:ctrls_toggle";
-            numlock = true;
-          };
-        };
-```
+- gnomeExtensions.appindicator
