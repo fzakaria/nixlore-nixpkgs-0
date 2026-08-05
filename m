@@ -1,15 +1,19 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sail: 0.6.6 -> 0.7.0
-Date: Wed, 05 Aug 2026 07:55:21 +0000
-Message-ID: <549250.merged.1785916521@nixpkgs.nixlore.dev>
-In-Reply-To: <549250@nixpkgs.nixlore.dev>
-References: <549250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli: 2.14.2 -> 2.16.1
+Date: Wed, 05 Aug 2026 07:56:05 +0000
+Message-ID: <549415.r4862286322@nixpkgs.nixlore.dev>
+In-Reply-To: <549415@nixpkgs.nixlore.dev>
+References: <549415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549250
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549415#pullrequestreview-4862286322
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8068f308d831bd2c7121f28dc41d9c2090b42a03.
+Approved.
+
+works for me
+
+Reviewed-by: jamesward <jamesward@users.noreply.github.com>
