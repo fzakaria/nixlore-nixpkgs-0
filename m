@@ -1,26 +1,32 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vikunja: 2.4.0 -> 2.5.0
+Subject: [PATCH 0/1] jenkins: 2.568.1 -> 2.568.2
 Date: Wed, 05 Aug 2026 16:34:47 +0000
-Message-ID: <549584@nixpkgs.nixlore.dev>
+Message-ID: <549585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549584
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549585
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/go-vikunja/vikunja/blob/v2.5.0/CHANGELOG.md
+Fixes following CVEs:
+
+* CVE-2026-70426
+* CVE-2026-70427
+* CVE-2026-70428
+* CVE-2026-70429
+* CVE-2026-70430
 
 ## Things done
 
 - Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
@@ -30,7 +36,7 @@ Changelog: https://github.com/go-vikunja/vikunja/blob/v2.5.0/CHANGELOG.md
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy].
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -45,5 +51,5 @@ Changelog: https://github.com/go-vikunja/vikunja/blob/v2.5.0/CHANGELOG.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549584
+GitHub: https://github.com/NixOS/nixpkgs/pull/549585
 base-commit: c636d4072112f5003271555c9cb081eefe3e9c9f
