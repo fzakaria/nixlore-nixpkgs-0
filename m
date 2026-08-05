@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.148 -> 3.1.150
-Date: Wed, 05 Aug 2026 07:59:15 +0000
-Message-ID: <549429.c5189167790@nixpkgs.nixlore.dev>
-In-Reply-To: <549429@nixpkgs.nixlore.dev>
-References: <549429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopuz: 0.13.0 -> 0.14.0
+Date: Wed, 05 Aug 2026 08:00:05 +0000
+Message-ID: <549214.merged.1785916805@nixpkgs.nixlore.dev>
+In-Reply-To: <549214@nixpkgs.nixlore.dev>
+References: <549214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549429#issuecomment-5189167790
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549214
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 549429`
-Commit: `be5855418a058e280742a83ad8c54e179b96ad96`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.tencentcloud-sdk-python
-- python314Packages.tencentcloud-sdk-python
+Merged into master as dc56dcbed57fa354b45a3a68a4eedd74663ae5ce.
