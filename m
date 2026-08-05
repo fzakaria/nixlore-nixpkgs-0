@@ -1,27 +1,15 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
-Date: Wed, 05 Aug 2026 18:05:31 +0000
-Message-ID: <548689.rc3722898442@nixpkgs.nixlore.dev>
-In-Reply-To: <548689.rc3716138670@nixpkgs.nixlore.dev>
-References: <548689@nixpkgs.nixlore.dev> <548689.rc3716138670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.12.28 -> 8.12.30
+Date: Wed, 05 Aug 2026 18:09:29 +0000
+Message-ID: <548937.merged.1785953369@nixpkgs.nixlore.dev>
+In-Reply-To: <548937@nixpkgs.nixlore.dev>
+References: <548937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#discussion_r3722898442
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548937
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
-> @@ -312,63 +413,22 @@ in
-> [...]
-> -        ${toString cfg.staticLongitude}
-> -        ${toString cfg.staticAltitude}
-> -        ${toString cfg.staticAccuracy}
-> +    environment.etc = {
-> +      "geoclue/geoclue.conf".text = ''
-> +        ${(ini.generate "" cfg.settings).text}
-> +        ${(ini.generate "" appConfig').text}
->        '';
-
-I think adding more derivations in between creates unnecessary work.
+Merged into master as b6ecd1bcfb9534c8b148babfc86f13f231ec3426.
