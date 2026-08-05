@@ -1,38 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] python3Packages.boto3-stubs: 1.43.62 -> 1.43.64
-Date: Wed, 05 Aug 2026 20:43:05 +0000
-Message-ID: <549667.patch.70b26a0c5696@nixpkgs.nixlore.dev>
-In-Reply-To: <549667@nixpkgs.nixlore.dev>
-References: <549667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agentsploit: init at 1.6.3
+Date: Wed, 05 Aug 2026 20:47:34 +0000
+Message-ID: <549659.c5197157676@nixpkgs.nixlore.dev>
+In-Reply-To: <549659@nixpkgs.nixlore.dev>
+References: <549659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549667/commits/70b26a0c569659a91e73824027b9a40a7bf22901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549659#issuecomment-5197157676
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 9b212fa9c108..8df9e0f9eb37 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.43.62";
-+  version = "1.43.64";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-pUG/DSBCStQnlAuJOP/zS+oo/A05mQa989GTNxAWRVo=";
-+    hash = "sha256-coJym7MD6kvZ5WhSBJ8Sr1Y768p3wD/A6geIZCfMUDU=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549659`
+Commit: `3bb86d31ca535e2c3aa3c3f1e1e926c1f466854c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- agentsploit
