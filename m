@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nushellPlugins.polars
-Date: Wed, 05 Aug 2026 19:50:10 +0000
-Message-ID: <546250.closed.1785959410@nixpkgs.nixlore.dev>
-In-Reply-To: <546250@nixpkgs.nixlore.dev>
-References: <546250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: add MODULE_DECOMPRESS to common-config.nix
+Date: Wed, 05 Aug 2026 21:05:09 +0000
+Message-ID: <546157.c5197339460@nixpkgs.nixlore.dev>
+In-Reply-To: <546157@nixpkgs.nixlore.dev>
+References: <546157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546250
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546157#issuecomment-5197339460
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> `grep -vE '(CRC32|dict=1MiB)'`
+
+That’s a logical error: you have excluded the modules compressed with CRC32 **or** a 1 MiB dictionary, while you meant to exclude the modules compressed with CRC32 **and** a 1 MiB dictionary.
