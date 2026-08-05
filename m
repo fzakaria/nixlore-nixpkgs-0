@@ -1,57 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.afsapi: 1.0.1 -> 1.0.2
-Date: Wed, 05 Aug 2026 17:37:08 +0000
-Message-ID: <549606.patch.da894e35f577@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.aioacaia: 0.1.18 -> 0.2.1
+Date: Wed, 05 Aug 2026 17:37:09 +0000
+Message-ID: <549606.patch.6b671d5df940@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/da894e35f577d36b7b040e1628ee8f2ad6112d38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/6b671d5df940873e6c4ec839293926f25b0406a7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wlcrs/python-afsapi/releases/tag/1.0.2
+https://github.com/zweckj/aioacaia/releases/tag/v0.2.1
 ---
- .../python-modules/afsapi/default.nix            | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/aioacaia/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/afsapi/default.nix b/pkgs/development/python-modules/afsapi/default.nix
-index 826b3608a16d..5f5b80b2bc2a 100644
---- a/pkgs/development/python-modules/afsapi/default.nix
-+++ b/pkgs/development/python-modules/afsapi/default.nix
-@@ -6,7 +6,8 @@
-   hatchling,
-   hatch-vcs,
-   defusedxml,
--  pytest-aiohttp,
-+  pytest-asyncio,
-+  pytest-vcr,
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/aioacaia/default.nix b/pkgs/development/python-modules/aioacaia/default.nix
+index 2d07ffb4fba1..5a7bfcd9136c 100644
+--- a/pkgs/development/python-modules/aioacaia/default.nix
++++ b/pkgs/development/python-modules/aioacaia/default.nix
+@@ -9,14 +9,14 @@
  
-@@ -32,14 +33,19 @@ buildPythonPackage (finalAttrs: {
-     defusedxml
-   ];
+ buildPythonPackage rec {
+   pname = "aioacaia";
+-  version = "0.1.18";
++  version = "0.2.1";
+   pyproject = true;
  
--  doCheck = false; # Failed: async def functions are not natively supported.
--
-   nativeCheckInputs = [
--    pytest-aiohttp
-+    pytest-asyncio
-+    pytest-vcr
-     pytestCheckHook
-   ];
+   src = fetchFromGitHub {
+     owner = "zweckj";
+     repo = "aioacaia";
+     tag = "v${version}";
+-    hash = "sha256-ltqY1n7Kvpf518q+cL8u+Cyg9BHySb0dopxKNtUdoA4=";
++    hash = "sha256-lDz7pIi/Eap2r5rcIqCREW+XiREJiImHN4z2f5XliDE=";
+   };
  
--  enabledTestPaths = [ "async_tests.py" ];
-+  disabledTestPaths = [
-+    # Failed: async def functions are not natively supported.
-+    "async_tests.py"
-+    # requires local device
-+    "tests/test_device_recordings.py"
-+    "tests/test_device_recordings_write.py"
-+  ];
- 
-   pythonImportsCheck = [ "afsapi" ];
- 
+   build-system = [ setuptools ];
