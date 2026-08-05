@@ -1,101 +1,79 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.matrix-nio: 0.25.2 -> 0.26.0
-Date: Wed, 05 Aug 2026 17:38:16 +0000
-Message-ID: <549606.patch.25686ed04f50@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] home-assistant.python3Packages.pytest-homeassistant-custom-component: 0.13.348 -> 0.13.353
+Date: Wed, 05 Aug 2026 17:38:17 +0000
+Message-ID: <549606.patch.0a33360f71e4@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/25686ed04f500c6ad2a7b9a14b095e0a86d0b3dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/0a33360f71e46f594701aad1044abf0483d334ef
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/poljar/matrix-nio/compare/0.25.2...0.26.0
+Diff: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/compare/0.13.348...0.13.353
 
-Changelog: https://github.com/poljar/matrix-nio/blob/0.26.0/CHANGELOG.md
+Changelog: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/0.13.353/CHANGELOG.md
 ---
- .../matrix-nio/allow-tests-without-olm.patch  | 19 ++++++-------------
- .../python-modules/matrix-nio/default.nix     | 11 ++---------
- 2 files changed, 8 insertions(+), 22 deletions(-)
+ .../pytest-homeassistant-custom-component.nix |  8 ++-----
+ .../home-assistant/syrupy-5.5-compat.patch    | 22 -------------------
+ 2 files changed, 2 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/servers/home-assistant/syrupy-5.5-compat.patch
 
-diff --git a/pkgs/development/python-modules/matrix-nio/allow-tests-without-olm.patch b/pkgs/development/python-modules/matrix-nio/allow-tests-without-olm.patch
-index 392f163e4be9..d6ef2db36222 100644
---- a/pkgs/development/python-modules/matrix-nio/allow-tests-without-olm.patch
-+++ b/pkgs/development/python-modules/matrix-nio/allow-tests-without-olm.patch
-@@ -1,8 +1,8 @@
- diff --git a/tests/async_client_test.py b/tests/async_client_test.py
--index b0f7a5a..2494fc6 100644
-+index 2a3c817..e24b11b 100644
- --- a/tests/async_client_test.py
- +++ b/tests/async_client_test.py
--@@ -140,7 +140,10 @@ from nio.api import (
-+@@ -141,7 +141,10 @@ from nio.api import (
-      ThreadInclusion,
-  )
-  from nio.client.async_client import connect_wrapper, on_request_chunk_sent
-@@ -15,24 +15,17 @@ index b0f7a5a..2494fc6 100644
-  
-  BASE_URL_V1 = f"https://example.org{MATRIX_API_PATH_V1}"
- diff --git a/tests/conftest.py b/tests/conftest.py
--index 0c67ee0..6b77e02 100644
-+index d9a5f50..2ce4377 100644
- --- a/tests/conftest.py
- +++ b/tests/conftest.py
--@@ -10,11 +10,17 @@ from conftest_async import (  # noqa: F401
--     async_client_pair_same_user,
--     unauthed_async_client,
-+@@ -12,8 +12,11 @@ from conftest_async import (  # noqa: F401
-  )
---from olm import Account
--+try:
--+    from olm import Account
--+except ImportError:
--+    pass
-  
-  from nio import Client, ClientConfig, HttpClient
---from nio.crypto import Olm, OlmDevice
-+-from nio.crypto import Olm, OlmAccount, OlmDevice
- -from nio.store import SqliteMemoryStore
- +try:
--+    from nio.crypto import Olm, OlmDevice
-++    from nio.crypto import Olm, OlmAccount, OlmDevice
- +    from nio.store import SqliteMemoryStore
- +except ImportError:
- +    pass
-diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
-index 915d0f03fdf8..79f4c30e735f 100644
---- a/pkgs/development/python-modules/matrix-nio/default.nix
-+++ b/pkgs/development/python-modules/matrix-nio/default.nix
-@@ -45,14 +45,14 @@
+diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+index effce4f8641f..b017f1a18522 100644
+--- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
++++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "matrix-nio";
--  version = "0.25.2";
-+  version = "0.26.0";
+   pname = "pytest-homeassistant-custom-component";
+-  version = "0.13.348";
++  version = "0.13.353";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "poljar";
-     repo = "matrix-nio";
+   disabled = pythonOlder "3.13";
+@@ -28,13 +28,9 @@ buildPythonPackage rec {
+     owner = "MatthewFlamm";
+     repo = "pytest-homeassistant-custom-component";
      tag = version;
--    hash = "sha256-ZNYK5D4aDKE+N62A/hPmTphir+UsWvj3BW2EPG1z+R4=";
-+    hash = "sha256-bypPBVArN+UnS4Zje603CgJspQsirgkkIHm6juwRigc=";
+-    hash = "sha256-pqfTyYvg79QM6kIym8iVGCx4lcZXZFjisjx0lmNb6sU=";
++    hash = "sha256-vBcAj0beBdBRKO1Z8y8dA466UG/xmMHLXTwdgX8HHTc=";
    };
  
-   patches = [
-@@ -60,13 +60,6 @@ buildPythonPackage rec {
-     ./allow-tests-without-olm.patch
-   ];
- 
--  postPatch = ''
--    # Fix yarl compat about url normalization
--    substituteInPlace tests/async_client_test.py \
--      --replace-fail "?&" "?"
--
--  '';
+-  patches = [
+-    ./syrupy-5.5-compat.patch
+-  ];
 -
    build-system = [ setuptools ];
  
-   dependencies = [
+   pythonRemoveDeps = true;
+diff --git a/pkgs/servers/home-assistant/syrupy-5.5-compat.patch b/pkgs/servers/home-assistant/syrupy-5.5-compat.patch
+deleted file mode 100644
+index 6daa3478612b..000000000000
+--- a/pkgs/servers/home-assistant/syrupy-5.5-compat.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-diff --git a/src/pytest_homeassistant_custom_component/syrupy.py b/src/pytest_homeassistant_custom_component/syrupy.py
+-index 2eadcd3..2f90ab6 100644
+---- a/src/pytest_homeassistant_custom_component/syrupy.py
+-+++ b/src/pytest_homeassistant_custom_component/syrupy.py
+-@@ -22,7 +22,7 @@ from syrupy.location import PyTestLocation
+- from syrupy.report import SnapshotReport
+- from syrupy.session import ItemStatus, SnapshotSession
+- from syrupy.types import PropertyFilter, PropertyMatcher, PropertyPath, SerializableData
+--from syrupy.utils import is_xdist_controller, is_xdist_worker
+-+from syrupy.utils import is_xdist_worker
+- import voluptuous as vol
+- import voluptuous_serialize
+- 
+-@@ -410,8 +410,6 @@ def override_syrupy_finish(self: SnapshotSession) -> int:
+-                 indent=2,
+-             )
+-         return exitstatus
+--    if is_xdist_controller():
+--        return exitstatus
+- 
+-     if needs_xdist_merge:
+-         worker_count = None
