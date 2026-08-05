@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx-sso: 0.27.7 -> 0.27.8
-Date: Wed, 05 Aug 2026 02:14:08 +0000
-Message-ID: <549370.patch.27b4266029c9@nixpkgs.nixlore.dev>
-In-Reply-To: <549370@nixpkgs.nixlore.dev>
-References: <549370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.nlua: keep the full shebang
+Date: Wed, 05 Aug 2026 02:19:24 +0000
+Message-ID: <549290.rc3717483917@nixpkgs.nixlore.dev>
+In-Reply-To: <549290.patch.dda1d127c027@nixpkgs.nixlore.dev>
+References: <549290@nixpkgs.nixlore.dev> <549290.patch.dda1d127c027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549370/commits/27b4266029c90b718368f482eb60646145ed26e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549290#discussion_r3717483917
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ng/nginx-sso/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -939,7 +939,7 @@ in
+>  
+>      # patchShebang removes the nvim in nlua's shebang so we hardcode one
+>      postFixup = ''
+> -      sed -i -e "1 s|.*|#\!${coreutils}/bin/env -S ${neovim-unwrapped}/bin/nvim -l|" "$out/bin/nlua"
+> +      sed -i -e "1 s|.*nvim|#\!${coreutils}/bin/env -S ${neovim-unwrapped}/bin/nvim|" "$out/bin/nlua"
 
-diff --git a/pkgs/by-name/ng/nginx-sso/package.nix b/pkgs/by-name/ng/nginx-sso/package.nix
-index 81aaa337aeda..6156f0c741ca 100644
---- a/pkgs/by-name/ng/nginx-sso/package.nix
-+++ b/pkgs/by-name/ng/nginx-sso/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nginx-sso";
--  version = "0.27.7";
-+  version = "0.27.8";
- 
-   src = fetchFromGitHub {
-     owner = "Luzifer";
-     repo = "nginx-sso";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-vGap7FjBISlvJeu+n70Rhqugi07uAnqHFKCV9cprpBA=";
-+    hash = "sha256-ftmWCglX8ykWLg+51nKFa8kFtdipcVayey6HOUukyKA=";
-   };
- 
--  vendorHash = "sha256-1gP5arImDp9pjPMc5kdW/Fba4IjbHJBLi3FZlHcHe2s=";
-+  vendorHash = "sha256-vULPJ/RQyxypsygQ5sUNwdhz9D2JyWrh4vC0JizOEkk=";
- 
-   postInstall = ''
-     mkdir -p $out/share
+suggestion (non-blocking): make the shebang rewrite fail-fast
+
+This keeps the upstream flags while making the expected prefix explicit, so upstream drift fails the build instead of silently leaving `nlua` unpatched.
+
+```suggestion
+      substituteInPlace "$out/bin/nlua" \
+        --replace-fail \
+        "#!/usr/bin/env -S nvim" \
+        "#!${coreutils}/bin/env -S ${neovim-unwrapped}/bin/nvim"
+```
