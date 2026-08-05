@@ -1,66 +1,50 @@
-From: "Tyce Herrman" <Tyce.Herrman@pm.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetube: fix Darwin code signing
-Date: Wed, 05 Aug 2026 22:16:53 +0000
-Message-ID: <549692.patch.fbfce5921bf9@nixpkgs.nixlore.dev>
-In-Reply-To: <549692@nixpkgs.nixlore.dev>
-References: <549692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlit-tui: 1.4.0 -> 1.5.2
+Date: Wed, 05 Aug 2026 22:17:31 +0000
+Message-ID: <549693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549692/commits/fbfce5921bf96abd672e3e3aa391c7b60bdee121
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549693
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FreeTube 0.25.1 enables Electron-builder's ad-hoc signing by setting
-mac.identity to "-". Electron-builder passes Apple codesign flags that
-nixpkgs' sigtool does not support, causing the Darwin build to fail.
+## Things done
 
-Disable Electron-builder signing and let autoSignDarwinBinariesHook add the
-required ad-hoc signatures after installation.
+Diff: https://github.com/Maxteabag/sqlit/compare/v1.4.0...v1.5.2
+Changelog: https://github.com/Maxteabag/sqlit/releases/tag/v1.5.2
 
-Assisted-by: Codex (GPT-5)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fr/freetube/package.nix              | 4 ++++
- pkgs/by-name/fr/freetube/patch-build-script.patch | 9 +++++++++
- 2 files changed, 13 insertions(+)
-
-diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
-index ed4e7f35e84e..10f8c8f1e7ea 100644
---- a/pkgs/by-name/fr/freetube/package.nix
-+++ b/pkgs/by-name/fr/freetube/package.nix
-@@ -13,6 +13,7 @@
-   makeShellWrapper,
-   copyDesktopItems,
-   electron,
-+  darwin,
- 
-   nixosTests,
- }:
-@@ -67,6 +68,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     pnpm
-     makeShellWrapper
-     copyDesktopItems
-+  ]
-+  ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
-+    darwin.autoSignDarwinBinariesHook
-   ];
- 
-   installPhase = ''
-diff --git a/pkgs/by-name/fr/freetube/patch-build-script.patch b/pkgs/by-name/fr/freetube/patch-build-script.patch
-index f925f420212a..a4a386c9d6d5 100644
---- a/pkgs/by-name/fr/freetube/patch-build-script.patch
-+++ b/pkgs/by-name/fr/freetube/patch-build-script.patch
-@@ -11,3 +11,12 @@ index bef1f6f1d..d2ee86611 100644
-    appId: `io.freetubeapp.${packageDetails.name}`,
-    copyright: 'Copyleft © 2020-2026 freetubeapp@protonmail.com',
-    // asar: false,
-+@@ -99,7 +101,7 @@ export default {
-+     // Enable ad-hoc signing
-+     // If we skip signing entirely, macOS says that the application is damaged, which makes users open bug reports.
-+     // With an ad-hoc signature it still refuses to launch by default but with the reason that it cannot verify the signature
-+-    identity: '-'
-++    identity: null
-+   },
-+   win: {
-+     icon: '_icons/icon.ico',
+GitHub: https://github.com/NixOS/nixpkgs/pull/549693
+base-commit: 5094a17ab1369965b27398cedf5b72f5002f0fef
