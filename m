@@ -1,15 +1,15 @@
-From: "tpansino" <tpansino@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt: split ChatGPT and ChatGPT Classic desktop apps
-Date: Wed, 05 Aug 2026 00:56:04 +0000
-Message-ID: <546961.c5186285484@nixpkgs.nixlore.dev>
-In-Reply-To: <546961@nixpkgs.nixlore.dev>
-References: <546961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coqPackages: small cleaning
+Date: Wed, 05 Aug 2026 08:33:16 +0000
+Message-ID: <547005.merged.1785918796@nixpkgs.nixlore.dev>
+In-Reply-To: <547005@nixpkgs.nixlore.dev>
+References: <547005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546961#issuecomment-5186285484
-X-GitHub-Login: tpansino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547005
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And a maybe related question - should I backport this into 26.05 as well once it's merged?
+Merged into master as cdaa00fb968a5876ce805ea61a209694697b9f7f.
