@@ -1,53 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "deadbaed" <deadbaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3Packages.mypy-boto3-*: updates
-Date: Wed, 05 Aug 2026 20:51:02 +0000
-Message-ID: <549667.c5197191437@nixpkgs.nixlore.dev>
-In-Reply-To: <549667@nixpkgs.nixlore.dev>
-References: <549667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [26.05] opencloud{,-web}: 7.0.0 -> 7.2.0
+Date: Wed, 05 Aug 2026 20:54:12 +0000
+Message-ID: <549569.c5197221646@nixpkgs.nixlore.dev>
+In-Reply-To: <549569@nixpkgs.nixlore.dev>
+References: <549569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549667#issuecomment-5197191437
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549569#issuecomment-5197221646
+X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 549667`
-Commit: `70b26a0c569659a91e73824027b9a40a7bf22901`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 27 packages built:
-
-- aws-sam-cli
-- python313Packages.boto3-stubs
-- python313Packages.mypy-boto3-connect
-- python313Packages.mypy-boto3-directconnect
-- python313Packages.mypy-boto3-dynamodb
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-iam
-- python313Packages.mypy-boto3-inspector2
-- python313Packages.mypy-boto3-mediaconvert
-- python313Packages.mypy-boto3-network-firewall
-- python313Packages.mypy-boto3-organizations
-- python313Packages.mypy-boto3-sso-admin
-- python313Packages.mypy-boto3-wafv2
-- python313Packages.mypy-boto3-workspaces
-- python314Packages.boto3-stubs
-- python314Packages.mypy-boto3-connect
-- python314Packages.mypy-boto3-directconnect
-- python314Packages.mypy-boto3-dynamodb
-- python314Packages.mypy-boto3-ec2
-- python314Packages.mypy-boto3-iam
-- python314Packages.mypy-boto3-inspector2
-- python314Packages.mypy-boto3-mediaconvert
-- python314Packages.mypy-boto3-network-firewall
-- python314Packages.mypy-boto3-organizations
-- python314Packages.mypy-boto3-sso-admin
-- python314Packages.mypy-boto3-wafv2
-- python314Packages.mypy-boto3-workspaces
+If you are talking about cb262ee05de93b8998123b04668c0b2f5deed637, 35edb8aaa8caccd963c9428d4d93148f2e7e81da, cb603799f430d0d740f7f20a9f15aef4a780a705 and 0f718c1de397cfca76e6d5e1345a20202e8e5153 and if it is deemed okay to cherry pick those commits directly in this PR I am more than happy to do so!
