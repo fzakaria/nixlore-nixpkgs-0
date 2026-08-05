@@ -1,17 +1,47 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: missing mimetype in code.desktop
-Date: Wed, 05 Aug 2026 16:04:25 +0000
-Message-ID: <549452.c5194204564@nixpkgs.nixlore.dev>
-In-Reply-To: <549452@nixpkgs.nixlore.dev>
-References: <549452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.streamlit-folium: 0.27.3 -> 0.27.4
+Date: Wed, 05 Aug 2026 16:08:29 +0000
+Message-ID: <549467.c5194252364@nixpkgs.nixlore.dev>
+In-Reply-To: <549467@nixpkgs.nixlore.dev>
+References: <549467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549452#issuecomment-5194204564
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549467#issuecomment-5194252364
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's a neat idea and should be pretty easy to implement, I don't really have the time rn to do it, but if you open an PR I can review and merge it.
+## :x: `nixpkgs-review` result
 
-What do other other maintainers think? I think it's within reason to implement this despite it being an extra feature that doesn't seem to be supported by the upstream. However, it's so simple that I don't think we'll require their support for anything and I don't think they can even break it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 549467`
+Commit: [`cad75cbc62739d3c1597303409d5c17c543216b7`](https://github.com/NixOS/nixpkgs/commit/cad75cbc62739d3c1597303409d5c17c543216b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cad75cbc62739d3c1597303409d5c17c543216b7..pull/549467/head))
+Merge: [`c29f8bdbd5ebacc9b3db56ecec2304432a98ea89`](https://github.com/NixOS/nixpkgs/commit/c29f8bdbd5ebacc9b3db56ecec2304432a98ea89)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/31022702927/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- python313Packages.streamlit-folium
+- python314Packages.streamlit-folium
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- python313Packages.streamlit-folium
+- python314Packages.streamlit-folium
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- python314Packages.streamlit-folium
+:white_check_mark: 1 package built:
+
+- python313Packages.streamlit-folium
