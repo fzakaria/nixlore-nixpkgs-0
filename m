@@ -1,30 +1,24 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.luaposix: remove std.normalize override
-Date: Wed, 05 Aug 2026 13:57:21 +0000
-Message-ID: <549540.patch.b96003833b47@nixpkgs.nixlore.dev>
-In-Reply-To: <549540@nixpkgs.nixlore.dev>
-References: <549540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] linphone-desktop: Fix missing ringtones
+Date: Wed, 05 Aug 2026 13:57:55 +0000
+Message-ID: <549541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549540/commits/b96003833b476cc227ee2a55886f20470053444e
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549541
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/overrides.nix | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #544500.
 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 0b584b579851..47a1440bd190 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -707,7 +707,6 @@ in
-     ];
-     propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [
-       final.bit32
--      final.std-normalize
-     ];
-   });
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549541
+base-commit: 5ecc02330af01c4db38b275c52956a0294f3fe59
