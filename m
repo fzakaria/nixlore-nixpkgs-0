@@ -1,17 +1,17 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.distutils: use standard zlib
-Date: Wed, 05 Aug 2026 15:57:19 +0000
-Message-ID: <536823.c5194117565@nixpkgs.nixlore.dev>
-In-Reply-To: <536823@nixpkgs.nixlore.dev>
-References: <536823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/nix: Support local-only store
+Date: Wed, 05 Aug 2026 17:05:30 +0000
+Message-ID: <536721.r4866875140@nixpkgs.nixlore.dev>
+In-Reply-To: <536721@nixpkgs.nixlore.dev>
+References: <536721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536823#issuecomment-5194117565
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536721#pullrequestreview-4866875140
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha the discrepancy on Darwin is because `doCheck` is disabled on Darwin and thus this change to `checkInputs` is irrelevant there.
+Approved.
 
-Anything else blocking this?
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
