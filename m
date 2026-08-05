@@ -1,39 +1,49 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srt-xtransmit: 0.2.0 -> 0.3.0
-Date: Wed, 05 Aug 2026 21:25:54 +0000
-Message-ID: <549638.r4868893508@nixpkgs.nixlore.dev>
-In-Reply-To: <549638@nixpkgs.nixlore.dev>
-References: <549638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.patchright: mark broken
+Date: Wed, 05 Aug 2026 21:28:17 +0000
+Message-ID: <549675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549638#pullrequestreview-4868893508
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549675
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It doesn't actually contain the patchright project.
 
-Verified on NixOS (x86_64-linux). LGTM 👍
+## Things done
 
-**Upstream is latest**
-- `v0.3.0` is the newest release *and* newest tag on `maxsharabayko/srt-xtransmit` (published 2026-08-05, not a prerelease; `releases/latest` = `v0.3.0`). Tag `v0.3.0` → commit `0838786a73b0d6251fab178cdf5eb6fadb5351b6`.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-**narHash independently verified**
-Recomputed the source hash straight from upstream (with submodules), not from the PR's derivation:
-```
-nix run nixpkgs#nix-prefetch-github -- maxsharabayko srt-xtransmit --rev v0.3.0 --fetch-submodules
-# => sha256-v2JMkuSChO6SWh33qG1Js6JSOXAQls0FKFkg314ULUU=
-```
-Exact match to the hash in this PR (and `.gitmodules` is present at the tag, so `fetchSubmodules = true` is correct).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-**Build**
-`nix-build -A srt-xtransmit` builds cleanly; existing `cmakeFlags` and the custom `installPhase` still work for 0.3.0.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-**Runtime**
-- `srt-xtransmit --help` runs (SRT library v1.5.6), `0.3.0` baked into the store path.
-- Localhost SRT loopback test: `generate` (caller) → `receive` (listener) over `127.0.0.1`, steady 20 Mbps for ~6 s. ~12.9 MB / 9496 packets received, **0 lost**; with `--enable-metrics` on both sides, no errors/warnings.
-
-Runtime-verified, not just a build.
-
-Reviewed-by: randomizedcoder <randomizedcoder@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549675
+base-commit: 8869787dc44d5708781eb37f75bdf3eb3f44bf8a
