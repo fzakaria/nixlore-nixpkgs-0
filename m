@@ -1,74 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.py-opendisplay: 7.2.3 -> 7.15.0
-Date: Wed, 05 Aug 2026 17:37:42 +0000
-Message-ID: <549606.patch.c32053e4724f@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.pyairobotrest: 0.3.0 -> 0.4.0
+Date: Wed, 05 Aug 2026 17:37:43 +0000
+Message-ID: <549606.patch.cc36f645ccf9@nixpkgs.nixlore.dev>
 In-Reply-To: <549606@nixpkgs.nixlore.dev>
 References: <549606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/c32053e4724f833b374cfc417ecc0f8ff997bc22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606/commits/cc36f645ccf9e6535d4c8995878ac172ad5d70f5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenDisplay/py-opendisplay/releases/tag/v7.15.0
+https://github.com/mettolen/pyairobotrest/blob/v0.4.0/CHANGELOG.md
 ---
- .../python-modules/py-opendisplay/default.nix  | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyairobotrest/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-opendisplay/default.nix b/pkgs/development/python-modules/py-opendisplay/default.nix
-index 3aa00a1a279d..e9addb3d26ca 100644
---- a/pkgs/development/python-modules/py-opendisplay/default.nix
-+++ b/pkgs/development/python-modules/py-opendisplay/default.nix
-@@ -7,22 +7,26 @@
-   bleak-retry-connector,
-   cryptography,
-   epaper-dithering,
-+  nrf-ota,
-   numpy,
-   pillow,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/pyairobotrest/default.nix b/pkgs/development/python-modules/pyairobotrest/default.nix
+index 750e0d3f98b6..bd782f1a6509 100644
+--- a/pkgs/development/python-modules/pyairobotrest/default.nix
++++ b/pkgs/development/python-modules/pyairobotrest/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   lib,
++  pyprojectVersionPatchHook,
    pytest-asyncio,
-+  silabs-ble-ota,
-+  rich,
-+  zeroconf,
- }:
+   pytestCheckHook,
+   setuptools,
+@@ -10,16 +11,18 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "py-opendisplay";
--  version = "7.2.3";
-+  version = "7.15.0";
+   pname = "pyairobotrest";
+-  version = "0.3.0";
++  version = "0.4.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "OpenDisplay";
-     repo = "py-opendisplay";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ByLbrsIbyCHNvzJuMy7kat6gWoU8Bb42adH03CH+G+g=";
-+    hash = "sha256-tvKLbUWBzuhOe2lsctYXRl7FI0HMNv9U2+Pyt9xUsBs=";
+     owner = "mettolen";
+     repo = "pyairobotrest";
+-    tag = finalAttrs.version;
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-PYrxQgWlcF7a/gwbJLL1JFrM+5HM3nQco9Yzy3qV1HM=";
    };
  
-   build-system = [ hatchling ];
-@@ -36,12 +40,20 @@ buildPythonPackage (finalAttrs: {
-     pillow
-   ];
- 
-+  optional-dependencies = {
-+    cli = [ rich ];
-+    wifi = [ zeroconf ];
-+    nrf-ota = [ nrf-ota ];
-+    silabs-ota = [ silabs-ble-ota ];
-+  };
++  nativeBuildInputs = [ pyprojectVersionPatchHook ];
 +
-   pythonRelaxDeps = [ "epaper-dithering" ];
+   build-system = [ setuptools ];
  
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-asyncio
--  ];
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   pythonImportsCheck = [ "opendisplay" ];
- 
+   dependencies = [
