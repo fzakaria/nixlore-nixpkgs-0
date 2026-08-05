@@ -1,31 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "xoconoch" <xoconoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-06-15 -> 2026-08-03
-Date: Tue, 04 Aug 2026 22:09:00 +0000
-Message-ID: <536491.c5185175736@nixpkgs.nixlore.dev>
-In-Reply-To: <536491@nixpkgs.nixlore.dev>
-References: <536491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildOpenSCADPackage: init
+Date: Wed, 05 Aug 2026 14:05:13 +0000
+Message-ID: <536489.c5192789746@nixpkgs.nixlore.dev>
+In-Reply-To: <536489@nixpkgs.nixlore.dev>
+References: <536489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536491#issuecomment-5185175736
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#issuecomment-5192789746
+X-GitHub-Login: xoconoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Apparently, the macos sandbox does not like the cli-only `openscad -o ...` tests, because it doesn't have access to the WindowServer and thus segfaults. I disabled those tests for `aarch64-darwin`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 536491`
-Commit: `6214c0ff9bddda03152d525dae44680a56888626`
-
----
-### `x86_64-linux`
-
-  :x: 5 packages failed to build:
-
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vimPlugins.YouCompleteMe
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
+It should theoretically still be executable by the user, but since I do not own a mac, I cannot confirm this.
