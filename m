@@ -1,83 +1,73 @@
-From: "Kirottu" <Kirottu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: stalwart-webadmin
-Date: Wed, 05 Aug 2026 07:20:04 +0000
-Message-ID: <549417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] py-spy: cleanup, fix
+Date: Wed, 05 Aug 2026 07:21:37 +0000
+Message-ID: <549340.c5188802971@nixpkgs.nixlore.dev>
+In-Reply-To: <549340@nixpkgs.nixlore.dev>
+References: <549340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549417
-X-GitHub-Login: Kirottu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549340#issuecomment-5188802971
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 549340`
+Commit: `2bf0e25ac62426473c58ab049e7bde5ce20e17d2`
 
-Try to use `stalwart-webadmin` in any way.
+---
+### `x86_64-linux`
 
-### Can Hydra reproduce this build failure?
+  :x: 1 package failed to build:
 
-Yes, Hydra can reproduce this build failure.
+- python313Packages.kserve
 
-### Link to Hydra build job
+  :white_check_mark: 1 package built:
 
-https://hydra.nixos.org/build/340192232
+- py-spy
 
-### Relevant log output
+---
+### `aarch64-linux`
 
-```console
-[parse exception: duplicate export name (at 0:23328)]
-Fatal: error parsing wasm (try --debug for more info)
-2026-08-04T08:53:08.392951Z ERROR error
-error from build pipeline
+  :x: 1 package failed to build:
 
-Caused by:
-    0: HTML build pipeline failed (1 errors), showing first
-    1: error from asset pipeline
-    2: running wasm-opt
-    3: wasm-opt call to executable '/nix/store/azhmf1il8da9pps80bk2f4l6ql6bgfg7-binaryen-130/bin/wasm-opt' with args: '["--output=/build/source/target/wasm-opt/release/webadmin_bg.wasm", "-Oz", "/build/source/dist/.stage/webadmin-95b25a1732f246f_bg.wasm"]' returned a bad status: exit status: 1
-2026-08-04T08:53:08.393489Z ERROR error from build pipeline
-```
+- python313Packages.kserve
 
-### Additional context
+  :white_check_mark: 1 package built:
 
-_No response_
+- py-spy
 
-### System metadata
+---
+### `aarch64-darwin`
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.40, NixOS, 26.11 (Zokor), 26.11.20260727.b8364a0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/iblx6js44nil576lk3fhv892rs0spys2-source`
+  :white_check_mark: 1 package built:
 
-### Notify maintainers
-
-@happysalada @onny @oddlama @Pandapip1 @norpl @debtquity
+- py-spy
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/549417
+python313Packages.kserve
+<pre>adding &#x27;kserve/utils/inference_client_factory.py&#x27;
+adding &#x27;kserve/utils/numpy_codec.py&#x27;
+adding &#x27;kserve/utils/utils.py&#x27;
+adding &#x27;kserve-0.19.0.dist-info/METADATA&#x27;
+adding &#x27;kserve-0.19.0.dist-info/WHEEL&#x27;
+adding &#x27;kserve-0.19.0.dist-info/top_level.txt&#x27;
+adding &#x27;kserve-0.19.0.dist-info/RECORD&#x27;
+removing build/bdist.linux-x86_64/wheel
+Successfully built kserve-0.19.0-py3-none-any.whl
+Finished creating a wheel...
+/build/source/python/kserve/dist /build/source/python/kserve
+Unpacking to: unpacked/kserve-0.19.0...OK
+Repacking wheel as ./kserve-0.19.0-py3-none-any.whl...OK
+/build/source/python/kserve
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for kserve-0.19.0-py3-none-any.whl
+  - pandas&lt;3.0.0,&gt;=2.2.0 not satisfied by version 3.0.4</pre>
