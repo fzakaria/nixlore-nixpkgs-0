@@ -1,40 +1,55 @@
-From: "Leo" <cheerleaderleo@outlook.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomarkdoc: update Go 1.26 command golden
-Date: Wed, 05 Aug 2026 02:50:28 +0000
-Message-ID: <549377.patch.060a1f8b8af6@nixpkgs.nixlore.dev>
-In-Reply-To: <549377@nixpkgs.nixlore.dev>
-References: <549377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lazarus: 4.4 -> 4.8; gtk2 -> gtk3
+Date: Wed, 05 Aug 2026 02:58:13 +0000
+Message-ID: <549378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549377/commits/060a1f8b8af68af858be896715c5dfc540522235
-X-GitHub-Login: teamleaderleo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549378
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: ChatGPT (GPT-5.6 Thinking)
----
- pkgs/by-name/go/gomarkdoc/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Qt version seems to work well
 
-diff --git a/pkgs/by-name/go/gomarkdoc/package.nix b/pkgs/by-name/go/gomarkdoc/package.nix
-index 149e1cf1908f..53f4eef322e8 100644
---- a/pkgs/by-name/go/gomarkdoc/package.nix
-+++ b/pkgs/by-name/go/gomarkdoc/package.nix
-@@ -21,10 +21,12 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-gCuYqk9agH86wfGd7k6QwLUiG3Mv6TrEd9tdyj8AYPs=";
- 
--  # Tests call gomarkdoc's main() directly, which reads GOFLAGS from the
--  # environment. nixpkgs sets GOFLAGS=-mod=vendor, but gomarkdoc's own flag
--  # parser only accepts -tags, so -mod triggers "flag provided but not defined".
--  doCheck = false;
-+  # Go 1.26 resolves this field reference while generating the command golden.
-+  postPatch = ''
-+    substituteInPlace testData/docs/README.md \
-+      --replace-fail 'GetField gets \[\*AnotherStruct.Field\].' \
-+      'GetField gets [\\\*AnotherStruct.Field](<#AnotherStruct>).'
-+  '';
- 
-   ldflags = [
-     "-s"
+GTK3 version has bugs but can compile working executables at least
+
+doublecmd and lazpaint and cudatext seem to be working, from the first glance
+
+#410814
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549378
+base-commit: 356468b500e85491b610431c87a284ca1f41b7bc
