@@ -1,25 +1,29 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd/initrd: Sporadic boot issues with fsType="auto"
-Date: Wed, 05 Aug 2026 14:38:23 +0000
-Message-ID: <549440.c5193183164@nixpkgs.nixlore.dev>
-In-Reply-To: <549440@nixpkgs.nixlore.dev>
-References: <549440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.221 -> 2.1.222
+Date: Wed, 05 Aug 2026 14:40:20 +0000
+Message-ID: <549397.c5193205083@nixpkgs.nixlore.dev>
+In-Reply-To: <549397@nixpkgs.nixlore.dev>
+References: <549397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549440#issuecomment-5193183164
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549397#issuecomment-5193205083
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the end the `mount` syscall uses `/proc/sys/kernel/modprobe`  to find the module.    I'm curious if there is some weird race condition where `boot.mount` happens earlier than
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/blob/3a368dabfc98456d9e8c83536936cf9aadefadd9/nixos/modules/system/boot/modprobe.nix#L92-L97
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 549397`
+Commit: `0a667e40736c67d33da37c76b62bd7c3aa6b9843`
 
-But activation script runs in the initrd `initrd-nixos-activation.service`  . Which is much earlier than when `boot.mount` would be mounted.
+---
+### `aarch64-darwin`
 
+  :white_check_mark: 3 packages built:
 
-If `boot.mount` for some reason is pulled in in the initrd (I don't know why though) then there is a race condition perhaps.
-
-But from your config you shared here that should not be the case
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
