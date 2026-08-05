@@ -1,19 +1,17 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencode: bundled Windows executables in `node_modules` cause nondeterministic fixed-output hash failures
-Date: Wed, 05 Aug 2026 12:20:10 +0000
-Message-ID: <549496.c5191636193@nixpkgs.nixlore.dev>
-In-Reply-To: <549496@nixpkgs.nixlore.dev>
-References: <549496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2026-07-26 -> 0-unstable-2026-08-04
+Date: Wed, 05 Aug 2026 12:23:09 +0000
+Message-ID: <549391.r4864274656@nixpkgs.nixlore.dev>
+In-Reply-To: <549391@nixpkgs.nixlore.dev>
+References: <549391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549496#issuecomment-5191636193
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549391#pullrequestreview-4864274656
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just rebuilt `opencode.node-modules` (1.18.13, current version on master) three times on `aarch64-darwin and wasn't able to reproduce this.
+Approved.
 
-It will not happen on regular non-managed macOS.
-
-It's happens with _**a managed macOS with a corporate security endpoint service**_ being enforced on the system.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
