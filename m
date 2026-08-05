@@ -1,64 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herdr: 0.7.5 -> 0.8.0
-Date: Wed, 05 Aug 2026 01:09:08 +0000
-Message-ID: <549354.c5186363400@nixpkgs.nixlore.dev>
-In-Reply-To: <549354@nixpkgs.nixlore.dev>
-References: <549354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] python3Packages.cryptography: security patches
+Date: Wed, 05 Aug 2026 01:12:19 +0000
+Message-ID: <549356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549354#issuecomment-5186363400
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549356
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Fixes #549104
+Backport of #549223
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+## Things done
 
-Command: `nixpkgs-review pr 549354`
-Commit: [`0a138cd682bfdb617e570e037bbe03ff35a4c37b`](https://github.com/NixOS/nixpkgs/commit/0a138cd682bfdb617e570e037bbe03ff35a4c37b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a138cd682bfdb617e570e037bbe03ff35a4c37b..pull/549354/head))
-Merge: [`dd3fb9f3629e00d9e6a1f15d15673c59bbcd41d0`](https://github.com/NixOS/nixpkgs/commit/dd3fb9f3629e00d9e6a1f15d15673c59bbcd41d0)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @yzhou216 (50000936)
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/30964956728/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/xwv22qcmi5q6p63p7rgrsjf01lk31d54-herdr-0.8.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/fvry9c16xsj63qhswgz6nw7gkhh7jlii-herdr-0.8.0
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- herdr
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- herdr
-
----
-### `aarch64-darwin` (sandbox = true)
-:x: 1 package failed to build:
-
-- herdr
+GitHub: https://github.com/NixOS/nixpkgs/pull/549356
+base-commit: 19cf56723d4661b6e3dd036d825a081c5180adce
