@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] vimPlugins.copilot-lua: 3.0.1 -> 3.0.2
-Date: Wed, 05 Aug 2026 17:35:08 +0000
-Message-ID: <549605.patch.4b02080ac0b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] vimPlugins.codecompanion-nvim: 19.21.0 -> 19.22.0
+Date: Wed, 05 Aug 2026 17:35:09 +0000
+Message-ID: <549605.patch.68c029826025@nixpkgs.nixlore.dev>
 In-Reply-To: <549605@nixpkgs.nixlore.dev>
 References: <549605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549605/commits/4b02080ac0b4b582e57f84f3087483f81e0d3b19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549605/commits/68c029826025fa9f3e6b35f698b81ca427fecfce
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index b4739b14d125..4645076ee253 100644
+index 4645076ee253..092bab9cd832 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -4115,12 +4115,12 @@ final: prev: {
+@@ -3596,12 +3596,12 @@ final: prev: {
  
-   copilot-lua = buildVimPlugin {
-     pname = "copilot.lua";
--    version = "3.0.1";
-+    version = "3.0.2";
+   codecompanion-nvim = buildVimPlugin {
+     pname = "codecompanion.nvim";
+-    version = "19.21.0";
++    version = "19.22.0";
      src = fetchFromGitHub {
-       owner = "zbirenbaum";
-       repo = "copilot.lua";
--      tag = "v3.0.1";
--      hash = "sha256-q+fEVgD++V0znhXt1OX6V9za0TcGuPQP6g+nTYXVFeo=";
-+      tag = "v3.0.2";
-+      hash = "sha256-fL3XO5gU9pXuk3UqtkAr+iqczIwfcvVzaQqU/EajQoU=";
+       owner = "olimorris";
+       repo = "codecompanion.nvim";
+-      tag = "v19.21.0";
+-      hash = "sha256-+9VRCA1B9AUfjN8ht2Xer82SVNI9woXL6VzYW3lhC20=";
++      tag = "v19.22.0";
++      hash = "sha256-JYxW59FelB2vvC0Yr7eV2vqKeIIUzPs79ohmgVRc91Q=";
      };
-     meta.homepage = "https://github.com/zbirenbaum/copilot.lua/";
-     meta.license = getLicenseFromSpdxId "MIT";
+     meta.homepage = "https://github.com/olimorris/codecompanion.nvim/";
+     meta.license = getLicenseFromSpdxId "Apache-2.0";
