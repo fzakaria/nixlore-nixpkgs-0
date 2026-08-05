@@ -1,39 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marwing" <marwing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.cdcs: disable failing tests
-Date: Wed, 05 Aug 2026 20:43:39 +0000
-Message-ID: <548698.c5197120421@nixpkgs.nixlore.dev>
-In-Reply-To: <548698@nixpkgs.nixlore.dev>
-References: <548698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] adapta-gtk-theme: revert removal and remove gtk2
+Date: Wed, 05 Aug 2026 20:43:49 +0000
+Message-ID: <548594.rc3723884938@nixpkgs.nixlore.dev>
+In-Reply-To: <548594.patch.1f60fb9e5a12@nixpkgs.nixlore.dev>
+References: <548594@nixpkgs.nixlore.dev> <548594.patch.1f60fb9e5a12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548698#issuecomment-5197120421
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548594#discussion_r3723884938
+X-GitHub-Login: marwing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ad/adapta-gtk-theme/package.nix b/pkgs/by-name/ad/adapta-gtk-theme/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "Adaptive GTK theme based on Material Design Guidelines";
+> +    homepage = "https://github.com/adapta-project/adapta-gtk-theme";
+> +    license = with lib.licenses; [
+> +      gpl2
+> +      cc-by-sa-30
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548698`
-Commit: `5f7f403f5ed41ee37c9af474877c41c79cdd5f61`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.atomman
-- python314Packages.atomman
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.cdcs
-- python313Packages.numericalunits
-- python313Packages.potentials
-- python313Packages.yabadaba
-- python314Packages.cdcs
-- python314Packages.numericalunits
-- python314Packages.potentials
-- python314Packages.yabadaba
+```suggestion
+      cc-by-sa-40
+```
+https://github.com/adapta-project/adapta-gtk-theme/commit/7d3fefd0fea6705640f5786df39a51a8a79e4de8
+https://github.com/adapta-project/adapta-gtk-theme/blob/3.95.0.11/LICENSE_CC_BY_SA4
