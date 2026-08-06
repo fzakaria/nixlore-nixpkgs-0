@@ -1,51 +1,47 @@
 From: "Peter Bynum" <pkpbynum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/38] nixos/nix-daemon: Add VM test for local store
-Date: Thu, 06 Aug 2026 19:12:28 +0000
-Message-ID: <549961.patch.d48c2f788622@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/38] nixos/lix: Add basic VM test for lix daemon
+Date: Thu, 06 Aug 2026 19:12:29 +0000
+Message-ID: <549961.patch.9f263ff49632@nixpkgs.nixlore.dev>
 In-Reply-To: <549961@nixpkgs.nixlore.dev>
 References: <549961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549961/commits/d48c2f788622d9da064c7235eb4f676cb2276ccd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549961/commits/9f263ff49632a7cc3b9fd52d5920a135a3bb0a47
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix       |  1 +
- nixos/tests/nix-local-store.nix | 26 ++++++++++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 nixos/tests/nix-local-store.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/lix.nix       | 21 +++++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 nixos/tests/lix.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 93de2aeb2ded..f75c72b89f98 100644
+index f75c72b89f98..c8ca69fe6154 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -1179,6 +1179,7 @@ in
-   nix-daemon-firewall = runTest ./nix-daemon-firewall.nix;
-   nix-daemon-unprivileged = runTest ./nix-daemon-unprivileged.nix;
-   nix-ld = runTest ./nix-ld.nix;
-+  nix-local-store = runTest ./nix-local-store.nix;
-   nix-misc = handleTest ./nix/misc.nix { };
-   nix-required-mounts = runTest ./nix-required-mounts;
-   nix-serve = runTest ./nix-serve.nix;
-diff --git a/nixos/tests/nix-local-store.nix b/nixos/tests/nix-local-store.nix
+@@ -963,6 +963,7 @@ in
+   litestream = runTest ./litestream.nix;
+   livebook-service = runTest ./livebook-service.nix;
+   livekit = runTest ./networking/livekit.nix;
++  lix = runTest ./lix.nix;
+   lk-jwt-service = runTest ./matrix/lk-jwt-service.nix;
+   llama-swap = runTest ./web-servers/llama-swap.nix;
+   lldap = runTest ./lldap.nix;
+diff --git a/nixos/tests/lix.nix b/nixos/tests/lix.nix
 new file mode 100644
-index 000000000000..c4b98b0e3a1c
+index 000000000000..f941af3c1233
 --- /dev/null
-+++ b/nixos/tests/nix-local-store.nix
-@@ -0,0 +1,26 @@
++++ b/nixos/tests/lix.nix
+@@ -0,0 +1,21 @@
 +{ ... }: {
-+  name = "nix-local-store";
++  name = "lix";
 +
 +  nodes.machine = { pkgs, ... }: {
-+    nix.daemon.enable = false;
-+    nix.settings = {
-+      experimental-features = [ "nix-command" ];
-+      log-lines = 26;
-+    };
-+    # Easiest way to get a file onto the machine
++    nix.package = pkgs.lix;
++
 +    environment.etc."test.nix".text = ''
 +      derivation {
 +        name = "test";
@@ -57,8 +53,7 @@ index 000000000000..c4b98b0e3a1c
 +  };
 +  testScript = ''
 +    start_all()
-+    machine.succeed("nix-build /etc/test.nix")
-+    log_lines = machine.succeed("nix config show log-lines").strip()
-+    assert int(log_lines) == 26, "Nix settings not respected by local store"
++    machine.wait_for_unit("sockets.target")
++    machine.succeed("NIX_REMOTE=daemon nix-build /etc/test.nix")
 +  '';
 +}
