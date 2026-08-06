@@ -1,17 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] strictdoc: add dadada as to maintainers
-Date: Thu, 06 Aug 2026 13:23:09 +0000
-Message-ID: <549869.r4875045149@nixpkgs.nixlore.dev>
+Date: Thu, 06 Aug 2026 13:23:38 +0000
+Message-ID: <549869.closed.1786022618@nixpkgs.nixlore.dev>
 In-Reply-To: <549869@nixpkgs.nixlore.dev>
 References: <549869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549869#pullrequestreview-4875045149
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549869
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: puzzlewolf <puzzlewolf@users.noreply.github.com>
+Closed without merging.
