@@ -1,148 +1,158 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] gst_all_1.gst-plugins-base: refactor mesonFlags
-Date: Thu, 06 Aug 2026 15:04:35 +0000
-Message-ID: <549902.patch.8b008fc26835@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gst_all_1.gst-plugins-good: refactor mesonFlags
+Date: Thu, 06 Aug 2026 15:04:36 +0000
+Message-ID: <549902.patch.3c13877d44d3@nixpkgs.nixlore.dev>
 In-Reply-To: <549902@nixpkgs.nixlore.dev>
 References: <549902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549902/commits/8b008fc26835247a527558d4e125f482f937499e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549902/commits/3c13877d44d36f7c6f3f8c4ad3e76602d197d7b3
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gstreamer/base/default.nix      | 104 +++++++++++-------
- 1 file changed, 67 insertions(+), 37 deletions(-)
+ .../libraries/gstreamer/good/default.nix      | 85 +++++++++----------
+ 1 file changed, 41 insertions(+), 44 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index 2f1f0f06feea..087c8c50b3d1 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -129,37 +129,48 @@ stdenv.mkDerivation (finalAttrs: {
-     libdrm
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index ab6bf03ba581..00b47201a47e 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   replaceVars,
+   meson,
+   nasm,
+@@ -16,8 +15,6 @@
+   libGL,
+   libv4l,
+   libdv,
+-  libavc1394,
+-  libiec61883,
+   libvpx,
+   libdrm,
+   speex,
+@@ -53,6 +50,10 @@
+   libxext,
+   libxdamage,
+   ncurses,
++  enableFireWire ? stdenv.hostPlatform.isLinux,
++  libavc1394,
++  libiec61883,
++  enableOSS ? stdenv.hostPlatform.isLinux,
+   enableWayland ? stdenv.hostPlatform.isLinux,
+   wayland,
+   wayland-protocols,
+@@ -200,9 +201,11 @@ stdenv.mkDerivation (finalAttrs: {
+     libGL
+     libv4l
+     libpulseaudio
++    libgudev
++  ]
++  ++ lib.optionals enableFireWire [
+     libavc1394
+     libiec61883
+-    libgudev
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     apple-sdk_gstreamer
+@@ -214,45 +217,38 @@ stdenv.mkDerivation (finalAttrs: {
+     libjack2
    ];
  
 -  mesonFlags = [
--    "-Dglib_debug=disabled" # cast checks should be disabled on stable releases
 -    "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
--    # See https://github.com/GStreamer/gst-plugins-base/blob/d64a4b7a69c3462851ff4dcfa97cc6f94cd64aef/meson_options.txt#L15 for a list of choices
--    "-Dgl_winsys=${
--      lib.concatStringsSep "," (
-+  mesonFlags =
-+    let
-+      # For a list of choices, see
-+      # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/blob/d529453528a5dd11c15eab788cce6676141134b7/subprojects/gst-plugins-base/meson.options#L14-1
-+      # unsupported platforms: win32, winrt, android
-+      # deprecated/ancient platforms: dispmanx, eagl
-+      # TODO: should we add egl, surfaceless, viv-fb, gbm?
-+      # (on Linux, autodiscovery would automatically add egl and surfaceless)
-+      # 'egl', 'surfaceless', 'viv-fb', 'gbm',
-+      enabledGlWinSys =
-         lib.optional enableX11 "x11"
-         ++ lib.optional enableWayland "wayland"
--        ++ lib.optional enableCocoa "cocoa"
--      )
--    }"
--    (lib.mesonEnable "introspection" withIntrospection)
+-    "-Dglib_debug=disabled" # cast checks should be disabled on stable releases
 -    (lib.mesonEnable "doc" enableDocumentation)
--    (lib.mesonEnable "libvisual" false)
--    (lib.mesonEnable "tremor" false) # unmaintained in nixpkgs, just use regular libvorbis instead
--    (lib.mesonEnable "vorbis" true)
+-    (lib.mesonEnable "asm" true)
 -  ]
--  ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
--    "-Dtests=disabled"
+-  ++ lib.optionals (!qt5Support) [
+-    "-Dqt5=disabled"
+-  ]
+-  ++ lib.optionals (!qt6Support) [
+-    "-Dqt6=disabled"
+-  ]
+-  ++ lib.optionals (!gtkSupport) [
+-    "-Dgtk3=disabled"
 -  ]
 -  ++ lib.optionals (!enableX11) [
--    "-Dx11=disabled"
--    "-Dxi=disabled"
--    "-Dxshm=disabled"
--    "-Dxvideo=disabled"
+-    "-Dximagesrc=disabled" # Linux-only
 -  ]
--  # TODO How to disable Wayland?
--  ++ lib.optional (!enableGl) "-Dgl=disabled"
--  ++ lib.optional (!enableAlsa) "-Dalsa=disabled"
--  ++ lib.optional (!enableCdparanoia) "-Dcdparanoia=disabled"
--  ++ lib.optional stdenv.hostPlatform.isDarwin "-Ddrm=disabled";
-+        ++ lib.optional enableCocoa "cocoa";
-+    in
+-  ++ lib.optionals (!enableJack) [
+-    "-Djack=disabled"
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
+-    "-Ddv1394=disabled" # Linux only
+-    "-Doss4=disabled" # Linux only
+-    "-Doss=disabled" # Linux only
+-    "-Dpulse=disabled" # TODO check if we can keep this enabled
+-    "-Dv4l2-gudev=disabled" # Linux-only
+-    "-Dv4l2=disabled" # Linux-only
+-  ]
+-  ++ (
+-    if raspiCameraSupport then
+-      [
+-        "-Drpi-lib-dir=${libraspberrypi}/lib"
+-      ]
+-    else
+-      [
+-        "-Drpicamsrc=disabled"
+-      ]
+-  );
++  mesonFlags =
 +    lib.mapAttrsToList lib.mesonEnable {
 +      orc = true;
 +      orc-compiler = true;
 +      nls = true;
 +
-+      glib_debug = false; # cast checks should be disabled on stable releases
-+      examples = false; # requires many dependencies and probably not useful for our users
-+      introspection = withIntrospection;
-+      doc = enableDocumentation;
-+
 +      tests = finalAttrs.finalPackage.doCheck;
 +
-+      libvisual = false;
-+      tremor = false; # unmaintained in nixpkgs, just use regular libvorbis instead
-+      vorbis = true;
++      examples = false; # requires many dependencies and probably not useful for our users
++      glib_debug = false; # cast checks should be disabled on stable releases
++      doc = enableDocumentation;
++      asm = true;
++      qt5 = qt5Support;
++      qt6 = qt6Support;
++      gtk3 = gtkSupport;
++      ximagesrc = enableX11; # Linux-only
++      jack = enableJack;
 +
-+      x11 = enableX11;
-+      xi = enableX11;
-+      xshm = enableX11;
-+      xvideo = enableX11;
++      # Linux only
++      dv1394 = enableFireWire;
++      oss = enableOSS;
++      oss4 = enableOSS;
++      pulse = stdenv.hostPlatform.isLinux; # TODO check if we can keep this enabled
++      v4l2 = stdenv.hostPlatform.isLinux;
++      v4l2-gudev = stdenv.hostPlatform.isLinux;
 +
-+      # TODO How to disable Wayland?
-+      gl = enableGl;
-+      alsa = enableAlsa;
-+      cdparanoia = enableCdparanoia;
-+      drm = !stdenv.hostPlatform.isDarwin;
++      rpicamsrc = raspiCameraSupport;
 +    }
-+    ++ [ (lib.mesonOption "gl_winsys" (lib.concatStringsSep "," enabledGlWinSys)) ];
++    ++ lib.optionals raspiCameraSupport [
++      (lib.mesonOption "rpi-header-dir" "${lib.getDev libraspberrypi}/include")
++      (lib.mesonOption "rpi-lib-dir" "${lib.getLib libraspberrypi}/lib")
++    ];
  
    postPatch = ''
      patchShebangs \
-@@ -194,20 +205,39 @@ stdenv.mkDerivation (finalAttrs: {
-     waylandEnabled = enableWayland;
- 
-     updateScript = directoryListingUpdater { odd-unstable = true; };
--  };
- 
--  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    tests.pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+      versionCheck = true;
-+    };
-+  };
- 
-   meta = {
-     description = "Base GStreamer plug-ins and helper libraries";
-     homepage = "https://gstreamer.freedesktop.org";
-     license = lib.licenses.lgpl2Plus;
--    pkgConfigModules = [
--      "gstreamer-audio-1.0"
--      "gstreamer-base-1.0"
--      "gstreamer-net-1.0"
--      "gstreamer-video-1.0"
--    ];
-+    pkgConfigModules = lib.map (m: "gstreamer-${m}-1.0") (
-+      [
-+        "allocators"
-+        "app"
-+        "audio"
-+        "fft"
-+        "pbutils"
-+        "plugins-base"
-+        "riff"
-+        "rtp"
-+        "rtsp"
-+        "sdp"
-+        "tag"
-+      ]
-+      ++ lib.optionals enableGl [
-+        "gl"
-+        "gl-egl"
-+        "gl-prototypes"
-+      ]
-+      ++ lib.optional (enableGl && enableWayland) "gl-wayland"
-+      ++ lib.optional (enableGl && enableX11) "gl-x11"
-+    );
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ tmarkus ];
+@@ -264,7 +260,7 @@ stdenv.mkDerivation (finalAttrs: {
+     NIX_LDFLAGS =
+       # linking error on Darwin
+       # https://github.com/NixOS/nixpkgs/pull/70690#issuecomment-553694896
+-      "-lncurses";
++      lib.optionalString stdenv.hostPlatform.isDarwin "-lncurses";
    };
+ 
+   # fails 1 tests with "Unexpected critical/warning: g_object_set_is_valid_property: object class 'GstRtpStorage' has no property named ''"
+@@ -273,6 +269,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # must be explicitly set since 5590e365
+   dontWrapQtApps = true;
+ 
++  # Note: gst-plugins-good produces no pkg-config files unless building static libraries
+   preFixup = ''
+     moveToOutput "lib/gstreamer-1.0/pkgconfig" "$dev"
+   '';
