@@ -1,28 +1,36 @@
-From: "Peter Bynum" <pkpbynum@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/38] nixos/doc: add release note for daemonless nix support
-Date: Thu, 06 Aug 2026 19:12:30 +0000
-Message-ID: <549961.patch.e7bcf8e15a92@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/38] qemu: 11.0.2 -> 11.0.3
+Date: Thu, 06 Aug 2026 19:12:31 +0000
+Message-ID: <549961.patch.f5eadaa557e1@nixpkgs.nixlore.dev>
 In-Reply-To: <549961@nixpkgs.nixlore.dev>
 References: <549961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549961/commits/e7bcf8e15a92b006624d4b9af6022a440ade6fa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549961/commits/f5eadaa557e155abf6f66727a6d0f2c2d65044ef
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/qe/qemu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 2e70aad4028b..b303dafdf8e8 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -184,3 +184,5 @@
-   - Please note that Nextcloud prohibits skipping major versions while upgrading. You can upgrade to specific versions by declaring `services.nextcloud.package = pkgs.nextcloud33;`.
+diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
+index 77fbe5ede54a..07d48b46c34c 100644
+--- a/pkgs/by-name/qe/qemu/package.nix
++++ b/pkgs/by-name/qe/qemu/package.nix
+@@ -143,11 +143,11 @@ stdenv.mkDerivation (finalAttrs: {
+     + lib.optionalString nixosTestRunner "-for-vm-tests"
+     + lib.optionalString toolsOnly "-utils"
+     + lib.optionalString userOnly "-user";
+-  version = "11.0.2";
++  version = "11.0.3";
  
- - `trilium-desktop` and `trilium-server` have been updated to 0.104.0. This release includes security hardening fixes that may break functionality. [See upstream release note for details](https://github.com/TriliumNext/Trilium/releases/tag/v0.104.0).
-+
-+- `nix` now supports running in "daemonless" mode by setting `nix.daemon.enable = false`. Under this mode all store operations must go through the [local store type](https://nix.dev/manual/nix/latest/store/types/local-store), which typically requires root permissions.
+   src = fetchurl {
+     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-N0X26oji6H/g3IOLKx1OCncL9I4BodWhhoQqH/92zPU=";
++    hash = "sha256-2l/P/DJ2KCBWi4KO1DCnKIZNNNULbS8wNYWXdgy7BSM=";
+   };
+ 
+   depsBuildBuild = [
