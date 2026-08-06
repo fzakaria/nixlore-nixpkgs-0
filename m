@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.6.4 -> 4.6.5
-Date: Thu, 06 Aug 2026 22:56:28 +0000
-Message-ID: <549895.r4878618218@nixpkgs.nixlore.dev>
-In-Reply-To: <549895@nixpkgs.nixlore.dev>
-References: <549895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitify: 7.0.1 -> 7.2.0
+Date: Thu, 06 Aug 2026 22:57:13 +0000
+Message-ID: <549834.c5209721411@nixpkgs.nixlore.dev>
+In-Reply-To: <549834@nixpkgs.nixlore.dev>
+References: <549834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549895#pullrequestreview-4878618218
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549834#issuecomment-5209721411
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
