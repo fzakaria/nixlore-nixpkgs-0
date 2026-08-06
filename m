@@ -1,15 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-base: build vorbis support with libvorbis instead of tremor
-Date: Thu, 06 Aug 2026 13:35:38 +0000
-Message-ID: <546827.c5205329267@nixpkgs.nixlore.dev>
-In-Reply-To: <546827@nixpkgs.nixlore.dev>
-References: <546827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarr: 4.0.18.2971 -> 4.0.19.2979
+Date: Thu, 06 Aug 2026 13:41:51 +0000
+Message-ID: <546698.c5205416308@nixpkgs.nixlore.dev>
+In-Reply-To: <546698@nixpkgs.nixlore.dev>
+References: <546698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546827#issuecomment-5205329267
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546698#issuecomment-5205416308
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what i can see, the only two remaining users of `tremor` are haskell sdl2-mixer bindings, and cmus (optional, also uses vorbis instead of tremor by default).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546698`
+Commit: `f688bfedb94dd8b1f2df8f38a99f85e6ddf6d5a0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sonarr
