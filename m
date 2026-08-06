@@ -1,17 +1,24 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: add mimetypes
-Date: Thu, 06 Aug 2026 00:21:40 +0000
-Message-ID: <549700.r4869953210@nixpkgs.nixlore.dev>
-In-Reply-To: <549700@nixpkgs.nixlore.dev>
-References: <549700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] glib: 2.88.1 -> 2.88.3
+Date: Thu, 06 Aug 2026 00:23:42 +0000
+Message-ID: <549707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549700#pullrequestreview-4869953210
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549707
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-26.05`, triggered by a label in #543299.
 
-Reviewed-by: yuannan <yuannan@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549707
+base-commit: 33e3b9a634d8bc49017bd281ee76edd6caa17a57
