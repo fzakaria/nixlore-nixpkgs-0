@@ -1,27 +1,30 @@
-From: "magistau" <magistau@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olsak-grid: init
-Date: Thu, 06 Aug 2026 07:50:01 +0000
-Message-ID: <549695.rc3726901580@nixpkgs.nixlore.dev>
-In-Reply-To: <549695.rc3726219827@nixpkgs.nixlore.dev>
-References: <549695@nixpkgs.nixlore.dev> <549695.rc3726219827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zmx: 0.6.0 -> 0.7.0
+Date: Thu, 06 Aug 2026 07:53:21 +0000
+Message-ID: <549665.c5201933056@nixpkgs.nixlore.dev>
+In-Reply-To: <549665@nixpkgs.nixlore.dev>
+References: <549665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549695#discussion_r3726901580
-X-GitHub-Login: magistau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549665#issuecomment-5201933056
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/olsak-grid/package.nix b/pkgs/by-name/ol/olsak-grid/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  fetchzip,
-> +  stdenv,
-> +}:
-> +stdenv.mkDerivation {
-> +  pname = "olsak-grid";
-> +  version = "1.2";
-> +  src = fetchzip {
-> +    url = "https://petr.olsak.net/ftp/olsak/grid/grid.tgz";
+@dwt wants to merge this PR.
 
-The program itself is simple enough, I don't think there's a potential for security issues. The worst that can happen is the program running for a long time because you gave it a particularly complicated puzzle.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dwt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dwt is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
