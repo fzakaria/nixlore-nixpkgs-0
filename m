@@ -1,52 +1,46 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] plover_5: fix missing icons
-Date: Thu, 06 Aug 2026 22:59:26 +0000
-Message-ID: <550030.patch.92a285f1b050@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] plover_4: fix build
+Date: Thu, 06 Aug 2026 22:59:27 +0000
+Message-ID: <550030.patch.a4e153fe1009@nixpkgs.nixlore.dev>
 In-Reply-To: <550030@nixpkgs.nixlore.dev>
 References: <550030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550030/commits/92a285f1b05010eee2bc90db32a53b63824c3fa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550030/commits/a4e153fe10094e83c21c193d69d0b04c3dc83e83
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plover/5.nix | 2 ++
- pkgs/top-level/python-packages.nix           | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/plover/4.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/plover/5.nix b/pkgs/development/python-modules/plover/5.nix
-index f3e628bbb962..8b5dbe59acf4 100644
---- a/pkgs/development/python-modules/plover/5.nix
-+++ b/pkgs/development/python-modules/plover/5.nix
-@@ -27,6 +27,7 @@
+diff --git a/pkgs/development/python-modules/plover/4.nix b/pkgs/development/python-modules/plover/4.nix
+index 2abee7903a86..f70bd0922125 100644
+--- a/pkgs/development/python-modules/plover/4.nix
++++ b/pkgs/development/python-modules/plover/4.nix
+@@ -15,6 +15,7 @@
+   plover-stroke,
+   rtf-tokenize,
+   setuptools,
++  standard-pkg-resources,
+   wcwidth,
    wheel,
    python-xlib,
-   qtbase,
-+  qtsvg,
-   wrapQtAppsHook,
-   hidapi,
-   xkbcommon,
-@@ -127,6 +128,7 @@ buildPythonPackage (finalAttrs: {
- 
-   buildInputs = [
-     qtbase
-+    qtsvg
+@@ -42,6 +43,7 @@ buildPythonPackage (finalAttrs: {
+   build-system = [
+     babel
+     setuptools
++    standard-pkg-resources
+     pyqt5
+     wheel
    ];
- 
-   nativeCheckInputs = [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dd9289d69468..43b938505938 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13450,7 +13450,7 @@ self: super: with self; {
-   };
- 
-   plover_5 = callPackage ../development/python-modules/plover/5.nix {
--    inherit (pkgs.qt6) qtbase wrapQtAppsHook;
-+    inherit (pkgs.qt6) qtbase wrapQtAppsHook qtsvg;
-   };
- 
-   pluggy = callPackage ../development/python-modules/pluggy { };
+@@ -53,6 +55,7 @@ buildPythonPackage (finalAttrs: {
+     plover-stroke
+     rtf-tokenize
+     setuptools
++    standard-pkg-resources
+     wcwidth
+     python-xlib
+   ];
