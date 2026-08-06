@@ -1,47 +1,36 @@
-From: "jamesatjaminit" <jamesatjaminit@users.noreply.github.com>
+From: "James Cook" <james@jaminit.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libreoffice-bin: 26.2.4 -> 26.2.5
-Date: Thu, 06 Aug 2026 18:32:53 +0000
-Message-ID: <549952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice-bin: 26.2.4 -> 26.2.5
+Date: Thu, 06 Aug 2026 18:32:54 +0000
+Message-ID: <549952.patch.3467c8f3e02e@nixpkgs.nixlore.dev>
+In-Reply-To: <549952@nixpkgs.nixlore.dev>
+References: <549952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549952/commits/3467c8f3e02e4d9782be3077a7d81d8acaa75741
 X-GitHub-Login: jamesatjaminit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549952
-base-commit: 5b684d4f291e9d093e0e7486d1c4d270e1a6c7eb
+ pkgs/applications/office/libreoffice/darwin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/libreoffice/darwin/default.nix b/pkgs/applications/office/libreoffice/darwin/default.nix
+index eb613364c8f3..c82c0aa240d1 100644
+--- a/pkgs/applications/office/libreoffice/darwin/default.nix
++++ b/pkgs/applications/office/libreoffice/darwin/default.nix
+@@ -9,11 +9,11 @@
+ let
+   appName = "LibreOffice.app";
+   scriptName = "soffice";
+-  version = "26.2.4";
++  version = "26.2.5";
+ 
+   dist = {
+     url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/aarch64/LibreOffice_${version}_MacOS_aarch64.dmg";
+-    sha256 = "64e0ad05564554eeee639d49b08b20908a38d4722ec95f1620d05c99bcbe9fb1";
++    sha256 = "sha256-yZ+0/ldEN/xMuCCkyhUnG8oyWSCGH3E5hYs21/nfeK0=";
+   };
+ in
+ stdenvNoCC.mkDerivation {
