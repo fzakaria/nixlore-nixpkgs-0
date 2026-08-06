@@ -1,17 +1,29 @@
-From: "idkdontaskm3" <idkdontaskm3@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202608051 -> 0.1.202608061
-Date: Thu, 06 Aug 2026 07:12:30 +0000
-Message-ID: <549780.r4871986020@nixpkgs.nixlore.dev>
-In-Reply-To: <549780@nixpkgs.nixlore.dev>
-References: <549780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeek: 7.2.2 -> 8.2.2
+Date: Thu, 06 Aug 2026 07:13:39 +0000
+Message-ID: <549772.c5201556005@nixpkgs.nixlore.dev>
+In-Reply-To: <549772@nixpkgs.nixlore.dev>
+References: <549772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549780#pullrequestreview-4871986020
-X-GitHub-Login: idkdontaskm3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549772#issuecomment-5201556005
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: idkdontaskm3 <idkdontaskm3@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549772`
+Commit: `0861b2b689b427847085f5e80b6f93df6c6f8caa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.zeek
+- python314Packages.zeek
+- zeek
