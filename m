@@ -1,31 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] esphome: remove my maintainership
-Date: Thu, 06 Aug 2026 00:55:26 +0000
-Message-ID: <549709.patch.562aba6814e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.esp-idf-size: remove my maintainership
+Date: Thu, 06 Aug 2026 00:55:27 +0000
+Message-ID: <549709.patch.e6279fcba5ea@nixpkgs.nixlore.dev>
 In-Reply-To: <549709@nixpkgs.nixlore.dev>
 References: <549709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549709/commits/562aba6814e0857ed4f638db46e353d5ce2cf7bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549709/commits/e6279fcba5ea9d08c176a2dbefd60306908b1ae6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't find the energy to keep maintaining this package.
 ---
- pkgs/by-name/es/esphome/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/esp-idf-size/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index d1639f33c576..119a28bf5c96 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -198,7 +198,6 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-       gpl3Only # The python codebase and all other parts of this codebase
-     ];
-     maintainers = with lib.maintainers; [
--      hexa
-       picnoir
-       thanegill
-       karlbeecken
+diff --git a/pkgs/development/python-modules/esp-idf-size/default.nix b/pkgs/development/python-modules/esp-idf-size/default.nix
+index 12e8bf409b04..1f79e449dca1 100644
+--- a/pkgs/development/python-modules/esp-idf-size/default.nix
++++ b/pkgs/development/python-modules/esp-idf-size/default.nix
+@@ -59,6 +59,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/espressif/esp-idf-size";
+     changelog = "https://github.com/espressif/esp-idf-size/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ hexa ];
++    maintainers = [ ];
+   };
+ }
