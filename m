@@ -1,20 +1,27 @@
-From: "xaltsc" <xaltsc@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomuks-{web,desktop}: synchronize updating gomuks-desktop with gomuks-web
-Date: Wed, 05 Aug 2026 18:49:50 +0000
-Message-ID: <547270.c5195953691@nixpkgs.nixlore.dev>
-In-Reply-To: <547270@nixpkgs.nixlore.dev>
-References: <547270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvim-treesitter/update.py: source from nvim-treesitter derivation
+Date: Thu, 06 Aug 2026 17:08:13 +0000
+Message-ID: <547258.rc3730699189@nixpkgs.nixlore.dev>
+In-Reply-To: <547258.patch.b0d904be601a@nixpkgs.nixlore.dev>
+References: <547258@nixpkgs.nixlore.dev> <547258.patch.b0d904be601a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547270#issuecomment-5195953691
-X-GitHub-Login: xaltsc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547258#discussion_r3730699189
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py b/pkgs/applications/editors/vim/plugins/utils/nvim-treesitter/update.py
+> @@ -95,66 +91,51 @@ def generate_query(lang: str, parser_info: dict | None, queries_set: set[str]):
+> [...]
+> -        log.warning("No GITHUB_TOKEN found. GitHub API requests may be rate-limited.")
+> -
+> -    response = requests.get(NURR_JSON_URL, headers=headers, timeout=30)
+> -    response.raise_for_status()
+> -    data = response.json()
+> +def fetch_pinned_parsers():
+> +    """Fetch the parser information from vimPlugins.nvim-treesitter"""
+> +    parsers_path = Path(os.environ["NVIM_TREESITTER"]) / NVIM_TREESITTER_PARSERS_PATH
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 547270`
-Commit: `964489f4bdb7e9d1b1e6bf0e1e31b228eaf24362`
+Can you please move `os.environ["NVIM_TREESITTER"]` to a constant so it crashes early in case if someone forgot to set it?
