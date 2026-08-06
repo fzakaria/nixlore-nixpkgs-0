@@ -1,37 +1,83 @@
 From: "rorosen" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/rancher: use yaml 1.2 for manifests
-Date: Thu, 06 Aug 2026 19:56:07 +0000
-Message-ID: <549974.patch.24720865f562@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/rancher: enable SSH backdoor in interactive tests
+Date: Thu, 06 Aug 2026 19:56:08 +0000
+Message-ID: <549974.patch.693d541dd664@nixpkgs.nixlore.dev>
 In-Reply-To: <549974@nixpkgs.nixlore.dev>
 References: <549974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549974/commits/24720865f562c4b839e246c1e78df97e157afe96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549974/commits/693d541dd66449bb863ec036961d7442c9ff7555
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://github.com/NixOS/nixpkgs/pull/547212, a YAML directive
-(`%YAML 1.1`) is added to the top of the document. See
-https://yaml.org/spec/1.1/#id895631. This lets the k3s YAML parser fail
-with `did not find expected <document start>`.
-
-This affects only k3s manifests as rke2 manifests use JSON format.
 ---
- nixos/modules/services/cluster/rancher/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/rancher/auto-deploy.nix   | 1 +
+ nixos/tests/rancher/configuration.nix | 2 ++
+ nixos/tests/rancher/etcd.nix          | 1 +
+ nixos/tests/rancher/multi-node.nix    | 1 +
+ nixos/tests/rancher/single-node.nix   | 1 +
+ 5 files changed, 6 insertions(+)
 
-diff --git a/nixos/modules/services/cluster/rancher/default.nix b/nixos/modules/services/cluster/rancher/default.nix
-index a1b59366fabd..c8c09a0b6685 100644
---- a/nixos/modules/services/cluster/rancher/default.nix
-+++ b/nixos/modules/services/cluster/rancher/default.nix
-@@ -29,7 +29,7 @@ let
-       containerdConfigTemplateFile = "/var/lib/rancher/${name}/agent/etc/containerd/config.toml.tmpl";
-       staticContentChartDir = "/var/lib/rancher/${name}/server/static/charts";
+diff --git a/nixos/tests/rancher/auto-deploy.nix b/nixos/tests/rancher/auto-deploy.nix
+index 3da2fa7f1f9a..cbf81ab134cb 100644
+--- a/nixos/tests/rancher/auto-deploy.nix
++++ b/nixos/tests/rancher/auto-deploy.nix
+@@ -104,6 +104,7 @@ let
+ in
+ {
+   name = "${rancherPackage.name}-auto-deploy";
++  interactive.sshBackdoor.enable = true;
  
--      manifestFormat = if jsonManifests then pkgs.formats.json { } else pkgs.formats.yaml { };
-+      manifestFormat = if jsonManifests then pkgs.formats.json { } else pkgs.formats.yaml_1_2 { };
-       # Manifests need a valid suffix to be respected
-       mkManifestTarget =
-         name:
+   nodes.machine =
+     { pkgs, ... }:
+diff --git a/nixos/tests/rancher/configuration.nix b/nixos/tests/rancher/configuration.nix
+index 03f70a345d78..c5b1688a944d 100644
+--- a/nixos/tests/rancher/configuration.nix
++++ b/nixos/tests/rancher/configuration.nix
+@@ -21,6 +21,8 @@ let
+ in
+ {
+   name = "${rancherPackage.name}-configuration";
++  interactive.sshBackdoor.enable = true;
++
+   nodes.machine =
+     { ... }:
+     {
+diff --git a/nixos/tests/rancher/etcd.nix b/nixos/tests/rancher/etcd.nix
+index d3db6530e0fb..01558bf43b1a 100644
+--- a/nixos/tests/rancher/etcd.nix
++++ b/nixos/tests/rancher/etcd.nix
+@@ -13,6 +13,7 @@
+ 
+ {
+   name = "${rancherPackage.name}-etcd";
++  interactive.sshBackdoor.enable = true;
+ 
+   nodes = {
+ 
+diff --git a/nixos/tests/rancher/multi-node.nix b/nixos/tests/rancher/multi-node.nix
+index 6e5584f0cd7a..35f977e19a22 100644
+--- a/nixos/tests/rancher/multi-node.nix
++++ b/nixos/tests/rancher/multi-node.nix
+@@ -68,6 +68,7 @@ let
+ in
+ {
+   name = "${rancherPackage.name}-multi-node";
++  interactive.sshBackdoor.enable = true;
+ 
+   nodes = {
+     server =
+diff --git a/nixos/tests/rancher/single-node.nix b/nixos/tests/rancher/single-node.nix
+index 44009a9b0276..ec8d27bfc4c7 100644
+--- a/nixos/tests/rancher/single-node.nix
++++ b/nixos/tests/rancher/single-node.nix
+@@ -45,6 +45,7 @@ let
+ in
+ {
+   name = "${rancherPackage.name}-single-node";
++  interactive.sshBackdoor.enable = true;
+ 
+   nodes.machine =
+     { config, pkgs, ... }:
