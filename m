@@ -1,17 +1,45 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/sshguard: fix, various improvements, add nixos tests
-Date: Wed, 29 Jul 2026 02:04:00 +0000
-Message-ID: <453278.c5111942555@nixpkgs.nixlore.dev>
-In-Reply-To: <453278@nixpkgs.nixlore.dev>
-References: <453278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cerca: 0-unstable-2025-05-21 -> 0.3.3
+Date: Thu, 06 Aug 2026 08:06:58 +0000
+Message-ID: <453387.r4872433726@nixpkgs.nixlore.dev>
+In-Reply-To: <453387@nixpkgs.nixlore.dev>
+References: <453387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453278#issuecomment-5111942555
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453387#pullrequestreview-4872433726
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Necoro: thank you for testing it out, sorry for the ping after being idle for so long. I've fixed the slice issue, and disabled `PrivateUsers` for `sshguard.service`. However, it would be nice if we could test for this issue in the nftables (I assume this is what you meant by nft) variant of the test.
+Approved.
 
-The nftables test variant passed both before and after the `PrivateUsers` change, and I haven't been able to reproduce your issue. Do you remember roughly how you triggered the netlink error?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 453387`
+Commit: `3f1bdf0771e005e321e517f405b05171730053ac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cerca
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cerca
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cerca
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
