@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] home-assistant.python3Packages.pytest-homeassistant-custom-component: fix e2e tests
-Date: Thu, 06 Aug 2026 18:27:46 +0000
-Message-ID: <549900.closed.1786040866@nixpkgs.nixlore.dev>
+Date: Thu, 06 Aug 2026 18:27:49 +0000
+Message-ID: <549900.reopened.1786040869@nixpkgs.nixlore.dev>
 In-Reply-To: <549900@nixpkgs.nixlore.dev>
 References: <549900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
