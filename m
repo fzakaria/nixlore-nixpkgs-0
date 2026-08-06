@@ -1,202 +1,233 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeek: 7.2.2 -> 8.2.2
-Date: Thu, 06 Aug 2026 06:46:25 +0000
-Message-ID: <549772.patch.a1361388dc3e@nixpkgs.nixlore.dev>
-In-Reply-To: <549772@nixpkgs.nixlore.dev>
-References: <549772@nixpkgs.nixlore.dev>
+Subject: rclone: security issues < 1.75.0
+Date: Thu, 06 Aug 2026 06:49:51 +0000
+Message-ID: <549773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549772/commits/a1361388dc3e57f93125a19e53e60bfee305c3bd
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549773
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses #540321
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2353)
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+## [CVE-2026-71311](https://nvd.nist.gov/vuln/detail/CVE-2026-71311)
+
+**6.4 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
+
+**rclone: FTP Command Arguments Permit CRLF Injection When Custom Encoding Preserves Newlines**
+rclone is a command-line program to sync files and directories to and from different cloud storage providers. Prior to 1.75.0, a valid but nondefault FTP filename encoding in backend/ftp/ftp.go can restore raw CR/LF immediately before an attacker-controlled path is interpolated into the line-oriented FTP control channel, and github.com/jlaffaye/ftp formats the argument through textproto.Conn.Cmd without rejecting CR or LF, allowing a filename such as victim CRLF DELE other-secret CRLF NOOP to inject an independent authenticated FTP command when the victim copies or syncs to a more-privileged FTP destination. This issue is fixed in 1.75.0.
+
+### References
+
+- [https://github.com/rclone/rclone/security/advisories/GHSA-8c48-q9wj-3w37](https://github.com/rclone/rclone/security/advisories/GHSA-8c48-q9wj-3w37) (`x_refsource_CONFIRM`)
+- [https://github.com/rclone/rclone/commit/1df2b70753286c1dfe8366078cbedfdf7f96472c](https://github.com/rclone/rclone/commit/1df2b70753286c1dfe8366078cbedfdf7f96472c) (`x_refsource_MISC`)
+- [https://github.com/rclone/rclone/releases/tag/v1.75.0](https://github.com/rclone/rclone/releases/tag/v1.75.0) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `rclone` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rclone+in%3Atitle+-%3E+in%3Atitle))
+  - 1.74.3@nixos-26.05
+  - 1.74.3@nixos-unstable
+- `librclone` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+librclone+in%3Atitle+-%3E+in%3Atitle))
+  - 1.74.3@nixos-26.05
+  - 1.74.3@nixos-unstable
+
+## [CVE-2026-71310](https://nvd.nist.gov/vuln/detail/CVE-2026-71310)
+
+**5.9 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
+
+**rclone: Unbounded HTTP CONNECT Response Headers Can Exhaust rclone Memory**
+rclone is a command-line program to sync files and directories to and from different cloud storage providers. Prior to 1.75.0, the shared HTTP CONNECT helper in lib/proxy/http.go parses proxy CONNECT responses with http.ReadResponse over an unrestricted buffered reader, allowing a malicious or compromised configured proxy, or an active on-path actor controlling a plaintext HTTP proxy hop, to send oversized headers that grow memory until the rclone process fails. The affected helper is used by FTP and SFTP proxy connections, and SFTP reaches the parser before SSH server authentication, so target host key validation does not constrain a malicious proxy. This issue is fixed in 1.75.0.
+
+### References
+
+- [https://github.com/rclone/rclone/security/advisories/GHSA-xhf4-832v-7xcr](https://github.com/rclone/rclone/security/advisories/GHSA-xhf4-832v-7xcr) (`x_refsource_CONFIRM`)
+- [https://github.com/rclone/rclone/commit/21d8cd3b92cd81d987f485051d454ea675d91a2b](https://github.com/rclone/rclone/commit/21d8cd3b92cd81d987f485051d454ea675d91a2b) (`x_refsource_MISC`)
+- [https://github.com/rclone/rclone/releases/tag/v1.75.0](https://github.com/rclone/rclone/releases/tag/v1.75.0) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `rclone` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rclone+in%3Atitle+-%3E+in%3Atitle))
+  - 1.74.3@nixos-26.05
+  - 1.74.3@nixos-unstable
+- `librclone` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+librclone+in%3Atitle+-%3E+in%3Atitle))
+  - 1.74.3@nixos-26.05
+  - 1.74.3@nixos-unstable
+
+## [CVE-2026-71312](https://nvd.nist.gov/vuln/detail/CVE-2026-71312)
+
+**8.0 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
+
+**rclone: PowerShell Smart-Quote Filename Injection Enables SFTP Server-Side Command Execution**
+rclone is a command-line program to sync files and directories to and from different cloud storage providers. Prior to v1.75.0, rclone interpolates remote SFTP paths into PowerShell hash commands in backend/sftp/sftp.go, and quoteOrEscapeShellPath escapes only ASCII apostrophe even though PowerShell treats U+2018, U+2019, U+201A, and U+201B as single-quote delimiters, allowing an attacker-controlled filename to terminate the intended path literal and append PowerShell statements that execute as the victim SSH account when server-side hashing is invoked. This issue is fixed in v1.75.0.
+
+### References
+
+- [https://github.com/rclone/rclone/security/advisories/GHSA-2m8m-jhrm-w6j2](https://github.com/rclone/rclone/security/advisories/GHSA-2m8m-jhrm-w6j2) (`x_refsource_CONFIRM`)
+- [https://github.com/rclone/rclone/commit/e122fba1a57641b63a580aa26c026903a84e2e88](https://github.com/rclone/rclone/commit/e122fba1a57641b63a580aa26c026903a84e2e88) (`x_refsource_MISC`)
+- [https://github.com/rclone/rclone/releases/tag/v1.75.0](https://github.com/rclone/rclone/releases/tag/v1.75.0) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `rclone` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rclone+in%3Atitle+-%3E+in%3Atitle))
+  - 1.74.3@nixos-26.05
+  - 1.74.3@nixos-unstable
+- `librclone` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+librclone+in%3Atitle+-%3E+in%3Atitle))
+  - 1.74.3@nixos-26.05
+  - 1.74.3@nixos-unstable
+
+## [CVE-2026-71309](https://nvd.nist.gov/vuln/detail/CVE-2026-71309)
+
+**8.6 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**rclone: Incomplete path validation allows backend root escape in serve restic**
+rclone is a command-line program to sync files and directories to and from different cloud storage providers. From 1.40.0 until 1.75.0, rclone serve restic does not correctly reject URL paths beginning with ../ in cmd/serve/restic/restic.go WithRemote, which accepts a leading parent path and passes it to GET, HEAD, POST, and DELETE handlers for configured backends including WebDAV, FTP, HTTP, Memory, and SFTP. An attacker who can access the REST endpoint may read, create, overwrite, or delete objects outside the path configured by the operator when the operator publishes a backend subdirectory and the backend credential can access parent or sibling objects. This issue is fixed in 1.75.0.
+
+### References
+
+- [https://github.com/rclone/rclone/security/advisories/GHSA-45pq-889g-fcgh](https://github.com/rclone/rclone/security/advisories/GHSA-45pq-889g-fcgh) (`x_refsource_CONFIRM`)
+- [https://github.com/rclone/rclone/commit/cc5a189f00efe68ed0ddb32d3237b42549a9f264](https://github.com/rclone/rclone/commit/cc5a189f00efe68ed0ddb32d3237b42549a9f264) (`x_refsource_MISC`)
+- [https://github.com/rclone/rclone/releases/tag/v1.75.0](https://github.com/rclone/rclone/releases/tag/v1.75.0) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `rclone` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rclone+in%3Atitle+-%3E+in%3Atitle))
+  - 1.74.3@nixos-26.05
+  - 1.74.3@nixos-unstable
+- `librclone` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+librclone+in%3Atitle+-%3E+in%3Atitle))
+  - 1.74.3@nixos-26.05
+  - 1.74.3@nixos-unstable
+
+## [CVE-2026-71313](https://nvd.nist.gov/vuln/detail/CVE-2026-71313)
+
+**6.9 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:N/I:H/A:L
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): None (N)
+- Integrity (I): High (H)
+- Availability (A): Low (L)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): Low (L)
+
+**rclone: Local Encoding Path Traversal**
+rclone is a command-line program to sync files and directories to and from different cloud storage providers. From v1.51.0 until v1.75.0, the local backend in backend/local/local.go relies on the configurable filename encoder to prevent remote filename data from becoming operating-system path syntax, so a local destination using Slash, None, Raw, or on Windows an encoding that preserves backslash can decode a standard-encoded fullwidth dot-dot component or native backslash form into an actual parent-directory component before filepath.Join resolves it outside the configured local root, allowing an attacker-controlled source object to create or overwrite files outside the selected destination directory as the rclone process. This issue is fixed in v1.75.0.
+
+### References
+
+- [https://github.com/rclone/rclone/security/advisories/GHSA-7p4m-qxvv-g567](https://github.com/rclone/rclone/security/advisories/GHSA-7p4m-qxvv-g567) (`x_refsource_CONFIRM`)
+- [https://github.com/rclone/rclone/commit/6a69713864b1d8f6edbc03d8af735f9624576d6e](https://github.com/rclone/rclone/commit/6a69713864b1d8f6edbc03d8af735f9624576d6e) (`x_refsource_MISC`)
+- [https://github.com/rclone/rclone/releases/tag/v1.75.0](https://github.com/rclone/rclone/releases/tag/v1.75.0) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `rclone` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rclone+in%3Atitle+-%3E+in%3Atitle))
+  - 1.74.3@nixos-26.05
+  - 1.74.3@nixos-unstable
+- `librclone` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+librclone+in%3Atitle+-%3E+in%3Atitle))
+  - 1.74.3@nixos-26.05
+  - 1.74.3@nixos-unstable
+Affected package maintainers: cc @SuperSandro2000, @dotlambda
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
 ---
- pkgs/by-name/ze/zeek/broker/default.nix     | 37 ++++++++++-----------
- pkgs/by-name/ze/zeek/fix-installation.patch | 21 ++++++++++++
- pkgs/by-name/ze/zeek/package.nix            | 14 ++++++--
- 3 files changed, 51 insertions(+), 21 deletions(-)
-
-diff --git a/pkgs/by-name/ze/zeek/broker/default.nix b/pkgs/by-name/ze/zeek/broker/default.nix
-index 13318d1577e2..0231b549e3eb 100644
---- a/pkgs/by-name/ze/zeek/broker/default.nix
-+++ b/pkgs/by-name/ze/zeek/broker/default.nix
-@@ -12,22 +12,22 @@ let
-   src-cmake = fetchFromGitHub {
-     owner = "zeek";
-     repo = "cmake";
--    rev = "fd0696f9077933660f7da5f81978e86b3e967647";
--    hash = "sha256-21wZVwoOB05l/WX/VrVbSx+lFKFQ9MHWjQQD4weavFs=";
--  };
--  src-3rdparty = fetchFromGitHub {
--    owner = "zeek";
--    repo = "zeek-3rdparty";
--    rev = "a6cc3c7603bb535cf3bec7442140e7126e0577a8";
--    hash = "sha256-yzhuTam9zOQ3MP7fk+ACN5P5tHtHXWbyQP73DwISIv8=";
-+    rev = "a1482b8f9829cea870b4db75c085de1249e11bcb";
-+    hash = "sha256-kFkLig0g/sBKRg8EnfUldj9R7qX6V+c8Ap98p0YBsIw=";
-   };
-+  prometheus-cpp' = prometheus-cpp.overrideAttrs (old: {
-+    # Zeek expects Broker to include prometheus-cpp symbols rather than link them dynamically.
-+    cmakeFlags = builtins.filter (flag: flag != "-DBUILD_SHARED_LIBS=ON") old.cmakeFlags ++ [
-+      "-DBUILD_SHARED_LIBS=OFF"
-+    ];
-+  });
-   caf' = caf.overrideAttrs (old: {
--    version = "unstable-2024-09-14-zeek";
-+    version = "unstable-2025-07-23-zeek";
-     src = fetchFromGitHub {
-       owner = "zeek";
-       repo = "actor-framework";
--      rev = "10afbbc5ee40263b258b7cf3f0e5abb436f79e89";
--      hash = "sha256-R22eKAFNP2VVA4eL6ycN6aHM0NgDHVll9aFNmOQ/pDc=";
-+      rev = "4aa660d003d8bbb922a33fb7a31f80d9d3271262";
-+      hash = "sha256-OlrW+gk/oLEEIWRSugI1DqRJ+KYF4ZJxHVWKXWllGjU=";
-     };
-     cmakeFlags = old.cmakeFlags ++ [
-       "-DCAF_ENABLE_TESTING=OFF"
-@@ -37,7 +37,7 @@ let
- in
- stdenv.mkDerivation {
-   pname = "zeek-broker";
--  version = "2.6.0-unstable-2025-04-23";
-+  version = "2.8.0-unstable-2026-08-11";
-   outputs = [
-     "out"
-     "py"
-@@ -48,13 +48,13 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "zeek";
-     repo = "broker";
--    rev = "5b6cbb8c2d9124aa1fb0bea5799433138dc64cf9";
--    hash = "sha256-L6Z+ltX3tJEwZ05zEftrJlOhwbhs06MY9cEJDM2kcck=";
-+    rev = "fdca6b8ef4b95ec6518a32db46503c28cc812be4";
-+    hash = "sha256-GuqmbFCIeS9maW9cy+dIMqwOTTiQIKJX1nVQoAIxDpA=";
-   };
-   postUnpack = ''
--    rmdir $sourceRoot/cmake $sourceRoot/3rdparty
-+    rmdir $sourceRoot/cmake $sourceRoot/caf
-     ln -s ${src-cmake} ''${sourceRoot}/cmake
--    ln -s ${src-3rdparty} ''${sourceRoot}/3rdparty
-+    ln -s ${caf'.src} ''${sourceRoot}/caf
- 
-     # Refuses to build the bindings unless this file is present, but never
-     # actually uses it.
-@@ -71,7 +71,7 @@ stdenv.mkDerivation {
-   ];
-   buildInputs = [
-     openssl
--    prometheus-cpp
-+    prometheus-cpp'
-     python3.pkgs.pybind11
-   ];
-   propagatedBuildInputs = [ caf' ];
-@@ -80,12 +80,11 @@ stdenv.mkDerivation {
-     "-DCAF_ROOT=${caf'}"
-     "-DENABLE_STATIC_ONLY:BOOL=${if stdenv.hostPlatform.isStatic then "ON" else "OFF"}"
-     "-DPY_MOD_INSTALL_DIR=${placeholder "py"}/${python3.sitePackages}/"
--    "-Dprometheus-cpp_ROOT=${lib.getDev prometheus-cpp}"
-+    "-Dprometheus-cpp_ROOT=${lib.getDev prometheus-cpp'}"
-   ];
- 
-   meta = {
-     description = "Zeek's Messaging Library";
--    mainProgram = "broker-benchmark";
-     homepage = "https://github.com/zeek/broker";
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.unix;
-diff --git a/pkgs/by-name/ze/zeek/fix-installation.patch b/pkgs/by-name/ze/zeek/fix-installation.patch
-index 7a1d98c818c3..9ccec23d7107 100644
---- a/pkgs/by-name/ze/zeek/fix-installation.patch
-+++ b/pkgs/by-name/ze/zeek/fix-installation.patch
-@@ -80,3 +80,24 @@ index 1ebe7c2..1435509 100644
-  
-  # A couple of configuration options that are needed are placed in here.
-  configure_file(etc/zeekctl.cfg.in
-+diff --git a/tools/systemd-generator/CMakeLists.txt b/tools/systemd-generator/CMakeLists.txt
-+index 0e6a46f..031eb1f 100644
-+--- a/tools/systemd-generator/CMakeLists.txt
-++++ b/tools/systemd-generator/CMakeLists.txt
-+@@ -14,6 +14,6 @@ if (NOT is_subproject)
-+     set(_default_config_file "/usr/local/zeek/etc/zeek/zeek.conf")
-+     set(_default_base_dir "/usr/local/zeek/")
-+ else ()
-+-    set(_default_config_file "${ZEEK_ETC_INSTALL_DIR}/zeek/zeek.conf")
-++    set(_default_config_file "${ZEEK_ETC_INSTALL_DIR}/zeek.conf")
-+     set(_default_base_dir "${CMAKE_INSTALL_PREFIX}")
-+ endif ()
-+@@ -49,7 +49,7 @@ if (ENABLE_ZEEK_SYSTEMD_GENERATOR)
-+     if (is_subproject)
-+         # Install a default configuration at <PREFXI>etc/default/zeek
-+         include(InstallPackageConfigFile)
-+         InstallPackageConfigFile(${CMAKE_CURRENT_SOURCE_DIR}/etc/zeek/zeek.conf
-+-                                 ${ZEEK_ETC_INSTALL_DIR}/zeek zeek.conf)
-++                                 ${CMAKE_INSTALL_PREFIX}/etc/zeek zeek.conf)
-+     endif ()
-+ endif ()
-diff --git a/pkgs/by-name/ze/zeek/package.nix b/pkgs/by-name/ze/zeek/package.nix
-index 8a1c77247324..0f878ee35d57 100644
---- a/pkgs/by-name/ze/zeek/package.nix
-+++ b/pkgs/by-name/ze/zeek/package.nix
-@@ -4,6 +4,7 @@
-   callPackage,
-   fetchurl,
-   cmake,
-+  civetweb,
-   flex,
-   bison,
-   openssl,
-@@ -19,6 +20,7 @@
-   gettext,
-   coreutils,
-   ncurses,
-+  zeromq,
- }:
- 
- let
-@@ -30,11 +32,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zeek";
--  version = "7.2.2";
-+  version = "8.2.2";
- 
-   src = fetchurl {
-     url = "https://download.zeek.org/zeek-${finalAttrs.version}.tar.gz";
--    hash = "sha256-Kx3ySPlBmaFoThxGDWTPHF5J10ccK1YvlCrF++mAWJM=";
-+    hash = "sha256-o7bWDva+w+sSgY/jLK7HB/m21jBT6u7pQuTsmvZNhiw=";
-   };
- 
-   strictDeps = true;
-@@ -54,12 +56,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     broker
-+    civetweb
-     curl
-     gperftools
-     libmaxminddb
-     libpcap
-     ncurses
-     openssl
-+    zeromq
-     zlib
-     python
-   ]
-@@ -73,6 +77,12 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     patchShebangs ./ci/collect-repo-info.py
-     patchShebangs ./auxil/spicy/scripts
-+
-+    # Broker statically includes prometheus-cpp, but uses nixpkgs' shared civetweb.
-+    substituteInPlace cmake/FindPrometheusCpp.cmake \
-+      --replace-fail \
-+        '#set(zeekdeps ''${zeekdeps} prometheus-cpp::core prometheus-cpp::pull)' \
-+        $'find_package(civetweb CONFIG REQUIRED)\nset(zeekdeps ''${zeekdeps} civetweb::civetweb-cpp)'
-   '';
- 
-   cmakeFlags = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/549773
