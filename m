@@ -1,46 +1,17 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plover_4: fix build
-Date: Thu, 06 Aug 2026 22:59:27 +0000
-Message-ID: <550030.patch.a4e153fe1009@nixpkgs.nixlore.dev>
-In-Reply-To: <550030@nixpkgs.nixlore.dev>
-References: <550030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libmysofa: 1.3.4 -> 1.3.5, adopt
+Date: Thu, 06 Aug 2026 23:06:51 +0000
+Message-ID: <550021.r4878652746@nixpkgs.nixlore.dev>
+In-Reply-To: <550021@nixpkgs.nixlore.dev>
+References: <550021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550030/commits/a4e153fe10094e83c21c193d69d0b04c3dc83e83
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550021#pullrequestreview-4878652746
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plover/4.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/python-modules/plover/4.nix b/pkgs/development/python-modules/plover/4.nix
-index 2abee7903a86..f70bd0922125 100644
---- a/pkgs/development/python-modules/plover/4.nix
-+++ b/pkgs/development/python-modules/plover/4.nix
-@@ -15,6 +15,7 @@
-   plover-stroke,
-   rtf-tokenize,
-   setuptools,
-+  standard-pkg-resources,
-   wcwidth,
-   wheel,
-   python-xlib,
-@@ -42,6 +43,7 @@ buildPythonPackage (finalAttrs: {
-   build-system = [
-     babel
-     setuptools
-+    standard-pkg-resources
-     pyqt5
-     wheel
-   ];
-@@ -53,6 +55,7 @@ buildPythonPackage (finalAttrs: {
-     plover-stroke
-     rtf-tokenize
-     setuptools
-+    standard-pkg-resources
-     wcwidth
-     python-xlib
-   ];
+The PR's base branch is set to `master`, but this PR causes 5000 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
