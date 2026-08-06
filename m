@@ -1,55 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 13.1.1 -> 13.1.2
-Date: Thu, 06 Aug 2026 15:37:23 +0000
-Message-ID: <549911.patch.367b7eb97952@nixpkgs.nixlore.dev>
-In-Reply-To: <549911@nixpkgs.nixlore.dev>
-References: <549911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.sslib: migrate to pyproject
+Date: Thu, 06 Aug 2026 15:37:42 +0000
+Message-ID: <549912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549911/commits/367b7eb97952083dd32f10c5042c89fd7e2f7cd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549912
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+- #515974 (Part Of)
 
-diff --git a/pkgs/by-name/gr/grafana/package.nix b/pkgs/by-name/gr/grafana/package.nix
-index ff6b81a67b75..f01f6b14b139 100644
---- a/pkgs/by-name/gr/grafana/package.nix
-+++ b/pkgs/by-name/gr/grafana/package.nix
-@@ -21,7 +21,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grafana";
--  version = "13.1.1";
-+  version = "13.1.2";
- 
-   subPackages = [
-     "pkg/cmd/grafana"
-@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
-     owner = "grafana";
-     repo = "grafana";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-e5Potkxm4VB1nUFyvByamsSkWAKMTMzpHIzrKSeRRM4=";
-+    hash = "sha256-SClmU2cjp2bxLBsFUToe9O+VU4pbv9zeIYgn2QrdB30=";
-   };
- 
-   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
-@@ -49,12 +49,12 @@ buildGoModule (finalAttrs: {
-   # Since this is not a dependency attribute the buildPackages has to be specified.
-   offlineCache = buildPackages.yarn-berry_4-fetcher.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes;
--    hash = "sha256-c/gCHjwfItp4h+CHa5CPKHhe8/hiqF9MNFin/hK8GmQ=";
-+    hash = "sha256-Kg+JJFtrggIeId7bD3sz0UEHI9DzUIZ0zZBn05YgA8I=";
-   };
- 
-   disallowedRequisites = [ finalAttrs.offlineCache ];
- 
--  vendorHash = "sha256-tlXBxcXt472A7PHurrbvW/SRlQmum8PUUlkmu5q2Y7Q=";
-+  vendorHash = "sha256-OrjNdnDB1lfiig14Ojg24zXa/gOilfZWY4j9hpBZAoQ=";
- 
-   # Grafana seems to just set it to the latest version available
-   # nowadays.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549912
+base-commit: b09b62a081a8748ca342c1da604fb4980d9ca371
