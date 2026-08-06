@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "magistau" <magistau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 26.1.6 -> 26.2.0
-Date: Thu, 06 Aug 2026 04:52:14 +0000
-Message-ID: <549744.merged.1785991934@nixpkgs.nixlore.dev>
-In-Reply-To: <549744@nixpkgs.nixlore.dev>
-References: <549744@nixpkgs.nixlore.dev>
+Subject: Re: srcOnly: generous permissions on `$out`
+Date: Thu, 06 Aug 2026 04:56:46 +0000
+Message-ID: <549745.c5200550985@nixpkgs.nixlore.dev>
+In-Reply-To: <549745@nixpkgs.nixlore.dev>
+References: <549745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549744
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549745#issuecomment-5200550985
+X-GitHub-Login: magistau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a074fa9a1cc14efea8cc71fb08a71aacdfb91757.
+This could as well be an issue with `unzip`, since a potential attacker could just as well modify files before they are copied when they're still writable by world. Maybe `stdenv` should set `umask 755`?
