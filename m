@@ -1,15 +1,15 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastmail-desktop: 1.4.0 -> 1.5.1
-Date: Thu, 06 Aug 2026 14:13:55 +0000
-Message-ID: <547974.c5205845831@nixpkgs.nixlore.dev>
-In-Reply-To: <547974@nixpkgs.nixlore.dev>
-References: <547974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.9.37 -> 1.10.18
+Date: Thu, 06 Aug 2026 21:35:52 +0000
+Message-ID: <547564.c5209280591@nixpkgs.nixlore.dev>
+In-Reply-To: <547564@nixpkgs.nixlore.dev>
+References: <547564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547974#issuecomment-5205845831
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547564#issuecomment-5209280591
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nirvdrum mind submitting a new one? I'm in favor of this vs #544808
+related: https://github.com/NixOS/nixpkgs/pull/549623
