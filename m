@@ -1,15 +1,51 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/38] qemu: 11.0.2 -> 11.0.3 (#548155)
-Date: Thu, 06 Aug 2026 19:12:37 +0000
-Message-ID: <549961.patch.216d1f302a8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/38] ty: 0.0.65 -> 0.0.66
+Date: Thu, 06 Aug 2026 19:12:38 +0000
+Message-ID: <549961.patch.652922aa1e4f@nixpkgs.nixlore.dev>
 In-Reply-To: <549961@nixpkgs.nixlore.dev>
 References: <549961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549961/commits/216d1f302a8aa488f9375a50b65f836cbb2deaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549961/commits/652922aa1e4ff9864e234087c38c90eb201dca68
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 216d1f302a8aa488f9375a50b65f836cbb2deaed is a merge and has no patch of its own.]
+Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.66
+Diff: https://github.com/astral-sh/ty/compare/0.0.65...0.0.66
+---
+ pkgs/by-name/ty/ty/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index 48002ef11e0b..c39f2cb62b49 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -17,7 +17,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ty";
+-  version = "0.0.65";
++  version = "0.0.66";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "ty";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-+P0mtnz/syeLk7E6GI5OdocjthDtrdMdCc0BrW+C8UQ=";
++    hash = "sha256-WYsm5/fujIE7DqZF70m51PvDiDi8EwQ+Q9Yi6ZQEJRU=";
+   };
+ 
+   # For Darwin platforms, remove the integration test for file notifications,
+@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoBuildFlags = [ "--package=ty" ];
+ 
+-  cargoHash = "sha256-dAfb5lDt5v7tuqJGbey1mRrLL+zI7eb8GH1DUAtaaT4=";
++  cargoHash = "sha256-uAyU4WgXVs4CEyNRS6fWPXOFZBKxV5FiF1x28DOuyMA=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = [ rust-jemalloc-sys ];
