@@ -1,27 +1,20 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
-Date: Thu, 06 Aug 2026 09:22:08 +0000
-Message-ID: <548689.rc3727512487@nixpkgs.nixlore.dev>
-In-Reply-To: <548689.rc3701790133@nixpkgs.nixlore.dev>
-References: <548689@nixpkgs.nixlore.dev> <548689.rc3701790133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renovate: 43.214.1 -> 44.13.1
+Date: Thu, 06 Aug 2026 09:24:10 +0000
+Message-ID: <549005.r4873061579@nixpkgs.nixlore.dev>
+In-Reply-To: <549005@nixpkgs.nixlore.dev>
+References: <549005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#discussion_r3727512487
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549005#pullrequestreview-4873061579
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
-> @@ -72,177 +17,262 @@ in
-> [...]
-> +            static-source.enable = lib.mkOption {
-> +              type = lib.types.bool;
-> +              default = cfg.staticLocation != null;
-> +              defaultText = lib.literalExpression "config.geoclue2.staticLocation != null";
-> +              description = ''
-> +                Enable the static source.  If you make use of this source, you
-> +                probably should disable other location sources so they won't
-> +                override the configured static location.
+Approved.
 
-I think its fine, just not sure about changing previous defaults, `staticLocation` needs to have `default = null` to work properly though
+I updated the comment (which was stale already before).
+Thank you for doing the update, and nice that pnpm prune seems to work now!
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
