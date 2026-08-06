@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.browser-mod: 3.1.0 -> 3.2.0
-Date: Thu, 06 Aug 2026 23:48:13 +0000
-Message-ID: <549777.merged.1786060093@nixpkgs.nixlore.dev>
-In-Reply-To: <549777@nixpkgs.nixlore.dev>
-References: <549777@nixpkgs.nixlore.dev>
+Subject: Re: Issue with merge queue ?
+Date: Thu, 06 Aug 2026 23:48:53 +0000
+Message-ID: <549986.c5210054534@nixpkgs.nixlore.dev>
+In-Reply-To: <549986@nixpkgs.nixlore.dev>
+References: <549986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549777
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549986#issuecomment-5210054534
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d89227b12039479d3d9bc201f2311fc306007a10.
+It's clearing up now. Closing.
+
+https://github.com/user-attachments/assets/6792a0bf-43bd-40fb-9ec6-608d6e7946b5
+
+(Source: https://github.com/NixOS/nixpkgs/activity?ref=master)
