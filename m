@@ -1,39 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "noradtux" <noradtux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ossapi: 5.3.5 -> 5.3.6
-Date: Thu, 06 Aug 2026 17:13:07 +0000
-Message-ID: <549937.patch.292a9542e5a9@nixpkgs.nixlore.dev>
-In-Reply-To: <549937@nixpkgs.nixlore.dev>
-References: <549937@nixpkgs.nixlore.dev>
+Subject: Bad hash for uppush on nextcloud_34
+Date: Thu, 06 Aug 2026 17:18:42 +0000
+Message-ID: <549938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549937/commits/292a9542e5a90a0619adc414b68ea671c88e36d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549938
+X-GitHub-Login: noradtux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ossapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The hash for  uppush as defined in
+https://github.com/NixOS/nixpkgs/blob/b7c2ada94fe99c15b0dbcf4d11fd7850b957a436/pkgs/servers/nextcloud/packages/34.json#L483
+does not match. I get "sha256-SRRFA1nQk0OsCm+FEaEN32bDTNCbcKyM0ZOhy5yXUEc=". Was the file modified or is the hash wrong?
 
-diff --git a/pkgs/development/python-modules/ossapi/default.nix b/pkgs/development/python-modules/ossapi/default.nix
-index 5f9246e723c4..32723de1f8af 100644
---- a/pkgs/development/python-modules/ossapi/default.nix
-+++ b/pkgs/development/python-modules/ossapi/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ossapi";
--  version = "5.3.5";
-+  version = "5.3.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Liam-DeVoe";
-     repo = "ossapi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gkees4d12vCfx5KGNKm9NjW5XmRw+xJy2RISMOKzG+s=";
-+    hash = "sha256-XppjM3WNdu4r3K0oARk/krPfPMiiCxwz2CYRCx8LphA=";
-   };
- 
-   build-system = [ setuptools ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/549938
