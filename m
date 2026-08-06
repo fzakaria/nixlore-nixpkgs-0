@@ -1,19 +1,15 @@
-From: "utopiatopia" <utopiatopia@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frei0r & gavl: fix build failures with cuda and darwin
-Date: Thu, 06 Aug 2026 13:29:35 +0000
-Message-ID: <549747.r4875101943@nixpkgs.nixlore.dev>
-In-Reply-To: <549747@nixpkgs.nixlore.dev>
-References: <549747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: drop whispersofthedawn as maintainer
+Date: Thu, 06 Aug 2026 13:31:22 +0000
+Message-ID: <549725.merged.1786023082@nixpkgs.nixlore.dev>
+In-Reply-To: <549725@nixpkgs.nixlore.dev>
+References: <549725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549747#pullrequestreview-4875101943
-X-GitHub-Login: utopiatopia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549725
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built with CUDA, LGTM
-
-Reviewed-by: utopiatopia <utopiatopia@users.noreply.github.com>
+Merged into master as b809051b30d4402692a8c6712cf578f9167f3baa.
