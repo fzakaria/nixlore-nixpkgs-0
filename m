@@ -1,49 +1,52 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multimon-ng: 1.4.1 -> 1.6.0
-Date: Thu, 06 Aug 2026 13:20:59 +0000
-Message-ID: <549875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multimon-ng: 1.4.1 -> 1.6.0
+Date: Thu, 06 Aug 2026 13:21:00 +0000
+Message-ID: <549875.patch.77e5761c3fd5@nixpkgs.nixlore.dev>
+In-Reply-To: <549875@nixpkgs.nixlore.dev>
+References: <549875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549875/commits/77e5761c3fd5b6bcfded580659f34f3e365e4bcd
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/EliasOenal/multimon-ng/releases
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549875
-base-commit: 71651ac56b73b99a3c9fb758c98978f3a5e0840f
+ pkgs/by-name/mu/multimon-ng/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/mu/multimon-ng/package.nix b/pkgs/by-name/mu/multimon-ng/package.nix
+index 0aa1fa6efe24..e7f63ecd107a 100644
+--- a/pkgs/by-name/mu/multimon-ng/package.nix
++++ b/pkgs/by-name/mu/multimon-ng/package.nix
+@@ -7,27 +7,19 @@
+   libx11,
+   makeWrapper,
+   sox,
+-  fetchpatch,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "multimon-ng";
+-  version = "1.4.1";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "EliasOenal";
+     repo = "multimon-ng";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-/2NHUlAojDamNq/EVs8hoBYVikPLAFFFu/2syG4Xo4U=";
++    sha256 = "sha256-elDyVU95rNt0b698qmzmkiD4JG2Jt5+gMW31BlQO7Vo=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/EliasOenal/multimon-ng/commit/1c111e83053e9e78ba568463cc015edadf77ed5f.diff";
+-      hash = "sha256-gW9ihUn3rZcyurbu7+IhkWSotqWlJsHdeFHu12oVld4=";
+-    })
+-  ];
+-
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     libpulseaudio
+     libx11
