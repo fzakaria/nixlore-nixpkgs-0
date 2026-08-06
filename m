@@ -1,15 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
-Date: Thu, 06 Aug 2026 12:34:44 +0000
-Message-ID: <548837.c5204690379@nixpkgs.nixlore.dev>
-In-Reply-To: <548837@nixpkgs.nixlore.dev>
-References: <548837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lux-cli: 0.39.7 -> 0.40.1
+Date: Thu, 06 Aug 2026 13:36:00 +0000
+Message-ID: <548977.r4875167307@nixpkgs.nixlore.dev>
+In-Reply-To: <548977@nixpkgs.nixlore.dev>
+References: <548977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#issuecomment-5204690379
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548977#pullrequestreview-4875167307
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tracking https://github.com/ngi-nix/projects/issues/147
+Approved.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
