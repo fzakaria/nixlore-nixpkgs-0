@@ -1,44 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qsv: 21.1.0 -> 22.0.0
-Date: Thu, 06 Aug 2026 14:31:06 +0000
-Message-ID: <549893.patch.30ff43076490@nixpkgs.nixlore.dev>
-In-Reply-To: <549893@nixpkgs.nixlore.dev>
-References: <549893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libation: 13.7.0 -> 13.7.5
+Date: Thu, 06 Aug 2026 14:32:46 +0000
+Message-ID: <549894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549893/commits/30ff4307649006a2cee5444de77672c0fd4a8b90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549894
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qs/qsv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+changelog: https://github.com/rmcrackan/Libation/releases/tag/v13.7.5
 
-diff --git a/pkgs/by-name/qs/qsv/package.nix b/pkgs/by-name/qs/qsv/package.nix
-index f449260a4b37..fcdbfb398ee6 100644
---- a/pkgs/by-name/qs/qsv/package.nix
-+++ b/pkgs/by-name/qs/qsv/package.nix
-@@ -33,7 +33,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "qsv";
--  version = "21.1.0";
-+  version = "22.0.0";
- 
-   inherit buildFeatures;
- 
-@@ -41,10 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dathere";
-     repo = "qsv";
-     rev = finalAttrs.version;
--    hash = "sha256-Qfrt0HA9VqHE7RpqOZ1XZ7MZ9xoLaTccAgfxOOezSMs=";
-+    hash = "sha256-Ycxqt4lCMhSiO/TLC+j3l9Ki/Y6H7Yd/vxfYyBjPZa8=";
-   };
- 
--  cargoHash = "sha256-yPDfOq8JTDMI0g/ao5SLnCA5hw6SJaA/LekI7uPVdDk=";
-+  cargoHash = "sha256-zvXqXqHCYZQkMKxTrLCxOS0qntmMLPkrKvI6ySGKxcQ=";
- 
-   buildInputs = [
-     file
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549894
+base-commit: 5fb08bdc778428c1e7d2726aa18ad3531b246694
