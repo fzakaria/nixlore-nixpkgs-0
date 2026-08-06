@@ -1,42 +1,100 @@
-From: "whoomee" <git@miglix.eu>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] gst_all_1.gst-libav: remove ffmpeg pin
-Date: Thu, 06 Aug 2026 15:04:37 +0000
-Message-ID: <549902.patch.a9c473dbce8b@nixpkgs.nixlore.dev>
-In-Reply-To: <549902@nixpkgs.nixlore.dev>
-References: <549902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] home-assistant.python3Packages.pytest-homeassistant-custom-component: fix e2e tests
+Date: Thu, 06 Aug 2026 15:04:41 +0000
+Message-ID: <549900.c5206573514@nixpkgs.nixlore.dev>
+In-Reply-To: <549900@nixpkgs.nixlore.dev>
+References: <549900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549902/commits/a9c473dbce8bfb1e2cdd9ecf5cebc3219323230a
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549900#issuecomment-5206573514
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GStreamer 1.28.6 adds support for ffmpeg 9.
----
- pkgs/development/libraries/gstreamer/libav/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/gstreamer/libav/default.nix b/pkgs/development/libraries/gstreamer/libav/default.nix
-index 6731f09fb1e9..0d637b250465 100644
---- a/pkgs/development/libraries/gstreamer/libav/default.nix
-+++ b/pkgs/development/libraries/gstreamer/libav/default.nix
-@@ -9,8 +9,7 @@
-   gstreamer,
-   gst-plugins-base,
-   gettext,
--  # FIXME: unpin when upstream supports ffmpeg 9
--  ffmpeg_8-headless,
-+  ffmpeg-headless,
-   # Checks meson.is_cross_build(), so even canExecute isn't enough.
-   enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform,
-   hotdoc,
-@@ -51,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     gstreamer
-     gst-plugins-base
--    ffmpeg_8-headless
-+    ffmpeg-headless
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     apple-sdk_gstreamer
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 549900`
+Commit: [`bc1fb476f736cc843a2973c8633328cb2e571f7a`](https://github.com/NixOS/nixpkgs/commit/bc1fb476f736cc843a2973c8633328cb2e571f7a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc1fb476f736cc843a2973c8633328cb2e571f7a..pull/549900/head))
+Merge: [`fb264ef53e8eed1dac120add53f358e287da1c4f`](https://github.com/NixOS/nixpkgs/commit/fb264ef53e8eed1dac120add53f358e287da1c4f)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31113178279/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- home-assistant-custom-components.auth_oidc
+- home-assistant-custom-components.blitzortung
+- home-assistant-custom-components.blueprints-updater
+- home-assistant-custom-components.cable_modem_monitor
+- home-assistant-custom-components.cover_time_based
+- home-assistant-custom-components.dreo
+- home-assistant-custom-components.frigate
+- home-assistant-custom-components.gtfs-realtime
+- home-assistant-custom-components.hass_web_proxy
+- home-assistant-custom-components.hochwasserportal
+- home-assistant-custom-components.homematicip_local
+- home-assistant-custom-components.llm_intents
+- home-assistant-custom-components.midea_ac
+- home-assistant-custom-components.mitsubishi
+- home-assistant-custom-components.moonraker
+- home-assistant-custom-components.mypyllant
+- home-assistant-custom-components.octopus_energy
+- home-assistant-custom-components.opendisplay
+- home-assistant-custom-components.openplantbook
+- home-assistant-custom-components.oref_alert
+- home-assistant-custom-components.pirate-weather
+- home-assistant-custom-components.plant
+- home-assistant-custom-components.powercalc
+- home-assistant-custom-components.simple_pid_controller
+- home-assistant-custom-components.sleep_as_android_mqtt
+- home-assistant-custom-components.systemair
+- home-assistant-custom-components.thewatchman
+- home-assistant-custom-components.volkswagencarnet
+- home-assistant-custom-components.yandex-station
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-custom-components.homematicip_local
+
+  :white_check_mark: 28 packages built:
+
+- home-assistant-custom-components.auth_oidc
+- home-assistant-custom-components.blitzortung
+- home-assistant-custom-components.blueprints-updater
+- home-assistant-custom-components.cable_modem_monitor
+- home-assistant-custom-components.cover_time_based
+- home-assistant-custom-components.dreo
+- home-assistant-custom-components.frigate
+- home-assistant-custom-components.gtfs-realtime
+- home-assistant-custom-components.hass_web_proxy
+- home-assistant-custom-components.hochwasserportal
+- home-assistant-custom-components.llm_intents
+- home-assistant-custom-components.midea_ac
+- home-assistant-custom-components.mitsubishi
+- home-assistant-custom-components.moonraker
+- home-assistant-custom-components.mypyllant
+- home-assistant-custom-components.octopus_energy
+- home-assistant-custom-components.opendisplay
+- home-assistant-custom-components.openplantbook
+- home-assistant-custom-components.oref_alert
+- home-assistant-custom-components.pirate-weather
+- home-assistant-custom-components.plant
+- home-assistant-custom-components.powercalc
+- home-assistant-custom-components.simple_pid_controller
+- home-assistant-custom-components.sleep_as_android_mqtt
+- home-assistant-custom-components.systemair
+- home-assistant-custom-components.thewatchman
+- home-assistant-custom-components.volkswagencarnet
+- home-assistant-custom-components.yandex-station
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
