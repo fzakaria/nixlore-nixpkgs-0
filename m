@@ -1,50 +1,37 @@
-From: "THS-on" <THS-on@users.noreply.github.com>
+From: "Thore Sommer" <thore.sommer@tum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlc: bump to version 3.12
-Date: Thu, 06 Aug 2026 09:32:31 +0000
-Message-ID: <549821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlc: bump to version 3.12
+Date: Thu, 06 Aug 2026 09:32:32 +0000
+Message-ID: <549821.patch.82f4057d64a5@nixpkgs.nixlore.dev>
+In-Reply-To: <549821@nixpkgs.nixlore.dev>
+References: <549821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549821/commits/82f4057d64a5f9104b17a7777412882942ffb697
 X-GitHub-Login: THS-on
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Update to 3.12 as the source for 3.9a is no longer available.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+source for 3.9a is no longer available.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549821
-base-commit: 7e6a43022abbb360c4d9d17d540edbd006421893
+ pkgs/by-name/ml/mlc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ml/mlc/package.nix b/pkgs/by-name/ml/mlc/package.nix
+index c6b8a3852dc2..0727b805ddf4 100644
+--- a/pkgs/by-name/ml/mlc/package.nix
++++ b/pkgs/by-name/ml/mlc/package.nix
+@@ -6,11 +6,11 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "mlc";
+-  version = "3.9a";
++  version = "3.12";
+ 
+   src = fetchurl {
+     url = "https://downloadmirror.intel.com/736634/mlc_v${version}.tgz";
+-    sha256 = "EDa5V56qCPQxgCu4eddYiWDrk7vkYS0jisnG004L+jQ=";
++    hash = "sha256-S492hdcZmN1dRFQyq0DCEVFYRiv801kROuVRqE4lDFA=";
+   };
+ 
+   sourceRoot = "Linux";
