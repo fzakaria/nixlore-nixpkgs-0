@@ -1,21 +1,19 @@
-From: "deksan" <deksan@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains.*: Make libraries for jcef plugin available
-Date: Thu, 06 Aug 2026 07:18:50 +0000
-Message-ID: <546636.c5201606076@nixpkgs.nixlore.dev>
-In-Reply-To: <546636@nixpkgs.nixlore.dev>
-References: <546636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-base: build vorbis support with libvorbis instead of tremor
+Date: Thu, 06 Aug 2026 11:19:51 +0000
+Message-ID: <546827.r4874061742@nixpkgs.nixlore.dev>
+In-Reply-To: <546827@nixpkgs.nixlore.dev>
+References: <546827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546636#issuecomment-5201606076
-X-GitHub-Login: deksan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546827#pullrequestreview-4874061742
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can confirm this fixes the same issue for CLion aswell.
+Approved.
 
-Sorry to hijack this thread :) Anyway for me to test it on 26.05 ? I m waiting for the backport which is fine, but I d gladly test it as for now my rider is dead :'(
+LGTM
 
-For now i run the previous version using nix run.
-
-Thanks !
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
