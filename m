@@ -1,47 +1,32 @@
-From: "K900" <K900@users.noreply.github.com>
+From: =?utf-8?q?Linus_J=C3=A4ger?= <34212061+linus307@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] staging-nixos-26.05 merge for 2026-08-06
-Date: Thu, 06 Aug 2026 19:16:20 +0000
-Message-ID: <549964@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] nixos/security.wrappers: include CAP_LAST_CAP when raising ambient capabilities
+Date: Thu, 06 Aug 2026 19:16:21 +0000
+Message-ID: <549964.patch.9a49e60e28ff@nixpkgs.nixlore.dev>
+In-Reply-To: <549964@nixpkgs.nixlore.dev>
+References: <549964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549964/commits/9a49e60e28ffda4673edbcba393129c2dc69deb8
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit dfba3a7bc1faf13a531e9f4249df3e93a25d228c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549964
-base-commit: ee979da1837b65f0447703eef5c1d91cdb48a584
+ nixos/modules/security/wrappers/wrapper.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/wrappers/wrapper.c b/nixos/modules/security/wrappers/wrapper.c
+index 6d0be0879440..c2fd8a02a193 100644
+--- a/nixos/modules/security/wrappers/wrapper.c
++++ b/nixos/modules/security/wrappers/wrapper.c
+@@ -116,7 +116,7 @@ static int make_caps_ambient(const char *self_path) {
+         return 1;
+     }
+     uint64_t set = user_data[0].permitted | (uint64_t)user_data[1].permitted << 32;
+-    for (unsigned cap = 0; cap < last_cap; cap++) {
++    for (unsigned cap = 0; cap <= last_cap; cap++) {
+         if (!(set & (1ULL << cap))) {
+             continue;
+         }
