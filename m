@@ -1,47 +1,90 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.loop-rate-limiters: init at 1.2.0, python3Packages.pin-pink: init at 4.3.0
-Date: Thu, 06 Aug 2026 13:23:41 +0000
-Message-ID: <549876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.loop-rate-limiters: init at 1.2.0
+Date: Thu, 06 Aug 2026 13:23:42 +0000
+Message-ID: <549876.patch.9ca546b1f361@nixpkgs.nixlore.dev>
+In-Reply-To: <549876@nixpkgs.nixlore.dev>
+References: <549876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549876/commits/9ca546b1f3611a2a2264adc81dc88ed3cfc81fb7
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549876
-base-commit: bb5d7e013b8d7032d604d0575ee7fb8012dd2bd3
+ .../loop-rate-limiters/default.nix            | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/loop-rate-limiters/default.nix
+
+diff --git a/pkgs/development/python-modules/loop-rate-limiters/default.nix b/pkgs/development/python-modules/loop-rate-limiters/default.nix
+new file mode 100644
+index 000000000000..4f868686073e
+--- /dev/null
++++ b/pkgs/development/python-modules/loop-rate-limiters/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  flit-core,
++  pytest-asyncio,
++  pytestCheckHook,
++  nix-update-script,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "loop-rate-limiters";
++  version = "1.2.0";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "stephane-caron";
++    repo = "loop-rate-limiters";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-r/Kj8rU3mDWwNKZnbM4NWbCFTi5C6wH7qkfjcjT4bZA=";
++  };
++
++  build-system = [
++    flit-core
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # RuntimeError: There is no current event loop in thread 'MainThread'.
++    "test_period_dt"
++  ];
++
++  pythonImportsCheck = [
++    "loop_rate_limiters"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Loop rate limiters in Python with an API similar to rospy.Rate";
++    homepage = "https://github.com/stephane-caron/loop-rate-limiters";
++    changelog = "https://github.com/stephane-caron/loop-rate-limiters/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ nim65s ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1c55f3f9197a..052b73ae7e5b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9972,6 +9972,8 @@ self: super: with self; {
+ 
+   loompy = callPackage ../development/python-modules/loompy { };
+ 
++  loop-rate-limiters = callPackage ../development/python-modules/loop-rate-limiters { };
++
+   looptime = callPackage ../development/python-modules/looptime { };
+ 
+   loopy = callPackage ../development/python-modules/loopy { };
