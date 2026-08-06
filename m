@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] esphome: 2026.6.5 -> 2026.8.0
-Date: Thu, 06 Aug 2026 00:56:45 +0000
-Message-ID: <549709.c5199166710@nixpkgs.nixlore.dev>
-In-Reply-To: <549709@nixpkgs.nixlore.dev>
-References: <549709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zmx: 0.6.0 -> 0.7.0
+Date: Thu, 06 Aug 2026 00:58:50 +0000
+Message-ID: <549665.c5199178563@nixpkgs.nixlore.dev>
+In-Reply-To: <549665@nixpkgs.nixlore.dev>
+References: <549665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549709#issuecomment-5199166710
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549665#issuecomment-5199178563
+X-GitHub-Login: GabrielDougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hesiod It seems to me like our python package versions are leaking into esphome builds, which causes version constraint mismatches. Not sure if that is my esphome config or not. Please test and confirm whether the update works for you.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549665`
+Commit: `ddb4dec790cc61e0f9332d42a06c1e81bc550074`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zmx
