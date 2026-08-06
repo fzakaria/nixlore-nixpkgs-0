@@ -1,37 +1,24 @@
-From: "Thore Sommer" <thore.sommer@tum.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mlc: bump to version 3.12
-Date: Thu, 06 Aug 2026 09:32:32 +0000
-Message-ID: <549821.patch.82f4057d64a5@nixpkgs.nixlore.dev>
-In-Reply-To: <549821@nixpkgs.nixlore.dev>
-References: <549821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vikunja: 2.4.0 -> 2.5.0
+Date: Thu, 06 Aug 2026 09:35:51 +0000
+Message-ID: <549822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549821/commits/82f4057d64a5f9104b17a7777412882942ffb697
-X-GitHub-Login: THS-on
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549822
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-source for 3.9a is no longer available.
----
- pkgs/by-name/ml/mlc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #549584.
 
-diff --git a/pkgs/by-name/ml/mlc/package.nix b/pkgs/by-name/ml/mlc/package.nix
-index c6b8a3852dc2..0727b805ddf4 100644
---- a/pkgs/by-name/ml/mlc/package.nix
-+++ b/pkgs/by-name/ml/mlc/package.nix
-@@ -6,11 +6,11 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "mlc";
--  version = "3.9a";
-+  version = "3.12";
- 
-   src = fetchurl {
-     url = "https://downloadmirror.intel.com/736634/mlc_v${version}.tgz";
--    sha256 = "EDa5V56qCPQxgCu4eddYiWDrk7vkYS0jisnG004L+jQ=";
-+    hash = "sha256-S492hdcZmN1dRFQyq0DCEVFYRiv801kROuVRqE4lDFA=";
-   };
- 
-   sourceRoot = "Linux";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549822
+base-commit: 54ff492aa8fa75f9077580f1fd4dd058baa9f354
