@@ -1,70 +1,57 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] esphome: 2026.6.5 -> 2026.8.0
-Date: Thu, 06 Aug 2026 00:55:21 +0000
-Message-ID: <549709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.aioesphomeapi: 45.6.1 -> 45.12.0
+Date: Thu, 06 Aug 2026 00:55:22 +0000
+Message-ID: <549709.patch.d51bc2c65269@nixpkgs.nixlore.dev>
+In-Reply-To: <549709@nixpkgs.nixlore.dev>
+References: <549709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549709/commits/d51bc2c65269636d50e59d24a553b12ba53a6830
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2026.7.0
-https://github.com/esphome/esphome/releases/tag/2026.7.1
-https://github.com/esphome/esphome/releases/tag/2026.7.2
-https://github.com/esphome/esphome/releases/tag/2026.7.3
-https://github.com/esphome/esphome/releases/tag/2026.7.4
-
-https://github.com/esphome/device-builder/releases/tag/1.6.2
-https://github.com/esphome/device-builder/releases/tag/1.6.3
-https://github.com/esphome/device-builder/releases/tag/1.6.4
-https://github.com/esphome/device-builder/releases/tag/1.6.5
-https://github.com/esphome/device-builder/releases/tag/1.6.6
-https://github.com/esphome/device-builder/releases/tag/1.6.7
-https://github.com/esphome/device-builder/releases/tag/1.6.8
-https://github.com/esphome/device-builder/releases/tag/1.6.9
-https://github.com/esphome/device-builder/releases/tag/1.6.10
-https://github.com/esphome/device-builder/releases/tag/1.7.0
-https://github.com/esphome/device-builder/releases/tag/1.8.0
-https://github.com/esphome/device-builder/releases/tag/1.8.1
-https://github.com/esphome/device-builder/releases/tag/1.8.2
-https://github.com/esphome/device-builder/releases/tag/1.9.0
-https://github.com/esphome/device-builder/releases/tag/1.9.1
-https://github.com/esphome/device-builder/releases/tag/1.9.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/esphome/aioesphomeapi/releases/tag/v45.6.2
+https://github.com/esphome/aioesphomeapi/releases/tag/v45.7.0
+https://github.com/esphome/aioesphomeapi/releases/tag/v45.8.0
+https://github.com/esphome/aioesphomeapi/releases/tag/v45.9.0
+https://github.com/esphome/aioesphomeapi/releases/tag/v45.10.0
+https://github.com/esphome/aioesphomeapi/releases/tag/v45.10.1
+https://github.com/esphome/aioesphomeapi/releases/tag/v45.10.2
+https://github.com/esphome/aioesphomeapi/releases/tag/v45.10.3
+https://github.com/esphome/aioesphomeapi/releases/tag/v45.11.0
+https://github.com/esphome/aioesphomeapi/releases/tag/v45.12.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549709
-base-commit: eb0b16891e841575f77c31e3698eb047f55c25d8
+ pkgs/development/python-modules/aioesphomeapi/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
+index aa0a16cb4165..91a510d5dc06 100644
+--- a/pkgs/development/python-modules/aioesphomeapi/default.nix
++++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
+@@ -27,20 +27,20 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aioesphomeapi";
+-  version = "45.6.1"; # must track the major version that home-assistant pins
++  version = "45.12.0"; # must track the major version that home-assistant pins
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "esphome";
+     repo = "aioesphomeapi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pjpc3lHORiFID5spq8x0cH1JUdee8CJHUDxdP9pC3RA=";
++    hash = "sha256-ZpIkpRYZJjPhR23f5OkQSxIZ12a2PGw6ExtgEZ79brQ=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools>=82.0.1" setuptools \
+-      --replace-fail "Cython>=3.2.6" Cython
++      --replace-fail "setuptools>=83.0.0" setuptools \
++      --replace-fail "Cython>=3.2.9" Cython
+   '';
+ 
+   build-system = [
