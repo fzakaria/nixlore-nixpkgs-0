@@ -1,42 +1,30 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa: 26.1.6 -> 26.2.0
-Date: Thu, 06 Aug 2026 04:42:36 +0000
-Message-ID: <549744.patch.415fa87056f6@nixpkgs.nixlore.dev>
-In-Reply-To: <549744@nixpkgs.nixlore.dev>
-References: <549744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyparty: 1.20.19 -> 1.20.20
+Date: Thu, 06 Aug 2026 04:42:42 +0000
+Message-ID: <549650.c5200470987@nixpkgs.nixlore.dev>
+In-Reply-To: <549650@nixpkgs.nixlore.dev>
+References: <549650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549744/commits/415fa87056f6e41aec0a913fc70e7e2e309bbf14
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549650#issuecomment-5200470987
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/mesa/mesa/-/compare/mesa-26.1.6...26.2.0
+@shelvacu wants to merge this PR.
 
-Changelog: https://docs.mesa3d.org/relnotes/26.2.0.html
----
- pkgs/development/libraries/mesa/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: shelvacu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: shelvacu is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/development/libraries/mesa/common.nix b/pkgs/development/libraries/mesa/common.nix
-index da853b8a5de7..7e4a826df42d 100644
---- a/pkgs/development/libraries/mesa/common.nix
-+++ b/pkgs/development/libraries/mesa/common.nix
-@@ -5,14 +5,14 @@
- # nix build .#legacyPackages.aarch64-darwin.mesa
- rec {
-   pname = "mesa";
--  version = "26.1.6";
-+  version = "26.2.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "mesa";
-     repo = "mesa";
-     rev = "mesa-${version}";
--    hash = "sha256-OnA/A57JQqN1lIacQFlekxjvcMGmtVdZYHqT/3lD3Xo=";
-+    hash = "sha256-g2U24Dz7GFKd3+jkIHFTsIp7Cahe29puU4u4VDbAD50=";
-   };
- 
-   meta = {
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
