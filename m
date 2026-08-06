@@ -1,21 +1,31 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildOpenSCADPackage: init
-Date: Thu, 06 Aug 2026 14:18:30 +0000
-Message-ID: <536489.rc3729566007@nixpkgs.nixlore.dev>
-In-Reply-To: <536489.patch.5906cd4bb06d@nixpkgs.nixlore.dev>
-References: <536489@nixpkgs.nixlore.dev> <536489.patch.5906cd4bb06d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-06-15 -> 2026-08-03
+Date: Thu, 06 Aug 2026 17:54:57 +0000
+Message-ID: <536491.c5207995043@nixpkgs.nixlore.dev>
+In-Reply-To: <536491@nixpkgs.nixlore.dev>
+References: <536491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#discussion_r3729566007
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536491#issuecomment-5207995043
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+## `nixpkgs-review` result
 
-Add `lib.recurseIntoAttrs` either here or inside `openscad-packages.nix` (both is okay).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Sorry, I forgot to submit the suggestion along with the review.
+Command: `nixpkgs-review pr 536491`
+Commit: `6214c0ff9bddda03152d525dae44680a56888626`
 
-![Meme with title "Mail attachment..." featuring airline passengers left on a dangling airstair](https://images.meme-arsenal.com/f08e86b03517e07f33d9122f27322096.jpg)
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vimPlugins.YouCompleteMe
+- vscode-extensions.rust-lang.rust-analyzer
+- ycmd
