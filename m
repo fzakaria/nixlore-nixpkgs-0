@@ -1,29 +1,19 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mautrix-meta: add new instagram mode, fix tests
-Date: Thu, 06 Aug 2026 20:05:55 +0000
-Message-ID: <549465.r4877721582@nixpkgs.nixlore.dev>
-In-Reply-To: <549465@nixpkgs.nixlore.dev>
-References: <549465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.subarulink: 0.7.19 -> 0.7.21
+Date: Thu, 06 Aug 2026 20:06:24 +0000
+Message-ID: <549430.rc3731603738@nixpkgs.nixlore.dev>
+In-Reply-To: <549430.patch.8771dbc7504d@nixpkgs.nixlore.dev>
+References: <549430@nixpkgs.nixlore.dev> <549430.patch.8771dbc7504d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549465#pullrequestreview-4877721582
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549430#discussion_r3731603738
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thank you very much for this PR. I've seen the upcoming change, but didn't split meta and instagram yet. I really like your approach to keep the same package and module as these variants are pretty much the same with only some differences like the used binary or config options.
+> diff --git a/pkgs/development/python-modules/subarulink/default.nix b/pkgs/development/python-modules/subarulink/default.nix
 
-I've commented on some lines that I think should get another look at.
-Feel free to comment your opinions on them, so I and future users can understand these changes or reasonings better.
+https://github.com/G-Two/subarulink/compare/v0.7.19...v0.7.21#diff-50c86b7ed8ac2cf95bd48334961bf0530cdc77b5a56f852c5c61b89d735fd711R28
 
-To be honest, I've never used this bridge before, but am only updating it monthly with the other mautrix bridges. As long as they don't mention a breaking change (which was teasered this time, but not final), I think, it's fine and useful for mautrix users.
-
-Please leave the final say to the maintainers or commiters, as I, as a non-user, shouldn't do final decisions.
-Generally, I'm aiming to combine the mautrix packages as much as possible like you wrote at the PR comment - or keep them at least as similar as possible.
-
-Have a great day!
-
-Edit:
-I'm sorry for confusing line previews around the comments or writing mistakes.
-Have a great day!
+Moved to optional-dependencies in upstream
