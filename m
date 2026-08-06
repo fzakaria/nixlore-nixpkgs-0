@@ -1,52 +1,24 @@
-From: "Tim Schubert" <dadada@dadada.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strictdoc: 0.22.0 -> 0.27.1
-Date: Thu, 06 Aug 2026 13:28:08 +0000
-Message-ID: <549877.patch.f4dff2de6b42@nixpkgs.nixlore.dev>
-In-Reply-To: <549877@nixpkgs.nixlore.dev>
-References: <549877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-26.05] calls: 49.1.1 -> 50.0
+Date: Thu, 06 Aug 2026 13:31:08 +0000
+Message-ID: <549878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549877/commits/f4dff2de6b424b3f5b58bd705902c9f1ae217ed8
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549878
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/strictdoc/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #548412.
 
-diff --git a/pkgs/by-name/st/strictdoc/package.nix b/pkgs/by-name/st/strictdoc/package.nix
-index 42d2e3cc0945..2efe8fe46677 100644
---- a/pkgs/by-name/st/strictdoc/package.nix
-+++ b/pkgs/by-name/st/strictdoc/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "strictdoc";
--  version = "0.22.0";
-+  version = "0.27.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "strictdoc-project";
-     repo = "strictdoc";
-     tag = finalAttrs.version;
--    hash = "sha256-mDsI/pGMIcyfFqX9uWWlg09As+4Mth9WK5xylQvSVGM=";
-+    hash = "sha256-z9e/ZkKeiuNgkn0FoAYX2fxo60TH5hqsLRzpaVvS2u4=";
-   };
- 
-   build-system = [
-@@ -48,10 +48,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     textx
-     toml
-     tree-sitter
-+    tree-sitter-grammars.tree-sitter-c
-     tree-sitter-grammars.tree-sitter-cpp
-     tree-sitter-grammars.tree-sitter-python
-     tree-sitter-grammars.tree-sitter-rust
-     uvicorn
-+    watchdog
-     webdriver-manager
-     websockets
-     xlrd
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549878
+base-commit: 4247a343e3e3d3ec581acd9a04be88440a810910
