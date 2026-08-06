@@ -1,22 +1,74 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmt: 12.1.0 -> 12.2.0
-Date: Thu, 06 Aug 2026 10:21:49 +0000
-Message-ID: <549829.r4873581243@nixpkgs.nixlore.dev>
-In-Reply-To: <549829@nixpkgs.nixlore.dev>
-References: <549829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncdu: 2.10.0 -> 2.11.0, enable system integration options
+Date: Thu, 06 Aug 2026 10:22:52 +0000
+Message-ID: <549828.c5203376572@nixpkgs.nixlore.dev>
+In-Reply-To: <549828@nixpkgs.nixlore.dev>
+References: <549828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549829#pullrequestreview-4873581243
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549828#issuecomment-5203376572
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 86 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 4dd9427a1e29a190cb30e7c9f269d3ea7fe20a4c 4030ffb91d3a37b255bf16bcd6f39fc2d8ab77b7
-  git push --force-with-lease
-  ```
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dbaa56f`](https://github.com/Defelo/nixpkgs-review-gha/commit/dbaa56fa0dbcda75a707627de7585c08e329f9c9))
+
+Command: `nixpkgs-review pr 549828`
+Commit: [`040998365b2e8136c9a2fffe4087676f5de09107`](https://github.com/NixOS/nixpkgs/commit/040998365b2e8136c9a2fffe4087676f5de09107) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/040998365b2e8136c9a2fffe4087676f5de09107..pull/549828/head))
+Merge: [`b4f783854f8a68af2c28810f519ab3a895817ab4`](https://github.com/NixOS/nixpkgs/commit/b4f783854f8a68af2c28810f519ab3a895817ab4)
+
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/31091704310/attempts/3
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/z65hsdgazn9p3m1wz1nvyqk5ggajplz2-ncdu-2.11.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/h9a4p2032i8zdn8l3750dwgllnsvcpb7-ncdu-2.11.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/55lyhd9s97w1k0bd0j2src8523qbiqmn-ncdu-2.11.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ncdu
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ncdu
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- ncdu
