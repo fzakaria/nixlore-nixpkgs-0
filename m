@@ -1,41 +1,40 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] _64gram: 1.2.6 -> 1.2.7
-Date: Thu, 06 Aug 2026 17:12:23 +0000
-Message-ID: <549936.patch.b33844c3f24c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] materialgram: 6.7.7.1 -> 7.0.5.1
+Date: Thu, 06 Aug 2026 17:12:24 +0000
+Message-ID: <549936.patch.6c35b72eb621@nixpkgs.nixlore.dev>
 In-Reply-To: <549936@nixpkgs.nixlore.dev>
 References: <549936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549936/commits/b33844c3f24cfa1e40308b4b9275a1bbbf840602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549936/commits/6c35b72eb621b3d4cb068f866fb82e560c50f06a
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TDesktop-x64/tdesktop/compare/v1.2.6...v1.2.7
+Diff: https://github.com/kukuruzka165/materialgram/compare/v6.7.7.1...v7.0.5.1
 
-Changelog: https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.2.7
+Changelog: https://github.com/kukuruzka165/materialgram/releases/tag/v7.0.5.1
 ---
- pkgs/by-name/_6/_64gram/package.nix | 4 ++--
+ pkgs/by-name/ma/materialgram/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index 8471eae19165..f84ed1e536a1 100644
---- a/pkgs/by-name/_6/_64gram/package.nix
-+++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -10,13 +10,13 @@ telegram-desktop.override {
-   inherit withWebkit;
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: rec {
-     pname = "64gram-unwrapped";
--    version = "1.2.6";
-+    version = "1.2.7";
+diff --git a/pkgs/by-name/ma/materialgram/package.nix b/pkgs/by-name/ma/materialgram/package.nix
+index d63199543aac..36642598b45d 100644
+--- a/pkgs/by-name/ma/materialgram/package.nix
++++ b/pkgs/by-name/ma/materialgram/package.nix
+@@ -11,12 +11,12 @@ telegram-desktop.override {
+   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
+     finalAttrs: previousAttrs: {
+       pname = "materialgram-unwrapped";
+-      version = "6.7.7.1";
++      version = "7.0.5.1";
  
-     src = fetchFromGitHub {
-       owner = "TDesktop-x64";
-       repo = "tdesktop";
-       tag = "v${version}";
--      hash = "sha256-BMNoAYwvkh4L81/cI/AeyXQjCqiygjiXpOOOgBUmhPY=";
-+      hash = "sha256-5Ovx/71wf0SV4RUwEmIvf1Q686AZ5WPxn9WlgklAMf4=";
-       fetchSubmodules = true;
-     };
- 
+       src = fetchFromGitHub {
+         owner = "kukuruzka165";
+         repo = "materialgram";
+-        hash = "sha256-Cy0ooQZOhfE+QBaRDblKXhmqYsKJ0TfeHsfJaVLVn8o=";
++        hash = "sha256-OE7TbxFEYzTM2IB7HMokR3a+tsrg4n4cbHmRXPITykI=";
+         tag = "v${finalAttrs.version}";
+         fetchSubmodules = true;
+       };
