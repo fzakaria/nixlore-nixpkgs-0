@@ -1,50 +1,24 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.222 -> 2.1.223
-Date: Thu, 06 Aug 2026 06:20:27 +0000
-Message-ID: <549758.c5201109380@nixpkgs.nixlore.dev>
-In-Reply-To: <549758@nixpkgs.nixlore.dev>
-References: <549758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] attyx: 0.4.15 -> 0.4.16
+Date: Thu, 06 Aug 2026 06:21:19 +0000
+Message-ID: <549760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549758#issuecomment-5201109380
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549760
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Description of changes
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Update [attyx](https://github.com/semos-labs/attyx) from 0.4.15 to 0.4.16.
 
-Command: `nixpkgs-review pr 549758`
-Commit: [`0da9ddb59fd8421d8c280085f4de02cf0aa9364d`](https://github.com/NixOS/nixpkgs/commit/0da9ddb59fd8421d8c280085f4de02cf0aa9364d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0da9ddb59fd8421d8c280085f4de02cf0aa9364d..pull/549758/head))
-Merge: [`2345ddb76d43da9645a8ab5be4698e4a51372fdf`](https://github.com/NixOS/nixpkgs/commit/2345ddb76d43da9645a8ab5be4698e4a51372fdf)
-
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/31076711210/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+## Things done
+- Built on platform(s): linux (via ofborg CI)
+- Fetched tarball with hash verified
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/549760
+base-commit: eb35384a72faa3e97c0099f1a0346f27274633ea
