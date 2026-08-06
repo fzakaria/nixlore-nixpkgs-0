@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mugiwarix" <mugiwarix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] palera1n: init at 2.2.1-unstable-2026-01-17
-Date: Thu, 06 Aug 2026 10:31:18 +0000
-Message-ID: <499940.rc3728017529@nixpkgs.nixlore.dev>
-In-Reply-To: <499940.patch.6e6d96e05170@nixpkgs.nixlore.dev>
-References: <499940@nixpkgs.nixlore.dev> <499940.patch.6e6d96e05170@nixpkgs.nixlore.dev>
+Date: Thu, 06 Aug 2026 15:02:05 +0000
+Message-ID: <499940.rc3729928817@nixpkgs.nixlore.dev>
+In-Reply-To: <499940.rc3728017529@nixpkgs.nixlore.dev>
+References: <499940@nixpkgs.nixlore.dev> <499940.rc3728017529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499940#discussion_r3728017529
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499940#discussion_r3729928817
+X-GitHub-Login: mugiwarix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "palera1n";
 > +    maintainers = [ lib.maintainers.mugiwarix ];
 
-```suggestion
-    maintainers = [ lib.maintainers.mugiwarix ];
-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-```
-Since some precompiled files are downloaded
+Thanks, I missed it.
