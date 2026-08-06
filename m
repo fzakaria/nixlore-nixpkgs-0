@@ -1,76 +1,42 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vacask: init at 0.3.3
+Subject: [PATCH 019/100] python3Packages.python-pkcs11: 0.9.3 -> 0.9.4
 Date: Thu, 06 Aug 2026 12:54:21 +0000
-Message-ID: <549836.c5204886065@nixpkgs.nixlore.dev>
-In-Reply-To: <549836@nixpkgs.nixlore.dev>
-References: <549836@nixpkgs.nixlore.dev>
+Message-ID: <549867.patch.4b5231a6ba83@nixpkgs.nixlore.dev>
+In-Reply-To: <549867@nixpkgs.nixlore.dev>
+References: <549867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549836#issuecomment-5204886065
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549867/commits/4b5231a6ba8324eeecc274c4e0aa27bf689dc3e1
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#549836](https://github.com/NixOS/nixpkgs/pull/549836)
+Diff: https://github.com/danni/python-pkcs11/compare/v0.9.3...v0.9.4
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 549836`
-Commit: [`6b5d54f7f5ac6ea3100308da9f93c53d35714109`](https://github.com/NixOS/nixpkgs/commit/6b5d54f7f5ac6ea3100308da9f93c53d35714109) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b5d54f7f5ac6ea3100308da9f93c53d35714109..pull/549836/head))
-Merge: [`e5b5a92845b7e1f4feafa43e7521327f3726218b`](https://github.com/NixOS/nixpkgs/commit/e5b5a92845b7e1f4feafa43e7521327f3726218b)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/31095662671
-
+Changelog: https://github.com/pyauth/python-pkcs11/releases/tag/v0.9.4
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/python-pkcs11/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 2 packages built:
-
-- openvaf
-- vacask
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- vacask
-
-  :white_check_mark: 1 package built:
-
-- openvaf
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vacask
-
-  :white_check_mark: 1 package built:
-
-- openvaf
-
----
-
-Error logs: `aarch64-darwin`
-
-vacask
-<pre>
-
--- Found BISON: /opt/bison/bin/bison (Required is at least version &quot;3.3&quot;)
-CMake Error at /nix/store/np3zapl48xswin9n42a4823368jrinmm-cmake-4.3.4/share/cmake-4.3/Modules/FindFLEX.cmake:295 (message):
-  Command &quot;/opt/flex/bin/flex --version&quot; failed with output:
-
-Call Stack (most recent call first):
-  CMakeLists.txt:186 (find_package)
-
--- Found FLEX: /opt/flex/bin/flex (Required is at least version &quot;2.6.4&quot;)
-* Current build type is : Release
--- Extra OpenVAF options:
-Python library path for testing: /nix/build/nix-3504-1164091377/source/build/lib/vacask/python
--- DEB package architecture: arm64
--- DEB package name: vacask_0.3.3_arm64.deb
--- CPACK package name: vacask_0.3.3_darwin-arm64
--- Configuring incomplete, errors occurred!</pre>
+diff --git a/pkgs/development/python-modules/python-pkcs11/default.nix b/pkgs/development/python-modules/python-pkcs11/default.nix
+index cad6d6d32ca5..bca6d487117f 100644
+--- a/pkgs/development/python-modules/python-pkcs11/default.nix
++++ b/pkgs/development/python-modules/python-pkcs11/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-pkcs11";
+-  version = "0.9.3";
++  version = "0.9.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "danni";
+     repo = "python-pkcs11";
+     tag = "v${version}";
+-    sha256 = "sha256-ursQHwyTUz4kCg66+Rnvo8bI3fzA3k9FsmbnUvpq/aY=";
++    hash = "sha256-9RVUtUe+Af5nTDaMeipdijLK4Un/SGRAQIztVKQZZzQ=";
+   };
+ 
+   build-system = [
