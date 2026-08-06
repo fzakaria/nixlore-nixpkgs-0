@@ -1,21 +1,17 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartgit: 26.1.045 -> 26.1.050
-Date: Thu, 06 Aug 2026 13:57:37 +0000
-Message-ID: <549714.r4875382764@nixpkgs.nixlore.dev>
-In-Reply-To: <549714@nixpkgs.nixlore.dev>
-References: <549714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openclaude: init at 0.27.0, maintainers: add kmdtaufik
+Date: Thu, 06 Aug 2026 14:10:10 +0000
+Message-ID: <549616.c5205800518@nixpkgs.nixlore.dev>
+In-Reply-To: <549616@nixpkgs.nixlore.dev>
+References: <549616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549714#pullrequestreview-4875382764
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549616#issuecomment-5205800518
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Squash it into the commit adding openclaude. Furthermore, the commit adding you as a maintainer needs to be the first one, or the package will not evaluate at that commit.
 
-LGTM.
-
-No longer user this SW tough.
-
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+Other than that, we should be good. :)
