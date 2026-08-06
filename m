@@ -1,562 +1,600 @@
 From: "7c6f434c" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] monotone: 1.1-unstable-2021-05-01 -> 1.1-unstable-2025-12-11
-Date: Thu, 06 Aug 2026 01:52:26 +0000
-Message-ID: <549719.patch.c689055e076b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] monotone: switch to pcre2; checked with the test suite
+Date: Thu, 06 Aug 2026 01:52:27 +0000
+Message-ID: <549719.patch.657324a49207@nixpkgs.nixlore.dev>
 In-Reply-To: <549719@nixpkgs.nixlore.dev>
 References: <549719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549719/commits/c689055e076b86374e97ae56480a5bdaf5a7c31b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549719/commits/657324a49207c4c8bd516d1e58eed76da5716898
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update to botan3
-
-add tests (mostly enable package tests, but run them separately)
 ---
- pkgs/by-name/mo/monotone/botan2.nix           | 108 -------------
- ...ne-1.1-Adapt-to-changes-in-pcre-8.42.patch |  66 --------
- .../monotone-1.1-adapt-to-botan2.patch        |  15 --
- .../monotone-base64-error-reporting.patch     |  13 ++
- .../monotone-botan-error-reporting.patch      |  17 +++
- .../monotone/monotone-botan-key-format.patch  |  12 ++
- .../monotone-test-nop-migration.patch         |  13 ++
- .../monotone-test-passphrase-botan3.patch     |  29 ++++
- pkgs/by-name/mo/monotone/package.nix          | 142 +++++++++++++++---
- 9 files changed, 202 insertions(+), 213 deletions(-)
- delete mode 100644 pkgs/by-name/mo/monotone/botan2.nix
- delete mode 100644 pkgs/by-name/mo/monotone/monotone-1.1-Adapt-to-changes-in-pcre-8.42.patch
- delete mode 100644 pkgs/by-name/mo/monotone/monotone-1.1-adapt-to-botan2.patch
- create mode 100644 pkgs/by-name/mo/monotone/monotone-base64-error-reporting.patch
- create mode 100644 pkgs/by-name/mo/monotone/monotone-botan-error-reporting.patch
- create mode 100644 pkgs/by-name/mo/monotone/monotone-botan-key-format.patch
- create mode 100644 pkgs/by-name/mo/monotone/monotone-test-nop-migration.patch
- create mode 100644 pkgs/by-name/mo/monotone/monotone-test-passphrase-botan3.patch
+ pkgs/by-name/mo/monotone/monotone-pcre2.patch | 482 ++++++++++++++++++
+ .../monotone-test-pcre2-mtnignore.patch       |  14 +
+ pkgs/by-name/mo/monotone/package.nix          |  14 +-
+ 3 files changed, 506 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/mo/monotone/monotone-pcre2.patch
+ create mode 100644 pkgs/by-name/mo/monotone/monotone-test-pcre2-mtnignore.patch
 
-diff --git a/pkgs/by-name/mo/monotone/botan2.nix b/pkgs/by-name/mo/monotone/botan2.nix
-deleted file mode 100644
-index e97561f0a058..000000000000
---- a/pkgs/by-name/mo/monotone/botan2.nix
-+++ /dev/null
-@@ -1,108 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  pkgsStatic,
--  python3,
--  docutils,
--  bzip2,
--  zlib,
--  darwin,
--  static ? stdenv.hostPlatform.isStatic, # generates static libraries *only*
--  enableForMonotone ? false, # Is it being imported for Monotone use?
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "botan";
--  version = "2.19.5";
--
--  __structuredAttrs = true;
--  enableParallelBuilding = true;
--  strictDeps = true;
--
--  outputs = [
--    "bin"
--    "out"
--    "dev"
--    "doc"
--    "man"
--  ];
--
--  src = fetchurl {
--    url = "http://botan.randombit.net/releases/Botan-${finalAttrs.version}.tar.xz";
--    hash = "sha256-3+6g4KbybWckxK8B2pp7iEh62y2Bunxy/K9S21IsmtQ=";
--  };
--
--  postPatch = ''
--    sed -e '1i#include <cstdint>' -i src/cli/cli.h
--  '';
--
--  nativeBuildInputs = [
--    python3
--    docutils
--  ];
--
--  buildInputs = [
--    bzip2
--    zlib
--  ];
--
--  buildTargets = [
--    "cli"
--  ]
--  ++ lib.optionals finalAttrs.finalPackage.doCheck [ "tests" ]
--  ++ lib.optionals static [ "static" ]
--  ++ lib.optionals (!static) [ "shared" ];
--
--  botanConfigureFlags = [
--    "--prefix=${placeholder "out"}"
--    "--bindir=${placeholder "bin"}/bin"
--    "--docdir=${placeholder "doc"}/share/doc"
--    "--mandir=${placeholder "man"}/share/man"
--    "--no-install-python-module"
--    "--build-targets=${lib.concatStringsSep "," finalAttrs.buildTargets}"
--    "--with-bzip2"
--    "--with-zlib"
--    "--with-rst2man"
--    "--cpu=${stdenv.hostPlatform.parsed.cpu.name}"
--  ]
--  ++ lib.optionals stdenv.cc.isClang [
--    "--cc=clang"
--  ]
--  ++ lib.optionals (stdenv.hostPlatform.isMinGW) [
--    "--os=mingw"
--  ];
--
--  configurePhase = ''
--    runHook preConfigure
--    python configure.py ''${botanConfigureFlags[@]}
--    runHook postConfigure
--  '';
--
--  preInstall = ''
--    if [ -d src/scripts ]; then
--      patchShebangs src/scripts
--    fi
--  '';
--
--  postInstall = ''
--    cd "$out"/lib/pkgconfig
--    ln -s botan-*.pc botan.pc || true
--  '';
--
--  doCheck = true;
--
--  meta = {
--    description = "Cryptographic algorithms library";
--    homepage = "https://botan.randombit.net";
--    mainProgram = "botan";
--    maintainers = with lib.maintainers; [
--      raskin
--    ];
--    platforms = lib.platforms.unix;
--    license = lib.licenses.bsd2;
--    knownVulnerabilities = lib.optional (
--      !enableForMonotone
--    ) "Botan2 is EOL and its full interface surface contains unpatched vulnerabilities";
--  };
--})
-diff --git a/pkgs/by-name/mo/monotone/monotone-1.1-Adapt-to-changes-in-pcre-8.42.patch b/pkgs/by-name/mo/monotone/monotone-1.1-Adapt-to-changes-in-pcre-8.42.patch
-deleted file mode 100644
-index 1ecda436c251..000000000000
---- a/pkgs/by-name/mo/monotone/monotone-1.1-Adapt-to-changes-in-pcre-8.42.patch
-+++ /dev/null
-@@ -1,66 +0,0 @@
--From 70f209ad582121750d54e3692b1e62c7f36af6f9 Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?Petr=20P=C3=ADsa=C5=99?= <ppisar@redhat.com>
--Date: Mon, 7 May 2018 14:09:06 +0200
--Subject: [PATCH] Adapt to changes in pcre-8.42
--MIME-Version: 1.0
--Content-Type: text/plain; charset=UTF-8
--Content-Transfer-Encoding: 8bit
--
--pcre-8.42 replaced internal real_pcre with real_pcre8_or_16. This
--broke monotone that decided not to use the public "pcre" type.
--
--This patch adapts monotone to the pcre >= 8.42.
--
--Signed-off-by: Petr Písař <ppisar@redhat.com>
-----
-- src/pcrewrap.cc | 4 ++--
-- src/pcrewrap.hh | 4 ++--
-- 2 files changed, 4 insertions(+), 4 deletions(-)
--
--diff --git a/src/pcrewrap.cc b/src/pcrewrap.cc
--index 8c0c9d1..30bafff 100644
----- a/src/pcrewrap.cc
--+++ b/src/pcrewrap.cc
--@@ -74,7 +74,7 @@ get_capturecount(void const * bd)
-- namespace pcre
-- {
--   typedef map<char const *,
---              pair<struct real_pcre const *, struct pcre_extra const *> >
--+              pair<struct real_pcre8_or_16 const *, struct pcre_extra const *> >
--               regex_cache;
-- 
--   class regex_cache_manager
--@@ -86,7 +86,7 @@ public:
--       }
-- 
--     void store(char const * pattern,
---               pair<struct real_pcre const *, struct pcre_extra const *>
--+               pair<struct real_pcre8_or_16 const *, struct pcre_extra const *>
--                data)
--       {
--         cache[pattern] = data;
--diff --git a/src/pcrewrap.hh b/src/pcrewrap.hh
--index 3359cdd..5008e88 100644
----- a/src/pcrewrap.hh
--+++ b/src/pcrewrap.hh
--@@ -18,7 +18,7 @@
-- // definitions and so we don't actually expose it here. Unfortunately, this
-- // means we have to hope this pair of forward declarations will not change...
-- 
---struct real_pcre;
--+struct real_pcre8_or_16;
-- struct pcre_extra;
-- 
-- namespace pcre
--@@ -61,7 +61,7 @@ namespace pcre
--     regex & operator=(regex const &);
-- 
--     // data
---    struct real_pcre const * basedat;
--+    struct real_pcre8_or_16 const * basedat;
--     struct pcre_extra const * extradat;
-- 
--     // used by constructors
---- 
--2.14.3
--
-diff --git a/pkgs/by-name/mo/monotone/monotone-1.1-adapt-to-botan2.patch b/pkgs/by-name/mo/monotone/monotone-1.1-adapt-to-botan2.patch
-deleted file mode 100644
-index 1df6a4717d5a..000000000000
---- a/pkgs/by-name/mo/monotone/monotone-1.1-adapt-to-botan2.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
--Botan2 has switched the parameter order in encryption descriptions
--
----- monotone-upstream/src/botan_glue.hh 2021-08-17 19:06:32.736753732 +0200
--+++ monotone-patched/src/botan_glue.hh  2021-08-17 19:07:44.437750535 +0200
--@@ -45,7 +45,9 @@
-- // In Botan revision d8021f3e (back when it still used monotone) the name
-- // of SHA-1 changed to SHA-160.
-- const static char * PBE_PKCS5_KEY_FORMAT =
---#if BOTAN_VERSION_CODE >= BOTAN_VERSION_CODE_FOR(1,11,0)
--+#if BOTAN_VERSION_CODE >= BOTAN_VERSION_CODE_FOR(2,0,0)
--+  "PBE-PKCS5v20(TripleDES/CBC,SHA-160)";
--+#elif BOTAN_VERSION_CODE >= BOTAN_VERSION_CODE_FOR(1,11,0)
--   "PBE-PKCS5v20(SHA-160,TripleDES/CBC)";
-- #else
--   "PBE-PKCS5v20(SHA-1,TripleDES/CBC)";
-diff --git a/pkgs/by-name/mo/monotone/monotone-base64-error-reporting.patch b/pkgs/by-name/mo/monotone/monotone-base64-error-reporting.patch
+diff --git a/pkgs/by-name/mo/monotone/monotone-pcre2.patch b/pkgs/by-name/mo/monotone/monotone-pcre2.patch
 new file mode 100644
-index 000000000000..7d1d911bf0ec
+index 000000000000..ca0756e64143
 --- /dev/null
-+++ b/pkgs/by-name/mo/monotone/monotone-base64-error-reporting.patch
-@@ -0,0 +1,13 @@
-+Error reporting of broken Base64 has changed
++++ b/pkgs/by-name/mo/monotone/monotone-pcre2.patch
+@@ -0,0 +1,482 @@
++Switch to PCRE2
 +
-+--- mtn-src/test/func/schema_migration_error_recovery/__driver__.lua	2026-08-05 21:39:46.432609427 +0200
-++++ mtn-src/test/func/schema_migration_error_recovery/__driver__.lua	2026-08-05 21:40:07.650450675 +0200
-+@@ -15,7 +15,7 @@
++--- mtn-src/m4/library.m4	2026-08-05 23:04:45.393285992 +0200
+++++ mtn-src/m4/library.m4	2026-08-05 23:04:53.120785844 +0200
++@@ -216,42 +216,20 @@
++   ])
++ ])
 + 
-+ -- migrate_files_BLOB
-+ test_one("bad_base64", "1db80c7cee8fa966913db1a463ed50bf1b0e5b0e", 
-+-	 "invalid base64 character")
-++	 "base64 decode: invalid character")
-+ test_one("tmp_in_the_way", "1db80c7cee8fa966913db1a463ed50bf1b0e5b0e",
-+ 	 "already another table")
-+ test_one("column_missing", "1db80c7cee8fa966913db1a463ed50bf1b0e5b0e",
-diff --git a/pkgs/by-name/mo/monotone/monotone-botan-error-reporting.patch b/pkgs/by-name/mo/monotone/monotone-botan-error-reporting.patch
-new file mode 100644
-index 000000000000..395538ca24f9
---- /dev/null
-+++ b/pkgs/by-name/mo/monotone/monotone-botan-error-reporting.patch
-@@ -0,0 +1,17 @@
-+Botan3 no longer adds the prefixes that Monotone tries to clear
++-AC_DEFUN([MTN_FIND_PCRE],
++-[MTN_CHECK_MODULE([pcre], [7.4],
+++AC_DEFUN([MTN_FIND_PCRE2],
+++[MTN_CHECK_MODULE([pcre2-8], [7.4],
++   [AC_LANG_PROGRAM(
++-    [#include <pcre.h>
++-     #if PCRE_MAJOR < 7 || (PCRE_MAJOR == 7 && PCRE_MINOR < 4)
++-     #error out of date
++-     #endif],
+++    [#define PCRE2_CODE_UNIT_WIDTH 8
+++     #include <pcre2.h>
+++     ],
++     [const char *e;
++      int dummy;
++      int o;
++      /* Make sure some definitions are present. */
++-     dummy = PCRE_NEWLINE_CR;
++-     dummy = PCRE_DUPNAMES;
++-     pcre *re = pcre_compile("foo", 0, &e, &o, 0);])
+++     dummy = PCRE2_NEWLINE_CR;
+++     dummy = PCRE2_DUPNAMES;
+++     pcre2_code *re = pcre2_compile("foo", 0, &e, &o, 0);])
++   ])
++-  save_CPPFLAGS="$CPPFLAGS"
++-  CPPFLAGS="$CPPFLAGS $pcre_CFLAGS"
++-  AC_CACHE_CHECK([if pcre.h uses real_pcre8_or_16], mtn_ac_cv_pcre_uses_8_or_16,
++-  [
++-  AC_LANG_PUSH([C++])
++-  AC_COMPILE_IFELSE(
++-    [AC_LANG_PROGRAM(
++-    [#include <pcre.h>],
++-    [const char *e;
++-     int o;
++-     struct real_pcre8_or_16 *re = pcre_compile("foo", 0, &e, &o, 0);])
++-    ],
++-    [mtn_ac_cv_pcre_uses_8_or_16=yes],
++-    [mtn_ac_cv_pcre_uses_8_or_16=no])]
++-  )
++-  AC_LANG_POP([C++])
++-  if test $mtn_ac_cv_pcre_uses_8_or_16 = yes; then
++-    AC_DEFINE_UNQUOTED(PCRE_USES_8_OR_16, 1,
++-      [Define if <pcre.h> uses real_pcre8_or_16. ])
++-  fi
++-  CPPFLAGS="$save_CPPFLAGS"
++ ])
++ 
++ AC_DEFUN([MTN_FIND_SQLITE],
 +
-+--- mtn-src/src/transforms.cc	2026-08-05 21:59:22.344598683 +0200
-++++ mtn-src/src/transforms.cc	2026-08-05 21:59:52.318528753 +0200
-+@@ -67,12 +67,7 @@
-+       || typeid(e) == typeid(Botan::Invalid_Argument)
-+       || typeid(e) == typeid(Botan::Integrity_Failure))
++--- mtn-src/src/mt_version.cc	2026-08-05 23:49:07.580588987 +0200
+++++ mtn-src/src/mt_version.cc	2026-08-05 23:52:24.163973748 +0200
++@@ -21,8 +21,9 @@
++ /* Include third party headers needed for version info */
++ #include <botan/version.h>
++ #include <sqlite3.h>
++-// Lua assumed included by lua.hh
++-#include <pcre.h>
+++
+++#define PCRE2_CODE_UNIT_WIDTH 8
+++#include <pcre2.h>
++ 
++ #include "app_state.hh"
++ #include "lua.hh"
++@@ -55,6 +56,8 @@
++   get_version(base_version);
++   string flavour;
++   get_system_flavour(flavour);
+++  char pcre_version [128];
+++  pcre2_config(PCRE2_CONFIG_VERSION, pcre_version);
++   out = (F("%s\n"
++            "Running on          : %s\n"
++            "C++ compiler        : %s\n"
++@@ -72,7 +75,7 @@
++          % BOOST_LIB_VERSION
++          % sqlite3_libversion() % SQLITE_VERSION
++          % LUA_VERSION
++-         % pcre_version() % PCRE_MAJOR % PCRE_MINOR
+++         % pcre_version % PCRE2_MAJOR % PCRE2_MINOR
++          % Botan::version_major() % Botan::version_minor() % Botan::version_patch()
++          % BOTAN_VERSION_MAJOR % BOTAN_VERSION_MINOR % BOTAN_VERSION_PATCH
++          % string(package_full_revision_constant))
++
++--- mtn-src/src/pcrewrap.hh	2026-08-05 23:49:09.600171041 +0200
+++++ mtn-src/src/pcrewrap.hh	2026-08-06 00:39:53.759161556 +0200
++@@ -18,12 +18,8 @@
++ // definitions and so we don't actually expose it here. Unfortunately, this
++ // means we have to hope this pair of forward declarations will not change...
++ 
++-#if PCRE_USES_8_OR_16
++-#define real_pcre real_pcre8_or_16
++-#endif
++-
++-struct real_pcre;
++-struct pcre_extra;
+++struct pcre2_real_code_8;
+++struct pcre2_real_match_context_8;
++ 
++ namespace pcre
++ {
++@@ -65,8 +61,8 @@
++     regex & operator=(regex const &);
++ 
++     // data
++-    struct real_pcre const * basedat;
++-    struct pcre_extra const * extradat;
+++    const struct pcre2_real_code_8 * basedat;
+++    struct pcre2_real_match_context_8 * extradat;
++ 
++     // used by constructors
++     void init(char const *, pcre::flags);
++
++--- mtn-src/src/pcrewrap.cc	2026-08-05 23:51:00.236884698 +0200
+++++ mtn-src/src/pcrewrap.cc	2026-08-06 01:23:14.728332978 +0200
++@@ -15,11 +15,8 @@
++ #include <map>
++ #include <vector>
++ 
++-// This dirty trick is necessary to prevent the 'pcre' typedef defined by
++-// pcre.h from colliding with namespace pcre.
++-#define pcre pcre_t
++-#include "pcre.h"
++-#undef pcre
+++#define PCRE2_CODE_UNIT_WIDTH 8
+++#include "pcre2.h"
++ 
++ using std::make_pair;
++ using std::map;
++@@ -27,10 +24,9 @@
++ using std::string;
++ using std::vector;
++ 
++-static NORETURN(void pcre_compile_error(int errcode, char const * err,
++-                                        int erroff, char const * pattern,
+++static NORETURN(void pcre_compile_error(int errcode, PCRE2_UCHAR8 const * err,
+++                                        size_t erroff, char const * pattern,
++                                         origin::type caused_by));
++-static NORETURN(void pcre_study_error(char const * err, char const * pattern));
++ static NORETURN(void pcre_exec_error(int errcode,
++                                      origin::type subject_from));
++ 
++@@ -38,11 +34,10 @@
++ flags_to_internal(pcre::flags f)
++ {
++   using namespace pcre;
++-#define C(f_, x) (((f_) & (x)) ? PCRE_##x : 0)
+++#define C(f_, x) (((f_) & (x)) ? PCRE2_##x : 0)
++   unsigned int i = 0;
++-  i |= C(f, NEWLINE_CR);
++-  i |= C(f, NEWLINE_LF);
++-  // NEWLINE_CRLF == NEWLINE_CR|NEWLINE_LF and so is handled above
+++  // NEWLINE configuration is more complicated in PCRE2
+++  // Nothing in Monotone seems to use it
++   i |= C(f, ANCHORED);
++   i |= C(f, NOTBOL);
++   i |= C(f, NOTEOL);
++@@ -63,8 +58,8 @@
++ get_capturecount(void const * bd)
++ {
++   unsigned int cc;
++-  int err = pcre_fullinfo(static_cast<pcre_t const *>(bd), 0,
++-                          PCRE_INFO_CAPTURECOUNT,
+++  int err = pcre2_pattern_info(static_cast<pcre2_code const *>(bd),
+++                          PCRE2_INFO_CAPTURECOUNT,
++                           static_cast<void *>(&cc));
++   I(err == 0);
++   return cc;
++@@ -73,7 +68,7 @@
++ namespace pcre
++ {
++   typedef map<char const *,
++-              pair<struct real_pcre const *, struct pcre_extra const *> >
+++              pair<pcre2_code const *, pcre2_match_context *> >
++               regex_cache;
++ 
++   class regex_cache_manager
++@@ -85,7 +80,7 @@
++       }
++ 
++     void store(char const * pattern,
++-               pair<struct real_pcre const *, struct pcre_extra const *>
+++               pair<pcre2_code const *, pcre2_match_context *>
++                data)
++       {
++         cache[pattern] = data;
++@@ -103,10 +98,10 @@
++              ++iter)
++           {
++             if (iter->second.first)
++-              pcre_free(const_cast<pcre_t *>(iter->second.first));
+++              pcre2_code_free(const_cast<pcre2_code *>(iter->second.first));
++ 
++             if (iter->second.second)
++-              pcre_free(const_cast<pcre_extra *>(iter->second.second));
+++              pcre2_match_context_free(const_cast<pcre2_match_context *>(iter->second.second));
++           }
++       }
++ private:
++@@ -118,8 +113,9 @@
++   void regex::init(char const * pattern, flags options)
++   {
++     int errcode;
++-    int erroff;
++-    char const * err;
+++    size_t erroff;
+++    const int err_msg_max = 2048;
+++    PCRE2_UCHAR8 err[err_msg_max+1];
++     // use the cached data if we have it
++     regex_cache::const_iterator iter = compiled.find(pattern);
++     if (iter != compiled.end())
++@@ -129,29 +125,23 @@
++         return;
++       }
++     // not in cache - compile them then store in cache
++-    basedat = pcre_compile2(pattern, flags_to_internal(options),
++-                            &errcode, &err, &erroff, 0);
++-    if (!basedat)
+++    basedat = pcre2_compile((PCRE2_UCHAR8*)pattern, PCRE2_ZERO_TERMINATED,
+++                            flags_to_internal(options),
+++                            &errcode, &erroff, 0);
+++    if (!basedat) {
+++      pcre2_get_error_message(errcode, err, err_msg_max);
++       pcre_compile_error(errcode, err, erroff, pattern, made_from);
++-
++-    pcre_extra *ed = pcre_study(basedat, 0, &err);
++-    if (err)
++-      pcre_study_error(err, pattern);
++-    if (!ed)
++-      {
++-        // I resent that C++ requires this cast.
++-        ed = (pcre_extra *)pcre_malloc(sizeof(pcre_extra));
++-        std::memset(ed, 0, sizeof(pcre_extra));
++-      }
+++    }
++ 
++     // We set a fairly low recursion depth to avoid stack overflow.
++-    // Per pcrestack(3), one should assume 500 bytes per recursion;
+++    // Per pcre2api(3), it should be a few hundreds bytes per call.
++     // it should be safe to let pcre have a megabyte of stack, so
++     // that's a depth of 2000, give or take.  (For reference, the
++     // default stack limit on Linux is 8MB.)
++-    ed->flags |= PCRE_EXTRA_MATCH_LIMIT_RECURSION;
++-    ed->match_limit_recursion = 2000;
+++    pcre2_match_context * ed = pcre2_match_context_create(NULL);
+++    pcre2_set_depth_limit(ed, 2000);
++     extradat = ed;
+++
++     // store in cache
++     compiled.store(pattern, make_pair(basedat, extradat));
++   }
++@@ -176,12 +166,15 @@
++   regex::match(string const & subject, origin::type subject_origin,
++                flags options) const
++   {
++-    int rc = pcre_exec(basedat, extradat,
++-                       subject.data(), subject.size(),
++-                       0, flags_to_internal(options), 0, 0);
++-    if (rc == 0)
+++    pcre2_match_data * matchdata = pcre2_match_data_create_from_pattern(basedat, NULL);
+++    int rc = pcre2_match(basedat, 
+++                   (PCRE2_UCHAR8*)subject.data(), subject.size(),
+++                   0, flags_to_internal(options), 
+++                   matchdata, extradat);
+++    pcre2_match_data_free(matchdata);
+++    if (rc > 0)
++       return true;
++-    else if (rc == PCRE_ERROR_NOMATCH)
+++    else if (rc == PCRE2_ERROR_NOMATCH || rc == 0)
++       return false;
++     else
++       pcre_exec_error(rc, subject_origin);
++@@ -193,51 +186,49 @@
++   {
++     matches.clear();
++ 
++-    // retrieve the capture count of the pattern from pcre_fullinfo,
++-    // because pcre_exec might not signal trailing unmatched subpatterns
+++    // retrieve the capture count of the pattern from pcre2_pattern_info,
+++    // because pcre2_match might not signal trailing unmatched subpatterns
++     // i.e. if "abc" matches "(abc)(de)?", the match count is two, not
++     // the expected three
++-    int cap_count = 0;
++-    int rc = pcre_fullinfo(basedat, extradat, PCRE_INFO_CAPTURECOUNT, &cap_count);
++-    I(rc == 0);
+++    size_t cap_count = get_capturecount(basedat);
++ 
++     // the complete regex is captured as well
++     cap_count += 1;
++ 
++     int worksize = cap_count * 3;
++ 
++-    // "int ovector[worksize]" is C99 only (not valid C++, but allowed by gcc/clang)
++-    // boost::shared_array is I think not plannned to be part of C++0x
++-    class xyzzy {
++-      int *data;
++-    public:
++-      xyzzy(int len) : data(new int[len]) {}
++-      ~xyzzy() { delete[] data; }
++-      operator int*() { return data; }
++-    } ovector(worksize);
++-
++-    rc = pcre_exec(basedat, extradat,
++-                   subject.data(), subject.size(),
++-                   0, flags_to_internal(options), ovector, worksize);
+++    pcre2_match_data * matchdata = pcre2_match_data_create_from_pattern(basedat, NULL);
+++    int rc = pcre2_match(basedat, 
+++                   (PCRE2_UCHAR8*)subject.data(), subject.size(),
+++                   0, flags_to_internal(options), 
+++                   matchdata, extradat);
++ 
++     // since we dynamically set the work size, we should
++     // always get either a negative (error) or >= 1 match count
++     I(rc != 0);
++ 
++-    if (rc == PCRE_ERROR_NOMATCH)
+++    if (rc == PCRE2_ERROR_NOMATCH)
++       return false;
++     else if (rc < 0)
++       pcre_exec_error(rc, subject_origin); // throws
++ 
++-    for (int i=0; i < cap_count; ++i)
+++    PCRE2_SIZE * ovector = pcre2_get_ovector_pointer(matchdata);
+++    size_t ovector_size = pcre2_get_ovector_count(matchdata);
+++
+++    for (size_t i=0; i < cap_count; ++i)
++       {
++         string match;
+++
+++        //enough captures
+++        if(i<ovector_size)
++         // not an empty match
++-        if (ovector[2*i] != -1 && ovector[2*i+1] != -1)
+++        if (ovector[2*i] != PCRE2_UNSET && ovector[2*i+1] != PCRE2_UNSET && ovector[2*i+1] > ovector[2*i])
++           match.assign(subject, ovector[2*i], ovector[2*i+1] - ovector[2*i]);
++         matches.push_back(match);
++       }
++ 
+++    pcre2_match_data_free(matchdata);
+++
++     return true;
++   }
++ } // namespace pcre
++@@ -245,39 +236,30 @@
++ // When the library returns an error, these functions discriminate between
++ // bugs in monotone and user errors in regexp writing.
++ static void
++-pcre_compile_error(int errcode, char const * err,
++-                   int erroff, char const * pattern,
+++pcre_compile_error(int errcode, PCRE2_UCHAR8 const * err,
+++                   size_t erroff, char const * pattern,
++                    origin::type caused_by)
++ {
++-  // One of the more entertaining things about the PCRE API is that
++-  // while the numeric error codes are documented, they do not get
++-  // symbolic names.
++-
++   switch (errcode)
 +     {
-+-      // clean up the what() string a little: throw away the
-+-      // "botan: TYPE: " part...
-+       string w(e.what());
-+-      string::size_type pos = w.find(':');
-+-      pos = w.find(':', pos+1);
-+-      w = string(w.begin() + pos + 2, w.end());
++-    case 21: // failed to get memory
+++    case PCRE2_ERROR_NOMEMORY: // failed to get memory
++       throw std::bad_alloc();
 + 
-+       // ... downcase the rest of it and replace underscores with spaces.
-+       for (string::iterator p = w.begin(); p != w.end(); p++)
-diff --git a/pkgs/by-name/mo/monotone/monotone-botan-key-format.patch b/pkgs/by-name/mo/monotone/monotone-botan-key-format.patch
++-    case 10: // [code allegedly not in use]
++-    case 11: // internal error: unexpected repeat
++-    case 16: // erroffset passed as NULL
++-    case 17: // unknown option bit(s) set
++-    case 19: // [code allegedly not in use]
++-    case 23: // internal error: code overflow
++-    case 33: // [code allegedly not in use]
++-    case 50: // [code allegedly not in use]
++-    case 52: // internal error: overran compiling workspace
++-    case 53: // internal error: previously-checked referenced subpattern
++-             // not found
+++    case PCRE2_ERROR_INTERNAL_UNEXPECTED_REPEAT:
+++    case PCRE2_ERROR_NULL_ERROROFFSET:
+++    case PCRE2_ERROR_BAD_OPTIONS:
+++    case PCRE2_ERROR_INTERNAL_CODE_OVERFLOW:
+++    case PCRE2_ERROR_INTERNAL_OVERRAN_WORKSPACE:
+++    case PCRE2_ERROR_INTERNAL_MISSING_SUBPATTERN:
++       throw oops((F("while compiling regex '%s': %s") % pattern % err)
++                  .str().c_str());
++ 
++     default:
++       // PCRE fails to distinguish between errors at no position and errors at
++       // character offset 0 in the pattern, so in practice we give the
++-      // position-ful variant for all errors, but I'm leaving the == -1 check
++-      // here in case PCRE gets fixed.
++-      E(false, caused_by, (erroff == -1
+++      // position-ful variant for all errors, 
+++      // and now PCRE2 uses unsigned so the API mistake is unfixable
+++      E(false, caused_by, (erroff == ((size_t) -1)
++                            ? (F("error in regex '%s': %s")
++                               % pattern % err)
++                            : (F("error near char %d of regex '%s': %s")
++@@ -287,18 +269,6 @@
++ }
++ 
++ static void
++-pcre_study_error(char const * err, char const * pattern)
++-{
++-  // This interface doesn't even *have* error codes.
++-  // If the error is not out-of-memory, it's a bug.
++-  if (!std::strcmp(err, "failed to get memory"))
++-    throw std::bad_alloc();
++-  else
++-    throw oops((F("while studying regex '%s': %s") % pattern % err)
++-               .str().c_str());
++-}
++-
++-static void
++ pcre_exec_error(int errcode,
++                 origin::type subject_from)
++ {
++@@ -306,26 +276,55 @@
++   // But it doesn't provide string versions of them.  As most of them
++   // indicate bugs in monotone, it's not worth defining our own strings.
++ 
+++    const int err_msg_max = 2048;
+++    PCRE2_UCHAR8 err[err_msg_max+1];
+++
+++    pcre2_get_error_message(errcode, err, err_msg_max);
+++
++   switch(errcode)
++     {
++-    case PCRE_ERROR_NOMEMORY:
+++    case PCRE2_ERROR_NOMEMORY:
++       throw std::bad_alloc();
++ 
++-    case PCRE_ERROR_MATCHLIMIT:
+++    case PCRE2_ERROR_MATCHLIMIT:
++       E(false, subject_from,
++         F("backtrack limit exceeded in regular expression matching"));
++ 
++-    case PCRE_ERROR_RECURSIONLIMIT:
+++    case PCRE2_ERROR_DEPTHLIMIT:
+++      E(false, subject_from,
+++        F("depth limit exceeded in regular expression matching"));
+++
+++    case PCRE2_ERROR_JIT_STACKLIMIT:
++       E(false, subject_from,
++-        F("recursion limit exceeded in regular expression matching"));
+++        F("JIT stack limit exceeded in regular expression matching"));
++ 
++-    case PCRE_ERROR_BADUTF8:
++-    case PCRE_ERROR_BADUTF8_OFFSET:
+++    case PCRE2_ERROR_UTF8_ERR1:
+++    case PCRE2_ERROR_UTF8_ERR2:
+++    case PCRE2_ERROR_UTF8_ERR3:
+++    case PCRE2_ERROR_UTF8_ERR4:
+++    case PCRE2_ERROR_UTF8_ERR5:
+++    case PCRE2_ERROR_UTF8_ERR6:
+++    case PCRE2_ERROR_UTF8_ERR7:
+++    case PCRE2_ERROR_UTF8_ERR8:
+++    case PCRE2_ERROR_UTF8_ERR9:
+++    case PCRE2_ERROR_UTF8_ERR10:
+++    case PCRE2_ERROR_UTF8_ERR11:
+++    case PCRE2_ERROR_UTF8_ERR12:
+++    case PCRE2_ERROR_UTF8_ERR13:
+++    case PCRE2_ERROR_UTF8_ERR14:
+++    case PCRE2_ERROR_UTF8_ERR15:
+++    case PCRE2_ERROR_UTF8_ERR16:
+++    case PCRE2_ERROR_UTF8_ERR17:
+++    case PCRE2_ERROR_UTF8_ERR18:
+++    case PCRE2_ERROR_UTF8_ERR19:
+++    case PCRE2_ERROR_UTF8_ERR20:
+++    case PCRE2_ERROR_UTF8_ERR21:
+++    case PCRE2_ERROR_BADUTFOFFSET:
++       E(false, subject_from,
++         F("invalid UTF-8 sequence found during regular expression matching"));
++ 
++     default:
++-      throw oops((F("pcre_exec returned %d") % errcode)
+++      throw oops((F("pcre2_match returned %d [%s]") % errcode % err)
++                  .str().c_str());
++     }
++ }
+diff --git a/pkgs/by-name/mo/monotone/monotone-test-pcre2-mtnignore.patch b/pkgs/by-name/mo/monotone/monotone-test-pcre2-mtnignore.patch
 new file mode 100644
-index 000000000000..ddf356a261d2
+index 000000000000..25981a046ae0
 --- /dev/null
-+++ b/pkgs/by-name/mo/monotone/monotone-botan-key-format.patch
-@@ -0,0 +1,12 @@
-+Botan2 has switched the parameter order in encryption descriptions
-+--- monotone-upstream/src/botan_glue.hh	2026-08-05 16:03:52.756485699 +0200
-++++ monotone-upstream/src/botan_glue.hh	2026-08-05 16:05:29.735127399 +0200
-+@@ -38,7 +38,7 @@
-+ // In Botan revision d8021f3e (back when it still used monotone) the name
-+ // of SHA-1 changed to SHA-160.
-+ const static char * PBE_PKCS5_KEY_FORMAT =
-+-  "PBE-PKCS5v20(SHA-160,TripleDES/CBC)";
-++  "PBE-PKCS5v20(TripleDES/CBC,SHA-1)";
-+ 
-+ 
-+ typedef Botan::secure_vector<Botan::byte> secure_byte_vector;
-diff --git a/pkgs/by-name/mo/monotone/monotone-test-nop-migration.patch b/pkgs/by-name/mo/monotone/monotone-test-nop-migration.patch
-new file mode 100644
-index 000000000000..4c97c5cae191
---- /dev/null
-+++ b/pkgs/by-name/mo/monotone/monotone-test-nop-migration.patch
-@@ -0,0 +1,13 @@
-+Do not expect a nothing-to-do migration to fail on a read-only DB file
++++ b/pkgs/by-name/mo/monotone/monotone-test-pcre2-mtnignore.patch
+@@ -0,0 +1,14 @@
++PCRE2 allows longer group names than PCRE1 did.
++A failure case in .mtn-ignore became a valid lone ignoring everything.
++Make it invalid again
 +
-+--- mtn-src/test/func/fail_cleanly_on_unreadable_db/__driver__.lua	2026-08-05 21:29:54.727038442 +0200
-++++ mtn-src/test/func/fail_cleanly_on_unreadable_db/__driver__.lua	2026-08-05 21:30:33.397412828 +0200
-+@@ -23,7 +23,7 @@
-+ check(mtn("ls", "branches"), 0, false, false)
-+ check(mtn("db", "info"), 0, false, false)
-+ check(mtn("db", "version"), 0, false, false)
-+-check(mtn("db", "migrate"), 1, false, false)
-++check(mtn("db", "migrate"), 0, false, false) -- A migration is a NOP, RO is OK
-+ check(mtn("commit", "-mfoo"), 1, false, false)
-+ check(mtn("db", "load"), 1, false, false)
-+ check({"chmod", "a+w", "test.db"})
-diff --git a/pkgs/by-name/mo/monotone/monotone-test-passphrase-botan3.patch b/pkgs/by-name/mo/monotone/monotone-test-passphrase-botan3.patch
-new file mode 100644
-index 000000000000..d9e0291aa228
---- /dev/null
-+++ b/pkgs/by-name/mo/monotone/monotone-test-passphrase-botan3.patch
-@@ -0,0 +1,29 @@
-+Passphrase errors now trigger a Botan error changing the exit code
-+
-+--- mtn-src/test/func/changing_passphrase_of_a_private_key/__driver__.lua	2026-08-05 21:18:01.996782227 +0200
-++++ mtn-src/test/func/changing_passphrase_of_a_private_key/__driver__.lua	2026-08-05 21:18:06.973363633 +0200
-+@@ -7,10 +7,10 @@
-+ check(mtn("genkey", tkey), 0, false, false, string.rep(tkey.."\n", 2))
-+ 
-+ -- fail to enter any passphrase
-+-check(mtn("passphrase", tkey), 1, false, false)
-++check(mtn("passphrase", tkey), 3, false, false)
-+ 
-+ -- fail to give correct old passphrase
-+-check(mtn("passphrase", tkey), 1, false, false, string.rep("bad\n", 3))
-++check(mtn("passphrase", tkey), 3, false, false, string.rep("bad\n", 3))
-+ 
-+ -- fail to repeat new password
-+ check(mtn("passphrase", tkey), 1, false, false,
-+
-+--- mtn-src/test/func/disallowing_persistence_of_passphrase/__driver__.lua	2026-08-05 21:20:28.892980316 +0200
-++++ mtn-src/test/func/disallowing_persistence_of_passphrase/__driver__.lua	2026-08-05 21:20:35.546373425 +0200
-+@@ -9,7 +9,7 @@
-+ 
-+ check(mtn("--ssh-sign=no", "--branch=testbranch", "--rcfile=persist.lua",
-+           "commit", "--message=blah-blah"),
-+-      1, false, false, "tester@test.net\n")
-++      3, false, false, "tester@test.net\n")
-+ 
-+ check(mtn("--ssh-sign=no", "--branch=testbranch", "--rcfile=persist.lua",
-+           "commit", "--message=blah-blah"),
++--- mtn-src/test/func/syntax_errors_in_.mtn-ignore/mtn-ignore	2026-08-06 03:22:51.680338185 +0200
+++++ mtn-src/test/func/syntax_errors_in_.mtn-ignore/mtn-ignore	2026-08-06 03:22:55.096806215 +0200
++@@ -27,6 +27,6 @@
++ (?R)
++ (?P*)
++ (?P<*>x)
++-(?P<aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa>)
+++(?P<aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa>)
++ \777
++ ^ignoremetoo$
 diff --git a/pkgs/by-name/mo/monotone/package.nix b/pkgs/by-name/mo/monotone/package.nix
-index 6d745a221080..2fc6c6b95963 100644
+index 2fc6c6b95963..46f8117c6b4f 100644
 --- a/pkgs/by-name/mo/monotone/package.nix
 +++ b/pkgs/by-name/mo/monotone/package.nix
-@@ -1,7 +1,8 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
-+  fetchFromForgejo,
-+  botan3,
-   boost,
+@@ -7,7 +7,7 @@
    zlib,
    libidn,
-@@ -19,19 +20,18 @@
-   texinfo,
-   fetchpatch,
-   callPackage,
-+  runCommand,
- }:
- 
- let
-   perlVersion = lib.getVersion perl;
--
--  botan = callPackage ./botan2.nix { enableForMonotone = true; };
- in
- 
- assert perlVersion != "";
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "monotone";
--  version = "1.1-unstable-2021-05-01";
-+  version = "1.1-unstable-2025-12-11";
- 
+   lua,
+-  pcre,
++  pcre2,
+   sqlite,
+   perl,
+   pkg-config,
+@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
    strictDeps = true;
    __structuredAttrs = true;
-@@ -41,26 +41,20 @@ stdenv.mkDerivation (finalAttrs: {
+ 
++  enableParallelBuilding = true;
++
+   #  src = fetchurl {
+   #    url = "http://monotone.ca/downloads/${version}/monotone-${version}.tar.bz2";
    #    hash = "sha256-+Vz2CiLU5GG+ydDnL102CcmkV2+xzEX1U9AgLOLjjIg=";
-   #  };
- 
--  # My mirror of upstream Monotone repository
--  # Could fetchmtn, but circular dependency; snapshot requested
--  # https://lists.nongnu.org/archive/html/monotone-devel/2021-05/msg00000.html
--  src = fetchFromGitHub {
--    owner = "7c6f434c";
--    repo = "monotone-mirror";
--    rev = "b30b0e1c16def043d2dad57d1467d5bfdecdb070";
--    hash = "sha256-rb5dWCGqwuzStwIbNlsUKbGjGvgQD3gaIyiMq9RG3sE=";
-+  # Upstream developer's mirror for easier access
-+  # Could fetchmtn, but circular dependency
-+  src = fetchFromForgejo {
-+    domain = "git.lapo.it";
-+    owner = "lapo";
-+    repo = "monotone";
-+    rev = "f93a19184e0c6c6ca5842ab050fcd62f2376c4ca";
-+    hash = "sha256-PT0DfVFDTHIWH1hZlaxpceoG94pytqFbjJvHVpIBNHs=";
-   };
- 
-   patches = [
--    ./monotone-1.1-Adapt-to-changes-in-pcre-8.42.patch
--    ./monotone-1.1-adapt-to-botan2.patch
--    (fetchpatch {
--      name = "rm-clang-float128-hack.patch";
--      url = "https://github.com/7c6f434c/monotone-mirror/commit/5f01a3a9326a8dbdae7fc911b208b7c319e5f456.patch";
--      revert = true;
--      hash = "sha256-7MjkzICYUDOBIgq6BSDq/CnGJgVl7gnx/rT0lshu8js=";
--    })
-+    ./monotone-botan-key-format.patch
+@@ -55,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ./monotone-botan-key-format.patch
      ./monotone-1.1-gcc-14.patch
-+    ./monotone-botan-error-reporting.patch
+     ./monotone-botan-error-reporting.patch
++    ./monotone-pcre2.patch
    ];
  
    postPatch = ''
-@@ -73,8 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
-       {} +
-   '';
- 
--  env.CXXFLAGS = " --std=c++11 ";
--
-   nativeBuildInputs = [
-     pkg-config
-     autoreconfHook
-@@ -83,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     boost
-     zlib
--    botan
-+    botan3
+@@ -78,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+     botan3
      libidn
      lua
-     pcre
-@@ -109,9 +101,111 @@ stdenv.mkDerivation (finalAttrs: {
+-    pcre
++    pcre2
+     sqlite
+     expect
+     openssl
+@@ -87,6 +90,8 @@ stdenv.mkDerivation (finalAttrs: {
+     perl
+   ];
  
-   #doCheck = true; # some tests fail (and they take VERY long)
++  env.NIX_LDFLAGS = " -lpcre2-8 ";
++
+   postInstall = ''
+     mkdir -p $out/share/monotone-${finalAttrs.version}
+     cp -rv contrib/ $out/share/monotone-${finalAttrs.version}/contrib
+@@ -168,7 +173,7 @@ stdenv.mkDerivation (finalAttrs: {
+       checkPhase = ''
+         runHook preCheck
  
-+  passthru.tests = {
-+    basicEndToEnd =
-+      runCommand "monotone-test-end-to-end" { nativeBuildInputs = [ finalAttrs.finalPackage ]; }
-+        ''
-+          mkdir -p "$out/share/monotone-test/log/"
-+          target="$out/share/monotone-test/log/monotone-test-end-to-end.log"
-+
-+          (
-+            export HOME="$PWD"
-+            set -x
-+
-+            mtn genkey test@localhost
-+
-+            mkdir a b c
-+
-+            mtn -d :test1 db init
-+            mtn -d :test2 db init
-+
-+            (
-+              cd a
-+              mtn -d :test1 -b test setup
-+              echo 123 > aaa
-+              mtn add aaa
-+              mtn ci -m 'add aaa'
-+              mtn log
-+            )
-+
-+            (
-+              cd b
-+              mtn -d :test2 sync file:///$HOME/.monotone/databases/test1.mtn'?*'
-+              mtn -d :test2 co -r h:test -b test .
-+              mtn up
-+              echo 456 > bbb
-+              mtn add bbb
-+              mtn ci -m 'add bbb'
-+              mtn log
-+            )
-+
-+            (
-+              cd a
-+              echo 789 > ccc
-+              mtn add ccc
-+              mtn ci -m 'add ccc'
-+              mtn log
-+            )
-+
-+            (
-+              cd c
-+              mtn -d :test1 sync file:///$HOME/.monotone/databases/test2.mtn'?*'
-+              mtn -d :test1 merge -b test
-+              mtn -d :test1 co -r h:test -b test .
-+              mtn up
-+              mtn log
-+              cat aaa bbb ccc | xargs | grep '123 456 789'
-+            )
-+
-+          ) 2>&1 | tee "$target"
-+        '';
-+    packageTests-unit = finalAttrs.finalPackage.overrideAttrs {
-+      pname = "monotone-test";
-+      doCheck = true;
-+      buildPhase = " cp -iv ${finalAttrs.finalPackage}/bin/* . ";
-+      installPhase = " true; ";
-+      postCheck = " touch $out; ";
-+      checkPhase = ''
-+        runHook preCheck
-+
-+        make test/unit.status
-+
-+        runHook postCheck
-+        grep '^0$' test/unit.status
-+      '';
-+    };
-+    packageTests-func = finalAttrs.finalPackage.overrideAttrs {
-+      pname = "monotone-test";
-+      doCheck = true;
-+      nativeBuildInputs = finalAttrs.nativeBuildInputs ++ [ finalAttrs.finalPackage ];
-+      buildPhase = " cp -iv ${finalAttrs.finalPackage}/bin/* . ";
-+      installPhase = " true; ";
-+      postCheck = " touch $out; ";
-+      checkPhase = ''
-+        runHook preCheck
-+
-+        make test/func.status -j $NIX_CORES
-+
-+        runHook postCheck
-+        grep '^0$' test/func.status || {
-+          cat test/work/*.log
-+          exit 1
-+        }
-+      '';
-+      preCheck = ''
-+        sed -e 's@test/func.status *: *mtn$(EXEEXT)@test/func.status : @' -i Makefile*
-+      '';
-+      patches = [
-+        ./monotone-test-passphrase-botan3.patch
-+        ./monotone-test-nop-migration.patch
-+        ./monotone-base64-error-reporting.patch
-+      ];
-+    };
-+  };
-+
-   meta = {
-     description = "Free distributed version control system";
--    homepage = "https://github.com/7c6f434c/monotone-mirror";
-+    homepage = "https://git.lapo.it/lapo/monotone";
-     maintainers = [ lib.maintainers.raskin ];
-     platforms = lib.platforms.unix;
-     license = lib.licenses.gpl2Plus;
+-        make test/unit.status
++        make test/unit.status -j $NIX_CORES
+ 
+         runHook postCheck
+         grep '^0$' test/unit.status
+@@ -195,10 +200,11 @@ stdenv.mkDerivation (finalAttrs: {
+       preCheck = ''
+         sed -e 's@test/func.status *: *mtn$(EXEEXT)@test/func.status : @' -i Makefile*
+       '';
+-      patches = [
++      patches = (finalAttrs.patches or [ ]) ++ [
+         ./monotone-test-passphrase-botan3.patch
+         ./monotone-test-nop-migration.patch
+         ./monotone-base64-error-reporting.patch
++        ./monotone-test-pcre2-mtnignore.patch
+       ];
+     };
+   };
