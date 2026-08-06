@@ -1,30 +1,22 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flash-linear-attention: 0.5.1 -> 0.5.2
-Date: Thu, 06 Aug 2026 17:40:02 +0000
-Message-ID: <548719.c5207895067@nixpkgs.nixlore.dev>
-In-Reply-To: <548719@nixpkgs.nixlore.dev>
-References: <548719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xiphos: 4.3.2 -> 4.4.0, biblesync 2.1.0 -> 2.2.0
+Date: Thu, 06 Aug 2026 17:43:23 +0000
+Message-ID: <548658.rc3730887238@nixpkgs.nixlore.dev>
+In-Reply-To: <548658.rc3730857601@nixpkgs.nixlore.dev>
+References: <548658@nixpkgs.nixlore.dev> <548658.rc3730857601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548719#issuecomment-5207895067
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548658#discussion_r3730887238
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bi/biblesync/package.nix b/pkgs/by-name/bi/biblesync/package.nix
+> @@ -49,6 +40,5 @@ stdenv.mkDerivation (finalAttrs: {
+>      '';
+>      license = lib.licenses.publicDomain;
+>      maintainers = [ ];
+> -    platforms = lib.platforms.linux;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548719`
-Commit: `ec2160d825aee88c89e1752b888eb4c0ff228b4a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.flash-linear-attention
-- python313Packages.flash-linear-attention.dist
-- python314Packages.flash-linear-attention
-- python314Packages.flash-linear-attention.dist
+Does it need to be specified? I thought it was just an optional field used to filter availability when present. If it needs to be listed then yes, I'll set it to `lib.platforms.all`.
