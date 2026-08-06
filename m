@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dblab: 0.47.0 -> 0.47.3
-Date: Thu, 06 Aug 2026 06:07:19 +0000
-Message-ID: <549756.patch.6d471f6c7517@nixpkgs.nixlore.dev>
-In-Reply-To: <549756@nixpkgs.nixlore.dev>
-References: <549756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xwin: 0.7.0 -> 0.9.0, add passthru.updateScript & eveeifyeve as maintainer
+Date: Thu, 06 Aug 2026 06:07:34 +0000
+Message-ID: <549753.c5201011424@nixpkgs.nixlore.dev>
+In-Reply-To: <549753@nixpkgs.nixlore.dev>
+References: <549753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549756/commits/6d471f6c751735afd8c07e93f77e495ebd8ae3aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549753#issuecomment-5201011424
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dblab/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/db/dblab/package.nix b/pkgs/by-name/db/dblab/package.nix
-index 5b14d2f8be0e..3e98011983ea 100644
---- a/pkgs/by-name/db/dblab/package.nix
-+++ b/pkgs/by-name/db/dblab/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dblab";
--  version = "0.47.0";
-+  version = "0.47.3";
- 
-   src = fetchFromGitHub {
-     owner = "danvergara";
-     repo = "dblab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-e96xMcXT/Ax5ZPqABpPsezyZ6MdoJfx0dhX9Vqwb6J0=";
-+    hash = "sha256-gaCTvULdyZQRF3Fc3JRz3rWHyc68zwqxIcaujFq6RaA=";
-   };
- 
-   vendorHash = "sha256-widzVKA85qslxuuO/ledG+IUvr+vw2HUiD3kVbe2D2A=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 549753`
+Commit: [`3d18e85b771e5b79eb809e024228985c1c877940`](https://github.com/NixOS/nixpkgs/commit/3d18e85b771e5b79eb809e024228985c1c877940) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d18e85b771e5b79eb809e024228985c1c877940..pull/549753/head))
+Merge: [`6e4ffa8dc44e41a3df01ad96111d7aa6ccf37a3c`](https://github.com/NixOS/nixpkgs/commit/6e4ffa8dc44e41a3df01ad96111d7aa6ccf37a3c)
+
+Triggered by @Eveeifyeve (88671402)
+Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/31075828815/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- xwin
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- xwin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- xwin
