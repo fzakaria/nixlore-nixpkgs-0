@@ -1,80 +1,61 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] at-spi2-core: Find `dbus-daemon` and `dbus-broker-launch` on `PATH`
-Date: Thu, 06 Aug 2026 12:54:14 +0000
-Message-ID: <549867.patch.21a2601472fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gdk-pixbuf: 2.44.6 -> 2.44.7
+Date: Thu, 06 Aug 2026 12:54:15 +0000
+Message-ID: <549867.patch.2559a0f30478@nixpkgs.nixlore.dev>
 In-Reply-To: <549867@nixpkgs.nixlore.dev>
 References: <549867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549867/commits/21a2601472fc62edfea2a377d7163a1bdf5ba5c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549867/commits/2559a0f30478b0906f3bc361a637c2c82bf2c0d7
 X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed to allow using `at-spi-bus-launcher` in Nix build sandbox
-where the `/run/current-system` does not exist (e.g. for testing Orca).
-As a side benefit, we will be able to run `at-spi-bus-launcher` on non-NixOS systems.
-
-Also, the comment introduced in f6260a3fe5b2844671eb5dc3ff9f010009c116d1
-is slightly misleading. There is no fallback – `at-spi-bus-launcher` will always launch
-a new `dbus-daemon` instance (accessibility bus) to avoid clobbering the session bus.
-So I adjusted the text.
-
-Since `at-spi-dbus-bus.service` is a systemd user service, it will use `PATH`
-from user profile, which might prioritize e.g. `~/.local/bin`. This could, in theory,
-allow an injection of a malicious D-Bus daemon wrapper that would exfiltrate
-the accessibility bus traffic. But attacker could just as well override
-`at-spi-dbus-bus.service` so this should not affect security properties.
-But just to reduce the chance of user profile interference, I am prepending
-system directories to PATH in the launcher wrapper.
+https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/compare/2.44.6...2.44.7
 ---
- pkgs/by-name/at/at-spi2-core/package.nix | 24 +++++++++++++++---------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ pkgs/by-name/gd/gdk-pixbuf/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
-index 3f76500bed87..1094d8f7da80 100644
---- a/pkgs/by-name/at/at-spi2-core/package.nix
-+++ b/pkgs/by-name/at/at-spi2-core/package.nix
-@@ -79,15 +79,14 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = false;
+diff --git a/pkgs/by-name/gd/gdk-pixbuf/package.nix b/pkgs/by-name/gd/gdk-pixbuf/package.nix
+index 0a1e32428806..a55bfa0909c6 100644
+--- a/pkgs/by-name/gd/gdk-pixbuf/package.nix
++++ b/pkgs/by-name/gd/gdk-pixbuf/package.nix
+@@ -1,7 +1,6 @@
+ {
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   nixosTests,
+   fixDarwinDylibNames,
+   meson,
+@@ -29,7 +28,7 @@
  
-   mesonFlags = [
--    # Provide dbus-daemon fallback when it is not already running when
--    # at-spi2-bus-launcher is executed. This allows us to avoid
--    # including the entire dbus closure in libraries linked with
--    # the at-spi2-core libraries.
--    "-Ddbus_daemon=/run/current-system/sw/bin/dbus-daemon"
-+    # Allows at-spi2-bus-launcher to use dbus-daemon from PATH.
-+    # This allows us to avoid including the entire dbus closure in libraries
-+    # linked with the at-spi2-core libraries.
-+    "-Ddbus_daemon=dbus-daemon"
-   ]
-   ++ lib.optionals systemdSupport [
-     # Same as the above, but for dbus-broker
--    "-Ddbus_broker=/run/current-system/sw/bin/dbus-broker-launch"
-+    "-Ddbus_broker=dbus-broker-launch"
-   ]
-   ++ lib.optionals (!systemdSupport) [
-     "-Duse_systemd=false"
-@@ -108,10 +107,17 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gdk-pixbuf";
+-  version = "2.44.6";
++  version = "2.44.7";
+ 
+   outputs = [
+     "out"
+@@ -41,19 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gdk-pixbuf/${lib.versions.majorMinor finalAttrs.version}/gdk-pixbuf-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-FAwtC4mfz4U+6SsmNzydwijbzeCCCkJGaT9DKKJ0Zvo=";
++    hash = "sha256-Fy+A42JuwxUgqXBADxo2lOBHGPbCzSiF91JQ+1pplaQ=";
    };
  
-   postFixup = ''
--    # Cannot use wrapGAppsHook'due to a dependency cycle
--    wrapProgram $out/libexec/at-spi-bus-launcher \
--      ${lib.optionalString withDconf ''--prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules"''} \
-+    busLauncherWrapperArgs=(
-+      # Prefer dbus-daemon and dbus-broker-launch from system locations.
-+      --prefix PATH : "/run/current-system/sw/bin:/usr/bin"
-+
-+      # Access to accessibility settings.
-+      ${lib.optionalString withDconf ''--prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules"''}
-       --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}
-+    )
-+
-+    # Cannot use wrapGAppsHook'due to a dependency cycle
-+    wrapProgram "$out/libexec/at-spi-bus-launcher" "''${busLauncherWrapperArgs[@]}"
-   '';
+   patches = [
+     # Move installed tests to a separate output
+     ./installed-tests-path.patch
+-
+-    # Fix loading of xpm module if built-in
+-    # https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/merge_requests/267
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/commit/62b8f9fd0bb3b862823cd34afce4b389fbd27569.patch";
+-      hash = "sha256-ECEIt8lq/jBtDdBetErKpap2PWGav10vqCXKCpIQSyA=";
+-    })
+   ];
  
-   meta = {
+   # gdk-pixbuf-thumbnailer is not wrapped therefore strictDeps will work
