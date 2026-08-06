@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binaryen: make array-bounds non-fatal for gcc 16
-Date: Wed, 05 Aug 2026 22:42:48 +0000
-Message-ID: <548281.c5198227329@nixpkgs.nixlore.dev>
-In-Reply-To: <548281@nixpkgs.nixlore.dev>
-References: <548281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-icon-theme: 20250501 -> 20260801
+Date: Thu, 06 Aug 2026 03:24:57 +0000
+Message-ID: <548110.r4870705530@nixpkgs.nixlore.dev>
+In-Reply-To: <548110@nixpkgs.nixlore.dev>
+References: <548110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548281#issuecomment-5198227329
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548110#pullrequestreview-4870705530
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream agrees it's a false positive: https://github.com/WebAssembly/binaryen/issues/8950#issuecomment-5195470899. ill submit a pr there to ignore the error in specific places, but i think this is fine for here in the interim.
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
