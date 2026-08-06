@@ -1,29 +1,39 @@
-From: "jemand771" <jemand771@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frei0r & gavl: fix build failures with cuda and darwin
-Date: Thu, 06 Aug 2026 21:56:00 +0000
-Message-ID: <549747.rc3732088133@nixpkgs.nixlore.dev>
-In-Reply-To: <549747.patch.54f5c94aae10@nixpkgs.nixlore.dev>
-References: <549747@nixpkgs.nixlore.dev> <549747.patch.54f5c94aae10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tokenspeed-triton: patch CMakeLists to fix build failure
+Date: Thu, 06 Aug 2026 23:08:52 +0000
+Message-ID: <549770.rc3732340212@nixpkgs.nixlore.dev>
+In-Reply-To: <549770.patch.9e6df3560c44@nixpkgs.nixlore.dev>
+References: <549770@nixpkgs.nixlore.dev> <549770.patch.9e6df3560c44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549747#discussion_r3732088133
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549770#discussion_r3732340212
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frei0r/package.nix b/pkgs/by-name/fr/frei0r/package.nix
-> @@ -29,15 +29,26 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/python-modules/tokenspeed-triton/default.nix b/pkgs/development/python-modules/tokenspeed-triton/default.nix
+> @@ -40,6 +40,14 @@ buildPythonPackage (finalAttrs: {
 > [...]
-> -    cudaPackages.cuda_nvcc
-> +  ];
 > +
-> +  cmakeFlags = [
-> +    (lib.cmakeBool "WITHOUT_GAVL" (!stdenv.hostPlatform.isLinux))
-> +  ]
-> +  ++ lib.optionals cudaSupport [
-> +    (lib.cmakeFeature "CUDAToolkit_ROOT" "${lib.getBin cudaPackages.cuda_nvcc}")
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace-fail \
+> +        'if(NOT TARGET Python::Module)' \
+> +        'if(NOT TARGET Python::Interpreter)
+> +      add_executable(Python::Interpreter ALIAS Python3::Interpreter)
+> +    endif()
+> +    if(NOT TARGET Python::Module)'
 
-I don't think you need to set `CUDAToolkit_ROOT` yourself, `setupCudaHook` should do it for you automatically (also see https://github.com/NixOS/nixpkgs/pull/545542)
-
-not 100% sure if that's true and if it matters though
+```suggestion
+  ''
+  # nanobind >= 2.13 also requires the `Python::Interpreter` target, which
+  # upstream's `find_package(Python3)` -> `find_package(Python)` bridge misses:
+  # https://github.com/wjakob/nanobind/pull/1351
+  + ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail \
+        "add_library(Python::Module ALIAS Python3::Module)" \
+        "add_library(Python::Module ALIAS Python3::Module)
+      add_executable(Python::Interpreter ALIAS Python3::Interpreter)"
+```
+This should work too
