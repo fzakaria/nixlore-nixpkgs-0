@@ -1,49 +1,57 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "zimward" <zimward@zimward.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_autopush-rs:_1.82.3_->_1.83.1;_add_auth=5Fkey_to_al?= =?utf-8?q?ign_with_upstream_re=E2=80=A6?=
-Date: Thu, 06 Aug 2026 10:09:17 +0000
-Message-ID: <549830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autopush-rs: 1.82.3 -> 1.83.1; add auth_key to align with upstream requirements
+Date: Thu, 06 Aug 2026 10:09:18 +0000
+Message-ID: <549830.patch.90e9c58c9341@nixpkgs.nixlore.dev>
+In-Reply-To: <549830@nixpkgs.nixlore.dev>
+References: <549830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549830/commits/90e9c58c9341407fcf037a35dccb226c9e72933a
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…quirements
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549830
-base-commit: 4030ffb91d3a37b255bf16bcd6f39fc2d8ab77b7
+ nixos/tests/autopush-rs.nix             | 1 +
+ pkgs/by-name/au/autopush-rs/package.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/tests/autopush-rs.nix b/nixos/tests/autopush-rs.nix
+index e1075bd3d17f..a77702ff3505 100644
+--- a/nixos/tests/autopush-rs.nix
++++ b/nixos/tests/autopush-rs.nix
+@@ -33,6 +33,7 @@
+           autoendpoint.settings = {
+             #do not use this key in production!!!
+             crypto_key = "[fZQX8jgdESUYFTYfWw3Dv5RRMuwYJPPaaPcbUgHM69Q=]";
++            auth_keys = "[fZQX8jgdESUYFTYfWw3Dv5RRMuwYJPPaaPcbUgHM69Q=]";
+             db_dsn = "redis://localhost:${toString config.services.redis.servers.autopush-rs.port}";
+             port = 8080;
+           };
+diff --git a/pkgs/by-name/au/autopush-rs/package.nix b/pkgs/by-name/au/autopush-rs/package.nix
+index 0df14e4c5ad0..9050d1c6c9ed 100644
+--- a/pkgs/by-name/au/autopush-rs/package.nix
++++ b/pkgs/by-name/au/autopush-rs/package.nix
+@@ -47,7 +47,7 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "autopush";
+-  version = "1.82.3";
++  version = "1.83.1";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -61,10 +61,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "mozilla-services";
+     repo = "autopush-rs";
+     tag = finalAttrs.version;
+-    hash = "sha256-lUmwy5ncMDp4wVP8cwvYV6/QBOPL3NUtlWbxMW1p5bc=";
++    hash = "sha256-T1FLDDAIU+YEdDRY11XzUvxKQS3ETqufDC7B4U5vyFk=";
+   };
+ 
+-  cargoHash = "sha256-b61aBbc1DdsT9UeUdbCz4xUHnvj9ans7O0fH3DizFl0=";
++  cargoHash = "sha256-a413jA5s6EcjwF6Jxf8Mnqxv4ULVwXRzpUTnLv2CkCg=";
+ 
+   nativeBuildInputs = [
+     pkg-config
