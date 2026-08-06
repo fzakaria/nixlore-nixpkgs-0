@@ -1,25 +1,51 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rpqt" <rpqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] home-assistant.python3Packages.pytest-homeassistant-custom-component: fix e2e tests
-Date: Thu, 06 Aug 2026 17:47:40 +0000
-Message-ID: <549900.rc3730909605@nixpkgs.nixlore.dev>
-In-Reply-To: <549900.patch.cbe0baa90db1@nixpkgs.nixlore.dev>
-References: <549900@nixpkgs.nixlore.dev> <549900.patch.cbe0baa90db1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passless: 0.13.0 -> 0.15.1
+Date: Thu, 06 Aug 2026 17:50:02 +0000
+Message-ID: <549811.c5207962087@nixpkgs.nixlore.dev>
+In-Reply-To: <549811@nixpkgs.nixlore.dev>
+References: <549811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549900#discussion_r3730909605
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549811#issuecomment-5207962087
+X-GitHub-Login: rpqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-> @@ -31,6 +31,12 @@ buildPythonPackage rec {
->      hash = "sha256-odLMKgdhaG0Wd6Pi4pX4WtCosKxSDRIALhiVjah16no=";
->    };
->  
-> +  # e2e tests should write temporary files in the current directory instead of into the installation directory aka the nix store
-> +  postPatch = ''
-> +    substituteInPlace src/pytest_homeassistant_custom_component/common.py \
-> +      --replace-fail "os.path.join(os.path.dirname(__file__), " "os.path.join("
+## `nixpkgs-review` result
 
-Maybe it would be better to use a temporary directory? We would however need to make that the same directory is returned on every function call.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549811`
+Commit: `13a8e380ffafa54e76d3fba18185b3ddfb146cf6`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- passless
+
+---
+
+passless
+<pre>test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests passless_rs
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests passless_uhid
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Finished cargoCheckHook
+checkPhase completed in 1 minutes 12 seconds
+Running phase: installPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
+Executing cargoInstallHook
+install: target &#x27;/nix/store/48bdq1j5l7cldagfws3nhf44s03286kz-passless-0.15.1/etc/udev/rules.d&#x27;: No such file or directory</pre>
