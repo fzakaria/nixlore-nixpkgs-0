@@ -1,45 +1,49 @@
-From: "Cassandra Comar" <cass@mountclare.net>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinnacle: pin libdisplay-info version for config
-Date: Thu, 06 Aug 2026 13:06:49 +0000
-Message-ID: <549870.patch.7c35011b1a7a@nixpkgs.nixlore.dev>
-In-Reply-To: <549870@nixpkgs.nixlore.dev>
-References: <549870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gromacs: 2026.2 -> 2026.3
+Date: Thu, 06 Aug 2026 13:08:24 +0000
+Message-ID: <549871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549870/commits/7c35011b1a7afb2c9ed2fef0e0cac4946d54dc21
-X-GitHub-Login: cassandracomar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549871
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the rust config builder also takes libdisplay-info and also needs to be
-pinned back at v0.3.
+Release notes: https://manual.gromacs.org/2026.3/release-notes/2026/2026.3.html
 
-example build failure:
-https://nixbot.nix-community.org/repos/github/nix-community/home-manager/builds/571/logs/default.nixbot.x86_64-linux.test-chunk-22
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/pi/pinnacle/pinnacle-config.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pi/pinnacle/pinnacle-config.nix b/pkgs/by-name/pi/pinnacle/pinnacle-config.nix
-index e79180107fec..d4c21da7df4d 100644
---- a/pkgs/by-name/pi/pinnacle/pinnacle-config.nix
-+++ b/pkgs/by-name/pi/pinnacle/pinnacle-config.nix
-@@ -6,7 +6,7 @@
-   libxkbcommon,
-   libinput,
-   lua5_4,
--  libdisplay-info,
-+  libdisplay-info_0_3,
-   libgbm,
-   pinnacle-src,
- }:
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (
-       libxkbcommon
-       libinput
-       lua5_4
--      libdisplay-info
-+      libdisplay-info_0_3
-       libgbm
-     ];
-   }
+GitHub: https://github.com/NixOS/nixpkgs/pull/549871
+base-commit: d4dd624542e353acbeb0e884517dffc891602e3a
