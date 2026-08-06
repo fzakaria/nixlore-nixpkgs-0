@@ -1,50 +1,67 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.napalm-ros: fix build; python3Packages.napalm-hp-procurve: fix build
-Date: Thu, 06 Aug 2026 20:40:41 +0000
-Message-ID: <549982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.napalm-ros: fix build
+Date: Thu, 06 Aug 2026 20:40:42 +0000
+Message-ID: <549982.patch.b303f1aff2cf@nixpkgs.nixlore.dev>
+In-Reply-To: <549982@nixpkgs.nixlore.dev>
+References: <549982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549982/commits/b303f1aff2cf6dca7b9a4624df13fec7eb8e640b
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-napalm-ros uses poetry to manage deps instead and was missing some deps
-for napalm-hp-procurve the package name specified in setup.py is different https://github.com/napalm-automation-community/napalm-hp-procurve/blob/master/setup.py#L25C1-L25C2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549982
-base-commit: 5e42e28f48366531b691d29eb27feb5a0bad7dd4
+ .../development/python-modules/napalm/ros.nix | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/napalm/ros.nix b/pkgs/development/python-modules/napalm/ros.nix
+index 080766099cf6..9d4161dfcb6f 100644
+--- a/pkgs/development/python-modules/napalm/ros.nix
++++ b/pkgs/development/python-modules/napalm/ros.nix
+@@ -2,11 +2,10 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  setuptools,
+   napalm,
+   librouteros,
+   pytestCheckHook,
+-  pythonAtLeast,
++  poetry-core,
+ }:
+ buildPythonPackage rec {
+   pname = "napalm-ros";
+@@ -20,15 +19,27 @@ buildPythonPackage rec {
+     hash = "sha256-Fv11Blx44vZZ8NuhQQIFpDr+dH2gDJtQP7b0kAk3U/s=";
+   };
+ 
+-  build-system = [ setuptools ];
++  # Setuptools is wrong, upstream uses poetry
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'requires = ["setuptools>=56.0.0", "wheel"]' 'requires = ["poetry-core"]' \
++      --replace-fail 'build-backend = "setuptools.build_meta"' 'build-backend = "poetry.core.masonry.api"'
++  '';
+ 
+-  dependencies = [ librouteros ];
++  build-system = [ poetry-core ];
+ 
+-  nativeCheckInputs = [
++  dependencies = [
++    librouteros
+     napalm
+-    pytestCheckHook
+   ];
+ 
++  pythonRelaxDeps = [
++    "librouteros"
++    "napalm"
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
+   disabledTests = [
+     # AssertionError: Some methods vary.
+     "test_method_signatures"
