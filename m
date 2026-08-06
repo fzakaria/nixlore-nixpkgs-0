@@ -1,17 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "MacDefender" <MacDefender@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20250501 -> 20260801
-Date: Thu, 06 Aug 2026 03:24:57 +0000
-Message-ID: <548110.r4870705530@nixpkgs.nixlore.dev>
-In-Reply-To: <548110@nixpkgs.nixlore.dev>
-References: <548110@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libgphoto2 (aarch64-darwin)
+Date: Thu, 06 Aug 2026 04:28:07 +0000
+Message-ID: <548457.c5200387973@nixpkgs.nixlore.dev>
+In-Reply-To: <548457@nixpkgs.nixlore.dev>
+References: <548457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548110#pullrequestreview-4870705530
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548457#issuecomment-5200387973
+X-GitHub-Login: MacDefender
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Had the same issue and fixed it with an overlay module with the following content:
+`final: prev: {
+  libgphoto2 = prev.libgphoto2.overrideAttrs (old: {
+    buildInputs = (old.buildInputs or []) ++ [ prev.gettext ];
+  });
+}`
