@@ -1,38 +1,40 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ntirpc: 10.0 -> 14.1
-Date: Thu, 06 Aug 2026 12:56:36 +0000
-Message-ID: <549868.patch.1a3d02fe8056@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nfs-ganesha: 13.0 -> 14.1
+Date: Thu, 06 Aug 2026 12:56:37 +0000
+Message-ID: <549868.patch.9a5499d3792e@nixpkgs.nixlore.dev>
 In-Reply-To: <549868@nixpkgs.nixlore.dev>
 References: <549868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549868/commits/1a3d02fe8056238236f3c44adc8522378b17eef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549868/commits/9a5499d3792ef9862455d0064d0a2f0df6309214
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nt/ntirpc/package.nix | 4 ++--
+ pkgs/by-name/nf/nfs-ganesha/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/nt/ntirpc/package.nix b/pkgs/by-name/nt/ntirpc/package.nix
-index 3eb811cdc7db..b5422f76745b 100644
---- a/pkgs/by-name/nt/ntirpc/package.nix
-+++ b/pkgs/by-name/nt/ntirpc/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/by-name/nf/nfs-ganesha/package.nix b/pkgs/by-name/nf/nfs-ganesha/package.nix
+index 49a7b43fdb8c..01dc73205b77 100644
+--- a/pkgs/by-name/nf/nfs-ganesha/package.nix
++++ b/pkgs/by-name/nf/nfs-ganesha/package.nix
+@@ -27,7 +27,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "ntirpc";
--  version = "10.0";
+   pname = "nfs-ganesha";
+-  version = "13.0";
 +  version = "14.1";
  
-   src = fetchFromGitHub {
+   outputs = [
+     "out"
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "nfs-ganesha";
-     repo = "ntirpc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ZG1YuTBmfkyXn1w9aMZHFbWIAtIeqGiLOxFPPwqCgR4=";
-+    hash = "sha256-cOEmlsmXHTXiQcTmCkiQ8PeA+0U3W+xyUQ0Ba8kwvrw=";
+     repo = "nfs-ganesha";
+     tag = "V${finalAttrs.version}";
+-    hash = "sha256-PAEDBUIMjuMzhSvWn80EtiHOaFPgcJgE9kZVG6nKLZs=";
++    hash = "sha256-fn59QvPt0F6G8wyuX1/GXwvDOj46C7Wk6cVwnwtTmRk=";
+     fetchSubmodules = true;
    };
  
-   outputs = [
