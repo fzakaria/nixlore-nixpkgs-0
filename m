@@ -1,30 +1,30 @@
 From: "Alexandre Badez" <alexandre@badez.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gemini-cli-bin: add warning
-Date: Thu, 06 Aug 2026 07:23:52 +0000
-Message-ID: <549794.patch.f0b3bbe21732@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vscode-extensions.Google.gemini-cli-vscode-ide-companion: add warning
+Date: Thu, 06 Aug 2026 07:23:53 +0000
+Message-ID: <549794.patch.df204cb2dcd4@nixpkgs.nixlore.dev>
 In-Reply-To: <549794@nixpkgs.nixlore.dev>
 References: <549794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549794/commits/f0b3bbe21732c4ea27efa58597c6a5e2bc523d60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549794/commits/df204cb2dcd44c125b15f56f9a6c6e22f10e4c2b
 X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/gemini-cli-bin/package.nix | 1 +
+ .../Google.gemini-cli-vscode-ide-companion/default.nix           | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ge/gemini-cli-bin/package.nix b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-index d2bcfa5291aa..88f08b4d216d 100644
---- a/pkgs/by-name/ge/gemini-cli-bin/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli-bin/package.nix
-@@ -92,6 +92,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   meta = {
-     description = "AI agent that brings the power of Gemini directly into your terminal";
-     homepage = "https://github.com/google-gemini/gemini-cli";
-+    problems.removal.message = "Unpaid tier and Google One users: Gemini CLI will be replaced by Antigravity CLI.";
+diff --git a/pkgs/applications/editors/vscode/extensions/Google.gemini-cli-vscode-ide-companion/default.nix b/pkgs/applications/editors/vscode/extensions/Google.gemini-cli-vscode-ide-companion/default.nix
+index d78d9bf22ca3..226ca74f7e6d 100644
+--- a/pkgs/applications/editors/vscode/extensions/Google.gemini-cli-vscode-ide-companion/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/Google.gemini-cli-vscode-ide-companion/default.nix
+@@ -38,6 +38,7 @@ vscode-utils.buildVscodeExtension (finalAttrs: {
+     downloadPage = "https://marketplace.visualstudio.com/items?itemName=Google.gemini-cli-vscode-ide-companion";
      license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ ljxfstorm ];
-     mainProgram = "gemini";
+     sourceProvenance = with lib.sourceTypes; [ fromSource ];
++    problems.removal.message = "Unpaid tier and Google One users: Gemini CLI will be replaced by Antigravity CLI.";
+     maintainers = with lib.maintainers; [ xiaoxiangmoe ];
+   };
+ })
