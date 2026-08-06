@@ -1,15 +1,19 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-electron: 1.1.1 -> 1.2.9
-Date: Thu, 06 Aug 2026 07:37:14 +0000
-Message-ID: <549441.c5201787902@nixpkgs.nixlore.dev>
-In-Reply-To: <549441@nixpkgs.nixlore.dev>
-References: <549441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 13.30.1 -> 13.32.1
+Date: Thu, 06 Aug 2026 07:45:52 +0000
+Message-ID: <549461.r4872266188@nixpkgs.nixlore.dev>
+In-Reply-To: <549461@nixpkgs.nixlore.dev>
+References: <549461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549441#issuecomment-5201787902
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549461#pullrequestreview-4872266188
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Looks good.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
