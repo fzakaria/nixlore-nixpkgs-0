@@ -1,47 +1,166 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tokyonight-gtk-theme: init at 2025.10.23
-Date: Thu, 06 Aug 2026 13:46:04 +0000
-Message-ID: <549881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tokyonight-gtk-theme: init at 2025.10.23
+Date: Thu, 06 Aug 2026 13:46:05 +0000
+Message-ID: <549881.patch.f408be23b2fe@nixpkgs.nixlore.dev>
+In-Reply-To: <549881@nixpkgs.nixlore.dev>
+References: <549881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549881/commits/f408be23b2fe4792e1fda44189feb2d79eac7611
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549881
-base-commit: 218df4029fc491b5786e91a3dd29be99033dd62f
+ .../to/tokyonight-gtk-theme/package.nix       | 128 ++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |   1 -
+ 2 files changed, 128 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/to/tokyonight-gtk-theme/package.nix
+
+diff --git a/pkgs/by-name/to/tokyonight-gtk-theme/package.nix b/pkgs/by-name/to/tokyonight-gtk-theme/package.nix
+new file mode 100644
+index 000000000000..11da6f1c3d3b
+--- /dev/null
++++ b/pkgs/by-name/to/tokyonight-gtk-theme/package.nix
+@@ -0,0 +1,128 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  gnome-shell,
++  sassc,
++  unstableGitUpdater,
++  colorVariants ? [ ],
++  sizeVariants ? [ ],
++  themeVariants ? [ ],
++  tweakVariants ? [ ],
++  iconVariants ? [ ],
++}:
++
++let
++  pname = "tokyonight-gtk-theme";
++  colorVariantList = [
++    "dark"
++    "light"
++  ];
++  sizeVariantList = [
++    "compact"
++    "standard"
++  ];
++  themeVariantList = [
++    "default"
++    "green"
++    "grey"
++    "orange"
++    "pink"
++    "purple"
++    "red"
++    "teal"
++    "yellow"
++    "all"
++  ];
++  tweakVariantList = [
++    "moon"
++    "storm"
++    "black"
++    "float"
++    "outline"
++    "macos"
++  ];
++  iconVariantList = [
++    "Dark-Cyan"
++    "Dark"
++    "Light"
++    "Moon"
++  ];
++in
++lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants lib.checkListOfEnum
++  "${pname}: sizeVariants"
++  sizeVariantList
++  sizeVariants
++  lib.checkListOfEnum
++  "${pname}: themeVariants"
++  themeVariantList
++  themeVariants
++  lib.checkListOfEnum
++  "${pname}: tweakVariants"
++  tweakVariantList
++  tweakVariants
++  lib.checkListOfEnum
++  "${pname}: iconVariants"
++  iconVariantList
++  iconVariants
++
++  stdenvNoCC.mkDerivation
++  {
++    inherit pname;
++    version = "0-unstable-2025-10-23";
++
++    src = fetchFromGitHub {
++      owner = "Fausto-Korpsvart";
++      repo = "Tokyonight-GTK-Theme";
++      rev = "6c340e058e84c1975a038a8e5d1e384477225dc0";
++      hash = "sha256-7H2n9wTaW8Db1RejWK071ITV1j5KIuzfql0Tx9WT6zM=";
++    };
++
++    nativeBuildInputs = [
++      gnome-shell
++      sassc
++    ];
++
++    dontBuild = true;
++
++    passthru.updateScript = unstableGitUpdater { };
++
++    postPatch = ''
++      patchShebangs themes/install.sh
++      sed -i \
++        -e '/gtkrc\.sh/d' \
++        -e '/# GTK2 Themes/d' \
++        -e '/"''${THEME_DIR}\/gtk-2.0/d' \
++        -e '/make_gtkrc /d' \
++        themes/install.sh
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out/share/themes
++      cd themes
++      ./install.sh -n Tokyonight \
++      ${lib.optionalString (colorVariants != [ ]) "-c " + toString colorVariants} \
++      ${lib.optionalString (sizeVariants != [ ]) "-s " + toString sizeVariants} \
++      ${lib.optionalString (themeVariants != [ ]) "-t " + toString themeVariants} \
++      ${lib.optionalString (tweakVariants != [ ]) "--tweaks " + toString tweakVariants} \
++      -d "$out/share/themes"
++      cd ../icons
++      ${lib.optionalString (iconVariants != [ ]) ''
++        mkdir -p $out/share/icons
++        cp -a ${toString (map (v: "Tokyonight-${v}") iconVariants)} $out/share/icons/
++      ''}
++      runHook postInstall
++    '';
++
++    meta = {
++      description = "GTK theme based on the Tokyo Night colour palette";
++      homepage = "https://github.com/Fausto-Korpsvart/Tokyonight-GTK-Theme";
++      license = lib.licenses.gpl3Plus;
++      maintainers = with lib.maintainers; [
++        garaiza-93
++        d3vil0p3r
++      ];
++      platforms = lib.platforms.linux;
++    };
++  }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a0d1933bab89..7d375809264d 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2391,7 +2391,6 @@ mapAliases {
+   tlaplusToolbox = tlaplus-toolbox; # Added 2025-08-21
+   tm = throw "'tm' has been removed as it is broken and hasn't been maintained upstream since 2014"; # Added 2026-05-05
+   tokyo-night-gtk = throw "'tokyo-night-gtk' has been renamed to/replaced by 'tokyonight-gtk-theme'"; # Converted to throw 2025-10-27
+-  tokyonight-gtk-theme = throw "'tokyonight-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   tomcat_connectors = throw "'tomcat_connectors' has been renamed to/replaced by 'apacheHttpdPackages.mod_jk'"; # Converted to throw 2025-10-27
+   tooling-language-server = deputy; # Added 2025-06-22
+   tor-browser-bundle-bin = throw "'tor-browser-bundle-bin' has been renamed to/replaced by 'tor-browser'"; # Converted to throw 2025-10-27
