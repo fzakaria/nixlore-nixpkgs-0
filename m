@@ -1,20 +1,24 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "cassandracomar" <cassandracomar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strictdoc: add dadada as to maintainers
-Date: Thu, 06 Aug 2026 13:06:43 +0000
-Message-ID: <549869.c5205014538@nixpkgs.nixlore.dev>
-In-Reply-To: <549869@nixpkgs.nixlore.dev>
-References: <549869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pinnacle: pin libdisplay-info version for config
+Date: Thu, 06 Aug 2026 13:06:48 +0000
+Message-ID: <549870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549869#issuecomment-5205014538
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549870
+X-GitHub-Login: cassandracomar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+the rust config builder also takes libdisplay-info and also needs to be pinned back at v0.3.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+example build failure:
+https://nixbot.nix-community.org/repos/github/nix-community/home-manager/builds/571/logs/default.nixbot.x86_64-linux.test-chunk-22
 
-Command: `nixpkgs-review pr 549869`
-Commit: `cf140204da377c4f3959bfb09822ab08acec99b7`
+## Things done
+
+this just carries over a fix from the main package to the build helper. it's minimal impact.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549870
+base-commit: d4dd624542e353acbeb0e884517dffc891602e3a
