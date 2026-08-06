@@ -1,15 +1,15 @@
 From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Fix build with llvm 22 for several packages (#494634)
-Date: Thu, 06 Aug 2026 12:55:04 +0000
-Message-ID: <549867.patch.ce5458b7c424@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] grpc: 1.82.1 -> 1.83.0 (#546704)
+Date: Thu, 06 Aug 2026 12:55:05 +0000
+Message-ID: <549867.patch.9e38ebbb4c6a@nixpkgs.nixlore.dev>
 In-Reply-To: <549867@nixpkgs.nixlore.dev>
 References: <549867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549867/commits/ce5458b7c4241a41b60fa5873afc2db2fdabcfee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549867/commits/9e38ebbb4c6a739a1cc5725a97de9e7b0de58c67
 X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ce5458b7c4241a41b60fa5873afc2db2fdabcfee is a merge and has no patch of its own.]
+[nixlore: commit 9e38ebbb4c6a739a1cc5725a97de9e7b0de58c67 is a merge and has no patch of its own.]
