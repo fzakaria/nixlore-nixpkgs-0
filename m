@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secretspec: 0.17.0 -> 0.18.0
-Date: Thu, 06 Aug 2026 02:34:38 +0000
-Message-ID: <549198.c5199737130@nixpkgs.nixlore.dev>
-In-Reply-To: <549198@nixpkgs.nixlore.dev>
-References: <549198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual-textarea: cleanup disabled tests
+Date: Thu, 06 Aug 2026 03:25:16 +0000
+Message-ID: <549451.c5200030092@nixpkgs.nixlore.dev>
+In-Reply-To: <549451@nixpkgs.nixlore.dev>
+References: <549451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549198#issuecomment-5199737130
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549451#issuecomment-5200030092
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Seems like the update is also part of https://github.com/NixOS/nixpkgs/pull/549681
