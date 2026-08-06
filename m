@@ -1,13 +1,13 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tqdm: 4.67.1 -> 4.67.3
-Date: Tue, 04 Aug 2026 12:11:53 +0000
-Message-ID: <509051.closed.1785845513@nixpkgs.nixlore.dev>
-In-Reply-To: <509051@nixpkgs.nixlore.dev>
-References: <509051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mcp: 1.26.0 -> 1.27.1
+Date: Thu, 06 Aug 2026 23:32:43 +0000
+Message-ID: <508572.closed.1786059163@nixpkgs.nixlore.dev>
+In-Reply-To: <508572@nixpkgs.nixlore.dev>
+References: <508572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509051
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508572
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
