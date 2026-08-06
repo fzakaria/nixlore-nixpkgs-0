@@ -1,31 +1,106 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresqlPackages.timescaledb: update postgresql19 broken check version
-Date: Thu, 06 Aug 2026 21:31:14 +0000
-Message-ID: <549998.patch.29f206a67f77@nixpkgs.nixlore.dev>
-In-Reply-To: <549998@nixpkgs.nixlore.dev>
-References: <549998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib.fileset: Optimise source filters
+Date: Thu, 06 Aug 2026 21:33:58 +0000
+Message-ID: <549885.c5209271037@nixpkgs.nixlore.dev>
+In-Reply-To: <549885@nixpkgs.nixlore.dev>
+References: <549885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549998/commits/29f206a67f773501f662f9319356e389f7bee40e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549885#issuecomment-5209271037
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Put each of the changes through my jq stats diff tool to view the difference easier.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 620083b59014..c97fde73b34b 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -105,7 +105,7 @@ postgresqlBuildExtension (finalAttrs: {
-       lib.versionOlder postgresql.version "16"
-       ||
-         # Check after next package update.
--        lib.warnIf (finalAttrs.version != "2.29.0") "Is postgresql19Packages.timescaledb still broken?" (
-+        lib.warnIf (finalAttrs.version != "2.29.1") "Is postgresql19Packages.timescaledb still broken?" (
-           lib.versionAtLeast postgresql.version "19"
-         );
-   };
+`unions` diff:
+```json
+{
+  "attrset": {
+    "lookups": null,
+    "merges": null,
+    "mergeCopies": null
+  },
+  "list": {
+    "concats": null
+  },
+  "parser": {
+    "expressions": "+0.42%"
+  },
+  "memoryBytes": {
+    "envs": "-46.6%",
+    "list": "-20.5%",
+    "sets": "-16.32%",
+    "symbols": "-0%",
+    "values": "-47.18%",
+    "total": "-40.87%"
+  },
+  "speed": {
+    "primops": "-51.38%",
+    "functionCalls": "-43.3%",
+    "thunksMade": "-46.19%",
+    "thunksAvoided": "-53.29%"
+  }
+}
+```
+`unions-overlap` diff:
+```json
+{
+  "attrset": {
+    "lookups": "-0%",
+    "merges": null,
+    "mergeCopies": null
+  },
+  "list": {
+    "concats": null
+  },
+  "parser": {
+    "expressions": "+0.42%"
+  },
+  "memoryBytes": {
+    "envs": "-13.92%",
+    "list": null,
+    "sets": null,
+    "symbols": "-0%",
+    "values": "-8.68%",
+    "total": "-8.78%"
+  },
+  "speed": {
+    "primops": "-28.73%",
+    "functionCalls": "-12.05%",
+    "thunksMade": "-15.05%",
+    "thunksAvoided": "-36.11%"
+  }
+}
+```
+`to-source` diff:
+```json
+{
+  "attrset": {
+    "lookups": null,
+    "merges": null,
+    "mergeCopies": null
+  },
+  "list": {
+    "concats": null
+  },
+  "parser": {
+    "expressions": "+0.38%"
+  },
+  "memoryBytes": {
+    "envs": "-0.52%",
+    "list": null,
+    "sets": null,
+    "symbols": "-0%",
+    "values": "-4.3%",
+    "total": "-2.14%"
+  },
+  "speed": {
+    "primops": "-1.92%",
+    "functionCalls": "-0.62%",
+    "thunksMade": "-6.5%",
+    "thunksAvoided": "-2.49%"
+  }
+}
+```
