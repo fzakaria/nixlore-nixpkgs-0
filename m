@@ -1,33 +1,35 @@
-From: "Marian Hammer" <marian.hammer@meetwise.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] amf-headers: package build speedup
-Date: Thu, 06 Aug 2026 12:54:07 +0000
-Message-ID: <549867.patch.1148372a48bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] darwin.adv_cmds: fix build with llvm 22
+Date: Thu, 06 Aug 2026 12:54:08 +0000
+Message-ID: <549867.patch.7e469caa382f@nixpkgs.nixlore.dev>
 In-Reply-To: <549867@nixpkgs.nixlore.dev>
 References: <549867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549867/commits/1148372a48bfa9f1ca0519d652276b2c59d2064a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549867/commits/7e469caa382f9107aebad147946eeee4ff5062af
 X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use sparseCheckout to only download the needed headers files
 ---
- pkgs/by-name/am/amf-headers/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/darwin/by-name/ad/adv_cmds/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/am/amf-headers/package.nix b/pkgs/by-name/am/amf-headers/package.nix
-index a03ba327914d..b0744966b877 100644
---- a/pkgs/by-name/am/amf-headers/package.nix
-+++ b/pkgs/by-name/am/amf-headers/package.nix
-@@ -12,7 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GPUOpen-LibrariesAndSDKs";
-     repo = "AMF";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-+jVYm/Zmt+1bzKnKTiClgoMRsyhqpuKZj79DvGHpPTM=";
-+    sha256 = "sha256-ardO9GojOIQUnuSa2fGOCfFHI5PJYBsffCpNCh2dyRw=";
-+    sparseCheckout = [ "amf/public/include" ];
-   };
+diff --git a/pkgs/os-specific/darwin/by-name/ad/adv_cmds/package.nix b/pkgs/os-specific/darwin/by-name/ad/adv_cmds/package.nix
+index 3f0e13b38f2a..6ea659f142aa 100644
+--- a/pkgs/os-specific/darwin/by-name/ad/adv_cmds/package.nix
++++ b/pkgs/os-specific/darwin/by-name/ad/adv_cmds/package.nix
+@@ -74,8 +74,10 @@ mkAppleDerivation {
+         --replace-fail '/usr/local' "$out"
+     done
+   '';
+-
+-  env.NIX_CFLAGS_COMPILE = "-I${privateHeaders}/include";
++  env.NIX_CFLAGS_COMPILE = lib.join " " [
++    "-I${privateHeaders}/include"
++    "-Wno-error=incompatible-pointer-types"
++  ];
  
-   installPhase = ''
+   buildInputs = [
+     libxo
