@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2rayn: 7.24.3 -> 7.24.5
-Date: Thu, 06 Aug 2026 04:47:22 +0000
-Message-ID: <549536.merged.1785991642@nixpkgs.nixlore.dev>
-In-Reply-To: <549536@nixpkgs.nixlore.dev>
-References: <549536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.10.0, add pyinfra-testing
+Date: Thu, 06 Aug 2026 05:05:01 +0000
+Message-ID: <549338.rc3726029401@nixpkgs.nixlore.dev>
+In-Reply-To: <549338.rc3722419243@nixpkgs.nixlore.dev>
+References: <549338@nixpkgs.nixlore.dev> <549338.rc3722419243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549536
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#discussion_r3726029401
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0a352cf33e1f02984a6cdde091c50167735b821.
+> diff --git a/pkgs/development/python-modules/pyinfra-testing/default.nix b/pkgs/development/python-modules/pyinfra-testing/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  # upstream ships no tests in the sdist; its test suite would also need pyinfra itself
+> +  doCheck = false;
+> +
+> +  meta = {
+> +    description = "Generate unittest tests for pyinfra facts and operations from data files";
+> +    homepage = "https://github.com/pyinfra-dev/pyinfra-testing";
+> +    license = lib.licenses.mit;
+> +    maintainers = [ lib.maintainers.dotlambda ];
+
+Hi @nankeen and welcome! 🤗 
+Have stumbled across https://github.com/NixOS/nixpkgs/tree/master/maintainers#how-to-become-a-maintainer already? If you're fine with it, please add yourself. If not, I'll step in as a maintainer for this package.
