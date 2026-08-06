@@ -1,17 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] esphome: 2026.6.5 -> 2026.8.0
-Date: Thu, 06 Aug 2026 12:35:01 +0000
-Message-ID: <549709.c5204693194@nixpkgs.nixlore.dev>
-In-Reply-To: <549709@nixpkgs.nixlore.dev>
-References: <549709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] home-assistant: 2026.7.4 -> 2026.8.0
+Date: Thu, 06 Aug 2026 12:52:01 +0000
+Message-ID: <549606.rc3728898292@nixpkgs.nixlore.dev>
+In-Reply-To: <549606.patch.27ffcdcb5593@nixpkgs.nixlore.dev>
+References: <549606@nixpkgs.nixlore.dev> <549606.patch.27ffcdcb5593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549709#issuecomment-5204693194
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549606#discussion_r3728898292
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried building one of my esphome devices with the device builder, and it complained about python dependency mismatches on an S3 mini. It wanted e.g. `cryptography>=1,<45` and found `cryptography==49.0.0` (our nixpkgs version).
+> diff --git a/pkgs/development/python-modules/aiospinel/default.nix b/pkgs/development/python-modules/aiospinel/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  dependencies = [
+> +    typing-extensions
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-asyncio
+> +    pytest-cov
 
-With the changes around the device-builder I'm opposed to backporting any newer version and would much rather add `meta.knownVulnerabilities` and keep the dashboard alive for these users. Its removal is the bigger breaking change I would imagine.
+```suggestion
+    pytest-cov-stub
+```
