@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.moocore: 0.3.1 -> 0.3.2
-Date: Wed, 05 Aug 2026 22:37:51 +0000
-Message-ID: <544001.merged.1785969471@nixpkgs.nixlore.dev>
-In-Reply-To: <544001@nixpkgs.nixlore.dev>
-References: <544001@nixpkgs.nixlore.dev>
+Subject: Re: azure-cli: unexpected keyword argument 'delegated_user_tid' when running `az storage container generate-sas`
+Date: Thu, 06 Aug 2026 08:01:48 +0000
+Message-ID: <543923.c5202008635@nixpkgs.nixlore.dev>
+In-Reply-To: <543923@nixpkgs.nixlore.dev>
+References: <543923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544001
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543923#issuecomment-5202008635
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f13341227b2b4c4c1ca481a5f5871afe9b66fa5c.
+Feel free to open a PR with the override in `azure-cli/python-packages.nix`, I don't have the capacity
