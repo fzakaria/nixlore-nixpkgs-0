@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codipack: 3.1.1 -> 3.1.2
-Date: Thu, 06 Aug 2026 23:22:18 +0000
-Message-ID: <550035.patch.9e539b4be5e6@nixpkgs.nixlore.dev>
-In-Reply-To: <550035@nixpkgs.nixlore.dev>
-References: <550035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.typed-argparse: skip broken tests
+Date: Thu, 06 Aug 2026 23:26:06 +0000
+Message-ID: <550036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550035/commits/9e539b4be5e6b292eb56175aa427ac57353666bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codipack/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #548843.
 
-diff --git a/pkgs/by-name/co/codipack/package.nix b/pkgs/by-name/co/codipack/package.nix
-index f195639e9e88..e19c9a78bc94 100644
---- a/pkgs/by-name/co/codipack/package.nix
-+++ b/pkgs/by-name/co/codipack/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "codipack";
--  version = "3.1.1";
-+  version = "3.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "SciCompKL";
-     repo = "CoDiPack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Xg87vpLiRuFqpKKKxmbf3TWjQRTbWWqYlH/Fku82Pak=";
-+    hash = "sha256-Kkr+bCusS3zfcFspWByjg1fgyHNQlDJZw4+8yDs1tXk=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550036
+base-commit: cd8f5bdc125f4a1a3bff7cf9e5890d4b24df61ea
