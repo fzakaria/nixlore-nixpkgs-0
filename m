@@ -1,34 +1,30 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vicinae: drop whispersofthedawn as maintainer
-Date: Thu, 06 Aug 2026 02:15:45 +0000
-Message-ID: <549725.patch.2ad2fddbf39f@nixpkgs.nixlore.dev>
-In-Reply-To: <549725@nixpkgs.nixlore.dev>
-References: <549725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.27.10 -> 1.27.19
+Date: Thu, 06 Aug 2026 02:21:56 +0000
+Message-ID: <549688.c5199663848@nixpkgs.nixlore.dev>
+In-Reply-To: <549688@nixpkgs.nixlore.dev>
+References: <549688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549725/commits/2ad2fddbf39fb1b75755627f84490eb8a7ed0808
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549688#issuecomment-5199663848
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vicinae/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+@talal wants to merge this PR.
 
-diff --git a/pkgs/by-name/vi/vicinae/package.nix b/pkgs/by-name/vi/vicinae/package.nix
-index 90dcfe198c37..07305a7859d3 100644
---- a/pkgs/by-name/vi/vicinae/package.nix
-+++ b/pkgs/by-name/vi/vicinae/package.nix
-@@ -113,10 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Native, fast, extensible launcher for the desktop";
-     homepage = "https://github.com/vicinaehq/vicinae";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [
--      whispersofthedawn
--      zstg
--    ];
-+    maintainers = with lib.maintainers; [ zstg ];
-     platforms = lib.platforms.linux;
-     mainProgram = "vicinae";
-   };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: talal is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: talal is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
