@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ostui: 1.3.5 -> 1.3.6
-Date: Thu, 06 Aug 2026 09:18:15 +0000
-Message-ID: <549818.patch.c2b8bfe97bef@nixpkgs.nixlore.dev>
-In-Reply-To: <549818@nixpkgs.nixlore.dev>
-References: <549818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] uutils-coreutils: 0.9.0 -> 0.10.0
+Date: Thu, 06 Aug 2026 09:19:10 +0000
+Message-ID: <549819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549818/commits/c2b8bfe97bef2b3be3f6ddd3ec9be3e4ca8180ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549819
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/ostui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #549678.
 
-diff --git a/pkgs/by-name/os/ostui/package.nix b/pkgs/by-name/os/ostui/package.nix
-index f9f07b3863bb..d8714f50f249 100644
---- a/pkgs/by-name/os/ostui/package.nix
-+++ b/pkgs/by-name/os/ostui/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "ostui";
--  version = "1.3.5";
-+  version = "1.3.6";
- 
-   src = fetchFromSourcehut {
-     owner = "~ser";
-     repo = "ostui";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-9d5oaaRKIiU9SP13rnObBQO0DOqliF5SMiKxSas/Yqs=";
-+    hash = "sha256-vHKY6uA3CRxZi3kBDNviLbVxSrXeZG6x8UhMS0GBxSg=";
-   };
- 
-   vendorHash = "sha256-cCyOG6nqlw2DPbA1dCuki5cpDy9LmZV/3YGyB3nCreI=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549819
+base-commit: c4c2fa4c7cee90c847b3465c376857ecf3cb3cab
