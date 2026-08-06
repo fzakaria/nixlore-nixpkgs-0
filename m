@@ -1,270 +1,167 @@
 From: "Peter Bynum" <pkpbynum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/38] nixos/nix: Move systemPackages, tmpfiles, and build users to settings module
-Date: Thu, 06 Aug 2026 19:12:25 +0000
-Message-ID: <549961.patch.058289cc6a49@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/38] nixos/nix-daemon: flatten unnecessary mkMerge
+Date: Thu, 06 Aug 2026 19:12:26 +0000
+Message-ID: <549961.patch.94e1aa6387fc@nixpkgs.nixlore.dev>
 In-Reply-To: <549961@nixpkgs.nixlore.dev>
 References: <549961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549961/commits/058289cc6a49015ed9fd14e12c32f51bad243023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549961/commits/94e1aa6387fc26c8a2f1673251e9e1923af5906a
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/nix.nix                 | 57 +++++++++++++++++++
- nixos/modules/programs/lix.nix               | 34 ------------
- nixos/modules/services/system/nix-daemon.nix | 58 --------------------
- 3 files changed, 57 insertions(+), 92 deletions(-)
+ nixos/modules/services/system/nix-daemon.nix | 136 +++++++++----------
+ 1 file changed, 67 insertions(+), 69 deletions(-)
 
-diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
-index bc30e9c5a202..671d0f7865e1 100644
---- a/nixos/modules/config/nix.nix
-+++ b/nixos/modules/config/nix.nix
-@@ -91,6 +91,25 @@ let
-       "nix.conf"
-       cfg.settings;
- 
-+  makeNixBuildUser = nr: {
-+    name = "nixbld${toString nr}";
-+    value = {
-+      description = "Nix build user ${toString nr}";
-+
-+      /*
-+        For consistency with the setgid(2), setuid(2), and setgroups(2)
-+        calls in `libstore/build.cc', don't add any supplementary group
-+        here except "nixbld".
-+      */
-+      uid = builtins.add config.ids.uids.nixbld nr;
-+      isSystemUser = true;
-+      group = "nixbld";
-+      extraGroups = [ "nixbld" ];
-+    };
-+  };
-+
-+  nixbldUsers = lib.listToAttrs (map makeNixBuildUser (lib.range 1 cfg.nrBuildUsers));
-+
- in
- {
-   imports = [
-@@ -179,6 +198,16 @@ in
-         description = "Additional text appended to {file}`nix.conf`.";
-       };
- 
-+      nrBuildUsers = lib.mkOption {
-+        type = lib.types.int;
-+        description = ''
-+          Number of `nixbld` user accounts created to
-+          perform secure concurrent builds.  If you receive an error
-+          message saying that “all build users are currently in use”,
-+          you should increase this value.
-+        '';
-+      };
-+
-       settings = mkOption {
-         type = types.submodule {
-           freeformType = semanticConfType;
-@@ -384,6 +413,20 @@ in
-   };
- 
-   config = mkIf cfg.enable {
-+    environment.systemPackages = [
-+      nixPackage
-+      pkgs.nix-info
-+    ]
-+    ++ lib.optional config.programs.bash.completion.enable pkgs.nix-bash-completions;
-+
-+    systemd.tmpfiles.rules = [
-+      "d  /nix/var                           0755 root root - -"
-+      "L+ /nix/var/nix/gcroots/booted-system 0755 root root - /run/booted-system"
-+      # Boot-time cleanup
-+      "R! /nix/var/nix/gcroots/tmp           -    -    -    - -"
-+      "R! /nix/var/nix/temproots             -    -    -    - -"
-+    ];
-+
-     environment.etc."nix/nix.conf".source = nixConf;
-     nix.settings = {
-       trusted-public-keys = [ "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=" ];
-@@ -391,5 +434,19 @@ in
-       substituters = mkAfter [ "https://cache.nixos.org/" ];
-       system-features = defaultSystemFeatures;
-     };
-+
-+    nix.nrBuildUsers = lib.mkDefault (
-+      if cfg.settings.auto-allocate-uids or false then
-+        0
-+      else
-+        lib.max 32 (if cfg.settings.max-jobs == "auto" then 0 else cfg.settings.max-jobs)
-+    );
-+
-+    users.users = nixbldUsers;
-+
-+    services.displayManager.hiddenUsers = lib.attrNames nixbldUsers;
-+
-+    # Legacy configuration conversion.
-+    nix.settings.sandbox-fallback = false;
-   };
- }
-diff --git a/nixos/modules/programs/lix.nix b/nixos/modules/programs/lix.nix
-index 44402ac00ca3..d08a70a00510 100644
---- a/nixos/modules/programs/lix.nix
-+++ b/nixos/modules/programs/lix.nix
-@@ -1,7 +1,6 @@
- {
-   config,
-   lib,
--  pkgs,
-   ...
- }:
- let
-@@ -30,19 +29,6 @@ let
-     };
-   };
- 
--  makeNixBuildUser = nr: {
--    name = "nixbld${toString nr}";
--    value = {
--      description = "Lix build user ${toString nr}";
--      uid = builtins.add config.ids.uids.nixbld nr;
--      isSystemUser = true;
--      group = "nixbld";
--      extraGroups = [ "nixbld" ];
--    };
--  };
--
--  nixbldUsers = lib.listToAttrs (map makeNixBuildUser (lib.range 1 cfg.nrBuildUsers));
--
- in
- 
- {
-@@ -50,12 +36,6 @@ in
-     # Require the tun kernel module for pasta, can be disabled if pasta is not used.
-     boot.kernelModules.tun = lib.mkDefault true;
- 
--    environment.systemPackages = [
--      nixPackage
--      pkgs.nix-info
--    ]
--    ++ lib.optional (config.programs.bash.completion.enable) pkgs.nix-bash-completions;
--
-     systemd.packages = [ nixPackage ];
- 
-     systemd.tmpfiles.packages = [ nixPackage ];
-@@ -113,19 +93,5 @@ in
- 
-     # Set up the environment variables for running Nix.
-     environment.sessionVariables = cfg.envVars;
--
--    nix.nrBuildUsers = lib.mkDefault (
--      if cfg.settings.auto-allocate-uids or false then
--        0
--      else
--        lib.max 32 (if cfg.settings.max-jobs == "auto" then 0 else cfg.settings.max-jobs)
--    );
--
--    users.users = nixbldUsers;
--
--    services.displayManager.hiddenUsers = lib.attrNames nixbldUsers;
--
--    # Legacy configuration conversion.
--    nix.settings.sandbox-fallback = false;
-   };
- }
 diff --git a/nixos/modules/services/system/nix-daemon.nix b/nixos/modules/services/system/nix-daemon.nix
-index cb6c8c556468..182e9d5c26c1 100644
+index 182e9d5c26c1..bc489a738d4c 100644
 --- a/nixos/modules/services/system/nix-daemon.nix
 +++ b/nixos/modules/services/system/nix-daemon.nix
-@@ -7,7 +7,6 @@
- {
-   config,
-   lib,
--  pkgs,
-   ...
- }:
- let
-@@ -16,25 +15,6 @@ let
- 
-   nixPackage = cfg.package.out;
- 
--  makeNixBuildUser = nr: {
--    name = "nixbld${toString nr}";
--    value = {
--      description = "Nix build user ${toString nr}";
--
--      /*
--        For consistency with the setgid(2), setuid(2), and setgroups(2)
--        calls in `libstore/build.cc', don't add any supplementary group
--        here except "nixbld".
--      */
--      uid = builtins.add config.ids.uids.nixbld nr;
--      isSystemUser = true;
--      group = "nixbld";
--      extraGroups = [ "nixbld" ];
--    };
--  };
--
--  nixbldUsers = lib.listToAttrs (map makeNixBuildUser (lib.range 1 cfg.nrBuildUsers));
--
- in
- 
- {
-@@ -264,37 +244,13 @@ in
-         default = { };
-         description = "Environment variables used by Nix.";
-       };
--
--      nrBuildUsers = lib.mkOption {
--        type = lib.types.int;
--        description = ''
--          Number of `nixbld` user accounts created to
--          perform secure concurrent builds.  If you receive an error
--          message saying that “all build users are currently in use”,
--          you should increase this value.
--        '';
--      };
-     };
-   };
+@@ -249,77 +249,75 @@ in
  
    ###### implementation
  
-   config = lib.mkMerge [
--    (lib.mkIf cfg.enable {
--      systemd.tmpfiles.rules = [
--        "d  /nix/var                           0755 root root - -"
--        "L+ /nix/var/nix/gcroots/booted-system 0755 root root - /run/booted-system"
--        # Boot-time cleanup
--        "R! /nix/var/nix/gcroots/tmp           -    -    -    - -"
--        "R! /nix/var/nix/temproots             -    -    -    - -"
--      ];
+-  config = lib.mkMerge [
+-    (lib.mkIf (cfg.enable && nixPackage.pname != "lix") {
+-
+-      systemd.packages = [ nixPackage ];
+-
+-      # The upstream Nix tmpfiles.d file assumes the daemon runs as root
+-      systemd.tmpfiles.packages = lib.mkIf (cfg.daemonUser == "root") [ nixPackage ];
+-
+-      systemd.sockets.nix-daemon.wantedBy = [ "sockets.target" ];
+-
+-      systemd.services.nix-daemon = {
+-        path = [
+-          nixPackage
+-          config.programs.ssh.package
+-        ]
+-        # For running "newuidmap"
+-        ++ lib.optional (cfg.daemonUser != "root") "/run/wrappers";
+-
+-        environment =
+-          cfg.envVars
+-          // {
+-            CURL_CA_BUNDLE = config.security.pki.caBundle;
+-          }
+-          // config.networking.proxy.envVars;
+-
+-        serviceConfig = {
+-          CPUSchedulingPolicy = cfg.daemonCPUSchedPolicy;
+-          IOSchedulingClass = cfg.daemonIOSchedClass;
+-          IOSchedulingPriority = cfg.daemonIOSchedPriority;
+-        };
++  config = lib.mkIf (cfg.enable && nixPackage.pname != "lix") {
++
++    systemd.packages = [ nixPackage ];
++
++    # The upstream Nix tmpfiles.d file assumes the daemon runs as root
++    systemd.tmpfiles.packages = lib.mkIf (cfg.daemonUser == "root") [ nixPackage ];
++
++    systemd.sockets.nix-daemon.wantedBy = [ "sockets.target" ];
++
++    systemd.services.nix-daemon = {
++      path = [
++        nixPackage
++        config.programs.ssh.package
++      ]
++      # For running "newuidmap"
++      ++ lib.optional (cfg.daemonUser != "root") "/run/wrappers";
++
++      environment =
++        cfg.envVars
++        // {
++          CURL_CA_BUNDLE = config.security.pki.caBundle;
++        }
++        // config.networking.proxy.envVars;
++
++      serviceConfig = {
++        CPUSchedulingPolicy = cfg.daemonCPUSchedPolicy;
++        IOSchedulingClass = cfg.daemonIOSchedClass;
++        IOSchedulingPriority = cfg.daemonIOSchedPriority;
++      };
+ 
+-        restartTriggers = [ config.environment.etc."nix/nix.conf".source ];
+-
+-        # `stopIfChanged = false` changes to switch behavior
+-        # from   stop -> update units -> start
+-        #   to   update units -> restart
+-        #
+-        # The `stopIfChanged` setting therefore controls a trade-off between a
+-        # more predictable lifecycle, which runs the correct "version" of
+-        # the `ExecStop` line, and on the other hand the availability of
+-        # sockets during the switch, as the effectiveness of the stop operation
+-        # depends on the socket being stopped as well.
+-        #
+-        # As `nix-daemon.service` does not make use of `ExecStop`, we prefer
+-        # to keep the socket up and available. This is important for machines
+-        # that run Nix-based services, such as automated build, test, and deploy
+-        # services, that expect the daemon socket to be available at all times.
+-        #
+-        # Notably, the Nix client does not retry on failure to connect to the
+-        # daemon socket, and the in-process RemoteStore instance will disable
+-        # itself. This makes retries infeasible even for services that are
+-        # aware of the issue. Failure to connect can affect not only new client
+-        # processes, but also new RemoteStore instances in existing processes,
+-        # as well as existing RemoteStore instances that have not saturated
+-        # their connection pool.
+-        #
+-        # Also note that `stopIfChanged = true` does not kill existing
+-        # connection handling daemons, as one might wish to happen before a
+-        # breaking Nix upgrade (which is rare). The daemon forks that handle
+-        # the individual connections split off into their own sessions, causing
+-        # them not to be stopped by systemd.
+-        # If a Nix upgrade does require all existing daemon processes to stop,
+-        # nix-daemon must do so on its own accord, and only when the new version
+-        # starts and detects that Nix's persistent state needs an upgrade.
+-        stopIfChanged = false;
++      restartTriggers = [ config.environment.etc."nix/nix.conf".source ];
++
++      # `stopIfChanged = false` changes to switch behavior
++      # from   stop -> update units -> start
++      #   to   update units -> restart
++      #
++      # The `stopIfChanged` setting therefore controls a trade-off between a
++      # more predictable lifecycle, which runs the correct "version" of
++      # the `ExecStop` line, and on the other hand the availability of
++      # sockets during the switch, as the effectiveness of the stop operation
++      # depends on the socket being stopped as well.
++      #
++      # As `nix-daemon.service` does not make use of `ExecStop`, we prefer
++      # to keep the socket up and available. This is important for machines
++      # that run Nix-based services, such as automated build, test, and deploy
++      # services, that expect the daemon socket to be available at all times.
++      #
++      # Notably, the Nix client does not retry on failure to connect to the
++      # daemon socket, and the in-process RemoteStore instance will disable
++      # itself. This makes retries infeasible even for services that are
++      # aware of the issue. Failure to connect can affect not only new client
++      # processes, but also new RemoteStore instances in existing processes,
++      # as well as existing RemoteStore instances that have not saturated
++      # their connection pool.
++      #
++      # Also note that `stopIfChanged = true` does not kill existing
++      # connection handling daemons, as one might wish to happen before a
++      # breaking Nix upgrade (which is rare). The daemon forks that handle
++      # the individual connections split off into their own sessions, causing
++      # them not to be stopped by systemd.
++      # If a Nix upgrade does require all existing daemon processes to stop,
++      # nix-daemon must do so on its own accord, and only when the new version
++      # starts and detects that Nix's persistent state needs an upgrade.
++      stopIfChanged = false;
+ 
+-      };
++    };
+ 
+-      # Set up the environment variables for running Nix.
+-      environment.sessionVariables = cfg.envVars;
 -    })
-     (lib.mkIf (cfg.enable && nixPackage.pname != "lix") {
--      environment.systemPackages = [
--        nixPackage
--        pkgs.nix-info
--      ]
--      ++ lib.optional (config.programs.bash.completion.enable) pkgs.nix-bash-completions;
+-  ];
++    # Set up the environment variables for running Nix.
++    environment.sessionVariables = cfg.envVars;
++  };
  
-       systemd.packages = [ nixPackage ];
- 
-@@ -363,20 +319,6 @@ in
- 
-       # Set up the environment variables for running Nix.
-       environment.sessionVariables = cfg.envVars;
--
--      nix.nrBuildUsers = lib.mkDefault (
--        if cfg.settings.auto-allocate-uids or false then
--          0
--        else
--          lib.max 32 (if cfg.settings.max-jobs == "auto" then 0 else cfg.settings.max-jobs)
--      );
--
--      users.users = nixbldUsers;
--
--      services.displayManager.hiddenUsers = lib.attrNames nixbldUsers;
--
--      # Legacy configuration conversion.
--      nix.settings.sandbox-fallback = false;
-     })
-   ];
- 
+ }
