@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] glib: 2.88.1 -> 2.88.3
-Date: Thu, 06 Aug 2026 19:35:53 +0000
-Message-ID: <549707.c5208610240@nixpkgs.nixlore.dev>
-In-Reply-To: <549707@nixpkgs.nixlore.dev>
-References: <549707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] pinocchio, stl-to-obj, mptcpd, qgv, structuresynth, eigenrand, gruppled-black-cursors, gruppled-black-lite-cursors, osqp-eigen, mim-solvers, trlib, tsid, doxygen-awesome-css, fatrop, ipopt, ndcurves, sleqp, blasfeo, libigl, eiquadprog: rev -> tag
+Date: Thu, 06 Aug 2026 19:53:58 +0000
+Message-ID: <549559.r4877841050@nixpkgs.nixlore.dev>
+In-Reply-To: <549559@nixpkgs.nixlore.dev>
+References: <549559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549707#issuecomment-5208610240
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549559#pullrequestreview-4877841050
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thunze wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: thunze is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: thunze is a maintainer of all touched packages on the staging-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging-26.05) for merge (#306934)
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
