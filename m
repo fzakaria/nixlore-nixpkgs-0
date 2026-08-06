@@ -1,70 +1,51 @@
-From: "xmnlz" <lemmeq9@gmail.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype: retry bun install on flaky tarball downloads
-Date: Thu, 06 Aug 2026 11:57:11 +0000
-Message-ID: <549854.patch.9756d579fa30@nixpkgs.nixlore.dev>
-In-Reply-To: <549854@nixpkgs.nixlore.dev>
-References: <549854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-26.05] mpg123: 1.33.4 -> 1.33.7
+Date: Thu, 06 Aug 2026 12:00:39 +0000
+Message-ID: <549855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549854/commits/9756d579fa30b185b01c47a4ad4040142e4aac24
-X-GitHub-Login: xmnlz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549855
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anytype/package.nix | 39 ++++++++++++++++++++++-------
- 1 file changed, 30 insertions(+), 9 deletions(-)
+Combined backports of https://github.com/NixOS/nixpkgs/pull/513645, https://github.com/NixOS/nixpkgs/pull/531399, https://github.com/NixOS/nixpkgs/pull/549313
 
-diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index fac3d442eb07..aece3e37dd52 100644
---- a/pkgs/by-name/an/anytype/package.nix
-+++ b/pkgs/by-name/an/anytype/package.nix
-@@ -61,17 +61,38 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     buildPhase = ''
-       runHook preBuild
- 
--      export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-       # https://bun.com/docs/pm/cli/install#configuring-with-environment-variables
-+      export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
- 
--      # Bun always tries to use the fastest available installation method for the target platform. On macOS, that’s clonefile and on Linux, that’s hardlink.
--      bun install \
--        --backend=copyfile \
--        --cpu="*" \
--        --frozen-lockfile \
--        --ignore-scripts \
--        --no-progress \
--        --os="*"
-+      # TODO: drop the retry loop once a bun release carries the fixes below
-+      # When a tarball download hiccups, bun gives up on the spot instead of asking for
-+      # it again. We pull in every platform's binaries below, which is around 90 extra
-+      # downloads, so sooner or later one goes wrong and the build dies with
-+      # error: Fail extracting tarball for "@esbuild/android-x64"
-+      # https://github.com/oven-sh/bun/pull/34827 (retry cut short bodies, still open)
-+      # https://github.com/oven-sh/bun/pull/34861 (merged to main, not in 1.3.13)
-+      for attempt in 1 2 3; do
-+        # Bun always tries to use the fastest available installation method for the target platform. On macOS, that’s clonefile and on Linux, that’s hardlink.
-+        if bun install \
-+          --backend=copyfile \
-+          --cpu="*" \
-+          --frozen-lockfile \
-+          --ignore-scripts \
-+          --no-progress \
-+          --os="*"; then
-+          break
-+        fi
-+
-+        if [ "$attempt" = 3 ]; then
-+          echo "error: bun install kept failing after $attempt attempts, giving up" >&2
-+          exit 1
-+        fi
-+
-+        # Wipe the tree before going again, otherwise a half written package could stick
-+        # around and change the output hash. Everything that did download is still in the
-+        # cache dir, so this costs almost nothing
-+        find . -type d -name node_modules -prune -exec rm -rf {} +
-+      done
- 
-       runHook postBuild
-     '';
+cc @Trofi who authored all those PRs
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549855
+base-commit: 5b9c51822b24772ac354a2c05d6d1024f190a0d5
