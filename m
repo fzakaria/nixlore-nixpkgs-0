@@ -1,59 +1,41 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] protobufc: unpin standard version to fix build with gcc 16
-Date: Thu, 06 Aug 2026 12:54:12 +0000
-Message-ID: <549867.patch.e6e7dc5e3200@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_011/100]_at-spi2-core:_2.60.4_=E2=86=92_2.60.5?=
+Date: Thu, 06 Aug 2026 12:54:13 +0000
+Message-ID: <549867.patch.c50cd7f5452d@nixpkgs.nixlore.dev>
 In-Reply-To: <549867@nixpkgs.nixlore.dev>
 References: <549867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549867/commits/e6e7dc5e320073efd25558209e060a395523d7a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549867/commits/c50cd7f5452db95eefc4d67a780009bc6e4ef2d8
 X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-protobufc pins a specific version of the C++ standard and does so using
-an ancient vendored macro from the autoconf archive. this causes a
-failure to build on gcc 16, as it defaults to C++20 and protobufc uses
-C++17. this particularly causes problems with abseil, which has headers
-which depend on the C++ standard to compile. accordingly, to avoid
-having to manually specify and update a version each time the default
-standard version updates, we unpin it completely and allow the compiler
-to choose what it uses by default.
-
-alternatively, we could override the abseil that ends up in protobufc
-by way of protobuf_33 to use the C++17 standard instead. this would
-work, but this seems more fragile and subject to compiler version churn.
-it is also our understanding that mixing and matching versions of
-standards in dependents can be messy, and using the default seems the
-least likely to cause problems.
+https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/2.60.4...2.60.5
 ---
- pkgs/by-name/pr/protobufc/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/protobufc/package.nix b/pkgs/by-name/pr/protobufc/package.nix
-index c71242bd98dd..8e3537d9a224 100644
---- a/pkgs/by-name/pr/protobufc/package.nix
-+++ b/pkgs/by-name/pr/protobufc/package.nix
-@@ -36,6 +36,21 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-   ];
+diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
+index c20443184374..3f76500bed87 100644
+--- a/pkgs/by-name/at/at-spi2-core/package.nix
++++ b/pkgs/by-name/at/at-spi2-core/package.nix
+@@ -29,7 +29,7 @@
  
-+  # The upstream macro is vendored from a very old autoconf archive:
-+  # https://github.com/protobuf-c/protobuf-c/commit/42612b4ba4b11d48b76e3643fa6d42f617e661b6
-+  # and the build system appears to arbitrarily require C++17 specifically:
-+  # https://github.com/protobuf-c/protobuf-c/blob/4719fdd7760624388c2c5b9d6759eb6a47490626/configure.ac#L72
-+  # However, the default standard version used by GCC continues to increase
-+  # (e.g. C++20 for GCC 16), and so protobuf-c's dependencies do as well. In
-+  # particular, abseil-cpp has headers that protobuf-c includes and are
-+  # sensitive to the standard version. While we could override the standard
-+  # version used by these dependents, it is simpler to drop the requirement and
-+  # allow the compiler default standard to be used.
-+  postPatch = ''
-+    substituteInPlace configure.ac --replace-fail \
-+      "AX_CXX_COMPILE_STDCXX(17, noext, mandatory)" ""
-+  '';
-+
-   env.PROTOC = lib.getExe buildPackages.protobuf_33;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "at-spi2-core";
+-  version = "2.60.4";
++  version = "2.60.5";
  
-   meta = {
+   outputs = [
+     "out"
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor finalAttrs.version}/at-spi2-core-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Gh9bqYBZF/QfxqpoI9z4h6KR1gekJ+LVr7a136ZQcMc=";
++    hash = "sha256-YFmnfVB0OP9sjW0GAl+Pn1d0+g+Oq+nJsFmxzEHhu8A=";
+   };
+ 
+   nativeBuildInputs = [
