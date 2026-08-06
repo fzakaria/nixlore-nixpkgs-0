@@ -1,12 +1,12 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tokenspeed-triton: patch CMakeLists to fix build failure
-Date: Thu, 06 Aug 2026 14:32:47 +0000
-Message-ID: <549770.c5206096742@nixpkgs.nixlore.dev>
+Date: Thu, 06 Aug 2026 14:32:57 +0000
+Message-ID: <549770.c5206098840@nixpkgs.nixlore.dev>
 In-Reply-To: <549770@nixpkgs.nixlore.dev>
 References: <549770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549770#issuecomment-5206096742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549770#issuecomment-5206098840
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +20,12 @@ Command: `nixpkgs-review pr 549770 --extra-nixpkgs-config '{ cudaSupport = true;
 Commit: `0f2460d8751dd331e4598e2b75215c046e0c5e20`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :x: 5 packages failed to build:
+  :x: 6 packages failed to build:
 
 - python313Packages.kserve
+- python313Packages.torchrl
 - python313Packages.vllm
 - python314Packages.kserve
 - python314Packages.vllm
