@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlsanalyzer: 0.3.0 -> 0.4.1
-Date: Thu, 06 Aug 2026 10:21:40 +0000
-Message-ID: <549833.patch.51dfe6971d8d@nixpkgs.nixlore.dev>
-In-Reply-To: <549833@nixpkgs.nixlore.dev>
-References: <549833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmt: 12.1.0 -> 12.2.0
+Date: Thu, 06 Aug 2026 10:21:49 +0000
+Message-ID: <549829.r4873581243@nixpkgs.nixlore.dev>
+In-Reply-To: <549829@nixpkgs.nixlore.dev>
+References: <549829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549833/commits/51dfe6971d8dcc1356201a6dc523682eb4e9a734
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549829#pullrequestreview-4873581243
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tl/tlsanalyzer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/tl/tlsanalyzer/package.nix b/pkgs/by-name/tl/tlsanalyzer/package.nix
-index 2d6ba1f7546c..63fae41cbfc2 100644
---- a/pkgs/by-name/tl/tlsanalyzer/package.nix
-+++ b/pkgs/by-name/tl/tlsanalyzer/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tlsanalyzer";
--  version = "0.3.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "csnp";
-     repo = "tls-analyzer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Lk68aSHG1m0tEk+ggR6mgtFtKi8yy/whRoLRG5OqAkw=";
-+    hash = "sha256-qswwS4ZNWyda38zI+1+WYOk4XVuXIO76E2+NfcvUy7s=";
-   };
- 
-   vendorHash = "sha256-CPdAinTb3Yd7dPvDiTHrKk/xeJnO0aAYETWMkf34yWI=";
+The PR's base branch is set to `staging`, but 86 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 4dd9427a1e29a190cb30e7c9f269d3ea7fe20a4c 4030ffb91d3a37b255bf16bcd6f39fc2d8ab77b7
+  git push --force-with-lease
+  ```
