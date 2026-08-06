@@ -1,57 +1,49 @@
-From: "Greg Hellings" <greg.hellings@gmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sword: fix cross-compile
-Date: Thu, 06 Aug 2026 03:10:52 +0000
-Message-ID: <549735.patch.987bbb6930af@nixpkgs.nixlore.dev>
-In-Reply-To: <549735@nixpkgs.nixlore.dev>
-References: <549735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libfm{,-extra}: drop gtk 2 support
+Date: Thu, 06 Aug 2026 03:11:09 +0000
+Message-ID: <549736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549735/commits/987bbb6930af82a85d227d95292de927edb8c0c9
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549736
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Curl package is broken on Windows ever since the introduction of
-  dependency on runtimeShellPackage, which Windows lacks
-* The shell script that introduces this dep is unused by sword, which
-  needs only the library
----
- pkgs/by-name/sw/sword/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+gtk 2 is long deprecated and being removed from Nixpkgs (#410814), and all the consumers are using gtk 3 anyway, so let's just make that the default and drop the old behavior.
 
-diff --git a/pkgs/by-name/sw/sword/package.nix b/pkgs/by-name/sw/sword/package.nix
-index 1c0afb3d13fb..d9496fb3cbb4 100644
---- a/pkgs/by-name/sw/sword/package.nix
-+++ b/pkgs/by-name/sw/sword/package.nix
-@@ -10,13 +10,21 @@
-   bzip2,
-   curl,
-   xz,
-+  zlib,
- }:
- 
- stdenv.mkDerivation (
-   finalAttrs:
-   let
-     # Used on Windows, where libpsl doesn't compile, yet
--    curlDep = curl.override { pslSupport = false; };
-+    curlDep = (curl.override { pslSupport = false; }).overrideAttrs (finalCurlAttrs: {
-+      buildInputs = [ ]; # Does not need runtimeShellPackage, which is Bash and unsupported on MinGW targets
-+      # This is the shell script that requires runtimeShellPackage on systems, but we are
-+      # only interested in the library here, not the binaries
-+      postInstall = finalCurlAttrs.postInstall + ''
-+        rm "''${!outputBin}/bin/wcurl"
-+      '';
-+    });
-   in
-   {
-     pname = "sword";
-@@ -70,6 +78,7 @@ stdenv.mkDerivation (
-       "--with-xz"
-       "--with-bzip2"
-       "--with-icuregex"
-+      "--without-zlib"
-     ]);
- 
-     makeFlags = lib.optionals stdenv.hostPlatform.isWindows [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549736
+base-commit: ae5a647edea91d18778097d9dea9ce7a8219988c
