@@ -1,248 +1,139 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] esphome: 2026.6.5 -> 2026.8.0
-Date: Thu, 06 Aug 2026 00:55:23 +0000
-Message-ID: <549709.patch.572ede485993@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] esphome-device-builder: 1.6.1 -> 1.12.1
+Date: Thu, 06 Aug 2026 00:55:24 +0000
+Message-ID: <549709.patch.d2ae6a556bde@nixpkgs.nixlore.dev>
 In-Reply-To: <549709@nixpkgs.nixlore.dev>
 References: <549709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549709/commits/572ede485993c839e294988bb8027f63722fc287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549709/commits/d2ae6a556bde1cc4e1465718c2c19bb880113380
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2026.7.0
-https://github.com/esphome/esphome/releases/tag/2026.7.1
-https://github.com/esphome/esphome/releases/tag/2026.7.2
-https://github.com/esphome/esphome/releases/tag/2026.7.3
-https://github.com/esphome/esphome/releases/tag/2026.7.4
-https://github.com/esphome/esphome/releases/tag/2026.8.0
+https://github.com/esphome/device-builder/releases/tag/1.6.2
+https://github.com/esphome/device-builder/releases/tag/1.6.3
+https://github.com/esphome/device-builder/releases/tag/1.6.4
+https://github.com/esphome/device-builder/releases/tag/1.6.5
+https://github.com/esphome/device-builder/releases/tag/1.6.6
+https://github.com/esphome/device-builder/releases/tag/1.6.7
+https://github.com/esphome/device-builder/releases/tag/1.6.8
+https://github.com/esphome/device-builder/releases/tag/1.6.9
+https://github.com/esphome/device-builder/releases/tag/1.6.10
+https://github.com/esphome/device-builder/releases/tag/1.7.0
+https://github.com/esphome/device-builder/releases/tag/1.8.0
+https://github.com/esphome/device-builder/releases/tag/1.8.1
+https://github.com/esphome/device-builder/releases/tag/1.8.2
+https://github.com/esphome/device-builder/releases/tag/1.9.0
+https://github.com/esphome/device-builder/releases/tag/1.9.1
+https://github.com/esphome/device-builder/releases/tag/1.9.2
+https://github.com/esphome/device-builder/releases/tag/1.9.3
+https://github.com/esphome/device-builder/releases/tag/1.9.4
+https://github.com/esphome/device-builder/releases/tag/1.9.5
+https://github.com/esphome/device-builder/releases/tag/1.9.6
+https://github.com/esphome/device-builder/releases/tag/1.10.0
+https://github.com/esphome/device-builder/releases/tag/1.11.0
+https://github.com/esphome/device-builder/releases/tag/1.11.1
+https://github.com/esphome/device-builder/releases/tag/1.11.2
+https://github.com/esphome/device-builder/releases/tag/1.11.3
+https://github.com/esphome/device-builder/releases/tag/1.11.4
+https://github.com/esphome/device-builder/releases/tag/1.11.5
+https://github.com/esphome/device-builder/releases/tag/1.12.0
+https://github.com/esphome/device-builder/releases/tag/1.12.1
 ---
- pkgs/by-name/es/esphome/dashboard.nix | 60 ---------------------------
- pkgs/by-name/es/esphome/package.nix   | 24 +++++------
- pkgs/by-name/es/esphome/update.nix    | 33 ---------------
- 3 files changed, 12 insertions(+), 105 deletions(-)
- delete mode 100644 pkgs/by-name/es/esphome/dashboard.nix
- delete mode 100644 pkgs/by-name/es/esphome/update.nix
+ .../es/esphome-device-builder/frontend.nix    | 22 +++++++++++--------
+ .../es/esphome-device-builder/package.nix     |  6 ++---
+ 2 files changed, 16 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/es/esphome/dashboard.nix b/pkgs/by-name/es/esphome/dashboard.nix
-deleted file mode 100644
-index 0359539d239a..000000000000
---- a/pkgs/by-name/es/esphome/dashboard.nix
-+++ /dev/null
-@@ -1,60 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
+diff --git a/pkgs/by-name/es/esphome-device-builder/frontend.nix b/pkgs/by-name/es/esphome-device-builder/frontend.nix
+index e4c68ecffd1f..0c7be1eb61ad 100644
+--- a/pkgs/by-name/es/esphome-device-builder/frontend.nix
++++ b/pkgs/by-name/es/esphome-device-builder/frontend.nix
+@@ -2,8 +2,9 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   nodejs,
 -  fetchNpmDeps,
--
--  # build-system
--  setuptools,
--  nodejs,
 -  npmHooks,
--
--}:
--
--buildPythonPackage (finalAttrs: {
--  pname = "esphome-dashboard";
--  version = "20260425.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "esphome";
--    repo = "dashboard";
--    tag = finalAttrs.version;
--    hash = "sha256-OhvRPIvytLmWkIvO45arikC3+7WCTdsEOwswuSAx0XA=";
--  };
--
++  fetchPnpmDeps,
++  pnpmConfigHook,
++  pnpm,
+   pyprojectVersionPatchHook,
+   setuptools,
+   meta,
+@@ -11,7 +12,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "esphome-device-builder-frontend";
+-  version = "0.1.251";
++  version = "0.1.311";
+   pyproject = true;
+ 
+   __structuredAttrs = true;
+@@ -20,18 +21,21 @@ buildPythonPackage (finalAttrs: {
+     owner = "esphome";
+     repo = "device-builder-frontend";
+     tag = finalAttrs.version;
+-    hash = "sha256-lt7uDtoKcymm5wWygS44ff6TmSs1lPM1WdbygsEHcUc=";
++    hash = "sha256-mCzWCoxm3yIgBhuEF9N3+5dk5PxKNcPhw0b2zQH9Hc0=";
+   };
+ 
 -  npmDeps = fetchNpmDeps {
 -    inherit (finalAttrs) src;
--    hash = "sha256-L6tKhijTFAvQwhBBl5Wk6xzI2dtDI6IYfCkiKX75Pvc=";
--  };
--
--  build-system = [ setuptools ];
--
--  nativeBuildInputs = [
--    nodejs
--    npmHooks.npmConfigHook
--  ];
--
--  postPatch = ''
--    # https://github.com/esphome/dashboard/pull/639
--    patchShebangs script/build
--  '';
--
--  preBuild = ''
--    script/build
--  '';
--
--  # no tests
--  doCheck = false;
--
--  pythonImportsCheck = [
--    "esphome_dashboard"
--  ];
--
--  meta = {
--    description = "ESPHome dashboard";
--    homepage = "https://esphome.io/";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ hexa ];
--  };
--})
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index 69f1b4480ae4..d1639f33c576 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -1,11 +1,11 @@
- {
-   lib,
-   stdenv,
--  callPackage,
-   python3Packages,
-   fetchFromGitHub,
-   installShellFiles,
-   platformio,
-+  platformio-core,
-   esptool,
-   git,
-   versionCheckHook,
-@@ -17,22 +17,20 @@ let
-   python = python3Packages.python.override {
-     self = python;
-     packageOverrides = self: super: {
--      esphome-dashboard = self.callPackage ./dashboard.nix { };
--
-       paho-mqtt = self.paho-mqtt_1;
-     };
+-    hash = "sha256-JDpUk/aEgPpx8X2AuPlm7rCpvfOX0vfLHpSDlBRN/5o=";
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname src;
++    inherit pnpm;
++    fetcherVersion = 4;
++    hash = "sha256-91LytgWi+vHmsZjorw9QM1mcZAEvAOJXNz2rarAE4Vc=";
    };
+ 
+   nativeBuildInputs = [
+     nodejs
+-    npmHooks.npmConfigHook
++    pnpmConfigHook
+     pyprojectVersionPatchHook
++    pnpm
+   ];
+ 
+   build-system = [
+@@ -39,7 +43,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   preBuild = ''
+-    npm run build
++    pnpm run build
+   '';
+ 
+   pythonImportsCheck = [
+diff --git a/pkgs/by-name/es/esphome-device-builder/package.nix b/pkgs/by-name/es/esphome-device-builder/package.nix
+index 1a8dfbfae2d4..700cac1a5f00 100644
+--- a/pkgs/by-name/es/esphome-device-builder/package.nix
++++ b/pkgs/by-name/es/esphome-device-builder/package.nix
+@@ -32,14 +32,14 @@ let
  in
- python.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "esphome";
--  version = "2026.6.5";
-+  version = "2026.8.0";
+ pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "esphome-device-builder";
+-  version = "1.6.1";
++  version = "1.12.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "esphome";
-     repo = "esphome";
+     repo = "device-builder";
      tag = finalAttrs.version;
--    hash = "sha256-4sbc/X86OWN/Bx2sPk3H2lgzGxdQNS6bIspNLAVqHz8=";
-+    hash = "sha256-IgNE3+qqptFYL3wuFZWgkoT8bpjMMmI56nQcSMl4i/o=";
+-    hash = "sha256-vzHG5nsECN3qAwpDGcELf9adgGiebr99pcdDqet79s4=";
++    hash = "sha256-vPL2ynVoPIDu66NaWIgmOtOq8NlUl6xeeSezbva7Ztw=";
    };
  
-   patches = [
-@@ -64,7 +62,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools==82.0.1" "setuptools" \
-+      --replace-fail "setuptools==84.0.0" "setuptools" \
-       --replace-fail "wheel>=0.43,<0.48" "wheel"
-   '';
- 
-@@ -75,17 +73,17 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-     aioesphomeapi
-     argcomplete
-     bleak
--    cairosvg
-     click
-     colorama
-     cryptography
--    esphome-dashboard
-     esphome-glyphsets
-+    filelock
-     freetype-py
--    icmplib
-     jinja2
-     paho-mqtt
-     pillow
-+    platformdirs
-+    (toPythonModule (platformio-core.override { python3 = python; }))
-     puremagic
-     py7zr
-     pyparsing
-@@ -94,8 +92,8 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-     requests
-     resvg-py
-     ruamel-yaml
-+    ruamel-yaml-clib
-     smpclient
--    tornado
-     tzdata
-     tzlocal
-     voluptuous
-@@ -128,12 +126,14 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-   nativeCheckInputs =
-     with python.pkgs;
-     [
-+      (python3Packages.toPythonModule esptool)
-       hypothesis
-       mock
-       pytest-asyncio
-       pytest-cov-stub
-       pytest-mock
-       pytestCheckHook
-+      ruff
-     ]
-     ++ [
-       git
-@@ -167,6 +167,8 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-     "test_clean_build_empty_cache_dir"
-     "test_clean_all"
-     "test_clean_all_partial_exists"
-+    "test_get_platformio_config_returns_project_config"
-+    "test_resolve_registry_version_raises_without_pkg_file"
-     # tries to use esptool, which is wrapped in an fhsenv
-     "test_upload_using_esptool_passes_crystal_callback"
-     "test_upload_using_esptool_path_conversion"
-@@ -184,8 +186,6 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+   __structuredAttrs = true;
+@@ -82,7 +82,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
    ];
  
-   passthru = {
--    dashboard = python.pkgs.esphome-dashboard;
--    updateScript = callPackage ./update.nix { };
-     tests = { inherit (nixosTests) esphome; };
-   };
+   postPatch = ''
+-    substituteInPlace esphome_device_builder/controllers/firmware/helpers.py \
++    substituteInPlace esphome_device_builder/helpers/sibling_cli.py \
+       --replace-fail 'list(_find_sibling_cli("esphome"))' '["${lib.getExe pythonPackages.esphome}"]' \
+       --replace-fail 'list(_find_sibling_cli("esptool"))' '["${lib.getExe esptool}"]'
  
-diff --git a/pkgs/by-name/es/esphome/update.nix b/pkgs/by-name/es/esphome/update.nix
-deleted file mode 100644
-index 7d264259ebf9..000000000000
---- a/pkgs/by-name/es/esphome/update.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{
--  writeShellScript,
--  lib,
--  curl,
--  jq,
--  git,
--  gnugrep,
--  gnused,
--  nix-update,
--}:
--
--writeShellScript "update-esphome" ''
--  PATH=${
--    lib.makeBinPath [
--      curl
--      gnugrep
--      gnused
--      jq
--      git
--      nix-update
--    ]
--  }
--
--  LATEST=$(curl https://api.github.com/repos/esphome/esphome/releases/latest | jq -r '.name')
--  echo "Latest version: $LATEST"
--
--  DASHBOARD_VERSION=$(curl https://raw.githubusercontent.com/esphome/esphome/$LATEST/requirements.txt | \
--    grep "esphome-dashboard==" | sed "s/.*=//")
--  echo "Dashboard version: $DASHBOARD_VERSION"
--
--  nix-update esphome.dashboard --version $DASHBOARD_VERSION
--  nix-update esphome --version $LATEST
--''
