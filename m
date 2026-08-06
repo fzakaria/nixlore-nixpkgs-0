@@ -1,38 +1,49 @@
-From: "D3vil0p3r" <crazysnob@live.it>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] hayabusa-sec: add d3vil0p3r as a maintainer
-Date: Thu, 06 Aug 2026 14:11:02 +0000
-Message-ID: <549889.patch.29664ad739af@nixpkgs.nixlore.dev>
-In-Reply-To: <549889@nixpkgs.nixlore.dev>
-References: <549889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpvScripts.uosc: 5.12.0 -> 5.13.0
+Date: Thu, 06 Aug 2026 14:11:42 +0000
+Message-ID: <549890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549889/commits/29664ad739afdb50fd699e6e5b5662dbb45b5e64
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549890
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/hayabusa-sec/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/tomasklaen/uosc/releases/tag/5.13.0
 
-diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
-index 0933d5c7d7b2..91a867cd6b87 100644
---- a/pkgs/by-name/ha/hayabusa-sec/package.nix
-+++ b/pkgs/by-name/ha/hayabusa-sec/package.nix
-@@ -40,7 +40,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Skipping individual checks causes failure as `--skip` flags
-   # end up passed to executing `hayabusa`
-   # > error: unexpected argument '--skip' found
--
-   doCheck = false;
- 
-   postInstall = ''
-@@ -59,6 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [
-       jk
-+      d3vil0p3r
-     ];
-     mainProgram = "hayabusa";
-   };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549890
+base-commit: dd022b664aa382c5e9df35621b87968fc5fef0bd
