@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MCP Python SDK: WebSocket server transport does not support Host/Origin validation
-Date: Thu, 06 Aug 2026 23:32:43 +0000
-Message-ID: <546727.closed.1786059163@nixpkgs.nixlore.dev>
-In-Reply-To: <546727@nixpkgs.nixlore.dev>
-References: <546727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcporter: 0.12.3 -> 0.12.4
+Date: Thu, 06 Aug 2026 23:45:19 +0000
+Message-ID: <546800.merged.1786059919@nixpkgs.nixlore.dev>
+In-Reply-To: <546800@nixpkgs.nixlore.dev>
+References: <546800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546727
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546800
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as ebb5368c72132648159e58a17c857c1706fb01de.
