@@ -1,53 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama-cpu: 0.32.5 -> 0.32.6
-Date: Thu, 06 Aug 2026 05:17:37 +0000
-Message-ID: <549748.patch.38774f8d5d17@nixpkgs.nixlore.dev>
-In-Reply-To: <549748@nixpkgs.nixlore.dev>
-References: <549748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimal-bootstrap: drop gcc runtime refs
+Date: Thu, 06 Aug 2026 05:18:17 +0000
+Message-ID: <549643.c5200677723@nixpkgs.nixlore.dev>
+In-Reply-To: <549643@nixpkgs.nixlore.dev>
+References: <549643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549748/commits/38774f8d5d171403de066e67ff8a3cea4c63396f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549643#issuecomment-5200677723
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Good catch, it looks like when I split up my PR, it wasn't completely clean and introduced the size regression.
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index f262cba0f285..fc81ab4fd70d 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -111,12 +111,12 @@ let
-   # vendored in-tree. Pre-stage the pin (tracks upstream's
-   # `LLAMA_CPP_VERSION` file) so the FetchContent step uses our copy
-   # instead of trying to clone over the network in the sandbox.
--  llamaCppVersion = "b10091";
-+  llamaCppVersion = "b10242";
-   llamaCppSrc = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = llamaCppVersion;
--    hash = "sha256-ZHQ9hBnE9GayZRt0jgO4svzaAUfhRUg6cFu5dSe8J1w=";
-+    hash = "sha256-mBqO6h9eiSAXqiHy1H3aK2ACbz1aYagmjAN7IpXNTcw=";
-   };
- 
-   wrapperOptions = [
-@@ -152,13 +152,13 @@ let
- in
- goBuild (finalAttrs: {
-   pname = "ollama";
--  version = "0.32.5";
-+  version = "0.32.6";
- 
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SqxFMKTGu5e6FdB5abuYez8Aejf7JY7C6e6GuOMYd4w=";
-+    hash = "sha256-B1Svfufa7puiZy+pDHeOTpX3+PWOuNjpMnpE/K3rl3Q=";
-   };
- 
-   vendorHash = "sha256-HMwoaFBMbpoy8f0I+O+i7kIa9BslLu3FcVWeaIOkpvs=";
+For context and as a heads-up, I'm working on cross-compilation within minimal-bootstrap. This would allow more systems to be bootstrappable and provide a complete alternative to bootstrap-seeds. This could entail having glibc-only target systems, where static linking would be undesirable.
+
+I am hoping to submit #532618 and #494106 which would essentially have to revert this diff, while also keeping the total closure size at bay. This is because libgcc would be split out from the gcc output and become a far smaller runtime dependency. These PRs are currently pending review on #532616 but otherwise functional.
