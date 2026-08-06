@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deluge: fix generic launcher without setuptools
-Date: Thu, 06 Aug 2026 19:56:12 +0000
-Message-ID: <549078.r4877852167@nixpkgs.nixlore.dev>
-In-Reply-To: <549078@nixpkgs.nixlore.dev>
-References: <549078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfetch: 0-unstable-2024-02-02 -> 0-unstable-2024-12-15
+Date: Thu, 06 Aug 2026 19:59:06 +0000
+Message-ID: <549380.c5208744324@nixpkgs.nixlore.dev>
+In-Reply-To: <549380@nixpkgs.nixlore.dev>
+References: <549380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549078#pullrequestreview-4877852167
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549380#issuecomment-5208744324
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Modifying rec to finalAttrs in the script, as well as wrapProgram to runHook
+
+there seems to be no hook that wraps the executable to have bash and wget in it's path though. after building the package, i just get the original script with the shebang patched at most.
