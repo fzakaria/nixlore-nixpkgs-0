@@ -1,51 +1,30 @@
 From: "nick-linux8" <nick.stationengineer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] frei0r: fix build for cuda & keep darwin changes
-Date: Thu, 06 Aug 2026 05:10:00 +0000
-Message-ID: <549747.patch.54f5c94aae10@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gavl: change platform to linux only
+Date: Thu, 06 Aug 2026 05:10:01 +0000
+Message-ID: <549747.patch.da903b7c1123@nixpkgs.nixlore.dev>
 In-Reply-To: <549747@nixpkgs.nixlore.dev>
 References: <549747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549747/commits/54f5c94aae10b24d0af34f40df5cbcea6e06803d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549747/commits/da903b7c11233ac14b4203a98cff6a6b2f4302e5
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/frei0r/package.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/by-name/ga/gavl/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fr/frei0r/package.nix b/pkgs/by-name/fr/frei0r/package.nix
-index 3f163cb95631..875a7f6350f4 100644
---- a/pkgs/by-name/fr/frei0r/package.nix
-+++ b/pkgs/by-name/fr/frei0r/package.nix
-@@ -29,15 +29,26 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-+  ]
-+  ++ lib.optionals cudaSupport [
-+    cudaPackages.cuda_nvcc
-   ];
-   buildInputs = [
-     cairo
--    gavl
-     opencv
-   ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    gavl
-+  ]
-   ++ lib.optionals cudaSupport [
-     cudaPackages.cuda_cudart
--    cudaPackages.cuda_nvcc
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "WITHOUT_GAVL" (!stdenv.hostPlatform.isLinux))
-+  ]
-+  ++ lib.optionals cudaSupport [
-+    (lib.cmakeFeature "CUDAToolkit_ROOT" "${lib.getBin cudaPackages.cuda_nvcc}")
-   ];
- 
-   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+diff --git a/pkgs/by-name/ga/gavl/package.nix b/pkgs/by-name/ga/gavl/package.nix
+index 32a6d6f3237b..06663d21f57d 100644
+--- a/pkgs/by-name/ga/gavl/package.nix
++++ b/pkgs/by-name/ga/gavl/package.nix
+@@ -51,6 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       nick-linux
+     ];
+-    platforms = lib.platforms.unix;
++    platforms = lib.platforms.linux;
+   };
+ })
