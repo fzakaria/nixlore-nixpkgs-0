@@ -1,49 +1,52 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] plover_5: fix missing icons; plover_4: fix build
-Date: Thu, 06 Aug 2026 22:59:25 +0000
-Message-ID: <550030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] plover_5: fix missing icons
+Date: Thu, 06 Aug 2026 22:59:26 +0000
+Message-ID: <550030.patch.92a285f1b050@nixpkgs.nixlore.dev>
+In-Reply-To: <550030@nixpkgs.nixlore.dev>
+References: <550030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550030/commits/92a285f1b05010eee2bc90db32a53b63824c3fa4
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes missing icons for plover v5, fixes a build failure for plover v4. The fact that nobody noticed the breakage suggests that nobody on unstable is using it; let's add a concrete drop time.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550030
-base-commit: 42c1dc901e7eda441e48859a1a76070a7e488439
+ pkgs/development/python-modules/plover/5.nix | 2 ++
+ pkgs/top-level/python-packages.nix           | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/plover/5.nix b/pkgs/development/python-modules/plover/5.nix
+index f3e628bbb962..8b5dbe59acf4 100644
+--- a/pkgs/development/python-modules/plover/5.nix
++++ b/pkgs/development/python-modules/plover/5.nix
+@@ -27,6 +27,7 @@
+   wheel,
+   python-xlib,
+   qtbase,
++  qtsvg,
+   wrapQtAppsHook,
+   hidapi,
+   xkbcommon,
+@@ -127,6 +128,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   buildInputs = [
+     qtbase
++    qtsvg
+   ];
+ 
+   nativeCheckInputs = [
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dd9289d69468..43b938505938 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13450,7 +13450,7 @@ self: super: with self; {
+   };
+ 
+   plover_5 = callPackage ../development/python-modules/plover/5.nix {
+-    inherit (pkgs.qt6) qtbase wrapQtAppsHook;
++    inherit (pkgs.qt6) qtbase wrapQtAppsHook qtsvg;
+   };
+ 
+   pluggy = callPackage ../development/python-modules/pluggy { };
