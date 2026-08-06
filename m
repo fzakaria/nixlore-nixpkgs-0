@@ -1,23 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: 2.10.0 -> 2.11.0
-Date: Thu, 06 Aug 2026 10:23:25 +0000
-Message-ID: <549717.rc3727952697@nixpkgs.nixlore.dev>
-In-Reply-To: <549717.rc3727361640@nixpkgs.nixlore.dev>
-References: <549717@nixpkgs.nixlore.dev> <549717.rc3727361640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchis-theme: 2025-04-25 -> 2026-07-07
+Date: Thu, 06 Aug 2026 10:23:29 +0000
+Message-ID: <549721.merged.1786011809@nixpkgs.nixlore.dev>
+In-Reply-To: <549721@nixpkgs.nixlore.dev>
+References: <549721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549717#discussion_r3727952697
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549721
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nc/ncdu/package.nix b/pkgs/by-name/nc/ncdu/package.nix
-> @@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    zigBuildFlags = [
->      "--system"
-> -    "zig-system-dir"
-> +    "/build/source/zig-system-dir"
-
-#549828
+Merged into master as 0bd178006fe6acf545a5eac1db4d55e10ece5278.
