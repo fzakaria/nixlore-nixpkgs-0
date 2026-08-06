@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diskwatch: 0.1.5 -> 0.1.6
-Date: Thu, 06 Aug 2026 19:25:22 +0000
-Message-ID: <549958.r4877696087@nixpkgs.nixlore.dev>
-In-Reply-To: <549958@nixpkgs.nixlore.dev>
-References: <549958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opnborg: 0.1.81 -> 0.1.132
+Date: Thu, 06 Aug 2026 19:27:57 +0000
+Message-ID: <549925.c5208563081@nixpkgs.nixlore.dev>
+In-Reply-To: <549925@nixpkgs.nixlore.dev>
+References: <549925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549958#pullrequestreview-4877696087
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549925#issuecomment-5208563081
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
