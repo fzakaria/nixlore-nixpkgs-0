@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] cosign: 3.0.6 -> 3.1.1
-Date: Thu, 06 Aug 2026 10:57:38 +0000
-Message-ID: <549842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosign: 3.0.6 -> 3.1.1
+Date: Thu, 06 Aug 2026 10:57:39 +0000
+Message-ID: <549842.patch.1b4a1ca49d31@nixpkgs.nixlore.dev>
+In-Reply-To: <549842@nixpkgs.nixlore.dev>
+References: <549842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549842/commits/1b4a1ca49d315125631f9054125090df430831a0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #528787.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a51221bbc9a2440f91f47a4fc28ce01388f4806f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549842
-base-commit: db0b8f6e8c185ce1898cf440e4e0a58f25f53741
+ pkgs/by-name/co/cosign/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/cosign/package.nix b/pkgs/by-name/co/cosign/package.nix
+index 92a57b76eb3f..3f8b82bf9771 100644
+--- a/pkgs/by-name/co/cosign/package.nix
++++ b/pkgs/by-name/co/cosign/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "cosign";
+-  version = "3.0.6";
++  version = "3.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "sigstore";
+     repo = "cosign";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Flvi+dVb9RcaS5f1X8A8kevfzNbiSyglEYfJfievVfM=";
++    hash = "sha256-DOsGLU6W0JrUGpthILTZfKv3fC45SlIXkvt+idUn5Tc=";
+   };
+ 
+   buildInputs = lib.optional (stdenv.hostPlatform.isLinux && pivKeySupport) (lib.getDev pcsclite);
+@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
+     installShellFiles
+   ];
+ 
+-  vendorHash = "sha256-q9dB54s9LD0klbDW8bWlXmFzPIPrFBcWJrhYRkyKTp0=";
++  vendorHash = "sha256-AeVvp+6iKiTZ4dWy5kjAS2njI3IU+ANgTdUxOFcihSg=";
+ 
+   subPackages = [
+     "cmd/cosign"
