@@ -1,78 +1,64 @@
 From: "Peter Bynum" <pkpbynum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/38] nixos/nix-daemon: Add daemon.enable option and assertions
-Date: Thu, 06 Aug 2026 19:12:27 +0000
-Message-ID: <549961.patch.80958945e2c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/38] nixos/nix-daemon: Add VM test for local store
+Date: Thu, 06 Aug 2026 19:12:28 +0000
+Message-ID: <549961.patch.d48c2f788622@nixpkgs.nixlore.dev>
 In-Reply-To: <549961@nixpkgs.nixlore.dev>
 References: <549961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549961/commits/80958945e2c297deba63401858401acf914acfe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549961/commits/d48c2f788622d9da064c7235eb4f676cb2276ccd
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/lix.nix               | 11 ++++++++++-
- nixos/modules/services/system/nix-daemon.nix | 19 ++++++++++++++++++-
- 2 files changed, 28 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix       |  1 +
+ nixos/tests/nix-local-store.nix | 26 ++++++++++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 nixos/tests/nix-local-store.nix
 
-diff --git a/nixos/modules/programs/lix.nix b/nixos/modules/programs/lix.nix
-index d08a70a00510..4c8da7e994ce 100644
---- a/nixos/modules/programs/lix.nix
-+++ b/nixos/modules/programs/lix.nix
-@@ -32,7 +32,16 @@ let
- in
- 
- {
--  config = lib.mkIf (cfg.enable && nixPackage.pname == "lix") {
-+  config = lib.mkIf (cfg.daemon.enable && nixPackage.pname == "lix") {
-+    assertions = [
-+      {
-+        assertion = cfg.enable;
-+        message = ''
-+          Enabling the Lix Daemon requires also enabling Nix (config.nix.enable = true).
-+        '';
-+      }
-+    ];
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 93de2aeb2ded..f75c72b89f98 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1179,6 +1179,7 @@ in
+   nix-daemon-firewall = runTest ./nix-daemon-firewall.nix;
+   nix-daemon-unprivileged = runTest ./nix-daemon-unprivileged.nix;
+   nix-ld = runTest ./nix-ld.nix;
++  nix-local-store = runTest ./nix-local-store.nix;
+   nix-misc = handleTest ./nix/misc.nix { };
+   nix-required-mounts = runTest ./nix-required-mounts;
+   nix-serve = runTest ./nix-serve.nix;
+diff --git a/nixos/tests/nix-local-store.nix b/nixos/tests/nix-local-store.nix
+new file mode 100644
+index 000000000000..c4b98b0e3a1c
+--- /dev/null
++++ b/nixos/tests/nix-local-store.nix
+@@ -0,0 +1,26 @@
++{ ... }: {
++  name = "nix-local-store";
 +
-     # Require the tun kernel module for pasta, can be disabled if pasta is not used.
-     boot.kernelModules.tun = lib.mkDefault true;
- 
-diff --git a/nixos/modules/services/system/nix-daemon.nix b/nixos/modules/services/system/nix-daemon.nix
-index bc489a738d4c..ee9dfdec898a 100644
---- a/nixos/modules/services/system/nix-daemon.nix
-+++ b/nixos/modules/services/system/nix-daemon.nix
-@@ -146,6 +146,15 @@ in
- 
-     nix = {
- 
-+      daemon.enable = lib.mkOption {
-+        type = lib.types.bool;
-+        default = config.nix.enable;
-+        defaultText = lib.literalExpression "config.nix.enable";
-+        description = ''
-+          Whether to enable the Nix Daemon.
-+        '';
-+      };
-+
-       daemonUser = lib.mkOption {
-         type = lib.types.str;
-         default = "root";
-@@ -249,7 +258,15 @@ in
- 
-   ###### implementation
- 
--  config = lib.mkIf (cfg.enable && nixPackage.pname != "lix") {
-+  config = lib.mkIf (cfg.daemon.enable && nixPackage.pname != "lix") {
-+    assertions = [
-+      {
-+        assertion = cfg.enable;
-+        message = ''
-+          Enabling the Nix Daemon requires also enabling Nix (config.nix.enable = true).
-+        '';
++  nodes.machine = { pkgs, ... }: {
++    nix.daemon.enable = false;
++    nix.settings = {
++      experimental-features = [ "nix-command" ];
++      log-lines = 26;
++    };
++    # Easiest way to get a file onto the machine
++    environment.etc."test.nix".text = ''
++      derivation {
++        name = "test";
++        builder = "/bin/sh";
++        args = [ "-c" "echo succeeded > $out" ];
++        system = "${pkgs.stdenv.hostPlatform.system}";
 +      }
-+    ];
- 
-     systemd.packages = [ nixPackage ];
- 
++    '';
++  };
++  testScript = ''
++    start_all()
++    machine.succeed("nix-build /etc/test.nix")
++    log_lines = machine.succeed("nix config show log-lines").strip()
++    assert int(log_lines) == 26, "Nix settings not respected by local store"
++  '';
++}
