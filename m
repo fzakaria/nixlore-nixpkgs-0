@@ -1,81 +1,48 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: anytype
-Date: Thu, 06 Aug 2026 10:09:24 +0000
-Message-ID: <549831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostui: 1.3.5 -> 1.3.6
+Date: Thu, 06 Aug 2026 10:12:27 +0000
+Message-ID: <549818.c5203261412@nixpkgs.nixlore.dev>
+In-Reply-To: <549818@nixpkgs.nixlore.dev>
+References: <549818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549831
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549818#issuecomment-5203261412
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result for [#549818](https://github.com/NixOS/nixpkgs/pull/549818)
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 549818`
+Commit: [`c2b8bfe97bef2b3be3f6ddd3ec9be3e4ca8180ad`](https://github.com/NixOS/nixpkgs/commit/c2b8bfe97bef2b3be3f6ddd3ec9be3e4ca8180ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2b8bfe97bef2b3be3f6ddd3ec9be3e4ca8180ad..pull/549818/head))
+Merge: [`46da6873acac9888a29d8a14943587dd06e072c3`](https://github.com/NixOS/nixpkgs/commit/46da6873acac9888a29d8a14943587dd06e072c3)
 
-`nix build .#anytype`
-
-### Can Hydra reproduce this build failure?
-
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-anytype-node_modules> building '/nix/store/sz0d4m47jjya9pi227kl64ik6xv2lpx5-anytype-node_modules-0.56.1.drv'
-anytype-node_modules> Running phase: unpackPhase
-anytype-node_modules> unpacking source archive /nix/store/nvfc483rbbkl3qvw56vhx2lz0yaj9w4i-source
-anytype-node_modules> source root is source
-anytype-node_modules> Running phase: patchPhase
-anytype-node_modules> Running phase: updateAutotoolsGnuConfigScriptsPhase
-anytype-node_modules> Running phase: buildPhase
-anytype-node_modules> bun install v1.3.13 (bf2e2cec)
-anytype-node_modules> error: Fail extracting tarball for "@esbuild/android-x64"
-anytype-node_modules> error: Fail extracting tarball from @esbuild/android-x64
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.1.5, NixOS, 26.11 (Zokor), 26.11.20260802.920ebc2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35pre20260619_f8bb823a`
- - nixpkgs: `/nix/store/bammgjm7f7gr19d19lvycpyih5g53rfb-source`
-
-### Notify maintainers
-
-@autrimpo @adda0 @kira-bruneau @xmnlz
+Logs: https://github.com/M0streng0/nixpkgs-review-gha/actions/runs/31091997993/attempts/1
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- ostui
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/549831
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ostui
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ostui
