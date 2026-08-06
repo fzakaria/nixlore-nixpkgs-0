@@ -1,15 +1,17 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-latest-bin-unwrapped: 153.0 -> 153.0.1
-Date: Thu, 06 Aug 2026 04:16:52 +0000
-Message-ID: <549384.merged.1785989812@nixpkgs.nixlore.dev>
-In-Reply-To: <549384@nixpkgs.nixlore.dev>
-References: <549384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mautrix-meta: add new instagram mode, fix tests
+Date: Thu, 06 Aug 2026 04:35:20 +0000
+Message-ID: <549465.c5200429147@nixpkgs.nixlore.dev>
+In-Reply-To: <549465@nixpkgs.nixlore.dev>
+References: <549465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549384
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549465#issuecomment-5200429147
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 445d861c6d31b4af0c79d8d4be2331f762a361d7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7353
