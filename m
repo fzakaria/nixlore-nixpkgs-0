@@ -1,86 +1,134 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openvaf: init at 24.0.1
-Date: Thu, 06 Aug 2026 10:46:40 +0000
-Message-ID: <549836.patch.5b0eec5ae26b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vacask: init at 0.3.3
+Date: Thu, 06 Aug 2026 10:46:41 +0000
+Message-ID: <549836.patch.081aa145fa99@nixpkgs.nixlore.dev>
 In-Reply-To: <549836@nixpkgs.nixlore.dev>
 References: <549836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549836/commits/5b0eec5ae26b4a534e83fe83659a200c92a23149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549836/commits/081aa145fa99de82e48377a6bd6e488b808bda60
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: nix-init
-Assisted-by: DeepSeek V4 Flash Free, which helped in fixing build
-failures.
+Assisted-by: DeepSeek V4 Flash Free
 ---
- pkgs/by-name/op/openvaf/package.nix | 59 +++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/op/openvaf/package.nix
+ pkgs/by-name/va/vacask/package.nix | 108 +++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
+ create mode 100644 pkgs/by-name/va/vacask/package.nix
 
-diff --git a/pkgs/by-name/op/openvaf/package.nix b/pkgs/by-name/op/openvaf/package.nix
+diff --git a/pkgs/by-name/va/vacask/package.nix b/pkgs/by-name/va/vacask/package.nix
 new file mode 100644
-index 000000000000..6f447112b706
+index 000000000000..df72bc92f73c
 --- /dev/null
-+++ b/pkgs/by-name/op/openvaf/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/va/vacask/package.nix
+@@ -0,0 +1,108 @@
 +{
 +  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
++  stdenv,
++  fetchFromGitea,
 +  nix-update-script,
-+  llvmPackages,
++  runCommand,
++
++  # build-time
++  bison,
++  cmake,
++  flex,
++  openvaf,
++  python3,
++
++  # run-time
++  boost188,
++  suitesparse,
++  tomlplusplus,
 +}:
 +
-+rustPlatform.buildRustPackage.override { inherit (llvmPackages) stdenv; } (finalAttrs: {
-+  pname = "openvaf";
-+  version = "24.0.1";
++let
++  # VACASK includes SuiteSparse headers as <suitesparse/klu.h>, the layout used
++  # by SuiteSparse >= 6. However, our suitesparse is currently at 5.13.0 and
++  # installs headers flat into include/, so here we're fixing that.
++  # TODO: remove when suitesparse is updated
++  suitesparse-include = runCommand "suitesparse-include" { } ''
++    mkdir -p $out/include/suitesparse
++    ln -s ${suitesparse.dev}/include/*.h $out/include/suitesparse/
++  '';
++
++  pyEnv = python3.withPackages (
++    ps: with ps; [
++      numpy
++      scipy
++    ]
++  );
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "vacask";
++  version = "0.3.3";
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "OpenVAF";
-+    repo = "OpenVAF-Reloaded";
-+    rev = "v${finalAttrs.version}mob";
-+    hash = "sha256-wZMZpg4X7yRVssGv8U6dupawTtzs7CLbYhaMBlxxBKo=";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "arpadbuermen";
++    repo = "VACASK";
++    tag = "_${finalAttrs.version}";
++    hash = "sha256-eU3SuJPqxqc8QO5k4Jb/9zc8V2JQ1VP1bPEoJ6KCi/c=";
 +  };
 +
-+  cargoHash = "sha256-+jvaiBCmjd3RrlES+Sc1SskEMOtO1ykOdInMTH/Gazo=";
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail \
++        "Boost_USE_STATIC_LIBS ON" \
++        "Boost_USE_STATIC_LIBS OFF" \
++      --replace-fail \
++        'set(PROGRAM_VERSION "unknown")' \
++        'set(PROGRAM_VERSION "${finalAttrs.version}")'
++  '';
 +
 +  nativeBuildInputs = [
-+    llvmPackages.llvm
++    bison
++    boost188.dev
++    cmake
++    flex
++    openvaf
++    pyEnv
 +  ];
 +
-+  buildFeatures = [
-+    "llvm${lib.versions.major llvmPackages.llvm.version}"
++  buildInputs = [
++    boost188
++    suitesparse
++    tomlplusplus
 +  ];
 +
-+  cargoBuildFlags = [
-+    "--package"
-+    "openvaf-driver"
++  cmakeFlags = [
++    (lib.cmakeFeature "FLEX_INCLUDE_DIR" "${flex}/include")
++    (lib.cmakeFeature "SuiteSparse_DIR" "${suitesparse-include}")
++    (lib.cmakeFeature "TOMLPP_DIR" "${tomlplusplus}")
 +  ];
 +
-+  cargoTestFlags = [
-+    "--package"
-+    "openvaf-driver"
-+  ];
++  doCheck = true;
 +
-+  # This is required or else nothing will build
-+  hardeningDisable = [
-+    "pic"
-+    "zerocallusedregs"
++  nativeCheckInputs = [
++    openvaf
++    pyEnv
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Verilog-A compiler";
-+    homepage = "https://github.com/OpenVAF/OpenVAF-Reloaded";
-+    changelog = "https://github.com/OpenVAF/OpenVAF-Reloaded/releases/tag/v${finalAttrs.version}mob";
-+    mainProgram = "openvaf-r";
-+    license = lib.licenses.gpl3Plus;
++    description = "Analog circuit simulator";
++    longDescription = ''
++      VACASK is a Verilog-A Circuit Analysis Kernel - an analog circuit
++      simulator with a device library built from Verilog-A modules.
++    '';
++    homepage = "https://codeberg.org/arpadbuermen/VACASK";
++    changelog = "https://codeberg.org/arpadbuermen/VACASK/releases/tag/${finalAttrs.src.tag}";
++    mainProgram = "vacask";
++    license = lib.licenses.agpl3Plus;
++    # TODO: add darwin support
++    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ eljamm ];
 +    teams = with lib.teams; [ ngi ];
 +  };
