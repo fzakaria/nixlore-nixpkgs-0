@@ -1,17 +1,17 @@
-From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimal-bootstrap: drop gcc runtime refs
-Date: Thu, 06 Aug 2026 20:57:59 +0000
-Message-ID: <549643.c5209078802@nixpkgs.nixlore.dev>
-In-Reply-To: <549643@nixpkgs.nixlore.dev>
-References: <549643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytensor: 3.2.3 -> 3.2.4
+Date: Thu, 06 Aug 2026 21:07:06 +0000
+Message-ID: <549691.r4878202676@nixpkgs.nixlore.dev>
+In-Reply-To: <549691@nixpkgs.nixlore.dev>
+References: <549691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549643#issuecomment-5209078802
-X-GitHub-Login: Boosted-Bonobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549691#pullrequestreview-4878202676
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-github has been crashing out for a while now
-https://web.archive.org/web/20260806211655/https://www.githubstatus.com
-https://x.com/anshuc/status/2056898035159056558
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
