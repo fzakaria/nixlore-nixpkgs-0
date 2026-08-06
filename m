@@ -1,43 +1,33 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Curious-r" <Curious-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] comfyui: 0.30.1 -> 0.30.2
-Date: Thu, 06 Aug 2026 20:58:30 +0000
-Message-ID: <549988.patch.9ff702408dc2@nixpkgs.nixlore.dev>
-In-Reply-To: <549988@nixpkgs.nixlore.dev>
-References: <549988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: 1.0.0-beta.18 -> 1.0.0-beta.21
+Date: Thu, 06 Aug 2026 21:00:01 +0000
+Message-ID: <549978.c5209089773@nixpkgs.nixlore.dev>
+In-Reply-To: <549978@nixpkgs.nixlore.dev>
+References: <549978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549988/commits/9ff702408dc26aedcb1b49818e097f6320c04bf9
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549978#issuecomment-5209089773
+X-GitHub-Login: Curious-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Comfy-Org/ComfyUI/compare/v0.30.1...v0.30.2
+## `nixpkgs-review` result
 
-Changelog: https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.30.2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549978`
+Commit: `0b0412ae023ead76e74f39de4ee9c1968f60b157`
+
 ---
- pkgs/by-name/co/comfyui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
-index 4d2b79647d2d..93e6cdad3d50 100644
---- a/pkgs/by-name/co/comfyui/package.nix
-+++ b/pkgs/by-name/co/comfyui/package.nix
-@@ -74,7 +74,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "comfyui";
--  version = "0.30.1";
-+  version = "0.30.2";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -83,7 +83,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "Comfy-Org";
-     repo = "ComfyUI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-z8bBKnW2iF8WXI3Ju6Ei+8YpOWqmbUgYiErKiVBBwEk=";
-+    hash = "sha256-fLtgJpK8hEuYcfu1vKGDJtszPfED4mmyKHZYrrq/uiA=";
-   };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
+  :white_check_mark: 7 packages built:
+
+- cabal2nix
+- luarocks-packages-updater
+- nix-prefetch-pijul
+- nix-prefetch-scripts
+- nix-update-source
+- nixtamal
+- pijul
