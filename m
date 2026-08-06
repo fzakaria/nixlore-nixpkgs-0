@@ -1,402 +1,158 @@
-From: "mr-kitten25565" <albert.novakov@gmail.com>
+From: "Gemefoll" <Gemefoll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/llama-swap: add declarative backends.llama-cpp option
-Date: Thu, 06 Aug 2026 18:01:08 +0000
-Message-ID: <549947.patch.311f6368b005@nixpkgs.nixlore.dev>
-In-Reply-To: <549947@nixpkgs.nixlore.dev>
-References: <549947@nixpkgs.nixlore.dev>
+Subject: Build failure: frei0r
+Date: Thu, 06 Aug 2026 18:04:55 +0000
+Message-ID: <549948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549947/commits/311f6368b005cb52df38b60e7ba58404738261ee
-X-GitHub-Login: mr-kitten25565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549948
+X-GitHub-Login: Gemefoll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `services.llama-swap.backends.llama-cpp`, a declarative way to
-define llama-swap models whose `cmd` is generated from llama-server
-CLI flags instead of being written by hand.
+### Nixpkgs version
 
-* `settings`: freeform attrset of llama-server long-form flags
-  (without dashes). Backend-level values act as defaults for all
-  models; per-model `settings` override them.
-* `swapSettings`: llama-swap model keys (`ttl`, `aliases`, `env`, …).
-* `package` (default `pkgs.llama-cpp`) and `extraFlags` escape hatch.
+- Unstable (26.11)
 
-Generated models are merged into `settings.models`, so hand-written
-`cmd` entries and declarative backends can be used together.
-Assertions guard the reserved `cmd`, `port` and `host` keys, since
-llama-swap injects `--port ''${PORT}` on the generated command.
+### Steps to reproduce
 
-Option structure aligns with the llama-cpp module after #528626.
-Extends the NixOS test to cover inherited settings, per-model
-overrides, and `swapSettings.aliases`.
+I have just run nixos-rebuild
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+warning: Git tree '/home/gemefoll/gemenix' is dirty
+building the system configuration...
+warning: Git tree '/home/gemefoll/gemenix' is dirty
+these 13 derivations will be built:
+  /nix/store/6jxkgp8d6bwjizz4zggnr5a4nyllrxgn-frei0r-plugins-3.2.1.drv
+  /nix/store/rda7mjblmal28awaj6p5cjpkvfgn92xx-jellyfin-ffmpeg-7.1.4-3.drv
+  /nix/store/h33ldh3acxxzcv6zc7b53825b65r8l9k-jellyfin-10.11.11.drv
+  /nix/store/0rci016b0dz0ki4lxh5v4mjxanjzi9py-unit-jellyfin.service.drv
+  /nix/store/5a87xanyhkmwazmln6398z8dxsygxnvj-X-Restart-Triggers-dbus-broker.drv
+  /nix/store/8qaha97v087sl3jm5f9zm4v9yyclgkgf-unit-dbus-broker.service.drv
+  /nix/store/zby0i85nwdh79cd7fc2y3wxnrm7cz58n-unit-polkit.service.drv
+  /nix/store/9yj5r3lkkzg666wdcsz8v5f0c64s2ymm-system-units.drv
+  /nix/store/gpqy3izg2xx7nxdlxyxrapglqymnpdz2-unit-dbus-broker.service.drv
+  /nix/store/zzaz3xy968p3zbkjrfs24hhaplpi8dfk-user-units.drv
+  /nix/store/nvbjj48ciwbhpy32850aqfjg3n301jyg-etc.drv
+  /nix/store/sz76jnzqs1r4zv22ky7bi8pv1q2zsxc8-activate.drv
+  /nix/store/sfk7z6s27czflqqrqw1ybjm5czjaghhl-nixos-system-nixos-26.11.20260805.b7c2ada.drv
+building '/nix/store/zby0i85nwdh79cd7fc2y3wxnrm7cz58n-unit-polkit.service.drv'...
+building '/nix/store/5a87xanyhkmwazmln6398z8dxsygxnvj-X-Restart-Triggers-dbus-broker.drv'...
+building '/nix/store/6jxkgp8d6bwjizz4zggnr5a4nyllrxgn-frei0r-plugins-3.2.1.drv'...
+building '/nix/store/8qaha97v087sl3jm5f9zm4v9yyclgkgf-unit-dbus-broker.service.drv'...
+building '/nix/store/gpqy3izg2xx7nxdlxyxrapglqymnpdz2-unit-dbus-broker.service.drv'...
+building '/nix/store/zzaz3xy968p3zbkjrfs24hhaplpi8dfk-user-units.drv'...
+error: Cannot build '/nix/store/6jxkgp8d6bwjizz4zggnr5a4nyllrxgn-frei0r-plugins-3.2.1.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/gnlxjj2pgypq4hdwy1g74phdzkxdi9aa-frei0r-plugins-3.2.1
+       Last 25 log lines:
+       > Running phase: configurePhase
+       > cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/gnlxjj2pgypq4hdwy1g74phdzkxdi9aa-frei0r-plugins-3.2.1/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/gnlxjj2pgypq4hdwy1g74phdzkxdi9aa-frei0r-plugins-3.2.1/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/gnlxjj2pgypq4hdwy1g74phdzkxdi9aa-frei0r-plugins-3.2.1/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/gnlxjj2pgypq4hdwy1g74phdzkxdi9aa-frei0r-plugins-3.2.1/share/doc/frei0r -DCMAKE_INSTALL_INFODIR=/nix/store/gnlxjj2pgypq4hdwy1g74phdzkxdi9aa-frei0r-plugins-3.2.1/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/gnlxjj2pgypq4hdwy1g74phdzkxdi9aa-frei0r-plugins-3.2.1/share/man -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/gnlxjj2pgypq4hdwy1g74phdzkxdi9aa-frei0r-plugins-3.2.1/include -DCMAKE_INSTALL_SBINDIR=/nix/store/gnlxjj2pgypq4hdwy1g74phdzkxdi9aa-frei0r-plugins-3.2.1/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/gnlxjj2pgypq4hdwy1g74phdzkxdi9aa-frei0r-plugins-3.2.1/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/gnlxjj2pgypq4hdwy1g74phdzkxdi9aa-frei0r-plugins-3.2.1/lib -DCMAKE_STRIP=/nix/store/l5qkpzsr4gxvksh45b3nhxbkyr5cviar-gcc-wrapper-15.3.0/bin/strip -DCMAKE_RANLIB=/nix/store/l5qkpzsr4gxvksh45b3nhxbkyr5cviar-gcc-wrapper-15.3.0/bin/ranlib -DCMAKE_AR=/nix/store/l5qkpzsr4gxvksh45b3nhxbkyr5cviar-gcc-wrapper-15.3.0/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/gnlxjj2pgypq4hdwy1g74phdzkxdi9aa-frei0r-plugins-3.2.1
+       > -- The C compiler identification is GNU 15.3.0
+       > -- The CXX compiler identification is GNU 15.3.0
+       > -- Detecting C compiler ABI info
+       > -- Detecting C compiler ABI info - done
+       > -- Check for working C compiler: /nix/store/l5qkpzsr4gxvksh45b3nhxbkyr5cviar-gcc-wrapper-15.3.0/bin/gcc - skipped
+       > -- Detecting C compile features
+       > -- Detecting C compile features - done
+       > -- Detecting CXX compiler ABI info
+       > -- Detecting CXX compiler ABI info - done
+       > -- Check for working CXX compiler: /nix/store/l5qkpzsr4gxvksh45b3nhxbkyr5cviar-gcc-wrapper-15.3.0/bin/g++ - skipped
+       > -- Detecting CXX compile features
+       > -- Detecting CXX compile features - done
+       > CMake Error at /nix/store/jfdn7bk2k40afmmaqv85b8v043jrigm5-cmake-4.3.4/share/cmake-4.3/Modules/FindCUDAToolkit.cmake:911 (message):
+       >   Could not find `nvcc` executable in any searched paths, please set
+       >   CUDAToolkit_ROOT
+       > Call Stack (most recent call first):
+       >   /nix/store/jfdn7bk2k40afmmaqv85b8v043jrigm5-cmake-4.3.4/share/cmake-4.3/Modules/FindCUDAToolkit.cmake:962 (_CUDAToolkit_find_failure_message)
+       >   /nix/store/153zwn96df5g76ahwl2pcn5hsi6xxgmg-opencv-4.13.0/lib/cmake/opencv4/OpenCVConfig.cmake:86 (find_package)
+       >   /nix/store/153zwn96df5g76ahwl2pcn5hsi6xxgmg-opencv-4.13.0/lib/cmake/opencv4/OpenCVConfig.cmake:108 (find_host_package)
+       >   CMakeLists.txt:27 (find_package)
+       >
+       > 
+       > -- Configuring incomplete, errors occurred!
+       For full logs, run:
+         nix log /nix/store/6jxkgp8d6bwjizz4zggnr5a4nyllrxgn-frei0r-plugins-3.2.1.drv
+error: Cannot build '/nix/store/rda7mjblmal28awaj6p5cjpkvfgn92xx-jellyfin-ffmpeg-7.1.4-3.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/0xyi2ssfbfnn0ndzshg0dy91z5nkqdkr-jellyfin-ffmpeg-7.1.4-3-dev
+         /nix/store/7fn5r8qjrzf75ywwy9awck5n78r96292-jellyfin-ffmpeg-7.1.4-3-doc
+         /nix/store/crvhadgnk606y7znqpyhkqv51zdwq4rf-jellyfin-ffmpeg-7.1.4-3-lib
+         /nix/store/icg5fgywl6kxwpg145rhl3ywac9vjl14-jellyfin-ffmpeg-7.1.4-3-bin
+         /nix/store/izc25v5fjad3pg2fiagmpjkxhzn040by-jellyfin-ffmpeg-7.1.4-3
+         /nix/store/kh3kb1ghhb9x7v70lma1c5jhqixnipp8-jellyfin-ffmpeg-7.1.4-3-data
+         /nix/store/xzxhvb1sw2gacxdixkj07chlipnb93ah-jellyfin-ffmpeg-7.1.4-3-man
+error: Cannot build '/nix/store/h33ldh3acxxzcv6zc7b53825b65r8l9k-jellyfin-10.11.11.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/1g7apcmv18pg6jyqsphd1kiqzn7xpr8a-jellyfin-10.11.11
+error: Cannot build '/nix/store/0rci016b0dz0ki4lxh5v4mjxanjzi9py-unit-jellyfin.service.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/h9k4s87g3gw0i8iyn7sw6r67aphiml9d-unit-jellyfin.service
+error: Cannot build '/nix/store/9yj5r3lkkzg666wdcsz8v5f0c64s2ymm-system-units.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/sc43w7s9qx6vd8mbg7k2mgqw43lcpyk4-system-units
+error: Cannot build '/nix/store/nvbjj48ciwbhpy32850aqfjg3n301jyg-etc.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/jp4ir9hdsjz2404cfmxp7l3pcibi5va8-etc
+error: Cannot build '/nix/store/sfk7z6s27czflqqrqw1ybjm5czjaghhl-nixos-system-nixos-26.11.20260805.b7c2ada.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/9f2qf0vsnsp8hnn0473n6habpcqxf681-nixos-system-nixos-26.11.20260805.b7c2ada
+Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '/home/gemefoll/gemenix/#nixosConfigurations."gemenix".config.system.build.toplevel' --no-link' returned non-zero exit status 1.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: "x86_64-linux"
+- host os: Linux 7.1.6, NixOS, 26.11 (Zokor), 26.11.20260804.e72e4f2
+- multi-user?: yes
+- sandbox: yes
+- version: nix-env (Nix) 2.34.8
+- channels(root): "nixos-25.11"
+- nixpkgs: /nix/store/ysmvzxkvfyzjix8llqsvjiwnhfl5kpyf-source
+
+### Notify maintainers
+
+@nick-linux8
+
 ---
- .../services/networking/llama-swap.nix        | 247 +++++++++++++++++-
- nixos/tests/web-servers/llama-swap.nix        |  52 +++-
- 2 files changed, 289 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/services/networking/llama-swap.nix b/nixos/modules/services/networking/llama-swap.nix
-index b68c1b650c93..ab0bc75374b1 100644
---- a/nixos/modules/services/networking/llama-swap.nix
-+++ b/nixos/modules/services/networking/llama-swap.nix
-@@ -7,7 +7,106 @@
- let
-   cfg = config.services.llama-swap;
-   settingsFormat = pkgs.formats.yaml { };
--  configFile = settingsFormat.generate "config.yaml" cfg.settings;
-+
-+  settingsValueType = lib.types.oneOf [
-+    lib.types.bool
-+    lib.types.int
-+    lib.types.float
-+    lib.types.str
-+    lib.types.path
-+  ];
-+
-+  # Convert a settings attrset to llama-server CLI arguments.
-+  # Uses lib.cli.toCommandLine with explicitBool = false so:
-+  #   true  → --flag
-+  #   false → (omitted)
-+  # This matches llama-server's convention where negation is done via
-+  # --no-flag (e.g. settings."no-webui" = true → --no-webui).
-+  settingsToFlags =
-+    settings:
-+    lib.cli.toCommandLine (optionName: {
-+      option = "--${optionName}";
-+      sep = null;
-+      explicitBool = false;
-+    }) settings;
-+
-+  # This is extracted here so it can be reused when setting global and model specific settings
-+  sharedOptions = {
-+    package = lib.mkOption {
-+      type = lib.types.package;
-+      defaultText = lib.literalExpression "pkgs.llama-cpp";
-+      description = ''
-+        The llama-cpp package to use.
-+      '';
-+    };
-+
-+    extraFlags = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-+      default = [ ];
-+      example = [ "--verbose" ];
-+      description = ''
-+        Extra `llama-server` CLI flags appended after the generated
-+        arguments. Escape hatch for flags that should not live in
-+        {option}`settings`.
-+      '';
-+    };
-+
-+    swapSettings = lib.mkOption {
-+      type = lib.types.submodule {
-+        freeformType = settingsFormat.type;
-+      };
-+      default = { };
-+      example = {
-+        ttl = 300;
-+        aliases = [ "llama-fallback" ];
-+        env = [ "CUDA_VISIBLE_DEVICES=0" ];
-+      };
-+      description = ''
-+        Extra llama-swap model keys (`ttl`, `aliases`, `env`, `description`,
-+        `filters`, `metadata`, `concurrencyLimit`, …). Merged into
-+        {option}`settings.models.<name>`.
-+
-+        `cmd` is generated and cannot be set here.
-+      '';
-+    };
-+  };
-+
-+  # This freeform `settings` option is used when setting global and model specific settings.
-+  # Keys are llama-server long-form CLI flag names (without leading dashes).
-+  settingsOption =
-+    description:
-+    lib.mkOption {
-+      type = lib.types.submodule {
-+        freeformType = lib.types.attrsOf (lib.types.nullOr settingsValueType);
-+      };
-+      default = { };
-+      inherit description;
-+    };
-+
-+  generatedModels = lib.mapAttrs (
-+    _: modelCfg:
-+    let
-+      # Merge backend-level and model-level settings. Model-level values
-+      # (normal priority 1000) win over backend-level mkDefault (1200).
-+      mergedSettings = cfg.backends.llama-cpp.settings // modelCfg.settings;
-+      args =
-+        settingsToFlags mergedSettings
-+        ++ [
-+          "--port"
-+          "\${PORT}"
-+        ]
-+        ++ modelCfg.extraFlags;
-+    in
-+    cfg.backends.llama-cpp.swapSettings
-+    // modelCfg.swapSettings
-+    // {
-+      cmd = "${lib.getExe' modelCfg.package "llama-server"} ${lib.escapeShellArgs args}";
-+    }
-+  ) cfg.backends.llama-cpp.models;
-+
-+  configFile = settingsFormat.generate "config.yaml" (
-+    lib.recursiveUpdate cfg.settings { models = (cfg.settings.models or { }) // generatedModels; }
-+  );
- in
- {
-   options.services.llama-swap = {
-@@ -81,21 +180,117 @@ in
-           healthCheckTimeout = 60;
-           models = {
-             "some-model" = {
--              cmd = "''${llama-server} --port ''${PORT} -m /var/lib/llama-cpp/models/some-model.gguf -ngl 0 --no-webui";
-+              cmd = "''${llama-server} --port ''${PORT} -m /var/lib/llama-cpp/models/some-model.gguf -ngl 0";
-               aliases = [
-                 "the-best"
-               ];
-             };
--            "other-model" = {
--              proxy = "http://127.0.0.1:5555";
--              cmd = "''${llama-server} --port 5555 -m /var/lib/llama-cpp/models/other-model.gguf -ngl 0 -c 4096 -np 4 --no-webui";
--              concurrencyLimit = 4;
--            };
-           };
-         };
-       '';
-+      default = { };
-+    };
-+
-+    backends.llama-cpp = lib.mkOption {
-+      description = ''
-+        Declarative llama.cpp backend configuration.
-+
-+        {option}`settings` is a freeform attrset of llama-server CLI flags
-+        (without leading dashes). Backend-level values become defaults for all
-+        models; per-model {option}`models.<name>.settings` override them.
-+
-+        Each model is launched as:
-+
-+        `llama-server <flags from settings> --port ''${PORT}`
-+
-+        so llama-swap can inject the listen port. Do not set `port` or `host`
-+        in {option}`settings` — they are reserved.
-+
-+        Generated models are merged into {option}`settings.models`, so raw
-+        `cmd` entries and declarative backends can be used together.
-+
-+        Use {option}`swapSettings` for llama-swap model-level options like
-+        `ttl`, `aliases`, `env`, etc.
-+      '';
-+      example = lib.literalExpression ''
-+        {
-+          # Backend-level defaults
-+          settings = {
-+            "n-gpu-layers" = 99;
-+            "threads" = 4;
-+          };
-+
-+          swapSettings.ttl = 300;
-+
-+          models = {
-+            qwen = {
-+              settings = {
-+                model = "./models/qwen3.gguf";
-+                "ctx-size" = 32768;
-+              };
-+            };
-+            llama = {
-+              settings.model = "./models/llama3.gguf";
-+              # inherits n-gpu-layers and threads from above
-+              swapSettings.aliases = [ "llama-fallback" ];
-+            };
-+          };
-+        }
-+      '';
-+      type = lib.types.submodule (
-+        { config, ... }:
-+        let
-+          # Push global settings into each model at mkDefault priority
-+          # Explicit per-model assignments win.
-+          backendNixDefaults = {
-+            package = lib.mkDefault config.package;
-+            extraFlags = lib.mkDefault config.extraFlags;
-+          };
-+        in
-+        {
-+          options = sharedOptions // {
-+            settings = settingsOption ''
-+              Global llama-server CLI flags. Keys are long-form flag
-+              names without dashes. These become defaults for all
-+              models.
-+
-+              Bool values map to flags: `true` → `--flag`, `false` →
-+              (omitted). Use negated flag names for `--no-...` flags
-+              (e.g. `no-webui = true;` → `--no-webui`).
-+            '';
-+
-+            models = lib.mkOption {
-+              default = { };
-+              description = ''
-+                Individual model definitions. Each attribute becomes a
-+                llama-swap model whose `cmd` is generated from
-+                {option}`settings`.
-+              '';
-+              type = lib.types.attrsOf (
-+                lib.types.submodule {
-+                  options = sharedOptions // {
-+                    settings = settingsOption ''
-+                      Per-model llama-server CLI flags. Overrides
-+                      {option}`backends.llama-cpp.settings`.
-+                    '';
-+                  };
-+
-+                  config = backendNixDefaults;
-+                }
-+              );
-+            };
-+          };
-+
-+          # Backend-level defaults
-+          config = {
-+            package = lib.mkDefault pkgs.llama-cpp;
-+          };
-+        }
-+      );
-+      default = { };
-     };
-   };
-+
-   config = lib.mkIf cfg.enable {
-     assertions = [
-       {
-@@ -106,7 +301,38 @@ in
-         assertion = cfg.tls.enable -> cfg.tls.keyFile != null;
-         message = "Please provide a private key to use for TLS encryption.";
-       }
--    ];
-+      {
-+        assertion = !(cfg.backends.llama-cpp.swapSettings ? cmd);
-+        message = ''
-+          services.llama-swap.backends.llama-cpp.swapSettings.cmd is reserved;
-+          the command is generated from settings.
-+        '';
-+      }
-+      {
-+        assertion = !(cfg.backends.llama-cpp.settings ? port || cfg.backends.llama-cpp.settings ? host);
-+        message = ''
-+          services.llama-swap.backends.llama-cpp.settings must not set 'port' or 'host'.
-+          llama-swap injects --port ''${PORT} on the generated command.
-+        '';
-+      }
-+    ]
-+    ++ lib.mapAttrsToList (name: modelCfg: {
-+      assertion = !(modelCfg.swapSettings ? cmd);
-+      message = ''
-+        services.llama-swap.backends.llama-cpp.models.${name}.swapSettings.cmd
-+        is reserved; the command is generated from settings. Use
-+        services.llama-swap.settings.models.${name}.cmd for a fully hand-written
-+        backend instead.
-+      '';
-+    }) cfg.backends.llama-cpp.models
-+    ++ lib.mapAttrsToList (name: modelCfg: {
-+      assertion = !(modelCfg.settings ? port || modelCfg.settings ? host);
-+      message = ''
-+        services.llama-swap.backends.llama-cpp.models.${name}.settings must not
-+        set 'port' or 'host'. llama-swap injects --port ''${PORT} on the
-+        generated command.
-+      '';
-+    }) cfg.backends.llama-cpp.models;
- 
-     systemd.services.llama-swap = {
-       description = "Model swapping for LLaMA C++ Server (or any local OpenAPI compatible server)";
-@@ -176,7 +402,10 @@ in
-         WorkingDirectory = "/tmp";
-       };
-     };
--    networking.firewall = lib.mkIf cfg.openFirewall { allowedTCPPorts = [ cfg.port ]; };
-+
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ cfg.port ];
-+    };
-   };
- 
-   meta.maintainers = with lib.maintainers; [
-diff --git a/nixos/tests/web-servers/llama-swap.nix b/nixos/tests/web-servers/llama-swap.nix
-index 1e80f6ab233c..2de016890053 100644
---- a/nixos/tests/web-servers/llama-swap.nix
-+++ b/nixos/tests/web-servers/llama-swap.nix
-@@ -91,6 +91,34 @@ let
-                           cmd = "${llama-server} --port 5802 -m ${smollm2-135m} --alias smollm2-group-2 --no-webui --temp 0.2 --top-k 9 -c 1024";
-                         };
-                       };
-+                      # Declarative backend test: proving settings.models and backends
-+                      # merge, and that inheritance + override work.
-+                      backends.llama-cpp = {
-+                        # Backend-level defaults inherited by all models
-+                        settings = {
-+                          temp = 0.2;
-+                          "top-k" = 9;
-+                        };
-+
-+                        models = {
-+                          "smollm2-declarative" = {
-+                            settings = {
-+                              model = smollm2-135m;
-+                              "ctx-size" = 1024;
-+                            };
-+                            swapSettings.aliases = [ "smollm2-decl-alias" ];
-+                          };
-+                          # This model overrides the inherited temp and uses the
-+                          # default ctx-size.
-+                          "smollm2-declarative-override" = {
-+                            settings = {
-+                              model = smollm2-135m;
-+                              temp = 0.5;
-+                            };
-+                          };
-+                        };
-+                      };
-+
-                       groups = {
-                         "standalone" = {
-                           swap = true;
-@@ -144,7 +172,7 @@ let
-           ''
-           + lib.optionalString withUI ''
-             with subtest('check is serving ui'):
--              machine.succeed('curl --fail http:/localhost:8080/ui/')
-+              machine.succeed('curl --fail http://localhost:8080/ui/')
- 
-           ''
-           + ''
-@@ -155,6 +183,28 @@ let
-           ''
-           + lib.optionalString useSmollm2-135m ''
-             # extended tests using SmolLM2
-+            with subtest('check declarative backends are registered'):
-+              models = get_json('/v1/models')
-+              model_ids = [m['id'] for m in models['data']]
-+              assert 'smollm2-declarative' in model_ids, f'declarative backend not in models: {model_ids}'
-+              assert 'smollm2-declarative-override' in model_ids, f'declarative override backend not in models: {model_ids}'
-+
-+            with subtest('check declarative backend alias'):
-+              models = get_json('/v1/models')
-+              model_ids = [m['id'] for m in models['data']]
-+              assert 'smollm2-decl-alias' in model_ids, f'declarative alias not in models: {model_ids}'
-+
-+            with subtest('check declarative settings are applied to generated cmd'):
-+              exec_start = machine.succeed('systemctl show llama-swap -p ExecStart --value')
-+              config_path = exec_start.split('--config=')[1].split()[0]
-+              config = machine.succeed(f'cat {config_path}')
-+              # inherited backend defaults: temp 0.2 and top-k 9, plus ctx-size 1024
-+              assert '--temp 0.2' in config, f'inherited temp not in generated cmd: {config}'
-+              assert '--top-k 9' in config, f'inherited top-k not in generated cmd: {config}'
-+              assert '--ctx-size 1024' in config, f'ctx-size not in generated cmd: {config}'
-+              # model-level override wins over the inherited temp
-+              assert '--temp 0.5' in config, f'overridden temp not in generated cmd: {config}'
-+
-             with subtest('check `/running` for preloaded smollm2'):
-               machine.wait_until_succeeds('curl --silent --fail http://localhost:8080/running | grep "smollm2"')
-               running_response = get_json('/running')
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/549948
