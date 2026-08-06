@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tristan957" <tristan957@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Speakoflow: init at 1.0.2
-Date: Thu, 06 Aug 2026 04:27:40 +0000
-Message-ID: <547446.c5200385707@nixpkgs.nixlore.dev>
-In-Reply-To: <547446@nixpkgs.nixlore.dev>
-References: <547446@nixpkgs.nixlore.dev>
+Subject: Re: `$out/skills` vs `$out/share/$pname/skills`
+Date: Thu, 06 Aug 2026 04:30:09 +0000
+Message-ID: <547426.c5200399067@nixpkgs.nixlore.dev>
+In-Reply-To: <547426@nixpkgs.nixlore.dev>
+References: <547426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547446#issuecomment-5200385707
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547426#issuecomment-5200399067
+X-GitHub-Login: tristan957
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Thumbs up for flipping the order to `$out/share/skills/$pname`. From what I've seen, most other directories in `/share` are also do it in that order, including icons, shellcompletions, manpages, systemd units, desktop items, etc.
 
-https://discourse.nixos.org/t/pull-request-not-getting-a-reviewer/79364/1
+I think that @h7x4 has the right idea. It sounds like most people are in agreement that this path is the way forward. Sounds like we should write this up in the packaging documentation, and then try to fix offending packages?
