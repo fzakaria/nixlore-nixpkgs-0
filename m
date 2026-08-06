@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "MatthewCoder13" <MatthewCoder13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] atmos: 1.220.0 -> 1.224.1, fix tests
-Date: Thu, 06 Aug 2026 17:39:06 +0000
-Message-ID: <548184.c5207889010@nixpkgs.nixlore.dev>
-In-Reply-To: <548184@nixpkgs.nixlore.dev>
-References: <548184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viber: fix libxshmfence library
+Date: Thu, 06 Aug 2026 17:52:49 +0000
+Message-ID: <548440.closed.1786038769@nixpkgs.nixlore.dev>
+In-Reply-To: <548440@nixpkgs.nixlore.dev>
+References: <548440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548184#issuecomment-5207889010
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548440
+X-GitHub-Login: MatthewCoder13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548184`
-Commit: `336937d4b6a007bb586e6efeec16c1d412c9c8a3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- atmos
+Closed without merging.
