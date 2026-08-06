@@ -1,61 +1,53 @@
-From: "gesker" <gesker@users.noreply.github.com>
+From: "MSameerAbbas" <MSameerAbbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_infisical_0.41.90_=E2=86=92_0.43.120?=
-Date: Thu, 06 Aug 2026 18:51:11 +0000
-Message-ID: <549955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] unimatrix: 0-unstable-2023-04-25 -> 0-unstable-2026-05-20
+Date: Thu, 06 Aug 2026 18:53:37 +0000
+Message-ID: <549956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549955
-X-GitHub-Login: gesker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549956
+X-GitHub-Login: MSameerAbbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Updates unimatrix to the latest upstream commit.
 
-- Unstable (26.11)
+Notable changes since the previous pin:
+- Fixes Python 3.12+ `SyntaxWarning: invalid escape sequence '\;'` ([upstream #56](https://github.com/will8211/unimatrix/issues/56), [#60](https://github.com/will8211/unimatrix/pull/60))
+- Adds Glagolitic character sets and other upstream updates
 
-### Package name
+https://github.com/will8211/unimatrix/compare/65793c237553bf657af2f2248d2a2dc84169f5c4...dff519f972103f91384f360f270614184de8aa92
 
-infisical
+## Things done
 
-### Upstream version
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-0.43.120
+Assisted by Cursor (Grok 4.5); changes and tests were manually reviewed.
 
-### Nixpkgs version
-
-0.41.90
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-Bump version
-
-### Notify maintainers
-
-@hauskens @akhilmhdh
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/549955
+GitHub: https://github.com/NixOS/nixpkgs/pull/549956
+base-commit: 8639277670af52d3b5fd352697fe34e8e73d77f8
