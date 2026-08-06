@@ -1,28 +1,21 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.10.0, add pyinfra-testing
-Date: Thu, 06 Aug 2026 05:05:01 +0000
-Message-ID: <549338.rc3726029401@nixpkgs.nixlore.dev>
-In-Reply-To: <549338.rc3722419243@nixpkgs.nixlore.dev>
-References: <549338@nixpkgs.nixlore.dev> <549338.rc3722419243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-eval-jobs: 2.34.3 -> 2.35.0
+Date: Thu, 06 Aug 2026 05:07:53 +0000
+Message-ID: <549499.c5200615449@nixpkgs.nixlore.dev>
+In-Reply-To: <549499@nixpkgs.nixlore.dev>
+References: <549499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#discussion_r3726029401
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549499#issuecomment-5200615449
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyinfra-testing/default.nix b/pkgs/development/python-modules/pyinfra-testing/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  # upstream ships no tests in the sdist; its test suite would also need pyinfra itself
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    description = "Generate unittest tests for pyinfra facts and operations from data files";
-> +    homepage = "https://github.com/pyinfra-dev/pyinfra-testing";
-> +    license = lib.licenses.mit;
-> +    maintainers = [ lib.maintainers.dotlambda ];
+I'm getting a different issue with this, where my evals always end like this:
 
-Hi @nankeen and welcome! 🤗 
-Have stumbled across https://github.com/NixOS/nixpkgs/tree/master/maintainers#how-to-become-a-maintainer already? If you're fine with it, please add yourself. If not, I'll step in as a maintainer for this package.
+```
+error: while sending exit, evaluation worker exited with exit code 1, (possible infinite recursion)
+```
+
+There's no infinite recursion, as running with nix-eval-jobs from a Nixpkgs before this landed but on the same code evaluates fine. https://github.com/NixOS/nix-eval-jobs/pull/424 would be my best guess for the cause, but I'm not that familiar with nix-eval-jobs code so I could be wrong.
