@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.miraie-ac: 1.1.1 -> 1.1.2
-Date: Thu, 06 Aug 2026 10:49:48 +0000
-Message-ID: <549837.patch.49c6c4d5da0a@nixpkgs.nixlore.dev>
-In-Reply-To: <549837@nixpkgs.nixlore.dev>
-References: <549837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostui: 1.3.5 -> 1.3.6
+Date: Thu, 06 Aug 2026 10:49:55 +0000
+Message-ID: <549818.c5203661231@nixpkgs.nixlore.dev>
+In-Reply-To: <549818@nixpkgs.nixlore.dev>
+References: <549818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549837/commits/49c6c4d5da0a4f4ccdb081695a3d0a883ab82204
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549818#issuecomment-5203661231
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/miraie-ac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@M0streng0 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/miraie-ac/default.nix b/pkgs/development/python-modules/miraie-ac/default.nix
-index 990535a947af..3df2d7dd1051 100644
---- a/pkgs/development/python-modules/miraie-ac/default.nix
-+++ b/pkgs/development/python-modules/miraie-ac/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "miraie-ac";
--  version = "1.1.1";
-+  version = "1.1.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "miraie_ac";
--    hash = "sha256-IiRDPz5IcD3Df+vw4YvR3zc0oThGjb7pBJfD4d98h/g=";
-+    hash = "sha256-q4CXdJrNr9nhkY74eHllmRchrQx770vQJMqRtggxxlw=";
-   };
- 
-   build-system = [ poetry-core ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: M0streng0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: M0streng0 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
