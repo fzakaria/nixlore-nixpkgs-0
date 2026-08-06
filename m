@@ -1,166 +1,91 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "asumbek" <asumbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tokyonight-gtk-theme: init at 2025.10.23
-Date: Thu, 06 Aug 2026 13:46:05 +0000
-Message-ID: <549881.patch.f408be23b2fe@nixpkgs.nixlore.dev>
-In-Reply-To: <549881@nixpkgs.nixlore.dev>
-References: <549881@nixpkgs.nixlore.dev>
+Subject: `-l:` linker option cannot find an absolute path to a library
+Date: Thu, 06 Aug 2026 13:47:19 +0000
+Message-ID: <549882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549881/commits/f408be23b2fe4792e1fda44189feb2d79eac7611
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549882
+X-GitHub-Login: asumbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../to/tokyonight-gtk-theme/package.nix       | 128 ++++++++++++++++++
- pkgs/top-level/aliases.nix                    |   1 -
- 2 files changed, 128 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/to/tokyonight-gtk-theme/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/to/tokyonight-gtk-theme/package.nix b/pkgs/by-name/to/tokyonight-gtk-theme/package.nix
-new file mode 100644
-index 000000000000..11da6f1c3d3b
---- /dev/null
-+++ b/pkgs/by-name/to/tokyonight-gtk-theme/package.nix
-@@ -0,0 +1,128 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  gnome-shell,
-+  sassc,
-+  unstableGitUpdater,
-+  colorVariants ? [ ],
-+  sizeVariants ? [ ],
-+  themeVariants ? [ ],
-+  tweakVariants ? [ ],
-+  iconVariants ? [ ],
-+}:
-+
-+let
-+  pname = "tokyonight-gtk-theme";
-+  colorVariantList = [
-+    "dark"
-+    "light"
-+  ];
-+  sizeVariantList = [
-+    "compact"
-+    "standard"
-+  ];
-+  themeVariantList = [
-+    "default"
-+    "green"
-+    "grey"
-+    "orange"
-+    "pink"
-+    "purple"
-+    "red"
-+    "teal"
-+    "yellow"
-+    "all"
-+  ];
-+  tweakVariantList = [
-+    "moon"
-+    "storm"
-+    "black"
-+    "float"
-+    "outline"
-+    "macos"
-+  ];
-+  iconVariantList = [
-+    "Dark-Cyan"
-+    "Dark"
-+    "Light"
-+    "Moon"
-+  ];
-+in
-+lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants lib.checkListOfEnum
-+  "${pname}: sizeVariants"
-+  sizeVariantList
-+  sizeVariants
-+  lib.checkListOfEnum
-+  "${pname}: themeVariants"
-+  themeVariantList
-+  themeVariants
-+  lib.checkListOfEnum
-+  "${pname}: tweakVariants"
-+  tweakVariantList
-+  tweakVariants
-+  lib.checkListOfEnum
-+  "${pname}: iconVariants"
-+  iconVariantList
-+  iconVariants
-+
-+  stdenvNoCC.mkDerivation
-+  {
-+    inherit pname;
-+    version = "0-unstable-2025-10-23";
-+
-+    src = fetchFromGitHub {
-+      owner = "Fausto-Korpsvart";
-+      repo = "Tokyonight-GTK-Theme";
-+      rev = "6c340e058e84c1975a038a8e5d1e384477225dc0";
-+      hash = "sha256-7H2n9wTaW8Db1RejWK071ITV1j5KIuzfql0Tx9WT6zM=";
-+    };
-+
-+    nativeBuildInputs = [
-+      gnome-shell
-+      sassc
-+    ];
-+
-+    dontBuild = true;
-+
-+    passthru.updateScript = unstableGitUpdater { };
-+
-+    postPatch = ''
-+      patchShebangs themes/install.sh
-+      sed -i \
-+        -e '/gtkrc\.sh/d' \
-+        -e '/# GTK2 Themes/d' \
-+        -e '/"''${THEME_DIR}\/gtk-2.0/d' \
-+        -e '/make_gtkrc /d' \
-+        themes/install.sh
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out/share/themes
-+      cd themes
-+      ./install.sh -n Tokyonight \
-+      ${lib.optionalString (colorVariants != [ ]) "-c " + toString colorVariants} \
-+      ${lib.optionalString (sizeVariants != [ ]) "-s " + toString sizeVariants} \
-+      ${lib.optionalString (themeVariants != [ ]) "-t " + toString themeVariants} \
-+      ${lib.optionalString (tweakVariants != [ ]) "--tweaks " + toString tweakVariants} \
-+      -d "$out/share/themes"
-+      cd ../icons
-+      ${lib.optionalString (iconVariants != [ ]) ''
-+        mkdir -p $out/share/icons
-+        cp -a ${toString (map (v: "Tokyonight-${v}") iconVariants)} $out/share/icons/
-+      ''}
-+      runHook postInstall
-+    '';
-+
-+    meta = {
-+      description = "GTK theme based on the Tokyo Night colour palette";
-+      homepage = "https://github.com/Fausto-Korpsvart/Tokyonight-GTK-Theme";
-+      license = lib.licenses.gpl3Plus;
-+      maintainers = with lib.maintainers; [
-+        garaiza-93
-+        d3vil0p3r
-+      ];
-+      platforms = lib.platforms.linux;
-+    };
-+  }
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a0d1933bab89..7d375809264d 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2391,7 +2391,6 @@ mapAliases {
-   tlaplusToolbox = tlaplus-toolbox; # Added 2025-08-21
-   tm = throw "'tm' has been removed as it is broken and hasn't been maintained upstream since 2014"; # Added 2026-05-05
-   tokyo-night-gtk = throw "'tokyo-night-gtk' has been renamed to/replaced by 'tokyonight-gtk-theme'"; # Converted to throw 2025-10-27
--  tokyonight-gtk-theme = throw "'tokyonight-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-   tomcat_connectors = throw "'tomcat_connectors' has been renamed to/replaced by 'apacheHttpdPackages.mod_jk'"; # Converted to throw 2025-10-27
-   tooling-language-server = deputy; # Added 2025-06-22
-   tor-browser-bundle-bin = throw "'tor-browser-bundle-bin' has been renamed to/replaced by 'tor-browser'"; # Converted to throw 2025-10-27
+- Unstable (26.11)
+
+### Describe the bug
+
+Using the `-l:` flag to link to a library with an absolute path to it results to linker not being able to find that library.
+
+Output example of using `-l:` on `lld` linker:
+```
+ld.lld: error: unable to find library -l:/nix/store/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-libfoo/lib/libfoo.a
+```
+
+### Steps to reproduce
+
+1. Write a simple C code.
+2. Link a randomly chosen library with `-l:` option + path to that library.
+3. See error
+
+### Expected behaviour
+
+It should compile the code with no problem.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+FYI, that only happens inside a sandbox build. Outside of that the linker seems to just recognize any passed library.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.1.5-cachyos-lto, NixOS, 26.11 (Zokor), 26.11pre1045908.a5cbcfe95479`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.95.2
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/komo/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/komo/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/komo/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/komo/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/komo/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/fsci1i1dy3zz1syfwl6ljpwxhjkfwxny-lix-2.95.2/share`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/549882
