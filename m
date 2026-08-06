@@ -1,23 +1,25 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vte: 0.84.0 -> 0.84.1
-Date: Thu, 06 Aug 2026 17:47:24 +0000
-Message-ID: <549806.r4877163087@nixpkgs.nixlore.dev>
-In-Reply-To: <549806@nixpkgs.nixlore.dev>
-References: <549806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] home-assistant.python3Packages.pytest-homeassistant-custom-component: fix e2e tests
+Date: Thu, 06 Aug 2026 17:47:40 +0000
+Message-ID: <549900.rc3730909605@nixpkgs.nixlore.dev>
+In-Reply-To: <549900.patch.cbe0baa90db1@nixpkgs.nixlore.dev>
+References: <549900@nixpkgs.nixlore.dev> <549900.patch.cbe0baa90db1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549806#pullrequestreview-4877163087
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549900#discussion_r3730909605
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+> @@ -31,6 +31,12 @@ buildPythonPackage rec {
+>      hash = "sha256-odLMKgdhaG0Wd6Pi4pX4WtCosKxSDRIALhiVjah16no=";
+>    };
+>  
+> +  # e2e tests should write temporary files in the current directory instead of into the installation directory aka the nix store
+> +  postPatch = ''
+> +    substituteInPlace src/pytest_homeassistant_custom_component/common.py \
+> +      --replace-fail "os.path.join(os.path.dirname(__file__), " "os.path.join("
 
-- Change should be acceptable for the release
-- Verified that `vte` and `vte.passthru.tests` build on `x86_64-linux`
-- Verified basic functionality of `blackbox-terminal` on `x86_64-linux`
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Maybe it would be better to use a temporary directory? We would however need to make that the same directory is returned on every function call.
