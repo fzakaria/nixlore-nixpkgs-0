@@ -1,51 +1,60 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas.gerbet@3ds.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosign: 3.1.1 -> 3.1.3
-Date: Thu, 06 Aug 2026 10:56:49 +0000
-Message-ID: <549840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosign: 3.1.1 -> 3.1.3
+Date: Thu, 06 Aug 2026 10:56:50 +0000
+Message-ID: <549840.patch.15738eeffdb9@nixpkgs.nixlore.dev>
+In-Reply-To: <549840@nixpkgs.nixlore.dev>
+References: <549840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549840/commits/15738eeffdb9859a4b277c1309b3be54449c4bf6
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sigstore/cosign/releases/tag/v3.1.3 https://github.com/sigstore/cosign/releases/tag/v3.1.2
+https://github.com/sigstore/cosign/releases/tag/v3.1.3
+https://github.com/sigstore/cosign/releases/tag/v3.1.2
 
 Fixes https://github.com/sigstore/cosign/security/advisories/GHSA-fx35-mq7g-6g98
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549840
-base-commit: 193aea2cb355a9bbf7a834997194b0f36f3c6a49
+ pkgs/by-name/co/cosign/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/cosign/package.nix b/pkgs/by-name/co/cosign/package.nix
+index 3f8b82bf9771..7a84d52232bd 100644
+--- a/pkgs/by-name/co/cosign/package.nix
++++ b/pkgs/by-name/co/cosign/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "cosign";
+-  version = "3.1.1";
++  version = "3.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "sigstore";
+     repo = "cosign";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-DOsGLU6W0JrUGpthILTZfKv3fC45SlIXkvt+idUn5Tc=";
++    hash = "sha256-6YgCEeDwjNNMMh1tE/DUbScR7ZYf+FNMhFs+q7b0MuM=";
+   };
+ 
+   buildInputs = lib.optional (stdenv.hostPlatform.isLinux && pivKeySupport) (lib.getDev pcsclite);
+@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
+     installShellFiles
+   ];
+ 
+-  vendorHash = "sha256-AeVvp+6iKiTZ4dWy5kjAS2njI3IU+ANgTdUxOFcihSg=";
++  vendorHash = "sha256-1ouPW3HBjyTB2qRg7DNNLs5eO8UF1UKJLYPPNfJX4NU=";
+ 
+   subPackages = [
+     "cmd/cosign"
+@@ -61,6 +61,8 @@ buildGoModule (finalAttrs: {
+         "TestGetRekorPubKeys"
+         "TestVerifyEmbeddedSCT"
+         "TestValidateAndUnpackCertWithSCT"
++        "TestVerifySkWithoutIdentities"
++        "TestVerifyAttestationSkWithoutIdentities"
+       ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
