@@ -1,15 +1,40 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Re-enable MODULE_DECOMPRESS and fix out-of-tree module packages
-Date: Thu, 06 Aug 2026 06:50:11 +0000
-Message-ID: <549751.r4871786893@nixpkgs.nixlore.dev>
-In-Reply-To: <549751@nixpkgs.nixlore.dev>
-References: <549751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytensor: 3.2.3 -> 3.2.4
+Date: Thu, 06 Aug 2026 06:56:55 +0000
+Message-ID: <549691.c5201411405@nixpkgs.nixlore.dev>
+In-Reply-To: <549691@nixpkgs.nixlore.dev>
+References: <549691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549751#pullrequestreview-4871786893
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549691#issuecomment-5201411405
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems reasonable, left some comments/questions.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549691`
+Commit: `ff87e48cad38bcae04acf24e35ce5149957cfffc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bambi
+- python313Packages.nutpie
+- python313Packages.pymc
+- python313Packages.pytensor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.bambi
+- python313Packages.nutpie
+- python313Packages.pymc
+- python313Packages.pytensor
