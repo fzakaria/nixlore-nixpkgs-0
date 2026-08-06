@@ -1,56 +1,49 @@
-From: "alden" <84120+alden@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fooyin: 0.11.1 -> 0.12.1
-Date: Thu, 06 Aug 2026 16:03:10 +0000
-Message-ID: <549919.patch.77a62809ec98@nixpkgs.nixlore.dev>
-In-Reply-To: <549919@nixpkgs.nixlore.dev>
-References: <549919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ungoogled-chromium: 151.0.7922.71-1 -> 151.0.7922.75-1
+Date: Thu, 06 Aug 2026 16:03:15 +0000
+Message-ID: <549920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549919/commits/77a62809ec98d521e773f59d6e2e91369be9426e
-X-GitHub-Login: alden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549920
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fooyin/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+https://chromereleases.googleblog.com/2026/08/stable-channel-update-for-desktop.html
 
-diff --git a/pkgs/by-name/fo/fooyin/package.nix b/pkgs/by-name/fo/fooyin/package.nix
-index 32fae334adf9..d4315af0647b 100644
---- a/pkgs/by-name/fo/fooyin/package.nix
-+++ b/pkgs/by-name/fo/fooyin/package.nix
-@@ -16,6 +16,7 @@
-   libopenmpt,
-   soundtouch,
-   soxr,
-+  libpulseaudio,
-   game-music-emu,
-   SDL2,
-   icu,
-@@ -26,7 +27,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fooyin";
--  version = "0.11.1";
-+  version = "0.12.1";
- 
-   __structuredAttrs = true;
- 
-@@ -34,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fooyin";
-     repo = "fooyin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-228hxjKkxE0ILzP8dnIS21R3AW9Y0+wutgcYlQdCgXc=";
-+    hash = "sha256-TdmMnfR4duRDIApOQ5U3H3KwTVnlPKZG0sM3obpSU2w=";
-   };
- 
-   buildInputs = [
-@@ -59,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-     game-music-emu
-     soundtouch
-     soxr
-+    libpulseaudio
-   ];
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests] (`nix-build -A ungoogled nixos/tests/chromium.nix`).
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549920
+base-commit: b5a1961b9c902670dc7fb9beced49f2e64ace761
