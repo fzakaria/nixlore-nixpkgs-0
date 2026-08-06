@@ -1,43 +1,16 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxfont_2: 2.0.8 -> 2.0.9
-Date: Thu, 06 Aug 2026 11:32:17 +0000
-Message-ID: <549848.patch.548c156f1093@nixpkgs.nixlore.dev>
-In-Reply-To: <549848@nixpkgs.nixlore.dev>
-References: <549848@nixpkgs.nixlore.dev>
+Subject: Re: ESPHome web_server Plaintext Password Disclosure via JSON "value" Field
+Date: Thu, 06 Aug 2026 11:32:25 +0000
+Message-ID: <549788.c5204092842@nixpkgs.nixlore.dev>
+In-Reply-To: <549788@nixpkgs.nixlore.dev>
+References: <549788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549848/commits/548c156f109369c0f9334be3a9da4160d96db752
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549788#issuecomment-5204092842
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2026-59679 CVE-2026-44950
-https://lists.x.org/archives/xorg-announce/2026-August/003734.html
-https://lists.x.org/archives/xorg-announce/2026-August/003735.html
----
- pkgs/by-name/li/libxfont_2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libxfont_2/package.nix b/pkgs/by-name/li/libxfont_2/package.nix
-index 0156515019d1..beb3abd0d329 100644
---- a/pkgs/by-name/li/libxfont_2/package.nix
-+++ b/pkgs/by-name/li/libxfont_2/package.nix
-@@ -15,7 +15,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libxfont_2";
--  version = "2.0.8";
-+  version = "2.0.9";
- 
-   outputs = [
-     "out"
-@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/lib/libXfont2-${finalAttrs.version}.tar.xz";
--    hash = "sha256-9VbA4Qk6TmkRzJC8SxBtIBkC7hh/10ryBv8WL35qJNU=";
-+    hash = "sha256-8EKjcGZoFee5Qem3AZAkdVvRxsKVSvv6UVrzeCUXmeI=";
-   };
- 
-   strictDeps = true;
+Same as #549787, quoting myself:
+> IIUC, this should be fixed by #549709. Question is whether we want to backport ESPHome 2026.7.x since that involves a few more steps.
