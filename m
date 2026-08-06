@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] various pkgs: drop setuptools dependency, pin setuptools_80; jenkins-job-builder: 6.4.4 -> 6.5.0
-Date: Thu, 06 Aug 2026 14:39:13 +0000
-Message-ID: <549608.rc3729750363@nixpkgs.nixlore.dev>
-In-Reply-To: <549608.patch.b8c70d6f18af@nixpkgs.nixlore.dev>
-References: <549608@nixpkgs.nixlore.dev> <549608.patch.b8c70d6f18af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nono: 0.68.0 -> 0.71.0
+Date: Thu, 06 Aug 2026 14:46:36 +0000
+Message-ID: <549724.merged.1786027596@nixpkgs.nixlore.dev>
+In-Reply-To: <549724@nixpkgs.nixlore.dev>
+References: <549724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549608#discussion_r3729750363
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549724
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/testtools/default.nix b/pkgs/development/python-modules/testtools/default.nix
-
-see https://github.com/testing-cabal/testtools/commit/8dc76f83808eb6c4c5a4216b226f0ca230997f9c
+Merged into master as 2a943ba5ad6687e5e8ba4382f6d7d856e6eaf4a3.
