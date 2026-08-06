@@ -1,65 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ty: 0.0.67 -> 0.0.69
-Date: Thu, 06 Aug 2026 22:36:09 +0000
-Message-ID: <549776.c5209609400@nixpkgs.nixlore.dev>
+Date: Thu, 06 Aug 2026 22:36:21 +0000
+Message-ID: <549776.r4878552672@nixpkgs.nixlore.dev>
 In-Reply-To: <549776@nixpkgs.nixlore.dev>
 References: <549776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549776#issuecomment-5209609400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549776#pullrequestreview-4878552672
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 549776`
-Commit: `f5b242c6e83c06952641a99453380f5b9b56ed4f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- nixos-test-driver
-- python313Packages.ty
-- python314Packages.ty
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
-- ty
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- nixos-test-driver
-- python313Packages.ty
-- python314Packages.ty
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
-- ty
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- tests.trivial-builders.references
-
-  :white_check_mark: 7 packages built:
-
-- nixos-test-driver
-- python313Packages.ty
-- python314Packages.ty
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- ty
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
