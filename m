@@ -1,28 +1,52 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions.Google.gemini-cli-vscode-ide-companion: add warning
-Date: Thu, 06 Aug 2026 22:29:31 +0000
-Message-ID: <549794.rc3732210140@nixpkgs.nixlore.dev>
-In-Reply-To: <549794.patch.657aef169227@nixpkgs.nixlore.dev>
-References: <549794@nixpkgs.nixlore.dev> <549794.patch.657aef169227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libmysofa: 1.3.4 -> 1.3.5, adopt
+Date: Thu, 06 Aug 2026 22:29:34 +0000
+Message-ID: <550021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549794#discussion_r3732210140
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550021
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-> @@ -116,6 +116,7 @@ buildNpmPackage (finalAttrs: {
->      homepage = "https://github.com/google-gemini/gemini-cli";
->      license = lib.licenses.asl20;
->      sourceProvenance = with lib.sourceTypes; [ fromSource ];
-> +    problems.removal.message = "Unpaid tier and Google One users: Gemini CLI will be replaced by Antigravity CLI.";
+changelog: https://github.com/hoene/libmysofa/releases/tag/v1.3.5
+diff: https://github.com/hoene/libmysofa/compare/v1.3.4...v1.3.5
 
-According to the article the date has already passed, also they they talk about Google AI Pro and Ultra:
+Also proposing myself as a maintainer since https://github.com/NixOS/nixpkgs/pull/486773#issuecomment-5010084912.
 
-> On June 18, 2026, Gemini CLI and Gemini Code Assist IDE extensions will stop serving requests for Google AI Pro and Ultra, as well as those using it free of charge using [Gemini Code Assist for individuals](https://developers.google.com/gemini-code-assist/docs/overview#supported-features-gca).
+## Things done
 
-```suggestion
-    problems.removal.message = "Unpaid tier and Google AI Pro/Ultra users: Gemini CLI was replaced by Antigravity CLI.";
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550021
+base-commit: e0d3cc112ad13e17acc14053b544c87f65cfdd39
