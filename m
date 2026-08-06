@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] srcOnly: strip permissions before copying
-Date: Thu, 06 Aug 2026 05:31:41 +0000
-Message-ID: <549746.closed.1785994301@nixpkgs.nixlore.dev>
+Date: Thu, 06 Aug 2026 05:31:42 +0000
+Message-ID: <549746.reopened.1785994302@nixpkgs.nixlore.dev>
 In-Reply-To: <549746@nixpkgs.nixlore.dev>
 References: <549746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
