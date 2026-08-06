@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamtinkerlaunch: yad 15 compat patch
-Date: Thu, 06 Aug 2026 15:29:54 +0000
-Message-ID: <546551.merged.1786030194@nixpkgs.nixlore.dev>
-In-Reply-To: <546551@nixpkgs.nixlore.dev>
-References: <546551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.335.1 -> 2.336.0
+Date: Thu, 06 Aug 2026 17:06:51 +0000
+Message-ID: <546117.r4876935365@nixpkgs.nixlore.dev>
+In-Reply-To: <546117@nixpkgs.nixlore.dev>
+References: <546117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546551
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546117#pullrequestreview-4876935365
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5a1961b9c902670dc7fb9beced49f2e64ace761.
+Approved.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
