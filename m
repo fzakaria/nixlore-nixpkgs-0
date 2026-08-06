@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotenvx: 2.19.0 -> 2.19.2
-Date: Thu, 06 Aug 2026 05:45:43 +0000
-Message-ID: <549710.c5200858304@nixpkgs.nixlore.dev>
-In-Reply-To: <549710@nixpkgs.nixlore.dev>
-References: <549710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olsak-grid: init
+Date: Thu, 06 Aug 2026 05:48:38 +0000
+Message-ID: <549695.rc3726205340@nixpkgs.nixlore.dev>
+In-Reply-To: <549695.patch.e3f148998e80@nixpkgs.nixlore.dev>
+References: <549695@nixpkgs.nixlore.dev> <549695.patch.e3f148998e80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549710#issuecomment-5200858304
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549695#discussion_r3726205340
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kaynetik wants to merge this PR.
+> diff --git a/pkgs/by-name/ol/olsak-grid/package.nix b/pkgs/by-name/ol/olsak-grid/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  src = fetchzip {
+> +    url = "https://petr.olsak.net/ftp/olsak/grid/grid.tgz";
+> +    hash = "sha256-76OxCKYDDP2y/hnH9IuElNVp57B4UE1Kgp0HRlgXZso=";
+> +  };
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    cc grid.c -o grid -fno-builtin-logf -std=c89
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kaynetik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kaynetik is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I think cc have to be replaced with a env. variable for better compatibility with other systems and platforms.
