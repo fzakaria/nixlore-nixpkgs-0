@@ -1,28 +1,25 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silo: 2026-06-18T00-00-00Z -> 2026-08-04T00-00-00Z
-Date: Thu, 06 Aug 2026 18:07:15 +0000
-Message-ID: <549737.c5208072877@nixpkgs.nixlore.dev>
-In-Reply-To: <549737@nixpkgs.nixlore.dev>
-References: <549737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Re-enable MODULE_DECOMPRESS and fix out-of-tree module packages
+Date: Thu, 06 Aug 2026 18:08:18 +0000
+Message-ID: <549751.rc3731015248@nixpkgs.nixlore.dev>
+In-Reply-To: <549751.rc3726490116@nixpkgs.nixlore.dev>
+References: <549751@nixpkgs.nixlore.dev> <549751.rc3726490116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549737#issuecomment-5208072877
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549751#discussion_r3731015248
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/kernel/check-module-compression.sh b/pkgs/os-specific/linux/kernel/check-module-compression.sh
+> @@ -0,0 +1,56 @@
+> +# shellcheck shell=bash
+> +
+> +# This setup hook ensures CONFIG_MODULE_DECOMPRESS works, which enables
+> +# in-kernel module decompression. This is based on the logic in
+> +# <linux/kernel/module/decompress.c>.
+> +checkModuleCompressionHook() {
+> +  echo "Executing checkModuleCompressionHook"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 549737 --additional-package silo.tests`
-Commit: `931edcf50f463b23b5267b1cdbab6d8bfbb3fbe7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- silo
-- silo.tests.version
+Makes sense! Removed all `echo`s and removed the log at the entrypoint of the hook.
