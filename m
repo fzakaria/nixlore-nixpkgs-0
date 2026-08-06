@@ -1,17 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: suggest better solution for missing Cargo.lock file
-Date: Thu, 06 Aug 2026 15:03:49 +0000
-Message-ID: <549835.c5206555737@nixpkgs.nixlore.dev>
-In-Reply-To: <549835@nixpkgs.nixlore.dev>
-References: <549835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] home-assistant.python3Packages.pytest-homeassistant-custom-component: fix e2e tests
+Date: Thu, 06 Aug 2026 15:04:12 +0000
+Message-ID: <549900.rc3729944231@nixpkgs.nixlore.dev>
+In-Reply-To: <549900.r4876082691@nixpkgs.nixlore.dev>
+References: <549900@nixpkgs.nixlore.dev> <549900.r4876082691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549835#issuecomment-5206555737
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549900#discussion_r3729944231
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What issue is this trying to solve?
+> diff --git a/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix b/pkgs/servers/home-assistant/custom-components/gtfs-realtime/package.nix
 
-Why would `Cargo.lock` need to be writable?
+This will conflict with #549606.
