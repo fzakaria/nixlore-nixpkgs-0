@@ -1,20 +1,29 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cliproxyapi: init at 7.2.146
-Date: Sun, 02 Aug 2026 22:14:05 +0000
-Message-ID: <532540.c5160591507@nixpkgs.nixlore.dev>
-In-Reply-To: <532540@nixpkgs.nixlore.dev>
-References: <532540@nixpkgs.nixlore.dev>
+Date: Thu, 06 Aug 2026 17:22:48 +0000
+Message-ID: <532540.rc3730775518@nixpkgs.nixlore.dev>
+In-Reply-To: <532540.patch.23600640ccea@nixpkgs.nixlore.dev>
+References: <532540@nixpkgs.nixlore.dev> <532540.patch.23600640ccea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532540#issuecomment-5160591507
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532540#discussion_r3730775518
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BTW there are merge conflicts again. I'd recommend removing the changelog entry to avoid those
+> diff --git a/nixos/modules/services/misc/cliproxyapi.md b/nixos/modules/services/misc/cliproxyapi.md
+> @@ -0,0 +1,55 @@
+> [...]
+> +}
+> +```
+> +
+> +Then request an authentication URL for the desired provider and open it in a browser:
+> +
+> +```bash
+> +curl -H "Authorization: Bearer <management-key>" \
+> +  http://127.0.0.1:8317/v0/management/anthropic-auth-url
 
-I think the line is required for new modules. It keeps happening because the entry at the end of the list, I'll move it to a random spot this time around, following this advice
-```nix
-<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-```
+This didn't work for me because the redirect after Codex auth didn't have the correct address. Maybe logging in with Claude works, but I don't have that
+
+Instead, I just found a button in the GUI
