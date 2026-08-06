@@ -1,59 +1,49 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.typed-argparse: skip broken tests
-Date: Thu, 06 Aug 2026 23:26:07 +0000
-Message-ID: <550036.patch.69d01232c57a@nixpkgs.nixlore.dev>
-In-Reply-To: <550036@nixpkgs.nixlore.dev>
-References: <550036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postico: init at 2.3.3-9804
+Date: Thu, 06 Aug 2026 23:26:17 +0000
+Message-ID: <550037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550036/commits/69d01232c57af55983191f302d4f2053facdcea1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550037
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #548842
+Added postico at 2.3.3-9804 from https://eggerapps.at/postico
 
-(cherry picked from commit 1dddec2571b7ab9f03d63a31c29e5ddef9a7526a)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/typed-argparse/default.nix | 26 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/typed-argparse/default.nix b/pkgs/development/python-modules/typed-argparse/default.nix
-index 3f042cb8ea89..5b3fe21438fe 100644
---- a/pkgs/development/python-modules/typed-argparse/default.nix
-+++ b/pkgs/development/python-modules/typed-argparse/default.nix
-@@ -30,13 +30,27 @@ buildPythonPackage {
-     pytest-cov-stub
-   ];
- 
-+  # The test suite checks for exact output in a way that seems fragile to
-+  # cosmetic changes in Python's argparse output, and means some tests fail on
-+  # more recent releases.  Disable the affected tests while we're waiting for
-+  # upstream fixes.
-+  #
-   # https://github.com/typed-argparse/typed-argparse/pull/82
--  disabledTests = lib.optionals (pythonAtLeast "3.14") [
--    "test_nargs_with_choices__literal_illegal_default"
--    "test_nargs_with_choices__enum_illegal_default"
--    "test_bindings_check"
--    "test_check_reserved_names"
--  ];
-+  # https://github.com/typed-argparse/typed-argparse/issues/84
-+  disabledTests =
-+    lib.optionals (pythonAtLeast "3.14") [
-+      "test_nargs_with_choices__literal_illegal_default"
-+      "test_nargs_with_choices__enum_illegal_default"
-+      "test_bindings_check"
-+      "test_check_reserved_names"
-+    ]
-+    ++ lib.optionals (pythonAtLeast "3.13") [
-+      "test_dynamic_choices"
-+      "test_literal__basics"
-+      "test_enum__basics[False]"
-+      "test_enum__basics[True]"
-+      "test_subparsers_common_args__subparser_after_positional"
-+    ];
- 
-   pythonImportsCheck = [ "typed_argparse" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/550037
+base-commit: a5a58a67172761ac44ee841e863d3b45f27f61fb
