@@ -1,38 +1,49 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "indium114" <indium114@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] attyx: 0.4.15 -> 0.4.16
-Date: Thu, 06 Aug 2026 06:21:20 +0000
-Message-ID: <549760.patch.b77242d58d98@nixpkgs.nixlore.dev>
-In-Reply-To: <549760@nixpkgs.nixlore.dev>
-References: <549760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pandora-launcher: add packages needed for sandboxing support
+Date: Thu, 06 Aug 2026 06:22:35 +0000
+Message-ID: <549761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549760/commits/b77242d58d98011aa40eb6e2044fab4b09a3a678
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549761
+X-GitHub-Login: indium114
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/attyx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds the sandboxSupport option (defaults to true on Linux) that appends `bubblewrap` and `xdg-dbus-proxy` to runtimePrograms, allowing the user to enable the Sandbox option for their instances
 
-diff --git a/pkgs/by-name/at/attyx/package.nix b/pkgs/by-name/at/attyx/package.nix
-index e28b6af86a0b..910bc53612f4 100644
---- a/pkgs/by-name/at/attyx/package.nix
-+++ b/pkgs/by-name/at/attyx/package.nix
-@@ -18,13 +18,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "attyx";
--  version = "0.4.15";
-+  version = "0.4.16";
- 
-   src = fetchFromGitHub {
-     owner = "semos-labs";
-     repo = "attyx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WB3qMFmVmv/FkZX60MTKFewk3kEA3yDEoaUFL2LY1bQ=";
-+    hash = "sha256-j6VahzpBZFd6lOtBlqrjK5oZ7sPwet6+FZcZ2fn3STE=";
-   };
- 
-   deps = callPackage ./build.zig.zon.nix { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549761
+base-commit: 5aa081120b5ef051d50bda8c33998ffcf621352b
