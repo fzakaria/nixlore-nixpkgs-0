@@ -1,21 +1,27 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frei0r & gavl: fix build failures with cuda and darwin
-Date: Thu, 06 Aug 2026 17:00:56 +0000
-Message-ID: <549747.c5207649912@nixpkgs.nixlore.dev>
-In-Reply-To: <549747@nixpkgs.nixlore.dev>
-References: <549747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Re-enable MODULE_DECOMPRESS and fix out-of-tree module packages
+Date: Thu, 06 Aug 2026 17:47:33 +0000
+Message-ID: <549751.rc3730909001@nixpkgs.nixlore.dev>
+In-Reply-To: <549751.rc3726501498@nixpkgs.nixlore.dev>
+References: <549751@nixpkgs.nixlore.dev> <549751.rc3726501498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549747#issuecomment-5207649912
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549751#discussion_r3730909001
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~CI Fails due to the following:~~
-```
-Internal server error. Correlation ID: f7336957-3744-4cbc-b61e-d27c6d8bb2ef
+> diff --git a/pkgs/os-specific/linux/kernel/check-module-compression.sh b/pkgs/os-specific/linux/kernel/check-module-compression.sh
+> @@ -0,0 +1,56 @@
+> [...]
+> +    # Nothing to check if gzip or zstd, the kernel does not use any special
+> +    # compression parameters with those.
+> +    gzip | zstd) ;;
+> +    xz)
+> +      local -a bad_module_files
+> +      local module_file
+> +      while read -r module_file; do
+> +        if ! xz --robot --list --verbose --verbose "$module_file" | grep --silent '^block.*\sCRC32\s'; then
 
-The job was not acquired by Runner of type hosted even after multiple attempts
-```
-~~Someone with write access would need to re-run the job~~
+Not required, we still get the info we need with just one! Changed to use just one
