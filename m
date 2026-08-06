@@ -1,46 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.resvg-py: 0.3.4 -> 0.4.0
-Date: Thu, 06 Aug 2026 00:55:25 +0000
-Message-ID: <549709.patch.d948382ff3ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] esphome: remove my maintainership
+Date: Thu, 06 Aug 2026 00:55:26 +0000
+Message-ID: <549709.patch.562aba6814e0@nixpkgs.nixlore.dev>
 In-Reply-To: <549709@nixpkgs.nixlore.dev>
 References: <549709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549709/commits/d948382ff3ee99ca4279437840836a923011c374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549709/commits/562aba6814e0857ed4f638db46e353d5ce2cf7bf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/baseplate-admin/resvg-py/releases/tag/0.4.0
+I can't find the energy to keep maintaining this package.
 ---
- pkgs/development/python-modules/resvg-py/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/es/esphome/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/resvg-py/default.nix b/pkgs/development/python-modules/resvg-py/default.nix
-index 3670f085f13e..a36d03351c57 100644
---- a/pkgs/development/python-modules/resvg-py/default.nix
-+++ b/pkgs/development/python-modules/resvg-py/default.nix
-@@ -12,19 +12,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "resvg-py";
--  version = "0.3.4";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "baseplate-admin";
-     repo = "resvg-py";
-     tag = finalAttrs.version;
--    hash = "sha256-SRY22I4wK3v8RrwkS3/5YjBe+IRLnUS/KYYThDUByXY=";
-+    hash = "sha256-rVxZQG4h1QukNK52LFcmC2UMfiKjbj90hxGv/8Je5tA=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-5gyzo48SEct7kaN9ckectoHsuS1EJcJOdT+dxpKw+QQ=";
-+    hash = "sha256-+vklL6/8pQ4EWdCA2if9oEzAt+xgoP5c8KgeYUfuSq0=";
-   };
- 
-   build-system = [
+diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
+index d1639f33c576..119a28bf5c96 100644
+--- a/pkgs/by-name/es/esphome/package.nix
++++ b/pkgs/by-name/es/esphome/package.nix
+@@ -198,7 +198,6 @@ python.pkgs.buildPythonApplication (finalAttrs: {
+       gpl3Only # The python codebase and all other parts of this codebase
+     ];
+     maintainers = with lib.maintainers; [
+-      hexa
+       picnoir
+       thanegill
+       karlbeecken
