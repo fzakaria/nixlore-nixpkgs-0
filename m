@@ -1,27 +1,27 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
-Date: Thu, 06 Aug 2026 16:48:53 +0000
-Message-ID: <548689.rc3730598049@nixpkgs.nixlore.dev>
-In-Reply-To: <548689.rc3701790133@nixpkgs.nixlore.dev>
-References: <548689@nixpkgs.nixlore.dev> <548689.rc3701790133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadical: 3.0.0 -> 3.0.1
+Date: Thu, 06 Aug 2026 17:26:40 +0000
+Message-ID: <548849.c5207808598@nixpkgs.nixlore.dev>
+In-Reply-To: <548849@nixpkgs.nixlore.dev>
+References: <548849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#discussion_r3730598049
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548849#issuecomment-5207808598
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
-> @@ -72,177 +17,262 @@ in
-> [...]
-> +            static-source.enable = lib.mkOption {
-> +              type = lib.types.bool;
-> +              default = cfg.staticLocation != null;
-> +              defaultText = lib.literalExpression "config.geoclue2.staticLocation != null";
-> +              description = ''
-> +                Enable the static source.  If you make use of this source, you
-> +                probably should disable other location sources so they won't
-> +                override the configured static location.
+## `nixpkgs-review` result
 
-Not strictly necessary because `types.nullOr` has `emptyValue.value = null;`, but I guess it ought to be in the documentation.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548849`
+Commit: `bddaadaddaeee101041904db8f944db27081a2b1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cadical
