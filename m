@@ -1,38 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerdns-admin: 0.4.2 -> 0.6.1
-Date: Thu, 06 Aug 2026 08:05:11 +0000
-Message-ID: <549053.c5202039561@nixpkgs.nixlore.dev>
-In-Reply-To: <549053@nixpkgs.nixlore.dev>
-References: <549053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
+Date: Thu, 06 Aug 2026 08:49:04 +0000
+Message-ID: <548689.rc3727296144@nixpkgs.nixlore.dev>
+In-Reply-To: <548689.rc3716138670@nixpkgs.nixlore.dev>
+References: <548689@nixpkgs.nixlore.dev> <548689.rc3716138670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549053#issuecomment-5202039561
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#discussion_r3727296144
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+> @@ -312,63 +413,22 @@ in
+> [...]
+> -        ${toString cfg.staticLongitude}
+> -        ${toString cfg.staticAltitude}
+> -        ${toString cfg.staticAccuracy}
+> +    environment.etc = {
+> +      "geoclue/geoclue.conf".text = ''
+> +        ${(ini.generate "" cfg.settings).text}
+> +        ${(ini.generate "" appConfig').text}
+>        '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 549053 --additional-package nixosTests.powerdns-admin`
-Commit: `4fe9d81c5e5370c87ede95fcb819992f740409a0`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 tests built:
-
-- nixosTests.powerdns-admin.mysql
-- nixosTests.powerdns-admin.postgresql
-- nixosTests.powerdns-admin.unix-listener
-
-  :white_check_mark: 1 package built:
-
-- powerdns-admin
+That looks good to me
