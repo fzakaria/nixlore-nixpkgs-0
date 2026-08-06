@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vte: 0.84.0 -> 0.84.1
-Date: Thu, 06 Aug 2026 07:05:28 +0000
-Message-ID: <549673.c5201484026@nixpkgs.nixlore.dev>
-In-Reply-To: <549673@nixpkgs.nixlore.dev>
-References: <549673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.568.1 -> 2.568.2
+Date: Thu, 06 Aug 2026 07:09:07 +0000
+Message-ID: <549585.merged.1786000147@nixpkgs.nixlore.dev>
+In-Reply-To: <549585@nixpkgs.nixlore.dev>
+References: <549585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549673#issuecomment-5201484026
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549585
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! I think this can target `master`.
-
-Good point! Retargeted to `master`.
+Merged into master as b73c8df00162937c86088669324a949cf7f68169.
