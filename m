@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-mcp-server: 1.7.0 -> 1.8.0
-Date: Thu, 06 Aug 2026 12:22:33 +0000
-Message-ID: <549860.patch.a13b03857f72@nixpkgs.nixlore.dev>
-In-Reply-To: <549860@nixpkgs.nixlore.dev>
-References: <549860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tombi: 1.2.6 -> 1.2.7
+Date: Thu, 06 Aug 2026 12:27:04 +0000
+Message-ID: <549850.c5204615304@nixpkgs.nixlore.dev>
+In-Reply-To: <549850@nixpkgs.nixlore.dev>
+References: <549850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549860/commits/a13b03857f7250a071857b09f20110c9b32457c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549850#issuecomment-5204615304
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-mcp-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/github-mcp-server/package.nix b/pkgs/by-name/gi/github-mcp-server/package.nix
-index c556ff243158..dba05f8df48b 100644
---- a/pkgs/by-name/gi/github-mcp-server/package.nix
-+++ b/pkgs/by-name/gi/github-mcp-server/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "github-mcp-server";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "github";
-     repo = "github-mcp-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yiJqQ+oHXvVC9S78Wj2/xeRMyuD3VA0Wt9gZvzHxNFE=";
-+    hash = "sha256-oPsH9pC8sWSxaVQxL5p+Ok4ed3mOtiVsNvQUH/DfCFk=";
-   };
- 
--  vendorHash = "sha256-np5xPpMrJWBRmVU1dJH3wjUZZ0gYRohlSYkk7yrxWWE=";
-+  vendorHash = "sha256-QztH+35KQReYsft50WBZMB0EEBWmQZiSA/mFzsvLSQU=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549850`
+Commit: `f25cbfe7e55b4d5f97756a6e40fc488ae253924d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tombi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tombi
