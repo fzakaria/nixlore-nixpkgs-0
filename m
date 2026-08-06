@@ -1,250 +1,165 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/libreqos: init
-Date: Thu, 06 Aug 2026 11:24:53 +0000
-Message-ID: <549846.patch.6ca8e3c272ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/libreqos: init
+Date: Thu, 06 Aug 2026 11:24:54 +0000
+Message-ID: <549846.patch.74ea310f4fe6@nixpkgs.nixlore.dev>
 In-Reply-To: <549846@nixpkgs.nixlore.dev>
 References: <549846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846/commits/6ca8e3c272ec1d32786194782183547975beed9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846/commits/74ea310f4fe6230f1620e98caa440f465e034ba0
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2611.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- .../modules/services/networking/libreqos.nix  | 198 ++++++++++++++++++
- 3 files changed, 201 insertions(+)
- create mode 100644 nixos/modules/services/networking/libreqos.nix
+ nixos/tests/all-tests.nix            |   1 +
+ nixos/tests/libreqos.nix             | 106 +++++++++++++++++++++++++++
+ pkgs/by-name/li/libreqos/package.nix |   2 +
+ 3 files changed, 109 insertions(+)
+ create mode 100644 nixos/tests/libreqos.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 71d52633731c..2357e14140ff 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -48,6 +48,8 @@
- 
- - [Nezha](https://github.com/nezhahq/nezha), a self-hosted, lightweight server and website monitoring and O&M tool. Available as [services.nezha](#opt-services.nezha.enable).
- 
-+- [LibreQoS](https://libreqos.io/), a traffic shaping and quality-of-experience management platform for ISPs. Available as [services.libreqos](#opt-services.libreqos.enable).
-+
- - [Noctalia](https://noctalia.dev), a sleek and customizable desktop shell crafted for Wayland. Available as [programs.noctalia](#opt-programs.noctalia.enable).
- 
- - [Watt](https://github.com/NotAShelf/watt), a CPU frequency and power management daemon for Linux. Available as [services.watt](#opt-services.watt.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index e9931a91a6b2..0300140b64e4 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1305,6 +1305,7 @@
-   ./services/networking/krill.nix
-   ./services/networking/lambdabot.nix
-   ./services/networking/legit.nix
-+  ./services/networking/libreqos.nix
-   ./services/networking/libreswan.nix
-   ./services/networking/livekit-ingress.nix
-   ./services/networking/livekit.nix
-diff --git a/nixos/modules/services/networking/libreqos.nix b/nixos/modules/services/networking/libreqos.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a3a85aa344dc..08b8640200b7 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -971,6 +971,7 @@ in
+   libinput = runTest ./libinput.nix;
+   librechat = runTest ./librechat.nix;
+   librenms = runTest ./librenms.nix;
++  libreqos = runTest ./libreqos.nix;
+   libresprite = runTest ./libresprite.nix;
+   libreswan = runTest ./libreswan.nix;
+   libreswan-nat = runTest ./libreswan-nat.nix;
+diff --git a/nixos/tests/libreqos.nix b/nixos/tests/libreqos.nix
 new file mode 100644
-index 000000000000..a4694463dfae
+index 000000000000..8cdf832d0351
 --- /dev/null
-+++ b/nixos/modules/services/networking/libreqos.nix
-@@ -0,0 +1,198 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
++++ b/nixos/tests/libreqos.nix
+@@ -0,0 +1,106 @@
++{ lib, ... }:
 +
-+let
-+  cfg = config.services.libreqos;
-+  toml = pkgs.formats.toml { };
-+
-+  configFile = toml.generate "lqos.conf" cfg.settings;
-+in
 +{
++  name = "libreqos";
++
 +  meta = {
 +    maintainers = [ lib.maintainers.stepbrobd ];
 +    teams = [ lib.teams.ngi ];
 +  };
 +
-+  options.services.libreqos = {
-+    enable = lib.mkEnableOption "LibreQoS, a traffic shaping and quality-of-experience management platform";
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      virtualisation.cores = 2;
++      virtualisation.memorySize = 4096;
 +
-+    package = lib.mkPackageOption pkgs "libreqos" { };
++      environment.systemPackages = [ pkgs.curl ];
 +
-+    openFirewall = lib.mkEnableOption ''
-+      Whether to open the web UI port in the firewall.
-+      See {option}`services.libreqos.settings.webserver_listen`.
-+    '';
++      # needed for lqos node_id
++      networking.hostId = "deadbeef";
 +
-+    settings = lib.mkOption {
-+      type = lib.types.submodule {
-+        freeformType = toml.type;
++      # LibreQoS will not track interfaces with <= 2 tx queues
++      systemd.services.lqos-test-iface = {
++        wantedBy = [ "multi-user.target" ];
++        before = [ "lqosd.service" ];
++        requiredBy = [ "lqosd.service" ];
++        path = [ pkgs.iproute2 ];
++        serviceConfig = {
++          Type = "oneshot";
++          RemainAfterExit = true;
++        };
++        script = ''
++          ip link add lqtest0 numtxqueues 2 numrxqueues 2 type veth peer name lqtest1 numtxqueues 2 numrxqueues 2
++          ip link set lqtest0 up
++          ip link set lqtest1 up
++        '';
 +      };
-+      default = { };
-+      example = lib.literalExpression ''
-+        {
++
++      services.libreqos = {
++        enable = true;
++        settings = {
 +          bridge = {
 +            use_xdp_bridge = false;
-+            to_internet = "eth0";
-+            to_network = "eth1";
++            to_internet = "lqtest0";
++            to_network = "lqtest1";
 +          };
 +          queues = {
-+            uplink_bandwidth_mbps = 1000;
-+            downlink_bandwidth_mbps = 1000;
++            uplink_bandwidth_mbps = 100;
++            downlink_bandwidth_mbps = 100;
++            generated_pn_download_mbps = 100;
++            generated_pn_upload_mbps = 100;
 +          };
-+        }
-+      '';
-+      description = ''
-+        Rendered to {file}`/etc/lqos.conf`.
++          tuning.stop_irq_balance = false;
++        };
++      };
 +
-+        See [example configuration](https://github.com/LibreQoE/LibreQoS/blob/main/src/lqos.example) for available options.
-+        Exactly one of the `bridge` or `single_interface` sections must be set.
-+
-+        The shaping data files {file}`network.json` and {file}`ShapedDevices.csv` in {file}`/var/lib/libreqos`
-+        are mutable (optional) runtime data, normally managed through the web UI or a CRM integration.
-+        Empty files are created if they are missing. To manage them declaratively instead, symlink them into place:
-+
-+        ```nix
-+        systemd.tmpfiles.rules = [
-+          "L+ /var/lib/libreqos/network.json - - - - ''${./network.json}"
-+          "L+ /var/lib/libreqos/ShapedDevices.csv - - - - ''${./ShapedDevices.csv}"
-+        ];
-+        ```
-+      '';
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = (cfg.settings ? bridge) != (cfg.settings ? single_interface);
-+        message = "services.libreqos.settings must contain exactly one of the `bridge` or `single_interface` sections";
-+      }
-+      {
-+        assertion = cfg.settings ? node_id;
-+        message = "services.libreqos.settings.node_id must be set, either directly or through networking.hostId which is used as its default";
-+      }
-+      {
-+        assertion =
-+          lib.isString cfg.settings.webserver_listen
-+          && (
-+            let
-+              port = builtins.tryEval (lib.toInt (lib.last (lib.splitString ":" cfg.settings.webserver_listen)));
-+            in
-+            port.success && port.value >= 0 && port.value <= 65535
++      systemd.tmpfiles.rules =
++        let
++          network = pkgs.writeText "network.json" (
++            builtins.toJSON {
++              Site_1 = {
++                downloadBandwidthMbps = 500;
++                uploadBandwidthMbps = 500;
++                type = "Site";
++                children.AP_A = {
++                  downloadBandwidthMbps = 200;
++                  uploadBandwidthMbps = 200;
++                  type = "AP";
++                };
++              };
++            }
 +          );
-+        message = "services.libreqos.settings.webserver_listen must end with an integer port in the range 0-65535 after splitting on `:`";
-+      }
-+    ];
-+
-+    services.libreqos.settings = {
-+      version = lib.mkDefault "1.5";
-+      lqos_directory = "/var/lib/libreqos";
-+      node_id = lib.mkIf (config.networking.hostId != null) (lib.mkDefault config.networking.hostId);
-+      node_name = lib.mkDefault config.networking.fqdnOrHostName;
-+      webserver_listen = lib.mkDefault ":::9123";
-+      packet_capture_time = lib.mkDefault 10;
-+      queue_check_period_ms = lib.mkDefault 1000;
-+      tuning = {
-+        stop_irq_balance = lib.mkDefault true;
-+        netdev_budget_usecs = lib.mkDefault 8000;
-+        netdev_budget_packets = lib.mkDefault 300;
-+        rx_usecs = lib.mkDefault 8;
-+        tx_usecs = lib.mkDefault 8;
-+        disable_rxvlan = lib.mkDefault true;
-+        disable_txvlan = lib.mkDefault true;
-+        disable_offload = lib.mkDefault [
-+          "gso"
-+          "tso"
-+          "lro"
-+          "sg"
-+          "gro"
++          dev = pkgs.writeText "ShapedDevices.csv" ''
++            Circuit ID,Circuit Name,Device ID,Device Name,Parent Node,MAC,IPv4,IPv6,Download Min Mbps,Upload Min Mbps,Download Max Mbps,Upload Max Mbps,Comment
++            1,Test Circuit,1,Test Device,AP_A,,100.64.0.2,,10,10,100,100,
++          '';
++        in
++        [
++          "d /var/lib/libreqos 0755 root root -"
++          "L+ /var/lib/libreqos/network.json - - - - ${network}"
++          "L+ /var/lib/libreqos/ShapedDevices.csv - - - - ${dev}"
 +        ];
-+      };
-+      queues = {
-+        default_sqm = lib.mkDefault "cake diffserv4";
-+        uplink_bandwidth_mbps = lib.mkDefault 1000;
-+        downlink_bandwidth_mbps = lib.mkDefault 1000;
-+        generated_pn_download_mbps = lib.mkDefault 1000;
-+        generated_pn_upload_mbps = lib.mkDefault 1000;
-+      };
-+      long_term_stats = {
-+        gather_stats = lib.mkDefault false;
-+        collation_period_seconds = lib.mkDefault 10;
-+      };
-+      ip_ranges = {
-+        ignore_subnets = lib.mkDefault [ ];
-+        allow_subnets = lib.mkDefault [
-+          "172.16.0.0/12"
-+          "10.0.0.0/8"
-+          "100.64.0.0/10"
-+          "192.168.0.0/16"
-+        ];
-+      };
 +    };
 +
-+    environment.etc."lqos.conf".source = configFile;
++  testScript = ''
++    machine.wait_for_unit("lqosd.service")
++    machine.wait_for_unit("lqos_scheduler.service")
 +
-+    # upstream have config migration that rewrites /etc/lqos.conf in place unless matching stamp file exists
-+    environment.etc."lqos.conf.topology_compile_mode_migrated".text = "skipped\n";
-+    environment.etc."lqos.conf.treeguard_cpu_mode_migrated".text = "cpu_aware\n";
-+    environment.etc."lqos.conf.treeguard_links_virtualization_migrated".text = "disabled\n";
-+    environment.etc."lqos.conf.uisp_capacity_defaults_migrated".text = "1.0\n";
++    # lqosd xpd programs to shaped ifaces
++    machine.wait_until_succeeds("ip link show lqtest0 | grep -q xdp")
++    machine.wait_until_succeeds("ip link show lqtest1 | grep -q xdp")
 +
-+    environment.systemPackages = [ cfg.package ];
++    # scheduler first run should build and apply the queue tree
++    machine.wait_until_succeeds("test -s /var/lib/libreqos/state/shaping/queuingStructure.json")
++    machine.wait_until_succeeds("tc qdisc show dev lqtest0 | grep -q cake")
++    machine.wait_until_succeeds("tc qdisc show dev lqtest1 | grep -q cake")
 +
-+    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [
-+      (lib.toInt (lib.last (lib.splitString ":" cfg.settings.webserver_listen)))
-+    ];
++    # web UI
++    machine.wait_for_open_port(9123)
++    machine.succeed("curl -sSf http://127.0.0.1:9123/ -o /dev/null")
 +
-+    systemd.services.lqosd = {
-+      description = "LibreQoS traffic shaping daemon";
-+      wantedBy = [ "multi-user.target" ];
-+      wants = [ "network-online.target" ];
-+      after = [ "network-online.target" ];
-+      restartTriggers = [ configFile ];
-+      preStart = ''
-+        # prune links installed by previous package versions
-+        find "$STATE_DIRECTORY" -maxdepth 2 -lname '/nix/store/*/lib/libreqos*' -delete
-+
-+        # lqosd writes into bin/ (dashboard themes, etc.)
-+        shopt -s extglob
-+        ln -sfn -t "$STATE_DIRECTORY" ${cfg.package}/lib/libreqos/!(bin|qoo_profiles.json)
-+        mkdir -p "$STATE_DIRECTORY/bin"
-+        ln -sfn -t "$STATE_DIRECTORY/bin" ${cfg.package}/lib/libreqos/bin/*
-+
-+        # seed runtime data
-+        # LibreQoS.py opens network.json and ShapedDevices.csv unguarded (both must exist)
-+        [ -e "$STATE_DIRECTORY/qoo_profiles.json" ] || install -m 644 ${cfg.package}/lib/libreqos/qoo_profiles.json "$STATE_DIRECTORY/"
-+        [ -e "$STATE_DIRECTORY/network.json" ] || printf '{}' > "$STATE_DIRECTORY/network.json"
-+        [ -e "$STATE_DIRECTORY/ShapedDevices.csv" ] || head -n 1 ${cfg.package}/lib/libreqos/ShapedDevices.example.csv > "$STATE_DIRECTORY/ShapedDevices.csv"
-+      '';
-+      serviceConfig = {
-+        ExecStart = lib.getExe' cfg.package "lqosd";
-+        Restart = "always";
-+        StateDirectory = "libreqos";
-+        # lqosd, LibreQoS.py, and web UI resolve everything relative to lqos_directory
-+        WorkingDirectory = "/var/lib/libreqos";
-+      };
-+    };
-+
-+    # web UI scheduler controls invoke `systemctl restart lqos_scheduler`
-+    systemd.services.lqos_scheduler = {
-+      description = "LibreQoS queue refresh scheduler";
-+      requires = [ "lqosd.service" ];
-+      after = [ "lqosd.service" ];
-+      wantedBy = [ "multi-user.target" ];
-+      restartTriggers = [ configFile ];
-+      serviceConfig = {
-+        ExecStart = lib.getExe' cfg.package "lqos_scheduler";
-+        Restart = "always";
-+        StateDirectory = "libreqos";
-+        # LibreQoS.py writes state relative to the working directory
-+        WorkingDirectory = "/var/lib/libreqos";
-+      };
-+    };
-+  };
++    # check user management
++    machine.succeed("lqusers add --username admin --role admin --password s3cr3t")
++    machine.succeed("lqusers list | grep -q admin")
++  '';
 +}
+diff --git a/pkgs/by-name/li/libreqos/package.nix b/pkgs/by-name/li/libreqos/package.nix
+index db9454c90460..212751243d31 100644
+--- a/pkgs/by-name/li/libreqos/package.nix
++++ b/pkgs/by-name/li/libreqos/package.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   fetchpatch,
+   nix-update-script,
++  nixosTests,
+   # bpf
+   llvmPackages,
+   bpftools,
+@@ -167,6 +168,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   passthru = {
+     inherit pythonEnv;
++    tests = { inherit (nixosTests) libreqos; };
+     updateScript = nix-update-script { };
+   };
+ 
