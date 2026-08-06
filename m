@@ -1,28 +1,51 @@
-From: "atomicptr" <atomicptr@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odin: dev-2026-07a -> dev-2026-09, ols: dev-2026-06 -> dev-2026-08, temp fix for new asm syntax
-Date: Thu, 06 Aug 2026 19:40:17 +0000
-Message-ID: <549934.c5208636108@nixpkgs.nixlore.dev>
-In-Reply-To: <549934@nixpkgs.nixlore.dev>
-References: <549934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meters-lv2: 0.9.20 -> 0.9.28, drop gtk2 dependency
+Date: Thu, 06 Aug 2026 19:43:00 +0000
+Message-ID: <549970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549934#issuecomment-5208636108
-X-GitHub-Login: atomicptr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549970
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+diff: https://github.com/x42/meters.lv2/compare/v0.9.20..v0.9.28
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+it doesn't seem to me that this project actually uses gtk 2 at all (ref: #410814). it has checks for several other libraries (cairo, pango, etc.) in the Makefile, but not gtk itself, and robtk seems like an *alternative* to gtk.
 
-Command: `nixpkgs-review pr 549934`
-Commit: `ccb88faf3b1d696acecb4fc19dc283b807ac7290`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. (the ui seems to work, though i don't really have a great idea of what this program *is* and thus cannot give a great review)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- odin
-- ols
+GitHub: https://github.com/NixOS/nixpkgs/pull/549970
+base-commit: ebb5368c72132648159e58a17c857c1706fb01de
