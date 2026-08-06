@@ -1,15 +1,15 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: onnxruntime
-Date: Thu, 06 Aug 2026 21:59:43 +0000
-Message-ID: <547055.c5209403693@nixpkgs.nixlore.dev>
-In-Reply-To: <547055@nixpkgs.nixlore.dev>
-References: <547055@nixpkgs.nixlore.dev>
+Subject: Re: MCP Python SDK: Experimental task handlers allow any client to access and cancel other clients' tasks
+Date: Thu, 06 Aug 2026 23:32:42 +0000
+Message-ID: <546724.closed.1786059162@nixpkgs.nixlore.dev>
+In-Reply-To: <546724@nixpkgs.nixlore.dev>
+References: <546724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547055#issuecomment-5209403693
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546724
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mabbe same as https://github.com/NixOS/nixpkgs/pull/549747?
+Closed.
