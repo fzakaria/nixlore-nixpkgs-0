@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neo4j: 2026.06.0 -> 2026.07.0
-Date: Thu, 06 Aug 2026 01:39:03 +0000
-Message-ID: <549716.patch.92ab49a2d28e@nixpkgs.nixlore.dev>
-In-Reply-To: <549716@nixpkgs.nixlore.dev>
-References: <549716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave, brave-origin: 1.93.129 -> 1.93.132
+Date: Thu, 06 Aug 2026 01:40:03 +0000
+Message-ID: <549715.r4870262785@nixpkgs.nixlore.dev>
+In-Reply-To: <549715@nixpkgs.nixlore.dev>
+References: <549715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549716/commits/92ab49a2d28e6f344d9693305ebaded6467b87b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549715#pullrequestreview-4870262785
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neo4j/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/ne/neo4j/package.nix b/pkgs/by-name/ne/neo4j/package.nix
-index a370884bc3ea..29d1366ca89d 100644
---- a/pkgs/by-name/ne/neo4j/package.nix
-+++ b/pkgs/by-name/ne/neo4j/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "neo4j";
--  version = "2026.06.0";
-+  version = "2026.07.0";
- 
-   src = fetchurl {
-     url = "https://neo4j.com/artifact.php?name=neo4j-community-${finalAttrs.version}-unix.tar.gz";
--    hash = "sha256-Hc9i5+gDXnFzK4ZTK5+OMhnOiVa9BpQNWgAkaWcnGSo=";
-+    hash = "sha256-ANpBduUqBM+60704P34N/dfsBOtL0liPcRBVPxx5rgU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Updates the Brave browser packages in nixpkgs to the latest 1.93.132 release, refreshing the pinned archive hashes for supported platforms.
+
+**Changes:**
+- Bumped `brave` from 1.93.129 to 1.93.132 and updated platform archive hashes.
+- Bumped `brave-origin` from 1.93.129 to 1.93.132 and updated platform archive hashes.
+
+### Reviewed changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/applications/networking/browsers/brave/packages/brave.nix | Version/hash bump for Brave (browser flavor) archives. |
+| pkgs/applications/networking/browsers/brave/packages/brave-origin.nix | Version/hash bump for Brave Origin archives. |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
