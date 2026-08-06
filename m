@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/hydra: Add zstd and bzip2 to hydra-server's PATH
-Date: Thu, 06 Aug 2026 09:05:26 +0000
-Message-ID: <549815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hydra: Add zstd to hydra-server's PATH
+Date: Thu, 06 Aug 2026 09:05:27 +0000
+Message-ID: <549815.patch.9c67146eef60@nixpkgs.nixlore.dev>
+In-Reply-To: <549815@nixpkgs.nixlore.dev>
+References: <549815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549815/commits/9c67146eef60ae8537f2ec41747c72366dd34bbd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #547786.
+Without this, if compress_build_logs_compression is set to zstd we're
+getting:
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+```
+hydra-server[3594125]: sh: line 1: zstd: command not found
+```
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+every time someone tries to fetch log file compressed with zstd.
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a057770de161b621cc4cb558504f193baaf7346b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549815
-base-commit: c4c2fa4c7cee90c847b3465c376857ecf3cb3cab
+ .../services/continuous-integration/hydra/default.nix        | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
+index 2fd38e50459d..f03b9c2c3240 100644
+--- a/nixos/modules/services/continuous-integration/hydra/default.nix
++++ b/nixos/modules/services/continuous-integration/hydra/default.nix
+@@ -398,6 +398,11 @@ in
+       wantedBy = [ "multi-user.target" ];
+       requires = [ "hydra-init.service" ];
+       after = [ "hydra-init.service" ];
++      path = [
++        # these are used to serve logs if they are compressed with zstd or bzip2
++        pkgs.zstd
++        pkgs.bzip2
++      ];
+       environment = serverEnv // {
+         HYDRA_DBI = "${serverEnv.HYDRA_DBI};application_name=hydra-server";
+       };
