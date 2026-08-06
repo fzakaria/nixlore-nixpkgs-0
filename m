@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cni-plugin-flannel: 1.9.1-flannel2 -> 1.9.1-flannel3
-Date: Thu, 06 Aug 2026 21:03:58 +0000
-Message-ID: <549990.patch.d31ef8cc3174@nixpkgs.nixlore.dev>
-In-Reply-To: <549990@nixpkgs.nixlore.dev>
-References: <549990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] everforest-gtk-theme: reinit with no gtk-engine-murrine dependency
+Date: Thu, 06 Aug 2026 21:05:16 +0000
+Message-ID: <549991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549990/commits/d31ef8cc31747b7c14d3d4a8b485875992fed0dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549991
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cni-plugin-flannel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+reverts 4a68b971401e27eaffcbf82a5b9501d0e6db0383 and adds myself as maintainer
 
-diff --git a/pkgs/by-name/cn/cni-plugin-flannel/package.nix b/pkgs/by-name/cn/cni-plugin-flannel/package.nix
-index 136fb2887c3d..849b9fa6ac28 100644
---- a/pkgs/by-name/cn/cni-plugin-flannel/package.nix
-+++ b/pkgs/by-name/cn/cni-plugin-flannel/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "cni-plugin-flannel";
--  version = "1.9.1-flannel2";
-+  version = "1.9.1-flannel3";
- 
-   src = fetchFromGitHub {
-     owner = "flannel-io";
-     repo = "cni-plugin";
-     rev = "v${version}";
--    sha256 = "sha256-ApPv1sQQZSevvP9gem9bTRWRZzHtcDHWNFTwEdCPJ6s=";
-+    sha256 = "sha256-MPR8Nu+EZ/P+xSeEig6EmQVG0qaGt6g6/Fe3jIz1fqU=";
-   };
- 
--  vendorHash = "sha256-WoVjhj2r4hVLBFYUYwpwuB7rpvoZFBDLpaEbLrxuFj4=";
-+  vendorHash = "sha256-JTy9MsTyWvnqtRH0hzezYwgB23mfG7KtI9OmynpcESM=";
- 
-   ldflags = [
-     "-s"
+running this on my system right now and it works with no issues, even without `gtk-engine-murrine` in dependencies
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/549991
+base-commit: b5987b6d3b650caf787109fa0b13067d5c6165ec
