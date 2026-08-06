@@ -1,47 +1,78 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <crazysnob@live.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hayabusa-sec: 3.7.0-unstable-2025-12-02 -> 4.0.0
-Date: Thu, 06 Aug 2026 14:10:59 +0000
-Message-ID: <549889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hayabusa-sec: 3.7.0-unstable-2025-12-02 -> 4.0.0
+Date: Thu, 06 Aug 2026 14:11:00 +0000
+Message-ID: <549889.patch.41e26579fc31@nixpkgs.nixlore.dev>
+In-Reply-To: <549889@nixpkgs.nixlore.dev>
+References: <549889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549889/commits/41e26579fc314b224627eb6e8f0721b1555410e8
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549889
-base-commit: 937378a821299959274c98464710ca32b467d931
+ pkgs/by-name/ha/hayabusa-sec/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
+index c349e425b990..782d64731923 100644
+--- a/pkgs/by-name/ha/hayabusa-sec/package.nix
++++ b/pkgs/by-name/ha/hayabusa-sec/package.nix
+@@ -3,26 +3,26 @@
+   rustPlatform,
+   fetchFromGitHub,
+   makeWrapper,
+-  unstableGitUpdater,
++  nix-update-script,
+   pkg-config,
+   openssl,
+   rust-jemalloc-sys,
+ }:
+ 
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hayabusa-sec";
+-  version = "3.7.0-unstable-2025-12-02";
++  version = "4.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Yamato-Security";
+     repo = "hayabusa";
+-    rev = "1c4f332b446f20af154257b2e9b581f7bcb4b1a2";
+-    hash = "sha256-JWb54yudfB6pOMZca8sFeoRqNA7M//xJ3IBKfIcGBnM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-MabwaHKbbC8fbnICkVMA+bu7zBasIztMR4m0ro8vhYA=";
+     # Include the hayabusa-rules
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-JIHkFokaZ+nt1hW+gRxFrb1DVZcm4jsZKT12gx/BRCA=";
++  cargoHash = "sha256-PbzMVJPyBOfpS9j3d0RHOlFNJLApU1Gc5O1ro2LROYY=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
+@@ -40,6 +40,7 @@ rustPlatform.buildRustPackage {
+   # Skipping individual checks causes failure as `--skip` flags
+   # end up passed to executing `hayabusa`
+   # > error: unexpected argument '--skip' found
++
+   doCheck = false;
+ 
+   postInstall = ''
+@@ -49,7 +50,7 @@ rustPlatform.buildRustPackage {
+     makeWrapper $out/share/hayabusa-sec/hayabusa $out/bin/hayabusa
+   '';
+ 
+-  passthru.updateScript = unstableGitUpdater { };
++  passthru.updateScript = nix-update-script { rev-prefix = "v"; };
+ 
+   meta = {
+     description = "Sigma-based threat hunting and fast forensics timeline generator for Windows event logs";
+@@ -60,4 +61,4 @@ rustPlatform.buildRustPackage {
+     ];
+     mainProgram = "hayabusa";
+   };
+-}
++})
