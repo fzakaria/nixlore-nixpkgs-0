@@ -1,40 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytensor: 3.2.3 -> 3.2.4
-Date: Thu, 06 Aug 2026 06:56:55 +0000
-Message-ID: <549691.c5201411405@nixpkgs.nixlore.dev>
-In-Reply-To: <549691@nixpkgs.nixlore.dev>
-References: <549691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: drop whispersofthedawn as maintainer
+Date: Thu, 06 Aug 2026 06:57:17 +0000
+Message-ID: <549725.r4871876130@nixpkgs.nixlore.dev>
+In-Reply-To: <549725@nixpkgs.nixlore.dev>
+References: <549725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549691#issuecomment-5201411405
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549725#pullrequestreview-4871876130
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 549691`
-Commit: `ff87e48cad38bcae04acf24e35ce5149957cfffc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bambi
-- python313Packages.nutpie
-- python313Packages.pymc
-- python313Packages.pytensor
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.bambi
-- python313Packages.nutpie
-- python313Packages.pymc
-- python313Packages.pytensor
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
