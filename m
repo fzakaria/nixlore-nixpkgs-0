@@ -1,57 +1,208 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libreqos: init at 2.2
-Date: Thu, 06 Aug 2026 11:24:51 +0000
-Message-ID: <549846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libreqos: init at 2.2
+Date: Thu, 06 Aug 2026 11:24:52 +0000
+Message-ID: <549846.patch.991742f30e76@nixpkgs.nixlore.dev>
+In-Reply-To: <549846@nixpkgs.nixlore.dev>
+References: <549846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846/commits/991742f30e7632058da9c234475f6908d4adfddb
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tracking https://github.com/ngi-nix/projects/issues/518
-
-references
-
-https://libreqos.readthedocs.io/en/latest/docs/v2.0/git-install.html
-
-https://github.com/LibreQoE/LibreQoS/blob/main/src/build_rust.sh
-
-https://github.com/LibreQoE/LibreQoS/blob/main/src/build_dpkg.sh
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/549846
-base-commit: ddca38da9295caa27ef0aa30b163bdddfcd659ac
+ pkgs/by-name/li/libreqos/package.nix | 183 +++++++++++++++++++++++++++
+ 1 file changed, 183 insertions(+)
+ create mode 100644 pkgs/by-name/li/libreqos/package.nix
+
+diff --git a/pkgs/by-name/li/libreqos/package.nix b/pkgs/by-name/li/libreqos/package.nix
+new file mode 100644
+index 000000000000..db9454c90460
+--- /dev/null
++++ b/pkgs/by-name/li/libreqos/package.nix
+@@ -0,0 +1,183 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  fetchpatch,
++  nix-update-script,
++  # bpf
++  llvmPackages,
++  bpftools,
++  libbpf,
++  elfutils,
++  zlib,
++  openssl,
++  pkg-config,
++  writeTextFile,
++  # web
++  esbuild,
++  # runtime dependencies
++  coreutils,
++  ethtool,
++  graphviz,
++  iproute2,
++  procps,
++  systemd,
++  # python
++  python3,
++  makeBinaryWrapper,
++}:
++
++let
++  pythonEnv = python3.withPackages (
++    ps: with ps; [
++      apscheduler
++      chardet
++      deepdiff
++      flask
++      flask-httpauth
++      flask-restful
++      graphviz
++      psutil
++      requests
++      routeros-api
++      schedule
++      setuptools
++      waitress
++    ]
++  );
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "libreqos";
++  version = "2.2";
++
++  __structuredAttrs = true;
++
++  sourceRoot = "source/src/rust";
++  src = fetchFromGitHub {
++    owner = "LibreQoE";
++    repo = "LibreQoS";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-OMB7b2TXvZ2+3JfNeP4es2/PyFIbomIds0xyLvyInTc=";
++  };
++
++  cargoHash = "sha256-O4Bq7Ziws+Oxt0Uf4T8SmYU93ZKEMN16MiamEhcBq3M=";
++
++  patches = [
++    # Kernel rejects CPUMAP maps larger than its compile time NR_CPUS (-E2BIG)
++    (fetchpatch {
++      stripLen = 2;
++      url = "https://github.com/LibreQoE/LibreQoS/commit/96a83e223af2816c6774e3f33ab5b45248824bce.patch";
++      hash = "sha256-aYtNRleFkHhhp0b3XkAn9VibHfdx2B8VBp/+oJ6+Ldg=";
++    })
++  ];
++
++  cargoBuildFlags = [
++    "--workspace"
++    "--exclude"
++    "lqos_rs"
++  ];
++
++  # https://github.com/search?q=repo%3ALibreQoE%2FLibreQoS+%2FCommand%3A%3Anew(.*)%2F&type=code
++  postPatch = ''
++    echo 'fn main() { println!("cargo:rustc-env=GIT_HASH=${finalAttrs.src.tag}"); }' > lqosd/build.rs
++
++    shopt -s globstar
++    substituteInPlace **/*.rs \
++      --replace-quiet '"/bin/chmod"' '"${lib.getExe' coreutils "chmod"}"' \
++      --replace-quiet '"/bin/systemctl"' '"${lib.getExe' systemd "systemctl"}"' \
++      --replace-quiet '"/bin/ip"' '"${lib.getExe' iproute2 "ip"}"' \
++      --replace-quiet '"/sbin/ip"' '"${lib.getExe' iproute2 "ip"}"' \
++      --replace-quiet '"/sbin/tc"' '"${lib.getExe' iproute2 "tc"}"' \
++      --replace-quiet '"/sbin/ethtool"' '"${lib.getExe ethtool}"' \
++      --replace-quiet '"/sbin/sysctl"' '"${lib.getExe' procps "sysctl"}"' \
++      --replace-quiet '"/usr/bin/python3"' '"${lib.getExe' pythonEnv "python3"}"' \
++      --replace-quiet 'Command::new("tc")' 'Command::new("${lib.getExe' iproute2 "tc"}")' \
++      --replace-quiet 'Command::new("dot")' 'Command::new("${lib.getExe' graphviz "dot"}")'
++    shopt -u globstar
++  '';
++
++  # upstream pins an exact esbuild version and download on mismatch
++  env.ESBUILD_VERSION = esbuild.version;
++
++  env.C_INCLUDE_PATH =
++    let
++      bpfstubs = writeTextFile {
++        name = "bpf-stubs-workaround";
++        destination = "/include/gnu/stubs-32.h";
++        text = "";
++      };
++    in
++    lib.makeIncludePath [
++      bpfstubs
++      libbpf
++      stdenv.cc.libc
++    ];
++
++  nativeBuildInputs = [
++    bpftools
++    esbuild
++    llvmPackages.clang-unwrapped
++    llvmPackages.llvm
++    makeBinaryWrapper
++    pkg-config
++    python3
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    elfutils
++    libbpf
++    openssl
++    zlib
++  ];
++
++  # web
++  postBuild = ''
++    pushd lqosd/src/node_manager/js_build
++    bash ./esbuild.sh
++    bash ./test-build-contract.sh
++    popd
++  '';
++
++  # test suite expect configured system (root, NIC, etc.)
++  doCheck = false;
++
++  postInstall = ''
++    libreqosDir=$out/lib/libreqos
++
++    # see upstream build_dpkg.sh
++    install -Dm0644 -t "$libreqosDir" ../*.py ../*.json ../*.csv ../*.example.toml ../lqos.example
++    rm "$libreqosDir"/test*.py "$libreqosDir"/bakery_integration_*.py
++    install -Dm0755 -t "$libreqosDir"/rust remove_pinned_maps.sh
++    install -Dm0644 -t "$libreqosDir"/bin ../bin/*.service.example
++    mv "$out"/lib/liblqos_python.so "$libreqosDir"/
++    ln -s "$out"/bin/* "$libreqosDir"/bin/
++
++    # web
++    cp -r lqosd/src/node_manager/static2 "$libreqosDir"/bin/
++    cp -r lqosd/src/node_manager/js_build/out/* "$libreqosDir"/bin/static2/
++
++    ${lib.getExe' pythonEnv "python3"} -m compileall -q --invalidation-mode checked-hash "$libreqosDir"
++    makeWrapper "${lib.getExe' pythonEnv "python3"}" "$out/bin/lqos_scheduler" \
++      --add-flags "$libreqosDir/scheduler.py" \
++      --prefix PATH : "${lib.makeBinPath [ iproute2 ]}" \
++      --prefix PYTHONPATH : "$libreqosDir"
++  '';
++
++  passthru = {
++    inherit pythonEnv;
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Traffic shaping and quality-of-experience management platform for ISPs";
++    homepage = "https://github.com/LibreQoE/LibreQoS";
++    changelog = "https://github.com/LibreQoE/LibreQoS/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl2Only;
++    maintainers = [ lib.maintainers.stepbrobd ];
++    teams = [ lib.teams.ngi ];
++    mainProgram = "lqosd";
++    platforms = lib.platforms.linux;
++  };
++})
