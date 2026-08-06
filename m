@@ -1,40 +1,27 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mastodon: 4.6.4 -> 4.6.5
-Date: Thu, 06 Aug 2026 14:36:40 +0000
-Message-ID: <549895.patch.e86ea75bc3b8@nixpkgs.nixlore.dev>
-In-Reply-To: <549895@nixpkgs.nixlore.dev>
-References: <549895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libreqos: init at 2.2
+Date: Thu, 06 Aug 2026 14:39:32 +0000
+Message-ID: <549846.rc3729752775@nixpkgs.nixlore.dev>
+In-Reply-To: <549846.patch.74ea310f4fe6@nixpkgs.nixlore.dev>
+References: <549846@nixpkgs.nixlore.dev> <549846.patch.74ea310f4fe6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549895/commits/e86ea75bc3b825d44d4344df56205b678eb5edaa
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#discussion_r3729752775
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mastodon/mastodon/releases/tag/v4.6.5
----
- pkgs/by-name/ma/mastodon/source.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/libreqos/package.nix b/pkgs/by-name/li/libreqos/package.nix
+> @@ -0,0 +1,169 @@
+> [...]
+> +    "lqos_rs"
+> +  ];
+> +
+> +  postPatch = ''
+> +    echo 'fn main() { println!("cargo:rustc-env=GIT_HASH=${finalAttrs.src.tag}"); }' > lqosd/build.rs
+> +
+> +    shopt -s globstar
+> +    substituteInPlace **/*.rs \
 
-diff --git a/pkgs/by-name/ma/mastodon/source.nix b/pkgs/by-name/ma/mastodon/source.nix
-index c2b661cf92be..52eb60bc9c23 100644
---- a/pkgs/by-name/ma/mastodon/source.nix
-+++ b/pkgs/by-name/ma/mastodon/source.nix
-@@ -6,14 +6,14 @@
-   patches ? [ ],
- }:
- let
--  version = "4.6.4";
-+  version = "4.6.5";
- in
- applyPatches {
-   src = fetchFromGitHub {
-     owner = "mastodon";
-     repo = "mastodon";
-     rev = "v${version}";
--    hash = "sha256-lqtAsCIC+v161BH14wbyKfIN7jVVqJ6fi2pyFfX5ONg=";
-+    hash = "sha256-ZTqVCsiYEvEHACgtIfj1V7jlFXuFoxrfERvr/7bAgac=";
-     passthru = {
-       inherit version;
-       yarnHash = "sha256-VlOG91ZuO+1UXTbtwIrYUbqHjmSfPSfLhrf4TxCJqJ0=";
+see https://github.com/search?q=repo%3ALibreQoE%2FLibreQoS+Command%3A%3Anew&type=code&p=1
