@@ -1,15 +1,15 @@
-From: "sam0hack" <sam0hack@users.noreply.github.com>
+From: "ananthb" <ananthb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ESPHome external_components file:// Scheme Validation Bypass Leading to Remote Code Execution
-Date: Thu, 06 Aug 2026 11:09:38 +0000
-Message-ID: <549787.c5203855124@nixpkgs.nixlore.dev>
-In-Reply-To: <549787@nixpkgs.nixlore.dev>
-References: <549787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.miraie-ac: 1.1.1 -> 1.1.2
+Date: Thu, 06 Aug 2026 11:15:59 +0000
+Message-ID: <549837.c5203932271@nixpkgs.nixlore.dev>
+In-Reply-To: <549837@nixpkgs.nixlore.dev>
+References: <549837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549787#issuecomment-5203855124
-X-GitHub-Login: sam0hack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549837#issuecomment-5203932271
+X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’d like to work on this issue. Could you assign it to me?
+@NixOS/nixpkgs-merge-bot merge
