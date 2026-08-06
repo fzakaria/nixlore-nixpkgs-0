@@ -1,27 +1,15 @@
-From: "ZariTen" <ZariTen@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wonderbrushed: init at 0.45-beta.1
-Date: Thu, 06 Aug 2026 02:32:33 +0000
-Message-ID: <548833.c5199725446@nixpkgs.nixlore.dev>
-In-Reply-To: <548833@nixpkgs.nixlore.dev>
-References: <548833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-desktop: 0.104.0 -> 0.104.1
+Date: Thu, 06 Aug 2026 05:32:32 +0000
+Message-ID: <548673.merged.1785994352@nixpkgs.nixlore.dev>
+In-Reply-To: <548673@nixpkgs.nixlore.dev>
+References: <548673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548833#issuecomment-5199725446
-X-GitHub-Login: ZariTen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548673
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548833`
-Commit: `e4a5d34aac87dd678a5ffa94212f62effea676ee`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wonderbrushed
+Merged into master as e2d70f767a72b741fa71f1a0e057edc7bb9d9282.
