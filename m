@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/83] staging-next-26.05 iteration 4 - 2026-08-02
-Date: Fri, 07 Aug 2026 06:47:25 +0000
-Message-ID: <548333.c5213532655@nixpkgs.nixlore.dev>
-In-Reply-To: <548333@nixpkgs.nixlore.dev>
-References: <548333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny-unwrapped: 4.12.3 -> 4.12.6, cinny-desktop: 4.12.5 -> 4.12.6
+Date: Fri, 07 Aug 2026 07:47:35 +0000
+Message-ID: <548438.r4880937080@nixpkgs.nixlore.dev>
+In-Reply-To: <548438@nixpkgs.nixlore.dev>
+References: <548438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548333#issuecomment-5213532655
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548438#pullrequestreview-4880937080
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally we want to reduce risks of incompatibility/breakages in stable nixpkgs.  Both of you (`python3Packages.tpm2-pytss.meta.maintainers`) agreed with that backport.  I assume you took that into account, so that's fine with me / up to you.
+Approved.
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
