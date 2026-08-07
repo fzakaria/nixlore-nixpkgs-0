@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: 3.4.12 -> 3.4.14
-Date: Fri, 07 Aug 2026 21:27:57 +0000
-Message-ID: <548988.merged.1786138077@nixpkgs.nixlore.dev>
-In-Reply-To: <548988@nixpkgs.nixlore.dev>
-References: <548988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.plyfile: 1.1.4 -> 1.1.5
+Date: Fri, 07 Aug 2026 22:15:46 +0000
+Message-ID: <548835.r4886969140@nixpkgs.nixlore.dev>
+In-Reply-To: <548835@nixpkgs.nixlore.dev>
+References: <548835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548988
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548835#pullrequestreview-4886969140
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8c8292770db90b9058e5b66d08f19db4591321d1.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
