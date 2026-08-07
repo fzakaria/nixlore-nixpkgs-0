@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydub: don't warn on calls to ffmpeg
-Date: Fri, 07 Aug 2026 12:34:00 +0000
-Message-ID: <546854.c5217107439@nixpkgs.nixlore.dev>
-In-Reply-To: <546854@nixpkgs.nixlore.dev>
-References: <546854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh: 0.12.1 -> 0.12.2
+Date: Fri, 07 Aug 2026 12:41:55 +0000
+Message-ID: <546699.merged.1786106515@nixpkgs.nixlore.dev>
+In-Reply-To: <546699@nixpkgs.nixlore.dev>
+References: <546699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546854#issuecomment-5217107439
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546699
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #550161
+Merged into staging as 6bb124fb650f309758d299677b8c5a113e2ea4ef.
