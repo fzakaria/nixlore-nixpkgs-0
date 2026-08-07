@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.fbneo: 0-unstable-2026-07-28 -> 0-unstable-2026-08-06
-Date: Fri, 07 Aug 2026 08:25:48 +0000
-Message-ID: <549971.merged.1786091148@nixpkgs.nixlore.dev>
-In-Reply-To: <549971@nixpkgs.nixlore.dev>
-References: <549971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nightlight: 0.3.1 -> 1.0.0
+Date: Fri, 07 Aug 2026 08:27:23 +0000
+Message-ID: <550013.merged.1786091243@nixpkgs.nixlore.dev>
+In-Reply-To: <550013@nixpkgs.nixlore.dev>
+References: <550013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549971
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550013
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dfbf87fa46fef6b53d6648ad85b0792f70235fe.
+Merged into master as 6a1f4dcf74d55c4729d76fd13b4e7310c63202bf.
