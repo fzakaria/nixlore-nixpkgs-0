@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] reqable: 3.2.16 -> 3.2.23
-Date: Fri, 07 Aug 2026 02:12:44 +0000
-Message-ID: <549953.closed.1786068764@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 02:12:48 +0000
+Message-ID: <549953.reopened.1786068768@nixpkgs.nixlore.dev>
 In-Reply-To: <549953@nixpkgs.nixlore.dev>
 References: <549953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
