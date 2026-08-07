@@ -1,17 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cni-plugin-flannel: 1.9.1-flannel2 -> 1.9.1-flannel3
-Date: Fri, 07 Aug 2026 17:42:30 +0000
-Message-ID: <549990.r4885234034@nixpkgs.nixlore.dev>
-In-Reply-To: <549990@nixpkgs.nixlore.dev>
-References: <549990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hayabusa-sec: 3.7.0-unstable-2025-12-02 -> 4.0.0
+Date: Fri, 07 Aug 2026 17:42:55 +0000
+Message-ID: <549889.rc3737667079@nixpkgs.nixlore.dev>
+In-Reply-To: <549889.rc3737057344@nixpkgs.nixlore.dev>
+References: <549889@nixpkgs.nixlore.dev> <549889.rc3737057344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549990#pullrequestreview-4885234034
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549889#discussion_r3737667079
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
+> @@ -3,26 +3,25 @@
+>    rustPlatform,
+>    fetchFromGitHub,
+>    makeWrapper,
+> -  unstableGitUpdater,
+> +  gitUpdater,
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Done
