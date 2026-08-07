@@ -1,50 +1,15 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] moltenvk: 1.4.1 -> 1.4.2
-Date: Fri, 07 Aug 2026 14:52:16 +0000
-Message-ID: <550199.patch.f97f3da1e7ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] Merge staging-next into staging
+Date: Fri, 07 Aug 2026 14:52:17 +0000
+Message-ID: <550199.patch.9702a5a1b380@nixpkgs.nixlore.dev>
 In-Reply-To: <550199@nixpkgs.nixlore.dev>
 References: <550199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550199/commits/f97f3da1e7ac8ee8f318569246fbbe9bd9eb84d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550199/commits/9702a5a1b380a2cbd63c06db6316ed793bea8139
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KhronosGroup/MoltenVK/releases/tag/v1.4.2
----
- pkgs/by-name/mo/moltenvk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mo/moltenvk/package.nix b/pkgs/by-name/mo/moltenvk/package.nix
-index d39bb52b35e9..adc664b83fe8 100644
---- a/pkgs/by-name/mo/moltenvk/package.nix
-+++ b/pkgs/by-name/mo/moltenvk/package.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "MoltenVK";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   strictDeps = true;
- 
-@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "KhronosGroup";
-     repo = "MoltenVK";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-7S10p/XrQ/oMXuCnOU6gqnWMGMfP5vhimec1ThxmuIE=";
-+    hash = "sha256-iyYxuWZZfk2W3DW9OX3m77RLk0e8GTTpEV3Th7mIrXY=";
-   };
- 
-   postPatch = ''
-@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
-     while IFS= read -d "" proj; do
-       echo "Updating deployment target to ${stdenv.hostPlatform.darwinMinVersion}: $proj"
-       substituteInPlace "$proj" \
--        --replace-fail 'MACOSX_DEPLOYMENT_TARGET = 11.0' "MACOSX_DEPLOYMENT_TARGET = $MACOSX_DEPLOYMENT_TARGET"
-+        --replace-fail 'MACOSX_DEPLOYMENT_TARGET = 12.0' "MACOSX_DEPLOYMENT_TARGET = $MACOSX_DEPLOYMENT_TARGET"
-     done < <(grep -Z -rl --include=project.pbxproj MACOSX_DEPLOYMENT_TARGET)
- 
-     # Move `mvkGitRevDerived.h` to a stable location
+[nixlore: commit 9702a5a1b380a2cbd63c06db6316ed793bea8139 is a merge and has no patch of its own.]
