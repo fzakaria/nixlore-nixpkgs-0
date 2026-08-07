@@ -1,8 +1,8 @@
 From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.flash-linear-attention: 0.5.1 -> 0.5.2
-Date: Fri, 07 Aug 2026 09:18:02 +0000
-Message-ID: <548719.closed.1786094282@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 09:18:05 +0000
+Message-ID: <548719.reopened.1786094285@nixpkgs.nixlore.dev>
 In-Reply-To: <548719@nixpkgs.nixlore.dev>
 References: <548719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
