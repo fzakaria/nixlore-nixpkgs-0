@@ -1,28 +1,15 @@
-From: "yaaaarn" <yaaaarn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] primage: init at 0.2.0
-Date: Fri, 07 Aug 2026 13:12:51 +0000
-Message-ID: <550172.c5217511734@nixpkgs.nixlore.dev>
-In-Reply-To: <550172@nixpkgs.nixlore.dev>
-References: <550172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 11.22.0 -> 11.22.2
+Date: Fri, 07 Aug 2026 13:12:58 +0000
+Message-ID: <550155.merged.1786108378@nixpkgs.nixlore.dev>
+In-Reply-To: <550155@nixpkgs.nixlore.dev>
+References: <550155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550172#issuecomment-5217511734
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550155
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 550172`
-Commit: `987aa50f1626db768626acb70f493d7f710a4fde`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- primage
-- tests.config-nix-unit
+Merged into master as 10e778e65a4b3f39d490971fedc09a804b9321bb.
