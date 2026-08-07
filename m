@@ -1,25 +1,44 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 1.0.0-beta.18 -> 1.0.0-beta.21
-Date: Fri, 07 Aug 2026 06:35:06 +0000
-Message-ID: <549978.r4880507600@nixpkgs.nixlore.dev>
-In-Reply-To: <549978@nixpkgs.nixlore.dev>
-References: <549978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib25519: update 20241004 -> 20260614
+Date: Fri, 07 Aug 2026 06:40:28 +0000
+Message-ID: <549931.c5213481249@nixpkgs.nixlore.dev>
+In-Reply-To: <549931@nixpkgs.nixlore.dev>
+References: <549931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549978#pullrequestreview-4880507600
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549931#issuecomment-5213481249
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Reviewed the version and source update, the x86_64-linux build, and the seven affected packages reported by `nixpkgs-review`. The source hash matches the current non-yanked crates.io release, and CI is green. LGTM.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-Non-blocking: Upstream does not appear to publish release notes for these beta versions. If you want to add a short summary to the PR body, something like this would cover the main user-visible changes:
+Command: `nixpkgs-review pr 549931`
+Commit: [`936f2899aaf7f4c6ac08df2c0878ee208ff66250`](https://github.com/NixOS/nixpkgs/commit/936f2899aaf7f4c6ac08df2c0878ee208ff66250) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/936f2899aaf7f4c6ac08df2c0878ee208ff66250..pull/549931/head))
+Merge: [`ed8397c9742f97bf9cc5c9c6ab3a54ea84baabda`](https://github.com/NixOS/nixpkgs/commit/ed8397c9742f97bf9cc5c9c6ab3a54ea84baabda)
 
-> Notable changes since beta.18 include JSON output for `status`, improved Nest authentication and push signatures, replacement of `approve` with `http-token`, and replay logging enabled by default for debugging.
+Triggered by @panchoh (471059)
+Logs: https://github.com/panchoh/nixpkgs-review-gha/actions/runs/31154413207/attempts/1
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-Reviewed-by: geri1701 <geri1701@users.noreply.github.com>
+- lib25519
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- lib25519
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
