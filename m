@@ -1,41 +1,42 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] andcli: 2.8.0 -> 2.8.1
-Date: Fri, 07 Aug 2026 14:37:12 +0000
-Message-ID: <550195.patch.2dafc1e0c858@nixpkgs.nixlore.dev>
-In-Reply-To: <550195@nixpkgs.nixlore.dev>
-References: <550195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.31 -> 0.0.32
+Date: Fri, 07 Aug 2026 14:37:15 +0000
+Message-ID: <550192.c5218409811@nixpkgs.nixlore.dev>
+In-Reply-To: <550192@nixpkgs.nixlore.dev>
+References: <550192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550195/commits/2dafc1e0c85885c3308cfe6729f64bab9117cf37
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550192#issuecomment-5218409811
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1f79e952496750d2e03570a5463f020a12dcbc7f)
----
- pkgs/by-name/an/andcli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/andcli/package.nix b/pkgs/by-name/an/andcli/package.nix
-index 0616393fd526..1c819c2fb3fd 100644
---- a/pkgs/by-name/an/andcli/package.nix
-+++ b/pkgs/by-name/an/andcli/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "andcli";
--  version = "2.8.0";
-+  version = "2.8.1";
- 
-   __structuredAttrs = true;
- 
-@@ -19,7 +19,7 @@ buildGoModule (finalAttrs: {
-     owner = "tjblackheart";
-     repo = "andcli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yFYO223RbQ7qOw9dPXgMMTQpA+BzQ+xlT+CfWcQMeqk=";
-+    hash = "sha256-BVF+r8N+/PvARxANlL7nPf23ABbp+O1DNPblMyXroq8=";
-   };
- 
-   vendorHash = "sha256-aFOwfloqFPPMgCufwmDgfM9lDinkFvu4i+BiVUo+Iwk=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 550192`
+Commit: [`5c8f1c499c5e6f0513bdaa2872fd77b4016aba5e`](https://github.com/NixOS/nixpkgs/commit/5c8f1c499c5e6f0513bdaa2872fd77b4016aba5e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c8f1c499c5e6f0513bdaa2872fd77b4016aba5e..pull/550192/head))
+Merge: [`0e85537c25133869c9f357d7a07d87a6c4f6c671`](https://github.com/NixOS/nixpkgs/commit/0e85537c25133869c9f357d7a07d87a6c4f6c671)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/31187565444/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- t3code
+:white_check_mark: 1 package built:
+
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = false)
+:x: 1 package failed to build:
+
+- t3code
+:white_check_mark: 1 package built:
+
+- tests.config-nix-unit
