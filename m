@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] mpvScripts.mpv-osc-tethys: fix version date
-Date: Fri, 07 Aug 2026 01:26:42 +0000
-Message-ID: <550063.patch.7c6e32d9dfbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] gst_all_1.icamerasrc-ipu6epmtl: fix version date
+Date: Fri, 07 Aug 2026 01:26:43 +0000
+Message-ID: <550063.patch.7309744ef64f@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/7c6e32d9dfbd431b0a44d2ef264a034baf9277f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/7309744ef64f2d5554c3eb04a91dfad3863e2e8d
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Zren/mpv-osc-tethys/commit/c4167f88a0e9944738419e90a71f1f80fba39ccb was made at 2024-04-30
+https://github.com/intel/icamerasrc/commit/refs/tags/20251226_1140_191_PTL_PV_IoT was made at 2025-09-26
 ---
- pkgs/by-name/mp/mpv/scripts/mpv-osc-tethys.nix | 2 +-
+ pkgs/development/libraries/gstreamer/icamerasrc/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mp/mpv/scripts/mpv-osc-tethys.nix b/pkgs/by-name/mp/mpv/scripts/mpv-osc-tethys.nix
-index 974a1a7125ad..fdbda1b31204 100644
---- a/pkgs/by-name/mp/mpv/scripts/mpv-osc-tethys.nix
-+++ b/pkgs/by-name/mp/mpv/scripts/mpv-osc-tethys.nix
-@@ -6,7 +6,7 @@
- }:
- buildLua (finalAttrs: {
-   pname = "mpv-osc-tethys";
--  version = "0-unstable-2024-08-19";
-+  version = "0-unstable-2024-04-30";
+diff --git a/pkgs/development/libraries/gstreamer/icamerasrc/default.nix b/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
+index 9bd3f34d49da..e77d5de29790 100644
+--- a/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
++++ b/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
+@@ -13,7 +13,7 @@
  
-   scriptPath = "osc_tethys.lua";
-   extraScriptsToCopy = [ "mpv_thumbnail_script_server.lua" ];
+ stdenv.mkDerivation {
+   pname = "icamerasrc-${ipu6-camera-hal.ipuVersion}";
+-  version = "unstable-2025-12-26";
++  version = "unstable-2025-09-26";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
