@@ -1,119 +1,31 @@
 From: "Julien Moutinho" <julm@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/26] bonfire: fix `deps.nix` formatting
-Date: Fri, 07 Aug 2026 02:46:07 +0000
-Message-ID: <550073.patch.f8d805901686@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/26] bonfire: resolve xla.deps hash mismatch to match ofborg's
+Date: Fri, 07 Aug 2026 02:46:08 +0000
+Message-ID: <550073.patch.73d0dcccec65@nixpkgs.nixlore.dev>
 In-Reply-To: <550073@nixpkgs.nixlore.dev>
 References: <550073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550073/commits/f8d8059016863df7c125e1b8e6bc468a1617b7a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550073/commits/73d0dcccec653ea0472cc4c64139011f7c23a4b0
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bo/bonfire/extensions/ember/deps.nix      | 22 +++++++++----------
- .../bonfire/extensions/open_science/deps.nix  | 22 +++++++++----------
- .../bo/bonfire/extensions/social/deps.nix     | 22 +++++++++----------
- 3 files changed, 33 insertions(+), 33 deletions(-)
+ pkgs/by-name/bo/bonfire/deps/xla/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bo/bonfire/extensions/ember/deps.nix b/pkgs/by-name/bo/bonfire/extensions/ember/deps.nix
-index b19aeace8bf0..7c8c91f55ef8 100644
---- a/pkgs/by-name/bo/bonfire/extensions/ember/deps.nix
-+++ b/pkgs/by-name/bo/bonfire/extensions/ember/deps.nix
-@@ -57,17 +57,17 @@ let
-             (extendedPkgs.makeRustPlatform {
-               inherit (fenix) cargo rustc;
-             }).buildRustPackage
--            {
--              inherit env buildInputs;
--              pname = "${old.beamModuleName}-native";
--              version = old.version;
--              src = nativeDir;
--              cargoLock = {
--                lockFile = "${nativeDir}/Cargo.lock";
--              };
--              nativeBuildInputs = [ extendedPkgs.cmake ] ++ nativeBuildInputs;
--              doCheck = false;
--            }
-+              {
-+                inherit env buildInputs;
-+                pname = "${old.beamModuleName}-native";
-+                version = old.version;
-+                src = nativeDir;
-+                cargoLock = {
-+                  lockFile = "${nativeDir}/Cargo.lock";
-+                };
-+                nativeBuildInputs = [ extendedPkgs.cmake ] ++ nativeBuildInputs;
-+                doCheck = false;
-+              }
-           ).overrideAttrs
-             rustlerPrecompiledOverrides.${old.beamModuleName} or { };
- 
-diff --git a/pkgs/by-name/bo/bonfire/extensions/open_science/deps.nix b/pkgs/by-name/bo/bonfire/extensions/open_science/deps.nix
-index 90599c7edeca..8bc0ac21493b 100644
---- a/pkgs/by-name/bo/bonfire/extensions/open_science/deps.nix
-+++ b/pkgs/by-name/bo/bonfire/extensions/open_science/deps.nix
-@@ -57,17 +57,17 @@ let
-             (extendedPkgs.makeRustPlatform {
-               inherit (fenix) cargo rustc;
-             }).buildRustPackage
--            {
--              inherit env buildInputs;
--              pname = "${old.beamModuleName}-native";
--              version = old.version;
--              src = nativeDir;
--              cargoLock = {
--                lockFile = "${nativeDir}/Cargo.lock";
--              };
--              nativeBuildInputs = [ extendedPkgs.cmake ] ++ nativeBuildInputs;
--              doCheck = false;
--            }
-+              {
-+                inherit env buildInputs;
-+                pname = "${old.beamModuleName}-native";
-+                version = old.version;
-+                src = nativeDir;
-+                cargoLock = {
-+                  lockFile = "${nativeDir}/Cargo.lock";
-+                };
-+                nativeBuildInputs = [ extendedPkgs.cmake ] ++ nativeBuildInputs;
-+                doCheck = false;
-+              }
-           ).overrideAttrs
-             rustlerPrecompiledOverrides.${old.beamModuleName} or { };
- 
-diff --git a/pkgs/by-name/bo/bonfire/extensions/social/deps.nix b/pkgs/by-name/bo/bonfire/extensions/social/deps.nix
-index df39cc11f529..72886d26d64b 100644
---- a/pkgs/by-name/bo/bonfire/extensions/social/deps.nix
-+++ b/pkgs/by-name/bo/bonfire/extensions/social/deps.nix
-@@ -57,17 +57,17 @@ let
-             (extendedPkgs.makeRustPlatform {
-               inherit (fenix) cargo rustc;
-             }).buildRustPackage
--            {
--              inherit env buildInputs;
--              pname = "${old.beamModuleName}-native";
--              version = old.version;
--              src = nativeDir;
--              cargoLock = {
--                lockFile = "${nativeDir}/Cargo.lock";
--              };
--              nativeBuildInputs = [ extendedPkgs.cmake ] ++ nativeBuildInputs;
--              doCheck = false;
--            }
-+              {
-+                inherit env buildInputs;
-+                pname = "${old.beamModuleName}-native";
-+                version = old.version;
-+                src = nativeDir;
-+                cargoLock = {
-+                  lockFile = "${nativeDir}/Cargo.lock";
-+                };
-+                nativeBuildInputs = [ extendedPkgs.cmake ] ++ nativeBuildInputs;
-+                doCheck = false;
-+              }
-           ).overrideAttrs
-             rustlerPrecompiledOverrides.${old.beamModuleName} or { };
- 
+diff --git a/pkgs/by-name/bo/bonfire/deps/xla/default.nix b/pkgs/by-name/bo/bonfire/deps/xla/default.nix
+index 9e123c4b381c..ff193b9c4798 100644
+--- a/pkgs/by-name/bo/bonfire/deps/xla/default.nix
++++ b/pkgs/by-name/bo/bonfire/deps/xla/default.nix
+@@ -71,7 +71,7 @@ buildBazelPackage {
+     sha256 =
+       {
+         # Warning(reproducibility): ofborg's hash, can't reproduce it on makemake.ngi.nixos.org
+-        x86_64-linux = "sha256-tkY+EjmrCHvz/MRLN/uFgcnzarLjSP8mHl7+kdcGkNE=";
++        x86_64-linux = "sha256-4OZp7k6dLyt9APNMzCAkH0t8eDXpik9A9nsXcllRgLU=";
+       }
+       .${stdenv.hostPlatform.system} or (throw "unsupported system: ${stdenv.hostPlatform.system}");
+     inherit (xla.deps)
