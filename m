@@ -1,17 +1,17 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: 2.9.2 -> 2.10.0, update source
-Date: Wed, 05 Aug 2026 16:55:25 +0000
-Message-ID: <537648.c5194745806@nixpkgs.nixlore.dev>
-In-Reply-To: <537648@nixpkgs.nixlore.dev>
-References: <537648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jack-passthrough: 0-unstable-2021-9-25 -> 0-unstable-2021-09-25
+Date: Fri, 07 Aug 2026 00:28:13 +0000
+Message-ID: <537629.r4878966275@nixpkgs.nixlore.dev>
+In-Reply-To: <537629@nixpkgs.nixlore.dev>
+References: <537629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537648#issuecomment-5194745806
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537629#pullrequestreview-4878966275
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems you need to pass path in `--system` as absolute
+Approved.
 
-Thank you, this indeed worked. I will now open the pr as soon as it builds and tag you on it!
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
