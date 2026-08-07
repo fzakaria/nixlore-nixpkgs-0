@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerdns-admin: 0.4.2 -> 0.6.1
-Date: Fri, 07 Aug 2026 08:02:29 +0000
-Message-ID: <549053.c5214224735@nixpkgs.nixlore.dev>
-In-Reply-To: <549053@nixpkgs.nixlore.dev>
-References: <549053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] angie: 1.11.5 -> 1.11.8
+Date: Fri, 07 Aug 2026 08:31:15 +0000
+Message-ID: <548710.c5214618651@nixpkgs.nixlore.dev>
+In-Reply-To: <548710@nixpkgs.nixlore.dev>
+References: <548710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549053#issuecomment-5214224735
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548710#issuecomment-5214618651
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,23 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 549053 --additional-package nixosTests.powerdns-admin`
-Commit: `49df201ee8688480a8cb1f5aac3c8f10cbef6b13`
+Command: `nixpkgs-review pr 548710 --extra-nixpkgs-config '{ allowInsecurePredicate = p: true; }' --package angie.passthru.tests`
+Commit: `235619d36a51850385aeca6cdc30c7aae4a4cd3e`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 3 packages built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 tests built:
-
-- nixosTests.powerdns-admin.mysql
-- nixosTests.powerdns-admin.postgresql
-- nixosTests.powerdns-admin.unix-listener
-
-  :white_check_mark: 1 package built:
-
-- powerdns-admin
+- angie.passthru.tests.angie
+- angie.passthru.tests.angie-api
+- angie.passthru.tests.angie-http3
