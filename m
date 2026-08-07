@@ -1,54 +1,39 @@
-From: "ekhh" <ekhh@users.noreply.github.com>
+From: "EKHH" <90589480+EKHH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texstudio: add wrapGAppsHook
-Date: Fri, 07 Aug 2026 01:50:59 +0000
-Message-ID: <550069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texstudio: add wrapGAppsHook
+Date: Fri, 07 Aug 2026 01:51:00 +0000
+Message-ID: <550069.patch.e5175240911f@nixpkgs.nixlore.dev>
+In-Reply-To: <550069@nixpkgs.nixlore.dev>
+References: <550069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550069/commits/e5175240911fe0c74ca15c2f87cb30803aba80ee
 X-GitHub-Login: ekhh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix crashes when attempting to open any file dialog; see also #111368 for a similar issue.
-
-```bash
-(texstudio:25365): GLib-GIO-ERROR **: 18:38:07.576: Settings schema 'org.gtk.Settings.FileChooser' is not installed
-Aborted                    (core dumped) texstudio
-```
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fix crashes when attempting to open any file dialog (Settings schema 'org.gtk.Settings.FileChooser' is not installed).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550069
-base-commit: 306cff80735fce269ce10905d19036e9d8a79b3b
+ pkgs/by-name/te/texstudio/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/te/texstudio/package.nix b/pkgs/by-name/te/texstudio/package.nix
+index 42a19d66e050..617bf3e8de59 100644
+--- a/pkgs/by-name/te/texstudio/package.nix
++++ b/pkgs/by-name/te/texstudio/package.nix
+@@ -8,6 +8,7 @@
+   qt6Packages,
+   hunspell,
+   zlib,
++  wrapGAppsHook3,
+   pkg-config,
+ }:
+ 
+@@ -25,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
+     qt6.wrapQtAppsHook
++    wrapGAppsHook3
+     pkg-config
+   ];
+   buildInputs = [
