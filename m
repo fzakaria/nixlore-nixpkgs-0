@@ -1,19 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqmi: add doc output
-Date: Wed, 05 Aug 2026 21:42:54 +0000
-Message-ID: <524487.r4869040358@nixpkgs.nixlore.dev>
-In-Reply-To: <524487@nixpkgs.nixlore.dev>
-References: <524487@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.uring:_2.7.0_=E2=86=92_2.15.0;_oc?= =?utf-8?q?amlPackages.eio:_1.3_=E2=86=92_1.4?=
+Date: Fri, 07 Aug 2026 05:48:18 +0000
+Message-ID: <524459.c5212959401@nixpkgs.nixlore.dev>
+In-Reply-To: <524459@nixpkgs.nixlore.dev>
+References: <524459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524487#pullrequestreview-4869040358
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524459#issuecomment-5212959401
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Sounds reasonable to me in this case.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+reping @vbgl @ulrikstrid
