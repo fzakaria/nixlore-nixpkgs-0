@@ -1,15 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyliebherrhomeapi: 0.4.1 -> 0.5.1
-Date: Fri, 07 Aug 2026 15:57:02 +0000
-Message-ID: <548132.c5219232835@nixpkgs.nixlore.dev>
-In-Reply-To: <548132@nixpkgs.nixlore.dev>
-References: <548132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-icon-theme: 20250501 -> 20260801
+Date: Fri, 07 Aug 2026 16:17:59 +0000
+Message-ID: <548112.c5219454346@nixpkgs.nixlore.dev>
+In-Reply-To: <548112@nixpkgs.nixlore.dev>
+References: <548112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548132#issuecomment-5219232835
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548112#issuecomment-5219454346
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient I think we are good to merge now. 2026.8 was merged in https://github.com/NixOS/nixpkgs/pull/549606
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7357
