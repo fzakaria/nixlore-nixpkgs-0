@@ -1,30 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itgmaniaPackages.digital-dance: 1.1.5-unstable-2026-07-28 -> 1.1.5-unstable-2026-08-05
-Date: Fri, 07 Aug 2026 07:03:13 +0000
-Message-ID: <550049.c5213672872@nixpkgs.nixlore.dev>
-In-Reply-To: <550049@nixpkgs.nixlore.dev>
-References: <550049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] motrix-next: 3.9.6 -> 3.9.7
+Date: Fri, 07 Aug 2026 07:05:11 +0000
+Message-ID: <549939.c5213690593@nixpkgs.nixlore.dev>
+In-Reply-To: <549939@nixpkgs.nixlore.dev>
+References: <549939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550049#issuecomment-5213672872
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549939#issuecomment-5213690593
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ungeskriptet wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ungeskriptet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ungeskriptet is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 549939`
+Commit: [`f8f02d41a134cbc346c89217f6e9c11d915208bd`](https://github.com/NixOS/nixpkgs/commit/f8f02d41a134cbc346c89217f6e9c11d915208bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f8f02d41a134cbc346c89217f6e9c11d915208bd..pull/549939/head))
+Merge: [`753473fe5495fe4b5fa2f6f99494c78dd49fe5e2`](https://github.com/NixOS/nixpkgs/commit/753473fe5495fe4b5fa2f6f99494c78dd49fe5e2)
+
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/31155088420/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- motrix-next
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- motrix-next
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- motrix-next
