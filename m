@@ -1,17 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.daft: 0.7.21 -> 0.7.23
-Date: Fri, 07 Aug 2026 20:20:50 +0000
-Message-ID: <550226.r4886294244@nixpkgs.nixlore.dev>
-In-Reply-To: <550226@nixpkgs.nixlore.dev>
-References: <550226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/esphome: convert to new device builder
+Date: Fri, 07 Aug 2026 20:39:32 +0000
+Message-ID: <550245.rc3738631734@nixpkgs.nixlore.dev>
+In-Reply-To: <550245.patch.b318cffd3b33@nixpkgs.nixlore.dev>
+References: <550245@nixpkgs.nixlore.dev> <550245.patch.b318cffd3b33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550226#pullrequestreview-4886294244
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550245#discussion_r3738631734
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/home-automation/esphome.nix b/nixos/modules/services/home-automation/esphome.nix
+> @@ -87,8 +82,8 @@ in
+>          using the {option}`services.esphome.environmentFile` option.
+>        '';
+>        example = {
+> -        USERNAME = "reimu";
+> -        PASSWORD = "gensokyo9";
+> +        ESPHOME_USERNAME = "reimu";
+> +        ESPHOME_PASSWORD = "gensokyo9";
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+That's a horrible example given the description.
