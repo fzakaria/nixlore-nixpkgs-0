@@ -1,15 +1,15 @@
-From: "Bad3r" <Bad3r@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_quarto_1.9.37_=E2=86=92_v1.10.18?=
-Date: Thu, 06 Aug 2026 21:35:35 +0000
-Message-ID: <544275.c5209279198@nixpkgs.nixlore.dev>
-In-Reply-To: <544275@nixpkgs.nixlore.dev>
-References: <544275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basicswap: 0.14.4 -> 0.17.5
+Date: Fri, 07 Aug 2026 06:09:58 +0000
+Message-ID: <544209.c5213166778@nixpkgs.nixlore.dev>
+In-Reply-To: <544209@nixpkgs.nixlore.dev>
+References: <544209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544275#issuecomment-5209279198
-X-GitHub-Login: Bad3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544209#issuecomment-5213166778
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/549623
+Let me requeue (GHA was dead :P)
