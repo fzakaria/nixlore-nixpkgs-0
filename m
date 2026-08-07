@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerva: 1.57.1 -> 1.64.2
-Date: Fri, 07 Aug 2026 19:41:46 +0000
-Message-ID: <550294.patch.e544dd202a0c@nixpkgs.nixlore.dev>
-In-Reply-To: <550294@nixpkgs.nixlore.dev>
-References: <550294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-synapse-unwrapped: 1.157.2 -> 1.158.0
+Date: Fri, 07 Aug 2026 19:41:53 +0000
+Message-ID: <550275.merged.1786131713@nixpkgs.nixlore.dev>
+In-Reply-To: <550275@nixpkgs.nixlore.dev>
+References: <550275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550294/commits/e544dd202a0c47b2b13702afe38325f6841946d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550275
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nerva/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
-index fb7ca097822f..6062dd703e7e 100644
---- a/pkgs/by-name/ne/nerva/package.nix
-+++ b/pkgs/by-name/ne/nerva/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nerva";
--  version = "1.57.1";
-+  version = "1.64.2";
- 
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "nerva";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bkS+PxtqhtSvdh19Op0+prAJwb88mbhX6wRtuht8vrY=";
-+    hash = "sha256-vZ03tcYvo+0s/ix+TCLUm9xAyi22mYXYm/15IYMomtE=";
-   };
- 
-   vendorHash = "sha256-Z0MSD+1/1VzrJ+pz5x0JvxrCxtJe59ckaTqHK/+TVN8=";
+Merged into release-26.05 as 95af79ae17221a34fc1efc30c71a6eac269e1626.
