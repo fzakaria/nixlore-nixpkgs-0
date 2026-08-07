@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] node-core-utils: 6.4.0 -> 7.0.0
-Date: Fri, 07 Aug 2026 22:55:54 +0000
-Message-ID: <550331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] node-core-utils: 6.4.0 -> 7.0.0
+Date: Fri, 07 Aug 2026 22:55:55 +0000
+Message-ID: <550331.patch.e0d08ff32408@nixpkgs.nixlore.dev>
+In-Reply-To: <550331@nixpkgs.nixlore.dev>
+References: <550331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550331/commits/e0d08ff32408f6f207986ca34c15c43fcede4d28
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #550268.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6f9c29cabeae03dc3e1b1fcc70b07c34787215ec)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550331
-base-commit: 47ceab14ca601bbb647bc50861f9a5fdbd9a4fe7
+ pkgs/by-name/no/node-core-utils/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/no/node-core-utils/package.nix b/pkgs/by-name/no/node-core-utils/package.nix
+index c560a5d6bb62..21ff00f26b55 100644
+--- a/pkgs/by-name/no/node-core-utils/package.nix
++++ b/pkgs/by-name/no/node-core-utils/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "node-core-utils";
+-  version = "6.4.0";
++  version = "7.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nodejs";
+     repo = "node-core-utils";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VGl2Tz3oErFXrmnekVAGMSYiCn4sFuTWlzn5EWvKbcw=";
++    hash = "sha256-cnnzFa8RK7HSuOcbW1Cwz+gQ1+jbcOYD844F2hXlSBI=";
+   };
+ 
+-  npmDepsHash = "sha256-NQSWOALsSfv2rjQW3gQDIYw28zDETRxKYaqHMPgUqew=";
++  npmDepsHash = "sha256-K6wY8NmzrE/uCyK/EAc8oAiO/0jmYYHhgcIO37AANO0=";
+ 
+   dontNpmBuild = true;
+   dontNpmPrune = true;
