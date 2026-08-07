@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] toxvpn: fix version date
-Date: Fri, 07 Aug 2026 01:26:27 +0000
-Message-ID: <550063.patch.e788986ce904@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] ropr: fix version date
+Date: Fri, 07 Aug 2026 01:26:28 +0000
+Message-ID: <550063.patch.bd46ae2f820b@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/e788986ce9042a84611cfe0f05055eb027fcb5dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/bd46ae2f820b8f594611d13daf7f42629b46312e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cleverca22/toxvpn/commit/c727451eb871b43855b825ff93dc48fa0d3320b6 was made at 2023-10-28
+https://github.com/Ben-Lichtman/ropr/commit/ec3eb2d91d9b4a940a8013a079ead47d7eab6dac was made at 2024-10-06
 ---
- pkgs/by-name/to/toxvpn/package.nix | 2 +-
+ pkgs/by-name/ro/ropr/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/to/toxvpn/package.nix b/pkgs/by-name/to/toxvpn/package.nix
-index 922f55df6d12..6a361ec2e859 100644
---- a/pkgs/by-name/to/toxvpn/package.nix
-+++ b/pkgs/by-name/to/toxvpn/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation {
-   pname = "toxvpn";
--  version = "0-unstable-2024-08-21";
-+  version = "0-unstable-2023-10-28";
+diff --git a/pkgs/by-name/ro/ropr/package.nix b/pkgs/by-name/ro/ropr/package.nix
+index 5fc76d4336ee..6afaa8227850 100644
+--- a/pkgs/by-name/ro/ropr/package.nix
++++ b/pkgs/by-name/ro/ropr/package.nix
+@@ -7,7 +7,7 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ropr";
+-  version = "0.2.26-unstable-2025-07-20";
++  version = "0.2.26-unstable-2024-10-06";
  
    src = fetchFromGitHub {
-     owner = "cleverca22";
+     owner = "Ben-Lichtman";
