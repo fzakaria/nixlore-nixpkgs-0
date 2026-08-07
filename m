@@ -1,40 +1,15 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Fri, 07 Aug 2026 17:07:12 +0000
-Message-ID: <550242.patch.0667c55d2f50@nixpkgs.nixlore.dev>
-In-Reply-To: <550242@nixpkgs.nixlore.dev>
-References: <550242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _cuda.lib.allowUnfreeCudaPredicate: handle compound licenses
+Date: Fri, 07 Aug 2026 17:08:30 +0000
+Message-ID: <550208.c5219928555@nixpkgs.nixlore.dev>
+In-Reply-To: <550208@nixpkgs.nixlore.dev>
+References: <550208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550242/commits/0667c55d2f50a9665e116393d16d01a157aa6c87
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550208#issuecomment-5219928555
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 67e5762f4981..22aff675525a 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -5999,7 +5999,8 @@
-       ];
-     "scorpiontrack" =
-       ps: with ps; [
--      ]; # missing inputs: pyscorpiontrack
-+        pyscorpiontrack
-+      ];
-     "scrape" =
-       ps: with ps; [
-         beautifulsoup4
-@@ -8835,6 +8836,7 @@
-     "scene"
-     "schedule"
-     "schlage"
-+    "scorpiontrack"
-     "scrape"
-     "screenlogic"
-     "script"
+Okay, ~~what fresh hell is this~~ where are licenses formally defined because that looks suspiciously like another EDSL? I know that there’s a check-meta — does it handle licenses? What is the canonical format? I want to avoid growing a predicate into a SAT solver and am much more concerned now than I was with my previous understanding of how the licenses are laid out.
