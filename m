@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hyprlandPlugins.*: fix builds and update scripts
-Date: Fri, 07 Aug 2026 13:29:39 +0000
-Message-ID: <542385.c5217676092@nixpkgs.nixlore.dev>
-In-Reply-To: <542385@nixpkgs.nixlore.dev>
-References: <542385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: use timedelta for timeouts and durations
+Date: Fri, 07 Aug 2026 13:55:10 +0000
+Message-ID: <542374.c5217949310@nixpkgs.nixlore.dev>
+In-Reply-To: <542374@nixpkgs.nixlore.dev>
+References: <542374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542385#issuecomment-5217676092
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542374#issuecomment-5217949310
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+@jtrrll I pushed another commit to your branch, I found an issue with how I propoesd to do deprecations, `machine.sleep(10)` was brokne before.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-542385-to-release-26.05 origin/release-26.05
-cd .worktree/backport-542385-to-release-26.05
-git switch --create backport-542385-to-release-26.05
-git cherry-pick -x 78ae46a39de9db847d91b1f712ed37b2b7ba70a8 13fce961007acb49aaadc70fb8255b6dcc3532ac b8d7e28d7aab2d5a71a9879c556f9fdf52d21abf 7a9c1e3ccc135a3a8570a65dc6f1fcff2ed5becb
-```
+Last commit should fix all cases. Please take a look, then I'd say it's good to go.
