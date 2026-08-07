@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] gdk-pixbuf: 2.44.6 -> 2.44.7
-Date: Fri, 07 Aug 2026 07:39:26 +0000
-Message-ID: <549703.c5214000304@nixpkgs.nixlore.dev>
-In-Reply-To: <549703@nixpkgs.nixlore.dev>
-References: <549703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] glib: 2.88.1 -> 2.88.3
+Date: Fri, 07 Aug 2026 07:39:27 +0000
+Message-ID: <549707.c5214000455@nixpkgs.nixlore.dev>
+In-Reply-To: <549707@nixpkgs.nixlore.dev>
+References: <549707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549703#issuecomment-5214000304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549707#issuecomment-5214000455
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
