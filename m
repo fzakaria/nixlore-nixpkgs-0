@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rufin: 0.12.0 -> 0.12.5
+Subject: Re: [PATCH 0/1] tideways-cli: 1.2.20 -> 1.3.0
 Date: Fri, 07 Aug 2026 05:39:03 +0000
-Message-ID: <550080.c5212875159@nixpkgs.nixlore.dev>
-In-Reply-To: <550080@nixpkgs.nixlore.dev>
-References: <550080@nixpkgs.nixlore.dev>
+Message-ID: <550082.c5212875266@nixpkgs.nixlore.dev>
+In-Reply-To: <550082@nixpkgs.nixlore.dev>
+References: <550082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550080#issuecomment-5212875159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550082#issuecomment-5212875266
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@screwys wants to merge this PR.
+@shyim wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: screwys is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: screwys is a maintainer of all touched packages on the master branch.
+- :white_check_mark: shyim is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: shyim is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
