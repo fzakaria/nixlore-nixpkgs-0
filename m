@@ -1,27 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hayabusa-sec: 3.7.0-unstable-2025-12-02 -> 4.0.0
-Date: Fri, 07 Aug 2026 16:00:25 +0000
-Message-ID: <549889.rc3737067031@nixpkgs.nixlore.dev>
-In-Reply-To: <549889.patch.29664ad739af@nixpkgs.nixlore.dev>
-References: <549889@nixpkgs.nixlore.dev> <549889.patch.29664ad739af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mediaharbor: init at 2.1.0
+Date: Fri, 07 Aug 2026 16:01:00 +0000
+Message-ID: <550041.c5219273703@nixpkgs.nixlore.dev>
+In-Reply-To: <550041@nixpkgs.nixlore.dev>
+References: <550041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549889#discussion_r3737067031
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550041#issuecomment-5219273703
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
-> @@ -49,15 +44,17 @@ rustPlatform.buildRustPackage {
-> [...]
->  
-> -  passthru.updateScript = unstableGitUpdater { };
-> +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
->  
->    meta = {
->      description = "Sigma-based threat hunting and fast forensics timeline generator for Windows event logs";
->      homepage = "https://github.com/Yamato-Security/hayabusa";
-> +    changelog = "https://github.com/Yamato-Security/hayabusa/releases/tag/v${finalAttrs.version}";
-
-Adding the changelog, again, separate commit
+Building it myself, yes `cargo-tauri` is used upstream and it must be used in this derivation. Otherwise some dependencies are not properly propagated (gstreamer primarily)
