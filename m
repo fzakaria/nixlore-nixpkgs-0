@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.83.1 -> 0.83.2
-Date: Fri, 07 Aug 2026 01:55:46 +0000
-Message-ID: <550006.reopened.1786067746@nixpkgs.nixlore.dev>
-In-Reply-To: <550006@nixpkgs.nixlore.dev>
-References: <550006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezor-suite: 26.7.2 -> 26.7.4
+Date: Fri, 07 Aug 2026 01:55:55 +0000
+Message-ID: <550001.closed.1786067755@nixpkgs.nixlore.dev>
+In-Reply-To: <550001@nixpkgs.nixlore.dev>
+References: <550001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550001
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
