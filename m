@@ -1,33 +1,61 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "pakhrom" <pakhrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linux_5_10: 5.10.263 -> 5.10.264
-Date: Fri, 07 Aug 2026 06:39:52 +0000
-Message-ID: <550100.patch.e076c1248f64@nixpkgs.nixlore.dev>
-In-Reply-To: <550100@nixpkgs.nixlore.dev>
-References: <550100@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_superhtml_0.6.2_=E2=86=92_0.7.0?=
+Date: Fri, 07 Aug 2026 06:40:35 +0000
+Message-ID: <550101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550100/commits/e076c1248f64b7871379a12e206fdf747bc4a0cf
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550101
+X-GitHub-Login: pakhrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 9e30a40817a1..17e4187965c2 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.263",
--        "hash": "sha256:19kx9i76vag49ch7w4lkah304mv6hb55p87qpx3cgdmaczrkhcy9",
-+        "version": "5.10.264",
-+        "hash": "sha256:17j8bdqsq6n0zl5a59chiapxpn7yapqvihqq37414dbq6bn54xgj",
-         "lts": true
-     },
-     "6.6": {
+- Unstable (26.11)
+
+### Package name
+
+superhtml
+
+### Upstream version
+
+0.7.0
+
+### Nixpkgs version
+
+0.6.2
+
+### Changelog
+
+https://github.com/kristoff-it/superhtml/releases/tag/v0.7.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@petertriho 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/550101
