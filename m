@@ -1,48 +1,30 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: 0.2.45 -> 0.2.52
-Date: Fri, 07 Aug 2026 16:54:10 +0000
-Message-ID: <550218.r4884894263@nixpkgs.nixlore.dev>
-In-Reply-To: <550218@nixpkgs.nixlore.dev>
-References: <550218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amneziawg-tools: 3.0.20260730 -> 3.0.20260805
+Date: Fri, 07 Aug 2026 16:56:36 +0000
+Message-ID: <550177.c5219819882@nixpkgs.nixlore.dev>
+In-Reply-To: <550177@nixpkgs.nixlore.dev>
+References: <550177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550218#pullrequestreview-4884894263
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550177#issuecomment-5219819882
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@AveryanAlex wants to merge this PR.
 
-## `nixpkgs-review` result
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: AveryanAlex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: AveryanAlex is a maintainer of all touched packages on the master branch.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 550218`
-Commit: `4d46573d1db542e78969c724d99b122cf61fe772`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- rumdl
-- tests.config-nix-unit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- rumdl
-- tests.config-nix-unit
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- rumdl
-- tests.config-nix-unit
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
