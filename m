@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-cdk-cli: 2.1134.0 -> 2.1135.0
-Date: Fri, 07 Aug 2026 15:00:50 +0000
-Message-ID: <549389.merged.1786114850@nixpkgs.nixlore.dev>
-In-Reply-To: <549389@nixpkgs.nixlore.dev>
-References: <549389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.clingo: 5.8.0 -> 5.8.1
+Date: Fri, 07 Aug 2026 15:29:30 +0000
+Message-ID: <549516.closed.1786116570@nixpkgs.nixlore.dev>
+In-Reply-To: <549516@nixpkgs.nixlore.dev>
+References: <549516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549389
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549516
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23313a806fd38a8df5da0415f2ff0e18b21c29c6.
+Closed without merging.
