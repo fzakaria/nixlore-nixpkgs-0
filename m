@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.roadtx: 1.22.0 -> 1.22.1
-Date: Fri, 07 Aug 2026 10:03:15 +0000
-Message-ID: <549929.r4881855755@nixpkgs.nixlore.dev>
-In-Reply-To: <549929@nixpkgs.nixlore.dev>
-References: <549929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hier-config: 3.6.2 -> 4.0.0b1
+Date: Fri, 07 Aug 2026 10:03:41 +0000
+Message-ID: <549904.r4881859373@nixpkgs.nixlore.dev>
+In-Reply-To: <549904@nixpkgs.nixlore.dev>
+References: <549904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549929#pullrequestreview-4881855755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549904#pullrequestreview-4881859373
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
