@@ -1,40 +1,51 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-vpn(linux): 4.16.5 -> 4.17.1
-Date: Fri, 07 Aug 2026 20:59:09 +0000
-Message-ID: <550307.patch.0abad1a9acbe@nixpkgs.nixlore.dev>
-In-Reply-To: <550307@nixpkgs.nixlore.dev>
-References: <550307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] home-assistant: 2026.8.0 -> 2026.8.1
+Date: Fri, 07 Aug 2026 20:59:27 +0000
+Message-ID: <550308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550307/commits/0abad1a9acbe64021670c69f815ea30c57ea1333
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550308
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #550248
----
- pkgs/by-name/pr/proton-vpn/linux.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/home-assistant/core/compare/2026.8.0...2026.8.1
 
-diff --git a/pkgs/by-name/pr/proton-vpn/linux.nix b/pkgs/by-name/pr/proton-vpn/linux.nix
-index 15e9bea8e78d..7ef2b6390f69 100644
---- a/pkgs/by-name/pr/proton-vpn/linux.nix
-+++ b/pkgs/by-name/pr/proton-vpn/linux.nix
-@@ -14,14 +14,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "proton-vpn";
--  version = "4.16.5";
-+  version = "4.17.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "proton-vpn-gtk-app";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wClBUF5bz+bVt9w7LQGfU3mKnEtgax8GXnGNyH2/obU=";
-+    hash = "sha256-8TAiGvl7Myw69dBZetRxdoK9BA86DTE5JXwMWxYcd88=";
-   };
- 
-   nativeBuildInputs = [
+Changelog: https://github.com/home-assistant/core/releases/tag/2026.8.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550308
+base-commit: a1cc58a6e0d2b54da15eaeeca726e09ead1123a5
