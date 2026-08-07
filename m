@@ -1,42 +1,38 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.unidiff: 0.7.5 -> 1.0.0
-Date: Fri, 07 Aug 2026 14:51:39 +0000
-Message-ID: <550199.patch.154b6af46866@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] simdjson: 4.6.4 -> 4.6.5
+Date: Fri, 07 Aug 2026 14:51:40 +0000
+Message-ID: <550199.patch.19aff0b47dc7@nixpkgs.nixlore.dev>
 In-Reply-To: <550199@nixpkgs.nixlore.dev>
 References: <550199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550199/commits/154b6af468667d7f84b4b465180f68b4cc441c63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550199/commits/19aff0b47dc7f35d7a520c9455a2363a98d4556d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/matiasb/python-unidiff/raw/v1.0.0/HISTORY
-https://github.com/matiasb/python-unidiff/releases/tag/v1.0.0
-
-they migrated to pyproject.toml, but no change is needed on our end ^^
 ---
- pkgs/development/python-modules/unidiff/default.nix | 4 ++--
+ pkgs/by-name/si/simdjson/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unidiff/default.nix b/pkgs/development/python-modules/unidiff/default.nix
-index f3babe48eb5c..f70534eed63f 100644
---- a/pkgs/development/python-modules/unidiff/default.nix
-+++ b/pkgs/development/python-modules/unidiff/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/by-name/si/simdjson/package.nix b/pkgs/by-name/si/simdjson/package.nix
+index 3cb507297c47..3c6396b93ade 100644
+--- a/pkgs/by-name/si/simdjson/package.nix
++++ b/pkgs/by-name/si/simdjson/package.nix
+@@ -7,13 +7,13 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "unidiff";
--  version = "0.7.5";
-+  version = "1.0.0";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "simdjson";
+-  version = "4.6.4";
++  version = "4.6.5";
  
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    sha256 = "2e5f0162052248946b9f0970a40e9e124236bf86c82b70821143a6fc1dea2574";
-+    sha256 = "sha256-Xl1c+rLcmL6Bm3R0erfZ9a+GlTaeyHELk/mrDwrmpEk=";
+   src = fetchFromGitHub {
+     owner = "simdjson";
+     repo = "simdjson";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8oQzsR7DSaNTN9su1uI9tRQ9HvOwXShPwSrnQj8+lGM=";
++    hash = "sha256-mN8k98+vqhehDvTXoP1wB/V25oKnGQYCVXrvh/rVssw=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ cmake ];
