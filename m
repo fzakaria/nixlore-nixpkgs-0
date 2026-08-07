@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AnnoyingRain5" <AnnoyingRain5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.victron-mqtt: 2026.7.6 -> 2026.8.0
-Date: Fri, 07 Aug 2026 05:27:41 +0000
-Message-ID: <550091.merged.1786080461@nixpkgs.nixlore.dev>
-In-Reply-To: <550091@nixpkgs.nixlore.dev>
-References: <550091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mposplit: init at v0.1
+Date: Fri, 07 Aug 2026 05:31:40 +0000
+Message-ID: <550088.c5212825266@nixpkgs.nixlore.dev>
+In-Reply-To: <550088@nixpkgs.nixlore.dev>
+References: <550088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550091
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550088#issuecomment-5212825266
+X-GitHub-Login: AnnoyingRain5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2b98bc3f1c88dcab5c754e6f2568b76cab73e34.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550088`
+Commit: `ff25cbc7e0c8cf7eb75b6faf016a86267663c8b7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mposplit
