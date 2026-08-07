@@ -1,47 +1,155 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-manager: init at 0.2.1
-Date: Fri, 07 Aug 2026 09:13:46 +0000
-Message-ID: <550126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-manager: init at 0.2.1
+Date: Fri, 07 Aug 2026 09:13:47 +0000
+Message-ID: <550126.patch.9e1d622e0e76@nixpkgs.nixlore.dev>
+In-Reply-To: <550126@nixpkgs.nixlore.dev>
+References: <550126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550126/commits/9e1d622e0e762595031dddc3469e49fedc775fb6
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: opencode Big Pickle
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550126
-base-commit: 1f5a62ea007185cc75f0596668d6824a052f06ed
+ pkgs/by-name/ma/mautrix-manager/package.nix | 129 ++++++++++++++++++++
+ 1 file changed, 129 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mautrix-manager/package.nix
+
+diff --git a/pkgs/by-name/ma/mautrix-manager/package.nix b/pkgs/by-name/ma/mautrix-manager/package.nix
+new file mode 100644
+index 000000000000..0e73c20d2645
+--- /dev/null
++++ b/pkgs/by-name/ma/mautrix-manager/package.nix
+@@ -0,0 +1,129 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  makeDesktopItem,
++  copyDesktopItems,
++  makeWrapper,
++  nix-update-script,
++  electron,
++  nodejs,
++  gitMinimal,
++  zip,
++  openssl,
++  dbus,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "mautrix-manager";
++  version = "0.2.1";
++
++  __structuredAttrs = true;
++
++  inherit nodejs;
++
++  src = fetchFromGitHub {
++    owner = "mautrix";
++    repo = "manager";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-B+HhA+0XR+UWbVYTbH7QzPG+nzhDAXlc4AuspB2sYiI=";
++  };
++
++  npmDepsHash = "sha256-sGvpBx0JiY8tv43hoABRtdamdFNm1C1JFWBLYlV9UNw=";
++
++  nativeBuildInputs = [
++    makeWrapper
++    copyDesktopItems
++    gitMinimal # Used by electron-forge
++    zip
++  ];
++
++  env = {
++    # The npm `electron` dependency tries to download its own binary, which we
++    # don't need as we run against the Nixpkgs-packaged Electron instead.
++    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++    # Prevent electron-forge's fancy UI from spamming the build logs.
++    CI = "1";
++  };
++
++  # The npm cache from prefetch-npm-deps is root-owned, make it writable.
++  makeCacheWritable = true;
++
++  npmBuildScript = "package";
++
++  postConfigure = ''
++    # override the electron version detected by electron-forge
++    substituteInPlace node_modules/@electron-forge/core-utils/dist/electron-version.js \
++      --replace-fail "return version" "return '${electron.version}'"
++
++    # tell electron-packager to look for Electron zips in a local dir
++    # instead of downloading them from the internet
++    substituteInPlace node_modules/@electron/packager/dist/packager.js \
++      --replace-fail 'await this.getElectronZipPath(downloadOpts)' '"electron.zip"'
++  '';
++
++  preBuild = ''
++    # create the electron archive to be used by electron-packager
++    cp -r ${electron.dist} electron-dist
++    chmod -R u+w electron-dist
++
++    pushd electron-dist
++    zip -0Xqr ../electron.zip .
++    popd
++
++    rm -r electron-dist
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    # the output of electron-forge is here
++    build_dir=$(find out -maxdepth 1 -mindepth 1 -type d | head -n1)
++
++    appdir=$out/share/mautrix-manager
++    mkdir -p $appdir
++    cp -r $build_dir/resources/* $appdir/
++
++    install -Dm644 icon.png $out/share/icons/hicolor/256x256/apps/mautrix-manager.png
++
++    # The @beeper/webauthn-authenticator native module needs libssl/libcrypto/
++    # libdbus at runtime, which Electron does not expose to dlopen'd modules.
++    makeWrapper ${lib.getExe electron} $out/bin/mautrix-manager \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          openssl
++          dbus
++        ]
++      } \
++      --add-flags $appdir/app.asar \
++      --add-flags "''${NIXOS_OZONE_WL:+''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "mautrix-manager";
++      desktopName = "mautrix-manager";
++      comment = finalAttrs.meta.description;
++      exec = "mautrix-manager %U";
++      icon = "mautrix-manager";
++      startupNotify = true;
++      categories = [
++        "Network"
++        "Chat"
++      ];
++      mimeTypes = [ "x-scheme-handler/mautrix-manager" ];
++    })
++  ];
++
++  meta = {
++    description = "Electron app to help with logging into mautrix bridges";
++    homepage = "https://github.com/mautrix/manager";
++    changelog = "https://github.com/mautrix/manager/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [ eymeric ];
++    mainProgram = "mautrix-manager";
++    inherit (electron.meta) platforms;
++  };
++})
