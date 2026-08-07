@@ -1,15 +1,17 @@
-From: "pmarreck" <pmarreck@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compiler-rt: fix MinGW atomic runtime bootstrap
-Date: Thu, 06 Aug 2026 19:00:45 +0000
-Message-ID: <539430.c5208395337@nixpkgs.nixlore.dev>
-In-Reply-To: <539430@nixpkgs.nixlore.dev>
-References: <539430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-se: 0.1.4 -> 0.2.1
+Date: Fri, 07 Aug 2026 05:17:49 +0000
+Message-ID: <539100.r4880154175@nixpkgs.nixlore.dev>
+In-Reply-To: <539100@nixpkgs.nixlore.dev>
+References: <539100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539430#issuecomment-5208395337
-X-GitHub-Login: pmarreck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539100#pullrequestreview-4880154175
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will review when I get a chance, asap
+Approved.
+
+Reviewed-by: booxter <booxter@users.noreply.github.com>
