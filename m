@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordic: Revert removal and remove GTK2
-Date: Fri, 07 Aug 2026 13:24:40 +0000
-Message-ID: <548486.c5217625486@nixpkgs.nixlore.dev>
-In-Reply-To: <548486@nixpkgs.nixlore.dev>
-References: <548486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yarn-zpm: 6.0.0-rc.18 -> 6.0.0-rc.19, add simple package test
+Date: Fri, 07 Aug 2026 14:18:02 +0000
+Message-ID: <548398.merged.1786112282@nixpkgs.nixlore.dev>
+In-Reply-To: <548398@nixpkgs.nixlore.dev>
+References: <548398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548486#issuecomment-5217625486
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548398
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3219
+Merged into master as 8844ad047c3df675a034313c2cfd939bb4f4b5d2.
