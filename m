@@ -1,15 +1,15 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_580: add missing 580 top-level entry
-Date: Fri, 07 Aug 2026 12:31:08 +0000
-Message-ID: <505263.c5217081121@nixpkgs.nixlore.dev>
-In-Reply-To: <505263@nixpkgs.nixlore.dev>
-References: <505263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] gz-sim: init Gazebo robotics simulator ecosystem
+Date: Fri, 07 Aug 2026 15:10:04 +0000
+Message-ID: <505237.c5218749510@nixpkgs.nixlore.dev>
+In-Reply-To: <505237@nixpkgs.nixlore.dev>
+References: <505237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505263#issuecomment-5217081121
-X-GitHub-Login: bddvlpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237#issuecomment-5218749510
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update on this? I'd be more than happy to gravitate towards just `nvidiaPackages.*` but leaving the old definitions here would be very confusing.
+Has merge conflict
