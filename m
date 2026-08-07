@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] syzkaller: fix version date
-Date: Fri, 07 Aug 2026 01:26:13 +0000
-Message-ID: <550063.patch.1203228c0c5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] remarkable-mouse: fix version date
+Date: Fri, 07 Aug 2026 01:26:14 +0000
+Message-ID: <550063.patch.40d1f51509bf@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/1203228c0c5c29c86df93cd3be2bb59fd1a603a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/40d1f51509bfefbe8cd91620c0cd9a165209568b
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/google/syzkaller/commit/67d7ec0a69193b2acbb8cdb5109d5505a9128ac5 was made at 2025-01-09
+https://github.com/Evidlo/remarkable_mouse/commit/05142ef37a8b3f9e350156a14c2dec6844ed0ea8 was made at 2025-02-23
 ---
- pkgs/by-name/sy/syzkaller/package.nix | 2 +-
+ pkgs/by-name/re/remarkable-mouse/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sy/syzkaller/package.nix b/pkgs/by-name/sy/syzkaller/package.nix
-index 278d68fd7b04..530708edf4b0 100644
---- a/pkgs/by-name/sy/syzkaller/package.nix
-+++ b/pkgs/by-name/sy/syzkaller/package.nix
-@@ -18,7 +18,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "syzkaller";
--  version = "0-unstable-2024-01-09";
-+  version = "0-unstable-2025-01-09";
+diff --git a/pkgs/by-name/re/remarkable-mouse/package.nix b/pkgs/by-name/re/remarkable-mouse/package.nix
+index f446cac8c610..c9c95cc6be1a 100644
+--- a/pkgs/by-name/re/remarkable-mouse/package.nix
++++ b/pkgs/by-name/re/remarkable-mouse/package.nix
+@@ -6,7 +6,7 @@
+ 
+ python3Packages.buildPythonApplication {
+   pname = "remarkable-mouse";
+-  version = "unstable-2024-02-23";
++  version = "unstable-2025-02-23";
  
    src = fetchFromGitHub {
-     owner = "google";
+     owner = "Evidlo";
