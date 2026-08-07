@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python3Packages.pytrydan: 1.0.4 -> 1.0.5
-Date: Fri, 07 Aug 2026 20:59:31 +0000
-Message-ID: <550308.patch.d03ca34df8d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python3Packages.solaredge-web: 0.3.0 -> 0.3.1
+Date: Fri, 07 Aug 2026 20:59:32 +0000
+Message-ID: <550308.patch.ea6abbe51eec@nixpkgs.nixlore.dev>
 In-Reply-To: <550308@nixpkgs.nixlore.dev>
 References: <550308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550308/commits/d03ca34df8d10cbecedb8f5bc1ec2a70f6e2af71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550308/commits/ea6abbe51eec9be0eb1c50390426988dbec1b35a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dgomes/pytrydan/compare/v1.0.4...v1.0.5
+Diff: https://github.com/Solarlibs/solaredge-web/compare/v0.3.0...v0.3.1
 
-Changelog: https://github.com/dgomes/pytrydan/blob/v1.0.5/CHANGELOG.md
+Changelog: https://github.com/Solarlibs/solaredge-web/releases/tag/v0.3.1
 ---
- pkgs/development/python-modules/pytrydan/default.nix | 4 ++--
+ pkgs/development/python-modules/solaredge-web/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytrydan/default.nix b/pkgs/development/python-modules/pytrydan/default.nix
-index 2d4f50ef776a..0bf5c31af538 100644
---- a/pkgs/development/python-modules/pytrydan/default.nix
-+++ b/pkgs/development/python-modules/pytrydan/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/solaredge-web/default.nix b/pkgs/development/python-modules/solaredge-web/default.nix
+index 96451018d3f1..397521b6a0cc 100644
+--- a/pkgs/development/python-modules/solaredge-web/default.nix
++++ b/pkgs/development/python-modules/solaredge-web/default.nix
+@@ -10,14 +10,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "pytrydan";
--  version = "1.0.4";
-+  version = "1.0.5";
+ buildPythonPackage rec {
+   pname = "solaredge-web";
+-  version = "0.3.0";
++  version = "0.3.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "dgomes";
-     repo = "pytrydan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4+bTRdU8XSxs9Lnh2tSp5i9px+2F80PnnULHYJVeEfE=";
-+    hash = "sha256-sWGY7mfHJ+j2C8WAQYXD+cas+0gmsaRrt6PeetWWKV0=";
+     owner = "Solarlibs";
+     repo = "solaredge-web";
+     tag = "v${version}";
+-    hash = "sha256-ptvONjdNBgdFWgxV2cRyfpa3rdvHjgTndhbmDzOfUZA=";
++    hash = "sha256-nhsY1/9ohT4CNLbDymNxSHex9AgeyZg+/Qka+L7vF3U=";
    };
  
-   pythonRelaxDeps = [ "tenacity" ];
+   build-system = [ setuptools ];
