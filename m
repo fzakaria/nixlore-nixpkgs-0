@@ -1,42 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.solaredge-web: 0.3.0 -> 0.3.1
-Date: Fri, 07 Aug 2026 20:59:32 +0000
-Message-ID: <550308.patch.ea6abbe51eec@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] home-assistant.frontend: 20260729.5 -> 20260729.6
+Date: Fri, 07 Aug 2026 20:59:33 +0000
+Message-ID: <550308.patch.ff4d346c57be@nixpkgs.nixlore.dev>
 In-Reply-To: <550308@nixpkgs.nixlore.dev>
 References: <550308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550308/commits/ea6abbe51eec9be0eb1c50390426988dbec1b35a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550308/commits/ff4d346c57beb3ce6a30594be7d277cb429529e8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Solarlibs/solaredge-web/compare/v0.3.0...v0.3.1
-
-Changelog: https://github.com/Solarlibs/solaredge-web/releases/tag/v0.3.1
+Changelog: https://github.com/home-assistant/frontend/releases/tag/20260729.6
 ---
- pkgs/development/python-modules/solaredge-web/default.nix | 4 ++--
+ pkgs/servers/home-assistant/frontend.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/solaredge-web/default.nix b/pkgs/development/python-modules/solaredge-web/default.nix
-index 96451018d3f1..397521b6a0cc 100644
---- a/pkgs/development/python-modules/solaredge-web/default.nix
-+++ b/pkgs/development/python-modules/solaredge-web/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
+index c1c264d89869..87b4c769a301 100644
+--- a/pkgs/servers/home-assistant/frontend.nix
++++ b/pkgs/servers/home-assistant/frontend.nix
+@@ -8,7 +8,7 @@ buildPythonPackage (finalAttrs: {
+   # the frontend version corresponding to a specific home-assistant version can be found here
+   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
+   pname = "home-assistant-frontend";
+-  version = "20260729.5";
++  version = "20260729.6";
+   format = "wheel";
  
- buildPythonPackage rec {
-   pname = "solaredge-web";
--  version = "0.3.0";
-+  version = "0.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Solarlibs";
-     repo = "solaredge-web";
-     tag = "v${version}";
--    hash = "sha256-ptvONjdNBgdFWgxV2cRyfpa3rdvHjgTndhbmDzOfUZA=";
-+    hash = "sha256-nhsY1/9ohT4CNLbDymNxSHex9AgeyZg+/Qka+L7vF3U=";
+   src = fetchPypi {
+@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
+     pname = "home_assistant_frontend";
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-LbFQ2MzXATsrswcRaigy3FSdys61uWnim42Aa6ilbtY=";
++    hash = "sha256-oBNTaN4rp1G/3gZ95PXYXYmBfj7aTiC17E6Rt+0911U=";
    };
  
-   build-system = [ setuptools ];
+   # there is nothing to strip in this package
