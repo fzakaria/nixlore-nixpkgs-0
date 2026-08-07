@@ -1,47 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flash-linear-attention: 0.5.1 -> 0.5.2
-Date: Fri, 07 Aug 2026 09:41:11 +0000
-Message-ID: <548719.c5215424856@nixpkgs.nixlore.dev>
-In-Reply-To: <548719@nixpkgs.nixlore.dev>
-References: <548719@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation: process for dropping package that is a frequently-used dependency
+Date: Fri, 07 Aug 2026 09:54:20 +0000
+Message-ID: <548704.c5215542808@nixpkgs.nixlore.dev>
+In-Reply-To: <548704@nixpkgs.nixlore.dev>
+References: <548704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548719#issuecomment-5215424856
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548704#issuecomment-5215542808
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+We had a whole RFC about this. We had a `meta.problems` field for this. We have `aliases.nix`. We have tracking issues open for two years or more. We have pinned issues. Fact of the matter is, half the tools we have are useless or stuck unfinished (e.g. https://github.com/NixOS/nixpkgs/issues/523712), and the other half of the tools is actively being used and people *still* complain about removals. The solution here isn't more tools or docs, but finishing what was already drafted for this particular issue. And in the meantime, *not* removing crusty garbage must not be the solution.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
-
-Command: `nixpkgs-review pr 548719`
-Commit: [`7941f6ffba4c47e4ae3761d621ebe7efc67988c2`](https://github.com/NixOS/nixpkgs/commit/7941f6ffba4c47e4ae3761d621ebe7efc67988c2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7941f6ffba4c47e4ae3761d621ebe7efc67988c2..pull/548719/head))
-Merge: [`f71382aee8e1f427c92b455b9a39a0e4fe8ad887`](https://github.com/NixOS/nixpkgs/commit/f71382aee8e1f427c92b455b9a39a0e4fe8ad887)
-
-Triggered by @BatteredBunny (52951851)
-Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/31165318860/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.flash-linear-attention
-- python314Packages.flash-linear-attention
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.flash-linear-attention
-- python314Packages.flash-linear-attention
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- python313Packages.flash-linear-attention
-:white_check_mark: 1 package built:
-
-- python314Packages.flash-linear-attention
+Also, imo unstable is explicitly a kind of warning channel. Something being dropped from unstable is a warning of it being dropped from the next stable unless reverted. Send reverts for anything you particularly care about, fix the problematic dependencies and become a maintainer. It must not be the responsibility of people driving a cleanup effort to keep stuff on life support. I am very much against rolling back the entire thing, because that is not helpful. Doing these removals early-ish in a release cycle allows particularly those reverts of things people still care about.
