@@ -1,8 +1,8 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ent: change license to cc-by-sa-40
-Date: Fri, 07 Aug 2026 06:23:06 +0000
-Message-ID: <549473.closed.1786083786@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 06:23:11 +0000
+Message-ID: <549473.reopened.1786083791@nixpkgs.nixlore.dev>
 In-Reply-To: <549473@nixpkgs.nixlore.dev>
 References: <549473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
