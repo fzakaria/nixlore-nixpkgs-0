@@ -1,15 +1,1328 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grayjay: 17 -> 18
-Date: Fri, 07 Aug 2026 20:53:28 +0000
-Message-ID: <549739.c5221897275@nixpkgs.nixlore.dev>
-In-Reply-To: <549739@nixpkgs.nixlore.dev>
-References: <549739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Re-enable MODULE_DECOMPRESS and fix out-of-tree module packages
+Date: Fri, 07 Aug 2026 21:18:16 +0000
+Message-ID: <549751.c5222096880@nixpkgs.nixlore.dev>
+In-Reply-To: <549751@nixpkgs.nixlore.dev>
+References: <549751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549739#issuecomment-5221897275
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549751#issuecomment-5222096880
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's squash rebase and fix the conflicts
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549751`
+Commit: `d82b0d4ab6d7bbaccb449c813c606353e074e1c2`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 207 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_10.amdgpu-i2c
+- linuxKernel.packages.linux_5_10.asus-ec-sensors
+- linuxKernel.packages.linux_5_10.bcachefs
+- linuxKernel.packages.linux_5_10.framework-laptop-kmod
+- linuxKernel.packages.linux_5_10.gasket
+- linuxKernel.packages.linux_5_10.hid-fanatecff
+- linuxKernel.packages.linux_5_10.ipu6-drivers
+- linuxKernel.packages.linux_5_10.ivsc-driver
+- linuxKernel.packages.linux_5_10.ixgbevf
+- linuxKernel.packages.linux_5_10.lenovo-legion-module
+- linuxKernel.packages.linux_5_10.lttng-modules
+- linuxKernel.packages.linux_5_10.morse-driver
+- linuxKernel.packages.linux_5_10.msi-ec
+- linuxKernel.packages.linux_5_10.rtl88x2bu
+- linuxKernel.packages.linux_5_10.shufflecake
+- linuxKernel.packages.linux_5_10.xone
+- linuxKernel.packages.linux_5_10.xpad-noone
+- linuxKernel.packages.linux_5_15.amdgpu-i2c
+- linuxKernel.packages.linux_5_15.bcachefs
+- linuxKernel.packages.linux_5_15.framework-laptop-kmod
+- linuxKernel.packages.linux_5_15.hid-fanatecff
+- linuxKernel.packages.linux_5_15.ipu6-drivers
+- linuxKernel.packages.linux_5_15.ixgbevf
+- linuxKernel.packages.linux_5_15.morse-driver
+- linuxKernel.packages.linux_5_15.msi-ec
+- linuxKernel.packages.linux_5_15.mxu11x0
+- linuxKernel.packages.linux_5_15.shufflecake
+- linuxKernel.packages.linux_5_15.xone
+- linuxKernel.packages.linux_6_1.bcachefs
+- linuxKernel.packages.linux_6_1.can-isotp
+- linuxKernel.packages.linux_6_1.ipu6-drivers
+- linuxKernel.packages.linux_6_1.ixgbevf
+- linuxKernel.packages.linux_6_1.mba6x_bl
+- linuxKernel.packages.linux_6_1.msi-ec
+- linuxKernel.packages.linux_6_1.mxu11x0
+- linuxKernel.packages.linux_6_1.ndiswrapper
+- linuxKernel.packages.linux_6_1.nvidiabl
+- linuxKernel.packages.linux_6_1.xone
+- linuxKernel.packages.linux_6_12.ax99100
+- linuxKernel.packages.linux_6_12.bcachefs
+- linuxKernel.packages.linux_6_12.can-isotp
+- linuxKernel.packages.linux_6_12.isgx
+- linuxKernel.packages.linux_6_12.ithc
+- linuxKernel.packages.linux_6_12.ivsc-driver
+- linuxKernel.packages.linux_6_12.ixgbevf
+- linuxKernel.packages.linux_6_12.mba6x_bl
+- linuxKernel.packages.linux_6_12.morse-driver
+- linuxKernel.packages.linux_6_12.mxu11x0
+- linuxKernel.packages.linux_6_12.ndiswrapper
+- linuxKernel.packages.linux_6_12.nvidiabl
+- linuxKernel.packages.linux_6_12.rust-out-of-tree-module
+- linuxKernel.packages.linux_6_18.ax99100
+- linuxKernel.packages.linux_6_18.can-isotp
+- linuxKernel.packages.linux_6_18.dddvb
+- linuxKernel.packages.linux_6_18.drbd
+- linuxKernel.packages.linux_6_18.isgx
+- linuxKernel.packages.linux_6_18.ithc
+- linuxKernel.packages.linux_6_18.ivsc-driver
+- linuxKernel.packages.linux_6_18.ixgbevf
+- linuxKernel.packages.linux_6_18.mba6x_bl
+- linuxKernel.packages.linux_6_18.morse-driver
+- linuxKernel.packages.linux_6_18.mwprocapture
+- linuxKernel.packages.linux_6_18.mxu11x0
+- linuxKernel.packages.linux_6_18.ndiswrapper
+- linuxKernel.packages.linux_6_18.nvidiabl
+- linuxKernel.packages.linux_6_18.rtl8192eu
+- linuxKernel.packages.linux_6_18.rtl8723ds
+- linuxKernel.packages.linux_6_18.rtl8812au
+- linuxKernel.packages.linux_6_18.rtl8814au
+- linuxKernel.packages.linux_6_18.rtl8821au
+- linuxKernel.packages.linux_6_18.rtl8852au
+- linuxKernel.packages.linux_6_18.rtl8852bu
+- linuxKernel.packages.linux_6_18.rtl88xxau-aircrack
+- linuxKernel.packages.linux_6_18.tbs
+- linuxKernel.packages.linux_6_6.bcachefs
+- linuxKernel.packages.linux_6_6.can-isotp
+- linuxKernel.packages.linux_6_6.ipu6-drivers
+- linuxKernel.packages.linux_6_6.isgx
+- linuxKernel.packages.linux_6_6.ixgbevf
+- linuxKernel.packages.linux_6_6.mba6x_bl
+- linuxKernel.packages.linux_6_6.mxu11x0
+- linuxKernel.packages.linux_6_6.ndiswrapper
+- linuxKernel.packages.linux_6_6.nvidiabl
+- linuxKernel.packages.linux_7_1.ax99100
+- linuxKernel.packages.linux_7_1.can-isotp
+- linuxKernel.packages.linux_7_1.dddvb
+- linuxKernel.packages.linux_7_1.isgx
+- linuxKernel.packages.linux_7_1.ithc
+- linuxKernel.packages.linux_7_1.ivsc-driver
+- linuxKernel.packages.linux_7_1.ixgbevf
+- linuxKernel.packages.linux_7_1.mba6x_bl
+- linuxKernel.packages.linux_7_1.morse-driver
+- linuxKernel.packages.linux_7_1.mwprocapture
+- linuxKernel.packages.linux_7_1.mxu11x0
+- linuxKernel.packages.linux_7_1.ndiswrapper
+- linuxKernel.packages.linux_7_1.nvidiabl
+- linuxKernel.packages.linux_7_1.rtl8192eu
+- linuxKernel.packages.linux_7_1.rtl8723ds
+- linuxKernel.packages.linux_7_1.rtl8812au
+- linuxKernel.packages.linux_7_1.rtl8814au
+- linuxKernel.packages.linux_7_1.rtl8821au
+- linuxKernel.packages.linux_7_1.rtl8852au
+- linuxKernel.packages.linux_7_1.rtl8852bu
+- linuxKernel.packages.linux_7_1.rtl88xxau-aircrack
+- linuxKernel.packages.linux_7_1.tbs
+- linuxKernel.packages.linux_7_1.zfs_2_3
+- linuxKernel.packages.linux_7_1.zfs_2_4
+- linuxKernel.packages.linux_7_1.zfs_unstable
+- linuxKernel.packages.linux_xanmod.ax99100
+- linuxKernel.packages.linux_xanmod.can-isotp
+- linuxKernel.packages.linux_xanmod.dddvb
+- linuxKernel.packages.linux_xanmod.drbd
+- linuxKernel.packages.linux_xanmod.isgx
+- linuxKernel.packages.linux_xanmod.ithc
+- linuxKernel.packages.linux_xanmod.ivsc-driver
+- linuxKernel.packages.linux_xanmod.ixgbevf
+- linuxKernel.packages.linux_xanmod.mba6x_bl
+- linuxKernel.packages.linux_xanmod.morse-driver
+- linuxKernel.packages.linux_xanmod.mwprocapture
+- linuxKernel.packages.linux_xanmod.mxu11x0
+- linuxKernel.packages.linux_xanmod.ndiswrapper
+- linuxKernel.packages.linux_xanmod.nvidiabl
+- linuxKernel.packages.linux_xanmod.rtl8192eu
+- linuxKernel.packages.linux_xanmod.rtl8723ds
+- linuxKernel.packages.linux_xanmod.rtl8812au
+- linuxKernel.packages.linux_xanmod.rtl8814au
+- linuxKernel.packages.linux_xanmod.rtl8821au
+- linuxKernel.packages.linux_xanmod.rtl8852au
+- linuxKernel.packages.linux_xanmod.rtl8852bu
+- linuxKernel.packages.linux_xanmod.rtl88xxau-aircrack
+- linuxKernel.packages.linux_xanmod.tbs
+- linuxKernel.packages.linux_xanmod_latest.ax99100
+- linuxKernel.packages.linux_xanmod_latest.can-isotp
+- linuxKernel.packages.linux_xanmod_latest.dddvb
+- linuxKernel.packages.linux_xanmod_latest.isgx
+- linuxKernel.packages.linux_xanmod_latest.ithc
+- linuxKernel.packages.linux_xanmod_latest.ivsc-driver
+- linuxKernel.packages.linux_xanmod_latest.ixgbevf
+- linuxKernel.packages.linux_xanmod_latest.mba6x_bl
+- linuxKernel.packages.linux_xanmod_latest.morse-driver
+- linuxKernel.packages.linux_xanmod_latest.mwprocapture
+- linuxKernel.packages.linux_xanmod_latest.mxu11x0
+- linuxKernel.packages.linux_xanmod_latest.ndiswrapper
+- linuxKernel.packages.linux_xanmod_latest.nvidiabl
+- linuxKernel.packages.linux_xanmod_latest.rtl8192eu
+- linuxKernel.packages.linux_xanmod_latest.rtl8723ds
+- linuxKernel.packages.linux_xanmod_latest.rtl8812au
+- linuxKernel.packages.linux_xanmod_latest.rtl8814au
+- linuxKernel.packages.linux_xanmod_latest.rtl8821au
+- linuxKernel.packages.linux_xanmod_latest.rtl8852au
+- linuxKernel.packages.linux_xanmod_latest.rtl8852bu
+- linuxKernel.packages.linux_xanmod_latest.rtl88xxau-aircrack
+- linuxKernel.packages.linux_xanmod_latest.tbs
+- linuxKernel.packages.linux_xanmod_latest.zfs_2_3
+- linuxKernel.packages.linux_xanmod_latest.zfs_2_4
+- linuxKernel.packages.linux_xanmod_latest.zfs_unstable
+- linuxKernel.packages.linux_xanmod_stable.ax99100
+- linuxKernel.packages.linux_xanmod_stable.can-isotp
+- linuxKernel.packages.linux_xanmod_stable.dddvb
+- linuxKernel.packages.linux_xanmod_stable.isgx
+- linuxKernel.packages.linux_xanmod_stable.ithc
+- linuxKernel.packages.linux_xanmod_stable.ivsc-driver
+- linuxKernel.packages.linux_xanmod_stable.ixgbevf
+- linuxKernel.packages.linux_xanmod_stable.mba6x_bl
+- linuxKernel.packages.linux_xanmod_stable.morse-driver
+- linuxKernel.packages.linux_xanmod_stable.mwprocapture
+- linuxKernel.packages.linux_xanmod_stable.mxu11x0
+- linuxKernel.packages.linux_xanmod_stable.ndiswrapper
+- linuxKernel.packages.linux_xanmod_stable.nvidiabl
+- linuxKernel.packages.linux_xanmod_stable.rtl8192eu
+- linuxKernel.packages.linux_xanmod_stable.rtl8723ds
+- linuxKernel.packages.linux_xanmod_stable.rtl8812au
+- linuxKernel.packages.linux_xanmod_stable.rtl8814au
+- linuxKernel.packages.linux_xanmod_stable.rtl8821au
+- linuxKernel.packages.linux_xanmod_stable.rtl8852au
+- linuxKernel.packages.linux_xanmod_stable.rtl8852bu
+- linuxKernel.packages.linux_xanmod_stable.rtl88xxau-aircrack
+- linuxKernel.packages.linux_xanmod_stable.tbs
+- linuxKernel.packages.linux_xanmod_stable.zfs_2_3
+- linuxKernel.packages.linux_xanmod_stable.zfs_2_4
+- linuxKernel.packages.linux_xanmod_stable.zfs_unstable
+- linuxKernel.packages.linux_zen.ax99100
+- linuxKernel.packages.linux_zen.can-isotp
+- linuxKernel.packages.linux_zen.dddvb
+- linuxKernel.packages.linux_zen.isgx
+- linuxKernel.packages.linux_zen.ithc
+- linuxKernel.packages.linux_zen.ivsc-driver
+- linuxKernel.packages.linux_zen.ixgbevf
+- linuxKernel.packages.linux_zen.mba6x_bl
+- linuxKernel.packages.linux_zen.morse-driver
+- linuxKernel.packages.linux_zen.mwprocapture
+- linuxKernel.packages.linux_zen.mxu11x0
+- linuxKernel.packages.linux_zen.ndiswrapper
+- linuxKernel.packages.linux_zen.nvidiabl
+- linuxKernel.packages.linux_zen.rtl8192eu
+- linuxKernel.packages.linux_zen.rtl8723ds
+- linuxKernel.packages.linux_zen.rtl8812au
+- linuxKernel.packages.linux_zen.rtl8814au
+- linuxKernel.packages.linux_zen.rtl8821au
+- linuxKernel.packages.linux_zen.rtl8852au
+- linuxKernel.packages.linux_zen.rtl8852bu
+- linuxKernel.packages.linux_zen.rtl88xxau-aircrack
+- linuxKernel.packages.linux_zen.sysdig
+- linuxKernel.packages.linux_zen.tbs
+- linuxKernel.packages.linux_zen.zfs_2_3
+- linuxKernel.packages.linux_zen.zfs_2_4
+- linuxKernel.packages.linux_zen.zfs_unstable
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :x: 88 packages failed to build:
+
+- linuxKernel.packages.linux_5_10.amneziawg
+- linuxKernel.packages.linux_5_10.chipsec
+- linuxKernel.packages.linux_5_10.it87
+- linuxKernel.packages.linux_5_10.mbp2018-bridge-drv
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_5_10.rtl8188eus-aircrack
+- linuxKernel.packages.linux_5_10.tuxedo-drivers
+- linuxKernel.packages.linux_5_10.universal-pidff
+- linuxKernel.packages.linux_5_10.xpadneo
+- linuxKernel.packages.linux_5_15.amneziawg
+- linuxKernel.packages.linux_5_15.chipsec
+- linuxKernel.packages.linux_5_15.ena
+- linuxKernel.packages.linux_5_15.lenovo-legion-module
+- linuxKernel.packages.linux_5_15.mbp2018-bridge-drv
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_5_15.rtl8188eus-aircrack
+- linuxKernel.packages.linux_5_15.universal-pidff
+- linuxKernel.packages.linux_5_15.xpadneo
+- linuxKernel.packages.linux_6_1.amneziawg
+- linuxKernel.packages.linux_6_1.chipsec
+- linuxKernel.packages.linux_6_1.ena
+- linuxKernel.packages.linux_6_1.lenovo-legion-module
+- linuxKernel.packages.linux_6_1.lttng-modules
+- linuxKernel.packages.linux_6_1.mbp2018-bridge-drv
+- linuxKernel.packages.linux_6_1.morse-driver
+- linuxKernel.packages.linux_6_12.chipsec
+- linuxKernel.packages.linux_6_12.lenovo-legion-module
+- linuxKernel.packages.linux_6_12.lttng-modules
+- linuxKernel.packages.linux_6_12.mbp2018-bridge-drv
+- linuxKernel.packages.linux_6_12.rtl8188eus-aircrack
+- linuxKernel.packages.linux_6_12.rtl8189es
+- linuxKernel.packages.linux_6_12.rtl8189fs
+- linuxKernel.packages.linux_6_12.rtl8192eu
+- linuxKernel.packages.linux_6_12.rtl8723ds
+- linuxKernel.packages.linux_6_12.rtl8812au
+- linuxKernel.packages.linux_6_12.rtl8814au
+- linuxKernel.packages.linux_6_12.rtl8821cu
+- linuxKernel.packages.linux_6_12.rtl8852au
+- linuxKernel.packages.linux_6_12.rtl88x2bu
+- linuxKernel.packages.linux_6_12.rtl88xxau-aircrack
+- linuxKernel.packages.linux_6_18.chipsec
+- linuxKernel.packages.linux_6_18.lttng-modules
+- linuxKernel.packages.linux_6_18.mbp2018-bridge-drv
+- linuxKernel.packages.linux_6_18.vmm_clock
+- linuxKernel.packages.linux_6_6.chipsec
+- linuxKernel.packages.linux_6_6.lenovo-legion-module
+- linuxKernel.packages.linux_6_6.lttng-modules
+- linuxKernel.packages.linux_6_6.mbp2018-bridge-drv
+- linuxKernel.packages.linux_6_6.tbs
+- linuxKernel.packages.linux_7_1.chipsec
+- linuxKernel.packages.linux_7_1.corefreq
+- linuxKernel.packages.linux_7_1.gasket
+- linuxKernel.packages.linux_7_1.lttng-modules
+- linuxKernel.packages.linux_7_1.mbp2018-bridge-drv
+- linuxKernel.packages.linux_7_1.nvidia_x11_beta_open
+- linuxKernel.packages.linux_7_1.rtl8189es
+- linuxKernel.packages.linux_7_1.rtl8189fs
+- linuxKernel.packages.linux_7_1.rtl8821cu
+- linuxKernel.packages.linux_7_1.rtl88x2bu
+- linuxKernel.packages.linux_7_1.vmm_clock
+- linuxKernel.packages.linux_xanmod.chipsec
+- linuxKernel.packages.linux_xanmod.lttng-modules
+- linuxKernel.packages.linux_xanmod.mbp2018-bridge-drv
+- linuxKernel.packages.linux_xanmod.vmm_clock
+- linuxKernel.packages.linux_xanmod_latest.chipsec (linuxKernel.packages.linux_xanmod_stable.chipsec)
+- linuxKernel.packages.linux_xanmod_latest.corefreq (linuxKernel.packages.linux_xanmod_stable.corefreq)
+- linuxKernel.packages.linux_xanmod_latest.gasket (linuxKernel.packages.linux_xanmod_stable.gasket)
+- linuxKernel.packages.linux_xanmod_latest.lttng-modules (linuxKernel.packages.linux_xanmod_stable.lttng-modules)
+- linuxKernel.packages.linux_xanmod_latest.mbp2018-bridge-drv (linuxKernel.packages.linux_xanmod_stable.mbp2018-bridge-drv)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_xanmod_latest.rtl8189es (linuxKernel.packages.linux_xanmod_stable.rtl8189es)
+- linuxKernel.packages.linux_xanmod_latest.rtl8189fs (linuxKernel.packages.linux_xanmod_stable.rtl8189fs)
+- linuxKernel.packages.linux_xanmod_latest.rtl8821cu (linuxKernel.packages.linux_xanmod_stable.rtl8821cu)
+- linuxKernel.packages.linux_xanmod_latest.rtl88x2bu (linuxKernel.packages.linux_xanmod_stable.rtl88x2bu)
+- linuxKernel.packages.linux_xanmod_latest.vmm_clock (linuxKernel.packages.linux_xanmod_stable.vmm_clock)
+- linuxKernel.packages.linux_zen.chipsec
+- linuxKernel.packages.linux_zen.corefreq
+- linuxKernel.packages.linux_zen.gasket
+- linuxKernel.packages.linux_zen.lttng-modules
+- linuxKernel.packages.linux_zen.mbp2018-bridge-drv
+- linuxKernel.packages.linux_zen.nvidia_x11_beta_open
+- linuxKernel.packages.linux_zen.rtl8189es
+- linuxKernel.packages.linux_zen.rtl8189fs
+- linuxKernel.packages.linux_zen.rtl8821cu
+- linuxKernel.packages.linux_zen.rtl88x2bu
+- linuxKernel.packages.linux_zen.vmm_clock
+
+  :white_check_mark: 994 packages built:
+
+- cryptodev
+- displaylink
+- linux
+- linuxKernel.kernels.linux_6_1
+- linuxKernel.kernels.linux_6_12
+- linuxKernel.kernels.linux_6_6
+- linuxKernel.kernels.linux_7_1
+- linuxKernel.kernels.linux_testing
+- linuxKernel.kernels.linux_xanmod
+- linuxKernel.kernels.linux_xanmod_latest (linuxKernel.kernels.linux_xanmod_stable)
+- linuxKernel.kernels.linux_zen
+- linuxKernel.packages.linux_5_10.acer-wmi-battery
+- linuxKernel.packages.linux_5_10.acpi_call
+- linuxKernel.packages.linux_5_10.ajantv2
+- linuxKernel.packages.linux_5_10.akvcam
+- linuxKernel.packages.linux_5_10.apfs
+- linuxKernel.packages.linux_5_10.ax99100
+- linuxKernel.packages.linux_5_10.batman_adv
+- linuxKernel.packages.linux_5_10.bbswitch
+- linuxKernel.packages.linux_5_10.can-isotp
+- linuxKernel.packages.linux_5_10.ch9344
+- linuxKernel.packages.linux_5_10.corefreq
+- linuxKernel.packages.linux_5_10.cryptodev
+- linuxKernel.packages.linux_5_10.ddcci-driver
+- linuxKernel.packages.linux_5_10.dddvb
+- linuxKernel.packages.linux_5_10.decklink
+- linuxKernel.packages.linux_5_10.digimend
+- linuxKernel.packages.linux_5_10.dpdk-kmods
+- linuxKernel.packages.linux_5_10.drbd
+- linuxKernel.packages.linux_5_10.ena
+- linuxKernel.packages.linux_5_10.ethercat
+- linuxKernel.packages.linux_5_10.evdi
+- linuxKernel.packages.linux_5_10.facetimehd
+- linuxKernel.packages.linux_5_10.fanout
+- linuxKernel.packages.linux_5_10.fwts-efi-runtime
+- linuxKernel.packages.linux_5_10.gcadapter-oc-kmod
+- linuxKernel.packages.linux_5_10.hid-ite8291r3
+- linuxKernel.packages.linux_5_10.hid-t150
+- linuxKernel.packages.linux_5_10.hid-tmff2
+- linuxKernel.packages.linux_5_10.hpuefi-mod
+- linuxKernel.packages.linux_5_10.isgx
+- linuxKernel.packages.linux_5_10.ithc
+- linuxKernel.packages.linux_5_10.jool
+- linuxKernel.packages.linux_5_10.kvmfr
+- linuxKernel.packages.linux_5_10.linux-gpib
+- linuxKernel.packages.linux_5_10.liquidtux
+- linuxKernel.packages.linux_5_10.lkrg
+- linuxKernel.packages.linux_5_10.mba6x_bl
+- linuxKernel.packages.linux_5_10.mdio-netlink
+- linuxKernel.packages.linux_5_10.mstflint_access
+- linuxKernel.packages.linux_5_10.mwprocapture
+- linuxKernel.packages.linux_5_10.mxu11x0
+- linuxKernel.packages.linux_5_10.nct6687d
+- linuxKernel.packages.linux_5_10.netatop
+- linuxKernel.packages.linux_5_10.new-lg4ff
+- linuxKernel.packages.linux_5_10.nullfsvfs
+- linuxKernel.packages.linux_5_10.nvidia_x11_latest_open
+- linuxKernel.packages.linux_5_10.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_10.nvidiabl
+- linuxKernel.packages.linux_5_10.nxp-pn5xx
+- linuxKernel.packages.linux_5_10.openafs
+- linuxKernel.packages.linux_5_10.openrazer
+- linuxKernel.packages.linux_5_10.qc71_laptop
+- linuxKernel.packages.linux_5_10.r8125
+- linuxKernel.packages.linux_5_10.r8168
+- linuxKernel.packages.linux_5_10.rr-zen_workaround
+- linuxKernel.packages.linux_5_10.rtl8189es
+- linuxKernel.packages.linux_5_10.rtl8189fs
+- linuxKernel.packages.linux_5_10.rtl8192eu
+- linuxKernel.packages.linux_5_10.rtl8723ds
+- linuxKernel.packages.linux_5_10.rtl8812au
+- linuxKernel.packages.linux_5_10.rtl8814au
+- linuxKernel.packages.linux_5_10.rtl8821au
+- linuxKernel.packages.linux_5_10.rtl8821cu
+- linuxKernel.packages.linux_5_10.rtl8852au
+- linuxKernel.packages.linux_5_10.rtl8852bu
+- linuxKernel.packages.linux_5_10.rtl88xxau-aircrack
+- linuxKernel.packages.linux_5_10.rtw88
+- linuxKernel.packages.linux_5_10.rtw89
+- linuxKernel.packages.linux_5_10.ryzen-smu
+- linuxKernel.packages.linux_5_10.sheep-net
+- linuxKernel.packages.linux_5_10.sysdig
+- linuxKernel.packages.linux_5_10.system76
+- linuxKernel.packages.linux_5_10.system76-acpi
+- linuxKernel.packages.linux_5_10.system76-io
+- linuxKernel.packages.linux_5_10.tbs
+- linuxKernel.packages.linux_5_10.tp_smapi
+- linuxKernel.packages.linux_5_10.trelay
+- linuxKernel.packages.linux_5_10.tsme-test
+- linuxKernel.packages.linux_5_10.tt-kmd
+- linuxKernel.packages.linux_5_10.v4l2loopback
+- linuxKernel.packages.linux_5_10.veikk-linux-driver
+- linuxKernel.packages.linux_5_10.vendor-reset
+- linuxKernel.packages.linux_5_10.vhba
+- linuxKernel.packages.linux_5_10.virtio_vmmci
+- linuxKernel.packages.linux_5_10.virtualbox
+- linuxKernel.packages.linux_5_10.virtualboxGuestAdditions
+- linuxKernel.packages.linux_5_10.vmm_clock
+- linuxKernel.packages.linux_5_10.vmware
+- linuxKernel.packages.linux_5_10.yt6801
+- linuxKernel.packages.linux_5_10.zenergy
+- linuxKernel.packages.linux_5_10.zenpower
+- linuxKernel.packages.linux_5_10.zfs_2_3
+- linuxKernel.packages.linux_5_10.zfs_2_4
+- linuxKernel.packages.linux_5_10.zfs_unstable
+- linuxKernel.packages.linux_5_15.acer-wmi-battery
+- linuxKernel.packages.linux_5_15.acpi_call
+- linuxKernel.packages.linux_5_15.ajantv2
+- linuxKernel.packages.linux_5_15.akvcam
+- linuxKernel.packages.linux_5_15.apfs
+- linuxKernel.packages.linux_5_15.asus-ec-sensors
+- linuxKernel.packages.linux_5_15.ax99100
+- linuxKernel.packages.linux_5_15.batman_adv
+- linuxKernel.packages.linux_5_15.bbswitch
+- linuxKernel.packages.linux_5_15.can-isotp
+- linuxKernel.packages.linux_5_15.ch9344
+- linuxKernel.packages.linux_5_15.corefreq
+- linuxKernel.packages.linux_5_15.cryptodev
+- linuxKernel.packages.linux_5_15.ddcci-driver
+- linuxKernel.packages.linux_5_15.dddvb
+- linuxKernel.packages.linux_5_15.decklink
+- linuxKernel.packages.linux_5_15.digimend
+- linuxKernel.packages.linux_5_15.dpdk-kmods
+- linuxKernel.packages.linux_5_15.drbd
+- linuxKernel.packages.linux_5_15.ethercat
+- linuxKernel.packages.linux_5_15.evdi
+- linuxKernel.packages.linux_5_15.facetimehd
+- linuxKernel.packages.linux_5_15.fanout
+- linuxKernel.packages.linux_5_15.fwts-efi-runtime
+- linuxKernel.packages.linux_5_15.gasket
+- linuxKernel.packages.linux_5_15.gcadapter-oc-kmod
+- linuxKernel.packages.linux_5_15.hid-ite8291r3
+- linuxKernel.packages.linux_5_15.hid-t150
+- linuxKernel.packages.linux_5_15.hid-tmff2
+- linuxKernel.packages.linux_5_15.hpuefi-mod
+- linuxKernel.packages.linux_5_15.isgx
+- linuxKernel.packages.linux_5_15.it87
+- linuxKernel.packages.linux_5_15.ithc
+- linuxKernel.packages.linux_5_15.ivsc-driver
+- linuxKernel.packages.linux_5_15.jool
+- linuxKernel.packages.linux_5_15.kvmfr
+- linuxKernel.packages.linux_5_15.linux-gpib
+- linuxKernel.packages.linux_5_15.liquidtux
+- linuxKernel.packages.linux_5_15.lkrg
+- linuxKernel.packages.linux_5_15.lttng-modules
+- linuxKernel.packages.linux_5_15.mba6x_bl
+- linuxKernel.packages.linux_5_15.mdio-netlink
+- linuxKernel.packages.linux_5_15.mstflint_access
+- linuxKernel.packages.linux_5_15.mwprocapture
+- linuxKernel.packages.linux_5_15.nct6687d
+- linuxKernel.packages.linux_5_15.netatop
+- linuxKernel.packages.linux_5_15.new-lg4ff
+- linuxKernel.packages.linux_5_15.nullfsvfs
+- linuxKernel.packages.linux_5_15.nvidia_x11_latest_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_15.nvidiabl
+- linuxKernel.packages.linux_5_15.nxp-pn5xx
+- linuxKernel.packages.linux_5_15.openafs
+- linuxKernel.packages.linux_5_15.openrazer
+- linuxKernel.packages.linux_5_15.qc71_laptop
+- linuxKernel.packages.linux_5_15.r8125
+- linuxKernel.packages.linux_5_15.r8168
+- linuxKernel.packages.linux_5_15.rr-zen_workaround
+- linuxKernel.packages.linux_5_15.rtl8189es
+- linuxKernel.packages.linux_5_15.rtl8189fs
+- linuxKernel.packages.linux_5_15.rtl8192eu
+- linuxKernel.packages.linux_5_15.rtl8723ds
+- linuxKernel.packages.linux_5_15.rtl8812au
+- linuxKernel.packages.linux_5_15.rtl8814au
+- linuxKernel.packages.linux_5_15.rtl8821au
+- linuxKernel.packages.linux_5_15.rtl8821cu
+- linuxKernel.packages.linux_5_15.rtl8852au
+- linuxKernel.packages.linux_5_15.rtl8852bu
+- linuxKernel.packages.linux_5_15.rtl88x2bu
+- linuxKernel.packages.linux_5_15.rtl88xxau-aircrack
+- linuxKernel.packages.linux_5_15.rtw88
+- linuxKernel.packages.linux_5_15.rtw89
+- linuxKernel.packages.linux_5_15.ryzen-smu
+- linuxKernel.packages.linux_5_15.sheep-net
+- linuxKernel.packages.linux_5_15.sysdig
+- linuxKernel.packages.linux_5_15.system76
+- linuxKernel.packages.linux_5_15.system76-acpi
+- linuxKernel.packages.linux_5_15.system76-io
+- linuxKernel.packages.linux_5_15.tbs
+- linuxKernel.packages.linux_5_15.tp_smapi
+- linuxKernel.packages.linux_5_15.trelay
+- linuxKernel.packages.linux_5_15.tsme-test
+- linuxKernel.packages.linux_5_15.tt-kmd
+- linuxKernel.packages.linux_5_15.tuxedo-drivers
+- linuxKernel.packages.linux_5_15.v4l2loopback
+- linuxKernel.packages.linux_5_15.veikk-linux-driver
+- linuxKernel.packages.linux_5_15.vendor-reset
+- linuxKernel.packages.linux_5_15.vhba
+- linuxKernel.packages.linux_5_15.virtio_vmmci
+- linuxKernel.packages.linux_5_15.virtualbox
+- linuxKernel.packages.linux_5_15.virtualboxGuestAdditions
+- linuxKernel.packages.linux_5_15.vmm_clock
+- linuxKernel.packages.linux_5_15.vmware
+- linuxKernel.packages.linux_5_15.xpad-noone
+- linuxKernel.packages.linux_5_15.yt6801
+- linuxKernel.packages.linux_5_15.zenergy
+- linuxKernel.packages.linux_5_15.zenpower
+- linuxKernel.packages.linux_5_15.zfs_2_3
+- linuxKernel.packages.linux_5_15.zfs_2_4
+- linuxKernel.packages.linux_5_15.zfs_unstable
+- linuxKernel.packages.linux_6_1.acer-wmi-battery
+- linuxKernel.packages.linux_6_1.acpi_call
+- linuxKernel.packages.linux_6_1.ajantv2
+- linuxKernel.packages.linux_6_1.akvcam
+- linuxKernel.packages.linux_6_1.amdgpu-i2c
+- linuxKernel.packages.linux_6_1.apfs
+- linuxKernel.packages.linux_6_1.asus-ec-sensors
+- linuxKernel.packages.linux_6_1.ax99100
+- linuxKernel.packages.linux_6_1.batman_adv
+- linuxKernel.packages.linux_6_1.bbswitch
+- linuxKernel.packages.linux_6_1.ch9344
+- linuxKernel.packages.linux_6_1.corefreq
+- linuxKernel.packages.linux_6_1.cryptodev
+- linuxKernel.packages.linux_6_1.ddcci-driver
+- linuxKernel.packages.linux_6_1.dddvb
+- linuxKernel.packages.linux_6_1.decklink
+- linuxKernel.packages.linux_6_1.digimend
+- linuxKernel.packages.linux_6_1.dpdk-kmods
+- linuxKernel.packages.linux_6_1.drbd
+- linuxKernel.packages.linux_6_1.ecapture
+- linuxKernel.packages.linux_6_1.ethercat
+- linuxKernel.packages.linux_6_1.evdi
+- linuxKernel.packages.linux_6_1.facetimehd
+- linuxKernel.packages.linux_6_1.fanout
+- linuxKernel.packages.linux_6_1.framework-laptop-kmod
+- linuxKernel.packages.linux_6_1.fwts-efi-runtime
+- linuxKernel.packages.linux_6_1.gasket
+- linuxKernel.packages.linux_6_1.gcadapter-oc-kmod
+- linuxKernel.packages.linux_6_1.hid-fanatecff
+- linuxKernel.packages.linux_6_1.hid-ite8291r3
+- linuxKernel.packages.linux_6_1.hid-t150
+- linuxKernel.packages.linux_6_1.hid-tmff2
+- linuxKernel.packages.linux_6_1.hpuefi-mod
+- linuxKernel.packages.linux_6_1.isgx
+- linuxKernel.packages.linux_6_1.it87
+- linuxKernel.packages.linux_6_1.ithc
+- linuxKernel.packages.linux_6_1.ivsc-driver
+- linuxKernel.packages.linux_6_1.jool
+- linuxKernel.packages.linux_6_1.kvmfr
+- linuxKernel.packages.linux_6_1.linux-gpib
+- linuxKernel.packages.linux_6_1.liquidtux
+- linuxKernel.packages.linux_6_1.lkrg
+- linuxKernel.packages.linux_6_1.mdio-netlink
+- linuxKernel.packages.linux_6_1.mstflint_access
+- linuxKernel.packages.linux_6_1.mwprocapture
+- linuxKernel.packages.linux_6_1.nct6687d
+- linuxKernel.packages.linux_6_1.netatop
+- linuxKernel.packages.linux_6_1.new-lg4ff
+- linuxKernel.packages.linux_6_1.nullfsvfs
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_1.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_1.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_1.nxp-pn5xx
+- linuxKernel.packages.linux_6_1.openafs
+- linuxKernel.packages.linux_6_1.openrazer
+- linuxKernel.packages.linux_6_1.opensnitch-ebpf
+- linuxKernel.packages.linux_6_1.qc71_laptop
+- linuxKernel.packages.linux_6_1.r8125
+- linuxKernel.packages.linux_6_1.r8168
+- linuxKernel.packages.linux_6_1.rr-zen_workaround
+- linuxKernel.packages.linux_6_1.rtl8188eus-aircrack
+- linuxKernel.packages.linux_6_1.rtl8189es
+- linuxKernel.packages.linux_6_1.rtl8189fs
+- linuxKernel.packages.linux_6_1.rtl8192eu
+- linuxKernel.packages.linux_6_1.rtl8723ds
+- linuxKernel.packages.linux_6_1.rtl8812au
+- linuxKernel.packages.linux_6_1.rtl8814au
+- linuxKernel.packages.linux_6_1.rtl8821au
+- linuxKernel.packages.linux_6_1.rtl8821cu
+- linuxKernel.packages.linux_6_1.rtl8852au
+- linuxKernel.packages.linux_6_1.rtl8852bu
+- linuxKernel.packages.linux_6_1.rtl88x2bu
+- linuxKernel.packages.linux_6_1.rtl88xxau-aircrack
+- linuxKernel.packages.linux_6_1.rtw88
+- linuxKernel.packages.linux_6_1.ryzen-smu
+- linuxKernel.packages.linux_6_1.sheep-net
+- linuxKernel.packages.linux_6_1.shufflecake
+- linuxKernel.packages.linux_6_1.sysdig
+- linuxKernel.packages.linux_6_1.system76
+- linuxKernel.packages.linux_6_1.system76-acpi
+- linuxKernel.packages.linux_6_1.system76-io
+- linuxKernel.packages.linux_6_1.systemtap
+- linuxKernel.packages.linux_6_1.tbs
+- linuxKernel.packages.linux_6_1.tp_smapi
+- linuxKernel.packages.linux_6_1.trelay
+- linuxKernel.packages.linux_6_1.tsme-test
+- linuxKernel.packages.linux_6_1.tt-kmd
+- linuxKernel.packages.linux_6_1.tuxedo-drivers
+- linuxKernel.packages.linux_6_1.universal-pidff
+- linuxKernel.packages.linux_6_1.v4l2loopback
+- linuxKernel.packages.linux_6_1.v86d
+- linuxKernel.packages.linux_6_1.veikk-linux-driver
+- linuxKernel.packages.linux_6_1.vendor-reset
+- linuxKernel.packages.linux_6_1.vhba
+- linuxKernel.packages.linux_6_1.virtio_vmmci
+- linuxKernel.packages.linux_6_1.virtualbox
+- linuxKernel.packages.linux_6_1.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_1.vmm_clock
+- linuxKernel.packages.linux_6_1.vmware
+- linuxKernel.packages.linux_6_1.xpad-noone
+- linuxKernel.packages.linux_6_1.xpadneo
+- linuxKernel.packages.linux_6_1.yt6801
+- linuxKernel.packages.linux_6_1.zenergy
+- linuxKernel.packages.linux_6_1.zenpower
+- linuxKernel.packages.linux_6_1.zfs_2_3
+- linuxKernel.packages.linux_6_1.zfs_2_4
+- linuxKernel.packages.linux_6_1.zfs_unstable
+- linuxKernel.packages.linux_6_12.acer-wmi-battery
+- linuxKernel.packages.linux_6_12.acpi_call
+- linuxKernel.packages.linux_6_12.ajantv2
+- linuxKernel.packages.linux_6_12.akvcam
+- linuxKernel.packages.linux_6_12.amdgpu-i2c
+- linuxKernel.packages.linux_6_12.amneziawg
+- linuxKernel.packages.linux_6_12.apfs
+- linuxKernel.packages.linux_6_12.asus-ec-sensors
+- linuxKernel.packages.linux_6_12.batman_adv
+- linuxKernel.packages.linux_6_12.bbswitch
+- linuxKernel.packages.linux_6_12.ch9344
+- linuxKernel.packages.linux_6_12.corefreq
+- linuxKernel.packages.linux_6_12.cryptodev
+- linuxKernel.packages.linux_6_12.ddcci-driver
+- linuxKernel.packages.linux_6_12.dddvb
+- linuxKernel.packages.linux_6_12.decklink
+- linuxKernel.packages.linux_6_12.digimend
+- linuxKernel.packages.linux_6_12.dpdk-kmods
+- linuxKernel.packages.linux_6_12.drbd
+- linuxKernel.packages.linux_6_12.ecapture
+- linuxKernel.packages.linux_6_12.ena
+- linuxKernel.packages.linux_6_12.ethercat
+- linuxKernel.packages.linux_6_12.evdi
+- linuxKernel.packages.linux_6_12.facetimehd
+- linuxKernel.packages.linux_6_12.fanout
+- linuxKernel.packages.linux_6_12.framework-laptop-kmod
+- linuxKernel.packages.linux_6_12.fwts-efi-runtime
+- linuxKernel.packages.linux_6_12.gasket
+- linuxKernel.packages.linux_6_12.gcadapter-oc-kmod
+- linuxKernel.packages.linux_6_12.hid-fanatecff
+- linuxKernel.packages.linux_6_12.hid-ite8291r3
+- linuxKernel.packages.linux_6_12.hid-t150
+- linuxKernel.packages.linux_6_12.hid-tmff2
+- linuxKernel.packages.linux_6_12.hpuefi-mod
+- linuxKernel.packages.linux_6_12.ipu6-drivers
+- linuxKernel.packages.linux_6_12.it87
+- linuxKernel.packages.linux_6_12.jool
+- linuxKernel.packages.linux_6_12.kvmfr
+- linuxKernel.packages.linux_6_12.linux-gpib
+- linuxKernel.packages.linux_6_12.liquidtux
+- linuxKernel.packages.linux_6_12.lkrg
+- linuxKernel.packages.linux_6_12.mdio-netlink
+- linuxKernel.packages.linux_6_12.msi-ec
+- linuxKernel.packages.linux_6_12.mstflint_access
+- linuxKernel.packages.linux_6_12.mwprocapture
+- linuxKernel.packages.linux_6_12.nct6687d
+- linuxKernel.packages.linux_6_12.netatop
+- linuxKernel.packages.linux_6_12.new-lg4ff
+- linuxKernel.packages.linux_6_12.nullfsvfs
+- linuxKernel.packages.linux_6_12.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_12.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_12.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_12.nxp-pn5xx
+- linuxKernel.packages.linux_6_12.openafs
+- linuxKernel.packages.linux_6_12.openrazer
+- linuxKernel.packages.linux_6_12.opensnitch-ebpf
+- linuxKernel.packages.linux_6_12.qc71_laptop
+- linuxKernel.packages.linux_6_12.r8125
+- linuxKernel.packages.linux_6_12.r8168
+- linuxKernel.packages.linux_6_12.rr-zen_workaround
+- linuxKernel.packages.linux_6_12.rtl8821au
+- linuxKernel.packages.linux_6_12.rtl8852bu
+- linuxKernel.packages.linux_6_12.rtw88
+- linuxKernel.packages.linux_6_12.ryzen-smu
+- linuxKernel.packages.linux_6_12.sheep-net
+- linuxKernel.packages.linux_6_12.shufflecake
+- linuxKernel.packages.linux_6_12.sysdig
+- linuxKernel.packages.linux_6_12.system76
+- linuxKernel.packages.linux_6_12.system76-acpi
+- linuxKernel.packages.linux_6_12.system76-io
+- linuxKernel.packages.linux_6_12.systemtap
+- linuxKernel.packages.linux_6_12.tbs
+- linuxKernel.packages.linux_6_12.tp_smapi
+- linuxKernel.packages.linux_6_12.trelay
+- linuxKernel.packages.linux_6_12.tsme-test
+- linuxKernel.packages.linux_6_12.tt-kmd
+- linuxKernel.packages.linux_6_12.tuxedo-drivers
+- linuxKernel.packages.linux_6_12.universal-pidff
+- linuxKernel.packages.linux_6_12.v4l2loopback
+- linuxKernel.packages.linux_6_12.v86d
+- linuxKernel.packages.linux_6_12.veikk-linux-driver
+- linuxKernel.packages.linux_6_12.vendor-reset
+- linuxKernel.packages.linux_6_12.vhba
+- linuxKernel.packages.linux_6_12.virtio_vmmci
+- linuxKernel.packages.linux_6_12.virtualbox
+- linuxKernel.packages.linux_6_12.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_12.vmm_clock
+- linuxKernel.packages.linux_6_12.vmware
+- linuxKernel.packages.linux_6_12.xone
+- linuxKernel.packages.linux_6_12.xpad-noone
+- linuxKernel.packages.linux_6_12.xpadneo
+- linuxKernel.packages.linux_6_12.yt6801
+- linuxKernel.packages.linux_6_12.zenergy
+- linuxKernel.packages.linux_6_12.zenpower
+- linuxKernel.packages.linux_6_12.zfs_2_3
+- linuxKernel.packages.linux_6_12.zfs_2_4
+- linuxKernel.packages.linux_6_12.zfs_unstable
+- linuxKernel.packages.linux_6_18.acer-wmi-battery
+- linuxKernel.packages.linux_6_18.acpi_call
+- linuxKernel.packages.linux_6_18.ajantv2
+- linuxKernel.packages.linux_6_18.akvcam
+- linuxKernel.packages.linux_6_18.amdgpu-i2c
+- linuxKernel.packages.linux_6_18.amneziawg
+- linuxKernel.packages.linux_6_18.apfs
+- linuxKernel.packages.linux_6_18.asus-ec-sensors
+- linuxKernel.packages.linux_6_18.batman_adv
+- linuxKernel.packages.linux_6_18.bbswitch
+- linuxKernel.packages.linux_6_18.bcachefs
+- linuxKernel.packages.linux_6_18.ch9344
+- linuxKernel.packages.linux_6_18.corefreq
+- linuxKernel.packages.linux_6_18.ddcci-driver
+- linuxKernel.packages.linux_6_18.decklink
+- linuxKernel.packages.linux_6_18.digimend
+- linuxKernel.packages.linux_6_18.dpdk-kmods
+- linuxKernel.packages.linux_6_18.ecapture
+- linuxKernel.packages.linux_6_18.ena
+- linuxKernel.packages.linux_6_18.ethercat
+- linuxKernel.packages.linux_6_18.evdi
+- linuxKernel.packages.linux_6_18.facetimehd
+- linuxKernel.packages.linux_6_18.fanout
+- linuxKernel.packages.linux_6_18.framework-laptop-kmod
+- linuxKernel.packages.linux_6_18.fwts-efi-runtime
+- linuxKernel.packages.linux_6_18.gasket
+- linuxKernel.packages.linux_6_18.gcadapter-oc-kmod
+- linuxKernel.packages.linux_6_18.hid-fanatecff
+- linuxKernel.packages.linux_6_18.hid-ite8291r3
+- linuxKernel.packages.linux_6_18.hid-t150
+- linuxKernel.packages.linux_6_18.hid-tmff2
+- linuxKernel.packages.linux_6_18.hpuefi-mod
+- linuxKernel.packages.linux_6_18.ipu6-drivers
+- linuxKernel.packages.linux_6_18.it87
+- linuxKernel.packages.linux_6_18.jool
+- linuxKernel.packages.linux_6_18.kvmfr
+- linuxKernel.packages.linux_6_18.lenovo-legion-module
+- linuxKernel.packages.linux_6_18.linux-gpib
+- linuxKernel.packages.linux_6_18.liquidtux
+- linuxKernel.packages.linux_6_18.lkrg
+- linuxKernel.packages.linux_6_18.mdio-netlink
+- linuxKernel.packages.linux_6_18.msi-ec
+- linuxKernel.packages.linux_6_18.mstflint_access
+- linuxKernel.packages.linux_6_18.nct6687d
+- linuxKernel.packages.linux_6_18.netatop
+- linuxKernel.packages.linux_6_18.new-lg4ff
+- linuxKernel.packages.linux_6_18.nullfsvfs
+- linuxKernel.packages.linux_6_18.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_18.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_18.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_18.nxp-pn5xx
+- linuxKernel.packages.linux_6_18.openafs
+- linuxKernel.packages.linux_6_18.openrazer
+- linuxKernel.packages.linux_6_18.opensnitch-ebpf
+- linuxKernel.packages.linux_6_18.qc71_laptop
+- linuxKernel.packages.linux_6_18.r8125
+- linuxKernel.packages.linux_6_18.r8168
+- linuxKernel.packages.linux_6_18.rr-zen_workaround
+- linuxKernel.packages.linux_6_18.rtl8188eus-aircrack
+- linuxKernel.packages.linux_6_18.rtl8189es
+- linuxKernel.packages.linux_6_18.rtl8189fs
+- linuxKernel.packages.linux_6_18.rtl8821cu
+- linuxKernel.packages.linux_6_18.rtl88x2bu
+- linuxKernel.packages.linux_6_18.rtw88
+- linuxKernel.packages.linux_6_18.rust-out-of-tree-module
+- linuxKernel.packages.linux_6_18.ryzen-smu
+- linuxKernel.packages.linux_6_18.sheep-net
+- linuxKernel.packages.linux_6_18.shufflecake
+- linuxKernel.packages.linux_6_18.sysdig
+- linuxKernel.packages.linux_6_18.system76
+- linuxKernel.packages.linux_6_18.system76-acpi
+- linuxKernel.packages.linux_6_18.system76-io
+- linuxKernel.packages.linux_6_18.systemtap
+- linuxKernel.packages.linux_6_18.tp_smapi
+- linuxKernel.packages.linux_6_18.trelay
+- linuxKernel.packages.linux_6_18.tsme-test
+- linuxKernel.packages.linux_6_18.tt-kmd
+- linuxKernel.packages.linux_6_18.tuxedo-drivers
+- linuxKernel.packages.linux_6_18.universal-pidff
+- linuxKernel.packages.linux_6_18.v4l2loopback
+- linuxKernel.packages.linux_6_18.v86d
+- linuxKernel.packages.linux_6_18.veikk-linux-driver
+- linuxKernel.packages.linux_6_18.vendor-reset
+- linuxKernel.packages.linux_6_18.vhba
+- linuxKernel.packages.linux_6_18.virtio_vmmci
+- linuxKernel.packages.linux_6_18.virtualbox
+- linuxKernel.packages.linux_6_18.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_18.vmware
+- linuxKernel.packages.linux_6_18.xone
+- linuxKernel.packages.linux_6_18.xpad-noone
+- linuxKernel.packages.linux_6_18.xpadneo
+- linuxKernel.packages.linux_6_18.yt6801
+- linuxKernel.packages.linux_6_18.zenergy
+- linuxKernel.packages.linux_6_18.zenpower
+- linuxKernel.packages.linux_6_18.zfs_2_3
+- linuxKernel.packages.linux_6_18.zfs_2_4
+- linuxKernel.packages.linux_6_18.zfs_unstable
+- linuxKernel.packages.linux_6_6.acer-wmi-battery
+- linuxKernel.packages.linux_6_6.acpi_call
+- linuxKernel.packages.linux_6_6.ajantv2
+- linuxKernel.packages.linux_6_6.akvcam
+- linuxKernel.packages.linux_6_6.amdgpu-i2c
+- linuxKernel.packages.linux_6_6.amneziawg
+- linuxKernel.packages.linux_6_6.apfs
+- linuxKernel.packages.linux_6_6.asus-ec-sensors
+- linuxKernel.packages.linux_6_6.ax99100
+- linuxKernel.packages.linux_6_6.batman_adv
+- linuxKernel.packages.linux_6_6.bbswitch
+- linuxKernel.packages.linux_6_6.ch9344
+- linuxKernel.packages.linux_6_6.corefreq
+- linuxKernel.packages.linux_6_6.cryptodev
+- linuxKernel.packages.linux_6_6.ddcci-driver
+- linuxKernel.packages.linux_6_6.dddvb
+- linuxKernel.packages.linux_6_6.decklink
+- linuxKernel.packages.linux_6_6.digimend
+- linuxKernel.packages.linux_6_6.dpdk-kmods
+- linuxKernel.packages.linux_6_6.drbd
+- linuxKernel.packages.linux_6_6.ecapture
+- linuxKernel.packages.linux_6_6.ena
+- linuxKernel.packages.linux_6_6.ethercat
+- linuxKernel.packages.linux_6_6.evdi
+- linuxKernel.packages.linux_6_6.facetimehd
+- linuxKernel.packages.linux_6_6.fanout
+- linuxKernel.packages.linux_6_6.framework-laptop-kmod
+- linuxKernel.packages.linux_6_6.fwts-efi-runtime
+- linuxKernel.packages.linux_6_6.gasket
+- linuxKernel.packages.linux_6_6.gcadapter-oc-kmod
+- linuxKernel.packages.linux_6_6.hid-fanatecff
+- linuxKernel.packages.linux_6_6.hid-ite8291r3
+- linuxKernel.packages.linux_6_6.hid-t150
+- linuxKernel.packages.linux_6_6.hid-tmff2
+- linuxKernel.packages.linux_6_6.hpuefi-mod
+- linuxKernel.packages.linux_6_6.it87
+- linuxKernel.packages.linux_6_6.ithc
+- linuxKernel.packages.linux_6_6.ivsc-driver
+- linuxKernel.packages.linux_6_6.jool
+- linuxKernel.packages.linux_6_6.kvmfr
+- linuxKernel.packages.linux_6_6.linux-gpib
+- linuxKernel.packages.linux_6_6.liquidtux
+- linuxKernel.packages.linux_6_6.lkrg
+- linuxKernel.packages.linux_6_6.mdio-netlink
+- linuxKernel.packages.linux_6_6.morse-driver
+- linuxKernel.packages.linux_6_6.msi-ec
+- linuxKernel.packages.linux_6_6.mstflint_access
+- linuxKernel.packages.linux_6_6.mwprocapture
+- linuxKernel.packages.linux_6_6.nct6687d
+- linuxKernel.packages.linux_6_6.netatop
+- linuxKernel.packages.linux_6_6.new-lg4ff
+- linuxKernel.packages.linux_6_6.nullfsvfs
+- linuxKernel.packages.linux_6_6.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_6.nvidia_x11_latest_open
+- linuxKernel.packages.linux_6_6.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_6_6.nxp-pn5xx
+- linuxKernel.packages.linux_6_6.openafs
+- linuxKernel.packages.linux_6_6.openrazer
+- linuxKernel.packages.linux_6_6.opensnitch-ebpf
+- linuxKernel.packages.linux_6_6.qc71_laptop
+- linuxKernel.packages.linux_6_6.r8125
+- linuxKernel.packages.linux_6_6.r8168
+- linuxKernel.packages.linux_6_6.rr-zen_workaround
+- linuxKernel.packages.linux_6_6.rtl8188eus-aircrack
+- linuxKernel.packages.linux_6_6.rtl8189es
+- linuxKernel.packages.linux_6_6.rtl8189fs
+- linuxKernel.packages.linux_6_6.rtl8192eu
+- linuxKernel.packages.linux_6_6.rtl8723ds
+- linuxKernel.packages.linux_6_6.rtl8812au
+- linuxKernel.packages.linux_6_6.rtl8814au
+- linuxKernel.packages.linux_6_6.rtl8821au
+- linuxKernel.packages.linux_6_6.rtl8821cu
+- linuxKernel.packages.linux_6_6.rtl8852au
+- linuxKernel.packages.linux_6_6.rtl8852bu
+- linuxKernel.packages.linux_6_6.rtl88x2bu
+- linuxKernel.packages.linux_6_6.rtl88xxau-aircrack
+- linuxKernel.packages.linux_6_6.rtw88
+- linuxKernel.packages.linux_6_6.ryzen-smu
+- linuxKernel.packages.linux_6_6.sheep-net
+- linuxKernel.packages.linux_6_6.shufflecake
+- linuxKernel.packages.linux_6_6.sysdig
+- linuxKernel.packages.linux_6_6.system76
+- linuxKernel.packages.linux_6_6.system76-acpi
+- linuxKernel.packages.linux_6_6.system76-io
+- linuxKernel.packages.linux_6_6.systemtap
+- linuxKernel.packages.linux_6_6.tp_smapi
+- linuxKernel.packages.linux_6_6.trelay
+- linuxKernel.packages.linux_6_6.tsme-test
+- linuxKernel.packages.linux_6_6.tt-kmd
+- linuxKernel.packages.linux_6_6.tuxedo-drivers
+- linuxKernel.packages.linux_6_6.universal-pidff
+- linuxKernel.packages.linux_6_6.v4l2loopback
+- linuxKernel.packages.linux_6_6.v86d
+- linuxKernel.packages.linux_6_6.veikk-linux-driver
+- linuxKernel.packages.linux_6_6.vendor-reset
+- linuxKernel.packages.linux_6_6.vhba
+- linuxKernel.packages.linux_6_6.virtio_vmmci
+- linuxKernel.packages.linux_6_6.virtualbox
+- linuxKernel.packages.linux_6_6.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_6.vmm_clock
+- linuxKernel.packages.linux_6_6.vmware
+- linuxKernel.packages.linux_6_6.xone
+- linuxKernel.packages.linux_6_6.xpad-noone
+- linuxKernel.packages.linux_6_6.xpadneo
+- linuxKernel.packages.linux_6_6.yt6801
+- linuxKernel.packages.linux_6_6.zenergy
+- linuxKernel.packages.linux_6_6.zenpower
+- linuxKernel.packages.linux_6_6.zfs_2_3
+- linuxKernel.packages.linux_6_6.zfs_2_4
+- linuxKernel.packages.linux_6_6.zfs_unstable
+- linuxKernel.packages.linux_7_1.acer-wmi-battery
+- linuxKernel.packages.linux_7_1.acpi_call
+- linuxKernel.packages.linux_7_1.ajantv2
+- linuxKernel.packages.linux_7_1.akvcam
+- linuxKernel.packages.linux_7_1.amdgpu-i2c
+- linuxKernel.packages.linux_7_1.amneziawg
+- linuxKernel.packages.linux_7_1.apfs
+- linuxKernel.packages.linux_7_1.asus-ec-sensors
+- linuxKernel.packages.linux_7_1.batman_adv
+- linuxKernel.packages.linux_7_1.bbswitch
+- linuxKernel.packages.linux_7_1.bcachefs
+- linuxKernel.packages.linux_7_1.ch9344
+- linuxKernel.packages.linux_7_1.cryptodev
+- linuxKernel.packages.linux_7_1.ddcci-driver
+- linuxKernel.packages.linux_7_1.decklink
+- linuxKernel.packages.linux_7_1.digimend
+- linuxKernel.packages.linux_7_1.dpdk-kmods
+- linuxKernel.packages.linux_7_1.drbd
+- linuxKernel.packages.linux_7_1.ecapture
+- linuxKernel.packages.linux_7_1.ena
+- linuxKernel.packages.linux_7_1.ethercat
+- linuxKernel.packages.linux_7_1.evdi
+- linuxKernel.packages.linux_7_1.facetimehd
+- linuxKernel.packages.linux_7_1.fanout
+- linuxKernel.packages.linux_7_1.framework-laptop-kmod
+- linuxKernel.packages.linux_7_1.fwts-efi-runtime
+- linuxKernel.packages.linux_7_1.gcadapter-oc-kmod
+- linuxKernel.packages.linux_7_1.hid-fanatecff
+- linuxKernel.packages.linux_7_1.hid-ite8291r3
+- linuxKernel.packages.linux_7_1.hid-t150
+- linuxKernel.packages.linux_7_1.hid-tmff2
+- linuxKernel.packages.linux_7_1.hpuefi-mod
+- linuxKernel.packages.linux_7_1.ipu6-drivers
+- linuxKernel.packages.linux_7_1.it87
+- linuxKernel.packages.linux_7_1.jool
+- linuxKernel.packages.linux_7_1.kvmfr
+- linuxKernel.packages.linux_7_1.lenovo-legion-module
+- linuxKernel.packages.linux_7_1.linux-gpib
+- linuxKernel.packages.linux_7_1.liquidtux
+- linuxKernel.packages.linux_7_1.lkrg
+- linuxKernel.packages.linux_7_1.mdio-netlink
+- linuxKernel.packages.linux_7_1.msi-ec
+- linuxKernel.packages.linux_7_1.mstflint_access
+- linuxKernel.packages.linux_7_1.nct6687d
+- linuxKernel.packages.linux_7_1.netatop
+- linuxKernel.packages.linux_7_1.new-lg4ff
+- linuxKernel.packages.linux_7_1.nullfsvfs
+- linuxKernel.packages.linux_7_1.nvidia_x11_latest_open
+- linuxKernel.packages.linux_7_1.nvidia_x11_production_open
+- linuxKernel.packages.linux_7_1.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_7_1.nxp-pn5xx
+- linuxKernel.packages.linux_7_1.openafs
+- linuxKernel.packages.linux_7_1.openrazer
+- linuxKernel.packages.linux_7_1.opensnitch-ebpf
+- linuxKernel.packages.linux_7_1.qc71_laptop
+- linuxKernel.packages.linux_7_1.r8125
+- linuxKernel.packages.linux_7_1.r8168
+- linuxKernel.packages.linux_7_1.rr-zen_workaround
+- linuxKernel.packages.linux_7_1.rtl8188eus-aircrack
+- linuxKernel.packages.linux_7_1.rtw88
+- linuxKernel.packages.linux_7_1.rust-out-of-tree-module
+- linuxKernel.packages.linux_7_1.ryzen-smu
+- linuxKernel.packages.linux_7_1.sheep-net
+- linuxKernel.packages.linux_7_1.shufflecake
+- linuxKernel.packages.linux_7_1.sysdig
+- linuxKernel.packages.linux_7_1.system76
+- linuxKernel.packages.linux_7_1.system76-acpi
+- linuxKernel.packages.linux_7_1.system76-io
+- linuxKernel.packages.linux_7_1.systemtap
+- linuxKernel.packages.linux_7_1.tp_smapi
+- linuxKernel.packages.linux_7_1.trelay
+- linuxKernel.packages.linux_7_1.tsme-test
+- linuxKernel.packages.linux_7_1.tt-kmd
+- linuxKernel.packages.linux_7_1.tuxedo-drivers
+- linuxKernel.packages.linux_7_1.universal-pidff
+- linuxKernel.packages.linux_7_1.v4l2loopback
+- linuxKernel.packages.linux_7_1.v86d
+- linuxKernel.packages.linux_7_1.veikk-linux-driver
+- linuxKernel.packages.linux_7_1.vendor-reset
+- linuxKernel.packages.linux_7_1.vhba
+- linuxKernel.packages.linux_7_1.virtio_vmmci
+- linuxKernel.packages.linux_7_1.virtualbox
+- linuxKernel.packages.linux_7_1.virtualboxGuestAdditions
+- linuxKernel.packages.linux_7_1.vmware
+- linuxKernel.packages.linux_7_1.xone
+- linuxKernel.packages.linux_7_1.xpad-noone
+- linuxKernel.packages.linux_7_1.xpadneo
+- linuxKernel.packages.linux_7_1.yt6801
+- linuxKernel.packages.linux_7_1.zenergy
+- linuxKernel.packages.linux_7_1.zenpower
+- linuxKernel.packages.linux_xanmod.acer-wmi-battery
+- linuxKernel.packages.linux_xanmod.acpi_call
+- linuxKernel.packages.linux_xanmod.ajantv2
+- linuxKernel.packages.linux_xanmod.akvcam
+- linuxKernel.packages.linux_xanmod.amdgpu-i2c
+- linuxKernel.packages.linux_xanmod.amneziawg
+- linuxKernel.packages.linux_xanmod.apfs
+- linuxKernel.packages.linux_xanmod.asus-ec-sensors
+- linuxKernel.packages.linux_xanmod.batman_adv
+- linuxKernel.packages.linux_xanmod.bbswitch
+- linuxKernel.packages.linux_xanmod.bcachefs
+- linuxKernel.packages.linux_xanmod.ch9344
+- linuxKernel.packages.linux_xanmod.corefreq
+- linuxKernel.packages.linux_xanmod.cryptodev
+- linuxKernel.packages.linux_xanmod.ddcci-driver
+- linuxKernel.packages.linux_xanmod.decklink
+- linuxKernel.packages.linux_xanmod.digimend
+- linuxKernel.packages.linux_xanmod.dpdk-kmods
+- linuxKernel.packages.linux_xanmod.ecapture
+- linuxKernel.packages.linux_xanmod.ena
+- linuxKernel.packages.linux_xanmod.ethercat
+- linuxKernel.packages.linux_xanmod.evdi
+- linuxKernel.packages.linux_xanmod.facetimehd
+- linuxKernel.packages.linux_xanmod.fanout
+- linuxKernel.packages.linux_xanmod.framework-laptop-kmod
+- linuxKernel.packages.linux_xanmod.fwts-efi-runtime
+- linuxKernel.packages.linux_xanmod.gasket
+- linuxKernel.packages.linux_xanmod.gcadapter-oc-kmod
+- linuxKernel.packages.linux_xanmod.hid-fanatecff
+- linuxKernel.packages.linux_xanmod.hid-ite8291r3
+- linuxKernel.packages.linux_xanmod.hid-t150
+- linuxKernel.packages.linux_xanmod.hid-tmff2
+- linuxKernel.packages.linux_xanmod.hpuefi-mod
+- linuxKernel.packages.linux_xanmod.ipu6-drivers
+- linuxKernel.packages.linux_xanmod.it87
+- linuxKernel.packages.linux_xanmod.jool
+- linuxKernel.packages.linux_xanmod.kvmfr
+- linuxKernel.packages.linux_xanmod.lenovo-legion-module
+- linuxKernel.packages.linux_xanmod.linux-gpib
+- linuxKernel.packages.linux_xanmod.liquidtux
+- linuxKernel.packages.linux_xanmod.lkrg
+- linuxKernel.packages.linux_xanmod.mdio-netlink
+- linuxKernel.packages.linux_xanmod.msi-ec
+- linuxKernel.packages.linux_xanmod.mstflint_access
+- linuxKernel.packages.linux_xanmod.nct6687d
+- linuxKernel.packages.linux_xanmod.netatop
+- linuxKernel.packages.linux_xanmod.new-lg4ff
+- linuxKernel.packages.linux_xanmod.nullfsvfs
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_latest_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_xanmod.nxp-pn5xx
+- linuxKernel.packages.linux_xanmod.openafs
+- linuxKernel.packages.linux_xanmod.openrazer
+- linuxKernel.packages.linux_xanmod.opensnitch-ebpf
+- linuxKernel.packages.linux_xanmod.qc71_laptop
+- linuxKernel.packages.linux_xanmod.r8125
+- linuxKernel.packages.linux_xanmod.r8168
+- linuxKernel.packages.linux_xanmod.rr-zen_workaround
+- linuxKernel.packages.linux_xanmod.rtl8188eus-aircrack
+- linuxKernel.packages.linux_xanmod.rtl8189es
+- linuxKernel.packages.linux_xanmod.rtl8189fs
+- linuxKernel.packages.linux_xanmod.rtl8821cu
+- linuxKernel.packages.linux_xanmod.rtl88x2bu
+- linuxKernel.packages.linux_xanmod.rtw88
+- linuxKernel.packages.linux_xanmod.rust-out-of-tree-module
+- linuxKernel.packages.linux_xanmod.ryzen-smu
+- linuxKernel.packages.linux_xanmod.sheep-net
+- linuxKernel.packages.linux_xanmod.shufflecake
+- linuxKernel.packages.linux_xanmod.sysdig
+- linuxKernel.packages.linux_xanmod.system76
+- linuxKernel.packages.linux_xanmod.system76-acpi
+- linuxKernel.packages.linux_xanmod.system76-io
+- linuxKernel.packages.linux_xanmod.systemtap
+- linuxKernel.packages.linux_xanmod.tp_smapi
+- linuxKernel.packages.linux_xanmod.trelay
+- linuxKernel.packages.linux_xanmod.tsme-test
+- linuxKernel.packages.linux_xanmod.tt-kmd
+- linuxKernel.packages.linux_xanmod.tuxedo-drivers
+- linuxKernel.packages.linux_xanmod.universal-pidff
+- linuxKernel.packages.linux_xanmod.v4l2loopback
+- linuxKernel.packages.linux_xanmod.v86d
+- linuxKernel.packages.linux_xanmod.veikk-linux-driver
+- linuxKernel.packages.linux_xanmod.vendor-reset
+- linuxKernel.packages.linux_xanmod.vhba
+- linuxKernel.packages.linux_xanmod.virtio_vmmci
+- linuxKernel.packages.linux_xanmod.virtualbox
+- linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions
+- linuxKernel.packages.linux_xanmod.vmware
+- linuxKernel.packages.linux_xanmod.xone
+- linuxKernel.packages.linux_xanmod.xpad-noone
+- linuxKernel.packages.linux_xanmod.xpadneo
+- linuxKernel.packages.linux_xanmod.yt6801
+- linuxKernel.packages.linux_xanmod.zenergy
+- linuxKernel.packages.linux_xanmod.zenpower
+- linuxKernel.packages.linux_xanmod.zfs_2_3
+- linuxKernel.packages.linux_xanmod.zfs_2_4
+- linuxKernel.packages.linux_xanmod.zfs_unstable
+- linuxKernel.packages.linux_xanmod_latest.acer-wmi-battery (linuxKernel.packages.linux_xanmod_stable.acer-wmi-battery)
+- linuxKernel.packages.linux_xanmod_latest.acpi_call (linuxKernel.packages.linux_xanmod_stable.acpi_call)
+- linuxKernel.packages.linux_xanmod_latest.ajantv2 (linuxKernel.packages.linux_xanmod_stable.ajantv2)
+- linuxKernel.packages.linux_xanmod_latest.akvcam (linuxKernel.packages.linux_xanmod_stable.akvcam)
+- linuxKernel.packages.linux_xanmod_latest.amdgpu-i2c (linuxKernel.packages.linux_xanmod_stable.amdgpu-i2c)
+- linuxKernel.packages.linux_xanmod_latest.amneziawg (linuxKernel.packages.linux_xanmod_stable.amneziawg)
+- linuxKernel.packages.linux_xanmod_latest.apfs (linuxKernel.packages.linux_xanmod_stable.apfs)
+- linuxKernel.packages.linux_xanmod_latest.asus-ec-sensors (linuxKernel.packages.linux_xanmod_stable.asus-ec-sensors)
+- linuxKernel.packages.linux_xanmod_latest.batman_adv (linuxKernel.packages.linux_xanmod_stable.batman_adv)
+- linuxKernel.packages.linux_xanmod_latest.bbswitch (linuxKernel.packages.linux_xanmod_stable.bbswitch)
+- linuxKernel.packages.linux_xanmod_latest.bcachefs (linuxKernel.packages.linux_xanmod_stable.bcachefs)
+- linuxKernel.packages.linux_xanmod_latest.ch9344 (linuxKernel.packages.linux_xanmod_stable.ch9344)
+- linuxKernel.packages.linux_xanmod_latest.cryptodev (linuxKernel.packages.linux_xanmod_stable.cryptodev)
+- linuxKernel.packages.linux_xanmod_latest.ddcci-driver (linuxKernel.packages.linux_xanmod_stable.ddcci-driver)
+- linuxKernel.packages.linux_xanmod_latest.decklink (linuxKernel.packages.linux_xanmod_stable.decklink)
+- linuxKernel.packages.linux_xanmod_latest.digimend (linuxKernel.packages.linux_xanmod_stable.digimend)
+- linuxKernel.packages.linux_xanmod_latest.dpdk-kmods (linuxKernel.packages.linux_xanmod_stable.dpdk-kmods)
+- linuxKernel.packages.linux_xanmod_latest.drbd (linuxKernel.packages.linux_xanmod_stable.drbd)
+- linuxKernel.packages.linux_xanmod_latest.ecapture (linuxKernel.packages.linux_xanmod_stable.ecapture)
+- linuxKernel.packages.linux_xanmod_latest.ena (linuxKernel.packages.linux_xanmod_stable.ena)
+- linuxKernel.packages.linux_xanmod_latest.ethercat (linuxKernel.packages.linux_xanmod_stable.ethercat)
+- linuxKernel.packages.linux_xanmod_latest.evdi (linuxKernel.packages.linux_xanmod_stable.evdi)
+- linuxKernel.packages.linux_xanmod_latest.facetimehd (linuxKernel.packages.linux_xanmod_stable.facetimehd)
+- linuxKernel.packages.linux_xanmod_latest.fanout (linuxKernel.packages.linux_xanmod_stable.fanout)
+- linuxKernel.packages.linux_xanmod_latest.framework-laptop-kmod (linuxKernel.packages.linux_xanmod_stable.framework-laptop-kmod)
+- linuxKernel.packages.linux_xanmod_latest.fwts-efi-runtime (linuxKernel.packages.linux_xanmod_stable.fwts-efi-runtime)
+- linuxKernel.packages.linux_xanmod_latest.gcadapter-oc-kmod (linuxKernel.packages.linux_xanmod_stable.gcadapter-oc-kmod)
+- linuxKernel.packages.linux_xanmod_latest.hid-fanatecff (linuxKernel.packages.linux_xanmod_stable.hid-fanatecff)
+- linuxKernel.packages.linux_xanmod_latest.hid-ite8291r3 (linuxKernel.packages.linux_xanmod_stable.hid-ite8291r3)
+- linuxKernel.packages.linux_xanmod_latest.hid-t150 (linuxKernel.packages.linux_xanmod_stable.hid-t150)
+- linuxKernel.packages.linux_xanmod_latest.hid-tmff2 (linuxKernel.packages.linux_xanmod_stable.hid-tmff2)
+- linuxKernel.packages.linux_xanmod_latest.hpuefi-mod (linuxKernel.packages.linux_xanmod_stable.hpuefi-mod)
+- linuxKernel.packages.linux_xanmod_latest.ipu6-drivers (linuxKernel.packages.linux_xanmod_stable.ipu6-drivers)
+- linuxKernel.packages.linux_xanmod_latest.it87 (linuxKernel.packages.linux_xanmod_stable.it87)
+- linuxKernel.packages.linux_xanmod_latest.jool (linuxKernel.packages.linux_xanmod_stable.jool)
+- linuxKernel.packages.linux_xanmod_latest.kvmfr (linuxKernel.packages.linux_xanmod_stable.kvmfr)
+- linuxKernel.packages.linux_xanmod_latest.lenovo-legion-module (linuxKernel.packages.linux_xanmod_stable.lenovo-legion-module)
+- linuxKernel.packages.linux_xanmod_latest.linux-gpib (linuxKernel.packages.linux_xanmod_stable.linux-gpib)
+- linuxKernel.packages.linux_xanmod_latest.liquidtux (linuxKernel.packages.linux_xanmod_stable.liquidtux)
+- linuxKernel.packages.linux_xanmod_latest.lkrg (linuxKernel.packages.linux_xanmod_stable.lkrg)
+- linuxKernel.packages.linux_xanmod_latest.mdio-netlink (linuxKernel.packages.linux_xanmod_stable.mdio-netlink)
+- linuxKernel.packages.linux_xanmod_latest.msi-ec (linuxKernel.packages.linux_xanmod_stable.msi-ec)
+- linuxKernel.packages.linux_xanmod_latest.mstflint_access (linuxKernel.packages.linux_xanmod_stable.mstflint_access)
+- linuxKernel.packages.linux_xanmod_latest.nct6687d (linuxKernel.packages.linux_xanmod_stable.nct6687d)
+- linuxKernel.packages.linux_xanmod_latest.netatop (linuxKernel.packages.linux_xanmod_stable.netatop)
+- linuxKernel.packages.linux_xanmod_latest.new-lg4ff (linuxKernel.packages.linux_xanmod_stable.new-lg4ff)
+- linuxKernel.packages.linux_xanmod_latest.nullfsvfs (linuxKernel.packages.linux_xanmod_stable.nullfsvfs)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_latest_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_latest_open)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production_open)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta_open)
+- linuxKernel.packages.linux_xanmod_latest.nxp-pn5xx (linuxKernel.packages.linux_xanmod_stable.nxp-pn5xx)
+- linuxKernel.packages.linux_xanmod_latest.openafs (linuxKernel.packages.linux_xanmod_stable.openafs)
+- linuxKernel.packages.linux_xanmod_latest.openrazer (linuxKernel.packages.linux_xanmod_stable.openrazer)
+- linuxKernel.packages.linux_xanmod_latest.opensnitch-ebpf (linuxKernel.packages.linux_xanmod_stable.opensnitch-ebpf)
+- linuxKernel.packages.linux_xanmod_latest.qc71_laptop (linuxKernel.packages.linux_xanmod_stable.qc71_laptop)
+- linuxKernel.packages.linux_xanmod_latest.r8125 (linuxKernel.packages.linux_xanmod_stable.r8125)
+- linuxKernel.packages.linux_xanmod_latest.r8168 (linuxKernel.packages.linux_xanmod_stable.r8168)
+- linuxKernel.packages.linux_xanmod_latest.rr-zen_workaround (linuxKernel.packages.linux_xanmod_stable.rr-zen_workaround)
+- linuxKernel.packages.linux_xanmod_latest.rtl8188eus-aircrack (linuxKernel.packages.linux_xanmod_stable.rtl8188eus-aircrack)
+- linuxKernel.packages.linux_xanmod_latest.rtw88 (linuxKernel.packages.linux_xanmod_stable.rtw88)
+- linuxKernel.packages.linux_xanmod_latest.rust-out-of-tree-module (linuxKernel.packages.linux_xanmod_stable.rust-out-of-tree-module)
+- linuxKernel.packages.linux_xanmod_latest.ryzen-smu (linuxKernel.packages.linux_xanmod_stable.ryzen-smu)
+- linuxKernel.packages.linux_xanmod_latest.sheep-net (linuxKernel.packages.linux_xanmod_stable.sheep-net)
+- linuxKernel.packages.linux_xanmod_latest.shufflecake (linuxKernel.packages.linux_xanmod_stable.shufflecake)
+- linuxKernel.packages.linux_xanmod_latest.sysdig (linuxKernel.packages.linux_xanmod_stable.sysdig)
+- linuxKernel.packages.linux_xanmod_latest.system76 (linuxKernel.packages.linux_xanmod_stable.system76)
+- linuxKernel.packages.linux_xanmod_latest.system76-acpi (linuxKernel.packages.linux_xanmod_stable.system76-acpi)
+- linuxKernel.packages.linux_xanmod_latest.system76-io (linuxKernel.packages.linux_xanmod_stable.system76-io)
+- linuxKernel.packages.linux_xanmod_latest.systemtap (linuxKernel.packages.linux_xanmod_stable.systemtap)
+- linuxKernel.packages.linux_xanmod_latest.tp_smapi (linuxKernel.packages.linux_xanmod_stable.tp_smapi)
+- linuxKernel.packages.linux_xanmod_latest.trelay (linuxKernel.packages.linux_xanmod_stable.trelay)
+- linuxKernel.packages.linux_xanmod_latest.tsme-test (linuxKernel.packages.linux_xanmod_stable.tsme-test)
+- linuxKernel.packages.linux_xanmod_latest.tt-kmd (linuxKernel.packages.linux_xanmod_stable.tt-kmd)
+- linuxKernel.packages.linux_xanmod_latest.tuxedo-drivers (linuxKernel.packages.linux_xanmod_stable.tuxedo-drivers)
+- linuxKernel.packages.linux_xanmod_latest.universal-pidff (linuxKernel.packages.linux_xanmod_stable.universal-pidff)
+- linuxKernel.packages.linux_xanmod_latest.v4l2loopback (linuxKernel.packages.linux_xanmod_stable.v4l2loopback)
+- linuxKernel.packages.linux_xanmod_latest.v86d (linuxKernel.packages.linux_xanmod_stable.v86d)
+- linuxKernel.packages.linux_xanmod_latest.veikk-linux-driver (linuxKernel.packages.linux_xanmod_stable.veikk-linux-driver)
+- linuxKernel.packages.linux_xanmod_latest.vendor-reset (linuxKernel.packages.linux_xanmod_stable.vendor-reset)
+- linuxKernel.packages.linux_xanmod_latest.vhba (linuxKernel.packages.linux_xanmod_stable.vhba)
+- linuxKernel.packages.linux_xanmod_latest.virtio_vmmci (linuxKernel.packages.linux_xanmod_stable.virtio_vmmci)
+- linuxKernel.packages.linux_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_stable.virtualbox)
+- linuxKernel.packages.linux_xanmod_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod_stable.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_xanmod_latest.vmware (linuxKernel.packages.linux_xanmod_stable.vmware)
+- linuxKernel.packages.linux_xanmod_latest.xone (linuxKernel.packages.linux_xanmod_stable.xone)
+- linuxKernel.packages.linux_xanmod_latest.xpad-noone (linuxKernel.packages.linux_xanmod_stable.xpad-noone)
+- linuxKernel.packages.linux_xanmod_latest.xpadneo (linuxKernel.packages.linux_xanmod_stable.xpadneo)
+- linuxKernel.packages.linux_xanmod_latest.yt6801 (linuxKernel.packages.linux_xanmod_stable.yt6801)
+- linuxKernel.packages.linux_xanmod_latest.zenergy (linuxKernel.packages.linux_xanmod_stable.zenergy)
+- linuxKernel.packages.linux_xanmod_latest.zenpower (linuxKernel.packages.linux_xanmod_stable.zenpower)
+- linuxKernel.packages.linux_zen.acer-wmi-battery
+- linuxKernel.packages.linux_zen.acpi_call
+- linuxKernel.packages.linux_zen.ajantv2
+- linuxKernel.packages.linux_zen.akvcam
+- linuxKernel.packages.linux_zen.amdgpu-i2c
+- linuxKernel.packages.linux_zen.amneziawg
+- linuxKernel.packages.linux_zen.apfs
+- linuxKernel.packages.linux_zen.asus-ec-sensors
+- linuxKernel.packages.linux_zen.batman_adv
+- linuxKernel.packages.linux_zen.bbswitch
+- linuxKernel.packages.linux_zen.bcachefs
+- linuxKernel.packages.linux_zen.ch9344
+- linuxKernel.packages.linux_zen.cryptodev
+- linuxKernel.packages.linux_zen.ddcci-driver
+- linuxKernel.packages.linux_zen.decklink
+- linuxKernel.packages.linux_zen.digimend
+- linuxKernel.packages.linux_zen.dpdk-kmods
+- linuxKernel.packages.linux_zen.drbd
+- linuxKernel.packages.linux_zen.ecapture
+- linuxKernel.packages.linux_zen.ena
+- linuxKernel.packages.linux_zen.ethercat
+- linuxKernel.packages.linux_zen.evdi
+- linuxKernel.packages.linux_zen.facetimehd
+- linuxKernel.packages.linux_zen.fanout
+- linuxKernel.packages.linux_zen.framework-laptop-kmod
+- linuxKernel.packages.linux_zen.fwts-efi-runtime
+- linuxKernel.packages.linux_zen.gcadapter-oc-kmod
+- linuxKernel.packages.linux_zen.hid-fanatecff
+- linuxKernel.packages.linux_zen.hid-ite8291r3
+- linuxKernel.packages.linux_zen.hid-t150
+- linuxKernel.packages.linux_zen.hid-tmff2
+- linuxKernel.packages.linux_zen.hpuefi-mod
+- linuxKernel.packages.linux_zen.ipu6-drivers
+- linuxKernel.packages.linux_zen.it87
+- linuxKernel.packages.linux_zen.jool
+- linuxKernel.packages.linux_zen.kvmfr
+- linuxKernel.packages.linux_zen.lenovo-legion-module
+- linuxKernel.packages.linux_zen.linux-gpib
+- linuxKernel.packages.linux_zen.liquidtux
+- linuxKernel.packages.linux_zen.lkrg
+- linuxKernel.packages.linux_zen.mdio-netlink
+- linuxKernel.packages.linux_zen.msi-ec
+- linuxKernel.packages.linux_zen.mstflint_access
+- linuxKernel.packages.linux_zen.nct6687d
+- linuxKernel.packages.linux_zen.netatop
+- linuxKernel.packages.linux_zen.new-lg4ff
+- linuxKernel.packages.linux_zen.nullfsvfs
+- linuxKernel.packages.linux_zen.nvidia_x11_latest_open
+- linuxKernel.packages.linux_zen.nvidia_x11_production_open
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_zen.nxp-pn5xx
+- linuxKernel.packages.linux_zen.openafs
+- linuxKernel.packages.linux_zen.openrazer
+- linuxKernel.packages.linux_zen.opensnitch-ebpf
+- linuxKernel.packages.linux_zen.qc71_laptop
+- linuxKernel.packages.linux_zen.r8125
+- linuxKernel.packages.linux_zen.r8168
+- linuxKernel.packages.linux_zen.rr-zen_workaround
+- linuxKernel.packages.linux_zen.rtl8188eus-aircrack
+- linuxKernel.packages.linux_zen.rtw88
+- linuxKernel.packages.linux_zen.rust-out-of-tree-module
+- linuxKernel.packages.linux_zen.ryzen-smu
+- linuxKernel.packages.linux_zen.sheep-net
+- linuxKernel.packages.linux_zen.shufflecake
+- linuxKernel.packages.linux_zen.system76
+- linuxKernel.packages.linux_zen.system76-acpi
+- linuxKernel.packages.linux_zen.system76-io
+- linuxKernel.packages.linux_zen.systemtap
+- linuxKernel.packages.linux_zen.tp_smapi
+- linuxKernel.packages.linux_zen.trelay
+- linuxKernel.packages.linux_zen.tsme-test
+- linuxKernel.packages.linux_zen.tt-kmd
+- linuxKernel.packages.linux_zen.tuxedo-drivers
+- linuxKernel.packages.linux_zen.universal-pidff
+- linuxKernel.packages.linux_zen.v4l2loopback
+- linuxKernel.packages.linux_zen.v86d
+- linuxKernel.packages.linux_zen.veikk-linux-driver
+- linuxKernel.packages.linux_zen.vendor-reset
+- linuxKernel.packages.linux_zen.vhba
+- linuxKernel.packages.linux_zen.virtio_vmmci
+- linuxKernel.packages.linux_zen.virtualbox
+- linuxKernel.packages.linux_zen.virtualboxGuestAdditions
+- linuxKernel.packages.linux_zen.vmware
+- linuxKernel.packages.linux_zen.xone
+- linuxKernel.packages.linux_zen.xpad-noone
+- linuxKernel.packages.linux_zen.xpadneo
+- linuxKernel.packages.linux_zen.yt6801
+- linuxKernel.packages.linux_zen.zenergy
+- linuxKernel.packages.linux_zen.zenpower
+- tests.config-nix-unit
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- youtrack
+
+---
+WARNING: Some logs were not included in this report: there were too many.
