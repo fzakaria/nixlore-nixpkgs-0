@@ -1,52 +1,49 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlPackages.piaf: fix build
-Date: Fri, 07 Aug 2026 12:11:09 +0000
-Message-ID: <550157.patch.9b9ba3931c0c@nixpkgs.nixlore.dev>
-In-Reply-To: <550157@nixpkgs.nixlore.dev>
-References: <550157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lulu: 4.3.1 -> 4.5.1 and added metadata
+Date: Fri, 07 Aug 2026 12:20:46 +0000
+Message-ID: <550158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550157/commits/9b9ba3931c0c6d808ac39966bfe4755c09f5db71
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550158
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/piaf/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Updated lulu: 4.3.1 -> 4.5.1 and added metadata information, removed redundant mainProgram
 
-diff --git a/pkgs/development/ocaml-modules/piaf/default.nix b/pkgs/development/ocaml-modules/piaf/default.nix
-index a83e8a02b6e3..b94124200444 100644
---- a/pkgs/development/ocaml-modules/piaf/default.nix
-+++ b/pkgs/development/ocaml-modules/piaf/default.nix
-@@ -2,6 +2,7 @@
-   alcotest,
-   buildDunePackage,
-   fetchurl,
-+  fetchpatch,
-   eio-ssl,
-   faraday,
-   h2-eio,
-@@ -30,6 +31,21 @@ buildDunePackage (finalAttrs: {
-     hash = "sha256-B/qQCaUvrqrm2GEW51AH9SebGFx7x8laq5RV8hBzcPs=";
-   };
- 
-+  patches =
-+    # Compatibility with eio 1.4
-+    lib.optionals (lib.versionAtLeast eio_main.version "1.4") [
-+      (fetchpatch {
-+        url = "https://github.com/anmonteiro/piaf/commit/5b2f44683fb7eabdb78f43848c9e0a448e741fc3.patch";
-+        includes = [ "lib/*.ml" ];
-+        hash = "sha256-/Y3OQtqoA4DCgs3Ai2EPCipMb/xSwDAN7+6MTFoHKXI=";
-+      })
-+      (fetchpatch {
-+        url = "https://github.com/anmonteiro/piaf/commit/b8f5e94deea6e653025c37131bbf6833dc4c4c85.patch";
-+        includes = [ "lib/*.ml" ];
-+        hash = "sha256-gazYJFlM9OeuixpJnLwANZj/DVqdc8vacd1a6v35SpM=";
-+      })
-+    ];
-+
-   propagatedBuildInputs = [
-     eio-ssl
-     faraday
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550158
+base-commit: 030af6fed343fa6254af6e800a712eb2745fa273
