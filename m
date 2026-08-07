@@ -1,27 +1,37 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mediaharbor: init at 2.1.0
-Date: Fri, 07 Aug 2026 04:12:17 +0000
-Message-ID: <550041.rc3733376581@nixpkgs.nixlore.dev>
-In-Reply-To: <550041.patch.332fb9faf98e@nixpkgs.nixlore.dev>
-References: <550041@nixpkgs.nixlore.dev> <550041.patch.332fb9faf98e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib25519: update 20241004 -> 20260614
+Date: Fri, 07 Aug 2026 04:12:47 +0000
+Message-ID: <549931.c5212289785@nixpkgs.nixlore.dev>
+In-Reply-To: <549931@nixpkgs.nixlore.dev>
+References: <549931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550041#discussion_r3733376581
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549931#issuecomment-5212289785
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mediaharbor/package.nix b/pkgs/by-name/me/mediaharbor/package.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +    webkitgtk_4_1.dev
-> +    zlib.dev
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    nodejs
-> +    npmHooks.npmConfigHook
-> +    npmHooks.npmInstallHook
+## `nixpkgs-review` result
 
-`npmInstallHook` overrides the install phase. Does the package still install properly? If not disable the override (check the nixpkgs reference) and put it in pre or post install.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 549931`
+Commit: [`25a3ea1b234ab5a95fd12ff4cd45429b3f8ce657`](https://github.com/NixOS/nixpkgs/commit/25a3ea1b234ab5a95fd12ff4cd45429b3f8ce657) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/25a3ea1b234ab5a95fd12ff4cd45429b3f8ce657..pull/549931/head))
+Merge: [`1c45e4fc9f5cb768b12b40187535482b05e6c862`](https://github.com/NixOS/nixpkgs/commit/1c45e4fc9f5cb768b12b40187535482b05e6c862)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/31146427498/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lib25519
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lib25519
