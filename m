@@ -1,23 +1,17 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hayabusa-sec: 3.7.0-unstable-2025-12-02 -> 4.0.0
-Date: Fri, 07 Aug 2026 17:42:55 +0000
-Message-ID: <549889.rc3737667079@nixpkgs.nixlore.dev>
-In-Reply-To: <549889.rc3737057344@nixpkgs.nixlore.dev>
-References: <549889@nixpkgs.nixlore.dev> <549889.rc3737057344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kin-openapi: 0.145.0 -> 0.146.0
+Date: Fri, 07 Aug 2026 17:42:57 +0000
+Message-ID: <549992.r4885238582@nixpkgs.nixlore.dev>
+In-Reply-To: <549992@nixpkgs.nixlore.dev>
+References: <549992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549889#discussion_r3737667079
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549992#pullrequestreview-4885238582
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
-> @@ -3,26 +3,25 @@
->    rustPlatform,
->    fetchFromGitHub,
->    makeWrapper,
-> -  unstableGitUpdater,
-> +  gitUpdater,
+Approved.
 
-Done
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
