@@ -1,47 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.llama-index-workflows: 2.22.2 -> 2.23.0
-Date: Fri, 07 Aug 2026 08:36:20 +0000
-Message-ID: <550115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.llama-index-workflows: 2.22.2 -> 2.23.0
+Date: Fri, 07 Aug 2026 08:36:21 +0000
+Message-ID: <550115.patch.b05ad93b62a0@nixpkgs.nixlore.dev>
+In-Reply-To: <550115@nixpkgs.nixlore.dev>
+References: <550115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550115/commits/b05ad93b62a0fe2bbfdf9a1159346e6dc47a0131
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550115
-base-commit: ee458813ff0113525ad9086a943ed743830bbbd3
+ .../python-modules/llama-index-workflows/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/llama-index-workflows/default.nix b/pkgs/development/python-modules/llama-index-workflows/default.nix
+index 37850b703739..6c36a7b14dd5 100644
+--- a/pkgs/development/python-modules/llama-index-workflows/default.nix
++++ b/pkgs/development/python-modules/llama-index-workflows/default.nix
+@@ -10,13 +10,13 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "llama-index-workflows";
+-  version = "2.22.2";
++  version = "2.23.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "llama_index_workflows";
+     inherit (finalAttrs) version;
+-    hash = "sha256-l7ZLz3LnfhoDgAaM2gnl0HdLdavbiRCWxDNobC8pnj4=";
++    hash = "sha256-lgVt/q1YvTPIadIZyO9WxKv5dsBCJtf28RPqONsZ5W0=";
+   };
+ 
+   postPatch = ''
