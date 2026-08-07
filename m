@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] tmuxPlugins.better-mouse-mode: fix version date
-Date: Fri, 07 Aug 2026 01:25:56 +0000
-Message-ID: <550063.patch.27997181960c@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python314Packages.serializable: fix version date
+Date: Fri, 07 Aug 2026 01:25:57 +0000
+Message-ID: <550063.patch.8f6442ae8ab5@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/27997181960c3342761eb0b2740c391bb2509449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/8f6442ae8ab58cecc67cb57b2158e1398d1d8440
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NHDaly/tmux-better-mouse-mode/commit/aa59077c635ab21b251bd8cb4dc24c415e64a58e was made at 2017-10-16
+https://github.com/iskandr/serializable/commit/ed309a6f8f2590b525fc0f93c00549223c8c944f was made at 2019-10-27
 ---
- pkgs/misc/tmux-plugins/default.nix | 2 +-
+ pkgs/development/python-modules/serializable/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 7911b7a12bf1..4947aa7420e0 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -95,7 +95,7 @@ in
+diff --git a/pkgs/development/python-modules/serializable/default.nix b/pkgs/development/python-modules/serializable/default.nix
+index fc4e8fe581c3..4c6552e23dab 100644
+--- a/pkgs/development/python-modules/serializable/default.nix
++++ b/pkgs/development/python-modules/serializable/default.nix
+@@ -9,7 +9,7 @@
  
-   better-mouse-mode = mkTmuxPlugin {
-     pluginName = "better-mouse-mode";
--    version = "unstable-2021-08-02";
-+    version = "unstable-2017-10-16";
-     src = fetchFromGitHub {
-       owner = "NHDaly";
-       repo = "tmux-better-mouse-mode";
+ buildPythonPackage {
+   pname = "serializable";
+-  version = "unstable-2023-07-13";
++  version = "unstable-2019-10-27";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
