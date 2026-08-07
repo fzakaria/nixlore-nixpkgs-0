@@ -1,47 +1,38 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dosbox-x: Fix compat with FFmpeg 9
-Date: Fri, 07 Aug 2026 20:00:48 +0000
-Message-ID: <550298.patch.fe3a566a4ca6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dosbox-x: 2026.07.02 -> 2026.08.02
+Date: Fri, 07 Aug 2026 20:00:49 +0000
+Message-ID: <550298.patch.200452234306@nixpkgs.nixlore.dev>
 In-Reply-To: <550298@nixpkgs.nixlore.dev>
 References: <550298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550298/commits/fe3a566a4ca6f7a4fe6aee73e9abb5a92f92ed2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550298/commits/20045223430678036d6c5dba131e1e9f14a8c6e1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/dosbox-x/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/do/dosbox-x/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/do/dosbox-x/package.nix b/pkgs/by-name/do/dosbox-x/package.nix
-index b7007d6b9197..999e7d4bd247 100644
+index 999e7d4bd247..0c5769ff4b0d 100644
 --- a/pkgs/by-name/do/dosbox-x/package.nix
 +++ b/pkgs/by-name/do/dosbox-x/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   gitUpdater,
-   alsa-lib,
-   autoreconfHook,
-@@ -38,6 +39,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-HO5JJQHeEJYXU7TtNCXZALgqkNbIMGI+TjDwbvs5L8w=";
+@@ -30,13 +30,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dosbox-x";
+-  version = "2026.07.02";
++  version = "2026.08.02";
+ 
+   src = fetchFromGitHub {
+     owner = "joncampbell123";
+     repo = "dosbox-x";
+     rev = "dosbox-x-v${finalAttrs.version}";
+-    hash = "sha256-HO5JJQHeEJYXU7TtNCXZALgqkNbIMGI+TjDwbvs5L8w=";
++    hash = "sha256-zipg/eTz/k6IQeUovgpZ/ezOJNEjSQwHpkpGYOtdpS0=";
    };
  
-+  patches = [
-+    # https://github.com/joncampbell123/dosbox-x/issues/6446
-+    # Remove when version > 2026.08.02
-+    (fetchpatch {
-+      name = "0001-dosbox-x-Fix-FFmpeg-9-compat.patch";
-+      url = "https://github.com/joncampbell123/dosbox-x/commit/18062c0ffb33db35fa52ce937ce25223140c0293.patch";
-+      hash = "sha256-S6DMmofFBloZFut0M3ZVAV/awG8Af9xjO2AcfVusOdg=";
-+    })
-+  ];
-+
-   # sips is unavailable in sandbox, replacing with imagemagick breaks build due to wrong Foundation propagation(?) so don't generate resolution variants
-   # iconutil is unavailable, replace with png2icns from libicns
-   # Patch bad hardcoded compiler
+   patches = [
