@@ -1,15 +1,28 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ord: 0.27.1 -> 0.29.0
-Date: Fri, 07 Aug 2026 15:04:22 +0000
-Message-ID: <550185.c5218689096@nixpkgs.nixlore.dev>
-In-Reply-To: <550185@nixpkgs.nixlore.dev>
-References: <550185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workrave: 1.10.54 -> 1.11.1
+Date: Fri, 07 Aug 2026 15:04:27 +0000
+Message-ID: <550174.rc3736700774@nixpkgs.nixlore.dev>
+In-Reply-To: <550174.patch.e6c937b20a88@nixpkgs.nixlore.dev>
+References: <550174@nixpkgs.nixlore.dev> <550174.patch.e6c937b20a88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550185#issuecomment-5218689096
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550174#discussion_r3736700774
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/wo/workrave/package.nix b/pkgs/by-name/wo/workrave/package.nix
+> @@ -75,9 +80,31 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    wayland
+> +    libayatana-appindicator
+> +    fmt
+>    ];
+>  
+> -  preConfigure = "./autogen.sh";
+> +  cmakeFlags = [
+> +    "-DWITH_GNOME45=ON"
+
+It is ON by default.
+https://github.com/rcaelers/workrave/blob/130ea4050a58ea0d7d8c31db8a8ebd9ce6dde714/CMakeLists.txt#L587
