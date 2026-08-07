@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefoxpwa: Error no decoder found for audio/mp4a-latm
-Date: Fri, 07 Aug 2026 11:59:17 +0000
-Message-ID: <505426.c5216785916@nixpkgs.nixlore.dev>
-In-Reply-To: <505426@nixpkgs.nixlore.dev>
-References: <505426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_580: add missing 580 top-level entry
+Date: Fri, 07 Aug 2026 12:31:08 +0000
+Message-ID: <505263.c5217081121@nixpkgs.nixlore.dev>
+In-Reply-To: <505263@nixpkgs.nixlore.dev>
+References: <505263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505426#issuecomment-5216785916
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505263#issuecomment-5217081121
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this will help:
-
-- https://github.com/NixOS/nixpkgs/pull/550150
+Any update on this? I'd be more than happy to gravitate towards just `nvidiaPackages.*` but leaving the old definitions here would be very confusing.
