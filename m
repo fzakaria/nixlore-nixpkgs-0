@@ -1,68 +1,60 @@
-From: "Austin Eschweiler" <austin.eschweiler@gmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-id: 2.12.0 -> 2.13.0
-Date: Fri, 07 Aug 2026 15:11:54 +0000
-Message-ID: <550209.patch.fbf60643de88@nixpkgs.nixlore.dev>
-In-Reply-To: <550209@nixpkgs.nixlore.dev>
-References: <550209@nixpkgs.nixlore.dev>
+Subject: pymdown-extensions: Exponential-backtracking ReDoS in caret, tilde, betterem, and magiclink inline processors
+Date: Fri, 07 Aug 2026 15:12:19 +0000
+Message-ID: <550210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550209/commits/fbf60643de88ec89ea240963a1465143a6ebf921
-X-GitHub-Login: Eschguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550210
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Gergő Gutyina <gutyina.gergo.2@gmail.com>
----
- pkgs/by-name/po/pocket-id/package.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2367)
 
-diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-index 496f4c14539e..134dc052e71a 100644
---- a/pkgs/by-name/po/pocket-id/package.nix
-+++ b/pkgs/by-name/po/pocket-id/package.nix
-@@ -14,18 +14,18 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "pocket-id";
--  version = "2.12.0";
-+  version = "2.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "pocket-id";
-     repo = "pocket-id";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-n9yqZs8RlgJk+NByRJ7a+HRY4YkQNNH7xY02BSy/RhE=";
-+    hash = "sha256-8I0VcbDaB+xxoLX1GzK0zzfkOrWAlEOliGhP1oEHRfs=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/backend";
- 
--  vendorHash = "sha256-BGIF9ZhPAJrUvX1cahe3EyWM3QLIfkkZaChaBign7io=";
-+  vendorHash = "sha256-yE4mbS9bhs7Iyq2wa2fuHX8J9Xj/XL6M6bS/2CPRNn0=";
- 
-   env.CGO_ENABLED = 0;
-   ldflags = [
-@@ -41,8 +41,12 @@ buildGo127Module (finalAttrs: {
-     "-tags=unit"
-   ];
- 
--  # required for TestIsURLPrivate
-+  # many tests time out on darwin when waiting for 127.0.0.1 with only `__darwinAllowLocalNetworking = true`
-+  # caused by `quic.DialAddr` of `quic-go`, works after loosening the sandbox
-   __darwinAllowLocalNetworking = finalAttrs.finalPackage.doCheck;
-+  sandboxProfile = lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
-+    (allow network* (remote ip "*:*"))
-+  '';
- 
-   preFixup = ''
-     mv $out/bin/cmd $out/bin/pocket-id
-@@ -66,7 +70,7 @@ buildGo127Module (finalAttrs: {
-       inherit (finalAttrs) pname version src;
-       pnpm = pnpm_10;
-       fetcherVersion = 4;
--      hash = "sha256-iXWR3idBiafZXCrt1M7UCJQJsA+IL2AU6pRJI7MdY1E=";
-+      hash = "sha256-U3QpgkUlAHfP9fkxbyJ2TEsSuzqxAR7h9n6A36EUMHY=";
-     };
- 
-     env.BUILD_OUTPUT_PATH = "dist";
+## [CVE-2026-67422](https://nvd.nist.gov/vuln/detail/CVE-2026-67422)
+
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
+
+**pymdown-extensions: Exponential-backtracking ReDoS in caret, tilde, betterem, and magiclink inline processors**
+pymdown-extensions is a collection of extensions for the Python Markdown library. In versions up to and including 11.0, four inline processors (caret, tilde, betterem, and magiclink) use regular expressions whose content groups can partition a run of delimiter characters in exponentially many ways, causing catastrophic backtracking. As a result, a single untrusted Markdown line under 50 bytes rendered with markdown.markdown() in each extension's default configuration drives the rendering thread into unbounded CPU usage that grows exponentially with input length, enabling an unauthenticated remote attacker who can submit Markdown to cause denial of service. The exposure is concrete for web applications that render user-supplied Markdown (comments, wikis, issue bodies, live preview), including any app using pymdownx.extra which bundles the vulnerable betterem default, as well as hosted docs/CI systems that build untrusted Markdown. The issue has been fixed in version 11.0.1.
+
+### References
+
+- [https://github.com/facelessuser/pymdown-extensions/security/advisories/GHSA-gm37-52c6-37mw](https://github.com/facelessuser/pymdown-extensions/security/advisories/GHSA-gm37-52c6-37mw) (`x_refsource_CONFIRM`)
+- [https://github.com/facelessuser/pymdown-extensions/commit/c68498598d7b13011bb4571350b6e3612a4ce44b](https://github.com/facelessuser/pymdown-extensions/commit/c68498598d7b13011bb4571350b6e3612a4ce44b) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `python313Packages.pymdown-extensions` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.pymdown-extensions+in%3Atitle+-%3E+in%3Atitle))
+  - 10.21.2@nixos-26.05
+  - 10.21.3@nixos-unstable
+- `python314Packages.pymdown-extensions` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.pymdown-extensions+in%3Atitle+-%3E+in%3Atitle))
+  - 10.21.2@nixos-26.05
+  - 10.21.3@nixos-unstable
+Affected package maintainers: cc @cpcloud
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/550210
