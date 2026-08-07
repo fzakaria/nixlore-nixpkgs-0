@@ -1,154 +1,251 @@
-From: "knightfemale" <knightfemale@users.noreply.github.com>
+From: =?utf-8?q?=E9=AA=91=E5=A3=AB=E5=A7=AC?= <2067834160@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/comfyui: add declarative custom node support; comfyui-custom-nodes.comfyui-crystools: init at 1.26.0
-Date: Fri, 07 Aug 2026 06:00:41 +0000
-Message-ID: <550095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/comfyui: add declarative custom node support
+Date: Fri, 07 Aug 2026 06:00:42 +0000
+Message-ID: <550095.patch.ed133d855e6c@nixpkgs.nixlore.dev>
+In-Reply-To: <550095@nixpkgs.nixlore.dev>
+References: <550095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095/commits/ed133d855e6c00d5e882ff2840ad10f89fe2fed1
 X-GitHub-Login: knightfemale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## 1. Summary / Motivation
-
-This PR extends the `services.comfyui` NixOS module with a declarative interface for the things every ComfyUI setup manages by hand today:
-
-- **Models** (multi-GB checkpoints, LoRAs, upscale models): users currently `wget`/`curl` them into `/var/lib/comfyui/models/<type>/` manually — no hash verification, no reproducibility, no declarative record of what is installed.
-- **Custom nodes** (community extensions loaded from `custom_nodes/`): installed by hand or by the in-app Manager, which `git clone`s into the state directory at runtime.
-- **Node dependencies** (Python packages custom nodes import at runtime): unsatisfiable declaratively, because ComfyUI's wrapper explicitly unsets `PYTHONPATH`.
-- **Hardware acceleration selection**: the package's CUDA support and the server's `--cpu` flag were previously left to global `nixpkgs.config.cudaSupport` and manual `extraArgs`, with no single switch.
-
-The PR adds four options — `models`, `customNodes`, `extraPackages`, `acceleration` — that make the above declarative, reproducible, and hash-verified, while remaining fully optional and backward compatible.
-
-## 2. New options
-
-### `services.comfyui.models`
-```nix
-services.comfyui.models = [{
-  name = "RealESRGAN_x4plus_anime_6B.pth";
-  url = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth";
-  hash = "sha256-…"; # nix-prefetch-url
-  installPaths = [ "upscale_models" ];
-}];
-```
-- Models are fetched at **build time** with `pkgs.fetchurl` and symlinked into `/var/lib/comfyui/models/<installPath>/<name>`.
-- **They are deliberately not packaged in nixpkgs**: a model as a `pkgs.*` member would enter the official binary cache (multi-GB per model — not acceptable for the community). Fetching from module config keeps the download local to the user's store only.
-- `installPaths` accepts a string or a list (`coercedTo`), so a single directory can be written plainly. Directory names are validated to be single-level (`[A-Za-z0-9_-]`, no `/`, `.`, `..`).
-
-### `services.comfyui.customNodes`
-```nix
-services.comfyui.customNodes = with pkgs.comfyui-custom-nodes; [ comfyui-manager ];
-```
-- Each entry is a custom node **package** (source tree + patches + Python dependency declarations). The module symlinks it into `/var/lib/comfyui/custom_nodes/<name>` at service start and merges its `passthru.comfyui.pythonDeps` into ComfyUI's Python environment at build time.
-- The required contract is minimal: node source at the `$out` root (so `$out/__init__.py` exists), `passthru.isComfyUICustomNode = true`, and an optional `passthru.comfyui.pythonDeps = ps: [ ... ]` function.
-- Directory name: defaults to the package's `pname`. Set `passthru.comfyui.installName` only when a specific directory name is required (e.g. nodes that other nodes import by absolute path).
-
-### `services.comfyui.extraPackages`
-```nix
-services.comfyui.extraPackages = with pkgs.python314Packages; [ comfyui-manager ];
-```
-- Adds packages to ComfyUI's Python environment. This is the escape hatch for node dependencies that are not expressed via `customNodes` `pythonDeps` (e.g. packages used directly, or PyPI-form nodes).
-- `customNodes`' `pythonDeps` are merged automatically; both paths share the same override mechanism.
-
-### `services.comfyui.acceleration`
-```nix
-services.comfyui.acceleration = "cuda"; # or "cpu", or null (default)
-```
-- `null` (default): follow the global `nixpkgs.config.cudaSupport` and any existing `services.comfyui.package` overrides — no behavior change.
-- `"cpu"`: disable CUDA on the package and pass `--cpu` to the server. ComfyUI aborts on CUDA-detection failure on machines without a GPU, so this is the switch for CPU-only machines.
-- `"cuda"`: enable CUDA support on the package. ComfyUI selects the CUDA device automatically, so no extra flag is added — this keeps the two branches consistent: `--cpu` is injected *only* for `"cpu"`.
-
-## 3. Custom node package design
-
-### Why packages, and why a `pkgs.comfyui-custom-nodes` collection
-
-Custom nodes are just source trees loaded from `custom_nodes/`; most cannot run or be tested standalone. Yet modeling them as **Nix packages** gives us the two things hand-installation lacks: dependency declarations and content-addressed, GC-able sources.
-
-The example `comfyui-manager` package lives under the new top-level collection `pkgs.comfyui-custom-nodes` (path `pkgs/servers/comfyui/custom-nodes/`), mirroring `pkgs.home-assistant-custom-components` — the established pattern for "host application plugin collection" top-level attrsets.
-
-> Why not `pkgs.comfyuiPackages`? The `*Packages` suffix conventionally means "the whole ecosystem/toolchain", not "a host application's plugin category". The descriptive flat-collection form is the canonical shape for plugins.
-
-### Why dependency injection via `passthru.comfyui.pythonDeps`
-
-ComfyUI's wrapper explicitly unsets `PYTHONPATH` (`--unset NIX_PYTHONPATH --unset PYTHONPATH`), so the home-assistant "inject via PYTHONPATH" trick does not work here. Instead the module rebuilds the package's Python environment with the custom nodes' `pythonDeps` merged in — the same mechanism the package already uses for its own `appDependencies`.
-
-The `pythonDeps` function is resolved lazily by the module against ComfyUI's own (overridden) `python3Packages`, so dependencies always come from the same package set as ComfyUI's environment (no `buildEnv` conflicts).
-
-The `comfyui-manager` example declares twelve dependencies; the four imported by its `prestartup_script.py` at startup (`gitpython`, `toml`, `rich`, `chardet`) suppress the runtime `pip install` fallback entirely — a runtime `pip install` cannot work in a read-only store. The rest align with the top-level imports of the node's `glob/*.py` / `__init__.py` and with the nixpkgs `comfyui-manager` python package dependencies.
-
-### Why no `name` field in `customNodes`
-
-`services.comfyui.customNodes` takes a plain list of packages (like home-assistant's `customComponents`), not `{ name, package }` records. The directory name is derived from the package itself — `passthru.comfyui.installName` falling back to `pname` — so users write only `[ comfyui-manager ]`.
-
-## 4. Non-declarative coexistence (both modes)
-
-The module keeps the door open for hand-installed files:
-
-- Files placed manually under `/var/lib/comfyui/models/<type>/` and directories under `/var/lib/comfyui/custom_nodes/` are **left untouched**.
-- On start, only symlinks pointing into `/nix/store` are removed and rebuilt (the declaratively managed entries); everything else survives.
-
-## 5. `withManager` removed
-
-While adding `services.comfyui.customNodes` and `extraPackages`, I removed the `withManager` package parameter (not in any stable release yet):
-
-- it was not functional on its own: neither the `comfyui` wrapper nor the module's `extraArgs` passed `--enable-manager`, so it only added `comfyui-manager` to the Python environment without activating it;
-- it hardcoded a single package, which was ambiguous and duplicated what the generic `extraPackages` interface now does — use `services.comfyui.extraPackages = with pkgs.python314Packages; [ comfyui-manager ]` plus `extraArgs = [ "--enable-manager" ]` for the PyPI form, or declare `ComfyUI-Manager` via `services.comfyui.customNodes` for the repo form.
-
-## 6. Testing
-
-New NixOS test `nixos/tests/comfyui.nix` (registered in `all-tests.nix`), each of the four new options has direct coverage:
-
-- `acceleration = "cpu"` → asserts `--cpu` is injected into the server args (`systemctl cat comfyui | grep -- --cpu`);
-- `models` → fake model via `file://` URL + SRI hash, symlinked into `/var/lib/comfyui/models/checkpoints/`, pointed into `/nix/store`;
-- `customNodes` → fake node with `WEB_DIRECTORY = "js"` symlinked into `custom_nodes/` via `installName`, a second fake node without `installName` asserting the `pname` fallback, and the frontend actually served (`curl /extensions/Fake-Custom-Node/fake.js`);
-- `extraPackages` → `flask` (not in ComfyUI's `appDependencies`) injected and importable from the resulting Python environment;
-- non-declarative coexistence: a manually dropped file survives a service restart while the declarative symlink is rebuilt.
-
-The test is registered in `all-tests.nix` and hooked to the package via `comfyui.passthru.tests.comfyui` (per the nixos/README "New modules" checklist).
-
-## 7. Module documentation
-
-Added `nixos/modules/services/misc/comfyui.md` and wired it up with `meta.doc` (the init commit did not ship one; the new options deserve documented entry points).
-
-## 8. Release notes
-
-Added a `services.comfyui` entry to the 26.11 release notes (`nixos/doc/manual/release-notes/rl-2611.section.md`) mentioning the four new options.
-
-> Happy to add any of you as reviewers/maintainers of the new options if you'd like.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550095
-base-commit: 6b479de6e3cc4e9f7e1c9d5509d492072f099f2d
+ .../manual/release-notes/rl-2705.section.md   |  2 +
+ nixos/modules/services/misc/comfyui.nix       | 92 ++++++++++++++++++-
+ pkgs/by-name/co/comfyui/build-custom-node.nix | 59 ++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 4 files changed, 152 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/co/comfyui/build-custom-node.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index 805eb4ed11e9..7aa1c6f874ac 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -37,6 +37,8 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
++- [`services.comfyui.customNodes`](#opt-services.comfyui.customNodes) can be used to declaratively install ComfyUI custom nodes from `pkgs.comfyui-custom-nodes`.
++
+ - Cinnamon has been updated to 6.8, please check the [upstream announcement](https://www.linuxmint.com/rel_adrien_whatsnew.php) for more details.
+   - The software rendering session (cinnamon2d) has been removed.
+   - `clockenstein` replaces `gnome-calendar`, `unfold` replaces `file-roller`, `velocitty` replaces `gnome-terminal`, and `cinnamon-screenshot` replaces `gnome-screenshot`.
+diff --git a/nixos/modules/services/misc/comfyui.nix b/nixos/modules/services/misc/comfyui.nix
+index b7ecede1abd4..f49ee1a426cb 100644
+--- a/nixos/modules/services/misc/comfyui.nix
++++ b/nixos/modules/services/misc/comfyui.nix
+@@ -10,8 +10,17 @@ let
+   # By default a StateDirectory is used; anything else needs its own directory and a hole in the unit's mount namespace.
+   isDefaultDataDir = cfg.dataDir == "/var/lib/comfyui";
+ 
++  # Resolve custom node dependencies against the final ComfyUI Python set.
++  # This keeps e.g. torch and cudaPackages consistent with the server rather
++  # than pulling a second copy from a separate `python3Packages` instance.
+   package = cfg.package.override (oldArgs: {
+-    extraPackages = ps: (oldArgs.extraPackages or (_: [ ]) ps) ++ cfg.extraPackages ps;
++    extraPackages =
++      ps:
++      lib.unique (
++        (oldArgs.extraPackages or (_: [ ])) ps
++        ++ cfg.extraPackages ps
++        ++ lib.concatMap (node: (node.passthru.comfyui.pythonDeps or (_: [ ])) ps) cfg.customNodes
++      );
+   });
+ 
+   modelDrvs = map (m: {
+@@ -26,6 +35,31 @@ let
+       ln -sn ${lib.escapeShellArg "${x.drv}"} ${lib.escapeShellArg "${cfg.dataDir}/models/${p}/${x.m.name}"}
+     '') x.m.installPaths
+   ) modelDrvs;
++
++  customNodeName =
++    node:
++    let
++      name = node.passthru.comfyui.installName or null;
++    in
++    if name == null then node.pname else name;
++
++  customNodeNames = map customNodeName cfg.customNodes;
++
++  customNodeSymlinks = lib.concatMapStringsSep "\n" (
++    node:
++    let
++      name = customNodeName node;
++      target = "${cfg.dataDir}/custom_nodes/${name}";
++    in
++    ''
++      target=${lib.escapeShellArg target}
++      if [[ -e "$target" || -L "$target" ]]; then
++        echo "ComfyUI custom node name collision: $target" >&2
++        exit 1
++      fi
++      ln -sn -- ${lib.escapeShellArg (toString node)} "$target"
++    ''
++  ) cfg.customNodes;
+ in
+ {
+   options = {
+@@ -151,6 +185,31 @@ in
+         '';
+       };
+ 
++      customNodes = lib.mkOption {
++        type = lib.types.listOf (
++          lib.types.addCheck lib.types.package (p: p.passthru.comfyui.isCustomNode or false)
++          // {
++            name = "comfyui-custom-node";
++            description = "package with passthru.comfyui.isCustomNode = true";
++          }
++        );
++        default = [ ];
++        example = lib.literalExpression ''
++          with pkgs.comfyui-custom-nodes; [ comfyui-crystools ]
++        '';
++        description = ''
++          ComfyUI custom node packages to link into `''${services.comfyui.dataDir}/custom_nodes`.
++
++          Each package is expected to provide `passthru.comfyui.isCustomNode = true` and a source tree at its output root.
++          The optional `passthru.comfyui.installName` controls the directory name below `custom_nodes`;
++          it defaults to the package's `pname`.
++          Python dependencies declared through `passthru.comfyui.pythonDeps` are added to ComfyUI's Python environment.
++
++          Manually installed custom nodes are left untouched.
++          If a declared node would overwrite an existing file, directory or symlink, the service refuses to start.
++        '';
++      };
++
+       extraPackages = lib.mkOption {
+         type = lib.types.functionTo (lib.types.listOf lib.types.package);
+         default = _: [ ];
+@@ -161,14 +220,28 @@ in
+         description = ''
+           List of packages to add to ComfyUI's Python environment.
+ 
+-          A popular example is `python3Packages.comfyui-manager` for installing and
+-          managing custom nodes from within ComfyUI.
++          A popular example is `python3Packages.comfyui-manager` for installing and managing custom nodes from within ComfyUI.
++          Add `--enable-manager` to `services.comfyui.extraArgs` to load it.
+         '';
+       };
+     };
+   };
+ 
+   config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = lib.all (
++          name:
++          lib.isString name && builtins.match "[A-Za-z0-9._-]+" name != null && name != "." && name != ".."
++        ) customNodeNames;
++        message = "services.comfyui.customNodes: installName must be a single path component (letters, digits, '.', '_' or '-').";
++      }
++      {
++        assertion = lib.length customNodeNames == lib.length (lib.unique customNodeNames);
++        message = "services.comfyui.customNodes: installName values must be unique.";
++      }
++    ];
++
+     services.comfyui.extraArgs = lib.mkBefore [
+       "--base-directory=${cfg.dataDir}"
+       "--database-url=sqlite:///${cfg.dataDir}/user/comfyui.db"
+@@ -207,6 +280,19 @@ in
+ 
+         # Rebuild model symlinks
+         ${modelSymlinks}
++
++        mkdir -p "${cfg.dataDir}/custom_nodes"
++
++        # Remove only the links managed by this module, and only at the top level.
++        # A manual node may contain its own symlinks into the store, so do not recurse.
++        while IFS= read -r -d "" link; do
++          if [[ "$(readlink "$link")" == ${lib.escapeShellArg builtins.storeDir}/* ]]; then
++            rm "$link"
++          fi
++        done < <(find "${cfg.dataDir}/custom_nodes" -mindepth 1 -maxdepth 1 -type l -print0)
++
++        # Rebuild custom node symlinks; refuse to overwrite manually installed nodes.
++        ${customNodeSymlinks}
+       '';
+ 
+       serviceConfig = {
+diff --git a/pkgs/by-name/co/comfyui/build-custom-node.nix b/pkgs/by-name/co/comfyui/build-custom-node.nix
+new file mode 100644
+index 000000000000..be06a5bb55f6
+--- /dev/null
++++ b/pkgs/by-name/co/comfyui/build-custom-node.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  stdenvNoCC,
++}:
++
++# ComfyUI loads custom nodes by adding a directory below `custom_nodes/` to
++# `sys.path` and importing its `__init__.py`.  Keep the source tree intact at
++# `$out` instead of installing it into `site-packages`; the NixOS module links
++# `$out` into the data directory.
++#
++# `pythonDeps` is deliberately a function instead of `propagatedBuildInputs`:
++# it is resolved against the final ComfyUI Python set, so a node can reuse the
++# server's exact torch/CUDA stack instead of pinning a second one from a
++# separate `python3Packages` instance.
++lib.extendMkDerivation {
++  constructDrv = stdenvNoCC.mkDerivation;
++
++  excludeDrvArgNames = [
++    "installName"
++    "pythonDeps"
++  ];
++
++  extendDrvArgs =
++    finalAttrs:
++    {
++      pname,
++      version,
++      src,
++      installName ? finalAttrs.pname,
++      pythonDeps ? (_: [ ]),
++      ...
++    }@args:
++    {
++      inherit pname version src;
++
++      dontBuild = args.dontBuild or true;
++      dontConfigure = args.dontConfigure or true;
++
++      installPhase =
++        args.installPhase or ''
++          runHook preInstall
++
++          mkdir -p $out
++          cp -r . $out/
++
++          # Every directory-style ComfyUI node has an __init__.py at its root.
++          test -f $out/__init__.py
++
++          runHook postInstall
++        '';
++
++      passthru = (args.passthru or { }) // {
++        comfyui = {
++          isCustomNode = true;
++          inherit installName pythonDeps;
++        };
++      };
++    };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aff1acb42ebf..20935fc16b06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2121,6 +2121,8 @@ with pkgs;
+ 
+   nanoemoji = with python3Packages; toPythonApplication nanoemoji;
+ 
++  buildComfyUICustomNode = callPackage ../by-name/co/comfyui/build-custom-node.nix { };
++
+   buildNavidromeGoPlugin = callPackage ../by-name/na/navidrome/plugins/build-go-plugin.nix { };
+ 
+   buildNavidromeRustPlugin = callPackage ../by-name/na/navidrome/plugins/build-rust-plugin.nix { };
