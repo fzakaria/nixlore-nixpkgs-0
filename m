@@ -1,42 +1,58 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python3Packages.pyenphase: 3.1.0 -> 3.2.1
-Date: Fri, 07 Aug 2026 20:59:29 +0000
-Message-ID: <550308.patch.15c073919277@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python3Packages.python-picnic-api2: 1.3.4 -> 2.0.1
+Date: Fri, 07 Aug 2026 20:59:30 +0000
+Message-ID: <550308.patch.b763a0486748@nixpkgs.nixlore.dev>
 In-Reply-To: <550308@nixpkgs.nixlore.dev>
 References: <550308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550308/commits/15c07391927782a82ffe4d6ccec8ac26762c8e7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550308/commits/b763a0486748c91b43656cdeb00b75a8120e84cf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyenphase/pyenphase/compare/v3.1.0...v3.2.1
+Diff: https://github.com/codesalatdev/python-picnic-api/compare/v1.3.4...v2.0.1
 
-Changelog: https://github.com/pyenphase/pyenphase/blob/v3.2.1/CHANGELOG.md
+Changelog: https://github.com/codesalatdev/python-picnic-api/releases/tag/v2.0.1
 ---
- pkgs/development/python-modules/pyenphase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-picnic-api2/default.nix           | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyenphase/default.nix b/pkgs/development/python-modules/pyenphase/default.nix
-index 42382c6a42b9..13c756e9b91e 100644
---- a/pkgs/development/python-modules/pyenphase/default.nix
-+++ b/pkgs/development/python-modules/pyenphase/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/development/python-modules/python-picnic-api2/default.nix b/pkgs/development/python-modules/python-picnic-api2/default.nix
+index c2466eaddc56..2fb0f9419bc7 100644
+--- a/pkgs/development/python-modules/python-picnic-api2/default.nix
++++ b/pkgs/development/python-modules/python-picnic-api2/default.nix
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   hatchling,
+   lib,
++  pydantic,
+   pytestCheckHook,
+   pythonAtLeast,
+   requests,
+@@ -11,14 +12,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "pyenphase";
--  version = "3.1.0";
-+  version = "3.2.1";
+ buildPythonPackage rec {
+   pname = "python-picnic-api2";
+-  version = "1.3.4";
++  version = "2.0.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "pyenphase";
-     repo = "pyenphase";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HV9cZW8lqdhkt+K7IWz2ExAheq7OoUrKRoVqmpqQ8Us=";
-+    hash = "sha256-y/u1FmjA7lT4vTvH5wgnTgIbxd5EjjbBpl394GJo1ww=";
+     owner = "codesalatdev";
+     repo = "python-picnic-api";
+     tag = "v${version}";
+-    hash = "sha256-ytzzGr/z0jrsudtCBrcvGITo4DxxC8JCmSmQ8ybeomM=";
++    hash = "sha256-Ft/OEXkiXfsX1Kyi47PzycHk19jEIwYqyG+KP8q8x0I=";
    };
  
-   pythonRelaxDeps = [ "tenacity" ];
+   postPatch = lib.optionalString (pythonAtLeast "3.14") ''
+@@ -29,6 +30,7 @@ buildPythonPackage rec {
+   build-system = [ hatchling ];
+ 
+   dependencies = [
++    pydantic
+     requests
+     typing-extensions
+   ];
