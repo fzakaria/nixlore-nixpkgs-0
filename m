@@ -1,58 +1,132 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grayjay: build frontend in the main derivation; grayjay-libcurlshim: simplify
-Date: Fri, 07 Aug 2026 17:58:20 +0000
-Message-ID: <550255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grayjay: build frontend in the main derivation
+Date: Fri, 07 Aug 2026 17:58:21 +0000
+Message-ID: <550255.patch.0611220d257d@nixpkgs.nixlore.dev>
+In-Reply-To: <550255@nixpkgs.nixlore.dev>
+References: <550255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550255/commits/0611220d257d5c9c599b6c381b4308f6a4f55b0b
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup to https://github.com/NixOS/nixpkgs/pull/545422
-
-I only got to take a look at https://github.com/NixOS/nixpkgs/pull/545422 after it was merged, and I found several things that could have been improved.
-So here are the changes I would have suggested.
-
-I removed the `grayjay-frontend` derivation in favor of just building the frontend right before the dotnet build.
-
-For `grayjay-libcurlshim` I removed the redundant `-I` and `-L` flags, since our CC/CXX wrappers automatically add those flags from everything in `buildInputs`. Also, the `source` directory is not guaranteed to be called `source`, it's just the derivation name of the `src`. So if in the future `fetchFromGithub` no longer calls derivations `source`, it will still work.
-
-IMHO `grayjay-libcurlshim` shouldn't be in a separate file, but I didn't want to touch it more than I did.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550255
-base-commit: 5a953a8232f5760a1a6e8d01ca108ec4626369a3
+ pkgs/by-name/gr/grayjay-frontend/package.nix | 35 --------------------
+ pkgs/by-name/gr/grayjay/package.nix          | 23 +++++++++----
+ 2 files changed, 17 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/by-name/gr/grayjay-frontend/package.nix
+
+diff --git a/pkgs/by-name/gr/grayjay-frontend/package.nix b/pkgs/by-name/gr/grayjay-frontend/package.nix
+deleted file mode 100644
+index c04dc044b631..000000000000
+--- a/pkgs/by-name/gr/grayjay-frontend/package.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  lib,
+-  buildNpmPackage,
+-  grayjay,
+-}:
+-
+-buildNpmPackage {
+-  pname = "${grayjay.pname}-frontend";
+-
+-  # nixpkgs-update: no auto update
+-  inherit (grayjay) version src;
+-
+-  sourceRoot = "source/Grayjay.Desktop.Web";
+-
+-  __structuredAttrs = true;
+-  strictDeps = true;
+-  npmBuildScript = "build";
+-  npmDepsHash = "sha256-3yJIPkuEvkFL9Wb4y/r0yEULQbXx/wHqicFBLzOPj68=";
+-
+-  installPhase = ''
+-    runHook preInstall
+-    cp -r dist/ $out
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Grayjay frontend subpackage";
+-    inherit (grayjay.meta)
+-      homepage
+-      license
+-      maintainers
+-      platforms
+-      ;
+-  };
+-}
+diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
+index e7b2a8be22d4..e27a94aac7c6 100644
+--- a/pkgs/by-name/gr/grayjay/package.nix
++++ b/pkgs/by-name/gr/grayjay/package.nix
+@@ -1,6 +1,9 @@
+ {
+   buildDotnetModule,
+   fetchFromGitLab,
++  fetchNpmDeps,
++  npmHooks,
++  nodejs,
+   dotnetCorePackages,
+   lib,
+   ffmpeg,
+@@ -42,7 +45,6 @@
+   krb5,
+   wrapGAppsHook3,
+   _experimental-update-script-combinators,
+-  grayjay-frontend,
+   grayjay-libcurlshim,
+ }:
+ let
+@@ -65,8 +67,6 @@ buildDotnetModule (finalAttrs: {
+ 
+   inherit version src;
+ 
+-  frontend = grayjay-frontend;
+-
+   __structuredAttrs = true;
+   strictDeps = true;
+   buildInputs = [
+@@ -85,6 +85,8 @@ buildDotnetModule (finalAttrs: {
+   ];
+ 
+   nativeBuildInputs = [
++    npmHooks.npmConfigHook
++    nodejs
+     autoPatchelfHook
+     wrapGAppsHook3
+     copyDesktopItems
+@@ -131,9 +133,20 @@ buildDotnetModule (finalAttrs: {
+ 
+   executables = [ "Grayjay" ];
+ 
++  npmRoot = "Grayjay.Desktop.Web";
++  npmDeps = fetchNpmDeps {
++    name = "grayjay-frontend-${finalAttrs.version}-npm-deps";
++    inherit (finalAttrs) src;
++    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
++    hash = "sha256-3yJIPkuEvkFL9Wb4y/r0yEULQbXx/wHqicFBLzOPj68=";
++  };
++
+   preBuild = ''
++    pushd "$npmRoot"
++    npm run build
++    popd
+     rm -r Grayjay.ClientServer/wwwroot/web
+-    cp -r ${grayjay-frontend} Grayjay.ClientServer/wwwroot/web
++    cp -r "$npmRoot/dist" Grayjay.ClientServer/wwwroot/web
+   '';
+ 
+   postInstall = ''
+@@ -190,8 +203,6 @@ buildDotnetModule (finalAttrs: {
+   passthru.updateScript = _experimental-update-script-combinators.sequence [
+     (nix-update-script {
+       extraArgs = [
+-        "--subpackage"
+-        "frontend"
+         "--url"
+         "https://gitlab.futo.org/api/v4/projects/videostreaming%2FGrayjay%2EDesktop/repository/archive.tar.gz?sha=refs%2Ftags%2F10"
+       ];
