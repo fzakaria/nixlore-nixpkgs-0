@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itgmaniaPackages.digital-dance: 1.1.5-unstable-2026-07-28 -> 1.1.5-unstable-2026-08-05
-Date: Fri, 07 Aug 2026 07:08:11 +0000
-Message-ID: <550049.merged.1786086491@nixpkgs.nixlore.dev>
-In-Reply-To: <550049@nixpkgs.nixlore.dev>
-References: <550049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auditd: adjust defaults according to upstream
+Date: Fri, 07 Aug 2026 07:10:19 +0000
+Message-ID: <549914.merged.1786086619@nixpkgs.nixlore.dev>
+In-Reply-To: <549914@nixpkgs.nixlore.dev>
+References: <549914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550049
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549914
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 411039cfc2cddc8a9f0ca1335a8d800edc5b0ef6.
+Merged into master as 39fda4c8e8fed399d7ba7e125595688fae3a3b92.
