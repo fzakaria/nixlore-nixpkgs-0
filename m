@@ -1,8 +1,8 @@
 From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.napalm-ros: fix build; python3Packages.napalm-hp-procurve: fix build
-Date: Fri, 07 Aug 2026 09:17:21 +0000
-Message-ID: <549982.closed.1786094241@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 09:17:25 +0000
+Message-ID: <549982.reopened.1786094245@nixpkgs.nixlore.dev>
 In-Reply-To: <549982@nixpkgs.nixlore.dev>
 References: <549982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
