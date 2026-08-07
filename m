@@ -1,15 +1,17 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib25519: update 20241004 -> 20260614
-Date: Fri, 07 Aug 2026 04:13:48 +0000
-Message-ID: <549931.c5212295457@nixpkgs.nixlore.dev>
-In-Reply-To: <549931@nixpkgs.nixlore.dev>
-References: <549931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mediaharbor: init at 2.1.0
+Date: Fri, 07 Aug 2026 04:17:51 +0000
+Message-ID: <550041.r4879848870@nixpkgs.nixlore.dev>
+In-Reply-To: <550041@nixpkgs.nixlore.dev>
+References: <550041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549931#issuecomment-5212295457
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550041#pullrequestreview-4879848870
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've put it in draft mode because I realized I was missing `pkgs.capstone` while running `nixpkgs-review` on it, @phanirithvij.
+Changes requested.
+
+Good start. Does this need `cargo-tauri` or does it work fine without it?
