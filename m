@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.ttkbootstrap: 2.0.1 -> 2.2.7
-Date: Fri, 07 Aug 2026 01:56:05 +0000
-Message-ID: <550000.closed.1786067765@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 01:56:08 +0000
+Message-ID: <550000.reopened.1786067768@nixpkgs.nixlore.dev>
 In-Reply-To: <550000@nixpkgs.nixlore.dev>
 References: <550000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
