@@ -1,8 +1,8 @@
 From: "randoneering" <randoneering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] silo: 2026-08-04T00-00-00Z -> 2026-08-06T00-00-00Z
-Date: Fri, 07 Aug 2026 03:16:25 +0000
-Message-ID: <550077.closed.1786072585@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 03:17:41 +0000
+Message-ID: <550077.reopened.1786072661@nixpkgs.nixlore.dev>
 In-Reply-To: <550077@nixpkgs.nixlore.dev>
 References: <550077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
