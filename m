@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rPackages.ps, rPackages.processx, rPackages.data_table (compiler reference check regression)
-Date: Fri, 07 Aug 2026 02:11:27 +0000
-Message-ID: <549906.closed.1786068687@nixpkgs.nixlore.dev>
-In-Reply-To: <549906@nixpkgs.nixlore.dev>
-References: <549906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-pkcs11-fapi: 1.10.0 -> 1.10.1
+Date: Fri, 07 Aug 2026 02:11:58 +0000
+Message-ID: <549967.closed.1786068718@nixpkgs.nixlore.dev>
+In-Reply-To: <549967@nixpkgs.nixlore.dev>
+References: <549967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549906
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549967
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
