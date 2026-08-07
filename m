@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] rofi-menugen: fix version date
-Date: Fri, 07 Aug 2026 01:27:08 +0000
-Message-ID: <550063.patch.3288bf6ea0e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python314Packages.misaki: fix version date
+Date: Fri, 07 Aug 2026 01:27:09 +0000
+Message-ID: <550063.patch.6f63eea19475@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/3288bf6ea0e02b2dba3eef8e8e96e8dcdc516d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/6f63eea19475a92efc355d2f6c4ff934e2196af6
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/octotep/menugen/commit/168efd2608fdb88b1aff3e0244bda8402169f207 was made at 2016-02-16
+https://github.com/hexgrad/misaki/commit/49ddead831fc1a46beab3f9cb6064d93fd3f6347 was made at 2025-04-30
 ---
- pkgs/by-name/ro/rofi-menugen/package.nix | 2 +-
+ pkgs/development/python-modules/misaki/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ro/rofi-menugen/package.nix b/pkgs/by-name/ro/rofi-menugen/package.nix
-index 55fd7ac1f2a7..0b3f7cf336e2 100644
---- a/pkgs/by-name/ro/rofi-menugen/package.nix
-+++ b/pkgs/by-name/ro/rofi-menugen/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/misaki/default.nix b/pkgs/development/python-modules/misaki/default.nix
+index 4a11832b131a..5c513b03c2b4 100644
+--- a/pkgs/development/python-modules/misaki/default.nix
++++ b/pkgs/development/python-modules/misaki/default.nix
+@@ -29,7 +29,7 @@
  
- stdenv.mkDerivation {
-   pname = "rofi-menugen";
--  version = "0-unstable-2015-12-28";
-+  version = "0-unstable-2016-02-16";
+ buildPythonPackage {
+   pname = "misaki";
+-  version = "0-unstable-2025-06-16";
++  version = "0-unstable-2025-04-30";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "octotep";
