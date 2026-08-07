@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] spectral-language-server: fix version date
-Date: Fri, 07 Aug 2026 01:27:27 +0000
-Message-ID: <550063.patch.42966b03ac4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] qmarkdowntextedit: fix version date
+Date: Fri, 07 Aug 2026 01:27:28 +0000
+Message-ID: <550063.patch.def4bbcc062a@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/42966b03ac4f27f43501d486620cbaffa88aa5fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/def4bbcc062a8e85a32e93b9f249cee74f17d111
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/luizcorreia/spectral-language-server/commit/c9a7752b08e6bba937ef4f5435902afd41b6957f was made at 2023-07-06
+https://github.com/pbek/qmarkdowntextedit/commit/a23cc53e7e40e9dcfd0f815b2b3b6a5dc7304405 was made at 2023-05-02
 ---
- pkgs/by-name/sp/spectral-language-server/package.nix | 2 +-
+ pkgs/by-name/qm/qmarkdowntextedit/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sp/spectral-language-server/package.nix b/pkgs/by-name/sp/spectral-language-server/package.nix
-index 059177ba9e35..b6da11c475dc 100644
---- a/pkgs/by-name/sp/spectral-language-server/package.nix
-+++ b/pkgs/by-name/sp/spectral-language-server/package.nix
-@@ -64,7 +64,7 @@ let
- in
- buildNpmPackage {
-   pname = "spectral-language-server";
--  version = "1.0.8-unstable-2023-06-06";
-+  version = "1.0.8-unstable-2023-07-06";
+diff --git a/pkgs/by-name/qm/qmarkdowntextedit/package.nix b/pkgs/by-name/qm/qmarkdowntextedit/package.nix
+index 56df28267e51..42dffdc79239 100644
+--- a/pkgs/by-name/qm/qmarkdowntextedit/package.nix
++++ b/pkgs/by-name/qm/qmarkdowntextedit/package.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "qmarkdowntextedit";
+-  version = "unstable-2023-04-02";
++  version = "unstable-2023-05-02";
  
    src = fetchFromGitHub {
-     owner = "luizcorreia";
+     owner = "pbek";
