@@ -1,33 +1,45 @@
-From: "Firelight Flagboy" <firelight.flagboy@gmail.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joystickwake: Update meta.homepage URL to Codeberg
-Date: Fri, 07 Aug 2026 15:38:59 +0000
-Message-ID: <550222.patch.410d2bc1fba0@nixpkgs.nixlore.dev>
-In-Reply-To: <550222@nixpkgs.nixlore.dev>
-References: <550222@nixpkgs.nixlore.dev>
+Subject: Re: deno: Cannot load SQLite
+Date: Fri, 07 Aug 2026 15:40:03 +0000
+Message-ID: <550181.c5219064995@nixpkgs.nixlore.dev>
+In-Reply-To: <550181@nixpkgs.nixlore.dev>
+References: <550181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550222/commits/410d2bc1fba08371699be6dc7669c5a41d062647
-X-GitHub-Login: FirelightFlagboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550181#issuecomment-5219064995
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the previous commit (00aaffcbf620148233c62c02454024091de20699) that update the source to point to Codeberg,
-I forget to update the homepage URL.
----
- pkgs/by-name/jo/joystickwake/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+TL;DR - here's a oneliner that should get you working for now if you don't want to pin to an older version
 
-diff --git a/pkgs/by-name/jo/joystickwake/package.nix b/pkgs/by-name/jo/joystickwake/package.nix
-index e8001e3273f4..603d4da8f7e9 100644
---- a/pkgs/by-name/jo/joystickwake/package.nix
-+++ b/pkgs/by-name/jo/joystickwake/package.nix
-@@ -37,7 +37,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-       Linux gamers often find themselves unexpectedly staring at a blank screen, because their display server fails to recognize game controllers as input devices, allowing the screen blanker to activate during gameplay.
-       This program works around the problem by temporarily disabling screen blankers when joystick activity is detected.
-     '';
--    homepage = "https://github.com/foresto/joystickwake";
-+    homepage = "https://codeberg.org/forestix/joystickwake";
-     maintainers = with lib.maintainers; [ bertof ];
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
+`DENO_SQLITE_PATH="$(ldd "$(which deno)" | grep "libsqlite3.so" | cut -d' ' -f3)" deno`
+
+---
+
+Top: Working deno, run ldd
+Bottom: fetched matching libsqlite3.so the import grabs, run ldd, also run ldd on non-working deno
+https://github.com/user-attachments/assets/66d6be73-6532-4d17-b874-2376cc7a4c75
+
+https://github.com/user-attachments/assets/e48eb6c3-f80d-45ed-b792-52a5d7dd5b17
+
+There's a conflict between the libsqlite3.so it fetches and tries to load vs the one already linked to deno
+
+https://github.com/user-attachments/assets/fd26ef2c-e7d7-43cc-90e5-548b586481f9
+
+---
+
+If you force it to use the library deno is linked to it should probably work. It's at least not segfaulting
+
+https://github.com/user-attachments/assets/a7affe76-48c3-4998-b5f2-b2a0fdba9c29
+
+`DENO_SQLITE_PATH="$(ldd "$(which deno)" | grep "libsqlite3.so" | cut -d' ' -f3)" deno run -A file.ts`
+
+---
+
+cc: @ofalvai @Mynacol
+Shall we drop linking to sqlite3 as this'll be a semi common usecase?
+There could also be an argument for not linking to the other libraries upstream doesn't but the only one I could see people actually dlopen-ing would be `libzstd` and libraries seem to use the wasm version or another wasm copy of a separate zstd implementation.
+
+Another option would be maybe submitting a change to `jsr:@db/sqlite`, maybe it can check for the symbols before loading libraries? 🤷
