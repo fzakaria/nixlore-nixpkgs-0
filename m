@@ -1,27 +1,19 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mediaharbor: init at 2.1.0
-Date: Fri, 07 Aug 2026 15:15:10 +0000
-Message-ID: <550041.rc3736775799@nixpkgs.nixlore.dev>
-In-Reply-To: <550041.rc3733365417@nixpkgs.nixlore.dev>
-References: <550041@nixpkgs.nixlore.dev> <550041.rc3733365417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook-desktop: 26.7.23 -> 26.8.4
+Date: Fri, 07 Aug 2026 15:20:07 +0000
+Message-ID: <550014.r4884159861@nixpkgs.nixlore.dev>
+In-Reply-To: <550014@nixpkgs.nixlore.dev>
+References: <550014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550041#discussion_r3736775799
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550014#pullrequestreview-4884159861
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mediaharbor/package.nix b/pkgs/by-name/me/mediaharbor/package.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +    glib.dev
-> +    gtk3.dev
-> +    harfbuzz.dev
-> +    libsoup_3.dev
-> +    pango.dev
-> +    webkitgtk_4_1.dev
-> +    zlib.dev
-> +  ];
+Approved.
 
-If that is the case then there is something else wrong.
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: Parth <Parth@users.noreply.github.com>
