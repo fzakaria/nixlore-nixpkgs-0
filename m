@@ -1,15 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linear: no bin/ launcher, `nix run nixpkgs#linear` fails on darwin
-Date: Fri, 07 Aug 2026 11:59:09 +0000
-Message-ID: <549164.closed.1786103949@nixpkgs.nixlore.dev>
-In-Reply-To: <549164@nixpkgs.nixlore.dev>
-References: <549164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcpucycles: update `meta.license`
+Date: Fri, 07 Aug 2026 11:59:36 +0000
+Message-ID: <549507.r4882634334@nixpkgs.nixlore.dev>
+In-Reply-To: <549507@nixpkgs.nixlore.dev>
+References: <549507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549164
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549507#pullrequestreview-4882634334
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Thanks @panchoh
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
