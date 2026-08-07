@@ -1,49 +1,48 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pyjks: migrate to pyproject
-Date: Fri, 07 Aug 2026 21:59:59 +0000
-Message-ID: <550321.patch.2e35441358dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pyjks: modernize
+Date: Fri, 07 Aug 2026 22:00:00 +0000
+Message-ID: <550321.patch.0f22dccabbf5@nixpkgs.nixlore.dev>
 In-Reply-To: <550321@nixpkgs.nixlore.dev>
 References: <550321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550321/commits/2e35441358dc9f8e0cce562632af6657da059b46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550321/commits/0f22dccabbf593dc2fe647e83a79889f9ca8ffcb
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyjks/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyjks/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyjks/default.nix b/pkgs/development/python-modules/pyjks/default.nix
-index 9b63d5a8f619..4162967ae64b 100644
+index 4162967ae64b..d8ff7699cb26 100644
 --- a/pkgs/development/python-modules/pyjks/default.nix
 +++ b/pkgs/development/python-modules/pyjks/default.nix
-@@ -6,20 +6,24 @@
-   # pythonPackages
-   pyasn1-modules,
-   pycryptodomex,
-+  setuptools,
+@@ -10,15 +10,16 @@
    twofish,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pyjks";
    version = "20.0.0";
--  format = "setuptools";
-+
-+  pyproject = true;
+ 
++  __structuredAttrs = true;
+   pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
-     sha256 = "0378cec15fb11b2ed27ba54dad9fd987d48e6f62f49fcff138f5f7a8b312b044";
+-    inherit pname version;
+-    sha256 = "0378cec15fb11b2ed27ba54dad9fd987d48e6f62f49fcff138f5f7a8b312b044";
++    inherit (finalAttrs) pname version;
++    hash = "sha256-A3jOwV+xGy7Se6VNrZ/Zh9SOb2L0n8/xOPX3qLMSsEQ=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     pyasn1-modules
-     pycryptodomex
-     twofish
+   build-system = [ setuptools ];
+@@ -38,4 +39,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ kamadorueda ];
+   };
+-}
++})
