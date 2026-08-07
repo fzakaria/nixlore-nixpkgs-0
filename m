@@ -1,25 +1,57 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlgg: init at 20260721
-Date: Fri, 07 Aug 2026 17:44:44 +0000
-Message-ID: <546715.rc3737678555@nixpkgs.nixlore.dev>
-In-Reply-To: <546715.rc3737658461@nixpkgs.nixlore.dev>
-References: <546715@nixpkgs.nixlore.dev> <546715.rc3737658461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dlinfo: select *nix vs. darwin test appropriately
+Date: Fri, 07 Aug 2026 18:59:52 +0000
+Message-ID: <546760.c5220949859@nixpkgs.nixlore.dev>
+In-Reply-To: <546760@nixpkgs.nixlore.dev>
+References: <546760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546715#discussion_r3737678555
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546760#issuecomment-5220949859
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sq/sqlgg/package.nix b/pkgs/by-name/sq/sqlgg/package.nix
-> @@ -0,0 +1,33 @@
-> +{
-> +  ocamlPackages,
-> +  fetchFromGitHub,
-> +  ...
-> +}:
-> +
-> +ocamlPackages.buildDunePackage rec {
+## `nixpkgs-review` result
 
-I'm sorry, I'm not sure what that means. Should I inline the keys in `ocamlPackages` as keys in the input of the whole file, rather than grabbing the whole set?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546760 --checkout commit`
+Commit: `47e0278a5bd75447c7507a4346c6d5e1dd0d8ffd`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.daft
+- python314Packages.daft
+
+  :white_check_mark: 26 packages built:
+
+- aider-chat-full
+- aider-chat-with-help
+- open-webui
+- paperless-ngx
+- phonemizer
+- python313Packages.dlinfo
+- python313Packages.kokoro
+- python313Packages.langchain-huggingface
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llm-sentence-transformers
+- python313Packages.manifest-ml
+- python313Packages.misaki
+- python313Packages.phonemizer
+- python313Packages.sentence-transformers
+- python314Packages.dlinfo
+- python314Packages.kokoro
+- python314Packages.langchain-huggingface
+- python314Packages.llama-index-embeddings-huggingface
+- python314Packages.llm-sentence-transformers
+- python314Packages.manifest-ml
+- python314Packages.misaki
+- python314Packages.phonemizer
+- python314Packages.sentence-transformers
+- tests.config-nix-unit
+- vectorcode
+- vimPlugins.vectorcode-nvim
