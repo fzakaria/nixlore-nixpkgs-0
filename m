@@ -1,27 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: add riscv64-linux support
-Date: Fri, 07 Aug 2026 08:28:07 +0000
-Message-ID: <550010.c5214561754@nixpkgs.nixlore.dev>
-In-Reply-To: <550010@nixpkgs.nixlore.dev>
-References: <550010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxfont_2: 2.0.8 -> 2.0.9
+Date: Fri, 07 Aug 2026 08:29:03 +0000
+Message-ID: <549848.r4881209771@nixpkgs.nixlore.dev>
+In-Reply-To: <549848@nixpkgs.nixlore.dev>
+References: <549848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550010#issuecomment-5214561754
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549848#pullrequestreview-4881209771
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 550010`
-Commit: `0807623d86194ee1ff0fb3f7f438d0256bbad7ec`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gradle-native-platform
+Reviewed-by: blitz <blitz@users.noreply.github.com>
