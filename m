@@ -1,93 +1,49 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] libssh2: apply debian patches for CVE-2026-6603[2345]
-Date: Fri, 07 Aug 2026 14:52:09 +0000
-Message-ID: <550199.patch.8a969be9f44d@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] wrapGAppsHook: don't clobber XDG_DATA_DIRS default
+Date: Fri, 07 Aug 2026 14:52:10 +0000
+Message-ID: <550199.patch.f97de6d7cdb4@nixpkgs.nixlore.dev>
 In-Reply-To: <550199@nixpkgs.nixlore.dev>
 References: <550199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550199/commits/8a969be9f44de55804cc28231d9a7258448f1f95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550199/commits/f97de6d7cdb4765f43e60fdc7cc2e0e4fb0c02b3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2026-66032, CVE-2026-66033, CVE-2026-66034, CVE-2026-66035
----
- pkgs/by-name/li/libssh2/package.nix | 34 +++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
+The wrapper is supposed to transparently add things to XDG_DATA_DIRS,
+not to take things out of it.  But because XDG_DATA_DIRS has an
+implicit default if unset, and the wrapper set XDG_DATA_DIRS without
+preserving that default value if it was unset outside the wrapper,
+that's what it was doing in practice.
 
-diff --git a/pkgs/by-name/li/libssh2/package.nix b/pkgs/by-name/li/libssh2/package.nix
-index 4237f6d421fa..b7c88dfc5eb7 100644
---- a/pkgs/by-name/li/libssh2/package.nix
-+++ b/pkgs/by-name/li/libssh2/package.nix
-@@ -27,18 +27,21 @@ stdenv.mkDerivation (finalAttrs: {
-     # https://github.com/libssh2/libssh2/commit/256d04b60d80bf1190e96b0ad1e91b2174d744b1
-     ./CVE-2026-7598.patch
+I've tested that these default paths are not accidentally added if
+XDG_DATA_DIRS is set outside the wrapper, and that the other
+directories we want to add to XDG_DATA_DIRS are correctly included in
+both cases.
+---
+ .../setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh     | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
+index ef2c02dff02e..a9b8b393c8da 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
+@@ -14,6 +14,16 @@ gappsWrapperArgsHook() {
+         gappsWrapperArgs+=(--set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE")
+     fi
  
-+    # backport of https://github.com/libssh2/libssh2/commit/2dae3024897e1898d389835151f4e9606227721d
-     (fetchurl {
-       name = "CVE-2025-15661.patch";
-       url = "https://salsa.debian.org/debian/libssh2/-/raw/1d4906e6ebe85a9da2931ba33677ead96a61f07f/debian/patches/CVE-2025-15661.patch";
-       hash = "sha256-Rz6i/881CbObUDcZbcPlgVPaKizSp6ZRTdmJNJ9HLHE=";
-     })
- 
-+    # backport of https://github.com/libssh2/libssh2/commit/17626857d20b3c9a1addfa45979dadcee1cd84a4
-     (fetchurl {
-       name = "CVE-2026-55199.patch";
-       url = "https://salsa.debian.org/debian/libssh2/-/raw/1d4906e6ebe85a9da2931ba33677ead96a61f07f/debian/patches/CVE-2026-55199.patch";
-       hash = "sha256-AFZa5kohha62aE0if5ckmAdJ0TZNcjfP32yDznoEhNo=";
-     })
- 
-+    # backport of https://github.com/libssh2/libssh2/commit/97acf3dfda80c91c3a8c9f2372546301d4a1a7a8
-     (fetchurl {
-       name = "CVE-2026-55200.patch";
-       url = "https://salsa.debian.org/debian/libssh2/-/raw/1d4906e6ebe85a9da2931ba33677ead96a61f07f/debian/patches/CVE-2026-55200.patch";
-@@ -53,16 +56,47 @@ stdenv.mkDerivation (finalAttrs: {
-     })
- 
-     # https://github.com/libssh2/libssh2/issues/1925#issuecomment-4938515829
-+    # backport of https://github.com/libssh2/libssh2/commit/34497525929b9a47f03dfb81887ac896202b7e12
-     (fetchurl {
-       name = "CVE-2026-58050.patch";
-       url = "https://raw.githubusercontent.com/JuliaPackaging/Yggdrasil/9404aa5dd96c945a790c425a5f49af19ed2a93b0/L/LibSSH2/LibSSH2%401.11/bundled/patches/CVE-2026-58050-3449752.patch";
-       hash = "sha256-BZ1ewZgrroev2gkJwdoHCMFJK4wiRmA/Y4tzwaQqBd8=";
-     })
++    # Per the XDG Base Directories Specification, XDG_DATA_DIRS
++    # defaults to /usr/local/share/:/usr/share/ if unset.  To preserve
++    # the transparency of the wrapper, continue including these paths
++    # if XDG_DATA_DIRS is not set outside the wrapper.  This is
++    # important for programs to work properly on non-NixOS systems
++    # where these paths exist.
++    if [ -n "$GSETTINGS_SCHEMAS_PATH" ] || [ -d "${prefix:?}/share" ]; then
++        gappsWrapperArgs+=(--set-default XDG_DATA_DIRS /usr/local/share/:/usr/share/)
++    fi
 +
-+    # backport of https://github.com/libssh2/libssh2/commit/a9758da45a52bc8c630ec9493804d0c6ea30b24a
-     (fetchurl {
-       name = "CVE-2026-58051.patch";
-       url = "https://github.com/JuliaPackaging/Yggdrasil/raw/9404aa5dd96c945a790c425a5f49af19ed2a93b0/L/LibSSH2/LibSSH2%401.11/bundled/patches/CVE-2026-58051-a9758da.patch";
-       hash = "sha256-fduXIH02uwzqWV2RDidZmaDBy51V8yuC4XKlGYacjxg=";
-     })
-+
-+    # backport of https://github.com/libssh2/libssh2/commit/5e4776146552d898b9c0e1b313cd093fa8dc92d0
-+    (fetchurl {
-+      name = "CVE-2026-66032.patch";
-+      url = "https://salsa.debian.org/debian/libssh2/-/raw/fe2e3c0848f8501bf729d61790360761a20c75f2/debian/patches/CVE-2026-66032.patch";
-+      hash = "sha256-H6VXhVc7uCFxj/k3Xouyg+8GYpsn/9IecXZrPkzsgks=";
-+    })
-+
-+    # backport of https://github.com/libssh2/libssh2/commit/a2ed82d40964bbc0d64cd717aa0a5a892117d2e6
-+    (fetchurl {
-+      name = "CVE-2026-66033.patch";
-+      url = "https://salsa.debian.org/debian/libssh2/-/raw/fe2e3c0848f8501bf729d61790360761a20c75f2/debian/patches/CVE-2026-66033.patch";
-+      hash = "sha256-To2ul9ibaAkn0BWNu7fUbpaqHqEX+juUsBbjA0BGF6s=";
-+    })
-+
-+    # backport of https://github.com/libssh2/libssh2/commit/a13bb6c773f0d55ad1628cede57e99803cd898d9
-+    (fetchurl {
-+      name = "CVE-2026-66034.patch";
-+      url = "https://salsa.debian.org/debian/libssh2/-/raw/fe2e3c0848f8501bf729d61790360761a20c75f2/debian/patches/CVE-2026-66034.patch";
-+      hash = "sha256-xYg9qh87KlExI38snAq5E5hF51mIoaJ1wOX9e1uEdmk=";
-+    })
-+
-+    # backport of https://github.com/libssh2/libssh2/commit/42e33d81577ed4b95d4b4f6f845e5ee8efe5eeb4
-+    (fetchurl {
-+      name = "CVE-2026-66035.patch";
-+      url = "https://salsa.debian.org/debian/libssh2/-/raw/fe2e3c0848f8501bf729d61790360761a20c75f2/debian/patches/CVE-2026-66035.patch";
-+      hash = "sha256-+Wr9dp+g347pgKaJYRNRx+EXHA3iOKgOO4tjxi7zkD8=";
-+    })
-   ];
- 
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+     if [ -n "$GSETTINGS_SCHEMAS_PATH" ]; then
+         gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH")
+     fi
