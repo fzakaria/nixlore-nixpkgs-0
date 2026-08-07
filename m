@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python3Packages.aiowebostv: 0.9.0 -> 0.9.1
-Date: Fri, 07 Aug 2026 20:59:28 +0000
-Message-ID: <550308.patch.72a4d5338d8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.pyenphase: 3.1.0 -> 3.2.1
+Date: Fri, 07 Aug 2026 20:59:29 +0000
+Message-ID: <550308.patch.15c073919277@nixpkgs.nixlore.dev>
 In-Reply-To: <550308@nixpkgs.nixlore.dev>
 References: <550308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550308/commits/72a4d5338d8cebee91a7324d027bb087ba7acbe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550308/commits/15c07391927782a82ffe4d6ccec8ac26762c8e7c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/aiowebostv/compare/v0.9.0...v0.9.1
+Diff: https://github.com/pyenphase/pyenphase/compare/v3.1.0...v3.2.1
 
-Changelog: https://github.com/home-assistant-libs/aiowebostv/releases/tag/v0.9.1
+Changelog: https://github.com/pyenphase/pyenphase/blob/v3.2.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/aiowebostv/default.nix | 4 ++--
+ pkgs/development/python-modules/pyenphase/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiowebostv/default.nix b/pkgs/development/python-modules/aiowebostv/default.nix
-index b9a9ea973de8..65f3587eeca5 100644
---- a/pkgs/development/python-modules/aiowebostv/default.nix
-+++ b/pkgs/development/python-modules/aiowebostv/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/pyenphase/default.nix b/pkgs/development/python-modules/pyenphase/default.nix
+index 42382c6a42b9..13c756e9b91e 100644
+--- a/pkgs/development/python-modules/pyenphase/default.nix
++++ b/pkgs/development/python-modules/pyenphase/default.nix
+@@ -22,14 +22,14 @@
  
- buildPythonPackage rec {
-   pname = "aiowebostv";
--  version = "0.9.0";
-+  version = "0.9.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "pyenphase";
+-  version = "3.1.0";
++  version = "3.2.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "aiowebostv";
-     tag = "v${version}";
--    hash = "sha256-fdP5IfgjSFufHqbjujg68udF1mZTd1cHc5H0TogclUU=";
-+    hash = "sha256-rHbGKJrEl/Rot7sW8KFK/a2bOF+XWfYbLlUs/1bqf2U=";
+     owner = "pyenphase";
+     repo = "pyenphase";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HV9cZW8lqdhkt+K7IWz2ExAheq7OoUrKRoVqmpqQ8Us=";
++    hash = "sha256-y/u1FmjA7lT4vTvH5wgnTgIbxd5EjjbBpl394GJo1ww=";
    };
  
-   postPatch = ''
+   pythonRelaxDeps = [ "tenacity" ];
