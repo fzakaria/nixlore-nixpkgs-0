@@ -1,29 +1,17 @@
-From: "Dr. Jonathan Berrisch" <Jonathan@Berrisch.biz>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/firewall: add change to 26.11 release notes
-Date: Fri, 07 Aug 2026 20:34:30 +0000
-Message-ID: <550306.patch.81b667462e0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Change networking.firewall.checkReversePath to "loose"
+Date: Fri, 07 Aug 2026 20:39:17 +0000
+Message-ID: <550306.r4886401400@nixpkgs.nixlore.dev>
 In-Reply-To: <550306@nixpkgs.nixlore.dev>
 References: <550306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550306/commits/81b667462e0ef07471dd56fdceab0a8ed3f80b35
-X-GitHub-Login: BerriJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550306#pullrequestreview-4886401400
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2611.section.md | 3 +++
- 1 file changed, 3 insertions(+)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 2bfdc1e6b150..b42271fbab4a 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -319,3 +319,6 @@
- - `nix` now supports running in "daemonless" mode by setting `nix.daemon.enable = false`. Under this mode all store operations must go through the [local store type](https://nix.dev/manual/nix/latest/store/types/local-store), which typically requires root permissions.
- 
- - [Hister](https://github.com/asciimoo/hister), a web history service offering blazing fast, content-based search across visited websites. Available as [services.hister](#opt-services.hister.enable).
-+
-+- The default of [`networking.firewall.checkReversePath`](#opt-networking.firewall.checkReversePath) changed to `"loose"` to align with upstream systemd.
-+  If your environment requires strict reverse path filtering, you must now explicitly configure it with `networking.firewall.checkReversePath = "strict";`.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
