@@ -1,61 +1,34 @@
-From: "jaypikay" <jaypikay@users.noreply.github.com>
+From: "chengjilai" <chengjilai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_spoolman_0.23.1_=E2=86=92_0.26.0?=
-Date: Fri, 07 Aug 2026 13:50:58 +0000
-Message-ID: <550183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lx: init at 0.40.2
+Date: Fri, 07 Aug 2026 13:51:43 +0000
+Message-ID: <550184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550183
-X-GitHub-Login: jaypikay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550184
+X-GitHub-Login: chengjilai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Description of changes
 
-- Unstable (26.11)
+Adds **lx**, the CLI for [Lux](https://lux.lumen-labs.org) — "a luxurious package manager for Lua". It manages Lua toolchains (installing the right Lua version for a project, 5.1–5.5 and LuaJIT) and dependencies.
 
-### Package name
+- `pkgs/by-name/lx/lx/package.nix`
+- adds `chengjilai` to maintainers
 
-spoolman
+## Things done
 
-### Upstream version
+- Built successfully on `x86_64-linux` (via `callPackage`)
+- Verified `lx --version` → `lux-cli 0.40.2`
+- `nixfmt-rfc-style` formatted
 
-0.26.0
+Notes:
+- `doCheck = false`: unit tests require network access (they download Lua from lua.org at test time), unavailable in the sandbox.
+- `OPENSSL_NO_VENDOR = 1`: openssl-sys must use the system OpenSSL; its vendored build fails in the sandbox.
 
-### Nixpkgs version
-
-0.23.1
-
-### Changelog
-
-https://github.com/Donkie/Spoolman/releases
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@MayNiklas @pinpox 
-
---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+cc @lumen-oss
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/550183
+GitHub: https://github.com/NixOS/nixpkgs/pull/550184
+base-commit: 24ae63ad91e3563ed646a5ed851691c450808cf9
