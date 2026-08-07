@@ -1,17 +1,15 @@
 From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust_1_97: build against LLVM 22
-Date: Fri, 07 Aug 2026 10:11:21 +0000
-Message-ID: <544495.c5215702324@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 10:16:30 +0000
+Message-ID: <544495.c5215747587@nixpkgs.nixlore.dev>
 In-Reply-To: <544495@nixpkgs.nixlore.dev>
 References: <544495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544495#issuecomment-5215702324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544495#issuecomment-5215747587
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why in the world your agent requested so many reviewers, I don’t know. _sigh_
-
-In OP's defence, I think [that's down to @nixpkgs-ci](https://github.com/NixOS/nixpkgs/pull/544495#event-28319439580). Changes that correctly target `staging` seem to always get a wide and semi-random selection of review requests, I assume because the bot picks reviewers from the list of maintainers of affected packages, and something that ought to go into `staging` will, almost by definition, affect a lot of packages.
+Also, I also agree with @winterqt that just bumping the default LLVM to v22 would mean this PR could just get closed. However, it seems to me that this PR might be a fairly safe merge that resolves an immediate problem, while #524570 looks like it still needs some more work before it'll be ready to merge.
