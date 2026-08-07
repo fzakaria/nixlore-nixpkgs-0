@@ -1,15 +1,22 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] highlight: migrate to by-name, use finalAttrs
-Date: Fri, 07 Aug 2026 16:50:26 +0000
-Message-ID: <531052.merged.1786121426@nixpkgs.nixlore.dev>
-In-Reply-To: <531052@nixpkgs.nixlore.dev>
-References: <531052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frostwire-bin: migrate to by-name, modernize, use replace-fail, add patchShebangs
+Date: Fri, 07 Aug 2026 19:41:54 +0000
+Message-ID: <530762.r4886051388@nixpkgs.nixlore.dev>
+In-Reply-To: <530762@nixpkgs.nixlore.dev>
+References: <530762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530762#pullrequestreview-4886051388
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1016521f29c094127657220a52ed0b09d689919.
+Changes requested.
+
+Still doesn't work.
+
+```
+$ /nix/store/qvhvys453p6yrx7070j59c61zb7vydmk-frostwire-6.13.3/bin/frostwire
+/nix/store/qvhvys453p6yrx7070j59c61zb7vydmk-frostwire-6.13.3/bin/frostwire: /nix/store/qvhvys453p6yrx7070j59c61zb7vydmk-frostwire-6.13.3/share/frostwire/frostwire: /bin/bash: bad interpreter: No such file or directory
+```
