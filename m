@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] comfyui: 0.30.1 -> 0.30.2
-Date: Fri, 07 Aug 2026 12:08:59 +0000
-Message-ID: <549988.closed.1786104539@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 12:09:02 +0000
+Message-ID: <549988.reopened.1786104542@nixpkgs.nixlore.dev>
 In-Reply-To: <549988@nixpkgs.nixlore.dev>
 References: <549988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
