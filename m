@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libssh: 0.12.1 -> 0.12.2
-Date: Fri, 07 Aug 2026 12:42:14 +0000
-Message-ID: <550165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libssh: 0.12.1 -> 0.12.2
+Date: Fri, 07 Aug 2026 12:42:15 +0000
+Message-ID: <550165.patch.fc8f57945ced@nixpkgs.nixlore.dev>
+In-Reply-To: <550165@nixpkgs.nixlore.dev>
+References: <550165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550165/commits/fc8f57945ced59c35f92d2ec1cd5e6e7a25bce0d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #546699.
+https://www.libssh.org/2026/07/28/libssh-0-12-2-security-release/
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes:
+CVE-2026-59843: Denial of service via zero advertised channel packet size
+(cherry picked from commit d3bdeb580bfe78a74f875d923fef55d27cb3d11e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550165
-base-commit: 2db44e0fa7643c771550997376a6e6b68195b3de
+ pkgs/by-name/li/libssh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libssh/package.nix b/pkgs/by-name/li/libssh/package.nix
+index 41d42b83b65d..af242479a9bc 100644
+--- a/pkgs/by-name/li/libssh/package.nix
++++ b/pkgs/by-name/li/libssh/package.nix
+@@ -16,11 +16,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libssh";
+-  version = "0.12.1";
++  version = "0.12.2";
+ 
+   src = fetchurl {
+     url = "https://www.libssh.org/files/${lib.versions.majorMinor finalAttrs.version}/libssh-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-05Qa8KLXjV2C7Xo2mI6RM5lDEvA1uWWabkP42zloeEw=";
++    hash = "sha256-SVYPZ32W43BqkErC3hEW4l82gJN9UeXJIZj8ukocHp8=";
+   };
+ 
+   outputs = [
