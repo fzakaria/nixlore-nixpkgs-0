@@ -1,15 +1,15 @@
-From: "AkosSeres" <AkosSeres@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multica-cli: 0.4.13 -> 0.4.20
-Date: Fri, 07 Aug 2026 07:07:39 +0000
-Message-ID: <550050.c5213713366@nixpkgs.nixlore.dev>
-In-Reply-To: <550050@nixpkgs.nixlore.dev>
-References: <550050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.26.3 -> 2.27.0
+Date: Fri, 07 Aug 2026 07:08:11 +0000
+Message-ID: <549950.merged.1786086491@nixpkgs.nixlore.dev>
+In-Reply-To: <549950@nixpkgs.nixlore.dev>
+References: <549950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550050#issuecomment-5213713366
-X-GitHub-Login: AkosSeres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549950
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 21e0312970485c5aada500d497ce1c9b7b3ad068.
