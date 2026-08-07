@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-vpn(linux): 4.16.5 -> 4.17.1
-Date: Fri, 07 Aug 2026 22:28:09 +0000
-Message-ID: <550307.closed.1786141689@nixpkgs.nixlore.dev>
-In-Reply-To: <550307@nixpkgs.nixlore.dev>
-References: <550307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.equinix_equinix: 4.15.0 -> 5.1.0
+Date: Fri, 07 Aug 2026 22:29:03 +0000
+Message-ID: <550274.merged.1786141743@nixpkgs.nixlore.dev>
+In-Reply-To: <550274@nixpkgs.nixlore.dev>
+References: <550274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550307
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550274
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 79699630180f948a5d1ba03ed518d44b340e0ac8.
