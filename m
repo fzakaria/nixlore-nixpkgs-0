@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python314Packages.colormath: fix version date
-Date: Fri, 07 Aug 2026 01:26:39 +0000
-Message-ID: <550063.patch.4725e8a9c0e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python314Packages.ts1-signatures: fix version date
+Date: Fri, 07 Aug 2026 01:26:40 +0000
+Message-ID: <550063.patch.b8cb924fb697@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/4725e8a9c0e23b6ee5f313db70057822208adcad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/b8cb924fb6975eef3ad442925df975ba13d57599
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gtaylor/python-colormath/commit/4a076831fd5136f685aa7143db81eba27b2cd19a was made at 2021-08-17
+https://github.com/yifeikong/th1/commit/efa682bd37c668ae00d2225deb753e01f6cd1406 was made at 2024-04-17
 ---
- pkgs/development/python-modules/colormath/default.nix | 2 +-
+ pkgs/development/python-modules/ts1-signatures/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/colormath/default.nix b/pkgs/development/python-modules/colormath/default.nix
-index b52b7ae1c2cd..2a56f471563a 100644
---- a/pkgs/development/python-modules/colormath/default.nix
-+++ b/pkgs/development/python-modules/colormath/default.nix
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-   # Switch to unstable which fixes an deprecation issue with newer numpy
-   # versions, should be included in versions > 3.0
-   # https://github.com/gtaylor/python-colormath/issues/104
--  version = "3.0.0-unstable-2021-04-17";
-+  version = "3.0.0-unstable-2021-08-17";
+diff --git a/pkgs/development/python-modules/ts1-signatures/default.nix b/pkgs/development/python-modules/ts1-signatures/default.nix
+index fca8f786323b..0e0d3039ec98 100644
+--- a/pkgs/development/python-modules/ts1-signatures/default.nix
++++ b/pkgs/development/python-modules/ts1-signatures/default.nix
+@@ -9,7 +9,7 @@
+ }:
+ buildPythonPackage {
+   pname = "ts1-signatures";
+-  version = "0-unstable-2024-08-10";
++  version = "0-unstable-2024-04-17";
    pyproject = true;
  
    src = fetchFromGitHub {
