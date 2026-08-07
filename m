@@ -1,34 +1,30 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cuda-tile: fix build with newer python
-Date: Fri, 07 Aug 2026 13:04:00 +0000
-Message-ID: <550175.patch.42a2bdd3bf49@nixpkgs.nixlore.dev>
-In-Reply-To: <550175@nixpkgs.nixlore.dev>
-References: <550175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 11.22.0 -> 11.22.2
+Date: Fri, 07 Aug 2026 13:07:54 +0000
+Message-ID: <550155.c5217463265@nixpkgs.nixlore.dev>
+In-Reply-To: <550155@nixpkgs.nixlore.dev>
+References: <550155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550175/commits/42a2bdd3bf49948556cd974631943eeed7269d1f
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550155#issuecomment-5217463265
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-distutils is gone, and while newer setuptools has a shim for
-distutils.file_util.copy_file, it does not support the dry_run arg, so
-remove as it seems not to be utilized here anyway.
----
- pkgs/development/python-modules/cuda-tile/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@cdombroski wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/cuda-tile/default.nix b/pkgs/development/python-modules/cuda-tile/default.nix
-index 05215d6e3f41..639f44217785 100644
---- a/pkgs/development/python-modules/cuda-tile/default.nix
-+++ b/pkgs/development/python-modules/cuda-tile/default.nix
-@@ -49,6 +49,8 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "setuptools==80.10.2" "setuptools"
-+    substituteInPlace setup.py \
-+      --replace-fail ' dry_run=self.dry_run)' ' )'
-   ''
-   # Otherwise fails to find libc
-   # xla_ffi.cpp:(.text+0x308): undefined reference to `__stack_chk_fail'
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: cdombroski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cdombroski is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
