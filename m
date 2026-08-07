@@ -1,55 +1,21 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "KangaZero" <samuelyongw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] railway: 5.27.0 -> 5.31.0
-Date: Fri, 07 Aug 2026 09:49:40 +0000
-Message-ID: <550133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] railway: 5.27.0 -> 5.31.0
+Date: Fri, 07 Aug 2026 09:49:41 +0000
+Message-ID: <550133.patch.e28077f6b6d8@nixpkgs.nixlore.dev>
+In-Reply-To: <550133@nixpkgs.nixlore.dev>
+References: <550133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550133/commits/e28077f6b6d801b0705618b7f629db9a3e2575bc
 X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump `railway` from 5.27.0 to 5.31.0
-
 Added `versionCheckHook` and `nix-update-script`
-Edit: Added __darwinAllowLocalNetworking = true for darwin platforms to run tests that requires Tcp connection and not just automatically fail
-
-Note:
-There is also an active PR by @r-ryantm bot over here https://github.com/NixOS/nixpkgs/pull/547040. My PR just pins to the current latest version as of 7/8/2026 (Day/Month/Year)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Added `__darwinAllowLocalNetworking` for darwin platforms to allow for
+test suite that use Tcp to run (e.g. `TcpListener::bind("127.0.0.1:0").unwrap()` to not fail)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550133
-base-commit: 608e95cd8d0ec508aaf419d622bbd11f9e26981d
+[nixlore: this commit changes 53735 files, too many to show as a patch.]
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e28077f6b6d801b0705618b7f629db9a3e2575bc.patch
