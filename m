@@ -1,15 +1,22 @@
-From: "tembleking" <tembleking@users.noreply.github.com>
+From: "nixpkgs-manual-edit-check" <nixpkgs-manual-edit-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hypothesis-jsonschema: init at 0.23.1
-Date: Fri, 07 Aug 2026 09:33:49 +0000
-Message-ID: <522951.closed.1786095229@nixpkgs.nixlore.dev>
-In-Reply-To: <522951@nixpkgs.nixlore.dev>
-References: <522951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hypothesis-graphql: init at 0.12.0
+Date: Fri, 07 Aug 2026 09:37:32 +0000
+Message-ID: <522955.r4881677868@nixpkgs.nixlore.dev>
+In-Reply-To: <522955@nixpkgs.nixlore.dev>
+References: <522955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522951
-X-GitHub-Login: tembleking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522955#pullrequestreview-4881677868
+X-GitHub-Login: nixpkgs-manual-edit-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+maintainers/github-teams.json is supposed to accurately reflect the state of the teams in GitHub.
+Therefore, it should not be edited manually.
+All changes to teams listed in maintainers/github-teams.json should be performed in GitHub by a team maintainer.
+Team maintainers are listed in the github-teams.json file and in GitHub's UI.
+If there is no team maintainer available, an org owner can make the needed change, please contact one by following the instructions at https://github.com/NixOS/org/blob/main/doc/github-org-owners.md#how-to-contact-the-team.
+Thank you!
