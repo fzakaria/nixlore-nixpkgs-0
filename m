@@ -1,15 +1,17 @@
-From: "Whovian9369" <Whovian9369@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] balatro: rename conflicting src attribute
-Date: Fri, 07 Aug 2026 06:32:40 +0000
-Message-ID: <528116.c5213418234@nixpkgs.nixlore.dev>
-In-Reply-To: <528116@nixpkgs.nixlore.dev>
-References: <528116@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 11:33:38 +0000
+Message-ID: <528116.rc3735452240@nixpkgs.nixlore.dev>
+In-Reply-To: <528116.rc3367472080@nixpkgs.nixlore.dev>
+References: <528116@nixpkgs.nixlore.dev> <528116.rc3367472080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528116#issuecomment-5213418234
-X-GitHub-Login: Whovian9369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528116#discussion_r3735452240
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does anyone have updates on this? While I know that I am able to use this package locally, it's been 2 months of no updates and it would certainly be nice to see a reviewed fix get implemented into Nixpkgs sooner than later for others.
+> diff --git a/pkgs/by-name/ba/balatro/package.nix b/pkgs/by-name/ba/balatro/package.nix
+
+More specifically, it's not needed (and arguably _incorrect_) because `callPackage` already inspects the argument list and provides only the needed args accordingly.
