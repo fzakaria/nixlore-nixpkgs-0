@@ -1,15 +1,19 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] railway: 5.27.0 -> 5.30.1
-Date: Fri, 07 Aug 2026 11:04:34 +0000
-Message-ID: <547040.closed.1786100674@nixpkgs.nixlore.dev>
-In-Reply-To: <547040@nixpkgs.nixlore.dev>
-References: <547040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: init at 0.5.0
+Date: Fri, 07 Aug 2026 11:07:00 +0000
+Message-ID: <546705.r4882300633@nixpkgs.nixlore.dev>
+In-Reply-To: <546705@nixpkgs.nixlore.dev>
+References: <546705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547040
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546705#pullrequestreview-4882300633
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM. Tested the package on my system
+
+Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>
