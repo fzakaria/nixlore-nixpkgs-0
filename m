@@ -1,31 +1,27 @@
-From: "7c6f434c" <7c6f434c@mail.ru>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.licenses.llgplPreamble: document in a comment
-Date: Fri, 07 Aug 2026 15:09:59 +0000
-Message-ID: <550207.patch.a75bf2a12b29@nixpkgs.nixlore.dev>
-In-Reply-To: <550207@nixpkgs.nixlore.dev>
-References: <550207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.{eio-ssl,piaf}: fix build
+Date: Fri, 07 Aug 2026 15:10:30 +0000
+Message-ID: <550157.rc3736739582@nixpkgs.nixlore.dev>
+In-Reply-To: <550157.patch.81ca649c114f@nixpkgs.nixlore.dev>
+References: <550157@nixpkgs.nixlore.dev> <550157.patch.81ca649c114f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550207/commits/a75bf2a12b29c6fc976fb73158bb719afd1595c0
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550157#discussion_r3736739582
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/licenses/licenses.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/ocaml-modules/eio-ssl/default.nix b/pkgs/development/ocaml-modules/eio-ssl/default.nix
+> @@ -15,6 +16,13 @@ buildDunePackage (finalAttrs: {
+> [...]
+>  
+> +  patches =
+> +    # Compatibility with eio 1.4
+> +    lib.optional (lib.versionAtLeast eio.version "1.4") (fetchpatch {
+> +      url = "https://github.com/anmonteiro/eio-ssl/commit/8cf6bccd2c272445d1dc93eb1d65e965f95646d4.patch";
+> +      hash = "sha256-NnwWDhr5H70EFVK+1/qbIA+srJHjxSvtWvakBXnrZMI=";
+> +    });
+> +
 
-diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-index 673d0dffdd49..018cdbe3998e 100644
---- a/lib/licenses/licenses.nix
-+++ b/lib/licenses/licenses.nix
-@@ -1046,7 +1046,7 @@ lib.mapAttrs mkLicense (
- 
-     llgplPreamble = {
-       spdxId = "LLGPL";
--      fullName = "LLGPL Preamble";
-+      fullName = "LLGPL Preamble"; # Only used together with LGPL (clarifying C-centric terms of LGPL in context of Lisp), SPDX tracks it separately
-     };
- 
-     llvm-exception = {
+Just wondering why we include the patches only, when upstream has the changes in master?
