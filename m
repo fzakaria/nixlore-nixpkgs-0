@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.05] libxfont_2: 2.0.8 -> 2.0.9
-Date: Fri, 07 Aug 2026 08:42:29 +0000
-Message-ID: <550123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libxfont_2: 2.0.8 -> 2.0.9
+Date: Fri, 07 Aug 2026 08:42:30 +0000
+Message-ID: <550123.patch.ad1d399557b1@nixpkgs.nixlore.dev>
+In-Reply-To: <550123@nixpkgs.nixlore.dev>
+References: <550123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550123/commits/ad1d399557b1ab7b69e6be514bc46e93cd7222e6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #549848.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: CVE-2026-59679 CVE-2026-44950
+https://lists.x.org/archives/xorg-announce/2026-August/003734.html
+https://lists.x.org/archives/xorg-announce/2026-August/003735.html
+(cherry picked from commit 548c156f109369c0f9334be3a9da4160d96db752)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550123
-base-commit: 2db44e0fa7643c771550997376a6e6b68195b3de
+ pkgs/by-name/li/libxfont_2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libxfont_2/package.nix b/pkgs/by-name/li/libxfont_2/package.nix
+index 0156515019d1..beb3abd0d329 100644
+--- a/pkgs/by-name/li/libxfont_2/package.nix
++++ b/pkgs/by-name/li/libxfont_2/package.nix
+@@ -15,7 +15,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libxfont_2";
+-  version = "2.0.8";
++  version = "2.0.9";
+ 
+   outputs = [
+     "out"
+@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/lib/libXfont2-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-9VbA4Qk6TmkRzJC8SxBtIBkC7hh/10ryBv8WL35qJNU=";
++    hash = "sha256-8EKjcGZoFee5Qem3AZAkdVvRxsKVSvv6UVrzeCUXmeI=";
+   };
+ 
+   strictDeps = true;
