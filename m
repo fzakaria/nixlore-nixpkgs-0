@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ranger: 1.9.4-unstable-2026-07-28 -> 1.9.4-unstable-2026-08-06
-Date: Fri, 07 Aug 2026 15:06:44 +0000
-Message-ID: <550206.patch.87318a6fdc2c@nixpkgs.nixlore.dev>
-In-Reply-To: <550206@nixpkgs.nixlore.dev>
-References: <550206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: 3.90.0 -> 3.90.1
+Date: Fri, 07 Aug 2026 15:07:36 +0000
+Message-ID: <550179.c5218723149@nixpkgs.nixlore.dev>
+In-Reply-To: <550179@nixpkgs.nixlore.dev>
+References: <550179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550206/commits/87318a6fdc2cb238f2526e658f8071bef038862f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550179#issuecomment-5218723149
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/ranger/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@FKouhai wants to merge this PR.
 
-diff --git a/pkgs/by-name/ra/ranger/package.nix b/pkgs/by-name/ra/ranger/package.nix
-index 6a2efe7f662e..4fa9d11908ca 100644
---- a/pkgs/by-name/ra/ranger/package.nix
-+++ b/pkgs/by-name/ra/ranger/package.nix
-@@ -19,14 +19,14 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "ranger";
--  version = "1.9.4-unstable-2026-07-28";
-+  version = "1.9.4-unstable-2026-08-06";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ranger";
-     repo = "ranger";
--    rev = "5eee985f4a427f3a1c540851b48b5f8cd4254605";
--    hash = "sha256-1tAa6VP2WbXdgGRyr8wGAqnBnmlklD7FnfFYC3XdQjw=";
-+    rev = "d45f14c04dd5cee64cdd6d1c560a1e3e1e9efd05";
-+    hash = "sha256-Y+kEHp5eEi+ydf87WIwK6xzzohCNrmM5Q5Bv9/RmjdQ=";
-   };
- 
-   build-system = with python3Packages; [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: FKouhai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: FKouhai is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
