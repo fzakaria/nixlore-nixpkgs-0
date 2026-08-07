@@ -1,83 +1,95 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amneziawg-tools: 3.0.20260730 -> 3.0.20260805
-Date: Fri, 07 Aug 2026 15:01:55 +0000
-Message-ID: <550177.c5218663139@nixpkgs.nixlore.dev>
-In-Reply-To: <550177@nixpkgs.nixlore.dev>
-References: <550177@nixpkgs.nixlore.dev>
+Subject: aprutil: security issues < 1.6.4
+Date: Fri, 07 Aug 2026 15:02:52 +0000
+Message-ID: <550205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550177#issuecomment-5218663139
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550205
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2366)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+## [CVE-2026-32327](https://nvd.nist.gov/vuln/detail/CVE-2026-32327)
 
-Command: `nixpkgs-review pr 550177`
-Commit: [`6743c830940b597f5369bb2cf7ef104d7e8f5a8c`](https://github.com/NixOS/nixpkgs/commit/6743c830940b597f5369bb2cf7ef104d7e8f5a8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6743c830940b597f5369bb2cf7ef104d7e8f5a8c..pull/550177/head))
-Merge: [`836c5eb0b5b8b9ad93da9fdadc6233ce74e2b958`](https://github.com/NixOS/nixpkgs/commit/836c5eb0b5b8b9ad93da9fdadc6233ce74e2b958)
+**9.1 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/31189853102/attempts/1
+**Apache Portable Runtime Utility: apr-util XML stack recursion crash**
+A bug in APR-util version 1.6.3 (and earlier) allows a stack recursion attack against any library consumer which parses XML from untrusted sources and uses the apr_xml_quote_elem() function.
 
-Download packages from cache:
+Users are recommended to upgrade to version 1.6.4, which fixes this issue.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/h6svn92k5s95p5agm25j09fkdl19hgbm-amneziawg-tools-3.0.20260805-man \
-  /nix/store/iq7hj36ghxz4rjysayxi92gpzbvmbi0n-amneziawg-tools-3.0.20260805 \
-  /nix/store/fg3xl98bm15gsh6qpc5k5nxgb8yccdrh-config-nix-unit
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/sjra6fq9hqzy2z2jsmpjviwwzrn6ssiy-config-nix-unit \
-  /nix/store/cj0m8bhlpj0sgghfdpzn49q4mn619g7r-amneziawg-tools-3.0.20260805-man \
-  /nix/store/zsrqfbfz02yj4wx8inbhzj4h0wmmb1jg-amneziawg-tools-3.0.20260805
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/yqm68hsrvibrj4sxy3ndwr9x47p6ig5j-amneziawg-tools-3.0.20260805-man \
-  /nix/store/1bjq88xp5yxlf4fm4mqgxk3sd1632bwx-amneziawg-tools-3.0.20260805 \
-  /nix/store/xnfaxj3rnpgjwa24k1r98gdci3kwc6gn-config-nix-unit
-```
+### References
+
+- https://lists.apache.org/thread/hq27vj8yfno9tkwv0fpj6jksfzgxvth1 (`vendor-advisory`)
+- http://www.openwall.com/lists/oss-security/2026/08/06/9
+
+### Affected packages
+
+- `aprutil` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aprutil+in%3Atitle+-%3E+in%3Atitle))
+  - 1.6.3@nixos-26.05
+  - 1.6.3@nixos-unstable
+
+## [CVE-2025-49506](https://nvd.nist.gov/vuln/detail/CVE-2025-49506)
+
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
+
+**Apache Portable Runtime Utility: apr_password_validate() vulnerable to timing attack**
+APR-util versions 1.6.3 (and earlier) function apr_password_validate() was not constant-time with regards to hashes or passwords comparisons, potentially leaking their content via a side channel timing attack particularly on platforms without crypt() such as  Windows, BeOS, NetWare, or Android.
+
+Users are recommended to upgrade to version 1.6.4, which fixes this issue.
+
+### References
+
+- https://lists.apache.org/thread/2v8o3bj9pb7lfcr57bdnjg9xfkj04mg5 (`vendor-advisory`)
+- http://www.openwall.com/lists/oss-security/2026/08/06/8
+
+### Affected packages
+
+- `aprutil` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aprutil+in%3Atitle+-%3E+in%3Atitle))
+  - 1.6.3@nixos-26.05
+  - 1.6.3@nixos-unstable
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- amneziawg-tools
-- tests.config-nix-unit
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- amneziawg-tools
-- tests.config-nix-unit
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- amneziawg-tools
-- tests.config-nix-unit
+GitHub: https://github.com/NixOS/nixpkgs/issues/550205
