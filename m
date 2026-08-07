@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 3.35.0 -> 3.43.0
-Date: Fri, 07 Aug 2026 09:14:49 +0000
-Message-ID: <549907.c5215174341@nixpkgs.nixlore.dev>
-In-Reply-To: <549907@nixpkgs.nixlore.dev>
-References: <549907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.napalm-ros: fix build; python3Packages.napalm-hp-procurve: fix build
+Date: Fri, 07 Aug 2026 09:17:21 +0000
+Message-ID: <549982.closed.1786094241@nixpkgs.nixlore.dev>
+In-Reply-To: <549982@nixpkgs.nixlore.dev>
+References: <549982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549907#issuecomment-5215174341
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549982
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
