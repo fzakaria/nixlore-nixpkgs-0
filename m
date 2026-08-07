@@ -1,45 +1,29 @@
 From: "Dr. Jonathan Berrisch" <Jonathan@Berrisch.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/firewall: change networking.firewall.checkReversePath to "loose"
-Date: Fri, 07 Aug 2026 20:34:29 +0000
-Message-ID: <550306.patch.fa581aaa6be2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/firewall: add change to 26.11 release notes
+Date: Fri, 07 Aug 2026 20:34:30 +0000
+Message-ID: <550306.patch.81b667462e0e@nixpkgs.nixlore.dev>
 In-Reply-To: <550306@nixpkgs.nixlore.dev>
 References: <550306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550306/commits/fa581aaa6be2b3124456905ac6bdc99d45ee9107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550306/commits/81b667462e0ef07471dd56fdceab0a8ed3f80b35
 X-GitHub-Login: BerriJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current default strict is neither the default of the linux kernel
-nor the default of systemd. Furthermore strict can break valid setups
-involving split DNS where the DNS resolver is not in the same broadcast
-domain as the client.
-
-Systemd changed the default value in November 2018 from strict to loose
-so this PR aligns the module with upstream (see systemd/systemd#10971).
-
-The Kernel default is 0:
-https://sysctl-explorer.net/net/ipv4/rp_filter/
-
-Note that such an option does not exist for IPV6.
 ---
- nixos/modules/services/networking/firewall.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2611.section.md | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-index 2e3d1250ef2c..4226e005c2fe 100644
---- a/nixos/modules/services/networking/firewall.nix
-+++ b/nixos/modules/services/networking/firewall.nix
-@@ -205,8 +205,8 @@ in
-             "loose"
-           ]
-         );
--        default = true;
--        defaultText = lib.literalMD "`true` except if the iptables based firewall is in use and the kernel lacks rpfilter support";
-+        default = "loose";
-+        defaultText = "loose";
-         example = "loose";
-         description = ''
-           Performs a reverse path filter test on a packet.  If a reply
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 2bfdc1e6b150..b42271fbab4a 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -319,3 +319,6 @@
+ - `nix` now supports running in "daemonless" mode by setting `nix.daemon.enable = false`. Under this mode all store operations must go through the [local store type](https://nix.dev/manual/nix/latest/store/types/local-store), which typically requires root permissions.
+ 
+ - [Hister](https://github.com/asciimoo/hister), a web history service offering blazing fast, content-based search across visited websites. Available as [services.hister](#opt-services.hister.enable).
++
++- The default of [`networking.firewall.checkReversePath`](#opt-networking.firewall.checkReversePath) changed to `"loose"` to align with upstream systemd.
++  If your environment requires strict reverse path filtering, you must now explicitly configure it with `networking.firewall.checkReversePath = "strict";`.
