@@ -1,12 +1,12 @@
 From: "MarkRijckenberg" <markrijckenberg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] Update pkgs/by-name/hw/hwall/package.nix
-Date: Fri, 07 Aug 2026 17:05:51 +0000
-Message-ID: <550241.patch.2cc2a383e65f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] Update pkgs/by-name/hw/hwall/package.nix
+Date: Fri, 07 Aug 2026 17:05:52 +0000
+Message-ID: <550241.patch.3d9f582375de@nixpkgs.nixlore.dev>
 In-Reply-To: <550241@nixpkgs.nixlore.dev>
 References: <550241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550241/commits/2cc2a383e65ff76d225a506478a113a640286394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550241/commits/3d9f582375deacbe822aead0e989ac204ec8fc74
 X-GitHub-Login: MarkRijckenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ Co-authored-by: Tomas Rivera <tomas.riveral@icloud.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/hw/hwall/package.nix b/pkgs/by-name/hw/hwall/package.nix
-index 3d9b8a2818c0..520621a8353e 100644
+index 520621a8353e..8cad4ffe6763 100644
 --- a/pkgs/by-name/hw/hwall/package.nix
 +++ b/pkgs/by-name/hw/hwall/package.nix
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "pulpul-s";
-     repo = "HWall";
--    rev = "d27a5e2d1a690c45ce4c05b3ddc39c9281728e7d";
-+    tag = ${finalAttrs.version};
-     hash = "sha256-4xl4WUgfa86YWoLxD0L7zVxzMddlDvNKbCi8z8JwqKo=";
-   };
+@@ -10,7 +10,7 @@
+   hicolor-icon-theme,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs:  {
+   pname = "hwall";
+   version = "1.0.5";
  
