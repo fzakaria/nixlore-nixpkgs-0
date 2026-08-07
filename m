@@ -1,45 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-core-utils: 6.4.0 -> 7.0.0
-Date: Fri, 07 Aug 2026 18:36:17 +0000
-Message-ID: <550268.c5220738589@nixpkgs.nixlore.dev>
-In-Reply-To: <550268@nixpkgs.nixlore.dev>
-References: <550268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] grafana: 13.0.3 -> 13.0.6
+Date: Fri, 07 Aug 2026 18:39:58 +0000
+Message-ID: <550271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550268#issuecomment-5220738589
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550271
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+ChangeLog: https://github.com/grafana/grafana/blob/release-13.0.7/CHANGELOG.md#1306-2026-08-07
+Diff: https://github.com/grafana/grafana/compare/v13.0.3...v13.0.6
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+## Things done
 
-Command: `nixpkgs-review pr 550268`
-Commit: [`6f9c29cabeae03dc3e1b1fcc70b07c34787215ec`](https://github.com/NixOS/nixpkgs/commit/6f9c29cabeae03dc3e1b1fcc70b07c34787215ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f9c29cabeae03dc3e1b1fcc70b07c34787215ec..pull/550268/head))
-Merge: [`66071f13addf7051f50e174eb6bcbfbc4d27fc48`](https://github.com/NixOS/nixpkgs/commit/66071f13addf7051f50e174eb6bcbfbc4d27fc48)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @aduh95 (14309773)
-Logs: https://github.com/aduh95/nixpkgs-review-gha/actions/runs/31207243397/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- node-core-utils
-- tests.config-nix-unit
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- node-core-utils
-- tests.config-nix-unit
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 2 packages built:
-
-- node-core-utils
-- tests.config-nix-unit
+GitHub: https://github.com/NixOS/nixpkgs/pull/550271
+base-commit: 58a9e62877ed5e506193614395b246a8507847c9
