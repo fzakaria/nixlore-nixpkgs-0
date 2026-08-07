@@ -1,59 +1,525 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] nixos/smartd: harden, add nixos tests
-Date: Fri, 07 Aug 2026 23:36:39 +0000
-Message-ID: <550343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] nixos/smartd: refactor for code locality, remove some empty lines
+Date: Fri, 07 Aug 2026 23:36:40 +0000
+Message-ID: <550343.patch.715fb08838a6@nixpkgs.nixlore.dev>
+In-Reply-To: <550343@nixpkgs.nixlore.dev>
+References: <550343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550343/commits/715fb08838a621aeb29beb4169b858b00c20e932
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR introduces an variety of changes to the `smartd` module:
-
-- Shellcheck validation of the notification script
-- Dynamic detection of the X11 session to send notifications to.
-- Systemd unit hardening
-- NixOS tests for all notification mechanisms + various device detection
-- Remove `dbus` package as an optional dep, replace with `busctl` from systemd
-
-The changes should be backwards compatible with the exception of sendmail implementations that requires further relaxed hardening (if there are any).
-
-Ref https://github.com/NixOS/nixpkgs/issues/377827
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [X] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550343
-base-commit: ebb22b093b6779ee2f86e7004068a36939cfef85
+ nixos/modules/services/monitoring/smartd.nix | 452 +++++++++----------
+ 1 file changed, 215 insertions(+), 237 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/smartd.nix b/nixos/modules/services/monitoring/smartd.nix
+index 4eaf17be76d1..388c0128dc44 100644
+--- a/nixos/modules/services/monitoring/smartd.nix
++++ b/nixos/modules/services/monitoring/smartd.nix
+@@ -6,274 +6,188 @@
+   ...
+ }:
+ let
+-
+-  host = config.networking.fqdnOrHostName;
+-
+   cfg = config.services.smartd;
+   opt = options.services.smartd;
++in
++{
++  options.services.smartd = {
++    enable = lib.mkEnableOption "smartd daemon from `smartmontools` package";
++
++    autodetect = lib.mkOption {
++      default = true;
++      type = lib.types.bool;
++      description = ''
++        Whenever smartd should monitor all devices connected to the
++        machine at the time it's being started (the default).
++
++        Set to false to monitor the devices listed in
++        {option}`services.smartd.devices` only.
++      '';
++    };
+ 
+-  nm = cfg.notifications.mail;
+-  ns = cfg.notifications.systembus-notify;
+-  nw = cfg.notifications.wall;
+-  nx = cfg.notifications.x11;
+-
+-  smartdNotify = pkgs.writeScript "smartd-notify.sh" ''
+-    #! ${pkgs.runtimeShell}
+-    ${lib.optionalString nm.enable ''
+-      {
+-      ${pkgs.coreutils}/bin/cat << EOF
+-      From: smartd on ${host} <${nm.sender}>
+-      To: ${nm.recipient}
+-      Subject: $SMARTD_SUBJECT
+-
+-      $SMARTD_FULLMESSAGE
+-      EOF
+-
+-      ${pkgs.smartmontools}/sbin/smartctl -a -d "$SMARTD_DEVICETYPE" "$SMARTD_DEVICE"
+-      } | ${nm.mailer} -i "${nm.recipient}"
+-    ''}
+-    ${lib.optionalString ns.enable ''
+-      ${pkgs.dbus}/bin/dbus-send --system \
+-        / net.nuetzlich.SystemNotifications.Notify \
+-        "string:Problem detected with disk: $SMARTD_DEVICESTRING" \
+-        "string:Warning message from smartd is: $SMARTD_MESSAGE"
+-    ''}
+-    ${lib.optionalString nw.enable ''
+-      {
+-      ${pkgs.coreutils}/bin/cat << EOF
+-      Problem detected with disk: $SMARTD_DEVICESTRING
+-      Warning message from smartd is:
+-
+-      $SMARTD_MESSAGE
+-      EOF
+-      } | ${pkgs.util-linux}/bin/wall 2>/dev/null
+-    ''}
+-    ${lib.optionalString nx.enable ''
+-      export DISPLAY=${nx.display}
+-      {
+-      ${pkgs.coreutils}/bin/cat << EOF
+-      Problem detected with disk: $SMARTD_DEVICESTRING
+-      Warning message from smartd is:
+-
+-      $SMARTD_FULLMESSAGE
+-      EOF
+-      } | ${pkgs.xmessage}/bin/xmessage -file - 2>/dev/null &
+-    ''}
+-  '';
+-
+-  notifyOpts = lib.optionalString (nm.enable || nw.enable || nx.enable) (
+-    "-m <nomailer> -M exec ${smartdNotify} " + lib.optionalString cfg.notifications.test "-M test "
+-  );
+-
+-  smartdConf = pkgs.writeText "smartd.conf" ''
+-    # Autogenerated smartd startup config file
+-    DEFAULT ${notifyOpts}${cfg.defaults.monitored}
+-
+-    ${lib.concatMapStringsSep "\n" (d: "${d.device} ${d.options}") cfg.devices}
+-
+-    ${lib.optionalString cfg.autodetect "DEVICESCAN ${notifyOpts}${cfg.defaults.autodetected}"}
+-  '';
+-
+-  smartdDeviceOpts =
+-    { ... }:
+-    {
++    extraOptions = lib.mkOption {
++      default = [ ];
++      type = lib.types.listOf lib.types.str;
++      example = [
++        "-A /var/log/smartd/"
++        "--interval=3600"
++      ];
++      description = ''
++        Extra command-line options passed to the `smartd`
++        daemon on startup.
++
++        (See `man 8 smartd`.)
++      '';
++    };
+ 
+-      options = {
++    notifications = {
++      mail = {
++        enable = lib.mkOption {
++          default = config.services.mail.sendmailSetuidWrapper != null;
++          defaultText = lib.literalExpression "config.services.mail.sendmailSetuidWrapper != null";
++          type = lib.types.bool;
++          description = "Whenever to send e-mail notifications.";
++        };
+ 
+-        device = lib.mkOption {
+-          example = "/dev/sda";
++        sender = lib.mkOption {
++          default = "root";
++          example = "example@domain.tld";
+           type = lib.types.str;
+-          description = "Location of the device.";
++          description = ''
++            Sender of the notification messages.
++            Acts as the value of `email` in the emails' `From: ...` field.
++          '';
+         };
+ 
+-        options = lib.mkOption {
+-          default = "";
+-          example = "-d sat";
+-          type = lib.types.separatedString " ";
+-          description = "Options that determine how smartd monitors the device.";
++        recipient = lib.mkOption {
++          default = "root";
++          type = lib.types.str;
++          description = "Recipient of the notification messages.";
+         };
+ 
+-      };
+-
+-    };
+-
+-in
+-
+-{
+-  ###### interface
+-
+-  options = {
+-
+-    services.smartd = {
+-
+-      enable = lib.mkEnableOption "smartd daemon from `smartmontools` package";
+-
+-      autodetect = lib.mkOption {
+-        default = true;
+-        type = lib.types.bool;
+-        description = ''
+-          Whenever smartd should monitor all devices connected to the
+-          machine at the time it's being started (the default).
+-
+-          Set to false to monitor the devices listed in
+-          {option}`services.smartd.devices` only.
+-        '';
+-      };
+-
+-      extraOptions = lib.mkOption {
+-        default = [ ];
+-        type = lib.types.listOf lib.types.str;
+-        example = [
+-          "-A /var/log/smartd/"
+-          "--interval=3600"
+-        ];
+-        description = ''
+-          Extra command-line options passed to the `smartd`
+-          daemon on startup.
+-
+-          (See `man 8 smartd`.)
+-        '';
+-      };
+-
+-      notifications = {
+-
+-        mail = {
+-          enable = lib.mkOption {
+-            default = config.services.mail.sendmailSetuidWrapper != null;
+-            defaultText = lib.literalExpression "config.services.mail.sendmailSetuidWrapper != null";
+-            type = lib.types.bool;
+-            description = "Whenever to send e-mail notifications.";
+-          };
+-
+-          sender = lib.mkOption {
+-            default = "root";
+-            example = "example@domain.tld";
+-            type = lib.types.str;
+-            description = ''
+-              Sender of the notification messages.
+-              Acts as the value of `email` in the emails' `From: ...` field.
+-            '';
+-          };
+-
+-          recipient = lib.mkOption {
+-            default = "root";
+-            type = lib.types.str;
+-            description = "Recipient of the notification messages.";
+-          };
+-
+-          mailer = lib.mkOption {
+-            default = "/run/wrappers/bin/sendmail";
+-            type = lib.types.path;
+-            description = ''
+-              Sendmail-compatible binary to be used to send the messages.
++        mailer = lib.mkOption {
++          default = "/run/wrappers/bin/sendmail";
++          type = lib.types.path;
++          description = ''
++            Sendmail-compatible binary to be used to send the messages.
+ 
+-              You should probably enable
+-              {option}`services.postfix` or some other MTA for
+-              this to work.
+-            '';
+-          };
++            You should probably enable
++            {option}`services.postfix` or some other MTA for
++            this to work.
++          '';
+         };
++      };
+ 
+-        systembus-notify = {
+-          enable = lib.mkOption {
+-            default = false;
+-            type = lib.types.bool;
+-            description = ''
+-              Whenever to send systembus-notify notifications.
+-
+-              WARNING: enabling this option (while convenient) should *not* be done on a
+-              machine where you do not trust the other users as it allows any other
+-              local user to DoS your session by spamming notifications.
++      systembus-notify = {
++        enable = lib.mkOption {
++          default = false;
++          type = lib.types.bool;
++          description = ''
++            Whenever to send systembus-notify notifications.
+ 
+-              To actually see the notifications in your GUI session, you need to have
+-              `systembus-notify` running as your user, which this
+-              option handles by enabling {option}`services.systembus-notify`.
+-            '';
+-          };
+-        };
++            WARNING: enabling this option (while convenient) should *not* be done on a
++            machine where you do not trust the other users as it allows any other
++            local user to DoS your session by spamming notifications.
+ 
+-        wall = {
+-          enable = lib.mkOption {
+-            default = true;
+-            type = lib.types.bool;
+-            description = "Whenever to send wall notifications to all users.";
+-          };
++            To actually see the notifications in your GUI session, you need to have
++            `systembus-notify` running as your user, which this
++            option handles by enabling {option}`services.systembus-notify`.
++          '';
+         };
++      };
+ 
+-        x11 = {
+-          enable = lib.mkOption {
+-            default = config.services.xserver.enable;
+-            defaultText = lib.literalExpression "config.services.xserver.enable";
+-            type = lib.types.bool;
+-            description = "Whenever to send X11 xmessage notifications.";
+-          };
+-
+-          display = lib.mkOption {
+-            default = ":${toString config.services.xserver.display}";
+-            defaultText = lib.literalExpression ''":''${toString config.services.xserver.display}"'';
+-            type = lib.types.str;
+-            description = "DISPLAY to send X11 notifications to.";
+-          };
++      wall = {
++        enable = lib.mkOption {
++          default = true;
++          type = lib.types.bool;
++          description = "Whenever to send wall notifications to all users.";
+         };
++      };
+ 
+-        test = lib.mkOption {
+-          default = false;
++      x11 = {
++        enable = lib.mkOption {
++          default = config.services.xserver.enable;
++          defaultText = lib.literalExpression "config.services.xserver.enable";
+           type = lib.types.bool;
+-          description = "Whenever to send a test notification on startup.";
++          description = "Whenever to send X11 xmessage notifications.";
+         };
+ 
++        display = lib.mkOption {
++          default = ":${toString config.services.xserver.display}";
++          defaultText = lib.literalExpression ''":''${toString config.services.xserver.display}"'';
++          type = lib.types.str;
++          description = "DISPLAY to send X11 notifications to.";
++        };
+       };
+ 
+-      defaults = {
+-        monitored = lib.mkOption {
+-          default = "-a";
+-          type = lib.types.separatedString " ";
+-          example = "-a -o on -s (S/../.././02|L/../../7/04)";
+-          description = ''
+-            Common default options for explicitly monitored (listed in
+-            {option}`services.smartd.devices`) devices.
++      test = lib.mkOption {
++        default = false;
++        type = lib.types.bool;
++        description = "Whenever to send a test notification on startup.";
++      };
++    };
+ 
+-            The default value turns on monitoring of all the things (see
+-            `man 5 smartd.conf`).
++    defaults = {
++      monitored = lib.mkOption {
++        default = "-a";
++        type = lib.types.separatedString " ";
++        example = "-a -o on -s (S/../.././02|L/../../7/04)";
++        description = ''
++          Common default options for explicitly monitored (listed in
++          {option}`services.smartd.devices`) devices.
+ 
+-            The example also turns on SMART Automatic Offline Testing on
+-            startup, and schedules short self-tests daily, and long
+-            self-tests weekly.
+-          '';
+-        };
++          The default value turns on monitoring of all the things (see
++          `man 5 smartd.conf`).
+ 
+-        autodetected = lib.mkOption {
+-          default = cfg.defaults.monitored;
+-          defaultText = lib.literalExpression "config.${opt.defaults.monitored}";
+-          type = lib.types.separatedString " ";
+-          description = ''
+-            Like {option}`services.smartd.defaults.monitored`, but for the
+-            autodetected devices.
+-          '';
+-        };
++          The example also turns on SMART Automatic Offline Testing on
++          startup, and schedules short self-tests daily, and long
++          self-tests weekly.
++        '';
+       };
+ 
+-      devices = lib.mkOption {
+-        default = [ ];
+-        example = [
+-          { device = "/dev/sda"; }
+-          {
+-            device = "/dev/sdb";
+-            options = "-d sat";
+-          }
+-        ];
+-        type = with lib.types; listOf (submodule smartdDeviceOpts);
+-        description = "List of devices to monitor.";
++      autodetected = lib.mkOption {
++        default = cfg.defaults.monitored;
++        defaultText = lib.literalExpression "config.${opt.defaults.monitored}";
++        type = lib.types.separatedString " ";
++        description = ''
++          Like {option}`services.smartd.defaults.monitored`, but for the
++          autodetected devices.
++        '';
+       };
+-
+     };
+ 
++    devices = lib.mkOption {
++      default = [ ];
++      example = [
++        { device = "/dev/sda"; }
++        {
++          device = "/dev/sdb";
++          options = "-d sat";
++        }
++      ];
++      type =
++        with lib.types;
++        listOf (submodule {
++          options = {
++            device = lib.mkOption {
++              example = "/dev/sda";
++              type = lib.types.str;
++              description = "Location of the device.";
++            };
++
++            options = lib.mkOption {
++              default = "";
++              example = "-d sat";
++              type = lib.types.separatedString " ";
++              description = "Options that determine how smartd monitors the device.";
++            };
++          };
++        });
++      description = "List of devices to monitor.";
++    };
+   };
+ 
+-  ###### implementation
+-
+   config = lib.mkIf cfg.enable {
+-
+     assertions = [
+       {
+         assertion = cfg.autodetect || cfg.devices != [ ];
+@@ -286,12 +200,76 @@ in
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+         Type = "notify";
+-        ExecStart = "${pkgs.smartmontools}/sbin/smartd ${lib.concatStringsSep " " cfg.extraOptions} --no-fork --configfile=${smartdConf}";
++        ExecStart =
++          let
++            host = config.networking.fqdnOrHostName;
++
++            nm = cfg.notifications.mail;
++            ns = cfg.notifications.systembus-notify;
++            nw = cfg.notifications.wall;
++            nx = cfg.notifications.x11;
++
++            smartdNotify = pkgs.writeScript "smartd-notify.sh" ''
++              #! ${pkgs.runtimeShell}
++              ${lib.optionalString nm.enable ''
++                {
++                ${pkgs.coreutils}/bin/cat << EOF
++                From: smartd on ${host} <${nm.sender}>
++                To: ${nm.recipient}
++                Subject: $SMARTD_SUBJECT
++
++                $SMARTD_FULLMESSAGE
++                EOF
++
++                ${pkgs.smartmontools}/sbin/smartctl -a -d "$SMARTD_DEVICETYPE" "$SMARTD_DEVICE"
++                } | ${nm.mailer} -i "${nm.recipient}"
++              ''}
++              ${lib.optionalString ns.enable ''
++                ${pkgs.dbus}/bin/dbus-send --system \
++                  / net.nuetzlich.SystemNotifications.Notify \
++                  "string:Problem detected with disk: $SMARTD_DEVICESTRING" \
++                  "string:Warning message from smartd is: $SMARTD_MESSAGE"
++              ''}
++              ${lib.optionalString nw.enable ''
++                {
++                ${pkgs.coreutils}/bin/cat << EOF
++                Problem detected with disk: $SMARTD_DEVICESTRING
++                Warning message from smartd is:
++
++                $SMARTD_MESSAGE
++                EOF
++                } | ${pkgs.util-linux}/bin/wall 2>/dev/null
++              ''}
++              ${lib.optionalString nx.enable ''
++                export DISPLAY=${nx.display}
++                {
++                ${pkgs.coreutils}/bin/cat << EOF
++                Problem detected with disk: $SMARTD_DEVICESTRING
++                Warning message from smartd is:
++
++                $SMARTD_FULLMESSAGE
++                EOF
++                } | ${pkgs.xmessage}/bin/xmessage -file - 2>/dev/null &
++              ''}
++            '';
++
++            notifyOpts = lib.optionalString (nm.enable || nw.enable || nx.enable) (
++              "-m <nomailer> -M exec ${smartdNotify} " + lib.optionalString cfg.notifications.test "-M test "
++            );
++
++            smartdConf = pkgs.writeText "smartd.conf" ''
++              # Autogenerated smartd startup config file
++              DEFAULT ${notifyOpts}${cfg.defaults.monitored}
++
++              ${lib.concatMapStringsSep "\n" (d: "${d.device} ${d.options}") cfg.devices}
++
++              ${lib.optionalString cfg.autodetect "DEVICESCAN ${notifyOpts}${cfg.defaults.autodetected}"}
++            '';
++          in
++          "${pkgs.smartmontools}/sbin/smartd ${lib.concatStringsSep " " cfg.extraOptions} --no-fork --configfile=${smartdConf}";
+       };
+     };
+ 
+-    services.systembus-notify.enable = lib.mkDefault ns.enable;
+-
++    services.systembus-notify.enable = lib.mkDefault cfg.notifications.systembus-notify.enable;
+   };
+-
+ }
