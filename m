@@ -1,53 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pylance: 9.0.1 -> 10.0.0
-Date: Fri, 07 Aug 2026 19:22:04 +0000
-Message-ID: <550281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pylance: 9.0.1 -> 10.0.0
+Date: Fri, 07 Aug 2026 19:22:05 +0000
+Message-ID: <550281.patch.68cdf8975ec7@nixpkgs.nixlore.dev>
+In-Reply-To: <550281@nixpkgs.nixlore.dev>
+References: <550281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550281/commits/68cdf8975ec7cc287d80f83e7a2d3cec1886a978
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/lancedb/lance/compare/v9.0.1...v10.0.0
+
 Changelog: https://github.com/lancedb/lance/releases/tag/v10.0.0
-
-cc @natsukium
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550281
-base-commit: 1b5de7d4ce968ebf4f1f43cee4ac808592a3dea1
+ pkgs/development/python-modules/pylance/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
+index 96cfe5a16548..e5bd8b4892e3 100644
+--- a/pkgs/development/python-modules/pylance/default.nix
++++ b/pkgs/development/python-modules/pylance/default.nix
+@@ -35,7 +35,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pylance";
+-  version = "9.0.1";
++  version = "10.0.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "lancedb";
+     repo = "lance";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-t4Eia0d+w4mhY2RP7WJqebh4SW8Hvk3v5mG0zOPY0zw=";
++    hash = "sha256-s97gITRZ7NLYQyBPd3vbn7mNB8By0CKbg4uEIL7gLkc=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/python";
+@@ -55,7 +55,7 @@ buildPythonPackage (finalAttrs: {
+       src
+       sourceRoot
+       ;
+-    hash = "sha256-W5FFlsu1LGc6U0VaJQQ7zVlIYGWVcZC448PQ7YqpCy4=";
++    hash = "sha256-geWpbEa5xywjA2RAEmhrsu0miOmfmNHHaNdJwAPjnVM=";
+   };
+ 
+   # `lance-linalg`'s AVX-512 VNNI u8-distance kernels call `_mm512_dpbusd_epi32` /
