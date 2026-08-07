@@ -1,21 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoVendor: support sparse registries
-Date: Fri, 07 Aug 2026 18:16:19 +0000
-Message-ID: <549664.c5220562667@nixpkgs.nixlore.dev>
-In-Reply-To: <549664@nixpkgs.nixlore.dev>
-References: <549664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.157.2 -> 1.158.0
+Date: Fri, 07 Aug 2026 18:48:44 +0000
+Message-ID: <549558.merged.1786128524@nixpkgs.nixlore.dev>
+In-Reply-To: <549558@nixpkgs.nixlore.dev>
+References: <549558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549664#issuecomment-5220562667
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549558
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my experience having a separate directory per-registry invited more issues than it solved.
-
-Also, non-sparse registries still exist, which don't support just fetching `{url}/config.json`, but instead they need a sparse git checkout. (See my PR if you want to steal it)
-
----
-
-I should really work on finishing my own PR, though, since it also cleans up the fetcher quite a bit.
+Merged into master as 0c2ebfe13a351fef47292f27ef1bbeffd87a981a.
