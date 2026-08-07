@@ -1,49 +1,60 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] curl, curlFull, curlWithGnuTls: move to pkgs/by-name; curlFull: include c-ares support
-Date: Fri, 07 Aug 2026 19:33:45 +0000
-Message-ID: <550289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] curl: move to pkgs/by-name
+Date: Fri, 07 Aug 2026 19:33:46 +0000
+Message-ID: <550289.patch.c16267214065@nixpkgs.nixlore.dev>
+In-Reply-To: <550289@nixpkgs.nixlore.dev>
+References: <550289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550289/commits/c16267214065343178888e78d32d906443651390
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-~~I took the liberty to place the `curl` package before the other curl* packages in `all-packages.nix`, to better convey that the latter are derived from the former.~~
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550289
-base-commit: c25bb868f8acea9e09ea04db304f745292be96df
+ pkgs/by-name/cu/curl/package.nix | 15 +++++++++++++++
+ pkgs/top-level/all-packages.nix  |  8 --------
+ 2 files changed, 15 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/by-name/cu/curl/package.nix
+
+diff --git a/pkgs/by-name/cu/curl/package.nix b/pkgs/by-name/cu/curl/package.nix
+new file mode 100644
+index 000000000000..b7fbccd9b1b4
+--- /dev/null
++++ b/pkgs/by-name/cu/curl/package.nix
+@@ -0,0 +1,15 @@
++{
++  curlMinimal,
++  ...
++}@args:
++
++curlMinimal.override (
++  {
++    brotliSupport = true;
++    http3Support = true;
++    idnSupport = true;
++    pslSupport = true;
++    zstdSupport = true;
++  }
++  // removeAttrs args [ "curlMinimal" ]
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f401dca1c03c..a9ca2bd3da7f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1899,14 +1899,6 @@ with pkgs;
+     websocketSupport = true;
+   };
+ 
+-  curl = curlMinimal.override {
+-    idnSupport = true;
+-    pslSupport = true;
+-    zstdSupport = true;
+-    http3Support = true;
+-    brotliSupport = true;
+-  };
+-
+   curlWithGnuTls = curl.override {
+     gnutlsSupport = true;
+     opensslSupport = false;
