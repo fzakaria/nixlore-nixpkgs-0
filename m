@@ -1,30 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "YordiLorenzo" <YordiLorenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.7.23 -> 26.8.4
-Date: Fri, 07 Aug 2026 16:02:37 +0000
-Message-ID: <550223.c5219294674@nixpkgs.nixlore.dev>
-In-Reply-To: <550223@nixpkgs.nixlore.dev>
-References: <550223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hbkit: init at 0.5.1
+Date: Fri, 07 Aug 2026 16:03:03 +0000
+Message-ID: <550225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550223#issuecomment-5219294674
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550225
+X-GitHub-Login: YordiLorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Parth wants to merge this PR.
+## Description
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Parth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Parth is a maintainer of all touched packages on the release-26.05 branch.
+`hbkit` recovers files from Synology Hyper Backup (`.hbk`) archives without a NAS or any Synology software. The on-disk format was reverse engineered and is [documented in the repo](https://github.com/YordiLorenzo/hbkit/blob/main/FORMAT.md); extraction verifies every chunk against the MD5/CRC32 stored in the archive itself, so a successful restore is byte-exact rather than merely the right length. Client-side encrypted archives are supported. It ships a CLI (`hbk`) and a Textual TUI (`hbk-tui`).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Upstream is MIT, has CI across Linux, macOS and Windows on Python 3.10–3.13, and I am the author.
+
+### Note on the `postFixup` wrapper
+
+hbkit `dlopen()`s `liblz4` rather than linking it. There is no default library search path in a Nix build, so `HBK_LZ4` is set to the store path explicitly. Without it the package builds and imports fine and only fails the first time someone extracts a file. `preCheck` sets the same path, so the tests that extract from synthetic archives run instead of skipping.
+
+## Things done
+
+- Built on platform(s): **aarch64-linux** (0.5.1, `nixos/nix` container, on top of master `3289259a0`); **aarch64-darwin** (0.4.3, earlier)
+- Built with `nix-build -A hbkit` from this branch
+- `nixfmt` clean on both changed files
+- Tests run in `pytestCheckPhase`: 152 passed, 12 skipped (the skipped ones need a real backup archive or Windows)
+- Ran the built `hbk` against a real 11-version encrypted `.hbk` archive: `hbk versions` lists all 11, and `hbk verify` checked every file of a chosen version chunk by chunk
+- `pythonImportsCheck` passes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550225
+base-commit: 10d30e154d2934e7e3c94150318f5d524e182838
