@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] primus-lib: fix version date
-Date: Fri, 07 Aug 2026 01:27:20 +0000
-Message-ID: <550063.patch.6071d779ff3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] pidginPackages.purple-xmpp-http-upload: fix version date
+Date: Fri, 07 Aug 2026 01:27:21 +0000
+Message-ID: <550063.patch.99f2dda0e27f@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/6071d779ff3d5ebb8fed6c370cde3bdc350149d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/99f2dda0e27f490f87f40a6cff56ad9a86987287
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/amonakov/primus/commit/d1afbf6fce2778c0751eddf19db9882e04f18bfd was made at 2015-03-28
+https://github.com/Junker/purple-xmpp-http-upload/commit/f370b4a2c474c6fe4098d929d8b7c18aeba87b6b was made at 2021-10-04
 ---
- pkgs/by-name/pr/primus-lib/package.nix | 2 +-
+ .../pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix   | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pr/primus-lib/package.nix b/pkgs/by-name/pr/primus-lib/package.nix
-index 9294249a419b..1a4625c04873 100644
---- a/pkgs/by-name/pr/primus-lib/package.nix
-+++ b/pkgs/by-name/pr/primus-lib/package.nix
-@@ -22,7 +22,7 @@ let
- in
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix
+index 228e0d3cd537..544a4d183bcf 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix
+@@ -9,7 +9,7 @@
+ 
  stdenv.mkDerivation {
-   pname = "primus-lib";
--  version = "unstable-2015-04-28";
-+  version = "unstable-2015-03-28";
+   pname = "purple-xmpp-upload";
+-  version = "unstable-2021-11-04";
++  version = "unstable-2021-10-04";
  
    src = fetchFromGitHub {
-     owner = "amonakov";
+     owner = "Junker";
