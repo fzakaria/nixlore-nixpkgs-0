@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.maxlaverse_bitwarden: 0.17.6 -> 0.18.0
-Date: Fri, 07 Aug 2026 13:19:44 +0000
-Message-ID: <550108.merged.1786108784@nixpkgs.nixlore.dev>
-In-Reply-To: <550108@nixpkgs.nixlore.dev>
-References: <550108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moor: 2.15.2 -> 2.16.2
+Date: Fri, 07 Aug 2026 13:22:29 +0000
+Message-ID: <550173.merged.1786108949@nixpkgs.nixlore.dev>
+In-Reply-To: <550173@nixpkgs.nixlore.dev>
+References: <550173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550173
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa3cb624cd73bd8bc4c31f6af88aedbf1aedb72f.
+Merged into master as 24ae63ad91e3563ed646a5ed851691c450808cf9.
