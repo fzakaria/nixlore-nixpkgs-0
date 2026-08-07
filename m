@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] linux_zen.rtl8814au: fix version date
-Date: Fri, 07 Aug 2026 01:27:22 +0000
-Message-ID: <550063.patch.af6db14c360b@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] idevicerestore: fix version date
+Date: Fri, 07 Aug 2026 01:27:23 +0000
+Message-ID: <550063.patch.8b55029ab9bb@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/af6db14c360b151dbb9897da72ad36508ae92447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/8b55029ab9bb5763251faeef63989a9d81afe177
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/morrownr/8814au/commit/810573647b837d88c4191597a0ea6d226f69f64c was made at 2024-04-25
+https://github.com/libimobiledevice/idevicerestore/commit/45145e9fdc8458022c61a4b87bd029b866d5bcdc was made at 2026-06-25
 ---
- pkgs/os-specific/linux/rtl8814au/default.nix | 2 +-
+ pkgs/by-name/id/idevicerestore/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
-index 3e6a8d61be14..d4054d973b47 100644
---- a/pkgs/os-specific/linux/rtl8814au/default.nix
-+++ b/pkgs/os-specific/linux/rtl8814au/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/id/idevicerestore/package.nix b/pkgs/by-name/id/idevicerestore/package.nix
+index 5174a524df2d..0788387ba625 100644
+--- a/pkgs/by-name/id/idevicerestore/package.nix
++++ b/pkgs/by-name/id/idevicerestore/package.nix
+@@ -13,7 +13,7 @@
  
- stdenv.mkDerivation {
-   pname = "rtl8814au";
--  version = "${kernel.version}-unstable-2024-05-26";
-+  version = "${kernel.version}-unstable-2024-04-25";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "idevicerestore";
+-  version = "1.0.0-unstable-2026-07-26";
++  version = "1.0.0-unstable-2026-06-25";
  
    src = fetchFromGitHub {
-     owner = "morrownr";
+     owner = "libimobiledevice";
