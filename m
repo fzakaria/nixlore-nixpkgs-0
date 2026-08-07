@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gnome-contacts: add glycin-loaders to buildInputs
-Date: Fri, 07 Aug 2026 07:39:24 +0000
-Message-ID: <549689.c5214000044@nixpkgs.nixlore.dev>
-In-Reply-To: <549689@nixpkgs.nixlore.dev>
-References: <549689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] gdk-pixbuf: 2.44.6 -> 2.44.7
+Date: Fri, 07 Aug 2026 07:39:26 +0000
+Message-ID: <549703.c5214000304@nixpkgs.nixlore.dev>
+In-Reply-To: <549703@nixpkgs.nixlore.dev>
+References: <549703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549689#issuecomment-5214000044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549703#issuecomment-5214000304
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,6 +25,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: thunze is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: thunze is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: thunze is a maintainer of all touched packages on the staging-26.05 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging-26.05) for merge (#306934)
