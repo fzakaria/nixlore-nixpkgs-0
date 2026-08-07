@@ -1,101 +1,55 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lightdm: 1.32.0 -> 1.33.0
-Date: Fri, 07 Aug 2026 10:56:47 +0000
-Message-ID: <550143.patch.709d4c350790@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lightdm: Drop gettext patch
+Date: Fri, 07 Aug 2026 10:56:48 +0000
+Message-ID: <550143.patch.73e128f7e4ab@nixpkgs.nixlore.dev>
 In-Reply-To: <550143@nixpkgs.nixlore.dev>
 References: <550143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550143/commits/709d4c3507903fee676d382d7a350f0f72f8fe25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550143/commits/73e128f7e4ab7c0e2c552b4ca6a6d6605fc31b40
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ubuntu/lightdm/compare/1.32.0...1.33.0
+This builds without the patch, from https://savannah.gnu.org/news/?id=10789
+there is "autopoint no longer fails if configure.ac contains no AM_GNU_GETTEXT_VERSION".
 ---
- pkgs/by-name/li/lightdm/package.nix | 27 ++++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ pkgs/by-name/li/lightdm/package.nix               |  3 ---
+ pkgs/by-name/li/lightdm/use-regular-gettext.patch | 13 -------------
+ 2 files changed, 16 deletions(-)
+ delete mode 100644 pkgs/by-name/li/lightdm/use-regular-gettext.patch
 
 diff --git a/pkgs/by-name/li/lightdm/package.nix b/pkgs/by-name/li/lightdm/package.nix
-index a7822f5ef563..0bc4f2733e6a 100644
+index 0bc4f2733e6a..4dec7936bfdc 100644
 --- a/pkgs/by-name/li/lightdm/package.nix
 +++ b/pkgs/by-name/li/lightdm/package.nix
-@@ -28,14 +28,18 @@
-   fetchpatch,
-   withQt5 ? false,
-   qt5,
-+  withQt6 ? false,
-+  qt6,
-   yelp-tools,
-   yelp-xsl,
-   nixosTests,
- }:
- 
-+assert !(withQt5 && withQt6);
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lightdm";
--  version = "1.32.0";
-+  version = "1.33.0";
- 
-   outputs = [
-     "out"
-@@ -46,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "ubuntu";
-     repo = "lightdm";
-     tag = finalAttrs.version;
--    sha256 = "sha256-ttNlhWD0Ran4d3QvZ+PxbFbSUGMkfrRm+hJdQxIDJvM=";
-+    hash = "sha256-/OgG3jtqxCl3tAXHs+LaAkEAAun+bsUm5pZBffv1AWg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -74,7 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
-     pam
-     polkit
-   ]
--  ++ lib.optional withQt5 qt5.qtbase;
-+  ++ lib.optional withQt5 qt5.qtbase
-+  ++ lib.optional withQt6 qt6.qtbase;
- 
-   patches = [
-     # Adds option to disable writing dmrc files
-@@ -96,7 +101,14 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -94,9 +94,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (replaceVars ./fix-paths.patch {
+       plymouth = "${plymouth}/bin/plymouth";
+     })
+-
+-    # glib gettext is deprecated and broken, so use regular gettext instead
+-    ./use-regular-gettext.patch
+   ];
  
    dontWrapQtApps = true;
- 
--  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
-+  preConfigure =
-+    lib.optionalString withQt6 ''
-+      # See m4/qt-validate-moc.m4 for how moc is found.
-+      export PATH=${buildPackages.qt6Packages.qtbase}/libexec:$PATH
-+    ''
-+    + ''
-+      NOCONFIGURE=1 ./autogen.sh
-+    '';
- 
-   configureFlags = [
-     "--localstatedir=/var"
-@@ -104,7 +116,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "--disable-tests"
-     "--disable-dmrc"
-   ]
--  ++ lib.optional withQt5 "--enable-liblightdm-qt5";
-+  ++ lib.optional withQt5 "--enable-liblightdm-qt5"
-+  ++ lib.optional withQt6 "--enable-liblightdm-qt6";
- 
-   installFlags = [
-     "sysconfdir=${placeholder "out"}/etc"
-@@ -113,10 +126,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   prePatch = ''
-     substituteInPlace autogen.sh \
--      --replace "which" "${buildPackages.busybox}/bin/which"
-+      --replace-fail "which" "${buildPackages.busybox}/bin/which"
- 
-     substituteInPlace src/shared-data-manager.c \
--      --replace /bin/rm ${busybox}/bin/rm
-+      --replace-fail /bin/rm ${busybox}/bin/rm
-   '';
- 
-   postInstall = ''
+diff --git a/pkgs/by-name/li/lightdm/use-regular-gettext.patch b/pkgs/by-name/li/lightdm/use-regular-gettext.patch
+deleted file mode 100644
+index 78efed8bf8de..000000000000
+--- a/pkgs/by-name/li/lightdm/use-regular-gettext.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/configure.ac b/configure.ac
+-index 6f2e706f..6307dd59 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -195,6 +195,8 @@ dnl Internationalization
+- dnl ###########################################################################
+- 
+- IT_PROG_INTLTOOL(0.35.0)
+-+AM_GNU_GETTEXT([external])
+-+AM_GNU_GETTEXT_VERSION([0.21])
+- AC_SUBST(GETTEXT_PACKAGE, lightdm)
+- AC_DEFINE_UNQUOTED(GETTEXT_PACKAGE, "$GETTEXT_PACKAGE", Gettext package)
+- 
