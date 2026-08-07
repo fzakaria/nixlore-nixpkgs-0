@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] pantheon.elementary-greeter: fix version date
-Date: Fri, 07 Aug 2026 01:26:16 +0000
-Message-ID: <550063.patch.2e6c015dfd76@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] lguf-brightness: fix version date
+Date: Fri, 07 Aug 2026 01:26:17 +0000
+Message-ID: <550063.patch.64c7b80fb26b@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/2e6c015dfd76f96a3a31d8c84555b80680ad27a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/64c7b80fb26bf38514e2d87671593d6c50aa4626
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/greeter/commit/5510466126f7aa3412a21c055d59f8eb5fcc8d29 was made at 2026-01-12
+https://github.com/periklis/lguf-brightness/commit/fcb2bc1738d55c83b6395c24edc27267a520a725 was made at 2019-02-11
 ---
- pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix | 2 +-
+ pkgs/by-name/lg/lguf-brightness/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-index 003d7b79e9fa..f7e9c2a2bef8 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-@@ -33,7 +33,7 @@
- 
+diff --git a/pkgs/by-name/lg/lguf-brightness/package.nix b/pkgs/by-name/lg/lguf-brightness/package.nix
+index 1dcdcf634172..c4c772d70262 100644
+--- a/pkgs/by-name/lg/lguf-brightness/package.nix
++++ b/pkgs/by-name/lg/lguf-brightness/package.nix
+@@ -10,7 +10,7 @@
  stdenv.mkDerivation {
-   pname = "elementary-greeter";
--  version = "8.1.2-unstable-2025-01-12";
-+  version = "8.1.2-unstable-2026-01-12";
+   pname = "lguf-brightness";
+ 
+-  version = "unstable-2018-02-11";
++  version = "unstable-2019-02-11";
  
    src = fetchFromGitHub {
-     owner = "elementary";
+     owner = "periklis";
