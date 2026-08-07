@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] cdecl-blocks: fix version date
-Date: Fri, 07 Aug 2026 01:26:09 +0000
-Message-ID: <550063.patch.17ff5e788fa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] material-cursors: fix version date
+Date: Fri, 07 Aug 2026 01:26:10 +0000
+Message-ID: <550063.patch.202070387aa8@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/17ff5e788fa9fb65533cbf03d649c6cd6bc0813e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/202070387aa84786e809d29449abbd5de23a8b37
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ridiculousfish/cdecl-blocks/commit/0fdb58f78bdc96409b07fa2945673e2d80c74557 was made at 2025-08-31
+https://github.com/varlesh/material-cursors/commit/2a5f302fefe04678c421473bed636b4d87774b4a was made at 2022-08-17
 ---
- pkgs/by-name/cd/cdecl-blocks/package.nix | 2 +-
+ pkgs/by-name/ma/material-cursors/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/cd/cdecl-blocks/package.nix b/pkgs/by-name/cd/cdecl-blocks/package.nix
-index 0d67da43f397..cc84a1c1284f 100644
---- a/pkgs/by-name/cd/cdecl-blocks/package.nix
-+++ b/pkgs/by-name/cd/cdecl-blocks/package.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/ma/material-cursors/package.nix b/pkgs/by-name/ma/material-cursors/package.nix
+index eba08e2b51b8..20aba28715ae 100644
+--- a/pkgs/by-name/ma/material-cursors/package.nix
++++ b/pkgs/by-name/ma/material-cursors/package.nix
+@@ -8,7 +8,7 @@
  
- stdenv.mkDerivation {
-   pname = "cdecl-blocks";
--  version = "2.5-unstable-2024-05-07";
-+  version = "2.5-unstable-2025-08-31";
+ stdenvNoCC.mkDerivation {
+   pname = "material-cursors";
+-  version = "0-unstable-2023-11-30";
++  version = "0-unstable-2022-08-17";
  
    src = fetchFromGitHub {
-     owner = "ridiculousfish";
+     owner = "varlesh";
