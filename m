@@ -1,30 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PierreBorine" <PierreBorine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-sbx: 0.37.0 -> 0.38.0
-Date: Fri, 07 Aug 2026 19:00:23 +0000
-Message-ID: <550263.c5220955495@nixpkgs.nixlore.dev>
-In-Reply-To: <550263@nixpkgs.nixlore.dev>
-References: <550263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-toggler: init at 0.3.1
+Date: Fri, 07 Aug 2026 19:03:22 +0000
+Message-ID: <550278.c5220983017@nixpkgs.nixlore.dev>
+In-Reply-To: <550278@nixpkgs.nixlore.dev>
+References: <550278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550263#issuecomment-5220955495
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550278#issuecomment-5220983017
+X-GitHub-Login: PierreBorine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Skyb0rg007 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Skyb0rg007 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Skyb0rg007 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 550278`
+Commit: `f613382d27effecbe988790c190b122f7e28fc93`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tests.config-nix-unit
+- vimPlugins.nvim-toggler
