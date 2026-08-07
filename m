@@ -1,16 +1,30 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastnetmon-advanced: 2.0.380 -> 2.0.383
-Date: Fri, 07 Aug 2026 08:03:22 +0000
-Message-ID: <549841.c5214232951@nixpkgs.nixlore.dev>
-In-Reply-To: <549841@nixpkgs.nixlore.dev>
-References: <549841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codipack: 3.1.1 -> 3.1.2
+Date: Fri, 07 Aug 2026 08:13:03 +0000
+Message-ID: <550035.c5214331918@nixpkgs.nixlore.dev>
+In-Reply-To: <550035@nixpkgs.nixlore.dev>
+References: <550035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549841#issuecomment-5214232951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550035#issuecomment-5214331918
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #550109
+@athas wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: athas is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: athas is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
