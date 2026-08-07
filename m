@@ -1,15 +1,27 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] everforest-gtk-theme: reinit with no gtk-engine-murrine dependency
-Date: Fri, 07 Aug 2026 08:28:03 +0000
-Message-ID: <549991.merged.1786091283@nixpkgs.nixlore.dev>
-In-Reply-To: <549991@nixpkgs.nixlore.dev>
-References: <549991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: add riscv64-linux support
+Date: Fri, 07 Aug 2026 08:28:07 +0000
+Message-ID: <550010.c5214561754@nixpkgs.nixlore.dev>
+In-Reply-To: <550010@nixpkgs.nixlore.dev>
+References: <550010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549991
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550010#issuecomment-5214561754
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23dbbed1cf271a9d50eb49cc248a8a5f36e8e22f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550010`
+Commit: `0807623d86194ee1ff0fb3f7f438d0256bbad7ec`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gradle-native-platform
