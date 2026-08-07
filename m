@@ -1,36 +1,15 @@
-From: "Merikei" <Merikei@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxmark3: 4.21128 -> 4.23346
-Date: Fri, 07 Aug 2026 18:40:50 +0000
-Message-ID: <541541.r4885645848@nixpkgs.nixlore.dev>
-In-Reply-To: <541541@nixpkgs.nixlore.dev>
-References: <541541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] at-spi2-core: Find `dbus-daemon` and `dbus-broker-launch` on `PATH`
+Date: Fri, 07 Aug 2026 21:40:56 +0000
+Message-ID: <541158.c5222274314@nixpkgs.nixlore.dev>
+In-Reply-To: <541158@nixpkgs.nixlore.dev>
+References: <541158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541541#pullrequestreview-4885645848
-X-GitHub-Login: Merikei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541158#issuecomment-5222274314
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-> download from the cache
-
-This failed
-
-> build yourself
-
-Works. Tested:
-```
-├ bin/pm3-flash-all
-└ bin/proxmark3
-  ├ hw connect -p /dev/ttyACM0
-  ├ hf search
-  └ lf search
-```
-
-
-@emilytrau 
-@nyanotech (great name BTW 🐱)
-
-Reviewed-by: Merikei <Merikei@users.noreply.github.com>
+Is this OK to backport? If yes, let's do that (if not, let's at least backport the version bump) to unblock the backport of https://github.com/NixOS/nixpkgs/pull/549705.
