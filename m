@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "alexyao2015" <alexyao2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] u-root: 0.16.0 -> 1.0.1
-Date: Thu, 06 Aug 2026 08:02:13 +0000
-Message-ID: <542475.closed.1786003333@nixpkgs.nixlore.dev>
-In-Reply-To: <542475@nixpkgs.nixlore.dev>
-References: <542475@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kilo
+Date: Fri, 07 Aug 2026 01:59:18 +0000
+Message-ID: <542516.c5211184654@nixpkgs.nixlore.dev>
+In-Reply-To: <542516@nixpkgs.nixlore.dev>
+References: <542516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542475
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542516#issuecomment-5211184654
+X-GitHub-Login: alexyao2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@xiaoxiangmoe
