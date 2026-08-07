@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mprisence: 1.7.0 -> 1.8.0
-Date: Fri, 07 Aug 2026 02:10:33 +0000
-Message-ID: <549972.closed.1786068633@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 02:10:36 +0000
+Message-ID: <549972.reopened.1786068636@nixpkgs.nixlore.dev>
 In-Reply-To: <549972@nixpkgs.nixlore.dev>
 References: <549972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
