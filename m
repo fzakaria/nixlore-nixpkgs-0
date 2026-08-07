@@ -1,50 +1,42 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] obsidian: fix build on darwin
-Date: Fri, 07 Aug 2026 10:09:50 +0000
-Message-ID: <550136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obsidian: fix build on darwin
+Date: Fri, 07 Aug 2026 10:09:51 +0000
+Message-ID: <550136.patch.15949e5ea990@nixpkgs.nixlore.dev>
+In-Reply-To: <550136@nixpkgs.nixlore.dev>
+References: <550136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550136/commits/15949e5ea990dca7b68207a55a2c12ab5c318b27
 X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-manual backport of #548462, backporting c594c220ba1f91031d7639c22fbe51d67487b96b
-
-can't test this for the relevant systems
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit c594c220ba1f91031d7639c22fbe51d67487b96b)
+Signed-off-by: Wölfchen <w-lfchen@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550136
-base-commit: 6282fd4acaf4a11d6b94bfbd2cc5a2193a60f23e
+ pkgs/by-name/ob/obsidian/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
+index 155cec03b9e6..33169fc7ba8e 100644
+--- a/pkgs/by-name/ob/obsidian/package.nix
++++ b/pkgs/by-name/ob/obsidian/package.nix
+@@ -140,15 +140,14 @@ let
+       appname
+       meta
+       ;
+-    sourceRoot = "${appname}.app";
+     nativeBuildInputs = [
+       makeWrapper
+       _7zz
+     ];
+     installPhase = ''
+       runHook preInstall
+-      mkdir -p $out/{Applications/${appname}.app,bin}
+-      cp -R . $out/Applications/${appname}.app
++      mkdir -p $out/{Applications,bin}
++      cp -R ${appname}.app $out/Applications
+       makeWrapper $out/Applications/${appname}.app/Contents/MacOS/${appname} $out/bin/obsidian
+       makeWrapper $out/Applications/${appname}.app/Contents/MacOS/obsidian-cli $out/bin/obsidian-cli
+       runHook postInstall
