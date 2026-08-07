@@ -1,27 +1,23 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silo: 2026-08-04T00-00-00Z -> 2026-08-06T00-00-00Z
-Date: Fri, 07 Aug 2026 03:24:19 +0000
-Message-ID: <550077.c5211886636@nixpkgs.nixlore.dev>
-In-Reply-To: <550077@nixpkgs.nixlore.dev>
-References: <550077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinnacle: install shell completions
+Date: Fri, 07 Aug 2026 03:28:00 +0000
+Message-ID: <550078.rc3733236412@nixpkgs.nixlore.dev>
+In-Reply-To: <550078.patch.99e5639bf715@nixpkgs.nixlore.dev>
+References: <550078@nixpkgs.nixlore.dev> <550078.patch.99e5639bf715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550077#issuecomment-5211886636
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550078#discussion_r3733236412
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pi/pinnacle/package.nix b/pkgs/by-name/pi/pinnacle/package.nix
+> @@ -121,6 +124,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      wayland
+>      makeWrapper
+>      autoPatchelfHook
+> +    installShellFiles
+> +    writableTmpDirAsHomeHook
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 550077`
-Commit: `f6679fc9295c590bb4dbb7bd1be1efe591580978`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- silo
+pinnacle wants a log directory even for completion generation.
