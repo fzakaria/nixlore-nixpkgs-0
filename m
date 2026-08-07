@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] distroshelf: 1.4.8 -> 1.5.2
-Date: Fri, 07 Aug 2026 01:59:38 +0000
-Message-ID: <549995.closed.1786067978@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 01:59:41 +0000
+Message-ID: <549995.reopened.1786067981@nixpkgs.nixlore.dev>
 In-Reply-To: <549995@nixpkgs.nixlore.dev>
 References: <549995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
