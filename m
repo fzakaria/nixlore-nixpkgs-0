@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Change networking.firewall.checkReversePath to "loose"
-Date: Fri, 07 Aug 2026 20:39:17 +0000
-Message-ID: <550306.r4886401400@nixpkgs.nixlore.dev>
-In-Reply-To: <550306@nixpkgs.nixlore.dev>
-References: <550306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solarus: 2.1.0 -> 2.1.1
+Date: Fri, 07 Aug 2026 20:39:33 +0000
+Message-ID: <550303.merged.1786135173@nixpkgs.nixlore.dev>
+In-Reply-To: <550303@nixpkgs.nixlore.dev>
+References: <550303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550306#pullrequestreview-4886401400
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550303
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Merged into master as d05cc67bfb9510da6eea5a4cabc0f4a8566efd5a.
