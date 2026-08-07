@@ -1,39 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AlxWrtl" <AlxWrtl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hiredis: 1.4.0 -> 1.4.1
-Date: Fri, 07 Aug 2026 17:54:18 +0000
-Message-ID: <550252.patch.26cc67c7f893@nixpkgs.nixlore.dev>
-In-Reply-To: <550252@nixpkgs.nixlore.dev>
-References: <550252@nixpkgs.nixlore.dev>
+Subject: python3Packages.tree-sitter-grammars: all packages fail pythonMetadataCheckPhase (pname/distribution name mismatch)
+Date: Fri, 07 Aug 2026 17:55:30 +0000
+Message-ID: <550253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550252/commits/26cc67c7f8938c6b684d89a3564b143850bf561f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550253
+X-GitHub-Login: AlxWrtl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d27c36981694b2b2e68ca3667033fa7d2bc44bf1)
----
- pkgs/by-name/hi/hiredis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/by-name/hi/hiredis/package.nix b/pkgs/by-name/hi/hiredis/package.nix
-index db1dcc4c5618..5b94e33c3cab 100644
---- a/pkgs/by-name/hi/hiredis/package.nix
-+++ b/pkgs/by-name/hi/hiredis/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hiredis";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "redis";
-     repo = "hiredis";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-1qOwuszjiAQLKc7byKw45wVKUSvkTw7HfvRcejbr4OA=";
-+    hash = "sha256-Z5aiwCJ6a5SB0pAtGRtKH31CUA8XBB4hytFFCmENrv4=";
-   };
- 
-   buildInputs = [
+Every package in `python3Packages.tree-sitter-grammars.*` fails `pythonMetadataCheckPhase`.
+
+`pythonMetadataCheckHook` looks up installed distribution metadata using the derivation's `pname`:
+```sh
+metadataVersion="$(... @pythonInterpreter@ -P -c \
+  'from importlib.metadata import version; import sys; print(version(sys.argv[1]))' "$derivationPname")"
+```
+These derivations are named `python-tree-sitter-<lang>`, but the wheel installs its metadata under `tree_sitter_<lang>`. The lookup therefore raises `PackageNotFoundError`:
+```
+Running phase: pythonMetadataCheckPhase
+Executing pythonMetadataCheckPhase
+Traceback (most recent call last):
+  File ".../importlib/metadata/__init__.py", line 407, in from_name
+    return next(iter(cls.discover(name=name)))
+StopIteration
+
+During handling of the above exception, another exception occurred:
+  ...
+importlib.metadata.PackageNotFoundError: No package metadata was found for python-tree-sitter-python
+```
+`pythonImportsCheckPhase` and the package's own `pytestCheckPhase` both run and pass before this — the failure is purely the pname / distribution-name mismatch, not a defect in the grammar itself.
+
+**Consequence:** `pkgs.graphify` does not build at all, since it depends on 21 packages from this set.
+
+### Steps To Reproduce
+```console
+$ nix build nixpkgs#python3Packages.tree-sitter-grammars.tree-sitter-python
+error: builder failed with exit code 1
+# ... PackageNotFoundError: No package metadata was found for python-tree-sitter-python
+
+$ nix build nixpkgs#graphify
+error: Cannot build '/nix/store/...-graphify-0.4.23.drv'.
+       Reason: 1 dependency failed.
+```
+Reproduced identically on `python312Packages` and `python314Packages`, so this is not tied to a specific interpreter version.
+
+### Expected behavior
+
+The packages build. Either the metadata check resolves the correct distribution name, or it is skipped for this package set.
+
+### Additional context
+
+`pythonMetadataCheckHook` is added unconditionally in `mk-python-derivation.nix` when `pname`, `version`, `isPythonModule` and `pyproject == true` all hold — there is no per-derivation opt-out attribute, so downstream consumers cannot work around this cleanly without overriding the phase itself.
+
+There is a second, unrelated problem with the same package set on darwin (all grammar bindings share the bare dyld install name `parser`, so only one grammar can be loaded per process). Filed separately.
+
+### Notify maintainers
+
+Not tagging anyone — happy to add maintainers if that is preferred.
+
+### Metadata
+```
+nix: Determinate Nix 3.17.0 (Nix 2.33.3)
+system: aarch64-darwin, macOS 26.3.1
+nixpkgs: 1d4e0f865d68 (2026-06-29)
+python3: 3.14.6
+affected: python3Packages.tree-sitter-grammars.* (25 checked), pkgs.graphify 0.4.23
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/550253
