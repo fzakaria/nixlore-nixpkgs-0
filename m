@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hiredis: 1.4.0 -> 1.4.1
-Date: Fri, 07 Aug 2026 02:05:15 +0000
-Message-ID: <549981.closed.1786068315@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 02:05:18 +0000
+Message-ID: <549981.reopened.1786068318@nixpkgs.nixlore.dev>
 In-Reply-To: <549981@nixpkgs.nixlore.dev>
 References: <549981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
