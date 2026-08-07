@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] icewm: 4.0.0 -> 4.1.0
-Date: Fri, 07 Aug 2026 02:10:11 +0000
-Message-ID: <549976.closed.1786068611@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 02:10:15 +0000
+Message-ID: <549976.reopened.1786068615@nixpkgs.nixlore.dev>
 In-Reply-To: <549976@nixpkgs.nixlore.dev>
 References: <549976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
