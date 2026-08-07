@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mobly: 1.13 -> 1.13.1
-Date: Fri, 07 Aug 2026 17:32:01 +0000
-Message-ID: <550249.patch.cc6c796694e2@nixpkgs.nixlore.dev>
-In-Reply-To: <550249@nixpkgs.nixlore.dev>
-References: <550249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.{eio-ssl,piaf}: fix build
+Date: Fri, 07 Aug 2026 17:35:19 +0000
+Message-ID: <550157.rc3737622838@nixpkgs.nixlore.dev>
+In-Reply-To: <550157.rc3736739582@nixpkgs.nixlore.dev>
+References: <550157@nixpkgs.nixlore.dev> <550157.rc3736739582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550249/commits/cc6c796694e2f43258645643125fc56a89f655e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550157#discussion_r3737622838
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mobly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/eio-ssl/default.nix b/pkgs/development/ocaml-modules/eio-ssl/default.nix
+> @@ -15,6 +16,13 @@ buildDunePackage (finalAttrs: {
+> [...]
+>  
+> +  patches =
+> +    # Compatibility with eio 1.4
+> +    lib.optional (lib.versionAtLeast eio.version "1.4") (fetchpatch {
+> +      url = "https://github.com/anmonteiro/eio-ssl/commit/8cf6bccd2c272445d1dc93eb1d65e965f95646d4.patch";
+> +      hash = "sha256-NnwWDhr5H70EFVK+1/qbIA+srJHjxSvtWvakBXnrZMI=";
+> +    });
+> +
 
-diff --git a/pkgs/development/python-modules/mobly/default.nix b/pkgs/development/python-modules/mobly/default.nix
-index 4351f692dfe5..73f3a83573c0 100644
---- a/pkgs/development/python-modules/mobly/default.nix
-+++ b/pkgs/development/python-modules/mobly/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "mobly";
--  version = "1.13";
-+  version = "1.13.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "mobly";
-     tag = version;
--    hash = "sha256-lQyhLZFA9lad7LYKa6AP+nQonTRtiFA8Egjo0ATbLVI=";
-+    hash = "sha256-J0mP7l2JXZDSuQm5vsLB87zbFK7MmP5xc8T7qDS34M4=";
-   };
- 
-   build-system = [ setuptools ];
+imo adding patch here is a bit better because master is only one commit ahead of pinned tag, and if the author make a new release the hunk will be rejected promoting the removal (also if we pin to unstable, ryan bot might spam?)
