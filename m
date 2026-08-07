@@ -1,27 +1,27 @@
 From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] gnat{13, 14, 15, 16}, gprbuild, gprbuild-boot, gnatcoll, gpr2, alire, gnatprove: fix build on aarch64-darwin
-Date: Fri, 07 Aug 2026 09:18:41 +0000
-Message-ID: <539937.rc3734736775@nixpkgs.nixlore.dev>
-In-Reply-To: <539937.r4828124254@nixpkgs.nixlore.dev>
-References: <539937@nixpkgs.nixlore.dev> <539937.r4828124254@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 09:20:46 +0000
+Message-ID: <539937.rc3734749246@nixpkgs.nixlore.dev>
+In-Reply-To: <539937.patch.91ea81b5436c@nixpkgs.nixlore.dev>
+References: <539937@nixpkgs.nixlore.dev> <539937.patch.91ea81b5436c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#discussion_r3734736775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#discussion_r3734749246
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-> @@ -326,11 +326,13 @@ pipe
+> diff --git a/pkgs/development/ada-modules/gprbuild/boot.nix b/pkgs/development/ada-modules/gprbuild/boot.nix
+> @@ -11,16 +11,29 @@
 > [...]
-> -      ];
-> +      configurePlatforms =
-> +        lib.optional (!(targetPlatform.isDarwin && targetPlatform.isAarch64 && langAda))
-> +          [
-> +            "build"
-> +            "host"
-> +            "target"
-> +          ];
+> +    '';
+>  
+> -stdenv.mkDerivation {
+> +    meta = {
+> +      description = "GPRbuild compiler knowledge base";
+> +      homepage = "https://github.com/AdaCore/gprconfig_kb";
+> +    };
+> +  });
 
-I think this is incorrect, and should be `lib.optionals`.  Right now, if the conditional evaluates to true, `configurePlatforms` will be set to a nested list: `[ [ "build" "host" "target" ] ]` rather than `[ "build" "host" "target" ]`.
+What benefit does using `stdenv.mkDerivation` here provide over just using `fetchFromGitHub`?
