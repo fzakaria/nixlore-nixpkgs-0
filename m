@@ -1,27 +1,33 @@
 From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] annot: init at 0.19.0
-Date: Fri, 07 Aug 2026 12:48:28 +0000
-Message-ID: <520338.c5217238445@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 12:50:10 +0000
+Message-ID: <520338.c5217254679@nixpkgs.nixlore.dev>
 In-Reply-To: <520338@nixpkgs.nixlore.dev>
 References: <520338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520338#issuecomment-5217238445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520338#issuecomment-5217254679
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Now fails in the jj compile
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```log
+jujutsu>         PASS [   4.072s] jj-cli::runner test_workspaces::test_workspaces_add_at_operation
+jujutsu>         PASS [   3.176s] jj-cli::runner test_workspaces::test_workspaces_add_workspace_from_subdir
+jujutsu>         PASS [   3.846s] jj-cli::runner test_workspaces::test_workspaces_add_second_and_third_workspace
+jujutsu>         PASS [   3.634s] jj-cli::runner test_workspaces::test_workspaces_add_workspace_at_revision
+jujutsu>         PASS [   3.831s] jj-cli::runner test_workspaces::test_workspaces_add_with_message
+jujutsu>         PASS [   3.296s] jj-cli::runner test_workspaces::test_workspaces_add_workspace_in_current_workspace
+jujutsu>         PASS [   3.107s] jj-cli::runner test_workspaces::test_workspaces_conflicting_edits
+jujutsu>         PASS [   3.198s] jj-cli::runner test_workspaces::test_workspaces_add_workspace_multiple_revisions
+jujutsu>         PASS [   9.629s] jj-cli::runner test_util_command::test_install_man_pages
+jujutsu> ------------
+jujutsu>      Summary [ 285.734s] 1357/3314 tests run: 1356 passed (37 slow), 1 failed, 1 skipped
+jujutsu>         FAIL [   5.494s] jj-cli::runner test_working_copy::test_submodule_ignored
+jujutsu> warning: 1957/3314 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
+```
 
-Command: `nixpkgs-review pr 520338`
-Commit: `1a91a7b5ec605ff726d5b0064410dc3f41402624`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- annot
+Is this kind of a known problem or is my machine just too slow?
