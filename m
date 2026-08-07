@@ -1,15 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joystickwake: Update meta.homepage URL to Codeberg
-Date: Fri, 07 Aug 2026 21:11:01 +0000
-Message-ID: <550222.merged.1786137061@nixpkgs.nixlore.dev>
-In-Reply-To: <550222@nixpkgs.nixlore.dev>
-References: <550222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-cleanup: init at 0.1.0
+Date: Fri, 07 Aug 2026 21:13:40 +0000
+Message-ID: <550243.r4886591655@nixpkgs.nixlore.dev>
+In-Reply-To: <550243@nixpkgs.nixlore.dev>
+References: <550243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550222
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550243#pullrequestreview-4886591655
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee51f329f2a3b50108b23791831da045e3e926c1.
+Changes requested.
+
+Please use the provided PR template and follow the contribution guidelines outlined in `CONTRIBUTING.md`
+
+
+Also, including Steam shader cache cleanup feels a bit too opinionated for this code to live in `nixpkgs` repo (I mean the `.py` itself, the `.nix` build recipe might be okay, but I'm assume this is largely vibecoded and has relatively slim chances of being useful)
