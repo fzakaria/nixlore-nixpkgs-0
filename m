@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goeland: 0.26.0 -> 0.27.0
-Date: Fri, 07 Aug 2026 22:24:40 +0000
-Message-ID: <550323.patch.b94be3ca8330@nixpkgs.nixlore.dev>
-In-Reply-To: <550323@nixpkgs.nixlore.dev>
-References: <550323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-vpn(linux): 4.16.5 -> 4.17.1
+Date: Fri, 07 Aug 2026 22:26:13 +0000
+Message-ID: <550307.c5222792584@nixpkgs.nixlore.dev>
+In-Reply-To: <550307@nixpkgs.nixlore.dev>
+References: <550307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550323/commits/b94be3ca8330256d9424a034afe01114d81194c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550307#issuecomment-5222792584
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goeland/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/goeland/package.nix b/pkgs/by-name/go/goeland/package.nix
-index 9788a3810bec..89d59b179f16 100644
---- a/pkgs/by-name/go/goeland/package.nix
-+++ b/pkgs/by-name/go/goeland/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "goeland";
--  version = "0.26.0";
-+  version = "0.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "slurdge";
-     repo = "goeland";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-8vhcAzpgYDPHRuvBzeboGO09n+UCSCxNaJuooPnLBjo=";
-+    sha256 = "sha256-oELciX2ESLoMydx1E3Oo4U1wf/GN+dMRpvpBBVCxRK0=";
-   };
- 
--  vendorHash = "sha256-GOoeyh0ddtYiigavgjMNy8z6suTFtS9oswO9PAdagGE=";
-+  vendorHash = "sha256-aITCLQoLIJEwlsZBQ9DuTqbnJYm8EGqNIX2dykq2QlU=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 550307`
+Commit: [`0abad1a9acbe64021670c69f815ea30c57ea1333`](https://github.com/NixOS/nixpkgs/commit/0abad1a9acbe64021670c69f815ea30c57ea1333) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0abad1a9acbe64021670c69f815ea30c57ea1333..pull/550307/head))
+Merge: [`752bfd65cad6b02e7e52db918801c30b59c370af`](https://github.com/NixOS/nixpkgs/commit/752bfd65cad6b02e7e52db918801c30b59c370af)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/31223534174/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- proton-vpn
+:white_check_mark: 1 package built:
+
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- proton-vpn
+:white_check_mark: 1 package built:
+
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- tests.config-nix-unit
