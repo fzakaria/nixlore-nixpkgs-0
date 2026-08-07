@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: correct python3Packages aliases
-Date: Fri, 07 Aug 2026 01:27:12 +0000
-Message-ID: <550015.r4879210952@nixpkgs.nixlore.dev>
-In-Reply-To: <550015@nixpkgs.nixlore.dev>
-References: <550015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium,chromedriver: 151.0.7922.75 -> 151.0.7922.108
+Date: Fri, 07 Aug 2026 01:38:51 +0000
+Message-ID: <550022.merged.1786066731@nixpkgs.nixlore.dev>
+In-Reply-To: <550022@nixpkgs.nixlore.dev>
+References: <550022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550015#pullrequestreview-4879210952
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550022
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 382ab9e894c164474b9e96b843778be90d1da6b4.
