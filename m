@@ -1,51 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Eschguy" <Eschguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _cuda.lib.allowUnfreeCudaPredicate: handle compound licenses
-Date: Fri, 07 Aug 2026 15:11:37 +0000
-Message-ID: <550208.patch.b644b7e50a50@nixpkgs.nixlore.dev>
-In-Reply-To: <550208@nixpkgs.nixlore.dev>
-References: <550208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pocket-id: 2.12.0 -> 2.13.0
+Date: Fri, 07 Aug 2026 15:11:53 +0000
+Message-ID: <550209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550208/commits/b644b7e50a508f439e52f83b98ea6ac6f6b99c96
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550209
+X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cuda-modules/_cuda/lib/cuda.nix           | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+Changelog: https://github.com/pocket-id/pocket-id/compare/v2.12.0...v2.13.0
 
-diff --git a/pkgs/development/cuda-modules/_cuda/lib/cuda.nix b/pkgs/development/cuda-modules/_cuda/lib/cuda.nix
-index 09cf9c588f4a..2ce8bbcc0d0a 100644
---- a/pkgs/development/cuda-modules/_cuda/lib/cuda.nix
-+++ b/pkgs/development/cuda-modules/_cuda/lib/cuda.nix
-@@ -115,13 +115,22 @@
-   */
-   allowUnfreeCudaPredicate =
-     let
--      cudaLicenseNames = [
--        lib.licenses.nvidiaCuda.shortName
-+      cudaLicenses = [
-+        lib.licenses.nvidiaCuda
-+        lib.licenses.nvidiaCudaRedist
-       ]
--      ++ lib.map (license: license.shortName) (lib.attrValues _cuda.lib.licenses);
-+      ++ lib.attrValues _cuda.lib.licenses;
-+      cudaLicenseNames = lib.map (license: license.shortName) cudaLicenses;
-     in
-     package:
--    lib.all (license: license.free || lib.elem (license.shortName or null) cudaLicenseNames) (
--      lib.toList package.meta.license
--    );
-+    # new compound licenses
-+    if lib.isAttrs package.meta.license && lib.hasAttr "licenseType" package.meta.license then
-+      lib.licenses.evaluateProperty (
-+        license: (license.free or false) || lib.elem license cudaLicenses
-+      ) true (package.meta.license or [ ])
-+    else
-+      # old license list
-+      lib.all (
-+        license: (license.free or false) || lib.elem (license.shortName or null) cudaLicenseNames
-+      ) (lib.toList package.meta.license);
- }
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [X] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550209
+base-commit: ee3814aa3d08b4114c6e15332e9fe148d75956d7
