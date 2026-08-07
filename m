@@ -1,56 +1,49 @@
-From: "Shaw Vrana" <shaw@vranix.com>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commafeed: 7.1.0 -> 7.2.1
-Date: Fri, 07 Aug 2026 01:47:24 +0000
-Message-ID: <550066.patch.863c9b802a28@nixpkgs.nixlore.dev>
-In-Reply-To: <550066@nixpkgs.nixlore.dev>
-References: <550066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fork: init at 2.66.7
+Date: Fri, 07 Aug 2026 01:47:25 +0000
+Message-ID: <550067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550066/commits/863c9b802a28db0a8172996829618bcd7a284e2d
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550067
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/commafeed/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Added fork at 2.66.7 from https://fork.dev
 
-diff --git a/pkgs/by-name/co/commafeed/package.nix b/pkgs/by-name/co/commafeed/package.nix
-index 47746936bdf2..7e626e0b8ab0 100644
---- a/pkgs/by-name/co/commafeed/package.nix
-+++ b/pkgs/by-name/co/commafeed/package.nix
-@@ -12,13 +12,13 @@
-   stdenv,
- }:
- let
--  version = "7.1.0";
-+  version = "7.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "Athou";
-     repo = "commafeed";
-     tag = version;
--    hash = "sha256-n68REVBLThChiCq+Rx4Cy3KS/GlgOr5DBn2wzLWX6TY=";
-+    hash = "sha256-yZ73RX9yqZ1RPBglqW33F5pfWzduMd1O7P5FWhCoY6I=";
-   };
- 
-   frontend = buildNpmPackage {
-@@ -28,7 +28,7 @@ let
- 
-     sourceRoot = "${src.name}/commafeed-client";
- 
--    npmDepsHash = "sha256-bP0f2+n01YdZf/NCAWE41x/dezpHzYy4qvAscs/b+Lc=";
-+    npmDepsHash = "sha256-rx7tAk9X6X0hpGs1arsLl5ItNUOnwud+7EgNMp7LwtE=";
- 
-     nativeBuildInputs = [ biome ];
- 
-@@ -54,7 +54,7 @@ maven.buildMavenPackage {
- 
-   pname = "commafeed";
- 
--  mvnHash = "sha256-P3pmU/ou/gErk91ANjD4QuBTldBPKHYtGJREJQVgde8=";
-+  mvnHash = "sha256-2s95x2wVe+dsxpohu2OaK7y+o3Om9C/IBuLFEGM3TfQ=";
-   mvnJdk = jdk25;
- 
-   mvnParameters = lib.escapeShellArgs [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550067
+base-commit: 3a371162bc676b692fbb67ae72c5fbca1bba86ec
