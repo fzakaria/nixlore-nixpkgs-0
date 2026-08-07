@@ -1,103 +1,52 @@
-From: "BatteredBunny" <ayes2022@protonmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] synfigstudio: modernize
-Date: Fri, 07 Aug 2026 12:45:47 +0000
-Message-ID: <550168.patch.918890bb6d33@nixpkgs.nixlore.dev>
-In-Reply-To: <550168@nixpkgs.nixlore.dev>
-References: <550168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stirling-pdf: 2.14.2 -> 2.14.3, remove workaround, fix darwin bin name
+Date: Fri, 07 Aug 2026 12:46:27 +0000
+Message-ID: <550169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550168/commits/918890bb6d33315fb70cb8d5f6e5d12a5fe7646e
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550169
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/synfigstudio/package.nix | 26 ++++++++++++++++++------
- 1 file changed, 20 insertions(+), 6 deletions(-)
+https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v2.14.3
 
-diff --git a/pkgs/by-name/sy/synfigstudio/package.nix b/pkgs/by-name/sy/synfigstudio/package.nix
-index e1965c97b107..14b0d30d1d3f 100644
---- a/pkgs/by-name/sy/synfigstudio/package.nix
-+++ b/pkgs/by-name/sy/synfigstudio/package.nix
-@@ -5,6 +5,7 @@
-   pkg-config,
-   autoreconfHook,
-   wrapGAppsHook3,
-+  gitUpdater,
- 
-   cairo,
-   ffmpeg,
-@@ -37,24 +38,30 @@ let
-     hash = "sha256-5jVd+YqHVHKkePXBb3zjXEVlgdlU6Yb6LC4CurvsBtE=";
-   };
- 
--  ETL = stdenv.mkDerivation {
-+  ETL = stdenv.mkDerivation (finalAttrs: {
-     pname = "ETL";
-     inherit version src;
- 
-     sourceRoot = "${src.name}/ETL";
- 
-+    __structuredAttrs = true;
-+    strictDeps = true;
-+
-     nativeBuildInputs = [
-       pkg-config
-       autoreconfHook
-     ];
--  };
-+  });
- 
--  synfig = stdenv.mkDerivation {
-+  synfig = stdenv.mkDerivation (finalAttrs: {
-     pname = "synfig";
-     inherit version src;
- 
-     sourceRoot = "${src.name}/synfig-core";
- 
-+    __structuredAttrs = true;
-+    strictDeps = true;
-+
-     configureFlags = lib.optionals stdenv.cc.isClang [
-       # Newer versions of clang default to C++17, but synfig and some of its dependencies use deprecated APIs that
-       # are removed in C++17. Setting the language version to C++14 allows it to build.
-@@ -86,14 +93,17 @@ let
-       ffmpeg
-       libmng
-     ];
--  };
-+  });
- in
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "synfigstudio";
-   inherit version src;
- 
-   sourceRoot = "${src.name}/synfig-studio";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   postPatch = ''
-     patchShebangs images/splash_screen_development.sh
-   '';
-@@ -140,13 +150,17 @@ stdenv.mkDerivation {
-   passthru = {
-     # Expose libraries and cli tools
-     inherit ETL synfig;
-+
-+    updateScript = gitUpdater { rev-prefix = "v"; };
-   };
- 
-   meta = {
-     description = "2D animation program";
-     homepage = "https://www.synfig.org";
-+    changelog = "https://github.com/synfig/synfig/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3Plus;
-+    mainProgram = "synfigstudio";
-     maintainers = [ ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
--}
-+})
+Followup to https://github.com/NixOS/nixpkgs/pull/547458
+CC @barrelful
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550169
+base-commit: d05cc67bfb9510da6eea5a4cabc0f4a8566efd5a
