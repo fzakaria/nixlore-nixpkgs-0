@@ -1,15 +1,15 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg-schema-diff: 1.0.8 -> 1.0.9
-Date: Fri, 07 Aug 2026 00:38:35 +0000
-Message-ID: <550051.c5210435409@nixpkgs.nixlore.dev>
-In-Reply-To: <550051@nixpkgs.nixlore.dev>
-References: <550051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.05] calls: 49.1.1 -> 50.0
+Date: Fri, 07 Aug 2026 00:42:17 +0000
+Message-ID: <549878.merged.1786063337@nixpkgs.nixlore.dev>
+In-Reply-To: <549878@nixpkgs.nixlore.dev>
+References: <549878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550051#issuecomment-5210435409
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549878
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as 9944d3f45fd318d1fef7000888ab3e17989b0abd.
