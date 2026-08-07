@@ -1,58 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sudoer777" <sudoer777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] powerdns-admin: 0.4.2 -> 0.6.1
-Date: Fri, 07 Aug 2026 22:58:50 +0000
-Message-ID: <550329.c5223023767@nixpkgs.nixlore.dev>
-In-Reply-To: <550329@nixpkgs.nixlore.dev>
-References: <550329@nixpkgs.nixlore.dev>
+Subject: Re: opencode: killed due to invalid signature (aarch64-darwin, macOS 27 Beta 4)
+Date: Fri, 07 Aug 2026 22:59:21 +0000
+Message-ID: <550300.c5223026476@nixpkgs.nixlore.dev>
+In-Reply-To: <550300@nixpkgs.nixlore.dev>
+References: <550300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550329#issuecomment-5223023767
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550300#issuecomment-5223026476
+X-GitHub-Login: sudoer777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Thanks, for the report. This could be related to [#549496](https://github.com/NixOS/nixpkgs/issues/549496). In that case the fix has been merged in [#549498](https://github.com/NixOS/nixpkgs/pull/549498), could you maybe test with the recent version on `master` and report back if the issue persists?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 550329`
-Commit: `31323f4f283200ad0d91a5d0247ff5597c04a13a`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- powerdns-admin
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- powerdns-admin
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- powerdns-admin
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- powerdns-admin
+I tried a couple hours ago with `nix run "github:NixOS/nixpkgs/master#opencode"` and had the same problem.
