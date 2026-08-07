@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] luajitPackages.awesome-wm-widgets: fix version date
-Date: Fri, 07 Aug 2026 01:26:12 +0000
-Message-ID: <550063.patch.17c3ecaf5e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] syzkaller: fix version date
+Date: Fri, 07 Aug 2026 01:26:13 +0000
+Message-ID: <550063.patch.1203228c0c5c@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/17c3ecaf5e52f27ffd315b9939d737e042b2f88e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/1203228c0c5c29c86df93cd3be2bb59fd1a603a6
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/streetturtle/awesome-wm-widgets/commit/2a27e625056c50b40b1519eed623da253d36cc27 was made at 2025-02-16
+https://github.com/google/syzkaller/commit/67d7ec0a69193b2acbb8cdb5109d5505a9128ac5 was made at 2025-01-09
 ---
- pkgs/top-level/lua-packages.nix | 2 +-
+ pkgs/by-name/sy/syzkaller/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 873e872640ab..5f7ee8c342cf 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -83,7 +83,7 @@ rec {
+diff --git a/pkgs/by-name/sy/syzkaller/package.nix b/pkgs/by-name/sy/syzkaller/package.nix
+index 278d68fd7b04..530708edf4b0 100644
+--- a/pkgs/by-name/sy/syzkaller/package.nix
++++ b/pkgs/by-name/sy/syzkaller/package.nix
+@@ -18,7 +18,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "syzkaller";
+-  version = "0-unstable-2024-01-09";
++  version = "0-unstable-2025-01-09";
  
-     stdenv.mkDerivation {
-       pname = "awesome-wm-widgets";
--      version = "0-unstable-2024-02-15";
-+      version = "0-unstable-2025-02-16";
- 
-       src = fetchFromGitHub {
-         owner = "streetturtle";
+   src = fetchFromGitHub {
+     owner = "google";
