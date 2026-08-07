@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-tqdm: 4.69.0.20260728 -> 4.70.0.20260805
-Date: Fri, 07 Aug 2026 02:03:27 +0000
-Message-ID: <549933.reopened.1786068207@nixpkgs.nixlore.dev>
-In-Reply-To: <549933@nixpkgs.nixlore.dev>
-References: <549933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: correct python3Packages aliases
+Date: Fri, 07 Aug 2026 02:03:33 +0000
+Message-ID: <550015.closed.1786068213@nixpkgs.nixlore.dev>
+In-Reply-To: <550015@nixpkgs.nixlore.dev>
+References: <550015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549933
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550015
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
