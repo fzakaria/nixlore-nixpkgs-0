@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] indradb-server: fix version date
-Date: Fri, 07 Aug 2026 01:26:18 +0000
-Message-ID: <550063.patch.e3fa22b0f2f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] in-formant: fix version date
+Date: Fri, 07 Aug 2026 01:26:19 +0000
+Message-ID: <550063.patch.579b172dd836@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/e3fa22b0f2f6528d7a71088720c376cba39d03b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/579b172dd836641a4095e971c2770ba53f484181
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/indradb/indradb/commit/06134dde5bb53eb1d2aaa52afdaf9ff3bf1aa674 was made at 2022-01-05
+https://github.com/in-formant/in-formant/commit/e0606feecff70f0fd4226ff8f116e46817dd7462 was made at 2021-09-15
 ---
- pkgs/development/tools/database/indradb/default.nix | 2 +-
+ pkgs/by-name/in/in-formant/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/database/indradb/default.nix b/pkgs/development/tools/database/indradb/default.nix
-index 265d5fa301b5..250cc6188ee7 100644
---- a/pkgs/development/tools/database/indradb/default.nix
-+++ b/pkgs/development/tools/database/indradb/default.nix
-@@ -28,7 +28,7 @@ in
- {
-   indradb-server = rustPlatform.buildRustPackage {
-     pname = "indradb-server";
--    version = "unstable-2021-01-05";
-+    version = "unstable-2022-01-05";
-     inherit src meta;
+diff --git a/pkgs/by-name/in/in-formant/package.nix b/pkgs/by-name/in/in-formant/package.nix
+index df102858fa98..83f5d1fde155 100644
+--- a/pkgs/by-name/in/in-formant/package.nix
++++ b/pkgs/by-name/in/in-formant/package.nix
+@@ -19,7 +19,7 @@
  
-     cargoHash = "sha256-wehQU0EOSkxQatoViqBJwgu4LG7NsbKjVZvKE6SoOFs=";
+ stdenv.mkDerivation {
+   pname = "in-formant";
+-  version = "unstable-2022-09-15";
++  version = "unstable-2021-09-15";
+ 
+   src = fetchFromGitHub {
+     owner = "in-formant";
