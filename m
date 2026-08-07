@@ -1,15 +1,33 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multi-scrobbler: init at 0.15.0
-Date: Fri, 31 Jul 2026 06:29:59 +0000
-Message-ID: <519119.c5140026278@nixpkgs.nixlore.dev>
-In-Reply-To: <519119@nixpkgs.nixlore.dev>
-References: <519119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs/wrapper.nix: expose extra package binaries via PATH
+Date: Fri, 07 Aug 2026 20:30:21 +0000
+Message-ID: <519232.r4886350537@nixpkgs.nixlore.dev>
+In-Reply-To: <519232@nixpkgs.nixlore.dev>
+References: <519232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519119#issuecomment-5140026278
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519232#pullrequestreview-4886350537
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yuh 🔥
+Approved.
+
+LGTM, merged at [Whose PR Is It Anyway](https://cfp.nix.vegas/2026/talk/YFNN7C/) :-)
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 519232`
+Commit: `7bd6dfde2feeb6d8472eb36f87c549b791665e38`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tests.config-nix-unit
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
