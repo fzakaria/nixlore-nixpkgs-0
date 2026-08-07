@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] grayjay: unvendor and aarch64 support; curl-impersonate[Full]: add support for optional features/init
-Date: Fri, 07 Aug 2026 16:19:24 +0000
-Message-ID: <545422.merged.1786119564@nixpkgs.nixlore.dev>
-In-Reply-To: <545422@nixpkgs.nixlore.dev>
-References: <545422@nixpkgs.nixlore.dev>
+Subject: Re: [modular services] User creation/specification
+Date: Fri, 07 Aug 2026 18:40:05 +0000
+Message-ID: <545287.c5220771417@nixpkgs.nixlore.dev>
+In-Reply-To: <545287@nixpkgs.nixlore.dev>
+References: <545287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545422
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545287#issuecomment-5220771417
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2dbabe53cc6a9b0e5d77d0e33b77fd537c5ac3a.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/modular-services-meeting-6-2026-08-07/79408/1
