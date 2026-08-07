@@ -1,15 +1,15 @@
-From: "mszabo-wikia" <mszabo-wikia@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] folly,fizz,mvfst,wangle,fbthrift,fb303,edencommon,watchman: 2026.01.19.00 -> 2026.07.27.00
-Date: Thu, 06 Aug 2026 21:51:07 +0000
-Message-ID: <547897.c5209356073@nixpkgs.nixlore.dev>
-In-Reply-To: <547897@nixpkgs.nixlore.dev>
-References: <547897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 325 -> 326
+Date: Fri, 07 Aug 2026 02:05:43 +0000
+Message-ID: <547562.merged.1786068343@nixpkgs.nixlore.dev>
+In-Reply-To: <547562@nixpkgs.nixlore.dev>
+References: <547562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547897#issuecomment-5209356073
-X-GitHub-Login: mszabo-wikia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547562
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@whispersofthedawn if you figured this out in the meantime feel free to ignore this, but otherwise I suspect adding `type-cpp2-target` as an explicit dependency of `thriftmetadata` or maybe even `any_rep-cpp2-target` may help. FWIW I haven't been able to reproduce the original issue on my local so probs this is heavily dependent on # of jobs or possibly the ninja version
+Merged into master as 514bb68c985088c7ae96907094617ec39ee1b1b7.
