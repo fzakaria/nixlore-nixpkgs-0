@@ -1,96 +1,59 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sentence-transformers: 5.6.1 -> 5.7.0
-Date: Fri, 07 Aug 2026 23:29:07 +0000
-Message-ID: <550342.patch.49f24dc527f8@nixpkgs.nixlore.dev>
-In-Reply-To: <550342@nixpkgs.nixlore.dev>
-References: <550342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] nixos/smartd: harden, add nixos tests
+Date: Fri, 07 Aug 2026 23:36:39 +0000
+Message-ID: <550343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550342/commits/49f24dc527f8968f9e4f4e570594969a4b2693c5
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550343
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/sentence-transformers/compare/v5.6.1...v5.7.0
+This PR introduces an variety of changes to the `smartd` module:
 
-Changelog: https://github.com/huggingface/sentence-transformers/releases/tag/v5.7.0
+- Shellcheck validation of the notification script
+- Dynamic detection of the X11 session to send notifications to.
+- Systemd unit hardening
+- NixOS tests for all notification mechanisms + various device detection
+- Remove `dbus` package as an optional dep, replace with `busctl` from systemd
+
+The changes should be backwards compatible with the exception of sendmail implementations that requires further relaxed hardening (if there are any).
+
+Ref https://github.com/NixOS/nixpkgs/issues/377827
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [X] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../sentence-transformers/default.nix         | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sentence-transformers/default.nix b/pkgs/development/python-modules/sentence-transformers/default.nix
-index 65dd8eeca4d9..bd8932854485 100644
---- a/pkgs/development/python-modules/sentence-transformers/default.nix
-+++ b/pkgs/development/python-modules/sentence-transformers/default.nix
-@@ -13,6 +13,7 @@
-   numpy,
-   scikit-learn,
-   scipy,
-+  tokenizers,
-   torch,
-   tqdm,
-   transformers,
-@@ -33,7 +34,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "sentence-transformers";
--  version = "5.6.1";
-+  version = "5.7.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -41,7 +42,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "huggingface";
-     repo = "sentence-transformers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nV378rNxaIdPjshxkgqCpQuUQmh7/Z7xhhD5u9KT81A=";
-+    hash = "sha256-0H/sgSxEcDnZkDEtAroSV9zVLfLF04AsjSV0m0Csyk0=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -51,6 +52,7 @@ buildPythonPackage (finalAttrs: {
-     numpy
-     scikit-learn
-     scipy
-+    tokenizers
-     torch
-     tqdm
-     transformers
-@@ -119,6 +121,7 @@ buildPythonPackage (finalAttrs: {
-     "test_save_and_load"
-     "test_simple"
-     "test_simple_encode"
-+    "test_sparse_cosent_loss_default_matches_explicit_pairwise"
-     "test_tokenize"
-     "test_train_stsb"
-     "test_trainer"
-@@ -161,17 +164,27 @@ buildPythonPackage (finalAttrs: {
-     "tests/base/test_model_card.py"
-     "tests/base/test_model_type_subclass.py"
-     "tests/cross_encoder/evaluation/test_reranking.py"
--    "tests/cross_encoder/losses/test_rerank_losses_dtype.py"
-+    "tests/cross_encoder/losses/test_cached_multiple_negatives_ranking.py"
-+    "tests/cross_encoder/losses/test_misc.py"
-+    "tests/cross_encoder/losses/test_misc.py"
-     "tests/cross_encoder/test_model.py"
-     "tests/cross_encoder/test_model_card.py"
-     "tests/cross_encoder/test_train_stsb.py"
-+    "tests/sentence_transformer/evaluation/test_binary_classification_evaluator.py"
-     "tests/sentence_transformer/losses/test_adaptive_layer.py"
-+    "tests/sentence_transformer/losses/test_cached_gist_embed.py"
-+    "tests/sentence_transformer/losses/test_cached_mnsrl.py"
-+    "tests/sentence_transformer/losses/test_cmnrl.py"
-     "tests/sentence_transformer/losses/test_denoising_auto_encoder.py"
-     "tests/sentence_transformer/losses/test_embed_distill.py"
-+    "tests/sentence_transformer/losses/test_gradcache.py"
-+    "tests/sentence_transformer/losses/test_gradcache.py"
-+    "tests/sentence_transformer/losses/test_mega_batch_margin.py"
-     "tests/sentence_transformer/test_compute_embeddings.py"
-     "tests/sentence_transformer/test_model.py"
-     "tests/sentence_transformer/test_model_card.py"
-     "tests/sentence_transformer/test_model_card_data.py"
-+    "tests/sparse_encoder/losses/test_cached_splade.py"
-     "tests/sparse_encoder/modules/test_csr.py"
-     "tests/sparse_encoder/modules/test_sparse_static_embedding.py"
-     "tests/sparse_encoder/test_model.py"
+GitHub: https://github.com/NixOS/nixpkgs/pull/550343
+base-commit: ebb22b093b6779ee2f86e7004068a36939cfef85
