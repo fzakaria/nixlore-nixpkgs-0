@@ -1,15 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sub-store-frontend: 2.29.8 -> 2.29.10
-Date: Fri, 07 Aug 2026 18:32:47 +0000
-Message-ID: <550247.c5220706802@nixpkgs.nixlore.dev>
-In-Reply-To: <550247@nixpkgs.nixlore.dev>
-References: <550247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove minijackson maintenanceship of some pkgs & modules
+Date: Fri, 07 Aug 2026 18:43:02 +0000
+Message-ID: <550234.r4885661101@nixpkgs.nixlore.dev>
+In-Reply-To: <550234@nixpkgs.nixlore.dev>
+References: <550234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550247#issuecomment-5220706802
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550234#pullrequestreview-4885661101
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
