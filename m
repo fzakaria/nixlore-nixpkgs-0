@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-se: 0.1.4 -> 0.2.1
-Date: Fri, 07 Aug 2026 05:23:29 +0000
-Message-ID: <539100.merged.1786080209@nixpkgs.nixlore.dev>
-In-Reply-To: <539100@nixpkgs.nixlore.dev>
-References: <539100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system-config-printer: refactor to by-name, switch to finalAttrs
+Date: Fri, 07 Aug 2026 19:06:12 +0000
+Message-ID: <539397.merged.1786129572@nixpkgs.nixlore.dev>
+In-Reply-To: <539397@nixpkgs.nixlore.dev>
+References: <539397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539100
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539397
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aae9ee271a1c6b37e44650e9fc7319a6f92f59f0.
+Merged into master as 700e886b95660ba088310ea4e18bcaee4d16497e.
