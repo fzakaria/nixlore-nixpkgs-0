@@ -1,24 +1,76 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.pydub: don't warn on calls to ffmpeg
-Date: Fri, 07 Aug 2026 12:33:58 +0000
-Message-ID: <550161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pydub: don't warn on calls to ffmpeg
+Date: Fri, 07 Aug 2026 12:33:59 +0000
+Message-ID: <550161.patch.4d7e0532c35f@nixpkgs.nixlore.dev>
+In-Reply-To: <550161@nixpkgs.nixlore.dev>
+References: <550161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550161/commits/4d7e0532c35f8862daaf750a05ba5b0b1fc135e9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #546854.
+The replacement was done in the codepath that is a fallback that
+triggers a warning. So even though the library was ultimately calling to
+the right nixpkgs binaries for ffmpeg tools, each call resulted in a
+confusing warning like:
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0e691ca3e8f4e645f435f7ad3ad22cf58da3c5da)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550161
-base-commit: 0545712f9346d23008b1c7e39f0ff997b9a8c6f8
+ .../pydub/ffmpeg-fix-path.patch               | 34 +++++++++----------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydub/ffmpeg-fix-path.patch b/pkgs/development/python-modules/pydub/ffmpeg-fix-path.patch
+index 1da979dcec8e..95c9f0292b05 100644
+--- a/pkgs/development/python-modules/pydub/ffmpeg-fix-path.patch
++++ b/pkgs/development/python-modules/pydub/ffmpeg-fix-path.patch
+@@ -1,28 +1,28 @@
+ diff --git a/pydub/utils.py b/pydub/utils.py
+-index 2694f90..7764b3f 100644
++index 740c500..e741100 100644
+ --- a/pydub/utils.py
+ +++ b/pydub/utils.py
+-@@ -172,7 +172,7 @@ def get_encoder_name():
+-     else:
+-         # should raise exception
+-         warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
++@@ -164,5 +164,5 @@ def get_encoder_name():
++     if which("avconv"):
++         return "avconv"
++-    elif which("ffmpeg"):
+ -        return "ffmpeg"
+++    elif which("@ffmpeg@"):
+ +        return "@ffmpeg@"
+-
+-
+- def get_player_name():
+-@@ -186,7 +186,7 @@ def get_player_name():
+      else:
+-         # should raise exception
+-         warn("Couldn't find ffplay or avplay - defaulting to ffplay, but may not work", RuntimeWarning)
++@@ -178,5 +178,5 @@ def get_player_name():
++     if which("avplay"):
++         return "avplay"
++-    elif which("ffplay"):
+ -        return "ffplay"
+++    elif which("@ffplay@"):
+ +        return "@ffplay@"
+-
+-
+- def get_prober_name():
+-@@ -200,7 +200,7 @@ def get_prober_name():
+      else:
+-         # should raise exception
+-         warn("Couldn't find ffprobe or avprobe - defaulting to ffprobe, but may not work", RuntimeWarning)
++@@ -192,5 +192,5 @@ def get_prober_name():
++     if which("avprobe"):
++         return "avprobe"
++-    elif which("ffprobe"):
+ -        return "ffprobe"
+++    elif which("@ffprobe@"):
+ +        return "@ffprobe@"
++     else:
