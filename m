@@ -1,17 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_autopush-rs:_1.82.3_->_1.83.1;_add_auth=5Fkey_t?= =?utf-8?q?o_align_with_upstream_re=E2=80=A6?=
-Date: Fri, 07 Aug 2026 14:38:25 +0000
-Message-ID: <549830.r4883807845@nixpkgs.nixlore.dev>
-In-Reply-To: <549830@nixpkgs.nixlore.dev>
-References: <549830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] greenlight: init at 3.8.2.4; nixos/greenlight: init
+Date: Fri, 07 Aug 2026 14:39:56 +0000
+Message-ID: <550046.rc3736541254@nixpkgs.nixlore.dev>
+In-Reply-To: <550046.patch.24673210d004@nixpkgs.nixlore.dev>
+References: <550046@nixpkgs.nixlore.dev> <550046.patch.24673210d004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549830#pullrequestreview-4883807845
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550046#discussion_r3736541254
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/greenlight.nix b/nixos/modules/services/web-apps/greenlight.nix
+> @@ -0,0 +1,316 @@
+> [...]
+> +        # FIXME this is not an offical variable
+> +        SECRET_KEY_BASE_FILE = cfg.secrets.keyBaseFile;
+> +        LD_PRELOAD = "${pkgs.jemalloc}/lib/libjemalloc.so";
+> +      }
+> +    ];
+> +
+> +    systemd.tmpfiles.rules = [
+> +      "L+ /run/greenlight - - - - ${cfg.stateDir}"
 
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+systemd's RuntimeDirectory does that by default AFAIK
