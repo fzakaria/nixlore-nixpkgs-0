@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 151.0.7922.71-1 -> 151.0.7922.75-1
-Date: Fri, 07 Aug 2026 01:06:25 +0000
-Message-ID: <550055.merged.1786064785@nixpkgs.nixlore.dev>
-In-Reply-To: <550055@nixpkgs.nixlore.dev>
-References: <550055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 18.16.0 -> 18.17.0
+Date: Fri, 07 Aug 2026 01:07:47 +0000
+Message-ID: <549886.merged.1786064867@nixpkgs.nixlore.dev>
+In-Reply-To: <549886@nixpkgs.nixlore.dev>
+References: <549886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550055
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549886
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as c5616decbcd6afb6f8fc03f491e4c1e0cbc7b478.
+Merged into master as 6d123141cd1db4a21822ec942038d5317471cc6d.
