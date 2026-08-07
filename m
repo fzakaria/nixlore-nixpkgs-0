@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] pidginPackages.purple-xmpp-http-upload: fix version date
-Date: Fri, 07 Aug 2026 01:27:21 +0000
-Message-ID: <550063.patch.99f2dda0e27f@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] linux_zen.rtl8814au: fix version date
+Date: Fri, 07 Aug 2026 01:27:22 +0000
+Message-ID: <550063.patch.af6db14c360b@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/99f2dda0e27f490f87f40a6cff56ad9a86987287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/af6db14c360b151dbb9897da72ad36508ae92447
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Junker/purple-xmpp-http-upload/commit/f370b4a2c474c6fe4098d929d8b7c18aeba87b6b was made at 2021-10-04
+https://github.com/morrownr/8814au/commit/810573647b837d88c4191597a0ea6d226f69f64c was made at 2024-04-25
 ---
- .../pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix   | 2 +-
+ pkgs/os-specific/linux/rtl8814au/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix
-index 228e0d3cd537..544a4d183bcf 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
+index 3e6a8d61be14..d4054d973b47 100644
+--- a/pkgs/os-specific/linux/rtl8814au/default.nix
++++ b/pkgs/os-specific/linux/rtl8814au/default.nix
+@@ -8,7 +8,7 @@
  
  stdenv.mkDerivation {
-   pname = "purple-xmpp-upload";
--  version = "unstable-2021-11-04";
-+  version = "unstable-2021-10-04";
+   pname = "rtl8814au";
+-  version = "${kernel.version}-unstable-2024-05-26";
++  version = "${kernel.version}-unstable-2024-04-25";
  
    src = fetchFromGitHub {
-     owner = "Junker";
+     owner = "morrownr";
