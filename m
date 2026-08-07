@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unordered_dense: 4.8.1 -> 4.9.0
-Date: Fri, 07 Aug 2026 11:45:30 +0000
-Message-ID: <550151.patch.3bebadd7c831@nixpkgs.nixlore.dev>
-In-Reply-To: <550151@nixpkgs.nixlore.dev>
-References: <550151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subxt: 0.50.0 -> 0.50.3
+Date: Fri, 07 Aug 2026 11:47:48 +0000
+Message-ID: <550148.c5216668179@nixpkgs.nixlore.dev>
+In-Reply-To: <550148@nixpkgs.nixlore.dev>
+References: <550148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550151/commits/3bebadd7c831cae53e706d5862d6398eb47e818c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550148#issuecomment-5216668179
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unordered_dense/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@kilyanni wants to merge this PR.
 
-diff --git a/pkgs/by-name/un/unordered_dense/package.nix b/pkgs/by-name/un/unordered_dense/package.nix
-index 7f541678efa6..48ed5057d4e6 100644
---- a/pkgs/by-name/un/unordered_dense/package.nix
-+++ b/pkgs/by-name/un/unordered_dense/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unordered_dense";
--  version = "4.8.1";
-+  version = "4.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "martinus";
-     repo = "unordered_dense";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JdPlyShWnAcdgixDHRaroFg7YWdPtD4Nl1PmpcQ1SAk=";
-+    hash = "sha256-M8eBkoTVnZ1sjvLIQ3aObaxZyephXcvmpIh1bc6T5Ik=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kilyanni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kilyanni is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
