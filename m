@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.kislerdm_neon: 0.14.0 -> 0.15.0
-Date: Fri, 07 Aug 2026 17:43:11 +0000
-Message-ID: <550250.patch.6f33133e0b54@nixpkgs.nixlore.dev>
-In-Reply-To: <550250@nixpkgs.nixlore.dev>
-References: <550250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commafeed: 7.1.0 -> 7.2.1
+Date: Fri, 07 Aug 2026 17:46:15 +0000
+Message-ID: <550066.c5220285464@nixpkgs.nixlore.dev>
+In-Reply-To: <550066@nixpkgs.nixlore.dev>
+References: <550066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550250/commits/6f33133e0b54d3465710597a09713db60ef443aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550066#issuecomment-5220285464
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 203f6a2f1161..9adb42607c7a 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -824,11 +824,11 @@
-     "vendorHash": "sha256-JTcIyUKoeCRxAzUWJy9FkMCYy3+D70uyzuiSTW3nHlA="
-   },
-   "kislerdm_neon": {
--    "hash": "sha256-NvAQY8uoTtBoyx6XF8rruaRXVRARAr1yFKFkBes6Css=",
-+    "hash": "sha256-FdC0WBN9jZsLud0QRiKJkQQI9aPxYhyyLNaxRXPp08Q=",
-     "homepage": "https://registry.terraform.io/providers/kislerdm/neon",
-     "owner": "kislerdm",
-     "repo": "terraform-provider-neon",
--    "rev": "v0.14.0",
-+    "rev": "v0.15.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-7mJ+BX7laBKsr4DX1keMXnGi79CZp8M1jD0COQ1lcmU="
-   },
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 550066`
+Commit: [`863c9b802a28db0a8172996829618bcd7a284e2d`](https://github.com/NixOS/nixpkgs/commit/863c9b802a28db0a8172996829618bcd7a284e2d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/863c9b802a28db0a8172996829618bcd7a284e2d..pull/550066/head))
+Merge: [`1512f79136320a6f39198e1c02ddc7556069b4a3`](https://github.com/NixOS/nixpkgs/commit/1512f79136320a6f39198e1c02ddc7556069b4a3)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/31203406151/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- commafeed
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tests.config-nix-unit
