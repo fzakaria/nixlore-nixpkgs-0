@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "edror12" <edror12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.335.1 -> 2.336.0
-Date: Thu, 06 Aug 2026 23:43:29 +0000
-Message-ID: <546117.merged.1786059809@nixpkgs.nixlore.dev>
-In-Reply-To: <546117@nixpkgs.nixlore.dev>
-References: <546117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellium-desktop: init at 0-unstable-2026-07-23
+Date: Fri, 07 Aug 2026 00:39:23 +0000
+Message-ID: <546102.c5210444207@nixpkgs.nixlore.dev>
+In-Reply-To: <546102@nixpkgs.nixlore.dev>
+References: <546102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546117
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546102#issuecomment-5210444207
+X-GitHub-Login: edror12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1e029c2e1f5966d27be9a55da45531395d48992.
+@SuperSandro2000 Ready for a new round of review?
