@@ -1,55 +1,105 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "YordiLorenzo" <yordilorenzo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] cinny-unwrapped: 4.12.3 -> 4.12.6, cinny-desktop: 4.12.5 -> 4.12.6
+Subject: [PATCH 2/2] hbkit: init at 0.5.3
 Date: Fri, 07 Aug 2026 16:03:05 +0000
-Message-ID: <550140.c5219300313@nixpkgs.nixlore.dev>
-In-Reply-To: <550140@nixpkgs.nixlore.dev>
-References: <550140@nixpkgs.nixlore.dev>
+Message-ID: <550225.patch.8b8a5b216490@nixpkgs.nixlore.dev>
+In-Reply-To: <550225@nixpkgs.nixlore.dev>
+References: <550225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550140#issuecomment-5219300313
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550225/commits/8b8a5b216490412b41d27348cc0e63d6cf5f5f7a
+X-GitHub-Login: YordiLorenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#550140](https://github.com/NixOS/nixpkgs/pull/550140)
+Recovers files from Synology Hyper Backup (.hbk) archives without a NAS or any
+Synology software.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+hbkit dlopen()s liblz4 rather than linking it, so makeWrapperArgs pins HBK_LZ4 to
+the store path. Without it the package builds and imports cleanly, then fails the
+first time someone extracts a file. preCheck sets the same path, so the tests
+that extract from synthetic archives run instead of skipping.
 
-Command: `nixpkgs-review pr 550140`
-Commit: [`419f71c73ee04307b70693f71595d5498c7ce19b`](https://github.com/NixOS/nixpkgs/commit/419f71c73ee04307b70693f71595d5498c7ce19b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/419f71c73ee04307b70693f71595d5498c7ce19b..pull/550140/head))
-Merge: [`ad8f613f4abc5af5cc200bcfeb6842ffdf96fb9d`](https://github.com/NixOS/nixpkgs/commit/ad8f613f4abc5af5cc200bcfeb6842ffdf96fb9d)
-
-Logs: https://github.com/rebmit/nixpkgs-review-gha/actions/runs/31191186116/attempts/2
-
+Assisted-by: Claude Code (claude-opus-5)
 ---
-### `x86_64-linux`
+ pkgs/by-name/hb/hbkit/package.nix | 71 +++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/hb/hbkit/package.nix
 
-  :white_check_mark: 2 packages built:
-
-- cinny (cinny-unwrapped)
-- cinny-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cinny (cinny-unwrapped)
-- cinny-desktop
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- cinny (cinny-unwrapped)
-- cinny-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- cinny (cinny-unwrapped)
-- cinny-desktop
+diff --git a/pkgs/by-name/hb/hbkit/package.nix b/pkgs/by-name/hb/hbkit/package.nix
+new file mode 100644
+index 000000000000..9c7ef131f096
+--- /dev/null
++++ b/pkgs/by-name/hb/hbkit/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  stdenv,
++  python3Packages,
++  fetchFromGitHub,
++  lz4,
++  versionCheckHook,
++}:
++
++let
++  # hbkit dlopen()s liblz4 by name instead of linking it, and nothing is on a default
++  # library search path here, so point it straight at the store path.
++  liblz4 = "${lz4.lib}/lib/liblz4${stdenv.hostPlatform.extensions.sharedLibrary}";
++in
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "hbkit";
++  version = "0.5.3";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "YordiLorenzo";
++    repo = "hbkit";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-rRZzUesdD4G7G89QJiwgfBwaiXV/SpLaDHZZ8GfxD84=";
++  };
++
++  build-system = [ python3Packages.hatchling ];
++
++  dependencies = with python3Packages; [
++    textual
++    pynacl
++    cryptography
++  ];
++
++  makeWrapperArgs = [
++    "--set"
++    "HBK_LZ4"
++    liblz4
++  ];
++
++  nativeCheckInputs = [
++    python3Packages.pytestCheckHook
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "--version";
++
++  # without it the tests that extract from synthetic archives skip themselves
++  preCheck = ''
++    export HBK_LZ4="${liblz4}"
++  '';
++
++  pythonImportsCheck = [ "hbkit" ];
++
++  meta = {
++    description = "Recover files from Synology Hyper Backup (.hbk) archives";
++    longDescription = ''
++      hbkit reads Synology Hyper Backup archives directly, without a NAS or any
++      Synology software. It restores the original directory tree and mtimes,
++      verifies every chunk against the checksums stored in the archive, and can
++      read client-side encrypted archives given the password. Includes a
++      full-screen browser (hbk-tui) and can work against an archive kept in S3 or
++      R2 over an rclone mount.
++    '';
++    homepage = "https://github.com/YordiLorenzo/hbkit";
++    changelog = "https://github.com/YordiLorenzo/hbkit/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    mainProgram = "hbk";
++    maintainers = with lib.maintainers; [ yordilorenzo ];
++  };
++})
