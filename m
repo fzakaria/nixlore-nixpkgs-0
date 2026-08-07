@@ -1,27 +1,27 @@
 From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] gnat{13, 14, 15, 16}, gprbuild, gprbuild-boot, gnatcoll, gpr2, alire, gnatprove: fix build on aarch64-darwin
-Date: Fri, 07 Aug 2026 09:33:19 +0000
-Message-ID: <539937.rc3734820674@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 09:33:46 +0000
+Message-ID: <539937.rc3734823229@nixpkgs.nixlore.dev>
 In-Reply-To: <539937.patch.90572a738389@nixpkgs.nixlore.dev>
 References: <539937@nixpkgs.nixlore.dev> <539937.patch.90572a738389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#discussion_r3734820674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#discussion_r3734823229
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/ada-modules/gprbuild/default.nix b/pkgs/development/ada-modules/gprbuild/default.nix
-> @@ -30,11 +30,17 @@ stdenv.mkDerivation {
+> @@ -47,13 +53,7 @@ stdenv.mkDerivation {
 > [...]
-> +      stdenv.hostPlatform.config;
-> +
->    makeFlags = [
->      "ENABLE_SHARED=${lib.boolToYesNo (!stdenv.hostPlatform.isStatic)}"
->      "PROCESSORS=$(NIX_BUILD_CORES)"
->      # confusingly, for gprbuild --target is autoconf --host
-> -    "TARGET=${stdenv.hostPlatform.config}"
-> +    "TARGET=${target}"
+>  
+> -  patches =
+> -    gprbuild-boot.patches
+> -    # Fixes gprbuild being linked statically always. Based on the AUR's patch:
+> -    # https://aur.archlinux.org/cgit/aur.git/plain/0001-Makefile-build-relocatable-instead-of-static-binary.patch?h=gprbuild&id=bac524c76cd59c68fb91ef4dfcbe427357b9f850
+> -    ++ lib.optionals (!stdenv.hostPlatform.isStatic) [
+> -      ./gprbuild-relocatable-build.patch
+> -    ];
 
-These changes feel like they belong in a separate commit to the changes to the bootstrap packaging.
+Why is this being removed? It's not mentioned in the commit message.
