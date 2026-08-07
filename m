@@ -1,15 +1,27 @@
-From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amneziawg-tools: 3.0.20260730 -> 3.0.20260805
-Date: Fri, 07 Aug 2026 16:33:20 +0000
-Message-ID: <550177.c5219602001@nixpkgs.nixlore.dev>
-In-Reply-To: <550177@nixpkgs.nixlore.dev>
-References: <550177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.{eio-ssl,piaf}: fix build
+Date: Fri, 07 Aug 2026 16:34:32 +0000
+Message-ID: <550157.rc3737278563@nixpkgs.nixlore.dev>
+In-Reply-To: <550157.rc3736739582@nixpkgs.nixlore.dev>
+References: <550157@nixpkgs.nixlore.dev> <550157.rc3736739582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550177#issuecomment-5219602001
-X-GitHub-Login: AveryanAlex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550157#discussion_r3737278563
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/ocaml-modules/eio-ssl/default.nix b/pkgs/development/ocaml-modules/eio-ssl/default.nix
+> @@ -15,6 +16,13 @@ buildDunePackage (finalAttrs: {
+> [...]
+>  
+> +  patches =
+> +    # Compatibility with eio 1.4
+> +    lib.optional (lib.versionAtLeast eio.version "1.4") (fetchpatch {
+> +      url = "https://github.com/anmonteiro/eio-ssl/commit/8cf6bccd2c272445d1dc93eb1d65e965f95646d4.patch";
+> +      hash = "sha256-NnwWDhr5H70EFVK+1/qbIA+srJHjxSvtWvakBXnrZMI=";
+> +    });
+> +
+
+So why didn't you just update the `src` attribute but decided to add the patches explicitly?
