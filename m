@@ -1,27 +1,29 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.{eio-ssl,piaf}: fix build
-Date: Fri, 07 Aug 2026 15:10:30 +0000
-Message-ID: <550157.rc3736739582@nixpkgs.nixlore.dev>
-In-Reply-To: <550157.patch.81ca649c114f@nixpkgs.nixlore.dev>
-References: <550157@nixpkgs.nixlore.dev> <550157.patch.81ca649c114f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workrave: 1.10.54 -> 1.11.1
+Date: Fri, 07 Aug 2026 15:10:36 +0000
+Message-ID: <550174.rc3736740248@nixpkgs.nixlore.dev>
+In-Reply-To: <550174.patch.e6c937b20a88@nixpkgs.nixlore.dev>
+References: <550174@nixpkgs.nixlore.dev> <550174.patch.e6c937b20a88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550157#discussion_r3736739582
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550174#discussion_r3736740248
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/eio-ssl/default.nix b/pkgs/development/ocaml-modules/eio-ssl/default.nix
-> @@ -15,6 +16,13 @@ buildDunePackage (finalAttrs: {
+> diff --git a/pkgs/by-name/wo/workrave/package.nix b/pkgs/by-name/wo/workrave/package.nix
+> @@ -75,9 +80,31 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
+> +    libayatana-appindicator
+> +    fmt
+>    ];
 >  
-> +  patches =
-> +    # Compatibility with eio 1.4
-> +    lib.optional (lib.versionAtLeast eio.version "1.4") (fetchpatch {
-> +      url = "https://github.com/anmonteiro/eio-ssl/commit/8cf6bccd2c272445d1dc93eb1d65e965f95646d4.patch";
-> +      hash = "sha256-NnwWDhr5H70EFVK+1/qbIA+srJHjxSvtWvakBXnrZMI=";
-> +    });
-> +
+> -  preConfigure = "./autogen.sh";
+> +  cmakeFlags = [
+> +    "-DWITH_GNOME45=ON"
+> +    "-DHAVE_WAYLAND:BOOL=TRUE"
 
-Just wondering why we include the patches only, when upstream has the changes in master?
+This should also be TRUE by default if we depend on `wayland` package and `wayland-scanner` (build-time only)
+
+https://github.com/rcaelers/workrave/blob/130ea4050a58ea0d7d8c31db8a8ebd9ce6dde714/CMakeLists.txt#L828
