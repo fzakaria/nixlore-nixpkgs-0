@@ -1,48 +1,40 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "ShouviT" <showhy@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zennotes-desktop: 2.23.0 -> 2.25.0
-Date: Fri, 07 Aug 2026 21:47:22 +0000
-Message-ID: <550319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zennotes-desktop: 2.23.0 -> 2.25.0
+Date: Fri, 07 Aug 2026 21:47:23 +0000
+Message-ID: <550319.patch.804bb02493f5@nixpkgs.nixlore.dev>
+In-Reply-To: <550319@nixpkgs.nixlore.dev>
+References: <550319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550319/commits/804bb02493f5f3253dade9c041a2a6c1fc0cab5b
 X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Updating hashes. Checked basic functionality
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550319
-base-commit: 4fa4fdfc61c7a026bda9bb5de3f579114028e008
+ pkgs/by-name/ze/zennotes-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zennotes-desktop/package.nix b/pkgs/by-name/ze/zennotes-desktop/package.nix
+index fd46071b07b4..87663ddd2ec5 100644
+--- a/pkgs/by-name/ze/zennotes-desktop/package.nix
++++ b/pkgs/by-name/ze/zennotes-desktop/package.nix
+@@ -13,14 +13,14 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "zennotes-desktop";
+-  version = "2.23.0";
+-  npmDepsHash = "sha256-qvfYrSzzIIuLQoWpDvXC4dt+OexEJNrz3nqjnycxo6I=";
++  version = "2.25.0";
++  npmDepsHash = "sha256-qW7G+zZCmFMR9pKdLelI+jfHyuU1/cTx1hTmzM9HRc4=";
+ 
+   src = fetchFromGitHub {
+     owner = "ZenNotes";
+     repo = "zennotes";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-aGr1K6kSvpDELky0S/tH9cq6pbVivN4jTXrmbKE95vc=";
++    hash = "sha256-Sdyl5b8IeshmstXQqUX1YbWehCaUrKELU2FiTW4xm7g=";
+   };
+ 
+   npmWorkspace = "apps/desktop";
