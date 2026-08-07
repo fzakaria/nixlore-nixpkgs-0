@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] catppuccin-papirus-folders: fix version date
-Date: Fri, 07 Aug 2026 01:27:03 +0000
-Message-ID: <550063.patch.2ff0e67db33e@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] kalibrate-hackrf: fix version date
+Date: Fri, 07 Aug 2026 01:27:04 +0000
+Message-ID: <550063.patch.484f5a24a5df@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/2ff0e67db33ea2c24ca772ae521ea62b472651ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/484f5a24a5df26fc6cc6d9db81f36d85bebfff86
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/catppuccin/papirus-folders/commit/f83671d17ea67e335b34f8028a7e6d78bca735d7 was made at 2024-06-08
+https://github.com/scateu/kalibrate-hackrf/commit/2492c20822ca6a49dce97967caf394b1d4b2c43e was made at 2016-07-04
 ---
- pkgs/by-name/ca/catppuccin-papirus-folders/package.nix | 2 +-
+ pkgs/by-name/ka/kalibrate-hackrf/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ca/catppuccin-papirus-folders/package.nix b/pkgs/by-name/ca/catppuccin-papirus-folders/package.nix
-index 6292184270fe..7a4cd7ddb38c 100644
---- a/pkgs/by-name/ca/catppuccin-papirus-folders/package.nix
-+++ b/pkgs/by-name/ca/catppuccin-papirus-folders/package.nix
-@@ -50,7 +50,7 @@ lib.checkListOfEnum "${pname}: accent colors" validAccents [ accent ] lib.checkL
-   stdenvNoCC.mkDerivation
-   {
-     inherit pname;
--    version = "0-unstable-2024-08-06";
-+    version = "0-unstable-2024-06-08";
+diff --git a/pkgs/by-name/ka/kalibrate-hackrf/package.nix b/pkgs/by-name/ka/kalibrate-hackrf/package.nix
+index fbac3666a101..fb531c70b4a5 100644
+--- a/pkgs/by-name/ka/kalibrate-hackrf/package.nix
++++ b/pkgs/by-name/ka/kalibrate-hackrf/package.nix
+@@ -11,7 +11,7 @@
  
-     src = fetchFromGitHub {
-       owner = "catppuccin";
+ stdenv.mkDerivation {
+   pname = "kalibrate-hackrf";
+-  version = "0-unstable-2016-08-27";
++  version = "0-unstable-2016-07-04";
+ 
+   # There are no tags/releases, so use the latest commit from git master.
+   # Currently, the latest commit is from 2016-07-03.
