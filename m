@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unifont: build from src
-Date: Fri, 07 Aug 2026 01:03:42 +0000
-Message-ID: <550059.closed.1786064622@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 01:03:44 +0000
+Message-ID: <550059.reopened.1786064624@nixpkgs.nixlore.dev>
 In-Reply-To: <550059@nixpkgs.nixlore.dev>
 References: <550059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
