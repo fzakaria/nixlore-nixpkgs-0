@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopls: 0.23.0 -> 0.23.0-pre.2
-Date: Fri, 07 Aug 2026 12:08:51 +0000
-Message-ID: <550024.closed.1786104531@nixpkgs.nixlore.dev>
-In-Reply-To: <550024@nixpkgs.nixlore.dev>
-References: <550024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] comfyui: 0.30.1 -> 0.30.2
+Date: Fri, 07 Aug 2026 12:08:59 +0000
+Message-ID: <549988.closed.1786104539@nixpkgs.nixlore.dev>
+In-Reply-To: <549988@nixpkgs.nixlore.dev>
+References: <549988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549988
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
