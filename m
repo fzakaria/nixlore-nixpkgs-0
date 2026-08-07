@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] libxcrypt: enable structuredAttrs
-Date: Fri, 07 Aug 2026 14:52:59 +0000
-Message-ID: <550199.patch.50f56da2541d@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] which: enable structuredAttrs
+Date: Fri, 07 Aug 2026 14:53:00 +0000
+Message-ID: <550199.patch.930c79a9b26f@nixpkgs.nixlore.dev>
 In-Reply-To: <550199@nixpkgs.nixlore.dev>
 References: <550199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550199/commits/50f56da2541d6ac0a9b304a237201d2ad256aa16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550199/commits/930c79a9b26f7412cb7ffe33206dad378b162992
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libxcrypt/default.nix | 2 ++
+ pkgs/by-name/wh/which/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
-index 4387d24a61e4..c648cc46383a 100644
---- a/pkgs/development/libraries/libxcrypt/default.nix
-+++ b/pkgs/development/libraries/libxcrypt/default.nix
-@@ -97,6 +97,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-   };
+diff --git a/pkgs/by-name/wh/which/package.nix b/pkgs/by-name/wh/which/package.nix
+index 6c28c95eb844..51043d18ab47 100644
+--- a/pkgs/by-name/wh/which/package.nix
++++ b/pkgs/by-name/wh/which/package.nix
+@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "man"
+   ];
  
 +  __structuredAttrs = true;
 +
    meta = {
-     changelog = "https://github.com/besser82/libxcrypt/blob/v${finalAttrs.version}/NEWS";
-     description = "Extended crypt library for descrypt, md5crypt, bcrypt, and others";
+     homepage = "https://www.gnu.org/software/which/";
+     description = "Shows the full path of (shell) commands";
