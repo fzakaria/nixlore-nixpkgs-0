@@ -1,27 +1,48 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.{eio-ssl,piaf}: fix build
-Date: Fri, 07 Aug 2026 21:35:28 +0000
-Message-ID: <550157.rc3738909895@nixpkgs.nixlore.dev>
-In-Reply-To: <550157.rc3736739582@nixpkgs.nixlore.dev>
-References: <550157@nixpkgs.nixlore.dev> <550157.rc3736739582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river: 0.4.7 -> 0.4.8
+Date: Fri, 07 Aug 2026 22:14:57 +0000
+Message-ID: <550190.c5222653011@nixpkgs.nixlore.dev>
+In-Reply-To: <550190@nixpkgs.nixlore.dev>
+References: <550190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550157#discussion_r3738909895
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550190#issuecomment-5222653011
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/eio-ssl/default.nix b/pkgs/development/ocaml-modules/eio-ssl/default.nix
-> @@ -15,6 +16,13 @@ buildDunePackage (finalAttrs: {
-> [...]
->  
-> +  patches =
-> +    # Compatibility with eio 1.4
-> +    lib.optional (lib.versionAtLeast eio.version "1.4") (fetchpatch {
-> +      url = "https://github.com/anmonteiro/eio-ssl/commit/8cf6bccd2c272445d1dc93eb1d65e965f95646d4.patch";
-> +      hash = "sha256-NnwWDhr5H70EFVK+1/qbIA+srJHjxSvtWvakBXnrZMI=";
-> +    });
-> +
+## `nixpkgs-review` result
 
-Generally speaking, I don’t know what other breaking changes and unknown regressions are merged into the main branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550190`
+Commit: `8fa5e04c87aa4f1bfcc324b11eef525dce76a389`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- river
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- river
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- tests.config-nix-unit
+
+---
+
+tests.config-nix-unit
+<pre>error: filesystem error: in posix_stat: failed to determine attributes for the specified path: Operation not permitted [&quot;/nix/var/nix/profiles/per-user/root/channels&quot;]</pre>
