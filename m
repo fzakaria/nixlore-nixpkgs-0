@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] Revert "ci/github-script/get-pr-commit-details: output file list for merge commits"
-Date: Fri, 07 Aug 2026 11:53:38 +0000
-Message-ID: <550153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "ci/github-script/get-pr-commit-details: output file list for merge commits"
+Date: Fri, 07 Aug 2026 11:53:39 +0000
+Message-ID: <550153.patch.8b8215c878ed@nixpkgs.nixlore.dev>
+In-Reply-To: <550153@nixpkgs.nixlore.dev>
+References: <550153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550153/commits/8b8215c878ed735807039d0452e123b56daaba08
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #549680.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 03bf53cdb59fa574088c106cc359fc07802664b4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550153
-base-commit: 254d45c19118681dc92bc4c958c34d50d1dc7cf4
+ ci/github-script/get-pr-commit-details.js | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/ci/github-script/get-pr-commit-details.js b/ci/github-script/get-pr-commit-details.js
+index 5841bb8177eb..b268e7cf6202 100644
+--- a/ci/github-script/get-pr-commit-details.js
++++ b/ci/github-script/get-pr-commit-details.js
+@@ -84,7 +84,6 @@ async function getCommitDetailsForPR({ core, pr, repoPath }) {
+             'log',
+             '--format=%s\t%aN\t%aE\t%cN\t%cE',
+             '--name-only',
+-            '-m',
+             '-1',
+             sha,
+           ],
