@@ -1,100 +1,32 @@
 From: "MarkRijckenberg" <markrijckenberg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] hwall: init at 1.0.5
-Date: Fri, 07 Aug 2026 17:05:48 +0000
-Message-ID: <550241.patch.b609d5b827d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] Add structured attributes support to hwall
+Date: Fri, 07 Aug 2026 17:05:49 +0000
+Message-ID: <550241.patch.074e5d84c8d3@nixpkgs.nixlore.dev>
 In-Reply-To: <550241@nixpkgs.nixlore.dev>
 References: <550241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550241/commits/b609d5b827d73b1755e1370412223601878ae6f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550241/commits/074e5d84c8d3d0af789dfafdd589c6622bf048fb
 X-GitHub-Login: MarkRijckenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add package definition for hwall, a Linux hardware inventory and live sensor monitor.
+Enable structured attributes for hwall package.
 ---
- pkgs/by-name/hw/hwall/package.nix | 74 +++++++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/hw/hwall/package.nix
+ pkgs/by-name/hw/hwall/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/hw/hwall/package.nix b/pkgs/by-name/hw/hwall/package.nix
-new file mode 100644
-index 000000000000..07659241a025
---- /dev/null
+index 07659241a025..fd641b10c85e 100644
+--- a/pkgs/by-name/hw/hwall/package.nix
 +++ b/pkgs/by-name/hw/hwall/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  gtk4,
-+  librsvg,
-+  gsettings-desktop-schemas,
-+  hicolor-icon-theme,
-+}:
+@@ -10,6 +10,8 @@
+   hicolor-icon-theme,
+ }:
+ 
++__structuredAttrs = true;
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "hwall";
-+  version = "1.0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "pulpul-s";
-+    repo = "HWall";
-+    rev = "d27a5e2d1a690c45ce4c05b3ddc39c9281728e7d";
-+    hash = "sha256-4xl4WUgfa86YWoLxD0L7zVxzMddlDvNKbCi8z8JwqKo=";
-+  };
-+
-+  cargoHash = "sha256-zQ4bbPV+ApX0Uq+BLLbqaCki9VZF1c5i8u160QBAAsY=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook4 # sets XDG_DATA_DIRS, GDK_PIXBUF_MODULE_FILE, GIO_EXTRA_MODULES
-+  ];
-+
-+  buildInputs = [
-+    gtk4 # propagates glib, pango, cairo, gdk-pixbuf, graphene, harfbuzz, ...
-+    librsvg # SVG loader for gdk-pixbuf (app icon)
-+    gsettings-desktop-schemas
-+    hicolor-icon-theme
-+  ];
-+
-+  # The workspace produces both binaries: hwall (GTK) and hwall-cli (TUI).
-+  cargoBuildFlags = [
-+    "--workspace"
-+    "--locked"
-+  ];
-+
-+  # Skip the helper-timeout test: it spawns /bin/sleep, which does not exist
-+  # inside the Nix build sandbox (only /bin/sh is provided).
-+  checkFlags = [
-+    "--skip"
-+    "times_out_and_reaps_slow_helpers"
-+  ];
-+
-+  # Default cargoInstallHook copies the two built binaries (hwall, hwall-cli)
-+  # into $out/bin; here we add the desktop integration files.
-+  postInstall = ''
-+    install -Dm644 packaging/io.github.hwall.HWall.desktop \
-+      $out/share/applications/io.github.hwall.HWall.desktop
-+    install -Dm644 packaging/io.github.hwall.HWall.metainfo.xml \
-+      $out/share/metainfo/io.github.hwall.HWall.metainfo.xml
-+    install -Dm644 packaging/icons/hicolor/scalable/apps/io.github.hwall.HWall.svg \
-+      $out/share/icons/hicolor/scalable/apps/io.github.hwall.HWall.svg
-+    for size in 32 48 64; do
-+      install -Dm644 packaging/icons/hicolor/''${size}x''${size}/apps/io.github.hwall.HWall.png \
-+        $out/share/icons/hicolor/''${size}x''${size}/apps/io.github.hwall.HWall.png
-+    done
-+  '';
-+
-+  meta = with lib; {
-+    description = "Linux hardware inventory and live sensor monitor";
-+    homepage = "https://github.com/pulpul-s/HWall";
-+    license = licenses.mit;
-+    maintainers = [ ];
-+    mainProgram = "hwall";
-+    platforms = platforms.linux;
-+  };
-+}
+ rustPlatform.buildRustPackage rec {
+   pname = "hwall";
+   version = "1.0.5";
