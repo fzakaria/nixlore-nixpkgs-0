@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hstspreload: 2026.7.1 -> 2026.8.1
-Date: Fri, 07 Aug 2026 11:16:00 +0000
-Message-ID: <549861.r4882352990@nixpkgs.nixlore.dev>
-In-Reply-To: <549861@nixpkgs.nixlore.dev>
-References: <549861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feather: fix build with zxing-cpp 3
+Date: Fri, 07 Aug 2026 11:17:44 +0000
+Message-ID: <549857.c5216350314@nixpkgs.nixlore.dev>
+In-Reply-To: <549857@nixpkgs.nixlore.dev>
+References: <549857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549861#pullrequestreview-4882352990
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549857#issuecomment-5216350314
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 549857`
+Commit: `0ae7c35c289a4286ba2f56685eac7b6048d9afc2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- feather
