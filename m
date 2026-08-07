@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liferea: 1.16.12 -> 1.16.14
-Date: Fri, 07 Aug 2026 17:41:54 +0000
-Message-ID: <549985.r4885229196@nixpkgs.nixlore.dev>
-In-Reply-To: <549985@nixpkgs.nixlore.dev>
-References: <549985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hayabusa-sec: 3.7.0-unstable-2025-12-02 -> 4.0.0
+Date: Fri, 07 Aug 2026 17:42:22 +0000
+Message-ID: <549889.rc3737663092@nixpkgs.nixlore.dev>
+In-Reply-To: <549889.rc3737067031@nixpkgs.nixlore.dev>
+References: <549889@nixpkgs.nixlore.dev> <549889.rc3737067031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549985#pullrequestreview-4885229196
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549889#discussion_r3737663092
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
+> @@ -49,15 +44,17 @@ rustPlatform.buildRustPackage {
+> [...]
+>  
+> -  passthru.updateScript = unstableGitUpdater { };
+> +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+>  
+>    meta = {
+>      description = "Sigma-based threat hunting and fast forensics timeline generator for Windows event logs";
+>      homepage = "https://github.com/Yamato-Security/hayabusa";
+> +    changelog = "https://github.com/Yamato-Security/hayabusa/releases/tag/v${finalAttrs.version}";
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Done
