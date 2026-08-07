@@ -1,27 +1,27 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mautrix-meta: add new instagram mode, fix tests
-Date: Fri, 07 Aug 2026 01:31:57 +0000
-Message-ID: <549465.rc3732841380@nixpkgs.nixlore.dev>
-In-Reply-To: <549465.rc3731482538@nixpkgs.nixlore.dev>
-References: <549465@nixpkgs.nixlore.dev> <549465.rc3731482538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfetch: 0-unstable-2024-02-02 -> 0-unstable-2024-12-15
+Date: Fri, 07 Aug 2026 03:02:11 +0000
+Message-ID: <549380.rc3733134411@nixpkgs.nixlore.dev>
+In-Reply-To: <549380.rc3731630610@nixpkgs.nixlore.dev>
+References: <549380@nixpkgs.nixlore.dev> <549380.rc3731630610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549465#discussion_r3732841380
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549380#discussion_r3733134411
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/matrix/mautrix-meta-postgres.nix b/nixos/tests/matrix/mautrix-meta-postgres.nix
-> @@ -90,12 +90,20 @@ in
+> diff --git a/pkgs/by-name/ip/ipfetch/package.nix b/pkgs/by-name/ip/ipfetch/package.nix
+> @@ -2,44 +2,33 @@
 > [...]
-> -              };
-> -
->                bot.username = botUserName;
-> +
-> +              bot.avatar = "remove";
-> +            };
-> +
-> +            encryption = {
+>    fetchFromGitHub,
+> -  bash,
+> -  wget,
+> -  makeWrapper,
+>  }:
+>  
+> -stdenv.mkDerivation {
+> +stdenv.mkDerivation (finalAttrs: {
 
-If we do not explicitly set them to `false` in the tests, `encryption.require` defaults to `true`. In this state, the bridge strictly refuses to sync or send any messages (including the initial welcome message) to unencrypted rooms.
+I accept finalAttrs as a better practice as packages in recent months are turning to it.
