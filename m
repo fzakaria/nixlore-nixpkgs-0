@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] btcpayserver: 2.3.4 -> 2.4.2
-Date: Fri, 07 Aug 2026 16:28:43 +0000
-Message-ID: <549757.closed.1786120123@nixpkgs.nixlore.dev>
-In-Reply-To: <549757@nixpkgs.nixlore.dev>
-References: <549757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbgate: 7.2.3 -> 7.2.4
+Date: Fri, 07 Aug 2026 17:22:41 +0000
+Message-ID: <549702.r4885100934@nixpkgs.nixlore.dev>
+In-Reply-To: <549702@nixpkgs.nixlore.dev>
+References: <549702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549757
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549702#pullrequestreview-4885100934
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
