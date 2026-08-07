@@ -1,13 +1,13 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "THS-on" <THS-on@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install-tools: remove broken passthru test
-Date: Thu, 06 Aug 2026 10:55:00 +0000
-Message-ID: <492030.closed.1786013700@nixpkgs.nixlore.dev>
-In-Reply-To: <492030@nixpkgs.nixlore.dev>
-References: <492030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvbandwidth: add package
+Date: Fri, 07 Aug 2026 07:31:28 +0000
+Message-ID: <491662.closed.1786087888@nixpkgs.nixlore.dev>
+In-Reply-To: <491662@nixpkgs.nixlore.dev>
+References: <491662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492030
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491662
+X-GitHub-Login: THS-on
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
