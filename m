@@ -1,15 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-manual-edit-check" <nixpkgs-manual-edit-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcporter: 0.12.3 -> 0.12.4
-Date: Thu, 06 Aug 2026 23:45:19 +0000
-Message-ID: <546800.merged.1786059919@nixpkgs.nixlore.dev>
-In-Reply-To: <546800@nixpkgs.nixlore.dev>
-References: <546800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: split ChatGPT and ChatGPT Classic desktop apps
+Date: Fri, 07 Aug 2026 00:51:07 +0000
+Message-ID: <546961.r4879075792@nixpkgs.nixlore.dev>
+In-Reply-To: <546961@nixpkgs.nixlore.dev>
+References: <546961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546800
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546961#pullrequestreview-4879075792
+X-GitHub-Login: nixpkgs-manual-edit-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebb5368c72132648159e58a17c857c1706fb01de.
+maintainers/github-teams.json is supposed to accurately reflect the state of the teams in GitHub.
+Therefore, it should not be edited manually.
+All changes to teams listed in maintainers/github-teams.json should be performed in GitHub by a team maintainer.
+Team maintainers are listed in the github-teams.json file and in GitHub's UI.
+If there is no team maintainer available, an org owner can make the needed change, please contact one by following the instructions at https://github.com/NixOS/org/blob/main/doc/github-org-owners.md#how-to-contact-the-team.
+Thank you!
