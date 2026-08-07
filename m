@@ -1,27 +1,15 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.colcon-cmake: init at 0.2.29
-Date: Fri, 07 Aug 2026 14:28:48 +0000
-Message-ID: <465626.rc3736463655@nixpkgs.nixlore.dev>
-In-Reply-To: <465626.patch.cd0d669397a6@nixpkgs.nixlore.dev>
-References: <465626@nixpkgs.nixlore.dev> <465626.patch.cd0d669397a6@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 14:29:04 +0000
+Message-ID: <465626.r4883723700@nixpkgs.nixlore.dev>
+In-Reply-To: <465626@nixpkgs.nixlore.dev>
+References: <465626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465626#discussion_r3736463655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465626#pullrequestreview-4883723700
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/colcon-cmake/default.nix b/pkgs/development/python-modules/colcon-cmake/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  packaging,
-> +  # tests
-> +  pytestCheckHook,
-> +  scspell,
-> +  writableTmpDirAsHomeHook,
-> +}:
-> +
-> +buildPythonPackage rec {
-
-Can use `finalAttrs`
+Changes requested.
