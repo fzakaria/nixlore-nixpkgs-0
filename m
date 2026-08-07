@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_bottles-unwrapped:_64.1_=E2=88=92>_65.4?=
-Date: Fri, 07 Aug 2026 21:13:10 +0000
-Message-ID: <549270.c5222052452@nixpkgs.nixlore.dev>
-In-Reply-To: <549270@nixpkgs.nixlore.dev>
-References: <549270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubazip: 0.3.11 -> 0.3.15
+Date: Fri, 07 Aug 2026 21:42:18 +0000
+Message-ID: <549490.merged.1786138938@nixpkgs.nixlore.dev>
+In-Reply-To: <549490@nixpkgs.nixlore.dev>
+References: <549490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549270#issuecomment-5222052452
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549490
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed steam-runtime working as expected. Thank you!
+Merged into master as 4fa4fdfc61c7a026bda9bb5de3f579114028e008.
