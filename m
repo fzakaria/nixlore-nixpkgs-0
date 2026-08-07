@@ -1,19 +1,17 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: retry bun install on flaky tarball downloads
-Date: Fri, 07 Aug 2026 07:34:18 +0000
-Message-ID: <549854.rc3734180091@nixpkgs.nixlore.dev>
-In-Reply-To: <549854.patch.9756d579fa30@nixpkgs.nixlore.dev>
-References: <549854@nixpkgs.nixlore.dev> <549854.patch.9756d579fa30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib25519: update 20241004 -> 20260614
+Date: Fri, 07 Aug 2026 07:35:08 +0000
+Message-ID: <549931.c5213960397@nixpkgs.nixlore.dev>
+In-Reply-To: <549931@nixpkgs.nixlore.dev>
+References: <549931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549854#discussion_r3734180091
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549931#issuecomment-5213960397
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+Package is not building currently for `aarch64-darwin` because `valgrind` is broken there.
 
-Looks good. Could you also add links to the upstream issues for future reference? Or a link to this PR since it contains the explanation (and the upstream links)?
-
-I would also add `TMPFIX` or something similar here, since this is a workaround for an upstream issue, and it would not make sense to keep it around once upstream implements the retries feature.
+(Thanks to @sempiternal-aurora  and @ethancedwards8 ) for their assistance!)
