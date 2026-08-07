@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python314Packages.kokoro: fix version date
-Date: Fri, 07 Aug 2026 01:27:10 +0000
-Message-ID: <550063.patch.220aae2b9067@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] fcitx5-tokyonight: fix version date
+Date: Fri, 07 Aug 2026 01:27:11 +0000
+Message-ID: <550063.patch.71ec0f2e165d@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/220aae2b906753cd3dc3151e6afbb11f89fa355d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/71ec0f2e165d194994d172402a067e178f8c5bc4
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hexgrad/kokoro/commit/2668b2e279d0f94977995230e523b0183763f30e was made at 2025-05-03
+https://github.com/ch4xer/fcitx5-Tokyonight/commit/f7454ab387d6b071ee12ff7ee819f0c7030fdf2c was made at 2023-12-17
 ---
- pkgs/development/python-modules/kokoro/default.nix | 2 +-
+ pkgs/by-name/fc/fcitx5-tokyonight/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/kokoro/default.nix b/pkgs/development/python-modules/kokoro/default.nix
-index 11081dae7a5d..28e3ee5bdd90 100644
---- a/pkgs/development/python-modules/kokoro/default.nix
-+++ b/pkgs/development/python-modules/kokoro/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage {
-   pname = "kokoro";
--  version = "0-unstable-2025-06-16";
-+  version = "0-unstable-2025-05-03";
-   pyproject = true;
+diff --git a/pkgs/by-name/fc/fcitx5-tokyonight/package.nix b/pkgs/by-name/fc/fcitx5-tokyonight/package.nix
+index 3f6d551a58da..37d66d090aa2 100644
+--- a/pkgs/by-name/fc/fcitx5-tokyonight/package.nix
++++ b/pkgs/by-name/fc/fcitx5-tokyonight/package.nix
+@@ -6,7 +6,7 @@
+ }:
+ stdenvNoCC.mkDerivation {
+   pname = "fcitx5-tokyonight";
+-  version = "0-unstable-2024-01-28";
++  version = "0-unstable-2023-12-17";
  
    src = fetchFromGitHub {
+     owner = "ch4xer";
