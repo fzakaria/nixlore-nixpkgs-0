@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] in-formant: fix version date
-Date: Fri, 07 Aug 2026 01:26:19 +0000
-Message-ID: <550063.patch.579b172dd836@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] fcitx5-rose-pine: fix version date
+Date: Fri, 07 Aug 2026 01:26:20 +0000
+Message-ID: <550063.patch.1317030017f9@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/579b172dd836641a4095e971c2770ba53f484181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/1317030017f948d4e4c5ef7c6bc52cb6b0c5f895
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/in-formant/in-formant/commit/e0606feecff70f0fd4226ff8f116e46817dd7462 was made at 2021-09-15
+https://github.com/rose-pine/fcitx5/commit/148de09929c2e2f948376bb23bc25d72006403bc was made at 2023-03-07
 ---
- pkgs/by-name/in/in-formant/package.nix | 2 +-
+ pkgs/by-name/fc/fcitx5-rose-pine/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/in/in-formant/package.nix b/pkgs/by-name/in/in-formant/package.nix
-index df102858fa98..83f5d1fde155 100644
---- a/pkgs/by-name/in/in-formant/package.nix
-+++ b/pkgs/by-name/in/in-formant/package.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/by-name/fc/fcitx5-rose-pine/package.nix b/pkgs/by-name/fc/fcitx5-rose-pine/package.nix
+index eede613baa7b..59b64ec685ba 100644
+--- a/pkgs/by-name/fc/fcitx5-rose-pine/package.nix
++++ b/pkgs/by-name/fc/fcitx5-rose-pine/package.nix
+@@ -6,7 +6,7 @@
  
- stdenv.mkDerivation {
-   pname = "in-formant";
--  version = "unstable-2022-09-15";
-+  version = "unstable-2021-09-15";
+ stdenvNoCC.mkDerivation {
+   pname = "fcitx5-rose-pine";
+-  version = "0-unstable-2024-03-01";
++  version = "0-unstable-2023-03-07";
  
    src = fetchFromGitHub {
-     owner = "in-formant";
+     owner = "rose-pine";
