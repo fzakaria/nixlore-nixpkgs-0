@@ -1,28 +1,15 @@
 From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] playwright: 1.61.1 -> 1.62.1
-Date: Fri, 07 Aug 2026 05:13:10 +0000
-Message-ID: <548711.rc3733584811@nixpkgs.nixlore.dev>
-In-Reply-To: <548711.rc3730841717@nixpkgs.nixlore.dev>
-References: <548711@nixpkgs.nixlore.dev> <548711.rc3730841717@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 05:13:40 +0000
+Message-ID: <548711.c5212704352@nixpkgs.nixlore.dev>
+In-Reply-To: <548711@nixpkgs.nixlore.dev>
+References: <548711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548711#discussion_r3733584811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548711#issuecomment-5212704352
 X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/playwright/browsers.json b/pkgs/development/web/playwright/browsers.json
-> @@ -2,39 +2,33 @@
-> [...]
->        "title": "WebKit"
->      },
->      "ffmpeg": {
-> -      "revision": "1011",
-> -      "revisionOverrides": {
-> -        "mac12": "1010",
-> -        "mac12-arm64": "1010"
-> -      }
-
-nixpkgs version doesn't use revisionOverrides so it's playwright-web-flake problem
-The failing test fixed in https://github.com/NixOS/nixpkgs/pull/550089
+superseded by https://github.com/NixOS/nixpkgs/pull/550089
