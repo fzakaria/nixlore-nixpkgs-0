@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python314Packages.ts1-signatures: fix version date
-Date: Fri, 07 Aug 2026 01:26:40 +0000
-Message-ID: <550063.patch.b8cb924fb697@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python314Packages.clip: fix version date
+Date: Fri, 07 Aug 2026 01:26:41 +0000
+Message-ID: <550063.patch.791b11a859bf@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/b8cb924fb6975eef3ad442925df975ba13d57599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/791b11a859bf74d5fdd7675a8f57528ee14afc1c
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/yifeikong/th1/commit/efa682bd37c668ae00d2225deb753e01f6cd1406 was made at 2024-04-17
+https://github.com/openai/clip/commit/d50d76daa670286dd6cacf3bcd80b5e4823fc8e1 was made at 2022-07-27
 ---
- pkgs/development/python-modules/ts1-signatures/default.nix | 2 +-
+ pkgs/development/python-modules/clip/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/ts1-signatures/default.nix b/pkgs/development/python-modules/ts1-signatures/default.nix
-index fca8f786323b..0e0d3039ec98 100644
---- a/pkgs/development/python-modules/ts1-signatures/default.nix
-+++ b/pkgs/development/python-modules/ts1-signatures/default.nix
-@@ -9,7 +9,7 @@
- }:
+diff --git a/pkgs/development/python-modules/clip/default.nix b/pkgs/development/python-modules/clip/default.nix
+index b22a461bd5e7..a728013d2413 100644
+--- a/pkgs/development/python-modules/clip/default.nix
++++ b/pkgs/development/python-modules/clip/default.nix
+@@ -12,7 +12,7 @@
+ 
  buildPythonPackage {
-   pname = "ts1-signatures";
--  version = "0-unstable-2024-08-10";
-+  version = "0-unstable-2024-04-17";
+   pname = "clip";
+-  version = "unstable-2022-11-17";
++  version = "unstable-2022-07-27";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   __structuredAttrs = true;
