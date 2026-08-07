@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libmysofa: 1.3.4 -> 1.3.5, adopt
-Date: Fri, 07 Aug 2026 08:02:40 +0000
-Message-ID: <550021.reopened.1786089760@nixpkgs.nixlore.dev>
-In-Reply-To: <550021@nixpkgs.nixlore.dev>
-References: <550021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastnetmon-advanced: 2.0.380 -> 2.0.383
+Date: Fri, 07 Aug 2026 08:02:59 +0000
+Message-ID: <549841.merged.1786089779@nixpkgs.nixlore.dev>
+In-Reply-To: <549841@nixpkgs.nixlore.dev>
+References: <549841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550021
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549841
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as c3f67f61eb962008502fe285f3a009067e4eeead.
