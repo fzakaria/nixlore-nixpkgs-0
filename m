@@ -1,20 +1,17 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] obsidian: fix build on darwin
-Date: Fri, 07 Aug 2026 10:25:25 +0000
-Message-ID: <550136.c5215834211@nixpkgs.nixlore.dev>
-In-Reply-To: <550136@nixpkgs.nixlore.dev>
-References: <550136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/getty: remove dash from closure if autologinOnce is disabled
+Date: Fri, 07 Aug 2026 10:25:34 +0000
+Message-ID: <550137.r4882006255@nixpkgs.nixlore.dev>
+In-Reply-To: <550137@nixpkgs.nixlore.dev>
+References: <550137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550136#issuecomment-5215834211
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550137#pullrequestreview-4882006255
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 550136`
-Commit: `15949e5ea990dca7b68207a55a2c12ab5c318b27`
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
