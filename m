@@ -1,29 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains.*: Make libraries for jcef plugin available
-Date: Fri, 07 Aug 2026 00:56:52 +0000
-Message-ID: <546636.c5210636040@nixpkgs.nixlore.dev>
-In-Reply-To: <546636@nixpkgs.nixlore.dev>
-References: <546636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worktrunk: 0.68.0 -> 0.71.0
+Date: Fri, 07 Aug 2026 02:15:53 +0000
+Message-ID: <546628.c5211321818@nixpkgs.nixlore.dev>
+In-Reply-To: <546628@nixpkgs.nixlore.dev>
+References: <546628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546636#issuecomment-5210636040
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546628#issuecomment-5211321818
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@theCapypara wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: theCapypara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 546628`
+Commit: `b234d5ff7c6422ed11b29bc71bda2844055963b0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
