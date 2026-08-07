@@ -1,8 +1,8 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/auditd: adjust defaults according to upstream
-Date: Fri, 07 Aug 2026 06:53:37 +0000
-Message-ID: <549914.closed.1786085617@nixpkgs.nixlore.dev>
+Date: Fri, 07 Aug 2026 06:53:42 +0000
+Message-ID: <549914.reopened.1786085622@nixpkgs.nixlore.dev>
 In-Reply-To: <549914@nixpkgs.nixlore.dev>
 References: <549914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
