@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-jsonschema: 0.24.0 -> 0.24.1
-Date: Fri, 07 Aug 2026 15:30:40 +0000
-Message-ID: <549522.r4884243588@nixpkgs.nixlore.dev>
-In-Reply-To: <549522@nixpkgs.nixlore.dev>
-References: <549522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: 8.1.2 -> 9.0
+Date: Fri, 07 Aug 2026 15:32:25 +0000
+Message-ID: <549284.c5218987759@nixpkgs.nixlore.dev>
+In-Reply-To: <549284@nixpkgs.nixlore.dev>
+References: <549284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549522#pullrequestreview-4884243588
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549284#issuecomment-5218987759
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ffmpeg 9 has a known regression on loongarch64. An upstream PR to fix this has been stalled for weeks: https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/23825
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+But yeah, we could pin to ffmpeg 8 downstream if the staging-next cycle doesn't go well...
