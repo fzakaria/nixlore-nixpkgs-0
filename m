@@ -1,60 +1,27 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wordpress_7_0: 7.0.2 -> 7.0.3, wordpress_6_9: 6.9.5 -> 6.9.6, wordpress_6_8: 6.8.6 -> 6.8.7, wordpressPackages: update plugins and languages
-Date: Fri, 07 Aug 2026 14:49:30 +0000
-Message-ID: <549969.c5218535587@nixpkgs.nixlore.dev>
-In-Reply-To: <549969@nixpkgs.nixlore.dev>
-References: <549969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib25519: update 20241004 -> 20260614
+Date: Fri, 07 Aug 2026 14:56:07 +0000
+Message-ID: <549931.rc3736646691@nixpkgs.nixlore.dev>
+In-Reply-To: <549931.patch.80d55ec68f24@nixpkgs.nixlore.dev>
+References: <549931@nixpkgs.nixlore.dev> <549931.patch.80d55ec68f24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549969#issuecomment-5218535587
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549931#discussion_r3736646691
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/lib25519/package.nix b/pkgs/by-name/li/lib25519/package.nix
+> @@ -5,47 +5,65 @@
+> [...]
+> +    valgrind
+>    ];
+>  
+>    preFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+>      install_name_tool -id "$out/lib/lib25519.1.dylib" "$out/lib/lib25519.1.dylib"
+>      for f in $out/bin/*; do
+> -      install_name_tool -change "lib25519.1.dylib" "$out/lib/lib25519.1.dylib" "$f"
+> +      if [[ "$f" != "$out/bin/lib25519-fulltest" ]]; then
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 549969 --additional-package wordpress.tests`
-Commit: `60574be3faac9306d8664e503cff608854b83630`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 34 packages built:
-
-- tests.config-nix-unit
-- wordpress (wordpress_7_0)
-- wordpress.tests.wordpress
-- wordpressPackages.languages.de_DE
-- wordpressPackages.languages.fr_FR
-- wordpressPackages.languages.ro_RO
-- wordpressPackages.plugins.add-widget-after-content
-- wordpressPackages.plugins.antispam-bee
-- wordpressPackages.plugins.breeze
-- wordpressPackages.plugins.co-authors-plus
-- wordpressPackages.plugins.cookie-notice
-- wordpressPackages.plugins.disable-xml-rpc
-- wordpressPackages.plugins.gutenberg
-- wordpressPackages.plugins.hcaptcha-for-forms-and-more
-- wordpressPackages.plugins.hkdev-maintenance-mode
-- wordpressPackages.plugins.jetpack
-- wordpressPackages.plugins.lightbox-photoswipe
-- wordpressPackages.plugins.login-lockdown
-- wordpressPackages.plugins.mailpoet
-- wordpressPackages.plugins.merge-minify-refresh
-- wordpressPackages.plugins.opengraph
-- wordpressPackages.plugins.simple-login-captcha
-- wordpressPackages.plugins.webp-converter-for-media
-- wordpressPackages.plugins.webp-express
-- wordpressPackages.plugins.wordpress-seo
-- wordpressPackages.plugins.worker
-- wordpressPackages.plugins.wp-fastest-cache
-- wordpressPackages.plugins.wp-import-export-lite
-- wordpressPackages.plugins.wp-mail-smtp
-- wordpressPackages.plugins.wp-statistics
-- wordpressPackages.plugins.wp-swiper
-- wordpressPackages.plugins.wpforms-lite
-- wordpress_6_8
-- wordpress_6_9
+You could add a comment here to explain that we're skipping this because it's a script
