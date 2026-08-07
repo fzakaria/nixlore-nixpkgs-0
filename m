@@ -1,15 +1,15 @@
-From: "Username404-59" <Username404-59@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: avoid rebuilding virtualbox when adding extension pack
-Date: Fri, 07 Aug 2026 12:36:56 +0000
-Message-ID: <547293.c5217133896@nixpkgs.nixlore.dev>
-In-Reply-To: <547293@nixpkgs.nixlore.dev>
-References: <547293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh2: apply debian patches for CVE-2026-6603[2345]
+Date: Fri, 07 Aug 2026 12:41:55 +0000
+Message-ID: <547491.merged.1786106515@nixpkgs.nixlore.dev>
+In-Reply-To: <547491@nixpkgs.nixlore.dev>
+References: <547491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547293#issuecomment-5217133896
-X-GitHub-Login: Username404-59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547491
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heyy just wondering, why did you close this?
+Merged into staging as e9d3ac308c6202cb3ed0fdd5551a6bc60ebad064.
