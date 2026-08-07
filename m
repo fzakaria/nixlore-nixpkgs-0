@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] libnop: fix version date
-Date: Fri, 07 Aug 2026 01:26:35 +0000
-Message-ID: <550063.patch.7e7a348d5966@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] tt-rss-plugin-ff-instagram: fix version date
+Date: Fri, 07 Aug 2026 01:26:36 +0000
+Message-ID: <550063.patch.45f780a0988c@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/7e7a348d59667b6dbbdec323a814bf0e24b510eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/45f780a0988cb799f59d3eda9cf4fefedb541fe8
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/luxonis/libnop/commit/ab842f51dc2eb13916dc98417c2186b78320ed10 was made at 2022-04-09
+https://github.com/wltb/ff_instagram/commit/0366ffb18c4d490c8fbfba2f5f3367a5af23cfe8 was made at 2018-08-19
 ---
- pkgs/by-name/li/libnop/package.nix | 2 +-
+ pkgs/by-name/tt/tt-rss-plugin-ff-instagram/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libnop/package.nix b/pkgs/by-name/li/libnop/package.nix
-index c626e0833fc8..6d8c3def4a57 100644
---- a/pkgs/by-name/li/libnop/package.nix
-+++ b/pkgs/by-name/li/libnop/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/tt/tt-rss-plugin-ff-instagram/package.nix b/pkgs/by-name/tt/tt-rss-plugin-ff-instagram/package.nix
+index f5808d117d2a..c42f358e0991 100644
+--- a/pkgs/by-name/tt/tt-rss-plugin-ff-instagram/package.nix
++++ b/pkgs/by-name/tt/tt-rss-plugin-ff-instagram/package.nix
+@@ -6,7 +6,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libnop";
--  version = "0-unstable-2022-09-04";
-+  version = "0-unstable-2022-04-09";
+ stdenv.mkDerivation {
+   pname = "tt-rss-plugin-ff-instagram";
+-  version = "0-unstable-2019-01-10"; # No release, see https://github.com/wltb/ff_instagram/issues/6
++  version = "0-unstable-2018-08-19"; # No release, see https://github.com/wltb/ff_instagram/issues/6
  
    src = fetchFromGitHub {
-     owner = "luxonis";
+     owner = "wltb";
