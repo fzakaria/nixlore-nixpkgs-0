@@ -1,32 +1,32 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] dracula-qt5-theme: fix version date
-Date: Fri, 07 Aug 2026 01:27:01 +0000
-Message-ID: <550063.patch.7c261880d7b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] deadbeefPlugins.waveform-seekbar: fix version date
+Date: Fri, 07 Aug 2026 01:27:02 +0000
+Message-ID: <550063.patch.0e76a88b0e4b@nixpkgs.nixlore.dev>
 In-Reply-To: <550063@nixpkgs.nixlore.dev>
 References: <550063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/7c261880d7b5df4d57699e1db36067991709bc42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550063/commits/0e76a88b0e4b8a9a2cd3b714e8ae24ac312ed891
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dracula/qt5/commit/7b25ee305365f6e62efb2c7aca3b4635622b778c was made at 2022-03-21
+https://github.com/Jbsco/ddb_waveform_seekbar/commit/2e5ea867a77e37698524d22f41fc59ffae16e63d was made at 2024-09-13
 ---
- pkgs/by-name/dr/dracula-qt5-theme/package.nix | 2 +-
+ pkgs/applications/audio/deadbeef/plugins/waveform-seekbar.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/dr/dracula-qt5-theme/package.nix b/pkgs/by-name/dr/dracula-qt5-theme/package.nix
-index f520d1b4e2c0..e31aee8c7053 100644
---- a/pkgs/by-name/dr/dracula-qt5-theme/package.nix
-+++ b/pkgs/by-name/dr/dracula-qt5-theme/package.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/applications/audio/deadbeef/plugins/waveform-seekbar.nix b/pkgs/applications/audio/deadbeef/plugins/waveform-seekbar.nix
+index 487a17425917..b410602677d2 100644
+--- a/pkgs/applications/audio/deadbeef/plugins/waveform-seekbar.nix
++++ b/pkgs/applications/audio/deadbeef/plugins/waveform-seekbar.nix
+@@ -10,7 +10,7 @@
  
- stdenvNoCC.mkDerivation {
-   pname = "dracula-theme";
--  version = "0-unstable-2022-05-21";
-+  version = "0-unstable-2022-03-21";
+ stdenv.mkDerivation {
+   pname = "deadbeef-waveform-seekbar-plugin";
+-  version = "0-unstable-2024-11-13";
++  version = "0-unstable-2024-09-13";
  
+   # using a fork because original throws a compilation error
    src = fetchFromGitHub {
-     owner = "dracula";
