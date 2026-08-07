@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove minijackson maintenanceship of some pkgs & modules
-Date: Fri, 07 Aug 2026 16:38:26 +0000
-Message-ID: <550234.r4884787758@nixpkgs.nixlore.dev>
-In-Reply-To: <550234@nixpkgs.nixlore.dev>
-References: <550234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unordered_dense: 4.8.1 -> 4.9.0
+Date: Fri, 07 Aug 2026 16:42:34 +0000
+Message-ID: <550151.merged.1786120954@nixpkgs.nixlore.dev>
+In-Reply-To: <550151@nixpkgs.nixlore.dev>
+References: <550151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550234#pullrequestreview-4884787758
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550151
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Merged into master as 1da0efc25acc46ed1260711c6d6ae601f356c2a4.
