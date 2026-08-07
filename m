@@ -1,36 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dastarruer" <dastarruer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasticscm-theme: 11.0.16.10303 -> 11.0.16.10350
-Date: Fri, 07 Aug 2026 23:12:30 +0000
-Message-ID: <550338.patch.81cbe60aeb8d@nixpkgs.nixlore.dev>
-In-Reply-To: <550338@nixpkgs.nixlore.dev>
-References: <550338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] readest: 0.11.18 -> 0.12.1
+Date: Fri, 07 Aug 2026 23:13:04 +0000
+Message-ID: <550339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550338/commits/81cbe60aeb8da23a94a1fdf2fd8c55dbc3e4a1d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550339
+X-GitHub-Login: dastarruer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasticscm-theme/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: <https://github.com/readest/readest/releases/tag/v0.12.1>
 
-diff --git a/pkgs/by-name/pl/plasticscm-theme/package.nix b/pkgs/by-name/pl/plasticscm-theme/package.nix
-index 2063c76c6afc..22a888a412ab 100644
---- a/pkgs/by-name/pl/plasticscm-theme/package.nix
-+++ b/pkgs/by-name/pl/plasticscm-theme/package.nix
-@@ -11,11 +11,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "plasticscm-theme";
--  version = "11.0.16.10303";
-+  version = "11.0.16.10350";
- 
-   src = fetchurl {
-     url = "https://www.plasticscm.com/plasticrepo/stable/debian/amd64/plasticscm-theme_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-prEL+oHC8mAYKXTuFWVkGP791O5XdNjvUDWfZP9Hzkg=";
-+    hash = "sha256-ulPnu5athKMjYTBxVQhHfeh7tD++BY/sh/kd4AdXhTU=";
-     nativeBuildInputs = [ dpkg ];
-     downloadToTemp = true;
-     recursiveHash = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550339
+base-commit: 8ff36cc4da2caa4e7c81d7321dae5fa0cb3a4d0d
