@@ -1,32 +1,30 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ao3downloader: fix build
-Date: Sat, 08 Aug 2026 12:17:53 +0000
-Message-ID: <550468.patch.5646fd4b5263@nixpkgs.nixlore.dev>
-In-Reply-To: <550468@nixpkgs.nixlore.dev>
-References: <550468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croaring: 4.7.2 -> 5.0.0
+Date: Sat, 08 Aug 2026 12:18:30 +0000
+Message-ID: <550408.c5226068338@nixpkgs.nixlore.dev>
+In-Reply-To: <550408@nixpkgs.nixlore.dev>
+References: <550408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550468/commits/5646fd4b5263161de2bda2fe280edbbdece101e6
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550408#issuecomment-5226068338
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ao/ao3downloader/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/by-name/ao/ao3downloader/package.nix b/pkgs/by-name/ao/ao3downloader/package.nix
-index 3cfc39a324d2..87806a817ffa 100644
---- a/pkgs/by-name/ao/ao3downloader/package.nix
-+++ b/pkgs/by-name/ao/ao3downloader/package.nix
-@@ -33,6 +33,9 @@ python312Packages.buildPythonApplication (finalAttrs: {
- 
-   pythonRelaxDeps = [
-     "requests"
-+    # upstream is avoiding upgrade to support x86_64-darwin
-+    # which we no longer support anyway
-+    "cryptography"
-   ];
- 
-   pythonImportsCheck = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
