@@ -1,44 +1,30 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: investigate usage of `unittest`
-Date: Sat, 08 Aug 2026 16:50:58 +0000
-Message-ID: <550532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-java-format: 1.36.0 -> 1.36.1
+Date: Sat, 08 Aug 2026 16:52:24 +0000
+Message-ID: <550376.c5227094294@nixpkgs.nixlore.dev>
+In-Reply-To: <550376@nixpkgs.nixlore.dev>
+References: <550376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550532
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550376#issuecomment-5227094294
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A very small investigation case, for usage of `python -m unittest` and counterparts. They can probably be replaced with `unittestCheckHook`.
+@emptyflask wants to merge this PR.
 
-- [x] `python` - *not touching that!*
-- [x] `paperwork` - *big complex `checkPhase`*
-- [x] `python3Packages.gpxpy` #550539
-- [x] `python3Packages.pytweening` #550548
-- [ ] `python3Packages.tkinter` - *big complex `checkPhase`*
-- [ ] `pkgs/by-name/fl/flatten-references-graph/helpers.nix` *i dont have a single clue what is this *
-- [x] `python3Packages.htmlgen` #550586
-- [ ] `python3Packages.pynzb` #550675
-- [ ] `python3Packages.pyautogui` *xvfb-run*
-- [ ] `python3Packages.cron-converter` *run 2 suites*
-- [ ] `python3Packages.asynctest`
-- [ ] `python3Packages.pypeg2`
-- [ ] `pytrainer`
-- [ ] `python3Packages.fastbencode`
-- [ ] `python3Packages.frilouz`
-- [ ] `arxiv-latex-cleaner`
-- [ ] `python3Packages.pypdf3`
-- [ ] `python3Packages.regex`
-- [ ] `python3Packages.pybloomfilter3`
-- [ ] `python3Packages.pyscreeze`
-- [ ] `graphene-hardened-malloc`
-- [ ] `python3Packages.draftjs-exporter`
-- [ ] `python-modules.pylev` https://github.com/NixOS/nixpkgs/pull/550529
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :x: emptyflask is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: emptyflask is a maintainer of all touched packages on the master branch.
 
-- Dependant of https://github.com/NixOS/nixpkgs/pull/550521
-  - [ ] `python3Packages.slob`
-  - [ ] `python3Packages.ifconfig-parser`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/550532
+:x: Pull Request could not be merged (#305350)
