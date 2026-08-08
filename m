@@ -1,29 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nccl4py: init at 0.3.0
-Date: Sat, 08 Aug 2026 11:52:42 +0000
-Message-ID: <550442.c5225981085@nixpkgs.nixlore.dev>
-In-Reply-To: <550442@nixpkgs.nixlore.dev>
-References: <550442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epiphany: fix CVE-2026-18487
+Date: Sat, 08 Aug 2026 11:52:58 +0000
+Message-ID: <550314.r4888754641@nixpkgs.nixlore.dev>
+In-Reply-To: <550314@nixpkgs.nixlore.dev>
+References: <550314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550442#issuecomment-5225981085
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550314#pullrequestreview-4888754641
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM.
 
-Command: `nixpkgs-review pr 550442 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `be4c1d6d80e9c14ff88f658ba8ce053b22dcb44d`
+Ran GNOME Web before/after these changes. 
 
----
-### `x86_64-linux`
+- On master entering `testspoof.com:80@example.com` shows `testspoof.com` in the address bar.
+- With this PR GNOME Web no longer displays the username part of the address as the domain in the address bar, showing `example.com` for the example above.
 
-  :white_check_mark: 3 packages built:
-
-- python313Packages.nccl4py
-- python314Packages.nccl4py
-- tests.config-nix-unit
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
