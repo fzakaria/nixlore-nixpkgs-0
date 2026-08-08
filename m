@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "OldUser101" <OldUser101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yaru-theme: revert removal and remove gtk-engine-murrine dependency
-Date: Sat, 08 Aug 2026 14:23:16 +0000
-Message-ID: <547796.merged.1786198996@nixpkgs.nixlore.dev>
-In-Reply-To: <547796@nixpkgs.nixlore.dev>
-References: <547796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impactor: init at 2.6.0
+Date: Sat, 08 Aug 2026 15:16:51 +0000
+Message-ID: <547597.rc3740942342@nixpkgs.nixlore.dev>
+In-Reply-To: <547597.patch.9738548d822f@nixpkgs.nixlore.dev>
+References: <547597@nixpkgs.nixlore.dev> <547597.patch.9738548d822f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547796
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547597#discussion_r3740942342
+X-GitHub-Login: OldUser101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94ec6671dbe7d4879c2c8103e67425e85bf066d7.
+> diff --git a/pkgs/by-name/im/impactor/package.nix b/pkgs/by-name/im/impactor/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Feature rich iOS/tvOS sideloading application written in Rust.";
+> +    homepage = "https://github.com/claration/Impactor";
+> +    license = with licenses; [
+> +      mit
+> +      bsd3
+> +    ];
+> +    # maintainers = [ idkdontaskm3 ];
+
+Maintainers line is commented out, is this intentional?
