@@ -1,133 +1,156 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] kwm: init at 0.3.0
-Date: Sat, 08 Aug 2026 05:52:19 +0000
-Message-ID: <550395.patch.08fb2de605ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/kwm: init
+Date: Sat, 08 Aug 2026 05:52:20 +0000
+Message-ID: <550395.patch.a1b0991d4dad@nixpkgs.nixlore.dev>
 In-Reply-To: <550395@nixpkgs.nixlore.dev>
 References: <550395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550395/commits/08fb2de605ed9f2b7ec78a1fa270e9c60a70f2e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550395/commits/a1b0991d4dadb8474b1ba9caeb7ce90fc2491004
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/kw/kwm/package.nix | 95 +++++++++++++++++++++++++++++++++
- pkgs/top-level/aliases.nix      |  1 -
- 2 files changed, 95 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/kw/kwm/package.nix
+ .../manual/release-notes/rl-2611.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/programs/wayland/kwm.nix        | 104 ++++++++++++++++++
+ 3 files changed, 107 insertions(+)
+ create mode 100644 nixos/modules/programs/wayland/kwm.nix
 
-diff --git a/pkgs/by-name/kw/kwm/package.nix b/pkgs/by-name/kw/kwm/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index aaef0bfbcb53..117fb063e5bd 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -191,6 +191,8 @@
+ 
+ - [river](https://isaacfreund.com/software/river/), a non-monolithic Wayland compositor.  Unlike other Wayland compositors, river does not combine the compositor and window manager into one program.  Instead, users can choose any window manager implementing the [river-window-management-v1](https://isaacfreund.com/docs/wayland/river-window-management-v1) protocol.  Available as [programs.river](#opt-programs.river.enable).
+ 
++- [kwm](https://github.com/kewuaa/kwm), a DWM-like dynamic tiling window manager implementing the river-window-management-v1 protocol.  Available as [programs.kwm](#opt-programs.kwm.enable).
++
+ - [Entropy](https://github.com/ergohaven/entropy), a configurator for programmable keyboards and input devices running Vial-QMK/RMK firmware. Available as [programs.entropy](#opt-programs.entropy.enable).
+ 
+ - [Kvrocks](https://kvrocks.apache.org/), a distributed key value NoSQL database compatible with the Redis protocol. Available as [services.kvrocks](#opt-services.kvrocks.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 4cacde393e11..8cec84d02076 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -372,6 +372,7 @@
+   ./programs/wayland/hyprlock.nix
+   ./programs/wayland/ironbar.nix
+   ./programs/wayland/kanshi.nix
++  ./programs/wayland/kwm.nix
+   ./programs/wayland/labwc.nix
+   ./programs/wayland/mango.nix
+   ./programs/wayland/miracle-wm.nix
+diff --git a/nixos/modules/programs/wayland/kwm.nix b/nixos/modules/programs/wayland/kwm.nix
 new file mode 100644
-index 000000000000..e1fa4427238e
+index 000000000000..81f33bcbdad6
 --- /dev/null
-+++ b/pkgs/by-name/kw/kwm/package.nix
-@@ -0,0 +1,95 @@
++++ b/nixos/modules/programs/wayland/kwm.nix
+@@ -0,0 +1,104 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fcft,
-+  kwim,
-+  libxkbcommon,
-+  nix-update-script,
-+  pixman,
-+  pkg-config,
-+  wayland,
-+  wayland-protocols,
-+  wayland-scanner,
-+  writeText,
-+  zig_0_16,
-+  conf ? null,
++  pkgs,
++  ...
 +}:
 +
 +let
-+  zig = zig_0_16;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "kwm";
-+  version = "0.3.0";
-+  __structuredAttrs = true;
-+  strictDeps = true;
++  cfg = config.programs.kwm;
++  river = config.programs.river.package;
 +
-+  src = fetchFromGitHub {
-+    owner = "kewuaa";
-+    repo = "kwm";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hX76wTHPTgg5RAHILfd3CjRKPlgAwGSK3lG82IFoUUs=";
-+  };
-+
-+  zigDeps = zig.fetchDeps {
-+    inherit (finalAttrs) src pname version;
-+    fetchAll = true;
-+    hash = "sha256-Lz/Wcy40rxN81n/mBj4YJVbyGOolHzSFZMs93T1h0oQ=";
-+  };
-+
-+  postPatch =
-+    let
-+      configFile =
-+        if lib.isDerivation conf || builtins.isPath conf then conf else writeText "config.zon" conf;
-+    in
-+    ''
-+      # Spawn kwim, the companion input manager, without relying on PATH
-+      substituteInPlace src/kwm/seat.zig \
-+        --replace-fail 'ctx.spawn(&.{ "kwim" })' 'ctx.spawn(&.{ "${lib.getExe kwim}" })'
-+    ''
-+    + lib.optionalString (conf != null) "cp ${configFile} config.zon";
-+
-+  postConfigure = ''
-+    ln -s ${finalAttrs.zigDeps} "$ZIG_GLOBAL_CACHE_DIR/p"
++  # River does not export WAYLAND_DISPLAY to the systemd activation
++  # environment, so signal readiness to UWSM before starting kwm.
++  uwsmInit = pkgs.writeShellScript "kwm-uwsm-init" ''
++    ${lib.getExe config.programs.uwsm.package} finalize
++    exec ${lib.getExe cfg.package}
 +  '';
++in
++{
++  options.programs.kwm = {
++    enable = lib.mkEnableOption "kwm";
++    package = lib.mkPackageOption pkgs "kwm" {
++      example = ''
++        pkgs.kwm.override {
++          conf = ./config.zon;
++        }
++      '';
++    };
++    withUWSM = lib.mkEnableOption "starting kwm on river through uwsm (Unified Wayland Session Manager), which works without a display manager and activates `graphical-session.target` for the portal and XDG autostart services";
++    extraPackages = lib.mkOption {
++      type = with lib.types; listOf package;
++      default = with pkgs; [
++        foot
++        wmenu
++      ];
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    wayland-scanner
-+    zig
-+  ];
++      defaultText = lib.literalExpression ''
++        with pkgs; [ foot wmenu ];
++      '';
 +
-+  buildInputs = [
-+    fcft
-+    libxkbcommon
-+    pixman
-+    wayland
-+    wayland-protocols
-+    wayland-scanner
-+  ];
++      example = lib.literalExpression ''
++        with pkgs; [ alacritty fuzzel kanshi ]
++      '';
 +
-+  passthru = {
-+    providedSessions = [ "kwm" ];
-+    updateScript = nix-update-script { };
++      description = ''
++        Extra packages to be installed system wide.  The defaults are the
++        terminal and launcher that kwm's default configuration starts.  See
++        [useful software suggested by
++        river](https://codeberg.org/river/wiki/src/branch/main/pages/useful-software.md).
++      '';
++    };
 +  };
 +
-+  meta = {
-+    description = "DWM-like dynamic tiling window manager implementing the river-window-management-v1 protocol";
-+    homepage = "https://github.com/kewuaa/kwm";
-+    changelog = "https://github.com/kewuaa/kwm/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      # Source code
-+      gpl3Only
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        # kwm starts kwim by store path; kwim is also on PATH for `kwim list`
++        # and `kwim apply`, which kwm(1) points users to, and for its manuals
++        environment.systemPackages = [
++          cfg.package
++          pkgs.kwim
++        ];
 +
-+      # Wayland protocols
-+      mit
++        # Session that runs `river -c kwm`, listed before the bare river session
++        services.displayManager.sessionPackages = lib.mkBefore [ cfg.package ];
 +
-+      # Logo and icons
-+      cc-by-sa-40
-+    ];
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "kwm";
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4bd02871825e..bc8b0e588027 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1387,7 +1387,6 @@ mapAliases {
-   kubo-migrator-all-fs-repo-migrations = throw "'kubo-migrator-all-fs-repo-migrations' has been renamed to/replaced by 'kubo-fs-repo-migrations'"; # Converted to throw 2025-10-27
-   kup = throw "'kup' has been removed due to outdated KF5 dependencies. A Qt6 version is available at 'kdePackages.kup'."; # Added 2026-05-01
-   kwalletcli = throw "'kwalletcli' has been removed, as Plasma 5 has reached end of life. A Qt6 version is available at 'kdePackages.kwallet' with the application 'kwallet-query'."; # Added 2026-05-14
--  kwm = throw "'kwm' has been removed since upstream is a 404"; # Added 2025-12-21
-   ladspaH = warnAlias "'ladspaH' has been renamed to 'ladspa-header'" ladspa-header; # Added 2026-02-08
-   languageMachines.frog = frog; # Added 2025-10-7
-   languageMachines.frogdata = frogdata; # Added 2025-10-7
++        # Session file sets XDG_CURRENT_DESKTOP to kwm:wlroots
++        xdg.portal.config.kwm.default = lib.mkDefault [
++          "wlr"
++          "gtk"
++        ];
++
++        programs.river = {
++          enable = true;
++          inherit (cfg) extraPackages;
++        };
++      }
++
++      (lib.mkIf cfg.withUWSM {
++        assertions = [
++          {
++            assertion = river != null;
++            message = "programs.kwm.withUWSM needs programs.river.package to be set, since the UWSM entry runs river by store path.";
++          }
++        ];
++
++        programs.uwsm = {
++          enable = true;
++          waylandCompositors.kwm = lib.mkIf (river != null) {
++            prettyName = lib.mkDefault "kwm";
++            comment = lib.mkDefault "kwm on the River compositor managed by UWSM";
++            binPath = lib.mkDefault (lib.getExe river);
++            extraArgs = lib.mkDefault [
++              "-c"
++              "${uwsmInit}"
++            ];
++          };
++        };
++      })
++    ]
++  );
++
++  meta.maintainers = with lib.maintainers; [ yiyu ];
++}
