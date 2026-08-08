@@ -1,58 +1,58 @@
-From: "Kieran Klukas" <kieran@dunkirk.sh>
+From: "nirvdrum" <nirvdrum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rapidraw: 1.6.0 -> 1.6.1
-Date: Sat, 08 Aug 2026 19:59:22 +0000
-Message-ID: <550584.patch.edb944c739d0@nixpkgs.nixlore.dev>
-In-Reply-To: <550584@nixpkgs.nixlore.dev>
-References: <550584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Truffleruby metadata fix
+Date: Sat, 08 Aug 2026 20:01:15 +0000
+Message-ID: <550585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550584/commits/edb944c739d0b8b422daa15951554ca54b940885
-X-GitHub-Login: taciturnaxolotl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550585
+X-GitHub-Login: nirvdrum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rapidraw/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This PR fixes an issue with the metadata for the TruffleRuby package. It's currently packaged as part of GraalVM, which includes other Truffle/Graal languages and that metadata was being inherited incorrectly by the TruffleRuby package.
 
-diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
-index c4e6558da1fb..a66e04af2b31 100644
---- a/pkgs/by-name/ra/rapidraw/package.nix
-+++ b/pkgs/by-name/ra/rapidraw/package.nix
-@@ -43,16 +43,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rapidraw";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "CyberTimon";
-     repo = "RapidRAW";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CxuoyscGiZmWz2P3i3tcKe0JIL2PIvCk6AicjgdyUzw=";
-+    hash = "sha256-+sV8XRK+rBVKB6AdoGuz7q6bYtz8HwnVZghK3JjGFes=";
-   };
- 
--  cargoHash = "sha256-UEM5UG+0fh5StIVU8AIptX6bqwTqUA4SNOn1GmUPfow=";
-+  cargoHash = "sha256-QItJQ7POtH+SRr5pyLJAWD4wx+fRpx1JI/KK6KIgNT8=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
-@@ -93,7 +93,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     zlib
-     libGL
-     dbus
--    gvfs
-     libheif
-     onnxruntime
-     wrapGAppsHook4
-@@ -101,6 +100,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     webkitgtk_4_1
-     libappindicator
-+    gvfs
-   ];
- 
-   cargoRoot = "src-tauri";
+I've corrected:
+
+* Description
+* Homepage
+* License(s)
+* Main program
+
+And I've added myself as maintainer for future updates. For context, I'm a maintainer of the upstream TruffleRuby project.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550585
+base-commit: b5bd2a1cb5977b5fa11f2860ec74bc5d79328019
