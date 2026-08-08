@@ -1,15 +1,15 @@
-From: "vomba" <vomba@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velero: 1.18.0 -> 1.18.2
-Date: Sat, 08 Aug 2026 09:29:16 +0000
-Message-ID: <550435.closed.1786181356@nixpkgs.nixlore.dev>
-In-Reply-To: <550435@nixpkgs.nixlore.dev>
-References: <550435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cuda-tile: fix compilation error caused by deprecated setuptools parameter
+Date: Sat, 08 Aug 2026 09:35:10 +0000
+Message-ID: <550404.merged.1786181710@nixpkgs.nixlore.dev>
+In-Reply-To: <550404@nixpkgs.nixlore.dev>
+References: <550404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550435
-X-GitHub-Login: vomba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550404
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b3c73f3b55b6c53f7dd0455217ab7d3f3cc2ba8c.
