@@ -1,41 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.jupytext-nvim: fix healthcheck on neovim 0.11+
-Date: Sat, 08 Aug 2026 23:29:46 +0000
-Message-ID: <550625.c5228727593@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2026 23:29:53 +0000
+Message-ID: <550625.r4890061708@nixpkgs.nixlore.dev>
 In-Reply-To: <550625@nixpkgs.nixlore.dev>
 References: <550625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550625#issuecomment-5228727593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550625#pullrequestreview-4890061708
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 550625 --package vimPlugins.jupytext-nvim`
-Commit: `2d6a86848549e917b3f2ab60fbee5d9ec30d1587`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.jupytext-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.jupytext-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.jupytext-nvim
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
