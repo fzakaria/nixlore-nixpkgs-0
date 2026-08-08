@@ -1,35 +1,24 @@
-From: "vomba" <hani.harzallah@elastisys.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] doc/release-notes: document Helm 4 secrets plugins
-Date: Sat, 08 Aug 2026 09:19:24 +0000
-Message-ID: <550436.patch.c1bcf23a94ba@nixpkgs.nixlore.dev>
-In-Reply-To: <550436@nixpkgs.nixlore.dev>
-References: <550436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] matrix-authentication-service: 1.21.0 -> 1.22.0
+Date: Sat, 08 Aug 2026 09:21:12 +0000
+Message-ID: <550437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550436/commits/c1bcf23a94ba31355c4cd4eedd1e28ffaaa91129
-X-GitHub-Login: vomba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550437
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Explain which additional plugins wrapHelm needs for secrets:// values and --evaluate-templates.
+Bot-based backport to `release-26.05`, triggered by a label in #549909.
 
-Assisted-by: omp / OpenAI GPT-6.1-sol (openai-codex/gpt-6.1-sol)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- doc/release-notes/rl-2611.section.md | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 627d57573989..5535c2e1a704 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -149,6 +149,9 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-+- `kubernetes-helmPlugins` now provides `helm-secrets-getter` for `secrets://` values and `helm-secrets-post-renderer` for `--evaluate-templates` with Helm 4.
-+  Include these plugins alongside `helm-secrets` in `wrapHelm`'s `plugins` list to enable both capabilities.
-+
- - `super-productivity` has been updated. The binary has been renamed from `super-productivity` to `superproductivity`. A symlink from the old name is provided for backward compatibility.
- 
- - `buildFHSEnv`, `appimageTools.wrapAppImage`, and `appimageTools.wrapType2` now support the `finalAttrs` pattern. When using `wrapAppImage`, it is now recommended to pass the extracted AppImage to the `contents` attribute (instead of `src`), to avoid shadowing `src`. Passing the extracted contents to `src` is now deprecated and will be removed in a future release.
+GitHub: https://github.com/NixOS/nixpkgs/pull/550437
+base-commit: 6241c49fffa016352c8e757decbdb20541aa9cb2
