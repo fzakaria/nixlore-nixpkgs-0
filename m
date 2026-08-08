@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cdncheck: 1.2.46 -> 1.2.47
-Date: Sat, 08 Aug 2026 22:45:54 +0000
-Message-ID: <550627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cdncheck: 1.2.46 -> 1.2.47
+Date: Sat, 08 Aug 2026 22:45:55 +0000
+Message-ID: <550627.patch.18047bb0ff6b@nixpkgs.nixlore.dev>
+In-Reply-To: <550627@nixpkgs.nixlore.dev>
+References: <550627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550627/commits/18047bb0ff6bbe34d8aecf82ca04a6dfab848f28
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/projectdiscovery/cdncheck/compare/v1.2.46...v1.2.47
 
 Changelog: https://github.com/projectdiscovery/cdncheck/releases/tag/v1.2.47
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550627
-base-commit: fe6deff5fad4a42d0e08d2bab3f2d6c7c88f3fe5
+ pkgs/by-name/cd/cdncheck/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cd/cdncheck/package.nix b/pkgs/by-name/cd/cdncheck/package.nix
+index 97de9f892c37..cdb65c04adc0 100644
+--- a/pkgs/by-name/cd/cdncheck/package.nix
++++ b/pkgs/by-name/cd/cdncheck/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "cdncheck";
+-  version = "1.2.46";
++  version = "1.2.47";
+ 
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
+     repo = "cdncheck";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wk4+If+swd+jaAsvLBEFV6LAHxM9Ty/YvnRJ5LImyqc=";
++    hash = "sha256-JluCuvZl4CY+VtreWoljU2AOnw1HmhtFOpAmmNmIA4M=";
+   };
+ 
+   vendorHash = "sha256-iJ1agL7sZ3ZKbW1wMA+qi8FgHdPa6gZLQ5BBPKJTNaQ=";
