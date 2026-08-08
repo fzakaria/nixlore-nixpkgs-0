@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sophiebsw" <sophiebsw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettier-plugin-tailwindcss: init at 0.8.1
-Date: Sat, 08 Aug 2026 03:51:02 +0000
-Message-ID: <544562.c5224367014@nixpkgs.nixlore.dev>
-In-Reply-To: <544562@nixpkgs.nixlore.dev>
-References: <544562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: use buildFHSEnv to fix krisp
+Date: Sat, 08 Aug 2026 05:54:41 +0000
+Message-ID: <544831.c5224814674@nixpkgs.nixlore.dev>
+In-Reply-To: <544831@nixpkgs.nixlore.dev>
+References: <544831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544562#issuecomment-5224367014
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544831#issuecomment-5224814674
+X-GitHub-Login: sophiebsw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Refreshing passthru in the direct-return branch fixes it
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7358
+I added the code block you posted.
