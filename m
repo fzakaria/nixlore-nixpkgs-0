@@ -1,94 +1,117 @@
 From: "Nikita Rudenko" <rudenkornk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/wireless: add pkcs11 option for smartcard/TPM EAP-TLS
-Date: Sat, 08 Aug 2026 23:57:14 +0000
-Message-ID: <550650.patch.3c1563438b16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/wireless: allow PKCS11 token access in the hardened service
+Date: Sat, 08 Aug 2026 23:57:15 +0000
+Message-ID: <550650.patch.2dca23ab8aa0@nixpkgs.nixlore.dev>
 In-Reply-To: <550650@nixpkgs.nixlore.dev>
 References: <550650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550650/commits/3c1563438b16d8e442b17f6790ba56b6e5be6ae4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550650/commits/2dca23ab8aa033ab4ce73f37fd5bd88dc4520027
 X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/wpa_supplicant.nix    | 58 +++++++++++++++++++
- 1 file changed, 58 insertions(+)
+ .../manual/configuration/wireless.section.md  | 11 +++++--
+ nixos/modules/security/tpm2.nix               |  7 ++++
+ .../services/networking/wpa_supplicant.nix    | 33 ++++++++++++++++---
+ 3 files changed, 44 insertions(+), 7 deletions(-)
 
+diff --git a/nixos/doc/manual/configuration/wireless.section.md b/nixos/doc/manual/configuration/wireless.section.md
+index dda26028031c..9cca6d10bbc6 100644
+--- a/nixos/doc/manual/configuration/wireless.section.md
++++ b/nixos/doc/manual/configuration/wireless.section.md
+@@ -214,8 +214,15 @@ Certificates and other files supplied here need to be readable by the
+ `wpa_supplicant` user; it is therefore recommended to store them in the
+ `/etc/wpa_supplicant` directory.
+ 
+-If your network authentication protocol requires write access to files, smart
+-cards or TPM devices, you may have to disable security hardening with
++With [](#opt-networking.wireless.pkcs11.enable), the default tpm2-pkcs11
++database directory `/etc/tpm2_pkcs11` is available inside the sandbox. A
++database in another location must be added explicitly:
++```nix
++{ systemd.services.wpa_supplicant.serviceConfig.BindPaths = [ "/var/lib/tpm2_pkcs11" ]; }
++```
++
++If your network authentication protocol requires other access that cannot be
++granted explicitly, you may have to disable security hardening with
+ ```nix
+ { networking.wireless.enableHardening = false; }
+ ```
+diff --git a/nixos/modules/security/tpm2.nix b/nixos/modules/security/tpm2.nix
+index 91344069edf4..9c9c857fa820 100644
+--- a/nixos/modules/security/tpm2.nix
++++ b/nixos/modules/security/tpm2.nix
+@@ -290,6 +290,13 @@ in
+           '';
+         };
+ 
++        # Give rw access for tss group to tpm2-pkcs11's system-wide token store.
++        # Consumers like tpm2-pkcs11 refuses to use a store they cannot lock and update.
++        systemd.tmpfiles.rules = lib.mkIf (cfg.pkcs11.enable && cfg.tssGroup != null) [
++          "d /etc/tpm2_pkcs11 2770 root ${cfg.tssGroup} -"
++          "Z /etc/tpm2_pkcs11 ~2770 - ${cfg.tssGroup} -"
++        ];
++
+         services.udev.extraRules = lib.mkIf cfg.applyUdevRules (udevRules cfg.tssUser cfg.tssGroup);
+ 
+         # Create the tss user and group only if the default value is used
 diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index e64139047577..7cfbb543be40 100644
+index 7cfbb543be40..9f6e0af18515 100644
 --- a/nixos/modules/services/networking/wpa_supplicant.nix
 +++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -115,6 +115,22 @@ let
-       stopIfChanged = false;
-       restartTriggers = [ config.environment.etc."wpa_supplicant/nixos.conf".source ];
+@@ -170,14 +170,27 @@ let
+           "/dev/rfkill"
+         ]
+         ++ lib.optional cfg.dbusControlled "/run/dbus"
+-        ++ lib.optional cfg.allowAuxiliaryImperativeNetworks "/etc/wpa_supplicant";
++        ++ lib.optional cfg.allowAuxiliaryImperativeNetworks "/etc/wpa_supplicant"
++        # token access for the PKCS#11 backends
++        ++ lib.optionals cfg.pkcs11.enable [
++          "-${config.security.tpm2.tctiEnvironment.deviceConf}"
++          "-/run/pcscd"
++          "-/etc/tpm2_pkcs11"
++        ];
+         BindReadOnlyPaths = [
+           builtins.storeDir
+           "/etc/"
+         ]
+         ++ cfg.extraConfigFiles
+         ++ lib.optional (cfg.secretsFile != null) cfg.secretsFile;
+-        DeviceAllow = "/dev/rfkill rw";
++        DeviceAllow = [
++          "/dev/rfkill rw"
++        ]
++        ++ lib.optional cfg.pkcs11.enable "${config.security.tpm2.tctiEnvironment.deviceConf} rw";
++        # Grant tss group for tpm2 access if pkcs11 is enabled.
++        SupplementaryGroups = lib.optional (
++          cfg.pkcs11.enable && config.security.tpm2.enable && config.security.tpm2.tssGroup != null
++        ) config.security.tpm2.tssGroup;
+         LockPersonality = true;
+         MemoryDenyWriteExecute = true;
+         NoNewPrivileges = true;
+@@ -643,9 +656,19 @@ in
+             PKCS#11 tokens such as smartcards or a TPM.
  
-+      # OpenSSL's dynamic engine loader only searches its own store path,
-+      # which does not contain the pkcs11 engine (it is built separately,
-+      # in libp11), so ENGINE_by_id("pkcs11") fails unless the search path
-+      # is redirected to the libp11 package
-+      environment = lib.optionalAttrs cfg.pkcs11.enable (
-+        {
-+          OPENSSL_ENGINES = "${cfg.pkcs11.package}/lib/engines";
-+        }
-+        # security.tpm2.tctiEnvironment exports its variables only to login
-+        # shells, not to systemd units, so mirror the TCTI selection here for
-+        # the TPM2 PKCS11 module
-+        // lib.optionalAttrs config.security.tpm2.tctiEnvironment.enable {
-+          inherit (config.environment.variables) TPM2_PKCS11_TCTI;
-+        }
-+      );
+             ::: {.note}
+-            Hardware-backed tokens usually also require disabling
+-            {option}`networking.wireless.enableHardening`, since the hardened
+-            service cannot access device nodes such as the TPM.
++            With {option}`networking.wireless.enableHardening` enabled,
++            the service is additionally granted:
++              - Membership in {option}`security.tpm2.tssGroup`.
++              - Access to the TPM device configured by
++                {option}`security.tpm2.tctiEnvironment.deviceConf`.
++              - pcscd socket for smartcard readers.
++              - Access to default system-wide token store `/etc/tpm2_pkcs11`.
++                Note that the hardened service by default has no home directory,
++                so only the system store location applies.
 +
-       path = [ pkgs.wpa_supplicant ];
-       serviceConfig = {
-         RuntimeDirectory = "wpa_supplicant";
-@@ -617,6 +633,48 @@ in
-         '';
-       };
++            The store must be writable by {option}`security.tpm2.tssGroup`.
++            Enable {option}`security.tpm2.pkcs11.enable` option to grant
++            tss group access to the store.
+             :::
  
-+      pkcs11 = {
-+        enable = mkOption {
-+          type = types.bool;
-+          default = false;
-+          description = ''
-+            Whether to make the OpenSSL pkcs11 engine available to
-+            wpa_supplicant, for EAP-TLS authentication with client keys on
-+            PKCS#11 tokens such as smartcards or a TPM.
-+
-+            ::: {.note}
-+            Hardware-backed tokens usually also require disabling
-+            {option}`networking.wireless.enableHardening`, since the hardened
-+            service cannot access device nodes such as the TPM.
-+            :::
-+
-+            ::: {.note}
-+            wpa_supplicant loads the engine through OpenSSL's dynamic engine
-+            mechanism, which only searches OpenSSL's own store path;
-+            This option points the search path (the `OPENSSL_ENGINES` environment
-+            variable) at the configured libp11 package instead,
-+            which shadows OpenSSL's built-in engine directory rather than extending it.
-+
-+            wpa_supplicant never requests the engines shipped there (afalg,
-+            capi, loader_attic, padlock), so this is normally invisible.
-+            A configuration that nevertheless loads one of them by name
-+            inside this service (e.g. through a custom `OPENSSL_CONF`) can
-+            restore the union of both directories:
-+
-+            ```nix
-+            networking.wireless.pkcs11.package = pkgs.symlinkJoin {
-+              name = "wpa-supplicant-engines";
-+              paths = [ pkgs.libp11 ];
-+              postBuild = "ln -s ''${pkgs.openssl.out}/lib/engines-3/*.so $out/lib/engines/";
-+            };
-+            ```
-+            :::
-+          '';
-+        };
-+
-+        package = mkPackageOption pkgs "libp11" { };
-+      };
-+
-       extraConfig = mkOption {
-         type = types.lines;
-         default = "";
+             ::: {.note}
