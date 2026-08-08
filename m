@@ -1,56 +1,51 @@
-From: "vomba" <vomba@users.noreply.github.com>
+From: "vomba" <hani.harzallah@elastisys.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] code-cursor: 3.14.7 -> 3.15.6
-Date: Sat, 08 Aug 2026 08:02:22 +0000
-Message-ID: <550418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] code-cursor: 3.14.7 -> 3.15.6
+Date: Sat, 08 Aug 2026 08:02:23 +0000
+Message-ID: <550418.patch.0f70227cebab@nixpkgs.nixlore.dev>
+In-Reply-To: <550418@nixpkgs.nixlore.dev>
+References: <550418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550418/commits/0f70227cebabfccdd9f77de7fbc4a5a5d5aef707
 X-GitHub-Login: vomba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `code-cursor` from 3.14.7 to 3.15.6.
-
 https://cursor.com/changelog
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests` (none defined: `tests = { }`).
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/` (`cursor --version` reports `3.15.6`; `spctl --assess` reports accepted / Notarized Developer ID).
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-### nixpkgs-review result (aarch64-darwin)
-2 packages built:
-- code-cursor
-- tests.config-nix-unit
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Cursor (Composer)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550418
-base-commit: fd9d47a04c10e84befb7fb5d9cf9808ca3c7ef9d
+ pkgs/by-name/co/code-cursor/sources.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/co/code-cursor/sources.json b/pkgs/by-name/co/code-cursor/sources.json
+index 74861cfc60c6..d73f65848d69 100644
+--- a/pkgs/by-name/co/code-cursor/sources.json
++++ b/pkgs/by-name/co/code-cursor/sources.json
+@@ -1,18 +1,18 @@
+ {
+-  "version": "3.14.7",
++  "version": "3.15.6",
+   "vscodeVersion": "1.128.0",
+   "sources": {
+     "x86_64-linux": {
+-      "url": "https://downloads.cursor.com/production/a758f2241ca99fecf380180b6cbdbbce0f1f42cf/linux/x64/Cursor-3.14.7-x86_64.AppImage",
+-      "hash": "sha256-+nvthb0R7tvAH9t1cd4BqIrcjq16Sy2VycLWovjB2wg="
++      "url": "https://downloads.cursor.com/production/a1f686545fd0ce8917bbd2449f733551a9bce420/linux/x64/Cursor-3.15.6-x86_64.AppImage",
++      "hash": "sha256-DPwLMxdktKV3UlDk8as2UTPAJlpscRBxcUPWixKtxTQ="
+     },
+     "aarch64-linux": {
+-      "url": "https://downloads.cursor.com/production/a758f2241ca99fecf380180b6cbdbbce0f1f42cf/linux/arm64/Cursor-3.14.7-aarch64.AppImage",
+-      "hash": "sha256-jkZyayWZ/gpHuyCjzI+RePOr4GWt2rJwkCGf4dXC1Yk="
++      "url": "https://downloads.cursor.com/production/a1f686545fd0ce8917bbd2449f733551a9bce420/linux/arm64/Cursor-3.15.6-aarch64.AppImage",
++      "hash": "sha256-XXkl0VsH0LJZArtYPfiMUZPViwfXS8GIOn0kLjA/Zic="
+     },
+     "aarch64-darwin": {
+-      "url": "https://downloads.cursor.com/production/a758f2241ca99fecf380180b6cbdbbce0f1f42cf/darwin/arm64/Cursor-darwin-arm64.dmg",
+-      "hash": "sha256-mn8km5Jxswh2cKUh78tcv3+qpvgPFFffRfe0YjgiWgo="
++      "url": "https://downloads.cursor.com/production/a1f686545fd0ce8917bbd2449f733551a9bce420/darwin/arm64/Cursor-darwin-arm64.dmg",
++      "hash": "sha256-3q70/5DiNcf0wKo7fEvYnkccgnqVRYbaKqzg70S7QKg="
+     }
+   }
+ }
