@@ -1,49 +1,114 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "KristijanZic" <kristijan.zic@10x.engineering>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnsmonitor: init at 1.3.0
-Date: Sat, 08 Aug 2026 06:11:11 +0000
-Message-ID: <550401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnsmonitor: init at 1.3.0
+Date: Sat, 08 Aug 2026 06:11:12 +0000
+Message-ID: <550401.patch.564a9574687f@nixpkgs.nixlore.dev>
+In-Reply-To: <550401@nixpkgs.nixlore.dev>
+References: <550401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550401/commits/564a9574687f680d33e9d7c533248b3bc6c29956
 X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added dnsmonitor at 1.3.0 from https://objective-see.org/products/utilities.html#DNSMonitor
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550401
-base-commit: 971945c53fcfd2ce8b5c95875572f3839ca7aba8
+ pkgs/by-name/dn/dnsmonitor/package.nix | 89 ++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+ create mode 100644 pkgs/by-name/dn/dnsmonitor/package.nix
+
+diff --git a/pkgs/by-name/dn/dnsmonitor/package.nix b/pkgs/by-name/dn/dnsmonitor/package.nix
+new file mode 100644
+index 000000000000..311ba2ca47f8
+--- /dev/null
++++ b/pkgs/by-name/dn/dnsmonitor/package.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++  makeWrapper,
++  nix-update-script,
++  testers,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "dnsmonitor";
++  version = "1.3.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchzip {
++    url = "https://github.com/objective-see/DNSMonitor/releases/download/v${finalAttrs.version}/DNSMonitor_${finalAttrs.version}.zip";
++    hash = "sha256-J77KwIbZXiQfrWCiReU9kKm09z4ivnqjDWL5Y9/KDV8=";
++
++    stripRoot = false;
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications
++    cp -R DNSMonitor.app $out/Applications/
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    mkdir -p $out/bin
++    makeWrapper $out/Applications/DNSMonitor.app/Contents/MacOS/DNSMonitor $out/bin/${finalAttrs.pname}
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++
++    tests = {
++      help = testers.runCommand {
++        name = "dnsmonitor-help-test";
++        buildInputs = [ finalAttrs.finalPackage ];
++        script = ''
++          # Capture both stdout and stderr, and use `|| true` to suppress the 255 exit code
++          # which occurs because of the wrong help exit code imlementation in dnsmonitor
++          # Fix when this is merged: https://github.com/objective-see/DNSMonitor/pull/12
++          output=$(dnsmonitor -h 2>&1 || true)
++
++          echo "$output" | grep -F "DNSMonitor (v${finalAttrs.version})"
++
++          touch $out
++        '';
++      };
++    };
++  };
++
++  meta = {
++    mainProgram = "dnsmonitor";
++    description = "Advanced utility that monitors DNS requests and responses on macOS";
++    longDescription = ''
++      Leveraging Apple Network Extension Framework, this utility monitors DNS requests and responses.
++    '';
++    homepage = "https://objective-see.org/products/utilities.html#DNSMonitor";
++    downloadPage = "https://objective-see.org/products/utilities.html#DNSMonitor";
++    changelog = "https://github.com/objective-see/DNSMonitor/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.darwin;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    identifiers = {
++      cpeParts = {
++        vendor = "objective-see";
++        product = "dnsmonitor";
++        version = finalAttrs.version;
++        target_sw = "macos";
++      };
++      purlParts = {
++        type = "github";
++        namespace = "objective-see";
++        name = "dnsmonitor";
++        version = finalAttrs.version;
++      };
++    };
++    maintainers = with lib.maintainers; [ KristijanZic ];
++  };
++})
