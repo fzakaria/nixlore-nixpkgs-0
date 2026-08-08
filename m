@@ -1,38 +1,15 @@
-From: "Janne Peltola" <git@jannepeltola.net>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] widelands: add explicit libx11 dependency for Wayland compatibility
-Date: Sat, 08 Aug 2026 19:39:28 +0000
-Message-ID: <550575.patch.26eaaf936884@nixpkgs.nixlore.dev>
-In-Reply-To: <550575@nixpkgs.nixlore.dev>
-References: <550575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] privatebin: 2.0.5 -> 2.0.6
+Date: Sat, 08 Aug 2026 19:41:18 +0000
+Message-ID: <550569.merged.1786218078@nixpkgs.nixlore.dev>
+In-Reply-To: <550569@nixpkgs.nixlore.dev>
+References: <550569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550575/commits/26eaaf936884a429b2cf7fb3a58ebc15e514e4d1
-X-GitHub-Login: jannepeltola
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550569
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/widelands/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/wi/widelands/package.nix b/pkgs/by-name/wi/widelands/package.nix
-index 9a09fd84a19e..ccc9bc3bb6f1 100644
---- a/pkgs/by-name/wi/widelands/package.nix
-+++ b/pkgs/by-name/wi/widelands/package.nix
-@@ -26,6 +26,7 @@
-   libsm,
-   libice,
-   libxext,
-+  libx11,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -79,6 +80,7 @@ stdenv.mkDerivation rec {
-     asio
-     libsm # XXX: these should be propagated by SDL2?
-     libice
-+    libx11
-   ]
-   ++ lib.optional stdenv.hostPlatform.isLinux libxext;
- 
+Merged into release-26.05 as 54afd836edde98bf7ad3377bc9961a80c91e7724.
