@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebridge: 2.2.1 -> 2.3.0
-Date: Sat, 08 Aug 2026 14:11:06 +0000
-Message-ID: <550496.patch.1e7aaaddb0f2@nixpkgs.nixlore.dev>
-In-Reply-To: <550496@nixpkgs.nixlore.dev>
-References: <550496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dashscope: 1.25.9 -> 1.26.6
+Date: Sat, 08 Aug 2026 14:15:47 +0000
+Message-ID: <550380.rc3740837438@nixpkgs.nixlore.dev>
+In-Reply-To: <550380.rc3739970271@nixpkgs.nixlore.dev>
+References: <550380@nixpkgs.nixlore.dev> <550380.rc3739970271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550496/commits/1e7aaaddb0f2d9663c4ac8d50d21840188077325
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550380#discussion_r3740837438
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/homebridge/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/dashscope/default.nix b/pkgs/development/python-modules/dashscope/default.nix
+> @@ -11,21 +11,29 @@
+> [...]
+> +  httpx-sse,
+>    # Test
+>    pytestCheckHook,
+> +  pytest-asyncio,
+> +  pydantic,
+> +  tenacity,
+> +  pyyaml,
+>    tiktoken,
 
-diff --git a/pkgs/by-name/ho/homebridge/package.nix b/pkgs/by-name/ho/homebridge/package.nix
-index 5e8a0af4aaba..52e08f565f3a 100644
---- a/pkgs/by-name/ho/homebridge/package.nix
-+++ b/pkgs/by-name/ho/homebridge/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "homebridge";
--  version = "2.2.1";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "homebridge";
-     repo = "homebridge";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Vqs4zhhBt6Be/bzu5XX9PJxGqkvEeQjUymoFlL2adcQ=";
-+    hash = "sha256-Vj868PCGTuigDuxybVsgjD82ehEXQmq9tJO9ZN7FMho=";
-   };
- 
--  npmDepsHash = "sha256-yswPaaTVsb/OnBi+q1Gtlz+1PLUFaMJ+2RCWB+yJZ4k=";
-+  npmDepsHash = "sha256-OEuBTBgcmFzMaH8iEWKogg4O7HXUJlWaT6iAs9n6WcQ=";
- 
-   meta = {
-     description = "Lightweight emulator of iOS HomeKit API";
+I wanted something like
+
+https://github.com/NixOS/nixpkgs/blob/c91b889e791b154bacad1478a68e4419016c62c8/pkgs/development/python-modules/pygls/1.nix#L40-L42
+
+but `tokenizer = [tiktoken];`
+
+and append to nativeCheckInputs.
