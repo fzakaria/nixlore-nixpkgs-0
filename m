@@ -1,50 +1,64 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stalwart_0_15.webadmin: fixes wasm-bindgen deplicate exports
-Date: Sat, 08 Aug 2026 07:27:15 +0000
-Message-ID: <550413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stalwart_0_15.webadmin: fixes wasm-bindgen deplicate exports
+Date: Sat, 08 Aug 2026 07:27:16 +0000
+Message-ID: <550413.patch.bb15a89db098@nixpkgs.nixlore.dev>
+In-Reply-To: <550413@nixpkgs.nixlore.dev>
+References: <550413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550413/commits/bb15a89db0981008ec4186dcb9531696cce07491
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-stalwart webadmin fails to build as described in https://github.com/NixOS/nixpkgs/issues/549417 , this PR pulls in the upstream fix and patches wasm-bindgen for the version we need.
-
-It should fix the issue described.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550413
-base-commit: e880e8034ea4411ac97eb7a5e5b3bdc8f2882373
+ pkgs/by-name/st/stalwart_0_15/webadmin.nix | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/st/stalwart_0_15/webadmin.nix b/pkgs/by-name/st/stalwart_0_15/webadmin.nix
+index 9d0210bd3bbc..f6c3cbee6a93 100644
+--- a/pkgs/by-name/st/stalwart_0_15/webadmin.nix
++++ b/pkgs/by-name/st/stalwart_0_15/webadmin.nix
+@@ -3,6 +3,7 @@
+   rustPlatform,
+   stalwart_0_15,
+   fetchFromGitHub,
++  fetchpatch,
+   trunk,
+   tailwindcss_3,
+   fetchNpmDeps,
+@@ -15,6 +16,24 @@
+   zip,
+ }:
+ 
++let
++
++  # apply upstream fix https://github.com/wasm-bindgen/wasm-bindgen/pull/4380,
++  # as we cannot change the wasm-bindgen version, as it's pinned to 0.2.93.
++  wasmBindgenCliPatched =
++    let
++      wasmBindgenCliDedupExportsPatch = fetchpatch {
++        url = "https://github.com/wasm-bindgen/wasm-bindgen/commit/b375e974cf30a203f1ea7f6320ad32759c5cb9e6.patch";
++        relative = "crates/cli-support";
++        hash = "sha256-pejDKqNbtlpLLqNcdpwgxDSxsGxyv5V8/QeK+OCY3qw=";
++      };
++    in
++    wasm-bindgen-cli_0_2_93.overrideAttrs (old: {
++      postPatch = (old.postPatch or "") + ''
++        patch -p1 -d "$cargoDepsCopy"/*/wasm-bindgen-cli-support-* < ${wasmBindgenCliDedupExportsPatch}
++      '';
++    });
++in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "webadmin";
+   version = "0.1.37";
+@@ -46,7 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     tailwindcss_3
+     trunk
+     # needs to match with wasm-bindgen version in upstreams Cargo.lock
+-    wasm-bindgen-cli_0_2_93
++    wasmBindgenCliPatched
+ 
+     zip
+   ];
