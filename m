@@ -1,15 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "DiaxuDev" <DiaxuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mistral-vibe: 2.23.3 -> 2.24.0
-Date: Sat, 08 Aug 2026 10:02:03 +0000
-Message-ID: <549949.merged.1786183323@nixpkgs.nixlore.dev>
-In-Reply-To: <549949@nixpkgs.nixlore.dev>
-References: <549949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lambdock: init at 0.6.7
+Date: Sat, 08 Aug 2026 11:07:45 +0000
+Message-ID: <549891.rc3740552003@nixpkgs.nixlore.dev>
+In-Reply-To: <549891.patch.848512a845cc@nixpkgs.nixlore.dev>
+References: <549891@nixpkgs.nixlore.dev> <549891.patch.848512a845cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549949
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549891#discussion_r3740552003
+X-GitHub-Login: DiaxuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21f9eb6aa11219a8c21dbfcaa5b06d826a39009b.
+> diff --git a/pkgs/by-name/la/lambdock/package.nix b/pkgs/by-name/la/lambdock/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromCodeberg {
+> +    owner = "jjba23";
+> +    repo = "lambdock";
+> +    rev = "v${finalAttrs.version}";
+
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
+Using `tag` instead of `rev` when dealing with tags is preferred.
