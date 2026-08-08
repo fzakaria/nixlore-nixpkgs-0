@@ -1,15 +1,19 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rke2: update all packages
-Date: Sat, 08 Aug 2026 20:06:18 +0000
-Message-ID: <550125.merged.1786219578@nixpkgs.nixlore.dev>
-In-Reply-To: <550125@nixpkgs.nixlore.dev>
-References: <550125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifont: build from src
+Date: Sat, 08 Aug 2026 20:10:20 +0000
+Message-ID: <550059.r4889618969@nixpkgs.nixlore.dev>
+In-Reply-To: <550059@nixpkgs.nixlore.dev>
+References: <550059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550125
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550059#pullrequestreview-4889618969
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29d563f76af9a44ab1eea931c43afd62899196fb.
+Approved.
+
+Thank you, diff also LGTM
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
