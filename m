@@ -1,42 +1,76 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] python3Packages.django-ninja: 1.6.2 -> 1.7.1
-Date: Sat, 08 Aug 2026 22:40:05 +0000
-Message-ID: <550626.patch.dcaf625d88e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] python3Packages.djangorestframework: 3.17.1 -> 3.18.1
+Date: Sat, 08 Aug 2026 22:40:06 +0000
+Message-ID: <550626.patch.ec860401bb61@nixpkgs.nixlore.dev>
 In-Reply-To: <550626@nixpkgs.nixlore.dev>
 References: <550626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550626/commits/dcaf625d88e133c47bb78d646e020e7fa2291f61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550626/commits/ec860401bb61acfece186cfcbd6c8aad2acdf980
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vitalik/django-ninja/releases/tag/v1.6.3
-https://github.com/vitalik/django-ninja/releases/tag/v1.7.0
-https://github.com/vitalik/django-ninja/releases/tag/v1.7.1
+https://github.com/encode/django-rest-framework/releases/tag/3.18.0
+https://github.com/encode/django-rest-framework/releases/tag/3.18.1
 ---
- pkgs/development/python-modules/django-ninja/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/djangorestframework/default.nix   | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-ninja/default.nix b/pkgs/development/python-modules/django-ninja/default.nix
-index 54c1be0159ff..13caa6338943 100644
---- a/pkgs/development/python-modules/django-ninja/default.nix
-+++ b/pkgs/development/python-modules/django-ninja/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/djangorestframework/default.nix b/pkgs/development/python-modules/djangorestframework/default.nix
+index b915ae89d2f9..32cc7104d79c 100644
+--- a/pkgs/development/python-modules/djangorestframework/default.nix
++++ b/pkgs/development/python-modules/djangorestframework/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
  
- buildPythonPackage rec {
-   pname = "django-ninja";
--  version = "1.6.2";
-+  version = "1.7.1";
+   # build-system
+   setuptools,
+@@ -20,6 +19,7 @@
+   pyyaml,
+ 
+   # tests
++  dj-database-url,
+   pytestCheckHook,
+   pytest-django,
+   pytz,
+@@ -27,14 +27,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "djangorestframework";
+-  version = "3.17.1";
++  version = "3.18.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "vitalik";
-     repo = "django-ninja";
-     tag = "v${version}";
--    hash = "sha256-nnGIhNGnK7q0nbw7EYJP+xCeS1uiuTrhQxf49dA+Sc8=";
-+    hash = "sha256-/KsFq6LgaRMxMHmWO5vuzeVZTsmnERTbuS2ne4jc6eA=";
+     owner = "encode";
+     repo = "django-rest-framework";
+     tag = finalAttrs.version;
+-    hash = "sha256-hDAtICtVFeEXRgR5Shb0IdVlLkpf/TBDWw+2cOLJTfw=";
++    hash = "sha256-ZOzGJOIyN6X7NxplIDUeII87IlsXViNLPeW7f4/vIfY=";
    };
  
-   build-system = [ flit-core ];
+   build-system = [ setuptools ];
+@@ -56,17 +56,13 @@ buildPythonPackage (finalAttrs: {
+   };
+ 
+   nativeCheckInputs = [
++    dj-database-url
+     pytest-django
+     pytestCheckHook
+     pytz
+   ]
+   ++ finalAttrs.passthru.optional-dependencies.complete;
+ 
+-  disabledTests = [
+-    # https://github.com/encode/django-rest-framework/issues/9422
+-    "test_urlpatterns"
+-  ];
+-
+   pythonImportsCheck = [ "rest_framework" ];
+ 
+   meta = {
