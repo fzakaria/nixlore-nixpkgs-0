@@ -1,135 +1,30 @@
-From: "wyspr" <wyspr@wyspr.xyz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fish: add functions to fish module
-Date: Sat, 08 Aug 2026 19:54:56 +0000
-Message-ID: <550580.patch.3332411a5b88@nixpkgs.nixlore.dev>
-In-Reply-To: <550580@nixpkgs.nixlore.dev>
-References: <550580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paratest: 7.23.1 -> 7.24.0
+Date: Sat, 08 Aug 2026 19:56:07 +0000
+Message-ID: <550564.c5227849120@nixpkgs.nixlore.dev>
+In-Reply-To: <550564@nixpkgs.nixlore.dev>
+References: <550564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550580/commits/3332411a5b88b90817f4231f7ef61bedfa7aef0b
-X-GitHub-Login: preprocessor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550564#issuecomment-5227849120
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/fish.nix | 85 +++++++++++++++++++++++++++++++++
- 1 file changed, 85 insertions(+)
+@patka-123 wants to merge this PR.
 
-diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-index 734d19bdc92d..f551ccb6e191 100644
---- a/nixos/modules/programs/fish.nix
-+++ b/nixos/modules/programs/fish.nix
-@@ -19,6 +19,21 @@ let
-     )
-   );
- 
-+  fishFunctions = lib.mapAttrs' (
-+    name: value: {
-+      name = "fish/functions/${name}.fish";
-+      value.source =
-+        let
-+          body = if lib.isPath value then lib.readFile value else value;
-+        in
-+        indentFishFile "${name}.fish" ''
-+          function ${name}
-+            ${lib.strings.removeSuffix "\n" body}
-+          end
-+        '';
-+    }
-+  );
-+
-   envShellInit = pkgs.writeText "shellInit" cfge.shellInit;
-   envLoginShellInit = pkgs.writeText "loginShellInit" cfge.loginShellInit;
-   envInteractiveShellInit = pkgs.writeText "interactiveShellInit" cfge.interactiveShellInit;
-@@ -131,6 +146,58 @@ in
-         type = with lib.types; attrsOf (nullOr (either str path));
-       };
- 
-+      shellFunctions = lib.mkOption {
-+        description = ''
-+          A set of fish functions, with the attribute name being the function name. Function names cannot be reserved
-+          words or have spaces. These are elements of fish syntax or builtin commands which are essential for the
-+          operations of the shell.
-+
-+          See the documentation for [fish functions](https://fishshell.com/docs/current/cmds/function.html) for further information.
-+        '';
-+        example = {
-+          ll.body = "ls -l $argv";
-+          mcd = {
-+            modifiers = {
-+              description = "Create a directory and set CWD";
-+            };
-+            body = ''
-+              command mkdir $argv
-+              if test $status = 0
-+                switch $argv[(count $argv)]
-+                  case '-*'
-+
-+                  case '*'
-+                    cd $argv[(count $argv)]
-+                    return
-+                end
-+              end
-+            '';
-+          };
-+        };
-+        type = lib.types.attrsOf (
-+          lib.types.submodule {
-+            options = {
-+              body = lib.mkOption {
-+                type = lib.types.str;
-+                description = ''
-+                  The function body. You may provide a path or a string containing the fish function body.
-+                '';
-+              };
-+
-+              modifiers = lib.mkOption {
-+                type = lib.types.attrsOf lib.types.anything;
-+                default = { };
-+                defaultText = "input for 'lib.cli.toCommandLine'";
-+                description = ''
-+                  Modifiers to be applied to the function. This is a string, concatenated with a space after the function nane
-+                '';
-+              };
-+            };
-+
-+          }
-+        );
-+      };
-+
-       shellInit = lib.mkOption {
-         default = "";
-         description = ''
-@@ -223,6 +290,9 @@ in
- 
-             ${cfg.shellInit}
- 
-+            # Add the search path for global fish functions
-+            set fish_function_path /etc/fish/functions/ $fish_function_path
-+
-             # and leave a note so we don't source this config section again from
-             # this very shell (children will source the general config anew)
-             set -g __fish_nixos_general_config_sourced 1
-@@ -259,6 +329,21 @@ in
-         '';
-       }
- 
-+      {
-+        etc = lib.mapAttrs' (name: value: {
-+          name = "fish/functions/${name}.fish";
-+          value.source =
-+            let
-+              modifiers = lib.cli.toCommandLineShellGNU { } value.modifiers;
-+            in
-+            indentFishFile "${name}.fish" ''
-+              function ${name} ${modifiers}
-+                ${lib.trim value.body}
-+              end
-+            '';
-+        }) cfg.shellFunctions;
-+      }
-+
-       (lib.mkIf cfg.generateCompletions {
-         etc."fish/generated_completions".source =
-           let
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
