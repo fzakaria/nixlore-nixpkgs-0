@@ -1,54 +1,48 @@
-From: "wsk2007" <wangshengkai2007@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osu-lazer: fix SDL3 runtime dependency
-Date: Sat, 08 Aug 2026 13:29:10 +0000
-Message-ID: <550482.patch.36ccc939deca@nixpkgs.nixlore.dev>
-In-Reply-To: <550482@nixpkgs.nixlore.dev>
-References: <550482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/github-script: fix types for context
+Date: Sat, 08 Aug 2026 13:30:59 +0000
+Message-ID: <550483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550482/commits/36ccc939deca82890ad5408ca3f76e0d245b62c6
-X-GitHub-Login: wsk2007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550483
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-osu-lazer now uses SDL3 by default on Linux, since version
-2026.511.0, but the nixpkgs package still only provides the
-old SDL2 compatibility layer, causing startup to fail.
 
-This commit adds SDL3 as a runtime dependency as well as
-replaces the bundled libSDL3.so with the nixpkgs-provided
-one, while keeping SDL2 compatibility, as upstream still
-keeps it.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/os/osu-lazer/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-index 1163fb1319cf..d73706dfc66c 100644
---- a/pkgs/by-name/os/osu-lazer/package.nix
-+++ b/pkgs/by-name/os/osu-lazer/package.nix
-@@ -10,6 +10,7 @@
-   ffmpeg,
-   alsa-lib,
-   SDL2,
-+  sdl3,
-   lttng-ust,
-   numactl,
-   libglvnd,
-@@ -46,6 +47,7 @@ buildDotnetModule rec {
-     ffmpeg
-     alsa-lib
-     SDL2
-+    sdl3
-     lttng-ust
-     numactl
- 
-@@ -79,6 +81,7 @@ buildDotnetModule rec {
-     done
- 
-     ln -sft $out/lib/${pname} ${SDL2}/lib/libSDL2${stdenvNoCC.hostPlatform.extensions.sharedLibrary}
-+    ln -sft $out/lib/${pname} ${sdl3}/lib/libSDL3${stdenvNoCC.hostPlatform.extensions.sharedLibrary}
- 
-     runHook postFixup
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/550483
+base-commit: f0325147af4b2e6973ca34fc254fdd3c4c13d5d0
