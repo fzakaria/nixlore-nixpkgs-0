@@ -1,48 +1,15 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.gpxpy: use finalAttrs, __structuredAttrs
-Date: Sat, 08 Aug 2026 17:45:34 +0000
-Message-ID: <550539.patch.a75a152f5799@nixpkgs.nixlore.dev>
-In-Reply-To: <550539@nixpkgs.nixlore.dev>
-References: <550539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddccontrol-db: 20260729 -> 20260731
+Date: Sat, 08 Aug 2026 17:46:14 +0000
+Message-ID: <550336.merged.1786211174@nixpkgs.nixlore.dev>
+In-Reply-To: <550336@nixpkgs.nixlore.dev>
+References: <550336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550539/commits/a75a152f5799632039db24c3ae2e7c1f6391086c
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550336
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gpxpy/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gpxpy/default.nix b/pkgs/development/python-modules/gpxpy/default.nix
-index a5a1cd374ae4..9dadc39692bb 100644
---- a/pkgs/development/python-modules/gpxpy/default.nix
-+++ b/pkgs/development/python-modules/gpxpy/default.nix
-@@ -7,16 +7,17 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "gpxpy";
-   version = "1.6.2";
- 
-+  __structuredAttrs = true;
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tkrajina";
-     repo = "gpxpy";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-s65k0u4LIwHX9RJMJIYMkNS4/Z0wstzqYVPAjydo2iI=";
-   };
- 
-@@ -34,4 +35,4 @@ buildPythonPackage rec {
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ sikmir ];
-   };
--}
-+})
+Merged into master as ebfcff76e6e4461a76b17a75495b2f87ecbd475e.
