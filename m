@@ -1,37 +1,41 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] gnome-maps: 50.2 -> 50.3
-Date: Sat, 08 Aug 2026 19:06:22 +0000
-Message-ID: <550562.patch.bf330246df56@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] gnome-shell: 50.3 -> 50.4
+Date: Sat, 08 Aug 2026 19:06:23 +0000
+Message-ID: <550562.patch.99853d1a585e@nixpkgs.nixlore.dev>
 In-Reply-To: <550562@nixpkgs.nixlore.dev>
 References: <550562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550562/commits/bf330246df564f6656676cca358b19087156989c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550562/commits/99853d1a585e300e65ecf22c7f9c3321fa1ca363
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/50.2...50.3
+https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/50.3...50.4
 ---
- pkgs/by-name/gn/gnome-maps/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-shell/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
-index 75beca5a9989..9471f41ecf3b 100644
---- a/pkgs/by-name/gn/gnome-maps/package.nix
-+++ b/pkgs/by-name/gn/gnome-maps/package.nix
-@@ -31,11 +31,11 @@
- 
+diff --git a/pkgs/by-name/gn/gnome-shell/package.nix b/pkgs/by-name/gn/gnome-shell/package.nix
+index e36efbddbeb0..e67904047465 100644
+--- a/pkgs/by-name/gn/gnome-shell/package.nix
++++ b/pkgs/by-name/gn/gnome-shell/package.nix
+@@ -73,7 +73,7 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-maps";
--  version = "50.2";
-+  version = "50.3";
+   pname = "gnome-shell";
+-  version = "50.3";
++  version = "50.4";
+ 
+   outputs = [
+     "out"
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-maps/${lib.versions.major finalAttrs.version}/gnome-maps-${finalAttrs.version}.tar.xz";
--    hash = "sha256-KKRGfR7J/jjrf4YmdMGZ6IQIbiXkwLDYDrUEVoICzr8=";
-+    hash = "sha256-CJyo4Vq9cqyD2zhs7xnOveBe74t26qyBkGpLBTVUTiw=";
+     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major finalAttrs.version}/gnome-shell-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-RQRYxEom0lqbhCiOErkAXUxcRGSM/Gt5C+GaBd5/FzU=";
++    hash = "sha256-xTGTlTnbMWpBrvI2cDcKvRMw0yVPhLyw+fTa5dbjYs8=";
    };
  
-   doCheck = !stdenv.hostPlatform.isDarwin;
+   patches = [
