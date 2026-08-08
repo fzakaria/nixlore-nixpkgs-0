@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/comfyui: add declarative custom node support; comfyui-custom-nodes.comfyui-crystools: init at 1.26.0
-Date: Sat, 08 Aug 2026 17:59:35 +0000
-Message-ID: <550095.rc3741259636@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2026 17:59:55 +0000
+Message-ID: <550095.rc3741260256@nixpkgs.nixlore.dev>
 In-Reply-To: <550095.patch.9bcc344d14dd@nixpkgs.nixlore.dev>
 References: <550095@nixpkgs.nixlore.dev> <550095.patch.9bcc344d14dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095#discussion_r3741259636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095#discussion_r3741260256
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,20 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/comfyui.nix b/nixos/tests/comfyui.nix
 > @@ -0,0 +1,134 @@
 > [...]
-> +  # Fake model: local derivation via a file:// URL (must not fetchurl a real large model in CI).
-> +  fakeModel = pkgs.runCommand "fake-model" { } ''
-> +    mkdir -p $out
-> +    echo "fake checkpoint" > $out/fake-checkpoint.safetensors
-> +  '';
-> +  fakeModelUrl = "file://${fakeModel}/fake-checkpoint.safetensors";
-> +  fakeModelHash = builtins.convertHash {
-> +    hash = "sha256:${builtins.hashFile "sha256" "${fakeModel}/fake-checkpoint.safetensors"}";
+> +    version = "0.0.1";
+> +    src = pkgs.runCommand "fake-node-src" { } ''
+> +            mkdir -p $out/js
+> +            cat > $out/__init__.py <<EOF
+> +      NODE_CLASS_MAPPINGS = {}
+> +      WEB_DIRECTORY = "js"
+> +      EOF
+> +            echo "console.log('fake')" > $out/js/fake.js
 
-That is doing IFD which is forbidden.
+```suggestion
+      mkdir -p $out/js
+      cat > $out/__init__.py <<EOF
+      NODE_CLASS_MAPPINGS = {}
+      WEB_DIRECTORY = "js"
+      EOF
+      echo "console.log('fake')" > $out/js/fake.js
+```
