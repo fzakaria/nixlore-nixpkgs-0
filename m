@@ -1,58 +1,53 @@
-From: "Neubulae" <neubulaeko@outlook.com>
+From: "vomba" <vomba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regreet: 0.4.0 -> 0.5.0
-Date: Sat, 08 Aug 2026 09:10:20 +0000
-Message-ID: <550432.patch.bcdd77b00f2e@nixpkgs.nixlore.dev>
-In-Reply-To: <550432@nixpkgs.nixlore.dev>
-References: <550432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubie: 0.26.1 -> 0.28.0
+Date: Sat, 08 Aug 2026 09:11:12 +0000
+Message-ID: <550433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550432/commits/bcdd77b00f2ef9d77b3ad03f62baa591e294c41b
-X-GitHub-Login: Neubulae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550433
+X-GitHub-Login: vomba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regreet/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+kubie: 0.26.1 -> 0.28.0
 
-diff --git a/pkgs/by-name/re/regreet/package.nix b/pkgs/by-name/re/regreet/package.nix
-index 81aad79e092d..15ece70589e0 100644
---- a/pkgs/by-name/re/regreet/package.nix
-+++ b/pkgs/by-name/re/regreet/package.nix
-@@ -11,23 +11,22 @@
-   gtk4,
-   pango,
-   librsvg,
-+  libseccomp,
-   nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "regreet";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "rharish101";
-     repo = "ReGreet";
-     rev = finalAttrs.version;
--    hash = "sha256-WLngdmv5qrHaJ5P2mN/KO3YijwWOs1wKSliaAf3okvs=";
-+    hash = "sha256-fJZqEcsqorTJA5qFhJ8wcNZKAC3q/KKFFIEZlrnkGHQ=";
-   };
- 
--  cargoHash = "sha256-Jt8vGJzCYtpIPWxHHIc4x8zwjTF9tiM4YbBy9o9pxX4=";
--
--  buildFeatures = [ "gtk4_8" ];
-+  cargoHash = "sha256-vWZ5lF5VKAPJTamvU/EavMHZsp4Gu2JvH4kbAvOqWTY=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -43,6 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     gst_all_1.gst-plugins-base
-     pango
-     librsvg
-+    libseccomp
-   ];
- 
-   passthru.updateScript = nix-update-script { };
+https://github.com/kubie-org/kubie/releases/tag/v0.28.0
+
+Supersedes #502462 (stale auto-update still points at `sbstp/kubie`; master uses `kubie-org/kubie`).
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550433
+base-commit: fd9d47a04c10e84befb7fb5d9cf9808ca3c7ef9d
