@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gforth: 0.7.9_20260715 -> 0.7.9_20260729
-Date: Sat, 08 Aug 2026 15:42:03 +0000
-Message-ID: <546663.closed.1786203723@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2026 15:42:06 +0000
+Message-ID: <546663.reopened.1786203726@nixpkgs.nixlore.dev>
 In-Reply-To: <546663@nixpkgs.nixlore.dev>
 References: <546663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
