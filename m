@@ -1,54 +1,37 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] kdePackages.kdenlive: add darwin support
-Date: Sat, 08 Aug 2026 20:22:17 +0000
-Message-ID: <550592@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] kde: filter out dependencies not available on build platform
+Date: Sat, 08 Aug 2026 20:22:18 +0000
+Message-ID: <550592.patch.b794ef3f9fff@nixpkgs.nixlore.dev>
+In-Reply-To: <550592@nixpkgs.nixlore.dev>
+References: <550592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550592/commits/b794ef3f9fffbd253063129ca51f3b15458b580a
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds `kdenlive` darwin support.
-I made `mkKdeDerivation` default to darwin for kde framework packages specifically and excluded the few that don't want to work on darwin.
-
-- [ ] Rebase once staging PR gets merged
-
-Continues on from https://github.com/NixOS/nixpkgs/pull/548684
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550592
-base-commit: bd36a8f00974b25290a06eade1b39cdadd907ae6
+ pkgs/kde/lib/mk-kde-derivation.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/kde/lib/mk-kde-derivation.nix b/pkgs/kde/lib/mk-kde-derivation.nix
+index 6635b6cf9dc0..13f3603a3b0d 100644
+--- a/pkgs/kde/lib/mk-kde-derivation.nix
++++ b/pkgs/kde/lib/mk-kde-derivation.nix
+@@ -79,10 +79,13 @@ in
+ let
+   depNames = dependencies.${pname} or [ ];
+   filteredDepNames = builtins.filter (dep: !(builtins.elem dep excludeDependencies)) depNames;
++  availableDepNames = builtins.filter (
++    dep: lib.meta.availableOn stdenv.hostPlatform self.${dep}
++  ) filteredDepNames;
+ 
+   # FIXME(later): this is wrong for cross, some of these things really need to go into nativeBuildInputs,
+   # but cross is currently very broken anyway, so we can figure this out later.
+-  deps = map (dep: self.${dep}) filteredDepNames;
++  deps = map (dep: self.${dep}) availableDepNames;
+ 
+   traceDuplicateDeps =
+     attrName: attrValue:
