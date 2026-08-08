@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] sub-store-frontend: 2.29.8 -> 2.29.10
-Date: Sat, 08 Aug 2026 18:33:58 +0000
-Message-ID: <550551.merged.1786214038@nixpkgs.nixlore.dev>
-In-Reply-To: <550551@nixpkgs.nixlore.dev>
-References: <550551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arena: drop
+Date: Sat, 08 Aug 2026 18:35:03 +0000
+Message-ID: <550546.rc3741323027@nixpkgs.nixlore.dev>
+In-Reply-To: <550546.patch.84a8896bed64@nixpkgs.nixlore.dev>
+References: <550546@nixpkgs.nixlore.dev> <550546.patch.84a8896bed64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550551
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550546#discussion_r3741323027
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1a77148231ba679e94676c82a8b2bfcada4028c6.
+> diff --git a/pkgs/by-name/ar/arena/package.nix b/pkgs/by-name/ar/arena/package.nix
+> @@ -1,98 +0,0 @@
+> [...]
+> -
+> -in
+> -stdenv.mkDerivation rec {
+> -  pname = "arena";
+> -  version = "3.10-beta";
+> -
+> -  src = fetchurl {
+> -    url = "http://www.playwitharena.de/downloads/arenalinux_64bit_${
+
+http only in 2026. horrifying.
