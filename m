@@ -1,28 +1,21 @@
-From: "vinnybod" <vinnybod@users.noreply.github.com>
+From: "pmarreck" <pmarreck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] empire-compiler: 0.4.3 -> 2.0.0
-Date: Sat, 08 Aug 2026 17:53:45 +0000
-Message-ID: <539461.c5227373085@nixpkgs.nixlore.dev>
-In-Reply-To: <539461@nixpkgs.nixlore.dev>
-References: <539461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compiler-rt: fix MinGW atomic runtime bootstrap
+Date: Sat, 08 Aug 2026 22:00:22 +0000
+Message-ID: <539430.c5228396601@nixpkgs.nixlore.dev>
+In-Reply-To: <539430@nixpkgs.nixlore.dev>
+References: <539430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539461#issuecomment-5227373085
-X-GitHub-Login: vinnybod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539430#issuecomment-5228396601
+X-GitHub-Login: pmarreck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks—you were right. Omitting the DSO globally was not safe because separate PE modules could otherwise have separate lock tables.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I’ve reworked and force-pushed the patch so the exception is limited to `compiler-rt-no-libc`. The bootstrap stage keeps atomics in `builtins.a` without pthreads; the final MinGW runtime restores the shared atomic DLL, uses compiler-rt’s libc-independent locks, and excludes the atomic routines from `builtins.a`.
 
-Command: `nixpkgs-review pr 539461`
-Commit: `c84a84df25c4b8d87c2da491923ac718c38dcab1`
+On x86_64-linux I rebuilt both `pkgsCross.ucrtAarch64.llvmPackages.compiler-rt` and `pkgsCross.ucrtAarch64.stdenv.cc`. I also linked a non-lock-free atomic operation with plain `-latomic`; the resulting ARM64 PE imports `__atomic_load` from `libclang_rt.atomic_dynamic-aarch64.dll`.
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- empire-compiler
-- tests.config-nix-unit
+I had intended to run it on my own Windows-on-ARM VM, but that VM is currently inoperative while I troubleshoot it. @greg-hellings, if your offer still stands, I’d appreciate using your ARM64 Windows machine for a runtime test—ideally including an EXE/DLL cross-module stress test—before I take the PR out of draft. I can provide a self-contained test bundle.
