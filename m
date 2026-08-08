@@ -1,27 +1,29 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nccl4py: init at 0.3.0
-Date: Sat, 08 Aug 2026 10:00:43 +0000
-Message-ID: <550442.rc3740463247@nixpkgs.nixlore.dev>
-In-Reply-To: <550442.rc3740451865@nixpkgs.nixlore.dev>
-References: <550442@nixpkgs.nixlore.dev> <550442.rc3740451865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.11.18 -> 0.12.1
+Date: Sat, 08 Aug 2026 10:04:50 +0000
+Message-ID: <550339.rc3740468787@nixpkgs.nixlore.dev>
+In-Reply-To: <550339.patch.c73737246ed9@nixpkgs.nixlore.dev>
+References: <550339@nixpkgs.nixlore.dev> <550339.patch.c73737246ed9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550442#discussion_r3740463247
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550339#discussion_r3740468787
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nccl4py/default.nix b/pkgs/development/python-modules/nccl4py/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +
-> +  env = {
-> +    CUDA_HOME = symlinkJoin {
-> +      # `${sourceRoot}/setup.py` insists on reading only from
-> +      # $CUDA_HOME/include
-> +      name = "cuda-redist";
-> +      paths = [ (lib.getInclude cudaPackages.cuda_cudart) ];
-> +    };
+> diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
 
-Applied.
+You also need to add the following snippet for the build to work:
+
+```patch
+  postPatch = ''
+    substituteInPlace src-tauri/tauri.conf.json \
++     --replace-fail \
++       '"beforeBuildCommand": "pnpm build && pnpm upload-sourcemaps"' \
++       '"beforeBuildCommand": "pnpm build"' \
+      --replace-fail '"createUpdaterArtifacts": true' '"createUpdaterArtifacts": false' \
+      --replace-fail '"Readest"' '"readest"'
+```
+
+We don't need to `upload-sourcemaps`.
