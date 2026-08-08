@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beziers: fix pythonImportsCheck, use finalAttrs, tag
-Date: Sat, 08 Aug 2026 23:09:14 +0000
-Message-ID: <550631.c5228641240@nixpkgs.nixlore.dev>
-In-Reply-To: <550631@nixpkgs.nixlore.dev>
-References: <550631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nipap-cli: remove explicit pythonImportsCheckHook
+Date: Sat, 08 Aug 2026 23:11:55 +0000
+Message-ID: <550629.merged.1786230715@nixpkgs.nixlore.dev>
+In-Reply-To: <550629@nixpkgs.nixlore.dev>
+References: <550629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550631#issuecomment-5228641240
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550629
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SFrijters there seems to be a bunch of them arround. Wanna make a tracking?
+Merged into master as 289b60907d9633832ff3491388434a423fe7ff74.
