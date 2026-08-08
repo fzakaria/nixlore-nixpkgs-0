@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beziers: fix pythonImportsCheck, use finalAttrs, tag
-Date: Sat, 08 Aug 2026 23:24:43 +0000
-Message-ID: <550631.c5228696198@nixpkgs.nixlore.dev>
-In-Reply-To: <550631@nixpkgs.nixlore.dev>
-References: <550631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fica: fix
+Date: Sat, 08 Aug 2026 23:29:00 +0000
+Message-ID: <550636.merged.1786231740@nixpkgs.nixlore.dev>
+In-Reply-To: <550636@nixpkgs.nixlore.dev>
+References: <550636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550631#issuecomment-5228696198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550636
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about the one that uses `toPythonModule`?
+Merged into master as 12b9b0b920cf3704c3bf74cbd6d60ba4b91d7c83.
