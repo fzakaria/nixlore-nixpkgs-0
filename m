@@ -1,17 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport staging-26.05] various pkgs: drop setuptools dependency, pin setuptools_80; jenkins-job-builder: 6.4.4 -> 6.5.0
-Date: Sat, 08 Aug 2026 19:19:28 +0000
-Message-ID: <550563.c5227706797@nixpkgs.nixlore.dev>
-In-Reply-To: <550563@nixpkgs.nixlore.dev>
-References: <550563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] privatebin: 2.0.5 -> 2.0.6
+Date: Sat, 08 Aug 2026 19:21:56 +0000
+Message-ID: <550569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550563#issuecomment-5227706797
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550569
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "setuptools_80" at /nix/store/2x67pfam82r0fay54364k7phvs2wkdmv-source/pkgs/development/python-modules/jenkins-job-builder/default.nix:13'
+Bot-based backport to `release-26.05`, triggered by a label in #550549.
 
-setuptools_80 is only a thing in the master branch, not release-26.05.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550569
+base-commit: 0efbe38d70288c9f5a8e96b9731c34d30f6b608c
