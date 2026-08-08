@@ -1,27 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Sat, 08 Aug 2026 05:51:11 +0000
-Message-ID: <547171.rc3740118614@nixpkgs.nixlore.dev>
-In-Reply-To: <547171.rc3739129685@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev> <547171.rc3739129685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: 1.16.5 -> 1.17.2
+Date: Sat, 08 Aug 2026 17:13:14 +0000
+Message-ID: <547201.c5227199351@nixpkgs.nixlore.dev>
+In-Reply-To: <547201@nixpkgs.nixlore.dev>
+References: <547201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r3740118614
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547201#issuecomment-5227199351
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/config.py b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/config.py
-> @@ -0,0 +1,156 @@
-> [...]
-> +            type=json["type"],
-> +        )
-> +
-> +
-> +@dataclass
-> +class VarsGeneratorBackend:
-> +    name: str
-> +    get: Optional[str]
-
-yes, a write only backend is theoretically possible with this, if the value is never used as a dependency in another generator.
+1.17.3 was announced to make some minor rule changes, so I'll mark this as a draft until that comes out.
