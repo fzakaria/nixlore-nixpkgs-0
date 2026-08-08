@@ -1,15 +1,17 @@
-From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim-unwrapped-2_2: drop pcre
-Date: Fri, 07 Aug 2026 18:59:47 +0000
-Message-ID: <525960.c5220948888@nixpkgs.nixlore.dev>
-In-Reply-To: <525960@nixpkgs.nixlore.dev>
-References: <525960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super: fix license
+Date: Sat, 08 Aug 2026 23:40:07 +0000
+Message-ID: <525727.r4890082948@nixpkgs.nixlore.dev>
+In-Reply-To: <525727@nixpkgs.nixlore.dev>
+References: <525727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525960#issuecomment-5220948888
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525727#pullrequestreview-4890082948
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant are you still working on this? I can take over and push the changes I mentioned above in a new PR (see https://github.com/NixOS/nixpkgs/compare/master...daylinmorgan:nixpkgs:nim-unwrapped/drop-pcre) and follow up on the tracking issue to ping the relevant maintainers for the 5 nim packages that will be effected by this change.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
