@@ -1,23 +1,31 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: use libayatana-appindicator and expose it at runtime
-Date: Sat, 08 Aug 2026 15:38:44 +0000
-Message-ID: <549863.rc3740981551@nixpkgs.nixlore.dev>
-In-Reply-To: <549863.rc3740966016@nixpkgs.nixlore.dev>
-References: <549863@nixpkgs.nixlore.dev> <549863.rc3740966016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.miraie-ac: 1.1.1 -> 1.1.2
+Date: Sat, 08 Aug 2026 15:56:13 +0000
+Message-ID: <549837.c5226877421@nixpkgs.nixlore.dev>
+In-Reply-To: <549837@nixpkgs.nixlore.dev>
+References: <549837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549863#discussion_r3740981551
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549837#issuecomment-5226877421
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
-> @@ -93,7 +93,7 @@ python3Packages.buildPythonApplication {
->      flac
->      game-music-emu
->      gtk3
-> -    libappindicator
-> +    libayatana-appindicator
+## `nixpkgs-review` result
 
-I'll run `nixpkgs-review` and approve once that comes in, since that'll catch any build issues.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549837`
+Commit: `49c6c4d5da0a4f4ccdb081695a3d0a883ab82204`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-custom-components.miraie
+- python313Packages.miraie-ac
+- python313Packages.miraie-ac.dist
+- python314Packages.miraie-ac
+- python314Packages.miraie-ac.dist
