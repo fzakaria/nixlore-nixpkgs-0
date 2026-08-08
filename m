@@ -1,33 +1,31 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] koboldcpp: actually pass list to lib.optionals
-Date: Sat, 08 Aug 2026 02:12:17 +0000
-Message-ID: <550369.patch.963ec198f5dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] libudev-zero: actually pass list to lib.optionals
+Date: Sat, 08 Aug 2026 02:12:18 +0000
+Message-ID: <550369.patch.f2178cee82f9@nixpkgs.nixlore.dev>
 In-Reply-To: <550369@nixpkgs.nixlore.dev>
 References: <550369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550369/commits/963ec198f5dcfc2e6e72c0de25e0bf8aceb4b5ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550369/commits/f2178cee82f998f4ba8a4777d77abbd2b3a1e29f
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ko/koboldcpp/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/libudev-zero/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index f5a24951c1fd..c12777e78f8b 100644
---- a/pkgs/by-name/ko/koboldcpp/package.nix
-+++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -91,7 +91,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     (makeBool "LLAMA_CLBLAST" clblastSupport)
-     (makeBool "LLAMA_VULKAN" vulkanSupport)
-     (makeBool "LLAMA_METAL" metalSupport)
--    (lib.optionals cublasSupport "CUDA_DOCKER_ARCH=${builtins.head cudaArches}")
-+  ]
-+  ++ lib.optionals cublasSupport [
-+    "CUDA_DOCKER_ARCH=${builtins.head cudaArches}"
-   ];
+diff --git a/pkgs/by-name/li/libudev-zero/package.nix b/pkgs/by-name/li/libudev-zero/package.nix
+index 9c42647ef9a4..e10e42702b40 100644
+--- a/pkgs/by-name/li/libudev-zero/package.nix
++++ b/pkgs/by-name/li/libudev-zero/package.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # non-install target that builds everything anyway.
+   dontBuild = true;
  
-   installPhase = ''
+-  installTargets = lib.optionals stdenv.hostPlatform.isStatic "install-static";
++  installTargets = lib.optionals stdenv.hostPlatform.isStatic [ "install-static" ];
+ 
+   passthru.tests = {
+     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
