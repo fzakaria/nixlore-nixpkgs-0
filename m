@@ -1,40 +1,30 @@
 From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/21] kdePackages.kio: add darwin support
-Date: Sat, 08 Aug 2026 20:22:27 +0000
-Message-ID: <550592.patch.3941dea5658d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/21] kdePackages.kirigami: clean up
+Date: Sat, 08 Aug 2026 20:22:28 +0000
+Message-ID: <550592.patch.a44f0ab98a98@nixpkgs.nixlore.dev>
 In-Reply-To: <550592@nixpkgs.nixlore.dev>
 References: <550592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550592/commits/3941dea5658d6f623e3cf9243779716c43e07d39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550592/commits/a44f0ab98a9891cc3bd1758cb2d16a92f6f70341
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/kde/frameworks/kio/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/kde/frameworks/kirigami/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/kde/frameworks/kio/default.nix b/pkgs/kde/frameworks/kio/default.nix
-index f2ee6fb684e3..49bcd3b83462 100644
---- a/pkgs/kde/frameworks/kio/default.nix
-+++ b/pkgs/kde/frameworks/kio/default.nix
-@@ -5,6 +5,8 @@
-   kauth,
-   acl,
-   attr,
-+  lib,
-+  stdenv,
+diff --git a/pkgs/kde/frameworks/kirigami/default.nix b/pkgs/kde/frameworks/kirigami/default.nix
+index 34528456ab94..9fc691c6d116 100644
+--- a/pkgs/kde/frameworks/kirigami/default.nix
++++ b/pkgs/kde/frameworks/kirigami/default.nix
+@@ -6,7 +6,6 @@
+   qtdeclarative,
+   qt5compat,
+   qqc2-desktop-style,
+-  fetchpatch,
  }:
- mkKdeDerivation {
-   pname = "kio";
-@@ -18,6 +20,8 @@ mkKdeDerivation {
-     qt5compat
-     qttools
-     kauth
-+  ]
-+  ++ lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
-     acl
-     attr
-   ];
+ # Kirigami has a runtime dependency on qqc2-desktop-style,
+ # which has a build time dependency on Kirigami.
