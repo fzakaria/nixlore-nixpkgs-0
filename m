@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-rules-dat: 202607272255 -> 202608052252
-Date: Sat, 08 Aug 2026 16:46:06 +0000
-Message-ID: <549930.merged.1786207566@nixpkgs.nixlore.dev>
-In-Reply-To: <549930@nixpkgs.nixlore.dev>
-References: <549930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.lists.findFirstIndex: reimplement without indexing
+Date: Sat, 08 Aug 2026 17:45:30 +0000
+Message-ID: <550034.merged.1786211130@nixpkgs.nixlore.dev>
+In-Reply-To: <550034@nixpkgs.nixlore.dev>
+References: <550034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549930
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550034
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ce729bfdcb49154c8272cf3f76170c653499041.
+Merged into master as 7edf1e43caf3e0ccb96658d637e9dc4592b8a547.
