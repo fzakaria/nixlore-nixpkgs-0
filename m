@@ -1,22 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unittestCheckHook: make discover optional
-Date: Sat, 08 Aug 2026 15:49:02 +0000
-Message-ID: <550521.r4889113050@nixpkgs.nixlore.dev>
-In-Reply-To: <550521@nixpkgs.nixlore.dev>
-References: <550521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/seerr: use lib.mkStateRevisionOption"
+Date: Sat, 08 Aug 2026 15:50:42 +0000
+Message-ID: <550519.merged.1786204242@nixpkgs.nixlore.dev>
+In-Reply-To: <550519@nixpkgs.nixlore.dev>
+References: <550519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550521#pullrequestreview-4889113050
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550519
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 51 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto f0325147af4b2e6973ca34fc254fdd3c4c13d5d0 a4bc05f767be24703ac84308a22ae05540b3bf4a
-  git push --force-with-lease
-  ```
+Merged into master as acba8c82a4a0ceb57171680df8af3eed40bb8a52.
