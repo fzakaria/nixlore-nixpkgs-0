@@ -1,95 +1,49 @@
-From: "Rachit Kumar Verma" <rachitverma1122@gmail.com>
+From: "egorchakov" <egorchakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] eilmeldung: init at 1.7.2
-Date: Sat, 08 Aug 2026 19:29:24 +0000
-Message-ID: <550571.patch.d241d4632b68@nixpkgs.nixlore.dev>
-In-Reply-To: <550571@nixpkgs.nixlore.dev>
-References: <550571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rerun: add map_view feature
+Date: Sat, 08 Aug 2026 19:32:07 +0000
+Message-ID: <550572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550571/commits/d241d4632b6876e1591051397708f1f020982246
-X-GitHub-Login: rachitvrma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550572
+X-GitHub-Login: egorchakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-christo-auer confirmed willingness to co-maintain here:
-https://github.com/christo-auer/eilmeldung/issues/288#issuecomment-5226599702
+fix https://github.com/NixOS/nixpkgs/issues/415432
 
-Assisted-by: Claude (Claude Sonnet 5, Anthropic)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ei/eilmeldung/package.nix | 66 ++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/ei/eilmeldung/package.nix
-
-diff --git a/pkgs/by-name/ei/eilmeldung/package.nix b/pkgs/by-name/ei/eilmeldung/package.nix
-new file mode 100644
-index 000000000000..0ea1a2a1f359
---- /dev/null
-+++ b/pkgs/by-name/ei/eilmeldung/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  cmake,
-+  perl,
-+  openssl,
-+  libxml2,
-+  sqlite,
-+  glib,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "eilmeldung";
-+  version = "1.7.2";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "christo-auer";
-+    repo = "eilmeldung";
-+    tag = finalAttrs.version;
-+    hash = "sha256-QCGtuf1XSLpWr72GYUsz20JllWHNJ7Q4cAtNTywi4JM=";
-+  };
-+
-+  cargoHash = "sha256-8ICcVeL/wFcrWbdmvu3HVHVsts9541ZkBtxDamLjcok=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    cmake
-+    perl
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+    libxml2
-+    sqlite
-+  ];
-+
-+  BINDGEN_EXTRA_CLANG_ARGS = lib.concatStringsSep " " [
-+    "-I${lib.getDev glib}/include/glib-2.0"
-+    "-I${lib.getLib glib}/lib/glib-2.0/include/"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    description = "Feature-rich TUI RSS reader based on the news-flash library";
-+    homepage = "https://github.com/christo-auer/eilmeldung";
-+    changelog = "https://github.com/christo-auer/eilmeldung/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      christo-auer
-+      rachitvrma
-+    ];
-+    mainProgram = "eilmeldung";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/550572
+base-commit: cc5c81d15abb1ed9f7798a78b3007a9df88c3c0c
