@@ -1,30 +1,66 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compose2nix: 0.3.3 -> 0.3.4
-Date: Sat, 08 Aug 2026 11:48:31 +0000
-Message-ID: <550406.c5225967771@nixpkgs.nixlore.dev>
-In-Reply-To: <550406@nixpkgs.nixlore.dev>
-References: <550406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mediawiki-langcodes: 0.2.24 -> 0.2.25
+Date: Sat, 08 Aug 2026 11:49:31 +0000
+Message-ID: <550460.c5225971062@nixpkgs.nixlore.dev>
+In-Reply-To: <550460@nixpkgs.nixlore.dev>
+References: <550460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550406#issuecomment-5225967771
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550460#issuecomment-5225971062
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aksiksi wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: aksiksi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aksiksi is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 550460`
+Commit: [`d38cbcf3caa7e948d64beaa00fdb9fa51e8ee464`](https://github.com/NixOS/nixpkgs/commit/d38cbcf3caa7e948d64beaa00fdb9fa51e8ee464) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d38cbcf3caa7e948d64beaa00fdb9fa51e8ee464..pull/550460/head))
+Merge: [`c6bfd30a67d6b2760050611c0760270f9c8b0449`](https://github.com/NixOS/nixpkgs/commit/c6bfd30a67d6b2760050611c0760270f9c8b0449)
+
+Logs: https://github.com/theobori/nixpkgs-review-gha/actions/runs/31255629936/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.mediawiki-langcodes
+- python313Packages.wikitextprocessor
+- python313Packages.wiktextract
+- python314Packages.mediawiki-langcodes
+- python314Packages.wikitextprocessor
+- python314Packages.wiktextract
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.mediawiki-langcodes
+- python313Packages.wikitextprocessor
+- python313Packages.wiktextract
+- python314Packages.mediawiki-langcodes
+- python314Packages.wikitextprocessor
+- python314Packages.wiktextract
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.mediawiki-langcodes
+- python313Packages.wikitextprocessor
+- python313Packages.wiktextract
+- python314Packages.mediawiki-langcodes
+- python314Packages.wikitextprocessor
+- python314Packages.wiktextract
+- tests.config-nix-unit
