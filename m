@@ -1,17 +1,46 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gnome: 50.2 -> 50.3
-Date: Sat, 08 Aug 2026 18:37:59 +0000
-Message-ID: <543345.c5227544750@nixpkgs.nixlore.dev>
-In-Reply-To: <543345@nixpkgs.nixlore.dev>
-References: <543345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mopidy: 3.4.2 -> 4.0.5
+Date: Sat, 08 Aug 2026 18:46:31 +0000
+Message-ID: <543550.c5227576902@nixpkgs.nixlore.dev>
+In-Reply-To: <543550@nixpkgs.nixlore.dev>
+References: <543550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543345#issuecomment-5227544750
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543550#issuecomment-5227576902
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've prepared and tested a GNOME 50.4 branch: https://github.com/thunze/nixpkgs/tree/gnome-50.4
+## `nixpkgs-review` result
 
-@ the committers in @NixOS/gnome: We need at least a committer approval to land this PR (50.3). I'd suggest we get GNOME 50.3 landed first, then I open a new PR with the GNOME 50.4 changes for everyone to test (because the 50.3 PR already has approvals), but I'd also be fine with pushing the GNOME 50.4 changes to this PR. Whatever you prefer.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 543550`
+Commit: `7c93fe3ba7d337c147e8867649ae747c988a6316`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- mopidy-bandcamp (mopidyPackages.mopidy-bandcamp)
+- mopidy-iris (mopidyPackages.mopidy-iris)
+- mopidy-jellyfin (mopidyPackages.mopidy-jellyfin)
+- mopidy-listenbrainz (mopidyPackages.mopidy-listenbrainz)
+- mopidy-local (mopidyPackages.mopidy-local)
+- mopidy-mopify (mopidyPackages.mopidy-mopify)
+- mopidy-mpd (mopidyPackages.mopidy-mpd)
+- mopidy-mpris (mopidyPackages.mopidy-mpris)
+- mopidy-muse (mopidyPackages.mopidy-muse)
+- mopidy-musicbox-webclient (mopidyPackages.mopidy-musicbox-webclient)
+- mopidy-notify (mopidyPackages.mopidy-notify)
+- mopidy-podcast (mopidyPackages.mopidy-podcast)
+- mopidy-scrobbler (mopidyPackages.mopidy-scrobbler)
+- mopidy-somafm (mopidyPackages.mopidy-somafm)
+- mopidy-soundcloud (mopidyPackages.mopidy-soundcloud)
+- mopidy-spotify (mopidyPackages.mopidy-spotify)
+- mopidy-subidy (mopidyPackages.mopidy-subidy)
+- mopidy-tunein (mopidyPackages.mopidy-tunein)
+- mopidy-youtube (mopidyPackages.mopidy-youtube)
+- tests.config-nix-unit
