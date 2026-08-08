@@ -1,60 +1,239 @@
-From: "vomba" <vomba@users.noreply.github.com>
+From: "vomba" <hani.harzallah@elastisys.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] kubernetes-helmPlugins: add helm-secrets-getter and post-renderer
-Date: Sat, 08 Aug 2026 09:19:20 +0000
-Message-ID: <550436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] kubernetes-helmPlugins: add helm-secrets-getter and post-renderer
+Date: Sat, 08 Aug 2026 09:19:21 +0000
+Message-ID: <550436.patch.057c6a6bc0b1@nixpkgs.nixlore.dev>
+In-Reply-To: <550436@nixpkgs.nixlore.dev>
+References: <550436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550436/commits/057c6a6bc0b1f91b7980fa4779f7331ae71726e7
 X-GitHub-Login: vomba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Helm 4 getter and post-renderer plugins for helm-secrets, and update all three plugins to 4.7.9.
-
-Helm 4 requires separate plugins for CLI, getter (`secrets://`), and post-renderer (`--evaluate-templates`) capabilities. #542211 restored the CLI only; this PR packages the remaining two plugins.
-
-- https://github.com/jkroepke/helm-secrets/releases/tag/v4.7.9
-- https://github.com/jkroepke/helm-secrets/wiki/Installation#helm-4
-
-The published commit history is preserved; the refresh was also tested against current `master`. Version 4.7.8 fixes detection of Helm versions without a `v` prefix; 4.7.9 fixes reuse of imported GPG keys in nested getters.
-
-Related: #536239
-Overlaps: #531207 (version-only update to 4.7.8). That PR does not package the getter or post-renderer. If this PR lands first, its version bump supersedes #531207; if the bot update lands first, this PR can be rebased to preserve the additional plugins.
-
-## Verification of the 4.7.9 refresh
-
-On x86_64-linux with Helm 4.2.3 on the exact published branch, and Helm 4.3.0 when applied to current `master`:
-
-- Built `kubernetes-helmPlugins.helm-secrets`, `helm-secrets-getter`, and `helm-secrets-post-renderer`.
-- Built and passed `kubernetes-helmPlugins.helm-secrets-post-renderer.passthru.tests.evaluate-templates`.
-- Live CLI smoke checks passed: `helm secrets --version` reports 4.7.9; all three plugins load; `helm template -f secrets://...` decrypts age-encrypted SOPS values; `secrets+age-import://...` works; `helm secrets template` decrypts encrypted values; `helm secrets --evaluate-templates template` resolves the fixture's vals expression to `hunter2`.
-- Smoke checks used an isolated temporary HOME, a throwaway age key, and synthetic values, without cluster access or user credentials.
-- `nixfmt --check` passed for all four changed Nix files.
-- `nix-build doc --no-out-link` passed with the release note.
-- All three plugins and the existing post-renderer test evaluated successfully for aarch64-linux and aarch64-darwin; these were evaluation checks, not builds.
-
-The refresh has not been built on Darwin. Earlier evidence for 4.7.7 is not claimed as a 4.7.9 build.
-
-## Automation disclosure
-
-This refresh, verification orchestration, and PR summary were assisted by omp using OpenAI GPT-6.1-sol (`openai-codex/gpt-6.1-sol`). Verification used Nix builds, the existing package test, nixfmt, and a temporary Python subprocess smoke harness invoking Helm, SOPS, and age. New commits include `Assisted-by:` trailers. This PR is kept as a draft pending human review of the refreshed contribution under the Nixpkgs automation/AI policy.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests.
-  - [x] Package tests at `passthru.tests`.
-  - [ ] Tests in `lib/tests` or `pkgs/test` for functions and core functionality.
-- [ ] Ran `nixpkgs-review` on this refresh.
-- [x] Tested basic CLI functionality.
-- [x] Added a Nixpkgs release note explaining the additional Helm 4 plugins.
-- [x] Human review of the refreshed contribution and automation disclosure before marking ready for merge.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550436
-base-commit: fd9d47a04c10e84befb7fb5d9cf9808ca3c7ef9d
+ .../cluster/helm/plugins/default.nix          |  4 ++
+ .../helm/plugins/helm-secrets-getter.nix      | 67 +++++++++++++++++++
+ .../plugins/helm-secrets-post-renderer.nix    | 67 +++++++++++++++++++
+ .../cluster/helm/plugins/helm-secrets.nix     | 22 +++---
+ 4 files changed, 149 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/applications/networking/cluster/helm/plugins/helm-secrets-getter.nix
+ create mode 100644 pkgs/applications/networking/cluster/helm/plugins/helm-secrets-post-renderer.nix
+
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/default.nix b/pkgs/applications/networking/cluster/helm/plugins/default.nix
+index ebb1f42cedcf..363a835daf30 100644
+--- a/pkgs/applications/networking/cluster/helm/plugins/default.nix
++++ b/pkgs/applications/networking/cluster/helm/plugins/default.nix
+@@ -15,6 +15,10 @@
+ 
+   helm-secrets = callPackage ./helm-secrets.nix { };
+ 
++  helm-secrets-getter = callPackage ./helm-secrets-getter.nix { };
++
++  helm-secrets-post-renderer = callPackage ./helm-secrets-post-renderer.nix { };
++
+   helm-schema = callPackage ./helm-schema.nix { };
+ 
+   helm-unittest = callPackage ./helm-unittest.nix { };
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-getter.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-getter.nix
+new file mode 100644
+index 000000000000..1bb49a93b378
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-getter.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  makeWrapper,
++  coreutils,
++  findutils,
++  getopt,
++  gnugrep,
++  gnused,
++  sops,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "helm-secrets-getter";
++  version = "4.7.7";
++
++  src = fetchFromGitHub {
++    owner = "jkroepke";
++    repo = "helm-secrets";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-TfVKrSkr5kAwGZ6HR6m6sX3VN9LEPQYvjshYpD+R6XI=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [
++    getopt
++    sops
++  ];
++
++  # NOTE: helm-secrets is comprised of shell scripts.
++  dontBuild = true;
++
++  # NOTE: Fix version string in the Helm 4 getter plugin manifest.
++  postPatch = ''
++    sed -i 's/^version:.*/version: "${finalAttrs.version}"/' plugins/helm-secrets-getter/plugin.yaml
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -dm755 $out/${finalAttrs.pname} $out/${finalAttrs.pname}/scripts
++    install -m644 -Dt $out/${finalAttrs.pname} plugins/helm-secrets-getter/plugin.yaml
++    cp -rL scripts/* $out/${finalAttrs.pname}/scripts
++    wrapProgram $out/${finalAttrs.pname}/scripts/run.sh \
++        --prefix PATH : ${
++          lib.makeBinPath [
++            coreutils
++            findutils
++            getopt
++            gnugrep
++            gnused
++            sops
++          ]
++        }
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Helm secrets getter plugin for secrets:// protocol support";
++    homepage = "https://github.com/jkroepke/helm-secrets";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ yurrriq ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-post-renderer.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-post-renderer.nix
+new file mode 100644
+index 000000000000..23b50e6af2af
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-post-renderer.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  makeWrapper,
++  coreutils,
++  findutils,
++  getopt,
++  gnugrep,
++  gnused,
++  sops,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "helm-secrets-post-renderer";
++  version = "4.7.7";
++
++  src = fetchFromGitHub {
++    owner = "jkroepke";
++    repo = "helm-secrets";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-TfVKrSkr5kAwGZ6HR6m6sX3VN9LEPQYvjshYpD+R6XI=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [
++    getopt
++    sops
++  ];
++
++  # NOTE: helm-secrets is comprised of shell scripts.
++  dontBuild = true;
++
++  # NOTE: Fix version string in the Helm 4 post-renderer plugin manifest.
++  postPatch = ''
++    sed -i 's/^version:.*/version: "${finalAttrs.version}"/' plugins/helm-secrets-post-renderer/plugin.yaml
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -dm755 $out/${finalAttrs.pname} $out/${finalAttrs.pname}/scripts
++    install -m644 -Dt $out/${finalAttrs.pname} plugins/helm-secrets-post-renderer/plugin.yaml
++    cp -rL scripts/* $out/${finalAttrs.pname}/scripts
++    wrapProgram $out/${finalAttrs.pname}/scripts/run.sh \
++        --prefix PATH : ${
++          lib.makeBinPath [
++            coreutils
++            findutils
++            getopt
++            gnugrep
++            gnused
++            sops
++          ]
++        }
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Helm secrets post-renderer plugin for evaluate-templates support";
++    homepage = "https://github.com/jkroepke/helm-secrets";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ yurrriq ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
+index 7b23822646e0..0a72cad9277f 100644
+--- a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
++++ b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
+@@ -11,15 +11,15 @@
+   sops,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "helm-secrets";
+-  version = "4.7.6";
++  version = "4.7.7";
+ 
+   src = fetchFromGitHub {
+     owner = "jkroepke";
+     repo = "helm-secrets";
+-    rev = "v${version}";
+-    hash = "sha256-gCsXnZCvQqc5PIQGheOdzZ1YSUNDhbMvJIROMGA65Jg=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-TfVKrSkr5kAwGZ6HR6m6sX3VN9LEPQYvjshYpD+R6XI=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -31,18 +31,18 @@ stdenv.mkDerivation rec {
+   # NOTE: helm-secrets is comprised of shell scripts.
+   dontBuild = true;
+ 
+-  # NOTE: Fix version string
++  # NOTE: Fix version string in the Helm 4 CLI plugin manifest.
+   postPatch = ''
+-    sed -i 's/^version:.*/version: "${version}"/' plugin.yaml
++    sed -i 's/^version:.*/version: "${finalAttrs.version}"/' plugins/helm-secrets-cli/plugin.yaml
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -dm755 $out/helm-secrets $out/helm-secrets/scripts
+-    install -m644 -Dt $out/helm-secrets plugins/helm-secrets-cli/plugin.yaml
+-    cp -r plugins/helm-secrets-cli/scripts/* $out/helm-secrets/scripts
+-    wrapProgram $out/helm-secrets/scripts/run.sh \
++    install -dm755 $out/${finalAttrs.pname} $out/${finalAttrs.pname}/scripts
++    install -m644 -Dt $out/${finalAttrs.pname} plugins/helm-secrets-cli/plugin.yaml
++    cp -rL scripts/* $out/${finalAttrs.pname}/scripts
++    wrapProgram $out/${finalAttrs.pname}/scripts/run.sh \
+         --prefix PATH : ${
+           lib.makeBinPath [
+             coreutils
+@@ -64,4 +64,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ yurrriq ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
