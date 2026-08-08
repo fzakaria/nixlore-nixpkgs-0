@@ -1,15 +1,15 @@
-From: "MarkRijckenberg" <MarkRijckenberg@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] hwall: init at 1.0.5
-Date: Sat, 08 Aug 2026 12:50:30 +0000
-Message-ID: <550241.closed.1786193430@nixpkgs.nixlore.dev>
-In-Reply-To: <550241@nixpkgs.nixlore.dev>
-References: <550241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: 1.25.2 -> 1.26.0
+Date: Sat, 08 Aug 2026 12:51:39 +0000
+Message-ID: <550102.merged.1786193499@nixpkgs.nixlore.dev>
+In-Reply-To: <550102@nixpkgs.nixlore.dev>
+References: <550102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550241
-X-GitHub-Login: MarkRijckenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550102
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 321417e6358699be29dd772a28524766c4bddb7e.
