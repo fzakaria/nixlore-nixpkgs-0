@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enzyme: 0.0.289 -> 0.0.290
-Date: Sat, 08 Aug 2026 21:56:44 +0000
-Message-ID: <550600.c5228383916@nixpkgs.nixlore.dev>
-In-Reply-To: <550600@nixpkgs.nixlore.dev>
-References: <550600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] kdePackages.kdenlive: add darwin support
+Date: Sat, 08 Aug 2026 21:57:11 +0000
+Message-ID: <550592.rc3741753461@nixpkgs.nixlore.dev>
+In-Reply-To: <550592@nixpkgs.nixlore.dev>
+References: <550592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550600#issuecomment-5228383916
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550592#discussion_r3741753461
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@activexray wants to merge this PR.
+> diff --git a/pkgs/kde/frameworks/knotifyconfig/default.nix b/pkgs/kde/frameworks/knotifyconfig/default.nix
+> @@ -1,9 +1,12 @@
+> [...]
+>    mkKdeDerivation,
+>    libcanberra,
+> +  lib,
+>  }:
+>  mkKdeDerivation {
+>    pname = "knotifyconfig";
+>  
+>    extraBuildInputs = [ libcanberra ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: activexray is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: activexray is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+So libcanberra is fine here but not in knotifications? Why?
