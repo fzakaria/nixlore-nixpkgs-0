@@ -1,45 +1,58 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.testtools: Drop setuptools dependency
-Date: Sat, 08 Aug 2026 19:08:04 +0000
-Message-ID: <550563.patch.9ccc57d2fc08@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] jenkins-job-builder: 6.4.4 -> 6.5.0
+Date: Sat, 08 Aug 2026 19:08:05 +0000
+Message-ID: <550563.patch.8e80630300cd@nixpkgs.nixlore.dev>
 In-Reply-To: <550563@nixpkgs.nixlore.dev>
 References: <550563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550563/commits/9ccc57d2fc08c41b293a3b019b8196c122a6d0b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550563/commits/8e80630300cd1ea6eb541c1a74db24aa1de916a5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setuptools isn't used, so drop it.
-
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
-(cherry picked from commit b8c70d6f18afa014d22ec98ef7ca34f13ef677eb)
+(cherry picked from commit 96a11d00505a49b5a328651bdd41c26e6187f8af)
 ---
- pkgs/development/python-modules/testtools/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ .../python-modules/jenkins-job-builder/default.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/testtools/default.nix b/pkgs/development/python-modules/testtools/default.nix
-index e1c2cfc6e0bf..3f98a8814778 100644
---- a/pkgs/development/python-modules/testtools/default.nix
-+++ b/pkgs/development/python-modules/testtools/default.nix
-@@ -7,9 +7,6 @@
-   # build-system
-   hatchling,
-   hatch-vcs,
--
--  # dependencies
+diff --git a/pkgs/development/python-modules/jenkins-job-builder/default.nix b/pkgs/development/python-modules/jenkins-job-builder/default.nix
+index 83e64b65474b..ef3de8c5dee7 100644
+--- a/pkgs/development/python-modules/jenkins-job-builder/default.nix
++++ b/pkgs/development/python-modules/jenkins-job-builder/default.nix
+@@ -10,7 +10,7 @@
+   six,
+   stevedore,
+   pytestCheckHook,
 -  setuptools,
- }:
++  setuptools_80,
+   testtools,
+   pytest-mock,
+   nixosTests,
+@@ -18,21 +18,21 @@
  
- buildPythonPackage rec {
-@@ -29,8 +26,6 @@ buildPythonPackage rec {
+ buildPythonPackage (finalAttrs: {
+   pname = "jenkins-job-builder";
+-  version = "6.4.4";
++  version = "6.5.0";
+   pyproject = true;
  
-   pythonRemoveDeps = [ "fixtures" ];
+   # forge at opendev.org does not provide release tarballs
+   src = fetchPypi {
+     pname = "jenkins_job_builder";
+     inherit (finalAttrs) version;
+-    hash = "sha256-7PpCDpe3KLRpt+R/Nu+qxdDxLKWVqTiCPK3j+nNaum8=";
++    hash = "sha256-9E3tWR9olpAZrloh/dxsIztz2PJJfRJrPUzMvpuLFJ0=";
+   };
  
--  propagatedBuildInputs = lib.optionals (pythonAtLeast "3.12") [ setuptools ];
--
-   # testscenarios has a circular dependency on testtools
-   doCheck = false;
+   postPatch = ''
+     export HOME=$(mktemp -d)
+   '';
  
+-  build-system = [ setuptools ];
++  build-system = [ setuptools_80 ];
+ 
+   dependencies = [
+     pbr
