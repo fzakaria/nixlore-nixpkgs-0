@@ -1,15 +1,28 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] sub-store-frontend: 2.29.8 -> 2.29.10
-Date: Sat, 08 Aug 2026 18:24:56 +0000
-Message-ID: <550551.c5227493802@nixpkgs.nixlore.dev>
-In-Reply-To: <550551@nixpkgs.nixlore.dev>
-References: <550551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl-ep: init at 2.30.7-1
+Date: Sat, 08 Aug 2026 18:26:09 +0000
+Message-ID: <550538.c5227498259@nixpkgs.nixlore.dev>
+In-Reply-To: <550538@nixpkgs.nixlore.dev>
+References: <550538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550551#issuecomment-5227493802
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550538#issuecomment-5227498259
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550538 --extra-nixpkgs-config '{ cudaSupport = true; allowBroken = true; allowUnfree = true; }'`
+Commit: `921cd533e53761a3b07e7bd4a4103b4d0dc6c357`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cudaPackages.nccl-ep
+- tests.config-nix-unit
