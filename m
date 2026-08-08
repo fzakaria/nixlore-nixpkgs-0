@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apt: 3.3.1 -> 3.3.2
-Date: Sat, 08 Aug 2026 19:22:03 +0000
-Message-ID: <550570.patch.438e555b4f15@nixpkgs.nixlore.dev>
-In-Reply-To: <550570@nixpkgs.nixlore.dev>
-References: <550570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textualeffects: use finalAttrs pattern
+Date: Sat, 08 Aug 2026 19:22:04 +0000
+Message-ID: <550567.c5227716326@nixpkgs.nixlore.dev>
+In-Reply-To: <550567@nixpkgs.nixlore.dev>
+References: <550567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550570/commits/438e555b4f15dc945f104bed1629cc7005faacce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550567#issuecomment-5227716326
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/apt/package.nix b/pkgs/by-name/ap/apt/package.nix
-index 670b90d7d8ff..bc990b9987e9 100644
---- a/pkgs/by-name/ap/apt/package.nix
-+++ b/pkgs/by-name/ap/apt/package.nix
-@@ -35,14 +35,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "apt";
--  version = "3.3.1";
-+  version = "3.3.2";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "apt-team";
-     repo = "apt";
-     rev = finalAttrs.version;
--    hash = "sha256-93DR4MfKuJ4sF1BHCZyyR04v+WIoEMBW+GvLy7OhuWk=";
-+    hash = "sha256-hHdoKLCliZw40Ai/TciVHrkEaFFAa8YTy2NDdV9k6ws=";
-   };
- 
-   # cycle detection; lib can't be split
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 550567`
+Commit: [`f271183536ff5714bcc33cd271908247bdae77f2`](https://github.com/NixOS/nixpkgs/commit/f271183536ff5714bcc33cd271908247bdae77f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f271183536ff5714bcc33cd271908247bdae77f2..pull/550567/head))
+Merge: [`d925552f5a9220e13543c3bfbacda59c27dd72bb`](https://github.com/NixOS/nixpkgs/commit/d925552f5a9220e13543c3bfbacda59c27dd72bb)
+
+Triggered by @gaelj (8884632)
+Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/31273987604/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- tests.config-nix-unit
