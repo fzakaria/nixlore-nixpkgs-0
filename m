@@ -1,47 +1,40 @@
-From: "71rd" <71rd@users.noreply.github.com>
+From: "git@71rd.net" <git@71rd.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.zbar: fix and rename from python3Packages.python-zbar
-Date: Sat, 08 Aug 2026 00:19:38 +0000
-Message-ID: <550350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.python-zbar: fix build failure
+Date: Sat, 08 Aug 2026 00:19:39 +0000
+Message-ID: <550350.patch.275eed837a96@nixpkgs.nixlore.dev>
+In-Reply-To: <550350@nixpkgs.nixlore.dev>
+References: <550350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550350/commits/275eed837a96f71fe462ca47a606b0ae9b1bf673
 X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rename of zbar, as update of setuptools to version 83 broke python-zbar complaining about mismatch in metadata.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550350
-base-commit: f8aa263599de06518ab04b059c467c9fa124c65c
+ pkgs/development/python-modules/python-zbar/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/python-zbar/default.nix b/pkgs/development/python-modules/python-zbar/default.nix
+index b77cffd6820a..ae3b713ae203 100644
+--- a/pkgs/development/python-modules/python-zbar/default.nix
++++ b/pkgs/development/python-modules/python-zbar/default.nix
+@@ -9,7 +9,7 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "python-zbar";
++  pname = "zbar";
+   version = "0.23.93";
+   pyproject = true;
+ 
+@@ -22,6 +22,8 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     cd python
++    substituteInPlace ./setup.py \
++      --replace-fail "version = '0.22.2'" "version = '0.23.93'"
+   '';
+ 
+   build-system = [ setuptools ];
