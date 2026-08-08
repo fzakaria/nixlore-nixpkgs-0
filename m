@@ -1,21 +1,27 @@
 From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stash: 0.29.1 -> 0.31.1
-Date: Sat, 08 Aug 2026 07:59:04 +0000
-Message-ID: <510274.r4840826280@nixpkgs.nixlore.dev>
-In-Reply-To: <510274@nixpkgs.nixlore.dev>
-References: <510274@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2026 08:08:02 +0000
+Message-ID: <510274.rc3740309024@nixpkgs.nixlore.dev>
+In-Reply-To: <510274.rc3142149187@nixpkgs.nixlore.dev>
+References: <510274@nixpkgs.nixlore.dev> <510274.rc3142149187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510274#pullrequestreview-4840826280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510274#discussion_r3740309024
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for sticking with this across three attempts, and sorry for the volume of comments. The pnpm migration itself is sound and I have no objection to the overall shape, most of what follows is cleanup.
+> diff --git a/pkgs/by-name/st/stash/package.nix b/pkgs/by-name/st/stash/package.nix
+> @@ -1,144 +1,146 @@
+> [...]
+> +      inherit (finalAttrs)
+> +        pname
+> +        version
+> +        src
+> +        sourceRoot
+> +        ;
+> +      fetcherVersion = 3;
+> +      hash = "sha256-l7vQnLsroPCbbYWOdj+w9+1FegVCjdojGM8C5gOO9c8=";
 
-One structural point: `frontend` should move back inside `buildGoModule (finalAttrs: let ... in ...)` where it was before, so it can read `finalAttrs` for `version`, `src` and `gitHash`. As it stands, `stash.overrideAttrs` changing these updates the go binary but silently leaves the frontend built from the old ones.
-
-My comments on lines 17-18 and 22 of `update.sh` need to be applied together, since either one on its own leaves the script broken.
-
-Unrelated to the review: I would be happy to help maintain this. Would you mind adding me? Otherwise I will open a separate PR once this lands.
+`nix-update` evaluates `pnpmDeps.outputHash`, and `pnpmDeps` lives on `stash.frontend` rather than on `stash`, so `nix-update stash` never sees this hash at all. `--subpackage frontend` makes it descend into `stash.frontend`
