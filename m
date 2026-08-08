@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: NixOS (master)
-Date: Sat, 08 Aug 2026 15:32:48 +0000
-Message-ID: <550512.c5226786551@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2026 15:32:54 +0000
+Message-ID: <550512.c5226786999@nixpkgs.nixlore.dev>
 In-Reply-To: <550512@nixpkgs.nixlore.dev>
 References: <550512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550512#issuecomment-5226786551
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550512#issuecomment-5226786999
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you're going to run master, at least have the decency to bisect your issues when they arise.
+and no pain because of NixOS
