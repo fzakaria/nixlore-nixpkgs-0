@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anda: 0.7.8 -> 0.8.3
-Date: Sat, 08 Aug 2026 22:16:18 +0000
-Message-ID: <550510.merged.1786227378@nixpkgs.nixlore.dev>
-In-Reply-To: <550510@nixpkgs.nixlore.dev>
-References: <550510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.zbar: fix and rename from python3Packages.python-zbar
+Date: Sat, 08 Aug 2026 22:20:51 +0000
+Message-ID: <550350.r4889925984@nixpkgs.nixlore.dev>
+In-Reply-To: <550350@nixpkgs.nixlore.dev>
+References: <550350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550510
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550350#pullrequestreview-4889925984
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c2c5a2122bc5a0e1047ba7f1d65293aa9661550.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
