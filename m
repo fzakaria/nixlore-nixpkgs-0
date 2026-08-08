@@ -1,30 +1,51 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.quart-scheme: add meta.changelog
-Date: Sat, 08 Aug 2026 10:42:40 +0000
-Message-ID: <550453.patch.fae7237f1e96@nixpkgs.nixlore.dev>
-In-Reply-To: <550453@nixpkgs.nixlore.dev>
-References: <550453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal-space-program: init at 0.38.0
+Date: Sat, 08 Aug 2026 10:46:15 +0000
+Message-ID: <550448.c5225761549@nixpkgs.nixlore.dev>
+In-Reply-To: <550448@nixpkgs.nixlore.dev>
+References: <550448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550453/commits/fae7237f1e96540bf984c8681fd864bc479a11b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550448#issuecomment-5225761549
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/quart-schema/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/quart-schema/default.nix b/pkgs/development/python-modules/quart-schema/default.nix
-index 110fa6806119..0c852ca28681 100644
---- a/pkgs/development/python-modules/quart-schema/default.nix
-+++ b/pkgs/development/python-modules/quart-schema/default.nix
-@@ -54,6 +54,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Create subcommand-based CLI programs with docopt";
-     homepage = "https://github.com/pgjones/quart-schema";
-+    changelog = "https://github.com/pgjones/quart-schema/blob/${finalAttrs.version}/CHANGELOG.rst";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ sigmanificient ];
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 550448`
+Commit: [`724da189493b65918a9746ddda0560615e986a33`](https://github.com/NixOS/nixpkgs/commit/724da189493b65918a9746ddda0560615e986a33) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/724da189493b65918a9746ddda0560615e986a33..pull/550448/head))
+Merge: [`4e9f9b599c47c180dcc0e15f8c38f4ad9258b38c`](https://github.com/NixOS/nixpkgs/commit/4e9f9b599c47c180dcc0e15f8c38f4ad9258b38c)
+
+Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/31253237177/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- terminal-space-program
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- terminal-space-program
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- terminal-space-program
+- tests.config-nix-unit
