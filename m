@@ -1,22 +1,49 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] frostwire-bin: migrate to by-name, modernize, use replace-fail, add patchShebangs
-Date: Fri, 07 Aug 2026 19:41:54 +0000
-Message-ID: <530762.r4886051388@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2026 14:50:17 +0000
+Message-ID: <530762.c5226621201@nixpkgs.nixlore.dev>
 In-Reply-To: <530762@nixpkgs.nixlore.dev>
 References: <530762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530762#pullrequestreview-4886051388
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530762#issuecomment-5226621201
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :white_check_mark: `nixpkgs-review` result
 
-Still doesn't work.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b2961b0`](https://github.com/Defelo/nixpkgs-review-gha/commit/b2961b09bd8fd552883f0505cd80cc5a81545795))
 
-```
-$ /nix/store/qvhvys453p6yrx7070j59c61zb7vydmk-frostwire-6.13.3/bin/frostwire
-/nix/store/qvhvys453p6yrx7070j59c61zb7vydmk-frostwire-6.13.3/bin/frostwire: /nix/store/qvhvys453p6yrx7070j59c61zb7vydmk-frostwire-6.13.3/share/frostwire/frostwire: /bin/bash: bad interpreter: No such file or directory
-```
+Command: `nixpkgs-review pr 530762`
+Commit: [`51d1c014e9821a1b0546562cac19f54073aaea77`](https://github.com/NixOS/nixpkgs/commit/51d1c014e9821a1b0546562cac19f54073aaea77) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/51d1c014e9821a1b0546562cac19f54073aaea77..pull/530762/head))
+Merge: [`fc4e4da1f3879f852c04092495638afd8fc22df3`](https://github.com/NixOS/nixpkgs/commit/fc4e4da1f3879f852c04092495638afd8fc22df3)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/31262780243/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- frostwire-bin
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tests.config-nix-unit
