@@ -1,42 +1,50 @@
-From: "vomba" <hani.harzallah@elastisys.com>
+From: "Neubulae" <Neubulae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helmfile: 1.7.2 -> 1.7.3
-Date: Sat, 08 Aug 2026 09:08:43 +0000
-Message-ID: <550431.patch.19242dab2df4@nixpkgs.nixlore.dev>
-In-Reply-To: <550431@nixpkgs.nixlore.dev>
-References: <550431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] regreet: 0.4.0 -> 0.5.0
+Date: Sat, 08 Aug 2026 09:10:19 +0000
+Message-ID: <550432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550431/commits/19242dab2df406ce7c935c5dff680a067b862bf2
-X-GitHub-Login: vomba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550432
+X-GitHub-Login: Neubulae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/helmfile/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes `cargoHash`, added a new dependency(`libseccomp` is now linked during compilation) and aligns `buildFeatures` according to upstream.
+Messed up while amending commit messages at #548018, reopening PR to avoid something catastrophic happening...
 
-diff --git a/pkgs/by-name/he/helmfile/package.nix b/pkgs/by-name/he/helmfile/package.nix
-index 4684f886c89e..4136f425a9b1 100644
---- a/pkgs/by-name/he/helmfile/package.nix
-+++ b/pkgs/by-name/he/helmfile/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "helmfile";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "helmfile";
-     repo = "helmfile";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-B9peVIqI2DveyWzVo+oXtsW8WLq7COk/2RrUjf2XX0w=";
-+    hash = "sha256-St7MTDWoc/Ue5meAMe6Krbi4Csp2Kz5KqfUuFmjanbE=";
-   };
- 
--  vendorHash = "sha256-LBp+UASFNctJ0iclgNk3OlIumifG5jV6sllExwCvp1g=";
-+  vendorHash = "sha256-ngIAwWMicW4nqBqd0CIlOI3ocHfJPHbwnkIT0ADZzHk=";
- 
-   proxyVendor = true; # darwin/linux hash mismatch
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550432
+base-commit: fd9d47a04c10e84befb7fb5d9cf9808ca3c7ef9d
