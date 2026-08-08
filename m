@@ -1,30 +1,15 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rusty-path-of-building: add pob mime type for poe1
-Date: Sat, 08 Aug 2026 06:04:10 +0000
-Message-ID: <550397.patch.b01ab8e72c1f@nixpkgs.nixlore.dev>
-In-Reply-To: <550397@nixpkgs.nixlore.dev>
-References: <550397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 4.44.1 -> 4.45.0
+Date: Sat, 08 Aug 2026 06:05:27 +0000
+Message-ID: <550394.merged.1786169127@nixpkgs.nixlore.dev>
+In-Reply-To: <550394@nixpkgs.nixlore.dev>
+References: <550394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550397/commits/b01ab8e72c1fe77c35fcaca858bc03694a6c931a
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550394
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rusty-path-of-building/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/ru/rusty-path-of-building/package.nix b/pkgs/by-name/ru/rusty-path-of-building/package.nix
-index d6d80ab01c52..dc7898a12e9b 100644
---- a/pkgs/by-name/ru/rusty-path-of-building/package.nix
-+++ b/pkgs/by-name/ru/rusty-path-of-building/package.nix
-@@ -95,6 +95,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         "path"
-         "exile"
-       ];
-+      mimeTypes = [ "x-scheme-handler/pob" ];
-     })
-     (makeDesktopItem {
-       name = "rusty-path-of-building-2";
+Merged into master as 35858032fc9e1a6adafc28df9c072c39c09a7078.
