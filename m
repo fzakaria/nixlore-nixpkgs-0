@@ -1,39 +1,24 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] noriskclient-launcher: add support for jdk25
-Date: Sat, 08 Aug 2026 20:50:21 +0000
-Message-ID: <550601.patch.173f2b32af21@nixpkgs.nixlore.dev>
-In-Reply-To: <550601@nixpkgs.nixlore.dev>
-References: <550601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mongodb-7_0: 7.0.37 -> 7.0.39
+Date: Sat, 08 Aug 2026 20:51:06 +0000
+Message-ID: <550602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550601/commits/173f2b32af21d6a264b31c9d128a8215a39ce259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550602
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d44e0315efd52bfa7d64c5bc0ec8bbe1a409d6d5)
----
- pkgs/by-name/no/noriskclient-launcher/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #547605.
 
-diff --git a/pkgs/by-name/no/noriskclient-launcher/package.nix b/pkgs/by-name/no/noriskclient-launcher/package.nix
-index 142a66b3e2fd..a81413694c15 100644
---- a/pkgs/by-name/no/noriskclient-launcher/package.nix
-+++ b/pkgs/by-name/no/noriskclient-launcher/package.nix
-@@ -5,6 +5,7 @@
-   glib,
-   glib-networking,
-   gsettings-desktop-schemas,
-+  jdk25,
-   jdk17,
-   jdk21,
-   jdk8,
-@@ -12,6 +13,7 @@
-     jdk8
-     jdk17
-     jdk21
-+    jdk25
-   ],
-   lib,
-   libGL,
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550602
+base-commit: 54afd836edde98bf7ad3377bc9961a80c91e7724
