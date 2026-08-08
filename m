@@ -1,12 +1,12 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dispatcharr: init at 0.28.2
-Date: Sat, 08 Aug 2026 18:06:59 +0000
-Message-ID: <548530.rc3741272148@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2026 18:07:07 +0000
+Message-ID: <548530.rc3741272364@nixpkgs.nixlore.dev>
 In-Reply-To: <548530.patch.9e7704c023fe@nixpkgs.nixlore.dev>
 References: <548530@nixpkgs.nixlore.dev> <548530.patch.9e7704c023fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530#discussion_r3741272148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530#discussion_r3741272364
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,8 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +        StateDirectory = "dispatcharr";
 > +        StateDirectoryMode = "0750";
 > +        WorkingDirectory = cfg.dataDir;
-> +        ExecStart = manage + " migrate --no-input";
+> +        ExecStart = manage + " collectstatic --no-input";
 
-```suggestion
-        ExecStart = "${manage} migrate --no-input";
-```
+same here
