@@ -1,85 +1,35 @@
 From: "vomba" <hani.harzallah@elastisys.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] kubernetes-helmPlugins: update helm-secrets plugins to 4.7.9
-Date: Sat, 08 Aug 2026 09:19:23 +0000
-Message-ID: <550436.patch.ec952a2cd5ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] doc/release-notes: document Helm 4 secrets plugins
+Date: Sat, 08 Aug 2026 09:19:24 +0000
+Message-ID: <550436.patch.c1bcf23a94ba@nixpkgs.nixlore.dev>
 In-Reply-To: <550436@nixpkgs.nixlore.dev>
 References: <550436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550436/commits/ec952a2cd5adb3bc0712ed692fb09fe6296a4b5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550436/commits/c1bcf23a94ba31355c4cd4eedd1e28ffaaa91129
 X-GitHub-Login: vomba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the CLI, getter, and post-renderer together from 4.7.7 to 4.7.9. This includes Helm version detection and nested getter GPG-key fixes.
-
-https://github.com/jkroepke/helm-secrets/releases/tag/v4.7.9
+Explain which additional plugins wrapHelm needs for secrets:// values and --evaluate-templates.
 
 Assisted-by: omp / OpenAI GPT-6.1-sol (openai-codex/gpt-6.1-sol)
 ---
- .../networking/cluster/helm/plugins/helm-secrets-getter.nix   | 4 ++--
- .../cluster/helm/plugins/helm-secrets-post-renderer.nix       | 4 ++--
- .../networking/cluster/helm/plugins/helm-secrets.nix          | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ doc/release-notes/rl-2611.section.md | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-getter.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-getter.nix
-index 1bb49a93b378..969d961bcda3 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-getter.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-getter.nix
-@@ -13,13 +13,13 @@
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 627d57573989..5535c2e1a704 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -149,6 +149,9 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "helm-secrets-getter";
--  version = "4.7.7";
-+  version = "4.7.9";
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-   src = fetchFromGitHub {
-     owner = "jkroepke";
-     repo = "helm-secrets";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-TfVKrSkr5kAwGZ6HR6m6sX3VN9LEPQYvjshYpD+R6XI=";
-+    hash = "sha256-MXeuc54StPKWhflbdEoTuDh1hOx0CZeLXtpGa9Lzm/c=";
-   };
++- `kubernetes-helmPlugins` now provides `helm-secrets-getter` for `secrets://` values and `helm-secrets-post-renderer` for `--evaluate-templates` with Helm 4.
++  Include these plugins alongside `helm-secrets` in `wrapHelm`'s `plugins` list to enable both capabilities.
++
+ - `super-productivity` has been updated. The binary has been renamed from `super-productivity` to `superproductivity`. A symlink from the old name is provided for backward compatibility.
  
-   nativeBuildInputs = [ makeWrapper ];
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-post-renderer.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-post-renderer.nix
-index a7c4b5f5e936..cdb50a68e444 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-post-renderer.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets-post-renderer.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "helm-secrets-post-renderer";
--  version = "4.7.7";
-+  version = "4.7.9";
- 
-   src = fetchFromGitHub {
-     owner = "jkroepke";
-     repo = "helm-secrets";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-TfVKrSkr5kAwGZ6HR6m6sX3VN9LEPQYvjshYpD+R6XI=";
-+    hash = "sha256-MXeuc54StPKWhflbdEoTuDh1hOx0CZeLXtpGa9Lzm/c=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-index 0a72cad9277f..431cfd3cd6cd 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "helm-secrets";
--  version = "4.7.7";
-+  version = "4.7.9";
- 
-   src = fetchFromGitHub {
-     owner = "jkroepke";
-     repo = "helm-secrets";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-TfVKrSkr5kAwGZ6HR6m6sX3VN9LEPQYvjshYpD+R6XI=";
-+    hash = "sha256-MXeuc54StPKWhflbdEoTuDh1hOx0CZeLXtpGa9Lzm/c=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+ - `buildFHSEnv`, `appimageTools.wrapAppImage`, and `appimageTools.wrapType2` now support the `finalAttrs` pattern. When using `wrapAppImage`, it is now recommended to pass the extracted AppImage to the `contents` attribute (instead of `src`), to avoid shadowing `src`. Passing the extracted contents to `src` is now deprecated and will be removed in a future release.
