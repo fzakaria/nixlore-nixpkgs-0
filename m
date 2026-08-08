@@ -1,82 +1,30 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.11.0 -> 3.11.1
-Date: Sat, 08 Aug 2026 13:54:21 +0000
-Message-ID: <550485.c5226406860@nixpkgs.nixlore.dev>
-In-Reply-To: <550485@nixpkgs.nixlore.dev>
-References: <550485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: 2.5.0 -> 2.5.6
+Date: Sat, 08 Aug 2026 13:55:08 +0000
+Message-ID: <550385.c5226409791@nixpkgs.nixlore.dev>
+In-Reply-To: <550385@nixpkgs.nixlore.dev>
+References: <550385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550485#issuecomment-5226406860
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550385#issuecomment-5226409791
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@Simon-Weij wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Simon-Weij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Simon-Weij is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 550485`
-Commit: [`defd937660b01c503f56b9b4e8243425a8bd3ce6`](https://github.com/NixOS/nixpkgs/commit/defd937660b01c503f56b9b4e8243425a8bd3ce6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/defd937660b01c503f56b9b4e8243425a8bd3ce6..pull/550485/head))
-Merge: [`774fc70c8e014b164dff134fc74d1aabda582286`](https://github.com/NixOS/nixpkgs/commit/774fc70c8e014b164dff134fc74d1aabda582286)
-
-Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/31260267007/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/rf9a7gqh7nzk9mmmmwj4jssy8q815gwl-nuclei-3.11.1 \
-  /nix/store/2fm91cw79hwyy94z9p0fbvdnvkmzq5rb-config-nix-unit
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/hnvmwlzb96bjg6kj5hz87nx3vgkx6jbn-config-nix-unit \
-  /nix/store/pw1psca5mi64m6rl89jc789qsmj80hpc-nuclei-3.11.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/vf7qlknrfvsv3cmv4nfjpm5kd8kxxghy-nuclei-3.11.1 \
-  /nix/store/cp692khihr5ndlf493w5565wn9ks5i4r-config-nix-unit
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nuclei
-- tests.config-nix-unit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nuclei
-- tests.config-nix-unit
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- nuclei
-- tests.config-nix-unit
+:x: Pull Request could not be merged (#305350)
