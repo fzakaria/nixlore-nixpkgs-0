@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] smartdns: 47 -> 48.4
-Date: Wed, 29 Jul 2026 22:03:13 +0000
-Message-ID: <463171.c5123826344@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2026 04:16:42 +0000
+Message-ID: <463171.c5224457403@nixpkgs.nixlore.dev>
 In-Reply-To: <463171@nixpkgs.nixlore.dev>
 References: <463171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463171#issuecomment-5123826344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463171#issuecomment-5224457403
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for smartdns is: https://github.com/pymumu/smartdns
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/pymumu/smartdns/releases/tag/Release48.3)
+- [Release on GitHub](https://github.com/pymumu/smartdns/releases/tag/Release48.4)
 
-- [Compare changes on GitHub](https://github.com/pymumu/smartdns/compare/Release47...Release48.3)
+- [Compare changes on GitHub](https://github.com/pymumu/smartdns/compare/Release47...Release48.4)
 
 ###### Impact
 
@@ -35,27 +35,28 @@ meta.homepage for smartdns is: https://github.com/pymumu/smartdns
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 48.3 with grep in /nix/store/cia3awq6in8xzl3zkr5g9s7307dcgy3i-smartdns-48.3
-- found 48.3 in filename of file in /nix/store/cia3awq6in8xzl3zkr5g9s7307dcgy3i-smartdns-48.3
+- found 48.4 with grep in /nix/store/sh9hfka9xblqq9gpzvqpy2vrzrdnhk0i-smartdns-48.4
+- found 48.4 in filename of file in /nix/store/sh9hfka9xblqq9gpzvqpy2vrzrdnhk0i-smartdns-48.4
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-4 total rebuild path(s)
+5 total rebuild path(s)
 
-2 package rebuild(s)
+3 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
 smartdns
+tests.config-nix-unit
 ```
 **Instructions to test this update** (click to expand)
 ---
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/cia3awq6in8xzl3zkr5g9s7307dcgy3i-smartdns-48.3 \
+nix-store -r /nix/store/sh9hfka9xblqq9gpzvqpy2vrzrdnhk0i-smartdns-48.4 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -67,16 +68,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A smartdns https://github.com/r-ryantm/nixpkgs/archive/3e1514a1e69a06036b623709e833a5878f7c8361.tar.gz
+nix-build -A smartdns https://github.com/r-ryantm/nixpkgs/archive/58dcda2258cac57fc0468d05bdf7e227b64e630e.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/3e1514a1e69a06036b623709e833a5878f7c8361#smartdns
+nix build github:r-ryantm/nixpkgs/58dcda2258cac57fc0468d05bdf7e227b64e630e#smartdns
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/cia3awq6in8xzl3zkr5g9s7307dcgy3i-smartdns-48.3
-ls -la /nix/store/cia3awq6in8xzl3zkr5g9s7307dcgy3i-smartdns-48.3/bin
+ls -la /nix/store/sh9hfka9xblqq9gpzvqpy2vrzrdnhk0i-smartdns-48.4
+ls -la /nix/store/sh9hfka9xblqq9gpzvqpy2vrzrdnhk0i-smartdns-48.4/bin
 ```
 ---
 
@@ -94,14 +95,15 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `3e1514a1e69a06036b623709e833a5878f7c8361`
+Commit: `58dcda2258cac57fc0468d05bdf7e227b64e630e`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
 - smartdns
+- tests.config-nix-unit
 
 ---
 
