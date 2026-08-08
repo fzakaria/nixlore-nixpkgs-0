@@ -1,28 +1,27 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetring: init at 0.32; debian-archive-keyring: init at 2025.1
-Date: Thu, 06 Aug 2026 13:46:44 +0000
-Message-ID: <536708.c5205481700@nixpkgs.nixlore.dev>
-In-Reply-To: <536708@nixpkgs.nixlore.dev>
-References: <536708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Nextcloud34 & package updates
+Date: Sat, 08 Aug 2026 18:13:42 +0000
+Message-ID: <536719.rc3741284687@nixpkgs.nixlore.dev>
+In-Reply-To: <536719.patch.3af0f0adf803@nixpkgs.nixlore.dev>
+References: <536719@nixpkgs.nixlore.dev> <536719.patch.3af0f0adf803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536708#issuecomment-5205481700
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536719#discussion_r3741284687
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/nextcloud/packages/34.json b/pkgs/servers/nextcloud/packages/34.json
+> @@ -0,0 +1,482 @@
+> [...]
+> +    "url": "https://codeberg.org/NextPush/uppush/archive/2.5.0.tar.gz",
+> +    "version": "2.5.0",
+> +    "description": "Once the mobile phone is connected with NextPush, push notifications can be forwarded to applications implementing UnifiedPush.\n\nMore information about UnifiedPush at https://unifiedpush.org",
+> +    "homepage": "",
+> +    "licenses": [
+> +      "agpl"
+> +    ]
+> +  },
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 536708`
-Commit: `3b0117961db2b0df48172d71a1bcc61fe91b6bee`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- debian-archive-keyring
-- jetring
+I have encountered this bug with a failing hash for `uppush`: https://github.com/NixOS/nixpkgs/issues/549938. Should we regenerate the file again?
