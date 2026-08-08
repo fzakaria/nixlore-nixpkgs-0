@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udisks: 2.11.1 -> 2.11.2
-Date: Sat, 08 Aug 2026 20:55:30 +0000
-Message-ID: <549973.c5228122932@nixpkgs.nixlore.dev>
-In-Reply-To: <549973@nixpkgs.nixlore.dev>
-References: <549973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hayabusa-sec: 3.7.0-unstable-2025-12-02 -> 4.0.0
+Date: Sat, 08 Aug 2026 21:39:35 +0000
+Message-ID: <549889.r4889840154@nixpkgs.nixlore.dev>
+In-Reply-To: <549889@nixpkgs.nixlore.dev>
+References: <549889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549973#issuecomment-5228122932
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549889#pullrequestreview-4889840154
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #550604
+Approved.
+
+LGTM
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
