@@ -1,49 +1,50 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unixtools: set licenses
-Date: Sat, 08 Aug 2026 21:19:32 +0000
-Message-ID: <550609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unixtools: set licenses
+Date: Sat, 08 Aug 2026 21:19:33 +0000
+Message-ID: <550609.patch.e0e67e5aaffa@nixpkgs.nixlore.dev>
+In-Reply-To: <550609@nixpkgs.nixlore.dev>
+References: <550609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550609/commits/e0e67e5aaffaf7ba89c8e71ad1ee51e74d526f8e
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-working towards #43716
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550609
-base-commit: bea7d052139db7922485eed32ca43c8f2e752402
+ pkgs/top-level/unixtools.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/top-level/unixtools.nix b/pkgs/top-level/unixtools.nix
+index ed0678b24dd1..46c177d97b2f 100644
+--- a/pkgs/top-level/unixtools.nix
++++ b/pkgs/top-level/unixtools.nix
+@@ -41,6 +41,7 @@ let
+           mainProgram = cmd;
+           priority = 10;
+           platforms = platforms.${stdenv.hostPlatform.parsed.kernel.name} or platforms.all;
++          inherit (provider.meta) license;
+         };
+         inherit (provider) version pname;
+         passthru = {
+@@ -75,6 +76,9 @@ let
+     runCommand pkgs.less.name
+       {
+         inherit (pkgs.less) version pname;
++        meta = {
++          inherit (pkgs.less.meta) license;
++        };
+       }
+       ''
+         mkdir -p $out/bin
+@@ -268,6 +272,9 @@ let
+     pname: paths:
+     buildEnv {
+       inherit paths pname version;
++      meta = {
++        license = lib.licenses.AND (lib.unique (lib.map (x: x.meta.license) paths));
++      };
+     };
+ 
+   # Compatibility derivations
