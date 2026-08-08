@@ -1,43 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "svistoi" <svistoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.banks: 2.4.4 -> 2.4.5
-Date: Sat, 08 Aug 2026 15:07:40 +0000
-Message-ID: <550509.patch.8e31a7d6ce64@nixpkgs.nixlore.dev>
-In-Reply-To: <550509@nixpkgs.nixlore.dev>
-References: <550509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrutiny,scrutiny-collector: 0.9.2 -> 0.9.3
+Date: Sat, 08 Aug 2026 15:09:38 +0000
+Message-ID: <550507.c5226695390@nixpkgs.nixlore.dev>
+In-Reply-To: <550507@nixpkgs.nixlore.dev>
+References: <550507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550509/commits/8e31a7d6ce6437a35112c9653355332dd3e308be
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550507#issuecomment-5226695390
+X-GitHub-Login: svistoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/masci/banks/compare/v2.4.4...v2.4.5
+## `nixpkgs-review` result
 
-Changelog: https://github.com/masci/banks/releases/tag/v2.4.5
-(cherry picked from commit 5c82996d4dd80a8d0684ee0dcde8d213fda28a6b)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550507`
+Commit: `ab8fd75785ce2f0c5a6d63b47427e244078c9f9b`
+
 ---
- pkgs/development/python-modules/banks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/banks/default.nix b/pkgs/development/python-modules/banks/default.nix
-index c4bc1a3f1d80..6ac37202a0dd 100644
---- a/pkgs/development/python-modules/banks/default.nix
-+++ b/pkgs/development/python-modules/banks/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "banks";
--  version = "2.4.4";
-+  version = "2.4.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "masci";
-     repo = "banks";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LlUVwGCcY/CA0XTjpppv6QNnyagDZR6+SaRfkyHVBw4=";
-+    hash = "sha256-VAo1pQVgoNs12FZ8NqJZ1WydQIJmju9M6KAcL15hKMg=";
-   };
- 
-   env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+  :white_check_mark: 3 packages built:
+
+- scrutiny
+- scrutiny-collector
+- tests.config-nix-unit
