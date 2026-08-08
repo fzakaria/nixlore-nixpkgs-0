@@ -1,65 +1,82 @@
-From: "Tomkoid" <tomkoid@tomkoid.cz>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yadal: init at 0.3.0
-Date: Sat, 08 Aug 2026 13:53:07 +0000
-Message-ID: <550491.patch.f8f7c9776bb7@nixpkgs.nixlore.dev>
-In-Reply-To: <550491@nixpkgs.nixlore.dev>
-References: <550491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 3.11.0 -> 3.11.1
+Date: Sat, 08 Aug 2026 13:54:21 +0000
+Message-ID: <550485.c5226406860@nixpkgs.nixlore.dev>
+In-Reply-To: <550485@nixpkgs.nixlore.dev>
+References: <550485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550491/commits/f8f7c9776bb7d4d24901e0305d7699b302c9aeb0
-X-GitHub-Login: tomkoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550485#issuecomment-5226406860
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yadal/package.nix | 40 +++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/ya/yadal/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yadal/package.nix b/pkgs/by-name/ya/yadal/package.nix
-new file mode 100644
-index 000000000000..45172a24215c
---- /dev/null
-+++ b/pkgs/by-name/ya/yadal/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromCodeberg,
-+
-+  makeBinaryWrapper,
-+  ffmpeg,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "yadal";
-+  version = "0.3.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromCodeberg {
-+    owner = "tomkoid";
-+    repo = "yadal";
-+    tag = finalAttrs.version;
-+    hash = "sha256-TgM1xhk47x8Bl8gITCmM05ilZH9E29DuWBIg5bPbpyU=";
-+  };
-+
-+  cargoHash = "sha256-pOmko/ec5YbZ47j+EnYKm5lYN1fDmmjAV62OV641Y+s=";
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/yadal \
-+      --prefix PATH : ${lib.makeBinPath [ ffmpeg ]}
-+  '';
-+
-+  meta = {
-+    description = "Yet another TIDAL Hi-Res audio downloader for the CLI";
-+    homepage = "https://codeberg.org/tomkoid/yadal";
-+    license = lib.licenses.gpl3Only;
-+    changelog = "https://codeberg.org/tomkoid/yadal/releases/tag/${finalAttrs.version}";
-+    maintainers = with lib.maintainers; [ tomkoid ];
-+    mainProgram = "yadal";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 550485`
+Commit: [`defd937660b01c503f56b9b4e8243425a8bd3ce6`](https://github.com/NixOS/nixpkgs/commit/defd937660b01c503f56b9b4e8243425a8bd3ce6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/defd937660b01c503f56b9b4e8243425a8bd3ce6..pull/550485/head))
+Merge: [`774fc70c8e014b164dff134fc74d1aabda582286`](https://github.com/NixOS/nixpkgs/commit/774fc70c8e014b164dff134fc74d1aabda582286)
+
+Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/31260267007/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/rf9a7gqh7nzk9mmmmwj4jssy8q815gwl-nuclei-3.11.1 \
+  /nix/store/2fm91cw79hwyy94z9p0fbvdnvkmzq5rb-config-nix-unit
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/hnvmwlzb96bjg6kj5hz87nx3vgkx6jbn-config-nix-unit \
+  /nix/store/pw1psca5mi64m6rl89jc789qsmj80hpc-nuclei-3.11.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/vf7qlknrfvsv3cmv4nfjpm5kd8kxxghy-nuclei-3.11.1 \
+  /nix/store/cp692khihr5ndlf493w5565wn9ks5i4r-config-nix-unit
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nuclei
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nuclei
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- nuclei
+- tests.config-nix-unit
