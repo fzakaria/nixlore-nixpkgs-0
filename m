@@ -1,28 +1,40 @@
-From: "crmne" <crmne@users.noreply.github.com>
+From: "Carmine Paolino" <carmine@paolino.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprmoncfg: 1.9.0 -> 1.9.1
-Date: Sat, 08 Aug 2026 17:58:33 +0000
-Message-ID: <550542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprmoncfg: 1.9.0 -> 1.9.1
+Date: Sat, 08 Aug 2026 17:58:34 +0000
+Message-ID: <550542.patch.0ccd638de4ef@nixpkgs.nixlore.dev>
+In-Reply-To: <550542@nixpkgs.nixlore.dev>
+References: <550542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550542/commits/0ccd638de4ef9db9f8757838a99b081550fcca0c
 X-GitHub-Login: crmne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updates hyprmoncfg to 1.9.1, a safety patch that protects user-managed monitor configuration files and reliably rolls back unconfirmed previews.
-
-- Built on platform(s): x86_64-linux
-- Tested the 1.9.1 source and unchanged vendor hashes with `nix build` in `nixos/nix:latest` through the upstream packaging flake
-- Checked the Nix expression as part of the packaging validation suite
-- Upstream `go test ./...` passes
-
-No NixOS module changes.
-
-https://github.com/crmne/hyprmoncfg/releases/tag/v1.9.1
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550542
-base-commit: 17787f65e29134ffebbd8eaa822eae22276aba19
+ pkgs/by-name/hy/hyprmoncfg/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/hy/hyprmoncfg/package.nix b/pkgs/by-name/hy/hyprmoncfg/package.nix
+index 71b5fac8b21d..7730ad03e6ef 100644
+--- a/pkgs/by-name/hy/hyprmoncfg/package.nix
++++ b/pkgs/by-name/hy/hyprmoncfg/package.nix
+@@ -11,7 +11,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "hyprmoncfg";
+-  version = "1.9.0";
++  version = "1.9.1";
+ 
+   __structuredAttrs = true;
+ 
+@@ -19,7 +19,7 @@ buildGoModule (finalAttrs: {
+     owner = "crmne";
+     repo = "hyprmoncfg";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YHJHW1ArHRhx4RKtwUmIrsMvEyTEZEjDuEXXgc98/ys=";
++    hash = "sha256-LCZ1F30Ix4NnWYPI3WkL03jke9XW1cB5CWxmVSrdYYI=";
+   };
+ 
+   vendorHash = "sha256-gQbjvdKtO0hCXrs9RnWo1s0YeHf5W9t+8AgS2ELXlPo=";
