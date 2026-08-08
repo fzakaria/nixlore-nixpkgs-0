@@ -1,15 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "sur4y" <sur4y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openimageio: 3.1.15.0 -> 3.1.16.0
-Date: Sat, 08 Aug 2026 05:56:45 +0000
-Message-ID: <547978.c5224820884@nixpkgs.nixlore.dev>
-In-Reply-To: <547978@nixpkgs.nixlore.dev>
-References: <547978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickup: 3.5.185 -> 3.5.262
+Date: Sat, 08 Aug 2026 08:36:28 +0000
+Message-ID: <547565.c5225352130@nixpkgs.nixlore.dev>
+In-Reply-To: <547565@nixpkgs.nixlore.dev>
+References: <547565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547978#issuecomment-5224820884
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547565#issuecomment-5225352130
+X-GitHub-Login: sur4y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #548111
+Hi @booxter, just checking whether anything is needed from my side. Thanks!
