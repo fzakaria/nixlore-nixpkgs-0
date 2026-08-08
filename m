@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: replace misuses of lib.optional{,s} with lib.optionalString
-Date: Sat, 08 Aug 2026 01:09:27 +0000
-Message-ID: <550348.closed.1786151367@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2026 01:09:28 +0000
+Message-ID: <550348.reopened.1786151368@nixpkgs.nixlore.dev>
 In-Reply-To: <550348@nixpkgs.nixlore.dev>
 References: <550348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
