@@ -1,39 +1,51 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zola: use finalAttrs.finalPackage
-Date: Sat, 08 Aug 2026 19:12:28 +0000
-Message-ID: <550565.patch.f65d8a56cebb@nixpkgs.nixlore.dev>
-In-Reply-To: <550565@nixpkgs.nixlore.dev>
-References: <550565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-26.05] kitty-img: 1.1.0 -> 1.1.1
+Date: Sat, 08 Aug 2026 19:14:24 +0000
+Message-ID: <550566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550565/commits/f65d8a56cebb0881dfb3bc01a46747e28519b2e6
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550566
+X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zo/zola/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+(cherry picked from commit b05e9b0ab1d2f439a6e0275496c2afa8815f26c2)
 
-diff --git a/pkgs/by-name/zo/zola/package.nix b/pkgs/by-name/zo/zola/package.nix
-index d67caa353c3f..cdb8425061f0 100644
---- a/pkgs/by-name/zo/zola/package.nix
-+++ b/pkgs/by-name/zo/zola/package.nix
-@@ -7,7 +7,6 @@
-   pkg-config,
-   oniguruma,
-   installShellFiles,
--  zola,
-   testers,
- }:
- 
-@@ -46,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --zsh <($out/bin/zola completion zsh)
-   '';
- 
--  passthru.tests.version = testers.testVersion { package = zola; };
-+  passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
- 
-   meta = {
-     description = "Fast static site generator with everything built-in";
+Backport #514505
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550566
+base-commit: 0efbe38d70288c9f5a8e96b9731c34d30f6b608c
