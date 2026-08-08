@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samrewritten: 1.4.6 -> 1.4.7
-Date: Sat, 08 Aug 2026 23:52:32 +0000
-Message-ID: <550644.patch.24ec9dc16f7e@nixpkgs.nixlore.dev>
-In-Reply-To: <550644@nixpkgs.nixlore.dev>
-References: <550644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] super: fix license
+Date: Sat, 08 Aug 2026 23:54:15 +0000
+Message-ID: <550645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550644/commits/24ec9dc16f7e87d10d5b96bbf5f988a582d5efb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550645
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/samrewritten/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #525727.
 
-diff --git a/pkgs/by-name/sa/samrewritten/package.nix b/pkgs/by-name/sa/samrewritten/package.nix
-index 244775c2e33d..f1690406b754 100644
---- a/pkgs/by-name/sa/samrewritten/package.nix
-+++ b/pkgs/by-name/sa/samrewritten/package.nix
-@@ -15,16 +15,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "samrewritten";
--  version = "1.4.6";
-+  version = "1.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "PaulCombal";
-     repo = "SamRewritten";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Fqsxcx8QLFVaNvKHXV0UfIMpGAi0Wtl8zfiGWSg0vOY=";
-+    hash = "sha256-IUiEr9JfxZb3FBfQGoN3Ck7I7Ypk6SGIlI2oj3sbsvc=";
-   };
- 
--  cargoHash = "sha256-6f5QRXUYt6isklEWKkFc3OQHVHH11jq0i74LmCYxdG8=";
-+  cargoHash = "sha256-XA/7wcYUmDf0+Ku3vSpzpuRBZGepiH5+dYgOh2T0Akw=";
- 
-   # Tests require network access and a running Steam client. Skipping.
-   doCheck = false;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550645
+base-commit: e1a371883d07217f01a0148f2842d78f67f7da44
