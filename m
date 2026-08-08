@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.appium-python-client: 5.3.1 -> 6.0.0
-Date: Sat, 08 Aug 2026 21:11:11 +0000
-Message-ID: <550607.patch.44503396bdeb@nixpkgs.nixlore.dev>
-In-Reply-To: <550607@nixpkgs.nixlore.dev>
-References: <550607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: add functions to fish module
+Date: Sat, 08 Aug 2026 21:13:02 +0000
+Message-ID: <550580.rc3741662419@nixpkgs.nixlore.dev>
+In-Reply-To: <550580.patch.3332411a5b88@nixpkgs.nixlore.dev>
+References: <550580@nixpkgs.nixlore.dev> <550580.patch.3332411a5b88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550607/commits/44503396bdeb158c26c6ce8b4b33f0de7b2c08de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550580#discussion_r3741662419
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/appium-python-client/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+> @@ -131,6 +147,29 @@ in
+> [...]
+> +        default = { };
+> +        type = with lib.types; attrsOf (either str path);
+> +        description = ''
+> +          Set of custom fish functions.
+> +        '';
+> +        example = lib.literalExpression ''
+> +          "ll" = "ls -l $argv";
+> +          "mcd -d 'Create a directory and set CWD'" = '''
 
-diff --git a/pkgs/development/python-modules/appium-python-client/default.nix b/pkgs/development/python-modules/appium-python-client/default.nix
-index 750441a75cdd..a8cbba46584e 100644
---- a/pkgs/development/python-modules/appium-python-client/default.nix
-+++ b/pkgs/development/python-modules/appium-python-client/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "appium-python-client";
--  version = "5.3.1";
-+  version = "6.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "appium";
-     repo = "python-client";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oZ0J35qX55U2pHa5LUpocKvSLIXAK06i68UYaTNruHM=";
-+    hash = "sha256-ARpXFpBufMjboYXsru4I5PDWXNbqJJH3Pj8Oq1sVlMQ=";
-   };
- 
-   build-system = [ hatchling ];
+I feel like it makes more sense to use a structured attribute set, with keys like name and description instead of expecting the user to use flags inside the attribute name.
