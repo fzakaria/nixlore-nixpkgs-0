@@ -1,47 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-arc: 0.3.0 -> 0.3.1
+Subject: [PATCH 0/1] python3Packages.django-scim2: 0.20.0 -> 0.21.0, fix build
 Date: Sat, 08 Aug 2026 16:21:34 +0000
-Message-ID: <550346.c5226975094@nixpkgs.nixlore.dev>
-In-Reply-To: <550346@nixpkgs.nixlore.dev>
-References: <550346@nixpkgs.nixlore.dev>
+Message-ID: <550526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550346#issuecomment-5226975094
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550526
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Also applies patches for Python 3.14 compat.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+## Things done
 
-Command: `nixpkgs-review pr 550346`
-Commit: [`b3f2fbe6578f6072a2691136df53271b5bcea9cc`](https://github.com/NixOS/nixpkgs/commit/b3f2fbe6578f6072a2691136df53271b5bcea9cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3f2fbe6578f6072a2691136df53271b5bcea9cc..pull/550346/head))
-Merge: [`5b91457a89af84831bcae6d0b25455b2f3587e18`](https://github.com/NixOS/nixpkgs/commit/5b91457a89af84831bcae6d0b25455b2f3587e18)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/31266340242/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- cargo-arc
-- tests.config-nix-unit
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- cargo-arc
-- tests.config-nix-unit
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- cargo-arc
-:white_check_mark: 1 package built:
-
-- tests.config-nix-unit
+GitHub: https://github.com/NixOS/nixpkgs/pull/550526
+base-commit: 361a598c4a462702fc8a40976ff6f246ddfd450e
