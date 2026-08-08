@@ -1,146 +1,49 @@
-From: "fsagbuya" <fa@m-labs.ph>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/flarum: manage config.php declaratively, guard reinstall with marker file
-Date: Sat, 08 Aug 2026 20:27:58 +0000
-Message-ID: <550595.patch.347c2744194b@nixpkgs.nixlore.dev>
-In-Reply-To: <550595@nixpkgs.nixlore.dev>
-References: <550595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] ocamlPackages.cohttp-async: fix build on darwin
+Date: Sat, 08 Aug 2026 20:31:53 +0000
+Message-ID: <550596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550595/commits/347c2744194bd33e6b7ec34c2a6cb2629bddb0e2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550596
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 62e1de51f3f8f73549f0510b64ded369680d337f)
----
- nixos/modules/services/web-apps/flarum.nix | 70 +++++++++++++++-------
- nixos/tests/flarum.nix                     | 12 ++++
- 2 files changed, 60 insertions(+), 22 deletions(-)
+follow up on https://github.com/NixOS/nixpkgs/pull/550127
 
-diff --git a/nixos/modules/services/web-apps/flarum.nix b/nixos/modules/services/web-apps/flarum.nix
-index 1c7065c910bc..7fb9492713d8 100644
---- a/nixos/modules/services/web-apps/flarum.nix
-+++ b/nixos/modules/services/web-apps/flarum.nix
-@@ -12,17 +12,19 @@ let
- 
-   # Only placeholders reach the world-readable Nix store; the install
-   # script substitutes the real secrets at runtime.
-+  dbConfig =
-+    cfg.database
-+    // optionalAttrs (cfg.databasePasswordFile != null) {
-+      password = "@databasePassword@";
-+    };
-+
-   flarumInstallConfig = pkgs.writeText "config.json" (
-     builtins.toJSON {
-       debug = false;
-       offline = false;
- 
-       baseUrl = cfg.baseUrl;
--      databaseConfiguration =
--        cfg.database
--        // optionalAttrs (cfg.databasePasswordFile != null) {
--          password = "@databasePassword@";
--        };
-+      databaseConfiguration = dbConfig;
-       adminUser = {
-         username = cfg.adminUser;
-         password =
-@@ -34,6 +36,25 @@ let
-       };
-     }
-   );
-+
-+  phpFormat = pkgs.formats.php { };
-+
-+  configPhpFile = phpFormat.generate "flarum-config.php" {
-+    debug = false;
-+    database = dbConfig;
-+    url = cfg.baseUrl;
-+    paths = {
-+      api = "api";
-+      admin = "admin";
-+    };
-+    headers = {
-+      poweredByHeader = true;
-+      referrerPolicy = "same-origin";
-+    };
-+    queue = {
-+      driver = "sync";
-+    };
-+  };
- in
- {
-   options.services.flarum = {
-@@ -268,26 +289,31 @@ in
-         ln -sf ${cfg.package}/share/php/flarum/public/index.php public/
-       ''
-       + optionalString (cfg.createDatabaseLocally && cfg.database.driver == "mysql") ''
--        if [ ! -f config.php ]; then
--          install -m 0600 ${flarumInstallConfig} /tmp/flarum-install.json
--          ${optionalString (cfg.initialAdminPasswordFile != null) ''
--            ${pkgs.replace-secret}/bin/replace-secret '@adminPassword@' \
--              ${escapeShellArg cfg.initialAdminPasswordFile} /tmp/flarum-install.json
--          ''}
--          ${optionalString (cfg.databasePasswordFile != null) ''
--            ${pkgs.replace-secret}/bin/replace-secret '@databasePassword@' \
--              ${escapeShellArg cfg.databasePasswordFile} /tmp/flarum-install.json
--          ''}
--          php flarum install --file=/tmp/flarum-install.json
--          # config.php contains the database password; stateDir is world-readable
--          chmod 600 config.php
-+        if [ ! -f .flarum-installed ]; then
-+          if [ ! -f config.php ]; then
-+            install -m 0600 ${flarumInstallConfig} /tmp/flarum-install.json
-+            ${optionalString (cfg.initialAdminPasswordFile != null) ''
-+              ${pkgs.replace-secret}/bin/replace-secret '@adminPassword@' \
-+                ${escapeShellArg cfg.initialAdminPasswordFile} /tmp/flarum-install.json
-+            ''}
-+            ${optionalString (cfg.databasePasswordFile != null) ''
-+              ${pkgs.replace-secret}/bin/replace-secret '@databasePassword@' \
-+                ${escapeShellArg cfg.databasePasswordFile} /tmp/flarum-install.json
-+            ''}
-+            php flarum install --file=/tmp/flarum-install.json
-+          fi
-+          touch .flarum-installed
-         fi
-       ''
-       + ''
--        if [ -f config.php ]; then
--          php flarum migrate
--          php flarum cache:clear
--        fi
-+        install -m 0600 ${configPhpFile} config.php
-+        ${optionalString (cfg.databasePasswordFile != null) ''
-+          ${pkgs.replace-secret}/bin/replace-secret '@databasePassword@' \
-+            ${escapeShellArg cfg.databasePasswordFile} config.php
-+        ''}
-+
-+        php flarum migrate
-+        php flarum cache:clear
-       '';
-     };
-   };
-diff --git a/nixos/tests/flarum.nix b/nixos/tests/flarum.nix
-index cbebe29c0c3c..e6d1fe7128a6 100644
---- a/nixos/tests/flarum.nix
-+++ b/nixos/tests/flarum.nix
-@@ -69,5 +69,17 @@
-     # not be world-readable.
-     machine.succeed("grep -q 'flarum-db-password' /var/lib/flarum/config.php")
-     machine.succeed("[ $(stat -c %a /var/lib/flarum/config.php) = 600 ]")
-+
-+    # `flarum install` must not rerun on later activations, or it errors out
-+    # since the database already exists.
-+    machine.succeed(
-+        "echo 'create table nixos_test_marker (id int); insert into nixos_test_marker values (1);' "
-+        + "| sudo -u flarum mysql -u flarum flarum"
-+    )
-+    machine.succeed("systemctl restart flarum-install.service")
-+    machine.succeed(
-+        "echo 'select id from nixos_test_marker;' | sudo -u flarum mysql -u flarum flarum -N | grep -q 1"
-+    )
-+    machine.succeed("[ -f /var/lib/flarum/.flarum-installed ]")
-   '';
- }
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550596
+base-commit: 3b102d671f31e33bf58e2de631fc4a34ea2742df
