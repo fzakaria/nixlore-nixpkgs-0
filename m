@@ -1,58 +1,30 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart_0_16: revert back to JEMALLOC_SYS_WITH_LG_PAGE
-Date: Sat, 08 Aug 2026 08:15:07 +0000
-Message-ID: <550420.patch.6ab5cfe6f3cb@nixpkgs.nixlore.dev>
-In-Reply-To: <550420@nixpkgs.nixlore.dev>
-References: <550420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i18next-cli: 1.67.3 -> 1.67.8
+Date: Sat, 08 Aug 2026 08:15:36 +0000
+Message-ID: <550332.c5225285261@nixpkgs.nixlore.dev>
+In-Reply-To: <550332@nixpkgs.nixlore.dev>
+References: <550332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550420/commits/6ab5cfe6f3cb7721928d0c8f8a9461fcf47d4866
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550332#issuecomment-5225285261
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rust-jemalloc-sys seems to cause segmentation faults on x86_64.
+@pbek wants to merge this PR.
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- pkgs/by-name/st/stalwart_0_16/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/st/stalwart_0_16/package.nix b/pkgs/by-name/st/stalwart_0_16/package.nix
-index 4242fd78686d..4945cfe82e2e 100644
---- a/pkgs/by-name/st/stalwart_0_16/package.nix
-+++ b/pkgs/by-name/st/stalwart_0_16/package.nix
-@@ -16,7 +16,6 @@
-   python3Packages,
-   cacert,
-   libredirect,
--  rust-jemalloc-sys,
-   writeTextFile,
-   withFoundationdb ? false,
-   stalwartEnterprise ? false,
-@@ -72,7 +71,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ZSTD_SYS_USE_PKG_CONFIG = true;
-     ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
-     ROCKSDB_LIB_DIR = "${rocksdb}/lib";
--  };
-+  }
-+  //
-+    lib.optionalAttrs
-+      (stdenv.hostPlatform.isLinux && (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isArmv7))
-+      {
-+        # Required to fix Stalwart on ARM systems with 16 KB page size.
-+        # Using rust-jemalloc-sys causes segmentation faults on x86_64.
-+        JEMALLOC_SYS_WITH_LG_PAGE = 16;
-+      };
- 
-   depsBuildBuild = [
-     pkg-config
-@@ -87,7 +94,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [
-     bzip2
-     openssl
--    rust-jemalloc-sys
-     sqlite
-     zstd
-   ]
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
