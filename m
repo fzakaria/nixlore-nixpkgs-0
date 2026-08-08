@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmrender-resurrect: migrate to by-name
-Date: Fri, 07 Aug 2026 22:26:40 +0000
-Message-ID: <509137.merged.1786141600@nixpkgs.nixlore.dev>
-In-Reply-To: <509137@nixpkgs.nixlore.dev>
-References: <509137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/seerr: use lib.mkStateRevisionOption
+Date: Sat, 08 Aug 2026 07:16:39 +0000
+Message-ID: <509450.c5225085913@nixpkgs.nixlore.dev>
+In-Reply-To: <509450@nixpkgs.nixlore.dev>
+References: <509450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509450#issuecomment-5225085913
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a97544889192a0982ed5df9b24c428f0fe0aab24.
+I've been recently seeing `Failed to render option services.seerr.stateRevision` when doing `nix-build nixos/release.nix -A nixos-configuration-reference-manpage.x86_64-linux`. Could this PR be related?
