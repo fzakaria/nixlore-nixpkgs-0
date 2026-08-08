@@ -1,51 +1,39 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] rocmPackages.rocprofiler-register: fix build with fmt 12.2.0
-Date: Sat, 08 Aug 2026 16:11:48 +0000
-Message-ID: <550525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocmPackages.rocprofiler-register: fix build with fmt 12.2.0
+Date: Sat, 08 Aug 2026 16:11:49 +0000
+Message-ID: <550525.patch.2f1cd2737233@nixpkgs.nixlore.dev>
+In-Reply-To: <550525@nixpkgs.nixlore.dev>
+References: <550525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550525/commits/2f1cd27372337a592db2c6b8c814df76ed534d49
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fmt 12.2.0 changes the meaning of fmt/core.h so it no longer includes fmt::format, so this upstream commit switches to the correct header.
-
-see https://hydra.nixos.org/build/341249671
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+fmt 12.2.0 changes the meaning of fmt/core.h so it no longer includes
+fmt::format, so this upstream commit switches to the correct header.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550525
-base-commit: 9b55d5e439568000afa4752ea11db12f7933661e
+ .../rocm-modules/rocprofiler-register/default.nix         | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/rocm-modules/rocprofiler-register/default.nix b/pkgs/development/rocm-modules/rocprofiler-register/default.nix
+index 0577493ae599..96b1ee7a90c9 100644
+--- a/pkgs/development/rocm-modules/rocprofiler-register/default.nix
++++ b/pkgs/development/rocm-modules/rocprofiler-register/default.nix
+@@ -44,6 +44,14 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-VloRKV6kUzIfIInltx/bV1EM0FUfeQZrVAx6qgdsLyg=";
+       relative = "projects/rocprofiler-register";
+     })
++    (fetchpatch {
++      # fix(rocprofiler-sdk): include fmt/format.h instead of fmt/core.h for fmt::format
++      # fmt 12.2.0 changes the meaning of fmt/core.h so it no longer includes
++      # fmt::format, so this upstream commit switches to the correct header.
++      url = "https://github.com/ROCm/rocm-systems/commit/e2f588592ecfb0653ed5b3078753186325adf70a.patch";
++      hash = "sha256-ip/s7tmUptcXMen3fyQJYKiZKwoe3SH0XqTVb0YBA7k=";
++      relative = "projects/rocprofiler-register";
++    })
+   ];
+ 
+   nativeBuildInputs = [
