@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpoller: 3.3.4 -> 3.4.1
-Date: Sat, 08 Aug 2026 16:46:49 +0000
-Message-ID: <550480.merged.1786207609@nixpkgs.nixlore.dev>
-In-Reply-To: <550480@nixpkgs.nixlore.dev>
-References: <550480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] equibop: 3.2.1 -> 3.2.2
+Date: Sat, 08 Aug 2026 16:48:49 +0000
+Message-ID: <550390.merged.1786207729@nixpkgs.nixlore.dev>
+In-Reply-To: <550390@nixpkgs.nixlore.dev>
+References: <550390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550390
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b597392bf3c871aec23f5fcf7405ed3610e1d52.
+Merged into master as 361a598c4a462702fc8a40976ff6f246ddfd450e.
