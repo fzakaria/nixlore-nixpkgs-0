@@ -1,31 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] pretalx: pin django 6.0
-Date: Sat, 08 Aug 2026 22:40:15 +0000
-Message-ID: <550626.patch.be2558044847@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] pretix: pin drf at 3.17.x
+Date: Sat, 08 Aug 2026 22:40:16 +0000
+Message-ID: <550626.patch.9eb52abbb0ae@nixpkgs.nixlore.dev>
 In-Reply-To: <550626@nixpkgs.nixlore.dev>
 References: <550626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550626/commits/be25580448474463a930a6c7a3f378a18b92ff9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550626/commits/9eb52abbb0ae0deccacacbc992b533339ecc1f00
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/pretalx/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/pr/pretix/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index 8edf195f9177..269d88566812 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -14,7 +14,7 @@ let
-   python = python314.override {
-     self = python;
-     packageOverrides = final: prev: {
--      django = prev.django_6;
-+      django = prev.django_6_0;
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index 117a5e877b7c..9bc17d212b33 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -19,6 +19,7 @@ let
+     packageOverrides = self: super: {
+       chardet = super.chardet_5;
+       django = super.django_5;
++      djangorestframework = super.djangorestframework_3_17;
  
-       django-hierarkey = prev.django-hierarkey.overrideAttrs (oldAttrs: {
-         version = "2.0.1";
+       django-oauth-toolkit = super.django-oauth-toolkit.overridePythonAttrs (oldAttrs: rec {
+         version = "2.3.0";
