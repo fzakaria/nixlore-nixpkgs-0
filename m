@@ -1,30 +1,55 @@
-From: "Karolis Stasaitis" <contact@carlossless.io>
+From: "spr0u" <spr0u@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sby: add carlossless as maintainer
-Date: Sat, 08 Aug 2026 07:01:50 +0000
-Message-ID: <550409.patch.b4724b50ecad@nixpkgs.nixlore.dev>
-In-Reply-To: <550409@nixpkgs.nixlore.dev>
-References: <550409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arduino-ide: fix compilation for esp32 boards
+Date: Sat, 08 Aug 2026 07:04:55 +0000
+Message-ID: <550410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550409/commits/b4724b50ecadcc10d38e5e10c94625d9e1c1364c
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550410
+X-GitHub-Login: spr0u
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sb/sby/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Compilation for esp32 boards fails due to esptool (downloaded through arduino-ide board manager) requiring pyserial:
+```
+  File "/home/user/.arduino15/packages/esp32/tools/esptool_py/4.5.1/esptool/loader.py", line 30, in <module>
+    import serial
+ModuleNotFoundError: No module named 'serial'
+```
+This PR makes python3 with pyserial available to arduino-ide, which resolves the issue. A similar fix was already made to the legacy Arduino IDE 1.x in #144772.
 
-diff --git a/pkgs/by-name/sb/sby/package.nix b/pkgs/by-name/sb/sby/package.nix
-index f35c9e3012cc..442ab21f8e9b 100644
---- a/pkgs/by-name/sb/sby/package.nix
-+++ b/pkgs/by-name/sb/sby/package.nix
-@@ -93,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.isc;
-     maintainers = with lib.maintainers; [
-       thoughtpolice
-+      carlossless
-     ];
-     mainProgram = "sby";
-     platforms = lib.platforms.all;
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550410
+base-commit: e880e8034ea4411ac97eb7a5e5b3bdc8f2882373
