@@ -1,38 +1,30 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 326 -> 327
-Date: Sat, 08 Aug 2026 21:04:47 +0000
-Message-ID: <550606.patch.d29c88f7b218@nixpkgs.nixlore.dev>
-In-Reply-To: <550606@nixpkgs.nixlore.dev>
-References: <550606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano-syntax-highlighting: 2026.07.01 -> 2026.08.01
+Date: Sat, 08 Aug 2026 21:05:06 +0000
+Message-ID: <550597.c5228162009@nixpkgs.nixlore.dev>
+In-Reply-To: <550597@nixpkgs.nixlore.dev>
+References: <550597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550606/commits/d29c88f7b218e8df41fc4dff665658013da171d7
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550597#issuecomment-5228162009
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://diffoscope.org/news/diffoscope-327-released/
----
- pkgs/by-name/di/diffoscope/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ilai-deutel wants to merge this PR.
 
-diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index 07d162eb907f..d3c6077452d2 100644
---- a/pkgs/by-name/di/diffoscope/package.nix
-+++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -112,12 +112,12 @@ in
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "326";
-+  version = "327";
-   pyproject = true;
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-Km0CvLx8BQ44Nwzxd9kHVFgVOnWPc+vly3ThcENGMOQ=";
-+    hash = "sha256-WCEyBp4HQ0BhxyP/GACQOBH+GMo2GuR13U1RXBEVz94=";
-   };
- 
-   outputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ilai-deutel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ilai-deutel is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
