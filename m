@@ -1,44 +1,20 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint: 10.8.0 -> 10.8.1
-Date: Sat, 08 Aug 2026 21:21:29 +0000
-Message-ID: <550603.c5228229418@nixpkgs.nixlore.dev>
-In-Reply-To: <550603@nixpkgs.nixlore.dev>
-References: <550603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-26.05] gnome: 50.2 -> 50.3
+Date: Sat, 08 Aug 2026 21:23:01 +0000
+Message-ID: <550560.r4889801786@nixpkgs.nixlore.dev>
+In-Reply-To: <550560@nixpkgs.nixlore.dev>
+References: <550560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550603#issuecomment-5228229418
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550560#pullrequestreview-4889801786
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- In addition to the nixpkgs-review run above, I verified that all of `{glycin-loaders,libglycin,mutter}.passthru.tests` build on `x86_64-linux`
+- Verified basic functionality of GNOME in a VM
 
-Command: `nixpkgs-review pr 550603`
-Commit: `a12d3f00e58b8810c1fb4b07e33c5ac01e0f661e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- eslint
-- tests.config-nix-unit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- eslint
-- tests.config-nix-unit
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- eslint
-- tests.config-nix-unit
+Reviewed-by: thunze <thunze@users.noreply.github.com>
