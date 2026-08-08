@@ -1,47 +1,36 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "Sapi" <144389458+tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] bitwarden-desktop: drop LLVM pin on macOS
-Date: Sat, 08 Aug 2026 08:47:58 +0000
-Message-ID: <550426.patch.703e84ae9389@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] maintainers: add tree-sapii
+Date: Sat, 08 Aug 2026 08:47:59 +0000
+Message-ID: <550426.patch.1e1f63fe00b7@nixpkgs.nixlore.dev>
 In-Reply-To: <550426@nixpkgs.nixlore.dev>
 References: <550426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550426/commits/703e84ae9389c6d34d691eec511c615e4c03a373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550426/commits/1e1f63fe00b761be09cc9608d1f06189c22023e2
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Opus 4.8 via Claude Code
-(cherry picked from commit 68c787708a0e8cc47078e720f823bce7480766e6)
+(cherry picked from commit d19924c50abeea21e4c065c68a6b80edb1f63959)
 ---
- pkgs/by-name/bi/bitwarden-desktop/package.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-index 0fc2eb51bda4..5bbbbae658e8 100644
---- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-@@ -9,7 +9,6 @@
-   fetchFromGitHub,
-   gnome-keyring,
-   jq,
--  llvmPackages_18,
-   makeDesktopItem,
-   makeWrapper,
-   nix-update-script,
-@@ -25,13 +24,8 @@ let
-   description = "Secure and free password manager for all of your devices";
-   icon = "bitwarden";
-   electron = electron_39;
--
--  # argon2 npm dependency is using `std::basic_string<uint8_t>`, which is no longer allowed in LLVM 19
--  buildNpmPackage' = buildNpmPackage.override {
--    stdenv = if stdenv.hostPlatform.isDarwin then llvmPackages_18.stdenv else stdenv;
--  };
- in
--buildNpmPackage' rec {
-+buildNpmPackage rec {
-   pname = "bitwarden-desktop";
-   version = "2026.5.0";
- 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8ec99d32116f..c31b0b3da13f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28271,6 +28271,12 @@
+     githubId = 5623227;
+     name = "Quentin Boyer";
+   };
++  tree-sapii = {
++    email = "supersapiiiiii@gmail.com";
++    github = "tree-sapii";
++    githubId = 144389458;
++    name = "sapii";
++  };
+   treemo = {
+     email = "matthieu.chevrier@treemo.fr";
+     github = "treemo";
