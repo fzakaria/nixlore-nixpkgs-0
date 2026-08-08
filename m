@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart_0_16: revert back to JEMALLOC_SYS_WITH_LG_PAGE
-Date: Sat, 08 Aug 2026 19:43:44 +0000
-Message-ID: <550420.merged.1786218224@nixpkgs.nixlore.dev>
-In-Reply-To: <550420@nixpkgs.nixlore.dev>
-References: <550420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace misuses of lib.optional{,s} with lib.optionalString
+Date: Sat, 08 Aug 2026 19:44:23 +0000
+Message-ID: <550348.r4889560084@nixpkgs.nixlore.dev>
+In-Reply-To: <550348@nixpkgs.nixlore.dev>
+References: <550348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550420
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550348#pullrequestreview-4889560084
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b46e512dc1db194ed42c9c64135e985d886684e.
+Approved.
+
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
