@@ -1,37 +1,50 @@
-From: "Nikita Rudenko" <rudenkornk@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.jupytext-nvim: fix healthcheck on neovim 0.11+
-Date: Sat, 08 Aug 2026 22:39:22 +0000
-Message-ID: <550625.patch.2d6a86848549@nixpkgs.nixlore.dev>
-In-Reply-To: <550625@nixpkgs.nixlore.dev>
-References: <550625@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] python3Packages.django_6: 6.0.8 -> 6.1
+Date: Sat, 08 Aug 2026 22:40:02 +0000
+Message-ID: <550626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550625/commits/2d6a86848549e917b3f2ab60fbee5d9ec30d1587
-X-GitHub-Login: rudenkornk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550626
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+https://docs.djangoproject.com/en/6.1/releases/6.1/
+https://www.djangoproject.com/weblog/2026/aug/05/django-61-released/
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 8b9f872da199..86830b444405 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -2032,6 +2032,14 @@ assertNoAdditions {
-   });
- 
-   jupytext-nvim = super.jupytext-nvim.overrideAttrs (old: {
-+    # `vim.health.report_*` was removed in neovim 0.11, which makes
-+    # `:checkhealth jupytext` error out. Upstream is inactive and has several
-+    # open PRs for this, e.g.
-+    # https://github.com/GCBallesteros/jupytext.nvim/pull/40
-+    postPatch = ''
-+      substituteInPlace lua/jupytext/health.lua \
-+        --replace-fail "vim.health.report_" "vim.health."
-+    '';
-     passthru = old.passthru // {
-       python3Dependencies = ps: [ ps.jupytext ];
-     };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550626
+base-commit: 635c31da39dc83948a63cdd35d9487afc75801d9
