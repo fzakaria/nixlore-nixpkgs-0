@@ -1,17 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: further systemd unit hardening
-Date: Sat, 08 Aug 2026 11:22:43 +0000
-Message-ID: <549463.r4888715482@nixpkgs.nixlore.dev>
-In-Reply-To: <549463@nixpkgs.nixlore.dev>
-References: <549463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome-settings-daemon: cleanup dependencies
+Date: Sat, 08 Aug 2026 11:41:51 +0000
+Message-ID: <549502.c5225945568@nixpkgs.nixlore.dev>
+In-Reply-To: <549502@nixpkgs.nixlore.dev>
+References: <549502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549463#pullrequestreview-4888715482
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549502#issuecomment-5225945568
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+Ran my system with this change for a day, noticed no issues or strange log entries. Also did some stress-testing in a VM (running some apps and then changing settings).
