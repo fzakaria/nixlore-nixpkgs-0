@@ -1,41 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] privatebin: 2.0.5 -> 2.0.6
-Date: Sat, 08 Aug 2026 18:18:24 +0000
-Message-ID: <550549.patch.d50b83041e1d@nixpkgs.nixlore.dev>
-In-Reply-To: <550549@nixpkgs.nixlore.dev>
-References: <550549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebridge: 2.2.1 -> 2.3.0
+Date: Sat, 08 Aug 2026 18:18:56 +0000
+Message-ID: <550496.c5227470833@nixpkgs.nixlore.dev>
+In-Reply-To: <550496@nixpkgs.nixlore.dev>
+References: <550496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550549/commits/d50b83041e1dced78e5a987380f6cb8c5d5b7628
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550496#issuecomment-5227470833
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PrivateBin/PrivateBin/compare/2.0.5...2.0.6
+@fmoda3 wants to merge this PR.
 
-Changelog: https://github.com/PrivateBin/PrivateBin/releases/tag/2.0.6
----
- pkgs/by-name/pr/privatebin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: fmoda3 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: fmoda3 is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/pr/privatebin/package.nix b/pkgs/by-name/pr/privatebin/package.nix
-index 9de52c4b9e4c..e7d8bebe5cb4 100644
---- a/pkgs/by-name/pr/privatebin/package.nix
-+++ b/pkgs/by-name/pr/privatebin/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "privatebin";
--  version = "2.0.5";
-+  version = "2.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "PrivateBin";
-     repo = "PrivateBin";
-     tag = finalAttrs.version;
--    hash = "sha256-om0l9psEus4+XZ+aXQ3DK5iWtQeCfCi2D6lNP+9FM6U=";
-+    hash = "sha256-RSgTbFUbpGUSL7rg/aWkkzDRHt/Iq9w5xDpjEsZLYa8=";
-   };
- 
-   installPhase = ''
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
