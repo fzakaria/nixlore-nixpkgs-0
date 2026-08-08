@@ -1,15 +1,27 @@
-From: "state-plumber" <state-plumber@users.noreply.github.com>
+From: "xyven1" <xyven1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/services/service: add flags and flagFormat options
-Date: Sat, 08 Aug 2026 07:17:30 +0000
-Message-ID: <546008.c5225088832@nixpkgs.nixlore.dev>
-In-Reply-To: <546008@nixpkgs.nixlore.dev>
-References: <546008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] freenet-core: init at 0.2.106, nixos/freenet-core: add service
+Date: Sat, 08 Aug 2026 07:18:03 +0000
+Message-ID: <545814.rc3740240064@nixpkgs.nixlore.dev>
+In-Reply-To: <545814.patch.6d90761131fd@nixpkgs.nixlore.dev>
+References: <545814@nixpkgs.nixlore.dev> <545814.patch.6d90761131fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546008#issuecomment-5225088832
-X-GitHub-Login: state-plumber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545814#discussion_r3740240064
+X-GitHub-Login: xyven1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are flags an extension to be used by modular services defined in nixpkgs or is this standardized complexity required for all implementations of modular services?
+> diff --git a/nixos/modules/services/networking/freenet-core.nix b/nixos/modules/services/networking/freenet-core.nix
+> @@ -0,0 +1,180 @@
+> [...]
+> +    systemd.services.freenet-core = {
+> +      description = "Freenet node";
+> +      documentation = [ "https://freenet.org/" ];
+> +      after = [ "network-online.target" ];
+> +      wants = [ "network-online.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      environment = {
+> +        HOME = stateDir;
+
+Is this sufficient to ensure that the web app cache dir ends up in the state dir?
