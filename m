@@ -1,31 +1,34 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] .github/actions/checkout: bump actions/github-script from 8 to 9
-Date: Sat, 08 Aug 2026 14:34:50 +0000
-Message-ID: <550501.patch.632c05cddc5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] .github/dependabot.yml: run on .github/actions/*/* too
+Date: Sat, 08 Aug 2026 14:34:51 +0000
+Message-ID: <550501.patch.d09d53e1c552@nixpkgs.nixlore.dev>
 In-Reply-To: <550501@nixpkgs.nixlore.dev>
 References: <550501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550501/commits/632c05cddc5e6ccfc69bae6526d89a50238bab6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550501/commits/d09d53e1c55220f4c066dad5e2c5f9f6d8136781
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
 ---
- .github/actions/checkout/action.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .github/dependabot.yml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/.github/actions/checkout/action.yml b/.github/actions/checkout/action.yml
-index 83995b1cb31c..91cca324fcd4 100644
---- a/.github/actions/checkout/action.yml
-+++ b/.github/actions/checkout/action.yml
-@@ -13,7 +13,7 @@ inputs:
- runs:
-   using: composite
-   steps:
--    - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
-+    - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-       env:
-         MERGED_SHA: ${{ inputs.merged-as-untrusted-at }}
-         TARGET_SHA: ${{ inputs.target-as-trusted-at }}
+diff --git a/.github/dependabot.yml b/.github/dependabot.yml
+index 4dbbecef0c3b..94c89e03b699 100644
+--- a/.github/dependabot.yml
++++ b/.github/dependabot.yml
+@@ -1,7 +1,9 @@
+ version: 2
+ updates:
+   - package-ecosystem: "github-actions"
+-    directory: "/"
++    directories:
++      - "/"
++      - ".github/actions/*/*"
+     schedule:
+       interval: "weekly"
+     labels: []
