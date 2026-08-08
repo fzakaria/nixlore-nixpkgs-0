@@ -1,15 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noriskclient-launcher-unwrapped: 0.6.22 -> 0.6.24
-Date: Sat, 08 Aug 2026 13:50:23 +0000
-Message-ID: <531235.c5226391844@nixpkgs.nixlore.dev>
-In-Reply-To: <531235@nixpkgs.nixlore.dev>
-References: <531235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-extras: modernize
+Date: Sat, 08 Aug 2026 19:30:27 +0000
+Message-ID: <531394.c5227747776@nixpkgs.nixlore.dev>
+In-Reply-To: <531394@nixpkgs.nixlore.dev>
+References: <531394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531235#issuecomment-5226391844
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531394#issuecomment-5227747776
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Raised #550490.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3222
