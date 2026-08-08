@@ -1,17 +1,29 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Bert-Proesmans" <Bert-Proesmans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.12.0 -> 2.13.0
-Date: Sat, 08 Aug 2026 12:57:36 +0000
-Message-ID: <550209.c5226202677@nixpkgs.nixlore.dev>
-In-Reply-To: <550209@nixpkgs.nixlore.dev>
-References: <550209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefoxpwa: fix DRM
+Date: Sat, 08 Aug 2026 13:15:52 +0000
+Message-ID: <550150.c5226266182@nixpkgs.nixlore.dev>
+In-Reply-To: <550150@nixpkgs.nixlore.dev>
+References: <550150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550209#issuecomment-5226202677
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550150#issuecomment-5226266182
+X-GitHub-Login: Bert-Proesmans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it might be a simple __darwinAllowLocalNetworking option to fix this?
+Can't currently run the nixos test because my buildhosts kvm is broken but I tested the override manually in a desktop environment and this change works! 👍
 
-The package already has that set, but looking at the logs, it seems to have issues with local networking. I'm not sure how this fix this yet, I'll dig into upstream's diffs
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550150 --package firefoxpwa`
+Commit: `8dffbac5768f979338b7f05aec422de1ba42f223`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- firefoxpwa
