@@ -1,22 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hayabusa-sec: 3.7.0-unstable-2025-12-02 -> 4.0.0
-Date: Fri, 07 Aug 2026 23:17:09 +0000
-Message-ID: <549889.rc3739317214@nixpkgs.nixlore.dev>
-In-Reply-To: <549889.rc3738254210@nixpkgs.nixlore.dev>
-References: <549889@nixpkgs.nixlore.dev> <549889.rc3738254210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pnpm_11: 11.18.0 -> 11.20.0
+Date: Sat, 08 Aug 2026 00:53:55 +0000
+Message-ID: <550044.merged.1786150435@nixpkgs.nixlore.dev>
+In-Reply-To: <550044@nixpkgs.nixlore.dev>
+References: <550044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549889#discussion_r3739317214
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550044
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
-> @@ -40,6 +39,7 @@ rustPlatform.buildRustPackage {
->    # Skipping individual checks causes failure as `--skip` flags
->    # end up passed to executing `hayabusa`
->    # > error: unexpected argument '--skip' found
-> +
-
-Fixed
+Merged into release-26.05 as b5209a9e652913b68bc717191f02c703f88d391e.
