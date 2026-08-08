@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-relay: 2.1.2 -> 2.1.3
-Date: Sat, 08 Aug 2026 16:33:16 +0000
-Message-ID: <549640.c5227020289@nixpkgs.nixlore.dev>
-In-Reply-To: <549640@nixpkgs.nixlore.dev>
-References: <549640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-discovery: 2.1.2 -> 2.1.3
+Date: Sat, 08 Aug 2026 16:33:17 +0000
+Message-ID: <549644.c5227020366@nixpkgs.nixlore.dev>
+In-Reply-To: <549644@nixpkgs.nixlore.dev>
+References: <549644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549640#issuecomment-5227020289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549644#issuecomment-5227020366
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
