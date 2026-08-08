@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devin-desktop: 3.5.17 -> 3.6.27
-Date: Sat, 08 Aug 2026 15:57:03 +0000
-Message-ID: <548553.merged.1786204623@nixpkgs.nixlore.dev>
-In-Reply-To: <548553@nixpkgs.nixlore.dev>
-References: <548553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.redisvl: 0.23.0 -> 0.25.0
+Date: Sat, 08 Aug 2026 16:13:42 +0000
+Message-ID: <548159.merged.1786205622@nixpkgs.nixlore.dev>
+In-Reply-To: <548159@nixpkgs.nixlore.dev>
+References: <548159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548159
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 508359b3ad6abb6d4f674e473a4870fc4d9da2ba.
+Merged into master as 8430f701a99ed672abd7a6ee3b303b0b50ea3fdc.
