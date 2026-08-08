@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] melonds: 1.1-unstable-2026-07-29 -> 1.1-unstable-2026-07-31
-Date: Sat, 08 Aug 2026 23:33:33 +0000
-Message-ID: <550641.patch.6cb4b9e5d4ce@nixpkgs.nixlore.dev>
-In-Reply-To: <550641@nixpkgs.nixlore.dev>
-References: <550641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] scummvm: 2026.1.0 -> 2026.3.0, modernize
+Date: Sat, 08 Aug 2026 23:36:37 +0000
+Message-ID: <550642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550641/commits/6cb4b9e5d4ceadca92c963c561fb98c4e3eadac5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550642
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/melonds/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Supersedes https://github.com/NixOS/nixpkgs/pull/506742
 
-diff --git a/pkgs/by-name/me/melonds/package.nix b/pkgs/by-name/me/melonds/package.nix
-index 07369ae4d77a..41be52040377 100644
---- a/pkgs/by-name/me/melonds/package.nix
-+++ b/pkgs/by-name/me/melonds/package.nix
-@@ -29,13 +29,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "melonds";
--  version = "1.1-unstable-2026-07-29";
-+  version = "1.1-unstable-2026-07-31";
- 
-   src = fetchFromGitHub {
-     owner = "melonDS-emu";
-     repo = "melonDS";
--    rev = "b3dd9880768a5d36c8daf87229b0bc915b51c1ff";
--    hash = "sha256-wnfi43f2nUR4xh3BtlY8oKBsS8aFQ1xE7ZNp5cdkvb4=";
-+    rev = "d3cd6164deb1f217d4b262d18af3ef9b97e536c8";
-+    hash = "sha256-3epbcg/0Oq3Hndg/5VYKepPruUMHxEkL6LwIcdGm24g=";
-   };
- 
-   nativeBuildInputs = [
+Bot is currently failing to build on its own: https://nixpkgs-update-logs.nix-community.org/scummvm/
+
+Changelog:
+
+- https://github.com/scummvm/scummvm/releases#release-v2026.3.0
+- https://github.com/scummvm/scummvm/releases#release-v2026.2.0
+
+Diff: https://github.com/scummvm/scummvm/compare/v2026.1.0...v2026.3.0
+
+- Bump to latest version
+- Modernize the package. Tag, changelog, longDescription. structuredAttrs, strictDeps.
+- Changed build to accommodate for strictDeps. Add pkg-config, add a preConfigure.
+- ~Temporarily disable hardening. See comment. This can also be `substituteInPlace` if that's preferred.~ Swapped to fetchpatch.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550642
+base-commit: 6e5ea1cd0cb16b9cd80afd0a0b2fa799a613b0d2
