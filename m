@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.manuel: migrate to pyproject, enable __structuredAttrs, use finalAttrs, add changelog, enable tests
-Date: Sat, 08 Aug 2026 15:28:35 +0000
-Message-ID: <530486.merged.1786202915@nixpkgs.nixlore.dev>
-In-Reply-To: <530486@nixpkgs.nixlore.dev>
-References: <530486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] iproute2: modernize
+Date: Sat, 08 Aug 2026 19:30:26 +0000
+Message-ID: <530539.c5227747671@nixpkgs.nixlore.dev>
+In-Reply-To: <530539@nixpkgs.nixlore.dev>
+References: <530539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530486
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530539#issuecomment-5227747671
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6963dd510c64b4acddc044515e655358a2dc53ff.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3222
