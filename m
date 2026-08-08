@@ -1,15 +1,15 @@
-From: "Catmaniscatlord" <Catmaniscatlord@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jupyterlab: Broke due to application dir error
-Date: Fri, 07 Aug 2026 08:21:12 +0000
-Message-ID: <539027.c5214437030@nixpkgs.nixlore.dev>
-In-Reply-To: <539027@nixpkgs.nixlore.dev>
-References: <539027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyline: init at 1.11.0
+Date: Sat, 08 Aug 2026 07:25:23 +0000
+Message-ID: <538842.c5225116864@nixpkgs.nixlore.dev>
+In-Reply-To: <538842@nixpkgs.nixlore.dev>
+References: <538842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539027#issuecomment-5214437030
-X-GitHub-Login: Catmaniscatlord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538842#issuecomment-5225116864
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oop my bad. I will do that in the future!
+1.5.0 has been released.
