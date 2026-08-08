@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-klock: 0.9.1 -> 0.9.2
-Date: Sat, 08 Aug 2026 20:19:49 +0000
-Message-ID: <550582.merged.1786220389@nixpkgs.nixlore.dev>
-In-Reply-To: <550582@nixpkgs.nixlore.dev>
-References: <550582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] home-assistant-custom-components.localthings: init at 0.20.0
+Date: Sat, 08 Aug 2026 20:21:14 +0000
+Message-ID: <550590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550590
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c4e1092437f311f97cea3b29270787a8e91febb.
+Bot-based backport to `release-26.05`, triggered by a label in #550463.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550590
+base-commit: 54afd836edde98bf7ad3377bc9961a80c91e7724
