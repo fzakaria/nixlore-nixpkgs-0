@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] appstream: replace systemd dependency with systemdLibs
-Date: Sat, 08 Aug 2026 02:44:42 +0000
-Message-ID: <550368.closed.1786157082@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2026 02:44:43 +0000
+Message-ID: <550368.reopened.1786157083@nixpkgs.nixlore.dev>
 In-Reply-To: <550368@nixpkgs.nixlore.dev>
 References: <550368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
