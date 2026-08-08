@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marimo: 0.23.14 -> 0.23.16
-Date: Sat, 08 Aug 2026 15:33:50 +0000
-Message-ID: <545292.closed.1786203230@nixpkgs.nixlore.dev>
-In-Reply-To: <545292@nixpkgs.nixlore.dev>
-References: <545292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.loro: 1.13.1 -> 1.13.2
+Date: Sat, 08 Aug 2026 15:44:11 +0000
+Message-ID: <545072.merged.1786203851@nixpkgs.nixlore.dev>
+In-Reply-To: <545072@nixpkgs.nixlore.dev>
+References: <545072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545072
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 496c2af9c21ae7c7db081d9a228f6562854d74ec.
