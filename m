@@ -1,15 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lx: init at 0.40.2
-Date: Sat, 08 Aug 2026 15:40:06 +0000
-Message-ID: <550184.closed.1786203606@nixpkgs.nixlore.dev>
-In-Reply-To: <550184@nixpkgs.nixlore.dev>
-References: <550184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbgpd: 9.1 -> 9.2
+Date: Sat, 08 Aug 2026 15:52:39 +0000
+Message-ID: <550162.merged.1786204359@nixpkgs.nixlore.dev>
+In-Reply-To: <550162@nixpkgs.nixlore.dev>
+References: <550162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550184
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550162
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 238f36524bf69ae17a895218d3be83a9c3968852.
