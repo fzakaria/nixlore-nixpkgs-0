@@ -1,43 +1,54 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] comfyui: 0.30.2 -> 0.31.1
-Date: Sat, 08 Aug 2026 18:44:14 +0000
-Message-ID: <550554.patch.371a9edc5a2d@nixpkgs.nixlore.dev>
-In-Reply-To: <550554@nixpkgs.nixlore.dev>
-References: <550554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.zbar: fix and rename from python3Packages.python-zbar
+Date: Sat, 08 Aug 2026 18:44:23 +0000
+Message-ID: <550350.rc3741346459@nixpkgs.nixlore.dev>
+In-Reply-To: <550350.rc3741268463@nixpkgs.nixlore.dev>
+References: <550350@nixpkgs.nixlore.dev> <550350.rc3741268463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550554/commits/371a9edc5a2d15cf6ffdf5d81b784255c594cfdb
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550350#discussion_r3741346459
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Comfy-Org/ComfyUI/compare/v0.30.2...v0.31.1
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -17261,7 +17251,9 @@ self: super: with self; {
+>  
+>    pyzabbix = callPackage ../development/python-modules/pyzabbix { };
+>  
+> -  pyzbar = callPackage ../development/python-modules/pyzbar { };
+> +  pyzbar = callPackage ../development/python-modules/pyzbar {
+> +    libzbar = pkgs.zbar;
 
-Changelog: https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.31.1
----
- pkgs/by-name/co/comfyui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Maybe i'm missing something, but at least the obvious approach to renaming the package inline does not work.
 
-diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
-index 93e6cdad3d50..f540d6a23797 100644
---- a/pkgs/by-name/co/comfyui/package.nix
-+++ b/pkgs/by-name/co/comfyui/package.nix
-@@ -74,7 +74,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "comfyui";
--  version = "0.30.2";
-+  version = "0.31.1";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -83,7 +83,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "Comfy-Org";
-     repo = "ComfyUI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fLtgJpK8hEuYcfu1vKGDJtszPfED4mmyKHZYrrq/uiA=";
-+    hash = "sha256-zo5XPU10liF5SvVQ4WpRDmx0QfuZ0CNh6EjCa60/9hc=";
+
+```
+diff --git a/pkgs/development/python-modules/pyzbar/default.nix b/pkgs/development/python-modules/pyzbar/default.nix
+index 3d91c626e2e4..23dc8611f6b5 100644
+--- a/pkgs/development/python-modules/pyzbar/default.nix
++++ b/pkgs/development/python-modules/pyzbar/default.nix
+@@ -11,7 +11,8 @@
+ }:
+
+ let
+-  zbar' = zbar.override {
++  libzbar = zbar;
++  zbar' = libzbar.override {
+     enableVideo = false;
+     withXorg = false;
    };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
+```
+
+This just leads to an error, as `zbar` appears to be shadowed.
+```
+       error: function 'anonymous lambda' called with unexpected arguments 'withXorg' and 'enableVideo'
+       at /nix/store/jbkkrccb1alhwncwsh4vca9jih0a4sn7-source/pkgs/development/python-modules/zbar/default.nix:1:1:
+            1| {
+             | ^
+            2|   lib,
+
+       note: trace involved the following derivations:
+       derivation 'python3.14-pyzbar-0.1.9'
+```
