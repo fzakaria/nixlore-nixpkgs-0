@@ -1,32 +1,59 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aquanjsw" <aquanjsw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nccl4py: init at 0.3.0
-Date: Sat, 08 Aug 2026 10:21:39 +0000
-Message-ID: <550442.rc3740491303@nixpkgs.nixlore.dev>
-In-Reply-To: <550442.patch.be4c1d6d80e9@nixpkgs.nixlore.dev>
-References: <550442@nixpkgs.nixlore.dev> <550442.patch.be4c1d6d80e9@nixpkgs.nixlore.dev>
+Subject: `rust-jemalloc-sys`: `soname` conflict with standard `jemalloc` when `environment.memoryAllocator.provider = "jemalloc"` is enabled
+Date: Sat, 08 Aug 2026 10:26:20 +0000
+Message-ID: <550450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550442#discussion_r3740491303
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550450
+X-GitHub-Login: aquanjsw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nccl4py/default.nix b/pkgs/development/python-modules/nccl4py/default.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Python bindings for NCCL";
-> +    homepage = "https://github.com/NVIDIA/nccl/blob/master/bindings/nccl4py/README.md";
-> +    # `cudaPackages.nccl` is BSD3 but the bindings are licensed under
-> +    # Apache License 2.0
-> +    licenses = lib.licences.asl20;
-> +    maintainers = with lib.maintainers; [ thefossguy ];
+### Nixpkgs version
 
-```suggestion
-    maintainers = with lib.maintainers; [
-      GaetanLepage
-      thefossguy
-    ];
+- Stable (26.05)
+
+### Describe the bug
+
+When `environment.memoryAllocator.provider = "jemalloc"` is enabled in NixOS, running Rust applications packaged with `rust-jemalloc-sys` (such as `ruff`) fails:
+
 ```
+ruff: symbol lookup error: ruff: undefined symbol: _rjem_malloc
+```
+
+### Steps to reproduce
+
+In `configuration.nix`, set:
+   ```nix
+   environment.memoryAllocator.provider = "jemalloc";
+   ```
+2. Rebuild and switch to the new generation.
+3. Run `ruff` (or any Rust CLI program built with `rust-jemalloc-sys`).
+4. The program crashes immediately with error above.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.26, NixOS, 26.05 (Yarara), 26.05.20260430.15f4ee4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.6`
+ - nixpkgs: `/nix/store/wjfxdzblindbl9sp2hbwhi4iyh5jh348-source`
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/550450
