@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backgroundremover: 0.4.4 -> 0.4.5
-Date: Sat, 08 Aug 2026 16:50:01 +0000
-Message-ID: <542529.closed.1786207801@nixpkgs.nixlore.dev>
-In-Reply-To: <542529@nixpkgs.nixlore.dev>
-References: <542529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ipu7: init
+Date: Sat, 08 Aug 2026 19:27:41 +0000
+Message-ID: <542085.c5227737007@nixpkgs.nixlore.dev>
+In-Reply-To: <542085@nixpkgs.nixlore.dev>
+References: <542085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542529
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542085#issuecomment-5227737007
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3221
