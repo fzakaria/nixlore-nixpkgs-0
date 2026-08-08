@@ -1,17 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "vomba" <vomba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua5: lua5_2_compat -> lua5_5_compat
-Date: Thu, 06 Aug 2026 11:12:50 +0000
-Message-ID: <502316.r4874011681@nixpkgs.nixlore.dev>
-In-Reply-To: <502316@nixpkgs.nixlore.dev>
-References: <502316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubie: 0.26.1 -> 0.28.0
+Date: Sat, 08 Aug 2026 09:27:22 +0000
+Message-ID: <502462.c5225511819@nixpkgs.nixlore.dev>
+In-Reply-To: <502462@nixpkgs.nixlore.dev>
+References: <502462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502316#pullrequestreview-4874011681
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502462#issuecomment-5225511819
+X-GitHub-Login: vomba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not entirely sure why I was tagged to review this.  Change looks basically fine.
+Superseded by https://github.com/NixOS/nixpkgs/pull/550433
 
-I'm not marking this as "approve" as I think it might be worth mentioning this in the release notes. But I'm also not marking it as "request changes", as I'm not sure that is necessary either, given [the Lua version history](https://www.lua.org/versions.html) doesn't obviously point to any breaking changes.
+This auto-update still uses `owner = "sbstp"`, but master has moved to `kubie-org`. Merging this as-is would regress the source owner.
