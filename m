@@ -1,72 +1,54 @@
-From: "svistoi" <svistoi@zohomailcloud.ca>
+From: "Blui42" <Blui42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scrutiny,scrutiny-collector: 0.9.2 -> 0.9.3
-Date: Sat, 08 Aug 2026 15:04:29 +0000
-Message-ID: <550507.patch.ab8fd75785ce@nixpkgs.nixlore.dev>
-In-Reply-To: <550507@nixpkgs.nixlore.dev>
-References: <550507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/screego: apply systemd hardening
+Date: Sat, 08 Aug 2026 15:06:24 +0000
+Message-ID: <550508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550507/commits/ab8fd75785ce2f0c5a6d63b47427e244078c9f9b
-X-GitHub-Login: svistoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550508
+X-GitHub-Login: Blui42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scrutiny-collector/package.nix | 6 +++---
- pkgs/by-name/sc/scrutiny/package.nix           | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+#377827
 
-diff --git a/pkgs/by-name/sc/scrutiny-collector/package.nix b/pkgs/by-name/sc/scrutiny-collector/package.nix
-index 697f554f5684..6ccd5f14074c 100644
---- a/pkgs/by-name/sc/scrutiny-collector/package.nix
-+++ b/pkgs/by-name/sc/scrutiny-collector/package.nix
-@@ -9,19 +9,19 @@
- }:
- 
- buildGoModule (finalAttrs: {
--  version = "0.9.2";
-+  version = "0.9.3";
-   pname = "scrutiny-collector";
- 
-   src = fetchFromGitHub {
-     owner = "AnalogJ";
-     repo = "scrutiny";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZQHTwJZBOYJ2De0CmyxXc4Fb2Vt+jKg+YpDDZhSt+cg=";
-+    hash = "sha256-UEHyrXm2hjw0YJ2tf1BmKhbdvYHvzI/9oungmDR7NwQ=";
-   };
- 
-   subPackages = "collector/cmd/collector-metrics";
- 
--  vendorHash = "sha256-Em8k2AFoZv4TD4HFkkNIdyPj7IBOFiUIKffkifWfZFY=";
-+  vendorHash = "sha256-4wLTDHo1sHLiYKYsGrJSuLt4tVQKlqBE7xQhukXiMLs=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-diff --git a/pkgs/by-name/sc/scrutiny/package.nix b/pkgs/by-name/sc/scrutiny/package.nix
-index d0e3a4d9c2bc..33308a0c047d 100644
---- a/pkgs/by-name/sc/scrutiny/package.nix
-+++ b/pkgs/by-name/sc/scrutiny/package.nix
-@@ -35,18 +35,18 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "scrutiny";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "AnalogJ";
-     repo = "scrutiny";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZQHTwJZBOYJ2De0CmyxXc4Fb2Vt+jKg+YpDDZhSt+cg=";
-+    hash = "sha256-UEHyrXm2hjw0YJ2tf1BmKhbdvYHvzI/9oungmDR7NwQ=";
-   };
- 
-   subPackages = "webapp/backend/cmd/scrutiny";
- 
--  vendorHash = "sha256-Em8k2AFoZv4TD4HFkkNIdyPj7IBOFiUIKffkifWfZFY=";
-+  vendorHash = "sha256-4wLTDHo1sHLiYKYsGrJSuLt4tVQKlqBE7xQhukXiMLs=";
- 
-   env.CGO_ENABLED = 0;
- 
+Apply hardening to screego's systemd service..
+Improves Exposure Level to `1.1 OK 🙂`.
+
+I have been running my personal instance with this hardening for about two weeks and encountered no issues.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550508
+base-commit: 48fd7d75523cf2223e527e0c8c8642134682697f
