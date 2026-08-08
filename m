@@ -1,42 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] restate: 1.7.2 -> 1.7.3
-Date: Sat, 08 Aug 2026 19:03:29 +0000
-Message-ID: <550561.patch.b1932c0dc11b@nixpkgs.nixlore.dev>
-In-Reply-To: <550561@nixpkgs.nixlore.dev>
-References: <550561@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] gnome: 50.3 -> 50.4
+Date: Sat, 08 Aug 2026 19:06:17 +0000
+Message-ID: <550562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550561/commits/b1932c0dc11b497c7e6240c9f925739906edbb55
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550562
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/restate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Announcement: https://discourse.gnome.org/t/gnome-50-4-is-released/37469
+- Changelog: https://download.gnome.org/sources/gnome-build-meta/50/gnome-build-meta-50.4.news
 
-diff --git a/pkgs/by-name/re/restate/package.nix b/pkgs/by-name/re/restate/package.nix
-index 47cbb4928025..4581a5ee7837 100644
---- a/pkgs/by-name/re/restate/package.nix
-+++ b/pkgs/by-name/re/restate/package.nix
-@@ -26,16 +26,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "restate";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "restatedev";
-     repo = "restate";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UXyDlrhCVD4lPVnlNvLg8QcV+nBOmHrq8m0eiJFsq/c=";
-+    hash = "sha256-b3IjQDTl8ci5gimlGLkynNbihIbOzh58GqYPFqJGJF0=";
-   };
- 
--  cargoHash = "sha256-Enouq6a0V0q/raMfjXIDIijF1gb7ezBn1kFIqxwklp4=";
-+  cargoHash = "sha256-ElTTl2erDT3+b21lKfkPRyFrn3cvL0+VziEMLELwNaU=";
- 
-   env = {
-     PROTOC = lib.getExe protobuf;
+Some of the necessary updates are already on `staging` and/or `master`.
+
+Package updates that are handled separately as they need to go through staging:
+
+- at-spi2-core: https://github.com/NixOS/nixpkgs/pull/549705
+- glib: https://github.com/NixOS/nixpkgs/pull/543299
+- libadwaita: https://github.com/NixOS/nixpkgs/pull/548959
+- vte: https://github.com/NixOS/nixpkgs/pull/549673
+
+Previous GNOME update:
+
+- https://github.com/NixOS/nixpkgs/pull/543345
+- https://github.com/NixOS/nixpkgs/pull/550560
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests]. — `nixosTests.gnome{,-extensions}`
+  - [x] [Package tests] at `passthru.tests`. — For `gdm`, `mutter`
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - Tested basic functionality of GNOME in a VM. Also tested auto-login.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550562
+base-commit: 8dc4b31ed9bde26f81b732101f42744c6f29c2f2
