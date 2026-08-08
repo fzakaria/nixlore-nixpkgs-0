@@ -1,17 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "IRendy" <IRendy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arena: drop
-Date: Sat, 08 Aug 2026 18:35:28 +0000
-Message-ID: <550546.r4889427709@nixpkgs.nixlore.dev>
-In-Reply-To: <550546@nixpkgs.nixlore.dev>
-References: <550546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add irendy
+Date: Sat, 08 Aug 2026 18:36:34 +0000
+Message-ID: <550550.c5227539102@nixpkgs.nixlore.dev>
+In-Reply-To: <550550@nixpkgs.nixlore.dev>
+References: <550550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550546#pullrequestreview-4889427709
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550550#issuecomment-5227539102
+X-GitHub-Login: IRendy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Thank you for the explanation. Sorry for missing the context. I will study the contribution guidelines more closely and resubmit with the necessary details soon. Thanks again.
