@@ -1,103 +1,71 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.smarthings-local: init at 0.1.3
-Date: Sat, 08 Aug 2026 20:21:15 +0000
-Message-ID: <550590.patch.8ee6af2e4b3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.localthings: init at 0.20.0
+Date: Sat, 08 Aug 2026 20:21:16 +0000
+Message-ID: <550590.patch.ed3596f0109f@nixpkgs.nixlore.dev>
 In-Reply-To: <550590@nixpkgs.nixlore.dev>
 References: <550590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550590/commits/8ee6af2e4b3a5938c7797679b000dba488a93287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550590/commits/ed3596f0109f7fb8400c2cec5f333a62fb46b852
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/QuiteYellow/SmartThings-Local
+https://github.com/mbillow/localthings
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 619de6ae7321630899d1393fc88ed8518bf2325f)
+(cherry picked from commit 73779ccb0da39416dcaaa6df86595aa784d29bce)
 ---
- .../smartthings-local/default.nix             | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/smartthings-local/default.nix
+ .../custom-components/localthings/package.nix | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/localthings/package.nix
 
-diff --git a/pkgs/development/python-modules/smartthings-local/default.nix b/pkgs/development/python-modules/smartthings-local/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/localthings/package.nix b/pkgs/servers/home-assistant/custom-components/localthings/package.nix
 new file mode 100644
-index 000000000000..92795a69e960
+index 000000000000..e5f89fc88e9b
 --- /dev/null
-+++ b/pkgs/development/python-modules/smartthings-local/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/servers/home-assistant/custom-components/localthings/package.nix
+@@ -0,0 +1,42 @@
 +{
-+  buildPythonPackage,
++  buildHomeAssistantComponent,
 +  cbor2,
 +  fetchFromGitHub,
-+  git,
-+  hatch-vcs,
-+  hatchling,
 +  lib,
-+  nix-update-script,
 +  pyopenssl,
++  pytest-homeassistant-custom-component,
 +  pytestCheckHook,
++  smartthings-local,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "smartthings-local";
-+  version = "0.1.3";
-+  pyproject = true;
-+  __structuredAttrs = true;
++buildHomeAssistantComponent (finalAttrs: {
++  owner = "mbillow";
++  domain = "localthings";
++  version = "0.20.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "QuiteYellow";
-+    repo = "SmartThings-Local";
++    owner = "mbillow";
++    repo = "localthings";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HR9S4QE4gp3JxLAFHaPeSqzcP4HPShO1FAgEuQis7AA=";
++    hash = "sha256-aRmKp+1M8QaMe3xBp8FcdNRPgI8faW+7870K2ffLCwY=";
 +  };
-+
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
 +
 +  dependencies = [
 +    cbor2
 +    pyopenssl
++    smartthings-local
 +  ];
 +
 +  nativeCheckInputs = [
-+    git
++    pytest-homeassistant-custom-component
 +    pytestCheckHook
 +  ];
 +
-+  disabledTests = [
-+    # import can't find pyopenssl for some reason
-+    "test_smartthings_local_imports_without_mqtt_demo_present"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "smartthings_local"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
 +  meta = {
-+    description = "Local control of Samsung SmartThings appliances over cert-authenticated CoAP-DTLS. No cloud! Python library + Home Assistant MQTT bridge demo";
-+    homepage = "https://github.com/QuiteYellow/SmartThings-Local";
-+    changelog = "https://github.com/QuiteYellow/SmartThings-Local/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    changelog = "https://github.com/mbillow/localthings/releases/tag/${finalAttrs.src.tag}";
++    description = "Local-control Home Assistant component that authenticates to newer-firmware Samsung devices and talks over CoAP-DTLS";
++    homepage = "https://github.com/mbillow/localthings";
 +    maintainers = with lib.maintainers; [ Scrumplex ];
++    license = lib.licenses.mit;
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2f865c268a02..aacf0d187cb4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18157,6 +18157,8 @@ self: super: with self; {
- 
-   smarthab = callPackage ../development/python-modules/smarthab { };
- 
-+  smartthings-local = callPackage ../development/python-modules/smartthings-local { };
-+
-   smartypants = callPackage ../development/python-modules/smartypants { };
- 
-   smbprotocol = callPackage ../development/python-modules/smbprotocol { };
