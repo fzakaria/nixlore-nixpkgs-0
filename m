@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lasuite-meet: 1.22.0 -> 1.24.0
-Date: Sat, 08 Aug 2026 19:21:35 +0000
-Message-ID: <549178.closed.1786216895@nixpkgs.nixlore.dev>
-In-Reply-To: <549178@nixpkgs.nixlore.dev>
-References: <549178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mouser: qt6 is added
+Date: Sat, 08 Aug 2026 19:43:44 +0000
+Message-ID: <549150.merged.1786218224@nixpkgs.nixlore.dev>
+In-Reply-To: <549150@nixpkgs.nixlore.dev>
+References: <549150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549178
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549150
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 90c16b6e7d99fa6d0746983e713d1f3499b17d03.
