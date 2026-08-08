@@ -1,46 +1,77 @@
 From: "Nikita Rudenko" <rudenkornk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tpm2: register pkcs11 module with p11-kit
-Date: Sat, 08 Aug 2026 23:55:16 +0000
-Message-ID: <550647.patch.d8b1dee56d15@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/tpm2: check the p11-kit module registration
+Date: Sat, 08 Aug 2026 23:55:17 +0000
+Message-ID: <550647.patch.07f0083d2ef8@nixpkgs.nixlore.dev>
 In-Reply-To: <550647@nixpkgs.nixlore.dev>
 References: <550647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550647/commits/d8b1dee56d15ca443d277f3d5bbdbe1faccab3ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550647/commits/07f0083d2ef8ff5e50ba62276370c05093579599
 X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/tpm2.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ nixos/tests/tpm2/tpm2-abrmd.nix | 11 +++++++++++
+ nixos/tests/tpm2/tpm2-tpmrm.nix | 11 +++++++++++
+ 2 files changed, 22 insertions(+)
 
-diff --git a/nixos/modules/security/tpm2.nix b/nixos/modules/security/tpm2.nix
-index b7e5bdd98cd6..91344069edf4 100644
---- a/nixos/modules/security/tpm2.nix
-+++ b/nixos/modules/security/tpm2.nix
-@@ -273,6 +273,23 @@ in
-           (lib.getLib cfg.pkcs11.package)
-         ];
+diff --git a/nixos/tests/tpm2/tpm2-abrmd.nix b/nixos/tests/tpm2/tpm2-abrmd.nix
+index f0d28d932756..718b4bda523e 100644
+--- a/nixos/tests/tpm2/tpm2-abrmd.nix
++++ b/nixos/tests/tpm2/tpm2-abrmd.nix
+@@ -32,6 +32,8 @@
+       environment.systemPackages = [
+         pkgs.tpm2-tools
+         pkgs.openssl
++        pkgs.p11-kit
++        pkgs.opensc
+       ];
+     };
  
-+        # Register the module with p11-kit, so that PKCS#11 consumers going
-+        # through the p11-kit proxy (e.g. the OpenSSL pkcs11 engine/provider
-+        # from libp11, GnuTLS, Firefox) discover the TPM2 token without
-+        # per-application module path configuration.
-+        # Upstream ships this registration and installs it into p11-kit's
-+        # module config directory, as queried from p11-kit's pkg-config; see
-+        # https://github.com/tpm2-software/tpm2-pkcs11/blob/1.10.1/misc/p11-kit/tpm2_pkcs11.module
-+        # On NixOS that directory is p11-kit's own immutable store path, so
-+        # the file never reaches the p11-kit actually in use. Register the
-+        # module in the system config directory instead (/etc/pkcs11, from
-+        # p11-kit's --sysconfdir=/etc), which p11-kit reads at runtime.
-+        environment.etc."pkcs11/modules/tpm2_pkcs11.module" = lib.mkIf cfg.pkcs11.enable {
-+          text = ''
-+            module: ${lib.getLib cfg.pkcs11.package}/lib/libtpm2_pkcs11.so
-+          '';
-+        };
+@@ -39,6 +41,15 @@
+     machine.start()
+     machine.wait_for_unit("multi-user.target")
+ 
++    with subtest("p11-kit discovers the tpm2_pkcs11 module"):
++        machine.succeed("p11-kit list-modules | grep 'library-description: TPM2.0 Cryptoki'")
 +
-         services.udev.extraRules = lib.mkIf cfg.applyUdevRules (udevRules cfg.tssUser cfg.tssGroup);
++    with subtest("TPM2 token is reachable through the p11-kit proxy"):
++        machine.succeed(
++            "pkcs11-tool --module ${lib.getLib pkgs.p11-kit}/lib/p11-kit-proxy.so --list-slots"
++            " | grep 'token state'"
++        )
++
+     with subtest("/dev/tpmrm0 has correct ownership"):
+         machine.succeed('[ `stat -c "%U" /dev/tpmrm0` = "tss" ]')
+         machine.succeed('[ `stat -c "%G" /dev/tpmrm0` = "tss" ]')
+diff --git a/nixos/tests/tpm2/tpm2-tpmrm.nix b/nixos/tests/tpm2/tpm2-tpmrm.nix
+index 3f777c7c2ba3..7b6013b89dad 100644
+--- a/nixos/tests/tpm2/tpm2-tpmrm.nix
++++ b/nixos/tests/tpm2/tpm2-tpmrm.nix
+@@ -30,6 +30,8 @@
+       environment.systemPackages = [
+         pkgs.tpm2-tools
+         pkgs.openssl
++        pkgs.p11-kit
++        pkgs.opensc
+       ];
+     };
  
-         # Create the tss user and group only if the default value is used
+@@ -37,6 +39,15 @@
+     machine.start()
+     machine.wait_for_unit("multi-user.target")
+ 
++    with subtest("p11-kit discovers the tpm2_pkcs11 module"):
++        machine.succeed("p11-kit list-modules | grep 'library-description: TPM2.0 Cryptoki'")
++
++    with subtest("TPM2 token is reachable through the p11-kit proxy"):
++        machine.succeed(
++            "pkcs11-tool --module ${lib.getLib pkgs.p11-kit}/lib/p11-kit-proxy.so --list-slots"
++            " | grep 'token state'"
++        )
++
+     with subtest("/dev/tpmrm0 has correct ownership"):
+         machine.succeed('[ `stat -c "%U" /dev/tpmrm0` = "root" ]')
+         machine.succeed('[ `stat -c "%G" /dev/tpmrm0` = "tss" ]')
