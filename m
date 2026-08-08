@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.quart-schema: 0.23.0 -> 0.24.0
-Date: Sat, 08 Aug 2026 13:37:06 +0000
-Message-ID: <550453.merged.1786196226@nixpkgs.nixlore.dev>
-In-Reply-To: <550453@nixpkgs.nixlore.dev>
-References: <550453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script: fix types for context
+Date: Sat, 08 Aug 2026 13:39:35 +0000
+Message-ID: <550483.merged.1786196375@nixpkgs.nixlore.dev>
+In-Reply-To: <550483@nixpkgs.nixlore.dev>
+References: <550483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550453
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550483
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00cc8857ff6e8457e029059c5023fd177b7b0fb0.
+Merged into master as 8d9ce328a764ae6bc1cd7c2ebcf458e7053b1e45.
