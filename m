@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-ls: 0.38.7 -> 0.39.0
-Date: Sat, 08 Aug 2026 14:37:28 +0000
-Message-ID: <537803.c5226573328@nixpkgs.nixlore.dev>
-In-Reply-To: <537803@nixpkgs.nixlore.dev>
-References: <537803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gcc: 15 -> 16
+Date: Sat, 08 Aug 2026 19:48:30 +0000
+Message-ID: <537781.c5227817926@nixpkgs.nixlore.dev>
+In-Reply-To: <537781@nixpkgs.nixlore.dev>
+References: <537781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537803#issuecomment-5226573328
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537781#issuecomment-5227817926
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> It's mostly orthogonal, but 16.2 [should happen soon](https://gcc.gnu.org/pipermail/gcc/2026-July/248463.html):
+> 
+> > there will be a release candidate on Friday Jul 31st with the release following on Aug 7th if no issues occur.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7360
+(just referencing) we now have this, things seem fine from my basic testing. it's actually fixing some issues we had, e.g. the array-bounds false positive in binaryen.
