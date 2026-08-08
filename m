@@ -1,48 +1,38 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] libglycin: 2.1.1 -> 2.1.5
-Date: Sat, 08 Aug 2026 18:56:19 +0000
-Message-ID: <550560.patch.cb5db36e02ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] gnome-remote-desktop: 50.1 -> 50.2
+Date: Sat, 08 Aug 2026 18:56:20 +0000
+Message-ID: <550560.patch.1e72eed83da8@nixpkgs.nixlore.dev>
 In-Reply-To: <550560@nixpkgs.nixlore.dev>
 References: <550560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550560/commits/cb5db36e02ee9ee84d064f8146e88eaee8c418cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550560/commits/1e72eed83da8373653418fba8ec84a71d8efd230
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glycin/-/compare/2.1.1...2.1.5
-(cherry picked from commit 9c5ec6dfca3e9a1443101fdd4a058d55890d44f4)
+https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/compare/50.1...50.2
+(cherry picked from commit 0bfb44884086c79cdfe46e9ef28f64d5e5ee299f)
 ---
- pkgs/by-name/li/libglycin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gn/gnome-remote-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
-index b2eeab914a7f..3a00f5a33c38 100644
---- a/pkgs/by-name/li/libglycin/package.nix
-+++ b/pkgs/by-name/li/libglycin/package.nix
-@@ -31,7 +31,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libglycin";
--  version = "2.1.1";
-+  version = "2.1.5";
+diff --git a/pkgs/by-name/gn/gnome-remote-desktop/package.nix b/pkgs/by-name/gn/gnome-remote-desktop/package.nix
+index c59dcfaf7316..15d17bd37689 100644
+--- a/pkgs/by-name/gn/gnome-remote-desktop/package.nix
++++ b/pkgs/by-name/gn/gnome-remote-desktop/package.nix
+@@ -35,11 +35,11 @@
  
-   outputs = [
-     "out"
-@@ -43,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-remote-desktop";
+-  version = "50.1";
++  version = "50.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
--    hash = "sha256-jo6S4xKxTSxfOgR73FMFrcuZMe8BUM90v1JqN0Hm+zI=";
-+    hash = "sha256-bAl1fukGMwpgtnBXU6pWvKAHrSGblebjU3UQ1BvDQcg=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-BaIQs2be/W/dQFbO9KthJUWVE2vCT6H594geYJqzIzc=";
-+    hash = "sha256-6vCucnT3xPWSm3TSi3WzgJdiiBFHvGMpab4d53OfThg=";
+     url = "mirror://gnome/sources/gnome-remote-desktop/${lib.versions.major finalAttrs.version}/gnome-remote-desktop-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-CJBJEZ4fJEL+l3PwKFNlztwgf0y8fOmvOI4VNmjisXE=";
++    hash = "sha256-Md9ij0ETVz8Tb/yNwAF2Ou1jPNhb7SHli8YfihffCR8=";
    };
  
    nativeBuildInputs = [
