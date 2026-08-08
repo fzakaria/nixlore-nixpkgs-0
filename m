@@ -1,17 +1,17 @@
-From: "Neubulae" <Neubulae@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regreet: 0.4.0 -> 0.5.0
-Date: Sat, 08 Aug 2026 09:03:42 +0000
-Message-ID: <548018.c5225435971@nixpkgs.nixlore.dev>
-In-Reply-To: <548018@nixpkgs.nixlore.dev>
-References: <548018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.text-unidecode: migrate to pyproject
+Date: Sat, 08 Aug 2026 11:27:16 +0000
+Message-ID: <547773.r4888720935@nixpkgs.nixlore.dev>
+In-Reply-To: <547773@nixpkgs.nixlore.dev>
+References: <547773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548018#issuecomment-5225435971
-X-GitHub-Login: Neubulae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547773#pullrequestreview-4888720935
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please fix the commit message
+Approved.
 
-Apparently I messed up something while doing this LOL, I'll quickly reopen with another pull request
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
