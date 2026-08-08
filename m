@@ -1,19 +1,24 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidraw: 1.6.0 -> 1.6.1
-Date: Sat, 08 Aug 2026 21:26:39 +0000
-Message-ID: <550584.r4889807892@nixpkgs.nixlore.dev>
-In-Reply-To: <550584@nixpkgs.nixlore.dev>
-References: <550584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mattermost: 11.7.7 -> 11.7.8
+Date: Sat, 08 Aug 2026 21:26:49 +0000
+Message-ID: <550610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550584#pullrequestreview-4889807892
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550610
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #547928.
 
-Seems to work as expected on `x86_64-linux`
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: PhiliPdB <PhiliPdB@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550610
+base-commit: d2a20c3594a1953be65e97f9d1e67a59dbf0c94c
