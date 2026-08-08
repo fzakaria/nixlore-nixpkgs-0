@@ -1,116 +1,211 @@
 From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] opencode: resign the darwin binary
-Date: Sat, 08 Aug 2026 11:16:44 +0000
-Message-ID: <550458.patch.a79533a592b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] opencode: restructure derivation
+Date: Sat, 08 Aug 2026 11:16:45 +0000
+Message-ID: <550458.patch.da99d514c7ba@nixpkgs.nixlore.dev>
 In-Reply-To: <550458@nixpkgs.nixlore.dev>
 References: <550458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550458/commits/a79533a592b202694dedaa5cfdd218f1f0303e61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550458/commits/da99d514c7ba67b606410836d2563c1be683c464
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #550300
 ---
- pkgs/by-name/op/opencode/package.nix | 49 +++++++++++++++++++---------
- 1 file changed, 34 insertions(+), 15 deletions(-)
+ pkgs/by-name/op/opencode/package.nix | 149 ++++++++++++++-------------
+ 1 file changed, 76 insertions(+), 73 deletions(-)
 
 diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 7dd8b36be663..374e8df72507 100644
+index 374e8df72507..55967add1ab0 100644
 --- a/pkgs/by-name/op/opencode/package.nix
 +++ b/pkgs/by-name/op/opencode/package.nix
-@@ -1,7 +1,8 @@
- {
-   lib,
--  stdenvNoCC,
-+  stdenv,
-   bun,
-+  darwin,
-   fetchFromGitHub,
-   makeBinaryWrapper,
-   models-dev,
-@@ -14,7 +15,7 @@
+@@ -14,94 +14,85 @@
+   versionCheckHook,
    writableTmpDirAsHomeHook,
  }:
++let
++  node_modules =
++    finalAttrs:
++    stdenv.mkDerivation {
++      pname = "${finalAttrs.pname}-node_modules";
++      inherit (finalAttrs) version src;
++
++      impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
++        "GIT_PROXY_COMMAND"
++        "SOCKS_SERVER"
++      ];
  
--stdenvNoCC.mkDerivation (finalAttrs: {
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "opencode";
+-  version = "1.18.16";
+-
+-  __structuredAttrs = true;
+-  strictDeps = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "anomalyco";
+-    repo = "opencode";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-AP2W443Zk/X8j6BWfMgAEbR4BQiJgnPpr1OG6JWIprE=";
+-  };
+-
+-  node_modules = stdenv.mkDerivation {
+-    pname = "${finalAttrs.pname}-node_modules";
+-    inherit (finalAttrs) version src;
++      nativeBuildInputs = [
++        bun
++        writableTmpDirAsHomeHook
++      ];
+ 
+-    impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
+-      "GIT_PROXY_COMMAND"
+-      "SOCKS_SERVER"
+-    ];
++      dontConfigure = true;
+ 
+-    nativeBuildInputs = [
+-      bun
+-      writableTmpDirAsHomeHook
+-    ];
++      buildPhase = ''
++        runHook preBuild
+ 
+-    dontConfigure = true;
++        export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
++        bun install \
++          --cpu="*" \
++          --frozen-lockfile \
++          --filter ./ \
++          --filter ./packages/app \
++          --filter ./packages/desktop \
++          --filter ./packages/opencode \
++          --filter ./packages/shared \
++          --ignore-scripts \
++          --no-progress \
++          --os="*"
+ 
+-    buildPhase = ''
+-      runHook preBuild
++        bun --bun ./nix/scripts/canonicalize-node-modules.ts
++        bun --bun ./nix/scripts/normalize-bun-binaries.ts
+ 
+-      export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
+-      bun install \
+-        --cpu="*" \
+-        --frozen-lockfile \
+-        --filter ./ \
+-        --filter ./packages/app \
+-        --filter ./packages/desktop \
+-        --filter ./packages/opencode \
+-        --filter ./packages/shared \
+-        --ignore-scripts \
+-        --no-progress \
+-        --os="*"
++        runHook postBuild
++      '';
+ 
+-      bun --bun ./nix/scripts/canonicalize-node-modules.ts
+-      bun --bun ./nix/scripts/normalize-bun-binaries.ts
++      installPhase = ''
++        runHook preInstall
+ 
+-      runHook postBuild
+-    '';
++        mkdir -p $out
++        find . -type d -name node_modules -exec cp -R --parents {} $out \;
+ 
+-    installPhase = ''
+-      runHook preInstall
++        # opencode targets only Linux and Darwin (see meta.platforms), so the
++        # Windows executables that "bun install --os=*" fetches are never
++        # executed. Dropping them keeps the output reproducible on hosts whose
++        # security endpoint agents scan the store, and removes the vulnerable
++        # bundled 7za.exe that will be quarantined.
++        find $out -type f -name '*.exe' -delete
+ 
+-      mkdir -p $out
+-      find . -type d -name node_modules -exec cp -R --parents {} $out \;
++        runHook postInstall
++      '';
+ 
+-      # opencode targets only Linux and Darwin (see meta.platforms), so the
+-      # Windows executables that "bun install --os=*" fetches are never
+-      # executed. Dropping them keeps the output reproducible on hosts whose
+-      # security endpoint agents scan the store, and removes the vulnerable
+-      # bundled 7za.exe that will be quarantined.
+-      find $out -type f -name '*.exe' -delete
++      # NOTE: Required else we get errors that our fixed-output derivation references store paths
++      dontFixup = true;
+ 
+-      runHook postInstall
+-    '';
++      outputHash = "sha256-GBLs3nXtfSeXb4jXxSNM8ElMa/e/EB4sZn3c2inHnco=";
++      outputHashAlgo = "sha256";
++      outputHashMode = "recursive";
++    };
++in
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "opencode";
-   version = "1.18.16";
++  pname = "opencode";
++  version = "1.18.16";
  
-@@ -28,7 +29,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-AP2W443Zk/X8j6BWfMgAEbR4BQiJgnPpr1OG6JWIprE=";
+-    # NOTE: Required else we get errors that our fixed-output derivation references store paths
+-    dontFixup = true;
++  __structuredAttrs = true;
++  strictDeps = true;
+ 
+-    outputHash = "sha256-GBLs3nXtfSeXb4jXxSNM8ElMa/e/EB4sZn3c2inHnco=";
+-    outputHashAlgo = "sha256";
+-    outputHashMode = "recursive";
++  src = fetchFromGitHub {
++    owner = "anomalyco";
++    repo = "opencode";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-AP2W443Zk/X8j6BWfMgAEbR4BQiJgnPpr1OG6JWIprE=";
    };
  
--  node_modules = stdenvNoCC.mkDerivation {
-+  node_modules = stdenv.mkDerivation {
-     pname = "${finalAttrs.pname}-node_modules";
-     inherit (finalAttrs) version src;
+-  nativeBuildInputs = [
+-    bun
+-    nodejs
+-    installShellFiles
+-    makeBinaryWrapper
+-    writableTmpDirAsHomeHook
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.sigtool
+-  ];
+-
+   postPatch =
+     # Relax Bun version check to be a warning instead of an error
+     ''
+@@ -118,10 +109,21 @@ stdenv.mkDerivation (finalAttrs: {
+         'if (false)'
+     '';
  
-@@ -96,14 +97,26 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     installShellFiles
-     makeBinaryWrapper
-     writableTmpDirAsHomeHook
++  nativeBuildInputs = [
++    bun
++    nodejs
++    installShellFiles
++    makeBinaryWrapper
++    writableTmpDirAsHomeHook
 +  ]
 +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
 +    darwin.sigtool
-   ];
- 
--  postPatch = ''
--    # NOTE: Relax Bun version check to be a warning instead of an error
--    substituteInPlace packages/script/src/index.ts \
--      --replace-fail 'throw new Error(`This script requires bun@''${expectedBunVersionRange}' \
--                     'console.warn(`Warning: This script requires bun@''${expectedBunVersionRange}'
--  '';
-+  postPatch =
-+    # Relax Bun version check to be a warning instead of an error
-+    ''
-+      substituteInPlace packages/script/src/index.ts \
-+        --replace-fail \
-+        'throw new Error(`This script requires bun@''${expectedBunVersionRange}' \
-+        'console.warn(`Warning: This script requires bun@''${expectedBunVersionRange}'
-+    ''
-+    # Skip smoke test
-+    + ''
-+      substituteInPlace packages/opencode/script/build.ts \
-+        --replace-fail \
-+        'if (item.os === process.platform && item.arch === process.arch && !item.abi)' \
-+        'if (false)'
-+    '';
- 
++  ];
++
    configurePhase = ''
      runHook preConfigure
-@@ -143,7 +156,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-          [
-            ripgrep
-          ]
--         ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
-+         ++ lib.optionals stdenv.hostPlatform.isDarwin [
-            sysctl
-          ]
-        )
-@@ -158,11 +171,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
  
--  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
--    installShellCompletion --cmd opencode \
--      --bash <($out/bin/opencode completion) \
--      --zsh <(SHELL=/bin/zsh $out/bin/opencode completion)
--  '';
-+  postInstall =
-+    lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      codesign --force --sign - $out/bin/.opencode-wrapped
-+    ''
-+    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd opencode \
-+        --bash <($out/bin/opencode completion) \
-+        --zsh <(SHELL=/bin/zsh $out/bin/opencode completion)
-+    '';
-+
-+  dontStrip = true;
+-    cp -R ${finalAttrs.node_modules}/. .
++    cp -R ${finalAttrs.passthru.node_modules}/. .
+     patchShebangs node_modules
+     patchShebangs packages/*/node_modules
  
-   nativeInstallCheckInputs = [
-     versionCheckHook
+@@ -200,6 +202,7 @@ stdenv.mkDerivation (finalAttrs: {
+       theme = "${finalAttrs.finalPackage}/share/theme.json";
+       tui = "${finalAttrs.finalPackage}/share/tui.json";
+     };
++    node_modules = node_modules finalAttrs;
+     updateScript = nix-update-script {
+       extraArgs = [
+         "--subpackage"
