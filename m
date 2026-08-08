@@ -1,15 +1,17 @@
-From: "deadbaed" <deadbaed@users.noreply.github.com>
+From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [26.05] opencloud{,-web}: 7.0.0 -> 7.2.0
-Date: Sat, 08 Aug 2026 16:24:08 +0000
-Message-ID: <549569.c5226984956@nixpkgs.nixlore.dev>
-In-Reply-To: <549569@nixpkgs.nixlore.dev>
-References: <549569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-discovery: 2.1.2 -> 2.1.3
+Date: Sat, 08 Aug 2026 16:24:23 +0000
+Message-ID: <549644.r4889181339@nixpkgs.nixlore.dev>
+In-Reply-To: <549644@nixpkgs.nixlore.dev>
+References: <549644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549569#issuecomment-5226984956
-X-GitHub-Login: deadbaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549644#pullrequestreview-4889181339
+X-GitHub-Login: ZainKergaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And it turns out I was missing 2 commits since the beginning, now CI is happy. Sorry for the spam everyone.
+Approved.
+
+Reviewed-by: ZainKergaye <ZainKergaye@users.noreply.github.com>
