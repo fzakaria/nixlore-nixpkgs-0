@@ -1,54 +1,66 @@
-From: "Blui42" <Blui42@users.noreply.github.com>
+From: "Blui42" <blui42@zohomail.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/screego: apply systemd hardening
-Date: Sat, 08 Aug 2026 15:06:24 +0000
-Message-ID: <550508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/screego: harden systemd service
+Date: Sat, 08 Aug 2026 15:06:25 +0000
+Message-ID: <550508.patch.1b241d753be0@nixpkgs.nixlore.dev>
+In-Reply-To: <550508@nixpkgs.nixlore.dev>
+References: <550508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550508/commits/1b241d753be0e75f6da22bedbf40d6dc3fe84ffa
 X-GitHub-Login: Blui42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#377827
-
-Apply hardening to screego's systemd service..
-Improves Exposure Level to `1.1 OK 🙂`.
-
-I have been running my personal instance with this hardening for about two weeks and encountered no issues.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550508
-base-commit: 48fd7d75523cf2223e527e0c8c8642134682697f
+ nixos/modules/services/web-apps/screego.nix | 37 +++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/screego.nix b/nixos/modules/services/web-apps/screego.nix
+index 68a9224ded22..cb419382cfc3 100644
+--- a/nixos/modules/services/web-apps/screego.nix
++++ b/nixos/modules/services/web-apps/screego.nix
+@@ -90,6 +90,43 @@ in
+           ExecStart = "${lib.getExe pkgs.screego} serve";
+           Restart = "on-failure";
+           RestartSec = "5s";
++
++          # Hardening options
++          UMask = "077";
++          MemoryDenyWriteExecute = true;
++          AmbientCapabilities = [ "" ];
++          CapabilityBoundingSet = [ "" ];
++          DevicePolicy = "closed";
++          LockPersonality = true;
++          NoNewPrivileges = true;
++          PrivateDevices = true;
++          PrivateTmp = true;
++          PrivateUsers = true;
++          ProtectSystem = "strict";
++          ProtectClock = true;
++          ProtectControlGroups = true;
++          ProtectHome = true;
++          ProtectHostname = true;
++          ProtectKernelLogs = true;
++          ProtectKernelModules = true;
++          ProtectKernelTunables = true;
++          ProcSubset = "pid";
++          ProtectProc = "invisible";
++          RemoveIPC = true;
++          RestrictAddressFamilies = [
++            "AF_INET"
++            "AF_INET6"
++            "AF_UNIX"
++          ];
++          RestrictNamespaces = true;
++          RestrictRealtime = true;
++          RestrictSUIDSGID = true;
++          SystemCallArchitectures = "native";
++          SystemCallFilter = [
++            "@system-service"
++            "~@privileged"
++            "~@resources"
++          ];
+         }
+         // lib.optionalAttrs (cfg.environmentFile != null) { EnvironmentFile = cfg.environmentFile; };
+       };
