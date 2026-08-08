@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.mypy-boto3-*: updates
-Date: Sat, 08 Aug 2026 21:17:06 +0000
-Message-ID: <550411.c5228213790@nixpkgs.nixlore.dev>
-In-Reply-To: <550411@nixpkgs.nixlore.dev>
-References: <550411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202608071 -> 0.1.202608081
+Date: Sat, 08 Aug 2026 21:19:11 +0000
+Message-ID: <550407.c5228221244@nixpkgs.nixlore.dev>
+In-Reply-To: <550407@nixpkgs.nixlore.dev>
+References: <550407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550411#issuecomment-5228213790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550407#issuecomment-5228221244
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 550411`
-Commit: `74105ebdbc1856e9efbd7f2209c26459ef69e21d`
+Command: `nixpkgs-review pr 550407`
+Commit: `5a44de51b60c88c9cefe817d04098b8dfc57b567`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 18 packages built:
+  :white_check_mark: 6 packages built:
 
-- aws-sam-cli
-- python313Packages.boto3-stubs
-- python313Packages.mypy-boto3-amplify
-- python313Packages.mypy-boto3-connect
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-healthlake
-- python313Packages.mypy-boto3-mediapackagev2
-- python313Packages.mypy-boto3-mediatailor
-- python313Packages.mypy-boto3-sagemaker
-- python314Packages.boto3-stubs
-- python314Packages.mypy-boto3-amplify
-- python314Packages.mypy-boto3-connect
-- python314Packages.mypy-boto3-ec2
-- python314Packages.mypy-boto3-healthlake
-- python314Packages.mypy-boto3-mediapackagev2
-- python314Packages.mypy-boto3-mediatailor
-- python314Packages.mypy-boto3-sagemaker
+- prowler
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
 - tests.config-nix-unit
