@@ -1,51 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace misuses of lib.optional{,s} with lib.optionalString
-Date: Sat, 08 Aug 2026 02:02:41 +0000
-Message-ID: <550348.c5223982789@nixpkgs.nixlore.dev>
-In-Reply-To: <550348@nixpkgs.nixlore.dev>
-References: <550348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libei: replace systemd dependency with systemdLibs
+Date: Sat, 08 Aug 2026 02:04:38 +0000
+Message-ID: <550366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550348#issuecomment-5223982789
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550366
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+this package simply needs a `sd-bus` implementation, not the full blown `systemd` suite
 
-Command: `nixpkgs-review pr 550348`
-Commit: [`7f546b4208bd576c24a4922bd25198bafbc1bdd0`](https://github.com/NixOS/nixpkgs/commit/7f546b4208bd576c24a4922bd25198bafbc1bdd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f546b4208bd576c24a4922bd25198bafbc1bdd0..pull/550348/head))
-Merge: [`e7966c5e8be54b954b32b94a74baeb4a3bd04d49`](https://github.com/NixOS/nixpkgs/commit/e7966c5e8be54b954b32b94a74baeb4a3bd04d49)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Triggered by @TomaSajt (62384384)
-Logs: https://github.com/TomaSajt/nixpkgs-review-gha/actions/runs/31233037859/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 5 packages built:
-
-- botanEsdm
-- esdm
-- mstflint
-- stirling-pdf
-- tests.config-nix-unit
-
----
-### `aarch64-linux`
-:white_check_mark: 5 packages built:
-
-- botanEsdm
-- esdm
-- mstflint
-- stirling-pdf
-- tests.config-nix-unit
-
----
-### `aarch64-darwin` (sandbox = false)
-:white_check_mark: 2 packages built:
-
-- stirling-pdf
-- tests.config-nix-unit
+GitHub: https://github.com/NixOS/nixpkgs/pull/550366
+base-commit: be13c6c88b8c516c55fafd32d64f30b361954038
