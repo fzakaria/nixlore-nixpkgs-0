@@ -1,23 +1,33 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ucx: add meta.downloadPage and meta.changelog
-Date: Sat, 08 Aug 2026 22:16:28 +0000
-Message-ID: <550619.rc3741787491@nixpkgs.nixlore.dev>
-In-Reply-To: <550619.rc3741786552@nixpkgs.nixlore.dev>
-References: <550619@nixpkgs.nixlore.dev> <550619.rc3741786552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cutlass: 4.6.1 -> 4.6.2
+Date: Sat, 08 Aug 2026 22:16:36 +0000
+Message-ID: <550605.c5228454023@nixpkgs.nixlore.dev>
+In-Reply-To: <550605@nixpkgs.nixlore.dev>
+References: <550605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550619#discussion_r3741787491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550605#issuecomment-5228454023
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uc/ucx/package.nix b/pkgs/by-name/uc/ucx/package.nix
-> @@ -125,6 +125,8 @@ stdenv.mkDerivation (finalAttrs: {
->    meta = {
->      description = "Unified Communication X library";
->      homepage = "https://www.openucx.org";
-> +    downloadPage = "https://github.com/openucx/ucx";
-> +    changelog = "https://github.com/openucx/ucx/releases/tag/${finalAttrs.src.tag}";
+## `nixpkgs-review` result
 
-True, but release pages look clearer for this project, no?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550605 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `dc64a4d270c7940263843ffacab85ded5983f443`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- cudaPackages.cutlass
+- mistral-rs
+- python313Packages.apex
+- python313Packages.deep-gemm
+- python314Packages.apex
+- python314Packages.deep-gemm
+- tests.config-nix-unit
