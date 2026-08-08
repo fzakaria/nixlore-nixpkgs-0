@@ -1,22 +1,36 @@
-From: "MulpinKR" <MulpinKR@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-cleanup: init at 0.1.0
-Date: Sat, 08 Aug 2026 12:38:05 +0000
-Message-ID: <550243.c5226135738@nixpkgs.nixlore.dev>
-In-Reply-To: <550243@nixpkgs.nixlore.dev>
-References: <550243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: 1.25.2 -> 1.26.0
+Date: Sat, 08 Aug 2026 12:42:35 +0000
+Message-ID: <550102.c5226150755@nixpkgs.nixlore.dev>
+In-Reply-To: <550102@nixpkgs.nixlore.dev>
+References: <550102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550243#issuecomment-5226135738
-X-GitHub-Login: MulpinKR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550102#issuecomment-5226150755
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @SandaruKasa.
+## `nixpkgs-review` result
 
-I've addressed both points:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-1. **Steam shader-cache cleanup removed** the script no longer touches Steam at all (also removed the `steamapps/common` handling which could have been destructive).
-2. **Fixed several bugs** found while cleaning this up: a missing import, an off-by-one in the generation keep count (`--delete-generations +N`), broken size parsing in the final report, and dead python code.
+Command: `nixpkgs-review pr 550102 --package unbound.tests --package unbound --package unbound-full`
+Commit: `35bf5426bff1a58d31ca08dcb4b0876ec727c01e`
 
-The PR description now follows the template. It's still a draft pending CI - happy to adjust scope further.
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- unbound.tests.nixos-test
+- unbound.tests.nixos-test-exporter
+
+  :white_check_mark: 3 packages built:
+
+- unbound
+- unbound-full
+- unbound.tests.gnutls
+
+Test failures are due to unrelated python module failures
