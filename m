@@ -1,17 +1,23 @@
 From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tauon: use libayatana-appindicator and expose it at runtime
-Date: Sat, 08 Aug 2026 15:37:35 +0000
-Message-ID: <549863.c5226806129@nixpkgs.nixlore.dev>
-In-Reply-To: <549863@nixpkgs.nixlore.dev>
-References: <549863@nixpkgs.nixlore.dev>
+Date: Sat, 08 Aug 2026 15:38:44 +0000
+Message-ID: <549863.rc3740981551@nixpkgs.nixlore.dev>
+In-Reply-To: <549863.rc3740966016@nixpkgs.nixlore.dev>
+References: <549863@nixpkgs.nixlore.dev> <549863.rc3740966016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549863#issuecomment-5226806129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549863#discussion_r3740981551
 X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, a side note - we don't need the fluff on how loading gtk3 is handled within SDL, since it isn't directly relevant for this fix.
+> diff --git a/pkgs/by-name/ta/tauon/package.nix b/pkgs/by-name/ta/tauon/package.nix
+> @@ -93,7 +93,7 @@ python3Packages.buildPythonApplication {
+>      flac
+>      game-music-emu
+>      gtk3
+> -    libappindicator
+> +    libayatana-appindicator
 
-For future reference, LLM comments like that should probably be withheld at least until they are more relevant to the conversation.
+I'll run `nixpkgs-review` and approve once that comes in, since that'll catch any build issues.
