@@ -1,29 +1,24 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prime-agent: init at 0.7.0
-Date: Sat, 08 Aug 2026 16:21:57 +0000
-Message-ID: <550244.rc3741065029@nixpkgs.nixlore.dev>
-In-Reply-To: <550244.r4889151916@nixpkgs.nixlore.dev>
-References: <550244@nixpkgs.nixlore.dev> <550244.r4889151916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] traefik: 3.7.8 -> 3.7.10
+Date: Sat, 08 Aug 2026 16:23:15 +0000
+Message-ID: <550527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550244#discussion_r3741065029
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550527
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prime-agent/package.nix b/pkgs/by-name/pr/prime-agent/package.nix
-> @@ -0,0 +1,154 @@
-> [...]
-> +      cp "packages/$workspace/package.json" "$packageDir/packages/$workspace/package.json"
-> +      cp -R "packages/$workspace/dist" "$packageDir/packages/$workspace/dist"
-> +    done
-> +    for path in docs examples skills; do
-> +      cp -R "packages/coding-agent/$path" "$packageDir/packages/coding-agent/$path"
-> +    done
-> +
-> +    ${linuxCleanupPhase}
+Bot-based backport to `release-26.05`, triggered by a label in #547789.
 
-```suggestion
-    ${zeroMqCleanupPhase}
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550527
+base-commit: 8b8c811c7c2541c30382c5de7ed26be055569c60
