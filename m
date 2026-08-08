@@ -1,30 +1,15 @@
-From: "xyven1" <xyven1@users.noreply.github.com>
+From: "state-plumber" <state-plumber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] freenet-core: init at 0.2.106, nixos/freenet-core: add service
-Date: Sat, 08 Aug 2026 07:16:21 +0000
-Message-ID: <545814.rc3740238048@nixpkgs.nixlore.dev>
-In-Reply-To: <545814.patch.6d90761131fd@nixpkgs.nixlore.dev>
-References: <545814@nixpkgs.nixlore.dev> <545814.patch.6d90761131fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/services/service: add flags and flagFormat options
+Date: Sat, 08 Aug 2026 07:17:30 +0000
+Message-ID: <546008.c5225088832@nixpkgs.nixlore.dev>
+In-Reply-To: <546008@nixpkgs.nixlore.dev>
+References: <546008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545814#discussion_r3740238048
-X-GitHub-Login: xyven1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546008#issuecomment-5225088832
+X-GitHub-Login: state-plumber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/freenet-core.nix b/nixos/modules/services/networking/freenet-core.nix
-> @@ -0,0 +1,180 @@
-> [...]
-> +        RestrictAddressFamilies = [
-> +          "AF_INET"
-> +          "AF_INET6"
-> +        ];
-> +        RestrictNamespaces = true;
-> +        RestrictRealtime = true;
-> +        RestrictSUIDSGID = true;
-> +        SystemCallArchitectures = "native";
-
-Would like to see a basic syscall filter rule as well:
-```
-SystemCallFilter = ["@system-service"];
-```
+Are flags an extension to be used by modular services defined in nixpkgs or is this standardized complexity required for all implementations of modular services?
