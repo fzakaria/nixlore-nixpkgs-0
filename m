@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] magnetic-catppuccin-gtk: bring back package at 1.0.1
-Date: Sun, 09 Aug 2026 13:06:52 +0000
-Message-ID: <547916.merged.1786280812@nixpkgs.nixlore.dev>
-In-Reply-To: <547916@nixpkgs.nixlore.dev>
-References: <547916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx: skip flaky test on darwin
+Date: Sun, 09 Aug 2026 13:41:25 +0000
+Message-ID: <547973.merged.1786282885@nixpkgs.nixlore.dev>
+In-Reply-To: <547973@nixpkgs.nixlore.dev>
+References: <547973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547916
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547973
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf74c286a5bf5600a7e031cf5dad6986a1dd70c8.
+Merged into master as 12aeae3a06d77e881e1bad76cb04264fcfdb054e.
