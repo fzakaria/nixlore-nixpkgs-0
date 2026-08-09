@@ -1,46 +1,76 @@
 From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gogdl: 1.2.2 -> 1.3.0
-Date: Sun, 09 Aug 2026 15:19:18 +0000
-Message-ID: <550824.patch.b5fa4928ecbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] legendary-gl: 0.20.34 -> 0.21.0; modernize
+Date: Sun, 09 Aug 2026 15:19:19 +0000
+Message-ID: <550824.patch.0ef4cd19ecb4@nixpkgs.nixlore.dev>
 In-Reply-To: <550824@nixpkgs.nixlore.dev>
 References: <550824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550824/commits/b5fa4928ecbdcdd2d5f71f5654ddfcb7848ce72b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550824/commits/0ef4cd19ecb4d9789a6e1d22d3795f7ca11f051f
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/Heroic-Games-Launcher/heroic-gogdl/releases/tag/v1.3.0
-Diff:
-https://github.com/Heroic-Games-Launcher/heroic-gogdl/compare/v1.2.2...v1.3.0
+Changelog: https://github.com/legendary-gl/legendary/releases/tag/0.21.0
+Diff: https://github.com/legendary-gl/legendary/compare/0.20.34...0.21.0
 
 Co-authored-by: Keenan Weaver <keenanweaver@protonmail.com>
 ---
- pkgs/by-name/go/gogdl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/le/legendary-gl/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/go/gogdl/package.nix b/pkgs/by-name/go/gogdl/package.nix
-index 85547311f399..a05251742aec 100644
---- a/pkgs/by-name/go/gogdl/package.nix
-+++ b/pkgs/by-name/go/gogdl/package.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/by-name/le/legendary-gl/package.nix b/pkgs/by-name/le/legendary-gl/package.nix
+index a002532fa7bd..7a95a86a08b4 100644
+--- a/pkgs/by-name/le/legendary-gl/package.nix
++++ b/pkgs/by-name/le/legendary-gl/package.nix
+@@ -1,27 +1,28 @@
+ {
+   lib,
+-  gitUpdater,
++  nix-update-script,
+   fetchFromGitHub,
+   python3Packages,
+ }:
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "gogdl";
--  version = "1.2.2";
-+  version = "1.3.0";
+-python3Packages.buildPythonApplication {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "legendary-gl"; # Name in pypi
+-  version = "0.20.34";
++  version = "0.21.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-@@ -14,7 +14,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     repo = "heroic-gogdl";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-gXAlZa4rml8fH54jpOIXZN0/1iieLpZwpii5ICHQ2Sc=";
-+    hash = "sha256-tTd41ufxPObXwLpA1F0HXNEROnJwHt4WpojsRnNLml0=";
+     owner = "legendary-gl";
+     repo = "legendary";
+-    rev = "56d439ed2d3d9f34e2b08fa23e627c23a487b8d6";
+-    hash = "sha256-yCHeeEGw+9gtRMGyIhbStxJhmSM/1Fqly7HSRDkZILQ=";
++    tag = finalAttrs.version;
++    hash = "sha256-k5zVjXibYWS0F1by1uNOynuun9WfU0WuK3ResqsG7I0=";
    };
  
    build-system = with python3Packages; [
+-    setuptools
++    uv-build
+   ];
+ 
+   dependencies = with python3Packages; [
++    pycryptodomex
+     requests
+     filelock
+   ];
+@@ -31,7 +32,7 @@ python3Packages.buildPythonApplication {
+ 
+   pythonImportsCheck = [ "legendary" ];
+ 
+-  passthru.updateScript = gitUpdater { };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Free and open-source Epic Games Launcher alternative";
+@@ -40,4 +41,4 @@ python3Packages.buildPythonApplication {
+     maintainers = with lib.maintainers; [ equirosa ];
+     mainProgram = "legendary";
+   };
+-}
++})
