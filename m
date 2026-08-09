@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scikit-base: 1.0.2 -> 1.1.0
-Date: Sun, 09 Aug 2026 21:21:28 +0000
-Message-ID: <550787.merged.1786310488@nixpkgs.nixlore.dev>
-In-Reply-To: <550787@nixpkgs.nixlore.dev>
-References: <550787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [Backport release-26.05] gnome: 50.3 -> 50.4
+Date: Sun, 09 Aug 2026 21:22:11 +0000
+Message-ID: <550867.c5233908123@nixpkgs.nixlore.dev>
+In-Reply-To: <550867@nixpkgs.nixlore.dev>
+References: <550867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550787
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550867#issuecomment-5233908123
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a43a6e062c58a8260da4380a64bf6da58a43595.
+@thunze: Thanks!
