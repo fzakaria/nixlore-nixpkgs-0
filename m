@@ -1,39 +1,53 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] actual-server: 26.8.0 -> 26.8.1
-Date: Sun, 09 Aug 2026 20:42:33 +0000
-Message-ID: <550895.patch.d07ea1c21864@nixpkgs.nixlore.dev>
-In-Reply-To: <550895@nixpkgs.nixlore.dev>
-References: <550895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] top-level: fix package set variants inside NixOS configurations
+Date: Sun, 09 Aug 2026 20:45:43 +0000
+Message-ID: <550890.c5233760995@nixpkgs.nixlore.dev>
+In-Reply-To: <550890@nixpkgs.nixlore.dev>
+References: <550890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550895/commits/d07ea1c2186432c211dc61ed34850bd2505d2cc1
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550890#issuecomment-5233760995
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://actualbudget.org/blog/release-26.8.1/
----
- pkgs/by-name/ac/actual-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-index ed081679146a..a38702637924 100644
---- a/pkgs/by-name/ac/actual-server/package.nix
-+++ b/pkgs/by-name/ac/actual-server/package.nix
-@@ -15,13 +15,13 @@
- let
-   nodejs = nodejs_22;
-   yarn-berry = yarn-berry_4.override { inherit nodejs; };
--  version = "26.8.0";
-+  version = "26.8.1";
-   src = fetchFromGitHub {
-     name = "actualbudget-actual-source";
-     owner = "actualbudget";
-     repo = "actual";
-     tag = "v${version}";
--    hash = "sha256-AHifM1g0SAb3NzvCq1J5FVhWcA0wU/WufCFxnOjYpc8=";
-+    hash = "sha256-xOvcp4B3yz+v/XAx4wVQ5PgBia6z/7SWRGkFDlcc6J0=";
-   };
-   translations = fetchFromGitHub {
-     name = "actualbudget-translations-source";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 550890 -p tests.config-nix-unit -p tests.top-level -p tests.config`
+Commit: [`97bfd41854abad6b7d76eb6f04c82e1169e2dbbc`](https://github.com/NixOS/nixpkgs/commit/97bfd41854abad6b7d76eb6f04c82e1169e2dbbc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/97bfd41854abad6b7d76eb6f04c82e1169e2dbbc..pull/550890/head))
+Merge: [`fb51a570147cc8c91967e8cf0f3a91c9c484d46b`](https://github.com/NixOS/nixpkgs/commit/fb51a570147cc8c91967e8cf0f3a91c9c484d46b)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/31334702245/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tests.config-nix-unit
+- tests.config.allowPkgsInPermittedInsecurePackages
+- tests.top-level.platformEquality
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tests.config-nix-unit
+- tests.config.allowPkgsInPermittedInsecurePackages
+- tests.top-level.platformEquality
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :x: 1 package failed to build:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 2 packages built:
+
+- tests.config.allowPkgsInPermittedInsecurePackages
+- tests.top-level.platformEquality
