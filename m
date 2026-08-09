@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunk: 0.17.7 -> 0.18.0
-Date: Sun, 09 Aug 2026 19:27:01 +0000
-Message-ID: <550760.merged.1786303621@nixpkgs.nixlore.dev>
-In-Reply-To: <550760@nixpkgs.nixlore.dev>
-References: <550760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.afdko: Disable failing tests on powerpc64-linux
+Date: Sun, 09 Aug 2026 19:29:12 +0000
+Message-ID: <550831.c5233451677@nixpkgs.nixlore.dev>
+In-Reply-To: <550831@nixpkgs.nixlore.dev>
+References: <550831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550760
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550831#issuecomment-5233451677
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d7139bd9e03eaaa0f2aa87c9b4442bfcf70d00b.
+Maintainer CC, since CI doesn't seem to pick it up: @sternenseemann
