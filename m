@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sh4d0wup: 0.11.0 -> 0.11.1
-Date: Sun, 09 Aug 2026 11:55:09 +0000
-Message-ID: <550540.merged.1786276509@nixpkgs.nixlore.dev>
-In-Reply-To: <550540@nixpkgs.nixlore.dev>
-References: <550540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Change networking.firewall.checkReversePath to "loose"
+Date: Sun, 09 Aug 2026 12:21:19 +0000
+Message-ID: <550306.r4891352471@nixpkgs.nixlore.dev>
+In-Reply-To: <550306@nixpkgs.nixlore.dev>
+References: <550306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550540
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550306#pullrequestreview-4891352471
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 327ebe9267ae4d8b2ac210afda629d39273a70a9.
+Wrap the git commit message body lines at 72 chars please?
