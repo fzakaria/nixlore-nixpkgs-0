@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.beziers: fix pythonImportsCheck, use finalAttrs, tag
-Date: Sun, 09 Aug 2026 11:04:32 +0000
-Message-ID: <550631.c5231174183@nixpkgs.nixlore.dev>
-In-Reply-To: <550631@nixpkgs.nixlore.dev>
-References: <550631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] gtk-doc: 1.35.1 -> 1.36.1
+Date: Sun, 09 Aug 2026 11:20:20 +0000
+Message-ID: <550581.c5231237986@nixpkgs.nixlore.dev>
+In-Reply-To: <550581@nixpkgs.nixlore.dev>
+References: <550581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550631#issuecomment-5231174183
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550581#issuecomment-5231237986
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`toPythonModule` / `toPythonApplication` doesn't do that much, it doesn't add `pythonImportsCheckHook` as far as I can see (and I tested with a random package).
+Looking at the diff, I'm not so sure anymore if this is OK to backport, given the removal of `passthru.respect_xml_catalog_files_var_patch`.
+
+cc @theCapypara
