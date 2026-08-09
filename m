@@ -1,42 +1,74 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: promote component packages to top-level params
-Date: Sun, 09 Aug 2026 13:44:58 +0000
-Message-ID: <549926.c5231835083@nixpkgs.nixlore.dev>
-In-Reply-To: <549926@nixpkgs.nixlore.dev>
-References: <549926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rclone: 1.74.4 -> 1.75.0
+Date: Sun, 09 Aug 2026 14:02:04 +0000
+Message-ID: <549774.r4891550408@nixpkgs.nixlore.dev>
+In-Reply-To: <549774@nixpkgs.nixlore.dev>
+References: <549774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549926#issuecomment-5231835083
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549774#pullrequestreview-4891550408
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Looks good, the build failure is pre-existing.
 
-Command: `nixpkgs-review pr 549926`
-Commit: [`1787229c85983fa5b12d43ee1b0b668d2b8005d5`](https://github.com/NixOS/nixpkgs/commit/1787229c85983fa5b12d43ee1b0b668d2b8005d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1787229c85983fa5b12d43ee1b0b668d2b8005d5..pull/549926/head))
-Merge: [`4918e00142f70831ee13528ac4712edb98d0ce14`](https://github.com/NixOS/nixpkgs/commit/4918e00142f70831ee13528ac4712edb98d0ce14)
+## `nixpkgs-review` result
 
-Triggered by @airone01 (21955960)
-Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/31316169782/attempts/1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549774 --additional-package rclone.tests`
+Commit: `75e3752362102d04e7631186a2ee48125889b646`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- tests.config-nix-unit
+  :x: 1 package failed to build:
+
+- resticprofile
+
+  :white_check_mark: 14 packages built:
+
+- backrest
+- celeste
+- deja-dup
+- git-annex-remote-rclone
+- librclone (rclone.tests.librclone)
+- ludusavi
+- prometheus-restic-exporter
+- python313Packages.rclone-python
+- python314Packages.rclone-python
+- rclone
+- redu
+- restic
+- restic-browser
+- restique
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- tests.config-nix-unit
+resticprofile
+<pre>ok  	github.com/creativeprojects/resticprofile/util	0.022s
+ok  	github.com/creativeprojects/resticprofile/util/collect	0.003s
+--- FAIL: TestDurationDecoder (0.00s)
+    --- FAIL: TestDurationDecoder/5 (0.00s)
+        duration_test.go:70:
+            	Error Trace:	/build/source/util/maybe/duration_test.go:70
+            	Error:      	Not equal:
+            	            	expected: *errors.errorString(&amp;errors.errorString{s:&quot;time: invalid duration \&quot;ns\&quot;&quot;})
+            	            	actual  : *time.parseDurationError(&amp;time.parseDurationError{message:&quot;invalid duration&quot;, value:&quot;ns&quot;})
+            	Test:       	TestDurationDecoder/5
+    --- FAIL: TestDurationDecoder/6 (0.00s)
+        duration_test.go:70:
+            	Error Trace:	/build/source/util/maybe/duration_test.go:70
+            	Error:      	Not equal:
+            	            	expected: *errors.errorString(&amp;errors.errorString{s:&quot;time: invalid duration \&quot;invalid\&quot;&quot;})
+            	            	actual  : *time.parseDurationError(&amp;time.parseDurationError{message:&quot;invalid duration&quot;, value:&quot;invalid&quot;})
+            	Test:       	TestDurationDecoder/6
+FAIL
+FAIL	github.com/creativeprojects/resticprofile/util/maybe	0.003s
+FAIL</pre>
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- tests.config-nix-unit
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
