@@ -1,30 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searchix: 0.4.9 -> 0.4.10
-Date: Sun, 09 Aug 2026 13:57:56 +0000
-Message-ID: <550707.c5231889666@nixpkgs.nixlore.dev>
-In-Reply-To: <550707@nixpkgs.nixlore.dev>
-References: <550707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-hass-agent: 14.15.0 -> 14.15.1
+Date: Sun, 09 Aug 2026 13:58:23 +0000
+Message-ID: <550743.c5231891520@nixpkgs.nixlore.dev>
+In-Reply-To: <550743@nixpkgs.nixlore.dev>
+References: <550743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550707#issuecomment-5231889666
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550743#issuecomment-5231891520
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BatteredBunny wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: BatteredBunny is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: BatteredBunny is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 550743`
+Commit: `52d739b263b9be97356ed32ce6f94088ba73e596`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- go-hass-agent
+- tests.config-nix-unit
