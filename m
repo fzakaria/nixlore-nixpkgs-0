@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Curious-r" <Curious-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spirit: 0.15.1 -> 0.16.0
-Date: Sun, 09 Aug 2026 07:48:38 +0000
-Message-ID: <550715.patch.5b5a703bc251@nixpkgs.nixlore.dev>
-In-Reply-To: <550715@nixpkgs.nixlore.dev>
-References: <550715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerion: 0.3.2 -> 0.3.3
+Date: Sun, 09 Aug 2026 07:49:37 +0000
+Message-ID: <550712.r4890807550@nixpkgs.nixlore.dev>
+In-Reply-To: <550712@nixpkgs.nixlore.dev>
+References: <550712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550715/commits/5b5a703bc251daa42670c63017a10864ff1ebd5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550712#pullrequestreview-4890807550
+X-GitHub-Login: Curious-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spirit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sp/spirit/package.nix b/pkgs/by-name/sp/spirit/package.nix
-index 39d184f86f18..ede010a9c127 100644
---- a/pkgs/by-name/sp/spirit/package.nix
-+++ b/pkgs/by-name/sp/spirit/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "spirit";
--  version = "0.15.1";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "block";
-     repo = "spirit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kcFNDW02ReUEbwLVos2Jth/bSAEAWZZ1Tpv3xpxY9jE=";
-+    hash = "sha256-eD8BJ4b2r/+qBt7Av+f5bczpvixUXR+YAnebpilUT8s=";
-   };
- 
--  vendorHash = "sha256-qgLmkZ1pYvnZ5lr9GCvg9mC8oW/34BjoFXY3NKzpRwA=";
-+  vendorHash = "sha256-oPmXjEENYv8SCjFxUuon7SpJF3fvhIQYgwfN5X+dJAs=";
- 
-   subPackages = [ "cmd/spirit" ];
- 
+Reviewed-by: Curious-r <Curious-r@users.noreply.github.com>
