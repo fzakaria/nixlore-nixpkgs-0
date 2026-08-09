@@ -1,24 +1,50 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] qt6: fix cross for most modules
-Date: Sun, 09 Aug 2026 12:41:08 +0000
-Message-ID: <550761.rc3743819660@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.patch.ee933c6029a5@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.patch.ee933c6029a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-agent-acp: 0.64.0 -> 0.66.0
+Date: Sun, 09 Aug 2026 12:43:16 +0000
+Message-ID: <550769.c5231579951@nixpkgs.nixlore.dev>
+In-Reply-To: <550769@nixpkgs.nixlore.dev>
+References: <550769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743819660
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550769#issuecomment-5231579951
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtsensors.nix b/pkgs/development/libraries/qt-6/modules/qtsensors.nix
-> @@ -12,4 +13,14 @@ qtModule {
->      qtdeclarative
->      qtsvg
->    ];
-> +
-> +  buildInputs = [
-> +    # sensorfw # not available in nixpkgs
+## :x: `nixpkgs-review` result
 
-Maybe it wouldn't be too hard to package it? Also, I'd treat that in a separate commit.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 550769`
+Commit: [`ca7f36037ab16923bab4b45d6bfe6e3879bed8e0`](https://github.com/NixOS/nixpkgs/commit/ca7f36037ab16923bab4b45d6bfe6e3879bed8e0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca7f36037ab16923bab4b45d6bfe6e3879bed8e0..pull/550769/head))
+Merge: [`00e79eba15b18c26928e6d1b01c88e7c5473cc2a`](https://github.com/NixOS/nixpkgs/commit/00e79eba15b18c26928e6d1b01c88e7c5473cc2a)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/31313666208/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-agent-acp
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-agent-acp
+- tests.config-nix-unit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
