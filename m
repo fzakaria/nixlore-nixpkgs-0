@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megasync: 6.4.0.2 -> 6.5.1.0
-Date: Sun, 09 Aug 2026 14:25:11 +0000
-Message-ID: <549027.c5232009755@nixpkgs.nixlore.dev>
-In-Reply-To: <549027@nixpkgs.nixlore.dev>
-References: <549027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: fix
+Date: Sun, 09 Aug 2026 15:57:09 +0000
+Message-ID: <548582.c5232414049@nixpkgs.nixlore.dev>
+In-Reply-To: <548582@nixpkgs.nixlore.dev>
+References: <548582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549027#issuecomment-5232009755
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548582#issuecomment-5232414049
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #550803
+@GaetanLepage I see your `nixpkgs-review` ran `aarch64-linux` builds but `ceph` and `ceph-csi` failed there. What are those errors, and are the pre-existing?
