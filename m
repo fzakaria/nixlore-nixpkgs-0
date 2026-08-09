@@ -1,27 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ceph: fix
-Date: Sun, 09 Aug 2026 19:32:14 +0000
-Message-ID: <548582.rc3744977786@nixpkgs.nixlore.dev>
-In-Reply-To: <548582.patch.d837703765d5@nixpkgs.nixlore.dev>
-References: <548582@nixpkgs.nixlore.dev> <548582.patch.d837703765d5@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 19:32:46 +0000
+Message-ID: <548582.r4892298017@nixpkgs.nixlore.dev>
+In-Reply-To: <548582@nixpkgs.nixlore.dev>
+References: <548582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548582#discussion_r3744977786
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548582#pullrequestreview-4892298017
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cython/0.nix b/pkgs/development/python-modules/cython/0.nix
-> @@ -43,28 +43,16 @@ buildPythonPackage rec {
-> [...]
-> -  env.LC_ALL = "en_US.UTF-8";
-> -
->    patches = [
->      # backport Cython 3.0 trashcan support (https://github.com/cython/cython/pull/2842) to 0.X series.
->      # it does not affect Python code unless the code explicitly uses the feature.
->      # trashcan support is needed to avoid stack overflows during object deallocation in sage (https://trac.sagemath.org/ticket/27267)
->      ./trashcan.patch
-> +
+Generally looks good, and nicer than my PR
 
-Let's not make random white space changes.
+* #542348
+
+which I now closed in favour of this.
+
+Maybe @benaryorg can also check it.
+
+I don't like the commit messages
+
+```
+ceph: fix build
+python3Packages.cython_0: cleanup, fix
+```
+
+as those could be written on a lot of commits.
+It would be nicer if they if they said e.g.
+
+```
+ceph: fix build with arrow-cpp 24
+python3Packages.cython_0: cleanup, fix Cython version
+```
+
+so that when looking at the history, one can see what a given commit was roughly about.
