@@ -1,24 +1,90 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.flash-linear-attention: 0.5.1 -> 0.5.2
-Date: Sun, 09 Aug 2026 20:31:52 +0000
-Message-ID: <550893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.flash-linear-attention: 0.5.1 -> 0.5.2
+Date: Sun, 09 Aug 2026 20:31:53 +0000
+Message-ID: <550893.patch.34945ef88afe@nixpkgs.nixlore.dev>
+In-Reply-To: <550893@nixpkgs.nixlore.dev>
+References: <550893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550893/commits/34945ef88afe24366b8af404be5ed6a587a8f8d6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #548719.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a1ac309c664136c0f0d55277223d8c48602be0e2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550893
-base-commit: f76e6ea621d11531b3d8a95103326a5fc500be89
+ .../flash-linear-attention/default.nix        | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flash-linear-attention/default.nix b/pkgs/development/python-modules/flash-linear-attention/default.nix
+index 14fd32763b38..e8ea968b3be0 100644
+--- a/pkgs/development/python-modules/flash-linear-attention/default.nix
++++ b/pkgs/development/python-modules/flash-linear-attention/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
+ 
+   # build-system
+   setuptools,
+@@ -13,42 +12,52 @@
+   transformers,
+ 
+   # optional-dependencies
++  tilelang,
+   causal-conv1d,
++  pandas,
++  pytest-xdist,
+   matplotlib,
+   datasets,
+   pytest,
++  triton,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "flash-linear-attention";
+-  version = "0.5.1";
++  version = "0.5.2";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.10";
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "fla-org";
+     repo = "flash-linear-attention";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-vxNbZ+FkxJh2E0TF09Z7ghkm8eas7Q96heeSXwgV4uU=";
++    hash = "sha256-Z4TEy8ycUA9NNw/yA4uIJHooqsmXUF2EIG0Lo454NXg=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+     einops
+-    torch
++    torch # Requires torch to function
+     transformers
+   ];
+ 
+   optional-dependencies = {
+-    # tilelang = [ tilelang ];
++    cuda = [ triton ];
++    cpu = [ triton ];
++    tilelang = [ tilelang ];
+     conv1d = [ causal-conv1d ];
+     benchmark = [
+       matplotlib
++      pandas
+       datasets
+     ];
+-    test = [ pytest ];
++    test = [
++      pytest
++      pytest-xdist
++    ];
+   };
+ 
+   # Tests require a GPU
