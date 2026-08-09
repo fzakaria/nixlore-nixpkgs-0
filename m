@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos-lsp: 0.1.51 -> 0.1.54
-Date: Sat, 08 Aug 2026 22:19:23 +0000
-Message-ID: <511150.merged.1786227563@nixpkgs.nixlore.dev>
-In-Reply-To: <511150@nixpkgs.nixlore.dev>
-References: <511150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caffe: migrate to by-name, modernize
+Date: Sun, 09 Aug 2026 00:18:57 +0000
+Message-ID: <511179.merged.1786234737@nixpkgs.nixlore.dev>
+In-Reply-To: <511179@nixpkgs.nixlore.dev>
+References: <511179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511150
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511179
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 171b03a1e33986ff81a56e86a889d2b4d1b4e0b2.
+Merged into master as 121046099dd8ee2376e41234d9daeaa073990d5b.
