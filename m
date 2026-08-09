@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibm-plex: 0-unstable-2026-05-26 > 0-unstable-2026-07-30
-Date: Sun, 09 Aug 2026 14:57:27 +0000
-Message-ID: <547579.merged.1786287447@nixpkgs.nixlore.dev>
-In-Reply-To: <547579@nixpkgs.nixlore.dev>
-References: <547579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/murmur: Use lib.types.ints.unsigned where it's appropriate
+Date: Sun, 09 Aug 2026 16:32:08 +0000
+Message-ID: <547969.r4891880508@nixpkgs.nixlore.dev>
+In-Reply-To: <547969@nixpkgs.nixlore.dev>
+References: <547969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547579
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547969#pullrequestreview-4891880508
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7730808fd1ed4c42f391725d8b98d957b6059af1.
+Approved.
+
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
