@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Ren=C3=A9_Neumann?= <necoro@necoro.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] adminneo: 5.4.1 -> 5.5.0
-Date: Sun, 09 Aug 2026 22:35:12 +0000
-Message-ID: <550926.patch.3da0b5b2b751@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] adminneo: 5.5.0 -> 5.5.1
+Date: Sun, 09 Aug 2026 22:35:13 +0000
+Message-ID: <550926.patch.86fbeab3f33e@nixpkgs.nixlore.dev>
 In-Reply-To: <550926@nixpkgs.nixlore.dev>
 References: <550926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550926/commits/3da0b5b2b7515de8f6e81dfeb63cdc346c092989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550926/commits/86fbeab3f33e2ef7bd400de1e1926cebe471aac4
 X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bbed7f42209c9dab75f8bec032dcacb426970765)
+(cherry picked from commit 0bf60bde36c22463259f821e4702f56135d35e56)
 ---
- pkgs/by-name/ad/adminneo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ad/adminneo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ad/adminneo/package.nix b/pkgs/by-name/ad/adminneo/package.nix
-index 00b4aa13d4a2..c9e7b0dc15cd 100644
+index c9e7b0dc15cd..b7ee74063796 100644
 --- a/pkgs/by-name/ad/adminneo/package.nix
 +++ b/pkgs/by-name/ad/adminneo/package.nix
 @@ -8,13 +8,13 @@
  }:
  stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "adminneo";
--  version = "5.4.1";
-+  version = "5.5.0";
+-  version = "5.5.0";
++  version = "5.5.1";
  
    src = fetchFromGitHub {
      owner = "adminneo-org";
      repo = "adminneo";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-vnvLRPMiVuSEAQJSPBGM63LppQ7pZv6ZaQnUTpUw9W0=";
-+    hash = "sha256-8A+sCojrtwsQdsJck1Cy1UBl8gFhuvsWq2ISbVkhh0Q=";
+-    hash = "sha256-8A+sCojrtwsQdsJck1Cy1UBl8gFhuvsWq2ISbVkhh0Q=";
++    hash = "sha256-hGRuEtOgk2EBCTBv2jMGsV3KjiHRapxDvjnFDTSnPqg=";
    };
  
    nativeBuildInputs = [
+@@ -29,7 +29,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook preInstall
+ 
+     mkdir $out
+-    cp compiled/adminneo-${finalAttrs.version}.php $out/adminneo.php
++    cp compiled/adminneo.php $out/adminneo.php
+     # for compatibility
+     ln -s adminneo.php $out/index.php
+   ''
