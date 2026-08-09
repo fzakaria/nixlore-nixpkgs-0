@@ -1,79 +1,31 @@
 From: "D3vil0p3r" <crazysnob@live.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] hayabusa-sec: 3.7.0-unstable-2025-12-02 -> 4.0.0
-Date: Sun, 09 Aug 2026 08:21:57 +0000
-Message-ID: <550720.patch.736a5b6e3a67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] hayabusa-sec: add changelog
+Date: Sun, 09 Aug 2026 08:21:58 +0000
+Message-ID: <550720.patch.a9c72c8f2fa6@nixpkgs.nixlore.dev>
 In-Reply-To: <550720@nixpkgs.nixlore.dev>
 References: <550720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550720/commits/736a5b6e3a67022d726a7e6c870dcaf192397eb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550720/commits/a9c72c8f2fa69f6aca9748a76461d66ff585f593
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 41e26579fc314b224627eb6e8f0721b1555410e8)
+(cherry picked from commit b06d9c8ba9026c575259c3ec05d336d581229bdb)
 ---
- pkgs/by-name/ha/hayabusa-sec/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/by-name/ha/hayabusa-sec/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
-index c349e425b990..782d64731923 100644
+index 782d64731923..0933d5c7d7b2 100644
 --- a/pkgs/by-name/ha/hayabusa-sec/package.nix
 +++ b/pkgs/by-name/ha/hayabusa-sec/package.nix
-@@ -3,26 +3,26 @@
-   rustPlatform,
-   fetchFromGitHub,
-   makeWrapper,
--  unstableGitUpdater,
-+  nix-update-script,
-   pkg-config,
-   openssl,
-   rust-jemalloc-sys,
- }:
- 
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hayabusa-sec";
--  version = "3.7.0-unstable-2025-12-02";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "Yamato-Security";
-     repo = "hayabusa";
--    rev = "1c4f332b446f20af154257b2e9b581f7bcb4b1a2";
--    hash = "sha256-JWb54yudfB6pOMZca8sFeoRqNA7M//xJ3IBKfIcGBnM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-MabwaHKbbC8fbnICkVMA+bu7zBasIztMR4m0ro8vhYA=";
-     # Include the hayabusa-rules
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-JIHkFokaZ+nt1hW+gRxFrb1DVZcm4jsZKT12gx/BRCA=";
-+  cargoHash = "sha256-PbzMVJPyBOfpS9j3d0RHOlFNJLApU1Gc5O1ro2LROYY=";
- 
-   nativeBuildInputs = [
-     makeWrapper
-@@ -40,6 +40,7 @@ rustPlatform.buildRustPackage {
-   # Skipping individual checks causes failure as `--skip` flags
-   # end up passed to executing `hayabusa`
-   # > error: unexpected argument '--skip' found
-+
-   doCheck = false;
- 
-   postInstall = ''
-@@ -49,7 +50,7 @@ rustPlatform.buildRustPackage {
-     makeWrapper $out/share/hayabusa-sec/hayabusa $out/bin/hayabusa
-   '';
- 
--  passthru.updateScript = unstableGitUpdater { };
-+  passthru.updateScript = nix-update-script { rev-prefix = "v"; };
- 
+@@ -55,6 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
    meta = {
      description = "Sigma-based threat hunting and fast forensics timeline generator for Windows event logs";
-@@ -60,4 +61,4 @@ rustPlatform.buildRustPackage {
-     ];
-     mainProgram = "hayabusa";
-   };
--}
-+})
+     homepage = "https://github.com/Yamato-Security/hayabusa";
++    changelog = "https://github.com/Yamato-Security/hayabusa/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [
+       jk
