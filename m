@@ -1,17 +1,27 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spec-kit: 0.0.90 -> 0.16.1
-Date: Sun, 09 Aug 2026 12:30:37 +0000
-Message-ID: <550706.r4891373202@nixpkgs.nixlore.dev>
-In-Reply-To: <550706@nixpkgs.nixlore.dev>
-References: <550706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] qt6: fix cross for most modules
+Date: Sun, 09 Aug 2026 12:30:47 +0000
+Message-ID: <550761.rc3743790392@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.patch.621fd5f0b658@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.patch.621fd5f0b658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550706#pullrequestreview-4891373202
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743790392
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtgrpc.nix b/pkgs/development/libraries/qt-6/modules/qtgrpc.nix
+> @@ -17,4 +20,20 @@ qtModule {
+> [...]
+> +    lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+> +      "-DQt6GrpcTools_DIR=${pkgsBuildBuild.qt6.qtgrpc}/lib/cmake/Qt6GrpcTools"
+> +      "-DQt6ProtobufTools_DIR=${pkgsBuildBuild.qt6.qtgrpc}/lib/cmake/Qt6ProtobufTools"
+> +    ]
+> +    ++ [
+> +      "-DQt6QuickTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QuickTools"
+> +      "-DQt6QmlTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QmlTools"
+> +    ];
 
-The version bump itself is fine—build passes and specify runs. But the dependency list can be simplified
+Formatting will be nicer if you'd put the unconditional arguments before the conditional ones.
