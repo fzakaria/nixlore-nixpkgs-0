@@ -1,21 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-cleanup: init at 0.1.0
-Date: Sun, 09 Aug 2026 13:15:07 +0000
-Message-ID: <550243.c5231707840@nixpkgs.nixlore.dev>
-In-Reply-To: <550243@nixpkgs.nixlore.dev>
-References: <550243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _cuda.lib.allowUnfreeCudaPredicate: handle compound licenses
+Date: Sun, 09 Aug 2026 14:37:24 +0000
+Message-ID: <550208.c5232063262@nixpkgs.nixlore.dev>
+In-Reply-To: <550208@nixpkgs.nixlore.dev>
+References: <550208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550243#issuecomment-5231707840
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550208#issuecomment-5232063262
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, hosting it for you, in your own repo is definitely the right way to go.
-
-I do the same, have a look at https://github.com/drupol/infra/tree/master/pkgs/by-name where I host some packages that are only useful for myself (I could upstream some of them in their own repo, but I don't have the time to deal with that at the moment).
-
-Thanks for your understanding, hope this is not discouraging you from contributing again !
-
-Cheers.
+This worked for one of my machines but fell apart for another one ....
