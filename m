@@ -1,15 +1,42 @@
-From: "milas0" <milas0@users.noreply.github.com>
+From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/antigravity: init module
-Date: Wed, 05 Aug 2026 10:20:38 +0000
-Message-ID: <510915.c5190538718@nixpkgs.nixlore.dev>
-In-Reply-To: <510915@nixpkgs.nixlore.dev>
-References: <510915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mautrix-telegram: migrate to Go-based bridgev2 bridge
+Date: Sun, 09 Aug 2026 18:27:28 +0000
+Message-ID: <510662.rc3744795481@nixpkgs.nixlore.dev>
+In-Reply-To: <510662.patch.61a0ad6c20b7@nixpkgs.nixlore.dev>
+References: <510662@nixpkgs.nixlore.dev> <510662.patch.61a0ad6c20b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510915#issuecomment-5190538718
-X-GitHub-Login: milas0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510662#discussion_r3744795481
+X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As #522168 is now merged, to be consistent with the naming of the IDE in master and now unstable, I updated the name of the module and made the necessary changes in the code to reflect on that change.
+> diff --git a/nixos/modules/services/matrix/mautrix-telegram.nix b/nixos/modules/services/matrix/mautrix-telegram.nix
+> @@ -177,83 +178,81 @@ in
+> [...]
+> +          # in this case read from EnvironmentFile
+> +          test -f '${settingsFile}' && rm -f '${settingsFile}'
+> +          ${getExe pkgs.envsubst} \
+> +            -o '${runtimeSettingsFile}' \
+> +            -i '${settingsFile}'
+> +        '')
+> +      + (optionalString (!isPythonVersion) "cp ${settingsFile} ${runtimeSettingsFile}")
+> +      + ''
+
+Why are you removing envsubst? We need it for example for ENCRYPTION_PICKLE_KEY:
+
+```nix
+services.mautrix-telegram = {
+  settings = {
+    encryption = {
+      pickle_key = "$MAUTRIX_TELEGRAM_ENCRYPTION_PICKLE_KEY";
+      ...
+    };
+    ...
+  };
+  ...
+};
+```
+
+Maybe do preStart like in mautrix-whatsapp (already go version): https://github.com/NixOS/nixpkgs/blob/eb14681ee6e3e73a7c51564d512fc814d45e3059/nixos/modules/services/matrix/mautrix-whatsapp.nix#L200-L232
