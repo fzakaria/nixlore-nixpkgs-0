@@ -1,57 +1,130 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: =?utf-8?q?Marco_K=C3=B6pcke?= <marco.koepcke@tudock.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] spice-gtk: 0.42 -> 0.43; split into spice-glib and spice-gtk
-Date: Sun, 09 Aug 2026 15:12:26 +0000
-Message-ID: <550821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] spice-gtk: 0.42 -> 0.43
+Date: Sun, 09 Aug 2026 15:12:27 +0000
+Message-ID: <550821.patch.8c5eae41b469@nixpkgs.nixlore.dev>
+In-Reply-To: <550821@nixpkgs.nixlore.dev>
+References: <550821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550821/commits/8c5eae41b46911dd877f337b95c57d1d0361784a
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates spice-gtk to 0.43 and splits it into two packages.
-
-- Unfortunately upstream has not published a tarball yet. I reached out to them a while ago but haven't gotten a response yet, so I think we should just switch to gitlab pull for now.
-- I decided to split the package into a variant without the GTK 3 widget and one with GTK 3. For all new apps the GTK 3 widgets are useless, as GTK 3 is legacy. The Glib components on their own are still useful to implement a GTK 4 SPICE display on top of them, like [rdw](https://gitlab.gnome.org/malureau/rdw) does. My app Field Monitor uses that and I'm pretty sure all other current consumers of spice-gtk will either do the same in their GTK 4 migration or switch to something else entirely.
-  - This is consistent with what Fedora and Debian do (though it's possible those also ship spice-gtk without spice-glib, haven't checked that)
-- The package switched to gi-docgen for docs. The `withIntrospection` is compatibility for cross-compilation, I took this approach from other places where we use gi-docgen.
-- added myself as maintainer
-
-edit: No idea why GitHub is being silly and not displaying the move properly on the "Files" tab, but it is recorded correctly in d6d9df203da9a61ac913c9e4eccfd9478815b42e. Sorry about that.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550821
-base-commit: 599c7643ca8c0c92df9604195604174d87ab7947
+ pkgs/by-name/sp/spice-gtk/package.nix | 39 +++++++++++++++++----------
+ 1 file changed, 25 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/sp/spice-gtk/package.nix b/pkgs/by-name/sp/spice-gtk/package.nix
+index caa65e8c6c71..1c1247b352ca 100644
+--- a/pkgs/by-name/sp/spice-gtk/package.nix
++++ b/pkgs/by-name/sp/spice-gtk/package.nix
+@@ -1,15 +1,15 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitLab,
+   acl,
++  buildPackages,
+   cyrus_sasl,
+-  docbook_xsl,
+   libepoxy,
+   gettext,
++  gi-docgen,
+   gobject-introspection,
+   gst_all_1,
+-  gtk-doc,
+   gtk3,
+   hwdata,
+   json-glib,
+@@ -38,6 +38,9 @@
+   wayland-scanner,
+   zlib,
+   wrapGAppsHook3,
++  withIntrospection ?
++    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
++    && stdenv.hostPlatform.emulatorAvailable buildPackages,
+   withPolkit ? stdenv.hostPlatform.isLinux,
+ }:
+ 
+@@ -64,37 +67,39 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "spice-gtk";
+-  version = "0.42";
++  version = "0.43";
+ 
+   outputs = [
+     "out"
+     "dev"
+-    "devdoc"
+     "man"
+   ];
+ 
+-  src = fetchurl {
+-    url = "https://www.spice-space.org/download/gtk/spice-gtk-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-k4ARfxgRrR+qGBLLZgJHm2KQ1KDYzEQtREJ/f2wOelg=";
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "spice";
++    repo = "spice-gtk";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-e0B3shnXDwKMPvy1nyz/iNPPRGJbnygh0bqIufq/93g=";
++    fetchSubmodules = true;
+   };
++  # Required since we strip .git
++  postUnpack = ''
++    echo "${finalAttrs.version}" > source/.tarball-version
++  '';
+ 
+   depsBuildBuild = [
+     pkg-config
+   ];
+ 
+   nativeBuildInputs = [
+-    docbook_xsl
+     gettext
+-    gobject-introspection
+-    gtk-doc
+     meson
+     ninja
+     perl
+     pkg-config
+     python3
+     python3.pkgs.pyparsing
+-    python3.pkgs.six
+-    vala
+     wrapGAppsHook3
+   ]
+   ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+@@ -102,6 +107,11 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     wayland-scanner
++  ]
++  ++ lib.optionals withIntrospection [
++    gi-docgen
++    gobject-introspection
++    vala
+   ];
+ 
+   buildInputs = [
+@@ -122,7 +132,6 @@ stdenv.mkDerivation (finalAttrs: {
+     pixman
+     spice-protocol
+     usbredir
+-    vala
+     zlib
+   ]
+   ++ lib.optionals withPolkit [
+@@ -140,6 +149,8 @@ stdenv.mkDerivation (finalAttrs: {
+   mesonFlags = [
+     "-Dusb-acl-helper-dir=${placeholder "out"}/bin"
+     "-Dusb-ids-path=${hwdata}/share/hwdata/usb.ids"
++    (lib.mesonEnable "introspection" withIntrospection)
++    (lib.mesonEnable "vapi" withIntrospection)
+   ]
+   ++ lib.optionals (!withPolkit) [
+     "-Dpolkit=disabled"
