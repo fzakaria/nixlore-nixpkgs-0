@@ -1,15 +1,18 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cronet-go: 148.0.7778.96-1-unstable-2026-07-12 -> 150.0.7871.63-1
-Date: Sun, 09 Aug 2026 09:58:02 +0000
-Message-ID: <550267.closed.1786269482@nixpkgs.nixlore.dev>
-In-Reply-To: <550267@nixpkgs.nixlore.dev>
-References: <550267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.deltalake: 1.4.2 -> 1.6.2
+Date: Sun, 09 Aug 2026 09:58:09 +0000
+Message-ID: <550456.c5230915240@nixpkgs.nixlore.dev>
+In-Reply-To: <550456@nixpkgs.nixlore.dev>
+References: <550456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550267
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550456#issuecomment-5230915240
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Can we at least ask upstream to commit the cargo lock ? That's a lot of lines added to nixpkgs otherwise
+
+Apparently they followed Rust's guidelines and removed it: https://github.com/delta-io/delta-rs/pull/1001
+Should we ask them to put it back?
