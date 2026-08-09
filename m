@@ -1,37 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kid3: 3.9.7 -> 3.10.1
-Date: Sun, 09 Aug 2026 15:05:23 +0000
-Message-ID: <550817.patch.420853856daa@nixpkgs.nixlore.dev>
-In-Reply-To: <550817@nixpkgs.nixlore.dev>
-References: <550817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tractor: 5.1.0 -> 5.2.0
+Date: Sun, 09 Aug 2026 15:05:56 +0000
+Message-ID: <550784.c5232185148@nixpkgs.nixlore.dev>
+In-Reply-To: <550784@nixpkgs.nixlore.dev>
+References: <550784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550817/commits/420853856daa35cb78b191d62f255af819e53f96
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550784#issuecomment-5232185148
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0f6c7435a7cc458e7b0bcb94371533ae345570ef)
----
- pkgs/by-name/ki/kid3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ki/kid3/package.nix b/pkgs/by-name/ki/kid3/package.nix
-index 83bc340d5d28..b1739551cc24 100644
---- a/pkgs/by-name/ki/kid3/package.nix
-+++ b/pkgs/by-name/ki/kid3/package.nix
-@@ -42,11 +42,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kid3";
--  version = "3.9.7";
-+  version = "3.10.1";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/kid3/${finalAttrs.version}/kid3-${finalAttrs.version}.tar.xz";
--    hash = "sha256-+c/u99Td3nitiXiHbLNSWEOjAlBPVHwiXpwiyB1xB2A=";
-+    hash = "sha256-Agw1fHTDnJMUNbSedAkyjQt/baVJG1jC9zLtcjbqmkU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 550784`
+Commit: [`4e2456a60c7a3c9d46cdcee7b6ddd11a5ba7cc86`](https://github.com/NixOS/nixpkgs/commit/4e2456a60c7a3c9d46cdcee7b6ddd11a5ba7cc86) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e2456a60c7a3c9d46cdcee7b6ddd11a5ba7cc86..pull/550784/head))
+Merge: [`a3e95dd002134a5b362d4b160f5ce6f92f3c4101`](https://github.com/NixOS/nixpkgs/commit/a3e95dd002134a5b362d4b160f5ce6f92f3c4101)
+
+Triggered by @mksafavi (50653293)
+Logs: https://github.com/mksafavi/nixpkgs-review-gha/actions/runs/31319777259/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- carburetor
+- tests.config-nix-unit
+- tractor
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- carburetor
+- tests.config-nix-unit
+- tractor
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- tests.config-nix-unit
