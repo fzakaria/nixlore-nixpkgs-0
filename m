@@ -1,136 +1,15 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/35] unifont: build from src
+Subject: [PATCH 2/9] Merge release-26.05 into staging-nixos-26.05
 Date: Sun, 09 Aug 2026 22:49:16 +0000
-Message-ID: <550929.patch.286e3e2195a8@nixpkgs.nixlore.dev>
-In-Reply-To: <550929@nixpkgs.nixlore.dev>
-References: <550929@nixpkgs.nixlore.dev>
+Message-ID: <550930.patch.144591096e2c@nixpkgs.nixlore.dev>
+In-Reply-To: <550930@nixpkgs.nixlore.dev>
+References: <550930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550929/commits/286e3e2195a8e8a3c5b6b6e3f45c41e6680ba228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550930/commits/144591096e2cc4d157f755a4fb72e6b96f46c00c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also build tools and include documentation
----
- pkgs/by-name/un/unifont/package.nix | 75 +++++++++++++----------------
- pkgs/by-name/un/unifont/update.sh   |  4 +-
- 2 files changed, 35 insertions(+), 44 deletions(-)
-
-diff --git a/pkgs/by-name/un/unifont/package.nix b/pkgs/by-name/un/unifont/package.nix
-index 804f326281cf..04323ca1cb29 100644
---- a/pkgs/by-name/un/unifont/package.nix
-+++ b/pkgs/by-name/un/unifont/package.nix
-@@ -2,65 +2,58 @@
-   lib,
-   stdenv,
-   fetchurl,
--  mkfontscale,
--  fonttosfnt,
--  libfaketime,
-+  perl,
-+  bdftopcf,
-+  bdf2psf,
-+  imagemagick,
- }:
- 
-+let
-+  perlenv = perl.withPackages (ps: [ ps.GD ]);
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unifont";
-   version = "17.0.05";
- 
--  otf = fetchurl {
--    url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.otf";
--    hash = "sha256-hXAaubHiUe4W9N8AsT8i6sMR1yt9q0J6fZdf5/UGRwI=";
--  };
-+  strictDeps = true;
- 
--  pcf = fetchurl {
--    url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.pcf.gz";
--    hash = "sha256-kld9gZ/QPhsu7IcqtFghB4qed4B6+Gp9IbbaOP72HNw=";
-+  src = fetchurl {
-+    url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-8ofP+ybiJyOqNuZoSGmw8/87+4IsSwEAi9hHkR7BtjE=";
-   };
- 
--  bdf = fetchurl {
--    url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.bdf.gz";
--    hash = "sha256-2wERwGbt/nWD8Nd62+y7pGPwBkOjfcO5ZRrpNJVDSH8=";
--  };
-+  postPatch = ''
-+    rm -r font/precompiled
-+    patchShebangs ./src
-+  '';
- 
-   nativeBuildInputs = [
--    libfaketime
--    fonttosfnt
--    mkfontscale
-+    perlenv
-+    bdftopcf
-+    bdf2psf
-+    imagemagick
-   ];
- 
--  dontUnpack = true;
-+  buildInputs = [
-+    perlenv
-+  ];
- 
--  buildPhase = ''
--    runHook preBuild
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
- 
--    # convert pcf font to otb
--    faketime -f "1970-01-01 00:00:01" \
--    fonttosfnt -g 2 -m 2 -v -o "unifont.otb" "${finalAttrs.pcf}"
-+  buildFlags = [ "BUILDFONT=1" ];
- 
--    runHook postBuild
-+  postInstall = ''
-+    moveToOutput bin "$bin"
-+    moveToOutput share/unifont "$doc"
-   '';
- 
--  installPhase = ''
--    runHook preInstall
--
--    # install otb fonts
--    install -m 644 -D unifont.otb "$out/share/fonts/unifont.otb"
--    mkfontdir "$out/share/fonts"
--
--    # install pcf, otf, and bdf fonts
--    install -m 644 -D ${finalAttrs.pcf} $out/share/fonts/unifont.pcf.gz
--    install -m 644 -D ${finalAttrs.otf} $out/share/fonts/opentype/unifont.otf
--    gunzip -c ${finalAttrs.bdf} > $out/share/fonts/unifont.bdf
--    cd "$out/share/fonts"
--    mkfontdir
--    mkfontscale
--
--    runHook postInstall
--  '';
-+  outputs = [
-+    "out"
-+    "bin"
-+    "doc"
-+    "man"
-+    "info"
-+  ];
- 
-   passthru.updateScript = ./update.sh;
- 
-diff --git a/pkgs/by-name/un/unifont/update.sh b/pkgs/by-name/un/unifont/update.sh
-index 86ab374c8d40..4326a0a4a332 100755
---- a/pkgs/by-name/un/unifont/update.sh
-+++ b/pkgs/by-name/un/unifont/update.sh
-@@ -5,6 +5,4 @@ set -euo pipefail
- 
- latest=$(curl -sL "https://ftp.gnu.org/gnu/unifont/" | grep -oP 'unifont-\K\d+\.\d+\.\d+' | sort -V | tail -1)
- 
--update-source-version unifont "$latest" --ignore-same-version --source-key=otf
--update-source-version unifont "$latest" --ignore-same-version --source-key=pcf
--update-source-version unifont "$latest" --ignore-same-version --source-key=bdf
-+update-source-version unifont "$latest" --ignore-same-version --source-key=src
+[nixlore: commit 144591096e2cc4d157f755a4fb72e6b96f46c00c is a merge and has no patch of its own.]
