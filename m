@@ -1,34 +1,24 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vala: 0.56.18 -> 0.56.19
-Date: Sun, 09 Aug 2026 17:41:52 +0000
-Message-ID: <550857.patch.d4a6d21efa6b@nixpkgs.nixlore.dev>
-In-Reply-To: <550857@nixpkgs.nixlore.dev>
-References: <550857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] wordpress_7_0: 7.0.2 -> 7.0.3, wordpress_6_9: 6.9.5 -> 6.9.6, wordpress_6_8: 6.8.6 -> 6.8.7, wordpressPackages: update plugins and languages
+Date: Sun, 09 Aug 2026 17:43:25 +0000
+Message-ID: <550858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550857/commits/d4a6d21efa6b5f7d34ff18b0e21ccd5028661cb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550858
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b7970fa66e050e0ce2c3783ba1775073375cc676)
----
- pkgs/development/compilers/vala/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #549969.
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index 47d32565ac18..17847cb1ae04 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -127,8 +127,8 @@ let
- in
- rec {
-   vala_0_56 = generic {
--    version = "0.56.18";
--    hash = "sha256-8q/+fUCrY9uOe57MP2vcnC/H4xNMhP8teV9IL+kmo4I=";
-+    version = "0.56.19";
-+    hash = "sha256-WtfLv8wN5htAPWeXye9gRVv769jhYq7DO1sLCXrfudU=";
-   };
- 
-   vala = vala_0_56;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550858
+base-commit: bbcbdb407fb281d14e0f04e343d768cf1f2adbdd
