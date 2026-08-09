@@ -1,123 +1,121 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] ahoviewer: drop
-Date: Sun, 09 Aug 2026 15:06:46 +0000
-Message-ID: <550819.patch.233fa5ec76fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] eq10q: drop
+Date: Sun, 09 Aug 2026 15:06:47 +0000
+Message-ID: <550819.patch.45f16894c42f@nixpkgs.nixlore.dev>
 In-Reply-To: <550819@nixpkgs.nixlore.dev>
 References: <550819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550819/commits/233fa5ec76fca2e3c99cfa251c09a748cc5f1edc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550819/commits/45f16894c42fc867be4aabfb8b23f17f1c0e5abf
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on the deprecated gtk2 via gtkmm2 and the last upstream (beta)
-release was in 2021.
+Depends on the deprecated gtk2 via gtkmm2.
 
 Tracking: https://github.com/NixOS/nixpkgs/issues/410814
-
-Closes https://github.com/NixOS/nixpkgs/issues/353067
 ---
- pkgs/by-name/ah/ahoviewer/package.nix | 79 ---------------------------
- pkgs/top-level/aliases.nix            |  1 +
- 2 files changed, 1 insertion(+), 79 deletions(-)
- delete mode 100644 pkgs/by-name/ah/ahoviewer/package.nix
+ pkgs/by-name/eq/eq10q/package.nix | 80 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ 2 files changed, 1 insertion(+), 80 deletions(-)
+ delete mode 100644 pkgs/by-name/eq/eq10q/package.nix
 
-diff --git a/pkgs/by-name/ah/ahoviewer/package.nix b/pkgs/by-name/ah/ahoviewer/package.nix
+diff --git a/pkgs/by-name/eq/eq10q/package.nix b/pkgs/by-name/eq/eq10q/package.nix
 deleted file mode 100644
-index 4b46fe0a4510..000000000000
---- a/pkgs/by-name/ah/ahoviewer/package.nix
+index f4018eed6217..000000000000
+--- a/pkgs/by-name/eq/eq10q/package.nix
 +++ /dev/null
-@@ -1,79 +0,0 @@
+@@ -1,80 +0,0 @@
 -{
--  config,
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
--  pkg-config,
--  libconfig,
+-  fetchurl,
+-  fetchpatch,
+-  cmake,
+-  fftw,
 -  gtkmm2,
--  glibmm,
--  libxml2,
--  libsecret,
--  curl,
--  libzip,
--  librsvg,
--  gst_all_1,
--  autoreconfHook,
--  makeWrapper,
--  useUnrar ? config.ahoviewer.useUnrar or false,
--  unrar,
+-  libxcb,
+-  lv2,
+-  pkg-config,
+-  libxdmcp,
+-  libpthread-stubs,
+-  libxshmfence,
 -}:
--
--assert useUnrar -> unrar != null;
--
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "ahoviewer";
--  version = "1.6.5";
--
--  src = fetchFromGitHub {
--    owner = "ahodesuka";
--    repo = "ahoviewer";
--    tag = finalAttrs.version;
--    sha256 = "1avdl4qcpznvf3s2id5qi1vnzy4wgh6vxpnrz777a1s4iydxpcd8";
+-  pname = "eq10q";
+-  version = "2.2";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/project/eq10q/eq10q-${finalAttrs.version}.tar.gz";
+-    sha256 = "16mhcav8gwkp29k9ki4dlkajlcgh1i2wvldabxb046d37dq4qzrk";
 -  };
 -
--  enableParallelBuilding = true;
--
 -  nativeBuildInputs = [
--    autoreconfHook
+-    cmake
 -    pkg-config
--    makeWrapper
 -  ];
 -  buildInputs = [
--    glibmm
--    libconfig
+-    fftw
 -    gtkmm2
--    glibmm
--    libxml2
--    libsecret
--    curl
--    libzip
--    librsvg
--    gst_all_1.gstreamer
--    gst_all_1.gst-plugins-good
--    gst_all_1.gst-libav
--    gst_all_1.gst-plugins-base
--  ]
--  ++ lib.optional useUnrar unrar;
+-    libxcb
+-    lv2
+-    libpthread-stubs
+-    libxdmcp
+-    libxshmfence
+-  ];
 -
--  env.NIX_LDFLAGS = "-lpthread";
+-  patches = [
+-    (fetchpatch {
+-      # glibc 2.27 compatibility
+-      url = "https://sources.debian.org/data/main/e/eq10q/2.2~repack0-2.1/debian/patches/05-pow10.patch";
+-      sha256 = "07b0wf6k4xqgigv4h095bzfaw8r218wa36r9w1817jcys13r6c5r";
+-    })
+-  ];
 -
--  postPatch = "patchShebangs version.sh";
+-  postPatch = ''
+-    # Fix build with lv2 1.18: https://sourceforge.net/p/eq10q/bugs/23/
+-    find . -type f -exec fgrep -q LV2UI_Descriptor {} \; \
+-      -exec sed -i {} -e 's/const _\?LV2UI_Descriptor/const LV2UI_Descriptor/' \;
 -
--  postInstall = ''
--    wrapProgram $out/bin/ahoviewer \
--    --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0" \
--    --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE"
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
+-  '';
+-
+-  installFlags = [ "DESTDIR=$(out)" ];
+-
+-  fixupPhase = ''
+-    mkdir -p $out/lib
+-    mv $out/usr/local/lib/* $out/lib/
+-    rm -R $out/usr
 -  '';
 -
 -  meta = {
--    homepage = "https://github.com/ahodesuka/ahoviewer";
--    description = "GTK2 image viewer, manga reader, and booru browser";
--    mainProgram = "ahoviewer";
--    maintainers = with lib.maintainers; [ xzfc ];
--    license = lib.licenses.mit;
--    # Unintentionally not working on Darwin:
--    # https://github.com/ahodesuka/ahoviewer/issues/62
+-    broken = (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
+-    description = "LV2 EQ plugins and more, with 64 bit processing";
+-    longDescription = ''
+-      Up to 10-Bands parametric equalizer with mono and stereo versions.
+-      Versatile noise-gate plugin with mono and stereo versions.
+-      Compressor plugin with mono and stereo versions.
+-      BassUp plugin - Enhanceing the bass guitar sound or other low frequency sounding instruments.
+-      Improved high frequency response for peaking filter (in equalizers).
+-      64 bits floating point internal audio processing.
+-      Nice GUI with powerful metering for every plugin.
+-    '';
+-    homepage = "https://eq10q.sourceforge.net/";
+-    license = lib.licenses.gpl3;
+-    maintainers = [ lib.maintainers.magnetophon ];
 -    platforms = lib.platforms.linux;
 -  };
 -})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a086ec1d5fc9..65bfeedf2c7b 100644
+index 65bfeedf2c7b..a7a351aeec94 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -281,6 +281,7 @@ mapAliases {
-   afterstep = throw "'afterstep' has been removed as it was unmaintained upstream and depends on the deprecated GTK2 engine."; # Added 2026-07-23
-   afuse = throw "'afuse' has been removed as it is unmaintained upstream, and depends on fuse2, which is deprecated"; # Added 2026-05-05
-   agrep = throw "'agrep' has been removed due to lack of upstream maintenance. Consider using 'tre' or 'ugrep' instead."; # Added 2025-12-28
-+  ahoviewer = throw "'ahoviewer' has been removed as it was unmaintained upstream and the packaged version depended on the deprecated gtk2 via gtkmm2"; # Added 2026-08-09
-   akkoma-emoji = throw "'akkoma-emoji' has been renamed to/replaced by 'blobs_gg'"; # Converted to throw 2025-10-27
-   akkoma-frontends.admin-fe = throw "'akkoma-frontends.admin-fe' has been renamed to/replaced by 'akkoma-admin-fe'"; # Converted to throw 2025-10-27
-   akkoma-frontends.akkoma-fe = throw "'akkoma-frontends.akkoma-fe' has been renamed to/replaced by 'akkoma-fe'"; # Converted to throw 2025-10-27
+@@ -768,6 +768,7 @@ mapAliases {
+   enyo-doom = throw "'enyo-doom' has been renamed to/replaced by 'enyo-launcher'"; # Converted to throw 2025-10-27
+   epapirus-icon-theme = throw "'epapirus-icon-theme' has been removed because 'papirus-icon-theme' no longer supports building with elementaryOS icon support"; # Added 2025-06-15
+   epick = throw "'epick' has been removed as it has been unmaintained upstream since November 2022"; # Added 2026-02-07
++  eq10q = throw "'eq10q' has been removed as it depended on the deprecated gtk2 via gtkmm2"; # Added 2026-08-09
+   equilux-theme = throw "'equilux-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   eris-go = throw "'eris-go' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
+   eriscmd = throw "'eriscmd' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
