@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talhelper: 3.1.15 -> 3.1.16
-Date: Sun, 09 Aug 2026 21:28:55 +0000
-Message-ID: <550911.patch.1330bf0e6b44@nixpkgs.nixlore.dev>
-In-Reply-To: <550911@nixpkgs.nixlore.dev>
-References: <550911@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: typing-inspection
+Date: Sun, 09 Aug 2026 21:31:09 +0000
+Message-ID: <550910.c5233943265@nixpkgs.nixlore.dev>
+In-Reply-To: <550910@nixpkgs.nixlore.dev>
+References: <550910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550911/commits/1330bf0e6b447f2714e31a3ab1f2817d3d099443
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550910#issuecomment-5233943265
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/talhelper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Same thing we saw on `staging-next` a couple of days ago. A breaking change in the most recent set of Python patch releases that typing-inspection wasn't prepared for. The relevant CPython issue for introducing the change is https://github.com/python/cpython/issues/153896.
 
-diff --git a/pkgs/by-name/ta/talhelper/package.nix b/pkgs/by-name/ta/talhelper/package.nix
-index 2641eec0b996..bf3e4229da0e 100644
---- a/pkgs/by-name/ta/talhelper/package.nix
-+++ b/pkgs/by-name/ta/talhelper/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "talhelper";
--  version = "3.1.15";
-+  version = "3.1.16";
- 
-   src = fetchFromGitHub {
-     owner = "budimanjojo";
-     repo = "talhelper";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1jvUf/YsCdj/zJ+BoIv+52CobScWMlc+hIHUN9VPN04=";
-+    hash = "sha256-E2cJFl0jZuR6dtxMWUxwpmtxN/3Qyzh9nEgLCLXxfJk=";
-   };
- 
--  vendorHash = "sha256-mXM7c6T5qcAHez5QrmxFmGE0DLyL2RADIFTdrQaH2GQ=";
-+  vendorHash = "sha256-bBjeLyqX3t2msjiAXWnkII8yyg2x8oQ5zdWNlpV4NXc=";
- 
-   ldflags = [
-     "-s"
+Our (temporary) solution was to disable the failing test: https://github.com/NixOS/nixpkgs/commit/9b55d5e439568000afa4752ea11db12f7933661e. Upstream issue is https://github.com/pydantic/typing-inspection/issues/55.
