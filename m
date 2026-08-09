@@ -1,46 +1,47 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "hrenard" <hrenard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cronet-go, sing-box: 1.13.16 -> 1.13.18
-Date: Sun, 09 Aug 2026 10:53:54 +0000
-Message-ID: <550727.c5231131278@nixpkgs.nixlore.dev>
-In-Reply-To: <550727@nixpkgs.nixlore.dev>
-References: <550727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] listmonk: use tag as source
+Date: Sun, 09 Aug 2026 10:54:17 +0000
+Message-ID: <550740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550727#issuecomment-5231131278
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550740
+X-GitHub-Login: hrenard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 550727 -p sing-box -p sing-box.tests`
-Commit: [`12b7210c73dc2abcc9eb2b529e9b5bce6a6a721b`](https://github.com/NixOS/nixpkgs/commit/12b7210c73dc2abcc9eb2b529e9b5bce6a6a721b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12b7210c73dc2abcc9eb2b529e9b5bce6a6a721b..pull/550727/head))
-Merge: [`4c14931cddd1502f3e471c59c753f6ab3c516562`](https://github.com/NixOS/nixpkgs/commit/4c14931cddd1502f3e471c59c753f6ab3c516562)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/31307206917/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- sing-box
-- sing-box.tests.sing-box
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- sing-box.tests.sing-box
-:white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- sing-box
+GitHub: https://github.com/NixOS/nixpkgs/pull/550740
+base-commit: 3f4f6698ef1ad88902ac37bea722e60cb6b2f252
