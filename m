@@ -1,15 +1,15 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonplus: 0.5.21 -> 0.6.5
-Date: Sun, 09 Aug 2026 19:27:52 +0000
-Message-ID: <545245.c5233446556@nixpkgs.nixlore.dev>
-In-Reply-To: <545245@nixpkgs.nixlore.dev>
-References: <545245@nixpkgs.nixlore.dev>
+Subject: Re: build failure: No package metadata was found for python-tree-sitter-bash/...
+Date: Sun, 09 Aug 2026 21:57:11 +0000
+Message-ID: <545533.c5234045082@nixpkgs.nixlore.dev>
+In-Reply-To: <545533@nixpkgs.nixlore.dev>
+References: <545533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545245#issuecomment-5233446556
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545533#issuecomment-5234045082
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And now there's 0.6.1. I'll update shortly.
+Fixed: https://hydra.nixos.org/build/341285910
