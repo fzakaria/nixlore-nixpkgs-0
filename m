@@ -1,15 +1,17 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atomgit-cli: 0.6.0 -> 0.7.1
-Date: Sun, 09 Aug 2026 05:33:01 +0000
-Message-ID: <550697.c5229968359@nixpkgs.nixlore.dev>
-In-Reply-To: <550697@nixpkgs.nixlore.dev>
-References: <550697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sc-controller: 0.6.2 -> 0.6.4
+Date: Sun, 09 Aug 2026 05:34:49 +0000
+Message-ID: <550698.r4890612352@nixpkgs.nixlore.dev>
+In-Reply-To: <550698@nixpkgs.nixlore.dev>
+References: <550698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550697#issuecomment-5229968359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550698#pullrequestreview-4890612352
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.7.0 is available so can you run that update script to make sure works correctly?
+Approved.
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
