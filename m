@@ -1,17 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: 0.11.18 -> 0.12.1
-Date: Sun, 09 Aug 2026 07:45:44 +0000
-Message-ID: <550339.r4890801764@nixpkgs.nixlore.dev>
-In-Reply-To: <550339@nixpkgs.nixlore.dev>
-References: <550339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart_0_15.webadmin: fixes wasm-bindgen deplicate exports
+Date: Sun, 09 Aug 2026 08:38:48 +0000
+Message-ID: <550413.r4890884102@nixpkgs.nixlore.dev>
+In-Reply-To: <550413@nixpkgs.nixlore.dev>
+References: <550413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550339#pullrequestreview-4890801764
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550413#pullrequestreview-4890884102
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-You have to update the hashes again
+Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
