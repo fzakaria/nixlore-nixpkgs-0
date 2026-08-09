@@ -1,15 +1,27 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlights: add .desktop file & icon
-Date: Wed, 01 Jul 2026 01:13:10 +0000
-Message-ID: <457427.merged.1782868390@nixpkgs.nixlore.dev>
-In-Reply-To: <457427@nixpkgs.nixlore.dev>
-References: <457427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsf-ordlista: unstable-2023-08-20 -> 2025
+Date: Sun, 09 Aug 2026 14:01:02 +0000
+Message-ID: <457269.c5231903384@nixpkgs.nixlore.dev>
+In-Reply-To: <457269@nixpkgs.nixlore.dev>
+References: <457269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457427
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457269#issuecomment-5231903384
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b2957f77b858b9a405fd89eb5db21ba613b3a7a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457269`
+Commit: `9e062ae093c2ca9e3d37a326a226c46a69a84982`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nsf-ordlista
