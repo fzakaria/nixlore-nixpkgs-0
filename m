@@ -1,16 +1,15 @@
-From: "lnk3" <lnk3@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chaptarr: init at 0.9.925
-Date: Sun, 09 Aug 2026 20:26:30 +0000
-Message-ID: <550891.c5233682103@nixpkgs.nixlore.dev>
-In-Reply-To: <550891@nixpkgs.nixlore.dev>
-References: <550891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.visualjj.visualjj: 0.32.1 -> 0.33.3
+Date: Sun, 09 Aug 2026 20:28:29 +0000
+Message-ID: <550714.merged.1786307309@nixpkgs.nixlore.dev>
+In-Reply-To: <550714@nixpkgs.nixlore.dev>
+References: <550714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550891#issuecomment-5233682103
-X-GitHub-Login: lnk3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550714
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also added a #550892 for m4b-tool, which is a runtime dependency.
-Tomorrow I'll do nixos/services/chaptarr and add the runtime dependency in the module instead of in `chaptarr/package.nix`, is this ok?
+Merged into master as 8f45672663c806f49af06cb30e4ee54e6c5cf970.
