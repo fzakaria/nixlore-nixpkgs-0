@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "3mp3ri0r" <3mp3ri0r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainfrog: 0.4.2 -> 0.4.3
-Date: Sun, 09 Aug 2026 15:40:12 +0000
-Message-ID: <550808.c5232333322@nixpkgs.nixlore.dev>
-In-Reply-To: <550808@nixpkgs.nixlore.dev>
-References: <550808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spec-kit: 0.0.90 -> 0.16.1
+Date: Sun, 09 Aug 2026 15:40:55 +0000
+Message-ID: <550706.c5232336277@nixpkgs.nixlore.dev>
+In-Reply-To: <550706@nixpkgs.nixlore.dev>
+References: <550706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550808#issuecomment-5232333322
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550706#issuecomment-5232336277
+X-GitHub-Login: 3mp3ri0r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@patka-123 wants to merge this PR.
+Hi @luochen1990. Thanks for the feedback. I apology that previously I'm not aware about the dependencies update and purely rely on what the AI do. I'm now understand on relationship between dependencies in `package.nix` and the one in `pyproject.toml`. Thanks for the explanation.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+I fix all the unmatched dependencies and re-test the package and it's still works as expected.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+https://github.com/user-attachments/assets/a35a0e96-2d14-4bdd-91d5-d2ce13a73e0d
