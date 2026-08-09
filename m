@@ -1,20 +1,24 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: 0.0.31 -> 0.0.32
-Date: Sun, 09 Aug 2026 08:20:33 +0000
-Message-ID: <550719.c5230554333@nixpkgs.nixlore.dev>
-In-Reply-To: <550719@nixpkgs.nixlore.dev>
-References: <550719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] hayabusa-sec: 3.7.0-unstable-2025-12-02 -> 4.0.0
+Date: Sun, 09 Aug 2026 08:21:56 +0000
+Message-ID: <550720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550719#issuecomment-5230554333
-X-GitHub-Login: jakob1379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550720
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #549889.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 550719`
-Commit: `c5b585468ca8ede04f6673237d1f1717592aae5a`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550720
+base-commit: 33ddeb9e7c03403e17814e8aac1f7affe6d70b21
