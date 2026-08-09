@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mutagen: 1.47.0 -> 1.48.1
-Date: Sun, 09 Aug 2026 16:38:45 +0000
-Message-ID: <550845.r4891892136@nixpkgs.nixlore.dev>
-In-Reply-To: <550845@nixpkgs.nixlore.dev>
-References: <550845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.openai: 2.41.1 -> 2.53.0
+Date: Sun, 09 Aug 2026 16:39:02 +0000
+Message-ID: <550842.closed.1786293542@nixpkgs.nixlore.dev>
+In-Reply-To: <550842@nixpkgs.nixlore.dev>
+References: <550842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550845#pullrequestreview-4891892136
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550842
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1371 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Closed without merging.
