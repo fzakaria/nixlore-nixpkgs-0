@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 4.35.2 -> 5.4.1
-Date: Sun, 09 Aug 2026 20:40:24 +0000
-Message-ID: <539076.c5233739366@nixpkgs.nixlore.dev>
-In-Reply-To: <539076@nixpkgs.nixlore.dev>
-References: <539076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compiler-rt: fix MinGW atomic runtime bootstrap
+Date: Sun, 09 Aug 2026 20:43:22 +0000
+Message-ID: <539430.c5233751138@nixpkgs.nixlore.dev>
+In-Reply-To: <539430@nixpkgs.nixlore.dev>
+References: <539430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539076#issuecomment-5233739366
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539430#issuecomment-5233751138
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would be really nice to get this merged... but i think we really need @m1cr0man to approve this before we can have the confidence we would like...
-
-any chance you can give it a look over @m1cr0man? :bowing_man:
+Yep, I'm happy to try out stuff. The laptop is pretty small, so it should be easy to load it down. Its a Snapdragon 8cx Samsung, but it does run Windows 11. Let me know what you need done to test
