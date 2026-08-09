@@ -1,15 +1,15 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adminneo: 5.5.0 -> 5.5.1
-Date: Sun, 09 Aug 2026 12:56:28 +0000
-Message-ID: <550770.c5231631911@nixpkgs.nixlore.dev>
-In-Reply-To: <550770@nixpkgs.nixlore.dev>
-References: <550770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "n8n: 2.32.6 -> 2.33.7"
+Date: Sun, 09 Aug 2026 12:56:58 +0000
+Message-ID: <550745.merged.1786280218@nixpkgs.nixlore.dev>
+In-Reply-To: <550745@nixpkgs.nixlore.dev>
+References: <550745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550770#issuecomment-5231631911
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550745
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release contains several security fixes, so it's probably best to backport it to stable.
+Merged into master as 241d851a93a97fc98de73d98e84bf184464fa13c.
