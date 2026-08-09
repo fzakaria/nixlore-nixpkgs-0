@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wordpress_7_0: 7.0.2 -> 7.0.3, wordpress_6_9: 6.9.5 -> 6.9.6, wordpress_6_8: 6.8.6 -> 6.8.7, wordpressPackages: update plugins and languages
-Date: Sun, 09 Aug 2026 17:43:28 +0000
-Message-ID: <549969.c5232851210@nixpkgs.nixlore.dev>
-In-Reply-To: <549969@nixpkgs.nixlore.dev>
-References: <549969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale: 3.7.7 -> 3.7.8
+Date: Sun, 09 Aug 2026 17:46:25 +0000
+Message-ID: <549928.merged.1786297585@nixpkgs.nixlore.dev>
+In-Reply-To: <549928@nixpkgs.nixlore.dev>
+References: <549928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549969#issuecomment-5232851210
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549928
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #550858
+Merged into master as 451e91f3c525c6ea3844cb5ef5ea274470d360b1.
