@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] qt6: fix cross for most modules
-Date: Sun, 09 Aug 2026 12:39:25 +0000
-Message-ID: <550761.rc3743814812@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.patch.7a2d70d786fb@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.patch.7a2d70d786fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "n8n: 2.32.6 -> 2.33.7"
+Date: Sun, 09 Aug 2026 12:39:47 +0000
+Message-ID: <550745.c5231566765@nixpkgs.nixlore.dev>
+In-Reply-To: <550745@nixpkgs.nixlore.dev>
+References: <550745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743814812
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550745#issuecomment-5231566765
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtscxml.nix b/pkgs/development/libraries/qt-6/modules/qtscxml.nix
-> @@ -10,4 +13,13 @@ qtModule {
-> [...]
-> +  cmakeFlags =
-> +    lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-> +      "-DQt6ScxmlTools_DIR=${pkgsBuildBuild.qt6.qtscxml}/lib/cmake/Qt6ScxmlTools"
-> +    ]
-> +    ++ [
-> +      "-DQt6QuickTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QuickTools"
-> +      "-DQt6QmlTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QmlTools"
-> +    ];
-
-Same here regarding formatting.
+not sure why it didn't run in nixpkgs-review-gha but at least locally it builds successfully.
