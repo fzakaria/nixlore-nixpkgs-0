@@ -2,14 +2,14 @@ From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firewalld-gui: 2.5.0 -> 2.5.1
 Date: Sun, 09 Aug 2026 05:35:52 +0000
-Message-ID: <550327.c5229978699@nixpkgs.nixlore.dev>
+Message-ID: <550327.closed.1786253752@nixpkgs.nixlore.dev>
 In-Reply-To: <550327@nixpkgs.nixlore.dev>
 References: <550327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550327#issuecomment-5229978699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550327
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/550326
+Closed without merging.
