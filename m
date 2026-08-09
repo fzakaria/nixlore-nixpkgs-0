@@ -1,31 +1,17 @@
-From: "Dustin Sweigart" <dustin@swigg.net>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/technitium-dns-server: set WorkingDirectory on systemd service
-Date: Sun, 09 Aug 2026 16:36:13 +0000
-Message-ID: <550847.patch.d010f50785de@nixpkgs.nixlore.dev>
-In-Reply-To: <550847@nixpkgs.nixlore.dev>
-References: <550847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libffi: 3.7.1 -> 3.8.0
+Date: Sun, 09 Aug 2026 16:36:58 +0000
+Message-ID: <550742.r4891888956@nixpkgs.nixlore.dev>
+In-Reply-To: <550742@nixpkgs.nixlore.dev>
+References: <550742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550847/commits/d010f50785deae6310262dc9228d1e1f4f2af5b8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550742#pullrequestreview-4891888956
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 411a1103c35271443e93fe440c1fe22aad7099ad)
----
- nixos/modules/services/networking/technitium-dns-server.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/modules/services/networking/technitium-dns-server.nix b/nixos/modules/services/networking/technitium-dns-server.nix
-index 32aa247989aa..acb87e860978 100644
---- a/nixos/modules/services/networking/technitium-dns-server.nix
-+++ b/nixos/modules/services/networking/technitium-dns-server.nix
-@@ -66,6 +66,7 @@ in
- 
-         StateDirectory = "technitium-dns-server";
-         LogsDirectory = "technitium";
-+        WorkingDirectory = "%S/technitium-dns-server";
- 
-         Restart = "always";
-         RestartSec = 10;
+Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
