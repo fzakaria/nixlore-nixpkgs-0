@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "mryel00" <mryel00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] python3Packages.plover: fix plover_build_utils for GUI plugins
-Date: Sun, 09 Aug 2026 20:23:22 +0000
-Message-ID: <532085.merged.1786307002@nixpkgs.nixlore.dev>
-In-Reply-To: <532085@nixpkgs.nixlore.dev>
-References: <532085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uwsm: set restartIfChanged = false on session units
+Date: Sun, 09 Aug 2026 20:40:15 +0000
+Message-ID: <532275.c5233738842@nixpkgs.nixlore.dev>
+In-Reply-To: <532275@nixpkgs.nixlore.dev>
+References: <532275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532085
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532275#issuecomment-5233738842
+X-GitHub-Login: mryel00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f76e6ea621d11531b3d8a95103326a5fc500be89.
+Can we get a backport to 26.05 of this?
