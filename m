@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fractal-l" <fractal-l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jsonpatch: migrate to pyproject
-Date: Sun, 09 Aug 2026 13:22:02 +0000
-Message-ID: <550684.reopened.1786281722@nixpkgs.nixlore.dev>
-In-Reply-To: <550684@nixpkgs.nixlore.dev>
-References: <550684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayugram-desktop: 6.7.8 -> 7.0.9
+Date: Sun, 09 Aug 2026 13:23:05 +0000
+Message-ID: <550776.c5231742112@nixpkgs.nixlore.dev>
+In-Reply-To: <550776@nixpkgs.nixlore.dev>
+References: <550776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550684
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550776#issuecomment-5231742112
+X-GitHub-Login: fractal-l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+oh you already figured it out
