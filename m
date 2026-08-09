@@ -1,64 +1,102 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] rPackages.HilbertVisGUI: mark as broken due to gtk2 dependency
-Date: Sun, 09 Aug 2026 15:06:58 +0000
-Message-ID: <550819.patch.778678f8d5af@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] gtkmm2: drop
+Date: Sun, 09 Aug 2026 15:06:59 +0000
+Message-ID: <550819.patch.e8a242d0ba47@nixpkgs.nixlore.dev>
 In-Reply-To: <550819@nixpkgs.nixlore.dev>
 References: <550819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550819/commits/778678f8d5af06d4fa02d0c81e3781565783cc37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550819/commits/e8a242d0ba47580769f277097ea68bb9682c9dd1
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HilbertVisGUI depends on the deprecated gtk2 via gtkmm2.
-gtk2 is deprecated and planned to be removed.
+Depends on the deprecated gtk2.
 
 Tracking: https://github.com/NixOS/nixpkgs/issues/410814
 ---
- pkgs/development/r-modules/default.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+ pkgs/by-name/gt/gtkmm2/package.nix | 61 ------------------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ 2 files changed, 1 insertion(+), 61 deletions(-)
+ delete mode 100644 pkgs/by-name/gt/gtkmm2/package.nix
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 2f079bbfeba5..0995481d1163 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -427,10 +427,6 @@ let
-     DirichletMultinomial = [ pkgs.gsl ]; # for gsl-config
-     GLAD = [ pkgs.gsl ]; # for gsl-config
-     GPBayes = [ pkgs.gsl ]; # for gsl-config
--    HilbertVisGUI = with pkgs; [
--      pkg-config
--      which
--    ];
-     JMcmprsk = [ pkgs.gsl ]; # for gsl-config
-     KSgeneral = with pkgs; [ pkg-config ];
-     LCMCR = [ pkgs.gsl ]; # for gsl-config
-@@ -1068,7 +1064,6 @@ let
-     HiCParser = [ pkgs.zlib ];
-     HiCseg = [ pkgs.gsl ];
-     HiSpaR = [ pkgs.armadillo ];
--    HilbertVisGUI = [ pkgs.gtkmm2 ];
-     KFKSDS = [ pkgs.gsl ];
-     KSgeneral = [ pkgs.fftw ];
-     LOMAR = [ pkgs.gmp ];
-@@ -1960,6 +1955,7 @@ let
-     # keep-sorted start
-     "HIBAG"
-     "HierO"
-+    "HilbertVisGUI" # depends on the deprecated gtk2 via gtkmm2
-     "HiveR"
-     "NetLogoR"
-     "av"
-@@ -2074,10 +2070,6 @@ let
-       hardeningDisable = [ "format" ];
-     });
- 
--    HilbertVisGUI = old.HilbertVisGUI.overrideAttrs (attrs: {
--      hardeningDisable = [ "format" ];
--    });
+diff --git a/pkgs/by-name/gt/gtkmm2/package.nix b/pkgs/by-name/gt/gtkmm2/package.nix
+deleted file mode 100644
+index 41c6b7ae2325..000000000000
+--- a/pkgs/by-name/gt/gtkmm2/package.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  pkg-config,
+-  gtk2,
+-  glibmm,
+-  cairomm,
+-  pangomm,
+-  atkmm,
+-}:
 -
-     JavaGD = old.JavaGD.overrideAttrs (attrs: {
-       preConfigure = ''
-         export JAVA_CPPFLAGS=-I${pkgs.jdk}/include/
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "gtkmm";
+-  version = "2.24.5";
+-
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/gtkmm/${lib.versions.majorMinor finalAttrs.version}/gtkmm-${finalAttrs.version}.tar.xz";
+-    sha256 = "0680a53b7bf90b4e4bf444d1d89e6df41c777e0bacc96e9c09fc4dd2f5fe6b72";
+-  };
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  propagatedBuildInputs = [
+-    glibmm
+-    gtk2
+-    atkmm
+-    cairomm
+-    pangomm
+-  ];
+-
+-  doCheck = true;
+-
+-  enableParallelBuilding = true;
+-
+-  meta = {
+-    description = "C++ interface to the GTK graphical user interface library";
+-
+-    longDescription = ''
+-      gtkmm is the official C++ interface for the popular GUI library
+-      GTK.  Highlights include typesafe callbacks, and a
+-      comprehensive set of widgets that are easily extensible via
+-      inheritance.  You can create user interfaces either in code or
+-      with the Glade User Interface designer, using libglademm.
+-      There's extensive documentation, including API reference and a
+-      tutorial.
+-    '';
+-
+-    homepage = "https://gtkmm.org/";
+-
+-    license = lib.licenses.lgpl2Plus;
+-
+-    maintainers = with lib.maintainers; [ raskin ];
+-    platforms = lib.platforms.unix;
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index cea504fe7a75..f5f927f8a781 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1074,6 +1074,7 @@ mapAliases {
+   gtkgnutella = gtk-gnutella; # Added 2026-05-21
+   gtkimageview = throw "'gtkimageview' has been removed, as it depended on GTK 2."; # Added 2026-08-10
+   gtklp = throw "'gtklp' has been removed, as it depended on GTK 2. Consider using 'system-config-printer' instead."; # Added 2026-05-22
++  gtkmm2 = throw "'gtkmm2' has been removed as it depended on the deprecated gtk2. Consider using 'gtkmm3' or 'gtkmm4' instead."; # Added 2026-08-09
+   gtkradiant = throw "'gtkradiant' has been removed, as it relies on gtk2"; # Added 2026-06-18
+   gtkspell2 = throw "'gtkspell2' has been removed as it depended on the deprecated GTK2 engine. Consider using 'gtkspell3' instead"; # Added 2026-07-23
+   gtuber = throw "'gtuber' has been removed due to being discontinued by upstream."; # Added 2025-12-12
