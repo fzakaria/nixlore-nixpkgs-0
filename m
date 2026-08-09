@@ -1,23 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] qt6: fix cross for most modules
-Date: Sun, 09 Aug 2026 12:32:41 +0000
-Message-ID: <550761.rc3743795332@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.patch.228eeff7d711@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.patch.228eeff7d711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searchix: 0.4.9 -> 0.4.10
+Date: Sun, 09 Aug 2026 12:32:50 +0000
+Message-ID: <550707.r4891376642@nixpkgs.nixlore.dev>
+In-Reply-To: <550707@nixpkgs.nixlore.dev>
+References: <550707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743795332
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550707#pullrequestreview-4891376642
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
-> @@ -64,12 +64,15 @@ qtModule {
->    ];
->  
->    cmakeFlags = [
-> -    "-DENABLE_DYNAMIC_RESOLVE_VAAPI_SYMBOLS=0"
-> +    "-DENABLE_DYNAMIC_RESOLVE_VAAPI_SYMBOLS=0" # Manually-specified variables were not used by the project; drop?
+Approved.
 
-Yes, drop! In a separate commit.
+Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>
