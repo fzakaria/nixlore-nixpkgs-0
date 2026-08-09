@@ -1,15 +1,17 @@
-From: "plrigaux" <plrigaux@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sysd-manager init at 2.20.10
-Date: Sun, 09 Aug 2026 23:46:22 +0000
-Message-ID: <550862.closed.1786319182@nixpkgs.nixlore.dev>
-In-Reply-To: <550862@nixpkgs.nixlore.dev>
-References: <550862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cyscale: 0.7.0 -> 0.8.0
+Date: Sun, 09 Aug 2026 23:47:05 +0000
+Message-ID: <550944.r4892868049@nixpkgs.nixlore.dev>
+In-Reply-To: <550944@nixpkgs.nixlore.dev>
+References: <550944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550862
-X-GitHub-Login: plrigaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550944#pullrequestreview-4892868049
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: kilyanni <kilyanni@users.noreply.github.com>
