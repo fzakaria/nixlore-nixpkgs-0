@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildpack: 0.40.8 -> 0.40.9
-Date: Sun, 09 Aug 2026 21:13:49 +0000
-Message-ID: <550908.patch.58ee12dccd7a@nixpkgs.nixlore.dev>
-In-Reply-To: <550908@nixpkgs.nixlore.dev>
-References: <550908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayugram-desktop: 6.7.8 -> 7.0.9
+Date: Sun, 09 Aug 2026 21:14:11 +0000
+Message-ID: <550776.rc3745299472@nixpkgs.nixlore.dev>
+In-Reply-To: <550776.patch.55bde77ad55e@nixpkgs.nixlore.dev>
+References: <550776@nixpkgs.nixlore.dev> <550776.patch.55bde77ad55e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550908/commits/58ee12dccd7ab3565db01e7443f7e636d6c7da98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550776#discussion_r3745299472
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildpack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
+> @@ -14,23 +12,13 @@ telegram-desktop.override {
+> [...]
+>  
+> -      src = fetchFromGitHub {
+> -        owner = "AyuGram";
+> -        repo = "AyuGramDesktop";
+> -        tag = "v${finalAttrs.version}";
+> -        hash = "sha256-X0g/zl5pJE8S5rkk7o81LiDNClLEMDyHVxmdoO4X9DE=";
+> -        fetchSubmodules = true;
+> +      src = fetchurl {
 
-diff --git a/pkgs/by-name/bu/buildpack/package.nix b/pkgs/by-name/bu/buildpack/package.nix
-index 9cc9b7fc1cc1..454392c4f3c0 100644
---- a/pkgs/by-name/bu/buildpack/package.nix
-+++ b/pkgs/by-name/bu/buildpack/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pack";
--  version = "0.40.8";
-+  version = "0.40.9";
- 
-   src = fetchFromGitHub {
-     owner = "buildpacks";
-     repo = "pack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mD32ZQ/PxiWnOvCdDFlNx1NIevhfgPcg9+ToUmfM6jo=";
-+    hash = "sha256-RBDkPqlck64ChnXGFa1sa0WmC2T66ZBN6nQbstymSHU=";
-   };
- 
--  vendorHash = "sha256-0cyxhyEt4P+sd0FmN177rsTugWM0x2Ebk1LEHtX9wZE=";
-+  vendorHash = "sha256-iJTEdnWJb1YyZ0mkamlKkCq/dJsMP6s0h+S8Bh3CnVM=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+```suggestion
+      src = fetchzip {
+```
+
+requires a hash update
