@@ -1,17 +1,41 @@
-From: "indium114" <indium114@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mindustry: add indium114 as maintainer
-Date: Sun, 09 Aug 2026 15:31:05 +0000
-Message-ID: <547051.c5232295734@nixpkgs.nixlore.dev>
-In-Reply-To: <547051@nixpkgs.nixlore.dev>
-References: <547051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terra: 1.2.0 -> 1.2.1, llvmPackages_18 -> llvmPackages_22
+Date: Sun, 09 Aug 2026 17:10:05 +0000
+Message-ID: <546690.c5232716968@nixpkgs.nixlore.dev>
+In-Reply-To: <546690@nixpkgs.nixlore.dev>
+References: <546690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547051#issuecomment-5232295734
-X-GitHub-Login: indium114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546690#issuecomment-5232716968
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> by the way, I think @chkno and @TheKostins have been inactive for a while. Could you please remove them in another PR following https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#losing-maintainer-status?
+## `nixpkgs-review` result
 
-#550830
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546690`
+Commit: `5e783356663eb9b1f1404522f6a32450d8195f07`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terra
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terra
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- terra
