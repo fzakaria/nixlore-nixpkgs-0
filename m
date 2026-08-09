@@ -1,27 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: fix
-Date: Sun, 09 Aug 2026 19:43:48 +0000
-Message-ID: <548582.rc3745009307@nixpkgs.nixlore.dev>
-In-Reply-To: <548582.rc3744976892@nixpkgs.nixlore.dev>
-References: <548582@nixpkgs.nixlore.dev> <548582.rc3744976892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flash-linear-attention: 0.5.1 -> 0.5.2
+Date: Sun, 09 Aug 2026 20:31:32 +0000
+Message-ID: <548719.merged.1786307492@nixpkgs.nixlore.dev>
+In-Reply-To: <548719@nixpkgs.nixlore.dev>
+References: <548719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548582#discussion_r3745009307
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548719
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/ceph/src.nix b/pkgs/by-name/ce/ceph/src.nix
-> @@ -27,4 +27,25 @@ applyPatches (final: {
-> [...]
-> +    # targets the old API.
-> +    ''
-> +      substituteInPlace src/s3select/include/encryption_internal_20.h \
-> +        --replace-fail \
-> +          '#include "arrow/util/span.h"' \
-> +          '#include '
-> +
-> +      sed -i '1i #include ' src/s3select/include/internal_file_decryptor_20.h
-
-I first thought to comment whether we should have a `grep` that checks it's not already present, but then didn't since the other changes that go along with it have `--replace-fail` and will fail loudly once ceph updates, this seems OK.
+Merged into master as 4b366cf092553c8473e3b0f081e3468e53aeaf20.
