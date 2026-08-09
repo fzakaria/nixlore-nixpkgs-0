@@ -1,15 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gnome: 50.2 -> 50.3
-Date: Sat, 08 Aug 2026 19:21:57 +0000
-Message-ID: <543345.c5227715933@nixpkgs.nixlore.dev>
-In-Reply-To: <543345@nixpkgs.nixlore.dev>
-References: <543345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/dev-environments: add starter guide for dev environments
+Date: Sun, 09 Aug 2026 07:44:30 +0000
+Message-ID: <543258.r4890800121@nixpkgs.nixlore.dev>
+In-Reply-To: <543258@nixpkgs.nixlore.dev>
+References: <543258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543345#issuecomment-5227715933
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543258#pullrequestreview-4890800121
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GNOME 50.4: https://github.com/NixOS/nixpkgs/pull/550562
+Approved.
+
+Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
