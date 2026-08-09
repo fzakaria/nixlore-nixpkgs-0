@@ -1,24 +1,51 @@
-From: "rudenkornk" <rudenkornk@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: move EFI app location in /run
-Date: Sat, 08 Aug 2026 22:26:23 +0000
-Message-ID: <524756.c5228488287@nixpkgs.nixlore.dev>
-In-Reply-To: <524756@nixpkgs.nixlore.dev>
-References: <524756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiokef: migrate to pyproject
+Date: Sun, 09 Aug 2026 04:46:51 +0000
+Message-ID: <525021.c5229817259@nixpkgs.nixlore.dev>
+In-Reply-To: <525021@nixpkgs.nixlore.dev>
+References: <525021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524756#issuecomment-5228488287
-X-GitHub-Login: rudenkornk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525021#issuecomment-5229817259
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius thank you for this PR, I am waiting for it to be merged 👉👈
+## :x: `nixpkgs-review` result
 
-If that helps, I suppose @r-vdp wants this to be added [here](https://github.com/NixOS/nixpkgs/blob/171b03a1e33986ff81a56e86a889d2b4d1b4e0b2/nixos/modules/services/hardware/fwupd.nix#L204):
-```diff
-+      tmpfiles.rules = [
-+        "C+ /run/fwupd-efi - - - - ${cfg.package.fwupd-efi}/libexec/fwupd/efi"
-+      ];
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-And [this](https://github.com/NixOS/nixpkgs/blob/171b03a1e33986ff81a56e86a889d2b4d1b4e0b2/nixos/modules/system/boot/loader/limine/limine.nix#L510) probably can be removed since `fwupd` no longer reads this var: FWUPD_EFIAPPDIR.
+Command: `nixpkgs-review pr 525021`
+Commit: [`6648ba71f122bc66a1545e6c382659e573f8e668`](https://github.com/NixOS/nixpkgs/commit/6648ba71f122bc66a1545e6c382659e573f8e668) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6648ba71f122bc66a1545e6c382659e573f8e668..pull/525021/head))
+Merge: [`e8e21f8ad977b5710c5a1877abaabacc3253de00`](https://github.com/NixOS/nixpkgs/commit/e8e21f8ad977b5710c5a1877abaabacc3253de00)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/31295166461/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- python314Packages.aiokef
+:white_check_mark: 1 package built:
+
+- python313Packages.aiokef
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- python314Packages.aiokef
+:white_check_mark: 1 package built:
+
+- python313Packages.aiokef
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- python314Packages.aiokef
+:white_check_mark: 1 package built:
+
+- python313Packages.aiokef
