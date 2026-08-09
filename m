@@ -1,19 +1,15 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrutiny,scrutiny-collector: 0.9.2 -> 0.9.3
-Date: Sun, 09 Aug 2026 16:16:19 +0000
-Message-ID: <550507.r4891843803@nixpkgs.nixlore.dev>
-In-Reply-To: <550507@nixpkgs.nixlore.dev>
-References: <550507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ao3downloader: fix build
+Date: Sun, 09 Aug 2026 16:17:40 +0000
+Message-ID: <550468.merged.1786292260@nixpkgs.nixlore.dev>
+In-Reply-To: <550468@nixpkgs.nixlore.dev>
+References: <550468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550507#pullrequestreview-4891843803
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550468
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Side note, do you know if the update script isn't working correctly or if you've just been putting up these PRs before r-ryantm gets to it?
-
-Reviewed-by: Samasaur1 <Samasaur1@users.noreply.github.com>
+Merged into master as 00e96ac1d37de50924976283e40f8f78130a2a9f.
