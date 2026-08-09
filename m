@@ -1,47 +1,127 @@
-From: "plrigaux" <plrigaux@users.noreply.github.com>
+From: "plrigaux" <491172+plrigaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sysd-manager init at 2.20.10
-Date: Sun, 09 Aug 2026 18:02:57 +0000
-Message-ID: <550862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sysd-manager init at 2.20.10
+Date: Sun, 09 Aug 2026 18:02:58 +0000
+Message-ID: <550862.patch.01cbda6c27cc@nixpkgs.nixlore.dev>
+In-Reply-To: <550862@nixpkgs.nixlore.dev>
+References: <550862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550862/commits/01cbda6c27cc83d189e6748bf3b1dfa72537e3cd
 X-GitHub-Login: plrigaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550862
-base-commit: 74769215258c23603bf65d6ddb3e30e652de179f
+ pkgs/by-name/sy/sysd-manager/package.nix | 102 +++++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/sy/sysd-manager/package.nix
+
+diff --git a/pkgs/by-name/sy/sysd-manager/package.nix b/pkgs/by-name/sy/sysd-manager/package.nix
+new file mode 100644
+index 000000000000..f7312edbdbfa
+--- /dev/null
++++ b/pkgs/by-name/sy/sysd-manager/package.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  rustPlatform,
++  pkg-config,
++  gtk4,
++  libadwaita,
++  gtksourceview5,
++  systemd,
++  gettext,
++  glib,
++  gsettings-desktop-schemas,
++  fetchFromGitHub,
++  wrapGAppsHook4,
++  gnused,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "sysd-manager";
++  version = "2.20.10";
++
++  src = fetchFromGitHub {
++    owner = "plrigaux";
++    repo = "sysd-manager";
++    rev = "48d8968b879f7d9523faa4e8664443a672c9741a";
++    hash = "sha256-FkqWQ66QdUCo9eXtfwxP5IRB5elZn1F0GtED67fvnyA=";
++  };
++
++  cargoLock.lockFile = "${finalAttrs.src}/Cargo.lock";
++
++  nativeBuildInputs = [
++    pkg-config
++    glib
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtk4
++    libadwaita
++    gtksourceview5
++    systemd
++    gettext
++    glib
++    gsettings-desktop-schemas
++  ];
++
++  doCheck = false;
++
++  cargoBuildFlags = [
++    "--features"
++    "default"
++    "--package"
++    "sysd-manager"
++    "--package"
++    "sysd-manager-proxy"
++  ];
++
++  postBuild = ''
++    cargo run -p transtools -- packfiles
++    cargo run -p transtools -- mo
++  '';
++
++  postInstall =
++    let
++      conf_file = "$out/share/dbus-1/system.d/io.github.plrigaux.SysDManager.conf";
++      service_file = "$out/lib/systemd/system/sysd-manager-proxy.service";
++    in
++    ''
++
++      install -Dm644 data/icons/hicolor/scalable/apps/io.github.plrigaux.sysd-manager.svg  "$out/share/icons/hicolor/scalable/apps/io.github.plrigaux.sysd-manager.svg"
++      install -Dm644 target/loc/io.github.plrigaux.sysd-manager.desktop $out/share/applications/io.github.plrigaux.sysd-manager.desktop
++      install -Dm644 target/loc/io.github.plrigaux.sysd-manager.metainfo.xml $out/share/metainfo/io.github.plrigaux.sysd-manager.metainfo.xml
++      install -Dm644 data/schemas/io.github.plrigaux.sysd-manager.gschema.xml -t $out/share/gsettings-schemas/$name/glib-2.0/schemas
++      glib-compile-schemas $out/share/gsettings-schemas/$name/glib-2.0/schemas/
++
++
++      install -Dm644 sysd-manager-proxy/data/io.github.plrigaux.SysDManager.conf "${conf_file}"
++      install -Dm644 target/loc/io.github.plrigaux.SysDManager.policy $out/share/polkit-1/actions/io.github.plrigaux.SysDManager.policy
++      install -Dm644 sysd-manager-proxy/data/50-io.github.plrigaux.SysDManager.rules $out/share/polkit-1/rules.d/50-io.github.plrigaux.SysDManager.rules
++      install -Dm644 sysd-manager-proxy/data/sysd-manager-proxy.service "${service_file}"
++
++
++      substituteInPlace "${conf_file}" "${service_file}" \
++        --replace-quiet '{BUS_NAME}' 'io.github.plrigaux.SysDManager' \
++        --replace-quiet '{DESTINATION}' 'io.github.plrigaux.SysDManager' \
++        --replace-quiet '{INTERFACE}' 'io.github.plrigaux.SysDManager' \
++        --replace-quiet '{ENVIRONMENT}' "" \
++        --replace-quiet '{EXECUTABLE}' "$out/bin/sysd-manager-proxy" \
++        --replace-quiet '{INTERFACE}' 'io.github.plrigaux.SysDManager' \
++        --replace-quiet '{SERVICE_ID}' 'sysd-manager-proxy'
++
++      cp -r "./target/locale" "$out/share/"
++    '';
++
++  meta = with lib; {
++    description = "A systemd GUI to manage service, timer, socket and other units.";
++    homepage = "https://github.com/plrigaux/sysd-manager";
++    license = licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ plrigaux ];
++    platforms = platforms.linux;
++    mainProgram = "sysd-manager";
++  };
++})
