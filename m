@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeSWITCH: security issues below 1.11.1
-Date: Sun, 09 Aug 2026 12:58:08 +0000
-Message-ID: <530329.closed.1786280288@nixpkgs.nixlore.dev>
-In-Reply-To: <530329@nixpkgs.nixlore.dev>
-References: <530329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: add `doc` output
+Date: Sun, 09 Aug 2026 15:17:18 +0000
+Message-ID: <530544.r4891704788@nixpkgs.nixlore.dev>
+In-Reply-To: <530544@nixpkgs.nixlore.dev>
+References: <530544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530329
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530544#pullrequestreview-4891704788
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+diff LGTM and can confirm the size reduction
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
