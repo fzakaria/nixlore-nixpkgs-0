@@ -1,44 +1,44 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pnpmBuildHook: Put the pnpmFlags to pnpm, not the build script
-Date: Sun, 09 Aug 2026 19:06:44 +0000
-Message-ID: <550875.patch.2d7af4a6b57f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pnpmBuildHook: quote the example output for clarification
+Date: Sun, 09 Aug 2026 19:06:45 +0000
+Message-ID: <550875.patch.f4716ca6b5bf@nixpkgs.nixlore.dev>
 In-Reply-To: <550875@nixpkgs.nixlore.dev>
 References: <550875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550875/commits/2d7af4a6b57f96e640f2237cb5b87e84ffb94aaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550875/commits/f4716ca6b5bfe84edadadbb0e0ff8b4927166782
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a bug TBH, the flags should be to pnpm, not the script
+The point of arrays is so that things are handled properly if
+there spaces and other things. This clarifies what the arguments
+actually are and how they are segmented
 ---
- pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh b/pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh
-index 69f5fa4ed2ef..f1670d726633 100644
+index f1670d726633..df16063ea599 100644
 --- a/pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh
 +++ b/pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh
-@@ -12,15 +12,17 @@ pnpmBuildHook() {
-     concatTo pnpmWorkspacesArray pnpmWorkspaces
+@@ -17,12 +17,16 @@ pnpmBuildHook() {
+     local -a pnpmFlagsArray
+     concatTo pnpmFlagsArray pnpmFlags
  
-     local -a pnpmBuildFlagsArray
--    concatTo pnpmBuildFlagsArray pnpmFlags pnpmBuildFlags
-+    concatTo pnpmBuildFlagsArray pnpmBuildFlags
- 
-+    local -a pnpmFlagsArray
-+    concatTo pnpmFlagsArray pnpmFlags
- 
++    # You cannot combine bash formatting operators unfortunately.
++    local -r buildScript="${pnpmBuildScript:-build}"
++    local -r workspacesArray=("${pnpmWorkspacesArray[@]/#/--filter=}")
++
      echo
      echo "Running"
--    echo "pnpm run ${pnpmWorkspacesArray[*]/#/--filter=} ${pnpmBuildScript:-build} ${pnpmBuildFlagsArray[*]}"
-+    echo "pnpm ${pnpmFlagsArray[*]} run ${pnpmWorkspacesArray[*]/#/--filter=} ${pnpmBuildScript:-build} ${pnpmBuildFlagsArray[*]}"
+-    echo "pnpm ${pnpmFlagsArray[*]} run ${pnpmWorkspacesArray[*]/#/--filter=} ${pnpmBuildScript:-build} ${pnpmBuildFlagsArray[*]}"
++    echo "pnpm ${pnpmFlagsArray[*]@Q} run ${workspacesArray[*]@Q} ${buildScript@Q} ${pnpmBuildFlagsArray[*]@Q}"
      echo
  
--    if ! pnpm run "${pnpmWorkspacesArray[@]/#/--filter=}" "${pnpmBuildScript:-build}" "${pnpmBuildFlagsArray[@]}"; then
-+    if ! pnpm "${pnpmFlagsArray[@]}" run "${pnpmWorkspacesArray[@]/#/--filter=}" "${pnpmBuildScript:-build}" "${pnpmBuildFlagsArray[@]}"; then
+-    if ! pnpm "${pnpmFlagsArray[@]}" run "${pnpmWorkspacesArray[@]/#/--filter=}" "${pnpmBuildScript:-build}" "${pnpmBuildFlagsArray[@]}"; then
++    if ! pnpm "${pnpmFlagsArray[@]}" run "${workspacesArray[@]}" "${buildScript}" "${pnpmBuildFlagsArray[@]}"; then
          echo
          echo "ERROR: 'pnpm run ${pnpmBuildScript:-build}' failed"
          echo
