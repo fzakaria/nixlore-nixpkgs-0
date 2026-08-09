@@ -1,17 +1,15 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] n8n: 2.32.6 -> 2.33.7
-Date: Sun, 09 Aug 2026 11:04:14 +0000
-Message-ID: <550721.c5231173049@nixpkgs.nixlore.dev>
-In-Reply-To: <550721@nixpkgs.nixlore.dev>
-References: <550721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folia-major: 0.6.8 -> 0.6.15
+Date: Sun, 09 Aug 2026 11:05:52 +0000
+Message-ID: <550705.merged.1786273552@nixpkgs.nixlore.dev>
+In-Reply-To: <550705@nixpkgs.nixlore.dev>
+References: <550705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550721#issuecomment-5231173049
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550705
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> NixOS test is failing
-
-Did not notice that. How did you check it?
+Merged into master as f88be8e13b88a9a4e8e7f85d44e82dfb036ca7b9.
