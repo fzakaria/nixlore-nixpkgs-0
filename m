@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "okwilkins" <okwilkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi: 10.5.54 -> 10.5.67
-Date: Sun, 09 Aug 2026 11:27:11 +0000
-Message-ID: <550358.c5231274833@nixpkgs.nixlore.dev>
-In-Reply-To: <550358@nixpkgs.nixlore.dev>
-References: <550358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prime-agent: init at 0.7.0
+Date: Sun, 09 Aug 2026 11:31:05 +0000
+Message-ID: <550244.rc3743627976@nixpkgs.nixlore.dev>
+In-Reply-To: <550244.rc3741236184@nixpkgs.nixlore.dev>
+References: <550244@nixpkgs.nixlore.dev> <550244.rc3741236184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550358#issuecomment-5231274833
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550244#discussion_r3743627976
+X-GitHub-Login: okwilkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Patryk27 wants to merge this PR.
+> diff --git a/pkgs/by-name/pr/prime-agent/package.nix b/pkgs/by-name/pr/prime-agent/package.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +  autoPatchelfHook,
+> +  bash,
+> +  cairo,
+> +  fd,
+> +  git,
+> +  gnutar,
+> +  makeWrapper,
+> +  nodejs_26,
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Patryk27 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Patryk27 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Good catch! It was just to keep it at the latest version. However, yep, you will need to manually update the node version, instead of letting Nixpkgs update the default. Changed.
