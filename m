@@ -1,42 +1,40 @@
 From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] kdePackages.kguiaddons: add darwin support
-Date: Sun, 09 Aug 2026 16:05:10 +0000
-Message-ID: <550837.patch.358c170949e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] kdePackages.kio: add darwin support
+Date: Sun, 09 Aug 2026 16:05:11 +0000
+Message-ID: <550837.patch.4f17ed39b475@nixpkgs.nixlore.dev>
 In-Reply-To: <550837@nixpkgs.nixlore.dev>
 References: <550837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550837/commits/358c170949e2df7eb8e823efa4b969f1e08ec4ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550837/commits/4f17ed39b475d824e5959582c4a6baf8ebff3cac
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/kde/frameworks/kguiaddons/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/kde/frameworks/kio/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/kde/frameworks/kguiaddons/default.nix b/pkgs/kde/frameworks/kguiaddons/default.nix
-index 10087e2f46d6..d3399cbcbd05 100644
---- a/pkgs/kde/frameworks/kguiaddons/default.nix
-+++ b/pkgs/kde/frameworks/kguiaddons/default.nix
-@@ -2,6 +2,8 @@
-   mkKdeDerivation,
-   qtwayland,
-   pkg-config,
+diff --git a/pkgs/kde/frameworks/kio/default.nix b/pkgs/kde/frameworks/kio/default.nix
+index f2ee6fb684e3..49bcd3b83462 100644
+--- a/pkgs/kde/frameworks/kio/default.nix
++++ b/pkgs/kde/frameworks/kio/default.nix
+@@ -5,6 +5,8 @@
+   kauth,
+   acl,
+   attr,
 +  lib,
 +  stdenv,
  }:
  mkKdeDerivation {
-   pname = "kguiaddons";
-@@ -9,6 +11,9 @@ mkKdeDerivation {
-   hasPythonBindings = true;
- 
-   extraNativeBuildInputs = [ pkg-config ];
--  extraBuildInputs = [ qtwayland ];
-+  extraBuildInputs = lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
-+    qtwayland
-+  ];
-+
-   meta.mainProgram = "kde-geo-uri-handler";
- }
+   pname = "kio";
+@@ -18,6 +20,8 @@ mkKdeDerivation {
+     qt5compat
+     qttools
+     kauth
++  ]
++  ++ lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
+     acl
+     attr
+   ];
