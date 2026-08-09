@@ -1,19 +1,28 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tpm2: register pkcs11 module with p11-kit
-Date: Sun, 09 Aug 2026 01:18:08 +0000
-Message-ID: <550647.r4890250528@nixpkgs.nixlore.dev>
-In-Reply-To: <550647@nixpkgs.nixlore.dev>
-References: <550647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moji: init at 0.7.0
+Date: Sun, 09 Aug 2026 01:18:31 +0000
+Message-ID: <550663.c5229149314@nixpkgs.nixlore.dev>
+In-Reply-To: <550663@nixpkgs.nixlore.dev>
+References: <550663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550647#pullrequestreview-4890250528
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550663#issuecomment-5229149314
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I haven't used `p11-kit`, but this seems reasonable to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: lschuermann <lschuermann@users.noreply.github.com>
+Command: `nixpkgs-review pr 550663`
+Commit: `e41560cc5c784acb9dabf3453a72241b492ec5f7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- moji
+- tests.config-nix-unit
