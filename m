@@ -1,48 +1,50 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oboete: 0.2.5 -> 0.2.6
+Subject: [PATCH 2/6] python313Packages.gflanguages: 0.7.7 -> 0.7.9
 Date: Sun, 09 Aug 2026 15:09:59 +0000
-Message-ID: <550804.c5232202479@nixpkgs.nixlore.dev>
-In-Reply-To: <550804@nixpkgs.nixlore.dev>
-References: <550804@nixpkgs.nixlore.dev>
+Message-ID: <550820.patch.ac9af82f4cfd@nixpkgs.nixlore.dev>
+In-Reply-To: <550820@nixpkgs.nixlore.dev>
+References: <550820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550804#issuecomment-5232202479
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550820/commits/ac9af82f4cfda17baede53f798b37c026c1020c2
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 550804`
-Commit: `bd8f7b0363baaf05c206d889d97a3f3cc945a3c3`
-
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/gflanguages/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 2 packages built:
-
-- oboete
-- tests.config-nix-unit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- oboete
-- tests.config-nix-unit
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- tests.config-nix-unit
-
----
-
-tests.config-nix-unit
-<pre>error: filesystem error: in posix_stat: failed to determine attributes for the specified path: Operation not permitted [&quot;/nix/var/nix/profiles/per-user/root/channels&quot;]</pre>
+diff --git a/pkgs/development/python-modules/gflanguages/default.nix b/pkgs/development/python-modules/gflanguages/default.nix
+index 853498b8f99b..c8f66c3aa8b5 100644
+--- a/pkgs/development/python-modules/gflanguages/default.nix
++++ b/pkgs/development/python-modules/gflanguages/default.nix
+@@ -9,16 +9,17 @@
+   setuptools-scm,
+   uharfbuzz,
+   youseedee,
++  gfmetadata,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gflanguages";
+-  version = "0.7.7";
++  version = "0.7.9";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-JR+lmwGhPR/RoskpouNzGOE9kRgvSGgzx5Xa196k0eA=";
++    hash = "sha256-57a0dvGuwGux9fuOnBEoZCnbJ0RQ+T0+5SCUrSro5BE=";
+   };
+ 
+   # Relax the dependency on protobuf 3. Other packages in the Google Fonts
+@@ -37,6 +38,7 @@ buildPythonPackage rec {
+   dependencies = [
+     protobuf
+     regex
++    gfmetadata
+   ];
+ 
+   nativeCheckInputs = [
