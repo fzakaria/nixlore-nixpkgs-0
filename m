@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inklecate: Remove aarch64 as bad platform
-Date: Sun, 09 Aug 2026 13:52:40 +0000
-Message-ID: <549762.c5231867087@nixpkgs.nixlore.dev>
-In-Reply-To: <549762@nixpkgs.nixlore.dev>
-References: <549762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.7.0 -> 26.7.1
+Date: Sun, 09 Aug 2026 14:20:37 +0000
+Message-ID: <549657.r4891592646@nixpkgs.nixlore.dev>
+In-Reply-To: <549657@nixpkgs.nixlore.dev>
+References: <549657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549762#issuecomment-5231867087
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549657#pullrequestreview-4891592646
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-549762-to-release-26.05 origin/release-26.05
-cd .worktree/backport-549762-to-release-26.05
-git switch --create backport-549762-to-release-26.05
-git cherry-pick -x a7c2ee69816490b11a2325eed7eff611747c268e
-```
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549657 --additional-package keycloak.tests`
+Commit: `9346f2b3bdabdf970c63bb960e08c5f42c8e0645`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- keycloak
+- keycloak.tests.mariadb
+- keycloak.tests.mysql
+- keycloak.tests.postgres
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
