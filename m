@@ -1,49 +1,49 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.diffimg: migrate to pyproject
-Date: Sun, 09 Aug 2026 03:11:02 +0000
-Message-ID: <550680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.diffimg: migrate to pyproject
+Date: Sun, 09 Aug 2026 03:11:03 +0000
+Message-ID: <550680.patch.c28d231b8448@nixpkgs.nixlore.dev>
+In-Reply-To: <550680@nixpkgs.nixlore.dev>
+References: <550680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550680/commits/c28d231b84484d75157ef599340a26f3ca3d29e7
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- https://github.com/NixOS/nixpkgs/issues/515974
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+a
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550680
-base-commit: 47fdabb7d8394802b5ea937cc2e5dddcc636229c
+ pkgs/development/python-modules/diffimg/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/diffimg/default.nix b/pkgs/development/python-modules/diffimg/default.nix
+index 183af28cf4fb..d1f5cd738682 100644
+--- a/pkgs/development/python-modules/diffimg/default.nix
++++ b/pkgs/development/python-modules/diffimg/default.nix
+@@ -5,12 +5,13 @@
+   pillow,
+   unittestCheckHook,
+   pythonAtLeast,
++  setuptools,
+ }:
+ 
+ buildPythonPackage {
+   pname = "diffimg";
+   version = "0.3.0"; # github recognized 0.1.3, there's a v0.1.5 tag and setup.py says 0.3.0
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "nicolashahn";
+@@ -30,7 +31,9 @@ buildPythonPackage {
+       --replace-warn "3503192421617232" "3503192421617233"
+   '';
+ 
+-  propagatedBuildInputs = [ pillow ];
++  build-system = [ setuptools ];
++
++  dependencies = [ pillow ];
+ 
+   pythonImportsCheck = [ "diffimg" ];
+ 
