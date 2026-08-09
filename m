@@ -1,15 +1,17 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-space-program: init at 0.38.0
-Date: Sun, 09 Aug 2026 11:16:30 +0000
-Message-ID: <550448.c5231221123@nixpkgs.nixlore.dev>
-In-Reply-To: <550448@nixpkgs.nixlore.dev>
-References: <550448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-07-21 -> 0-unstable-2026-08-07
+Date: Sun, 09 Aug 2026 11:17:10 +0000
+Message-ID: <550344.r4891214615@nixpkgs.nixlore.dev>
+In-Reply-To: <550344@nixpkgs.nixlore.dev>
+References: <550344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550448#issuecomment-5231221123
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550344#pullrequestreview-4891214615
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 0.36.3
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
