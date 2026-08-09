@@ -1,13 +1,13 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moshi: 0.2.5 -> 0.2.12
-Date: Sun, 09 Aug 2026 17:10:44 +0000
-Message-ID: <550748.rc3744579425@nixpkgs.nixlore.dev>
-In-Reply-To: <550748.patch.b6200cdeed06@nixpkgs.nixlore.dev>
-References: <550748@nixpkgs.nixlore.dev> <550748.patch.b6200cdeed06@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 17:12:00 +0000
+Message-ID: <550748.rc3744582393@nixpkgs.nixlore.dev>
+In-Reply-To: <550748.rc3744579425@nixpkgs.nixlore.dev>
+References: <550748@nixpkgs.nixlore.dev> <550748.rc3744579425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550748#discussion_r3744579425
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550748#discussion_r3744582393
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        message = ''
 > +          cudaPackages is too old (${cudaPackages.cudaMajorMinorVersion}).
 
-You mean it’s too new?
+Indeed. Fixed.
