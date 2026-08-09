@@ -1,43 +1,30 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bichon: 2.0.0 -> 2.0.1
-Date: Sun, 09 Aug 2026 07:35:37 +0000
-Message-ID: <550713.patch.c248ca686c87@nixpkgs.nixlore.dev>
-In-Reply-To: <550713@nixpkgs.nixlore.dev>
-References: <550713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 2.32.6 -> 2.33.7
+Date: Sun, 09 Aug 2026 07:38:20 +0000
+Message-ID: <550691.c5230399537@nixpkgs.nixlore.dev>
+In-Reply-To: <550691@nixpkgs.nixlore.dev>
+References: <550691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550713/commits/c248ca686c8768f3038e071bd5d97c602352b992
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550691#issuecomment-5230399537
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bichon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@wrbbz wants to merge this PR.
 
-diff --git a/pkgs/by-name/bi/bichon/package.nix b/pkgs/by-name/bi/bichon/package.nix
-index 73b79d9dee3d..2d88fd05c102 100644
---- a/pkgs/by-name/bi/bichon/package.nix
-+++ b/pkgs/by-name/bi/bichon/package.nix
-@@ -13,17 +13,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bichon";
--  version = "2.0.0";
-+  version = "2.0.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "rustmailer";
-     repo = "bichon";
-     tag = finalAttrs.version;
--    hash = "sha256-WL3FC0ohdB6iB+D7xyVAeaZVGd/vyoraEI7W9ypRcIE=";
-+    hash = "sha256-pL/1W51x9ZqUHLLzdLUpb54crvhG8JhDqJu47CRZAd4=";
-   };
- 
--  cargoHash = "sha256-7MA+J30sE4H/UVT3HqJnpYsqefsHCQ88Dsq3240smZY=";
-+  cargoHash = "sha256-R2gegIZJDr2Xu8VjOiUlPIkG4JXnyFLjMoU1gcSNcEk=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: wrbbz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wrbbz is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
