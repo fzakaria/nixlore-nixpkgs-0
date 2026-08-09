@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] user-scanner: 1.4.2 -> 1.4.3.1
-Date: Sun, 09 Aug 2026 03:45:52 +0000
-Message-ID: <550685.patch.141cd452a2f8@nixpkgs.nixlore.dev>
-In-Reply-To: <550685@nixpkgs.nixlore.dev>
-References: <550685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jsonpatch: migrate to pyproject
+Date: Sun, 09 Aug 2026 03:46:49 +0000
+Message-ID: <550684.r4890452053@nixpkgs.nixlore.dev>
+In-Reply-To: <550684@nixpkgs.nixlore.dev>
+References: <550684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550685/commits/141cd452a2f848c7f84038c55d34194d4868ca77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550684#pullrequestreview-4890452053
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/us/user-scanner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/us/user-scanner/package.nix b/pkgs/by-name/us/user-scanner/package.nix
-index 803d68a05072..b6f78e13bb94 100644
---- a/pkgs/by-name/us/user-scanner/package.nix
-+++ b/pkgs/by-name/us/user-scanner/package.nix
-@@ -8,7 +8,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "user-scanner";
--  version = "1.4.2";
-+  version = "1.4.3.1";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -17,7 +17,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "kaifcodec";
-     repo = "user-scanner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IQx8xZYfTBu6bqaaHK+xKH6+lfL7i4qDOW/khHP+va4=";
-+    hash = "sha256-7A4XxxUHyvEcZcAgGWzg79B/X0ePAdIt7yPM+nGsZGc=";
-   };
- 
-   build-system = with python3Packages; [ flit-core ];
+The PR's base branch is set to `master`, but this PR causes 1167 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
