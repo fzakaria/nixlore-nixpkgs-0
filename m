@@ -1,17 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "mildsunrise" <mildsunrise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imlib2Full: enable JPEG 2000 support
-Date: Sun, 09 Aug 2026 12:25:15 +0000
-Message-ID: <550659.rc3743771696@nixpkgs.nixlore.dev>
-In-Reply-To: <550659.patch.1deeb5236f1b@nixpkgs.nixlore.dev>
-References: <550659@nixpkgs.nixlore.dev> <550659.patch.1deeb5236f1b@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nsswitch: Resolution of MDNS/LLMNR domain names often returns invalid addresses
+Date: Sun, 09 Aug 2026 12:43:28 +0000
+Message-ID: <550640.c5231580729@nixpkgs.nixlore.dev>
+In-Reply-To: <550640@nixpkgs.nixlore.dev>
+References: <550640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550659#discussion_r3743771696
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550640#issuecomment-5231580729
+X-GitHub-Login: mildsunrise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-Maybe migrate this one to `by-name`? Not a blocker tho
+Ah, and for systemd-resolved in particular that patch wouldn't be enough, thanks to https://github.com/systemd/systemd/issues/19003. A patch like https://github.com/systemd/systemd/issues/19003#issuecomment-1442075947 would also be needed there, which would have the bonus of [also fixing apps that resolve through the DNS stub listener instead of through libc](https://github.com/systemd/systemd/issues/43332). (edit: an unintended consequence of the linked patch is that advertising the LL IPv6 to other machines is also disabled)
