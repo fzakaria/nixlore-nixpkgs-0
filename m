@@ -1,12 +1,12 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] vocproc: drop
-Date: Sun, 09 Aug 2026 15:06:52 +0000
-Message-ID: <550819.patch.8b83d21ab7bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] lv2-cpp-tools: drop
+Date: Sun, 09 Aug 2026 15:06:53 +0000
+Message-ID: <550819.patch.6c60d01d68bf@nixpkgs.nixlore.dev>
 In-Reply-To: <550819@nixpkgs.nixlore.dev>
 References: <550819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550819/commits/8b83d21ab7bf3834392cd016172cd9f0074d34fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550819/commits/6c60d01d68bf24cb6ede72ab275d6414c4d0a8be
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,67 +16,66 @@ Depends on the deprecated gtk2 via gtkmm2.
 
 Tracking: https://github.com/NixOS/nixpkgs/issues/410814
 ---
- pkgs/by-name/vo/vocproc/package.nix | 41 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- 2 files changed, 1 insertion(+), 41 deletions(-)
- delete mode 100644 pkgs/by-name/vo/vocproc/package.nix
+ pkgs/by-name/lv/lv2-cpp-tools/package.nix | 40 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ 2 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/by-name/lv/lv2-cpp-tools/package.nix
 
-diff --git a/pkgs/by-name/vo/vocproc/package.nix b/pkgs/by-name/vo/vocproc/package.nix
+diff --git a/pkgs/by-name/lv/lv2-cpp-tools/package.nix b/pkgs/by-name/lv/lv2-cpp-tools/package.nix
 deleted file mode 100644
-index 1f5683076942..000000000000
---- a/pkgs/by-name/vo/vocproc/package.nix
+index 7ce53649e37d..000000000000
+--- a/pkgs/by-name/lv/lv2-cpp-tools/package.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,40 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchzip,
 -  pkg-config,
 -  lv2,
--  fftw,
--  lv2-cpp-tools,
 -  gtkmm2,
+-  boost,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "vocproc";
--  version = "0.2.1";
+-  pname = "lv2-cpp-tools";
+-  version = "1.0.5";
 -
 -  src = fetchzip {
--    url = "https://hyperglitch.com/files/vocproc/vocproc-${finalAttrs.version}.default.tar.gz";
--    sha256 = "07a1scyz14mg2jdbw6fpv4qg91zsw61qqii64n9qbnny9d5pn8n2";
+-    url = "https://deb.debian.org/debian/pool/main/l/lv2-c++-tools/lv2-c++-tools_${finalAttrs.version}.orig.tar.bz2";
+-    sha256 = "039bq7d7s2bhfcnlsfq0mqxr9a9iqwg5bwcpxfi24c6yl6krydsi";
 -  };
+-
+-  preConfigure = ''
+-    sed -r 's,/bin/bash,${stdenv.shell},g' -i ./configure
+-    sed -r 's,/sbin/ldconfig,ldconfig,g' -i ./Makefile.template
+-  '';
 -
 -  nativeBuildInputs = [ pkg-config ];
 -
 -  buildInputs = [
 -    lv2
--    fftw
--    lv2-cpp-tools
 -    gtkmm2
--  ];
--
--  makeFlags = [
--    "INSTALL_DIR=$(out)/lib/lv2"
+-    boost
 -  ];
 -
 -  meta = {
--    homepage = "https://hyperglitch.com/dev/VocProc";
--    description = "LV2 plugin for pitch shifting (with or without formant correction), vocoding, automatic pitch correction and harmonizing of singing voice (harmonizer)";
--    license = lib.licenses.gpl2;
+-    homepage = "http://ll-plugins.nongnu.org/hacking.html";
+-    description = "Tools and libraries that may come in handy when writing LV2 plugins in C++";
+-    license = lib.licenses.gpl3;
 -    maintainers = [ lib.maintainers.michalrus ];
 -    platforms = lib.platforms.linux;
 -  };
 -})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 50458414112b..af07103b6d92 100644
+index af07103b6d92..b55b632e60e5 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2540,6 +2540,7 @@ mapAliases {
-   vkdt-wayland = throw "'vkdt-wayland' has been renamed to/replaced by 'vkdt'"; # Converted to throw 2025-10-27
-   vmfs-tools = throw "'vmfs-tools' has been removed as it depends on unsupported fuse2 and is unmaintained upstream"; # Added 2026-06-07
-   vncdo = warnAlias "'vncdo' has been renamed to 'vncdotool'" vncdotool; # Added 2026-06-30
-+  vocproc = throw "'vocproc' has been removed as it depended on the deprecated gtk2 via gtkmm2"; # Added 2026-08-09
-   vokoscreen = throw "'vokoscreen' has been replaced by vokoscreen-ng"; # Added 2025-10-21
-   volk_2 = throw "'volk_2' has been removed after not being used by any package for a long time"; # Added 2025-10-25
-   volnoti = throw "'volnoti' has been removed due to lack of maintenance upstream. Consider using 'rumno' instead."; # Added 2024-12-04
+@@ -1537,6 +1537,7 @@ mapAliases {
+   luminanceHDR = throw "'luminanceHDR' has been removed as it depended on EOL qt5 webengine and was unmaintained"; # Added 2026-04-17
+   lunarvim = throw "'lunarvim' has been removed since it was abandoned upstream and relied on an older version of 'neovim' to work properly"; # Added 2026-02-05
+   lunatic = throw "'lunatic' has been removed, as it is unmaintained"; # Added 2026-05-04
++  lv2-cpp-tools = throw "'lv2-cpp-tools' has been removed as it depended on the deprecated gtk2 via gtkmm2"; # Added 2026-08-09
+   lxappearance-gtk2 = throw "'lxappearance-gtk2' was removed because it depended on the deprecated GTK2 engine. Consider using the GTK3-based 'lxappearance' instead."; # Added 2026-07-22
+   lxd = throw "
+     LXD has been removed from NixOS due to lack of Nixpkgs maintenance.
