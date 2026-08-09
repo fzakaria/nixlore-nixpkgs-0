@@ -1,15 +1,34 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-caps-viewer: 4.11 -> 4.12
-Date: Sun, 09 Aug 2026 14:44:16 +0000
-Message-ID: <547766.merged.1786286656@nixpkgs.nixlore.dev>
-In-Reply-To: <547766@nixpkgs.nixlore.dev>
-References: <547766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.{pytango,zapf,quango,pluto}: init
+Date: Sun, 09 Aug 2026 14:52:05 +0000
+Message-ID: <547650.c5232123796@nixpkgs.nixlore.dev>
+In-Reply-To: <547650@nixpkgs.nixlore.dev>
+References: <547650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547766
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547650#issuecomment-5232123796
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3d1ebaae2c09b13ae98c69e0e9bce93183ae0f1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 547650`
+Commit: `5e0f62d512fc23834d7181764016ad9c0048d38f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.pluto
+- python313Packages.pytango
+- python313Packages.quango
+- python313Packages.zapf
+- python314Packages.pluto
+- python314Packages.pytango
+- python314Packages.quango
+- python314Packages.zapf
