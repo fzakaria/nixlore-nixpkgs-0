@@ -1,42 +1,55 @@
-From: =?utf-8?q?Adomas_Jatu=C5=BEis?= <adomixaszvers@gmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soapui: enable Java FX
-Date: Sun, 09 Aug 2026 16:59:01 +0000
-Message-ID: <550850.patch.8af286007f52@nixpkgs.nixlore.dev>
-In-Reply-To: <550850@nixpkgs.nixlore.dev>
-References: <550850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxgw-bright: init at 5.528
+Date: Sun, 09 Aug 2026 16:59:09 +0000
+Message-ID: <550851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550850/commits/8af286007f529451fca3ee0fede94f68dc981f0e
-X-GitHub-Login: adomixaszvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550851
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soapui/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+LXGW Bright is a merged font of Ysabeau and LXGW WenKai. See <https://github.com/lxgw/LxgwBright>.
 
-diff --git a/pkgs/by-name/so/soapui/package.nix b/pkgs/by-name/so/soapui/package.nix
-index 8bd17651b58a..9f0011a87b30 100644
---- a/pkgs/by-name/so/soapui/package.nix
-+++ b/pkgs/by-name/so/soapui/package.nix
-@@ -3,10 +3,18 @@
-   lib,
-   stdenv,
-   writeText,
--  jdk,
-+  openjdk21,
-+  openjfx21,
-   makeWrapper,
-   nixosTests,
- }:
-+let
-+  openjfx_jdk = openjfx21.override { withWebKit = true; };
-+  jdk = openjdk21.override {
-+    enableJavaFX = true;
-+    inherit openjfx_jdk;
-+  };
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "soapui";
-   version = "5.9.1";
+---
+
+Add via a mailinglist contributor from here: https://lists.sr.ht/~andir/nixpkgs-dev/patches/70903
+
+The author is not added to maintainers-list because they do not have a github account.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550851
+base-commit: d01a8973e4bb2d12ee6e89a96e0bc9be484f8c39
