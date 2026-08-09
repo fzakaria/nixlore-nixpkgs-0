@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akku: 1.1.0-unstable-2026-01-09 -> 1.1.0-unstable-2026-07-08
-Date: Sat, 08 Aug 2026 16:41:55 +0000
-Message-ID: <542680.merged.1786207315@nixpkgs.nixlore.dev>
-In-Reply-To: <542680@nixpkgs.nixlore.dev>
-References: <542680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newelle: fix browser and mcp
+Date: Sun, 09 Aug 2026 01:16:00 +0000
+Message-ID: <542807.rc3742200667@nixpkgs.nixlore.dev>
+In-Reply-To: <542807.patch.09cfdac38e02@nixpkgs.nixlore.dev>
+References: <542807@nixpkgs.nixlore.dev> <542807.patch.09cfdac38e02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542680
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542807#discussion_r3742200667
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 057d187ccbea0d01562ea358e537d924561d0ff7.
+> diff --git a/pkgs/by-name/ne/newelle/package.nix b/pkgs/by-name/ne/newelle/package.nix
+> @@ -1,5 +1,6 @@
+>  {
+>    lib,
+> +  librsvg,
+
+This is unused.
+
+```suggestion
+```
