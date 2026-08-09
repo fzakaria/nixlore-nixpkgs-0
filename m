@@ -1,27 +1,27 @@
-From: "alikaansun" <alikaansun@users.noreply.github.com>
+From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.jupynvim: init at 0.4.4
-Date: Sun, 09 Aug 2026 16:15:53 +0000
-Message-ID: <550829.rc3744421877@nixpkgs.nixlore.dev>
-In-Reply-To: <550829.rc3744400228@nixpkgs.nixlore.dev>
-References: <550829@nixpkgs.nixlore.dev> <550829.rc3744400228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glci: init at 0.7.0
+Date: Sun, 09 Aug 2026 16:18:49 +0000
+Message-ID: <550828.rc3744429449@nixpkgs.nixlore.dev>
+In-Reply-To: <550828.patch.9ab30317f45a@nixpkgs.nixlore.dev>
+References: <550828@nixpkgs.nixlore.dev> <550828.patch.9ab30317f45a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550829#discussion_r3744421877
-X-GitHub-Login: alikaansun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550828#discussion_r3744429449
+X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/jupynvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/jupynvim/default.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/by-name/gl/glci/package.nix b/pkgs/by-name/gl/glci/package.nix
+> @@ -0,0 +1,121 @@
 > [...]
-> +  pname = "jupynvim";
-> +  inherit version src;
 > +
-> +  # Upstream resolves the backend from an in-tree build directory that only
-> +  # exists once its install hook has downloaded or built one. Point the resolver
-> +  # at the binary built above and drop the now-dead Rust source. --replace-fail
-> +  # so an upstream rename fails the build instead of silently falling through to
-> +  # the bare-name $PATH lookup.
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitLab {
+> +    group = "gitlab-org/ci-cd";
+> +    owner = "runner-tools";
+> +    repo = "glci";
+> +    rev = "917cd8ecaf1af7377d48ee83cdd1b2c35c6c53c2";
 
-Got it! Thanks!
+Use `finalAttrs.version`
