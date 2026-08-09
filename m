@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioftp: 0.27.2 -> 0.28.0
-Date: Sun, 09 Aug 2026 02:12:11 +0000
-Message-ID: <550617.merged.1786241531@nixpkgs.nixlore.dev>
-In-Reply-To: <550617@nixpkgs.nixlore.dev>
-References: <550617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] kdePackages.kdenlive: add darwin support
+Date: Sun, 09 Aug 2026 02:18:04 +0000
+Message-ID: <550592.c5229338518@nixpkgs.nixlore.dev>
+In-Reply-To: <550592@nixpkgs.nixlore.dev>
+References: <550592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550617
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550592#issuecomment-5229338518
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 971945c53fcfd2ce8b5c95875572f3839ca7aba8.
+Not entirely sure why the bot decided to request my review here, but I'll be unsubscribing as I don't maintain anything here as far as I'm aware, and this is just spamming my inbox.
