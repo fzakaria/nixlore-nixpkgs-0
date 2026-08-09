@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] luajit_2_1: 2.1.1774638290 -> 2.1.1785577137
-Date: Sun, 09 Aug 2026 12:14:18 +0000
-Message-ID: <550756.closed.1786277658@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 12:14:19 +0000
+Message-ID: <550756.reopened.1786277659@nixpkgs.nixlore.dev>
 In-Reply-To: <550756@nixpkgs.nixlore.dev>
 References: <550756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
