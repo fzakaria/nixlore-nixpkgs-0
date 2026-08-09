@@ -1,27 +1,30 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gersemi: 0.23.2 -> 0.28.0
-Date: Sun, 09 Aug 2026 09:25:25 +0000
-Message-ID: <546340.rc3743307305@nixpkgs.nixlore.dev>
-In-Reply-To: <546340.rc3740941838@nixpkgs.nixlore.dev>
-References: <546340@nixpkgs.nixlore.dev> <546340.rc3740941838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debcraft: 0.9.2 -> 0.9.3
+Date: Sun, 09 Aug 2026 09:28:40 +0000
+Message-ID: <546511.c5230808004@nixpkgs.nixlore.dev>
+In-Reply-To: <546511@nixpkgs.nixlore.dev>
+References: <546511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546340#discussion_r3743307305
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546511#issuecomment-5230808004
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gersemi/package.nix b/pkgs/by-name/ge/gersemi/package.nix
-> @@ -2,22 +2,40 @@
-> [...]
-> -    hash = "sha256-sXgu3KscRi/3Myg/4jarMZ4W7/CaQTmyxxbcu8/0o6Y=";
-> +    hash = "sha256-92R+jSsE9icZgeNXcPyagZtL4jZNLh2EMCMofM5FFsU=";
->    };
->  
-> +  cargoDeps = rustPlatform.fetchCargoVendor {
-> +    src = finalAttrs.src;
-> +    sourceRoot = "${finalAttrs.src.name}/gersemi/rust-backend";
-> +    name = "gersemi-${finalAttrs.version}";
+@algorithmiker wants to merge this PR.
 
-changes applied
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: algorithmiker is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: algorithmiker is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
