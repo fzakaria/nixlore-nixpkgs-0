@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust2jack: drop
-Date: Sun, 09 Aug 2026 14:34:06 +0000
-Message-ID: <550558.c5232049204@nixpkgs.nixlore.dev>
-In-Reply-To: <550558@nixpkgs.nixlore.dev>
-References: <550558@nixpkgs.nixlore.dev>
+Subject: Re: nixos/home-assistant: openFirewall reads removed `config.http.server_port` option, breaking evaluation
+Date: Sun, 09 Aug 2026 14:35:24 +0000
+Message-ID: <550666.closed.1786286124@nixpkgs.nixlore.dev>
+In-Reply-To: <550666@nixpkgs.nixlore.dev>
+References: <550666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550558#issuecomment-5232049204
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550666
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 'lib.customisation.callPackageWith: Function called without required argument "faust2jack" at /nix/store/6235rs8m8x2ppkvgpb1wl97ycc03650f-source/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix:5, did you mean "faust2jaqt"?'
+Closed.
