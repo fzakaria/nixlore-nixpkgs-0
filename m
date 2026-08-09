@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samrewritten: 1.4.6 -> 1.4.7
-Date: Sun, 09 Aug 2026 22:10:22 +0000
-Message-ID: <550644.merged.1786313422@nixpkgs.nixlore.dev>
-In-Reply-To: <550644@nixpkgs.nixlore.dev>
-References: <550644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.102 -> 3.16.104
+Date: Sun, 09 Aug 2026 22:40:36 +0000
+Message-ID: <550653.merged.1786315236@nixpkgs.nixlore.dev>
+In-Reply-To: <550653@nixpkgs.nixlore.dev>
+References: <550653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550644
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550653
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e5039a23f29edba0053a454654b9c12448b5962.
+Merged into master as c9adb24392ae8e8821fbbe09a039baf14bebc7c4.
