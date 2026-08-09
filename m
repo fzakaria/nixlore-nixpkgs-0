@@ -1,17 +1,26 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atomgit-cli: 0.6.0 -> 0.7.1
-Date: Sun, 09 Aug 2026 13:30:50 +0000
-Message-ID: <550697.r4891483639@nixpkgs.nixlore.dev>
-In-Reply-To: <550697@nixpkgs.nixlore.dev>
-References: <550697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] qt6: fix cross for most modules
+Date: Sun, 09 Aug 2026 13:30:59 +0000
+Message-ID: <550761.rc3743951358@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.rc3743794409@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.rc3743794409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550697#pullrequestreview-4891483639
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743951358
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtmqtt.nix b/pkgs/development/libraries/qt-6/modules/qtmqtt.nix
+> @@ -15,5 +18,13 @@ qtModule rec {
+>      hash = "sha256-GWaF4iCPtATL1mJkPHVY0rom8R2FMNWGahE3KWBlfV8=";
+>    };
+>  
+> -  propagatedBuildInputs = [ qtbase ];
+> +  propagatedBuildInputs = [
+> +    qtbase
+> +    qtdeclarative
+> +    qtwebsockets
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Should've been split off into an "add optional dependencies" commit.
