@@ -1,56 +1,71 @@
-From: "silicalet" <silicalet@users.noreply.github.com>
+From: "Mr. why" <silicalet@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atomgit-cli: 0.6.0 -> 0.7.1
-Date: Sun, 09 Aug 2026 04:27:12 +0000
-Message-ID: <550697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atomgit-cli: 0.6.0 -> 0.7.1
+Date: Sun, 09 Aug 2026 04:27:13 +0000
+Message-ID: <550697.patch.b804f6c0f9ef@nixpkgs.nixlore.dev>
+In-Reply-To: <550697@nixpkgs.nixlore.dev>
+References: <550697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550697/commits/b804f6c0f9efc153a3579c04fc4f68f5ca2c9a6f
 X-GitHub-Login: silicalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use gitUpdater to track upstream v-prefixed tags automatically (originally).
+Update atomgit-cli to the latest upstream release.
 
-2026-08-09 21:07 UTC+8 update:
-with a upgrade to v0.7.1
+The 0.7.1 tests invoke git during the build, so include gitMinimal in the test environment.
 
-https://atomgit.com/hust-open-atom-club/atomgit-cli/tags
-
-Assisted-by: Oh My Pi + gpt-5.6
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://atomgit.com/hust-open-atom-club/atomgit-cli/tags/v0.7.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550697
-base-commit: ac428254a729b632a192828b90f291861f84b7d9
+ pkgs/by-name/at/atomgit-cli/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/at/atomgit-cli/package.nix b/pkgs/by-name/at/atomgit-cli/package.nix
+index c000c43195bf..52d3fa9c9c9d 100644
+--- a/pkgs/by-name/at/atomgit-cli/package.nix
++++ b/pkgs/by-name/at/atomgit-cli/package.nix
+@@ -4,6 +4,7 @@
+   buildGoModule,
+   fetchgit,
+   gitMinimal,
++  gitUpdater,
+   makeWrapper,
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
+@@ -14,15 +15,15 @@ buildGoModule (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "atomgit-cli";
+-  version = "0.6.0";
++  version = "0.7.1";
+ 
+   src = fetchgit {
+     url = "https://atomgit.com/hust-open-atom-club/atomgit-cli.git";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-LBkozdOmNs3SbyUrwgim0pw4v3Irg44hH2lAsRdRpWk=";
++    hash = "sha256-SyOGkxDgkfQUeaHp6F+FhTLqWYCWvG7RVqVw1wfE1Uw=";
+   };
+ 
+-  vendorHash = "sha256-7K17JaXFsjf163g5PXCb5ng2gYdotnZ2IDKk8KFjNj0=";
++  vendorHash = "sha256-gkVSHoo7BWMy/vSKq2+sgm/TAhC4WYl04OXfG6INrG4=";
+ 
+   subPackages = [ "cmd/ag" ];
+ 
+@@ -41,6 +42,8 @@ buildGoModule (finalAttrs: {
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
+   postFixup = ''
+     wrapProgram $out/bin/ag \
+       --prefix PATH : ${
+@@ -49,6 +52,7 @@ buildGoModule (finalAttrs: {
+   '';
+ 
+   nativeInstallCheckInputs = [
++    gitMinimal
+     versionCheckHook
+     writableTmpDirAsHomeHook
+   ];
