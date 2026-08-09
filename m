@@ -1,46 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "3mp3ri0r" <3mp3ri0r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folia-major: 0.6.8 -> 0.6.15
-Date: Sun, 09 Aug 2026 06:57:42 +0000
-Message-ID: <550705.patch.3d7a241fe97c@nixpkgs.nixlore.dev>
-In-Reply-To: <550705@nixpkgs.nixlore.dev>
-References: <550705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spec-kit: 0.0.90 -> 0.16.1
+Date: Sun, 09 Aug 2026 07:05:05 +0000
+Message-ID: <550706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550705/commits/3d7a241fe97c8ee5f9316b1d22c6519c2c4bf6ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550706
+X-GitHub-Login: 3mp3ri0r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/folia-major/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Upgrade version from v0.090 to 0.16.1
 
-diff --git a/pkgs/by-name/fo/folia-major/package.nix b/pkgs/by-name/fo/folia-major/package.nix
-index fb0f73febb32..716d5e418648 100644
---- a/pkgs/by-name/fo/folia-major/package.nix
-+++ b/pkgs/by-name/fo/folia-major/package.nix
-@@ -14,7 +14,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "folia-major";
--  version = "0.6.8";
-+  version = "0.6.15";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -23,12 +23,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "chthollyphile";
-     repo = "folia-major";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wC6HUeSeKYupGG6TfZrmuO7XZ5xQWnlntkH/FPXoIwA=";
-+    hash = "sha256-UGISQdUPQAEn80VeBf+l+HYNJtFW5bDhAw2lA5jQjfk=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-JvpobXMszpFU1rgdRHrtzhotBMO5aTptpVyK6T49xMM=";
-+    hash = "sha256-iLem10jROG1SEHCdDO8LeV0qaJHUC5JQeXf2HAk6EgU=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+## Test Result
+
+https://github.com/user-attachments/assets/b0ab5dee-a0f8-4882-99d8-a8b1d794b5bd
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550706
+base-commit: bd36a8f00974b25290a06eade1b39cdadd907ae6
