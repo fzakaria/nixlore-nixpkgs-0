@@ -1,47 +1,44 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/35] staging-nixos merge for 2026-08-09
-Date: Sun, 09 Aug 2026 22:49:12 +0000
-Message-ID: <550929@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/35] dbus-broker: fix CVE-2026-16730
+Date: Sun, 09 Aug 2026 22:49:13 +0000
+Message-ID: <550929.patch.e64d5b6f231d@nixpkgs.nixlore.dev>
+In-Reply-To: <550929@nixpkgs.nixlore.dev>
+References: <550929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550929/commits/e64d5b6f231de717d158dea5c80ec21ca2de0bd6
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Backport both accepted upstream fixes to account peer pidfds and raise the broker soft RLIMIT_NOFILE to its hard limit.
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+https://github.com/bus1/dbus-broker/pull/439
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550929
-base-commit: 1e8113fe3e3a9fd72cb2bef489532ed2e072e084
+ pkgs/by-name/db/dbus-broker/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/db/dbus-broker/package.nix b/pkgs/by-name/db/dbus-broker/package.nix
+index 82528f959cf9..966afa25b6b4 100644
+--- a/pkgs/by-name/db/dbus-broker/package.nix
++++ b/pkgs/by-name/db/dbus-broker/package.nix
+@@ -127,6 +127,16 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/bus1/dbus-broker/commit/fd5c6e191bffcf5b3e6c9abb8b0b03479accc04b.patch";
+       hash = "sha256-+QgZzm/qRnVSr0wDNw9Np3LRreRKl6CQXJextLPy6fc=";
+     })
++    (fetchpatch {
++      name = "CVE-2026-16730-1.patch";
++      url = "https://github.com/bus1/dbus-broker/commit/c4a3c886366f7bd566ec9a55b3855ade8290fa17.patch";
++      hash = "sha256-8O4YX83NI6ztS5oR2JY1++QrWLVCCSCNTpwcp2bu9LE=";
++    })
++    (fetchpatch {
++      name = "CVE-2026-16730-2.patch";
++      url = "https://github.com/bus1/dbus-broker/commit/aaa9fd6bbc2d5d7bfeca039f9c457b7f88a50dde.patch";
++      hash = "sha256-f0p5oDw/6Wxe26fcqfKua766ylMg5NydywFM3MZYV8I=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
