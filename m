@@ -1,16 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 26.7.0 -> 26.7.1
-Date: Sun, 09 Aug 2026 14:30:15 +0000
-Message-ID: <549657.c5232031935@nixpkgs.nixlore.dev>
-In-Reply-To: <549657@nixpkgs.nixlore.dev>
-References: <549657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sword: fix cross-compile
+Date: Sun, 09 Aug 2026 14:33:28 +0000
+Message-ID: <549735.c5232046494@nixpkgs.nixlore.dev>
+In-Reply-To: <549735@nixpkgs.nixlore.dev>
+References: <549735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549657#issuecomment-5232031935
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549735#issuecomment-5232046494
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #550806
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549735 --package pkgsCross.mingw-msvcrt-x86_64.sword`
+Commit: `340e5b5b122ebfeb120c507e1dfafd4d529e0ee4`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- pkgsCross.mingw-msvcrt-x86_64.sword
+
+---
+
+pkgsCross.mingw-msvcrt-x86_64.sword
+<pre>/nix/store/7ik8057hajl6vq9j40h3jracxjn0bb5x-bash-5.3p15/bin/bash ../libtool  --tag=CXX   --mode=compile x86_64-w64-mingw32-g++ -DHAVE_CONFIG_H -I. -I../include  -I../include -I../include/internal/regex -I/nix/store/npkffzj84sk4lbd40pajws3299jcn4ml-sword-x86_64-w64-mingw32-1.9.0-dev/include -DUSE_AUTOTOOLS -DUNIX -Dunix -D__unix__ -DSWICU_DATA=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/lib/sword/1.9.0_icu_\&quot;  -DGLOBCONFPATH=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/etc/sword.conf\&quot; -D_FTPLIB_NO_COMPAT  -Ofast -fPIC -D_ICU_ -DCURLAVAILABLE  -I/nix/store/nzbng22gswmskpsg46gs876gv14119vj-curl-x86_64-w64-mingw32-8.21.0-dev/include -DCURLSFTPAVAILABLE -DUSEICUREGEX  -Wno-address -Wno-nonnull-compare  -Wno-unused-but-set-variable -Wno-unknown-warning-option -DU_USING_ICU_NAMESPACE=1 -Wint-to-pointer-cast -fpermissive -D_ICUSWORD_ -DCURL_STATICLIB -ftemplate-depth=100 -c -o swversion.lo `test -f &#x27;../src/utilfuns/swversion.cpp&#x27; || echo &#x27;./&#x27;`../src/utilfuns/swversion.cpp
+libtool: compile:  x86_64-w64-mingw32-g++ -DHAVE_CONFIG_H -I. -I../include -I../include -I../include/internal/regex -I/nix/store/npkffzj84sk4lbd40pajws3299jcn4ml-sword-x86_64-w64-mingw32-1.9.0-dev/include -DUSE_AUTOTOOLS -DUNIX -Dunix -D__unix__ -DSWICU_DATA=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/lib/sword/1.9.0_icu_\&quot; -DGLOBCONFPATH=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/etc/sword.conf\&quot; -D_FTPLIB_NO_COMPAT -Ofast -fPIC -D_ICU_ -DCURLAVAILABLE -I/nix/store/nzbng22gswmskpsg46gs876gv14119vj-curl-x86_64-w64-mingw32-8.21.0-dev/include -DCURLSFTPAVAILABLE -DUSEICUREGEX -Wno-address -Wno-nonnull-compare -Wno-unused-but-set-variable -Wno-unknown-warning-option -DU_USING_ICU_NAMESPACE=1 -Wint-to-pointer-cast -fpermissive -D_ICUSWORD_ -DCURL_STATICLIB -ftemplate-depth=100 -c ../src/utilfuns/swversion.cpp  -DDLL_EXPORT -DPIC -o .libs/swversion.o
+/nix/store/7ik8057hajl6vq9j40h3jracxjn0bb5x-bash-5.3p15/bin/bash ../libtool  --tag=CXX   --mode=compile x86_64-w64-mingw32-g++ -DHAVE_CONFIG_H -I. -I../include  -I../include -I../include/internal/regex -I/nix/store/npkffzj84sk4lbd40pajws3299jcn4ml-sword-x86_64-w64-mingw32-1.9.0-dev/include -DUSE_AUTOTOOLS -DUNIX -Dunix -D__unix__ -DSWICU_DATA=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/lib/sword/1.9.0_icu_\&quot;  -DGLOBCONFPATH=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/etc/sword.conf\&quot; -D_FTPLIB_NO_COMPAT  -Ofast -fPIC -D_ICU_ -DCURLAVAILABLE  -I/nix/store/nzbng22gswmskpsg46gs876gv14119vj-curl-x86_64-w64-mingw32-8.21.0-dev/include -DCURLSFTPAVAILABLE -DUSEICUREGEX  -Wno-address -Wno-nonnull-compare  -Wno-unused-but-set-variable -Wno-unknown-warning-option -DU_USING_ICU_NAMESPACE=1 -Wint-to-pointer-cast -fpermissive -D_ICUSWORD_ -DCURL_STATICLIB -ftemplate-depth=100 -c -o swbuf.lo `test -f &#x27;../src/utilfuns/swbuf.cpp&#x27; || echo &#x27;./&#x27;`../src/utilfuns/swbuf.cpp
+libtool: compile:  x86_64-w64-mingw32-g++ -DHAVE_CONFIG_H -I. -I../include -I../include -I../include/internal/regex -I/nix/store/npkffzj84sk4lbd40pajws3299jcn4ml-sword-x86_64-w64-mingw32-1.9.0-dev/include -DUSE_AUTOTOOLS -DUNIX -Dunix -D__unix__ -DSWICU_DATA=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/lib/sword/1.9.0_icu_\&quot; -DGLOBCONFPATH=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/etc/sword.conf\&quot; -D_FTPLIB_NO_COMPAT -Ofast -fPIC -D_ICU_ -DCURLAVAILABLE -I/nix/store/nzbng22gswmskpsg46gs876gv14119vj-curl-x86_64-w64-mingw32-8.21.0-dev/include -DCURLSFTPAVAILABLE -DUSEICUREGEX -Wno-address -Wno-nonnull-compare -Wno-unused-but-set-variable -Wno-unknown-warning-option -DU_USING_ICU_NAMESPACE=1 -Wint-to-pointer-cast -fpermissive -D_ICUSWORD_ -DCURL_STATICLIB -ftemplate-depth=100 -c ../src/utilfuns/swbuf.cpp  -DDLL_EXPORT -DPIC -o .libs/swbuf.o
+/nix/store/7ik8057hajl6vq9j40h3jracxjn0bb5x-bash-5.3p15/bin/bash ../libtool  --tag=CC   --mode=compile x86_64-w64-mingw32-gcc -DHAVE_CONFIG_H -I. -I../include  -I../include -I../include/internal/regex -I/nix/store/npkffzj84sk4lbd40pajws3299jcn4ml-sword-x86_64-w64-mingw32-1.9.0-dev/include -DUSE_AUTOTOOLS -DUNIX -Dunix -D__unix__ -DSWICU_DATA=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/lib/sword/1.9.0_icu_\&quot;  -DGLOBCONFPATH=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/etc/sword.conf\&quot; -D_FTPLIB_NO_COMPAT  -Ofast -fPIC -D_ICU_ -DCURLAVAILABLE  -I/nix/store/nzbng22gswmskpsg46gs876gv14119vj-curl-x86_64-w64-mingw32-8.21.0-dev/include -DCURLSFTPAVAILABLE -DUSEICUREGEX  -c -o ftpparse.lo `test -f &#x27;../src/utilfuns/ftpparse.c&#x27; || echo &#x27;./&#x27;`../src/utilfuns/ftpparse.c
+libtool: compile:  x86_64-w64-mingw32-gcc -DHAVE_CONFIG_H -I. -I../include -I../include -I../include/internal/regex -I/nix/store/npkffzj84sk4lbd40pajws3299jcn4ml-sword-x86_64-w64-mingw32-1.9.0-dev/include -DUSE_AUTOTOOLS -DUNIX -Dunix -D__unix__ -DSWICU_DATA=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/lib/sword/1.9.0_icu_\&quot; -DGLOBCONFPATH=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/etc/sword.conf\&quot; -D_FTPLIB_NO_COMPAT -Ofast -fPIC -D_ICU_ -DCURLAVAILABLE -I/nix/store/nzbng22gswmskpsg46gs876gv14119vj-curl-x86_64-w64-mingw32-8.21.0-dev/include -DCURLSFTPAVAILABLE -DUSEICUREGEX -c ../src/utilfuns/ftpparse.c  -DDLL_EXPORT -DPIC -o .libs/ftpparse.o
+/nix/store/7ik8057hajl6vq9j40h3jracxjn0bb5x-bash-5.3p15/bin/bash ../libtool  --tag=CXX   --mode=compile x86_64-w64-mingw32-g++ -DHAVE_CONFIG_H -I. -I../include  -I../include -I../include/internal/regex -I/nix/store/npkffzj84sk4lbd40pajws3299jcn4ml-sword-x86_64-w64-mingw32-1.9.0-dev/include -DUSE_AUTOTOOLS -DUNIX -Dunix -D__unix__ -DSWICU_DATA=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/lib/sword/1.9.0_icu_\&quot;  -DGLOBCONFPATH=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/etc/sword.conf\&quot; -D_FTPLIB_NO_COMPAT  -Ofast -fPIC -D_ICU_ -DCURLAVAILABLE  -I/nix/store/nzbng22gswmskpsg46gs876gv14119vj-curl-x86_64-w64-mingw32-8.21.0-dev/include -DCURLSFTPAVAILABLE -DUSEICUREGEX  -Wno-address -Wno-nonnull-compare  -Wno-unused-but-set-variable -Wno-unknown-warning-option -DU_USING_ICU_NAMESPACE=1 -Wint-to-pointer-cast -fpermissive -D_ICUSWORD_ -DCURL_STATICLIB -ftemplate-depth=100 -c -o url.lo `test -f &#x27;../src/utilfuns/url.cpp&#x27; || echo &#x27;./&#x27;`../src/utilfuns/url.cpp
+libtool: compile:  x86_64-w64-mingw32-g++ -DHAVE_CONFIG_H -I. -I../include -I../include -I../include/internal/regex -I/nix/store/npkffzj84sk4lbd40pajws3299jcn4ml-sword-x86_64-w64-mingw32-1.9.0-dev/include -DUSE_AUTOTOOLS -DUNIX -Dunix -D__unix__ -DSWICU_DATA=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/lib/sword/1.9.0_icu_\&quot; -DGLOBCONFPATH=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/etc/sword.conf\&quot; -D_FTPLIB_NO_COMPAT -Ofast -fPIC -D_ICU_ -DCURLAVAILABLE -I/nix/store/nzbng22gswmskpsg46gs876gv14119vj-curl-x86_64-w64-mingw32-8.21.0-dev/include -DCURLSFTPAVAILABLE -DUSEICUREGEX -Wno-address -Wno-nonnull-compare -Wno-unused-but-set-variable -Wno-unknown-warning-option -DU_USING_ICU_NAMESPACE=1 -Wint-to-pointer-cast -fpermissive -D_ICUSWORD_ -DCURL_STATICLIB -ftemplate-depth=100 -c ../src/utilfuns/url.cpp  -DDLL_EXPORT -DPIC -o .libs/url.o
+/nix/store/7ik8057hajl6vq9j40h3jracxjn0bb5x-bash-5.3p15/bin/bash ../libtool  --tag=CC   --mode=compile x86_64-w64-mingw32-gcc -DHAVE_CONFIG_H -I. -I../include  -I../include -I../include/internal/regex -I/nix/store/npkffzj84sk4lbd40pajws3299jcn4ml-sword-x86_64-w64-mingw32-1.9.0-dev/include -DUSE_AUTOTOOLS -DUNIX -Dunix -D__unix__ -DSWICU_DATA=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/lib/sword/1.9.0_icu_\&quot;  -DGLOBCONFPATH=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/etc/sword.conf\&quot; -D_FTPLIB_NO_COMPAT  -Ofast -fPIC -D_ICU_ -DCURLAVAILABLE  -I/nix/store/nzbng22gswmskpsg46gs876gv14119vj-curl-x86_64-w64-mingw32-8.21.0-dev/include -DCURLSFTPAVAILABLE -DUSEICUREGEX  -c -o untgz.lo `test -f &#x27;../src/utilfuns/zlib/untgz.c&#x27; || echo &#x27;./&#x27;`../src/utilfuns/zlib/untgz.c
+libtool: compile:  x86_64-w64-mingw32-gcc -DHAVE_CONFIG_H -I. -I../include -I../include -I../include/internal/regex -I/nix/store/npkffzj84sk4lbd40pajws3299jcn4ml-sword-x86_64-w64-mingw32-1.9.0-dev/include -DUSE_AUTOTOOLS -DUNIX -Dunix -D__unix__ -DSWICU_DATA=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/lib/sword/1.9.0_icu_\&quot; -DGLOBCONFPATH=\&quot;/nix/store/vliapkxs0584irhz9kl500f2kr5l8j07-sword-x86_64-w64-mingw32-1.9.0/etc/sword.conf\&quot; -D_FTPLIB_NO_COMPAT -Ofast -fPIC -D_ICU_ -DCURLAVAILABLE -I/nix/store/nzbng22gswmskpsg46gs876gv14119vj-curl-x86_64-w64-mingw32-8.21.0-dev/include -DCURLSFTPAVAILABLE -DUSEICUREGEX -c ../src/utilfuns/zlib/untgz.c  -DDLL_EXPORT -DPIC -o .libs/untgz.o
+../src/utilfuns/zlib/untgz.c: In function &#x27;makedir&#x27;:
+../src/utilfuns/zlib/untgz.c:37:33: error: implicit declaration of function &#x27;_mkdir&#x27;; did you mean &#x27;mkdir&#x27;? [8;;https://gcc.gnu.org/onlinedocs/gcc-15.3.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
+   37 | #    define mkdir(dirname,mode) _mkdir(dirname)
+      |                                 ^~~~~~
+../src/utilfuns/zlib/untgz.c:213:7: note: in expansion of macro &#x27;mkdir&#x27;
+  213 |   if (mkdir(buffer, 0775) == 0)
+      |       ^~~~~
+make[1]: *** [Makefile:1258: untgz.lo] Error 1
+make[1]: Leaving directory &#x27;/build/sword-1.9.0/lib&#x27;
+make: *** [Makefile:633: all-recursive] Error 1</pre>
