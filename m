@@ -1,15 +1,15 @@
-From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunk: 0.17.7 -> 0.18.0
-Date: Sun, 09 Aug 2026 19:11:19 +0000
-Message-ID: <550760.c5233379222@nixpkgs.nixlore.dev>
-In-Reply-To: <550760@nixpkgs.nixlore.dev>
-References: <550760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel-launcher: 9.0.5 -> 9.0.6
+Date: Sun, 09 Aug 2026 19:12:03 +0000
+Message-ID: <550790.merged.1786302723@nixpkgs.nixlore.dev>
+In-Reply-To: <550790@nixpkgs.nixlore.dev>
+References: <550790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550760#issuecomment-5233379222
-X-GitHub-Login: MarkusZoppelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550790
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as c89bab9ae1dc0fd601ff44d017a3a8dc820fc7cd.
