@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] static-web-server: 2.43.0 -> 2.44.0
-Date: Sun, 09 Aug 2026 16:52:01 +0000
-Message-ID: <550848.merged.1786294321@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 16:52:20 +0000
+Message-ID: <550848.c5232644184@nixpkgs.nixlore.dev>
 In-Reply-To: <550848@nixpkgs.nixlore.dev>
 References: <550848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550848#issuecomment-5232644184
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa3b1c2ed5430a2e5b010d5528eadf83b71fb701.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-550848-to-release-26.05 origin/release-26.05
+cd .worktree/backport-550848-to-release-26.05
+git switch --create backport-550848-to-release-26.05
+git cherry-pick -x 3c360b92b88d30cc8e2721cf7f5b4b755346a630
+```
