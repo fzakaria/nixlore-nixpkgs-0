@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncpack: 15.3.2 -> 15.3.3
-Date: Sun, 09 Aug 2026 13:06:56 +0000
-Message-ID: <550781.patch.c200bc429be0@nixpkgs.nixlore.dev>
-In-Reply-To: <550781@nixpkgs.nixlore.dev>
-References: <550781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayugram-desktop: 6.7.8 -> 7.0.9
+Date: Sun, 09 Aug 2026 13:08:26 +0000
+Message-ID: <550776.c5231680504@nixpkgs.nixlore.dev>
+In-Reply-To: <550776@nixpkgs.nixlore.dev>
+References: <550776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550781/commits/c200bc429be01a519b1f0143c5c0a209f24dcd8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550776#issuecomment-5231680504
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syncpack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sy/syncpack/package.nix b/pkgs/by-name/sy/syncpack/package.nix
-index 94e7c34c20c4..ae7cc5546de4 100644
---- a/pkgs/by-name/sy/syncpack/package.nix
-+++ b/pkgs/by-name/sy/syncpack/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "syncpack";
--  version = "15.3.2";
-+  version = "15.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "JamieMason";
-     repo = "syncpack";
-     tag = finalAttrs.version;
--    hash = "sha256-hpTVubKPuRtVxjaWetpFaK71UJXMAfOvWCZ4SqgOi0Y=";
-+    hash = "sha256-njA6NMIoY38Ej/ymZIVcCVVkM+tPFrDmXWXrDXlYUdw=";
-   };
- 
--  cargoHash = "sha256-sjHyifhKU7FxwxrrAPuMwcUEw0lDGV83mOxXzLZul88=";
-+  cargoHash = "sha256-phBgKoFHyqXRwf+aTuy/cwiBr1rKuERFrXuWJQKl7+4=";
- 
-   __structuredAttrs = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550776`
+Commit: `1ae7d0661d8fc3e25658dbe908cdb3f1d6dace3d`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 1 package built:
+
+- ayugram-desktop
+
+---
+
+tests.config-nix-unit
+<pre>          108|           args&#x27;
+
+       … in the right operand of the update (//) operator
+         at /nix/store/zm3z5sm65ypkd156nvfacg751arw0n6f-source/pkgs/stdenv/booter.nix:90:48:
+           89|     # for the final stage.
+           90|     { allowCustomOverrides = index == 1; } // (stageFun prevStage)
+             |                                                ^
+           91|   ) (lib.lists.reverseList stageFuns);
+
+       … while evaluating the option `allowUnfree&#x27;:
+
+       … while evaluating definitions from `nixpkgs.config&#x27;:
+
+       (stack trace truncated; use &#x27;--show-trace&#x27; to show the full, detailed trace)
+
+       error: infinite recursion encountered
+
+😢 7/8 successful
+error: Tests failed</pre>
