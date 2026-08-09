@@ -1,74 +1,55 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] spice-gtk: 0.42 -> 0.43; split into spice-glib and spice-gtk
-Date: Sun, 09 Aug 2026 16:09:37 +0000
-Message-ID: <550821.c5232466617@nixpkgs.nixlore.dev>
-In-Reply-To: <550821@nixpkgs.nixlore.dev>
-References: <550821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] archi: init at 5.11.0
+Date: Sun, 09 Aug 2026 16:10:01 +0000
+Message-ID: <550840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550821#issuecomment-5232466617
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550840
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+https://github.com/archimatetool/archi
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+supersedes: #360270
+resolves: #549873
+related: #462964
 
-Command: `nixpkgs-review pr 550821`
-Commit: [`48809e2df044cfbb3007d379ea520288dfa3bb11`](https://github.com/NixOS/nixpkgs/commit/48809e2df044cfbb3007d379ea520288dfa3bb11) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48809e2df044cfbb3007d379ea520288dfa3bb11..pull/550821/head))
-Merge: [`c2ddf66e301d49543f3420f83eb6c93696b0a923`](https://github.com/NixOS/nixpkgs/commit/c2ddf66e301d49543f3420f83eb6c93696b0a923)
+Note that this package was previously dropped due to friction with upstream, but I don't think there is anything preventing us from adding it back. The main reason for its removal was the instability of upstream releases; this PR works around that issue by building the package from source instead.
 
-Triggered by @theCapypara (3512122)
-Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/31321087231/attempts/1
+## Things done
 
----
-### `x86_64-linux`
-:white_check_mark: 12 packages built:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-- appvm
-- field-monitor
-- gnome-boxes
-- gnome-connections
-- quickemu
-- quickgui
-- remmina
-- spice-glib
-- spice-gtk
-- tests.config-nix-unit
-- virt-manager
-- virt-viewer
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-linux`
-:white_check_mark: 11 packages built:
-
-- appvm
-- field-monitor
-- gnome-boxes
-- gnome-connections
-- quickemu
-- remmina
-- spice-glib
-- spice-gtk
-- tests.config-nix-unit
-- virt-manager
-- virt-viewer
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 8 packages failed to build:
-
-- appvm
-- quickemu
-- remmina
-- spice-glib
-- spice-gtk
-- tests.config-nix-unit
-- virt-manager
-- virt-viewer
+GitHub: https://github.com/NixOS/nixpkgs/pull/550840
+base-commit: 6c07da38a4aa4e9a9116378ced3ad78070b3bf6b
