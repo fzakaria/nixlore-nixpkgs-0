@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jenkins: Harden /proc visibility by setting `ProcSubset` to `pid`
-Date: Sun, 09 Aug 2026 19:38:34 +0000
-Message-ID: <547990.merged.1786304314@nixpkgs.nixlore.dev>
-In-Reply-To: <547990@nixpkgs.nixlore.dev>
-References: <547990@nixpkgs.nixlore.dev>
+Subject: Re: nixos/paperless: `Group` references missing attribute when `cfg.user` is set
+Date: Sun, 09 Aug 2026 20:05:15 +0000
+Message-ID: <547947.c5233596308@nixpkgs.nixlore.dev>
+In-Reply-To: <547947@nixpkgs.nixlore.dev>
+References: <547947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547990
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547947#issuecomment-5233596308
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0843ee34f93463cf47ebafd2e1c27ef8ea68ba99.
+Can you do a PR to add a group option next to the user option and use that consistently throughout the module? Thanks!
