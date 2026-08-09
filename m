@@ -1,49 +1,42 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ostree: replace systemd dependency with systemdLibs
-Date: Sun, 09 Aug 2026 01:51:22 +0000
-Message-ID: <550670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ostree: replace systemd dependency with systemdLibs
+Date: Sun, 09 Aug 2026 01:51:23 +0000
+Message-ID: <550670.patch.40dc05597a3d@nixpkgs.nixlore.dev>
+In-Reply-To: <550670@nixpkgs.nixlore.dev>
+References: <550670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550670/commits/40dc05597a3db6449b048e2fb89f32755f6d2f14
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wrong dependency specified
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550670
-base-commit: e5df4e12cdcffdf9c4db90d72409023339e4c1a4
+ pkgs/by-name/os/ostree/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/os/ostree/package.nix b/pkgs/by-name/os/ostree/package.nix
+index 27ac716c9870..2ec570e4ef2e 100644
+--- a/pkgs/by-name/os/ostree/package.nix
++++ b/pkgs/by-name/os/ostree/package.nix
+@@ -38,8 +38,8 @@
+     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
+     && stdenv.hostPlatform.emulatorAvailable buildPackages,
+   gobject-introspection,
+-  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+-  systemd,
++  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
++  systemdLibs,
+   replaceVars,
+   openssl,
+   ostree-full,
+@@ -124,7 +124,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gjs
+   ]
+   ++ lib.optionals withSystemd [
+-    systemd
++    systemdLibs
+   ];
+ 
+   enableParallelBuilding = true;
