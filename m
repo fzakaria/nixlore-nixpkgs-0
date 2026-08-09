@@ -1,32 +1,75 @@
 From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] eilmeldung: init at 1.7.2
-Date: Sun, 09 Aug 2026 17:03:20 +0000
-Message-ID: <550571.c5232689639@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 17:06:43 +0000
+Message-ID: <550571.c5232703211@nixpkgs.nixlore.dev>
 In-Reply-To: <550571@nixpkgs.nixlore.dev>
 References: <550571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550571#issuecomment-5232689639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550571#issuecomment-5232703211
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ```
-
-2026-08-09T16:09:46.5152770Z eilmeldung> stripping (with command strip and flags -S) in  /nix/store/bfwd95kn2x38q2v3s4kqs09ns9bwp6z7-eilmeldung-1.7.2/bin
-2026-08-09T16:09:46.8353180Z eilmeldung> Running phase: installCheckPhase
-2026-08-09T16:09:46.8413210Z eilmeldung> Executing versionCheckPhase
-2026-08-09T16:09:46.8771810Z eilmeldung> Successfully managed to find version 1.7.2 in the output of the command /nix/store/bfwd95kn2x38q2v3s4kqs09ns9bwp6z7-eilmeldung-1.7.2/bin/eilmeldung --version
-2026-08-09T16:09:46.8773030Z eilmeldung> eilmeldung 1.7.2
-2026-08-09T16:09:46.8777170Z eilmeldung> Finished versionCheckPhase
-2026-08-09T16:09:46.8777750Z eilmeldung> no Makefile or custom installCheckPhase, doing nothing
-2026-08-09T16:09:49.7098400Z error: Cannot build '/nix/store/w36bfmj0qvgpcdnmk3yviq2p50ng0azm-review-shell.drv'.
-2026-08-09T16:09:49.7099110Z        Reason: 1 dependency failed.
-2026-08-09T16:09:49.7099650Z        Output paths:
-2026-08-09T16:09:49.7100370Z          /nix/store/rzaxpsmcn1km89vfgs7jawwggrid0sbc-review-shell
-2026-08-09T16:09:51.4371710Z 1 package failed to build:
-2026-08-09T16:09:51.4375170Z tests.config-nix-unit
+2026-08-09T16:02:48.9764560Z config-nix-unit> ☢️ testStandaloneConfigFunctionPkgs
+2026-08-09T16:02:48.9765440Z config-nix-unit> error:
+2026-08-09T16:02:48.9765940Z config-nix-unit>        … while evaluating a branch condition
+2026-08-09T16:02:48.9766650Z config-nix-unit>          at /nix/store/y44zhpzz9bmirqb2mp9v1gk61jy8a8nl-source/pkgs/stdenv/booter.nix:107:9:
+2026-08-09T16:02:48.9767990Z config-nix-unit>           106|       thisStage =
+2026-08-09T16:02:48.9768520Z config-nix-unit>           107|         if args.__raw or false then
+2026-08-09T16:02:48.9768890Z config-nix-unit>              |         ^
+2026-08-09T16:02:48.9769300Z config-nix-unit>           108|           args'
+2026-08-09T16:02:48.9769980Z config-nix-unit> 
+2026-08-09T16:02:48.9770610Z config-nix-unit>        … in the right operand of the update (//) operator
+2026-08-09T16:02:48.9773520Z config-nix-unit>          at /nix/store/y44zhpzz9bmirqb2mp9v1gk61jy8a8nl-source/pkgs/stdenv/booter.nix:90:48:
+2026-08-09T16:02:48.9774080Z config-nix-unit>            89|     # for the final stage.
+2026-08-09T16:02:48.9774540Z config-nix-unit>            90|     { allowCustomOverrides = index == 1; } // (stageFun prevStage)
+2026-08-09T16:02:48.9775100Z config-nix-unit>              |                                                ^
+2026-08-09T16:02:48.9775590Z config-nix-unit>            91|   ) (lib.lists.reverseList stageFuns);
+2026-08-09T16:02:48.9776070Z config-nix-unit> 
+2026-08-09T16:02:48.9776430Z config-nix-unit>        … while evaluating the option `allowUnfree':
+2026-08-09T16:02:48.9776790Z config-nix-unit> 
+2026-08-09T16:02:48.9777160Z config-nix-unit>        … while evaluating definitions from `nixpkgs.config':
+2026-08-09T16:02:48.9778800Z config-nix-unit> 
+2026-08-09T16:02:48.9779260Z config-nix-unit>        (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+2026-08-09T16:02:48.9779710Z config-nix-unit> 
+2026-08-09T16:02:48.9780010Z config-nix-unit>        error: infinite recursion encountered
+2026-08-09T16:02:48.9780340Z config-nix-unit> 
+2026-08-09T16:02:48.9780660Z config-nix-unit> 
+2026-08-09T16:02:48.9781060Z config-nix-unit> 😢 7/8 successful
+2026-08-09T16:02:48.9871280Z config-nix-unit> error: Tests failed
+2026-08-09T16:02:49.0177190Z error: Cannot build '/nix/store/yxhajkkwamk21xpm5vdkwd5x19nv0kzn-config-nix-unit.drv'.
+2026-08-09T16:02:49.0177740Z        Reason: builder failed with exit code 1.
+2026-08-09T16:02:49.0178140Z        Output paths:
+2026-08-09T16:02:49.0178590Z          /nix/store/435xbrf6m1b2y82a6ixc8zc127l06jpm-config-nix-unit
+2026-08-09T16:02:49.0178950Z        Last 25 log lines:
+2026-08-09T16:02:49.0179380Z        >        … while evaluating a branch condition
+2026-08-09T16:02:49.0179870Z        >          at /nix/store/y44zhpzz9bmirqb2mp9v1gk61jy8a8nl-source/pkgs/stdenv/booter.nix:107:9:
+2026-08-09T16:02:49.0180310Z        >           106|       thisStage =
+2026-08-09T16:02:49.0180640Z        >           107|         if args.__raw or false then
+2026-08-09T16:02:49.0180940Z        >              |         ^
+2026-08-09T16:02:49.0181200Z        >           108|           args'
+2026-08-09T16:02:49.0181460Z        >
+2026-08-09T16:02:49.0181760Z        >        … in the right operand of the update (//) operator
+2026-08-09T16:02:49.0182260Z        >          at /nix/store/y44zhpzz9bmirqb2mp9v1gk61jy8a8nl-source/pkgs/stdenv/booter.nix:90:48:
+2026-08-09T16:02:49.0182770Z        >            89|     # for the final stage.
+2026-08-09T16:02:49.0183190Z        >            90|     { allowCustomOverrides = index == 1; } // (stageFun prevStage)
+2026-08-09T16:02:49.0183590Z        >              |                                                ^
+2026-08-09T16:02:49.0183940Z        >            91|   ) (lib.lists.reverseList stageFuns);
+2026-08-09T16:02:49.0184240Z        >
+2026-08-09T16:02:49.0184530Z        >        … while evaluating the option `allowUnfree':
+2026-08-09T16:02:49.0184840Z        >
+2026-08-09T16:02:49.0185270Z        >        … while evaluating definitions from `nixpkgs.config':
+2026-08-09T16:02:49.0185640Z        >
+2026-08-09T16:02:49.0185960Z        >        (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+2026-08-09T16:02:49.0186350Z        >
+2026-08-09T16:02:49.0186590Z        >        error: infinite recursion encountered
+2026-08-09T16:02:49.0186880Z        >
+2026-08-09T16:02:49.0187080Z        >
+2026-08-09T16:02:49.0187320Z        > 😢 7/8 successful
+2026-08-09T16:02:49.0187570Z        > error: Tests failed
+2026-08-09T16:02:49.0187820Z        For full logs, run:
+2026-08-09T16:02:49.0188180Z          nix log /nix/store/yxhajkkwamk21xpm5vdkwd5x19nv0kzn-config-nix-unit.drv
 ```
-
-I find it really odd that this issue only happens on Darwin
