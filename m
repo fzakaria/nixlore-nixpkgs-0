@@ -1,18 +1,29 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] triton-llvm: re-enable BUILD_SHARED_LIBS to save 3GiB
-Date: Sun, 09 Aug 2026 18:04:40 +0000
-Message-ID: <550860.r4892066065@nixpkgs.nixlore.dev>
-In-Reply-To: <550860@nixpkgs.nixlore.dev>
-References: <550860@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"python3Packages.cuda-tile:_fix_compilat?= =?utf-8?q?ion_error_caused_by_de=E2=80=A6?=
+Date: Sun, 09 Aug 2026 18:05:50 +0000
+Message-ID: <550856.c5232966946@nixpkgs.nixlore.dev>
+In-Reply-To: <550856@nixpkgs.nixlore.dev>
+References: <550856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550860#pullrequestreview-4892066065
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550856#issuecomment-5232966946
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 736 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550856 --extra-nixpkgs-config '{ cudaSupport = true; allowBroken = true; allowUnfree = true; }'`
+Commit: `abb8a9f7e746c572a5cdb4066929fc9476708db4`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.cuda-tile
+- python314Packages.cuda-tile
+- tests.config-nix-unit
