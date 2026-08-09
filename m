@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tartaros: init at 1.0.1
-Date: Sun, 09 Aug 2026 09:40:08 +0000
-Message-ID: <544554.c5230849831@nixpkgs.nixlore.dev>
-In-Reply-To: <544554@nixpkgs.nixlore.dev>
-References: <544554@nixpkgs.nixlore.dev>
+Subject: Re: puma: security issues < 7.2.1
+Date: Sun, 09 Aug 2026 12:42:32 +0000
+Message-ID: <544155.closed.1786279352@nixpkgs.nixlore.dev>
+In-Reply-To: <544155@nixpkgs.nixlore.dev>
+References: <544155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544554#issuecomment-5230849831
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544155
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-linter complaining
+Closed.
