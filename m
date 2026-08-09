@@ -1,17 +1,92 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: add transitive dependencies to check environment
-Date: Sun, 09 Aug 2026 15:20:38 +0000
-Message-ID: <545516.r4891706271@nixpkgs.nixlore.dev>
-In-Reply-To: <545516@nixpkgs.nixlore.dev>
-References: <545516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonplus: 0.5.21 -> 0.6.5
+Date: Sun, 09 Aug 2026 16:21:37 +0000
+Message-ID: <545245.r4891852757@nixpkgs.nixlore.dev>
+In-Reply-To: <545245@nixpkgs.nixlore.dev>
+References: <545245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545516#pullrequestreview-4891706271
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545245#pullrequestreview-4891852757
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes requested.
 
-Re-reviewed the rewritten packpath implementation at ecebabf58902. The new transitive loading mechanism works, but these two compatibility regressions are reproducible.
+[There's a new major version out.](https://github.com/Vysp3r/ProtonPlus/releases/tag/v0.6.0). Here's a working derivation, please apply this.
+
+``` nix
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  nix-update-script,
+  desktop-file-utils,
+  wrapGAppsHook4,
+  meson,
+  ninja,
+  pkg-config,
+  vala,
+  glib,
+  glib-networking,
+  gtk4,
+  json-glib,
+  libadwaita,
+  libarchive,
+  libgee,
+  libsoup_3,
+  appstream,
+  libnotify,
+  sdl3,
+}:
+stdenv.mkDerivation (finalAttrs: {
+  pname = "protonplus";
+  version = "0.6.0";
+
+  src = fetchFromGitHub {
+    owner = "Vysp3r";
+    repo = "protonplus";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-YkoWKUeAG5ZUqs42sHYT5+tj7JKvYm9q3LodPs2RQos=";
+  };
+
+  nativeBuildInputs = [
+    desktop-file-utils
+    meson
+    ninja
+    pkg-config
+    vala
+    wrapGAppsHook4
+  ];
+
+  buildInputs = [
+    glib
+    glib-networking
+    gtk4
+    json-glib
+    libadwaita
+    libarchive
+    libgee
+    libsoup_3
+    appstream
+    sdl3
+    libnotify
+  ];
+
+  passthru = {
+    updateScript = nix-update-script { };
+  };
+
+  meta = {
+    mainProgram = "protonplus";
+    description = "Simple Wine and Proton-based compatibility tools manager";
+    homepage = "https://github.com/Vysp3r/ProtonPlus";
+    changelog = "https://github.com/Vysp3r/ProtonPlus/releases/tag/v${finalAttrs.version}";
+    license = lib.licenses.gpl3Only;
+    maintainers = with lib.maintainers; [ getchoo ];
+    platforms = lib.platforms.linux;
+  };
+})
+
+```
