@@ -1,27 +1,24 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] qt6: fix cross for most modules
-Date: Sun, 09 Aug 2026 13:39:27 +0000
-Message-ID: <550761.rc3743976676@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.rc3743831367@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.rc3743831367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rubyPackages.nokogiri: 1.18.10 -> 1.19.4
+Date: Sun, 09 Aug 2026 13:40:14 +0000
+Message-ID: <550791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743976676
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550791
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qttools/default.nix b/pkgs/development/libraries/qt-6/modules/qttools/default.nix
-> @@ -37,13 +37,26 @@ qtModule {
-> [...]
-> +    ]
-> +    ++ lib.optionals (qtdeclarative != null) [
-> +      "-DQt6QuickTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QuickTools"
-> +      "-DQt6QmlTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QmlTools"
->      ]
->      ++ lib.optionals withClang [
-> -      "-DFEATURE_clang=ON"
-> +      (lib.cmakeBool "DFEATURE_clang" true)
+Bot-based backport to `release-26.05`, triggered by a label in #548920.
 
-Ah yes, that's much cleaner as well.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550791
+base-commit: bc2bd6853d4f689c5f7e6b38eec3c5c3d9f971a1
