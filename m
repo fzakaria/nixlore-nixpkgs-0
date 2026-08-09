@@ -1,43 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] framework-tool-tui: 0.8.4 -> 0.8.5
-Date: Sun, 09 Aug 2026 13:57:38 +0000
-Message-ID: <550797.patch.750238dd9dbe@nixpkgs.nixlore.dev>
-In-Reply-To: <550797@nixpkgs.nixlore.dev>
-References: <550797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searchix: 0.4.9 -> 0.4.10
+Date: Sun, 09 Aug 2026 13:57:56 +0000
+Message-ID: <550707.c5231889666@nixpkgs.nixlore.dev>
+In-Reply-To: <550707@nixpkgs.nixlore.dev>
+References: <550707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550797/commits/750238dd9dbe26b3f1a80872ab2891924a3ca088
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550707#issuecomment-5231889666
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2fd6ef722d752a17b90f740a2ea3a31f1f4ca7d1)
----
- pkgs/by-name/fr/framework-tool-tui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@BatteredBunny wants to merge this PR.
 
-diff --git a/pkgs/by-name/fr/framework-tool-tui/package.nix b/pkgs/by-name/fr/framework-tool-tui/package.nix
-index 0c9c957e1d8b..e3468a432221 100644
---- a/pkgs/by-name/fr/framework-tool-tui/package.nix
-+++ b/pkgs/by-name/fr/framework-tool-tui/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "framework-tool-tui";
--  version = "0.8.4";
-+  version = "0.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "grouzen";
-     repo = "framework-tool-tui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IZq2amZYQJxt9ojZfjgrj303vdh+NAKg6fmd2TZa4q8=";
-+    hash = "sha256-AvxLx3BoAcbL7iekRZwlSA04VdBN3EVZYOCsPfZ9ZFc=";
-   };
- 
--  cargoHash = "sha256-jd6M7tq4BTAsETimFsSmX1KLz7G+wTloBFmq4V8svRg=";
-+  cargoHash = "sha256-y+QJ4gKZ17oYxDLnt3UrGRmdEF1OJqzxvsJTKsYNOFw=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ udev ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: BatteredBunny is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: BatteredBunny is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
