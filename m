@@ -1,15 +1,15 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts: 2026.07.01 -> 2026.08.01
+Subject: Re: [PATCH 0/2] firefox-{beta,devedition}-unwrapped: 154.0b4 -> 154.0b8
 Date: Sun, 09 Aug 2026 14:57:27 +0000
-Message-ID: <550728.merged.1786287447@nixpkgs.nixlore.dev>
-In-Reply-To: <550728@nixpkgs.nixlore.dev>
-References: <550728@nixpkgs.nixlore.dev>
+Message-ID: <550730.merged.1786287447@nixpkgs.nixlore.dev>
+In-Reply-To: <550730@nixpkgs.nixlore.dev>
+References: <550730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550730
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90fc58358e0e4c0c0f5a9255572aaf209d6dd2f4.
+Merged into master as c7405efdcb80732c0459dc743184673bb248c327.
