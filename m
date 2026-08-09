@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "okwilkins" <okwilkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runpodctl: 2.8.0 -> 2.9.0
-Date: Sun, 09 Aug 2026 11:53:20 +0000
-Message-ID: <550753.patch.aa4bc79330ae@nixpkgs.nixlore.dev>
-In-Reply-To: <550753@nixpkgs.nixlore.dev>
-References: <550753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prime-agent: init at 0.7.0
+Date: Sun, 09 Aug 2026 11:54:07 +0000
+Message-ID: <550754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550753/commits/aa4bc79330ae55b4c33106bf776f6ae316bfb32b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550754
+X-GitHub-Login: okwilkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/runpodctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Replacement for #550244. The branch was repaired after an accidental shallow-clone rebase made the package commit appear as a root commit.
 
-diff --git a/pkgs/by-name/ru/runpodctl/package.nix b/pkgs/by-name/ru/runpodctl/package.nix
-index 361826fc36bc..ded5563fc7bb 100644
---- a/pkgs/by-name/ru/runpodctl/package.nix
-+++ b/pkgs/by-name/ru/runpodctl/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "runpodctl";
--  version = "2.8.0";
-+  version = "2.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "runpod";
-     repo = "runpodctl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ZbqpeXQQA6ulcKn70BqHtYmdUQLsZuSnFd/GqrtWb5w=";
-+    hash = "sha256-0QMDJ7xdVfm3kPYgJcNgyyInSY8UWbbzQI0bT69x1us=";
-   };
- 
-   vendorHash = "sha256-aCrN521urP1FioTmbcR1BNKg+OCith1mabyayuC9FtI=";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550754
+base-commit: f085603b0dd0ad5360498bb5b2c163efd1cda0af
