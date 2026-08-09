@@ -1,30 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ledger-live-desktop: 4.13.0 -> 4.13.1
-Date: Sun, 09 Aug 2026 10:14:28 +0000
-Message-ID: <550731.c5230978021@nixpkgs.nixlore.dev>
-In-Reply-To: <550731@nixpkgs.nixlore.dev>
-References: <550731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] stremio-linux-shell: 1.1.4 -> 1.2.0
+Date: Sun, 09 Aug 2026 10:14:30 +0000
+Message-ID: <550724.r4891102474@nixpkgs.nixlore.dev>
+In-Reply-To: <550724@nixpkgs.nixlore.dev>
+References: <550724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550731#issuecomment-5230978021
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550724#pullrequestreview-4891102474
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyanloutre wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nyanloutre is a maintainer of all touched packages on the release-26.05 branch.
+- Change should be acceptable for the release
+- Verified that the package builds on `x86_64-linux`
+- Verified that playing video works on `x86_64-linux`
+- Verified that logging in and then playing video works on `x86_64-linux`
+- Verified that the new Discord rich presence feature works on `x86_64-linux`
+  - For this to work, Discord needs to be started _before_ Stremio and "Activity Privacy → Share my Activity" needs to be activated.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
