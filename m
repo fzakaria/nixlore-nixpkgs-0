@@ -1,15 +1,15 @@
-From: "kpcyrd" <kpcyrd@users.noreply.github.com>
+From: "okwilkins" <okwilkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sh4d0wup: 0.11.0 -> 0.11.1
-Date: Sun, 09 Aug 2026 11:40:53 +0000
-Message-ID: <550540.c5231327180@nixpkgs.nixlore.dev>
-In-Reply-To: <550540@nixpkgs.nixlore.dev>
-References: <550540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prime-agent: init at 0.7.0
+Date: Sun, 09 Aug 2026 11:40:59 +0000
+Message-ID: <550244.closed.1786275659@nixpkgs.nixlore.dev>
+In-Reply-To: <550244@nixpkgs.nixlore.dev>
+References: <550244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550540#issuecomment-5231327180
-X-GitHub-Login: kpcyrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550244
+X-GitHub-Login: okwilkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
