@@ -1,53 +1,43 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "Artem Leshchev" <matshch@avride.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] fava: 1.30.13 -> 1.30.16, simplify frontend compilation
-Date: Sun, 09 Aug 2026 22:20:05 +0000
-Message-ID: <550920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] fava: 1.30.13 -> 1.30.14
+Date: Sun, 09 Aug 2026 22:20:06 +0000
+Message-ID: <550920.patch.7a9a1dfca0ad@nixpkgs.nixlore.dev>
+In-Reply-To: <550920@nixpkgs.nixlore.dev>
+References: <550920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550920/commits/7a9a1dfca0adfa8dda905973fa5ed088b5a2dc4d
 X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/beancount/fava/compare/v1.30.13...v1.30.14
-* https://github.com/beancount/fava/compare/v1.30.14...v1.30.15
-* https://github.com/beancount/fava/compare/v1.30.15...v1.30.16
-* https://github.com/andreasgerstmayr/fava-dashboards/releases/tag/v2.0.2 to support fava v1.30.15
-* Instead of calling `buildNpmPackage` and patching out the upstream build process, just utilize `fetchNpmDeps` and allow the upstream process to build the frontend
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550920
-base-commit: e31d19f7919ec4fd4fafdfc65b8b77d6814e7919
+ pkgs/development/python-modules/fava/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fava/default.nix b/pkgs/development/python-modules/fava/default.nix
+index 2d26a16dc772..c150ecc6e368 100644
+--- a/pkgs/development/python-modules/fava/default.nix
++++ b/pkgs/development/python-modules/fava/default.nix
+@@ -24,17 +24,17 @@
+ let
+   src = buildNpmPackage (finalAttrs: {
+     pname = "fava-frontend";
+-    version = "1.30.13";
++    version = "1.30.14";
+ 
+     src = fetchFromGitHub {
+       owner = "beancount";
+       repo = "fava";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-h4mjZIINR6RLYycGl2RFIEGuPPbJYYSg1TBGlZupCMw=";
++      hash = "sha256-whfFXZjhZl69cUie/7xFLcsvqUmpDRHVAO56HEsz0HE=";
+     };
+     sourceRoot = "${finalAttrs.src.name}/frontend";
+ 
+-    npmDepsHash = "sha256-DQQISV615wZjNbvZwmF/AGJyJJIIs3iBS1tJCNPpT/o=";
++    npmDepsHash = "sha256-FFqBomnTbiJLaxMtEKPkb4/ASFbtcF6lR/MbcK+MiaQ=";
+     makeCacheWritable = true;
+ 
+     preBuild = ''
