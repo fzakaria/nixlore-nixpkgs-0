@@ -1,92 +1,44 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] protonplus: 0.5.21 -> 0.6.5
-Date: Sun, 09 Aug 2026 16:21:37 +0000
-Message-ID: <545245.r4891852757@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 17:59:09 +0000
+Message-ID: <545245.c5232914455@nixpkgs.nixlore.dev>
 In-Reply-To: <545245@nixpkgs.nixlore.dev>
 References: <545245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545245#pullrequestreview-4891852757
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545245#issuecomment-5232914455
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :x: `nixpkgs-review` result
 
-[There's a new major version out.](https://github.com/Vysp3r/ProtonPlus/releases/tag/v0.6.0). Here's a working derivation, please apply this.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-``` nix
-{
-  lib,
-  stdenv,
-  fetchFromGitHub,
-  nix-update-script,
-  desktop-file-utils,
-  wrapGAppsHook4,
-  meson,
-  ninja,
-  pkg-config,
-  vala,
-  glib,
-  glib-networking,
-  gtk4,
-  json-glib,
-  libadwaita,
-  libarchive,
-  libgee,
-  libsoup_3,
-  appstream,
-  libnotify,
-  sdl3,
-}:
-stdenv.mkDerivation (finalAttrs: {
-  pname = "protonplus";
-  version = "0.6.0";
+Command: `nixpkgs-review pr 545245`
+Commit: [`284a87466aefbb9edf4b4ed05dfc729d93de6a17`](https://github.com/NixOS/nixpkgs/commit/284a87466aefbb9edf4b4ed05dfc729d93de6a17) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/284a87466aefbb9edf4b4ed05dfc729d93de6a17..pull/545245/head))
+Merge: [`7247cb565827873aa645cc32b27b863480be1011`](https://github.com/NixOS/nixpkgs/commit/7247cb565827873aa645cc32b27b863480be1011)
 
-  src = fetchFromGitHub {
-    owner = "Vysp3r";
-    repo = "protonplus";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-YkoWKUeAG5ZUqs42sHYT5+tj7JKvYm9q3LodPs2RQos=";
-  };
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/31327503959/attempts/1
 
-  nativeBuildInputs = [
-    desktop-file-utils
-    meson
-    ninja
-    pkg-config
-    vala
-    wrapGAppsHook4
-  ];
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-  buildInputs = [
-    glib
-    glib-networking
-    gtk4
-    json-glib
-    libadwaita
-    libarchive
-    libgee
-    libsoup_3
-    appstream
-    sdl3
-    libnotify
-  ];
+- protonplus
+- tests.config-nix-unit
 
-  passthru = {
-    updateScript = nix-update-script { };
-  };
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
 
-  meta = {
-    mainProgram = "protonplus";
-    description = "Simple Wine and Proton-based compatibility tools manager";
-    homepage = "https://github.com/Vysp3r/ProtonPlus";
-    changelog = "https://github.com/Vysp3r/ProtonPlus/releases/tag/v${finalAttrs.version}";
-    license = lib.licenses.gpl3Only;
-    maintainers = with lib.maintainers; [ getchoo ];
-    platforms = lib.platforms.linux;
-  };
-})
+- protonplus
+- tests.config-nix-unit
 
-```
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- tests.config-nix-unit
