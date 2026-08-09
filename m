@@ -1,18 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.deltalake: 1.4.2 -> 1.6.2
-Date: Sun, 09 Aug 2026 09:58:09 +0000
-Message-ID: <550456.c5230915240@nixpkgs.nixlore.dev>
-In-Reply-To: <550456@nixpkgs.nixlore.dev>
-References: <550456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 4.13.0 -> 4.13.1
+Date: Sun, 09 Aug 2026 10:09:40 +0000
+Message-ID: <550374.c5230959092@nixpkgs.nixlore.dev>
+In-Reply-To: <550374@nixpkgs.nixlore.dev>
+References: <550374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550456#issuecomment-5230915240
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550374#issuecomment-5230959092
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we at least ask upstream to commit the cargo lock ? That's a lot of lines added to nixpkgs otherwise
-
-Apparently they followed Rust's guidelines and removed it: https://github.com/delta-io/delta-rs/pull/1001
-Should we ask them to put it back?
+Successfully created backport PR for `release-26.05`:
+- #550731
