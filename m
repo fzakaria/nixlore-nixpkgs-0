@@ -1,61 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iank" <iank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.pycharm: 2026.2 -> 2026.2.0.1
-Date: Sun, 09 Aug 2026 04:12:09 +0000
-Message-ID: <550692.patch.f223883455f2@nixpkgs.nixlore.dev>
-In-Reply-To: <550692@nixpkgs.nixlore.dev>
-References: <550692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liquid-dsp: 1.8.0 -> 1.8.2
+Date: Sun, 09 Aug 2026 04:15:58 +0000
+Message-ID: <550693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550692/commits/f223883455f2d2b0d3a84766e35f44685214b9f5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550693
+X-GitHub-Login: iank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 19c7019c1cf51b306513d8955cb29b28b73c99e5)
----
- .../editors/jetbrains/ides/pycharm.nix           | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Update liquid-dsp from 1.8.0 -> 1.8.2.
 
-diff --git a/pkgs/applications/editors/jetbrains/ides/pycharm.nix b/pkgs/applications/editors/jetbrains/ides/pycharm.nix
-index c67b7f7e49a8..b3b40d7bfbc3 100644
---- a/pkgs/applications/editors/jetbrains/ides/pycharm.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/pycharm.nix
-@@ -13,20 +13,20 @@ let
-   # update-script-start: urls
-   urls = {
-     x86_64-linux = {
--      url = "https://download.jetbrains.com/python/pycharm-2026.2.tar.gz";
--      hash = "sha256-rDb3wHQ0ZSFb+CJwebdycpRTOMSFwdprkk5WRoBGvVo=";
-+      url = "https://download.jetbrains.com/python/pycharm-2026.2.0.1.tar.gz";
-+      hash = "sha256-SjfLLRVwNVPGHoFNjgFL+kcwhQhHDeX5aMTpZFt3FnU=";
-     };
-     aarch64-linux = {
--      url = "https://download.jetbrains.com/python/pycharm-2026.2-aarch64.tar.gz";
--      hash = "sha256-O2PS9JDBTFQcmK/YUfIYBpo8iFzq7dm9sA5aByhc+AI=";
-+      url = "https://download.jetbrains.com/python/pycharm-2026.2.0.1-aarch64.tar.gz";
-+      hash = "sha256-8ptqeCpY+rsjJxXbj++XZb/a68brWQ7UYsT5ZWIidCc=";
-     };
-     x86_64-darwin = {
-       url = "https://download.jetbrains.com/python/pycharm-2026.1.4.dmg";
-       hash = "sha256-Q5hTcYoNUzmAxwcsXJNS4medQjFKWc/Sgkybt4PQPfg=";
-     };
-     aarch64-darwin = {
--      url = "https://download.jetbrains.com/python/pycharm-2026.2-aarch64.dmg";
--      hash = "sha256-wiOQISfsvBnlpjeyzAPXUJfXOwYwrZ8nGoiRRvQ4YUY=";
-+      url = "https://download.jetbrains.com/python/pycharm-2026.2.0.1-aarch64.dmg";
-+      hash = "sha256-X3YP6mtKkBvBp2UoQWfwX5AjenwwwKTSmP9GUESVDdQ=";
-     };
-   };
-   # update-script-end: urls
-@@ -40,8 +40,8 @@ in
-   product = "PyCharm";
- 
-   # update-script-start: version
--  version = "2026.2";
--  buildNumber = "262.8665.309";
-+  version = "2026.2.0.1";
-+  buildNumber = "262.8665.369";
-   # update-script-end: version
- 
-   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+https://github.com/jgaeddert/liquid-dsp/compare/v1.8.0...v1.8.2
+https://github.com/jgaeddert/liquid-dsp/blob/v1.8.2/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550693
+base-commit: 0eae3d8bc21612049425097335e17dae1a268d41
