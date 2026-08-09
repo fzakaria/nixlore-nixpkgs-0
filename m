@@ -1,17 +1,17 @@
-From: "raj-magesh" <raj-magesh@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: karakeep
-Date: Sun, 09 Aug 2026 17:16:45 +0000
-Message-ID: <539235.c5232743397@nixpkgs.nixlore.dev>
-In-Reply-To: <539235@nixpkgs.nixlore.dev>
-References: <539235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 4.35.2 -> 5.4.1
+Date: Sun, 09 Aug 2026 20:40:24 +0000
+Message-ID: <539076.c5233739366@nixpkgs.nixlore.dev>
+In-Reply-To: <539076@nixpkgs.nixlore.dev>
+References: <539076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539235#issuecomment-5232743397
-X-GitHub-Login: raj-magesh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539076#issuecomment-5233739366
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's been a new release, FYI.
+would be really nice to get this merged... but i think we really need @m1cr0man to approve this before we can have the confidence we would like...
 
-https://github.com/karakeep-app/karakeep/releases#release-v0.33.1
+any chance you can give it a look over @m1cr0man? :bowing_man:
