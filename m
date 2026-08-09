@@ -1,18 +1,28 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.openai: 2.41.1 -> 2.53.0
-Date: Sun, 09 Aug 2026 16:26:59 +0000
-Message-ID: <550842.r4891870428@nixpkgs.nixlore.dev>
-In-Reply-To: <550842@nixpkgs.nixlore.dev>
-References: <550842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ao3downloader: remove explicit pythonImportsCheckHook
+Date: Sun, 09 Aug 2026 16:30:06 +0000
+Message-ID: <550739.c5232551468@nixpkgs.nixlore.dev>
+In-Reply-To: <550739@nixpkgs.nixlore.dev>
+References: <550739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550842#pullrequestreview-4891870428
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550739#issuecomment-5232551468
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 733 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550739`
+Commit: `5d9cc5faca07222c6381088755c33e1e8bb2b763`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ao3downloader
+- tests.config-nix-unit
