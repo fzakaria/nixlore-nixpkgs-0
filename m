@@ -1,47 +1,53 @@
-From: =?utf-8?q?Ren=C3=A9_Neumann?= <necoro@necoro.eu>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adminneo: 5.5.0 -> 5.5.1
-Date: Sun, 09 Aug 2026 12:33:45 +0000
-Message-ID: <550770.patch.0bf60bde36c2@nixpkgs.nixlore.dev>
-In-Reply-To: <550770@nixpkgs.nixlore.dev>
-References: <550770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/papra: Improve module definition; Harden systemd service
+Date: Sun, 09 Aug 2026 12:34:50 +0000
+Message-ID: <550771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550770/commits/0bf60bde36c22463259f821e4702f56135d35e56
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550771
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adminneo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ad/adminneo/package.nix b/pkgs/by-name/ad/adminneo/package.nix
-index c9e7b0dc15cd..b7ee74063796 100644
---- a/pkgs/by-name/ad/adminneo/package.nix
-+++ b/pkgs/by-name/ad/adminneo/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "adminneo";
--  version = "5.5.0";
-+  version = "5.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "adminneo-org";
-     repo = "adminneo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8A+sCojrtwsQdsJck1Cy1UBl8gFhuvsWq2ISbVkhh0Q=";
-+    hash = "sha256-hGRuEtOgk2EBCTBv2jMGsV3KjiHRapxDvjnFDTSnPqg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -29,7 +29,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook preInstall
- 
-     mkdir $out
--    cp compiled/adminneo-${finalAttrs.version}.php $out/adminneo.php
-+    cp compiled/adminneo.php $out/adminneo.php
-     # for compatibility
-     ln -s adminneo.php $out/index.php
-   ''
+- Replaced `environmentFile` with `environmentFiles`, since systemd allows for multiple definitions of `EnvironmentFile` keys. In my case, I have two files I need to pass, which is impossible to do right now.
+- Added `openFirewall` option
+- Updated description of `environment` to be a freeform module with some default values and include links to the upstream documentation
+- Added systemd hardening. This should block the service from accessing any critical system resources while still allowing it to work normally without extra configuration. **PLEASE TEST WITH YOUR SETUP**.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550771
+base-commit: 3fde3efbdebc3afb0b0f43ef81519e28d266acfe
