@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cerca: 0-unstable-2025-05-21 -> 0.3.3
-Date: Thu, 06 Aug 2026 23:32:41 +0000
-Message-ID: <453387.merged.1786059161@nixpkgs.nixlore.dev>
-In-Reply-To: <453387@nixpkgs.nixlore.dev>
-References: <453387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add openziti's ziti and ziti-edge-tunnel programs
+Date: Sun, 09 Aug 2026 06:46:08 +0000
+Message-ID: <453502.c5230217270@nixpkgs.nixlore.dev>
+In-Reply-To: <453502@nixpkgs.nixlore.dev>
+References: <453502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453387
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453502#issuecomment-5230217270
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42d193a52f72168799e613db01373e24e92a5961.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7364
