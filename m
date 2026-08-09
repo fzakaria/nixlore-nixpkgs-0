@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] coturn: 4.13.1 -> 4.16.0
-Date: Sun, 09 Aug 2026 13:39:37 +0000
-Message-ID: <549140.merged.1786282777@nixpkgs.nixlore.dev>
-In-Reply-To: <549140@nixpkgs.nixlore.dev>
-References: <549140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mutf8: 1.0.6 -> 1.1.1
+Date: Sun, 09 Aug 2026 13:45:58 +0000
+Message-ID: <549435.rc3743994172@nixpkgs.nixlore.dev>
+In-Reply-To: <549435.patch.04ea019107e5@nixpkgs.nixlore.dev>
+References: <549435@nixpkgs.nixlore.dev> <549435.patch.04ea019107e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549140
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549435#discussion_r3743994172
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as bc2bd6853d4f689c5f7e6b38eec3c5c3d9f971a1.
+> diff --git a/pkgs/development/python-modules/mutf8/default.nix b/pkgs/development/python-modules/mutf8/default.nix
+
+perhaps the checkPhase needs a revisit?
