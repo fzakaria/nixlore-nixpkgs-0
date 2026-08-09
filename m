@@ -1,133 +1,58 @@
-From: "LilDojd" <yawner@pm.me>
+From: "alikaansun" <alikaansun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] glci: init at 0.7.0
-Date: Sun, 09 Aug 2026 15:26:55 +0000
-Message-ID: <550828.patch.9ab30317f45a@nixpkgs.nixlore.dev>
-In-Reply-To: <550828@nixpkgs.nixlore.dev>
-References: <550828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.jupynvim: init at 0.4.4
+Date: Sun, 09 Aug 2026 15:28:31 +0000
+Message-ID: <550829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550828/commits/9ab30317f45a01a84d781e5d1fe8864938f0cf77
-X-GitHub-Login: LilDojd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550829
+X-GitHub-Login: alikaansun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenCode (openai/gpt-5.6-sol)
-Signed-off-by: LilDojd <yawner@pm.me>
-Change-Id: I8fd03f76fb383563c5b5b2400f77cea86a6a6964
----
- pkgs/by-name/gl/glci/package.nix | 105 +++++++++++++++++++++++++++++++
- 1 file changed, 105 insertions(+)
- create mode 100644 pkgs/by-name/gl/glci/package.nix
+Adds [jupynvim](https://github.com/sheng-tse/jupynvim) 0.4.4 (MIT): Jupyter notebook editing in Neovim, with cell execution against a live kernel and inline image output through the kitty graphics protocol. It reads and writes `.ipynb` natively rather than round-tripping through jupytext.
 
-diff --git a/pkgs/by-name/gl/glci/package.nix b/pkgs/by-name/gl/glci/package.nix
-new file mode 100644
-index 000000000000..1a547f9afa33
---- /dev/null
-+++ b/pkgs/by-name/gl/glci/package.nix
-@@ -0,0 +1,105 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitLab,
-+  fetchurl,
-+  gitMinimal,
-+  makeWrapper,
-+  nix-update-script,
-+  runtimeShell,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "glci";
-+  version = "0.7.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitLab {
-+    group = "gitlab-org/ci-cd";
-+    owner = "runner-tools";
-+    repo = "glci";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-S6MvJIAQmRqrME+sl/2MUiQ2FsStbcn6lclxRY8s+X4=";
-+  };
-+
-+  vendorHash = "sha256-XOpUoZGQy6eZxHIfi52Bfpwg5GKj0DUSPDG+vx02Hs4=";
-+
-+  env.CGO_ENABLED = 0;
-+
-+  subPackages = [ "cmd/glci" ];
-+
-+  ldflags = [
-+    "-X gitlab.com/gitlab-org/ci-cd/runner-tools/glci/pkg/version.Commit=${finalAttrs.src.tag}"
-+  ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  nativeCheckInputs = [
-+    gitMinimal
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pkg/daemon/endpoint_test.go \
-+      --replace-fail "#!/bin/sh" "#!${runtimeShell}" \
-+      --replace-fail "/usr/bin/env" "env" \
-+      --replace-fail "/bin/cat" "cat"
-+
-+    # The sandbox blocks the remote include used by this test fixture.
-+    cp ${
-+      fetchurl {
-+        url = "https://gitlab.com/gitlab-org/frontend/untamper-my-lockfile/-/raw/bea592e045f9f97ae4929f7de592834aa6c8e306/templates/merge_request_pipelines.yml";
-+        hash = "sha256-BozLjE+uzwZJEC5jBWZoJ+ZfvcTiBlj80d0CsVi+ZsI=";
-+      }
-+    } pkg/config/testdata/gitlab/raw/.gitlab/ci/untamper-my-lockfile.yml
-+    substituteInPlace pkg/config/testdata/gitlab/raw/.gitlab-ci.yml \
-+      --replace-fail \
-+        "remote: 'https://gitlab.com/gitlab-org/frontend/untamper-my-lockfile/-/raw/main/templates/merge_request_pipelines.yml'" \
-+        "local: .gitlab/ci/untamper-my-lockfile.yml"
-+  '';
-+
-+  # Source archives lack the Git metadata required by pkg/variables tests.
-+  preCheck = ''
-+    git init --quiet --initial-branch=main
-+    git config user.email glci-tests@example.invalid
-+    git config user.name "glci tests"
-+    git add .
-+    git commit --quiet --message "Test fixture"
-+    git remote add origin https://gitlab.com/gitlab-org/ci-cd/runner-tools/glci.git
-+  '';
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    # We do not set trimpath for tests, in case they reference test assets
-+    export GOFLAGS=''${GOFLAGS//-trimpath/}
-+
-+    go test ./...
-+
-+    runHook postCheck
-+  '';
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/glci --prefix PATH : ${lib.makeBinPath [ gitMinimal ]}
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Run GitLab CI/CD pipelines locally";
-+    homepage = "https://gitlab.com/gitlab-org/ci-cd/runner-tools/glci";
-+    changelog = "https://glci-e20136.gitlab.io/changelog/v${finalAttrs.version}/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      faukah
-+      lildojd
-+    ];
-+    mainProgram = "glci";
-+  };
-+})
+The plugin ships a Rust backend, `jupynvim-core`, which the Lua spawns and talks to over RPC. Upstream fetches a prebuilt binary from GitHub Releases on first use, which cannot work in a sandboxed build, so the backend is built from source here and the resolver in `lua/jupynvim/backend/connect.lua` is pointed at the store path with `--replace-fail`.
+
+It is packaged under `non-generated/` rather than being added to `vim-plugin-names`, because the backend has to be built from the *same* `src` as the Lua — the two share an RPC protocol and must not drift apart. This follows the existing convention for plugins with native components (`blink-cmp`, `avante-nvim`, `sniprun`, `jupyter-api-nvim`), and `passthru.updateScript` handles updates in place of the generated-plugin updater.
+
+Upstream's 25 Rust unit tests run in `checkPhase`, and all 26 Lua modules pass `neovimRequireCheckHook`, so no `nvimSkipModules` is needed.
+
+### Automation disclosure
+
+The package expression was written with the assist of Claude Code (Claude Opus 5); both commits carry `Assisted-by:` trailers. I reviewed the expression, built it locally on aarch64-darwin and x86_64-linux, and ran the plugin in my own configuration against a live Jupyter kernel before submitting.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550829
+base-commit: 00e96ac1d37de50924976283e40f8f78130a2a9f
