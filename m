@@ -1,33 +1,27 @@
 From: "knightfemale" <knightfemale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/comfyui: add declarative custom node support; comfyui-custom-nodes.comfyui-crystools: init at 1.26.0
-Date: Sun, 09 Aug 2026 06:59:58 +0000
-Message-ID: <550095.rc3742960115@nixpkgs.nixlore.dev>
-In-Reply-To: <550095.rc3741263895@nixpkgs.nixlore.dev>
-References: <550095@nixpkgs.nixlore.dev> <550095.rc3741263895@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 08:05:01 +0000
+Message-ID: <550095.c5230495134@nixpkgs.nixlore.dev>
+In-Reply-To: <550095@nixpkgs.nixlore.dev>
+References: <550095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095#discussion_r3742960115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095#issuecomment-5230495134
 X-GitHub-Login: knightfemale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/comfyui.nix b/nixos/tests/comfyui.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +  nodes.machine = { ... }: {
-> +    services.comfyui = {
-> +      enable = true;
-> +      # VM has no GPU: CPU mode (ComfyUI aborts on CUDA detection failure without --cpu).
-> +      # The module injects `--cpu` for acceleration = "cpu".
-> +      acceleration = "cpu";
-> +      # flask is not in ComfyUI's appDependencies: proves the extraPackages injection.
-> +      extraPackages = ps: [ ps.flask ];
+@SuperSandro2000 Thanks a lot for the thorough review — every comment was very helpful. I've addressed the feedback and restructured the PR accordingly.
 
-Thanks for the suggestion. I deliberately kept flask (which is not in ComfyUI's appDependencies) as the validation target for the extraPackages injection mechanism rather than comfyui-manager, for the following reason:
+Declarative customNodes moves to a separate PR
 
-comfyui_manager/__init__.py imports comfy.cli_args at module-load time (line 6, outside any try/except), and that module only resolves inside a running ComfyUI process — this is exactly why the nixpkgs comfyui-manager package sets doCheck = false. I verified this against the PyPI sdist comfyui_manager-4.2.2.tar.gz (the source the package is built from): the top-level import from comfy.cli_args import args is unconditional and crashes with ModuleNotFoundError when run standalone. Therefore, python -c 'import comfyui_manager' cannot serve as a direct import assertion in the test environment.
+As you suggested, this PR was too much of a "klumpatsch". I've split it: this PR now covers only acceleration, extraPackages, models, and the related package parameters. The declarative customNodes interface will follow in a dedicated PR, where I can address the custom node contract — including the nested passthru.comfyui = { isCustomNode = true; installName = …; } shape you proposed — and build it as a proper Python package with dependencies merged through the package's overrides.
 
-In contrast, flask imports cleanly in an isolated environment and is not in ComfyUI's appDependencies — so import flask succeeding in the module's Python environment precisely proves that the extraPackages injection actually took effect.
+Why withManager was removed
 
-If we do want to change the test to extraPackages = ps: [ ps.comfyui-manager ], we can only assert its presence in site-packages (rather than a direct import).
+- It was never functional on its own. It only added comfyui-manager to ComfyUI's Python environment; neither the comfyui wrapper nor the module's extraArgs passed --enable-manager, so the manager was never actually activated.
+- It hardcoded a single package, which duplicates what the generic extraPackages interface now does. The equivalent behavior is simply services.comfyui.extraPackages = python3Packages: pkgs.python3Packages; [ comfyui-manager ].
+- If you'd prefer to keep withManager for compatibility, I'm happy to restore it — but given it was never wired up to activate anything and has no stable release, removing it in favor of the generic interface seemed the cleaner path.
+
+Happy to adjust anything per your preference.
