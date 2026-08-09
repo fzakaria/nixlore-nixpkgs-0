@@ -1,18 +1,27 @@
-From: "tomasz-feliksik" <tomasz-feliksik@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openlogi: 0.3.4 -> 0.6.25, add Linux support
-Date: Sun, 09 Aug 2026 20:14:49 +0000
-Message-ID: <550846.c5233635935@nixpkgs.nixlore.dev>
-In-Reply-To: <550846@nixpkgs.nixlore.dev>
-References: <550846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastmcp: 3.3.1 -> 3.4.7
+Date: Sun, 09 Aug 2026 20:15:07 +0000
+Message-ID: <550844.rc3745100371@nixpkgs.nixlore.dev>
+In-Reply-To: <550844.patch.263283be75d3@nixpkgs.nixlore.dev>
+References: <550844@nixpkgs.nixlore.dev> <550844.patch.263283be75d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550846#issuecomment-5233635935
-X-GitHub-Login: tomasz-feliksik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550844#discussion_r3745100371
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@imcvampire I just learned from https://github.com/NixOS/nixpkgs/pull/550880 that I did something here that goes against the AI policy in this repo. My previous replies were AI-generated (after my own instructions, and reviewed by me before posting), but that's still against the rules here.
-I never intended to delegate the thinking or the substance of our discussion to a machine.
+> diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
+> @@ -120,11 +124,18 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +
+>      # RuntimeError: Attempted to exit a cancel scope that isn't the current tasks's current cancel scope
+>      "test_stateful_proxy"
+>      "test_concurrent_log_requests_no_mixing"
+>      "test_multi_proxies_no_mixing"
+>    ]
+> +  ++ lib.optionals (pythonAtLeast "3.14") [
+> +    # KeyError: 'items'
 
-I'm sorry about that, hope you accept my sincere apology here - I'll be writing my comments myself from now on 🙂
+Does that error come from test code or the actual package? In the latter case we should set `disabled = pythonAtLeast "3.14"`.
