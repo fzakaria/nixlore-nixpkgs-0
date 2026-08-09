@@ -1,10 +1,12 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "Rine Amakawa" <Misaka13514@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ayugram-desktop: 6.7.8 -> 7.0.9
-Date: Sun, 09 Aug 2026 12:59:24 +0000
-Message-ID: <550776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ayugram-desktop: 6.7.8 -> 7.0.9
+Date: Sun, 09 Aug 2026 12:59:25 +0000
+Message-ID: <550776.patch.55bde77ad55e@nixpkgs.nixlore.dev>
+In-Reply-To: <550776@nixpkgs.nixlore.dev>
+References: <550776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550776/commits/55bde77ad55e06606504b9098f6aa28c2507ddd1
 X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,51 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/AyuGram/AyuGramDesktop/compare/v6.7.8...v7.0.9
 
 Changelog: https://github.com/AyuGram/AyuGramDesktop/releases/tag/v7.0.9
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550776
-base-commit: f036d8eaf79a567b6b06691b8ec114a1077a7ecd
+ pkgs/by-name/ay/ayugram-desktop/package.nix | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
+index 75c9951003aa..0228b5cb060d 100644
+--- a/pkgs/by-name/ay/ayugram-desktop/package.nix
++++ b/pkgs/by-name/ay/ayugram-desktop/package.nix
+@@ -1,9 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  fetchpatch2,
+   nix-update-script,
+-  stdenvNoCC,
+   telegram-desktop,
+   withWebkit ? true,
+ }:
+@@ -14,23 +12,19 @@ telegram-desktop.override {
+   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
+     finalAttrs: previousAttrs: {
+       pname = "ayugram-desktop-unwrapped";
+-      version = "6.7.8";
++      version = "7.0.9";
+ 
+       src = fetchFromGitHub {
+         owner = "AyuGram";
+         repo = "AyuGramDesktop";
+-        tag = "v${finalAttrs.version}";
+-        hash = "sha256-X0g/zl5pJE8S5rkk7o81LiDNClLEMDyHVxmdoO4X9DE=";
++        # tag = "v${finalAttrs.version}";
++        # v7.0.9 tag contains a codegen bug due to an outdated submodule
++        # https://github.com/AyuGram/codegen/pull/3
++        rev = "db3b9891cb0b04ebb7d8c0e71ada3bcc669b910a";
++        hash = "sha256-JSx6qPpVul3NX8stNZzZX/ckNBQ3uXZP7lofb6eWauM=";
+         fetchSubmodules = true;
+       };
+ 
+-      patches =
+-        (previousAttrs.patches or [ ])
+-        ++ (lib.optional stdenvNoCC.hostPlatform.isDarwin (fetchpatch2 {
+-          url = "https://github.com/telegramdesktop/tdesktop/commit/923efd9e7ef8ff72d9b83973502e587682119e54.patch?full_index=1";
+-          hash = "sha256-XcmH9SSI3K2SsFjHDEMnKA6YOyWF1kRVJJAWP2/vdf8=";
+-        }));
+-
+       passthru.updateScript = nix-update-script { };
+ 
+       meta = previousAttrs.meta // {
