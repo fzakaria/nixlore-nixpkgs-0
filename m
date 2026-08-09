@@ -1,15 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firewalld: 2.5.0 -> 2.5.1
-Date: Sun, 09 Aug 2026 05:51:19 +0000
-Message-ID: <550326.merged.1786254679@nixpkgs.nixlore.dev>
-In-Reply-To: <550326@nixpkgs.nixlore.dev>
-References: <550326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl-ep: init at 2.30.7-1
+Date: Sun, 09 Aug 2026 05:57:20 +0000
+Message-ID: <550538.rc3742822806@nixpkgs.nixlore.dev>
+In-Reply-To: <550538.rc3741533216@nixpkgs.nixlore.dev>
+References: <550538@nixpkgs.nixlore.dev> <550538.rc3741533216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550326
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550538#discussion_r3742822806
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 533d5c2a8cf484615ea18f07b16b8ad1a73747ad.
+> diff --git a/pkgs/development/cuda-modules/packages/nccl-ep.nix b/pkgs/development/cuda-modules/packages/nccl-ep.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  #  # it to always provide a known-compatible compiler. Override the
+> +  #  # upstream Makefile (we patch it out for `nccl` as well).
+> +  #  ''
+> +  #    #
+> +  #    substituteInPlace Makefile \
+> +  #      --replace-fail '-ccbin $(CXX) ' ""
+> +  #  '';
+> +
+
+Yep, that was an experiment that I was running. This is now fixed.
