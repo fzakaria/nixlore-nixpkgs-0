@@ -1,34 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LilDojd" <LilDojd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-sshclientconfig: 2026.7.30 -> 2026.8.6
-Date: Sun, 09 Aug 2026 18:52:40 +0000
-Message-ID: <550872.patch.03d922c96466@nixpkgs.nixlore.dev>
-In-Reply-To: <550872@nixpkgs.nixlore.dev>
-References: <550872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glci: init at 0.7.0
+Date: Sun, 09 Aug 2026 18:53:00 +0000
+Message-ID: <550828.rc3744870731@nixpkgs.nixlore.dev>
+In-Reply-To: <550828.rc3744435034@nixpkgs.nixlore.dev>
+References: <550828@nixpkgs.nixlore.dev> <550828.rc3744435034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550872/commits/03d922c964668ac3e2e21b06646af640c48635ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550828#discussion_r3744870731
+X-GitHub-Login: LilDojd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gl/glci/package.nix b/pkgs/by-name/gl/glci/package.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +      --replace-fail "/bin/cat" "cat"
+> +
+> +    substituteInPlace pkg/config/testdata/gitlab/raw/.gitlab-ci.yml \
+> +      --replace-fail \
+> +        "  - remote: 'https://gitlab.com/gitlab-org/frontend/untamper-my-lockfile/-/raw/main/templates/merge_request_pipelines.yml'" \
+> +        "  - local: .gitlab/ci/untamper-my-lockfile.yml"
+> +
+> +    cat > pkg/config/testdata/gitlab/raw/.gitlab/ci/untamper-my-lockfile.yml <<'EOF'
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 5f0872632971..a27c2c2d4679 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -2556,9 +2556,9 @@
-   };
- 
-   sshclientconfig = rec {
--    version = "2026.7.30";
-+    version = "2026.8.6";
-     url = "github:metio/tree-sitter-ssh-client-config?ref=${version}";
--    hash = "sha256-pZcEtZ9PBpydW4iVLPmnYCgLyEsi/UqRs7Szc6oEwio=";
-+    hash = "sha256-2po80xskxqmgwA32WIj9yE2BtjALUFcKCcwjcYx6jMg=";
-     meta = {
-       license = lib.licenses.cc0;
-       maintainers = with lib.maintainers; [
+Hi! Thank you for your review. I am not the maintainer of `glci`, and I poked around a bit in their tests. There is no flag to disable calling remote services in tests, so this is a workaround to replace remote test fixture with a local one for sandbox builds.
+
+As for `preCheck` part, tests call `git rev-parse` and this is supposed to create a minimal needed .git state for tests to pass
