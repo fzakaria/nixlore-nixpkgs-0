@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stevenblack-blocklist: 3.16.102 -> 3.16.104
-Date: Sun, 09 Aug 2026 00:17:56 +0000
-Message-ID: <550653.patch.30f0d59baf33@nixpkgs.nixlore.dev>
-In-Reply-To: <550653@nixpkgs.nixlore.dev>
-References: <550653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake-checker: 0.2.13 -> 0.2.14
+Date: Sun, 09 Aug 2026 00:24:15 +0000
+Message-ID: <550591.c5228967106@nixpkgs.nixlore.dev>
+In-Reply-To: <550591@nixpkgs.nixlore.dev>
+References: <550591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550653/commits/30f0d59baf33968c9104a7fa2ec87406d63c5fbf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550591#issuecomment-5228967106
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stevenblack-blocklist/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/st/stevenblack-blocklist/package.nix b/pkgs/by-name/st/stevenblack-blocklist/package.nix
-index d70d9763d26e..3b90ce46b5b1 100644
---- a/pkgs/by-name/st/stevenblack-blocklist/package.nix
-+++ b/pkgs/by-name/st/stevenblack-blocklist/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stevenblack-blocklist";
--  version = "3.16.102";
-+  version = "3.16.104";
- 
-   src = fetchFromGitHub {
-     owner = "StevenBlack";
-     repo = "hosts";
-     tag = finalAttrs.version;
--    hash = "sha256-TzFQ0aOcIgdNHD7pmrMkdcv+V9ZNzqXnSOm4wBaLtwI=";
-+    hash = "sha256-B5mWsgN/k0cDJFK+xy7+/bM41k0WenfbwoyO7U/IVso=";
-   };
- 
-   outputs = [
+@lucperkins is there a reason you didn't use [the merge bot](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot)?
