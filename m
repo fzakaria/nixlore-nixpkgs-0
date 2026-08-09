@@ -1,23 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/tests: implement X11 for nspawn; nixos/tests/firefox*: migrate to nspawn
-Date: Sun, 09 Aug 2026 02:41:40 +0000
-Message-ID: <543078.rc3742386453@nixpkgs.nixlore.dev>
-In-Reply-To: <543078.rc3738050025@nixpkgs.nixlore.dev>
-References: <543078@nixpkgs.nixlore.dev> <543078.rc3738050025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latexml-oxide: init at 0.7.6
+Date: Sun, 09 Aug 2026 11:10:59 +0000
+Message-ID: <543239.c5231199569@nixpkgs.nixlore.dev>
+In-Reply-To: <543239@nixpkgs.nixlore.dev>
+References: <543239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#discussion_r3742386453
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543239#issuecomment-5231199569
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/common/x11.nix b/nixos/tests/common/x11.nix
-> @@ -1,19 +1,44 @@
-> -{ lib, ... }:
-> +{ config, lib, ... }:
->  
-> +let
-> +  isHeadless = config.boot.isNspawnContainer;
-
-(Sorry, I stil haven't looked at the diff.) I agree that being able to run the tests and actually *see* what's going on is important enough that it should block this PR.
+Good that this wasn't merged: while updating to 0.7.5 I noticed cargo would rebuild the binaries several times. I patched that out and reported the issue upstream. The build is now 3-4 times faster. Also, I tweaked the prepatch phase to avoid hardcoding the subcrate versions so that updates are smoother until the issues are handled upstream.
