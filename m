@@ -1,15 +1,17 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave, brave-origin: 1.93.129 -> 1.93.132
-Date: Sun, 09 Aug 2026 03:48:25 +0000
-Message-ID: <549715.c5229633767@nixpkgs.nixlore.dev>
-In-Reply-To: <549715@nixpkgs.nixlore.dev>
-References: <549715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-wanxiang: 16.3.2 -> 17.2.2
+Date: Sun, 09 Aug 2026 06:13:22 +0000
+Message-ID: <549674.r4890664015@nixpkgs.nixlore.dev>
+In-Reply-To: <549674@nixpkgs.nixlore.dev>
+References: <549674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549715#issuecomment-5229633767
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549674#pullrequestreview-4890664015
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NOTE: 1.93.134 is now out: https://community.brave.app/t/release-channel-1-93-134/656706
+Approved.
+
+Reviewed-by: rc-zb <rc-zb@users.noreply.github.com>
