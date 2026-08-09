@@ -1,41 +1,63 @@
-From: "TheRealGramdalf" <gramdalftech@gmail.com>
+From: "AiroPi" <AiroPi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/paperless: explicitly set group membership in paperless-manage
-Date: Sun, 09 Aug 2026 22:29:10 +0000
-Message-ID: <550923.patch.c4d23b053a99@nixpkgs.nixlore.dev>
-In-Reply-To: <550923@nixpkgs.nixlore.dev>
-References: <550923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] whatsapp-for-mac: 2.26.19.17 -> 2.26.31.27
+Date: Sun, 09 Aug 2026 22:31:01 +0000
+Message-ID: <550924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550923/commits/c4d23b053a99fb86286771c98c44d196717d2d82
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550924
+X-GitHub-Login: AiroPi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `cfg.user` is not default, there is no guarantee that `cfg.user` is a
-member of `config.services.redis.servers.paperless.group`. In this case,
-calls such as `paperless-manage document_renamer` would fail with
-```
-redis.exceptions.ConnectionError: Error 13 connecting to /run/redis-paperless/redis.sock. Permission denied.
-```
-The call to `sudo` in `paperless-manage` now explicitly sets group
-membership to include both `cfg.group` and `config.services.redis.servers.paperless.group`.
----
- nixos/modules/services/misc/paperless.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index d2a3070d0059..9f292b1f76ea 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -70,7 +70,9 @@ let
-     if [[ "$USER" != ${cfg.user} ]]; then
-       ${
-         if config.security.sudo.enable then
--          "sudo='exec ${config.security.wrapperDir}/sudo -u ${cfg.user} -E'"
-+          "sudo='exec ${config.security.wrapperDir}/sudo -u ${cfg.user} -g ${cfg.group} ${
-+            lib.optionalString enableRedis " -g " + redisServer.group
-+          } -E'"
-         else
-           ">&2 echo 'Aborting, paperless-manage must be run as user `${cfg.user}`!'; exit 2"
-       }
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+This supersede #541906.
+
+I have tested it on MacOS, Whatsapp.app works fine.
+I've ran nixpkgs-review (got an error because of #550879 but otherwise everything was successful).
+
+Commands used:
+```
+nix-update whatsapp-for-mac --use-update-script --review --build
+open ./result/Applications/WhatsApp.app
+```
+The current version is not usable anymore because Whatsapp consider it too old.
+
+https://github.com/user-attachments/assets/8772a026-4a44-4ece-89b9-2d0bb74a8db1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550924
+base-commit: 8299a4695c3ec368bcea029e56a109b988ae8200
