@@ -1,15 +1,17 @@
-From: "ekhh" <ekhh@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mullvad: auto_connect fails due to missing $MULLVAD_RESOURCE_DIR
-Date: Sun, 09 Aug 2026 14:36:31 +0000
-Message-ID: <533367.c5232059609@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 14:41:38 +0000
+Message-ID: <533367.c5232080821@nixpkgs.nixlore.dev>
 In-Reply-To: <533367@nixpkgs.nixlore.dev>
 References: <533367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533367#issuecomment-5232059609
-X-GitHub-Login: ekhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533367#issuecomment-5232080821
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did find [this](https://github.com/AtaraxiaSjel/nixpkgs/blob/1b3361b71c4600cf057bdb027ceec00ef409f3e7/pkgs/applications/networking/mullvad-vpn/default.nix#L83), which appears to be absent in the latest build.
+Yes. That's the old build which is no longer used. `mullvad-vpn` does not have `bin/mullvad-daemon`.
+
+I've been having a minor issue that might have the same cause as this one. I will investigate the build and see how we can bundle the relay files with the daemon and not the GUI.
