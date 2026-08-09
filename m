@@ -1,17 +1,29 @@
-From: "tallesCoelho" <tallesCoelho@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kid3: add tallesCoelho as maintainer
-Date: Sun, 09 Aug 2026 14:37:12 +0000
-Message-ID: <549234.r4891625704@nixpkgs.nixlore.dev>
-In-Reply-To: <549234@nixpkgs.nixlore.dev>
-References: <549234@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_bottles-unwrapped:_64.1_=E2=88=92>_65.4?=
+Date: Sun, 09 Aug 2026 14:43:21 +0000
+Message-ID: <549270.c5232087679@nixpkgs.nixlore.dev>
+In-Reply-To: <549270@nixpkgs.nixlore.dev>
+References: <549270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549234#pullrequestreview-4891625704
-X-GitHub-Login: tallesCoelho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549270#issuecomment-5232087679
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: tallesCoelho <tallesCoelho@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549270`
+Commit: `825811dccd80017cca025aff6123b2a4793f6726`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- bottles
+- bottles-unwrapped
+- fvs2
