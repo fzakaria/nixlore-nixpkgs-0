@@ -1,15 +1,16 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains.dataspell: 2026.1.2 -> 2026.1.3
-Date: Sun, 09 Aug 2026 04:19:51 +0000
-Message-ID: <548005.merged.1786249191@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 04:20:16 +0000
+Message-ID: <548005.c5229735469@nixpkgs.nixlore.dev>
 In-Reply-To: <548005@nixpkgs.nixlore.dev>
 References: <548005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548005
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548005#issuecomment-5229735469
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1da761bb8e6cb539038fc435f21db34c92a3e11.
+Successfully created backport PR for `release-26.05`:
+- #550695
