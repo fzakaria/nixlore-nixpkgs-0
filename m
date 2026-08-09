@@ -1,15 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: fix riscv build
-Date: Sun, 09 Aug 2026 10:58:17 +0000
-Message-ID: <550473.reopened.1786273097@nixpkgs.nixlore.dev>
-In-Reply-To: <550473@nixpkgs.nixlore.dev>
-References: <550473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "emacsPackages.wat-mode: switch to `nix-update-script`"
+Date: Sun, 09 Aug 2026 10:58:51 +0000
+Message-ID: <550498.r4891182203@nixpkgs.nixlore.dev>
+In-Reply-To: <550498@nixpkgs.nixlore.dev>
+References: <550498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550473
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550498#pullrequestreview-4891182203
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+I prefer using in-house solutions when possible.
+Given that the bug informally reported here was solved, LGTM.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
