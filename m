@@ -1,19 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libation: 13.7.5 -> 13.7.7
-Date: Sun, 09 Aug 2026 20:57:16 +0000
-Message-ID: <550882.r4892539040@nixpkgs.nixlore.dev>
-In-Reply-To: <550882@nixpkgs.nixlore.dev>
-References: <550882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nccl4py: 0.3.0 -> 0.3.1
+Date: Sun, 09 Aug 2026 20:58:35 +0000
+Message-ID: <550855.merged.1786309115@nixpkgs.nixlore.dev>
+In-Reply-To: <550855@nixpkgs.nixlore.dev>
+References: <550855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550882#pullrequestreview-4892539040
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550855
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: tebriel <tebriel@users.noreply.github.com>
+Merged into master as adc01019ddd7322e3a612e56dd67a112ab34da87.
