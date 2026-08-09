@@ -1,35 +1,24 @@
-From: "argothiel" <13932353+argothiel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/installer: add hyperv_keyboard to minimal ISO initrd
-Date: Sun, 09 Aug 2026 18:21:12 +0000
-Message-ID: <550866.patch.9e0d30495a9c@nixpkgs.nixlore.dev>
-In-Reply-To: <550866@nixpkgs.nixlore.dev>
-References: <550866@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [Backport release-26.05] gnome: 50.3 -> 50.4
+Date: Sun, 09 Aug 2026 18:24:01 +0000
+Message-ID: <550867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550866/commits/9e0d30495a9ccc2983d3f7b5c433fcf24639407a
-X-GitHub-Login: argothiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550867
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the system load fails, the emergency shell starts and the keyboard
-support is needed. Thus, add the keyboard support for Hyper-V, to
-support such a scenario.
----
- nixos/modules/installer/cd-dvd/installation-cd-minimal.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #550562.
 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix b/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
-index 8f019d3d80ac..c7b238b7d127 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
-@@ -17,5 +17,9 @@
- 
-   fonts.fontconfig.enable = lib.mkOverride 500 false;
- 
-+  # keyboard support is required at the initrd level for the emergency shell,
-+  # in case of a system load failure
-+  boot.initrd.availableKernelModules = [ "hyperv_keyboard" ];
-+
-   isoImage.edition = lib.mkOverride 500 "minimal";
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550867
+base-commit: bbcbdb407fb281d14e0f04e343d768cf1f2adbdd
