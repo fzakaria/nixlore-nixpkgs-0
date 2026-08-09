@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ababove20-jpg" <ababove20-jpg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `linuxPackages_latest.drbd`
-Date: Tue, 04 Aug 2026 18:44:27 +0000
-Message-ID: <493749.closed.1785869067@nixpkgs.nixlore.dev>
-In-Reply-To: <493749@nixpkgs.nixlore.dev>
-References: <493749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naja: 0.4.0 -> 0.4.1
+Date: Sun, 09 Aug 2026 06:42:30 +0000
+Message-ID: <493571.r4890704913@nixpkgs.nixlore.dev>
+In-Reply-To: <493571@nixpkgs.nixlore.dev>
+References: <493571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493749
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493571#pullrequestreview-4890704913
+X-GitHub-Login: ababove20-jpg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ababove20-jpg <ababove20-jpg@users.noreply.github.com>
