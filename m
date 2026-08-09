@@ -1,27 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] qt6: fix cross for most modules
-Date: Sun, 09 Aug 2026 12:38:03 +0000
-Message-ID: <550761.rc3743812008@nixpkgs.nixlore.dev>
-In-Reply-To: <550761.patch.43c65832c9ac@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev> <550761.patch.43c65832c9ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "n8n: 2.32.6 -> 2.33.7"
+Date: Sun, 09 Aug 2026 12:38:09 +0000
+Message-ID: <550745.c5231560590@nixpkgs.nixlore.dev>
+In-Reply-To: <550745@nixpkgs.nixlore.dev>
+References: <550745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743812008
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550745#issuecomment-5231560590
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtremoteobjects.nix b/pkgs/development/libraries/qt-6/modules/qtremoteobjects.nix
-> @@ -10,4 +13,13 @@ qtModule {
-> [...]
-> +
-> +  # Conditional is required to prevent infinite recursion during a cross build
-> +  cmakeFlags =
-> +    lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-> +      "-DQt6RemoteObjectsTools_DIR=${pkgsBuildBuild.qt6.qtremoteobjects}/lib/cmake/Qt6RemoteObjectsTools"
-> +    ]
-> +    ++ [
-> +      "-DQt6QuickTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QuickTools"
+## `nixpkgs-review` result
 
-Same here regarding formatting.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550745 --package n8n.passthru.tests`
+Commit: `8704b408d760807b5bf5efd5f238240d02ba1921`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- n8n.passthru.tests
