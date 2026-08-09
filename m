@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lnk3" <lnk3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] home-assistant-custom-components.homematicip_local: 2.8.3 -> 2.9.0
-Date: Sun, 09 Aug 2026 20:25:14 +0000
-Message-ID: <550874.merged.1786307114@nixpkgs.nixlore.dev>
-In-Reply-To: <550874@nixpkgs.nixlore.dev>
-References: <550874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chaptarr: init at 0.9.925
+Date: Sun, 09 Aug 2026 20:26:30 +0000
+Message-ID: <550891.c5233682103@nixpkgs.nixlore.dev>
+In-Reply-To: <550891@nixpkgs.nixlore.dev>
+References: <550891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550874
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550891#issuecomment-5233682103
+X-GitHub-Login: lnk3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f34fda029c42bd208f9e6c25b37495610c7ea0c3.
+I also added a #550892 for m4b-tool, which is a runtime dependency.
+Tomorrow I'll do nixos/services/chaptarr and add the runtime dependency in the module instead of in `chaptarr/package.nix`, is this ok?
