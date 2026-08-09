@@ -1,53 +1,97 @@
-From: "3mp3ri0r" <3mp3ri0r@users.noreply.github.com>
+From: "Christoforus Surjoputro" <christoforus@xendit.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spec-kit: 0.0.90 -> 0.16.1
-Date: Sun, 09 Aug 2026 07:05:05 +0000
-Message-ID: <550706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spec-kit: 0.0.90 -> 0.16.1
+Date: Sun, 09 Aug 2026 07:05:06 +0000
+Message-ID: <550706.patch.9b16b224f618@nixpkgs.nixlore.dev>
+In-Reply-To: <550706@nixpkgs.nixlore.dev>
+References: <550706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550706/commits/9b16b224f618072ec868b41ce45c007bfbdd7fc7
 X-GitHub-Login: 3mp3ri0r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade version from v0.090 to 0.16.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-## Test Result
-
-https://github.com/user-attachments/assets/b0ab5dee-a0f8-4882-99d8-a8b1d794b5bd
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550706
-base-commit: bd36a8f00974b25290a06eade1b39cdadd907ae6
+ maintainers/maintainer-list.nix      |  6 ++++++
+ pkgs/by-name/sp/spec-kit/package.nix | 31 +++++++++++++++-------------
+ 2 files changed, 23 insertions(+), 14 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3df1f85c9829..3b904faef1c5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -63,6 +63,12 @@
+ {
+   # keep-sorted start case=no numeric=no block=yes
+ 
++  "3mp3ri0r" = {
++    email = "christoforus@xendit.co";
++    github = "3mp3ri0r";
++    githubId = 3140815;
++    name = "Christoforus Surjoputro";
++  };
+   _0b11stan = {
+     name = "Tristan Auvinet Pinaudeau";
+     email = "tristan@tic.sh";
+diff --git a/pkgs/by-name/sp/spec-kit/package.nix b/pkgs/by-name/sp/spec-kit/package.nix
+index 1c3d33667716..3005c3a5429a 100644
+--- a/pkgs/by-name/sp/spec-kit/package.nix
++++ b/pkgs/by-name/sp/spec-kit/package.nix
+@@ -7,13 +7,13 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "spec-kit";
+-  version = "0.0.90";
++  version = "0.16.1";
+ 
+   src = fetchFromGitHub {
+     owner = "github";
+     repo = "spec-kit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ulAii6//DT9uqLxYk6qmX6dwWWjhuARbBmjH5u1YGGM=";
++    hash = "sha256-Js/yEO63OG4rZ32Vm5qGDOFlVnitxqr/NIIQS6kwdRs=";
+   };
+ 
+   pyproject = true;
+@@ -22,17 +22,17 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     hatchling
+   ];
+ 
+-  dependencies =
+-    with python3Packages;
+-    [
+-      typer
+-      rich
+-      httpx
+-      platformdirs
+-      readchar
+-      truststore
+-    ]
+-    ++ httpx.optional-dependencies.socks;
++  dependencies = with python3Packages; [
++    click
++    json5
++    packaging
++    pathspec
++    platformdirs
++    pyyaml
++    readchar
++    rich
++    typer
++  ];
+ 
+   pythonImportsCheck = [
+     "specify_cli"
+@@ -45,7 +45,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     homepage = "https://github.com/github/spec-kit";
+     changelog = "https://github.com/github/spec-kit/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ luochen1990 ];
++    maintainers = [
++      lib.maintainers.luochen1990
++      lib.maintainers."3mp3ri0r"
++    ];
+     mainProgram = "specify";
+   };
+ })
