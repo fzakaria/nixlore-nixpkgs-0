@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.aiomysql: cleanup, fix
-Date: Sat, 08 Aug 2026 23:59:32 +0000
-Message-ID: <550649.rc3742018240@nixpkgs.nixlore.dev>
-In-Reply-To: <550649.patch.420dfdd437ee@nixpkgs.nixlore.dev>
-References: <550649@nixpkgs.nixlore.dev> <550649.patch.420dfdd437ee@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 00:01:01 +0000
+Message-ID: <550649.rc3742020905@nixpkgs.nixlore.dev>
+In-Reply-To: <550649.rc3742018240@nixpkgs.nixlore.dev>
+References: <550649@nixpkgs.nixlore.dev> <550649.rc3742018240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550649#discussion_r3742018240
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550649#discussion_r3742020905
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 >    nativeBuildInputs = [
 
-`build-system` :D
+Good catch, I missed this one!
