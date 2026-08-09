@@ -1,17 +1,29 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 2.32.6 -> 2.33.7
-Date: Sun, 09 Aug 2026 11:17:13 +0000
-Message-ID: <550691.c5231223882@nixpkgs.nixlore.dev>
-In-Reply-To: <550691@nixpkgs.nixlore.dev>
-References: <550691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nccl4py: add support for `cudaPackages.nccl-ep`
+Date: Sun, 09 Aug 2026 11:19:16 +0000
+Message-ID: <550732.c5231232700@nixpkgs.nixlore.dev>
+In-Reply-To: <550732@nixpkgs.nixlore.dev>
+References: <550732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550691#issuecomment-5231223882
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550732#issuecomment-5231232700
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS test is failing, I think we should revert it until we fix it: https://github.com/NixOS/nixpkgs/pull/550745
+## `nixpkgs-review` result
 
-I don't have capacity to look into the cause and fix it at the moment
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550732 --extra-nixpkgs-config '{ cudaSupport = true; allowBroken = true; allowUnfree = true; }'`
+Commit: `ded227d63bf94b0ea7b4bc0f344d38c1a16eed9f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.nccl4py
+- python314Packages.nccl4py
+- tests.config-nix-unit
