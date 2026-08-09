@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cocom: 1.1.3 -> 1.2.0
-Date: Sun, 09 Aug 2026 15:02:46 +0000
-Message-ID: <550816.patch.f45d236b9fb9@nixpkgs.nixlore.dev>
-In-Reply-To: <550816@nixpkgs.nixlore.dev>
-References: <550816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termsonic: 0-unstable-2025-01-07 -> 0-unstable-2026-08-07
+Date: Sun, 09 Aug 2026 15:04:03 +0000
+Message-ID: <550796.c5232176725@nixpkgs.nixlore.dev>
+In-Reply-To: <550796@nixpkgs.nixlore.dev>
+References: <550796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550816/commits/f45d236b9fb921e92c4cc870d09e69e860d44f98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550796#issuecomment-5232176725
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cocom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cocom/package.nix b/pkgs/by-name/co/cocom/package.nix
-index abc57881b8dd..850c1de45cb2 100644
---- a/pkgs/by-name/co/cocom/package.nix
-+++ b/pkgs/by-name/co/cocom/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cocom";
--  version = "1.1.3";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "LamdaLamdaLamda";
-     repo = "cocom";
-     rev = "v${finalAttrs.version}";
--    sha256 = "0sl4ivn95sr5pgw2z877gmhyfc4mk9xr457i5g2i4wqnf2jmy14j";
-+    sha256 = "sha256-cupe6O/b1aXpve84sv8pW7hrJKMUfWcieM6LwsoRj5o=";
-   };
- 
--  cargoHash = "sha256-kfseD0dYNC1IFAamLJee7LozGppE2mZgBMCUHJC0dP4=";
-+  cargoHash = "sha256-ekgdz95JdWYBUU3pRoCFT7QuagXHEjl5rLoW8CrLVdw=";
- 
-   # Tests require network access
-   doCheck = false;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 550796`
+Commit: [`95108f53239d65729af023f5ed556047cb87b9b5`](https://github.com/NixOS/nixpkgs/commit/95108f53239d65729af023f5ed556047cb87b9b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/95108f53239d65729af023f5ed556047cb87b9b5..pull/550796/head))
+Merge: [`bc5d4473630cfe4b37f7d29fe665dd7e0ec392d2`](https://github.com/NixOS/nixpkgs/commit/bc5d4473630cfe4b37f7d29fe665dd7e0ec392d2)
+
+Triggered by @mksafavi (50653293)
+Logs: https://github.com/mksafavi/nixpkgs-review-gha/actions/runs/31319743570/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- termsonic
+- tests.config-nix-unit
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- termsonic
+- tests.config-nix-unit
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- tests.config-nix-unit
