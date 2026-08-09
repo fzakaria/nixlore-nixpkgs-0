@@ -1,15 +1,24 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ao3downloader: remove explicit pythonImportsCheckHook
-Date: Sun, 09 Aug 2026 12:29:56 +0000
-Message-ID: <550739.c5231527606@nixpkgs.nixlore.dev>
-In-Reply-To: <550739@nixpkgs.nixlore.dev>
-References: <550739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] qt6: fix cross for most modules
+Date: Sun, 09 Aug 2026 12:30:12 +0000
+Message-ID: <550761.rc3743788788@nixpkgs.nixlore.dev>
+In-Reply-To: <550761.patch.621fd5f0b658@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev> <550761.patch.621fd5f0b658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550739#issuecomment-5231527606
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#discussion_r3743788788
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should've mentioned: needs https://github.com/NixOS/nixpkgs/pull/550468 .
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtgrpc.nix b/pkgs/development/libraries/qt-6/modules/qtgrpc.nix
+> @@ -17,4 +20,20 @@ qtModule {
+>      protobuf
+>      grpc
+>    ];
+> +
+> +  nativeBuildInputs = [
+> +    protobuf # for protoc executable
+
+So are we sure this is needed both in `nativeBuildInputs` and `buildInputs`? A bit surprising.
