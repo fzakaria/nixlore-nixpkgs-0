@@ -1,15 +1,29 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xz: enable structuredAttrs
-Date: Sun, 09 Aug 2026 16:42:54 +0000
-Message-ID: <548516.merged.1786293774@nixpkgs.nixlore.dev>
-In-Reply-To: <548516@nixpkgs.nixlore.dev>
-References: <548516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.etebase: 0.31.7 -> 0.31.8
+Date: Sun, 09 Aug 2026 17:16:25 +0000
+Message-ID: <548366.c5232742033@nixpkgs.nixlore.dev>
+In-Reply-To: <548366@nixpkgs.nixlore.dev>
+References: <548366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548516
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548366#issuecomment-5232742033
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as de480ef87c46dfa9018d3e931d6128ecfe0e8393.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548366`
+Commit: `71dbe92918624f0d2b75351b142e14b5dd022990`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- etesync-dav
+- python313Packages.etebase
+- python314Packages.etebase
