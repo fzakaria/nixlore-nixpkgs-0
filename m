@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tractor: 5.1.0 -> 5.2.0
-Date: Sun, 09 Aug 2026 15:05:56 +0000
-Message-ID: <550784.c5232185148@nixpkgs.nixlore.dev>
-In-Reply-To: <550784@nixpkgs.nixlore.dev>
-References: <550784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livi: 0.4.0 -> 0.5.0
+Date: Sun, 09 Aug 2026 15:06:00 +0000
+Message-ID: <550785.c5232185433@nixpkgs.nixlore.dev>
+In-Reply-To: <550785@nixpkgs.nixlore.dev>
+References: <550785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550784#issuecomment-5232185148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550785#issuecomment-5232185433
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,28 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-Command: `nixpkgs-review pr 550784`
-Commit: [`4e2456a60c7a3c9d46cdcee7b6ddd11a5ba7cc86`](https://github.com/NixOS/nixpkgs/commit/4e2456a60c7a3c9d46cdcee7b6ddd11a5ba7cc86) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e2456a60c7a3c9d46cdcee7b6ddd11a5ba7cc86..pull/550784/head))
-Merge: [`a3e95dd002134a5b362d4b160f5ce6f92f3c4101`](https://github.com/NixOS/nixpkgs/commit/a3e95dd002134a5b362d4b160f5ce6f92f3c4101)
+Command: `nixpkgs-review pr 550785`
+Commit: [`9072ca1a4ab1a2d46ed8cfcf3b6630930426768d`](https://github.com/NixOS/nixpkgs/commit/9072ca1a4ab1a2d46ed8cfcf3b6630930426768d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9072ca1a4ab1a2d46ed8cfcf3b6630930426768d..pull/550785/head))
+Merge: [`03286b1c6042bb8908f088ec4410c33ac3644e09`](https://github.com/NixOS/nixpkgs/commit/03286b1c6042bb8908f088ec4410c33ac3644e09)
 
 Triggered by @mksafavi (50653293)
-Logs: https://github.com/mksafavi/nixpkgs-review-gha/actions/runs/31319777259/attempts/1
+Logs: https://github.com/mksafavi/nixpkgs-review-gha/actions/runs/31319764587/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 3 packages built:
+:white_check_mark: 2 packages built:
 
-- carburetor
+- livi
 - tests.config-nix-unit
-- tractor
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 3 packages built:
+:white_check_mark: 2 packages built:
 
-- carburetor
+- livi
 - tests.config-nix-unit
-- tractor
 
 ---
 ### `x86_64-darwin`
