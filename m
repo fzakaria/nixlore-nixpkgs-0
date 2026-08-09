@@ -1,23 +1,41 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/services.ente Configure virtual host for albums instead of alias
-Date: Sat, 08 Aug 2026 22:47:25 +0000
-Message-ID: <545460.c5228564058@nixpkgs.nixlore.dev>
-In-Reply-To: <545460@nixpkgs.nixlore.dev>
-References: <545460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonplus: 0.5.21 -> 0.6.5
+Date: Sun, 09 Aug 2026 00:09:08 +0000
+Message-ID: <545245.r4890141554@nixpkgs.nixlore.dev>
+In-Reply-To: <545245@nixpkgs.nixlore.dev>
+References: <545245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545460#issuecomment-5228564058
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545245#pullrequestreview-4890141554
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have not tried and do not know where to find the "join album" button, however sharing was broken and now works on phone, Mac, and web for me
-> 
-> If you can tell me how to replicate the join album problem, I can try?
+Approved.
 
-I think it happens when someone is explicitly invited to an album via a link? I just found it while grepping for `ente.com` strings in the ente-web package output, not by testing it on a live instance. This definitely needs to be replaced though since the builder clearly sends sensitive data (the jwt token) in the query params and it would not be good if it was sent to ente.com.
+## :white_check_mark: `nixpkgs-review` result for [#545245](https://github.com/NixOS/nixpkgs/pull/545245)
 
-Just checked when they added that and it seems to be [a change from 3 months ago](https://github.com/ente/ente/commit/7013b4193d55c6fdca4874d0634817047bfdbce1), so definitely after I had originally added those URLs. Basically the fix is just to add `"https://photos.ente.com"` as a pattern here (which seems to be the new url for the old `web.ente.io`)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-https://github.com/NixOS/nixpkgs/blob/fe6deff5fad4a42d0e08d2bab3f2d6c7c88f3fe5/pkgs/by-name/en/ente-web/package.nix#L87
+Command: `nixpkgs-review pr 545245`
+Commit: [`dda335e4f4a8a4cbbbb349bff293fd74144b7bfb`](https://github.com/NixOS/nixpkgs/commit/dda335e4f4a8a4cbbbb349bff293fd74144b7bfb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dda335e4f4a8a4cbbbb349bff293fd74144b7bfb..pull/545245/head))
+Merge: [`6e2469277a3ef62c0c82bdc8c1634d022b337128`](https://github.com/NixOS/nixpkgs/commit/6e2469277a3ef62c0c82bdc8c1634d022b337128)
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/31263205405/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protonplus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protonplus
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
