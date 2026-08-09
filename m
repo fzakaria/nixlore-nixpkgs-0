@@ -1,59 +1,49 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.unicodedata2: modernize and migrate to pyproject
-Date: Sun, 09 Aug 2026 03:02:23 +0000
-Message-ID: <550679.patch.098cb007988a@nixpkgs.nixlore.dev>
-In-Reply-To: <550679@nixpkgs.nixlore.dev>
-References: <550679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.diffimg: migrate to pyproject
+Date: Sun, 09 Aug 2026 03:11:02 +0000
+Message-ID: <550680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550679/commits/098cb007988a7f8997c9f4c923a1cd19f0b22147
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550680
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ddc2a75716e6d70da10aca91771f2dd66057cf5c)
----
- .../python-modules/unicodedata2/default.nix         | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/unicodedata2/default.nix b/pkgs/development/python-modules/unicodedata2/default.nix
-index d4a809922cab..cdff4b2fc877 100644
---- a/pkgs/development/python-modules/unicodedata2/default.nix
-+++ b/pkgs/development/python-modules/unicodedata2/default.nix
-@@ -3,18 +3,21 @@
-   buildPythonPackage,
-   fetchPypi,
-   pytestCheckHook,
-+  setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "unicodedata2";
-   version = "17.0.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
--    inherit version pname;
-+    inherit (finalAttrs) version pname;
-     sha256 = "sha256-15lD0VP19r++P1Wl7GEZhRhL2jf87bPsx1Mi2CrmrTs=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "unicodedata2" ];
-@@ -22,8 +25,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Backport and updates for the unicodedata module";
-     homepage = "https://github.com/mikekap/unicodedata2";
--    changelog = "https://github.com/fonttools/unicodedata2/releases/tag/${version}";
-+    changelog = "https://github.com/fonttools/unicodedata2/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ sternenseemann ];
-   };
--}
-+})
+- https://github.com/NixOS/nixpkgs/issues/515974
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550680
+base-commit: 47fdabb7d8394802b5ea937cc2e5dddcc636229c
