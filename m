@@ -1,30 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skills: 1.5.21 -> 1.5.22
-Date: Sun, 09 Aug 2026 14:20:01 +0000
-Message-ID: <550665.c5231986805@nixpkgs.nixlore.dev>
-In-Reply-To: <550665@nixpkgs.nixlore.dev>
-References: <550665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] eilmeldung: init at 1.7.2
+Date: Sun, 09 Aug 2026 14:23:19 +0000
+Message-ID: <550571.rc3744103130@nixpkgs.nixlore.dev>
+In-Reply-To: <550571.patch.d241d4632b68@nixpkgs.nixlore.dev>
+References: <550571@nixpkgs.nixlore.dev> <550571.patch.d241d4632b68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550665#issuecomment-5231986805
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550571#discussion_r3744103130
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjheng wants to merge this PR.
+> diff --git a/pkgs/by-name/ei/eilmeldung/package.nix b/pkgs/by-name/ei/eilmeldung/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    sqlite
+> +  ];
+> +
+> +  BINDGEN_EXTRA_CLANG_ARGS = lib.concatStringsSep " " [
+> +    "-I${glib.dev}/include/glib-2.0"
+> +    "-I${glib.out}/lib/glib-2.0/include/"
+> +  ];
+> +
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
+```suggestion
+  passthru.updateScript = nix-update-script { }
+```
+Autoupdater. A bot will open a PR if there are new version and if it was able to build and test successfully. You'll just need to review it following its instructions.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Just don't forget to add nix-update-script as an input
