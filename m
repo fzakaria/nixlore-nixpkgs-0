@@ -1,12 +1,12 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] siyuan: 3.7.1 -> 3.7.3
-Date: Sun, 09 Aug 2026 12:57:18 +0000
-Message-ID: <548954.r4891424833@nixpkgs.nixlore.dev>
-In-Reply-To: <548954@nixpkgs.nixlore.dev>
-References: <548954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.nokogiri: 1.18.10 -> 1.19.4
+Date: Sun, 09 Aug 2026 13:02:00 +0000
+Message-ID: <548920.r4891433835@nixpkgs.nixlore.dev>
+In-Reply-To: <548920@nixpkgs.nixlore.dev>
+References: <548920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548954#pullrequestreview-4891424833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548920#pullrequestreview-4891433835
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,97 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good.
+Looks fine.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 548954`
-Commit: `de795435c35029ea3d2ee9999ca40e7193a9c765`
+Command: `nixpkgs-review pr 548920`
+Commit: `24c090e8a8a832c88504b225a89ee05e630b1aab`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 78 packages built:
 
-- siyuan
+- rubyPackages.actioncable (rubyPackages_3_4.actioncable)
+- rubyPackages.actionmailbox (rubyPackages_3_4.actionmailbox)
+- rubyPackages.actionmailer (rubyPackages_3_4.actionmailer)
+- rubyPackages.actionpack (rubyPackages_3_4.actionpack)
+- rubyPackages.actiontext (rubyPackages_3_4.actiontext)
+- rubyPackages.actionview (rubyPackages_3_4.actionview)
+- rubyPackages.activestorage (rubyPackages_3_4.activestorage)
+- rubyPackages.cocoapods-coverage (rubyPackages_3_4.cocoapods-coverage)
+- rubyPackages.github-pages (rubyPackages_3_4.github-pages)
+- rubyPackages.html-pipeline (rubyPackages_3_4.html-pipeline)
+- rubyPackages.indieweb-endpoints (rubyPackages_3_4.indieweb-endpoints)
+- rubyPackages.jbuilder (rubyPackages_3_4.jbuilder)
+- rubyPackages.jekyll-mentions (rubyPackages_3_4.jekyll-mentions)
+- rubyPackages.jekyll-spaceship (rubyPackages_3_4.jekyll-spaceship)
+- rubyPackages.jekyll-webmention_io (rubyPackages_3_4.jekyll-webmention_io)
+- rubyPackages.jemoji (rubyPackages_3_4.jemoji)
+- rubyPackages.loofah (rubyPackages_3_4.loofah)
+- rubyPackages.nokogiri (rubyPackages_3_4.nokogiri)
+- rubyPackages.rails (rubyPackages_3_4.rails)
+- rubyPackages.rails-dom-testing (rubyPackages_3_4.rails-dom-testing)
+- rubyPackages.rails-html-sanitizer (rubyPackages_3_4.rails-html-sanitizer)
+- rubyPackages.railties (rubyPackages_3_4.railties)
+- rubyPackages.reverse_markdown (rubyPackages_3_4.reverse_markdown)
+- rubyPackages.slather (rubyPackages_3_4.slather)
+- solargraph (rubyPackages.solargraph)
+- rubyPackages.webmention (rubyPackages_3_4.webmention)
+- rubyPackages_3_3.actioncable
+- rubyPackages_3_3.actionmailbox
+- rubyPackages_3_3.actionmailer
+- rubyPackages_3_3.actionpack
+- rubyPackages_3_3.actiontext
+- rubyPackages_3_3.actionview
+- rubyPackages_3_3.activestorage
+- rubyPackages_3_3.cocoapods-coverage
+- rubyPackages_3_3.github-pages
+- rubyPackages_3_3.html-pipeline
+- rubyPackages_3_3.indieweb-endpoints
+- rubyPackages_3_3.jbuilder
+- rubyPackages_3_3.jekyll-mentions
+- rubyPackages_3_3.jekyll-spaceship
+- rubyPackages_3_3.jekyll-webmention_io
+- rubyPackages_3_3.jemoji
+- rubyPackages_3_3.loofah
+- rubyPackages_3_3.nokogiri
+- rubyPackages_3_3.rails
+- rubyPackages_3_3.rails-dom-testing
+- rubyPackages_3_3.rails-html-sanitizer
+- rubyPackages_3_3.railties
+- rubyPackages_3_3.reverse_markdown
+- rubyPackages_3_3.slather
+- rubyPackages_3_3.solargraph
+- rubyPackages_3_3.webmention
+- rubyPackages_4_0.actioncable
+- rubyPackages_4_0.actionmailbox
+- rubyPackages_4_0.actionmailer
+- rubyPackages_4_0.actionpack
+- rubyPackages_4_0.actiontext
+- rubyPackages_4_0.actionview
+- rubyPackages_4_0.activestorage
+- rubyPackages_4_0.cocoapods-coverage
+- rubyPackages_4_0.github-pages
+- rubyPackages_4_0.html-pipeline
+- rubyPackages_4_0.indieweb-endpoints
+- rubyPackages_4_0.jbuilder
+- rubyPackages_4_0.jekyll-mentions
+- rubyPackages_4_0.jekyll-spaceship
+- rubyPackages_4_0.jekyll-webmention_io
+- rubyPackages_4_0.jemoji
+- rubyPackages_4_0.loofah
+- rubyPackages_4_0.nokogiri
+- rubyPackages_4_0.rails
+- rubyPackages_4_0.rails-dom-testing
+- rubyPackages_4_0.rails-html-sanitizer
+- rubyPackages_4_0.railties
+- rubyPackages_4_0.reverse_markdown
+- rubyPackages_4_0.slather
+- rubyPackages_4_0.solargraph
+- rubyPackages_4_0.webmention
 
 Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
