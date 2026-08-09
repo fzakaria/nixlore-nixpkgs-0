@@ -1,25 +1,29 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equibop: 3.2.1 -> 3.2.2
-Date: Sun, 09 Aug 2026 04:13:46 +0000
-Message-ID: <550390.rc3742585325@nixpkgs.nixlore.dev>
-In-Reply-To: <550390.rc3740350901@nixpkgs.nixlore.dev>
-References: <550390@nixpkgs.nixlore.dev> <550390.rc3740350901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.146.0 -> 0.147.0
+Date: Sun, 09 Aug 2026 04:55:37 +0000
+Message-ID: <550443.c5229843611@nixpkgs.nixlore.dev>
+In-Reply-To: <550443@nixpkgs.nixlore.dev>
+References: <550443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550390#discussion_r3742585325
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550443#issuecomment-5229843611
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/eq/equibop/node-modules.nix b/pkgs/by-name/eq/equibop/node-modules.nix
-> @@ -50,8 +50,8 @@ stdenvNoCC.mkDerivation {
->  
->    outputHash =
->      {
-> -      x86_64-linux = "sha256-dLATw5Mb9grQnI/JTdlRdNP2JETELeqY8aXqb5dCXOA=";
-> -      aarch64-linux = "sha256-Zrk0aTHw7nrN6lKFa/ap7Hz1OJwnY4jtCLw2KWWqyJQ=";
-> +      x86_64-linux = "sha256-TKFL47b+Xh8ChlSyXdhRY+zmPAnkHJss2vNblBvOSmw=";
-> +      aarch64-linux = "sha256-TKFL47b+Xh8ChlSyXdhRY+zmPAnkHJss2vNblBvOSmw=";
+## `nixpkgs-review` result
 
-That seems quite useful, appreciate it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550443`
+Commit: `0753abf47c9efa535e3589674e19069c4bae5f9a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- codex
+- t3code
+- tests.config-nix-unit
