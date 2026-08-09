@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireplumber: replace systemd dependency with systemdLibs
-Date: Sun, 09 Aug 2026 03:25:51 +0000
-Message-ID: <550277.merged.1786245951@nixpkgs.nixlore.dev>
-In-Reply-To: <550277@nixpkgs.nixlore.dev>
-References: <550277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-arc: 0.3.0 -> 0.3.1
+Date: Sun, 09 Aug 2026 03:38:01 +0000
+Message-ID: <550346.r4890440778@nixpkgs.nixlore.dev>
+In-Reply-To: <550346@nixpkgs.nixlore.dev>
+References: <550346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550277
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550346#pullrequestreview-4890440778
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a371162bc676b692fbb67ae72c5fbca1bba86ec.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
