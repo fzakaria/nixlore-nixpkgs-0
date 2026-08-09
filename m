@@ -1,15 +1,24 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"python3Packages.cuda-tile:_fix_compilat?= =?utf-8?q?ion_error_caused_by_de=E2=80=A6?=
-Date: Sun, 09 Aug 2026 17:39:06 +0000
-Message-ID: <550854.closed.1786297146@nixpkgs.nixlore.dev>
-In-Reply-To: <550854@nixpkgs.nixlore.dev>
-References: <550854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] vala: 0.56.18 -> 0.56.19
+Date: Sun, 09 Aug 2026 17:41:51 +0000
+Message-ID: <550857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550854
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550857
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `staging-26.05`, triggered by a label in #548397.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550857
+base-commit: 7df5c7dad32403ff1f84f666077f76e530af529b
