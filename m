@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add openziti's ziti and ziti-edge-tunnel programs
-Date: Sun, 09 Aug 2026 06:46:08 +0000
-Message-ID: <453502.c5230217270@nixpkgs.nixlore.dev>
-In-Reply-To: <453502@nixpkgs.nixlore.dev>
-References: <453502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: add enableFIPS feature
+Date: Sun, 09 Aug 2026 06:46:10 +0000
+Message-ID: <453273.c5230217370@nixpkgs.nixlore.dev>
+In-Reply-To: <453273@nixpkgs.nixlore.dev>
+References: <453273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453502#issuecomment-5230217270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453273#issuecomment-5230217370
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
