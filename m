@@ -1,29 +1,24 @@
-From: "haku" <haku@users.noreply.github.com>
+From: "nolith" <nolith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/virtualisation/docker-rootless.nix: Docker fails to start in rootless mode
-Date: Sun, 09 Aug 2026 10:51:17 +0000
-Message-ID: <498639.c5231118799@nixpkgs.nixlore.dev>
-In-Reply-To: <498639@nixpkgs.nixlore.dev>
-References: <498639@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services/misc/soft-serve: service does not have permissions to execute hooks
+Date: Sun, 09 Aug 2026 12:43:59 +0000
+Message-ID: <498748.c5231582759@nixpkgs.nixlore.dev>
+In-Reply-To: <498748@nixpkgs.nixlore.dev>
+References: <498748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498639#issuecomment-5231118799
-X-GitHub-Login: haku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498748#issuecomment-5231582759
+X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i am also seeing this error;
-```
-Aug 09 10:33:43 hostname dockerd-rootless[3521211]: + exec rootlesskit --state-dir=/run/user/993/dockerd-rootless --net=slirp4netns --mtu=65520 --slirp4netns-sandbox=auto --slirp4netns-seccomp=auto --disable-host-l>
-Aug 09 10:33:43 hostname dockerd-rootless[3521211]: [rootlesskit:parent] error: failed to setup UID/GID map: failed to compute uid/gid map: No subuid ranges found for user 993 ("git")                                
-Aug 09 10:33:43 hostname systemd[3521105]: docker.service: Main process exited, code=exited, status=1/FAILURE                                                                                                          
-Aug 09 10:33:43 hostname systemd[3521105]: docker.service: Failed with result 'exit-code'.                                                                                                                             
-Aug 09 10:33:43 hostname systemd[3521105]: Failed to start Docker Application Container Engine (Rootless).                                                                                                             
-Aug 09 10:33:45 hostname systemd[3521105]: docker.service: Scheduled restart job, restart counter is at 3.                                                                                                             
-Aug 09 10:33:45 hostname systemd[3521105]: docker.service: Start request repeated too quickly.                                                                                                                         
-Aug 09 10:33:45 hostname systemd[3521105]: docker.service: Failed with result 'start-limit-hit'.                                                                                                                       
-Aug 09 10:33:45 hostname systemd[3521105]: Failed to start Docker Application Container Engine (Rootless).
-```
+That you very much @monr3d for the workaround 🙏 
 
-for me this seems to be associated with when nixos is switch to a new config, so maybe caused by something not be up/ready when docker tries to start?
-what is weirder here is am not really sure why the user `git` is trying to start a user-local docker instance at all?  it is not something it uses or have ever used.
+> [@monr3d](https://github.com/monr3d) That change looks like a reasonable fix to me as long as it is interpolated to use `stateDir`. Do you want to open up a PR with it?
+
+I'm not sure it is needed, that option is already "soft-serve" without any interpolation and using the proposed fix just works because the folder is symlinked.
+
+```
+❯ ls -l /var/lib | grep soft
+lrwxrwxrwx 1 root     root     18 Aug  9 12:38 soft-serve -> private/soft-serve
+```
