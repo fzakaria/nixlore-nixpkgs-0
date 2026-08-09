@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: newelle: unable to add MCP servers
-Date: Sun, 09 Aug 2026 16:07:34 +0000
-Message-ID: <540372.closed.1786291654@nixpkgs.nixlore.dev>
-In-Reply-To: <540372@nixpkgs.nixlore.dev>
-References: <540372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: init
+Date: Sun, 09 Aug 2026 20:32:02 +0000
+Message-ID: <540530.rc3745149411@nixpkgs.nixlore.dev>
+In-Reply-To: <540530.rc3723388548@nixpkgs.nixlore.dev>
+References: <540530@nixpkgs.nixlore.dev> <540530.rc3723388548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540372
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540530#discussion_r3745149411
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/display-managers/noctalia-greeter.nix b/nixos/modules/services/display-managers/noctalia-greeter.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +        "/var/lib/noctalia-greeter".d = {
+> +          inherit user group;
+> +          mode = "0750";
+> +        };
+> +      }
+> +      // optionalAttrs (cfg.settings != { }) {
+> +        "/var/lib/noctalia-greeter/greeter.toml"."L+" = {
+> +          argument = format.generate "greeter.toml" cfg.settings;
+
+lol no worries its mb
