@@ -1,47 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-hass-agent: 14.15.0 -> 14.15.1
-Date: Sun, 09 Aug 2026 11:15:12 +0000
-Message-ID: <550743.patch.52d739b263b9@nixpkgs.nixlore.dev>
-In-Reply-To: <550743@nixpkgs.nixlore.dev>
-References: <550743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/freeradius: decrease RestartSec to 1s
+Date: Sun, 09 Aug 2026 11:15:32 +0000
+Message-ID: <550744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550743/commits/52d739b263b9be97356ed32ce6f94088ba73e596
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550744
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-hass-agent/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+With 2s we have exactly 5 attempts in a window of 10s which means that systemd will never ratelimit this service's start requests on e.g. a broken configuration.
 
-diff --git a/pkgs/by-name/go/go-hass-agent/package.nix b/pkgs/by-name/go/go-hass-agent/package.nix
-index f39e27906e2b..cacde4501a60 100644
---- a/pkgs/by-name/go/go-hass-agent/package.nix
-+++ b/pkgs/by-name/go/go-hass-agent/package.nix
-@@ -9,20 +9,20 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "go-hass-agent";
--  version = "14.15.0";
-+  version = "14.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "joshuar";
-     repo = "go-hass-agent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5x9SNfqzUltN0bXQJ/6iMbW2TBbX2OF2MuZOzC1Wjn4=";
-+    hash = "sha256-lUn9abWF/dgh0LcxP3zDt/y1jQbWMaGk2A4WncpWVvk=";
-   };
- 
--  vendorHash = "sha256-8aEpjky5v6RlKOevphK0oetUpMvGJ5OhnRekFr3nhoE=";
-+  vendorHash = "sha256-8xhzFjyrlH6ORUjRaracR5vs9b4fUMIr5kztX+gPnNM=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-K/VrxDlE3MVDBItsx4ADkAgn3W06onfVwpBYoU3kejs=";
-+    hash = "sha256-WoQ8VTJbPNbBwPQz9tf25AcN852RIVcyamzdTruUOuQ=";
-   };
- 
-   overrideModAttrs = oldAttrs: {
+That means that the service will indefinitely try to restart itself without reasonable monitoring coverage or `systemctl --failed` noticing.
+
+Decreasing to 1s still seems fine and works around that problem.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550744
+base-commit: f88be8e13b88a9a4e8e7f85d44e82dfb036ca7b9
