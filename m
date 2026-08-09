@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profanity: fix Darwin build
-Date: Sun, 09 Aug 2026 14:04:45 +0000
-Message-ID: <544507.merged.1786284285@nixpkgs.nixlore.dev>
-In-Reply-To: <544507@nixpkgs.nixlore.dev>
-References: <544507@nixpkgs.nixlore.dev>
+Subject: Re: puma: security issues < 7.2.1
+Date: Sun, 09 Aug 2026 19:30:29 +0000
+Message-ID: <544155.closed.1786303829@nixpkgs.nixlore.dev>
+In-Reply-To: <544155@nixpkgs.nixlore.dev>
+References: <544155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544507
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544155
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14ee30e2b19711791e85ad58d9ae16951bef803e.
+Closed.
