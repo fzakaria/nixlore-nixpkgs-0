@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: clarify release note conventions
-Date: Sun, 09 Aug 2026 15:49:06 +0000
-Message-ID: <490845.merged.1786290546@nixpkgs.nixlore.dev>
+Date: Sun, 09 Aug 2026 15:49:43 +0000
+Message-ID: <490845.c5232383893@nixpkgs.nixlore.dev>
 In-Reply-To: <490845@nixpkgs.nixlore.dev>
 References: <490845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490845
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490845#issuecomment-5232383893
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d105ddcdd6ad5ce4628596fe4309ecd14702de94.
+Successfully created backport PR for `release-26.05`:
+- #550835
