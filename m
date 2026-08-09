@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] freeswitch: 1.10.12 -> 1.11.1
-Date: Sun, 09 Aug 2026 12:48:21 +0000
-Message-ID: <545048.merged.1786279701@nixpkgs.nixlore.dev>
-In-Reply-To: <545048@nixpkgs.nixlore.dev>
-References: <545048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: update the vulnerability tracking section with the security tracker
+Date: Sun, 09 Aug 2026 13:15:06 +0000
+Message-ID: <544704.r4891456305@nixpkgs.nixlore.dev>
+In-Reply-To: <544704@nixpkgs.nixlore.dev>
+References: <544704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545048
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544704#pullrequestreview-4891456305
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8a44b034db85dfde528a70c8b67ac88dfc677baf.
+Approved.
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
