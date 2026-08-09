@@ -1,48 +1,47 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.digi-xbee: migrate to pyproject
-Date: Sun, 09 Aug 2026 03:18:33 +0000
-Message-ID: <550681.patch.31ec2bbd4eff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.digi-xbee: use finalAttrs, __structuredAttrs
+Date: Sun, 09 Aug 2026 03:18:34 +0000
+Message-ID: <550681.patch.056c7d8cec3f@nixpkgs.nixlore.dev>
 In-Reply-To: <550681@nixpkgs.nixlore.dev>
 References: <550681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550681/commits/31ec2bbd4eff310589ee301df482bbbcbeeebec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550681/commits/056c7d8cec3fb9d0c004e9455673e93c69863e39
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/digi-xbee/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/digi-xbee/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/digi-xbee/default.nix b/pkgs/development/python-modules/digi-xbee/default.nix
-index e128ab588b06..9e6b32cd1116 100644
+index 9e6b32cd1116..aedf61abaeb8 100644
 --- a/pkgs/development/python-modules/digi-xbee/default.nix
 +++ b/pkgs/development/python-modules/digi-xbee/default.nix
-@@ -4,12 +4,13 @@
-   pyserial,
-   srp,
-   lib,
-+  setuptools,
+@@ -7,14 +7,16 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "digi-xbee";
    version = "1.5.0";
--  format = "setuptools";
-+  pyproject = true;
++
++  __structuredAttrs = true;
+   pyproject = true;
  
    src = fetchPypi {
      pname = "digi_xbee";
-@@ -17,7 +18,9 @@ buildPythonPackage rec {
+-    inherit version;
++    inherit (finalAttrs) version;
      hash = "sha256-amUrhHIpeRHuShD0cxb2sbbRTpJQZ9/b8otsa1Bo+bI=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     pyserial
-     srp
-   ];
+@@ -52,4 +54,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [ jefflabonte ];
+   };
+-}
++})
