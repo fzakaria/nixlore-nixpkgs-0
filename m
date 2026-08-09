@@ -1,49 +1,35 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "GearKite" <onyx-commute-quit@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/40] qt6.qtquickeffectmaker: move towards fixing cross-compilation
+Subject: [PATCH 1/2] maintainers: add GearKite
 Date: Sun, 09 Aug 2026 12:12:31 +0000
-Message-ID: <550761.patch.686c72a44609@nixpkgs.nixlore.dev>
-In-Reply-To: <550761@nixpkgs.nixlore.dev>
-References: <550761@nixpkgs.nixlore.dev>
+Message-ID: <550762.patch.e7aaf52700f0@nixpkgs.nixlore.dev>
+In-Reply-To: <550762@nixpkgs.nixlore.dev>
+References: <550762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761/commits/686c72a4460951401d3d7eeeed0ad763666a13e4
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550762/commits/e7aaf52700f0f8b9f7b44da250302077859b3118
+X-GitHub-Login: GearKite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qt-6/modules/qtquickeffectmaker.nix   | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtquickeffectmaker.nix b/pkgs/development/libraries/qt-6/modules/qtquickeffectmaker.nix
-index f71c891e5f8f..c23a4e323fae 100644
---- a/pkgs/development/libraries/qt-6/modules/qtquickeffectmaker.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtquickeffectmaker.nix
-@@ -1,7 +1,10 @@
- {
-   qtModule,
-+  lib,
-+  stdenv,
-   qtbase,
-   qtquick3d,
-+  pkgsBuildBuild,
- }:
- 
- qtModule {
-@@ -10,5 +13,15 @@ qtModule {
-     qtbase
-     qtquick3d
-   ];
-+
-+  # Still doesn't cross-compile, because it's blocked explicitly:
-+  # "Skipping the build as the condition "NOT CMAKE_CROSSCOMPILING" is not met."
-+  cmakeFlags = [
-+    "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderToolsTools"
-+    "-DQt6QuickTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QuickTools"
-+  ];
-+
-+  # Upstream explicitly skips the build when CMAKE_CROSSCOMPILING is set
-+  meta.broken = !lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform;
-   meta.mainProgram = "qqem";
- }
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ea7515f97423..4e05567e8371 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10042,6 +10042,12 @@
+     githubId = 34658064;
+     name = "Grace Dinh";
+   };
++  GearKite = {
++    email = "onyx-commute-quit@duck.com";
++    github = "GearKite";
++    githubId = 29222413;
++    name = "GearKite";
++  };
+   geekiot-hub = {
+     email = "geekiot@proton.me";
+     github = "geekiot-hub";
