@@ -1,21 +1,49 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: "blm768" <blm768@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] heroic{,-unwrapped}: 2.22.0 -> 2.22.1; gogdl: 1.2.2 -> 1.3.0; legendary-gl: 0.20.34 -> 0.21.0; heroic-unwrapped.legendary: drop
-Date: Sun, 09 Aug 2026 19:00:23 +0000
-Message-ID: <550824.r4892279014@nixpkgs.nixlore.dev>
-In-Reply-To: <550824@nixpkgs.nixlore.dev>
-References: <550824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] silverbullet: 2.9.0 -> 2.10.0
+Date: Sun, 09 Aug 2026 19:03:23 +0000
+Message-ID: <550873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550824#pullrequestreview-4892279014
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550873
+X-GitHub-Login: blm768
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This updates to 2.10.0. The backend has been rewritten from Go to Rust, so the package needed a few tweaks to account for that.
 
-Fails to build on stable because of outdated uv-build, however EGS works fine on 2.22.1 even with the current legendary-heroic. I will make a backport PR to bump Electron version and avoid EOL.
+## Things done
 
-New Proton-CachyOS variant crashes on start, but Proton-GE still works without issues.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Reviewed-by: Golbinex <Golbinex@users.noreply.github.com>
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550873
+base-commit: f69eba8b00e0aa62f85a54d9dda56b46b8426ec3
