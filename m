@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainfrog: 0.4.2 -> 0.4.3
-Date: Sun, 09 Aug 2026 15:47:47 +0000
-Message-ID: <550808.merged.1786290467@nixpkgs.nixlore.dev>
-In-Reply-To: <550808@nixpkgs.nixlore.dev>
-References: <550808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] CONTRIBUTING: clarify release note conventions
+Date: Sun, 09 Aug 2026 15:49:41 +0000
+Message-ID: <550835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550835
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ad32098cb29cb1cf9f1fb1086930acc80bce57d.
+Bot-based backport to `release-26.05`, triggered by a label in #490845.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550835
+base-commit: ba0ed0a149bbaaedf314cd35fadf746180b52502
