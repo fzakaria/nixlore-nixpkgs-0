@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilator: fix build on darwin
-Date: Sun, 09 Aug 2026 09:22:05 +0000
-Message-ID: <549809.merged.1786267325@nixpkgs.nixlore.dev>
-In-Reply-To: <549809@nixpkgs.nixlore.dev>
-References: <549809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] firefox-beta-unwrapped: 153.0b13 -> 154.0b7
+Date: Sun, 09 Aug 2026 09:29:06 +0000
+Message-ID: <549803.merged.1786267746@nixpkgs.nixlore.dev>
+In-Reply-To: <549803@nixpkgs.nixlore.dev>
+References: <549803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549809
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549803
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e8594c3a74c86a2277f6ffa2241abb34d10463f.
+Merged into release-26.05 as d2802507b0fcab4f922dcf9e339d054a72ab87bf.
