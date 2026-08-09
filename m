@@ -1,44 +1,50 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pnpmBuildHook: quote the example output for clarification
-Date: Sun, 09 Aug 2026 19:06:45 +0000
-Message-ID: <550875.patch.f4716ca6b5bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] svelte-check: to pnpmBuildHook
+Date: Sun, 09 Aug 2026 19:06:46 +0000
+Message-ID: <550875.patch.fd3bbd75723f@nixpkgs.nixlore.dev>
 In-Reply-To: <550875@nixpkgs.nixlore.dev>
 References: <550875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550875/commits/f4716ca6b5bfe84edadadbb0e0ff8b4927166782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550875/commits/fd3bbd75723f559470d08a0cdc815c5fa001d735
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The point of arrays is so that things are handled properly if
-there spaces and other things. This clarifies what the arguments
-actually are and how they are segmented
 ---
- pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/sv/svelte-check/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh b/pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh
-index f1670d726633..df16063ea599 100644
---- a/pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh
-+++ b/pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh
-@@ -17,12 +17,16 @@ pnpmBuildHook() {
-     local -a pnpmFlagsArray
-     concatTo pnpmFlagsArray pnpmFlags
+diff --git a/pkgs/by-name/sv/svelte-check/package.nix b/pkgs/by-name/sv/svelte-check/package.nix
+index 74b8de3644d4..9806cbdd312a 100644
+--- a/pkgs/by-name/sv/svelte-check/package.nix
++++ b/pkgs/by-name/sv/svelte-check/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   fetchPnpmDeps,
+   pnpmConfigHook,
++  pnpmBuildHook,
+   pnpm_10,
+   nodejs,
+   makeBinaryWrapper,
+@@ -40,18 +41,11 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     nodejs
+     pnpmConfigHook
++    pnpmBuildHook
+     pnpm
+     makeBinaryWrapper
+   ];
  
-+    # You cannot combine bash formatting operators unfortunately.
-+    local -r buildScript="${pnpmBuildScript:-build}"
-+    local -r workspacesArray=("${pnpmWorkspacesArray[@]/#/--filter=}")
-+
-     echo
-     echo "Running"
--    echo "pnpm ${pnpmFlagsArray[*]} run ${pnpmWorkspacesArray[*]/#/--filter=} ${pnpmBuildScript:-build} ${pnpmBuildFlagsArray[*]}"
-+    echo "pnpm ${pnpmFlagsArray[*]@Q} run ${workspacesArray[*]@Q} ${buildScript@Q} ${pnpmBuildFlagsArray[*]@Q}"
-     echo
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    pnpm run --filter=svelte-check... build
+-
+-    runHook postBuild
+-  '';
+-
+   installPhase = ''
+     runHook preInstall
  
--    if ! pnpm "${pnpmFlagsArray[@]}" run "${pnpmWorkspacesArray[@]/#/--filter=}" "${pnpmBuildScript:-build}" "${pnpmBuildFlagsArray[@]}"; then
-+    if ! pnpm "${pnpmFlagsArray[@]}" run "${workspacesArray[@]}" "${buildScript}" "${pnpmBuildFlagsArray[@]}"; then
-         echo
-         echo "ERROR: 'pnpm run ${pnpmBuildScript:-build}' failed"
-         echo
