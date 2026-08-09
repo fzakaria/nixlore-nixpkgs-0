@@ -1,49 +1,37 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.remi: unbreak
-Date: Sun, 09 Aug 2026 15:06:02 +0000
-Message-ID: <550818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.remi: unbreak
+Date: Sun, 09 Aug 2026 15:06:03 +0000
+Message-ID: <550818.patch.2e95fabd9388@nixpkgs.nixlore.dev>
+In-Reply-To: <550818@nixpkgs.nixlore.dev>
+References: <550818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550818/commits/2e95fabd938832d9656c48042a412cdde67a798b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fixes https://hydra.nixos.org/build/340176868
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550818
-base-commit: f677b33ef4accf019e211633a17eb71ea95f23e4
+ pkgs/development/python-modules/remi/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/remi/default.nix b/pkgs/development/python-modules/remi/default.nix
+index 329fbea46ffd..27fe9a191e75 100644
+--- a/pkgs/development/python-modules/remi/default.nix
++++ b/pkgs/development/python-modules/remi/default.nix
+@@ -31,6 +31,13 @@ buildPythonPackage rec {
+     })
+   ];
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail \
++        "'use_scm_version':{'version_scheme': 'post-release'},"\
++        "'use_scm_version':False, 'version': '${version}',"
++  '';
++
+   preCheck = ''
+     # for some reason, REMI already deal with these using try blocks, but they fail
+     substituteInPlace test/test_widget.py \
