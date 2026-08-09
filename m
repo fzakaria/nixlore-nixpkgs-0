@@ -1,15 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "tomasz-feliksik" <tomasz-feliksik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] rubyPackages.puma: 7.1.0 -> 7.2.1
-Date: Sun, 09 Aug 2026 19:51:46 +0000
-Message-ID: <550788.c5233542452@nixpkgs.nixlore.dev>
-In-Reply-To: <550788@nixpkgs.nixlore.dev>
-References: <550788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-meta: do not force allowUnfree for every package
+Date: Sun, 09 Aug 2026 19:52:13 +0000
+Message-ID: <550880.c5233544239@nixpkgs.nixlore.dev>
+In-Reply-To: <550880@nixpkgs.nixlore.dev>
+References: <550880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550788#issuecomment-5233542452
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550880#issuecomment-5233544239
+X-GitHub-Login: tomasz-feliksik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing and merging!
+@llakala ok, didn't know about that - sorry. I will create my replies manually from now on.
