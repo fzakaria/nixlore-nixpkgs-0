@@ -1,15 +1,15 @@
-From: "fmbearmf" <fmbearmf@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update widevine-cdm aarch64 version to use official aarch64 Linux binary now that Google Chrome officially supports aarch64 Linux
-Date: Sun, 09 Aug 2026 23:30:15 +0000
-Message-ID: <550933.c5234407794@nixpkgs.nixlore.dev>
-In-Reply-To: <550933@nixpkgs.nixlore.dev>
-References: <550933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] staging-nixos merge for 2026-08-09
+Date: Sun, 09 Aug 2026 23:32:50 +0000
+Message-ID: <550929.merged.1786318370@nixpkgs.nixlore.dev>
+In-Reply-To: <550929@nixpkgs.nixlore.dev>
+References: <550929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550933#issuecomment-5234407794
-X-GitHub-Login: fmbearmf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550929
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct. I'll see if I can figure out how to download it directly from Google.
+Merged into master as 74769215258c23603bf65d6ddb3e30e652de179f.
