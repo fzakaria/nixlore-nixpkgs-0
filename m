@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pydantic-ai-slim: 2.21.0 -> 2.27.0
-Date: Sun, 09 Aug 2026 20:56:48 +0000
-Message-ID: <550894.merged.1786309008@nixpkgs.nixlore.dev>
-In-Reply-To: <550894@nixpkgs.nixlore.dev>
-References: <550894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libation: 13.7.5 -> 13.7.7
+Date: Sun, 09 Aug 2026 20:57:15 +0000
+Message-ID: <550882.c5233807291@nixpkgs.nixlore.dev>
+In-Reply-To: <550882@nixpkgs.nixlore.dev>
+References: <550882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550894
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550882#issuecomment-5233807291
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b24b8f6cd022ce4eb1b1b5f37f8e5f09301e692.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550882`
+Commit: `7f70eccdf8a7ce426c61aad996214c2fda27da4e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- libation
+- tests.config-nix-unit
