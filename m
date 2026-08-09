@@ -1,50 +1,38 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wheelwizard: add desktop file icon
-Date: Sun, 09 Aug 2026 22:13:35 +0000
-Message-ID: <550919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wheelwizard: add desktop file icon
+Date: Sun, 09 Aug 2026 22:13:36 +0000
+Message-ID: <550919.patch.6fe1bd997428@nixpkgs.nixlore.dev>
+In-Reply-To: <550919@nixpkgs.nixlore.dev>
+References: <550919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550919/commits/6fe1bd997428adf76614a0aed01747cd397c7078
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add missing icon for the desktop files
-- Use upstream desktop files instead of our vendored `makeDesktopItem` one, and add the missing desktop file for the url handler. The handler is used to install mods/patches from external sources such as gamebanana
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550919
-base-commit: 265b7e2dbbdbe2e59609fa31ed8be38cdb517d13
+ pkgs/by-name/wh/wheelwizard/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/wh/wheelwizard/package.nix b/pkgs/by-name/wh/wheelwizard/package.nix
+index 4233249b2fa8..5a878be2d836 100644
+--- a/pkgs/by-name/wh/wheelwizard/package.nix
++++ b/pkgs/by-name/wh/wheelwizard/package.nix
+@@ -56,6 +56,7 @@ buildDotnetModule (finalAttrs: {
+       --prefix PATH : ${lib.makeBinPath [ finalAttrs.dotnet-runtime ]}
+ 
+     install -D $desktopItem/share/applications/* -t $out/share/applications
++    install -Dm444 Flatpak/io.github.TeamWheelWizard.WheelWizard.png $out/share/icons/hicolor/256x256/apps/io.github.TeamWheelWizard.WheelWizard.png
+ 
+     runHook postInstall
+   '';
+@@ -67,6 +68,7 @@ buildDotnetModule (finalAttrs: {
+   desktopItem = makeDesktopItem {
+     name = "wheelwizard";
+     exec = "WheelWizard";
++    icon = "io.github.TeamWheelWizard.WheelWizard";
+     comment = "WheelWizard, Retro Rewind Launcher";
+     desktopName = "Wheel Wizard";
+     categories = [ "Game" ];
