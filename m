@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hdrhistogram_c: fix pkgsStatic build
-Date: Mon, 10 Aug 2026 10:17:56 +0000
-Message-ID: <551082.closed.1786357076@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 10:17:57 +0000
+Message-ID: <551082.reopened.1786357077@nixpkgs.nixlore.dev>
 In-Reply-To: <551082@nixpkgs.nixlore.dev>
 References: <551082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
