@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.jupynvim: init at 0.4.4
-Date: Mon, 10 Aug 2026 21:05:50 +0000
-Message-ID: <550829.r4900956954@nixpkgs.nixlore.dev>
-In-Reply-To: <550829@nixpkgs.nixlore.dev>
-References: <550829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tuttieee.emacs-mcx: 0.111.1 -> 0.111.3
+Date: Mon, 10 Aug 2026 21:07:36 +0000
+Message-ID: <550767.merged.1786396056@nixpkgs.nixlore.dev>
+In-Reply-To: <550767@nixpkgs.nixlore.dev>
+References: <550767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550829#pullrequestreview-4900956954
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550767
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Merged into master as cae71bcaacf9dc919f7924d96a6ed0c9dc9a215a.
