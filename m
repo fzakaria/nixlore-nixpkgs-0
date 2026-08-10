@@ -1,23 +1,29 @@
-From: "Q00" <Q00@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ouroboros-ai: init at 0.51.1
-Date: Mon, 10 Aug 2026 15:13:23 +0000
-Message-ID: <551171.c5242191212@nixpkgs.nixlore.dev>
-In-Reply-To: <551171@nixpkgs.nixlore.dev>
-References: <551171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pqc-audit: init at 0.2.0
+Date: Mon, 10 Aug 2026 15:13:49 +0000
+Message-ID: <551165.c5242196137@nixpkgs.nixlore.dev>
+In-Reply-To: <551165@nixpkgs.nixlore.dev>
+References: <551165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551171#issuecomment-5242191212
-X-GitHub-Login: Q00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551165#issuecomment-5242196137
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the `nixpkgs-vet` failure: `__structuredAttrs = true;` is now set.
+## `nixpkgs-review` result
 
-The check was explicit about it, which I appreciated:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Attribute `pkgs.ouroboros-ai` is a new package with `__structuredAttrs` unset or set to `false`. Please enable `__structuredAttrs = true;` in pkgs/by-name/ou/ouroboros-ai/package.nix.
+Command: `nixpkgs-review pr 551165`
+Commit: `b3b9d8636025bb0eb9d0d7b6a54cf0fc191d542f`
 
-I rebuilt with the change rather than assuming it was inert. Same container as before: `nix-build` succeeds, and `$out/bin/ouroboros --version` still prints `Ouroboros version 0.51.1`.
+---
+### `x86_64-linux`
 
-Everything else in the earlier run passed. Sorry for the round trip; I had read the by-name conventions but missed this requirement for new packages.
+  :white_check_mark: 3 packages built:
+
+- pqc-scanner
+- python313Packages.pqc-audit
+- python314Packages.pqc-audit
