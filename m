@@ -1,49 +1,100 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "KristijanZic" <kristijan.zic@10x.engineering>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhs: init at 1.6.0
-Date: Mon, 10 Aug 2026 17:52:06 +0000
-Message-ID: <551218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhs: init at 1.6.0
+Date: Mon, 10 Aug 2026 17:52:07 +0000
+Message-ID: <551218.patch.28eb5a31b1ac@nixpkgs.nixlore.dev>
+In-Reply-To: <551218@nixpkgs.nixlore.dev>
+References: <551218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551218/commits/28eb5a31b1acce295ea3ed7eb95f8c280b2affa8
 X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added dhs at 1.6.0 from https://objective-see.org/products/dhs.html
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551218
-base-commit: 5db85d5283020c14691903c07e654b58ef0e1d1a
+ pkgs/by-name/dh/dhs/package.nix | 75 +++++++++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/dh/dhs/package.nix
+
+diff --git a/pkgs/by-name/dh/dhs/package.nix b/pkgs/by-name/dh/dhs/package.nix
+new file mode 100644
+index 000000000000..5aca9f8baeb1
+--- /dev/null
++++ b/pkgs/by-name/dh/dhs/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++  makeWrapper,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "dhs";
++  version = "1.6.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchzip {
++    url = "https://github.com/objective-see/DylibHijackScanner/releases/download/v${finalAttrs.version}/DHS_${finalAttrs.version}.zip";
++    hash = "sha256-/hK97BtFdwlll0+MiF9UirSGghm1Z9pPTuwFVuuyk6Q=";
++
++    stripRoot = false;
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/Applications"
++    cp -R DHS.app "$out/Applications/DHS.app"
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    mkdir -p $out/bin
++    makeWrapper $out/Applications/DHS.app/Contents/MacOS/DHS $out/bin/dhs
++  '';
++
++  dontFixup = true; # Preserve upstream's notarized app bundle and system extension signature.
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    mainProgram = "dhs";
++    description = "Dylib Hijack Scanner";
++    longDescription = ''
++      Dylib Hijack Scanner or DHS, is a simple utility that will scan
++      your computer for applications that are either susceptible to
++      dylib hijacking or have been hijacked.
++    '';
++    homepage = "https://objective-see.org/products/dhs.html";
++    downloadPage = "https://github.com/objective-see/DylibHijackScanner/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/objective-see/DylibHijackScanner/releases";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.darwin;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    identifiers = {
++      cpeParts = {
++        vendor = "objective-see";
++        product = "dhs";
++        version = finalAttrs.version;
++        target_sw = "macos";
++      };
++      purlParts = {
++        type = "github";
++        namespace = "objective-see";
++        name = "dhs";
++        version = finalAttrs.version;
++      };
++    };
++    maintainers = with lib.maintainers; [
++      KristijanZic
++    ];
++  };
++})
