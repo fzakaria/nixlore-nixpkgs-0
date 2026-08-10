@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] curl, curlFull, curlWithGnuTls: move to pkgs/by-name; curlFull: include c-ares support
-Date: Mon, 10 Aug 2026 11:17:43 +0000
-Message-ID: <550289.rc3748976324@nixpkgs.nixlore.dev>
-In-Reply-To: <550289.patch.96f201d32b4b@nixpkgs.nixlore.dev>
-References: <550289@nixpkgs.nixlore.dev> <550289.patch.96f201d32b4b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigfetch: 0.27.2 -> 0.28.0
+Date: Mon, 10 Aug 2026 11:18:51 +0000
+Message-ID: <550553.merged.1786360731@nixpkgs.nixlore.dev>
+In-Reply-To: <550553@nixpkgs.nixlore.dev>
+References: <550553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550289#discussion_r3748976324
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550553
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1893,20 +1893,20 @@ with pkgs;
-> [...]
-> +    brotliSupport = true;
-> +    http3Support = true;
->      idnSupport = true;
->      pslSupport = true;
->      zstdSupport = true;
-> -    http3Support = true;
-> -    brotliSupport = true;
-> +  };
-
-I'd take the opportunity of this PR to move this definition to `pkgs/by-name/cu/curl/package.nix`, along with other `curl*` packages defined here...
+Merged into master as 0ff5f8a91af6af3d238ec988ebea333df966a1ad.
