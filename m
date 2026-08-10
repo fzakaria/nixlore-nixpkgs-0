@@ -1,49 +1,93 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-configurations: format to pyproject, enable tests
-Date: Mon, 10 Aug 2026 03:10:59 +0000
-Message-ID: <550992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-configurations: format to pyproject, enable tests
+Date: Mon, 10 Aug 2026 03:11:00 +0000
+Message-ID: <550992.patch.fc83422a5860@nixpkgs.nixlore.dev>
+In-Reply-To: <550992@nixpkgs.nixlore.dev>
+References: <550992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550992/commits/fc83422a586070e0631714906e04c11a3a9959c3
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the license for this one was wrong again somehow. Why do BSD licenses keep getting mixed up? I'll never know.
+Also the license for this one was wrong again somehow. Why does this
+keep getting mixed up? I'll never know.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550992
-base-commit: 647d61d956775d4733e36e5b549f5a6a01565b89
+ .../django-configurations/default.nix         | 27 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-configurations/default.nix b/pkgs/development/python-modules/django-configurations/default.nix
+index 85713ee2cbd6..05afc54c5ec3 100644
+--- a/pkgs/development/python-modules/django-configurations/default.nix
++++ b/pkgs/development/python-modules/django-configurations/default.nix
+@@ -7,49 +7,56 @@
+   django,
+   django-cache-url,
+   fetchPypi,
+-  mock,
++  fetchpatch,
+   setuptools-scm,
++  unittestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "django-configurations";
+   version = "2.5.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-blCDdX4rvfm7eFBWdTa5apNRX2sXUD10ko/2KNsuDpQ=";
+   };
+ 
+-  buildInputs = [ setuptools-scm ];
++  patches = [
++    # The `DISABLE_SERVER_SIDE_CURSORS` setting is new to django 6 and without this patch test a dict-equality test fails
++    (fetchpatch {
++      name = "fix-tests.patch";
++      url = "https://github.com/jazzband/django-configurations/commit/63cac8d54eed7267e208556838499e41cb30f658.patch?full_index=1";
++      hash = "sha256-xXDl2fSF+PglDERtp4/SJ8QIoy8zLD8ly4JZoLH8Vco=";
++    })
++  ];
++
++  build-system = [ setuptools-scm ];
+ 
+-  propagatedBuildInputs = [ django ];
++  dependencies = [ django ];
+ 
+   nativeCheckInputs = [
+-    mock
+     dj-database-url
+     dj-email-url
+     dj-search-url
+     django-cache-url
++    unittestCheckHook
+   ];
+ 
+   checkPhase = ''
+     export PYTHONPATH=.:$PYTHONPATH
+     export DJANGO_SETTINGS_MODULE="tests.settings.main"
+     export DJANGO_CONFIGURATION="Test"
+-    ${django}/bin/django-admin.py test
++    $out/bin/django-cadmin test -v2
+   '';
+ 
+-  # django.core.exceptions.ImproperlyConfigured: django-configurations settings importer wasn't correctly installed
+-  doCheck = false;
+-
+   pythonImportsCheck = [ "configurations" ];
+ 
+   meta = {
+     description = "Helper for organizing Django settings";
+     mainProgram = "django-cadmin";
+     homepage = "https://django-configurations.readthedocs.io/";
+-    license = lib.licenses.bsd0;
++    license = lib.licenses.bsd3;
+     maintainers = [ ];
+   };
+ }
