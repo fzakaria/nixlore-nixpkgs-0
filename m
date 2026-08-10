@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.dscribe: fix version metadata mismatch
-Date: Mon, 10 Aug 2026 14:52:12 +0000
-Message-ID: <551156.merged.1786373532@nixpkgs.nixlore.dev>
-In-Reply-To: <551156@nixpkgs.nixlore.dev>
-References: <551156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: do not force structuredAttrs = false
+Date: Mon, 10 Aug 2026 14:53:23 +0000
+Message-ID: <551163.c5241950635@nixpkgs.nixlore.dev>
+In-Reply-To: <551163@nixpkgs.nixlore.dev>
+References: <551163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551156
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551163#issuecomment-5241950635
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af4b8a60fb6d0f2cdcc37b395d65d00c5a555ddf.
+Ah, great, nevermind then; I'll keep this commit for myself for testing on master when needed.
