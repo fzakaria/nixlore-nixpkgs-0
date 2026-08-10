@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildpack: 0.40.8 -> 0.40.9
-Date: Mon, 10 Aug 2026 22:29:47 +0000
-Message-ID: <550908.merged.1786400987@nixpkgs.nixlore.dev>
-In-Reply-To: <550908@nixpkgs.nixlore.dev>
-References: <550908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fotowall: 1.1.2 -> 1.1.3
+Date: Mon, 10 Aug 2026 22:29:48 +0000
+Message-ID: <550802.r4901442053@nixpkgs.nixlore.dev>
+In-Reply-To: <550802@nixpkgs.nixlore.dev>
+References: <550802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550802#pullrequestreview-4901442053
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 265b7e2dbbdbe2e59609fa31ed8be38cdb517d13.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
