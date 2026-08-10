@@ -1,15 +1,17 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] overused-grotesk: init at 0.5-alpha.2
-Date: Mon, 10 Aug 2026 11:30:09 +0000
-Message-ID: <548371.r4896247788@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 11:49:14 +0000
+Message-ID: <548371.r4896383935@nixpkgs.nixlore.dev>
 In-Reply-To: <548371@nixpkgs.nixlore.dev>
 References: <548371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548371#pullrequestreview-4896247788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548371#pullrequestreview-4896383935
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
