@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pulsar33550336" <Pulsar33550336@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adminneo: 5.4.1 -> 5.5.0
-Date: Sun, 09 Aug 2026 11:52:50 +0000
-Message-ID: <536348.merged.1786276370@nixpkgs.nixlore.dev>
-In-Reply-To: <536348@nixpkgs.nixlore.dev>
-References: <536348@nixpkgs.nixlore.dev>
+Subject: Re: vscodium: Unable to find pkexec or kdesudo
+Date: Mon, 10 Aug 2026 02:02:42 +0000
+Message-ID: <536508.c5235098894@nixpkgs.nixlore.dev>
+In-Reply-To: <536508@nixpkgs.nixlore.dev>
+References: <536508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536348
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536508#issuecomment-5235098894
+X-GitHub-Login: Pulsar33550336
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f085603b0dd0ad5360498bb5b2c163efd1cda0af.
+Try to run `pkexec`.
+
+On my NixOS machine, it says `pkexec must be setuid root` then exit with code 127.
