@@ -1,17 +1,15 @@
-From: "ZariTen" <ZariTen@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: init
-Date: Mon, 10 Aug 2026 02:33:24 +0000
-Message-ID: <540530.r4893331611@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 15:30:14 +0000
+Message-ID: <540530.merged.1786375814@nixpkgs.nixlore.dev>
 In-Reply-To: <540530@nixpkgs.nixlore.dev>
 References: <540530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540530#pullrequestreview-4893331611
-X-GitHub-Login: ZariTen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540530
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ZariTen <ZariTen@users.noreply.github.com>
+Merged into master as 97e16322ef4fd667e797a7e1e92b243b6da03ea4.
