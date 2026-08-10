@@ -1,30 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "stig" <stig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-mcp: 3.0.0-beta.10 -> 3.0.0-beta.33
-Date: Mon, 10 Aug 2026 16:41:45 +0000
-Message-ID: <551175.c5243185103@nixpkgs.nixlore.dev>
-In-Reply-To: <551175@nixpkgs.nixlore.dev>
-References: <551175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] circleci-cli: 0.1.38646 -> 1.0.48571
+Date: Mon, 10 Aug 2026 16:41:51 +0000
+Message-ID: <551184.rc3751490760@nixpkgs.nixlore.dev>
+In-Reply-To: <551184.patch.90854367dd66@nixpkgs.nixlore.dev>
+References: <551184@nixpkgs.nixlore.dev> <551184.patch.90854367dd66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551175#issuecomment-5243185103
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551184#discussion_r3751490760
+X-GitHub-Login: stig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ci/circleci-cli/package.nix b/pkgs/by-name/ci/circleci-cli/package.nix
+> @@ -25,17 +27,16 @@ buildGoModule (finalAttrs: {
+> [...]
+> +    "-X main.version=${finalAttrs.version}"
+>    ];
+> 
+>    postInstall = ''
+> -    mv $out/bin/circleci-cli $out/bin/circleci
+> -
+>      installShellCompletion --cmd circleci \
+> -      --bash <(HOME=$TMPDIR $out/bin/circleci completion bash --skip-update-check) \
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
-
-Command: `nixpkgs-review pr 551175 --systems x86_64-darwin --package azure-mcp`
-Commit: [`487b6cb0d06cab1ad702b3795bf39e62e978cc95`](https://github.com/NixOS/nixpkgs/commit/487b6cb0d06cab1ad702b3795bf39e62e978cc95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/487b6cb0d06cab1ad702b3795bf39e62e978cc95..pull/551175/head))
-Merge: [`5d4f9bee739ecbd23a4cab091c4c4a5c3306f9e5`](https://github.com/NixOS/nixpkgs/commit/5d4f9bee739ecbd23a4cab091c4c4a5c3306f9e5)
-
-Triggered by @sheeeng (305414)
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/31409754397/attempts/1
-
-
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+Dropping `--skip-update-check` mirrors https://github.com/Homebrew/homebrew-core/pull/297306/changes
