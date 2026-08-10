@@ -1,47 +1,29 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-jquery-js: format to pyproject
-Date: Mon, 10 Aug 2026 17:30:40 +0000
-Message-ID: <551205.patch.99863205bf56@nixpkgs.nixlore.dev>
-In-Reply-To: <551205@nixpkgs.nixlore.dev>
-References: <551205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.anova-wifi: 1.0.2 -> 2.0.0
+Date: Mon, 10 Aug 2026 17:30:46 +0000
+Message-ID: <551180.c5243699621@nixpkgs.nixlore.dev>
+In-Reply-To: <551180@nixpkgs.nixlore.dev>
+References: <551180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551205/commits/99863205bf561639e278bf66f5a59605bbef47d1
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551180#issuecomment-5243699621
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/515974
----
- pkgs/development/python-modules/django-jquery-js/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/django-jquery-js/default.nix b/pkgs/development/python-modules/django-jquery-js/default.nix
-index f8aeaa570eb9..eef8b3940a07 100644
---- a/pkgs/development/python-modules/django-jquery-js/default.nix
-+++ b/pkgs/development/python-modules/django-jquery-js/default.nix
-@@ -3,12 +3,13 @@
-   buildPythonPackage,
-   fetchFromBitbucket,
-   django,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "django-jquery-js";
-   version = "3.1.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromBitbucket {
-     owner = "tim_heap";
-@@ -17,6 +18,8 @@ buildPythonPackage rec {
-     hash = "sha256-TzMo31jFhcvlrmq2TJgQyds9n8eATaChnyhnQ7bwdzs=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   buildInputs = [ django ];
- 
-   pythonImportsCheck = [ "jquery" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551180`
+Commit: `d3af7c189414d4d34a06a2d1241827f7c3b8c33b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.anova-wifi
+- python314Packages.anova-wifi
+- tests.home-assistant-components.anova
