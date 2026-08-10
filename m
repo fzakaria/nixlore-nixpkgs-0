@@ -1,31 +1,32 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] jq: enable structuredAttrs
-Date: Mon, 10 Aug 2026 12:11:40 +0000
-Message-ID: <551108.patch.218571d6808b@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] oniguruma: enable strictDeps
+Date: Mon, 10 Aug 2026 12:11:41 +0000
+Message-ID: <551108.patch.56fb34c50c82@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/218571d6808bdfef9779a4a75f463e32ec8d24ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/56fb34c50c8290b911d5837d29c3b69d12affe42
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jq/jq/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/on/oniguruma/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/jq/jq/package.nix b/pkgs/by-name/jq/jq/package.nix
-index 762562f1c7b3..19d98c99df91 100644
---- a/pkgs/by-name/jq/jq/package.nix
-+++ b/pkgs/by-name/jq/jq/package.nix
-@@ -117,6 +117,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-   };
+diff --git a/pkgs/by-name/on/oniguruma/package.nix b/pkgs/by-name/on/oniguruma/package.nix
+index e0484a75461f..38fac4b1a6ae 100644
+--- a/pkgs/by-name/on/oniguruma/package.nix
++++ b/pkgs/by-name/on/oniguruma/package.nix
+@@ -23,6 +23,9 @@ stdenv.mkDerivation (finalAttrs: {
+   outputBin = "dev"; # onig-config
  
-+  __structuredAttrs = true;
+   nativeBuildInputs = [ autoreconfHook ];
 +
++  strictDeps = true;
++
+   configureFlags = [ "--enable-posix-api=yes" ];
+ 
    meta = {
-     changelog = "https://github.com/jqlang/jq/releases/tag/jq-${finalAttrs.version}";
-     description = "Lightweight and flexible command-line JSON processor";
