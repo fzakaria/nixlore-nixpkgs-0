@@ -1,17 +1,17 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sssd: enable __structuredAttrs, strictDeps
-Date: Mon, 10 Aug 2026 09:52:23 +0000
-Message-ID: <543831.r4895548224@nixpkgs.nixlore.dev>
-In-Reply-To: <543831@nixpkgs.nixlore.dev>
-References: <543831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skggm: init at 0.2.8-unstable-2025-06-14
+Date: Mon, 10 Aug 2026 10:34:29 +0000
+Message-ID: <543845.c5239016851@nixpkgs.nixlore.dev>
+In-Reply-To: <543845@nixpkgs.nixlore.dev>
+References: <543845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543831#pullrequestreview-4895548224
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543845#issuecomment-5239016851
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: illustris <illustris@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7368
