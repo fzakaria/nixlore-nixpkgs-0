@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autobrr: 1.82.1 -> 1.83.0
-Date: Mon, 10 Aug 2026 07:58:48 +0000
-Message-ID: <549148.c5237462241@nixpkgs.nixlore.dev>
-In-Reply-To: <549148@nixpkgs.nixlore.dev>
-References: <549148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome-settings-daemon: cleanup dependencies
+Date: Mon, 10 Aug 2026 08:02:10 +0000
+Message-ID: <549502.c5237504306@nixpkgs.nixlore.dev>
+In-Reply-To: <549502@nixpkgs.nixlore.dev>
+References: <549502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549148#issuecomment-5237462241
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549502#issuecomment-5237504306
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@av-gal wants to merge this PR.
+Looking at the source code, it is still used in a migration path:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: av-gal is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: av-gal is a maintainer of all touched packages on the master branch.
+https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/blob/cfc3d88c6207e5716a56f336bb2523ccdf4b8113/plugins/keyboard/gsd-keyboard-manager.c#L202
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Perhaps that should be dropped upstream.
