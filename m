@@ -1,15 +1,29 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nagios: 4.5.11 -> 4.5.13
-Date: Wed, 05 Aug 2026 10:30:40 +0000
-Message-ID: <505773.merged.1785925840@nixpkgs.nixlore.dev>
-In-Reply-To: <505773@nixpkgs.nixlore.dev>
-References: <505773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.psptool: init at 3.7
+Date: Mon, 10 Aug 2026 18:11:14 +0000
+Message-ID: <505730.rc3752144746@nixpkgs.nixlore.dev>
+In-Reply-To: <505730.patch.6b41dc3b1da9@nixpkgs.nixlore.dev>
+References: <505730@nixpkgs.nixlore.dev> <505730.patch.6b41dc3b1da9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505773
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505730#discussion_r3752144746
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3bd946134e624d3b944f0492f3b2b744372f842.
+> diff --git a/pkgs/development/python-modules/psptool/default.nix b/pkgs/development/python-modules/psptool/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    # the integration test require ROM files from a private submodule
+> +    "tests/integration"
+> +  ];
+> +
+> +  meta = {
+> +    description = "PSPTool is a tool for dealing with AMD binary blobs";
+> +    homepage = "https://github.com/PSPReverse/PSPTool";
+> +    license = lib.licenses.gpl3;
+
+```suggestion
+    license = lib.licenses.gpl3Plus;
+```
