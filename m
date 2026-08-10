@@ -1,40 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pybraendstofpriser: init at 2.2.0
-Date: Mon, 10 Aug 2026 21:12:46 +0000
-Message-ID: <551272.c5246103048@nixpkgs.nixlore.dev>
-In-Reply-To: <551272@nixpkgs.nixlore.dev>
-References: <551272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapproxy: 6.1.1 -> 7.0.0
+Date: Mon, 10 Aug 2026 21:14:06 +0000
+Message-ID: <551209.c5246115728@nixpkgs.nixlore.dev>
+In-Reply-To: <551209@nixpkgs.nixlore.dev>
+References: <551209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551272#issuecomment-5246103048
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551209#issuecomment-5246115728
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-Command: `nixpkgs-review pr 551272`
-Commit: [`23b478385114588adceb4d07923a1ba8b2405d21`](https://github.com/NixOS/nixpkgs/commit/23b478385114588adceb4d07923a1ba8b2405d21) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23b478385114588adceb4d07923a1ba8b2405d21..pull/551272/head))
-Merge: [`665e844c20f06010c92a970c0be9ea07ae37f75c`](https://github.com/NixOS/nixpkgs/commit/665e844c20f06010c92a970c0be9ea07ae37f75c)
+Command: `nixpkgs-review pr 551209`
+Commit: [`22a7b4f88fe21a0dd2c82905b2f6e690ab56e3a3`](https://github.com/NixOS/nixpkgs/commit/22a7b4f88fe21a0dd2c82905b2f6e690ab56e3a3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22a7b4f88fe21a0dd2c82905b2f6e690ab56e3a3..pull/551209/head))
+Merge: [`adb8558c6893cdddf7a316c8b969d8898e3990fb`](https://github.com/NixOS/nixpkgs/commit/adb8558c6893cdddf7a316c8b969d8898e3990fb)
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/31432350777/attempts/1
+Logs: https://github.com/autra/nixpkgs-review-gha/actions/runs/31414978305/attempts/2
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 3 packages built:
 
-- python313Packages.pybraendstofpriser
-- python314Packages.pybraendstofpriser
-- tests.home-assistant-components.fuelprices_dk
+  :white_check_mark: 1 package built:
+
+- mapproxy
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 3 packages built:
 
-- python313Packages.pybraendstofpriser
-- python314Packages.pybraendstofpriser
-- tests.home-assistant-components.fuelprices_dk
+  :white_check_mark: 1 package built:
+
+- mapproxy
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mapproxy
