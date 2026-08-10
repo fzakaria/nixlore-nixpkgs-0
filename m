@@ -1,13 +1,13 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] fetchFromTangled: init
-Date: Mon, 10 Aug 2026 12:26:16 +0000
-Message-ID: <551110.rc3749440363@nixpkgs.nixlore.dev>
-In-Reply-To: <551110.patch.27237d4c5921@nixpkgs.nixlore.dev>
-References: <551110@nixpkgs.nixlore.dev> <551110.patch.27237d4c5921@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 12:27:51 +0000
+Message-ID: <551110.rc3749451148@nixpkgs.nixlore.dev>
+In-Reply-To: <551110.rc3749440363@nixpkgs.nixlore.dev>
+References: <551110@nixpkgs.nixlore.dev> <551110.rc3749440363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551110#discussion_r3749440363
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551110#discussion_r3749451148
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchFromTangled {
 > +    did = "did:plc:mojgntlezho4qt7uvcfkdndg/nix-run";
 
-Shouldn't this use the repo DID directly? (instead of owner DID + repo name)
+good catch 😅
