@@ -1,74 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] gnugrep: use finalAttrs, substituteInPlace
-Date: Mon, 10 Aug 2026 12:10:46 +0000
-Message-ID: <551108.patch.e7a24c048a82@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] libidn: enable strictDeps
+Date: Mon, 10 Aug 2026 12:10:47 +0000
+Message-ID: <551108.patch.fac342c4dd87@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/e7a24c048a8211965c6f45e68441ab97d1ecd002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/fac342c4dd8782602c2674d7d8f78b7b820b4792
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnugrep/package.nix | 24 ++++++++----------------
- 1 file changed, 8 insertions(+), 16 deletions(-)
+ pkgs/by-name/li/libidn/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/gn/gnugrep/package.nix b/pkgs/by-name/gn/gnugrep/package.nix
-index e5ae6241a47b..03b965b7268b 100644
---- a/pkgs/by-name/gn/gnugrep/package.nix
-+++ b/pkgs/by-name/gn/gnugrep/package.nix
-@@ -15,16 +15,12 @@
- # cgit) that are needed here should be included directly in Nixpkgs as
- # files.
+diff --git a/pkgs/by-name/li/libidn/package.nix b/pkgs/by-name/li/libidn/package.nix
+index 071b7f08f15d..c68d1e8689d4 100644
+--- a/pkgs/by-name/li/libidn/package.nix
++++ b/pkgs/by-name/li/libidn/package.nix
+@@ -27,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
  
--let
--  version = "3.12";
--in
--
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gnugrep";
--  inherit version;
-+  version = "3.12";
+   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
  
-   src = fetchurl {
--    url = "mirror://gnu/grep/grep-${version}.tar.xz";
-+    url = "mirror://gnu/grep/grep-${finalAttrs.version}.tar.xz";
-     hash = "sha256-JkmyfA6Q5jLq3NdXvgbG6aT0jZQd5R58D4P/dkCKB7k=";
-   };
++  strictDeps = true;
++
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
  
-@@ -39,13 +35,9 @@ stdenv.mkDerivation {
-   # - on Musl: https://github.com/NixOS/nixpkgs/pull/228714
-   # - on x86_64-darwin: https://github.com/NixOS/nixpkgs/pull/228714#issuecomment-1576826330
-   # - when building on Darwin (cross-compilation): test-nl_langinfo-mt fails
--  postPatch =
--    if stdenv.hostPlatform.isMusl || stdenv.buildPlatform.isDarwin then
--      ''
--        sed -i 's:gnulib-tests::g' Makefile.in
--      ''
--    else
--      null;
-+  postPatch = lib.optionalString (stdenv.hostPlatform.isMusl || stdenv.buildPlatform.isDarwin) ''
-+    substituteInPlace Makefile.in --replace-fail "gnulib-tests" ""
-+  '';
- 
-   nativeCheckInputs = [
-     perl
-@@ -120,7 +112,7 @@ stdenv.mkDerivation {
-     teams = [ lib.teams.security-review ];
-     platforms = lib.platforms.all;
-     mainProgram = "grep";
--    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnu" version // {
-+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnu" finalAttrs.version // {
-       product = "grep";
-     };
-   };
-@@ -128,4 +120,4 @@ stdenv.mkDerivation {
-   passthru = {
-     inherit pcre2;
-   };
--}
-+})
+   meta = {
