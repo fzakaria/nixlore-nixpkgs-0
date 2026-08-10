@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-08-10
-Date: Mon, 10 Aug 2026 12:36:28 +0000
-Message-ID: <551015.c5240354623@nixpkgs.nixlore.dev>
-In-Reply-To: <551015@nixpkgs.nixlore.dev>
-References: <551015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/technitium-dns-server: set WorkingDirectory on systemd service
+Date: Mon, 10 Aug 2026 12:37:50 +0000
+Message-ID: <550847.r4896783025@nixpkgs.nixlore.dev>
+In-Reply-To: <550847@nixpkgs.nixlore.dev>
+References: <550847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551015#issuecomment-5240354623
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550847#pullrequestreview-4896783025
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #551127
+Approved.
+
+Reviewed-by: FabianRig <FabianRig@users.noreply.github.com>
