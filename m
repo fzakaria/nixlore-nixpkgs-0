@@ -1,16 +1,15 @@
-From: "luytan" <luytan@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cardwire: init and nixos/cardwired: init
-Date: Mon, 10 Aug 2026 20:55:12 +0000
-Message-ID: <520557.c5245858069@nixpkgs.nixlore.dev>
-In-Reply-To: <520557@nixpkgs.nixlore.dev>
-References: <520557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] supertuxkart: updates for darwin and app experience
+Date: Mon, 10 Aug 2026 23:17:50 +0000
+Message-ID: <520901.merged.1786403870@nixpkgs.nixlore.dev>
+In-Reply-To: <520901@nixpkgs.nixlore.dev>
+References: <520901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520557#issuecomment-5245858069
-X-GitHub-Login: luytan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520901
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got the build working by replacing a if statement in aya-build lib.rs
-https://github.com/aya-rs/aya/blob/15a0de1b363e51d55d0fca4245df54a61e8d5521/aya-build/src/lib.rs#L170-L172
+Merged into master as 7dd347fc0fe2e33d4719724d97174632e82d0af5.
