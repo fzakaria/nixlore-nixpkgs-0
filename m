@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ucx: fix build for gcc 16
-Date: Mon, 10 Aug 2026 08:37:23 +0000
-Message-ID: <548291.merged.1786351043@nixpkgs.nixlore.dev>
-In-Reply-To: <548291@nixpkgs.nixlore.dev>
-References: <548291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdroidserver: fix build, 2.4.3 -> 2.4.5
+Date: Mon, 10 Aug 2026 08:46:09 +0000
+Message-ID: <548263.c5237923393@nixpkgs.nixlore.dev>
+In-Reply-To: <548263@nixpkgs.nixlore.dev>
+References: <548263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548291
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548263#issuecomment-5237923393
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61e6900d4bbf3dc13c7444f7521296a4cdbde6e2.
+Diff: https://github.com/f-droid/fdroidserver/compare/2.4.3...2.4.5
