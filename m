@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langgraph-checkpoint: 4.1.1 -> 4.2.0
-Date: Mon, 10 Aug 2026 21:12:37 +0000
-Message-ID: <551273.patch.7d9551f6ceb6@nixpkgs.nixlore.dev>
-In-Reply-To: <551273@nixpkgs.nixlore.dev>
-References: <551273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pybraendstofpriser: init at 2.2.0
+Date: Mon, 10 Aug 2026 21:12:46 +0000
+Message-ID: <551272.c5246103048@nixpkgs.nixlore.dev>
+In-Reply-To: <551272@nixpkgs.nixlore.dev>
+References: <551272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551273/commits/7d9551f6ceb6e05d8fd26c966a42688665470567
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551272#issuecomment-5246103048
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langgraph-checkpoint/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint/default.nix b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-index 21b76619252f..beef4247ed5a 100644
---- a/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langgraph-checkpoint";
--  version = "4.1.1";
-+  version = "4.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langgraph";
-     tag = "checkpoint==${finalAttrs.version}";
--    hash = "sha256-P4SbQK6lFG572WKxisnNn/ZiHcMYBBM/vcBB9N6xpfo=";
-+    hash = "sha256-Odn44pOTMyEvEDv3s/hfV+CKG7FS8sjTjA+bUDNLS2M=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/libs/checkpoint";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551272`
+Commit: [`23b478385114588adceb4d07923a1ba8b2405d21`](https://github.com/NixOS/nixpkgs/commit/23b478385114588adceb4d07923a1ba8b2405d21) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23b478385114588adceb4d07923a1ba8b2405d21..pull/551272/head))
+Merge: [`665e844c20f06010c92a970c0be9ea07ae37f75c`](https://github.com/NixOS/nixpkgs/commit/665e844c20f06010c92a970c0be9ea07ae37f75c)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/31432350777/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.pybraendstofpriser
+- python314Packages.pybraendstofpriser
+- tests.home-assistant-components.fuelprices_dk
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.pybraendstofpriser
+- python314Packages.pybraendstofpriser
+- tests.home-assistant-components.fuelprices_dk
