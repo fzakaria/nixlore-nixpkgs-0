@@ -1,55 +1,42 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.python-statemachine: 3.2.0 -> 3.2.1
+Subject: [PATCH 1/2] python3Packages.iamdata: 0.1.202608081 -> 0.1.202608091
 Date: Mon, 10 Aug 2026 07:14:55 +0000
-Message-ID: <550976.c5237038730@nixpkgs.nixlore.dev>
-In-Reply-To: <550976@nixpkgs.nixlore.dev>
-References: <550976@nixpkgs.nixlore.dev>
+Message-ID: <551025.patch.923216034b81@nixpkgs.nixlore.dev>
+In-Reply-To: <551025@nixpkgs.nixlore.dev>
+References: <551025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550976#issuecomment-5237038730
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551025/commits/923216034b81bd53842af1c5d1a4d60acb6a6745
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202608081...v0.1.202608091
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
-
-Command: `nixpkgs-review pr 550976`
-Commit: [`4ca553fdfe08879226f3e720ee1fc47a9800ae2d`](https://github.com/NixOS/nixpkgs/commit/4ca553fdfe08879226f3e720ee1fc47a9800ae2d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4ca553fdfe08879226f3e720ee1fc47a9800ae2d..pull/550976/head))
-Merge: [`6e7915caa4be2b763c6fbe7888166ea62e5d5eda`](https://github.com/NixOS/nixpkgs/commit/6e7915caa4be2b763c6fbe7888166ea62e5d5eda)
-
-Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/31364706351/attempts/1
-
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202608091
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 2 packages built:
-
-- python313Packages.python-statemachine
-- python314Packages.python-statemachine
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.python-statemachine
-- python314Packages.python-statemachine
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.python-statemachine
-- python314Packages.python-statemachine
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.python-statemachine
-- python314Packages.python-statemachine
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index bbc03b6f6c0e..03fbec7f67ca 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "iamdata";
+-  version = "0.1.202608081";
++  version = "0.1.202608091";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cloud-copilot";
+     repo = "iam-data-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mrWojeKUsPTgpYwAzsKmZcJR0WjZg/IFz1GkR4uzDY0=";
++    hash = "sha256-1waDF/1JJDVhmNDpLJxuNVDiw+5PIdtud/M/Qo7hBBQ=";
+   };
+ 
+   __darwinAllowLocalNetworking = true;
