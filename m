@@ -1,26 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat: fix aarch64 build
-Date: Mon, 10 Aug 2026 17:33:45 +0000
-Message-ID: <551136.rc3751869327@nixpkgs.nixlore.dev>
-In-Reply-To: <551136.patch.12a15c82ce7c@nixpkgs.nixlore.dev>
-References: <551136@nixpkgs.nixlore.dev> <551136.patch.12a15c82ce7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] truehdd: 0.5.1 -> 0.5.3
+Date: Mon, 10 Aug 2026 17:34:31 +0000
+Message-ID: <551081.merged.1786383271@nixpkgs.nixlore.dev>
+In-Reply-To: <551081@nixpkgs.nixlore.dev>
+References: <551081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551136#discussion_r3751869327
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551081
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
-> @@ -118,6 +116,32 @@ flutter344.buildFlutterApplication (
->                ln -s ${libwebrtc} third_party/libwebrtc
->            '';
->  
-> +          installPhase = ''
-> +            runHook preInstall
-> +
-> +            mkdir $out
-> +            cp -r ./* $out/
-
-is this necessary?
+Merged into master as b6cf6dda7c2fe4fd6e8042570f2241dd07c15df4.
