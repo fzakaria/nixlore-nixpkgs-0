@@ -1,50 +1,50 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+Iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] oxlint: 1.77.0 -> 1.78.0, cleanup
-Date: Mon, 10 Aug 2026 20:24:32 +0000
-Message-ID: <551257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] oxlint: point napi-rs at store ps for Darwin sandbox builds
+Date: Mon, 10 Aug 2026 20:24:33 +0000
+Message-ID: <551257.patch.e377e72bdd3e@nixpkgs.nixlore.dev>
+In-Reply-To: <551257@nixpkgs.nixlore.dev>
+References: <551257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551257/commits/e377e72bdd3e1706a92ccb90e89915ad160af4c7
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/oxc-project/oxc/releases#release-apps_v1.78.0
-Closes https://github.com/NixOS/nixpkgs/issues/551003
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551257
-base-commit: b4a3671e1323fcca6688fe9953af089dbeb97d07
+ pkgs/by-name/ox/oxlint/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/ox/oxlint/package.nix b/pkgs/by-name/ox/oxlint/package.nix
+index 5fb41d4fcdf6..069ccd958d37 100644
+--- a/pkgs/by-name/ox/oxlint/package.nix
++++ b/pkgs/by-name/ox/oxlint/package.nix
+@@ -16,6 +16,7 @@
+   rust-jemalloc-sys,
+   tsgolint,
+   versionCheckHook,
++  darwin,
+ }:
+ 
+ # Build with pnpm instead of buildRustPackage because the upstream npm CLI is the
+@@ -61,6 +62,19 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   env.OXC_VERSION = finalAttrs.version;
+ 
++  # @napi-rs/cli >= 3.8 reads the process start time via `/bin/ps` while
++  # acquiring its filesystem reconciliation lock. The Darwin build sandbox
++  # denies that exec; Node raises it as a synchronous `spawn EPERM` from
++  # execFile, which escapes napi's callback-based error handling. Point the
++  # lookup at a store `ps` so the sandbox allows it. The result is only used
++  # to detect stale lock files.
++  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    for cli in node_modules/.pnpm/@napi-rs+cli@*/node_modules/@napi-rs/cli/dist/cli.js; do
++      substituteInPlace "$cli" \
++        --replace-fail '"/bin/ps"' '"${darwin.adv_cmds}/bin/ps"'
++    done
++  '';
++
+   buildPhase = ''
+     runHook preBuild
+ 
