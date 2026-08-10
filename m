@@ -1,20 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.iodata: 1.0.0a4 -> 1.0.1
-Date: Mon, 10 Aug 2026 14:50:23 +0000
-Message-ID: <551155.r4897995198@nixpkgs.nixlore.dev>
-In-Reply-To: <551155@nixpkgs.nixlore.dev>
-References: <551155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] misconfig-mapper: 1.17.0 -> 1.18.5
+Date: Mon, 10 Aug 2026 14:51:39 +0000
+Message-ID: <551154.merged.1786373499@nixpkgs.nixlore.dev>
+In-Reply-To: <551154@nixpkgs.nixlore.dev>
+References: <551154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551155#pullrequestreview-4897995198
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551154
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-We could consider renaming the whole package to `qc-iodata` in the next step, to avoid ambiguities.
-There is also `pkgs/development/libraries/libiodata/default.nix` which is completely unrelated.
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+Merged into master as 525bf3949b52b7b8b76b3326532336b419249a8e.
