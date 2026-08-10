@@ -1,27 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feedparser-sgmllib: init at 2.1.0
-Date: Mon, 10 Aug 2026 22:00:06 +0000
-Message-ID: <551220.rc3753719541@nixpkgs.nixlore.dev>
-In-Reply-To: <551220.rc3753667398@nixpkgs.nixlore.dev>
-References: <551220@nixpkgs.nixlore.dev> <551220.rc3753667398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamos-devkit: 0.20240216.0 -> 0.20260803.0
+Date: Mon, 10 Aug 2026 22:00:08 +0000
+Message-ID: <551182.rc3753719690@nixpkgs.nixlore.dev>
+In-Reply-To: <551182.patch.4643e0015898@nixpkgs.nixlore.dev>
+References: <551182@nixpkgs.nixlore.dev> <551182.patch.4643e0015898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551220#discussion_r3753719541
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551182#discussion_r3753719690
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/feedparser-sgmllib/default.nix b/pkgs/development/python-modules/feedparser-sgmllib/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/by-name/st/steamos-devkit/package.nix b/pkgs/by-name/st/steamos-devkit/package.nix
+> @@ -39,6 +41,33 @@ let
 > [...]
-> +  fetchPypi,
-> +  pytestCheckHook,
-> +  setuptools,
-> +  poetry-core,
-> +}:
+> +    pname = "xdialog";
+> +    version = "c55ca29e69b124818a960d55e3ca0c7e559a8dda";
+> +    format = "setuptools";
 > +
-> +buildPythonPackage rec {
-> +  pname = "feedparser_sgmllib";
+> +    src = fetchFromGitHub {
+> +      owner = "TTimo";
+> +      repo = "xdialog";
+> +      rev = version;
 
-huh, this preference is not explicitly codeified in the docs actually. But this reflects the preferences I've learned from the python3Package maintainers.
+```suggestion
+      tag = version;
+```
