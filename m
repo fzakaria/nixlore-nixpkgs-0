@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.newversion: modernize
-Date: Mon, 10 Aug 2026 08:43:59 +0000
-Message-ID: <551043.c5237902939@nixpkgs.nixlore.dev>
-In-Reply-To: <551043@nixpkgs.nixlore.dev>
-References: <551043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu: fix eval on unsupported systems
+Date: Mon, 10 Aug 2026 08:45:31 +0000
+Message-ID: <551050.merged.1786351531@nixpkgs.nixlore.dev>
+In-Reply-To: <551050@nixpkgs.nixlore.dev>
+References: <551050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551043#issuecomment-5237902939
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551050
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551043`
-Commit: `68e532a19161b6e394da263b25fd41f2520882aa`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.newversion
-- python314Packages.newversion
-- tests.config-nix-unit
+Merged into master as f7fb6228ed40aef94a76b6e00de7f35d81f98fd6.
