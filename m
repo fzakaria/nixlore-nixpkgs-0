@@ -1,45 +1,50 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/36] tclPackages.vectcl: use finalAttrs
-Date: Mon, 10 Aug 2026 13:22:39 +0000
-Message-ID: <551143.patch.11faace384d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/36] tclPackages.yajl-tcl: use finalAttrs
+Date: Mon, 10 Aug 2026 13:22:40 +0000
+Message-ID: <551143.patch.e8214e523088@nixpkgs.nixlore.dev>
 In-Reply-To: <551143@nixpkgs.nixlore.dev>
 References: <551143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143/commits/11faace384d883c18767aac70cd781cc82dec6c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143/commits/e8214e523088b9070e6cae5e3cd0f10964d3f414
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tcl-modules/by-name/ve/vectcl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tcl-modules/by-name/ya/yajl-tcl/package.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tcl-modules/by-name/ve/vectcl/package.nix b/pkgs/development/tcl-modules/by-name/ve/vectcl/package.nix
-index fbfde044f789..3aa37723127e 100644
---- a/pkgs/development/tcl-modules/by-name/ve/vectcl/package.nix
-+++ b/pkgs/development/tcl-modules/by-name/ve/vectcl/package.nix
-@@ -5,14 +5,14 @@
-   tcl,
+diff --git a/pkgs/development/tcl-modules/by-name/ya/yajl-tcl/package.nix b/pkgs/development/tcl-modules/by-name/ya/yajl-tcl/package.nix
+index 9b5f71c9cc97..742d28cfbd87 100644
+--- a/pkgs/development/tcl-modules/by-name/ya/yajl-tcl/package.nix
++++ b/pkgs/development/tcl-modules/by-name/ya/yajl-tcl/package.nix
+@@ -7,14 +7,14 @@
+   yajl,
  }:
  
 -mkTclDerivation rec {
 +mkTclDerivation (finalAttrs: {
-   pname = "vectcl";
-   version = "0.3";
+   pname = "yajl-tcl";
+   version = "1.8.1";
  
    src = fetchFromGitHub {
-     owner = "auriocus";
-     repo = "VecTcl";
+     owner = "flightaware";
+     repo = "yajl-tcl";
 -    tag = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-nPs16Jy6KMEdupWJNhgYqosuW5Dlpb/dxxTrLpRbYf0=";
+     hash = "sha256-MKm/cfZxPoxpsHuZf9qSXZXzdFbDb7IGeJgMHGh9bcE=";
    };
  
-@@ -25,4 +25,4 @@ mkTclDerivation rec {
-     license = lib.licenses.tcltk;
-     broken = tcl.isTcl9;
+@@ -37,8 +37,8 @@ mkTclDerivation rec {
+   meta = {
+     description = "Tcl bindings for Yet Another JSON Library";
+     homepage = "https://github.com/flightaware/yajl-tcl";
+-    changelog = "https://github.com/flightaware/yajl-tcl/blob/${src.tag}/ChangeLog";
++    changelog = "https://github.com/flightaware/yajl-tcl/blob/${finalAttrs.src.tag}/ChangeLog";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fgaz ];
    };
 -}
 +})
