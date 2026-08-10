@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/transmission: wait for network-online.target
-Date: Mon, 10 Aug 2026 22:02:32 +0000
-Message-ID: <549589.merged.1786399352@nixpkgs.nixlore.dev>
-In-Reply-To: <549589@nixpkgs.nixlore.dev>
-References: <549589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sword: fix cross-compile
+Date: Mon, 10 Aug 2026 23:31:04 +0000
+Message-ID: <549735.c5247199600@nixpkgs.nixlore.dev>
+In-Reply-To: <549735@nixpkgs.nixlore.dev>
+References: <549735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549589
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549735#issuecomment-5247199600
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0b22562beaab5618be5f05f06a2a0a7a199b22a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549735 --package pkgsCross.mingw-msvcrt-x86_64.sword`
+Commit: `987bbb6930af82a85d227d95292de927edb8c0c9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsCross.mingw-msvcrt-x86_64.sword
