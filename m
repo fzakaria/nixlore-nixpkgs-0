@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cobang: 2.5.2 -> 2.7.1
-Date: Mon, 10 Aug 2026 07:38:36 +0000
-Message-ID: <551033.patch.659659a4a7e8@nixpkgs.nixlore.dev>
-In-Reply-To: <551033@nixpkgs.nixlore.dev>
-References: <551033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-celery-email: format to pyproject
+Date: Mon, 10 Aug 2026 07:38:41 +0000
+Message-ID: <550984.c5237248170@nixpkgs.nixlore.dev>
+In-Reply-To: <550984@nixpkgs.nixlore.dev>
+References: <550984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551033/commits/659659a4a7e8c73d7e3c7b8f2232e7563f194124
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550984#issuecomment-5237248170
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cobang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cobang/package.nix b/pkgs/by-name/co/cobang/package.nix
-index 29d047671b6c..a8bb553824e4 100644
---- a/pkgs/by-name/co/cobang/package.nix
-+++ b/pkgs/by-name/co/cobang/package.nix
-@@ -18,14 +18,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "cobang";
--  version = "2.5.2";
-+  version = "2.7.1";
-   pyproject = false; # Built with meson
- 
-   src = fetchFromGitHub {
-     owner = "hongquan";
-     repo = "CoBang";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-q28pSvEqWy56qNh7aE05PB6l3Hpu7eazz52REmQDYhY=";
-+    hash = "sha256-DQxbZQyzCN1N3/TmRSlakuyNJKagvjdVKVEXG+tP4sA=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550984`
+Commit: `af67d90f57efbfdabe6c9b9a0f24be2a2361c02c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- froide
+- froide-govplan
+- python313Packages.django-celery-email
+- python314Packages.django-celery-email
+- tests.config-nix-unit
