@@ -1,45 +1,45 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/36] tclPackages.tcl-lmdb: use finalAttrs, tag
-Date: Mon, 10 Aug 2026 13:22:27 +0000
-Message-ID: <551143.patch.bd788fab0f91@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/36] tclPackages.tcl-opencl: use finalAttrs
+Date: Mon, 10 Aug 2026 13:22:28 +0000
+Message-ID: <551143.patch.d474c2cd3bd7@nixpkgs.nixlore.dev>
 In-Reply-To: <551143@nixpkgs.nixlore.dev>
 References: <551143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143/commits/bd788fab0f911e74e9b8d284c7fafd2f4af60395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143/commits/d474c2cd3bd7c33899f2d04178a35186713bf196
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tcl-modules/by-name/tc/tcl-lmdb/package.nix | 6 +++---
+ .../tcl-modules/by-name/tc/tcl-opencl/package.nix           | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tcl-modules/by-name/tc/tcl-lmdb/package.nix b/pkgs/development/tcl-modules/by-name/tc/tcl-lmdb/package.nix
-index efd7658658e4..cf3add943c11 100644
---- a/pkgs/development/tcl-modules/by-name/tc/tcl-lmdb/package.nix
-+++ b/pkgs/development/tcl-modules/by-name/tc/tcl-lmdb/package.nix
-@@ -5,14 +5,14 @@
-   lmdb,
+diff --git a/pkgs/development/tcl-modules/by-name/tc/tcl-opencl/package.nix b/pkgs/development/tcl-modules/by-name/tc/tcl-opencl/package.nix
+index 8113529518f7..89a46457642b 100644
+--- a/pkgs/development/tcl-modules/by-name/tc/tcl-opencl/package.nix
++++ b/pkgs/development/tcl-modules/by-name/tc/tcl-opencl/package.nix
+@@ -7,14 +7,14 @@
+   vectcl,
  }:
  
 -mkTclDerivation rec {
 +mkTclDerivation (finalAttrs: {
-   pname = "tcl-lmdb";
-   version = "0.5.0";
+   pname = "tcl-opencl";
+   version = "0.8";
  
    src = fetchFromGitHub {
      owner = "ray2501";
-     repo = "tcl-lmdb";
--    rev = version;
+     repo = "tcl-opencl";
+-    tag = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-HrR8VQ9cE9jkESqvKkLnYbZLErUVxau2z8xcFImH9lc=";
+     hash = "sha256-nVqHWP6YbWbOAJsz0+4xYkOW3zWVmwhOI421Ak+8E3Q=";
    };
  
-@@ -32,4 +32,4 @@ mkTclDerivation rec {
+@@ -37,4 +37,4 @@ mkTclDerivation rec {
      maintainers = with lib.maintainers; [ fgaz ];
-     platforms = lib.platforms.all;
+     license = lib.licenses.mit;
    };
 -}
 +})
