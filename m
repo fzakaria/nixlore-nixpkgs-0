@@ -1,15 +1,27 @@
 From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] annot: init at 0.19.0
-Date: Mon, 10 Aug 2026 06:49:04 +0000
-Message-ID: <520338.c5236831163@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 06:49:26 +0000
+Message-ID: <520338.c5236834096@nixpkgs.nixlore.dev>
 In-Reply-To: <520338@nixpkgs.nixlore.dev>
 References: <520338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520338#issuecomment-5236831163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520338#issuecomment-5236834096
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably my machine is too small to compile jujutsu reliably? Strange but ok. I have 36gig ram, but I used it for work during the compile. Lets retry while it does nothing.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520338`
+Commit: `1a91a7b5ec605ff726d5b0064410dc3f41402624`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- annot
