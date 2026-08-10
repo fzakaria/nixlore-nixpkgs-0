@@ -1,42 +1,49 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-mcp: 3.0.0-beta.10 -> 3.0.0-beta.33
-Date: Mon, 10 Aug 2026 16:23:51 +0000
-Message-ID: <551175.c5242988085@nixpkgs.nixlore.dev>
-In-Reply-To: <551175@nixpkgs.nixlore.dev>
-References: <551175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-swap: 240 -> 249
+Date: Mon, 10 Aug 2026 16:27:18 +0000
+Message-ID: <551186.c5243025161@nixpkgs.nixlore.dev>
+In-Reply-To: <551186@nixpkgs.nixlore.dev>
+References: <551186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551175#issuecomment-5242988085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551186#issuecomment-5243025161
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-Command: `nixpkgs-review pr 551175 --systems x86_64-darwin`
-Commit: [`487b6cb0d06cab1ad702b3795bf39e62e978cc95`](https://github.com/NixOS/nixpkgs/commit/487b6cb0d06cab1ad702b3795bf39e62e978cc95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/487b6cb0d06cab1ad702b3795bf39e62e978cc95..pull/551175/head))
-Merge: [`5d4f9bee739ecbd23a4cab091c4c4a5c3306f9e5`](https://github.com/NixOS/nixpkgs/commit/5d4f9bee739ecbd23a4cab091c4c4a5c3306f9e5)
+Command: `nixpkgs-review pr 551186`
+Commit: [`eab16c66fb6b09ec6b4766ad78ead29826a75cfe`](https://github.com/NixOS/nixpkgs/commit/eab16c66fb6b09ec6b4766ad78ead29826a75cfe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eab16c66fb6b09ec6b4766ad78ead29826a75cfe..pull/551186/head))
+Merge: [`957122096ee52f587349ee2e082ce0e95e8311cf`](https://github.com/NixOS/nixpkgs/commit/957122096ee52f587349ee2e082ce0e95e8311cf)
 
-Triggered by @sheeeng (305414)
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/31408149272/attempts/1
-
-
+Triggered by @06kellyjac (9866621)
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/31408493318/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+:x: 2 packages failed to build:
+
+- llama-swap
+- llama-swap-minimal
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+:x: 2 packages failed to build:
+
+- llama-swap
+- llama-swap-minimal
 
 ---
 ### `x86_64-darwin`
 :white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- llama-swap
+- llama-swap-minimal
