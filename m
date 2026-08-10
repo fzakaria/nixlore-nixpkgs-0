@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mark: 16.8.9 -> 16.8.11
-Date: Mon, 10 Aug 2026 17:39:53 +0000
-Message-ID: <551210.patch.02213df01e46@nixpkgs.nixlore.dev>
-In-Reply-To: <551210@nixpkgs.nixlore.dev>
-References: <551210@nixpkgs.nixlore.dev>
+Subject: Re: linphone: Creates Broken Desktop Entry
+Date: Mon, 10 Aug 2026 17:40:41 +0000
+Message-ID: <551204.c5243798909@nixpkgs.nixlore.dev>
+In-Reply-To: <551204@nixpkgs.nixlore.dev>
+References: <551204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551210/commits/02213df01e4697379d79612ff6fccb943907921d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551204#issuecomment-5243798909
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+There doesn't seem to be an option for this. But I wouldn't be too opposed to just patching this call out.
 
-diff --git a/pkgs/by-name/ma/mark/package.nix b/pkgs/by-name/ma/mark/package.nix
-index 25b1951bffa8..72f1409321cf 100644
---- a/pkgs/by-name/ma/mark/package.nix
-+++ b/pkgs/by-name/ma/mark/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mark";
--  version = "16.8.9";
-+  version = "16.8.11";
- 
-   src = fetchFromGitHub {
-     owner = "kovetskiy";
-     repo = "mark";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-tIixIAgMooDONu1ZcU0tTFM0DR+j2R4gcO9s1tA0x9I=";
-+    sha256 = "sha256-xPMzfYZWwys9Hp3PTVzBtBg99cx4k78r/EDHi3PX2xE=";
-   };
- 
--  vendorHash = "sha256-DR3ma5pliR7C1gJ+b2gbWEIEEb+QaH7hSSc9mroA5Tc=";
-+  vendorHash = "sha256-AhXMLBMn0MzBPZa7K2RO+Uk33X/KCe6ZoKAIOmuw+l0=";
- 
-   ldflags = [
-     "-s"
+https://gitlab.linphone.org/BC/public/linphone-desktop/-/blob/92320d862858f88e3359ac74c79572cd8a41ed25/Linphone/core/App.cpp#L353
+
+It seems to primarily be useful when running without properly installing.
+
+There is one functional justification for generating it per-user. It seems that this is used for persisting the "Start Minimized" option rather than storing it as a regular application preference. (https://gitlab.linphone.org/BC/public/linphone-desktop/-/blob/92320d862858f88e3359ac74c79572cd8a41ed25/Linphone/core/App.cpp#L1625).
+
+So Pros:
+
+1. Start minimized works without tweaking the implementation.
+
+Cons:
+
+1. Currently being generated wrong.
+2. Even if generated "right" it would break when linphone is uninstalled (or if it points to the Nix store directly if that path is garbage collected).
+3. Duplicates data and icons in each user's directory (although they are admittedly small so not a major issue).
