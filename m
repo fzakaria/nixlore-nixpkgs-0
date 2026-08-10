@@ -1,22 +1,15 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wayvr: 26.7.1 -> 26.8.0, fix xwayland-satellite executable path, fix uidev
-Date: Mon, 10 Aug 2026 07:17:03 +0000
-Message-ID: <550990.rc3747377365@nixpkgs.nixlore.dev>
-In-Reply-To: <550990.rc3747101745@nixpkgs.nixlore.dev>
-References: <550990@nixpkgs.nixlore.dev> <550990.rc3747101745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.blackrenderer: 0.6.0 -> 0.8.2
+Date: Mon, 10 Aug 2026 07:18:49 +0000
+Message-ID: <550838.merged.1786346329@nixpkgs.nixlore.dev>
+In-Reply-To: <550838@nixpkgs.nixlore.dev>
+References: <550838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550990#discussion_r3747377365
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550838
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wayvr/package.nix b/pkgs/by-name/wa/wayvr/package.nix
-> @@ -77,6 +89,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    ]
->    ++ lib.optionals withOpenVR [ "openvr" ];
->  
-> +  postFixup = ''
-
-though I think I should move `postFixup` after `postInstall` for readability sake, since that's the way they're executed in: https://github.com/NixOS/nixpkgs/blob/b5ffa231e5c16d8f265b3d0078636bad9ee83dd2/pkgs/stdenv/generic/setup.sh#L1777
+Merged into master as d027effae563ec829b37b0c0d611bd0121143576.
