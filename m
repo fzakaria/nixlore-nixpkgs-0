@@ -1,58 +1,86 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lemmy: add NGI maintainers and follow packaging guidelines
-Date: Mon, 10 Aug 2026 13:05:53 +0000
-Message-ID: <551137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lemmy: add lucasew and NGI team as maintainers
+Date: Mon, 10 Aug 2026 13:05:54 +0000
+Message-ID: <551137.patch.b51748b64af1@nixpkgs.nixlore.dev>
+In-Reply-To: <551137@nixpkgs.nixlore.dev>
+References: <551137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551137/commits/b51748b64af15d7604260a7da3935fc050b74050
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NGI packaging follow-up for [ngi-nix/projects#158](https://github.com/ngi-nix/projects/issues/158). Lemmy is already in Nixpkgs; this does not re-init it.
-
-Two commits:
-
-1. Add `lucasew` and `teams.ngi` on `lemmy-server`, `lemmy-ui`, `services.lemmy`, and the NixOS test.
-2. Drop the module-level `with lib`, require `settings.hostname` (it was `types.str` with `default = null`), fix `meta.description`, and remove unused `lemmy-ui` attrs (`extraBuildInputs`, `distPhase`).
-
-`update.py` is unchanged.
-
 Assisted-by: Grok Build (xAI Grok 4.6)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551137
-base-commit: 1904b6babdcac0bcf8ddee6cfeec95d9b0aba62b
+ nixos/modules/services/web-apps/lemmy.nix | 6 +++++-
+ nixos/tests/lemmy.nix                     | 8 ++++++--
+ pkgs/servers/web-apps/lemmy/server.nix    | 2 ++
+ pkgs/servers/web-apps/lemmy/ui.nix        | 2 ++
+ 4 files changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+index 54194518ca3b..3eed7f1c431b 100644
+--- a/nixos/modules/services/web-apps/lemmy.nix
++++ b/nixos/modules/services/web-apps/lemmy.nix
+@@ -11,7 +11,11 @@ let
+   settingsFormat = pkgs.formats.json { };
+ in
+ {
+-  meta.maintainers = with maintainers; [ happysalada ];
++  meta.maintainers = with maintainers; [
++    happysalada
++    lucasew
++  ];
++  meta.teams = [ teams.ngi ];
+   meta.doc = ./lemmy.md;
+ 
+   imports = [
+diff --git a/nixos/tests/lemmy.nix b/nixos/tests/lemmy.nix
+index 31eef526f29c..475aee3e2890 100644
+--- a/nixos/tests/lemmy.nix
++++ b/nixos/tests/lemmy.nix
+@@ -6,8 +6,12 @@ let
+ in
+ {
+   name = "lemmy";
+-  meta = with lib.maintainers; {
+-    maintainers = [ mightyiam ];
++  meta = {
++    maintainers = with lib.maintainers; [
++      mightyiam
++      lucasew
++    ];
++    teams = [ lib.teams.ngi ];
+   };
+ 
+   nodes = {
+diff --git a/pkgs/servers/web-apps/lemmy/server.nix b/pkgs/servers/web-apps/lemmy/server.nix
+index 1b6028b4f37e..5a6a0b71f916 100644
+--- a/pkgs/servers/web-apps/lemmy/server.nix
++++ b/pkgs/servers/web-apps/lemmy/server.nix
+@@ -84,7 +84,9 @@ rustPlatform.buildRustPackage rec {
+       happysalada
+       billewanick
+       georgyo
++      lucasew
+     ];
++    teams = [ lib.teams.ngi ];
+     mainProgram = "lemmy_server";
+   };
+ }
+diff --git a/pkgs/servers/web-apps/lemmy/ui.nix b/pkgs/servers/web-apps/lemmy/ui.nix
+index b44e20f314b4..d4defcff2447 100644
+--- a/pkgs/servers/web-apps/lemmy/ui.nix
++++ b/pkgs/servers/web-apps/lemmy/ui.nix
+@@ -90,7 +90,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       happysalada
+       billewanick
+       georgyo
++      lucasew
+     ];
++    teams = [ lib.teams.ngi ];
+     inherit (nodejs.meta) platforms;
+   };
+ })
