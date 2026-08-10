@@ -1,23 +1,27 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtkimageview: drop
-Date: Mon, 10 Aug 2026 20:45:21 +0000
-Message-ID: <551235.rc3753231464@nixpkgs.nixlore.dev>
-In-Reply-To: <551235.patch.7b665a74ed69@nixpkgs.nixlore.dev>
-References: <551235@nixpkgs.nixlore.dev> <551235.patch.7b665a74ed69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.oref_alert: 6.20.2 -> 7.0.1
+Date: Mon, 10 Aug 2026 20:45:33 +0000
+Message-ID: <551252.rc3753232781@nixpkgs.nixlore.dev>
+In-Reply-To: <551252.rc3753199566@nixpkgs.nixlore.dev>
+References: <551252@nixpkgs.nixlore.dev> <551252.rc3753199566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551235#discussion_r3753231464
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551252#discussion_r3753232781
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -295144,7 +295144,7 @@ self: {
->        license = lib.licenses.lgpl21Only;
->        hydraPlatforms = lib.platforms.none;
->      }
-> -  ) { inherit (pkgs) gtkimageview; };
-> +  ) { gtkimageview = null; };
+> diff --git a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
+> @@ -38,10 +38,13 @@ buildHomeAssistantComponent rec {
+> [...]
+> -  # These tests are broken with cards removed.
+>    disabledTestPaths = [
+> +    # These tests are broken with cards removed.
+>      "tests/test_custom_cards.py"
+>      "tests/test_init.py"
+> +    # Attempts to create a blueprints directory inside the read-only testing_config
+> +    # shipped by pytest-homeassistant-custom-component.
+> +    "tests/test_trigger.py"
 
-This file is marked as auto-generated (https://github.com/NixOS/nixpkgs/blob/master/.gitattributes#L27), did you make sure your changes won't just get overwritten again?
+Let me try, i was testing on an older checkout of master
