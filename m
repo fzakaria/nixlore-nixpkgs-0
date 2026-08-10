@@ -1,27 +1,24 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 2.32.6 -> 2.33.7
-Date: Mon, 10 Aug 2026 11:32:05 +0000
-Message-ID: <551097.c5239551597@nixpkgs.nixlore.dev>
-In-Reply-To: <551097@nixpkgs.nixlore.dev>
-References: <551097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gelly: 1.9.5 -> 1.9.7
+Date: Mon, 10 Aug 2026 11:33:56 +0000
+Message-ID: <551103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551097#issuecomment-5239551597
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551103
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #550826.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 551097 --package nixosTests.n8n`
-Commit: `c698d45d41cb93106c6f9b1bb9d94286e2af866d`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.n8n
+GitHub: https://github.com/NixOS/nixpkgs/pull/551103
+base-commit: a34d69615513710e277e76489262959568fb826f
