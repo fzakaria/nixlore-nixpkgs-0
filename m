@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-posh: 30.6.2 -> 30.6.4
-Date: Mon, 10 Aug 2026 21:22:27 +0000
-Message-ID: <551279.patch.ee80d1e49c09@nixpkgs.nixlore.dev>
-In-Reply-To: <551279@nixpkgs.nixlore.dev>
-References: <551279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gatus-api: init at 1.2.0
+Date: Mon, 10 Aug 2026 21:23:03 +0000
+Message-ID: <551274.c5246199078@nixpkgs.nixlore.dev>
+In-Reply-To: <551274@nixpkgs.nixlore.dev>
+References: <551274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551279/commits/ee80d1e49c09e621770d2ec3756f656018f2ad02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551274#issuecomment-5246199078
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oh/oh-my-posh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/oh/oh-my-posh/package.nix b/pkgs/by-name/oh/oh-my-posh/package.nix
-index cbe02fac306a..2d7534beecf6 100644
---- a/pkgs/by-name/oh/oh-my-posh/package.nix
-+++ b/pkgs/by-name/oh/oh-my-posh/package.nix
-@@ -7,16 +7,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "oh-my-posh";
--  version = "30.6.2";
-+  version = "30.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "jandedobbeleer";
-     repo = "oh-my-posh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4evKi+JDCisdw1y3B4ZFp2kiJoMFt/dXxEPOFsgYsNI=";
-+    hash = "sha256-rOwLwzzLkiEIMeaWeisQvI4YWT9KZ6kUBv9Jf1camQA=";
-   };
- 
--  vendorHash = "sha256-SupbcYfodpcw7MEhwK8KXy+MyLxLog0rkvfB2O7+ccU=";
-+  vendorHash = "sha256-aq+HxSJojSUtWbIn5TY669bbMrFgEvq2nCxLNnKRHLo=";
- 
-   sourceRoot = "${finalAttrs.src.name}/src";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551274`
+Commit: [`f9b33fb5156f492f09580c1e48b17cc66d27673f`](https://github.com/NixOS/nixpkgs/commit/f9b33fb5156f492f09580c1e48b17cc66d27673f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f9b33fb5156f492f09580c1e48b17cc66d27673f..pull/551274/head))
+Merge: [`84aeb4a4e5020eff4ef7bc73e51485a979cc6262`](https://github.com/NixOS/nixpkgs/commit/84aeb4a4e5020eff4ef7bc73e51485a979cc6262)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/31433146302/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.gatus-api
+- python314Packages.gatus-api
+- tests.home-assistant-components.gatus
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.gatus-api
+- python314Packages.gatus-api
+- tests.home-assistant-components.gatus
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.gatus-api
+- python314Packages.gatus-api
