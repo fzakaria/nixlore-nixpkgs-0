@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cyclonedx-python-lib: 11.11.0 -> 11.11.1
-Date: Mon, 10 Aug 2026 20:43:00 +0000
-Message-ID: <551263.patch.acdf523bd696@nixpkgs.nixlore.dev>
-In-Reply-To: <551263@nixpkgs.nixlore.dev>
-References: <551263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oxlint: 1.77.0 -> 1.78.0, cleanup
+Date: Mon, 10 Aug 2026 20:45:04 +0000
+Message-ID: <551257.c5245760440@nixpkgs.nixlore.dev>
+In-Reply-To: <551257@nixpkgs.nixlore.dev>
+References: <551257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551263/commits/acdf523bd6962b61e1ca830f8e56100ce63b039c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551257#issuecomment-5245760440
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cyclonedx-python-lib/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-index 89bc0b7c8bb0..7d8b3a7c96c8 100644
---- a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-+++ b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cyclonedx-python-lib";
--  version = "11.11.0";
-+  version = "11.11.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "CycloneDX";
-     repo = "cyclonedx-python-lib";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-P6TJHxETBazn+zfrDYUuzCH2DHhYVtn1ceBharxCXRo=";
-+    hash = "sha256-y9sAbo0O1JIna6PODpvS3Js6UF1nKUFc4s8jx8UqLwY=";
-   };
- 
-   pythonRelaxDeps = [ "py-serializable" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551257`
+Commit: [`c83b8ca7a689e3b55e7950ac7105c29a702e1670`](https://github.com/NixOS/nixpkgs/commit/c83b8ca7a689e3b55e7950ac7105c29a702e1670) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c83b8ca7a689e3b55e7950ac7105c29a702e1670..pull/551257/head))
+Merge: [`e4dc65af18247fe26839744f89ee3db179ef471c`](https://github.com/NixOS/nixpkgs/commit/e4dc65af18247fe26839744f89ee3db179ef471c)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/31428923010/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- oxlint
+- vscode-extensions.oxc.oxc-vscode
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- oxlint
+- vscode-extensions.oxc.oxc-vscode
