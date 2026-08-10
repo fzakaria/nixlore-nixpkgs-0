@@ -1,40 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] asciidoc: enable structuredAttrs, use tag
-Date: Mon, 10 Aug 2026 12:11:47 +0000
-Message-ID: <551108.patch.67670adf2606@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] auto-patchelf: enable structuredAttrs
+Date: Mon, 10 Aug 2026 12:11:48 +0000
+Message-ID: <551108.patch.dc709f6f1406@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/67670adf260688f0bc98ad8bfd3002532e23f957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/dc709f6f14066c69e87bf0a2928e75c3957c0e3e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/as/asciidoc/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/au/auto-patchelf/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/as/asciidoc/package.nix b/pkgs/by-name/as/asciidoc/package.nix
-index 5aee5a2d9108..8ceb6a06a487 100644
---- a/pkgs/by-name/as/asciidoc/package.nix
-+++ b/pkgs/by-name/as/asciidoc/package.nix
-@@ -151,7 +151,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "asciidoc-py";
-     repo = "asciidoc-py";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha256-td3C7xTWfSzdo9Bbz0dHW2oPaCQYmUE9H2sUFfg5HH0=";
-   };
- 
-@@ -320,6 +320,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     runHook postCheck
+diff --git a/pkgs/by-name/au/auto-patchelf/package.nix b/pkgs/by-name/au/auto-patchelf/package.nix
+index 7823a55c72e5..031e780f89c9 100644
+--- a/pkgs/by-name/au/auto-patchelf/package.nix
++++ b/pkgs/by-name/au/auto-patchelf/package.nix
+@@ -33,6 +33,8 @@ stdenv.mkDerivation {
+     runHook postInstall
    '';
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Text-based document generation system";
-     longDescription = ''
+     description = "Automatically patch ELF binaries using patchelf";
+     mainProgram = "auto-patchelf";
