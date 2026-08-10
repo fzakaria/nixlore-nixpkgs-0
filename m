@@ -1,42 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "plegrand-dinum" <plegrand-dinum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.tencentcloud-sdk-python: 3.1.152 -> 3.1.153
-Date: Mon, 10 Aug 2026 08:47:52 +0000
-Message-ID: <551054.patch.b86b6d9a3c2d@nixpkgs.nixlore.dev>
-In-Reply-To: <551054@nixpkgs.nixlore.dev>
-References: <551054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/programs/chromium: support recommended preferences
+Date: Mon, 10 Aug 2026 08:48:30 +0000
+Message-ID: <551055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551054/commits/b86b6d9a3c2d591369d681730172b8e80641900e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551055
+X-GitHub-Login: plegrand-dinum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.152...3.1.153
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.153/CHANGELOG.md
+This PR sets the parameters as default values instead of fixed values.
+Before, the parameters were locked and users could not change them. This PR fixes that. Now, users get good default values, but they can also change them later if they want to.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index f684c8524913..c85a57e21a2c 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tencentcloud-sdk-python";
--  version = "3.1.152";
-+  version = "3.1.153";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = finalAttrs.version;
--    hash = "sha256-QxkKyNYY0/1tEaGqfFPWikly5ZpX+Mz9ysA9IdTZlnw=";
-+    hash = "sha256-HHmUS8nTkmBdaWcoWIsMGWPf+HjTJiW+sd7wqHK00Vk=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/551055
+base-commit: f2b17eb1b90f6a359082035b4538d4c63017aec3
