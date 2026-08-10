@@ -1,34 +1,47 @@
-From: "Mr. why" <silicalet@outlook.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qq: fix Wayland backend selection
-Date: Mon, 10 Aug 2026 08:33:40 +0000
-Message-ID: <551049.patch.001e79a3580d@nixpkgs.nixlore.dev>
-In-Reply-To: <551049@nixpkgs.nixlore.dev>
-References: <551049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zulu: fix eval on unsupported systems
+Date: Mon, 10 Aug 2026 08:34:09 +0000
+Message-ID: <551050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551049/commits/001e79a3580dd1b9581546f8937213ee2e37cc38
-X-GitHub-Login: silicalet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551050
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-QQ rejects ozone-platform=auto. Select Wayland explicitly when the existing NIXOS_OZONE_WL and WAYLAND_DISPLAY guards are enabled.
+## Things done
 
-Assisted-by: Oh My Pi (GPT-5.6)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/qq/qq/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/qq/qq/package.nix b/pkgs/by-name/qq/qq/package.nix
-index fe372117e064..d70762d0a2cc 100644
---- a/pkgs/by-name/qq/qq/package.nix
-+++ b/pkgs/by-name/qq/qq/package.nix
-@@ -190,7 +190,7 @@ else
-               libuuid
-             ]
-           }" \
--          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
-+          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
-           --add-flags ${lib.escapeShellArg commandLineArgs} \
-           "''${gappsWrapperArgs[@]}" ${lib.optionalString disableAutoUpdate ''
-             \
+GitHub: https://github.com/NixOS/nixpkgs/pull/551050
+base-commit: 00202ac5fa02b35f39da7f8791a2729c75a723eb
