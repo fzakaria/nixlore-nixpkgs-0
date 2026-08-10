@@ -1,17 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] quarto: 1.9.37 -> 1.10.18, add aarch64-linux and aarch64-darwin support
-Date: Mon, 10 Aug 2026 11:29:58 +0000
-Message-ID: <549623.r4896250024@nixpkgs.nixlore.dev>
-In-Reply-To: <549623@nixpkgs.nixlore.dev>
-References: <549623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.ast-grep-py: correct patching; python314Packages.ast-grep-cli: init as stub
+Date: Mon, 10 Aug 2026 14:57:13 +0000
+Message-ID: <549573.merged.1786373833@nixpkgs.nixlore.dev>
+In-Reply-To: <549573@nixpkgs.nixlore.dev>
+References: <549573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549623#pullrequestreview-4896250024
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549573
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+Merged into master as 3b1c56ee12d493d4a57d14fb5a405976d39ddd92.
