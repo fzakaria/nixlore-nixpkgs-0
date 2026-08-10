@@ -1,31 +1,52 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] gnum4: enable structuredAttrs
-Date: Mon, 10 Aug 2026 12:10:31 +0000
-Message-ID: <551108.patch.646e4786220e@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] gettext: enable structuredAttrs, use finalAttrs
+Date: Mon, 10 Aug 2026 12:10:32 +0000
+Message-ID: <551108.patch.d2075a2febfc@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/646e4786220e1618c4422087c8173ea2213a2ec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/d2075a2febfc550f223a94294453c0d08b6d012e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnum4/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/gettext/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnum4/package.nix b/pkgs/by-name/gn/gnum4/package.nix
-index 73c5be0ac04e..78e02d2698fa 100644
---- a/pkgs/by-name/gn/gnum4/package.nix
-+++ b/pkgs/by-name/gn/gnum4/package.nix
-@@ -47,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional stdenv.hostPlatform.isMinGW "CFLAGS=-fno-stack-protector";
+diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+index 6814348c1d24..7c3333a95d17 100644
+--- a/pkgs/development/libraries/gettext/default.nix
++++ b/pkgs/development/libraries/gettext/default.nix
+@@ -12,12 +12,12 @@
+ # cgit) that are needed here should be included directly in Nixpkgs as
+ # files.
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gettext";
+   version = "1.0";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/gettext/${pname}-${version}.tar.gz";
++    url = "mirror://gnu/gettext/gettext-${finalAttrs.version}.tar.gz";
+     hash = "sha256-hdmbecmBpASHTALgNCF2z3XHaY4rUf5BAxz2Um2XTxo=";
+   };
+   patches = [
+@@ -103,6 +103,8 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+   enableParallelChecking = false; # fails sometimes
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "GNU M4, a macro processor";
-     longDescription = ''
+     description = "Well integrated set of translation tools and documentation";
+ 
+@@ -135,4 +137,4 @@ stdenv.mkDerivation rec {
+ 
+ // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+   makeFlags = [ "CFLAGS=-D_FORTIFY_SOURCE=0" ];
+-}
++})
