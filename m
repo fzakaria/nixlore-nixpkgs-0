@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlr-layout-ui: 2.0.0 -> 2.1.0
-Date: Mon, 10 Aug 2026 06:37:32 +0000
-Message-ID: <551020.patch.f967698a9a1e@nixpkgs.nixlore.dev>
-In-Reply-To: <551020@nixpkgs.nixlore.dev>
-References: <551020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastmcp: 3.3.1 -> 3.4.7
+Date: Mon, 10 Aug 2026 06:39:11 +0000
+Message-ID: <550844.c5236754937@nixpkgs.nixlore.dev>
+In-Reply-To: <550844@nixpkgs.nixlore.dev>
+References: <550844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551020/commits/f967698a9a1e53c207cd48182954a233bcd7cf87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550844#issuecomment-5236754937
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wlr-layout-ui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wl/wlr-layout-ui/package.nix b/pkgs/by-name/wl/wlr-layout-ui/package.nix
-index 2bb9f029da78..4b3a3d9df034 100644
---- a/pkgs/by-name/wl/wlr-layout-ui/package.nix
-+++ b/pkgs/by-name/wl/wlr-layout-ui/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "wlr-layout-ui";
--  version = "2.0.0";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fdev31";
-     repo = "wlr-layout-ui";
-     tag = finalAttrs.version;
--    hash = "sha256-vniBlKWxDjcHQTgvqaMHKTyCVDVqbD5VCvNPTgUp00w=";
-+    hash = "sha256-qKIf4J7l4WNGvfOqZSL4pt47/yhty7A1s3FRjB2CTPU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550844`
+Commit: `6af365fb70b73d0afc67397ab5b5689a76a943ec`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 10 packages built:
+
+- ha-mcp
+- mcp-nixos
+- oterm
+- pdf-mcp
+- python313Packages.fastmcp
+- python313Packages.fastmcp-slim
+- python313Packages.pylitterbot
+- python314Packages.fastmcp
+- python314Packages.fastmcp-slim
+- python314Packages.pylitterbot
+
+---
+
+tests.config-nix-unit
+<pre>          108|           args&#x27;
+
+       … in the right operand of the update (//) operator
+         at /nix/store/lxr7mwzf3wysjg2wz8hqk3yl534ih9r3-source/pkgs/stdenv/booter.nix:90:48:
+           89|     # for the final stage.
+           90|     { allowCustomOverrides = index == 1; } // (stageFun prevStage)
+             |                                                ^
+           91|   ) (lib.lists.reverseList stageFuns);
+
+       … while evaluating the option `allowUnfree&#x27;:
+
+       … while evaluating definitions from `nixpkgs.config&#x27;:
+
+       (stack trace truncated; use &#x27;--show-trace&#x27; to show the full, detailed trace)
+
+       error: infinite recursion encountered
+
+😢 7/8 successful
+error: Tests failed</pre>
