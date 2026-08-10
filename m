@@ -1,15 +1,28 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] n8n: 2.32.6 -> 2.33.7
-Date: Mon, 10 Aug 2026 11:50:48 +0000
-Message-ID: <550721.c5239726907@nixpkgs.nixlore.dev>
-In-Reply-To: <550721@nixpkgs.nixlore.dev>
-References: <550721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-08-10
+Date: Mon, 10 Aug 2026 11:51:13 +0000
+Message-ID: <551015.c5239730553@nixpkgs.nixlore.dev>
+In-Reply-To: <551015@nixpkgs.nixlore.dev>
+References: <551015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550721#issuecomment-5239726907
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551015#issuecomment-5239730553
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is a PR that should fix the problem: https://github.com/NixOS/nixpkgs/pull/551097
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551015 --package linux_xanmod --package linux_xanmod_latest`
+Commit: `76c75b4d6771b60a9ac764d6cfcb3b750d8e8291`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- linux_xanmod
+- linux_xanmod_latest
