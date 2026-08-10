@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] mpdecimal: enable structuredAttrs
-Date: Mon, 10 Aug 2026 12:11:37 +0000
-Message-ID: <551108.patch.35e0eb5071d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] ncurses: enable structuredAttrs
+Date: Mon, 10 Aug 2026 12:11:38 +0000
+Message-ID: <551108.patch.8992961a5c20@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/35e0eb5071d5279b6bebb81110a916bce8b3cde6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/8992961a5c209498b68dac471d6ef90d5eaff8f1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mp/mpdecimal/package.nix | 2 ++
+ pkgs/development/libraries/ncurses/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/mp/mpdecimal/package.nix b/pkgs/by-name/mp/mpdecimal/package.nix
-index a814f21c13e9..0d90dec4f5aa 100644
---- a/pkgs/by-name/mp/mpdecimal/package.nix
-+++ b/pkgs/by-name/mp/mpdecimal/package.nix
-@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
-     echo -n $cxx >> $dev/nix-support/propagated-build-inputs
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index 55e6621ac4c1..9d45b151c9b2 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -259,6 +259,8 @@ stdenv.mkDerivation (finalAttrs: {
+     execer cannot bin/{reset,tput,tset}
    '';
  
 +  __structuredAttrs = true;
 +
    meta = {
-     description = "Library for arbitrary precision decimal floating point arithmetic";
- 
+     homepage = "https://www.gnu.org/software/ncurses/";
+     description = "Free software emulation of curses in SVR4 and more";
