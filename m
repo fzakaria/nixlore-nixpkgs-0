@@ -1,16 +1,15 @@
-From: "dimunyx" <dimunyx@users.noreply.github.com>
+From: "n0rc" <n0rc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bibata-modern-catppuccin-mocha-blue: init at 0-unstable-2026-08-10
-Date: Mon, 10 Aug 2026 13:08:01 +0000
-Message-ID: <551125.c5240708310@nixpkgs.nixlore.dev>
-In-Reply-To: <551125@nixpkgs.nixlore.dev>
-References: <551125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] necesse-server: 1.3.1-24494674 -> 1.3.2-24574169
+Date: Mon, 10 Aug 2026 13:09:16 +0000
+Message-ID: <551138.c5240722213@nixpkgs.nixlore.dev>
+In-Reply-To: <551138@nixpkgs.nixlore.dev>
+References: <551138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551125#issuecomment-5240708310
-X-GitHub-Login: dimunyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551138#issuecomment-5240722213
+X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My Bibata-based catppuccin mocha blue color cursor.
-https://github.com/user-attachments/assets/a9dc1536-7c22-4578-914c-73c3e36404fb
+@NixOS/nixpkgs-merge-bot merge
