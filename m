@@ -1,47 +1,54 @@
-From: "dimunyx" <dimunyx@users.noreply.github.com>
+From: "dimunyx" <botnarudumitru10@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bibata-modern-catppuccin-mocha-blue: init at 0-unstable-2026-08-10
-Date: Mon, 10 Aug 2026 12:33:59 +0000
-Message-ID: <551125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pkgs/by-name/bi: added bibata-modern-catppuccin-mocha-blue
+Date: Mon, 10 Aug 2026 12:34:00 +0000
+Message-ID: <551125.patch.35e1ba5710b1@nixpkgs.nixlore.dev>
+In-Reply-To: <551125@nixpkgs.nixlore.dev>
+References: <551125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551125/commits/35e1ba5710b19c6fb8c62744efe3dc0e11217f33
 X-GitHub-Login: dimunyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551125
-base-commit: 72b613b33fb38f14b22edfdd49d95f56a7276bdf
+ .../package.nix                               | 29 +++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/bi/bibata-modern-catppuccin-mocha-blue/package.nix
+
+diff --git a/pkgs/by-name/bi/bibata-modern-catppuccin-mocha-blue/package.nix b/pkgs/by-name/bi/bibata-modern-catppuccin-mocha-blue/package.nix
+new file mode 100644
+index 000000000000..d642d7904106
+--- /dev/null
++++ b/pkgs/by-name/bi/bibata-modern-catppuccin-mocha-blue/package.nix
+@@ -0,0 +1,29 @@
++{
++    lib,
++    stdenvNoCC,
++    fetchurl,
++}:
++
++stdenvNoCC.mkDerivation {
++    pname = "bibata-modern-catppuccin-mocha-blue";
++    version = "unstable-2026-08-10";
++
++    src = fetchurl {
++      url =
++      "https://github.com/dimunyx/Bibata-Modern-Catppuccin-Mocha-Blue/raw/refs/heads/main/pkgs/Bibata-Modern-Catppuccin-Mocha-Blue.tar.xz";
++      hash = "sha256-gNdBFXAaaeRKIgYM8Nwl8X+Wupa3CLHeJ49A35/Ams8=";
++    };
++
++    installPhase = ''
++      install -dm 0755 "$out/share/icons"
++      tar -xJf "$src" -C "$out/share/icons"
++    '';
++
++    meta = {
++      description = "Bibata Modern Catppuccin Mocha Blue cursor theme";
++      homepage = "https://github.com/dimunyx/Bibata-Modern-Catppuccin-Mocha-Blue";
++      license = lib.licenses.gpl3Only;
++      platforms = lib.platforms.linux;
++      maintainers = [ ];
++    };
++}
