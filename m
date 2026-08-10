@@ -1,49 +1,243 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] fetchFromTangled: init
-Date: Mon, 10 Aug 2026 12:14:49 +0000
-Message-ID: <551110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] fetchFromTangled: init
+Date: Mon, 10 Aug 2026 12:14:50 +0000
+Message-ID: <551110.patch.585f28f4dd72@nixpkgs.nixlore.dev>
+In-Reply-To: <551110@nixpkgs.nixlore.dev>
+References: <551110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551110/commits/585f28f4dd7206a78df23874cb6fe2393c9398f4
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[tangled](https://tangled.org/) is a new up and coming git hosting provider. nixpkgs already has a few packages that are hosted on tangled, so it would be nice to add the new fetcher for multiple people to use. the archival url is said to be "mostly" stable at this point even though tangled still being alpha software. the fetcher i've added is mostly a fork of `fetchFromGitHub` with a few alterations since it does not support private data and the url scheme does differ slightly.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551110
-base-commit: 81908415b4ffef109ceed97728a488bd553500bc
+ doc/build-helpers/fetchers.chapter.md       |  14 ++
+ doc/redirects.json                          |   3 +
+ pkgs/build-support/fetchtangled/default.nix | 163 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |   2 +
+ 4 files changed, 182 insertions(+)
+ create mode 100644 pkgs/build-support/fetchtangled/default.nix
+
+diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+index edb9ab4e0243..d049539339d2 100644
+--- a/doc/build-helpers/fetchers.chapter.md
++++ b/doc/build-helpers/fetchers.chapter.md
+@@ -988,6 +988,20 @@ fetchRadiclePatch {
+ }
+ ```
+ 
++## `fetchFromTangled` {#fetchfromtangled}
++
++This is to be used with tangled repositories. `fetchFromTangled` works with
++very similar arguments to `fetchFromGithub`. However, instead of a `owner` and
++`repo`, a `did` argument is expected.
++
++```nix
++fetchFromTangled {
++  did = "did:plc:jj6ajj6duxnlthwtnob4qyuv"; # tranquil.farm/tranquil-pds
++  tag = "v6.6.0";
++  hash = "sha256-cfTsjmK/IMqT5kMKOGpwwWbBlvtrCDOerUJJ8AVI3kY=";
++}
++```
++
+ ## `requireFile` {#requirefile}
+ 
+ `requireFile` allows requesting files that cannot be fetched automatically, but whose content is known.
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 08c6beac3383..6b8080e06d06 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -140,6 +140,9 @@
+   "ex-writeShellApplication": [
+     "index.html#ex-writeShellApplication"
+   ],
++  "fetchfromtangled": [
++    "index.html#fetchfromtangled"
++  ],
+   "first-package-go": [
+     "index.html#first-package-go"
+   ],
+diff --git a/pkgs/build-support/fetchtangled/default.nix b/pkgs/build-support/fetchtangled/default.nix
+new file mode 100644
+index 000000000000..4a0052784a64
+--- /dev/null
++++ b/pkgs/build-support/fetchtangled/default.nix
+@@ -0,0 +1,163 @@
++{
++  lib,
++  repoRevToNameMaybe,
++  fetchgit,
++  fetchzip,
++}@args:
++
++let
++
++  useFetchGitArgsDefault = {
++    deepClone = false;
++    fetchSubmodules = false; # This differs from fetchgit's default
++    fetchLFS = false;
++    forceFetchGit = false;
++    leaveDotGit = null;
++    postCheckout = "";
++    rootDir = "";
++    sparseCheckout = null;
++  };
++  useFetchGitArgsDefaultNullable = {
++    leaveDotGit = false;
++    sparseCheckout = [ ];
++  };
++  useFetchGitargsDefaultNonNull = useFetchGitArgsDefault // useFetchGitArgsDefaultNullable;
++  excludeUseFetchGitArgNames = [
++    "forceFetchGit"
++  ];
++
++  faUseFetchGit = lib.mapAttrs (_: _: true) useFetchGitArgsDefault;
++
++  adjustFunctionArgs = f: lib.setFunctionArgs f (faUseFetchGit // lib.functionArgs f);
++
++  decorate = f: lib.makeOverridable (adjustFunctionArgs f);
++
++  # fetchzip may not be overridable when using external tools, for example nix-prefetch
++  fetchzip =
++    if args.fetchzip ? override then args.fetchzip.override { withUnzip = false; } else args.fetchzip;
++
++in
++
++decorate (
++  {
++    domain ? "tangled.org",
++    did,
++    rev ? null,
++    tag ? null,
++    passthru ? { },
++    meta ? { },
++    ... # For hash agility and additional fetchgit arguments
++  }@args:
++
++  assert lib.assertMsg (lib.xor (tag != null) (
++    rev != null
++  )) "fetchFromTangled requires one of either `rev` or `tag` to be provided (not both).";
++
++  assert lib.assertMsg (lib.strings.hasPrefix "did:" did)
++    "fetchFromTangled requires the `did` key to start with `did:`";
++
++  let
++
++    useFetchGit =
++      lib.mapAttrs (
++        name: nonNullDefault:
++        if args ? ${name} && (useFetchGitArgsDefaultNullable ? ${name} -> args.${name} != null) then
++          args.${name}
++        else
++          nonNullDefault
++      ) useFetchGitargsDefaultNonNull != useFetchGitargsDefaultNonNull;
++
++    useFetchGitArgsWDPassing = lib.overrideExisting (removeAttrs useFetchGitArgsDefault excludeUseFetchGitArgNames) args;
++
++    position = (
++      if args.meta.description or null != null then
++        builtins.unsafeGetAttrPos "description" args.meta
++      else if tag != null then
++        builtins.unsafeGetAttrPos "tag" args
++      else
++        builtins.unsafeGetAttrPos "rev" args
++    );
++
++    baseUrl = "https://${domain}/${did}";
++
++    newMeta =
++      meta
++      // {
++        homepage = meta.homepage or baseUrl;
++        # identifiers = { TODO } // meta.identifiers or { };
++      }
++      // lib.optionalAttrs (position != null) {
++        # to indicate where derivation originates, similar to make-derivation.nix's mkDerivation
++        position = "${position.file}:${toString position.line}";
++      };
++
++    passthruAttrs = removeAttrs args (
++      [
++        "domain"
++        "did"
++        "tag"
++        "rev"
++        "fetchSubmodules"
++        "forceFetchGit"
++      ]
++      ++ (if useFetchGit then excludeUseFetchGitArgNames else lib.attrNames faUseFetchGit)
++    );
++
++    # We prefer fetchzip in cases we don't need submodules as the hash
++    # is more stable in that case.
++    fetcher = if useFetchGit then fetchgit else fetchzip;
++
++    fetcherArgs =
++      finalAttrs:
++      passthruAttrs
++      // (
++        if useFetchGit then
++          useFetchGitArgsWDPassing
++          // {
++            inherit tag rev;
++            url = baseUrl;
++            inherit passthru;
++            derivationArgs = {
++              inherit
++                domain
++                did
++                ;
++            };
++          }
++        else
++          let
++            revWithTag = finalAttrs.rev;
++          in
++          {
++            url = "${baseUrl}/archive/${revWithTag}";
++            extension = "tar.gz";
++
++            derivationArgs = {
++              inherit
++                domain
++                did
++                tag
++                ;
++              rev = fetchgit.getRevWithTag {
++                inherit (finalAttrs) tag;
++                rev = finalAttrs.revCustom;
++              };
++              revCustom = rev;
++            };
++
++            passthru = {
++              gitRepoUrl = baseUrl;
++            }
++            // passthru;
++          }
++      )
++      // {
++        name =
++          args.name
++            or (repoRevToNameMaybe finalAttrs.did (lib.revOrTag finalAttrs.revCustom finalAttrs.tag) "tangled");
++        meta = newMeta;
++      };
++  in
++
++  fetcher fetcherArgs
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 506c38f1bc91..fe85bd794d12 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -661,6 +661,8 @@ with pkgs;
+   fetchFromRadicle = callPackage ../build-support/fetchradicle { };
+   fetchRadiclePatch = callPackage ../build-support/fetchradiclepatch { };
+ 
++  fetchFromTangled = callPackage ../build-support/fetchtangled { };
++
+   fetchgx = callPackage ../build-support/fetchgx { };
+ 
+   fetchItchIo = callPackage ../build-support/fetchitchio { };
