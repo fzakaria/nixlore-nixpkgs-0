@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.homematicip: 2.13.4 -> 2.14.0
-Date: Mon, 10 Aug 2026 17:18:50 +0000
-Message-ID: <551183.r4899294823@nixpkgs.nixlore.dev>
-In-Reply-To: <551183@nixpkgs.nixlore.dev>
-References: <551183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: fix aarch64 build
+Date: Mon, 10 Aug 2026 17:19:01 +0000
+Message-ID: <551136.c5243580747@nixpkgs.nixlore.dev>
+In-Reply-To: <551136@nixpkgs.nixlore.dev>
+References: <551136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551183#pullrequestreview-4899294823
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551136#issuecomment-5243580747
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+maybe similar problem to [the very empty issue] https://github.com/krille-chan/fluffychat/issues/2565
