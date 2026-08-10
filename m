@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.python-statemachine: 3.2.0 -> 3.2.1
-Date: Mon, 10 Aug 2026 01:58:07 +0000
-Message-ID: <550976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-statemachine: 3.2.0 -> 3.2.1
+Date: Mon, 10 Aug 2026 01:58:08 +0000
+Message-ID: <550976.patch.4ca553fdfe08@nixpkgs.nixlore.dev>
+In-Reply-To: <550976@nixpkgs.nixlore.dev>
+References: <550976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550976/commits/4ca553fdfe08879226f3e720ee1fc47a9800ae2d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #550946.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d4b596aab692083c90c90123d0840137fb94605a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550976
-base-commit: 8ec2a51e6d247c5e9ced533d45cfd406920b6f1f
+ .../python-modules/python-statemachine/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-statemachine/default.nix b/pkgs/development/python-modules/python-statemachine/default.nix
+index f9158c1ee067..ff83985c6761 100644
+--- a/pkgs/development/python-modules/python-statemachine/default.nix
++++ b/pkgs/development/python-modules/python-statemachine/default.nix
+@@ -18,7 +18,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "python-statemachine";
+-  version = "3.2.0";
++  version = "3.2.1";
+   pyproject = true;
+ 
+   __structuredAttrs = true;
+@@ -26,7 +26,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchPypi {
+     pname = "python_statemachine";
+     inherit (finalAttrs) version;
+-    hash = "sha256-RLmMubsQgYke9u+pB8gh0FyuUxSiuZcT5W1Wqcli3gg=";
++    hash = "sha256-3/NmgsqwC6f3l+AevdkMTbssLgD+fPzJ+Sb2PFAmZQc=";
+   };
+ 
+   build-system = [ hatchling ];
