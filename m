@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] nettle: enable strictDeps
-Date: Mon, 10 Aug 2026 12:11:34 +0000
-Message-ID: <551108.patch.378ec41a0740@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] nettle: enable structuredAttrs
+Date: Mon, 10 Aug 2026 12:11:35 +0000
+Message-ID: <551108.patch.2c59c4c30ace@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/378ec41a0740f2807ee26b823c26e31fcc02e488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/2c59c4c30ace42c6602d815c89b1d7bc6bda3388
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/nettle/generic.nix b/pkgs/development/libraries/nettle/generic.nix
-index b626e137c427..9f45e01cd93b 100644
+index 9f45e01cd93b..9494a282a1df 100644
 --- a/pkgs/development/libraries/nettle/generic.nix
 +++ b/pkgs/development/libraries/nettle/generic.nix
-@@ -25,6 +25,8 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ gnum4 ];
-   propagatedBuildInputs = [ gmp ];
+@@ -42,6 +42,8 @@ stdenv.mkDerivation {
  
-+  strictDeps = true;
+   patches = lib.optional (stdenv.hostPlatform.system == "i686-cygwin") ./cygwin.patch;
+ 
++  __structuredAttrs = true;
 +
-   configureFlags =
-     # runtime selection of HW-accelerated code; it's default since 3.7
-     [ "--enable-fat" ]
+   meta = {
+     description = "Cryptographic library";
+ 
