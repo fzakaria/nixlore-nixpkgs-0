@@ -1,32 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.iamdata: 0.1.202608091 -> 0.1.202608101
-Date: Mon, 10 Aug 2026 08:41:02 +0000
-Message-ID: <551025.c5237875887@nixpkgs.nixlore.dev>
-In-Reply-To: <551025@nixpkgs.nixlore.dev>
-References: <551025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camunda-modeler: 5.50.0 -> 5.50.1
+Date: Mon, 10 Aug 2026 08:41:56 +0000
+Message-ID: <550909.c5237884063@nixpkgs.nixlore.dev>
+In-Reply-To: <550909@nixpkgs.nixlore.dev>
+References: <550909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551025#issuecomment-5237875887
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550909#issuecomment-5237884063
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@vringar wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: vringar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vringar is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 551025`
-Commit: `bf99861276e81fef588d3707f8382c80294d23d0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- prowler
-- python313Packages.iamdata
-- python313Packages.py-iam-expand
-- python314Packages.iamdata
-- python314Packages.py-iam-expand
-- tests.config-nix-unit
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
