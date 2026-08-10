@@ -1,58 +1,34 @@
-From: "Yonnix" <Yonnix@users.noreply.github.com>
+From: "yonix" <wizen.sacha.sja@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] photogimp: init at 3.1
-Date: Mon, 10 Aug 2026 12:20:23 +0000
-Message-ID: <551111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Yonnix
+Date: Mon, 10 Aug 2026 12:20:24 +0000
+Message-ID: <551111.patch.b3f19e2946fa@nixpkgs.nixlore.dev>
+In-Reply-To: <551111@nixpkgs.nixlore.dev>
+References: <551111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551111/commits/b3f19e2946facfab396e18641f460dd1893031da
 X-GitHub-Login: Yonnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #350520
-
-### Description
-
-This package add [PhotoGIMP](https://github.com/Diolinux/PhotoGIMP) 3.1, a patch made for GIMP 3+ that adapts the interface, keyboard shortcuts, tools layouts  to mimic the workflow like Adobe Photoshop users.
-
-- created a new package `pkgs/by-name/ph/photogimp/package.nix`
--  added a wrapper script to automatically configure the user configuration in `~/.config/PhotoGIMP/3.0` with write permissions
-- added a patch for hardcoded specific Flatpak path in `theme.css` to point to GIMP nix store path
--  Added deskop laucnher and photoGIMP icon as well
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551111
-base-commit: 0d4f4bfefa7a56c841505d91a01245a3968df92a
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3df1f85c9829..cd94013fc247 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -31504,6 +31504,11 @@
+       { fingerprint = "D2A8 A906 ACA7 B6D6 575E 9A2F 3A49 5054 6EA6 9E5C"; }
+     ];
+   };
++  Yonnix = {
++    github = "Yonnix";
++    githubId = 116506223;
++    name = "Yonnix";
++  };
+   yoquec = {
+     email = "alvaro.viejo@yoquec.com";
+     github = "yoquec";
