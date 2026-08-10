@@ -1,17 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdf: 6.14.2 -> 6.15.0
-Date: Mon, 10 Aug 2026 20:45:06 +0000
-Message-ID: <551260.r4900812688@nixpkgs.nixlore.dev>
-In-Reply-To: <551260@nixpkgs.nixlore.dev>
-References: <551260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtkimageview: drop
+Date: Mon, 10 Aug 2026 20:45:21 +0000
+Message-ID: <551235.rc3753231464@nixpkgs.nixlore.dev>
+In-Reply-To: <551235.patch.7b665a74ed69@nixpkgs.nixlore.dev>
+References: <551235@nixpkgs.nixlore.dev> <551235.patch.7b665a74ed69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551260#pullrequestreview-4900812688
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551235#discussion_r3753231464
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -295144,7 +295144,7 @@ self: {
+>        license = lib.licenses.lgpl21Only;
+>        hydraPlatforms = lib.platforms.none;
+>      }
+> -  ) { inherit (pkgs) gtkimageview; };
+> +  ) { gtkimageview = null; };
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+This file is marked as auto-generated (https://github.com/NixOS/nixpkgs/blob/master/.gitattributes#L27), did you make sure your changes won't just get overwritten again?
