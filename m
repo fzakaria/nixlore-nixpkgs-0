@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cel-go: 0.30.0 -> 0.31.0
-Date: Mon, 10 Aug 2026 22:44:31 +0000
-Message-ID: <550783.merged.1786401871@nixpkgs.nixlore.dev>
-In-Reply-To: <550783@nixpkgs.nixlore.dev>
-References: <550783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] kde: enable darwin for frameworks
+Date: Mon, 10 Aug 2026 22:44:47 +0000
+Message-ID: <550837.r4901510786@nixpkgs.nixlore.dev>
+In-Reply-To: <550837@nixpkgs.nixlore.dev>
+References: <550837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550783
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550837#pullrequestreview-4901510786
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 589f35a6f7f0ebc8f6a8501e4e0de8ba05665610.
+Not sure about the hook and the mk-kde-derivation tbh
