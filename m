@@ -1,25 +1,23 @@
-From: "monr3d" <monr3d@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services/misc/soft-serve: service does not have permissions to execute hooks
-Date: Sun, 09 Aug 2026 13:13:02 +0000
-Message-ID: <498748.c5231699390@nixpkgs.nixlore.dev>
-In-Reply-To: <498748@nixpkgs.nixlore.dev>
-References: <498748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direwolf: include darwin and BSD deps
+Date: Mon, 10 Aug 2026 19:24:22 +0000
+Message-ID: <498631.r4900233333@nixpkgs.nixlore.dev>
+In-Reply-To: <498631@nixpkgs.nixlore.dev>
+References: <498631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498748#issuecomment-5231699390
-X-GitHub-Login: monr3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498631#pullrequestreview-4900233333
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure it is needed, that option is already "soft-serve" without any interpolation and using the proposed fix just works because the folder is symlinked.
-> 
-> ```
-> ❯ ls -l /var/lib | grep soft
-> lrwxrwxrwx 1 root     root     18 Aug  9 12:38 soft-serve -> private/soft-serve
-> ```
+Approved.
 
-It Is symlinked due to the use of `DynamicUser`/`PrivateUser` (I always forget which one). `stateDirectoy` ensure the directories listed exist (or create them if they don't) and since the problem is the missing `/ropos`, adding to the option fix the issue.
-If we don't change the module in `nixpkgs`, anyone installing it for the first time will encounter this issue.
+I'm approving this just so we can finally get it merged but I'd just like it to be known that I am not a fan of shipping packages that are intentionally missing functionality for no good reason (see the [Debian KeePassXC debacle](https://github.com/keepassxreboot/keepassxc/issues/10725) for an example of this for a popular package on a popular distro; IIUC what you're suggesting we do with direwolf is an exact analog).
 
-I completely forgot about this issue and I will try to make PR next week, but if anyone what to do it instead, I don't mind.
+"Fewer dependencies" is not a good reason. If a dependency is large (like GTK), reducing closure size by a not insignificant amount _is_ a good reason and while I still don't agree with keeping it disabled by default I can at least accept that there is a logical reason for doing so. But avahi is _small_; if you're running a system where the difference between bringing avahi in and keeping it out matters, then you can set the option we provide and build it yourself. I wouldn't even be opposed to a `direwolfMinimal` package so we can provide prebuilt binaries.
+
+I will be submitting a follow-up PR to move this back to the sensible default once this is merged.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
