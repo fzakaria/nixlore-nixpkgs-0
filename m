@@ -1,46 +1,25 @@
 From: "mishushakov" <mishushakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python3Packages.e2b: 1.5.1 -> 2.35.0, python3Packages.e2b-code-interpreter: 1.5.1 -> 2.9.0
-Date: Mon, 10 Aug 2026 17:16:41 +0000
-Message-ID: <546306.rc3751747059@nixpkgs.nixlore.dev>
-In-Reply-To: <546306.rc3693513260@nixpkgs.nixlore.dev>
-References: <546306@nixpkgs.nixlore.dev> <546306.rc3693513260@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 17:16:58 +0000
+Message-ID: <546306.c5243560291@nixpkgs.nixlore.dev>
+In-Reply-To: <546306@nixpkgs.nixlore.dev>
+References: <546306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546306#discussion_r3751747059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546306#issuecomment-5243560291
 X-GitHub-Login: mishushakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/protobuf-py/default.nix b/pkgs/development/python-modules/protobuf-py/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  version = "0.1.1";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-> +    pname = "protobuf_py";
-> +    inherit (finalAttrs) version;
-> +    hash = "sha256-a9CKxNjxZhllu+JoVCnXkENwTN0e5yCnqJYXMxdCJAs=";
-> +  };
+Thanks for the review — all of it applied and pushed.
 
-Confirmed, and the tag fix landed — `@e2b/python-sdk@2.36.0` is the first release whose tag points at the version-bump commit rather than the one before it:
-```
-tag 2.34.0 -> pyproject 2.33.0   x
-tag 2.35.0 -> pyproject 2.34.0   x
-tag 2.36.0 -> pyproject 2.36.0   ok
-```
-So `e2b` now uses `fetchFromGitHub` and is bumped to 2.36.0 (2.35.0's tag is still wrong and always will be). That also let me enable the offline half of the test suite — 228 tests covering the new pyqwest/connectrpc transport against an in-process envd frame server.
+- `__structuredAttrs = true` on all six.
+- `finalAttrs` on `e2b` and `e2b-code-interpreter` (the other four already used it), including `sourceRoot = "${finalAttrs.src.name}/..."` and `inherit (finalAttrs) version`.
+- `changelog` now derives from `finalAttrs.src.tag` on `pyqwest` and `connectrpc`; added one to `e2b` on the same pattern, now that its tags are trustworthy. Checked all three resolve to HTTP 200.
+- Added myself to maintainers on all four new packages.
+- `fetchFromGitHub` vs `fetchPypi`: answered in the thread above — three moved to the repo, three keep `fetchPypi` with the reason in a comment.
 
-Result across all six:
+One thing changed beyond the review while I was in there: `protobuf-py`'s accelerator `protobuf-py-ext` is now packaged rather than dropped via `pythonRemoveDeps`. Its environment markers cover every platform nixpkgs builds for, so it is a required dependency, not an optional extra, and `protobuf` silently falls back to a pure Python codec when it is absent — which would have put nixpkgs users on a slower path than upstream's wheels with no signal.
 
-| package | source | reason |
-| --- | --- | --- |
-| `pyqwest` | `fetchFromGitHub` | |
-| `connectrpc` | `fetchFromGitHub` | |
-| `e2b` | `fetchFromGitHub` | |
-| `protobuf-py` | `fetchPypi` | No tag on GitHub for 0.1.1 — the only tag is `v0.2.0`, which neither `connectrpc` (`protobuf-py==0.1.1`) nor `e2b` (`<0.2`) accepts yet |
-| `protobuf-py-ext` | `fetchPypi` | Same repo, same missing tag; lockstep with `protobuf-py` |
-| `e2b-code-interpreter` | `fetchPypi` | Tags point at the pre-bump commit — `@e2b/code-interpreter-python@2.9.0` still carries `version = "2.8.1"` |
-
-Each `fetchPypi` now carries that reason as a comment. The `code-interpreter` repo hasn't had the tag fix ported yet; once it has, that package can move over too.
+Verification: all six build on aarch64-linux and aarch64-darwin, every commit evaluates on its own, `e2b` runs 228 tests and `connectrpc` 219. x86_64-linux is still unbuilt on my side — I could not get a working nix builder under x86_64 emulation on Darwin, so Hydra will be the first to try it there.
