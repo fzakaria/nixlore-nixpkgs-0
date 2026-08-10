@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] treewide: fix eval on unsupported systems
-Date: Mon, 10 Aug 2026 09:48:05 +0000
-Message-ID: <542642.c5238569143@nixpkgs.nixlore.dev>
-In-Reply-To: <542642@nixpkgs.nixlore.dev>
-References: <542642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glasgow: 0-unstable-2025-12-22 -> 0-unstable-2025-07-25
+Date: Mon, 10 Aug 2026 12:59:54 +0000
+Message-ID: <542722.c5240619315@nixpkgs.nixlore.dev>
+In-Reply-To: <542722@nixpkgs.nixlore.dev>
+References: <542722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542642#issuecomment-5238569143
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542722#issuecomment-5240619315
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> > I'm not sure where this info is coming from,
+> 
+> Local Nix expert who does this as her job.
+> 
+> > I'd rather patch a reference in source code that I can inspect after a fact, than writing a text file in an ad-hoc-defined format, that also needs to be present in the output, plus all the parser code
+> 
+> I'm not asking you to add parser code as it's merged upstream already, you only need to write the text file itself. I don't really understand this part, how is a `.txt` file any less inspectable after the fact than a `.py` file? The reason I added a parser is that this way you don't need to deal with Python indentation or escaping.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-542642-to-release-26.05 origin/release-26.05
-cd .worktree/backport-542642-to-release-26.05
-git switch --create backport-542642-to-release-26.05
-git cherry-pick -x e5af6ff1c64601053d8ef402cd29e8c1177296e0 a3a4e22a1c67d5b6f15f167016ba1cee6955637b a51d12f0fc27aee5be0687bb1c317705b5fc9372 98341da50fe636ffb13f85104534aa348d0078be 5dbe411c568c11a26f89f2761b56a9fc6ecc8617 42d3f6864e6136841249ca2fad299180ba983e6e cecffd4a1c31eb33a2612427996ac731356a558d 55791a76a2a0f84e37529205f6bd63ba3a12e251 434d5ed55866304f2e117bf0689479f62a1b95cf 499bb1d40e990c66d00b3df4dc6dbde51dff63e1 7d7f7e74bbaa9c22a2b631a9a92310391b9d1a9e
-```
+Well, considering the parsing code was created mostly for packaging *with Nix*, and I'm one of the two people maintaining this in nixpkgs, I would have appreciated to be asked for feedback before it becomes a fact.
+
+I personally still don't think a custom text format is better than paths patched into the python source code itself. It introduces a new codepath on your side, it comes with its own potential for bugs (even if it's just potential for users misunderstanding how to read the parser / loader code to understand/debug what's going on...), all not necessary when just patching strings to absolute path in static source code - which happens quite frequently in other places in nixpkgs too, if the build system doesn't allow to set it directly via configure flags or discovers via pkg-config.
+
+> > Is this just a "we need more recent code that's not yet in a tagged release",
+> 
+> Yes. The reference I gave lists a specific commit that must be present in a nextpnr ref that is being built.
+> 
+> > and is it possible to nudge upstream(s) to do a release?
+> 
+> I'm part of the upstream org but have no authority over nextpnr release engineering. Your nudge is as good as mine.
+
+> In general, probably, but e.g. if the nextpnr `main` as of right now was tagged, then the problem would repeat with the soon-to-be-introduced requirement for nextpnr-ice40. This is part of why I ship YoWASP packages: when we need something fixed, we need it fixed _now_ and for _everyone_ because it is likely to be seriously breaking, and waiting for a release is unacceptable.
+
+Potentially shipping more versions of nextpnr and other third-party packages in nixpkgs 'just' because they're required by glasgow is a big ask. I'm not comfortable maintaining this in addition to glasgow. Also, nixpkgs policy is to try to minimize the number of versions, and use "system dependencies" rather than "vendored ones".
+
+> [...] we need it fixed _now_ and for _everyone_ [...]
+
+nixpkgs (unstable channels) move slowly, even more slow if we talk about when things appear in a stable channel. So to get things "fixed _now_ and for _everyone_", it's the wrong distribution medium.
+
+What about tagging releases in glasgow whenever something is working and properly released in third-party tools as well? I assume other distros would have the same issues / policies regarding "one version of a package" and "using untagged revs".
+
+For bleeding-edge users who want to use the latest hardware/fixes, you could maintain a packaging expression downstream including vendored YoWASP tools (or a pinned nixpkgs with the patches applied on top, whatever makes more sense)?
+
+---
+
+> @flokli I've also discovered that the Nix package doesn't include optional dependencies (the `http` group, at least, I think `numpy` as well), could you add them please? It turns out to be quite difficult to inject them after the fact.
+
+I'd like to first land this PR, considering it removes the custom `importlib-resources` override introduced for glasgow, and the existing codepath (without the text file parses) seemingly still working. Are you ok with this?
