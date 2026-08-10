@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-recent: 2.1.0 -> 2.2.0
-Date: Mon, 10 Aug 2026 10:25:55 +0000
-Message-ID: <548686.c5238937383@nixpkgs.nixlore.dev>
-In-Reply-To: <548686@nixpkgs.nixlore.dev>
-References: <548686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2026.07.24 -> 2026.08.03
+Date: Mon, 10 Aug 2026 10:25:58 +0000
+Message-ID: <548866.c5238937678@nixpkgs.nixlore.dev>
+In-Reply-To: <548866@nixpkgs.nixlore.dev>
+References: <548866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548686#issuecomment-5238937383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548866#issuecomment-5238937678
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
