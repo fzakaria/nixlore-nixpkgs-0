@@ -1,25 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-swap: 240 -> 248
-Date: Mon, 10 Aug 2026 16:20:51 +0000
-Message-ID: <547598.rc3751327666@nixpkgs.nixlore.dev>
-In-Reply-To: <547598.rc3751237229@nixpkgs.nixlore.dev>
-References: <547598@nixpkgs.nixlore.dev> <547598.rc3751237229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/servarr: disable dotnet diagnostic port
+Date: Mon, 10 Aug 2026 17:11:23 +0000
+Message-ID: <547611.c5243505700@nixpkgs.nixlore.dev>
+In-Reply-To: <547611@nixpkgs.nixlore.dev>
+References: <547611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547598#discussion_r3751327666
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547611#issuecomment-5243505700
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -967,7 +967,7 @@ in
->    livekit = runTest ./networking/livekit.nix;
->    lix = runTest ./lix.nix;
->    lk-jwt-service = runTest ./matrix/lk-jwt-service.nix;
-> -  llama-swap = runTest ./web-servers/llama-swap.nix;
-> +  llama-swap = handleTest ./web-servers/llama-swap.nix { inherit runTest; };
+It might be worth noting in the commit body that this also disables the debugger transport and profiler startup load, in addition to the diagnostic IPC port. But it does seem reasonable to me to disable all of these, as the PR currently does, instead of getting more granular.
 
-Ok I just did an import and threw a recurseIntoAttrs to preserve any behavior if someone throws all the tests into `passthru.tests.xyz`
-
-New PR in #551186 because there's 249 out now
+I'm curious if it would be worth adding this to the servarr `settings-options.nix` instead of writing the same option and comment in 6 files.
