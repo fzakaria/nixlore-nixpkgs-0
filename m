@@ -1,29 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bnlrnz" <bnlrnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nslookup: rename from pynslookup
-Date: Mon, 10 Aug 2026 08:11:20 +0000
-Message-ID: <551031.c5237588285@nixpkgs.nixlore.dev>
-In-Reply-To: <551031@nixpkgs.nixlore.dev>
-References: <551031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlr-layout-ui: 2.0.0 -> 2.1.0
+Date: Mon, 10 Aug 2026 08:11:26 +0000
+Message-ID: <551020.r4894810720@nixpkgs.nixlore.dev>
+In-Reply-To: <551020@nixpkgs.nixlore.dev>
+References: <551020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551031#issuecomment-5237588285
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551020#pullrequestreview-4894810720
+X-GitHub-Login: bnlrnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Simple version and hash bump. Builds as intended.
 
-Command: `nixpkgs-review pr 551031`
-Commit: `7370e7bb95e0f6572254fca7b278c7874c335610`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.nslookup
-- python314Packages.nslookup
-- tests.config-nix-unit
+Reviewed-by: bnlrnz <bnlrnz@users.noreply.github.com>
