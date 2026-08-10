@@ -1,42 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] rhash: enable structuredAttrs, use tag/hash
-Date: Mon, 10 Aug 2026 12:11:33 +0000
-Message-ID: <551108.patch.d1b62a771466@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] nettle: enable strictDeps
+Date: Mon, 10 Aug 2026 12:11:34 +0000
+Message-ID: <551108.patch.378ec41a0740@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/d1b62a7714661a5c589a6f6803e03584712b852c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/378ec41a0740f2807ee26b823c26e31fcc02e488
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rh/rhash/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/nettle/generic.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/rh/rhash/package.nix b/pkgs/by-name/rh/rhash/package.nix
-index 8bfe6af91648..29adb0a1e712 100644
---- a/pkgs/by-name/rh/rhash/package.nix
-+++ b/pkgs/by-name/rh/rhash/package.nix
-@@ -14,8 +14,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "rhash";
-     repo = "RHash";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-9/kFI38PG3AKsdDqEV/wEzSel9IlQQ/pvOyhU/N/aV0=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-9/kFI38PG3AKsdDqEV/wEzSel9IlQQ/pvOyhU/N/aV0=";
-   };
+diff --git a/pkgs/development/libraries/nettle/generic.nix b/pkgs/development/libraries/nettle/generic.nix
+index b626e137c427..9f45e01cd93b 100644
+--- a/pkgs/development/libraries/nettle/generic.nix
++++ b/pkgs/development/libraries/nettle/generic.nix
+@@ -25,6 +25,8 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ gnum4 ];
+   propagatedBuildInputs = [ gmp ];
  
-   nativeBuildInputs = [ which ];
-@@ -48,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "install-lib-so-link"
-   ];
- 
-+  __structuredAttrs = true;
++  strictDeps = true;
 +
-   meta = {
-     homepage = "https://rhash.sourceforge.net/";
-     description = "Console utility and library for computing and verifying hash sums of files";
+   configureFlags =
+     # runtime selection of HW-accelerated code; it's default since 3.7
+     [ "--enable-fat" ]
