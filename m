@@ -1,15 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "av-gal" <av-gal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome-settings-daemon: cleanup dependencies
-Date: Mon, 10 Aug 2026 05:52:50 +0000
-Message-ID: <549502.merged.1786341170@nixpkgs.nixlore.dev>
-In-Reply-To: <549502@nixpkgs.nixlore.dev>
-References: <549502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autobrr: 1.82.1 -> 1.83.0
+Date: Mon, 10 Aug 2026 07:25:51 +0000
+Message-ID: <549148.c5237136068@nixpkgs.nixlore.dev>
+In-Reply-To: <549148@nixpkgs.nixlore.dev>
+References: <549148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549502
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549148#issuecomment-5237136068
+X-GitHub-Login: av-gal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5778904e8e8bbee42cf393ab4b880185a6cebb73.
+@NixOS/nixpkgs-merge-bot merge
