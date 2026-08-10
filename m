@@ -1,15 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildOpenSCADPackage: init
-Date: Mon, 10 Aug 2026 23:30:00 +0000
-Message-ID: <536489.c5247192625@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 23:34:44 +0000
+Message-ID: <536489.merged.1786404884@nixpkgs.nixlore.dev>
 In-Reply-To: <536489@nixpkgs.nixlore.dev>
 References: <536489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#issuecomment-5247192625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, GitHub does not believe that draft → ready status change is worth a fresh notification.
+Merged into master as 8cec5475cf61c459c8e8242e7cfc9c41a8a72910.
