@@ -1,42 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.intellifire4py: 4.5.0 -> 4.5.1
-Date: Mon, 10 Aug 2026 07:15:42 +0000
-Message-ID: <551027.patch.34984cfa97b8@nixpkgs.nixlore.dev>
-In-Reply-To: <551027@nixpkgs.nixlore.dev>
-References: <551027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wayvr: 26.7.1 -> 26.8.0, fix xwayland-satellite executable path, fix uidev
+Date: Mon, 10 Aug 2026 07:17:03 +0000
+Message-ID: <550990.rc3747377365@nixpkgs.nixlore.dev>
+In-Reply-To: <550990.rc3747101745@nixpkgs.nixlore.dev>
+References: <550990@nixpkgs.nixlore.dev> <550990.rc3747101745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551027/commits/34984cfa97b860469ac415cef6e00839f63279c5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550990#discussion_r3747377365
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jeeftor/intellifire4py/compare/v4.5.0...v4.5.1
+> diff --git a/pkgs/by-name/wa/wayvr/package.nix b/pkgs/by-name/wa/wayvr/package.nix
+> @@ -77,6 +89,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    ]
+>    ++ lib.optionals withOpenVR [ "openvr" ];
+>  
+> +  postFixup = ''
 
-Changelog: https://github.com/jeeftor/intellifire4py/releases/tag/v4.5.1
----
- pkgs/development/python-modules/intellifire4py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/intellifire4py/default.nix b/pkgs/development/python-modules/intellifire4py/default.nix
-index 31ee7fa6fcdf..4564ffc9b016 100644
---- a/pkgs/development/python-modules/intellifire4py/default.nix
-+++ b/pkgs/development/python-modules/intellifire4py/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "intellifire4py";
--  version = "4.5.0";
-+  version = "4.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jeeftor";
-     repo = "intellifire4py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MBuKYBKV0376j048tfbqMD9p2Gh1wlC188SGOMSMSm8=";
-+    hash = "sha256-2L4T3GdjvhMk0GlRVZsh/aBP0DUosBDrP79eSX2Sc8g=";
-   };
- 
-   build-system = [ hatchling ];
+though I think I should move `postFixup` after `postInstall` for readability sake, since that's the way they're executed in: https://github.com/NixOS/nixpkgs/blob/b5ffa231e5c16d8f265b3d0078636bad9ee83dd2/pkgs/stdenv/generic/setup.sh#L1777
