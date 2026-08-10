@@ -1,23 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastfetch-unwrapped: 2.66.0 -> 2.67.0
-Date: Mon, 10 Aug 2026 23:40:47 +0000
-Message-ID: <551306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.flask-dramatiq: 0.6.0 -> 0.8.0; python3Packages.periodiq: 0.13.0 -> 0.14.0; fittrackee: 0.11.2 -> 1.3.4
+Date: Mon, 10 Aug 2026 23:40:48 +0000
+Message-ID: <551300.c5247284614@nixpkgs.nixlore.dev>
+In-Reply-To: <551300@nixpkgs.nixlore.dev>
+References: <551300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551306
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551300#issuecomment-5247284614
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `fastfetch-unwrapped` from 2.66.0 to 2.67.0.
-
-Changelog: https://github.com/fastfetch-cli/fastfetch/releases/tag/2.67.0
-
-## Things done
-
-- [x] Built `fastfetch-unwrapped` and `fastfetch` on x86_64-linux.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/551306
-base-commit: e122563742a754293c765dc82e763a50814ed173
+cherry-pick diff is because the breaking changes needed to move to 26.05 from 26.11
