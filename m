@@ -1,43 +1,45 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/36] tclPackages.tclcsv: use finalAttrs
-Date: Mon, 10 Aug 2026 13:22:29 +0000
-Message-ID: <551143.patch.bd8745aace09@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/36] tclPackages.tclcurl: use finalAttrs
+Date: Mon, 10 Aug 2026 13:22:30 +0000
+Message-ID: <551143.patch.59c0e599fbaa@nixpkgs.nixlore.dev>
 In-Reply-To: <551143@nixpkgs.nixlore.dev>
 References: <551143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143/commits/bd8745aace0914a1cb6b3bd47c0ec0759597b898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143/commits/59c0e599fbaad045c99669291f5251df94215000
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tcl-modules/by-name/tc/tclcsv/package.nix | 6 +++---
+ pkgs/development/tcl-modules/by-name/tc/tclcurl/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tcl-modules/by-name/tc/tclcsv/package.nix b/pkgs/development/tcl-modules/by-name/tc/tclcsv/package.nix
-index d6fd55c06ad5..aee4002cba1a 100644
---- a/pkgs/development/tcl-modules/by-name/tc/tclcsv/package.nix
-+++ b/pkgs/development/tcl-modules/by-name/tc/tclcsv/package.nix
-@@ -4,12 +4,12 @@
-   fetchzip,
+diff --git a/pkgs/development/tcl-modules/by-name/tc/tclcurl/package.nix b/pkgs/development/tcl-modules/by-name/tc/tclcurl/package.nix
+index 952c0201bb32..1eedeb1a2caa 100644
+--- a/pkgs/development/tcl-modules/by-name/tc/tclcurl/package.nix
++++ b/pkgs/development/tcl-modules/by-name/tc/tclcurl/package.nix
+@@ -6,14 +6,14 @@
+   tcl,
  }:
  
 -mkTclDerivation rec {
 +mkTclDerivation (finalAttrs: {
-   pname = "tclcsv";
-   version = "2.4.3";
+   pname = "tclcurl";
+   version = "7.22.1";
  
-   src = fetchzip {
--    url = "mirror://sourceforge/tclcsv/tclcsv${version}-src.tar.gz";
-+    url = "mirror://sourceforge/tclcsv/tclcsv${finalAttrs.version}-src.tar.gz";
-     hash = "sha256-bNRMgIyUSy4TnOGq9FPCXr79NIkcRfy2SqO5/i+DC/w=";
+   src = fetchFromGitHub {
+     owner = "flightaware";
+     repo = "tclcurl-fa";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-XQuP+SiqvGX3ckBShUxsGBADjV3QdvYpU4hW6LMbMMQ=";
    };
  
-@@ -21,4 +21,4 @@ mkTclDerivation rec {
-     license = lib.licenses.bsd3;
+@@ -32,4 +32,4 @@ mkTclDerivation rec {
      maintainers = with lib.maintainers; [ fgaz ];
+     broken = tcl.isTcl9;
    };
 -}
 +})
