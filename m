@@ -1,51 +1,33 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gtkimageview: drop
-Date: Mon, 10 Aug 2026 19:17:14 +0000
-Message-ID: <551235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.gtkimageview: drop gtkimageview dependency
+Date: Mon, 10 Aug 2026 19:17:15 +0000
+Message-ID: <551235.patch.7b665a74ed69@nixpkgs.nixlore.dev>
+In-Reply-To: <551235@nixpkgs.nixlore.dev>
+References: <551235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551235/commits/7b665a74ed69d2535c4d091efaf905ec19b611b5
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes the `gtkimageview` library, as it depends on gtk2. Also remove or clean up packages that depended on it, following the recommended procedures for those package ecosystems.
-
-Part of https://github.com/NixOS/nixpkgs/issues/410814
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+the top-level `gtkimageview` package is getting dropped, so regenerate
+to fix this here
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551235
-base-commit: 209b41cabd6e2f88215aab39aade5157c2751b6f
+ pkgs/development/haskell-modules/hackage-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 03e607799d77..3d3319174b22 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -295144,7 +295144,7 @@ self: {
+       license = lib.licenses.lgpl21Only;
+       hydraPlatforms = lib.platforms.none;
+     }
+-  ) { inherit (pkgs) gtkimageview; };
++  ) { gtkimageview = null; };
+ 
+   gtkrsync = callPackage (
+     {
