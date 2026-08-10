@@ -1,27 +1,15 @@
-From: "deadbaed" <deadbaed@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.opencloud: fix LDAPS and aarch64 WebDriver setup
-Date: Mon, 10 Aug 2026 22:12:26 +0000
-Message-ID: <548734.c5246622086@nixpkgs.nixlore.dev>
-In-Reply-To: <548734@nixpkgs.nixlore.dev>
-References: <548734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zsh: add package option
+Date: Mon, 10 Aug 2026 22:41:37 +0000
+Message-ID: <548936.merged.1786401697@nixpkgs.nixlore.dev>
+In-Reply-To: <548936@nixpkgs.nixlore.dev>
+References: <548936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548734#issuecomment-5246622086
-X-GitHub-Login: deadbaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548936
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548734 --package nixosTests.opencloud`
-Commit: `f54c56f1492ebb1d96c695aff61cb66a23c97bd5`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.opencloud
+Merged into master as 56305a03ef8bdd57fa5fc8bd95c4c26abbf2d05c.
