@@ -1,59 +1,56 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: JupyterHub: Unauthenticated Denial of Service via Unbounded Username Logging on Failed Login
-Date: Mon, 10 Aug 2026 12:24:30 +0000
-Message-ID: <551114@nixpkgs.nixlore.dev>
+Subject: lakeFS vulnerable to stored XSS in rendered markdown previews via raw HTML
+Date: Mon, 10 Aug 2026 12:24:32 +0000
+Message-ID: <551115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551115
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2373)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2374)
 
-## [CVE-2026-54338](https://nvd.nist.gov/vuln/detail/CVE-2026-54338)
+## [CVE-2026-48026](https://nvd.nist.gov/vuln/detail/CVE-2026-48026)
 
-**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
+**8.7 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
 
-**JupyterHub: Unauthenticated Denial of Service via Unbounded Username Logging on Failed Login**
-JupyterHub is software that allows users to create a multi-user server for Jupyter notebooks. Prior to 5.5.0, invalid input to form-based login authenticators can place an unbounded attacker-controlled username in failed-login logs, allowing an unauthenticated attacker to consume logging and storage resources. This issue is fixed in version 5.5.0.
+**lakeFS vulnerable to stored XSS in rendered markdown previews via raw HTML**
+lakeFS is an open-source tool that transforms object storage into a Git-like repositories. Prior to version 1.81.1 of the open source edition and 1.84.0 of the enterprise edition, lakeFS Web UI renders markdown files from repository objects without sanitizing the resulting HTML. A user with write access to any repository branch can commit a `.md` object containing arbitrary HTML/JavaScript. Any other user who opens that object, or who navigates to a repository or directory containing a malicious `README.md`, executes the attacker-supplied script in their own authenticated session. lakeFS fixes the issue in v1.81.1 and lakeFS Enterprise fixes the issue in in v1.84.0. Enterprise customers using older versions can temporarily disable Markdown rendering by adding YAML to their config. No workaround exists for OSS release. Users are advised to upgrade to the latest version for both lakeFS and lakeFS-Enterprise.
 
 ### References
 
-- [https://github.com/jupyterhub/jupyterhub/security/advisories/GHSA-p43p-whwx-q52h](https://github.com/jupyterhub/jupyterhub/security/advisories/GHSA-p43p-whwx-q52h) (`x_refsource_CONFIRM`)
-- [https://github.com/jupyterhub/jupyterhub/commit/d6dc595f84b7509969686da31d87d6d69e7fce0a](https://github.com/jupyterhub/jupyterhub/commit/d6dc595f84b7509969686da31d87d6d69e7fce0a) (`x_refsource_MISC`)
+- [https://github.com/treeverse/lakeFS/security/advisories/GHSA-c2r5-5j4w-2xff](https://github.com/treeverse/lakeFS/security/advisories/GHSA-c2r5-5j4w-2xff) (`x_refsource_CONFIRM`)
+- [https://github.com/treeverse/lakeFS/blob/77539527e987fb05c27e3e74c59c0a46a05c47a0/webui/src/pages/repositories/repository/fileRenderers/useMarkdownProcessor.tsx](https://github.com/treeverse/lakeFS/blob/77539527e987fb05c27e3e74c59c0a46a05c47a0/webui/src/pages/repositories/repository/fileRenderers/useMarkdownProcessor.tsx) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `python313Packages.jupyterhub` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.jupyterhub+in%3Atitle+-%3E+in%3Atitle))
-  - 5.4.6@nixos-26.05
-  - 5.5.0@nixos-unstable
-- `python314Packages.jupyterhub` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.jupyterhub+in%3Atitle+-%3E+in%3Atitle))
-  - 5.4.6@nixos-26.05
-  - 5.5.0@nixos-unstable
-Affected package maintainers: cc @thomasjm, @natsukium, @GaetanLepage
+- `lakefs` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lakefs+in%3Atitle+-%3E+in%3Atitle))
+  - 1.79.0@nixos-26.05
+  - 1.79.0@nixos-unstable
+Affected package maintainers: cc @philocalyst
 
 ### Additional comment
 ```
-Backport needed.
+Backport needed
 ```
 # Next steps
 
@@ -61,4 +58,4 @@ Backport needed.
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/551114
+GitHub: https://github.com/NixOS/nixpkgs/issues/551115
