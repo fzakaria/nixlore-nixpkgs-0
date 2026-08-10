@@ -1,30 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "okwilkins" <okwilkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wild-unwrapped: 0.9.0 -> 0.10.0
-Date: Mon, 10 Aug 2026 16:43:56 +0000
-Message-ID: <551038.c5243209792@nixpkgs.nixlore.dev>
-In-Reply-To: <551038@nixpkgs.nixlore.dev>
-References: <551038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prime-agent: init at 0.9.8
+Date: Mon, 10 Aug 2026 16:56:20 +0000
+Message-ID: <550774.c5243347112@nixpkgs.nixlore.dev>
+In-Reply-To: <550774@nixpkgs.nixlore.dev>
+References: <550774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551038#issuecomment-5243209792
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550774#issuecomment-5243347112
+X-GitHub-Login: okwilkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossSmyth wants to merge this PR.
+@maxbrunet thanks for your suggestions here!
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: RossSmyth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: RossSmyth is a maintainer of all touched packages on the master branch.
+> FYI It is possible to use GHA to test a PR on macOS: https://github.com/Defelo/nixpkgs-review-gha#setup
 
-:x: Merge failed with: Error: Pull request Pull request is already merged (#371492)
+As you can see it worked a charm. Have been looking for something like that for a while. Extremely helpful!
+
+> With 2, we would need to replace the required version with ${python3.version} here
+> 
+> https://github.com/PrimeIntellect-ai/prime-agent/blob/be9e2fa0714e7cd1c6bd9bdb1b554d2cc6550387/packages/coding-agent/src/core/kernel/bootstrap.ts#L15
+> 
+> Otherwise these commands will fail:
+> 
+> https://github.com/PrimeIntellect-ai/prime-agent/blob/be9e2fa0714e7cd1c6bd9bdb1b554d2cc6550387/packages/coding-agent/src/core/kernel/bootstrap.ts#L733-L734
+
+I agree, you are right and implemented your suggestion. I investigated deeper on this and suggested the above as I had tried a `python314` input, as an example and found that it still worked. uv was using one it had cached from before on my system, so it was a false flag.
+
+All other suggestions were also placed in, thanks for those.
