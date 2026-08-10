@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2026-07-27 -> 0-unstable-2026-08-07
-Date: Mon, 10 Aug 2026 22:12:57 +0000
-Message-ID: <550643.r4901356647@nixpkgs.nixlore.dev>
-In-Reply-To: <550643@nixpkgs.nixlore.dev>
-References: <550643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysmb: 1.2.14 -> 1.2.15
+Date: Mon, 10 Aug 2026 22:14:45 +0000
+Message-ID: <550664.r4901365709@nixpkgs.nixlore.dev>
+In-Reply-To: <550664@nixpkgs.nixlore.dev>
+References: <550664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550643#pullrequestreview-4901356647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550664#pullrequestreview-4901365709
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
