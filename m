@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pykeepass: 4.1.1.post1 -> 4.2.0
-Date: Mon, 10 Aug 2026 00:42:27 +0000
-Message-ID: <550955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pykeepass: 4.1.1.post1 -> 4.2.0
+Date: Mon, 10 Aug 2026 00:42:28 +0000
+Message-ID: <550955.patch.0461bc85b7d2@nixpkgs.nixlore.dev>
+In-Reply-To: <550955@nixpkgs.nixlore.dev>
+References: <550955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550955/commits/0461bc85b7d23f5212454ba71de4fa8e004fea95
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,68 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/libkeepass/pykeepass/compare/v4.1.1.post1...v4.2.0
 
 Changelog: https://github.com/libkeepass/pykeepass/blob/v4.2.0/CHANGELOG.rst
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550955
-base-commit: b04b1dfd976657c1e9ccf557fbf853584d0363b9
+ .../python-modules/pykeepass/default.nix         | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pykeepass/default.nix b/pkgs/development/python-modules/pykeepass/default.nix
+index 8de93163936f..a8986739b374 100644
+--- a/pkgs/development/python-modules/pykeepass/default.nix
++++ b/pkgs/development/python-modules/pykeepass/default.nix
+@@ -5,22 +5,23 @@
+   setuptools,
+   argon2-cffi,
+   construct,
++  importlib-metadata,
+   lxml,
+   pycryptodomex,
+   pyotp,
+   unittestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pykeepass";
+-  version = "4.1.1.post1";
++  version = "4.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "libkeepass";
+     repo = "pykeepass";
+-    tag = "v${version}";
+-    hash = "sha256-DeEz3zrUK3cXIvMK/32Zn3FPiNsenhpAb17Zgel826s=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-MGlkpnWTBO7m3u1v8yZiKMtXnEv+rsy6+J1mJILdx0I=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -28,14 +29,15 @@ buildPythonPackage rec {
+   dependencies = [
+     argon2-cffi
+     construct
++    importlib-metadata
+     lxml
+     pycryptodomex
++    pyotp
+   ];
+ 
+   propagatedNativeBuildInputs = [ argon2-cffi ];
+ 
+   nativeCheckInputs = [
+-    pyotp
+     unittestCheckHook
+   ];
+ 
+@@ -43,9 +45,9 @@ buildPythonPackage rec {
+ 
+   meta = {
+     homepage = "https://github.com/libkeepass/pykeepass";
+-    changelog = "https://github.com/libkeepass/pykeepass/blob/${src.rev}/CHANGELOG.rst";
++    changelog = "https://github.com/libkeepass/pykeepass/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+     description = "Python library to interact with keepass databases (supports KDBX3 and KDBX4)";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
