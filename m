@@ -1,15 +1,24 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust2jack: drop
-Date: Mon, 10 Aug 2026 16:17:15 +0000
-Message-ID: <550558.closed.1786378635@nixpkgs.nixlore.dev>
-In-Reply-To: <550558@nixpkgs.nixlore.dev>
-References: <550558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: set udev /dev/kvm default mode to 0660
+Date: Mon, 10 Aug 2026 17:06:58 +0000
+Message-ID: <550583.rc3751676991@nixpkgs.nixlore.dev>
+In-Reply-To: <550583.patch.fcf43f7fab1d@nixpkgs.nixlore.dev>
+References: <550583@nixpkgs.nixlore.dev> <550583.patch.fcf43f7fab1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550558
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550583#discussion_r3751676991
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+> @@ -106,6 +106,8 @@
+>  
+>  - Support for the legacy U‐Boot image format has been removed from the initrd generators, as it is deprecated upstream and no longer used by any platform in Nixpkgs.
+>  
+> +- `systemd` default udev rules now sets the mode of `/dev/kvm` to `0660`, requiring the `kvm` group to use KVM
+
+```suggestion
+- `systemd` default udev rules now sets the mode of `/dev/kvm` to `0660`, requiring membership in the `kvm` group to use KVM
+```
