@@ -1,16 +1,30 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fishnet: 2.13.2 -> 2.14.0
-Date: Mon, 10 Aug 2026 07:12:04 +0000
-Message-ID: <549852.c5237013064@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 07:13:35 +0000
+Message-ID: <549852.c5237026506@nixpkgs.nixlore.dev>
 In-Reply-To: <549852@nixpkgs.nixlore.dev>
 References: <549852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549852#issuecomment-5237013064
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549852#issuecomment-5237026506
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can use the merge-bot only when a PR has the [`2.status: merge-bot eligible`](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+label%3A%222.status%3A+merge-bot+eligible%22) label.
-Since this PR does not meet the condition, maintainers can approve it and wait for the committer's response, or contact them in this thread: https://discourse.nixos.org/t/prs-already-reviewed/2617/2895
+@tu-maurice wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tu-maurice is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tu-maurice is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
