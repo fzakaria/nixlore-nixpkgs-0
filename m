@@ -1,19 +1,15 @@
-From: "nilscrm" <nilscrm@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sv-lang: use wrapped versions of clang-tools
-Date: Sun, 09 Aug 2026 17:53:23 +0000
-Message-ID: <461994.c5232892080@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 06:15:17 +0000
+Message-ID: <461994.c5236562139@nixpkgs.nixlore.dev>
 In-Reply-To: <461994@nixpkgs.nixlore.dev>
 References: <461994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461994#issuecomment-5232892080
-X-GitHub-Login: nilscrm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461994#issuecomment-5236562139
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @nilscrm can you repoint your PR from staging to master now that the changes you built this on are there?
-> 
-> Also, I think it makes sense to apply this fix on the other version sv-lang derivations.
-
-Thanks for getting back to this. Also saw that you were faster opening #549755 than me responding to your comment. I'm happy closing this PR in favor of yours.
+@nilscrm https://github.com/NixOS/nixpkgs/pull/549755#event-29191922092 has been merged (I included your co-authorship). Sorry for jumping over this PR, I just wanted to get yosys fixed asap.
