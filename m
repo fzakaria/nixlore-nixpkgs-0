@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gatus-api: init at 1.2.0
-Date: Mon, 10 Aug 2026 21:36:47 +0000
-Message-ID: <551274.merged.1786397807@nixpkgs.nixlore.dev>
-In-Reply-To: <551274@nixpkgs.nixlore.dev>
-References: <551274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pybraendstofpriser: init at 2.2.0
+Date: Mon, 10 Aug 2026 21:37:25 +0000
+Message-ID: <551272.rc3753576129@nixpkgs.nixlore.dev>
+In-Reply-To: <551272.rc3753496480@nixpkgs.nixlore.dev>
+References: <551272@nixpkgs.nixlore.dev> <551272.rc3753496480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551274
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551272#discussion_r3753576129
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5101277d6914e5f851d6af02945c6ebccbf380f4.
+> diff --git a/pkgs/development/python-modules/pybraendstofpriser/default.nix b/pkgs/development/python-modules/pybraendstofpriser/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "pybraendstofpriser" ];
+> +
+> +  meta = {
+> +    description = "Library for fetching fuel prices from Fuelprices.dk API";
+> +    homepage = "https://github.com/MTrab/pybraendstofpriser";
+> +    changelog = "https://github.com/MTrab/pybraendstofpriser/releases/tag/${finalAttrs.src.tag}";
+> +    license = lib.licenses.gpl3Only;
+
+Done.
