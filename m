@@ -1,15 +1,21 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia: 5.0.0-beta.7 -> 5.0.0-beta.8
-Date: Mon, 10 Aug 2026 19:27:37 +0000
-Message-ID: <551192.merged.1786390057@nixpkgs.nixlore.dev>
-In-Reply-To: <551192@nixpkgs.nixlore.dev>
-References: <551192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtkimageview: drop
+Date: Mon, 10 Aug 2026 19:29:10 +0000
+Message-ID: <551235.r4900269135@nixpkgs.nixlore.dev>
+In-Reply-To: <551235@nixpkgs.nixlore.dev>
+References: <551235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551192
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551235#pullrequestreview-4900269135
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 209b41cabd6e2f88215aab39aade5157c2751b6f.
+Approved.
+
+lgtm, especially with the last upstream commit being 2011 
+
+also cc @theCapypara for your tracking of deleting archived gnome packages
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
