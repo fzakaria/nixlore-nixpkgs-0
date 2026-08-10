@@ -1,15 +1,17 @@
-From: "tomasz-feliksik" <tomasz-feliksik@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openlogi: 0.3.4 -> 0.6.25, add Linux support
-Date: Mon, 10 Aug 2026 20:47:14 +0000
-Message-ID: <550846.c5245782136@nixpkgs.nixlore.dev>
-In-Reply-To: <550846@nixpkgs.nixlore.dev>
-References: <550846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runpodctl: 2.8.0 -> 2.9.0
+Date: Mon, 10 Aug 2026 20:57:53 +0000
+Message-ID: <550753.r4900902705@nixpkgs.nixlore.dev>
+In-Reply-To: <550753@nixpkgs.nixlore.dev>
+References: <550753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550846#issuecomment-5245782136
-X-GitHub-Login: tomasz-feliksik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550753#pullrequestreview-4900902705
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@imcvampire ok, it took me a moment to understand what is and how to use the [nixpkgs-review-gha](https://github.com/nixpkgs-review-gha) but I assume this is what you were asking for, right? :)
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
