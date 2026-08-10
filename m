@@ -1,55 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] linuxHeaders: enable structuredAttrs
-Date: Mon, 10 Aug 2026 12:10:12 +0000
-Message-ID: <551108.patch.e90c0f5a89e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] glibc: enable structuredAttrs
+Date: Mon, 10 Aug 2026 12:10:13 +0000
+Message-ID: <551108.patch.e30886280319@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/e90c0f5a89e24fae8c5dd00786e14b7435122b07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/e3088628031977d171122109feba91b5e5a9efb2
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel-headers/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/glibc/common.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index e5952533eb02..d74c405ca284 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -108,7 +108,7 @@ let
-       # Skip clean on darwin, case-sensitivity issues.
-       buildPhase =
-         lib.optionalString (!stdenvNoCC.buildPlatform.isDarwin) ''
--          make mrproper $makeFlags
-+          make mrproper "''${makeFlags[@]}"
-         ''
-         + (
-           if stdenvNoCC.hostPlatform.isAndroid then
-@@ -118,12 +118,12 @@ let
-             ''
-           else
-             ''
--              make headers $makeFlags
-+              make headers "''${makeFlags[@]}"
-             ''
-         );
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index 5e391970a271..972250e1a894 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -347,6 +347,8 @@ stdenv.mkDerivation (
  
-       checkPhase = ''
--        make headers_check $makeFlags
-+        make headers_check "''${makeFlags[@]}"
-       '';
- 
-       # The following command requires rsync:
-@@ -144,6 +144,8 @@ let
- 
-       inherit passthru;
+       doCheck = false; # fails
  
 +      __structuredAttrs = true;
 +
-       meta = {
-         description = "Header files and scripts for Linux kernel";
-         license = lib.licenses.gpl2Only;
+       meta =
+ 
+         {
