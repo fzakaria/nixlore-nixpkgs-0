@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] nextcloudPackages: update apps
-Date: Mon, 10 Aug 2026 15:33:34 +0000
-Message-ID: <548059.merged.1786376014@nixpkgs.nixlore.dev>
-In-Reply-To: <548059@nixpkgs.nixlore.dev>
-References: <548059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.otcextensions: 0.34.4 -> 0.34.7
+Date: Mon, 10 Aug 2026 15:37:10 +0000
+Message-ID: <548080.merged.1786376230@nixpkgs.nixlore.dev>
+In-Reply-To: <548080@nixpkgs.nixlore.dev>
+References: <548080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548059
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548080
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e200bf997c58ed79aac7404ac869cef517488f61.
+Merged into master as 17f51073254252409851cb8aac05155f6b79172a.
