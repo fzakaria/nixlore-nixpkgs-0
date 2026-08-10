@@ -1,47 +1,126 @@
-From: "lnk3" <lnk3@users.noreply.github.com>
+From: "Luca Ruperto" <lukelr2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] numnum: init at 0.2.2
-Date: Mon, 10 Aug 2026 19:50:22 +0000
-Message-ID: <551246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] numnum: init at 0.2.2
+Date: Mon, 10 Aug 2026 19:50:23 +0000
+Message-ID: <551246.patch.18131511aa20@nixpkgs.nixlore.dev>
+In-Reply-To: <551246@nixpkgs.nixlore.dev>
+References: <551246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551246/commits/18131511aa2064f2bbb81fae641004ebe893b283
 X-GitHub-Login: lnk3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551246
-base-commit: 6d1b27d50e361832dcc0481379eda760a3f9cb89
+ pkgs/by-name/nu/numnum/package.nix | 101 +++++++++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+ create mode 100644 pkgs/by-name/nu/numnum/package.nix
+
+diff --git a/pkgs/by-name/nu/numnum/package.nix b/pkgs/by-name/nu/numnum/package.nix
+new file mode 100644
+index 000000000000..a13a940e2f6e
+--- /dev/null
++++ b/pkgs/by-name/nu/numnum/package.nix
+@@ -0,0 +1,101 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  pandoc,
++  installShellFiles,
++  fontconfig,
++  freetype,
++  libgit2,
++  libxkbcommon,
++  sqlite,
++  vulkan-loader,
++  zlib,
++  stdenv,
++  wayland,
++  libx11,
++  libxcb,
++  nix-update-script,
++  makeWrapper,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "numnum";
++  version = "0.2.2";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "rudrabhoj";
++    repo = "numnum";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-1+eWjFxfgytIPs04Kt3pQtv0n1NliMbJDsT8uedeLIA=";
++  };
++
++  cargoHash = "sha256-CByqjxinuEcuSBUnO4nolnReYBDMgQND8xIvCqjVdg8=";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++    makeWrapper
++    pandoc
++    installShellFiles
++  ];
++
++  buildInputs = [
++    fontconfig
++    freetype
++    libgit2
++    libxkbcommon
++    sqlite
++    vulkan-loader
++    zlib
++  ]
++  ++ lib.optionals stdenv.isLinux [
++    wayland
++    libx11
++    libxcb
++  ];
++
++  env = {
++    LIBGIT2_NO_VENDOR = true;
++    LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
++  };
++
++  postInstall = ''
++    install -Dm644 packaging/numnum.desktop -t $out/share/applications/
++    install -Dm644 assets/icons/numnum.svg $out/share/icons/hicolor/scalable/apps/numnum.svg
++
++    pandoc -s -f markdown -t man README.md -M title="NUMNUM" -M section="1" -o numnum.1
++    pandoc -s -f markdown -t man grammar_notes.md -M title="NUMNUM-GRAMMAR" -M section="7" -o numnum-grammar.7
++
++    installManPage numnum.1 numnum-grammar.7
++  '';
++
++  postFixup = lib.optionalString stdenv.isLinux ''
++    wrapProgram $out/bin/numnum \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          wayland
++          vulkan-loader
++          libxkbcommon
++          libx11
++          libxcb
++        ]
++      }
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Blazingly fast GPU rendered open source alternative to Numi. It is a notebook calculator that understands maths in plain english. Built with Rust and GPUI";
++    homepage = "https://github.com/rudrabhoj/numnum";
++    changelog = "https://github.com/rudrabhoj/numnum/releases/tag/${finalAttrs.src.tag}";
++    license = with lib.licenses; [
++      asl20
++      gpl2Only
++    ];
++    maintainers = with lib.maintainers; [ lnk3 ];
++    mainProgram = "numnum";
++  };
++})
