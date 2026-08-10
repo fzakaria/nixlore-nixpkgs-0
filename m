@@ -1,27 +1,15 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia: 5.0.0-beta.7 -> 5.0.0-beta.8
-Date: Mon, 10 Aug 2026 18:48:26 +0000
-Message-ID: <551192.c5244531463@nixpkgs.nixlore.dev>
-In-Reply-To: <551192@nixpkgs.nixlore.dev>
-References: <551192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdfried: 0.22.4 -> 0.22.5
+Date: Mon, 10 Aug 2026 18:49:46 +0000
+Message-ID: <551147.merged.1786387786@nixpkgs.nixlore.dev>
+In-Reply-To: <551147@nixpkgs.nixlore.dev>
+References: <551147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551192#issuecomment-5244531463
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551192`
-Commit: `e23f3f1665eb2ea368b331a4765f75604c89234d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- noctalia
+Merged into master as 90a14fe35596deacf452adb9029ed16c08e2781c.
