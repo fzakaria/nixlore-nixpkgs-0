@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2026-07-29 -> 0-unstable-2026-08-05
-Date: Mon, 10 Aug 2026 22:12:41 +0000
-Message-ID: <550687.merged.1786399961@nixpkgs.nixlore.dev>
-In-Reply-To: <550687@nixpkgs.nixlore.dev>
-References: <550687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qbittorrent-api: 2026.7.0 -> 2026.8.0
+Date: Mon, 10 Aug 2026 22:14:23 +0000
+Message-ID: <550689.merged.1786400063@nixpkgs.nixlore.dev>
+In-Reply-To: <550689@nixpkgs.nixlore.dev>
+References: <550689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550689
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c86f8f16a3d698ff08207a5b8bdbd3aacd6c384f.
+Merged into master as 965bc61724fa3c789600966fd374e4883420af67.
