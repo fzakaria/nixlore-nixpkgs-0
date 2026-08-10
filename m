@@ -1,19 +1,19 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] consul: 1.22.7 -> 2.0.2
-Date: Mon, 10 Aug 2026 10:10:56 +0000
-Message-ID: <526955.c5238793263@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 10:16:16 +0000
+Message-ID: <526955.r4895723534@nixpkgs.nixlore.dev>
 In-Reply-To: <526955@nixpkgs.nixlore.dev>
 References: <526955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526955#issuecomment-5238793263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526955#pullrequestreview-4895723534
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-ryantm Do you happen to have some info on this?
+Approved.
 
-> Can one see the logs somewhere that @r-ryantm makes?
+Upstream changelog mentiones no breaking changes, even for Consul 2.0.0. The major version change is mainly to adapt to the change of release cycle and naming due to IBM's Hashicorp acquisition.
 
-`NIXPKGS_ALLOW_UNFREE=1 NIX_PATH=nixpkgs=. nix-build --no-out-link '<nixpkgs>' -A consul.tests` passes for me on my machine, so not sure what exact failure the bot got.
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
