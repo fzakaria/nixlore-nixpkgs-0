@@ -1,47 +1,27 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mapproxy: 6.1.1 -> 7.0.0
-Date: Mon, 10 Aug 2026 17:37:32 +0000
-Message-ID: <551209.patch.22a7b4f88fe2@nixpkgs.nixlore.dev>
-In-Reply-To: <551209@nixpkgs.nixlore.dev>
-References: <551209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] tcl*: enable strictDeps and structuredAttrs, modernize
+Date: Mon, 10 Aug 2026 17:38:49 +0000
+Message-ID: <551143.rc3751905929@nixpkgs.nixlore.dev>
+In-Reply-To: <551143.rc3750162253@nixpkgs.nixlore.dev>
+References: <551143@nixpkgs.nixlore.dev> <551143.rc3750162253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551209/commits/22a7b4f88fe21a0dd2c82905b2f6e690ab56e3a3
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143#discussion_r3751905929
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mapproxy/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
+> @@ -131,41 +135,46 @@ let
+> [...]
+> -                                      -format {%Y-%m-%d %H:%M:%S} \
+> -                                      -timezone :America/New_York]") > $out
+> -      '';
+> -    };
+> -  };
+> +    passthru =
+> +      let
+> +        libPrefix = "tcl${release}";
 
-diff --git a/pkgs/by-name/ma/mapproxy/package.nix b/pkgs/by-name/ma/mapproxy/package.nix
-index 84d035bf607c..d362948b8e77 100644
---- a/pkgs/by-name/ma/mapproxy/package.nix
-+++ b/pkgs/by-name/ma/mapproxy/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mapproxy";
--  version = "6.1.1";
-+  version = "7.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mapproxy";
-     repo = "mapproxy";
-     tag = finalAttrs.version;
--    hash = "sha256-uEnmYL6dzjR5p6MVXW23IJY1tJqfMhCjbHBDnlvaYrE=";
-+    hash = "sha256-R2lL0lEXnu3tAg9fsI7zTY7DSMcxmu9ohUTkG5XL6l0=";
-   };
- 
-   prePatch = ''
-@@ -30,6 +30,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     boto3 # needed for caches service
-     jinja2
-     jsonschema
-+    multiprocess
-     pillow
-     python-dateutil
-     pyyaml
+Thanks for the review. I can try to fix these two cross/Windows issues but maybe it makes more sense to add them to your https://github.com/NixOS/nixpkgs/pull/551123 PR instead? I don't have a Windows system to test on and this PR doesn't explicitly touch cross builds at all at the moment.
