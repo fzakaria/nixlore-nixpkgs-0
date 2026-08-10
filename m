@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: 1.224.1 -> 1.225.0
-Date: Mon, 10 Aug 2026 11:02:05 +0000
-Message-ID: <550940.c5239264799@nixpkgs.nixlore.dev>
-In-Reply-To: <550940@nixpkgs.nixlore.dev>
-References: <550940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ku: 0.10.0 -> 0.11.0
+Date: Mon, 10 Aug 2026 11:03:15 +0000
+Message-ID: <551037.c5239275480@nixpkgs.nixlore.dev>
+In-Reply-To: <551037@nixpkgs.nixlore.dev>
+References: <551037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550940#issuecomment-5239264799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551037#issuecomment-5239275480
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nevivurn wants to merge this PR.
+@kevinpita wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nevivurn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nevivurn is a maintainer of all touched packages on the master branch.
+- :white_check_mark: kevinpita is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kevinpita is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
