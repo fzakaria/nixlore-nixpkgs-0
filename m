@@ -1,59 +1,62 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "Andy Zhang" <zh4ng@noreply.codeberg.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] beeper: 4.3.0 -> 4.3.20, harden update disabling
-Date: Mon, 10 Aug 2026 00:22:08 +0000
-Message-ID: <550954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] beeper: harden update disabling
+Date: Mon, 10 Aug 2026 00:22:09 +0000
+Message-ID: <550954.patch.705635d59349@nixpkgs.nixlore.dev>
+In-Reply-To: <550954@nixpkgs.nixlore.dev>
+References: <550954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550954/commits/705635d59349f157414f0051c870899210ca83a6
 X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Beeper from 4.3.0 to 4.3.20.
+Block user-triggered checks at Beeper's updater entry point instead of
+patching electron-updater's download implementation. Make the minified
+source rewrites fail loudly and remove the stale About CSS and unused
+--no-update flag.
 
-Beeper only honors `auto_update_disabled` for scheduled checks. Manual checks bypass it, so nixpkgs previously patched electron-updater's low-level download method. This blocks updates at Beeper's own `checkForUpdates()` entry point and makes both minified-source rewrites fail if upstream changes.
-
-The old About-page CSS selector no longer matches Beeper's current UI, and Beeper does not consume the `--no-update` argument, so both ineffective workarounds are removed.
-
-This follows up on #401086.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-The aarch64 AppImage was independently extracted, patched, and wrapped using x86_64 build tools. It was not executed on aarch64 hardware. Both architecture-specific outputs contain exactly one forced `auto_update_disabled` setting and one guarded `checkForUpdates()` entry point.
-
-AI disclosure: The implementation and this pull request summary were drafted with OpenAI Codex (GPT-5.6 Sol) and manually reviewed by @zh4ngx before submission.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/tree/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-5.6 Sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550954
-base-commit: 5cdd538691377e0becea7dcfb25c11b0ef6aa334
+ pkgs/by-name/be/beeper/package.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
+index 0678725f2fe9..749a0f6bc859 100644
+--- a/pkgs/by-name/be/beeper/package.nix
++++ b/pkgs/by-name/be/beeper/package.nix
+@@ -50,14 +50,16 @@ let
+       linuxConfigFilename=$appRoot/build/main/linux-*.mjs
+       echo "export function registerLinuxConfig() {}" > $linuxConfigFilename
+ 
+-      # disable auto update
+-      sed -i 's/c=d??{},p=c.hw_acceleration??!0/c={...(d??{}),auto_update_disabled:true},p=c.hw_acceleration??!0/g' $appRoot/build/main/index-*.mjs
+-
+-      # prevent updates
+-      sed -i -E 's/executeDownload\([^)]+\)\{/executeDownload(){return;/g' $appRoot/build/main/main-entry-*.mjs
+-
+-      # hide version status element on about page otherwise an error message is shown
+-      sed -i '$ a\.subview-prefs-about > div:nth-child(2) {display: none;}' $appRoot/build-browser/*.css
++      # Disable scheduled update checks.
++      autoUpdateConfigFilename=$(
++        grep -lF 'c=d??{},p=c.hw_acceleration??!0' $appRoot/build/main/index-*.mjs
++      )
++      substituteInPlace "$autoUpdateConfigFilename" \
++        --replace-fail 'c=d??{},p=c.hw_acceleration??!0' 'c={...(d??{}),auto_update_disabled:true},p=c.hw_acceleration??!0'
++
++      # Disable user-triggered update checks, which ignore auto_update_disabled.
++      substituteInPlace $appRoot/build/main/main-entry-*.mjs \
++        --replace-fail 'async checkForUpdates(r=!1){' 'async checkForUpdates(r=!1){return;'
+     '';
+   };
+ in
+@@ -75,7 +77,7 @@ appimageTools.wrapAppImage {
+ 
+     . ${makeWrapper}/nix-support/setup-hook
+     wrapProgram $out/bin/beeper \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}} --no-update" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+       --set APPIMAGE beeper \
+       --run 'exec >/dev/null' # as recommended in #486164
+   '';
