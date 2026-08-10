@@ -1,38 +1,27 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/llama-swap: add declarative backends.llama-cpp option
-Date: Mon, 10 Aug 2026 18:02:07 +0000
-Message-ID: <549947.rc3752078434@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 18:03:07 +0000
+Message-ID: <549947.rc3752085654@nixpkgs.nixlore.dev>
 In-Reply-To: <549947.patch.311f6368b005@nixpkgs.nixlore.dev>
 References: <549947@nixpkgs.nixlore.dev> <549947.patch.311f6368b005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549947#discussion_r3752078434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549947#discussion_r3752085654
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/llama-swap.nix b/nixos/modules/services/networking/llama-swap.nix
-> @@ -95,6 +198,95 @@ in
+> @@ -7,7 +7,110 @@
 > [...]
-> +                  { config, ... }:
-> +                  {
-> +                    options = sharedOptions // {
-> +                      model = lib.mkOption {
-> +                        type = lib.types.path;
-> +                        description = ''
-> +                          Path to the GGUF model file.
-> +                        '';
+> +    lib.recursiveUpdate cfg.settings { models = (cfg.settings.models or { }) // generatedModels; }
+> +  );
+> +
+> +  # Options shared between the backend defaults layer and individual models.
+> +  # At the backend level they get real `mkOption` defaults.
+> +  # In each model, backend-level values are pushed in via `mkDefault` so
+> +  # explicit per-model assignments (normal priority) naturally win.
+> +  sharedOptions = {
 
-at least `--hf-repo` as another option would be good.
-
-Other decent options for model in decending order of priority:
-
-* `--mmproj` & `--no-mmproj`
-* `--hf-repo-draft` & `--model-draft`
-* `--hf-repo-v`, `--model-vocoder` (funnily enough this doesn't exist for the cli only the server)
-* `--docker-repo`
-* `--model-url`
-* `--hf-file*`
-
-Ideally some validation logic for mutally exclusive flags too
+realistically I'd want this to end up in the llama-cpp module and then we can import shared options from there but this'll be a good start
