@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gmmlib: 22.10.0 -> 22.10.1
-Date: Mon, 10 Aug 2026 20:17:31 +0000
-Message-ID: <549896.merged.1786393051@nixpkgs.nixlore.dev>
-In-Reply-To: <549896@nixpkgs.nixlore.dev>
-References: <549896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librenms: 26.6.1 -> 26.7.0
+Date: Mon, 10 Aug 2026 20:18:30 +0000
+Message-ID: <549962.merged.1786393110@nixpkgs.nixlore.dev>
+In-Reply-To: <549962@nixpkgs.nixlore.dev>
+References: <549962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549962
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6e05d4d1e590b535bfb5676483f49c63f7690cf.
+Merged into master as c5dcba1ac4f5b9daad33f4ce42e1feb17b7b2ac1.
