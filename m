@@ -1,17 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdroidserver: fix build, 2.4.3 -> 2.4.5
-Date: Mon, 10 Aug 2026 12:55:56 +0000
-Message-ID: <548263.rc3749660313@nixpkgs.nixlore.dev>
-In-Reply-To: <548263.rc3748020618@nixpkgs.nixlore.dev>
-References: <548263@nixpkgs.nixlore.dev> <548263.rc3748020618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-check: 2.8.0 -> 2.9.1
+Date: Mon, 10 Aug 2026 13:01:23 +0000
+Message-ID: <548413.c5240634899@nixpkgs.nixlore.dev>
+In-Reply-To: <548413@nixpkgs.nixlore.dev>
+References: <548413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548263#discussion_r3749660313
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548413#issuecomment-5240634899
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fd/fdroidserver/package.nix b/pkgs/by-name/fd/fdroidserver/package.nix
-
-added asn1crypto
+I wasn't able to reproduce the build failure for fittrackee, at least not with with this cherry-picked on top of a more recent nixpkgs (0ca9d042643262e6b70c6d00f599ea68933f255b).
