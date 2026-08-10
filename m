@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bifrost: init at 2.3.2; nixos/bifrost: init
-Date: Mon, 10 Aug 2026 21:37:38 +0000
-Message-ID: <521236.rc3753577209@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 21:38:13 +0000
+Message-ID: <521236.rc3753580479@nixpkgs.nixlore.dev>
 In-Reply-To: <521236.patch.2ee9483b47fd@nixpkgs.nixlore.dev>
 References: <521236@nixpkgs.nixlore.dev> <521236.patch.2ee9483b47fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521236#discussion_r3753577209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521236#discussion_r3753580479
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/bi/bifrost/package.nix b/pkgs/by-name/bi/bifrost/package.nix
 > @@ -0,0 +1,116 @@
 > [...]
+> +    # The default `build` script also copies its output into the Go tree, which
+> +    # lies outside this source root; `build-enterprise` only runs the build.
+> +    npmBuildScript = "build-enterprise";
+> +
+> +    installPhase = ''
 > +      runHook preInstall
 > +      mkdir -p "$out/ui"
 > +      cp -R --no-preserve=mode,ownership,timestamps out/. "$out/ui/"
-> +      runHook postInstall
-> +    '';
-> +  };
-> +in
-> +(buildGoModule.override { go = go_1_26; }) (finalAttrs: {
 
 ```suggestion
-buildGoModule (finalAttrs: {
+      cp -R --no-preserve=all out/. "$out/ui/"
 ```
