@@ -1,53 +1,64 @@
-From: "twoneis" <twoneis@users.noreply.github.com>
+From: "Mira Chacku Purakal" <git@chpu.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluffychat: fix aarch64 build
-Date: Mon, 10 Aug 2026 12:59:14 +0000
-Message-ID: <551136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluffychat: fix aarch64 build
+Date: Mon, 10 Aug 2026 12:59:15 +0000
+Message-ID: <551136.patch.12a15c82ce7c@nixpkgs.nixlore.dev>
+In-Reply-To: <551136@nixpkgs.nixlore.dev>
+References: <551136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551136/commits/12a15c82ce7cb2d91ec80633abbc30e2f4669a62
 X-GitHub-Login: twoneis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/545995 (thanks for the help @qzylinra)
-
-NEEDS TESTING: I was able to compile it but I don't have the setup to test the binary on aarch64-linux.
-
-CC @tebriel  as you were also involved in this previously
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551136
-base-commit: df1faf71d15327b5aefab16489a30e75d3f3ed73
+ pkgs/by-name/fl/fluffychat/package.nix | 28 ++++++++++++++++++++++++--
+ 1 file changed, 26 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
+index 2ef934025962..0be13a9c3d47 100644
+--- a/pkgs/by-name/fl/fluffychat/package.nix
++++ b/pkgs/by-name/fl/fluffychat/package.nix
+@@ -61,8 +61,6 @@ flutter344.buildFlutterApplication (
+         tebriel
+         aleksana
+       ];
+-      # Refer to https://github.com/NixOS/nixpkgs/issues/545995
+-      broken = stdenv.hostPlatform.isAarch64;
+       badPlatforms = lib.platforms.darwin;
+     }
+     // lib.optionalAttrs (targetFlutterPlatform == "linux") {
+@@ -118,6 +116,32 @@ flutter344.buildFlutterApplication (
+               ln -s ${libwebrtc} third_party/libwebrtc
+           '';
+ 
++          installPhase = ''
++            runHook preInstall
++
++            mkdir $out
++            cp -r ./* $out/
++
++            runHook postInstall
++          '';
++        };
++    }
++    // lib.optionalAttrs (stdenv.hostPlatform.system == "aarch64-linux") {
++      native_toolchain_cmake =
++        { version, src, ... }:
++        stdenv.mkDerivation {
++          pname = "native_toolchain_cmake";
++          inherit version src;
++          inherit (src) passthru;
++
++          postPatch = ''
++            substituteInPlace cmake/aarch64-linux-gnu.toolchain.cmake \
++              --replace-fail "aarch64-linux-gnu-gcc" "gcc"
++
++            substituteInPlace cmake/aarch64-linux-gnu.toolchain.cmake \
++              --replace-fail "aarch64-linux-gnu-g++" "g++"
++          '';
++
+           installPhase = ''
+             runHook preInstall
+ 
