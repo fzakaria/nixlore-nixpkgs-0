@@ -1,31 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] json-c: enable strictDeps
-Date: Mon, 10 Aug 2026 12:10:54 +0000
-Message-ID: <551108.patch.2ce9f5f914bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] json-c: enable structuredAttrs, use tag
+Date: Mon, 10 Aug 2026 12:10:55 +0000
+Message-ID: <551108.patch.4bca4a34982c@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/2ce9f5f914bbcd5d9c914fd05a7e2e00ac56289e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/4bca4a34982cade9d1a1098c2b8c99de87923be1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/js/json_c/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/js/json_c/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/js/json_c/package.nix b/pkgs/by-name/js/json_c/package.nix
-index 9cddf3fa93dc..1cebf1e83bd9 100644
+index 1cebf1e83bd9..b84b4e89f7d3 100644
 --- a/pkgs/by-name/js/json_c/package.nix
 +++ b/pkgs/by-name/js/json_c/package.nix
-@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "json-c";
+     repo = "json-c";
+-    rev = "json-c-0.18-20240915";
++    tag = "json-c-0.18-20240915";
+     hash = "sha256-UyMXr8Vc6kDOx1/lD2YKPiHdaTotXAF9ak0yQuwrSUA=";
+   };
  
-   nativeBuildInputs = [ cmake ];
- 
-+  strictDeps = true;
-+
-   cmakeFlags = [
+@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
      (lib.cmakeBool "BUILD_APPS" false)
    ];
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "JSON implementation in C";
+     longDescription = ''
