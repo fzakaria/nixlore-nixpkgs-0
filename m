@@ -1,15 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hbkit: init at 0.5.1
-Date: Mon, 10 Aug 2026 01:33:29 +0000
-Message-ID: <550225.c5234960713@nixpkgs.nixlore.dev>
-In-Reply-To: <550225@nixpkgs.nixlore.dev>
-References: <550225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] bonfire: init at 1.0.7-beta.4
+Date: Mon, 10 Aug 2026 03:35:38 +0000
+Message-ID: <550073.r4893523102@nixpkgs.nixlore.dev>
+In-Reply-To: <550073@nixpkgs.nixlore.dev>
+References: <550073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550225#issuecomment-5234960713
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550073#pullrequestreview-4893523102
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to Nixpkgs! Please review our automation/AI policy.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
