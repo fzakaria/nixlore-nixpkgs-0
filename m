@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] bonfire: init at 1.0.7-beta.4
-Date: Mon, 10 Aug 2026 08:01:43 +0000
-Message-ID: <550073.reopened.1786348903@nixpkgs.nixlore.dev>
-In-Reply-To: <550073@nixpkgs.nixlore.dev>
-References: <550073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/nixos-render-docs: fix included content should be 'page'
+Date: Mon, 10 Aug 2026 08:05:43 +0000
+Message-ID: <550233.merged.1786349143@nixpkgs.nixlore.dev>
+In-Reply-To: <550233@nixpkgs.nixlore.dev>
+References: <550233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550073
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550233
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 11176ce6d0bbbb9b9b6430eaf1c850bf42931e7d.
