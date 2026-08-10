@@ -1,81 +1,47 @@
 From: "state plumber" <273540141+state-plumber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xmltoman: find required Perl libraries at runtime
-Date: Mon, 10 Aug 2026 08:50:37 +0000
-Message-ID: <551057.patch.866b0b28c043@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ssss: convert manpage from XML before installing
+Date: Mon, 10 Aug 2026 08:50:38 +0000
+Message-ID: <551057.patch.26738fd1ce37@nixpkgs.nixlore.dev>
 In-Reply-To: <551057@nixpkgs.nixlore.dev>
 References: <551057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551057/commits/866b0b28c0438b035de0e4ab1aa911cd0b93e093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551057/commits/26738fd1ce37a0b84a4da6b1b6d391adc339b882
 X-GitHub-Login: state-plumber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xm/xmltoman/package.nix | 28 ++++++++++++++++++----------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ pkgs/by-name/ss/ssss/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/xm/xmltoman/package.nix b/pkgs/by-name/xm/xmltoman/package.nix
-index 754d33cb61bd..3e7c9d87ef81 100644
---- a/pkgs/by-name/xm/xmltoman/package.nix
-+++ b/pkgs/by-name/xm/xmltoman/package.nix
-@@ -3,28 +3,31 @@
-   stdenvNoCC,
+diff --git a/pkgs/by-name/ss/ssss/package.nix b/pkgs/by-name/ss/ssss/package.nix
+index db85513dfeb5..d4b641cd8097 100644
+--- a/pkgs/by-name/ss/ssss/package.nix
++++ b/pkgs/by-name/ss/ssss/package.nix
+@@ -4,6 +4,7 @@
    fetchFromGitHub,
-   perlPackages,
--  perl,
+   gmp,
    installShellFiles,
++  xmltoman,
  }:
  
--stdenvNoCC.mkDerivation rec {
-+let
-+  inherit (perlPackages) perl;
-+  perlInputs = with perlPackages; [
-+    XMLParser
-+    XMLTokeParser
-+  ];
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "xmltoman";
-   version = "0.6";
- 
-   src = fetchFromGitHub {
-     owner = "atsb";
-     repo = "xmltoman";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-EmFdGIeBEcTY0Pqp7BJded9WB/DaXWcMNWh6aTsZlLg=";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -18,6 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
    };
  
--  nativeBuildInputs = [
--    perl
--    installShellFiles
--  ];
-+  buildInputs = [ perl ] ++ perlInputs;
- 
--  buildInputs = [
--    perlPackages.XMLTokeParser
-+  nativeBuildInputs = finalAttrs.buildInputs ++ [
-+    installShellFiles
+   nativeBuildInputs = [
++    xmltoman
+     installShellFiles
    ];
  
-   dontBuild = true;
-@@ -36,6 +39,11 @@ stdenvNoCC.mkDerivation rec {
-     mkdir -p $out
-     perl xmltoman xml/xmltoman.1.xml > xmltoman.1
-     perl xmltoman xml/xmlmantohtml.1.xml > xmlmantohtml.1
-+
-+    sed -e "2i ${
-+      lib.concatMapStrings (i: "use lib '${i}/${perl.libPrefix}';") perlInputs
-+    }" -i xmltoman xmlmantohtml
-+
-     install -d $out/bin $out/share/xmltoman
-     install -m 0755 xmltoman xmlmantohtml $out/bin
-     install -m 0644 xmltoman.dtd xmltoman.css xmltoman.xsl $out/share/xmltoman
-@@ -52,4 +60,4 @@ stdenvNoCC.mkDerivation rec {
-     mainProgram = "xmltoman";
-     platforms = lib.platforms.all;
-   };
--}
-+})
+@@ -27,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   preBuild = ''
+     sed -e s@/usr/@$out/@g -i Makefile
+-    cp ssss.manpage.xml ssss.1
++    xmltoman ssss.manpage.xml >ssss.1
+     mkdir -p $out/bin
+     echo -e 'install:\n\tcp ssss-combine ssss-split '"$out"'/bin' >>Makefile
+   '';
