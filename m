@@ -1,30 +1,77 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forge-mtg: 2.0.13 -> 2.0.14
-Date: Mon, 10 Aug 2026 15:09:49 +0000
-Message-ID: <551004.c5242150250@nixpkgs.nixlore.dev>
-In-Reply-To: <551004@nixpkgs.nixlore.dev>
-References: <551004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prime-agent: init at 0.9.8
+Date: Mon, 10 Aug 2026 15:14:49 +0000
+Message-ID: <550774.rc3750805933@nixpkgs.nixlore.dev>
+In-Reply-To: <550774.patch.08b7947430ac@nixpkgs.nixlore.dev>
+References: <550774@nixpkgs.nixlore.dev> <550774.patch.08b7947430ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551004#issuecomment-5242150250
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550774#discussion_r3750805933
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dyegoaurelio wants to merge this PR.
+> diff --git a/pkgs/by-name/pr/prime-agent/package.nix b/pkgs/by-name/pr/prime-agent/package.nix
+> @@ -0,0 +1,187 @@
+> [...]
+> +    # cmake-ts downloads node headers; give it nixpkgs' instead.
+> +    nodever=$(node -p process.versions.node)
+> +    os=$(node -p process.platform)
+> +    arch=$(node -p process.arch)
+> +    mkdir -p "$HOME/.cmake-ts/node/$os/$arch/v$nodever/include"
+> +    cp -r ${nodejs}/include/node "$HOME/.cmake-ts/node/$os/$arch/v$nodever/include/"
+> +    export CMAKE_PREFIX_PATH="$NIXPKGS_CMAKE_PREFIX_PATH"
+> +    ${lib.optionalString stdenv.hostPlatform.isDarwin "export MACOSX_DEPLOYMENT_TARGET=10.15"}
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: dyegoaurelio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: dyegoaurelio is a maintainer of all touched packages on the master branch.
+This environment variable does not work with `cmake-ts`, but passing through the option does
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+To avoid running into any serialization problem, I suggest leaning on Nix to generate the JSON string:
+
+```patch
+diff --git a/pkgs/by-name/pr/prime-agent/package.nix b/pkgs/by-name/pr/prime-agent/package.nix
+index 045239e076a7..45bfd0d14081 100644
+--- a/pkgs/by-name/pr/prime-agent/package.nix
++++ b/pkgs/by-name/pr/prime-agent/package.nix
+@@ -46,6 +46,22 @@ let
+     url = "https://github.com/aminya/project_options/archive/refs/tags/v0.41.0.zip";
+     hash = "sha256-qZusLCSdzHHQ7XN7wGcroWGyDvNVYphojbTUre0od7s=";
+   };
++
++  cmakeTsOptions = builtins.toJSON {
++    "cmake-ts" = {
++      cmakeOptions = [
++        {
++          name = "FETCHCONTENT_SOURCE_DIR__PROJECT_OPTIONS";
++          value = "$ROOT$/project_options";
++        }
++      ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++        {
++          name = "MACOSX_DEPLOYMENT_TARGET";
++          value = "10.15";
++        }
++      ];
++    };
++  };
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "prime-agent";
+@@ -107,7 +123,8 @@ buildNpmPackage (finalAttrs: {
+     sed -i '/run_vcpkg/,/)/d' node_modules/zeromq/CMakeLists.txt
+     mkdir -p node_modules/zeromq/project_options
+     cp -r ${projectOptions}/. node_modules/zeromq/project_options/
+-    jq '. + {"cmake-ts": {"cmakeOptions": [{"name":"FETCHCONTENT_SOURCE_DIR__PROJECT_OPTIONS","value":"$ROOT$/project_options"}]}}' \
++    ${lib.toShellVar "cmakeTsOptions" cmakeTsOptions}
++    jq --argjson opts "$cmakeTsOptions" '. + $opts' \
+       node_modules/zeromq/package.json > node_modules/zeromq/package.json.tmp
+     mv node_modules/zeromq/package.json.tmp node_modules/zeromq/package.json
+ 
+@@ -118,7 +135,6 @@ buildNpmPackage (finalAttrs: {
+     mkdir -p "$HOME/.cmake-ts/node/$os/$arch/v$nodever/include"
+     cp -r ${nodejs}/include/node "$HOME/.cmake-ts/node/$os/$arch/v$nodever/include/"
+     export CMAKE_PREFIX_PATH="$NIXPKGS_CMAKE_PREFIX_PATH"
+-    ${lib.optionalString stdenv.hostPlatform.isDarwin "export MACOSX_DEPLOYMENT_TARGET=10.15"}
+ 
+     # Drop the shipped prebuilt addons so the loader only finds our build.
+     rm -rf node_modules/zeromq/build/*/
+```
