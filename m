@@ -1,31 +1,30 @@
-From: "sudoer777" <sudoer777@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencode: killed due to invalid signature (aarch64-darwin, macOS 27 Beta 4)
-Date: Mon, 10 Aug 2026 05:40:33 +0000
-Message-ID: <550300.c5236334220@nixpkgs.nixlore.dev>
-In-Reply-To: <550300@nixpkgs.nixlore.dev>
-References: <550300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mopeka-iot-ble: 0.8.0 -> 1.0.0
+Date: Mon, 10 Aug 2026 06:03:53 +0000
+Message-ID: <550495.c5236480674@nixpkgs.nixlore.dev>
+In-Reply-To: <550495@nixpkgs.nixlore.dev>
+References: <550495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550300#issuecomment-5236334220
-X-GitHub-Login: sudoer777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550495#issuecomment-5236480674
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also tried moving the signing to `postBuild` like so, and it still failed:
-```nix
-{
-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-      installShellCompletion --cmd opencode \
-        --bash <($out/bin/opencode completion) \
-        --zsh <(SHELL=/bin/zsh $out/bin/opencode completion)
-    '';
+## `nixpkgs-review` result
 
-  postBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    codesign --force --sign - $out/bin/opencode
-  '';
-}
-```
-I don't see any indication of it exiting the build stage before running whatever the "smoke test" is.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-EDIT: It looks like it fails here, so maybe it's an upstream issue?: https://github.com/anomalyco/opencode/blob/0bff28de09105088ff5bdefab91413d55c28dff1/packages/opencode/script/build.ts#L207
+Command: `nixpkgs-review pr 550495`
+Commit: `0091b3d1990c83324bb9c4da69ef56ba166f99b3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mopeka-iot-ble
+- python314Packages.mopeka-iot-ble
+- tests.config-nix-unit
+- tests.home-assistant-components.mopeka
