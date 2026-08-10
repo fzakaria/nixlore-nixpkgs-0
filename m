@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.econet300: init at 1.3.0
-Date: Mon, 10 Aug 2026 22:58:01 +0000
-Message-ID: <551269.rc3754043875@nixpkgs.nixlore.dev>
-In-Reply-To: <551269.patch.d4969380d2b4@nixpkgs.nixlore.dev>
-References: <551269@nixpkgs.nixlore.dev> <551269.patch.d4969380d2b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.thriftpy2: 0.5.3 -> 0.7.0
+Date: Mon, 10 Aug 2026 22:58:12 +0000
+Message-ID: <551275.c5246967011@nixpkgs.nixlore.dev>
+In-Reply-To: <551275@nixpkgs.nixlore.dev>
+References: <551275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551269#discussion_r3754043875
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551275#issuecomment-5246967011
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/econet300/package.nix b/pkgs/servers/home-assistant/custom-components/econet300/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    hash = "sha256-E5C0onRXNlzxwqz/Z653CRi/xT8FA+uOWiwOX3rkdlg=";
-> +  };
-> +
-> +  meta = {
-> +    changelog = "https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/releases/tag/v${finalAttrs.version}";
-> +    description = "Home Assistant component for Plum ecoNET300 devices";
-> +    homepage = "https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration";
-> +    maintainers = with lib.maintainers; [ implr ];
+## `nixpkgs-review` result
 
-If there is no license, it is unfree
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551275`
+Commit: `316b9667084efd3b3ca73e23f0c93e23cca8b54d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.flowlogs-reader
+- python313Packages.parquet
+- python313Packages.thriftpy2
+- python314Packages.flowlogs-reader
+- python314Packages.parquet
+- python314Packages.thriftpy2
