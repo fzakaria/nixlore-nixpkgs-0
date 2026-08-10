@@ -1,65 +1,30 @@
-From: "clayt0nk" <clayt0nk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_joplin-desktop_3.6.15_=E2=86=92_3.7.0+?=
-Date: Mon, 10 Aug 2026 07:56:02 +0000
-Message-ID: <551039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.8.2 -> 1.8.3
+Date: Mon, 10 Aug 2026 07:58:51 +0000
+Message-ID: <550868.c5237463049@nixpkgs.nixlore.dev>
+In-Reply-To: <550868@nixpkgs.nixlore.dev>
+References: <550868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551039
-X-GitHub-Login: clayt0nk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550868#issuecomment-5237463049
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+@scvalex wants to merge this PR.
 
-- Unstable (26.11)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: scvalex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: scvalex is a maintainer of all touched packages on the master branch.
 
-### Package name
-
-joplin-desktop
-
-### Upstream version
-
-3.7
-
-### Nixpkgs version
-
-3.6.15
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-All 3.7 versions in github are marked pre-release, but it appears that 3.7 has been released to at least FDroid, some time ago already. As a result, the server-side database is no longer compatible with pre-3.7 versions of joplin, ie. both stable and unstable versions in NixOS. It would be nice (would fix my problem) if the unstable version could be bumped to 3.7, as my desktop-joplin has been unrendered unable to sync.
-
-The error message in desktop-joplin is
-
-> In order to synchronise, please upgrade your application to version 3.7.0+
-
-### Notify maintainers
-
-@fugidev
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/551039
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
