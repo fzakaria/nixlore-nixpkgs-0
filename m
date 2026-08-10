@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.django-configurations: format to pyproject, enable tests
-Date: Mon, 10 Aug 2026 03:21:58 +0000
-Message-ID: <550992.closed.1786332118@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 03:21:59 +0000
+Message-ID: <550992.reopened.1786332119@nixpkgs.nixlore.dev>
 In-Reply-To: <550992@nixpkgs.nixlore.dev>
 References: <550992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
