@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: Mention more shell functions in `stdenv`
-Date: Mon, 10 Aug 2026 06:37:59 +0000
-Message-ID: <543787.reopened.1786343879@nixpkgs.nixlore.dev>
-In-Reply-To: <543787@nixpkgs.nixlore.dev>
-References: <543787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sssd: enable __structuredAttrs, strictDeps
+Date: Mon, 10 Aug 2026 09:52:23 +0000
+Message-ID: <543831.r4895548224@nixpkgs.nixlore.dev>
+In-Reply-To: <543831@nixpkgs.nixlore.dev>
+References: <543831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543787
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543831#pullrequestreview-4895548224
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: illustris <illustris@users.noreply.github.com>
