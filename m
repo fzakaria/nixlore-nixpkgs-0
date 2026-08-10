@@ -1,40 +1,15 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] console-setup: make work with upstream unifont structure
-Date: Mon, 10 Aug 2026 12:29:46 +0000
-Message-ID: <551124.patch.9bcda64afddd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/6]_{grub2,console-setup}:_make_work_with_upstream_unif?= =?utf-8?q?ont_structure_(#55=E2=80=A6?=
+Date: Mon, 10 Aug 2026 12:29:47 +0000
+Message-ID: <551124.patch.d2f2b8627c84@nixpkgs.nixlore.dev>
 In-Reply-To: <551124@nixpkgs.nixlore.dev>
 References: <551124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551124/commits/9bcda64afddd4e4e4b767147bba3f89f9e47056f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551124/commits/d2f2b8627c84d64fa3aceabe139ecefa7e814515
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/console-setup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/console-setup/package.nix b/pkgs/by-name/co/console-setup/package.nix
-index c064555207fb..86bb92949369 100644
---- a/pkgs/by-name/co/console-setup/package.nix
-+++ b/pkgs/by-name/co/console-setup/package.nix
-@@ -26,6 +26,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     bdfresize
-     otf2bdf
-     perl
-+    unifont
-   ];
- 
-   makeFlags = [ "prefix=${placeholder "out"}" ];
-@@ -35,8 +36,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   postPatch = ''
-     patchShebangs .
-     substituteInPlace Fonts/Makefile --replace-fail '/usr/share/fonts/truetype/dejavu/' '${dejavu_fonts}/share/fonts/truetype/'
--    ln -s ${unifont}/share/fonts/unifont.bdf Fonts/bdf
--    substituteInPlace Fonts/Makefile --replace-fail 'rm -f $(fntdir)/bdf/unifont.bdf' ""
-+    substituteInPlace Fonts/Makefile --replace-fail '/usr/share/unifont/' '${unifont.doc}/share/unifont/'
-   '';
- 
-   preBuild = "make -j$NIX_BUILD_CORES bdf";
+[nixlore: commit d2f2b8627c84d64fa3aceabe139ecefa7e814515 is a merge and has no patch of its own.]
