@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: 3.7.12 -> 3.7.14
-Date: Mon, 10 Aug 2026 22:39:48 +0000
-Message-ID: <551009.r4901491633@nixpkgs.nixlore.dev>
-In-Reply-To: <551009@nixpkgs.nixlore.dev>
-References: <551009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-sshclientconfig: 2026.7.30 -> 2026.8.6
+Date: Mon, 10 Aug 2026 22:39:54 +0000
+Message-ID: <550872.merged.1786401594@nixpkgs.nixlore.dev>
+In-Reply-To: <550872@nixpkgs.nixlore.dev>
+References: <550872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551009#pullrequestreview-4901491633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550872
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 907a00d67d4f8d202ff657d64fabe2acbe6b0217.
