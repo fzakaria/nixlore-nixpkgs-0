@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "calliecameron" <calliecameron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bigquery-emulator: 0.6.6 -> 0.8.1
-Date: Sat, 08 Aug 2026 22:02:03 +0000
-Message-ID: <521637.merged.1786226523@nixpkgs.nixlore.dev>
-In-Reply-To: <521637@nixpkgs.nixlore.dev>
-References: <521637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomb: build extras/kdf-keys
+Date: Mon, 10 Aug 2026 07:58:02 +0000
+Message-ID: <521647.c5237452106@nixpkgs.nixlore.dev>
+In-Reply-To: <521647@nixpkgs.nixlore.dev>
+References: <521647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521637
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521647#issuecomment-5237452106
+X-GitHub-Login: calliecameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 014efb365367b03ff3d6ce09fcb37d6721ebedc1.
+Ping @peterhoeg @anthonyroussel
