@@ -1,47 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.iamdata: 0.1.202608091 -> 0.1.202608101
-Date: Mon, 10 Aug 2026 07:14:54 +0000
-Message-ID: <551025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.python-statemachine: 3.2.0 -> 3.2.1
+Date: Mon, 10 Aug 2026 07:14:55 +0000
+Message-ID: <550976.c5237038730@nixpkgs.nixlore.dev>
+In-Reply-To: <550976@nixpkgs.nixlore.dev>
+References: <550976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551025
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550976#issuecomment-5237038730
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+## :white_check_mark: `nixpkgs-review` result
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Command: `nixpkgs-review pr 550976`
+Commit: [`4ca553fdfe08879226f3e720ee1fc47a9800ae2d`](https://github.com/NixOS/nixpkgs/commit/4ca553fdfe08879226f3e720ee1fc47a9800ae2d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4ca553fdfe08879226f3e720ee1fc47a9800ae2d..pull/550976/head))
+Merge: [`6e7915caa4be2b763c6fbe7888166ea62e5d5eda`](https://github.com/NixOS/nixpkgs/commit/6e7915caa4be2b763c6fbe7888166ea62e5d5eda)
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/31364706351/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551025
-base-commit: 6a78bfc5c5e12c491262b67c5d59ac1ff88b6682
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python-statemachine
+- python314Packages.python-statemachine
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python-statemachine
+- python314Packages.python-statemachine
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python-statemachine
+- python314Packages.python-statemachine
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python-statemachine
+- python314Packages.python-statemachine
