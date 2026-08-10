@@ -1,32 +1,31 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.xstatic-font-awesome: format to pyproject
-Date: Mon, 10 Aug 2026 01:37:14 +0000
-Message-ID: <550969.patch.afeec6f6f2a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.xstatic-font-awesome: fix homepage
+Date: Mon, 10 Aug 2026 01:37:15 +0000
+Message-ID: <550969.patch.3d42d5bd6aaf@nixpkgs.nixlore.dev>
 In-Reply-To: <550969@nixpkgs.nixlore.dev>
 References: <550969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550969/commits/afeec6f6f2a1fbab8d33cee9f66993433586ba21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550969/commits/3d42d5bd6aaf9d2376a89ebba36a0017795c644f
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
  .../development/python-modules/xstatic-font-awesome/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/xstatic-font-awesome/default.nix b/pkgs/development/python-modules/xstatic-font-awesome/default.nix
-index 915c3c0cce80..93fbe8c1b45c 100644
+index 93fbe8c1b45c..ff133d37ae9c 100644
 --- a/pkgs/development/python-modules/xstatic-font-awesome/default.nix
 +++ b/pkgs/development/python-modules/xstatic-font-awesome/default.nix
-@@ -8,7 +8,7 @@
- buildPythonPackage rec {
-   pname = "xstatic-font-awesome";
-   version = "6.2.1.1";
--  format = "setuptools";
-+  pyproject = true;
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   doCheck = false;
  
-   src = fetchPypi {
-     pname = "XStatic-Font-Awesome";
+   meta = {
+-    homepage = "https://github.com/python-xstatic/font-awesome";
++    homepage = "https://github.com/xstatic-py/xstatic-font-awesome";
+     description = "Font Awesome packaged for python";
+     license = lib.licenses.ofl;
+     maintainers = with lib.maintainers; [ aither64 ];
