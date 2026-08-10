@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tilequant: 1.2.0 -> 1.2.1
-Date: Mon, 10 Aug 2026 16:39:41 +0000
-Message-ID: <551191.patch.b458feb2d0a6@nixpkgs.nixlore.dev>
-In-Reply-To: <551191@nixpkgs.nixlore.dev>
-References: <551191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-mcp: 3.0.0-beta.10 -> 3.0.0-beta.33
+Date: Mon, 10 Aug 2026 16:41:45 +0000
+Message-ID: <551175.c5243185103@nixpkgs.nixlore.dev>
+In-Reply-To: <551175@nixpkgs.nixlore.dev>
+References: <551175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551191/commits/b458feb2d0a65fa75f5ad724f2dd7b76ba0942d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551175#issuecomment-5243185103
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tilequant/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tilequant/default.nix b/pkgs/development/python-modules/tilequant/default.nix
-index 15e879c0f5f4..81636f283a6a 100644
---- a/pkgs/development/python-modules/tilequant/default.nix
-+++ b/pkgs/development/python-modules/tilequant/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "tilequant";
--  version = "1.2.0";
-+  version = "1.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     tag = version;
-     # Fetch tilequant source files
-     fetchSubmodules = true;
--    hash = "sha256-MgyKLwVdL2DRR8J88q7Q57rQiX4FTOlQ5rTY3UuhaJM=";
-+    hash = "sha256-XYSdhRHx+TGDg24ujNedI0CwWUa1IE089jrvv6nHFXA=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551175 --systems x86_64-darwin --package azure-mcp`
+Commit: [`487b6cb0d06cab1ad702b3795bf39e62e978cc95`](https://github.com/NixOS/nixpkgs/commit/487b6cb0d06cab1ad702b3795bf39e62e978cc95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/487b6cb0d06cab1ad702b3795bf39e62e978cc95..pull/551175/head))
+Merge: [`5d4f9bee739ecbd23a4cab091c4c4a5c3306f9e5`](https://github.com/NixOS/nixpkgs/commit/5d4f9bee739ecbd23a4cab091c4c4a5c3306f9e5)
+
+Triggered by @sheeeng (305414)
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/31409754397/attempts/1
+
+
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
