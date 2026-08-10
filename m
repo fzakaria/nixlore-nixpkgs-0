@@ -1,40 +1,50 @@
-From: "K900" <me@0upti.me>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-firmware: 20260622 -> 20260810
-Date: Mon, 10 Aug 2026 20:20:12 +0000
-Message-ID: <551256.patch.3043fb8cf496@nixpkgs.nixlore.dev>
-In-Reply-To: <551256@nixpkgs.nixlore.dev>
-References: <551256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] oxlint: 1.77.0 -> 1.78.0, cleanup
+Date: Mon, 10 Aug 2026 20:24:32 +0000
+Message-ID: <551257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551256/commits/3043fb8cf49616fc4142a2da0343e85408918d60
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551257
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/kernel-firmware/linux-firmware/-/compare/20260622...20260810
-(cherry picked from commit 08beff6c9ffdca5ae00b7e38e1a25ac4e3488e6b)
----
- pkgs/by-name/li/linux-firmware/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/oxc-project/oxc/releases#release-apps_v1.78.0
+Closes https://github.com/NixOS/nixpkgs/issues/551003
 
-diff --git a/pkgs/by-name/li/linux-firmware/package.nix b/pkgs/by-name/li/linux-firmware/package.nix
-index 6019480aed92..58d28198b1ac 100644
---- a/pkgs/by-name/li/linux-firmware/package.nix
-+++ b/pkgs/by-name/li/linux-firmware/package.nix
-@@ -23,13 +23,13 @@ let
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "linux-firmware";
--  version = "20260622";
-+  version = "20260810";
- 
-   src = fetchFromGitLab {
-     owner = "kernel-firmware";
-     repo = "linux-firmware";
-     tag = version;
--    hash = "sha256-nSoJhgI4hAxtNmnj5M6ticzuBSt9uNAYcmc1VR/yXxE=";
-+    hash = "sha256-P/fPpqaatp8Z2GV+I/OChiWGn6AhV+8w1RMFuX/LqHc=";
-   };
- 
-   postUnpack = ''
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551257
+base-commit: b4a3671e1323fcca6688fe9953af089dbeb97d07
