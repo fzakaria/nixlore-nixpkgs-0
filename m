@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulu: fix eval on unsupported systems
-Date: Mon, 10 Aug 2026 08:45:31 +0000
-Message-ID: <551050.merged.1786351531@nixpkgs.nixlore.dev>
-In-Reply-To: <551050@nixpkgs.nixlore.dev>
-References: <551050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zulu: fix eval on unsupported systems
+Date: Mon, 10 Aug 2026 08:45:50 +0000
+Message-ID: <551053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551050
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551053
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7fb6228ed40aef94a76b6e00de7f35d81f98fd6.
+Bot-based backport to `release-26.05`, triggered by a label in #551050.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551053
+base-commit: 7a4b7d5533fbdf515ebca200fe75451e794678b6
