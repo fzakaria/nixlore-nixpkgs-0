@@ -1,10 +1,12 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.oref_alert: 6.20.2 -> 7.0.1
-Date: Mon, 10 Aug 2026 20:06:16 +0000
-Message-ID: <551252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.oref_alert: 6.20.2 -> 7.0.1
+Date: Mon, 10 Aug 2026 20:06:17 +0000
+Message-ID: <551252.patch.b229aef6d654@nixpkgs.nixlore.dev>
+In-Reply-To: <551252@nixpkgs.nixlore.dev>
+References: <551252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551252/commits/b229aef6d6541568bcdb821a9e89229f602e1c06
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/amitfin/oref_alert/releases/tag/v7.0.1
 
+Disable tests/test_trigger.py, new in 7.0.0, which fails in the sandbox
+trying to create a blueprints directory inside the read-only
+testing_config directory of pytest-homeassistant-custom-component.
+
 Assisted-by: Claude:claude-fable-5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551252
-base-commit: d83d98f23df6ab875d0d50c1cd617df81cb0365d
+ .../home-assistant/custom-components/oref_alert/package.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
+index b8bd319c3465..edd2d4a4a6a6 100644
+--- a/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/oref_alert/package.nix
+@@ -15,13 +15,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "amitfin";
+   domain = "oref_alert";
+-  version = "6.20.2";
++  version = "7.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "amitfin";
+     repo = "oref_alert";
+     tag = "v${version}";
+-    hash = "sha256-jDrSFIFlp9BVytIVUiW3lAKAmG6N0NYS0TaUxQC26eE=";
++    hash = "sha256-ZYV/pylzjzjDAR9v9CaCMUCS+ttCf5t3yii06tmjLm0=";
+   };
+ 
+   # Do not publish cards, currently broken, attempting to write to nix store.
