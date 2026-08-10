@@ -1,15 +1,15 @@
-From: "Sanne-ai-bot" <Sanne-ai-bot@users.noreply.github.com>
+From: "dniku" <dniku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus-spawn: 0.2.15 -> 0.2.18
-Date: Mon, 10 Aug 2026 10:39:55 +0000
-Message-ID: <547576.closed.1786358395@nixpkgs.nixlore.dev>
-In-Reply-To: <547576@nixpkgs.nixlore.dev>
-References: <547576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deluge: fix certificate generation with PyOpenSSL 26
+Date: Mon, 10 Aug 2026 14:24:23 +0000
+Message-ID: <548035.c5241591478@nixpkgs.nixlore.dev>
+In-Reply-To: <548035@nixpkgs.nixlore.dev>
+References: <548035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547576
-X-GitHub-Login: Sanne-ai-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548035#issuecomment-5241591478
+X-GitHub-Login: dniku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@a-peirogon I was asked to clone the vendor patch in https://github.com/NixOS/nixpkgs/pull/549078, so I assume the same would be required here.
