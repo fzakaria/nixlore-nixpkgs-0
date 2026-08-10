@@ -1,44 +1,43 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/36] tclPackages.tcltls: use finalAttrs, hash
-Date: Mon, 10 Aug 2026 13:22:34 +0000
-Message-ID: <551143.patch.44311dff4d03@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/36] tclPackages.tcludp: use finalAttrs, replaceString
+Date: Mon, 10 Aug 2026 13:22:35 +0000
+Message-ID: <551143.patch.dc56c10d4a03@nixpkgs.nixlore.dev>
 In-Reply-To: <551143@nixpkgs.nixlore.dev>
 References: <551143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143/commits/44311dff4d03d65a28309d69020e418ef2547afd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143/commits/dc56c10d4a03d2468a079406e826aeeab7ab3148
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tcl-modules/by-name/tc/tcltls/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/tcl-modules/by-name/tc/tcludp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tcl-modules/by-name/tc/tcltls/package.nix b/pkgs/development/tcl-modules/by-name/tc/tcltls/package.nix
-index d927b037f0c4..791ed41c589c 100644
---- a/pkgs/development/tcl-modules/by-name/tc/tcltls/package.nix
-+++ b/pkgs/development/tcl-modules/by-name/tc/tcltls/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/tcl-modules/by-name/tc/tcludp/package.nix b/pkgs/development/tcl-modules/by-name/tc/tcludp/package.nix
+index 58052bf4079f..5038194aa708 100644
+--- a/pkgs/development/tcl-modules/by-name/tc/tcludp/package.nix
++++ b/pkgs/development/tcl-modules/by-name/tc/tcludp/package.nix
+@@ -5,13 +5,13 @@
    tcl,
  }:
  
 -mkTclDerivation rec {
 +mkTclDerivation (finalAttrs: {
-   pname = "tcltls";
-   version = "1.7.22";
+   pname = "tcludp";
+   version = "1.0.11";
  
-   src = fetchurl {
--    url = "https://core.tcl-lang.org/tcltls/uv/tcltls-${version}.tar.gz";
--    sha256 = "sha256-6E4reideyCxKqp0bH5eG2+Q1jIFekXU5/+f2Z/9Lw7Q=";
-+    url = "https://core.tcl-lang.org/tcltls/uv/tcltls-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-6E4reideyCxKqp0bH5eG2+Q1jIFekXU5/+f2Z/9Lw7Q=";
+   src = fetchfossil {
+     url = "https://core.tcl-lang.org/tcludp";
+-    rev = "ver_" + lib.replaceStrings [ "." ] [ "_" ] version;
++    rev = "ver_" + lib.replaceString "." "_" finalAttrs.version;
+     hash = "sha256-PckGwUqL2r5KJEet8sS4U504G63flX84EkQEkQdMifY=";
    };
  
-   buildInputs = [ openssl ];
-@@ -31,4 +31,4 @@ mkTclDerivation rec {
-     platforms = lib.platforms.unix;
+@@ -38,4 +38,4 @@ mkTclDerivation rec {
+     maintainers = with lib.maintainers; [ fgaz ];
      broken = tcl.isTcl9;
    };
 -}
