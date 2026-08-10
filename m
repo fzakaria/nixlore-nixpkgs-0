@@ -1,43 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.openccu-loom-types: 0.3.3 -> 0.3.10
-Date: Mon, 10 Aug 2026 20:42:36 +0000
-Message-ID: <551262.patch.ce5c4fbdb7bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] home-assistant-custom-components.homematicip_local: 2.9.0 -> 2.9.1
+Date: Mon, 10 Aug 2026 20:42:37 +0000
+Message-ID: <551262.patch.02dc4e454fe1@nixpkgs.nixlore.dev>
 In-Reply-To: <551262@nixpkgs.nixlore.dev>
 References: <551262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551262/commits/ce5c4fbdb7bf2dfbb14f28fbaeb6e549bd28fca6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551262/commits/02dc4e454fe19f1fd86d36d910ecd14ad08a8155
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SukramJ/openccu-loom-types/compare/v0.3.3...v0.3.10
+Diff: https://github.com/SukramJ/custom_homematic/compare/2.9.0...2.9.1
 
-Changelog: https://github.com/SukramJ/openccu-loom-types/blob/v0.3.10/changelog.md
+Changelog: https://github.com/SukramJ/custom_homematic/blob/2.9.1/changelog.md
 ---
- .../development/python-modules/openccu-loom-types/default.nix | 4 ++--
+ .../custom-components/homematicip_local/package.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openccu-loom-types/default.nix b/pkgs/development/python-modules/openccu-loom-types/default.nix
-index 171851117e26..5e97fda1c71f 100644
---- a/pkgs/development/python-modules/openccu-loom-types/default.nix
-+++ b/pkgs/development/python-modules/openccu-loom-types/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+index 0da6bd30a2e9..c5a6094341fd 100644
+--- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+@@ -17,13 +17,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "SukramJ";
+   domain = "homematicip_local";
+-  version = "2.9.0";
++  version = "2.9.1";
  
- buildPythonPackage (finalAttrs: {
-   pname = "openccu-loom-types";
--  version = "0.3.3";
-+  version = "0.3.10";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -18,7 +18,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "SukramJ";
-     repo = "openccu-loom-types";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-67OVl9+cP+/CmlwzfdwVYzWhL/XDQ8zE8ZLyU1bSm0s=";
-+    hash = "sha256-dEqDQW+WllrhE2bBzVflQSy39SeRGhBhNTBvi4OVxSw=";
+     repo = "custom_homematic";
+     tag = version;
+-    hash = "sha256-FqCWIkv5Ex2U05J+ROWLmN0uLBMh3CuPwLqMJKLbuMI=";
++    hash = "sha256-zBtTqNxmOD844rBxPyHGCkE3GLYUH8mI5qBtPdxz24o=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
