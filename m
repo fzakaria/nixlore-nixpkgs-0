@@ -1,15 +1,15 @@
-From: "agarmu" <agarmu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgphoto2: fix build on macOS
-Date: Mon, 10 Aug 2026 20:33:13 +0000
-Message-ID: <548463.c5245643842@nixpkgs.nixlore.dev>
-In-Reply-To: <548463@nixpkgs.nixlore.dev>
-References: <548463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordic: Revert removal and remove GTK2
+Date: Mon, 10 Aug 2026 22:04:43 +0000
+Message-ID: <548486.merged.1786399483@nixpkgs.nixlore.dev>
+In-Reply-To: <548486@nixpkgs.nixlore.dev>
+References: <548486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548463#issuecomment-5245643842
-X-GitHub-Login: agarmu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense; thanks for getting it merged.
+Merged into master as 748cba8d9795f259a786f5fd165883412ec2e094.
