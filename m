@@ -1,55 +1,58 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/36] tclPackages.bwidget: use finalAttrs, hash
-Date: Mon, 10 Aug 2026 13:22:21 +0000
-Message-ID: <551143.patch.86c4e523776d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/36] tclPackages.incrtcl: use finalAttrs
+Date: Mon, 10 Aug 2026 13:22:22 +0000
+Message-ID: <551143.patch.09ebceb03cec@nixpkgs.nixlore.dev>
 In-Reply-To: <551143@nixpkgs.nixlore.dev>
 References: <551143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143/commits/86c4e523776d9e86c5b6ccf83894033b2b12cea2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143/commits/09ebceb03cecedc0310cd9caef7a1a161e383f29
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tcl-modules/by-name/bw/bwidget/package.nix       | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../tcl-modules/by-name/in/incrtcl/package.nix     | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tcl-modules/by-name/bw/bwidget/package.nix b/pkgs/development/tcl-modules/by-name/bw/bwidget/package.nix
-index f1acf555e6ce..79a84ec3387a 100644
---- a/pkgs/development/tcl-modules/by-name/bw/bwidget/package.nix
-+++ b/pkgs/development/tcl-modules/by-name/bw/bwidget/package.nix
-@@ -5,21 +5,21 @@
-   tk,
+diff --git a/pkgs/development/tcl-modules/by-name/in/incrtcl/package.nix b/pkgs/development/tcl-modules/by-name/in/incrtcl/package.nix
+index 9ea98c23381f..40920c5a421c 100644
+--- a/pkgs/development/tcl-modules/by-name/in/incrtcl/package.nix
++++ b/pkgs/development/tcl-modules/by-name/in/incrtcl/package.nix
+@@ -7,12 +7,12 @@
+   tcl,
  }:
  
 -mkTclDerivation rec {
 +mkTclDerivation (finalAttrs: {
-   pname = "bwidget";
-   version = "1.10.0";
+   pname = "incrtcl";
+   version = "4.2.3";
  
    src = fetchurl {
--    url = "mirror://sourceforge/tcllib/bwidget-${version}.tar.gz";
--    sha256 = "sha256-61sCvsua+Iv3SldHhd4eMpzzCjZ5EVMJOnkRT6xRw60=";
-+    url = "mirror://sourceforge/tcllib/bwidget-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-61sCvsua+Iv3SldHhd4eMpzzCjZ5EVMJOnkRT6xRw60=";
+-    url = "mirror://sourceforge/incrtcl/%5BIncr%20Tcl_Tk%5D-source/3.4/itcl${version}.tar.gz";
++    url = "mirror://sourceforge/incrtcl/%5BIncr%20Tcl_Tk%5D-source/3.4/itcl${finalAttrs.version}.tar.gz";
+     hash = "sha256-idOs2GXP3ZY7ECtF+K9hg5REyK6sQ0qk+666gUQPjCY=";
    };
  
-   dontBuild = true;
-   propagatedBuildInputs = [ tk ];
+@@ -24,10 +24,10 @@ mkTclDerivation rec {
  
-   installPhase = ''
--    mkdir -p "$out/lib/bwidget${version}"
--    cp -R *.tcl lang images "$out/lib/bwidget${version}"
-+    mkdir -p "$out/lib/bwidget${finalAttrs.version}"
-+    cp -R *.tcl lang images "$out/lib/bwidget${finalAttrs.version}"
+   postInstall = ''
+     rmdir $out/bin
+-    mv $out/lib/itcl${version}/* $out/lib
+-    ln -s libitcl${version}${stdenv.hostPlatform.extensions.sharedLibrary} \
+-      $out/lib/libitcl${lib.versions.major version}${stdenv.hostPlatform.extensions.sharedLibrary}
+-    rmdir $out/lib/itcl${version}
++    mv $out/lib/itcl${finalAttrs.version}/* $out/lib
++    ln -s libitcl${finalAttrs.version}${stdenv.hostPlatform.extensions.sharedLibrary} \
++      $out/lib/libitcl${lib.versions.major finalAttrs.version}${stdenv.hostPlatform.extensions.sharedLibrary}
++    rmdir $out/lib/itcl${finalAttrs.version}
    '';
  
-   meta = {
-@@ -29,4 +29,4 @@ mkTclDerivation rec {
-     license = lib.licenses.tcltk;
-     platforms = lib.platforms.unix;
+   setupHook = writeText "setup-hook.sh" ''
+@@ -48,4 +48,4 @@ mkTclDerivation rec {
+     maintainers = with lib.maintainers; [ thoughtpolice ];
+     broken = tcl.isTcl9;
    };
 -}
 +})
