@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wappalyzergo: 0.2.91 -> 0.2.93
-Date: Mon, 10 Aug 2026 06:09:10 +0000
-Message-ID: <550938.r4894088510@nixpkgs.nixlore.dev>
-In-Reply-To: <550938@nixpkgs.nixlore.dev>
-References: <550938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyais: 3.2.0 -> 3.2.1
+Date: Mon, 10 Aug 2026 06:09:26 +0000
+Message-ID: <550853.r4894090326@nixpkgs.nixlore.dev>
+In-Reply-To: <550853@nixpkgs.nixlore.dev>
+References: <550853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550938#pullrequestreview-4894088510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550853#pullrequestreview-4894090326
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
