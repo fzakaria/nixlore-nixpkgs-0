@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {grub2,console-setup}: make work with upstream unifont structure
-Date: Mon, 10 Aug 2026 12:39:41 +0000
-Message-ID: <551124.merged.1786365581@nixpkgs.nixlore.dev>
-In-Reply-To: <551124@nixpkgs.nixlore.dev>
-References: <551124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fontconfig: build font caches with the alias configuration
+Date: Mon, 10 Aug 2026 12:40:52 +0000
+Message-ID: <551126.r4896807260@nixpkgs.nixlore.dev>
+In-Reply-To: <551126@nixpkgs.nixlore.dev>
+References: <551126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551124
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551126#pullrequestreview-4896807260
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 653289ef9bf82e60878bd754b93e4536d7ba0dfc.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
