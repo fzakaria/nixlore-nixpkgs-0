@@ -1,17 +1,41 @@
-From: "Smona" <Smona@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rot8: 1.0.0 -> 1.0.1
-Date: Mon, 10 Aug 2026 21:08:37 +0000
-Message-ID: <551258.c5246061164@nixpkgs.nixlore.dev>
-In-Reply-To: <551258@nixpkgs.nixlore.dev>
-References: <551258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: 2.0.5 -> 2.1.0
+Date: Mon, 10 Aug 2026 21:10:16 +0000
+Message-ID: <551196.c5246078836@nixpkgs.nixlore.dev>
+In-Reply-To: <551196@nixpkgs.nixlore.dev>
+References: <551196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551258#issuecomment-5246061164
-X-GitHub-Login: Smona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551196#issuecomment-5246078836
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For sure. I don't have the highest hopes that we'll get a timely response/fix, but I didn't see anyone making actual arguments for the restoration of the lockfile, so I thought I should at least make some. I was also the core contributor for the changes in `v1` so I'm hoping that will give my request a little more weight.
+## `nixpkgs-review` result
 
-If we don't get a response by Friday I say let's go ahead and merge this for now. Nice job on the workaround, the implementation of that LGTM!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551196`
+Commit: `dcf8e742dca3a0f282c906118f7d3ed14c16077e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codesnap-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codesnap-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codesnap-nvim
