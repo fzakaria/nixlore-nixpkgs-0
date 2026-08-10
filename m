@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] navidromePlugins.listenbrainz-daily-playlist: 5.0.2 -> 6.0.0
-Date: Mon, 10 Aug 2026 16:16:16 +0000
-Message-ID: <541800.rc3751294210@nixpkgs.nixlore.dev>
-In-Reply-To: <541800@nixpkgs.nixlore.dev>
-References: <541800@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 16:35:17 +0000
+Message-ID: <541800.rc3751437019@nixpkgs.nixlore.dev>
+In-Reply-To: <541800.rc3751294210@nixpkgs.nixlore.dev>
+References: <541800@nixpkgs.nixlore.dev> <541800.rc3751294210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541800#discussion_r3751294210
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541800#discussion_r3751437019
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- `navidromePlugins.listenbrainz-daily-playlist` requires Navidrome v0.63.0 or greater to operate.
 
-We have that version in nixpkgs, right? So I am not sure how people should not have it unless they use overlays which we cannot account for anyhow.
+fair! removed.
