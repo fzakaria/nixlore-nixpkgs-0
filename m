@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reapply "nixos/nixpkgs.config: make use of the module defined in config
-Date: Sun, 09 Aug 2026 20:15:21 +0000
-Message-ID: <523622.c5233638247@nixpkgs.nixlore.dev>
-In-Reply-To: <523622@nixpkgs.nixlore.dev>
-References: <523622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome2.gtksourceview: resolve missing AM_GNU_GETTEXT_VERSION build failure
+Date: Mon, 10 Aug 2026 11:34:57 +0000
+Message-ID: <523652.c5239577401@nixpkgs.nixlore.dev>
+In-Reply-To: <523652@nixpkgs.nixlore.dev>
+References: <523652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523622#issuecomment-5233638247
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523652#issuecomment-5239577401
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix in #550890
+this package has been removed https://github.com/NixOS/nixpkgs/commit/df73e630de285dbc50a755134c5528d5eda5e89a
