@@ -1,15 +1,22 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
-Date: Sun, 09 Aug 2026 23:55:44 +0000
-Message-ID: <548837.c5234503021@nixpkgs.nixlore.dev>
-In-Reply-To: <548837@nixpkgs.nixlore.dev>
-References: <548837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xiphos: 4.3.2 -> 4.4.0, biblesync 2.1.0 -> 2.2.0
+Date: Mon, 10 Aug 2026 02:21:48 +0000
+Message-ID: <548658.rc3746181356@nixpkgs.nixlore.dev>
+In-Reply-To: <548658.rc3730857601@nixpkgs.nixlore.dev>
+References: <548658@nixpkgs.nixlore.dev> <548658.rc3730857601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#issuecomment-5234503021
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548658#discussion_r3746181356
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Making this WIP until upstream reacts
+> diff --git a/pkgs/by-name/bi/biblesync/package.nix b/pkgs/by-name/bi/biblesync/package.nix
+> @@ -49,6 +40,5 @@ stdenv.mkDerivation (finalAttrs: {
+>      '';
+>      license = lib.licenses.publicDomain;
+>      maintainers = [ ];
+> -    platforms = lib.platforms.linux;
+
+Added platforms back in as `all` and rebased on latest `master`.
