@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] zlib: enable structuredAttrs
-Date: Mon, 10 Aug 2026 12:10:39 +0000
-Message-ID: <551108.patch.c6c4fdcbc0da@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] texinfo: enable structuredAttrs
+Date: Mon, 10 Aug 2026 12:10:40 +0000
+Message-ID: <551108.patch.3882f94a28d9@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/c6c4fdcbc0da76e8bc65fd51e81c2d58d83f1644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/3882f94a28d9d3568ea7cecea953eb06fdaca007
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/zlib/default.nix | 2 ++
+ pkgs/development/tools/misc/texinfo/common.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-index d1ade7177909..a400e4b60c63 100644
---- a/pkgs/development/libraries/zlib/default.nix
-+++ b/pkgs/development/libraries/zlib/default.nix
-@@ -161,6 +161,8 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit minizip;
-   };
+diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+index 00dd5a5811a5..590a98b73fdf 100644
+--- a/pkgs/development/tools/misc/texinfo/common.nix
++++ b/pkgs/development/tools/misc/texinfo/common.nix
+@@ -141,6 +141,8 @@ stdenv.mkDerivation {
+     done
+   '';
  
 +  __structuredAttrs = true;
 +
-   meta = {
-     homepage = "https://zlib.net";
-     description = "Lossless data-compression library";
+   meta = meta // {
+     branch = version;
+   };
