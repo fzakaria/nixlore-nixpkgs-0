@@ -1,33 +1,36 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] ovmf: fix eval on unsupported systems
-Date: Mon, 10 Aug 2026 14:31:03 +0000
-Message-ID: <551162.patch.2df5c9aeaed0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] swift: fix eval on unsupported systems
+Date: Mon, 10 Aug 2026 14:31:04 +0000
+Message-ID: <551162.patch.7a39ad3c859f@nixpkgs.nixlore.dev>
 In-Reply-To: <551162@nixpkgs.nixlore.dev>
 References: <551162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551162/commits/2df5c9aeaed0ff8db30157d9371cd03cfb903909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551162/commits/7a39ad3c859fc11ee4bcc7868adcae1aa7d848d1
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/compilers/swift/compiler/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix b/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
-index 035fa814b072..aa0e71380764 100644
---- a/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
-+++ b/pkgs/by-name/ov/OVMF-cloud-hypervisor/package.nix
-@@ -143,6 +143,10 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       messemar
-     ];
+diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
+index 2f6fa2a9450f..52c25a741055 100644
+--- a/pkgs/development/compilers/swift/compiler/default.nix
++++ b/pkgs/development/compilers/swift/compiler/default.nix
+@@ -819,7 +819,12 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/apple/swift";
+     teams = [ lib.teams.swift ];
+     license = lib.licenses.asl20;
+-    platforms = with lib.platforms; linux ++ darwin;
 +    platforms = [
 +      "x86_64-linux"
 +      "aarch64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
 +    ];
-     broken = stdenv.hostPlatform.isDarwin;
-   };
- })
+     # Swift doesn't support 32-bit Linux, unknown on other platforms.
+     badPlatforms = lib.platforms.i686;
+     timeout = 86400; # 24 hours.
