@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywizlight: 0.6.4 -> 0.6.6
-Date: Mon, 10 Aug 2026 14:46:59 +0000
-Message-ID: <550593.r4897959201@nixpkgs.nixlore.dev>
-In-Reply-To: <550593@nixpkgs.nixlore.dev>
-References: <550593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metabigor: 2.1.0 -> 2.2.0
+Date: Mon, 10 Aug 2026 14:49:30 +0000
+Message-ID: <550576.merged.1786373370@nixpkgs.nixlore.dev>
+In-Reply-To: <550576@nixpkgs.nixlore.dev>
+References: <550576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550593#pullrequestreview-4897959201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550576
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 189cbeeaf52f801122c19b01f05c5174439f2bdb.
