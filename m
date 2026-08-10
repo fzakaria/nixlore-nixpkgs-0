@@ -1,48 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "programmerlexi" <programmerlexi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.logbook: 1.9.2 -> 1.10.1
-Date: Mon, 10 Aug 2026 11:05:16 +0000
-Message-ID: <551098.patch.50fb6605e4ca@nixpkgs.nixlore.dev>
-In-Reply-To: <551098@nixpkgs.nixlore.dev>
-References: <551098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/niri: add an option to control inclusion of gnome-keyring
+Date: Mon, 10 Aug 2026 11:10:04 +0000
+Message-ID: <551099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551098/commits/50fb6605e4caeca17a95510546cd196f6e919059
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551099
+X-GitHub-Login: programmerlexi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/logbook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This makes the inclusion of gnome-keyring configurable via an option.
 
-diff --git a/pkgs/development/python-modules/logbook/default.nix b/pkgs/development/python-modules/logbook/default.nix
-index 1eced7911e03..ffd1114b4a3c 100644
---- a/pkgs/development/python-modules/logbook/default.nix
-+++ b/pkgs/development/python-modules/logbook/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "logbook";
--  version = "1.9.2";
-+  version = "1.10.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "getlogbook";
-     repo = "logbook";
-     tag = finalAttrs.version;
--    hash = "sha256-/oaBUIMsDwyxjQU57BpwXQfDMBNSDAI7fqtem/4QqKw=";
-+    hash = "sha256-D71ZeRUTj9ykOzqIrf+zBmjC7EUhiBScjuyWmwRQeiY=";
-   };
- 
-   build-system = [
-@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-xIjcK69rwtE86DfvD9qXEn8MDIvU0Dl+d4Fmw9BUuCM=";
-+    hash = "sha256-t0QDTeXpej36MCQsSco0F41JfZGMPVcY2861cfJTwLk=";
-   };
- 
-   optional-dependencies = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] It works on my machine.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- NixOS Release Notes
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy]. (no automation or ai used)
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551099
+base-commit: 0ca9d042643262e6b70c6d00f599ea68933f255b
