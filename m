@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Myaats" <Myaats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parla: 0.7.4 -> 0.7.6
-Date: Mon, 10 Aug 2026 15:55:46 +0000
-Message-ID: <550957.merged.1786377346@nixpkgs.nixlore.dev>
-In-Reply-To: <550957@nixpkgs.nixlore.dev>
-References: <550957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamos-devkit: drop
+Date: Mon, 10 Aug 2026 15:56:13 +0000
+Message-ID: <550883.c5242679025@nixpkgs.nixlore.dev>
+In-Reply-To: <550883@nixpkgs.nixlore.dev>
+References: <550883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550957
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550883#issuecomment-5242679025
+X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81788f7597ea358312f10f38300753746b2a90e4.
+@dotlambda I've made an PR #551182 that removes cython_0 usage through an update.
