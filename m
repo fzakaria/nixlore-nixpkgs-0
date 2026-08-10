@@ -1,17 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia: 5.0.0-beta.7 -> 5.0.0-beta.8
-Date: Mon, 10 Aug 2026 19:21:20 +0000
-Message-ID: <551192.r4900211186@nixpkgs.nixlore.dev>
-In-Reply-To: <551192@nixpkgs.nixlore.dev>
-References: <551192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bootmac: use pname and not name
+Date: Mon, 10 Aug 2026 19:22:05 +0000
+Message-ID: <551074.merged.1786389725@nixpkgs.nixlore.dev>
+In-Reply-To: <551074@nixpkgs.nixlore.dev>
+References: <551074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551192#pullrequestreview-4900211186
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551074
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: samiser <samiser@users.noreply.github.com>
+Merged into master as d2869c6959d5d157696725cde39ca2aa4eb11802.
