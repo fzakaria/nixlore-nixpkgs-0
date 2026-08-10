@@ -1,22 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] curl, curlFull, curlWithGnuTls: move to pkgs/by-name; curlFull: include c-ares support
-Date: Mon, 10 Aug 2026 19:56:42 +0000
-Message-ID: <550289.rc3752896155@nixpkgs.nixlore.dev>
-In-Reply-To: <550289.rc3748945951@nixpkgs.nixlore.dev>
-References: <550289@nixpkgs.nixlore.dev> <550289.rc3748945951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jellyfin-apiclient-python: 1.17.0 -> 1.18.0
+Date: Mon, 10 Aug 2026 20:04:30 +0000
+Message-ID: <550487.r4900520233@nixpkgs.nixlore.dev>
+In-Reply-To: <550487@nixpkgs.nixlore.dev>
+References: <550487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550289#discussion_r3752896155
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550487#pullrequestreview-4900520233
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1909,6 +1901,14 @@ with pkgs;
->      brotliSupport = true;
->    };
->  
-> +  curl-full = curl.override {
+Approved.
 
-See [my comment below](https://github.com/NixOS/nixpkgs/pull/550289#issuecomment-5245183993)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
