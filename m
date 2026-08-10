@@ -1,19 +1,15 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 1.2.7 -> 1.4.0
-Date: Mon, 10 Aug 2026 13:08:10 +0000
-Message-ID: <550822.r4897040843@nixpkgs.nixlore.dev>
-In-Reply-To: <550822@nixpkgs.nixlore.dev>
-References: <550822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fittrackee: 1.3.3 -> 1.3.4
+Date: Mon, 10 Aug 2026 13:13:21 +0000
+Message-ID: <550914.c5240768522@nixpkgs.nixlore.dev>
+In-Reply-To: <550914@nixpkgs.nixlore.dev>
+References: <550914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550822#pullrequestreview-4897040843
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550914#issuecomment-5240768522
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>
+Insecure PR for 26.05: https://github.com/NixOS/nixpkgs/pull/551140
