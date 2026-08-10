@@ -1,15 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] hayabusa-sec: 3.7.0-unstable-2025-12-02 -> 4.0.0
-Date: Mon, 10 Aug 2026 08:25:37 +0000
-Message-ID: <550720.closed.1786350337@nixpkgs.nixlore.dev>
-In-Reply-To: <550720@nixpkgs.nixlore.dev>
-References: <550720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Reapply "nixos/nixpkgs.config: make use of the module defined in config.nix
+Date: Mon, 10 Aug 2026 08:26:48 +0000
+Message-ID: <550876.r4894914718@nixpkgs.nixlore.dev>
+In-Reply-To: <550876@nixpkgs.nixlore.dev>
+References: <550876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550720
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550876#pullrequestreview-4894914718
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Seems like the most sensible thing to do for now.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
