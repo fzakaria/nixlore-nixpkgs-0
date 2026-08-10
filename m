@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {grub2,console-setup}: make work with upstream unifont structure
-Date: Mon, 10 Aug 2026 12:05:01 +0000
-Message-ID: <551023.c5239857977@nixpkgs.nixlore.dev>
-In-Reply-To: <551023@nixpkgs.nixlore.dev>
-References: <551023@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: typing-inspection
+Date: Mon, 10 Aug 2026 12:09:11 +0000
+Message-ID: <550910.c5239904503@nixpkgs.nixlore.dev>
+In-Reply-To: <550910@nixpkgs.nixlore.dev>
+References: <550910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551023#issuecomment-5239857977
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550910#issuecomment-5239904503
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Certainly feel free to improve, anyone, but I want to unblock `nixos-unstable-small` already.
+Upstream fix: https://github.com/pydantic/typing-inspection/pull/56
+
+And new release: https://github.com/pydantic/typing-inspection/tree/v0.4.3
