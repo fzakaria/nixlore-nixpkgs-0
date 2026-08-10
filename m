@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "husjon" <husjon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oscavmgr: 25.2 -> 26.8.0
-Date: Mon, 10 Aug 2026 11:39:38 +0000
-Message-ID: <551104.patch.185005b130b8@nixpkgs.nixlore.dev>
-In-Reply-To: <551104@nixpkgs.nixlore.dev>
-References: <551104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pureref: add updateScript
+Date: Mon, 10 Aug 2026 11:42:05 +0000
+Message-ID: <551084.c5239644450@nixpkgs.nixlore.dev>
+In-Reply-To: <551084@nixpkgs.nixlore.dev>
+References: <551084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551104/commits/185005b130b8f944eae2859e5469f3844f1105d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551084#issuecomment-5239644450
+X-GitHub-Login: husjon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/oscavmgr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Passthrus is something I've yet to look much into but I'm glad you've been able to add it to this package.
 
-diff --git a/pkgs/by-name/os/oscavmgr/package.nix b/pkgs/by-name/os/oscavmgr/package.nix
-index c09dad7fd7a5..e1eac94f45a2 100644
---- a/pkgs/by-name/os/oscavmgr/package.nix
-+++ b/pkgs/by-name/os/oscavmgr/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oscavmgr";
--  version = "25.2";
-+  version = "26.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "galister";
-     repo = "oscavmgr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-592qj0dHn0fbIFt4Y+1TESIOUpwXcJ2tnlKNcYuxriQ=";
-+    hash = "sha256-BYS/1rsXlP67MlkStm45Dm8aZllaVVOmdq8Yf0jB0iM=";
-   };
- 
--  cargoHash = "sha256-1/jjZ1jkLvE/L1lHFL3RCx3ox2w15WWDp6aQJOtFkcU=";
-+  cargoHash = "sha256-R8UzXy44fli54zHEIZ+MdpHEggvoD06YXm5gpfMNfK0=";
- 
-   nativeBuildInputs = [
-     pkg-config
+I've yet to use nix-update but I was able to trigger and verify the update script locally too.
+
+The change to AppImage with the possibility of disable networking is a nice touch. :)
+
+LGTM.
