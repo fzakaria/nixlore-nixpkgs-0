@@ -1,64 +1,31 @@
-From: "0fflineuser" <0fflineuser@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_sonic-pi_4.6.0_=E2=86=92_5.0.0?=
-Date: Mon, 10 Aug 2026 18:56:53 +0000
-Message-ID: <551228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feedparser-sgmllib: init at 2.1.0
+Date: Mon, 10 Aug 2026 18:57:01 +0000
+Message-ID: <551220.rc3752479427@nixpkgs.nixlore.dev>
+In-Reply-To: <551220.patch.98a5088236f6@nixpkgs.nixlore.dev>
+References: <551220@nixpkgs.nixlore.dev> <551220.patch.98a5088236f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551228
-X-GitHub-Login: 0fflineuser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551220#discussion_r3752479427
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/development/python-modules/feedparser-sgmllib/default.nix b/pkgs/development/python-modules/feedparser-sgmllib/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  disabledTests = [ ];
+> +
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = [ ];
+> +
+> +  meta = {
+> +    homepage = "https://pypi.org/project/feedparser-sgmllib/";
 
-- Stable (26.05)
+```suggestion
+    homepage = "https://pypi.org/project/feedparser-sgmllib/";
+    changelog = "https://github.com/python-syndication/feedparser-sgmllib/releases/tag/v${version}";
 
-### Package name
-
-sonic-pi
-
-### Upstream version
-
-5.0.0
-
-### Nixpkgs version
-
-4.6.0
-
-### Changelog
-
-https://github.com/sonic-pi-net/sonic-pi/releases/tag/v5.0.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@Phlogistique
-@kamilchm
-@c0deaddict
-@Sohalt 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/551228
+```
