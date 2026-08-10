@@ -1,26 +1,23 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogup: 1.7.1 -> 1.8.0
-Date: Mon, 10 Aug 2026 10:46:23 +0000
-Message-ID: <550668.c5239124010@nixpkgs.nixlore.dev>
-In-Reply-To: <550668@nixpkgs.nixlore.dev>
-References: <550668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zola: 0.22.1 -> 0.23.4
+Date: Mon, 10 Aug 2026 11:00:50 +0000
+Message-ID: <550565.r4896048709@nixpkgs.nixlore.dev>
+In-Reply-To: <550565@nixpkgs.nixlore.dev>
+References: <550565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550668#issuecomment-5239124010
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550565#pullrequestreview-4896048709
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 550668`
-Commit: [`fc7b58bd623f48ee1f8561a0172d68280f224a98`](https://github.com/NixOS/nixpkgs/commit/fc7b58bd623f48ee1f8561a0172d68280f224a98) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc7b58bd623f48ee1f8561a0172d68280f224a98..pull/550668/head))
-Merge: [`d0d1568c40f1cb900d3a09ac2d00995d2672ff40`](https://github.com/NixOS/nixpkgs/commit/d0d1568c40f1cb900d3a09ac2d00995d2672ff40)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/31380144318/attempts/1
+Command: `nixpkgs-review pr 550565 --additional-package zola.tests`
+Commit: `8b6d53c03abf01f1b2d2ce3499e90600ca556003`
 
 ---
 ### `x86_64-linux`
@@ -29,28 +26,7 @@ Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/3138014431
 
 - tests.config-nix-unit
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- gogup
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- tests.config-nix-unit
-
-  :white_check_mark: 1 package built:
-
-- gogup
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- tests.config-nix-unit
-
-  :white_check_mark: 1 package built:
-
-- gogup
+- zola
+- zola.tests.version
