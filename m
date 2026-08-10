@@ -1,19 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Daisy-Volant" <Daisy-Volant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mpi4py: follow upstream checkPhase
-Date: Thu, 30 Jul 2026 08:30:40 +0000
-Message-ID: <449436.c5128465500@nixpkgs.nixlore.dev>
-In-Reply-To: <449436@nixpkgs.nixlore.dev>
-References: <449436@nixpkgs.nixlore.dev>
+Subject: Re: amazon-init: Does not wait for network to be operational
+Date: Mon, 10 Aug 2026 15:50:00 +0000
+Message-ID: <449166.c5242609963@nixpkgs.nixlore.dev>
+In-Reply-To: <449166@nixpkgs.nixlore.dev>
+References: <449166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449436#issuecomment-5128465500
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/449166#issuecomment-5242609963
+X-GitHub-Login: Daisy-Volant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Can we declare /etc/hosts explicitly like
-```
-127.0.0.1 localhost sweeping-filly
-``` 
-This setting will pass the check
+Solved in nixos-26.05.
