@@ -1,49 +1,78 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dj-email-url: format to pyproject, modernize
-Date: Mon, 10 Aug 2026 01:50:54 +0000
-Message-ID: <550972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dj-email-url: format to pyproject, modernize
+Date: Mon, 10 Aug 2026 01:50:55 +0000
+Message-ID: <550972.patch.331e44ade363@nixpkgs.nixlore.dev>
+In-Reply-To: <550972@nixpkgs.nixlore.dev>
+References: <550972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550972/commits/331e44ade363342838472adaed3d073b9fca32fc
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of https://github.com/NixOS/nixpkgs/issues/515974
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/550972
-base-commit: a702576a072df78cf113abca5e67c0c76d27af45
+ .../python-modules/dj-email-url/default.nix   | 37 ++++++++++++-------
+ 1 file changed, 23 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dj-email-url/default.nix b/pkgs/development/python-modules/dj-email-url/default.nix
+index 1fad76637606..6d2e31bfdd9d 100644
+--- a/pkgs/development/python-modules/dj-email-url/default.nix
++++ b/pkgs/development/python-modules/dj-email-url/default.nix
+@@ -1,31 +1,40 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
+-  python,
++  fetchFromGitHub,
++  setuptools,
++  unittestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "dj-email-url";
+   version = "1.0.6";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-Vf/jMp5I9U+Kdao27OCPNl4J1h+KIJdz7wmh1HYOaZo=";
++  src = fetchFromGitHub {
++    owner = "migonzalvar";
++    repo = "dj-email-url";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-xjJZyQE/7zgFzFM3JnlkiT0juOv94o4X5398AqCn5Qg=";
+   };
+ 
+-  checkPhase = ''
+-    ${python.interpreter} test_dj_email_url.py
+-  '';
++  build-system = [ setuptools ];
+ 
+-  # tests not included with pypi release
+-  doCheck = false;
++  nativeCheckInputs = [ unittestCheckHook ];
++
++  unittestFlags = [ "." ];
+ 
+   meta = {
+     description = "Use an URL to configure email backend settings in your Django Application";
+     homepage = "https://github.com/migonzalvar/dj-email-url";
+-    license = lib.licenses.bsd0;
++    # https://github.com/migonzalvar/dj-email-url/blob/master/LICENSE
++    license =
++      with lib.licenses;
++      AND [
++        bsd2
++        cc-by-40
++        cc0
++      ];
+     maintainers = [ ];
+   };
+-}
++})
