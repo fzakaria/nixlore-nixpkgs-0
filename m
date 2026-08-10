@@ -1,19 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifont: build from src
-Date: Mon, 10 Aug 2026 05:17:45 +0000
-Message-ID: <550059.c5236187739@nixpkgs.nixlore.dev>
-In-Reply-To: <550059@nixpkgs.nixlore.dev>
-References: <550059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hbkit: init at 0.5.1
+Date: Mon, 10 Aug 2026 06:09:22 +0000
+Message-ID: <550225.rc3747030963@nixpkgs.nixlore.dev>
+In-Reply-To: <550225.patch.8b8a5b216490@nixpkgs.nixlore.dev>
+References: <550225@nixpkgs.nixlore.dev> <550225.patch.8b8a5b216490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550059#issuecomment-5236187739
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550225#discussion_r3747030963
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See grub's line
-```bash
-    substituteInPlace ./configure --replace '/usr/share/fonts/unifont' '${unifont}/share/fonts'
-```
-(the files are nested differently now)
+> diff --git a/pkgs/by-name/hb/hbkit/package.nix b/pkgs/by-name/hb/hbkit/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  stdenv,
+> +  python3Packages,
+> +  fetchPypi,
+> +  lz4,
+> +  makeWrapper,
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+
+rec pattern is outdated, please use finalAttrs pattern instead
