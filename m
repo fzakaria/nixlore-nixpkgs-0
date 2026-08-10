@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.divyanshuagrawal.competitive-programming-helper: 2026.7.1784984280 -> 2026.8.1785865132
-Date: Mon, 10 Aug 2026 20:11:49 +0000
-Message-ID: <550478.r4900571483@nixpkgs.nixlore.dev>
-In-Reply-To: <550478@nixpkgs.nixlore.dev>
-References: <550478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svtplay-dl: 4.191 -> 4.193
+Date: Mon, 10 Aug 2026 20:12:28 +0000
+Message-ID: <550505.merged.1786392748@nixpkgs.nixlore.dev>
+In-Reply-To: <550505@nixpkgs.nixlore.dev>
+References: <550505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550478#pullrequestreview-4900571483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550505
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as fb936c919bedb7dab2c37cbae6f972d3ac0aa0f5.
