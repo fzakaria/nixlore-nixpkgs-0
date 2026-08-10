@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "luytan" <luytan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gloox: fixed darwin
-Date: Mon, 10 Aug 2026 09:08:18 +0000
-Message-ID: <520703.merged.1786352898@nixpkgs.nixlore.dev>
-In-Reply-To: <520703@nixpkgs.nixlore.dev>
-References: <520703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cardwire: init and nixos/cardwired: init
+Date: Mon, 10 Aug 2026 20:55:12 +0000
+Message-ID: <520557.c5245858069@nixpkgs.nixlore.dev>
+In-Reply-To: <520557@nixpkgs.nixlore.dev>
+References: <520557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520703
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520557#issuecomment-5245858069
+X-GitHub-Login: luytan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9940cdb1a27aefc2cd6dc5b865cccdcb4585df29.
+Got the build working by replacing a if statement in aya-build lib.rs
+https://github.com/aya-rs/aya/blob/15a0de1b363e51d55d0fca4245df54a61e8d5521/aya-build/src/lib.rs#L170-L172
