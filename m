@@ -1,29 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvirt: remove xhtml1
-Date: Mon, 10 Aug 2026 13:38:14 +0000
-Message-ID: <545189.c5241054905@nixpkgs.nixlore.dev>
-In-Reply-To: <545189@nixpkgs.nixlore.dev>
-References: <545189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: add fuse3
+Date: Mon, 10 Aug 2026 15:23:30 +0000
+Message-ID: <545238.rc3750878269@nixpkgs.nixlore.dev>
+In-Reply-To: <545238.patch.da0b8de1946c@nixpkgs.nixlore.dev>
+References: <545238@nixpkgs.nixlore.dev> <545238.patch.da0b8de1946c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545189#issuecomment-5241054905
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545238#discussion_r3750878269
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phip1611 wants to merge this PR.
+> diff --git a/pkgs/by-name/re/restic/package.nix b/pkgs/by-name/re/restic/package.nix
+> @@ -16,19 +17,25 @@ buildGoModule (finalAttrs: {
+> [...]
+>    };
+>  
+>    patches = [
+>      # The TestRestoreWithPermissionFailure test fails in Nix’s build sandbox
+>      ./0001-Skip-testing-restore-with-permission-failure.patch
+> +
+> +    # Remove in next release
+> +    # https://github.com/restic/restic/pull/21980
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: phip1611 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+```suggestion
+    # https://github.com/restic/restic/pull/22000
+```
