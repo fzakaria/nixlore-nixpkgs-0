@@ -1,15 +1,15 @@
-From: "SomeAspy" <SomeAspy@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nomachine-client: hash mismatch
-Date: Mon, 10 Aug 2026 02:22:07 +0000
-Message-ID: <550535.c5235202185@nixpkgs.nixlore.dev>
-In-Reply-To: <550535@nixpkgs.nixlore.dev>
-References: <550535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigfetch: 0.27.2 -> 0.28.0
+Date: Mon, 10 Aug 2026 02:23:08 +0000
+Message-ID: <550553.c5235208026@nixpkgs.nixlore.dev>
+In-Reply-To: <550553@nixpkgs.nixlore.dev>
+References: <550553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550535#issuecomment-5235202185
-X-GitHub-Login: SomeAspy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550553#issuecomment-5235208026
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wait your kidding nomachine doesn't have a free version anymore????
+@NixOS/nixpkgs-merge-bot merge
