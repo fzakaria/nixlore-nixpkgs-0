@@ -1,74 +1,1112 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/config: add regression tests for config
-Date: Mon, 10 Aug 2026 15:36:47 +0000
-Message-ID: <551178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/config: add regression tests for config
+Date: Mon, 10 Aug 2026 15:36:48 +0000
+Message-ID: <551178.patch.4e82f6249bbf@nixpkgs.nixlore.dev>
+In-Reply-To: <551178@nixpkgs.nixlore.dev>
+References: <551178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551178/commits/4e82f6249bbf740a17a02c72e3ab363dce512dc3
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently there are two common ways people use to instantiate pkgs.
-
-1. `import <nixpkgs> { config = ...; }`
-1. `nixpkgs.config` in a NixOS module`
-
-Unfortunately they do not behave equivalent. Previous attempts to unify them and fix the various bug reports failed.
-Due to subtle regressions.
-
-This PR now adds tests for pinning the behavior of `nixpkgs.config`. So we can work more confidently on the migration.
-
-I've also added tests for the broken behaviors. If we fix those we might need to add release-notes.
-
-Open questions:
-
-- [ ] How should we run the tests? Currently `tests.config-nix-unit` would invalidate on every PR. This is a bit of a chicken-egg problem.
-
-Some broken behaviors pinned:
-
-- `uniq bool` Useless today, would cause eval-error afterwards.
-- `mkForce` and other overrides have no effect today. Behavior changes after we fix it; Correct, but should come with release-notes.
-- `permittedInsecurePackages` `allowUnfreePredicate` and other freeformOptions have broken merge behavior
-- `darwin` runs into infinite recursion with `pkgs` in module arguments
-- All definitions get pre-merged. So conflicts never happen, because all later definitions are silently dropped (first one always wins without merge)
-
-In contrast to the previous approach i have moved the tests to be exposed via ci.nix
-So @pbsds complaint about it showing-up in all nixpkgs-review's should be addressed.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551178
-base-commit: 7742c454b89121e2188e9022458175c821702e41
+ .github/workflows/build.yml   |   8 +-
+ ci/default.nix                |  26 +-
+ pkgs/test/config.nix          |  29 --
+ pkgs/test/config/default.nix  |  29 ++
+ pkgs/test/config/nix-unit.nix | 904 ++++++++++++++++++++++++++++++++++
+ pkgs/test/default.nix         |   2 +-
+ pkgs/top-level/config.nix     |   3 +-
+ 7 files changed, 962 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/test/config.nix
+ create mode 100644 pkgs/test/config/default.nix
+ create mode 100644 pkgs/test/config/nix-unit.nix
+
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index 85d97df66d60..cb47b0dfb549 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -35,8 +35,8 @@ jobs:
+         include:
+           - runner: ubuntu-24.04
+             system: x86_64-linux
+-            builds: [shell, manual-nixos, lib-tests, tarball]
+-            desc: shell, docs, lib, tarball
++            builds: [shell, manual-nixos, lib-tests, nixpkgs-config-tests, tarball]
++            desc: shell, docs, lib, nixpkgs-config, tarball
+           - runner: ubuntu-24.04-arm
+             system: aarch64-linux
+             builds: [shell, manual-nixos, manual-nixpkgs]
+@@ -97,6 +97,10 @@ jobs:
+         if: contains(matrix.builds, 'lib-tests') && !cancelled()
+         run: nix-build-uncached nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned -A lib-tests
+ 
++      - name: Build Nixpkgs config tests
++        if: contains(matrix.builds, 'nixpkgs-config-tests') && !cancelled()
++        run: nix-build-uncached nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned -A nixpkgs-config-tests
++
+       - name: Build tarball
+         if: contains(matrix.builds, 'tarball') && !cancelled()
+         run: nix-build-uncached nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned -A tarball
+diff --git a/ci/default.nix b/ci/default.nix
+index 06fa75bbc38f..6633da11c370 100644
+--- a/ci/default.nix
++++ b/ci/default.nix
+@@ -24,18 +24,19 @@ let
+     allowAliases = false;
+   };
+ 
++  fs = pkgs.lib.fileset;
++  nixpkgsFilesSrc = pkgs.lib.fileset.toSource {
++    root = ../.;
++    fileset = fs.difference ../. (fs.maybeMissing ../.git);
++  };
++
+   fmt =
+     let
+       treefmt = pkgs.treefmt.withConfig ./treefmt.nix;
+-      fs = pkgs.lib.fileset;
+-      nixFilesSrc = fs.toSource {
+-        root = ../.;
+-        fileset = fs.difference ../. (fs.maybeMissing ../.git);
+-      };
+     in
+     {
+       pkg = treefmt;
+-      check = treefmt.check nixFilesSrc;
++      check = treefmt.check nixpkgsFilesSrc;
+     };
+ 
+   # nixos-render-docs and nixos-render-docs-redirects
+@@ -62,6 +63,19 @@ rec {
+   };
+ 
+   # CI jobs
++  nixpkgs-config-tests =
++    pkgs.runCommand "nixpkgs-config-tests"
++      {
++        nixpkgs = nixpkgsFilesSrc;
++        nativeBuildInputs = [ pkgs.nix-unit ];
++      }
++      ''
++        export HOME="$TMPDIR"
++        nix-unit --eval-store "$HOME" "$nixpkgs/pkgs/test/config/nix-unit.nix" \
++          --arg nixpkgsPath "$nixpkgs"
++        touch $out
++      '';
++
+   lib-tests = import ../lib/tests/release.nix { inherit pkgs; };
+   manual-nixos = (import ../nixos/release.nix { }).manual.${system} or null;
+   manual-nixpkgs = (import ../doc { pkgs = docPkgs; });
+diff --git a/pkgs/test/config.nix b/pkgs/test/config.nix
+deleted file mode 100644
+index 41f4449a808c..000000000000
+--- a/pkgs/test/config.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{
+-  lib,
+-  config,
+-  pkgs,
+-  ...
+-}:
+-lib.recurseIntoAttrs {
+-
+-  # https://github.com/NixOS/nixpkgs/issues/175196
+-  # This test has since been simplified to test the recursion without
+-  # the fluff to make it look like a real-world example.
+-  # The requirement we test here is:
+-  # - `permittedInsecurePackages` must be allowed to
+-  #   use `pkgs` to retrieve at least *some* information.
+-  #
+-  # Instead of `builtins.seq`, the list may be constructed based on actual package info.
+-  allowPkgsInPermittedInsecurePackages =
+-    let
+-      pkgs' = import ../.. {
+-        system = pkgs.stdenv.hostPlatform.system;
+-        config = config // {
+-          permittedInsecurePackages = builtins.seq pkgs'.glibc.version [ ];
+-        };
+-      };
+-
+-    in
+-    pkgs'.hello;
+-
+-}
+diff --git a/pkgs/test/config/default.nix b/pkgs/test/config/default.nix
+new file mode 100644
+index 000000000000..f6738eb9cb01
+--- /dev/null
++++ b/pkgs/test/config/default.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  config,
++  pkgs,
++  ...
++}:
++lib.recurseIntoAttrs {
++
++  # https://github.com/NixOS/nixpkgs/issues/175196
++  # This test has since been simplified to test the recursion without
++  # the fluff to make it look like a real-world example.
++  # The requirement we test here is:
++  # - `permittedInsecurePackages` must be allowed to
++  #   use `pkgs` to retrieve at least *some* information.
++  #
++  # Instead of `builtins.seq`, the list may be constructed based on actual package info.
++  allowPkgsInPermittedInsecurePackages =
++    let
++      pkgs' = import ../../.. {
++        system = pkgs.stdenv.hostPlatform.system;
++        config = config // {
++          permittedInsecurePackages = builtins.seq pkgs'.glibc.version [ ];
++        };
++      };
++
++    in
++    pkgs'.hello;
++
++}
+diff --git a/pkgs/test/config/nix-unit.nix b/pkgs/test/config/nix-unit.nix
+new file mode 100644
+index 000000000000..2925feb1f5ad
+--- /dev/null
++++ b/pkgs/test/config/nix-unit.nix
+@@ -0,0 +1,904 @@
++# Eval-only tests for nixpkgs-config
++# exercised through entry points:
++#
++#   - `import <nixpkgs> { config = ...; }`
++#   - `nixpkgs.config` in a NixOS module
++#
++# Run with:
++#   nix-unit pkgs/test/config/nix-unit.nix
++# or:
++#   nix-build ci -A nixpkgs-config-tests
++#
++{
++  nixpkgsPath ? ../../..,
++  pkgs ? import nixpkgsPath { },
++}:
++let
++  lib = pkgs.lib;
++  system = "x86_64-linux";
++
++  evalNixos =
++    modules:
++    import (nixpkgsPath + "/nixos/lib/eval-config.nix") {
++      modules = [
++        (nixpkgsPath + "/nixos/modules/profiles/minimal.nix")
++        {
++          # Just some version to silence the warnings
++          system.stateVersion = "25.11";
++
++          nixpkgs.hostPlatform = system;
++          fileSystems."/" = {
++            device = "/dev/sda1";
++            fsType = "ext4";
++          };
++          boot.loader.grub.devices = [ "/dev/sda" ];
++        }
++      ]
++      ++ modules;
++    };
++
++  # Externally created instance
++  externalPkgs = import nixpkgsPath {
++    inherit system;
++    config.allowUnfree = true;
++  };
++
++  # A case must add {nixos, nixpkgs} precisely
++  expand =
++    name: case:
++    assert case ? nixos && case ? nixpkgs;
++    assert
++      removeAttrs case [
++        "nixos"
++        "nixpkgs"
++      ] == { };
++    {
++      "test_${name}_nixpkgs" = case.nixpkgs;
++      "test_${name}_nixos" = case.nixos;
++    };
++
++  cases = {
++    singleOption = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config.allowUnfree = true;
++          }).config.allowUnfree;
++        expected = true;
++      };
++      nixos = {
++        expr = (evalNixos [ { nixpkgs.config.allowUnfree = true; } ]).pkgs.config.allowUnfree;
++        expected = true;
++      };
++    };
++
++    disjointKeys = {
++      nixpkgs = {
++        expr =
++          let
++            config =
++              (import nixpkgsPath {
++                inherit system;
++                config = lib.mkMerge [
++                  { allowUnfree = true; }
++                  { allowBroken = true; }
++                ];
++              }).config;
++          in
++          {
++            inherit (config) allowUnfree allowBroken;
++          };
++        expected = {
++          allowUnfree = true;
++          allowBroken = true;
++        };
++      };
++      nixos = {
++        expr =
++          let
++            config =
++              (evalNixos [
++                { nixpkgs.config.allowUnfree = true; }
++                { nixpkgs.config.allowBroken = true; }
++              ]).pkgs.config;
++          in
++          {
++            inherit (config) allowUnfree allowBroken;
++          };
++        expected = {
++          allowUnfree = true;
++          allowBroken = true;
++        };
++      };
++    };
++
++    # `pulseaudio` and below are freeform; they do not exist when unset.
++    defaults = {
++      nixpkgs = {
++        expr = lib.filterAttrs (
++          n: _:
++          lib.elem n [
++            "allowUnfree"
++            "cudaSupport"
++            "pulseaudio"
++            "permittedInsecurePackages"
++            "packageOverrides"
++            "allowUnfreePredicate"
++          ]
++        ) (import nixpkgsPath { inherit system; }).config;
++        expected = {
++          allowUnfree = false;
++          cudaSupport = false;
++        };
++      };
++      nixos = {
++        expr = lib.filterAttrs (
++          n: _:
++          lib.elem n [
++            "allowUnfree"
++            "cudaSupport"
++            "pulseaudio"
++            "permittedInsecurePackages"
++            "packageOverrides"
++            "allowUnfreePredicate"
++          ]
++        ) (evalNixos [ ]).pkgs.config;
++        expected = {
++          allowUnfree = false;
++          cudaSupport = false;
++        };
++      };
++    };
++
++    equalOptionDefs = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { allowUnfree = true; }
++              { allowUnfree = true; }
++            ];
++          }).config.allowUnfree;
++        expected = true;
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            { nixpkgs.config.allowUnfree = true; }
++            { nixpkgs.config.allowUnfree = true; }
++          ]).pkgs.config.allowUnfree;
++        expected = true;
++      };
++    };
++
++    # `cudaSupport` is declared with `types.uniq bool`, which rejects a second
++    # definition even when it is equal.
++    equalUniqBoolOptionDefs = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { cudaSupport = true; }
++              { cudaSupport = true; }
++            ];
++          }).config.cudaSupport;
++        # `cudaSupport' is defined multiple times
++        expectedError.type = "ThrownError";
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            { nixpkgs.config.cudaSupport = true; }
++            { nixpkgs.config.cudaSupport = true; }
++          ]).pkgs.config.cudaSupport;
++        expected = true;
++      };
++    };
++    # `fetchedSourceNameDefault` is declared with `types.uniq enum`
++    equalUniqEnumOptionDefs = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { fetchedSourceNameDefault = "versioned"; }
++              { fetchedSourceNameDefault = "full"; }
++            ];
++          }).config.fetchedSourceNameDefault;
++        expectedError.type = "ThrownError";
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            { nixpkgs.config.fetchedSourceNameDefault = "versioned"; }
++            { nixpkgs.config.fetchedSourceNameDefault = "full"; }
++          ]).pkgs.config.fetchedSourceNameDefault;
++        expected = "versioned";
++      };
++    };
++
++    # `allowNonSource` is freeform type.
++    equalFreeformDefs = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { allowNonSource = false; }
++              { allowNonSource = false; }
++            ];
++          }).config.allowNonSource;
++        # `allowNonSource' is defined multiple times
++        expectedError.type = "ThrownError";
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            { nixpkgs.config.allowNonSource = false; }
++            { nixpkgs.config.allowNonSource = false; }
++          ]).pkgs.config.allowNonSource;
++        expected = false;
++      };
++    };
++
++    # The same function value, reached through two definitions.
++    equalFunctionDefs = {
++      nixpkgs = {
++        expr =
++          let
++            predicate = p: lib.isAttrs p;
++          in
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { allowNonSourcePredicate = predicate; }
++              { allowNonSourcePredicate = predicate; }
++            ];
++          }).config.allowNonSourcePredicate
++            null;
++        # `allowNonSourcePredicate' is defined multiple times
++        expectedError.type = "ThrownError";
++      };
++      nixos = {
++        expr =
++          let
++            predicate = p: lib.isAttrs p;
++          in
++          (evalNixos [
++            { nixpkgs.config.allowNonSourcePredicate = predicate; }
++            { nixpkgs.config.allowNonSourcePredicate = predicate; }
++          ]).pkgs.config.allowNonSourcePredicate
++            null;
++        expected = false;
++      };
++    };
++
++    conflictingOptionDefs = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { allowUnfree = false; }
++              { allowUnfree = true; }
++            ];
++          }).config.allowUnfree;
++        # `allowUnfree' is defined multiple times
++        expectedError.type = "ThrownError";
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            { nixpkgs.config.allowUnfree = false; }
++            { nixpkgs.config.allowUnfree = true; }
++          ]).pkgs.config.allowUnfree;
++        # The first definition wins.
++        expected = false;
++      };
++    };
++
++    # Three definitions, so "the first one wins" is distinguishable from
++    # "the order is reversed".
++    conflictingFunctionDefs = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { allowUnfreePredicate = _: "A"; }
++              { allowUnfreePredicate = _: "B"; }
++              { allowUnfreePredicate = _: "C"; }
++            ];
++          }).config.allowUnfreePredicate
++            null;
++        # `allowUnfreePredicate' is defined multiple times
++        expectedError.type = "ThrownError";
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            { nixpkgs.config.allowUnfreePredicate = _: "A"; }
++            { nixpkgs.config.allowUnfreePredicate = _: "B"; }
++            { nixpkgs.config.allowUnfreePredicate = _: "C"; }
++          ]).pkgs.config.allowUnfreePredicate
++            null;
++        expected = "A";
++      };
++    };
++
++    # `mkForce` inside `nixpkgs.config` is invisible to `configType.merge`,
++    # which folds the definitions without consulting their priority.
++    mkForceInner = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { allowUnfreePredicate = _: false; }
++              { allowUnfreePredicate = lib.mkForce (_: true); }
++            ];
++          }).config.allowUnfreePredicate
++            null;
++        expected = true;
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            { nixpkgs.config.allowUnfreePredicate = _: false; }
++            { nixpkgs.config.allowUnfreePredicate = lib.mkForce (_: true); }
++          ]).pkgs.config.allowUnfreePredicate
++            null;
++        expected = false;
++      };
++    };
++
++    # Applied to the whole attrset it is a definition-level property, which the
++    # module system does understand.
++    mkForceWholeConfig = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { allowUnfree = false; }
++              (lib.mkForce { allowUnfree = true; })
++            ];
++          }).config.allowUnfree;
++        expected = true;
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            {
++              nixpkgs.config = {
++                allowUnfree = false;
++              };
++            }
++            { nixpkgs.config = lib.mkForce { allowUnfree = true; }; }
++          ]).pkgs.config.allowUnfree;
++        expected = true;
++      };
++    };
++
++    # Same cause as mkForceInner, opposite direction: the lowered definition
++    # wins over a normal one because it happens to come first.
++    mkDefaultInner = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { allowUnfree = lib.mkDefault false; }
++              { allowUnfree = true; }
++            ];
++          }).config.allowUnfree;
++        expected = true;
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            { nixpkgs.config.allowUnfree = lib.mkDefault false; }
++            { nixpkgs.config.allowUnfree = true; }
++          ]).pkgs.config.allowUnfree;
++        expected = false;
++      };
++    };
++
++    attrsDeepMerge = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { mplayer.useUnfreeCodecs = true; }
++              { mplayer.x11Support = true; }
++            ];
++          }).config.mplayer;
++        # `mplayer' is defined multiple times
++        expectedError.type = "ThrownError";
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            { nixpkgs.config.mplayer.useUnfreeCodecs = true; }
++            { nixpkgs.config.mplayer.x11Support = true; }
++          ]).pkgs.config.mplayer;
++        # `recursiveUpdate` merges the two key by key.
++        expected = {
++          useUnfreeCodecs = true;
++          x11Support = true;
++        };
++      };
++    };
++
++    # See: https://github.com/NixOS/nixpkgs/issues/356739
++    # and https://github.com/NixOS/nixpkgs/pull/368051
++    freeformListDefs = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { permittedInsecurePackages = [ "FIRST" ]; }
++              { permittedInsecurePackages = [ "SECOND" ]; }
++            ];
++          }).config.permittedInsecurePackages;
++        # `permittedInsecurePackages' is defined multiple times
++        expectedError.type = "ThrownError";
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            { nixpkgs.config.permittedInsecurePackages = [ "FIRST" ]; }
++            { nixpkgs.config.permittedInsecurePackages = [ "SECOND" ]; }
++          ]).pkgs.config.permittedInsecurePackages;
++        # The second definition is silently dropped
++        expected = [ "FIRST" ];
++      };
++    };
++
++    # `allowUnfreePackages` is one of three keys `mergeConfig` currently handles
++    # differently. Three definitions, to pin the order and not just the
++    # concatenation.
++    unfreePackagesConcat = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { allowUnfreePackages = [ "A" ]; }
++              { allowUnfreePackages = [ "B" ]; }
++              { allowUnfreePackages = [ "C" ]; }
++            ];
++          }).config.allowUnfreePackages;
++        expected = [
++          "A"
++          "B"
++          "C"
++        ];
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            { nixpkgs.config.allowUnfreePackages = [ "A" ]; }
++            { nixpkgs.config.allowUnfreePackages = [ "B" ]; }
++            { nixpkgs.config.allowUnfreePackages = [ "C" ]; }
++          ]).pkgs.config.allowUnfreePackages;
++        # Nixos felt the need to implement a special foldr
++        expected = [
++          "C"
++          "B"
++          "A"
++        ];
++      };
++    };
++
++    # packageOverrides is special cased in nixos
++    packageOverridesCompose = {
++      nixpkgs = {
++        expr = lib.attrNames (
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { packageOverrides = _: { AAA = 1; }; }
++              { packageOverrides = _: { BBB = 2; }; }
++            ];
++          }).config.packageOverrides
++            { }
++        );
++        # `packageOverrides' is defined multiple times
++        expectedError.type = "ThrownError";
++      };
++      nixos = {
++        expr = lib.attrNames (
++          (evalNixos [
++            { nixpkgs.config.packageOverrides = _: { AAA = 1; }; }
++            { nixpkgs.config.packageOverrides = _: { BBB = 2; }; }
++          ]).pkgs.config.packageOverrides
++            { }
++        );
++        expected = [
++          "AAA"
++          "BBB"
++        ];
++      };
++    };
++
++    # perlPackageOverrides is special cased in nixos
++    perlPackageOverridesCompose = {
++      nixpkgs = {
++        expr = lib.attrNames (
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { perlPackageOverrides = _: { AAA = 1; }; }
++              { perlPackageOverrides = _: { BBB = 2; }; }
++            ];
++          }).config.perlPackageOverrides
++            { }
++        );
++        # `perlPackageOverrides' is defined multiple times
++        expectedError.type = "ThrownError";
++      };
++      nixos = {
++        expr = lib.attrNames (
++          (evalNixos [
++            { nixpkgs.config.perlPackageOverrides = _: { AAA = 1; }; }
++            { nixpkgs.config.perlPackageOverrides = _: { BBB = 2; }; }
++          ]).pkgs.config.perlPackageOverrides
++            { }
++        );
++        expected = [
++          "AAA"
++          "BBB"
++        ];
++      };
++    };
++
++    # TODO: Add one more test of xPackageOverrides that is not special cased today
++
++    functionConfigGetsPkgs = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config =
++              { pkgs, lib, ... }:
++              {
++                allowUnfreePredicate = p: lib.getName p == pkgs.hello.pname;
++              };
++          }).config.allowUnfreePredicate
++            {
++              pname = "hello";
++              name = "hello";
++            };
++        expected = true;
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            {
++              nixpkgs.config =
++                { pkgs, lib, ... }:
++                {
++                  allowUnfreePredicate = p: lib.getName p == pkgs.hello.pname;
++                };
++            }
++          ]).pkgs.config.allowUnfreePredicate
++            {
++              pname = "hello";
++              name = "hello";
++            };
++        expected = true;
++      };
++    };
++
++    warnUndeclaredOptions = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config = lib.mkMerge [
++              { warnUndeclaredOptions = true; }
++              { notAnOpt = true; }
++            ];
++          }).config.warnings;
++        expected = [ "undeclared Nixpkgs option set: config.notAnOpt" ];
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            { nixpkgs.config.warnUndeclaredOptions = true; }
++            { nixpkgs.config.notAnOpt = true; }
++          ]).pkgs.config.warnings;
++        expected = [ "undeclared Nixpkgs option set: config.notAnOpt" ];
++      };
++    };
++
++    # `blacklistedLicenses` is a fallback for `blocklistedLicenses`;
++    # `whitelistedLicenses` behaves the same way.
++    # pkgs.hello is gpl3Plus so this should yield an error
++    legacyLicenseAlias = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            config.blacklistedLicenses = [ lib.licenses.gpl3Plus ];
++          }).hello;
++        expectedError = {
++          type = "ThrownError";
++          msg = "Refusing to evaluate package.*";
++        };
++      };
++      nixos = {
++        expr =
++          (evalNixos [
++            { nixpkgs.config.blacklistedLicenses = [ lib.licenses.gpl3Plus ]; }
++          ]).pkgs.hello;
++        expectedError = {
++          type = "ThrownError";
++          msg = "Refusing to evaluate package.*";
++        };
++      };
++    };
++
++    blocklistedOverridesAlias = {
++      nixpkgs = {
++        expr =
++          lib.isDerivation
++            (import nixpkgsPath {
++              inherit system;
++              config = lib.mkMerge [
++                { blacklistedLicenses = [ lib.licenses.gpl3Plus ]; }
++                { blocklistedLicenses = [ ]; }
++              ];
++            }).hello;
++        expected = true;
++      };
++      nixos = {
++        expr =
++          lib.isDerivation
++            (evalNixos [
++              { nixpkgs.config.blacklistedLicenses = [ lib.licenses.gpl3Plus ]; }
++              { nixpkgs.config.blocklistedLicenses = [ ]; }
++            ]).pkgs.hello;
++        expected = true;
++      };
++    };
++
++    # Variant sets re-enter nixpkgs through `nixpkgsFun`
++    variantRocm = {
++      nixpkgs = {
++        expr =
++          let
++            variant =
++              (import nixpkgsPath {
++                inherit system;
++                config.allowUnfree = true;
++              }).pkgsRocm;
++          in
++          {
++            inherit (variant.hello) pname;
++            inherit (variant.config) allowUnfree;
++          };
++        expected = {
++          pname = "hello";
++          allowUnfree = true;
++        };
++      };
++      nixos = {
++        expr =
++          let
++            variant = (evalNixos [ { nixpkgs.config.allowUnfree = true; } ]).pkgs.pkgsRocm;
++          in
++          {
++            inherit (variant.hello) pname;
++            inherit (variant.config) allowUnfree;
++          };
++        expected = {
++          pname = "hello";
++          allowUnfree = true;
++        };
++      };
++    };
++
++    variantI686 = {
++      nixpkgs = {
++        expr =
++          let
++            variant =
++              (import nixpkgsPath {
++                inherit system;
++                config.allowUnfree = true;
++              }).pkgsi686Linux;
++          in
++          {
++            inherit (variant.hello) pname;
++            inherit (variant.config) allowUnfree;
++          };
++        expected = {
++          pname = "hello";
++          allowUnfree = true;
++        };
++      };
++      nixos = {
++        expr =
++          let
++            variant = (evalNixos [ { nixpkgs.config.allowUnfree = true; } ]).pkgs.pkgsi686Linux;
++          in
++          {
++            inherit (variant.hello) pname;
++            inherit (variant.config) allowUnfree;
++          };
++        expected = {
++          pname = "hello";
++          allowUnfree = true;
++        };
++      };
++    };
++
++    variantBuildPackages = {
++      nixpkgs = {
++        expr =
++          let
++            variant =
++              (import nixpkgsPath {
++                inherit system;
++                config.allowUnfree = true;
++              }).buildPackages;
++          in
++          {
++            inherit (variant.hello) pname;
++            inherit (variant.config) allowUnfree;
++          };
++        expected = {
++          pname = "hello";
++          allowUnfree = true;
++        };
++      };
++      nixos = {
++        expr =
++          let
++            variant = (evalNixos [ { nixpkgs.config.allowUnfree = true; } ]).pkgs.buildPackages;
++          in
++          {
++            inherit (variant.hello) pname;
++            inherit (variant.config) allowUnfree;
++          };
++        expected = {
++          pname = "hello";
++          allowUnfree = true;
++        };
++      };
++    };
++
++    variantCross = {
++      nixpkgs = {
++        expr =
++          let
++            variant =
++              (import nixpkgsPath {
++                inherit system;
++                config.allowUnfree = true;
++              }).pkgsCross.aarch64-multiplatform;
++          in
++          {
++            inherit (variant.hello) pname;
++            inherit (variant.config) allowUnfree;
++          };
++        expected = {
++          pname = "hello";
++          allowUnfree = true;
++        };
++      };
++      nixos = {
++        expr =
++          let
++            variant =
++              (evalNixos [ { nixpkgs.config.allowUnfree = true; } ]).pkgs.pkgsCross.aarch64-multiplatform;
++          in
++          {
++            inherit (variant.hello) pname;
++            inherit (variant.config) allowUnfree;
++          };
++        expected = {
++          pname = "hello";
++          allowUnfree = true;
++        };
++      };
++    };
++
++    # `import <nixpkgs> { allowUnfree = true; }` does not have any effect
++    # Though it looks like nixos: nixpkgs.config = { allowUnfree = true; }
++    strayConfigKey = {
++      nixpkgs = {
++        expr =
++          (import nixpkgsPath {
++            inherit system;
++            allowUnfree = true;
++          }).config.allowUnfree;
++        # Silently ignored.
++        expected = false;
++      };
++      nixos = {
++        expr = (evalNixos [ { nixpkgs.allowUnfree = true; } ]).pkgs.config.allowUnfree;
++        # `nixpkgs.allowUnfree' does not exist.
++        expectedError.type = "ThrownError";
++      };
++    };
++  };
++
++in
++lib.concatMapAttrs expand cases
++// {
++
++  testSameModuleTwice = {
++    expr =
++      let
++        allowNonSourcePredicateMod =
++          { lib, ... }:
++          {
++            allowNonSourcePredicate = p: lib.isAttrs p;
++          };
++      in
++      (evalNixos [
++        { nixpkgs.config = allowNonSourcePredicateMod; }
++        { nixpkgs.config = allowNonSourcePredicateMod; }
++      ]).pkgs.config.allowNonSourcePredicate
++        null;
++    expected = false;
++  };
++
++  # See: https://github.com/NixOS/nixpkgs/issues/550879
++  testFunctionConfigGetsPkgsPlain = {
++    expr =
++      (import nixpkgsPath {
++        system = "aarch64-darwin";
++        config =
++          { lib, pkgs }:
++          {
++            allowUnfree = lib.isAttrs pkgs;
++          };
++      }).config.allowUnfree;
++    expected = true;
++  };
++
++  # Smoke test: `system.build.toplevel` with allowUnfree
++  testPkgsPlumbingToplevel = {
++    expr =
++      lib.isString
++        (evalNixos [
++          { nixpkgs.config.allowUnfree = true; }
++        ]).config.system.build.toplevel.drvPath;
++    expected = true;
++  };
++
++  testExternalInstance = {
++    expr = (evalNixos [ { nixpkgs.pkgs = externalPkgs; } ]).pkgs.config.allowUnfree;
++    expected = true;
++  };
++
++  testExternalInstanceOverlaid = {
++    expr =
++      let
++        result =
++          (evalNixos [
++            {
++              nixpkgs.pkgs = externalPkgs;
++              nixpkgs.overlays = [ (_: _: { sharingMarker = "overlaid"; }) ];
++            }
++          ]).pkgs;
++      in
++      {
++        inherit (result) sharingMarker;
++        inherit (result.config) allowUnfree;
++      };
++    expected = {
++      sharingMarker = "overlaid";
++      allowUnfree = true;
++    };
++  };
++}
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index a44e8de628c9..c498a46c4437 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -126,7 +126,7 @@ in
+     }
+   );
+ 
+-  config = callPackage ./config.nix { };
++  config = callPackage ./config { };
+ 
+   top-level = callPackage ./top-level { };
+ 
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index 058e383e0b7a..6c7f36b7c449 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -1,9 +1,10 @@
+ # This file defines the structure of the `config` nixpkgs option.
+ 
+-# This file is tested in `pkgs/test/config.nix`.
++# This file is tested in `pkgs/test/config/*`.
+ # Run tests with:
+ #
+ #     nix-build -A tests.config
++#     nix-unit pkgs/test/config/nix-unit.nix
+ #
+ 
+ { config, lib, ... }:
