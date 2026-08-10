@@ -1,13 +1,13 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/zapret2: init module
-Date: Mon, 10 Aug 2026 00:17:28 +0000
-Message-ID: <512297.rc3745785959@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 06:56:16 +0000
+Message-ID: <512297.rc3747262278@nixpkgs.nixlore.dev>
 In-Reply-To: <512297.rc3744525687@nixpkgs.nixlore.dev>
 References: <512297@nixpkgs.nixlore.dev> <512297.rc3744525687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512297#discussion_r3745785959
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512297#discussion_r3747262278
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          auto = {
 
-Well it's in the context of the hosts submodule, so it's `hosts.auto` and not just `auto`, which to me is pretty clear "automatically manage hosts", which is what it does. I feel like `autoConnectionTracking` might get confused for `conntrack` but I'm open to changing it. Could do `hosts.autoHostlist` which is the name for the actual flag but then the word "host" is in there twice...
+I feel like it's not immediately obvious _what_ is done "automatically" here. Maybe `autodetect`?
