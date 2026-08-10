@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] libev: enable strictDeps
-Date: Mon, 10 Aug 2026 12:11:30 +0000
-Message-ID: <551108.patch.4ca2188e95e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] libev: enable structuredAttrs
+Date: Mon, 10 Aug 2026 12:11:31 +0000
+Message-ID: <551108.patch.5414d4bfd18d@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/4ca2188e95e7d1378720df3b62ee6d5a87ffac96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/5414d4bfd18d0f097924493535d22449053ab468
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/li/libev/package.nix b/pkgs/by-name/li/libev/package.nix
-index e51b04890ee6..eee649862706 100644
+index eee649862706..cdb8e7264232 100644
 --- a/pkgs/by-name/li/libev/package.nix
 +++ b/pkgs/by-name/li/libev/package.nix
-@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -44,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
+       "LDFLAGS+=-lws2_32"
+     ]);
  
-   nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
- 
-+  strictDeps = true;
++  __structuredAttrs = true;
 +
-   configureFlags = lib.optional static "LDFLAGS=-static";
- 
-   makeFlags =
+   meta = {
+     description = "High-performance event loop/event model with lots of features";
+     homepage = "https://software.schmorp.de/pkg/libev.html";
