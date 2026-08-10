@@ -1,31 +1,30 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.containers-imperative: fix after libcap-text-verifier
-Date: Mon, 10 Aug 2026 12:55:37 +0000
-Message-ID: <551135.patch.5d9a8c53bd99@nixpkgs.nixlore.dev>
-In-Reply-To: <551135@nixpkgs.nixlore.dev>
-References: <551135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] necesse-server: 1.3.1-24494674 -> 1.3.2-24574169
+Date: Mon, 10 Aug 2026 12:58:09 +0000
+Message-ID: <551091.c5240600911@nixpkgs.nixlore.dev>
+In-Reply-To: <551091@nixpkgs.nixlore.dev>
+References: <551091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551135/commits/5d9a8c53bd998843740e7eae1b73cb66d1d9f8e0
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551091#issuecomment-5240600911
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/341491948/step/7/log/tail
----
- nixos/tests/containers-imperative.nix | 1 +
- 1 file changed, 1 insertion(+)
+@n0rc wants to merge this PR.
 
-diff --git a/nixos/tests/containers-imperative.nix b/nixos/tests/containers-imperative.nix
-index 752630e898b3..ad029d3aa309 100644
---- a/nixos/tests/containers-imperative.nix
-+++ b/nixos/tests/containers-imperative.nix
-@@ -47,6 +47,7 @@
-           stdenv
-           stdenvNoCC
-           emptyContainer.config.containers.foo.path
-+          libcap-text-verifier
-           libxslt
-           desktop-file-utils
-           texinfo
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: n0rc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: n0rc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
