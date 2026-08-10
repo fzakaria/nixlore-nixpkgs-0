@@ -1,17 +1,27 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "tomasz-feliksik" <tomasz-feliksik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Ioquake3: fix riscv cross-compiation
-Date: Mon, 10 Aug 2026 19:34:34 +0000
-Message-ID: <550737.c5245034102@nixpkgs.nixlore.dev>
-In-Reply-To: <550737@nixpkgs.nixlore.dev>
-References: <550737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openlogi: 0.3.4 -> 0.6.25, add Linux support
+Date: Mon, 10 Aug 2026 19:34:54 +0000
+Message-ID: <550846.c5245037568@nixpkgs.nixlore.dev>
+In-Reply-To: <550846@nixpkgs.nixlore.dev>
+References: <550846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550737#issuecomment-5245034102
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550846#issuecomment-5245037568
+X-GitHub-Login: tomasz-feliksik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting find. I always assumed mumble was used for in game voice chat via the libraries, and hosted directly on the dedicated server. Do you have any details how the integration is supposed to happen? Just looking at https://github.com/ioquake/ioq3/blob/main/docs/voip-readme.txt suggested to me that there is a builtin voip chat that doesn't require starting a background program.
+## `nixpkgs-review` result
 
-Worst case risc5 builds just remove that dependency.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550846`
+Commit: `99b62438721eae22ef500d4130fd942d4dd62bb8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openlogi
