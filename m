@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inconsolata: modernize
-Date: Mon, 10 Aug 2026 23:01:21 +0000
-Message-ID: <551267.r4901600078@nixpkgs.nixlore.dev>
-In-Reply-To: <551267@nixpkgs.nixlore.dev>
-References: <551267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lobster: unbreak on Darwin
+Date: Mon, 10 Aug 2026 23:02:10 +0000
+Message-ID: <551278.r4901603746@nixpkgs.nixlore.dev>
+In-Reply-To: <551278@nixpkgs.nixlore.dev>
+References: <551278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551267#pullrequestreview-4901600078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551278#pullrequestreview-4901603746
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
