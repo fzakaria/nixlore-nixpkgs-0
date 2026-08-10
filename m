@@ -1,23 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hayabusa-sec: 3.7.0-unstable-2025-12-02 -> 4.0.0
-Date: Mon, 10 Aug 2026 08:12:20 +0000
-Message-ID: <549889.rc3747727754@nixpkgs.nixlore.dev>
-In-Reply-To: <549889.rc3747699277@nixpkgs.nixlore.dev>
-References: <549889@nixpkgs.nixlore.dev> <549889.rc3747699277@nixpkgs.nixlore.dev>
+Subject: Re: rclone: security issues < 1.75.0
+Date: Mon, 10 Aug 2026 10:30:13 +0000
+Message-ID: <549773.closed.1786357813@nixpkgs.nixlore.dev>
+In-Reply-To: <549773@nixpkgs.nixlore.dev>
+References: <549773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549889#discussion_r3747727754
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549773
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
-> @@ -49,15 +49,17 @@ rustPlatform.buildRustPackage {
->      makeWrapper $out/share/hayabusa-sec/hayabusa $out/bin/hayabusa
->    '';
->  
-> -  passthru.updateScript = unstableGitUpdater { };
-> +  passthru.updateScript = nix-update-script { rev-prefix = "v"; };
-
-Fix in https://github.com/NixOS/nixpkgs/pull/551041
+Closed.
