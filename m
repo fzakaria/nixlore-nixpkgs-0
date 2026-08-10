@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "liyangau" <liyangau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bad hash for uppush on nextcloud_34
-Date: Mon, 10 Aug 2026 13:44:46 +0000
-Message-ID: <549938.c5241126831@nixpkgs.nixlore.dev>
-In-Reply-To: <549938@nixpkgs.nixlore.dev>
-References: <549938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deck: 1.65.0 -> 1.65.1
+Date: Mon, 10 Aug 2026 14:05:56 +0000
+Message-ID: <549987.c5241367360@nixpkgs.nixlore.dev>
+In-Reply-To: <549987@nixpkgs.nixlore.dev>
+References: <549987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549938#issuecomment-5241126831
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549987#issuecomment-5241367360
+X-GitHub-Login: liyangau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reported this upstream, in case it is a possible security incident: https://codeberg.org/NextPush/uppush/issues/117
+@NixOS/nixpkgs-merge-bot merge
