@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/seerr: use lib.mkStateRevisionOption
-Date: Mon, 10 Aug 2026 19:46:28 +0000
-Message-ID: <509450.c5245157765@nixpkgs.nixlore.dev>
-In-Reply-To: <509450@nixpkgs.nixlore.dev>
-References: <509450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schemesh: fix build on darwin
+Date: Mon, 10 Aug 2026 23:19:38 +0000
+Message-ID: <509208.merged.1786403978@nixpkgs.nixlore.dev>
+In-Reply-To: <509208@nixpkgs.nixlore.dev>
+References: <509208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509450#issuecomment-5245157765
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509208
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm working on a PR to add table support to all the renderers.
+Merged into master as c63ae19679d91394f2875237f66662faae288385.
