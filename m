@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] opencode{,-desktop}: 1.18.13 -> 1.18.16
-Date: Mon, 10 Aug 2026 21:53:30 +0000
-Message-ID: <550458.rc3753679092@nixpkgs.nixlore.dev>
-In-Reply-To: <550458@nixpkgs.nixlore.dev>
-References: <550458@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 21:54:48 +0000
+Message-ID: <550458.rc3753687122@nixpkgs.nixlore.dev>
+In-Reply-To: <550458.rc3753679092@nixpkgs.nixlore.dev>
+References: <550458@nixpkgs.nixlore.dev> <550458.rc3753679092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550458#discussion_r3753679092
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550458#discussion_r3753687122
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-  // Smoke test: only run if binary is for current platform
 > +-  if (item.os === process.platform && item.arch === process.arch && !item.abi) {
 
-Can't we simply `substituteInPlace` in `postPatch` to force this condition to evaluate to `false`?
+I think we can, let me try.
