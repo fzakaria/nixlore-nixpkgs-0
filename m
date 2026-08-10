@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.iamdata: 0.1.202608091 -> 0.1.202608101
-Date: Mon, 10 Aug 2026 08:51:32 +0000
-Message-ID: <551025.merged.1786351892@nixpkgs.nixlore.dev>
-In-Reply-To: <551025@nixpkgs.nixlore.dev>
-References: <551025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.arktypeio.arkdark: init at 6.6.0
+Date: Mon, 10 Aug 2026 08:55:23 +0000
+Message-ID: <550676.r4895114855@nixpkgs.nixlore.dev>
+In-Reply-To: <550676@nixpkgs.nixlore.dev>
+References: <550676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551025
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550676#pullrequestreview-4895114855
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 111f4c3366411193ce161bd599404b98cb599f47.
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
